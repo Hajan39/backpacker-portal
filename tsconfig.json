@@ -8,4 +8,9 @@
       "path": "./tsconfig.node.json"
     }
   ],
+  "compilerOptions": {
+    "strictNullChecks": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true
+  }
 }

@@ -1,7 +1,139 @@
 {
-  "title": "Hello In Backpacker Portal",
-  "description": {
-    "part1": "To get started, edit <1>src/App.js</1> and save to reload.",
-    "part2": "Switch language between english and german using buttons above."
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter your password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "signInDescription": "Sign in to your account to access exclusive features",
+    "signUpDescription": "Create an account to start your backpacking journey",
+    "orContinueWith": "Or continue with",
+    "signInWithGoogle": "Continue with Google",
+    "noAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?"
+  },
+  "navigation": {
+    "jobs": "Job Offers",
+    "travel": "Travel",
+    "community": "Community"
+  },
+  "user": {
+    "profile": "User Profile",
+    "myProfile": "My Profile",
+    "settings": "Settings"
+  },
+  "profile": {
+    "editProfile": "Edit Profile",
+    "createProfile": "Create Profile",
+    "updateProfile": "Update Profile",
+    "profileDescription": "Complete your profile to connect with fellow backpackers and discover opportunities.",
+    "noProfile": "No Profile Yet",
+    "createProfilePrompt": "Create your profile to get started on your backpacking journey.",
+    "basicInfo": "Basic Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "displayName": "Display Name",
+    "bio": "Bio",
+    "location": "Location",
+    "nationality": "Nationality",
+    "dateOfBirth": "Date of Birth",
+    "travelExperience": "Travel Experience",
+    "firstNamePlaceholder": "Enter your first name",
+    "lastNamePlaceholder": "Enter your last name",
+    "displayNamePlaceholder": "How others will see you",
+    "bioPlaceholder": "Tell us about yourself and your travel dreams...",
+    "locationPlaceholder": "Current city or country",
+    "nationalityPlaceholder": "Your nationality",
+    "experienceBeginner": "Beginner",
+    "experienceIntermediate": "Intermediate",
+    "experienceExpert": "Expert",
+    "languages": "Languages",
+    "addLanguage": "Add Language",
+    "languagePlaceholder": "e.g., English, Spanish",
+    "interests": "Interests",
+    "addInterest": "Add Interest",
+    "interestPlaceholder": "e.g., Hiking, Photography",
+    "socialMedia": "Social Media",
+    "privacy": "Privacy Settings",
+    "makeProfilePublic": "Make my profile visible to other backpackers",
+    "profileInfo": "Profile Information",
+    "profileVisibility": "Profile Visibility",
+    "public": "Public",
+    "private": "Private",
+    "memberSince": "Member Since"
+  },
+  "common": {
+    "remove": "Remove",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "homepage": {
+    "hero": {
+      "title": "Your Ultimate Backpacking Companion",
+      "subtitle": "Find work, connect with travelers, and discover resources for your next adventure - all in one place",
+      "getStarted": "Get Started",
+      "learnMore": "Learn More"
+    },
+    "features": {
+      "title": "Everything You Need for Your Journey",
+      "subtitle": "Discover opportunities, connect with fellow travelers, and access essential resources",
+      "jobs": {
+        "title": "Work Opportunities",
+        "description": "Find seasonal jobs, working holiday positions, and remote work opportunities worldwide",
+        "cta": "Browse Jobs"
+      },
+      "community": {
+        "title": "Travel Community",
+        "description": "Connect with like-minded travelers, share experiences, and find travel companions",
+        "cta": "Join Community"
+      },
+      "resources": {
+        "title": "Travel Resources",
+        "description": "Access guides, visa information, budget tools, and essential travel tips",
+        "cta": "Explore Resources"
+      }
+    },
+    "stats": {
+      "title": "Join Thousands of Travelers",
+      "countries": "Countries",
+      "jobs": "Job Opportunities",
+      "travelers": "Active Travelers",
+      "support": "Support"
+    },
+    "cta": {
+      "title": "Ready to Start Your Adventure?",
+      "subtitle": "Join our community and discover endless possibilities for your backpacking journey",
+      "button": "Sign Up Now"
+    }
+  },
+  "jobs": {
+    "title": "Job Opportunities",
+    "description": "Discover work opportunities perfect for backpackers and travelers worldwide",
+    "searchPlaceholder": "Search jobs, locations, or companies...",
+    "search": "Search",
+    "viewDetails": "View Details",
+    "filters": {
+      "title": "Filter Jobs",
+      "location": "Location",
+      "category": "Category",
+      "duration": "Duration",
+      "accommodation": "Accommodation",
+      "allLocations": "All Locations",
+      "allCategories": "All Categories",
+      "allDurations": "All Durations",
+      "any": "Any"
+    },
+    "noMoreResults": "No more job listings",
+    "noMoreResultsDescription": "You've reached the end of current job listings. Create an alert to be notified of new opportunities.",
+    "createAlert": "Create Job Alert"
   }
 }

@@ -1,0 +1,286 @@
+import { Link } from '@tanstack/react-router';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../contexts/auth/auth-context';
+import LoginForm from '../forms/auth/login-form';
+import RegisterForm from '../forms/auth/register-form';
+import { Button } from '../ui';
+import Navigation from './navigation';
+
+const Header: React.FC = () => {
+  const { t, i18n } = useTranslation();
+  const { currentUser, logout } = useAuth();
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close user menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        userMenuRef.current &&
+        !userMenuRef.current.contains(event.target as Node)
+      ) {
+        setShowUserMenu(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+  };
+
+  const toggleAuthMode = () => {
+    setAuthMode(authMode === 'login' ? 'register' : 'login');
+  };
+
+  const openAuthModal = (mode: 'login' | 'register') => {
+    setAuthMode(mode);
+    setShowAuthModal(true);
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      setShowUserMenu(false);
+    } catch (error) {
+      console.error(error);
+      // Handle logout error silently for now
+    }
+  };
+
+  return (
+    <>
+      <header className="border-gray-200 border-b bg-white shadow-sm">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid h-16 grid-cols-3 items-center">
+            {/* Left: Logo and Brand */}
+            <div className="flex items-center">
+              <Link className="flex items-center space-x-3" to="/">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600">
+                  <span className="font-bold text-white">BP</span>
+                </div>
+                <span className="font-bold text-gray-900 text-xl">
+                  {t('brand.name')}
+                </span>
+              </Link>
+            </div>
+
+            {/* Center: Navigation Menu */}
+            <div className="flex justify-center">
+              <Navigation />
+            </div>
+
+            {/* Right: Auth and Language */}
+            <div className="flex items-center justify-end space-x-4">
+              {/* Language Switcher */}
+              <div className="flex items-center space-x-1">
+                <button
+                  className={`rounded px-2 py-1 text-sm transition-colors ${
+                    i18n.language === 'en'
+                      ? 'bg-blue-100 text-blue-700'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                  onClick={() => changeLanguage('en')}
+                  type="button"
+                >
+                  EN
+                </button>
+                <button
+                  className={`rounded px-2 py-1 text-sm transition-colors ${
+                    i18n.language === 'cs'
+                      ? 'bg-blue-100 text-blue-700'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                  onClick={() => changeLanguage('cs')}
+                  type="button"
+                >
+                  CS
+                </button>
+              </div>
+
+              {/* Auth Section */}
+              {currentUser ? (
+                <div className="relative" ref={userMenuRef}>
+                  <button
+                    className="flex items-center space-x-2 rounded-full p-2 text-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    onClick={() => setShowUserMenu(!showUserMenu)}
+                    type="button"
+                  >
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600">
+                      <span className="font-medium text-white text-xs">
+                        {currentUser.email?.charAt(0).toUpperCase()}
+                      </span>
+                    </div>
+                    <svg
+                      className={`h-4 w-4 transition-transform ${showUserMenu ? 'rotate-180' : ''}`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <title>User menu</title>
+                      <path
+                        d="M19 9l-7 7-7-7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                      />
+                    </svg>
+                  </button>
+
+                  {/* User Dropdown Menu */}
+                  {showUserMenu && (
+                    <div className="absolute top-full right-0 z-50 mt-2 w-56 rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
+                      <div className="border-gray-100 border-b px-4 py-3">
+                        <p className="font-medium text-gray-900 text-sm">
+                          {currentUser.displayName || t('user.profile')}
+                        </p>
+                        <p className="truncate text-gray-500 text-sm">
+                          {currentUser.email}
+                        </p>
+                      </div>
+
+                      <Link
+                        className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                        onClick={() => setShowUserMenu(false)}
+                        to="/profile"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <title>My profile</title>
+                            <path
+                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                            />
+                          </svg>
+                          <span>{t('user.myProfile')}</span>
+                        </div>
+                      </Link>
+
+                      <Link
+                        className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                        onClick={() => setShowUserMenu(false)}
+                        to="/settings"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <title>Settings</title>
+                            <path
+                              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                            />
+                            <path
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                            />
+                          </svg>
+                          <span>{t('user.settings')}</span>
+                        </div>
+                      </Link>
+
+                      <button
+                        className="block w-full px-4 py-2 text-left text-gray-700 text-sm hover:bg-gray-100"
+                        onClick={handleLogout}
+                        type="button"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <title>Sign out</title>
+                            <path
+                              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                            />
+                          </svg>
+                          <span>{t('auth.signOut')}</span>
+                        </div>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="flex items-center space-x-3">
+                  <Button
+                    onClick={() => openAuthModal('login')}
+                    size="sm"
+                    variant="ghost"
+                  >
+                    {t('auth.signIn')}
+                  </Button>
+                  <Button onClick={() => openAuthModal('register')} size="sm">
+                    {t('auth.signUp')}
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Auth Modal */}
+      {showAuthModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-600 bg-opacity-50 p-4">
+          <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
+            <div className="mb-4 flex justify-end">
+              <button
+                className="text-gray-400 hover:text-gray-600"
+                onClick={() => setShowAuthModal(false)}
+                type="button"
+              >
+                <svg
+                  className="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <title>Close</title>
+                  <path
+                    d="M6 18L18 6M6 6l12 12"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                  />
+                </svg>
+              </button>
+            </div>
+
+            {authMode === 'login' ? (
+              <LoginForm onToggleMode={toggleAuthMode} />
+            ) : (
+              <RegisterForm onToggleMode={toggleAuthMode} />
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default Header;

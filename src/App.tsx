@@ -1,84 +1,51 @@
-import { grey, teal } from "@mui/material/colors";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { Outlet, RouterProvider, createBrowserRouter } from "react-router-dom";
-import "./App.css";
-import Copyright from "./components/common/Copyright";
-import ResponsiveAppBar from "./components/layout/AppBar";
-import AuthContextProvider from "./contexts/AuthContext";
-import ConversationContextProvider from "./contexts/ConversationContext";
-import MarketContextProvider from "./contexts/MarketContext";
-import AddJobOffer from "./pages/AddJobOfferPage";
-import EditProfile from "./pages/EditProfilePage";
-import Error404Page from "./pages/Error404Page";
-import HomePage from "./pages/HomePage";
-import JobOffersPage from "./pages/JobOffersPage";
-import MarketPage from "./pages/MarketPage";
-import MessagesPage from "./pages/MessagesPage";
-import NewListing from "./pages/NewListingPage";
-import UserProfile from "./pages/PublicProfilePage";
-import TravelMatch from "./pages/TravelMatchPage";
-
-function LayoutPage() {
-  return (
-    <>
-      <ResponsiveAppBar />
-      <Outlet />
-      <Copyright />
-    </>
-  );
-}
+import { useTranslation } from 'react-i18next';
+import './App.css';
 
 function App() {
-  // TODO remove, this demo shouldn't need to reset the theme.
-  const defaultTheme = createTheme({
-    palette: {
+  const { t, i18n } = useTranslation();
 
-      primary: teal,
-      secondary: grey,
-    },
-  });
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: <LayoutPage />,
-      errorElement: <Error404Page />,
-      children: [
-        {
-          path: "/",
-          element: <HomePage />,
-        },
-        {
-          path: "/market",
-          element: <MarketPage />,
-        },
-        {
-          path: "/my-profile",
-          element: <EditProfile />,
-        },
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+  };
 
-        { path: "/new-listing", element: <NewListing /> },
-        { path: "/seznamka", element: <TravelMatch /> },
-
-        { path: "/messages", element: <MessagesPage /> },
-        { path: "/messages/:id", element: <MessagesPage /> },
-
-        { path: "/jobs", element: <JobOffersPage /> },
-        { path: "/add-job-offer", element: <AddJobOffer /> },
-
-        { path: "/profile/:id", element: <UserProfile /> },
-      ],
-    },
-  ]);
   return (
-    <ThemeProvider theme={defaultTheme}>
-      <AuthContextProvider>
-        <MarketContextProvider>
-          <ConversationContextProvider>
-            <RouterProvider router={router} />
-          </ConversationContextProvider>
-        </MarketContextProvider>
-      </AuthContextProvider>
-    </ThemeProvider>
+    <div className="App">
+      <header className="App-header">
+        <h1>{t('title')}</h1>
+        <div>
+          <p>{t('description.part1')}</p>
+          <p>{t('description.part2')}</p>
+        </div>
+
+        <div style={{ marginTop: '20px' }}>
+          <button
+            onClick={() => changeLanguage('en')}
+            style={{ margin: '5px' }}
+            type="button"
+          >
+            English
+          </button>
+          <button
+            onClick={() => changeLanguage('cs')}
+            style={{ margin: '5px' }}
+            type="button"
+          >
+            Čeština
+          </button>
+          <button
+            onClick={() => changeLanguage('es')}
+            style={{ margin: '5px' }}
+            type="button"
+          >
+            Español
+          </button>
+        </div>
+
+        <p style={{ marginTop: '20px', fontSize: '14px' }}>
+          Current language: {i18n.language}
+        </p>
+      </header>
+    </div>
   );
 }
 
