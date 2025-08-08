@@ -21,8 +21,10 @@
   },
   "navigation": {
     "jobs": "Nabídky práce",
+    "vehicles": "Vozidla",
     "travel": "Cestování",
-    "community": "Komunita"
+    "community": "Komunita",
+    "myVehicles": "Moje vozidla"
   },
   "user": {
     "profile": "Uživatelský profil",
@@ -116,6 +118,15 @@
     }
   },
   "jobs": {
+    "my": {
+      "title": "Moje nabídky práce",
+      "menu": "Moje nabídky práce",
+      "empty": "Zatím nemáte žádné nabídky práce.",
+      "manage": "Spravovat nabídku"
+    },
+    "create": {
+      "new": "Vytvořit nabídku"
+    },
     "title": "Pracovní příležitosti",
     "description": "Objevte pracovní příležitosti perfektní pro backpackery a cestovatele po celém světě",
     "searchPlaceholder": "Hledat práce, lokace nebo společnosti...",
@@ -135,5 +146,50 @@
     "noMoreResults": "Žádné další nabídky práce",
     "noMoreResultsDescription": "Dosáhli jste konce aktuálních nabídek práce. Vytvořte upozornění pro oznámení o nových příležitostech.",
     "createAlert": "Vytvořit upozornění na práci"
+  },
+  "vehicles": {
+    "my": {
+      "title": "Moje vozidla",
+      "empty": "Zatím nemáte žádná vozidla.",
+      "mileage": "Kilometry",
+      "listForSale": "Vystavit na prodej",
+      "takeOffSale": "Stáhnout z prodeje",
+      "publish": "Zveřejnit",
+      "public": "Veřejné"
+    },
+    "edit": {
+      "title": "Upravit vozidlo",
+      "notFound": "Vozidlo nebylo nalezeno."
+    },
+    "market": {
+      "title": "Market s vozidly",
+      "listingId": "Inzerát"
+    },
+    "actions": {
+      "create": "Přidat vozidlo"
+    },
+    "create": {
+      "title": "Přidat vozidlo"
+    },
+    "form": {
+      "title": "Název",
+      "make": "Značka",
+      "model": "Model",
+      "year": "Rok",
+      "mileage": "Kilometry (km)",
+      "location": "Lokace",
+      "description": "Popis"
+    },
+    "tooltips": {
+      "publish": "Zpřístupní vozidlo ostatním. Nejde o prodejní inzerát.",
+      "listForSale": "Vytvoří prodejní inzerát s cenou a zahájí prodejní proces."
+    },
+    "listModal": {
+      "title": "Vystavit vozidlo na prodej",
+      "price": "Cena",
+      "currency": "Měna (ISO)",
+      "confirm": "Vystavit",
+      "hint": "Vytvořením inzerátu zahájíte prodej. Převod vyžaduje potvrzení obou stran."
+    }
   }
 }

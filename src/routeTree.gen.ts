@@ -9,17 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VehiclesRouteImport } from './routes/vehicles'
 import { Route as TravelRouteImport } from './routes/travel'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VehiclesIndexRouteImport } from './routes/vehicles/index'
 import { Route as JobsIndexRouteImport } from './routes/jobs/index'
+import { Route as VehiclesMyRouteImport } from './routes/vehicles/my'
+import { Route as VehiclesCreateRouteImport } from './routes/vehicles/create'
+import { Route as JobsMyRouteImport } from './routes/jobs/my'
 import { Route as JobsCreateRouteImport } from './routes/jobs/create'
 import { Route as JobsLayoutRouteImport } from './routes/jobs/_layout'
 import { Route as JobsJobIdRouteImport } from './routes/jobs/$jobId'
+import { Route as VehiclesVehicleIdEditRouteImport } from './routes/vehicles/$vehicleId.edit'
 
+const VehiclesRoute = VehiclesRouteImport.update({
+  id: '/vehicles',
+  path: '/vehicles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TravelRoute = TravelRouteImport.update({
   id: '/travel',
   path: '/travel',
@@ -50,9 +61,29 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VehiclesIndexRoute = VehiclesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => VehiclesRoute,
+} as any)
 const JobsIndexRoute = JobsIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => JobsRoute,
+} as any)
+const VehiclesMyRoute = VehiclesMyRouteImport.update({
+  id: '/my',
+  path: '/my',
+  getParentRoute: () => VehiclesRoute,
+} as any)
+const VehiclesCreateRoute = VehiclesCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => VehiclesRoute,
+} as any)
+const JobsMyRoute = JobsMyRouteImport.update({
+  id: '/my',
+  path: '/my',
   getParentRoute: () => JobsRoute,
 } as any)
 const JobsCreateRoute = JobsCreateRouteImport.update({
@@ -69,6 +100,11 @@ const JobsJobIdRoute = JobsJobIdRouteImport.update({
   path: '/$jobId',
   getParentRoute: () => JobsRoute,
 } as any)
+const VehiclesVehicleIdEditRoute = VehiclesVehicleIdEditRouteImport.update({
+  id: '/$vehicleId/edit',
+  path: '/$vehicleId/edit',
+  getParentRoute: () => VehiclesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -77,9 +113,15 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/travel': typeof TravelRoute
+  '/vehicles': typeof VehiclesRouteWithChildren
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs/create': typeof JobsCreateRoute
+  '/jobs/my': typeof JobsMyRoute
+  '/vehicles/create': typeof VehiclesCreateRoute
+  '/vehicles/my': typeof VehiclesMyRoute
   '/jobs/': typeof JobsIndexRoute
+  '/vehicles/': typeof VehiclesIndexRoute
+  '/vehicles/$vehicleId/edit': typeof VehiclesVehicleIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -90,6 +132,11 @@ export interface FileRoutesByTo {
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs': typeof JobsIndexRoute
   '/jobs/create': typeof JobsCreateRoute
+  '/jobs/my': typeof JobsMyRoute
+  '/vehicles/create': typeof VehiclesCreateRoute
+  '/vehicles/my': typeof VehiclesMyRoute
+  '/vehicles': typeof VehiclesIndexRoute
+  '/vehicles/$vehicleId/edit': typeof VehiclesVehicleIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -99,10 +146,16 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/travel': typeof TravelRoute
+  '/vehicles': typeof VehiclesRouteWithChildren
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs/_layout': typeof JobsLayoutRoute
   '/jobs/create': typeof JobsCreateRoute
+  '/jobs/my': typeof JobsMyRoute
+  '/vehicles/create': typeof VehiclesCreateRoute
+  '/vehicles/my': typeof VehiclesMyRoute
   '/jobs/': typeof JobsIndexRoute
+  '/vehicles/': typeof VehiclesIndexRoute
+  '/vehicles/$vehicleId/edit': typeof VehiclesVehicleIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -113,9 +166,15 @@ export interface FileRouteTypes {
     | '/profile'
     | '/settings'
     | '/travel'
+    | '/vehicles'
     | '/jobs/$jobId'
     | '/jobs/create'
+    | '/jobs/my'
+    | '/vehicles/create'
+    | '/vehicles/my'
     | '/jobs/'
+    | '/vehicles/'
+    | '/vehicles/$vehicleId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -126,6 +185,11 @@ export interface FileRouteTypes {
     | '/jobs/$jobId'
     | '/jobs'
     | '/jobs/create'
+    | '/jobs/my'
+    | '/vehicles/create'
+    | '/vehicles/my'
+    | '/vehicles'
+    | '/vehicles/$vehicleId/edit'
   id:
     | '__root__'
     | '/'
@@ -134,10 +198,16 @@ export interface FileRouteTypes {
     | '/profile'
     | '/settings'
     | '/travel'
+    | '/vehicles'
     | '/jobs/$jobId'
     | '/jobs/_layout'
     | '/jobs/create'
+    | '/jobs/my'
+    | '/vehicles/create'
+    | '/vehicles/my'
     | '/jobs/'
+    | '/vehicles/'
+    | '/vehicles/$vehicleId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -147,10 +217,18 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
   TravelRoute: typeof TravelRoute
+  VehiclesRoute: typeof VehiclesRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/vehicles': {
+      id: '/vehicles'
+      path: '/vehicles'
+      fullPath: '/vehicles'
+      preLoaderRoute: typeof VehiclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/travel': {
       id: '/travel'
       path: '/travel'
@@ -193,11 +271,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vehicles/': {
+      id: '/vehicles/'
+      path: '/'
+      fullPath: '/vehicles/'
+      preLoaderRoute: typeof VehiclesIndexRouteImport
+      parentRoute: typeof VehiclesRoute
+    }
     '/jobs/': {
       id: '/jobs/'
       path: '/'
       fullPath: '/jobs/'
       preLoaderRoute: typeof JobsIndexRouteImport
+      parentRoute: typeof JobsRoute
+    }
+    '/vehicles/my': {
+      id: '/vehicles/my'
+      path: '/my'
+      fullPath: '/vehicles/my'
+      preLoaderRoute: typeof VehiclesMyRouteImport
+      parentRoute: typeof VehiclesRoute
+    }
+    '/vehicles/create': {
+      id: '/vehicles/create'
+      path: '/create'
+      fullPath: '/vehicles/create'
+      preLoaderRoute: typeof VehiclesCreateRouteImport
+      parentRoute: typeof VehiclesRoute
+    }
+    '/jobs/my': {
+      id: '/jobs/my'
+      path: '/my'
+      fullPath: '/jobs/my'
+      preLoaderRoute: typeof JobsMyRouteImport
       parentRoute: typeof JobsRoute
     }
     '/jobs/create': {
@@ -221,6 +327,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JobsJobIdRouteImport
       parentRoute: typeof JobsRoute
     }
+    '/vehicles/$vehicleId/edit': {
+      id: '/vehicles/$vehicleId/edit'
+      path: '/$vehicleId/edit'
+      fullPath: '/vehicles/$vehicleId/edit'
+      preLoaderRoute: typeof VehiclesVehicleIdEditRouteImport
+      parentRoute: typeof VehiclesRoute
+    }
   }
 }
 
@@ -228,6 +341,7 @@ interface JobsRouteChildren {
   JobsJobIdRoute: typeof JobsJobIdRoute
   JobsLayoutRoute: typeof JobsLayoutRoute
   JobsCreateRoute: typeof JobsCreateRoute
+  JobsMyRoute: typeof JobsMyRoute
   JobsIndexRoute: typeof JobsIndexRoute
 }
 
@@ -235,10 +349,29 @@ const JobsRouteChildren: JobsRouteChildren = {
   JobsJobIdRoute: JobsJobIdRoute,
   JobsLayoutRoute: JobsLayoutRoute,
   JobsCreateRoute: JobsCreateRoute,
+  JobsMyRoute: JobsMyRoute,
   JobsIndexRoute: JobsIndexRoute,
 }
 
 const JobsRouteWithChildren = JobsRoute._addFileChildren(JobsRouteChildren)
+
+interface VehiclesRouteChildren {
+  VehiclesCreateRoute: typeof VehiclesCreateRoute
+  VehiclesMyRoute: typeof VehiclesMyRoute
+  VehiclesIndexRoute: typeof VehiclesIndexRoute
+  VehiclesVehicleIdEditRoute: typeof VehiclesVehicleIdEditRoute
+}
+
+const VehiclesRouteChildren: VehiclesRouteChildren = {
+  VehiclesCreateRoute: VehiclesCreateRoute,
+  VehiclesMyRoute: VehiclesMyRoute,
+  VehiclesIndexRoute: VehiclesIndexRoute,
+  VehiclesVehicleIdEditRoute: VehiclesVehicleIdEditRoute,
+}
+
+const VehiclesRouteWithChildren = VehiclesRoute._addFileChildren(
+  VehiclesRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -247,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,
   TravelRoute: TravelRoute,
+  VehiclesRoute: VehiclesRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

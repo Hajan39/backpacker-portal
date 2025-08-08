@@ -1,4 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
+import type { Timestamp } from 'firebase/firestore';
+import i18n from 'i18next';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,8 +10,6 @@ import type { JobFilters } from '../../types/jobs';
 import { hasAnyRole } from '../../utils/auth-utils';
 import { ErrorMessage } from '../common/error-message';
 import { Button } from '../ui';
-import type { Timestamp } from 'firebase/firestore';
-import i18n from 'i18next';
 
 const JobOffersPage: React.FC = () => {
   const { t } = useTranslation();
@@ -231,8 +231,7 @@ const JobOffersPage: React.FC = () => {
                 className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 id="accommodation"
                 onChange={onAccomodationChange}
-                value={accommodationValue
-                }
+                value={accommodationValue}
               >
                 <option value="">{t('jobs.filters.any', 'Jakékoli')}</option>
                 <option value="provided">
@@ -275,16 +274,19 @@ const JobOffersPage: React.FC = () => {
                         {(() => {
                           try {
                             const createdDate = job.createdAt.toDate();
-                            return !Number.isNaN(createdDate.getTime()) &&
-                              Date.now() - createdDate.getTime() < 7 * 24 * 60 * 60 * 1000;
+                            return (
+                              !Number.isNaN(createdDate.getTime()) &&
+                              Date.now() - createdDate.getTime() <
+                                7 * 24 * 60 * 60 * 1000
+                            );
                           } catch {
                             return false;
                           }
                         })() && (
-                            <span className="ml-3 rounded-full bg-green-100 px-2 py-1 font-medium text-green-800 text-xs">
-                              {t('jobs.badge.new', 'Nové')}
-                            </span>
-                          )}
+                          <span className="ml-3 rounded-full bg-green-100 px-2 py-1 font-medium text-green-800 text-xs">
+                            {t('jobs.badge.new', 'Nové')}
+                          </span>
+                        )}
                       </div>
 
                       <div className="mb-3 flex flex-wrap items-center text-gray-600 text-sm">

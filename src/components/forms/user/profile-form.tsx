@@ -69,7 +69,13 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
         if (profile) {
           await updateProfile(profileData);
         } else {
-          await createProfile(profileData);
+          await createProfile({
+            ...profileData,
+            role: 'USER',
+            // lastLogin is set on server side during auth onboarding; pass a placeholder to satisfy type
+            // The service will override with serverTimestamp
+            lastLogin: {} as never,
+          } as never);
         }
 
         onSuccess?.();

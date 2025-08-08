@@ -21,8 +21,10 @@
   },
   "navigation": {
     "jobs": "Job Offers",
+    "vehicles": "Vehicles",
     "travel": "Travel",
-    "community": "Community"
+    "community": "Community",
+    "myVehicles": "My Vehicles"
   },
   "user": {
     "profile": "User Profile",
@@ -116,6 +118,15 @@
     }
   },
   "jobs": {
+    "my": {
+      "title": "My Job Offers",
+      "menu": "My Job Offers",
+      "empty": "You don't have any job offers yet.",
+      "manage": "Manage job"
+    },
+    "create": {
+      "new": "Create offer"
+    },
     "title": "Job Opportunities",
     "description": "Discover work opportunities perfect for backpackers and travelers worldwide",
     "searchPlaceholder": "Search jobs, locations, or companies...",
@@ -135,5 +146,50 @@
     "noMoreResults": "No more job listings",
     "noMoreResultsDescription": "You've reached the end of current job listings. Create an alert to be notified of new opportunities.",
     "createAlert": "Create Job Alert"
+  },
+  "vehicles": {
+    "my": {
+      "title": "My Vehicles",
+      "empty": "You don't have any vehicles yet.",
+      "mileage": "Mileage",
+      "listForSale": "List for sale",
+      "takeOffSale": "Take off sale",
+      "publish": "Publish",
+      "public": "Public"
+    },
+    "edit": {
+      "title": "Edit vehicle",
+      "notFound": "Vehicle was not found."
+    },
+    "market": {
+      "title": "Vehicle Market",
+      "listingId": "Listing"
+    },
+    "actions": {
+      "create": "Add vehicle"
+    },
+    "create": {
+      "title": "Add vehicle"
+    },
+    "form": {
+      "title": "Title",
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "mileage": "Mileage (km)",
+      "location": "Location",
+      "description": "Description"
+    },
+    "tooltips": {
+      "publish": "Makes the vehicle visible to others. This is not a sale listing.",
+      "listForSale": "Creates a sale listing with price and starts the sale flow."
+    },
+    "listModal": {
+      "title": "List vehicle for sale",
+      "price": "Price",
+      "currency": "Currency (ISO)",
+      "confirm": "List",
+      "hint": "Creating a listing starts the sale flow. Transfer requires confirmation by both parties."
+    }
   }
 }

@@ -20,7 +20,7 @@ const CreateJobPage: React.FC = () => {
   useEffect(() => {
     // Redirect if user is not authenticated
     if (!(loading || currentUser)) {
-      navigate({ to: '/auth/login' });
+      navigate({ to: '/' });
       return;
     }
 

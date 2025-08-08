@@ -72,6 +72,36 @@ service cloud.firestore {
                       (resource.data.authorId == request.auth.uid || isAdmin());
     }
 
+    // Vehicles collection
+    match /vehicles/{vehicleId} {
+      // Read public vehicles, or owner can read their private ones
+      allow read: if resource.data.visibility == 'PUBLIC' || resource.data.ownerId == request.auth.uid;
+      // Create only by authenticated users, sets ownerId to self
+      allow create: if isAuthenticated() && request.resource.data.ownerId == request.auth.uid;
+      // Update/Delete only by owner
+      allow update, delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Vehicle listings collection
+    match /vehicleListings/{listingId} {
+      // Anyone can read active listings
+      allow read: if true;
+      // Create only by vehicle owner
+      allow create: if isAuthenticated() && request.resource.data.sellerId == request.auth.uid;
+      // Update only by seller or admin
+      allow update, delete: if isAuthenticated() && (resource.data.sellerId == request.auth.uid || isAdmin());
+    }
+
+    // Vehicle transfers collection
+    match /vehicleTransfers/{transferId} {
+      // Only participants and admin can read a transfer
+      allow read: if isAuthenticated() && (resource.data.sellerId == request.auth.uid || resource.data.buyerId == request.auth.uid || isAdmin());
+      // Create by seller only
+      allow create: if isAuthenticated() && request.resource.data.sellerId == request.auth.uid;
+      // Update by participants
+      allow update: if isAuthenticated() && (resource.data.sellerId == request.auth.uid || resource.data.buyerId == request.auth.uid || isAdmin());
+    }
+
     // Default rule - deny everything else
     match /{document=**} {
       allow read, write: if false;

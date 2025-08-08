@@ -172,6 +172,55 @@ const Header: React.FC = () => {
                           <span>{t('user.myProfile')}</span>
                         </div>
                       </Link>
+                      <Link
+                        className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                        onClick={() => setShowUserMenu(false)}
+                        to="/jobs/my"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <title>My job offers</title>
+                            <path
+                              d="M4 7h16M4 12h16M4 17h16"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                            />
+                          </svg>
+                          <span>{t('jobs.my.menu', 'Moje nabídky práce')}</span>
+                        </div>
+                      </Link>
+
+                      <Link
+                        className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                        onClick={() => setShowUserMenu(false)}
+                        to="/vehicles/my"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <title>My vehicles</title>
+                            <path
+                              d="M3 13l2-5h14l2 5M5 13h14M7 16h10M7 16l-2 3M17 16l2 3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                            />
+                          </svg>
+                          <span>
+                            {t('navigation.myVehicles', 'Moje vozidla')}
+                          </span>
+                        </div>
+                      </Link>
 
                       <Link
                         className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"

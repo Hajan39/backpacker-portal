@@ -1,4 +1,4 @@
-import type { Timestamp } from "firebase/firestore";
+import type { Timestamp } from 'firebase/firestore';
 
 export interface Job {
   id: string;
@@ -32,10 +32,10 @@ export interface JobSearchParams extends JobFilters {
 }
 
 export interface CreateJobData
-  extends Omit<Job, 'id' | 'createdAt' | 'updatedAt' | 'authorId'> { }
+  extends Omit<Job, 'id' | 'createdAt' | 'updatedAt' | 'authorId'> {}
 
 export interface UpdateJobData
-  extends Partial<Omit<Job, 'id' | 'createdAt' | 'updatedAt' | 'authorId'>> { }
+  extends Partial<Omit<Job, 'id' | 'createdAt' | 'updatedAt' | 'authorId'>> {}
 
 export interface JobsServiceError extends Error {
   code: 'UNAUTHORIZED' | 'NOT_FOUND' | 'VALIDATION_ERROR' | 'UNKNOWN';

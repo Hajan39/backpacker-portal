@@ -57,6 +57,39 @@ const firestoreToJob = (
  */
 export const JobsService = {
   /**
+   * Get jobs authored by the current user (requires auth)
+   */
+  async getMyJobs(currentUser: User | null): Promise<Job[]> {
+    try {
+      requireAuthentication(currentUser);
+      if (!currentUser) {
+        throw new AuthorizationError('Authentication required');
+      }
+      const jobsCollection = collection(db, COLLECTIONS.JOBS);
+      const jobsQuery = query(
+        jobsCollection,
+        where('authorId', '==', currentUser.uid)
+      );
+      const snapshot = await getDocs(jobsQuery);
+      const jobs: Job[] = snapshot.docs.map(firestoreToJob);
+      // sort by createdAt desc if present
+      return jobs.sort((a, b) => {
+        const aTime =
+          (
+            a.createdAt as unknown as { toMillis?: () => number }
+          )?.toMillis?.() ?? 0;
+        const bTime =
+          (
+            b.createdAt as unknown as { toMillis?: () => number }
+          )?.toMillis?.() ?? 0;
+        return bTime - aTime;
+      });
+    } catch (error) {
+      console.error('Error fetching my jobs from Firestore:', error);
+      throw error;
+    }
+  },
+  /**
    * Get all jobs with optional filters (PUBLIC ACCESS)
    */
   async getAllJobs(filters?: JobFilters): Promise<Job[]> {
