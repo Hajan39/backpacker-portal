@@ -65,11 +65,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
     setLoading(true);
     try {
-      const newProfile = await UserService.createProfile(
-        currentUser.uid,
-        currentUser.email,
-        data
-      );
+      const newProfile = await UserService.createProfile(currentUser, data);
       setProfile(newProfile);
     } catch (error) {
       console.error('Failed to create user profile:', error);
@@ -86,15 +82,12 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
     setLoading(true);
     try {
-      await UserService.updateProfile(currentUser.uid, data);
-      // Update local profile state
-      if (profile) {
-        setProfile({
-          ...profile,
-          ...data,
-          updatedAt: new Date(),
-        });
-      }
+      // UserService.updateProfile now returns the updated profile
+      const updatedProfile = await UserService.updateProfile(
+        currentUser.uid,
+        data
+      );
+      setProfile(updatedProfile);
     } catch (error) {
       console.error('Failed to update user profile:', error);
       throw error;

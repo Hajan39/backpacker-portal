@@ -8,13 +8,16 @@ import {
   type User,
   type UserCredential,
 } from 'firebase/auth';
+import { serverTimestamp } from 'firebase/firestore';
 import {
   createContext,
   type ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useState,
 } from 'react';
+import { UserService } from '../../services/user/user-service';
 import { auth } from '../../settings/firebase';
 
 // Types
@@ -66,15 +69,66 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     return signOut(auth);
   };
 
+  // Helper function to ensure user profile exists
+  const ensureUserProfile = useCallback(async (user: User): Promise<void> => {
+    try {
+      console.log('Checking if user profile exists for:', user.uid);
+
+      // Check if profile already exists
+      const existingProfile = await UserService.getProfile(user.uid);
+
+      if (existingProfile) {
+        console.log('User profile already exists');
+        await UserService.updateProfile(user.uid, {
+          lastLogin: serverTimestamp(),
+        });
+        return;
+      }
+
+      console.log('User profile does not exist, creating one...');
+
+      // Create a basic profile with minimal data
+      await UserService.createProfile(user, {
+        displayName: user.displayName || '',
+        firstName: '',
+        lastName: '',
+        bio: '',
+        location: '',
+        nationality: '',
+        dateOfBirth: '',
+        profilePicture: user.photoURL || '',
+        languages: [],
+        interests: [],
+        travelExperience: 'beginner',
+        socialMedia: {},
+        preferences: {},
+        isPublic: true,
+        role: 'USER',
+        lastLogin: serverTimestamp(),
+      });
+
+      console.log('User profile created successfully');
+    } catch (error) {
+      console.error('Error ensuring user profile:', error);
+      // Don't throw error - allow authentication to continue even if profile creation fails
+    }
+  }, []);
+
   // Listen for auth state changes
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user);
+
+      // If user is authenticated, ensure profile exists
+      if (user) {
+        await ensureUserProfile(user);
+      }
+
       setLoading(false);
     });
 
     return unsubscribe;
-  }, []);
+  }, [ensureUserProfile]);
 
   const value: AuthContextType = {
     currentUser,

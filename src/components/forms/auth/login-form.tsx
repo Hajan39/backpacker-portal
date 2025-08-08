@@ -8,9 +8,10 @@ import { Button, Input } from '../../ui';
 
 interface LoginFormProps {
   onToggleMode: () => void;
+  onSuccess?: () => void;
 }
 
-const LoginForm: React.FC<LoginFormProps> = ({ onToggleMode }) => {
+const LoginForm: React.FC<LoginFormProps> = ({ onToggleMode, onSuccess }) => {
   const { t } = useTranslation();
   const { signIn, signInWithGoogle } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -27,6 +28,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onToggleMode }) => {
 
       try {
         await signIn(value.email, value.password);
+        onSuccess?.();
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : 'Failed to sign in');
       } finally {
@@ -41,6 +43,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onToggleMode }) => {
 
     try {
       await signInWithGoogle();
+      onSuccess?.();
     } catch (err: unknown) {
       setError(
         err instanceof Error ? err.message : 'Failed to sign in with Google'

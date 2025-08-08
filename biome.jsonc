@@ -15,13 +15,15 @@
     "rules": {
       "recommended": true,
       "nursery": {
-        "useJsonImportAttribute": "off"
+        "useJsonImportAttribute": "off",
+        "noShadow": "off"
       },
       "suspicious": {
         "noConsole": "off"
       },
       "complexity": {
-        "noForEach": "off"
+        "noForEach": "off",
+        "noExcessiveCognitiveComplexity": "off"
       }
     }
   }

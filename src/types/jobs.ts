@@ -1,3 +1,5 @@
+import type { Timestamp } from "firebase/firestore";
+
 export interface Job {
   id: string;
   title: string;
@@ -9,7 +11,9 @@ export interface Job {
   duration: string;
   accommodation: boolean;
   tags: string[];
-  createdAt: Date;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+  authorId: string; // ID of user who created the job
 }
 
 export interface JobFilters {
@@ -25,4 +29,14 @@ export interface JobSearchParams extends JobFilters {
   limit?: number;
   sortBy?: 'createdAt' | 'salary' | 'title';
   sortOrder?: 'asc' | 'desc';
+}
+
+export interface CreateJobData
+  extends Omit<Job, 'id' | 'createdAt' | 'updatedAt' | 'authorId'> { }
+
+export interface UpdateJobData
+  extends Partial<Omit<Job, 'id' | 'createdAt' | 'updatedAt' | 'authorId'>> { }
+
+export interface JobsServiceError extends Error {
+  code: 'UNAUTHORIZED' | 'NOT_FOUND' | 'VALIDATION_ERROR' | 'UNKNOWN';
 }

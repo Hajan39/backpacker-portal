@@ -12,9 +12,13 @@ import { Button, Input } from '../../ui';
 
 interface RegisterFormProps {
   onToggleMode: () => void;
+  onSuccess?: () => void;
 }
 
-const RegisterForm: React.FC<RegisterFormProps> = ({ onToggleMode }) => {
+const RegisterForm: React.FC<RegisterFormProps> = ({
+  onToggleMode,
+  onSuccess,
+}) => {
   const { t } = useTranslation();
   const { signUp, signInWithGoogle } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -32,6 +36,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onToggleMode }) => {
 
       try {
         await signUp(value.email, value.password);
+        onSuccess?.();
       } catch (err: unknown) {
         setError(
           err instanceof Error ? err.message : 'Failed to create account'
@@ -48,6 +53,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onToggleMode }) => {
 
     try {
       await signInWithGoogle();
+      onSuccess?.();
     } catch (err: unknown) {
       setError(
         err instanceof Error ? err.message : 'Failed to sign in with Google'

@@ -1,31 +1,49 @@
-import { createContext, type ReactNode, useContext, useState } from 'react';
-
-interface Job {
-  id: string;
-  title: string;
-  location: string;
-  company: string;
-  salary: string;
-  description: string;
-  category: string;
-  duration: string;
-  accommodation: boolean;
-  tags: string[];
-  createdAt: Date;
-}
+import type { User } from 'firebase/auth';
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useState,
+} from 'react';
+import { JobsService } from '../../services/jobs/jobs-service';
+import type {
+  CreateJobData,
+  Job,
+  JobFilters,
+  JobsServiceError,
+  UpdateJobData,
+} from '../../types/jobs';
+import type { UserProfile } from '../../types/user';
+import { AuthorizationError } from '../../utils/auth-utils';
 
 interface JobsContextType {
   jobs: Job[];
   loading: boolean;
-  searchJobs: (query: string) => void;
-  filterJobs: (filters: JobFilters) => void;
-}
-
-interface JobFilters {
-  location?: string;
-  category?: string;
-  duration?: string;
-  accommodation?: boolean;
+  error: string | null;
+  // Read operations (public access)
+  getAllJobs: (filters?: JobFilters) => Promise<void>;
+  getJobById: (id: string) => Promise<Job | null>;
+  searchJobs: (query: string, filters?: JobFilters) => Promise<void>;
+  // Write operations (requires JOB_POSTER role)
+  createJob: (
+    jobData: CreateJobData,
+    user: User | null,
+    userProfile: UserProfile | null
+  ) => Promise<Job | null>;
+  updateJob: (
+    jobId: string,
+    updateData: UpdateJobData,
+    user: User | null,
+    userProfile: UserProfile | null
+  ) => Promise<Job | null>;
+  deleteJob: (
+    jobId: string,
+    user: User | null,
+    userProfile: UserProfile | null
+  ) => Promise<boolean>;
+  // Utility
+  clearError: () => void;
 }
 
 interface JobsProviderProps {
@@ -43,28 +61,190 @@ export const useJobs = (): JobsContextType => {
 };
 
 export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
-  const [jobs] = useState<Job[]>([]);
+  const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const searchJobs = (query: string) => {
-    setLoading(true);
-    // TODO: Implement job search
-    console.log('Searching for:', query);
-    setLoading(false);
-  };
+  const clearError = useCallback(() => {
+    setError(null);
+  }, []);
 
-  const filterJobs = (filters: JobFilters) => {
-    setLoading(true);
-    // TODO: Implement job filtering
-    console.log('Filtering with:', filters);
-    setLoading(false);
-  };
+  const handleError = useCallback((err: unknown) => {
+    console.error('Jobs context error:', err);
+
+    if (err instanceof AuthorizationError) {
+      setError(`Nedostatečná oprávnění: ${err.message}`);
+    } else if (err instanceof Error) {
+      const jobsError = err as JobsServiceError;
+      switch (jobsError.code) {
+        case 'NOT_FOUND':
+          setError('Pracovní nabídka nebyla nalezena');
+          break;
+        case 'UNAUTHORIZED':
+          setError('Pro tuto akci nemáte oprávnění');
+          break;
+        case 'VALIDATION_ERROR':
+          setError('Neplatná data');
+          break;
+        default:
+          setError('Došlo k neočekávané chybě');
+      }
+    } else {
+      setError('Došlo k neočekávané chybě');
+    }
+  }, []);
+
+  // Read operations (public access)
+  const getAllJobs = useCallback(
+    async (filters?: JobFilters) => {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const fetchedJobs = await JobsService.getAllJobs(filters);
+        setJobs(fetchedJobs);
+      } catch (err) {
+        handleError(err);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [handleError]
+  );
+
+  const getJobById = useCallback(
+    async (id: string): Promise<Job | null> => {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const job = await JobsService.getJobById(id);
+        return job;
+      } catch (err) {
+        handleError(err);
+        return null;
+      } finally {
+        setLoading(false);
+      }
+    },
+    [handleError]
+  );
+
+  const searchJobs = useCallback(
+    async (query: string, filters?: JobFilters) => {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const searchResults = await JobsService.searchJobs(query, filters);
+        setJobs(searchResults);
+      } catch (err) {
+        handleError(err);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [handleError]
+  );
+
+  // Write operations (requires JOB_POSTER role)
+  const createJob = useCallback(
+    async (
+      jobData: CreateJobData,
+      user: User | null,
+      userProfile: UserProfile | null
+    ): Promise<Job | null> => {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const newJob = await JobsService.createJob(jobData, user, userProfile);
+
+        // Add to local state
+        setJobs((prevJobs) => [newJob, ...prevJobs]);
+
+        return newJob;
+      } catch (err) {
+        handleError(err);
+        return null;
+      } finally {
+        setLoading(false);
+      }
+    },
+    [handleError]
+  );
+
+  const updateJob = useCallback(
+    async (
+      jobId: string,
+      updateData: UpdateJobData,
+      user: User | null,
+      userProfile: UserProfile | null
+    ): Promise<Job | null> => {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const updatedJob = await JobsService.updateJob(
+          jobId,
+          updateData,
+          user,
+          userProfile
+        );
+
+        // Update local state
+        setJobs((prevJobs) =>
+          prevJobs.map((job) => (job.id === jobId ? updatedJob : job))
+        );
+
+        return updatedJob;
+      } catch (err) {
+        handleError(err);
+        return null;
+      } finally {
+        setLoading(false);
+      }
+    },
+    [handleError]
+  );
+
+  const deleteJob = useCallback(
+    async (
+      jobId: string,
+      user: User | null,
+      userProfile: UserProfile | null
+    ): Promise<boolean> => {
+      setLoading(true);
+      setError(null);
+
+      try {
+        await JobsService.deleteJob(jobId, user, userProfile);
+
+        // Remove from local state
+        setJobs((prevJobs) => prevJobs.filter((job) => job.id !== jobId));
+
+        return true;
+      } catch (err) {
+        handleError(err);
+        return false;
+      } finally {
+        setLoading(false);
+      }
+    },
+    [handleError]
+  );
 
   const value: JobsContextType = {
     jobs,
     loading,
+    error,
+    getAllJobs,
+    getJobById,
     searchJobs,
-    filterJobs,
+    createJob,
+    updateJob,
+    deleteJob,
+    clearError,
   };
 
   return <JobsContext.Provider value={value}>{children}</JobsContext.Provider>;

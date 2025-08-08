@@ -1,0 +1,80 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    
+    function hasRole(role) {
+      return isAuthenticated() && getUserRole() == role;
+    }
+    
+    function hasAnyRole(roles) {
+      return isAuthenticated() && getUserRole() in roles;
+    }
+    
+    function isAdmin() {
+      return hasRole('ADMIN');
+    }
+    
+    function isJobPoster() {
+      return hasRole('JOB_POSTER');
+    }
+    
+    function canManageJobs() {
+      return hasAnyRole(['JOB_POSTER', 'ADMIN']);
+    }
+
+    // Users collection
+    match /users/{userId} {
+      // Users can read their own profile, anyone can read public profiles
+      allow read: if isOwner(userId) || resource.data.isPublic == true;
+      
+      // Users can create and update their own profile
+      allow create: if isOwner(userId) && isAuthenticated();
+      allow update: if isOwner(userId) && isAuthenticated();
+      
+      // Users can delete their own profile (soft delete)
+      allow delete: if isOwner(userId) && isAuthenticated();
+    }
+
+    // Jobs collection
+    match /jobs/{jobId} {
+      // Anyone can read jobs (public access)
+      allow read: if true;
+      
+      // Only JOB_POSTER and ADMIN can create jobs
+      allow create: if canManageJobs() && 
+                      isAuthenticated() && 
+                      request.resource.data.authorId == request.auth.uid;
+      
+      // Only JOB_POSTER and ADMIN can update jobs
+      // Users can only update their own jobs (unless ADMIN)
+      allow update: if canManageJobs() && 
+                      isAuthenticated() && 
+                      (resource.data.authorId == request.auth.uid || isAdmin());
+      
+      // Only JOB_POSTER and ADMIN can delete jobs
+      // Users can only delete their own jobs (unless ADMIN)
+      allow delete: if canManageJobs() && 
+                      isAuthenticated() && 
+                      (resource.data.authorId == request.auth.uid || isAdmin());
+    }
+
+    // Default rule - deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

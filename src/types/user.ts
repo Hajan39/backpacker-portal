@@ -1,8 +1,13 @@
+import type { FieldValue } from 'firebase/firestore';
+
 // User types for profile management
+
+export type UserRole = 'USER' | 'JOB_POSTER' | 'ADMIN';
 
 export interface UserProfile {
   uid: string;
   email: string;
+  role: UserRole;
   displayName?: string;
   firstName?: string;
   lastName?: string;
@@ -27,6 +32,7 @@ export interface UserProfile {
   isPublic: boolean;
   createdAt: Date;
   updatedAt: Date;
+  lastLogin: FieldValue;
 }
 
 export interface CreateUserProfileData

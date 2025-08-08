@@ -44,6 +44,10 @@ const Header: React.FC = () => {
     setShowAuthModal(true);
   };
 
+  const closeAuthModal = () => {
+    setShowAuthModal(false);
+  };
+
   const handleLogout = async () => {
     try {
       await logout();
@@ -272,9 +276,15 @@ const Header: React.FC = () => {
             </div>
 
             {authMode === 'login' ? (
-              <LoginForm onToggleMode={toggleAuthMode} />
+              <LoginForm
+                onSuccess={closeAuthModal}
+                onToggleMode={toggleAuthMode}
+              />
             ) : (
-              <RegisterForm onToggleMode={toggleAuthMode} />
+              <RegisterForm
+                onSuccess={closeAuthModal}
+                onToggleMode={toggleAuthMode}
+              />
             )}
           </div>
         </div>
