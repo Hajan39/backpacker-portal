@@ -60,7 +60,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="border-gray-200 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70 shadow-sm">
+      <header className="border-gray-200 border-b bg-white/90 backdrop-blur supports-backdrop-filter:bg-white/70 shadow-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid h-16 grid-cols-3 items-center">
             {/* Left: Logo and Brand */}

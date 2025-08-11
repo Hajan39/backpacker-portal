@@ -7,7 +7,7 @@ import { useJobs } from '../../../contexts/jobs/jobs-context';
 import { useUser } from '../../../contexts/user/user-context';
 import type { CreateJobData } from '../../../types/jobs';
 import { ErrorMessage } from '../../common/error-message';
-import { Button } from '../../ui';
+import { Button, TagsInput } from '../../ui';
 
 interface CreateJobFormProps {
   onSuccess?: () => void;
@@ -97,17 +97,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
     }
   };
 
-  const handleTagsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const tagsString = e.target.value;
-    const tags = tagsString
-      .split(',')
-      .map((tag) => tag.trim())
-      .filter((tag) => tag.length > 0);
-
-    setFormData((prev) => ({
-      ...prev,
-      tags,
-    }));
+  const handleTagsChange = (tags: string[]) => {
+    setFormData((prev) => ({ ...prev, tags }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -347,8 +338,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
           </label>
           <textarea
             className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${validationErrors.description
-                ? 'border-danger-500'
-                : 'border-gray-300'
+              ? 'border-danger-500'
+              : 'border-gray-300'
               }`}
             id="description"
             name="description"
@@ -375,21 +366,16 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
           >
             {t('jobs.create.fields.tags', 'Tagy')}
           </label>
-          <input
-            className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+          <TagsInput
             id="tags"
             name="tags"
+            value={formData.tags}
             onChange={handleTagsChange}
             placeholder={t(
               'jobs.create.placeholders.tags',
-              'např. anglický jazyk, zkušenosti výhodou (oddělte čárkou)'
+              'Zadejte tag a potvrďte Enterem'
             )}
-            type="text"
-            value={formData.tags.join(', ')}
           />
-          <p className="mt-1 text-gray-500 text-sm">
-            {t('jobs.create.hints.tags', 'Oddělte jednotlivé tagy čárkou')}
-          </p>
         </div>
 
         {/* Accommodation */}

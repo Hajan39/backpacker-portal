@@ -8,7 +8,7 @@ const Homepage: React.FC = () => {
   // const { currentUser } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-amber-50 to-emerald-50">
+    <div className="min-h-screen bg-primary-50">
       {/* Hero Section */}
       <section className="relative px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
@@ -39,7 +39,7 @@ const Homepage: React.FC = () => {
       {/* Features Section */}
       <section className="bg-white/70 backdrop-blur-sm py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-16 text-center">
+          <div className="mb-12 text-center">
             <h2 className="mb-4 font-bold text-3xl text-gray-900 md:text-4xl">
               {t('homepage.features.title')}
             </h2>
@@ -50,10 +50,10 @@ const Homepage: React.FC = () => {
 
           <div className="grid gap-8 md:grid-cols-3">
             {/* Job Opportunities */}
-            <div className="rounded-lg bg-gradient-to-br from-emerald-50 to-teal-100 p-8 text-center">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-400">
+            <div className="rounded-lg border border-primary-50 bg-white p-8 text-center">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary-100">
                 <svg
-                  className="h-8 w-8 text-white"
+                  className="h-8 w-8 text-primary-700"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -81,10 +81,10 @@ const Homepage: React.FC = () => {
             </div>
 
             {/* Travel Community */}
-            <div className="rounded-lg bg-gradient-to-br from-sky-50 to-cyan-100 p-8 text-center">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-sky-400">
+            <div className="rounded-lg border border-primary-50 bg-white p-8 text-center">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary-100">
                 <svg
-                  className="h-8 w-8 text-white"
+                  className="h-8 w-8 text-primary-700"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -112,10 +112,10 @@ const Homepage: React.FC = () => {
             </div>
 
             {/* Resources */}
-            <div className="rounded-lg bg-gradient-to-br from-fuchsia-50 to-pink-100 p-8 text-center">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-fuchsia-400">
+            <div className="rounded-lg border border-primary-50 bg-white p-8 text-center">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary-100">
                 <svg
-                  className="h-8 w-8 text-white"
+                  className="h-8 w-8 text-primary-700"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -146,7 +146,7 @@ const Homepage: React.FC = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="bg-gray-50/70 backdrop-blur-sm py-16">
+      <section className="bg-white/60 backdrop-blur-sm py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <h2 className="mb-4 font-bold text-3xl text-gray-900">
@@ -156,23 +156,23 @@ const Homepage: React.FC = () => {
 
           <div className="grid gap-8 text-center md:grid-cols-4">
             <div>
-              <div className="mb-2 font-bold text-4xl text-rose-500">50+</div>
+              <div className="mb-2 font-bold text-4xl text-primary-700">50+</div>
               <div className="text-gray-600">
                 {t('homepage.stats.countries')}
               </div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-amber-500">1000+</div>
+              <div className="mb-2 font-bold text-4xl text-primary-700">1000+</div>
               <div className="text-gray-600">{t('homepage.stats.jobs')}</div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-emerald-500">5000+</div>
+              <div className="mb-2 font-bold text-4xl text-primary-700">5000+</div>
               <div className="text-gray-600">
                 {t('homepage.stats.travelers')}
               </div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-cyan-500">24/7</div>
+              <div className="mb-2 font-bold text-4xl text-primary-700">24/7</div>
               <div className="text-gray-600">{t('homepage.stats.support')}</div>
             </div>
           </div>
@@ -181,12 +181,12 @@ const Homepage: React.FC = () => {
 
       {/* CTA Section */}
       {
-        <section className="bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 py-16">
+        <section className="border-t border-primary-100 bg-primary-50 py-16">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-            <h2 className="mb-4 font-bold text-3xl text-white md:text-4xl">
+            <h2 className="mb-4 font-bold text-3xl text-gray-900 md:text-4xl">
               {t('homepage.cta.title')}
             </h2>
-            <p className="mb-8 text-white/80 text-xl">
+            <p className="mb-8 text-gray-600 text-xl">
               {t('homepage.cta.subtitle')}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
