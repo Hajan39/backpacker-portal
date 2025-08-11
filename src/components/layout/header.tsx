@@ -60,15 +60,19 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="border-gray-200 border-b bg-white shadow-sm">
+      <header className="border-gray-200 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70 shadow-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid h-16 grid-cols-3 items-center">
             {/* Left: Logo and Brand */}
             <div className="flex items-center">
-              <Link className="flex items-center space-x-3" to="/">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600">
-                  <span className="font-bold text-white">BP</span>
-                </div>
+              <Link className="flex items-center gap-3" to="/">
+                <img
+                  alt="BackpackerPortal logo"
+                  className="h-9 w-9 rounded-md shadow-soft"
+                  height={36}
+                  src="/favicon.png"
+                  width={36}
+                />
                 <span className="font-bold text-gray-900 text-xl">
                   {t('brand.name')}
                 </span>
@@ -83,41 +87,30 @@ const Header: React.FC = () => {
             {/* Right: Auth and Language */}
             <div className="flex items-center justify-end space-x-4">
               {/* Language Switcher */}
-              <div className="flex items-center space-x-1">
-                <button
-                  className={`rounded px-2 py-1 text-sm transition-colors ${
-                    i18n.language === 'en'
-                      ? 'bg-blue-100 text-blue-700'
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                  onClick={() => changeLanguage('en')}
-                  type="button"
+              <div>
+                <label className="sr-only" htmlFor="language-select">Language</label>
+                <select
+                  aria-label="Language selector"
+                  className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  id="language-select"
+                  onChange={(e) => changeLanguage(e.target.value)}
+                  value={i18n.language}
                 >
-                  EN
-                </button>
-                <button
-                  className={`rounded px-2 py-1 text-sm transition-colors ${
-                    i18n.language === 'cs'
-                      ? 'bg-blue-100 text-blue-700'
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                  onClick={() => changeLanguage('cs')}
-                  type="button"
-                >
-                  CS
-                </button>
+                  <option value="en">English</option>
+                  <option value="cs">Čeština</option>
+                </select>
               </div>
 
               {/* Auth Section */}
               {currentUser ? (
                 <div className="relative" ref={userMenuRef}>
                   <button
-                    className="flex items-center space-x-2 rounded-full p-2 text-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="flex items-center space-x-2 rounded-full p-2 text-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                     onClick={() => setShowUserMenu(!showUserMenu)}
                     type="button"
                   >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600">
-                      <span className="font-medium text-white text-xs">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-200 ring-1 ring-primary-300">
+                      <span className="font-medium text-primary-800 text-xs">
                         {currentUser.email?.charAt(0).toUpperCase()}
                       </span>
                     </div>

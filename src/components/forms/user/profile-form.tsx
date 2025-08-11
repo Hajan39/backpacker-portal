@@ -123,8 +123,8 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 p-3">
-          <p className="text-red-800 text-sm">{error}</p>
+        <div className="rounded-md border border-danger-200 bg-danger-50 p-3">
+          <p className="text-danger-800 text-sm">{error}</p>
         </div>
       )}
 
@@ -215,7 +215,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                   {t('profile.bio')}
                 </label>
                 <textarea
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   onBlur={field.handleBlur}
                   onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
                     field.handleChange(e.target.value)
@@ -291,7 +291,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                   {t('profile.travelExperience')}
                 </label>
                 <select
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   onBlur={field.handleBlur}
                   onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
                     field.handleChange(
@@ -474,7 +474,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="flex items-center space-x-2">
                 <input
                   checked={field.state.value}
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     field.handleChange(e.target.checked)
                   }

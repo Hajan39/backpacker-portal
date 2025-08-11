@@ -68,7 +68,7 @@ const MyVehiclesPage: React.FC = () => {
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-blue-600 border-b-2" />
+            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
               {t('common.loading', 'Načítání...')}
             </span>
@@ -86,7 +86,7 @@ const MyVehiclesPage: React.FC = () => {
             {t('vehicles.my.title', 'Moje vozidla')}
           </h1>
           <Link
-            className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
             to="/vehicles/create"
           >
             {t('vehicles.actions.create', 'Přidat vozidlo')}
@@ -113,7 +113,7 @@ const MyVehiclesPage: React.FC = () => {
                 </div>
                 {listingByVehicleId[v.id] && (
                   <div className="mt-2 text-xs">
-                    <span className="inline-flex items-center rounded bg-blue-50 px-2 py-0.5 text-blue-700">
+                    <span className="inline-flex items-center rounded bg-secondary-100 px-2 py-0.5 text-secondary-800">
                       {t('vehicles.my.listing', 'Inzerát')}:{' '}
                       {listingByVehicleId[v.id]?.status}
                     </span>
@@ -138,7 +138,7 @@ const MyVehiclesPage: React.FC = () => {
                       'vehicles.tooltips.listForSale',
                       'Vytvoří prodejní inzerát s cenou a zahájí prodejní proces.'
                     )}
-                    className="inline-flex items-center rounded-md bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
+                    className="inline-flex items-center rounded-md bg-primary-600 px-3 py-1.5 text-sm text-white hover:bg-primary-700"
                     onClick={async () => {
                       if (!currentUser) {
                         return;

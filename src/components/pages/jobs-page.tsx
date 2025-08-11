@@ -98,7 +98,7 @@ const JobOffersPage: React.FC = () => {
   }, [filters.accommodation]);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-primary-50/20 py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
@@ -124,7 +124,7 @@ const JobOffersPage: React.FC = () => {
           <div className="flex flex-col gap-4 sm:flex-row">
             <div className="flex-1">
               <input
-                className="w-full rounded-md border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
                 placeholder={t(
@@ -149,7 +149,7 @@ const JobOffersPage: React.FC = () => {
         )}
 
         {/* Filters */}
-        <div className="mb-8 rounded-lg bg-white p-6 shadow-sm">
+        <div className="mb-8 rounded-xl border border-gray-100 bg-white p-6 shadow-lg">
           <h3 className="mb-4 font-semibold text-gray-900 text-lg">
             {t('jobs.filters.title', 'Filtry')}
           </h3>
@@ -163,7 +163,7 @@ const JobOffersPage: React.FC = () => {
                 {t('jobs.filters.location', 'Lokace')}
               </label>
               <input
-                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 id="location"
                 onChange={(e) => handleFilterChange('location', e.target.value)}
                 placeholder={t('jobs.filters.allLocations', 'Všechny lokace')}
@@ -180,7 +180,7 @@ const JobOffersPage: React.FC = () => {
                 {t('jobs.filters.category', 'Kategorie')}
               </label>
               <select
-                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 id="category"
                 onChange={(e) => handleFilterChange('category', e.target.value)}
                 value={filters.category || ''}
@@ -205,7 +205,7 @@ const JobOffersPage: React.FC = () => {
                 {t('jobs.filters.duration', 'Délka trvání')}
               </label>
               <select
-                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 id="duration"
                 onChange={(e) => handleFilterChange('duration', e.target.value)}
                 value={filters.duration || ''}
@@ -228,7 +228,7 @@ const JobOffersPage: React.FC = () => {
                 {t('jobs.filters.accommodation', 'Ubytování')}
               </label>
               <select
-                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 id="accommodation"
                 onChange={onAccomodationChange}
                 value={accommodationValue}
@@ -257,19 +257,22 @@ const JobOffersPage: React.FC = () => {
 
         {/* Job Cards */}
         {!loading && (
-          <div className="space-y-6">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
             {jobs.length > 0 ? (
               jobs.map((job) => (
                 <div
-                  className="rounded-lg bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                  className="group rounded-xl border border-gray-100 bg-white p-6 shadow-lg transition-all hover:border-primary-200 hover:shadow-xl hover:shadow-primary-500/10"
                   key={job.id}
                 >
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                     <div className="flex-1">
-                      <div className="mb-2 flex items-center">
-                        <h3 className="font-semibold text-gray-900 text-xl">
+                      <div className="mb-3">
+                        <h3 className="font-bold text-gray-900 text-xl">
                           {job.title}
                         </h3>
+                        <p className="mt-1 font-medium text-primary-600">{job.company}</p>
+                      </div>
+                      <div className="mb-2 flex items-center justify-end">
                         {/* Show "New" badge for jobs created in last 7 days */}
                         {(() => {
                           try {
@@ -277,16 +280,16 @@ const JobOffersPage: React.FC = () => {
                             return (
                               !Number.isNaN(createdDate.getTime()) &&
                               Date.now() - createdDate.getTime() <
-                                7 * 24 * 60 * 60 * 1000
+                              7 * 24 * 60 * 60 * 1000
                             );
                           } catch {
                             return false;
                           }
                         })() && (
-                          <span className="ml-3 rounded-full bg-green-100 px-2 py-1 font-medium text-green-800 text-xs">
-                            {t('jobs.badge.new', 'Nové')}
-                          </span>
-                        )}
+                            <span className="ml-3 rounded-full bg-gradient-to-r from-success-500 to-success-600 px-3 py-1 font-semibold text-white text-xs shadow-sm">
+                              {t('jobs.badge.new', 'Nové')}
+                            </span>
+                          )}
                       </div>
 
                       <div className="mb-3 flex flex-wrap items-center text-gray-600 text-sm">
@@ -406,13 +409,17 @@ const JobOffersPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-4 flex flex-col items-end md:mt-0 md:ml-6">
-                      <div className="mb-2 font-bold text-2xl text-gray-900">
-                        {job.salary}
+                    <div className="mt-4 flex flex-col gap-3 md:mt-0 md:ml-6">
+                      <div className="rounded-lg bg-gradient-to-r from-primary-500 to-primary-600 p-3 text-center shadow-sm">
+                        <div className="font-bold text-white text-lg">
+                          {job.salary}
+                        </div>
                       </div>
                       <Button
                         onClick={() => handleJobDetails(job.id)}
                         size="sm"
+                        variant="outline"
+                        className="w-full"
                       >
                         {t('jobs.viewDetails', 'Zobrazit detail')}
                       </Button>
@@ -421,38 +428,29 @@ const JobOffersPage: React.FC = () => {
                 </div>
               ))
             ) : (
-              /* No jobs message */
-              <div className="py-12 text-center">
-                <div className="mb-4 text-gray-400">
-                  <svg
-                    className="mx-auto h-16 w-16"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <title>No results</title>
-                    <path
-                      d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2V6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1}
-                    />
-                  </svg>
-                </div>
-                <h3 className="mb-2 font-medium text-gray-900 text-lg">
-                  {t('jobs.noResults', 'Žádné nabídky nebyly nalezeny')}
-                </h3>
-                <p className="mb-4 text-gray-600">
-                  {t(
-                    'jobs.noResultsDescription',
-                    'Zkuste změnit filtry nebo hledaný výraz'
+              <div className="col-span-full">
+                <div className="rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-12 text-center">
+                  <div className="mb-6 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-gray-100 to-gray-200">
+                    <svg className="h-8 w-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <title>No results</title>
+                      <path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2V6" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
+                    </svg>
+                  </div>
+                  <h3 className="mb-3 font-bold text-gray-900 text-xl">
+                    {t('jobs.noResults', 'Žádné nabídky nebyly nalezeny')}
+                  </h3>
+                  <p className="mb-6 text-gray-600">
+                    {t(
+                      'jobs.noResultsDescription',
+                      'Zkuste změnit filtry nebo hledaný výraz'
+                    )}
+                  </p>
+                  {canCreateJobs && (
+                    <Button onClick={handleCreateJob}>
+                      {t('jobs.createFirst', 'Vytvořit první nabídku')}
+                    </Button>
                   )}
-                </p>
-                {canCreateJobs && (
-                  <Button onClick={handleCreateJob} variant="secondary">
-                    {t('jobs.createFirst', 'Vytvořit první nabídku')}
-                  </Button>
-                )}
+                </div>
               </div>
             )}
           </div>

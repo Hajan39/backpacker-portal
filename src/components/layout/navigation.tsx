@@ -12,12 +12,13 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
   const { t } = useTranslation();
 
   return (
-    <nav className={`flex items-center space-x-8 ${className}`}>
+    <nav className={`flex items-center gap-2 ${className}`}>
       <Link
         activeProps={{
-          className: 'font-semibold text-blue-600 border-b-2 border-blue-600',
+          className:
+            'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft',
         }}
-        className="pb-1 font-medium text-gray-700 transition-colors hover:text-blue-600"
+        className="px-3 py-2 rounded-md font-medium text-gray-800 transition-colors hover:text-primary-700 hover:bg-primary-50"
         to="/jobs"
       >
         {t('navigation.jobs')}
@@ -26,9 +27,10 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
       <Link
         activeOptions={{ exact: true }}
         activeProps={{
-          className: 'font-semibold text-blue-600 border-b-2 border-blue-600',
+          className:
+            'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft',
         }}
-        className="pb-1 font-medium text-gray-700 transition-colors hover:text-blue-600"
+        className="px-3 py-2 rounded-md font-medium text-gray-800 transition-colors hover:text-primary-700 hover:bg-primary-50"
         to="/vehicles"
       >
         {t('navigation.vehicles', 'Vozidla')}
@@ -36,9 +38,10 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
 
       <Link
         activeProps={{
-          className: 'font-semibold text-blue-600 border-b-2 border-blue-600',
+          className:
+            'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft',
         }}
-        className="pb-1 font-medium text-gray-700 transition-colors hover:text-blue-600"
+        className="px-3 py-2 rounded-md font-medium text-gray-800 transition-colors hover:text-primary-700 hover:bg-primary-50"
         to="/travel"
       >
         {t('navigation.travel')}
@@ -46,9 +49,10 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
 
       <Link
         activeProps={{
-          className: 'font-semibold text-blue-600 border-b-2 border-blue-600',
+          className:
+            'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft',
         }}
-        className="pb-1 font-medium text-gray-700 transition-colors hover:text-blue-600"
+        className="px-3 py-2 rounded-md font-medium text-gray-800 transition-colors hover:text-primary-700 hover:bg-primary-50"
         to="/community"
       >
         {t('navigation.community')}

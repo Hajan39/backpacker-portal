@@ -73,8 +73,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 p-3">
-          <p className="text-red-800 text-sm">{error}</p>
+        <div className="rounded-md border border-danger-200 bg-danger-50 p-3">
+          <p className="text-danger-800 text-sm">{error}</p>
         </div>
       )}
 
@@ -212,7 +212,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
       <div className="text-center">
         <button
-          className="text-blue-600 text-sm hover:text-blue-500"
+          className="text-primary-600 text-sm hover:text-primary-700"
           onClick={onToggleMode}
           type="button"
         >

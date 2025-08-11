@@ -26,6 +26,11 @@
     "community": "Komunita",
     "myVehicles": "Moje vozidla"
   },
+  "community": {
+    "title": "Komunita",
+    "description": "Propojte se s dalšími backpackery",
+    "noProfiles": "Zatím žádné veřejné profily."
+  },
   "user": {
     "profile": "Uživatelský profil",
     "myProfile": "Můj profil",

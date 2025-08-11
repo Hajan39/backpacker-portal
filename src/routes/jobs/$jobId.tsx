@@ -77,7 +77,7 @@ const JobDetailPage = () => {
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-blue-600 border-b-2" />
+            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
               {t('common.loading', 'Načítání...')}
             </span>
@@ -166,7 +166,7 @@ const JobDetailPage = () => {
         </div>
 
         {/* Job header */}
-        <div className="mb-8 rounded-lg bg-white p-8 shadow-sm">
+        <div className="mb-8 rounded-lg border border-gray-100 bg-white p-8 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
             <div className="flex-1">
               <div className="mb-4 flex items-center">
@@ -186,7 +186,7 @@ const JobDetailPage = () => {
                     return false;
                   }
                 })() && (
-                    <span className="ml-4 rounded-full bg-green-100 px-3 py-1 font-medium text-green-800 text-sm">
+                    <span className="ml-4 rounded-full bg-secondary-100 px-3 py-1 font-medium text-secondary-800 text-sm">
                       {t('jobs.badge.new', 'Nové')}
                     </span>
                   )}
@@ -283,7 +283,7 @@ const JobDetailPage = () => {
               </div>
 
               <div className="mb-6">
-                <span className="rounded-full bg-blue-100 px-4 py-2 font-medium text-blue-800 text-sm">
+                <span className="rounded-full bg-primary-100 px-4 py-2 font-medium text-primary-800 text-sm">
                   {job.category}
                 </span>
               </div>
@@ -306,7 +306,7 @@ const JobDetailPage = () => {
                     <Button
                       className="w-full"
                       onClick={handleEdit}
-                      variant="secondary"
+                      variant="outline"
                     >
                       {t('jobs.edit', 'Upravit nabídku')}
                     </Button>
@@ -318,7 +318,7 @@ const JobDetailPage = () => {
         </div>
 
         {/* Job description */}
-        <div className="mb-8 rounded-lg bg-white p-8 shadow-sm">
+        <div className="mb-8 rounded-lg border border-gray-100 bg-white p-8 shadow-sm">
           <h2 className="mb-4 font-semibold text-gray-900 text-xl">
             {t('jobs.description', 'Popis pozice')}
           </h2>
@@ -331,7 +331,7 @@ const JobDetailPage = () => {
 
         {/* Tags */}
         {job.tags.length > 0 && (
-          <div className="mb-8 rounded-lg bg-white p-8 shadow-sm">
+          <div className="mb-8 rounded-lg border border-gray-100 bg-white p-8 shadow-sm">
             <h2 className="mb-4 font-semibold text-gray-900 text-xl">
               {t('jobs.tags', 'Klíčová slova')}
             </h2>
@@ -349,7 +349,7 @@ const JobDetailPage = () => {
         )}
 
         {/* Additional info */}
-        <div className="rounded-lg bg-white p-8 shadow-sm">
+        <div className="rounded-lg border border-gray-100 bg-white p-8 shadow-sm">
           <h2 className="mb-4 font-semibold text-gray-900 text-xl">
             {t('jobs.additionalInfo', 'Další informace')}
           </h2>

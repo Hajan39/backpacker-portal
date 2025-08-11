@@ -56,14 +56,14 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
 
   return (
     <form
-      className="space-y-4 rounded-lg bg-white p-6 shadow"
+      className="space-y-4 rounded-lg border border-gray-100 bg-white p-6 shadow-sm"
       onSubmit={handleSubmit}
     >
       <h2 className="font-semibold text-xl">
         {t('vehicles.create.title', 'Přidat vozidlo')}
       </h2>
       {error && (
-        <div className="rounded bg-red-50 p-3 text-red-700 text-sm">
+        <div className="rounded border border-danger-200 bg-danger-50 p-3 text-danger-700 text-sm">
           {error}
         </div>
       )}
@@ -121,7 +121,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
           {t('vehicles.form.description', 'Popis')}
         </label>
         <textarea
-          className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500"
           id="vehicle-description"
           onChange={(e) => updateField('description', e.target.value)}
           rows={4}
@@ -133,7 +133,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
           disabled={loading}
           onClick={onCancel}
           type="button"
-          variant="secondary"
+          variant="outline"
         >
           {t('common.cancel', 'Zrušit')}
         </Button>

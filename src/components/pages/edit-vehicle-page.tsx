@@ -67,7 +67,7 @@ const EditVehiclePage: React.FC = () => {
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-blue-600 border-b-2" />
+            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
               {t('common.loading', 'Načítání...')}
             </span>
@@ -100,7 +100,7 @@ const EditVehiclePage: React.FC = () => {
             {t('vehicles.edit.title', 'Upravit vozidlo')}
           </h1>
           {error && (
-            <div className="rounded bg-red-50 p-3 text-red-700 text-sm">
+            <div className="rounded border border-danger-200 bg-danger-50 p-3 text-danger-700 text-sm">
               {error}
             </div>
           )}
@@ -158,7 +158,7 @@ const EditVehiclePage: React.FC = () => {
               {t('vehicles.form.description', 'Popis')}
             </label>
             <textarea
-              className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              className="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500"
               id="description"
               onChange={(e) => updateField('description', e.target.value)}
               rows={4}

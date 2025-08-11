@@ -20,10 +20,12 @@ import { Route as VehiclesIndexRouteImport } from './routes/vehicles/index'
 import { Route as JobsIndexRouteImport } from './routes/jobs/index'
 import { Route as VehiclesMyRouteImport } from './routes/vehicles/my'
 import { Route as VehiclesCreateRouteImport } from './routes/vehicles/create'
+import { Route as UsersUidRouteImport } from './routes/users.$uid'
 import { Route as JobsMyRouteImport } from './routes/jobs/my'
 import { Route as JobsCreateRouteImport } from './routes/jobs/create'
 import { Route as JobsLayoutRouteImport } from './routes/jobs/_layout'
 import { Route as JobsJobIdRouteImport } from './routes/jobs/$jobId'
+import { Route as CommunityUidRouteImport } from './routes/community.$uid'
 import { Route as VehiclesVehicleIdEditRouteImport } from './routes/vehicles/$vehicleId.edit'
 
 const VehiclesRoute = VehiclesRouteImport.update({
@@ -81,6 +83,11 @@ const VehiclesCreateRoute = VehiclesCreateRouteImport.update({
   path: '/create',
   getParentRoute: () => VehiclesRoute,
 } as any)
+const UsersUidRoute = UsersUidRouteImport.update({
+  id: '/users/$uid',
+  path: '/users/$uid',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JobsMyRoute = JobsMyRouteImport.update({
   id: '/my',
   path: '/my',
@@ -100,6 +107,11 @@ const JobsJobIdRoute = JobsJobIdRouteImport.update({
   path: '/$jobId',
   getParentRoute: () => JobsRoute,
 } as any)
+const CommunityUidRoute = CommunityUidRouteImport.update({
+  id: '/$uid',
+  path: '/$uid',
+  getParentRoute: () => CommunityRoute,
+} as any)
 const VehiclesVehicleIdEditRoute = VehiclesVehicleIdEditRouteImport.update({
   id: '/$vehicleId/edit',
   path: '/$vehicleId/edit',
@@ -108,15 +120,17 @@ const VehiclesVehicleIdEditRoute = VehiclesVehicleIdEditRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/community': typeof CommunityRoute
+  '/community': typeof CommunityRouteWithChildren
   '/jobs': typeof JobsLayoutRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/travel': typeof TravelRoute
   '/vehicles': typeof VehiclesRouteWithChildren
+  '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs/create': typeof JobsCreateRoute
   '/jobs/my': typeof JobsMyRoute
+  '/users/$uid': typeof UsersUidRoute
   '/vehicles/create': typeof VehiclesCreateRoute
   '/vehicles/my': typeof VehiclesMyRoute
   '/jobs/': typeof JobsIndexRoute
@@ -125,14 +139,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/community': typeof CommunityRoute
+  '/community': typeof CommunityRouteWithChildren
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/travel': typeof TravelRoute
+  '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs': typeof JobsIndexRoute
   '/jobs/create': typeof JobsCreateRoute
   '/jobs/my': typeof JobsMyRoute
+  '/users/$uid': typeof UsersUidRoute
   '/vehicles/create': typeof VehiclesCreateRoute
   '/vehicles/my': typeof VehiclesMyRoute
   '/vehicles': typeof VehiclesIndexRoute
@@ -141,16 +157,18 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/community': typeof CommunityRoute
+  '/community': typeof CommunityRouteWithChildren
   '/jobs': typeof JobsRouteWithChildren
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/travel': typeof TravelRoute
   '/vehicles': typeof VehiclesRouteWithChildren
+  '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs/_layout': typeof JobsLayoutRoute
   '/jobs/create': typeof JobsCreateRoute
   '/jobs/my': typeof JobsMyRoute
+  '/users/$uid': typeof UsersUidRoute
   '/vehicles/create': typeof VehiclesCreateRoute
   '/vehicles/my': typeof VehiclesMyRoute
   '/jobs/': typeof JobsIndexRoute
@@ -167,9 +185,11 @@ export interface FileRouteTypes {
     | '/settings'
     | '/travel'
     | '/vehicles'
+    | '/community/$uid'
     | '/jobs/$jobId'
     | '/jobs/create'
     | '/jobs/my'
+    | '/users/$uid'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/jobs/'
@@ -182,10 +202,12 @@ export interface FileRouteTypes {
     | '/profile'
     | '/settings'
     | '/travel'
+    | '/community/$uid'
     | '/jobs/$jobId'
     | '/jobs'
     | '/jobs/create'
     | '/jobs/my'
+    | '/users/$uid'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/vehicles'
@@ -199,10 +221,12 @@ export interface FileRouteTypes {
     | '/settings'
     | '/travel'
     | '/vehicles'
+    | '/community/$uid'
     | '/jobs/$jobId'
     | '/jobs/_layout'
     | '/jobs/create'
     | '/jobs/my'
+    | '/users/$uid'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/jobs/'
@@ -212,12 +236,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CommunityRoute: typeof CommunityRoute
+  CommunityRoute: typeof CommunityRouteWithChildren
   JobsRoute: typeof JobsRouteWithChildren
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
   TravelRoute: typeof TravelRoute
   VehiclesRoute: typeof VehiclesRouteWithChildren
+  UsersUidRoute: typeof UsersUidRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -299,6 +324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehiclesCreateRouteImport
       parentRoute: typeof VehiclesRoute
     }
+    '/users/$uid': {
+      id: '/users/$uid'
+      path: '/users/$uid'
+      fullPath: '/users/$uid'
+      preLoaderRoute: typeof UsersUidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jobs/my': {
       id: '/jobs/my'
       path: '/my'
@@ -327,6 +359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JobsJobIdRouteImport
       parentRoute: typeof JobsRoute
     }
+    '/community/$uid': {
+      id: '/community/$uid'
+      path: '/$uid'
+      fullPath: '/community/$uid'
+      preLoaderRoute: typeof CommunityUidRouteImport
+      parentRoute: typeof CommunityRoute
+    }
     '/vehicles/$vehicleId/edit': {
       id: '/vehicles/$vehicleId/edit'
       path: '/$vehicleId/edit'
@@ -336,6 +375,18 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface CommunityRouteChildren {
+  CommunityUidRoute: typeof CommunityUidRoute
+}
+
+const CommunityRouteChildren: CommunityRouteChildren = {
+  CommunityUidRoute: CommunityUidRoute,
+}
+
+const CommunityRouteWithChildren = CommunityRoute._addFileChildren(
+  CommunityRouteChildren,
+)
 
 interface JobsRouteChildren {
   JobsJobIdRoute: typeof JobsJobIdRoute
@@ -375,12 +426,13 @@ const VehiclesRouteWithChildren = VehiclesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CommunityRoute: CommunityRoute,
+  CommunityRoute: CommunityRouteWithChildren,
   JobsRoute: JobsRouteWithChildren,
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,
   TravelRoute: TravelRoute,
   VehiclesRoute: VehiclesRouteWithChildren,
+  UsersUidRoute: UsersUidRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

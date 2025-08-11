@@ -37,7 +37,7 @@ const CreateJobPage: React.FC = () => {
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-blue-600 border-b-2" />
+            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
               {t('common.loading', 'Načítání...')}
             </span>

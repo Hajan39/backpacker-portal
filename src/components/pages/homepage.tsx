@@ -1,15 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
 import { Button } from '../ui';
 
 const Homepage: React.FC = () => {
   const { t } = useTranslation();
-  const { currentUser } = useAuth();
+  // const { currentUser } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-amber-50 to-emerald-50">
       {/* Hero Section */}
       <section className="relative px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
@@ -21,22 +20,24 @@ const Homepage: React.FC = () => {
               {t('homepage.hero.subtitle')}
             </p>
 
-            {!currentUser && (
-              <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
+              <Link to="/jobs">
                 <Button className="px-8 py-3" size="lg">
                   {t('homepage.hero.getStarted')}
                 </Button>
-                <Button className="px-8 py-3" size="lg" variant="secondary">
+              </Link>
+              <Link to="/vehicles">
+                <Button className="px-8 py-3" size="lg" variant="outline">
                   {t('homepage.hero.learnMore')}
                 </Button>
-              </div>
-            )}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="bg-white py-16">
+      <section className="bg-white/70 backdrop-blur-sm py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-16 text-center">
             <h2 className="mb-4 font-bold text-3xl text-gray-900 md:text-4xl">
@@ -49,8 +50,8 @@ const Homepage: React.FC = () => {
 
           <div className="grid gap-8 md:grid-cols-3">
             {/* Job Opportunities */}
-            <div className="rounded-lg bg-gradient-to-br from-green-50 to-green-100 p-8 text-center">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-500">
+            <div className="rounded-lg bg-gradient-to-br from-emerald-50 to-teal-100 p-8 text-center">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-400">
                 <svg
                   className="h-8 w-8 text-white"
                   fill="none"
@@ -72,18 +73,16 @@ const Homepage: React.FC = () => {
               <p className="mb-6 text-gray-600">
                 {t('homepage.features.jobs.description')}
               </p>
-              {currentUser && (
-                <Link to="/jobs">
-                  <Button size="sm" variant="secondary">
-                    {t('homepage.features.jobs.cta')}
-                  </Button>
-                </Link>
-              )}
+              <Link to="/jobs">
+                <Button size="sm" variant="outline">
+                  {t('homepage.features.jobs.cta')}
+                </Button>
+              </Link>
             </div>
 
             {/* Travel Community */}
-            <div className="rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 p-8 text-center">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500">
+            <div className="rounded-lg bg-gradient-to-br from-sky-50 to-cyan-100 p-8 text-center">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-sky-400">
                 <svg
                   className="h-8 w-8 text-white"
                   fill="none"
@@ -105,14 +104,16 @@ const Homepage: React.FC = () => {
               <p className="mb-6 text-gray-600">
                 {t('homepage.features.community.description')}
               </p>
-              <Button disabled size="sm" variant="secondary">
-                {t('homepage.features.community.cta')}
-              </Button>
+              <Link to="/community">
+                <Button size="sm" variant="outline">
+                  {t('homepage.features.community.cta')}
+                </Button>
+              </Link>
             </div>
 
             {/* Resources */}
-            <div className="rounded-lg bg-gradient-to-br from-purple-50 to-purple-100 p-8 text-center">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-purple-500">
+            <div className="rounded-lg bg-gradient-to-br from-fuchsia-50 to-pink-100 p-8 text-center">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-fuchsia-400">
                 <svg
                   className="h-8 w-8 text-white"
                   fill="none"
@@ -134,16 +135,18 @@ const Homepage: React.FC = () => {
               <p className="mb-6 text-gray-600">
                 {t('homepage.features.resources.description')}
               </p>
-              <Button disabled size="sm" variant="secondary">
-                {t('homepage.features.resources.cta')}
-              </Button>
+              <Link to="/travel">
+                <Button size="sm" variant="outline">
+                  {t('homepage.features.resources.cta')}
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="bg-gray-50 py-16">
+      <section className="bg-gray-50/70 backdrop-blur-sm py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <h2 className="mb-4 font-bold text-3xl text-gray-900">
@@ -153,23 +156,23 @@ const Homepage: React.FC = () => {
 
           <div className="grid gap-8 text-center md:grid-cols-4">
             <div>
-              <div className="mb-2 font-bold text-4xl text-blue-600">50+</div>
+              <div className="mb-2 font-bold text-4xl text-rose-500">50+</div>
               <div className="text-gray-600">
                 {t('homepage.stats.countries')}
               </div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-blue-600">1000+</div>
+              <div className="mb-2 font-bold text-4xl text-amber-500">1000+</div>
               <div className="text-gray-600">{t('homepage.stats.jobs')}</div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-blue-600">5000+</div>
+              <div className="mb-2 font-bold text-4xl text-emerald-500">5000+</div>
               <div className="text-gray-600">
                 {t('homepage.stats.travelers')}
               </div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-blue-600">24/7</div>
+              <div className="mb-2 font-bold text-4xl text-cyan-500">24/7</div>
               <div className="text-gray-600">{t('homepage.stats.support')}</div>
             </div>
           </div>
@@ -177,25 +180,40 @@ const Homepage: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      {!currentUser && (
-        <section className="bg-blue-600 py-16">
+      {
+        <section className="bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 py-16">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="mb-4 font-bold text-3xl text-white md:text-4xl">
               {t('homepage.cta.title')}
             </h2>
-            <p className="mb-8 text-blue-100 text-xl">
+            <p className="mb-8 text-white/80 text-xl">
               {t('homepage.cta.subtitle')}
             </p>
-            <Button
-              className="bg-white text-blue-600 hover:bg-gray-50"
-              size="lg"
-              variant="secondary"
-            >
-              {t('homepage.cta.button')}
-            </Button>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/jobs">
+                <Button size="lg" variant="outline">
+                  {t('navigation.jobs')}
+                </Button>
+              </Link>
+              <Link to="/vehicles">
+                <Button size="lg" variant="outline">
+                  {t('navigation.vehicles', 'Vozidla')}
+                </Button>
+              </Link>
+              <Link to="/travel">
+                <Button size="lg" variant="outline">
+                  {t('navigation.travel')}
+                </Button>
+              </Link>
+              <Link to="/community">
+                <Button size="lg" variant="outline">
+                  {t('navigation.community')}
+                </Button>
+              </Link>
+            </div>
           </div>
         </section>
-      )}
+      }
     </div>
   );
 };

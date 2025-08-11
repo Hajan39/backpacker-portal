@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'outline' | 'secondaryOutline';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
   children: ReactNode;
@@ -21,11 +21,13 @@ const Button: React.FC<ButtonProps> = ({
     'inline-flex items-center justify-center font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors';
 
   const variantClasses = {
-    primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500',
-    secondary: 'bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
-    ghost: 'bg-transparent text-gray-700 hover:bg-gray-100 focus:ring-gray-500',
-  };
+    primary: 'bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-400',
+    secondary: 'bg-secondary-500 text-white hover:bg-secondary-600 focus:ring-secondary-400',
+    danger: 'bg-danger-500 text-white hover:bg-danger-600 focus:ring-danger-400',
+    ghost: 'bg-transparent text-gray-700 hover:bg-gray-100 focus:ring-gray-400',
+    outline: 'border border-primary-200 bg-white text-primary-700 hover:bg-primary-50 focus:ring-primary-300',
+    secondaryOutline: 'border border-secondary-200 bg-white text-secondary-700 hover:bg-secondary-50 focus:ring-secondary-300',
+  } as const;
 
   const sizeClasses = {
     sm: 'px-3 py-1.5 text-sm',

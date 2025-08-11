@@ -168,9 +168,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
             {t('jobs.create.fields.title', 'Název pozice')} *
           </label>
           <input
-            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-              validationErrors.title ? 'border-red-500' : 'border-gray-300'
-            }`}
+            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${validationErrors.title ? 'border-danger-500' : 'border-gray-300'
+              }`}
             id="title"
             name="title"
             onChange={handleInputChange}
@@ -182,7 +181,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
             value={formData.title}
           />
           {validationErrors.title && (
-            <p className="mt-1 text-red-600 text-sm">
+            <p className="mt-1 text-danger-600 text-sm">
               {validationErrors.title}
             </p>
           )}
@@ -197,9 +196,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
             {t('jobs.create.fields.company', 'Název společnosti')} *
           </label>
           <input
-            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-              validationErrors.company ? 'border-red-500' : 'border-gray-300'
-            }`}
+            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${validationErrors.company ? 'border-danger-500' : 'border-gray-300'
+              }`}
             id="company"
             name="company"
             onChange={handleInputChange}
@@ -211,7 +209,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
             value={formData.company}
           />
           {validationErrors.company && (
-            <p className="mt-1 text-red-600 text-sm">
+            <p className="mt-1 text-danger-600 text-sm">
               {validationErrors.company}
             </p>
           )}
@@ -227,9 +225,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
               {t('jobs.create.fields.location', 'Lokace')} *
             </label>
             <input
-              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                validationErrors.location ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${validationErrors.location ? 'border-danger-500' : 'border-gray-300'
+                }`}
               id="location"
               name="location"
               onChange={handleInputChange}
@@ -241,7 +238,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
               value={formData.location}
             />
             {validationErrors.location && (
-              <p className="mt-1 text-red-600 text-sm">
+              <p className="mt-1 text-danger-600 text-sm">
                 {validationErrors.location}
               </p>
             )}
@@ -255,9 +252,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
               {t('jobs.create.fields.salary', 'Mzda')} *
             </label>
             <input
-              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                validationErrors.salary ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${validationErrors.salary ? 'border-danger-500' : 'border-gray-300'
+                }`}
               id="salary"
               name="salary"
               onChange={handleInputChange}
@@ -269,7 +265,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
               value={formData.salary}
             />
             {validationErrors.salary && (
-              <p className="mt-1 text-red-600 text-sm">
+              <p className="mt-1 text-danger-600 text-sm">
                 {validationErrors.salary}
               </p>
             )}
@@ -286,9 +282,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
               {t('jobs.create.fields.category', 'Kategorie')} *
             </label>
             <select
-              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                validationErrors.category ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${validationErrors.category ? 'border-danger-500' : 'border-gray-300'
+                }`}
               id="category"
               name="category"
               onChange={handleInputChange}
@@ -305,7 +300,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
               <option value="healthcare">Healthcare</option>
             </select>
             {validationErrors.category && (
-              <p className="mt-1 text-red-600 text-sm">
+              <p className="mt-1 text-danger-600 text-sm">
                 {validationErrors.category}
               </p>
             )}
@@ -319,9 +314,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
               {t('jobs.create.fields.duration', 'Délka trvání')} *
             </label>
             <select
-              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                validationErrors.duration ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${validationErrors.duration ? 'border-danger-500' : 'border-gray-300'
+                }`}
               id="duration"
               name="duration"
               onChange={handleInputChange}
@@ -336,7 +330,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
               <option value="permanent">Trvalá pozice</option>
             </select>
             {validationErrors.duration && (
-              <p className="mt-1 text-red-600 text-sm">
+              <p className="mt-1 text-danger-600 text-sm">
                 {validationErrors.duration}
               </p>
             )}
@@ -352,11 +346,10 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
             {t('jobs.create.fields.description', 'Popis pozice')} *
           </label>
           <textarea
-            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-              validationErrors.description
-                ? 'border-red-500'
+            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${validationErrors.description
+                ? 'border-danger-500'
                 : 'border-gray-300'
-            }`}
+              }`}
             id="description"
             name="description"
             onChange={handleInputChange}
@@ -368,7 +361,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
             value={formData.description}
           />
           {validationErrors.description && (
-            <p className="mt-1 text-red-600 text-sm">
+            <p className="mt-1 text-danger-600 text-sm">
               {validationErrors.description}
             </p>
           )}
@@ -383,7 +376,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
             {t('jobs.create.fields.tags', 'Tagy')}
           </label>
           <input
-            className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
             id="tags"
             name="tags"
             onChange={handleTagsChange}
@@ -403,7 +396,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
         <div className="flex items-center">
           <input
             checked={formData.accommodation}
-            className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+            className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
             id="accommodation"
             name="accommodation"
             onChange={handleInputChange}

@@ -26,6 +26,11 @@
     "community": "Community",
     "myVehicles": "My Vehicles"
   },
+  "community": {
+    "title": "Community",
+    "description": "Connect with fellow backpackers",
+    "noProfiles": "No public profiles yet."
+  },
   "user": {
     "profile": "User Profile",
     "myProfile": "My Profile",
