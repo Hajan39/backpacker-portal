@@ -57,7 +57,9 @@ const MyVehiclesPage: React.FC = () => {
         })
       );
       const map: Record<string, VehicleListing | null> = {};
-      for (const [vid, l] of entries) { map[vid] = l };
+      for (const [vid, l] of entries) {
+        map[vid] = l;
+      }
       setListingByVehicleId(map);
     };
     loadListings();
@@ -128,8 +130,8 @@ const MyVehiclesPage: React.FC = () => {
                 <div className="mt-3 flex items-center gap-3">
                   <Link
                     className="inline-flex items-center rounded-md bg-gray-600 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
-                    to="/vehicles/$vehicleId/edit"
                     params={{ vehicleId: v.id }}
+                    to="/vehicles/$vehicleId/edit"
                   >
                     {t('common.edit', 'Upravit')}
                   </Link>
@@ -234,7 +236,9 @@ const MyVehiclesPage: React.FC = () => {
               </Button>
               <Button
                 onClick={async () => {
-                  if (!(currentUser && showListModal.vehicleId)) { return; }
+                  if (!(currentUser && showListModal.vehicleId)) {
+                    return;
+                  }
                   const created = await VehiclesService.createListing(
                     { vehicleId: showListModal.vehicleId, price, currency },
                     currentUser

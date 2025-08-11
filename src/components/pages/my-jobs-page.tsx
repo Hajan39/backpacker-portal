@@ -76,15 +76,15 @@ const MyJobsPage: React.FC = () => {
                 <div className="mt-3 flex items-center gap-3">
                   <Link
                     className="inline-flex items-center rounded-md bg-gray-100 px-3 py-1.5 text-gray-800 text-sm hover:bg-gray-200"
-                    to="/jobs/$jobId"
                     params={{ jobId: job.id }}
+                    to="/jobs/$jobId"
                   >
                     {t('jobs.viewDetails')}
                   </Link>
                   <Link
                     className="inline-flex items-center rounded-md bg-primary-600 px-3 py-1.5 text-sm text-white hover:bg-primary-700"
-                    to="/jobs/$jobId"
                     params={{ jobId: job.id }}
+                    to="/jobs/$jobId"
                   >
                     {t('common.edit', 'Upravit')}
                   </Link>

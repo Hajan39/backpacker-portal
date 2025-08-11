@@ -60,7 +60,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="border-gray-200 border-b bg-white/90 backdrop-blur supports-backdrop-filter:bg-white/70 shadow-sm">
+      <header className="border-gray-200 border-b bg-white/90 shadow-sm backdrop-blur supports-backdrop-filter:bg-white/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid h-16 grid-cols-3 items-center">
             {/* Left: Logo and Brand */}
@@ -88,7 +88,9 @@ const Header: React.FC = () => {
             <div className="flex items-center justify-end space-x-4">
               {/* Language Switcher */}
               <div>
-                <label className="sr-only" htmlFor="language-select">Language</label>
+                <label className="sr-only" htmlFor="language-select">
+                  Language
+                </label>
                 <select
                   aria-label="Language selector"
                   className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"

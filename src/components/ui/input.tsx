@@ -19,10 +19,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
         <input
-          className={`w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 ${error
-            ? 'border-error-500 focus:border-error-500 focus:ring-error-500'
-            : ''
-            } ${className}`}
+          className={`w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+            error
+              ? 'border-error-500 focus:border-error-500 focus:ring-error-500'
+              : ''
+          } ${className}`}
           ref={ref}
           {...props}
         />

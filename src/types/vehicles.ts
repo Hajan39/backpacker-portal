@@ -13,6 +13,10 @@ export interface Vehicle {
   description: string;
   location: string;
   photos: string[];
+  equipment?: string[];
+  condition?: VehicleCondition;
+  inspectionValidUntil?: string; // ISO date: YYYY-MM-DD
+  inspectionsNotes?: string;
   visibility: VehicleVisibility;
   createdAt: Timestamp;
   updatedAt: Timestamp;
@@ -27,10 +31,20 @@ export interface CreateVehicleData {
   description: string;
   location: string;
   photos?: string[];
+  equipment?: string[];
+  condition?: VehicleCondition;
+  inspectionValidUntil?: string;
+  inspectionsNotes?: string;
   visibility?: VehicleVisibility;
 }
 
 export interface UpdateVehicleData extends Partial<CreateVehicleData> {}
+
+export type VehicleCondition =
+  | 'EXCELLENT'
+  | 'GOOD'
+  | 'FAIR'
+  | 'NEEDS_ATTENTION';
 
 export type ListingStatus =
   | 'ACTIVE'

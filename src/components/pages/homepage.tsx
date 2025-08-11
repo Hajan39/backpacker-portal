@@ -37,7 +37,7 @@ const Homepage: React.FC = () => {
       </section>
 
       {/* Features Section */}
-      <section className="bg-white/70 backdrop-blur-sm py-16">
+      <section className="bg-white/70 py-16 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <h2 className="mb-4 font-bold text-3xl text-gray-900 md:text-4xl">
@@ -146,7 +146,7 @@ const Homepage: React.FC = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="bg-white/60 backdrop-blur-sm py-16">
+      <section className="bg-white/60 py-16 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <h2 className="mb-4 font-bold text-3xl text-gray-900">
@@ -156,23 +156,31 @@ const Homepage: React.FC = () => {
 
           <div className="grid gap-8 text-center md:grid-cols-4">
             <div>
-              <div className="mb-2 font-bold text-4xl text-primary-700">50+</div>
+              <div className="mb-2 font-bold text-4xl text-primary-700">
+                50+
+              </div>
               <div className="text-gray-600">
                 {t('homepage.stats.countries')}
               </div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-primary-700">1000+</div>
+              <div className="mb-2 font-bold text-4xl text-primary-700">
+                1000+
+              </div>
               <div className="text-gray-600">{t('homepage.stats.jobs')}</div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-primary-700">5000+</div>
+              <div className="mb-2 font-bold text-4xl text-primary-700">
+                5000+
+              </div>
               <div className="text-gray-600">
                 {t('homepage.stats.travelers')}
               </div>
             </div>
             <div>
-              <div className="mb-2 font-bold text-4xl text-primary-700">24/7</div>
+              <div className="mb-2 font-bold text-4xl text-primary-700">
+                24/7
+              </div>
               <div className="text-gray-600">{t('homepage.stats.support')}</div>
             </div>
           </div>
@@ -181,7 +189,7 @@ const Homepage: React.FC = () => {
 
       {/* CTA Section */}
       {
-        <section className="border-t border-primary-100 bg-primary-50 py-16">
+        <section className="border-primary-100 border-t bg-primary-50 py-16">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="mb-4 font-bold text-3xl text-gray-900 md:text-4xl">
               {t('homepage.cta.title')}

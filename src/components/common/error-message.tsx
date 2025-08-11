@@ -12,7 +12,10 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`rounded-md border border-danger-200 bg-danger-50 p-4 ${className}`} role="alert">
+    <div
+      className={`rounded-md border border-danger-200 bg-danger-50 p-4 ${className}`}
+      role="alert"
+    >
       <div className="flex items-start">
         <span className="mr-3 text-danger-500">⚠️</span>
         <span className="flex-1 text-danger-700 text-sm">{message}</span>

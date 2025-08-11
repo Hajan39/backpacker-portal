@@ -112,6 +112,10 @@ export const VehiclesService = {
       description: data.description,
       location: data.location,
       photos: data.photos || [],
+      equipment: data.equipment || [],
+      condition: data.condition || 'GOOD',
+      inspectionValidUntil: data.inspectionValidUntil || '',
+      inspectionsNotes: data.inspectionsNotes || '',
       visibility: data.visibility || 'PRIVATE',
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
@@ -174,6 +178,20 @@ export const VehiclesService = {
     }
     if (data.photos !== undefined) {
       update.photos = data.photos as unknown as Vehicle['photos'];
+    }
+    if (data.equipment !== undefined) {
+      update.equipment = data.equipment as unknown as Vehicle['equipment'];
+    }
+    if (data.condition !== undefined) {
+      update.condition = data.condition as unknown as Vehicle['condition'];
+    }
+    if (data.inspectionValidUntil !== undefined) {
+      update.inspectionValidUntil =
+        data.inspectionValidUntil as unknown as Vehicle['inspectionValidUntil'];
+    }
+    if (data.inspectionsNotes !== undefined) {
+      update.inspectionsNotes =
+        data.inspectionsNotes as unknown as Vehicle['inspectionsNotes'];
     }
     if (data.visibility !== undefined) {
       update.visibility = data.visibility as unknown as Vehicle['visibility'];
@@ -297,13 +315,18 @@ export const VehiclesService = {
 
   async getActiveListings(): Promise<VehicleListing[]> {
     const listingsRef = collection(db, COLLECTIONS.LISTINGS);
-    const q = query(
-      listingsRef,
-      where('status', '==', 'ACTIVE'),
-      orderBy('createdAt', 'desc')
-    );
+    // Avoid composite index requirement; sort client-side
+    const q = query(listingsRef, where('status', '==', 'ACTIVE'));
     const snapshot = await getDocs(q);
-    return snapshot.docs.map(docToListing);
+    return snapshot.docs.map(docToListing).sort((a, b) => {
+      const aTime =
+        (a.createdAt as unknown as { toMillis?: () => number })?.toMillis?.() ??
+        0;
+      const bTime =
+        (b.createdAt as unknown as { toMillis?: () => number })?.toMillis?.() ??
+        0;
+      return bTime - aTime;
+    });
   },
 
   async getListingForVehicle(

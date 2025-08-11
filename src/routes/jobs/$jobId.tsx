@@ -180,16 +180,16 @@ const JobDetailPage = () => {
                     return (
                       !Number.isNaN(createdDate.getTime()) &&
                       Date.now() - createdDate.getTime() <
-                      7 * 24 * 60 * 60 * 1000
+                        7 * 24 * 60 * 60 * 1000
                     );
                   } catch {
                     return false;
                   }
                 })() && (
-                    <span className="ml-4 rounded-full bg-secondary-100 px-3 py-1 font-medium text-secondary-800 text-sm">
-                      {t('jobs.badge.new', 'Nové')}
-                    </span>
-                  )}
+                  <span className="ml-4 rounded-full bg-secondary-100 px-3 py-1 font-medium text-secondary-800 text-sm">
+                    {t('jobs.badge.new', 'Nové')}
+                  </span>
+                )}
               </div>
 
               <div className="mb-6 flex flex-wrap items-center gap-6 text-gray-600">

@@ -90,10 +90,10 @@ const JobOffersPage: React.FC = () => {
           </div>
 
           <JobsSearch
-            searchQuery={searchQuery}
-            onSearchQueryChange={setSearchQuery}
-            onSearch={handleSearch}
             loading={loading}
+            onSearch={handleSearch}
+            onSearchQueryChange={setSearchQuery}
+            searchQuery={searchQuery}
           />
         </div>
 
@@ -107,11 +107,11 @@ const JobOffersPage: React.FC = () => {
         {/* Filters */}
         <JobsFilters
           filters={filters}
-          onFilterChange={handleFilterChange}
-          onClearFilter={clearFilter}
           onClearAllFilters={clearAllFilters}
-          searchQuery={searchQuery}
+          onClearFilter={clearFilter}
+          onFilterChange={handleFilterChange}
           onSearchQueryChange={setSearchQuery}
+          searchQuery={searchQuery}
         />
 
         {/* Loading State */}
@@ -130,8 +130,8 @@ const JobOffersPage: React.FC = () => {
             {jobs.length > 0 ? (
               jobs.map((job) => (
                 <JobCard
-                  key={job.id}
                   job={job}
+                  key={job.id}
                   onViewDetails={handleJobDetails}
                 />
               ))
@@ -139,9 +139,19 @@ const JobOffersPage: React.FC = () => {
               <div className="col-span-full">
                 <div className="rounded-xl border border-gray-200 bg-white p-12 text-center">
                   <div className="mb-6 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gray-200">
-                    <svg className="h-8 w-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg
+                      className="h-8 w-8 text-gray-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
                       <title>No results</title>
-                      <path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2V6" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
+                      <path
+                        d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2V6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                      />
                     </svg>
                   </div>
                   <h3 className="mb-3 font-bold text-gray-900 text-xl">

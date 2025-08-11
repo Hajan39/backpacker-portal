@@ -1,9 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { Link } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { PageLayout } from '../components/common';
-import type { UserProfile } from '../types/user';
 import { UserService } from '../services/user/user-service';
+import type { UserProfile } from '../types/user';
 
 const CommunityPage: React.FC = () => {
   const [profiles, setProfiles] = useState<UserProfile[]>([]);
@@ -37,31 +36,43 @@ const CommunityPage: React.FC = () => {
           {error}
         </div>
       )}
-      {!loading && !error && (
+      {!(loading || error) && (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {profiles.map((p) => (
             <Link
-              key={p.uid}
               className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500"
+              key={p.uid}
               params={{ uid: p.uid }}
               to="/users/$uid"
             >
               <div className="flex h-full cursor-pointer flex-col rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md">
                 <div className="mb-3 flex items-center gap-3">
                   {p.profilePicture ? (
-                    <img alt={p.displayName || p.email} className="h-12 w-12 rounded-full object-cover" src={p.profilePicture} />
+                    <img
+                      alt={p.displayName || p.email}
+                      className="h-12 w-12 rounded-full object-cover"
+                      src={p.profilePicture}
+                    />
                   ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 ring-1 ring-primary-200 font-semibold text-primary-700">
-                      {(p.displayName || p.email || '?').charAt(0).toUpperCase()}
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
+                      {(p.displayName || p.email || '?')
+                        .charAt(0)
+                        .toUpperCase()}
                     </div>
                   )}
                   <div>
-                    <div className="font-semibold text-gray-900">{p.displayName || p.email}</div>
+                    <div className="font-semibold text-gray-900">
+                      {p.displayName || p.email}
+                    </div>
                     <div className="text-gray-600 text-sm">{p.location}</div>
                   </div>
                 </div>
-                {p.bio && <p className="line-clamp-3 text-gray-600 text-sm">{p.bio}</p>}
-                <div className="mt-auto pt-3 text-gray-500 text-xs">{(p.languages || []).slice(0, 3).join(' • ')}</div>
+                {p.bio && (
+                  <p className="line-clamp-3 text-gray-600 text-sm">{p.bio}</p>
+                )}
+                <div className="mt-auto pt-3 text-gray-500 text-xs">
+                  {(p.languages || []).slice(0, 3).join(' • ')}
+                </div>
               </div>
             </Link>
           ))}

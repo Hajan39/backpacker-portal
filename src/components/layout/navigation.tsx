@@ -18,7 +18,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
           className:
             'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft',
         }}
-        className="px-3 py-2 rounded-md font-medium text-gray-800 transition-colors hover:text-primary-700 hover:bg-primary-50"
+        className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
         to="/jobs"
       >
         {t('navigation.jobs')}
@@ -30,7 +30,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
           className:
             'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft',
         }}
-        className="px-3 py-2 rounded-md font-medium text-gray-800 transition-colors hover:text-primary-700 hover:bg-primary-50"
+        className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
         to="/vehicles"
       >
         {t('navigation.vehicles', 'Vozidla')}
@@ -41,7 +41,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
           className:
             'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft',
         }}
-        className="px-3 py-2 rounded-md font-medium text-gray-800 transition-colors hover:text-primary-700 hover:bg-primary-50"
+        className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
         to="/travel"
       >
         {t('navigation.travel')}
@@ -52,7 +52,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
           className:
             'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft',
         }}
-        className="px-3 py-2 rounded-md font-medium text-gray-800 transition-colors hover:text-primary-700 hover:bg-primary-50"
+        className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
         to="/community"
       >
         {t('navigation.community')}
