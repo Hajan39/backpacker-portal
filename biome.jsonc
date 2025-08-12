@@ -16,14 +16,22 @@
       "recommended": true,
       "nursery": {
         "useJsonImportAttribute": "off",
-        "noShadow": "off"
+        "noShadow": "off",
+        "noUnknownAtRule": "off"
       },
       "suspicious": {
         "noConsole": "off"
       },
       "complexity": {
         "noForEach": "off",
-        "noExcessiveCognitiveComplexity": "off"
+        "noExcessiveCognitiveComplexity": "off",
+        "noVoid": "off"
+      },
+      "performance": {
+        "noImgElement": "off"
+      },
+      "style": {
+        "useFilenamingConvention": "off"
       }
     }
   }

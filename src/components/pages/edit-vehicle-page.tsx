@@ -136,7 +136,9 @@ const EditVehiclePage: React.FC = () => {
               {vehicle && vehicle.visibility === 'PRIVATE' ? (
                 <Button
                   onClick={async () => {
-                    if (!currentUser) return;
+                    if (!currentUser) {
+                      return;
+                    }
                     await VehiclesService.updateVehicle(
                       vehicleId,
                       { visibility: 'PUBLIC' },
@@ -188,7 +190,9 @@ const EditVehiclePage: React.FC = () => {
                   </span>
                   <Button
                     onClick={async () => {
-                      if (!currentUser) return;
+                      if (!currentUser) {
+                        return;
+                      }
                       const updated = await VehiclesService.updateListing(
                         listing.id,
                         { price: listingPrice, currency: listingCurrency },
@@ -203,7 +207,9 @@ const EditVehiclePage: React.FC = () => {
                   {listing.status === 'ACTIVE' ? (
                     <Button
                       onClick={async () => {
-                        if (!currentUser) return;
+                        if (!currentUser) {
+                          return;
+                        }
                         const updated = await VehiclesService.updateListing(
                           listing.id,
                           { status: 'CANCELLED' },
@@ -218,7 +224,9 @@ const EditVehiclePage: React.FC = () => {
                   ) : (
                     <Button
                       onClick={async () => {
-                        if (!currentUser) return;
+                        if (!currentUser) {
+                          return;
+                        }
                         const updated = await VehiclesService.updateListing(
                           listing.id,
                           { status: 'ACTIVE' },
@@ -254,7 +262,9 @@ const EditVehiclePage: React.FC = () => {
                 <div>
                   <Button
                     onClick={async () => {
-                      if (!(currentUser && vehicle)) return;
+                      if (!(currentUser && vehicle)) {
+                        return;
+                      }
                       const created = await VehiclesService.createListing(
                         {
                           vehicleId: vehicle.id,
@@ -479,7 +489,7 @@ const EditVehiclePage: React.FC = () => {
                       type="button"
                     >
                       <img
-                        alt="photo"
+                        alt={t('vehicles.form.mainPhoto', 'Hlavní fotografie')}
                         className="h-20 w-28 rounded object-cover"
                         src={src}
                       />

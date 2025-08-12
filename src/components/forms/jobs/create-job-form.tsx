@@ -7,7 +7,11 @@ import { useJobs } from '../../../contexts/jobs/jobs-context';
 import { useUser } from '../../../contexts/user/user-context';
 import type { CreateJobData } from '../../../types/jobs';
 import { ErrorMessage } from '../../common/error-message';
-import { Button, TagsInput } from '../../ui';
+import { Button } from '../../ui';
+import JobBasicsFields from './job-basics-fields';
+import JobCategoryDurationFields from './job-category-duration-fields';
+import JobDescriptionTagsFields from './job-description-tags-fields';
+import JobLocationSalaryFields from './job-location-salary-fields';
 
 interface CreateJobFormProps {
   onSuccess?: () => void;
@@ -150,248 +154,51 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
         {/* Error Display */}
         {error && <ErrorMessage message={error} />}
 
-        {/* Job Title */}
-        <div>
-          <label
-            className="mb-2 block font-medium text-gray-700 text-sm"
-            htmlFor="title"
-          >
-            {t('jobs.create.fields.title', 'Název pozice')} *
-          </label>
-          <input
-            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-              validationErrors.title ? 'border-danger-500' : 'border-gray-300'
-            }`}
-            id="title"
-            name="title"
-            onChange={handleInputChange}
-            placeholder={t(
-              'jobs.create.placeholders.title',
-              'např. Hotel Receptionist'
-            )}
-            type="text"
-            value={formData.title}
-          />
-          {validationErrors.title && (
-            <p className="mt-1 text-danger-600 text-sm">
-              {validationErrors.title}
-            </p>
-          )}
-        </div>
+        <JobBasicsFields
+          company={formData.company}
+          errors={{
+            title: validationErrors.title,
+            company: validationErrors.company,
+          }}
+          onChange={handleInputChange}
+          title={formData.title}
+        />
 
-        {/* Company */}
-        <div>
-          <label
-            className="mb-2 block font-medium text-gray-700 text-sm"
-            htmlFor="company"
-          >
-            {t('jobs.create.fields.company', 'Název společnosti')} *
-          </label>
-          <input
-            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-              validationErrors.company ? 'border-danger-500' : 'border-gray-300'
-            }`}
-            id="company"
-            name="company"
-            onChange={handleInputChange}
-            placeholder={t(
-              'jobs.create.placeholders.company',
-              'např. Hotel Prague'
-            )}
-            type="text"
-            value={formData.company}
-          />
-          {validationErrors.company && (
-            <p className="mt-1 text-danger-600 text-sm">
-              {validationErrors.company}
-            </p>
-          )}
-        </div>
+        <JobLocationSalaryFields
+          errors={{
+            location: validationErrors.location,
+            salary: validationErrors.salary,
+          }}
+          location={formData.location}
+          onChange={handleInputChange}
+          salary={formData.salary}
+        />
 
-        {/* Location and Salary Row */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div>
-            <label
-              className="mb-2 block font-medium text-gray-700 text-sm"
-              htmlFor="location"
-            >
-              {t('jobs.create.fields.location', 'Lokace')} *
-            </label>
-            <input
-              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                validationErrors.location
-                  ? 'border-danger-500'
-                  : 'border-gray-300'
-              }`}
-              id="location"
-              name="location"
-              onChange={handleInputChange}
-              placeholder={t(
-                'jobs.create.placeholders.location',
-                'např. Praha, Česká republika'
-              )}
-              type="text"
-              value={formData.location}
-            />
-            {validationErrors.location && (
-              <p className="mt-1 text-danger-600 text-sm">
-                {validationErrors.location}
-              </p>
-            )}
-          </div>
+        <JobCategoryDurationFields
+          category={formData.category}
+          duration={formData.duration}
+          errors={{
+            category: validationErrors.category,
+            duration: validationErrors.duration,
+          }}
+          onChange={
+            handleInputChange as unknown as (
+              e: React.ChangeEvent<HTMLSelectElement>
+            ) => void
+          }
+        />
 
-          <div>
-            <label
-              className="mb-2 block font-medium text-gray-700 text-sm"
-              htmlFor="salary"
-            >
-              {t('jobs.create.fields.salary', 'Mzda')} *
-            </label>
-            <input
-              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                validationErrors.salary
-                  ? 'border-danger-500'
-                  : 'border-gray-300'
-              }`}
-              id="salary"
-              name="salary"
-              onChange={handleInputChange}
-              placeholder={t(
-                'jobs.create.placeholders.salary',
-                'např. €1,200/měsíc'
-              )}
-              type="text"
-              value={formData.salary}
-            />
-            {validationErrors.salary && (
-              <p className="mt-1 text-danger-600 text-sm">
-                {validationErrors.salary}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Category and Duration Row */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div>
-            <label
-              className="mb-2 block font-medium text-gray-700 text-sm"
-              htmlFor="category"
-            >
-              {t('jobs.create.fields.category', 'Kategorie')} *
-            </label>
-            <select
-              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                validationErrors.category
-                  ? 'border-danger-500'
-                  : 'border-gray-300'
-              }`}
-              id="category"
-              name="category"
-              onChange={handleInputChange}
-              value={formData.category}
-            >
-              <option value="">
-                {t('jobs.create.placeholders.category', 'Vyberte kategorii')}
-              </option>
-              <option value="hospitality">Hospitality</option>
-              <option value="agriculture">Agriculture</option>
-              <option value="tourism">Tourism</option>
-              <option value="retail">Retail</option>
-              <option value="construction">Construction</option>
-              <option value="healthcare">Healthcare</option>
-            </select>
-            {validationErrors.category && (
-              <p className="mt-1 text-danger-600 text-sm">
-                {validationErrors.category}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label
-              className="mb-2 block font-medium text-gray-700 text-sm"
-              htmlFor="duration"
-            >
-              {t('jobs.create.fields.duration', 'Délka trvání')} *
-            </label>
-            <select
-              className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                validationErrors.duration
-                  ? 'border-danger-500'
-                  : 'border-gray-300'
-              }`}
-              id="duration"
-              name="duration"
-              onChange={handleInputChange}
-              value={formData.duration}
-            >
-              <option value="">
-                {t('jobs.create.placeholders.duration', 'Vyberte délku trvání')}
-              </option>
-              <option value="1-3 months">1-3 měsíce</option>
-              <option value="3-6 months">3-6 měsíců</option>
-              <option value="6+ months">6+ měsíců</option>
-              <option value="permanent">Trvalá pozice</option>
-            </select>
-            {validationErrors.duration && (
-              <p className="mt-1 text-danger-600 text-sm">
-                {validationErrors.duration}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Description */}
-        <div>
-          <label
-            className="mb-2 block font-medium text-gray-700 text-sm"
-            htmlFor="description"
-          >
-            {t('jobs.create.fields.description', 'Popis pozice')} *
-          </label>
-          <textarea
-            className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-              validationErrors.description
-                ? 'border-danger-500'
-                : 'border-gray-300'
-            }`}
-            id="description"
-            name="description"
-            onChange={handleInputChange}
-            placeholder={t(
-              'jobs.create.placeholders.description',
-              'Podrobný popis pozice, požadavků a benefitů...'
-            )}
-            rows={6}
-            value={formData.description}
-          />
-          {validationErrors.description && (
-            <p className="mt-1 text-danger-600 text-sm">
-              {validationErrors.description}
-            </p>
-          )}
-        </div>
-
-        {/* Tags */}
-        <div>
-          <label
-            className="mb-2 block font-medium text-gray-700 text-sm"
-            htmlFor="tags"
-          >
-            {t('jobs.create.fields.tags', 'Tagy')}
-          </label>
-          <TagsInput
-            id="tags"
-            name="tags"
-            onChange={handleTagsChange}
-            placeholder={t(
-              'jobs.create.placeholders.tags',
-              'Zadejte tag a potvrďte Enterem'
-            )}
-            value={formData.tags}
-          />
-        </div>
+        <JobDescriptionTagsFields
+          description={formData.description}
+          error={validationErrors.description}
+          onDescriptionChange={
+            handleInputChange as unknown as (
+              e: React.ChangeEvent<HTMLTextAreaElement>
+            ) => void
+          }
+          onTagsChange={handleTagsChange}
+          tags={formData.tags}
+        />
 
         {/* Accommodation */}
         <div className="flex items-center">

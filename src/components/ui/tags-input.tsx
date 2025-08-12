@@ -20,8 +20,12 @@ const TagsInput: React.FC<TagsInputProps> = ({
 
   const addTag = (raw: string) => {
     const tag = raw.trim();
-    if (!tag) return;
-    if (value.includes(tag)) return;
+    if (!tag) {
+      return;
+    }
+    if (value.includes(tag)) {
+      return;
+    }
     onChange([...value, tag]);
     setInputValue('');
   };
@@ -71,6 +75,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
                 strokeWidth="2"
                 viewBox="0 0 24 24"
               >
+                <title>Remove</title>
                 <line x1="18" x2="6" y1="6" y2="18" />
                 <line x1="6" x2="18" y1="6" y2="18" />
               </svg>

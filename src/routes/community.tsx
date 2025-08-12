@@ -21,7 +21,7 @@ const CommunityPage: React.FC = () => {
         setLoading(false);
       }
     };
-    void load();
+    load();
   }, []);
 
   return (

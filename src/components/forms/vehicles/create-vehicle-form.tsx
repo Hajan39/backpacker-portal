@@ -203,13 +203,13 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
                 return (
                   <button
                     className={`relative rounded-md ring-2 ${mainIndex === idx ? 'ring-primary-500' : 'ring-transparent'}`}
-                    key={f.name + idx}
+                    key={`${f.name}-${idx}`}
                     onClick={() => setMainIndex(idx)}
                     title={f.name}
                     type="button"
                   >
                     <img
-                      alt="preview"
+                      alt={f.name}
                       className="h-20 w-28 rounded object-cover"
                       src={url}
                     />

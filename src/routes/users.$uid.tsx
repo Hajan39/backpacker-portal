@@ -15,7 +15,7 @@ const UserPublicProfilePage: React.FC = () => {
       try {
         setLoading(true);
         const p = await UserService.getProfile(uid);
-        if (p && p.isPublic) {
+        if (p?.isPublic) {
           setProfile(p);
         } else {
           setError('Profile is private or not available');
