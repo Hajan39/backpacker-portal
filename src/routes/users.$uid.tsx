@@ -1,11 +1,15 @@
-import { createFileRoute, useParams } from '@tanstack/react-router';
+import { createFileRoute, useNavigate, useParams } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { PageLayout } from '../components/common';
+import { Button } from '../components/ui';
+import { useMessages } from '../contexts/messages/messages-context';
 import { UserService } from '../services/user/user-service';
 import type { UserProfile } from '../types/user';
 
 const UserPublicProfilePage: React.FC = () => {
   const { uid } = useParams({ from: '/users/$uid' });
+  const navigate = useNavigate();
+  const { openOrStartConversation } = useMessages();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +67,18 @@ const UserPublicProfilePage: React.FC = () => {
               </div>
               <div className="text-gray-600">{profile.location}</div>
             </div>
+          </div>
+          <div className="mb-6">
+            <Button
+              onClick={() => {
+                void openOrStartConversation({
+                  type: 'USER',
+                  participantIds: [uid],
+                }).then(() => navigate({ to: '/messages' }));
+              }}
+            >
+              Napsat zprávu
+            </Button>
           </div>
           {profile.bio && <p className="mb-4 text-gray-700">{profile.bio}</p>}
           <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">

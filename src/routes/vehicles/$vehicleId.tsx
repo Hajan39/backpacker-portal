@@ -1,6 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '../../components/ui';
+import { useMessages } from '../../contexts/messages/messages-context';
+import { useAuth } from '../../contexts/auth/auth-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { Vehicle } from '../../types/vehicles';
 
@@ -11,6 +14,9 @@ export const Route = createFileRoute('/vehicles/$vehicleId')({
 function VehicleDetailPage() {
   const { t } = useTranslation();
   const { vehicleId } = Route.useParams();
+  const navigate = useNavigate();
+  const { openOrStartConversation } = useMessages();
+  const { currentUser } = useAuth();
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -74,6 +80,27 @@ function VehicleDetailPage() {
             {vehicle.mileageKm.toLocaleString()}
           </p>
           <p className="mt-1 text-gray-600">{vehicle.location}</p>
+          {vehicle.ownerId && currentUser?.uid !== vehicle.ownerId && (
+            <div className="mt-4">
+              <Button
+                onClick={() => {
+                  if (currentUser) {
+                    void openOrStartConversation({
+                      type: 'VEHICLE',
+                      topicRef: { type: 'VEHICLE', id: vehicle.id },
+                      participantIds: [vehicle.ownerId as string],
+                    })
+                      .catch(() => { })
+                      .finally(() => navigate({ to: '/messages' }));
+                  } else {
+                    navigate({ to: '/messages' });
+                  }
+                }}
+              >
+                {t('messages.contactSeller', 'Kontaktovat prodejce')}
+              </Button>
+            </div>
+          )}
         </div>
 
         {vehicle.photos?.length > 0 && (
@@ -108,14 +135,14 @@ function VehicleDetailPage() {
             <p className="text-gray-700">
               {vehicle.condition
                 ? {
-                    EXCELLENT: t('vehicles.condition.excellent', 'Výborný'),
-                    GOOD: t('vehicles.condition.good', 'Dobrý'),
-                    FAIR: t('vehicles.condition.fair', 'Uspokojivý'),
-                    NEEDS_ATTENTION: t(
-                      'vehicles.condition.needsAttention',
-                      'Vyžaduje pozornost'
-                    ),
-                  }[vehicle.condition]
+                  EXCELLENT: t('vehicles.condition.excellent', 'Výborný'),
+                  GOOD: t('vehicles.condition.good', 'Dobrý'),
+                  FAIR: t('vehicles.condition.fair', 'Uspokojivý'),
+                  NEEDS_ATTENTION: t(
+                    'vehicles.condition.needsAttention',
+                    'Vyžaduje pozornost'
+                  ),
+                }[vehicle.condition]
                 : t('common.notProvided', 'Neuvedeno')}
             </p>
             {vehicle.inspectionValidUntil && (

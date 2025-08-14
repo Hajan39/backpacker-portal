@@ -3,6 +3,7 @@ import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
+import { useMessages } from '../../contexts/messages/messages-context';
 import LoginForm from '../forms/auth/login-form';
 import RegisterForm from '../forms/auth/register-form';
 import { Button } from '../ui';
@@ -11,6 +12,7 @@ import Navigation from './navigation';
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { currentUser, logout } = useAuth();
+  const { unreadCount } = useMessages();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -84,8 +86,39 @@ const Header: React.FC = () => {
               <Navigation />
             </div>
 
-            {/* Right: Auth and Language */}
+            {/* Right: Messages, Auth and Language */}
             <div className="flex items-center justify-end space-x-4">
+              {/* Messages icon */}
+              <Link
+                className="relative inline-flex items-center"
+                to="/messages"
+              >
+                <svg
+                  className="h-6 w-6 text-gray-600 hover:text-gray-800"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <title>Messages</title>
+                  <path
+                    d="M8 10h8M8 14h5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                  />
+                  <path
+                    d="M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.8L3 20l.8-4A8.94 8.94 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                  />
+                </svg>
+                {unreadCount > 0 && (
+                  <span className="-right-2 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-600 px-1 text-white text-xs">
+                    {unreadCount}
+                  </span>
+                )}
+              </Link>
               {/* Language Switcher */}
               <div>
                 <label className="sr-only" htmlFor="language-select">

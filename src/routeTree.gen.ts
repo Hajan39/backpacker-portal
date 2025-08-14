@@ -13,6 +13,7 @@ import { Route as VehiclesRouteImport } from './routes/vehicles'
 import { Route as TravelRouteImport } from './routes/travel'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as IndexRouteImport } from './routes/index'
@@ -47,6 +48,11 @@ const SettingsRoute = SettingsRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MessagesRoute = MessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JobsRoute = JobsRouteImport.update({
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/community': typeof CommunityRouteWithChildren
   '/jobs': typeof JobsLayoutRoute
+  '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/travel': typeof TravelRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/community': typeof CommunityRouteWithChildren
+  '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/travel': typeof TravelRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/community': typeof CommunityRouteWithChildren
   '/jobs': typeof JobsRouteWithChildren
+  '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/travel': typeof TravelRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/'
     | '/community'
     | '/jobs'
+    | '/messages'
     | '/profile'
     | '/settings'
     | '/travel'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/community'
+    | '/messages'
     | '/profile'
     | '/settings'
     | '/travel'
@@ -228,6 +239,7 @@ export interface FileRouteTypes {
     | '/'
     | '/community'
     | '/jobs'
+    | '/messages'
     | '/profile'
     | '/settings'
     | '/travel'
@@ -250,6 +262,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CommunityRoute: typeof CommunityRouteWithChildren
   JobsRoute: typeof JobsRouteWithChildren
+  MessagesRoute: typeof MessagesRoute
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
   TravelRoute: typeof TravelRoute
@@ -285,6 +298,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messages': {
+      id: '/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof MessagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jobs': {
@@ -458,6 +478,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CommunityRoute: CommunityRouteWithChildren,
   JobsRoute: JobsRouteWithChildren,
+  MessagesRoute: MessagesRoute,
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,
   TravelRoute: TravelRoute,
