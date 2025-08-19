@@ -18,6 +18,7 @@
 		"firebase:deploy:prod": "yarn build && firebase use production && firebase deploy",
 		"firebase:rules": "firebase deploy --only firestore:rules,storage",
 		"firebase:indexes": "firebase deploy --only firestore:indexes",
+		"hostinger:deploy": "yarn build && lftp -c \"set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER; mirror -Rev ./dist/ $FTP_PATH --ignore-time --parallel=10; quit\"",
 		"test": "vitest",
 		"test:ui": "vitest --ui",
 		"test:run": "vitest run",

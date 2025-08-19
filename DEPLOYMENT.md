@@ -4,7 +4,11 @@ Tento dokument popisuje proces nasazení Backpacker Portal aplikace.
 
 ## Přehled
 
-Aplikace používá **GitLab CI/CD** pro automatizované nasazení do Firebase hosting. Pipeline automaticky spouští testy, builduje aplikaci a umožňuje manuální deployment do různých prostředí.
+Aplikace používá **GitLab CI/CD** pro automatizované nasazení:
+- **Hosting**: Hostinger (statické soubory)
+- **Backend**: Firebase (Firestore, Storage, Authentication)
+- **CI/CD**: GitLab CI s FTP deploymentem
+- **Prostředí**: Jedno production prostředí
 
 ## GitLab CI/CD Pipeline
 
@@ -14,17 +18,15 @@ Pipeline je definován v `.gitlab-ci.yml` a automaticky se spouští při push d
 
 1. **Test** - spouští unit testy a kontroly kvality
 2. **Build** - kompiluje aplikaci
-3. **Deploy** - nasazuje do Firebase (manuální)
+3. **Deploy** - nasazuje na Hostinger pomocí FTP (manuální)
 
-Více informací najdete v [GITLAB_CI.md](./GITLAB_CI.md).
+Více informací najdete v [HOSTINGER_DEPLOYMENT.md](./HOSTINGER_DEPLOYMENT.md).
 
-## Firebase Projekty
+## Prostředí
 
-Aplikace podporuje tři prostředí:
+Aplikace používá jedno production prostředí:
 
-- **Development** - pro testování nových funkcí
-- **Staging** - pro finální testování před production
-- **Production** - live aplikace
+- **Production** - live aplikace (yourdomain.com)
 
 ## Lokální Development
 
@@ -65,47 +67,40 @@ yarn firebase:serve
 
 ## Deployment
 
-### Development
-
-```bash
-# Deployment do development prostředí
-yarn firebase:deploy:dev
-```
-
-### Staging
-
-```bash
-# Deployment do staging prostředí
-yarn firebase:deploy:staging
-```
-
-### Production
+### Production (Hostinger via FTP)
 
 ```bash
 # Deployment do production prostředí
-yarn firebase:deploy:prod
+yarn hostinger:deploy
+```
+
+### Firebase Rules
+
+```bash
+# Deployment Firebase rules a storage
+yarn firebase:rules
 ```
 
 ## Environment Variables
 
-Vytvořte `.env.production` soubor s následujícími proměnnými:
+Vytvořte `.env.hostinger` soubor s následujícími proměnnými:
 
 ```bash
-VITE_API_KEY=your_api_key
-VITE_AUTH_DOMAIN=your_project.firebaseapp.com
-VITE_PROJECT_ID=your_project_id
-VITE_STORAGE_BUCKET=your_project.appspot.com
-VITE_MESSAGING_SENDER_ID=your_sender_id
-VITE_APP_ID=your_app_id
-VITE_MEASUREMENT_ID=your_measurement_id
-VITE_SENTRY_DSN=your_sentry_dsn
+# Hostinger FTP
+FTP_USERNAME="your_ftp_username"
+FTP_PASSWORD="your_ftp_password"
+FTP_SERVER="your_domain.com"
+FTP_PATH="/public_html"
+HOSTINGER_URL="https://yourdomain.com"
+
+# Firebase
+FIREBASE_TOKEN="your_firebase_token"
 ```
 
 ## Monitoring
 
 ### Firebase Console
 
-- **Hosting** - stav nasazení
 - **Firestore** - databáze
 - **Storage** - soubory
 - **Authentication** - uživatelé
@@ -115,6 +110,12 @@ VITE_SENTRY_DSN=your_sentry_dsn
 - **Pipelines** - stav buildů a testů
 - **Environments** - deployment historie
 - **Coverage** - pokrytí testy
+
+### Hostinger Panel
+
+- **File Manager** - soubory na serveru
+- **FTP Accounts** - FTP přístupy
+- **DNS Manager** - domény a subdomény
 
 ## Troubleshooting
 
@@ -146,22 +147,25 @@ yarn test:coverage
 
 ### Deployment Errors
 
-1. Zkontrolujte Firebase tokeny v GitLab variables
-2. Ověřte Firebase project aliasy
+1. Zkontrolujte FTP credentials v GitLab variables
+2. Ověřte FTP server adresu
 3. Zkontrolujte build artifacts v pipeline
+4. Ověřte Firebase token pro rules deployment
 
 ## Bezpečnost
 
-- Firebase tokeny jsou maskované v GitLab
-- Production deployment vyžaduje tag
+- FTP credentials jsou maskované v GitLab
+- Production deployment vyžaduje manuální potvrzení
 - Všechny deploymenty jsou manuální
 - Security scan běží automaticky
+- Firebase rules se nasazují samostatně
 
 ## Support
 
 Pro problémy s deploymentem:
 
 1. Zkontrolujte GitLab CI/CD pipeline logy
-2. Ověřte Firebase console
-3. Spusťte lokální testy
-4. Kontaktujte DevOps tým
+2. Ověřte FTP credentials
+3. Zkontrolujte Firebase console
+4. Spusťte lokální testy
+5. Kontaktujte DevOps tým
