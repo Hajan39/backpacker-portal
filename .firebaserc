@@ -1,25 +1,6 @@
 {
   "projects": {
-    "default": "backpacker-portal-dev",
-    "development": "backpacker-portal-dev",
-    "staging": "backpacker-portal-staging",
-    "production": "backpacker-portal-prod"
-  },
-  "targets": {
-    "backpacker-portal-dev": {
-      "hosting": {
-        "app": ["backpacker-portal-dev"]
-      }
-    },
-    "backpacker-portal-staging": {
-      "hosting": {
-        "app": ["backpacker-portal-staging"]
-      }
-    },
-    "backpacker-portal-prod": {
-      "hosting": {
-        "app": ["backpacker-portal-prod"]
-      }
-    }
+    "default": "backpacker-portal",
+    "development": "backpacker-portal"
   }
 }

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { Link, createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { PageLayout } from '../components/common';
 import { UserService } from '../services/user/user-service';
@@ -87,6 +87,6 @@ const CommunityPage: React.FC = () => {
   );
 };
 
-export const Route = createFileRoute('/community')({
+export const Route = createLazyFileRoute('/community')({
   component: CommunityPage,
 });

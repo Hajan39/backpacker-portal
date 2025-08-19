@@ -6,6 +6,8 @@ import { useAuth } from '../../contexts/auth/auth-context';
 import { useMessages } from '../../contexts/messages/messages-context';
 import LoginForm from '../forms/auth/login-form';
 import RegisterForm from '../forms/auth/register-form';
+import ForgotPasswordForm from '../forms/auth/forgot-password-form';
+import EmailVerificationBanner from '../forms/auth/email-verification-banner';
 import { Button } from '../ui';
 import Navigation from './navigation';
 
@@ -14,7 +16,7 @@ const Header: React.FC = () => {
   const { currentUser, logout } = useAuth();
   const { unreadCount } = useMessages();
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [authMode, setAuthMode] = useState<'login' | 'register' | 'forgot-password'>('login');
   const [showUserMenu, setShowUserMenu] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
@@ -41,13 +43,19 @@ const Header: React.FC = () => {
     setAuthMode(authMode === 'login' ? 'register' : 'login');
   };
 
-  const openAuthModal = (mode: 'login' | 'register') => {
+  const openAuthModal = (mode: 'login' | 'register' | 'forgot-password') => {
     setAuthMode(mode);
     setShowAuthModal(true);
   };
 
   const closeAuthModal = () => {
     setShowAuthModal(false);
+    // Reset to login mode when closing
+    setAuthMode('login');
+  };
+
+  const handleBackToLogin = () => {
+    setAuthMode('login');
   };
 
   const handleLogout = async () => {
@@ -325,6 +333,9 @@ const Header: React.FC = () => {
         </div>
       </header>
 
+      {/* Email Verification Banner */}
+      <EmailVerificationBanner className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2" />
+
       {/* Auth Modal */}
       {showAuthModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-600 bg-opacity-50 p-4">
@@ -352,15 +363,23 @@ const Header: React.FC = () => {
               </button>
             </div>
 
-            {authMode === 'login' ? (
+            {authMode === 'login' && (
               <LoginForm
                 onSuccess={closeAuthModal}
-                onToggleMode={toggleAuthMode}
+                onToggleMode={() => setAuthMode('register')}
+                onForgotPassword={() => setAuthMode('forgot-password')}
               />
-            ) : (
+            )}
+            {authMode === 'register' && (
               <RegisterForm
                 onSuccess={closeAuthModal}
-                onToggleMode={toggleAuthMode}
+                onToggleMode={() => setAuthMode('login')}
+              />
+            )}
+            {authMode === 'forgot-password' && (
+              <ForgotPasswordForm
+                onBackToLogin={handleBackToLogin}
+                onSuccess={closeAuthModal}
               />
             )}
           </div>

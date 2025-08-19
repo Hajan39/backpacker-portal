@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Input } from '../components/ui';
 import { useAuth } from '../contexts/auth/auth-context';
@@ -9,7 +9,7 @@ import { UserService } from '../services/user/user-service';
 import { VehiclesService } from '../services/vehicles/vehicles-service';
 import type { Message } from '../types/messages';
 
-export const Route = createFileRoute('/messages')({
+export const Route = createLazyFileRoute('/messages')({
   component: MessagesPage,
 });
 

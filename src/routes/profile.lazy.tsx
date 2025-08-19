@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { PageLayout } from '../components/common';
 import ProfileForm from '../components/forms/user/profile-form';
@@ -29,6 +29,6 @@ const ProfilePage: React.FC = () => {
   );
 };
 
-export const Route = createFileRoute('/profile')({
+export const Route = createLazyFileRoute('/profile')({
   component: ProfilePage,
 });

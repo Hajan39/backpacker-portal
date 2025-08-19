@@ -8,52 +8,66 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
+import { createFileRoute } from '@tanstack/react-router'
+
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
-import { Route as TravelRouteImport } from './routes/travel'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as JobsRouteImport } from './routes/jobs'
-import { Route as CommunityRouteImport } from './routes/community'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as VehiclesIndexRouteImport } from './routes/vehicles/index'
-import { Route as JobsIndexRouteImport } from './routes/jobs/index'
-import { Route as VehiclesMyRouteImport } from './routes/vehicles/my'
-import { Route as VehiclesCreateRouteImport } from './routes/vehicles/create'
 import { Route as VehiclesVehicleIdRouteImport } from './routes/vehicles/$vehicleId'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
 import { Route as TravelPlanIdRouteImport } from './routes/travel.$planId'
-import { Route as JobsMyRouteImport } from './routes/jobs/my'
-import { Route as JobsCreateRouteImport } from './routes/jobs/create'
 import { Route as JobsLayoutRouteImport } from './routes/jobs/_layout'
 import { Route as JobsJobIdRouteImport } from './routes/jobs/$jobId'
 import { Route as CommunityUidRouteImport } from './routes/community.$uid'
 import { Route as VehiclesVehicleIdEditRouteImport } from './routes/vehicles/$vehicleId.edit'
 
-const VehiclesRoute = VehiclesRouteImport.update({
-  id: '/vehicles',
-  path: '/vehicles',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TravelRoute = TravelRouteImport.update({
+const TravelLazyRouteImport = createFileRoute('/travel')()
+const SettingsLazyRouteImport = createFileRoute('/settings')()
+const ProfileLazyRouteImport = createFileRoute('/profile')()
+const MessagesLazyRouteImport = createFileRoute('/messages')()
+const FeedbackLazyRouteImport = createFileRoute('/feedback')()
+const CommunityLazyRouteImport = createFileRoute('/community')()
+const IndexLazyRouteImport = createFileRoute('/')()
+const VehiclesIndexLazyRouteImport = createFileRoute('/vehicles/')()
+const JobsIndexLazyRouteImport = createFileRoute('/jobs/')()
+const VehiclesMyLazyRouteImport = createFileRoute('/vehicles/my')()
+const VehiclesCreateLazyRouteImport = createFileRoute('/vehicles/create')()
+const JobsMyLazyRouteImport = createFileRoute('/jobs/my')()
+const JobsCreateLazyRouteImport = createFileRoute('/jobs/create')()
+
+const TravelLazyRoute = TravelLazyRouteImport.update({
   id: '/travel',
   path: '/travel',
   getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
+} as any).lazy(() => import('./routes/travel.lazy').then((d) => d.Route))
+const SettingsLazyRoute = SettingsLazyRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
+} as any).lazy(() => import('./routes/settings.lazy').then((d) => d.Route))
+const ProfileLazyRoute = ProfileLazyRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => rootRouteImport,
-} as any)
-const MessagesRoute = MessagesRouteImport.update({
+} as any).lazy(() => import('./routes/profile.lazy').then((d) => d.Route))
+const MessagesLazyRoute = MessagesLazyRouteImport.update({
   id: '/messages',
   path: '/messages',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/messages.lazy').then((d) => d.Route))
+const FeedbackLazyRoute = FeedbackLazyRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/feedback.lazy').then((d) => d.Route))
+const CommunityLazyRoute = CommunityLazyRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/community.lazy').then((d) => d.Route))
+const VehiclesRoute = VehiclesRouteImport.update({
+  id: '/vehicles',
+  path: '/vehicles',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JobsRoute = JobsRouteImport.update({
@@ -61,36 +75,45 @@ const JobsRoute = JobsRouteImport.update({
   path: '/jobs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CommunityRoute = CommunityRouteImport.update({
-  id: '/community',
-  path: '/community',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndexRoute = IndexRouteImport.update({
+const IndexLazyRoute = IndexLazyRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
-const VehiclesIndexRoute = VehiclesIndexRouteImport.update({
+} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
+const VehiclesIndexLazyRoute = VehiclesIndexLazyRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => VehiclesRoute,
-} as any)
-const JobsIndexRoute = JobsIndexRouteImport.update({
+} as any).lazy(() =>
+  import('./routes/vehicles/index.lazy').then((d) => d.Route),
+)
+const JobsIndexLazyRoute = JobsIndexLazyRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => JobsRoute,
-} as any)
-const VehiclesMyRoute = VehiclesMyRouteImport.update({
+} as any).lazy(() => import('./routes/jobs/index.lazy').then((d) => d.Route))
+const VehiclesMyLazyRoute = VehiclesMyLazyRouteImport.update({
   id: '/my',
   path: '/my',
   getParentRoute: () => VehiclesRoute,
-} as any)
-const VehiclesCreateRoute = VehiclesCreateRouteImport.update({
+} as any).lazy(() => import('./routes/vehicles/my.lazy').then((d) => d.Route))
+const VehiclesCreateLazyRoute = VehiclesCreateLazyRouteImport.update({
   id: '/create',
   path: '/create',
   getParentRoute: () => VehiclesRoute,
-} as any)
+} as any).lazy(() =>
+  import('./routes/vehicles/create.lazy').then((d) => d.Route),
+)
+const JobsMyLazyRoute = JobsMyLazyRouteImport.update({
+  id: '/my',
+  path: '/my',
+  getParentRoute: () => JobsRoute,
+} as any).lazy(() => import('./routes/jobs/my.lazy').then((d) => d.Route))
+const JobsCreateLazyRoute = JobsCreateLazyRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => JobsRoute,
+} as any).lazy(() => import('./routes/jobs/create.lazy').then((d) => d.Route))
 const VehiclesVehicleIdRoute = VehiclesVehicleIdRouteImport.update({
   id: '/$vehicleId',
   path: '/$vehicleId',
@@ -104,17 +127,7 @@ const UsersUidRoute = UsersUidRouteImport.update({
 const TravelPlanIdRoute = TravelPlanIdRouteImport.update({
   id: '/$planId',
   path: '/$planId',
-  getParentRoute: () => TravelRoute,
-} as any)
-const JobsMyRoute = JobsMyRouteImport.update({
-  id: '/my',
-  path: '/my',
-  getParentRoute: () => JobsRoute,
-} as any)
-const JobsCreateRoute = JobsCreateRouteImport.update({
-  id: '/create',
-  path: '/create',
-  getParentRoute: () => JobsRoute,
+  getParentRoute: () => TravelLazyRoute,
 } as any)
 const JobsLayoutRoute = JobsLayoutRouteImport.update({
   id: '/_layout',
@@ -128,7 +141,7 @@ const JobsJobIdRoute = JobsJobIdRouteImport.update({
 const CommunityUidRoute = CommunityUidRouteImport.update({
   id: '/$uid',
   path: '/$uid',
-  getParentRoute: () => CommunityRoute,
+  getParentRoute: () => CommunityLazyRoute,
 } as any)
 const VehiclesVehicleIdEditRoute = VehiclesVehicleIdEditRouteImport.update({
   id: '/edit',
@@ -137,89 +150,93 @@ const VehiclesVehicleIdEditRoute = VehiclesVehicleIdEditRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/community': typeof CommunityRouteWithChildren
+  '/': typeof IndexLazyRoute
   '/jobs': typeof JobsLayoutRoute
-  '/messages': typeof MessagesRoute
-  '/profile': typeof ProfileRoute
-  '/settings': typeof SettingsRoute
-  '/travel': typeof TravelRouteWithChildren
   '/vehicles': typeof VehiclesRouteWithChildren
+  '/community': typeof CommunityLazyRouteWithChildren
+  '/feedback': typeof FeedbackLazyRoute
+  '/messages': typeof MessagesLazyRoute
+  '/profile': typeof ProfileLazyRoute
+  '/settings': typeof SettingsLazyRoute
+  '/travel': typeof TravelLazyRouteWithChildren
   '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
-  '/jobs/create': typeof JobsCreateRoute
-  '/jobs/my': typeof JobsMyRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
-  '/vehicles/create': typeof VehiclesCreateRoute
-  '/vehicles/my': typeof VehiclesMyRoute
-  '/jobs/': typeof JobsIndexRoute
-  '/vehicles/': typeof VehiclesIndexRoute
+  '/jobs/create': typeof JobsCreateLazyRoute
+  '/jobs/my': typeof JobsMyLazyRoute
+  '/vehicles/create': typeof VehiclesCreateLazyRoute
+  '/vehicles/my': typeof VehiclesMyLazyRoute
+  '/jobs/': typeof JobsIndexLazyRoute
+  '/vehicles/': typeof VehiclesIndexLazyRoute
   '/vehicles/$vehicleId/edit': typeof VehiclesVehicleIdEditRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/community': typeof CommunityRouteWithChildren
-  '/messages': typeof MessagesRoute
-  '/profile': typeof ProfileRoute
-  '/settings': typeof SettingsRoute
-  '/travel': typeof TravelRouteWithChildren
+  '/': typeof IndexLazyRoute
+  '/community': typeof CommunityLazyRouteWithChildren
+  '/feedback': typeof FeedbackLazyRoute
+  '/messages': typeof MessagesLazyRoute
+  '/profile': typeof ProfileLazyRoute
+  '/settings': typeof SettingsLazyRoute
+  '/travel': typeof TravelLazyRouteWithChildren
   '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
-  '/jobs': typeof JobsIndexRoute
-  '/jobs/create': typeof JobsCreateRoute
-  '/jobs/my': typeof JobsMyRoute
+  '/jobs': typeof JobsIndexLazyRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
-  '/vehicles/create': typeof VehiclesCreateRoute
-  '/vehicles/my': typeof VehiclesMyRoute
-  '/vehicles': typeof VehiclesIndexRoute
+  '/jobs/create': typeof JobsCreateLazyRoute
+  '/jobs/my': typeof JobsMyLazyRoute
+  '/vehicles/create': typeof VehiclesCreateLazyRoute
+  '/vehicles/my': typeof VehiclesMyLazyRoute
+  '/vehicles': typeof VehiclesIndexLazyRoute
   '/vehicles/$vehicleId/edit': typeof VehiclesVehicleIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/community': typeof CommunityRouteWithChildren
+  '/': typeof IndexLazyRoute
   '/jobs': typeof JobsRouteWithChildren
-  '/messages': typeof MessagesRoute
-  '/profile': typeof ProfileRoute
-  '/settings': typeof SettingsRoute
-  '/travel': typeof TravelRouteWithChildren
   '/vehicles': typeof VehiclesRouteWithChildren
+  '/community': typeof CommunityLazyRouteWithChildren
+  '/feedback': typeof FeedbackLazyRoute
+  '/messages': typeof MessagesLazyRoute
+  '/profile': typeof ProfileLazyRoute
+  '/settings': typeof SettingsLazyRoute
+  '/travel': typeof TravelLazyRouteWithChildren
   '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs/_layout': typeof JobsLayoutRoute
-  '/jobs/create': typeof JobsCreateRoute
-  '/jobs/my': typeof JobsMyRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
-  '/vehicles/create': typeof VehiclesCreateRoute
-  '/vehicles/my': typeof VehiclesMyRoute
-  '/jobs/': typeof JobsIndexRoute
-  '/vehicles/': typeof VehiclesIndexRoute
+  '/jobs/create': typeof JobsCreateLazyRoute
+  '/jobs/my': typeof JobsMyLazyRoute
+  '/vehicles/create': typeof VehiclesCreateLazyRoute
+  '/vehicles/my': typeof VehiclesMyLazyRoute
+  '/jobs/': typeof JobsIndexLazyRoute
+  '/vehicles/': typeof VehiclesIndexLazyRoute
   '/vehicles/$vehicleId/edit': typeof VehiclesVehicleIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/community'
     | '/jobs'
+    | '/vehicles'
+    | '/community'
+    | '/feedback'
     | '/messages'
     | '/profile'
     | '/settings'
     | '/travel'
-    | '/vehicles'
     | '/community/$uid'
     | '/jobs/$jobId'
-    | '/jobs/create'
-    | '/jobs/my'
     | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
+    | '/jobs/create'
+    | '/jobs/my'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/jobs/'
@@ -229,6 +246,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/community'
+    | '/feedback'
     | '/messages'
     | '/profile'
     | '/settings'
@@ -236,11 +254,11 @@ export interface FileRouteTypes {
     | '/community/$uid'
     | '/jobs/$jobId'
     | '/jobs'
-    | '/jobs/create'
-    | '/jobs/my'
     | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
+    | '/jobs/create'
+    | '/jobs/my'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/vehicles'
@@ -248,21 +266,22 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/community'
     | '/jobs'
+    | '/vehicles'
+    | '/community'
+    | '/feedback'
     | '/messages'
     | '/profile'
     | '/settings'
     | '/travel'
-    | '/vehicles'
     | '/community/$uid'
     | '/jobs/$jobId'
     | '/jobs/_layout'
-    | '/jobs/create'
-    | '/jobs/my'
     | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
+    | '/jobs/create'
+    | '/jobs/my'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/jobs/'
@@ -271,52 +290,67 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  CommunityRoute: typeof CommunityRouteWithChildren
+  IndexLazyRoute: typeof IndexLazyRoute
   JobsRoute: typeof JobsRouteWithChildren
-  MessagesRoute: typeof MessagesRoute
-  ProfileRoute: typeof ProfileRoute
-  SettingsRoute: typeof SettingsRoute
-  TravelRoute: typeof TravelRouteWithChildren
   VehiclesRoute: typeof VehiclesRouteWithChildren
+  CommunityLazyRoute: typeof CommunityLazyRouteWithChildren
+  FeedbackLazyRoute: typeof FeedbackLazyRoute
+  MessagesLazyRoute: typeof MessagesLazyRoute
+  ProfileLazyRoute: typeof ProfileLazyRoute
+  SettingsLazyRoute: typeof SettingsLazyRoute
+  TravelLazyRoute: typeof TravelLazyRouteWithChildren
   UsersUidRoute: typeof UsersUidRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/vehicles': {
-      id: '/vehicles'
-      path: '/vehicles'
-      fullPath: '/vehicles'
-      preLoaderRoute: typeof VehiclesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/travel': {
       id: '/travel'
       path: '/travel'
       fullPath: '/travel'
-      preLoaderRoute: typeof TravelRouteImport
+      preLoaderRoute: typeof TravelLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
+      preLoaderRoute: typeof SettingsLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
       id: '/profile'
       path: '/profile'
       fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
+      preLoaderRoute: typeof ProfileLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/messages': {
       id: '/messages'
       path: '/messages'
       fullPath: '/messages'
-      preLoaderRoute: typeof MessagesRouteImport
+      preLoaderRoute: typeof MessagesLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vehicles': {
+      id: '/vehicles'
+      path: '/vehicles'
+      fullPath: '/vehicles'
+      preLoaderRoute: typeof VehiclesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jobs': {
@@ -326,47 +360,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JobsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/community': {
-      id: '/community'
-      path: '/community'
-      fullPath: '/community'
-      preLoaderRoute: typeof CommunityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof IndexLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vehicles/': {
       id: '/vehicles/'
       path: '/'
       fullPath: '/vehicles/'
-      preLoaderRoute: typeof VehiclesIndexRouteImport
+      preLoaderRoute: typeof VehiclesIndexLazyRouteImport
       parentRoute: typeof VehiclesRoute
     }
     '/jobs/': {
       id: '/jobs/'
       path: '/'
       fullPath: '/jobs/'
-      preLoaderRoute: typeof JobsIndexRouteImport
+      preLoaderRoute: typeof JobsIndexLazyRouteImport
       parentRoute: typeof JobsRoute
     }
     '/vehicles/my': {
       id: '/vehicles/my'
       path: '/my'
       fullPath: '/vehicles/my'
-      preLoaderRoute: typeof VehiclesMyRouteImport
+      preLoaderRoute: typeof VehiclesMyLazyRouteImport
       parentRoute: typeof VehiclesRoute
     }
     '/vehicles/create': {
       id: '/vehicles/create'
       path: '/create'
       fullPath: '/vehicles/create'
-      preLoaderRoute: typeof VehiclesCreateRouteImport
+      preLoaderRoute: typeof VehiclesCreateLazyRouteImport
       parentRoute: typeof VehiclesRoute
+    }
+    '/jobs/my': {
+      id: '/jobs/my'
+      path: '/my'
+      fullPath: '/jobs/my'
+      preLoaderRoute: typeof JobsMyLazyRouteImport
+      parentRoute: typeof JobsRoute
+    }
+    '/jobs/create': {
+      id: '/jobs/create'
+      path: '/create'
+      fullPath: '/jobs/create'
+      preLoaderRoute: typeof JobsCreateLazyRouteImport
+      parentRoute: typeof JobsRoute
     }
     '/vehicles/$vehicleId': {
       id: '/vehicles/$vehicleId'
@@ -387,21 +428,7 @@ declare module '@tanstack/react-router' {
       path: '/$planId'
       fullPath: '/travel/$planId'
       preLoaderRoute: typeof TravelPlanIdRouteImport
-      parentRoute: typeof TravelRoute
-    }
-    '/jobs/my': {
-      id: '/jobs/my'
-      path: '/my'
-      fullPath: '/jobs/my'
-      preLoaderRoute: typeof JobsMyRouteImport
-      parentRoute: typeof JobsRoute
-    }
-    '/jobs/create': {
-      id: '/jobs/create'
-      path: '/create'
-      fullPath: '/jobs/create'
-      preLoaderRoute: typeof JobsCreateRouteImport
-      parentRoute: typeof JobsRoute
+      parentRoute: typeof TravelLazyRoute
     }
     '/jobs/_layout': {
       id: '/jobs/_layout'
@@ -422,7 +449,7 @@ declare module '@tanstack/react-router' {
       path: '/$uid'
       fullPath: '/community/$uid'
       preLoaderRoute: typeof CommunityUidRouteImport
-      parentRoute: typeof CommunityRoute
+      parentRoute: typeof CommunityLazyRoute
     }
     '/vehicles/$vehicleId/edit': {
       id: '/vehicles/$vehicleId/edit'
@@ -434,46 +461,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface CommunityRouteChildren {
-  CommunityUidRoute: typeof CommunityUidRoute
-}
-
-const CommunityRouteChildren: CommunityRouteChildren = {
-  CommunityUidRoute: CommunityUidRoute,
-}
-
-const CommunityRouteWithChildren = CommunityRoute._addFileChildren(
-  CommunityRouteChildren,
-)
-
 interface JobsRouteChildren {
   JobsJobIdRoute: typeof JobsJobIdRoute
   JobsLayoutRoute: typeof JobsLayoutRoute
-  JobsCreateRoute: typeof JobsCreateRoute
-  JobsMyRoute: typeof JobsMyRoute
-  JobsIndexRoute: typeof JobsIndexRoute
+  JobsCreateLazyRoute: typeof JobsCreateLazyRoute
+  JobsMyLazyRoute: typeof JobsMyLazyRoute
+  JobsIndexLazyRoute: typeof JobsIndexLazyRoute
 }
 
 const JobsRouteChildren: JobsRouteChildren = {
   JobsJobIdRoute: JobsJobIdRoute,
   JobsLayoutRoute: JobsLayoutRoute,
-  JobsCreateRoute: JobsCreateRoute,
-  JobsMyRoute: JobsMyRoute,
-  JobsIndexRoute: JobsIndexRoute,
+  JobsCreateLazyRoute: JobsCreateLazyRoute,
+  JobsMyLazyRoute: JobsMyLazyRoute,
+  JobsIndexLazyRoute: JobsIndexLazyRoute,
 }
 
 const JobsRouteWithChildren = JobsRoute._addFileChildren(JobsRouteChildren)
-
-interface TravelRouteChildren {
-  TravelPlanIdRoute: typeof TravelPlanIdRoute
-}
-
-const TravelRouteChildren: TravelRouteChildren = {
-  TravelPlanIdRoute: TravelPlanIdRoute,
-}
-
-const TravelRouteWithChildren =
-  TravelRoute._addFileChildren(TravelRouteChildren)
 
 interface VehiclesVehicleIdRouteChildren {
   VehiclesVehicleIdEditRoute: typeof VehiclesVehicleIdEditRoute
@@ -488,31 +492,56 @@ const VehiclesVehicleIdRouteWithChildren =
 
 interface VehiclesRouteChildren {
   VehiclesVehicleIdRoute: typeof VehiclesVehicleIdRouteWithChildren
-  VehiclesCreateRoute: typeof VehiclesCreateRoute
-  VehiclesMyRoute: typeof VehiclesMyRoute
-  VehiclesIndexRoute: typeof VehiclesIndexRoute
+  VehiclesCreateLazyRoute: typeof VehiclesCreateLazyRoute
+  VehiclesMyLazyRoute: typeof VehiclesMyLazyRoute
+  VehiclesIndexLazyRoute: typeof VehiclesIndexLazyRoute
 }
 
 const VehiclesRouteChildren: VehiclesRouteChildren = {
   VehiclesVehicleIdRoute: VehiclesVehicleIdRouteWithChildren,
-  VehiclesCreateRoute: VehiclesCreateRoute,
-  VehiclesMyRoute: VehiclesMyRoute,
-  VehiclesIndexRoute: VehiclesIndexRoute,
+  VehiclesCreateLazyRoute: VehiclesCreateLazyRoute,
+  VehiclesMyLazyRoute: VehiclesMyLazyRoute,
+  VehiclesIndexLazyRoute: VehiclesIndexLazyRoute,
 }
 
 const VehiclesRouteWithChildren = VehiclesRoute._addFileChildren(
   VehiclesRouteChildren,
 )
 
+interface CommunityLazyRouteChildren {
+  CommunityUidRoute: typeof CommunityUidRoute
+}
+
+const CommunityLazyRouteChildren: CommunityLazyRouteChildren = {
+  CommunityUidRoute: CommunityUidRoute,
+}
+
+const CommunityLazyRouteWithChildren = CommunityLazyRoute._addFileChildren(
+  CommunityLazyRouteChildren,
+)
+
+interface TravelLazyRouteChildren {
+  TravelPlanIdRoute: typeof TravelPlanIdRoute
+}
+
+const TravelLazyRouteChildren: TravelLazyRouteChildren = {
+  TravelPlanIdRoute: TravelPlanIdRoute,
+}
+
+const TravelLazyRouteWithChildren = TravelLazyRoute._addFileChildren(
+  TravelLazyRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  CommunityRoute: CommunityRouteWithChildren,
+  IndexLazyRoute: IndexLazyRoute,
   JobsRoute: JobsRouteWithChildren,
-  MessagesRoute: MessagesRoute,
-  ProfileRoute: ProfileRoute,
-  SettingsRoute: SettingsRoute,
-  TravelRoute: TravelRouteWithChildren,
   VehiclesRoute: VehiclesRouteWithChildren,
+  CommunityLazyRoute: CommunityLazyRouteWithChildren,
+  FeedbackLazyRoute: FeedbackLazyRoute,
+  MessagesLazyRoute: MessagesLazyRoute,
+  ProfileLazyRoute: ProfileLazyRoute,
+  SettingsLazyRoute: SettingsLazyRoute,
+  TravelLazyRoute: TravelLazyRouteWithChildren,
   UsersUidRoute: UsersUidRoute,
 }
 export const routeTree = rootRouteImport

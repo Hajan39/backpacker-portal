@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from '@tanstack/react-router';
 import { PageLayout } from '../components/common';
 
 const SettingsPage: React.FC = () => {
@@ -15,6 +15,6 @@ const SettingsPage: React.FC = () => {
   );
 };
 
-export const Route = createFileRoute('/settings')({
+export const Route = createLazyFileRoute('/settings')({
   component: SettingsPage,
 });

@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useNavigate, createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { PageLayout } from '../components/common';
 import { Button, Input, TagsInput } from '../components/ui';
@@ -173,6 +173,6 @@ const TravelPage: React.FC = () => {
   );
 };
 
-export const Route = createFileRoute('/travel')({
+export const Route = createLazyFileRoute('/travel')({
   component: TravelPage,
 });

@@ -1,200 +1,220 @@
 {
-  "brand": {
-    "name": "Backpacker Portal"
-  },
-  "auth": {
-    "signIn": "Přihlášení",
-    "signUp": "Registrace",
-    "signOut": "Odhlášení",
-    "email": "Email",
-    "password": "Heslo",
-    "confirmPassword": "Potvrdit heslo",
-    "emailPlaceholder": "Zadejte váš email",
-    "passwordPlaceholder": "Zadejte vaše heslo",
-    "confirmPasswordPlaceholder": "Potvrďte vaše heslo",
-    "signInDescription": "Přihlaste se ke svému účtu pro přístup k exkluzivním funkcím",
-    "signUpDescription": "Vytvořte si účet a začněte svou backpackerskou cestu",
-    "orContinueWith": "Nebo pokračujte pomocí",
-    "signInWithGoogle": "Pokračovat s Google",
-    "noAccount": "Nemáte účet?",
-    "alreadyHaveAccount": "Již máte účet?"
-  },
-  "navigation": {
-    "jobs": "Práce",
-    "vehicles": "Market",
-    "travel": "Cestování",
-    "community": "Komunita",
-    "myVehicles": "Moje vozidla"
-  },
-  "community": {
-    "title": "Komunita",
-    "description": "Propojte se s dalšími backpackery",
-    "noProfiles": "Zatím žádné veřejné profily."
-  },
-  "user": {
-    "profile": "Uživatelský profil",
-    "myProfile": "Můj profil",
-    "settings": "Nastavení"
-  },
-  "profile": {
-    "editProfile": "Upravit profil",
-    "createProfile": "Vytvořit profil",
-    "updateProfile": "Aktualizovat profil",
-    "profileDescription": "Dokončete svůj profil a spojte se s dalšími backpackery a objevte nové příležitosti.",
-    "noProfile": "Zatím žádný profil",
-    "createProfilePrompt": "Vytvořte si profil a začněte svou backpackerskou cestu.",
-    "basicInfo": "Základní informace",
-    "firstName": "Křestní jméno",
-    "lastName": "Příjmení",
-    "displayName": "Zobrazované jméno",
-    "bio": "O mně",
-    "location": "Poloha",
-    "nationality": "Národnost",
-    "dateOfBirth": "Datum narození",
-    "travelExperience": "Cestovatelské zkušenosti",
-    "firstNamePlaceholder": "Zadejte své křestní jméno",
-    "lastNamePlaceholder": "Zadejte své příjmení",
-    "displayNamePlaceholder": "Jak vás uvidí ostatní",
-    "bioPlaceholder": "Řekněte nám o sobě a svých cestovatelských snech...",
-    "locationPlaceholder": "Současné město nebo země",
-    "nationalityPlaceholder": "Vaše národnost",
-    "experienceBeginner": "Začátečník",
-    "experienceIntermediate": "Pokročilý",
-    "experienceExpert": "Expert",
-    "languages": "Jazyky",
-    "addLanguage": "Přidat jazyk",
-    "languagePlaceholder": "např. Angličtina, Španělština",
-    "interests": "Zájmy",
-    "addInterest": "Přidat zájem",
-    "interestPlaceholder": "např. Turistika, Fotografie",
-    "socialMedia": "Sociální sítě",
-    "privacy": "Nastavení soukromí",
-    "makeProfilePublic": "Zviditelnit můj profil ostatním backpackerům",
-    "profileInfo": "Informace o profilu",
-    "profileVisibility": "Viditelnost profilu",
-    "public": "Veřejný",
-    "private": "Soukromý",
-    "memberSince": "Člen od"
-  },
-  "common": {
-    "remove": "Odebrat",
-    "cancel": "Zrušit",
-    "save": "Uložit",
-    "edit": "Upravit",
-    "delete": "Smazat"
-  },
-  "homepage": {
-    "hero": {
-      "title": "Váš Ultimátní Backpackerský Průvodce",
-      "subtitle": "Najděte práci, spojte se s cestovateli a objevte zdroje pro vaše další dobrodružství - vše na jednom místě",
-      "getStarted": "Začít",
-      "learnMore": "Zjistit více"
-    },
-    "features": {
-      "title": "Vše Co Potřebujete Pro Vaši Cestu",
-      "subtitle": "Objevte příležitosti, spojte se s fellow cestovateli a získejte přístup k důležitým zdrojům",
-      "jobs": {
-        "title": "Pracovní Příležitosti",
-        "description": "Najděte sezónní práce, working holiday pozice a vzdálené pracovní příležitosti po celém světě",
-        "cta": "Procházet práce"
-      },
-      "community": {
-        "title": "Cestovatelská Komunita",
-        "description": "Spojte se s podobně smýšlejícími cestovateli, sdílejte zkušenosti a najděte cestovní společníky",
-        "cta": "Připojit se ke komunitě"
-      },
-      "resources": {
-        "title": "Cestovní Zdroje",
-        "description": "Přístup k průvodcům, visa informacím, rozpočtovým nástrojům a základním cestovním tipům",
-        "cta": "Prozkoumat zdroje"
-      }
-    },
-    "stats": {
-      "title": "Připojte se k tisícům cestovatelů",
-      "countries": "Zemí",
-      "jobs": "Pracovních příležitostí",
-      "travelers": "Aktivních cestovatelů",
-      "support": "Podpora"
-    },
-    "cta": {
-      "title": "Připraveni začít vaše dobrodružství?",
-      "subtitle": "Připojte se k naší komunitě a objevte nekonečné možnosti pro vaši backpackerskou cestu",
-      "button": "Registrovat se nyní"
-    }
-  },
-  "jobs": {
-    "my": {
-      "title": "Moje nabídky práce",
-      "menu": "Moje nabídky práce",
-      "empty": "Zatím nemáte žádné nabídky práce.",
-      "manage": "Spravovat nabídku"
-    },
-    "create": {
-      "new": "Vytvořit nabídku"
-    },
-    "title": "Pracovní příležitosti",
-    "description": "Objevte pracovní příležitosti perfektní pro backpackery a cestovatele po celém světě",
-    "searchPlaceholder": "Hledat práce, lokace nebo společnosti...",
-    "search": "Hledat",
-    "viewDetails": "Zobrazit detaily",
-    "filters": {
-      "title": "Filtrovat práce",
-      "location": "Lokace",
-      "category": "Kategorie",
-      "duration": "Délka",
-      "accommodation": "Ubytování",
-      "allLocations": "Všechny lokace",
-      "allCategories": "Všechny kategorie",
-      "allDurations": "Všechny délky",
-      "any": "Jakékoliv"
-    },
-    "noMoreResults": "Žádné další nabídky práce",
-    "noMoreResultsDescription": "Dosáhli jste konce aktuálních nabídek práce. Vytvořte upozornění pro oznámení o nových příležitostech.",
-    "createAlert": "Vytvořit upozornění na práci"
-  },
-  "vehicles": {
-    "my": {
-      "title": "Moje vozidla",
-      "empty": "Zatím nemáte žádná vozidla.",
-      "mileage": "Kilometry",
-      "listForSale": "Vystavit na prodej",
-      "takeOffSale": "Stáhnout z prodeje",
-      "publish": "Zveřejnit",
-      "public": "Veřejné"
-    },
-    "edit": {
-      "title": "Upravit vozidlo",
-      "notFound": "Vozidlo nebylo nalezeno."
-    },
-    "market": {
-      "title": "Market s vozidly",
-      "listingId": "Inzerát"
-    },
-    "actions": {
-      "create": "Přidat vozidlo"
-    },
-    "create": {
-      "title": "Přidat vozidlo"
-    },
-    "form": {
-      "title": "Název",
-      "make": "Značka",
-      "model": "Model",
-      "year": "Rok",
-      "mileage": "Kilometry (km)",
-      "location": "Lokace",
-      "description": "Popis"
-    },
-    "tooltips": {
-      "publish": "Zpřístupní vozidlo ostatním. Nejde o prodejní inzerát.",
-      "listForSale": "Vytvoří prodejní inzerát s cenou a zahájí prodejní proces."
-    },
-    "listModal": {
-      "title": "Vystavit vozidlo na prodej",
-      "price": "Cena",
-      "currency": "Měna (ISO)",
-      "confirm": "Vystavit",
-      "hint": "Vytvořením inzerátu zahájíte prodej. Převod vyžaduje potvrzení obou stran."
-    }
-  }
+	"brand": {
+		"name": "Backpacker Portal"
+	},
+	"auth": {
+		"signIn": "Přihlášení",
+		"signUp": "Registrace",
+		"signOut": "Odhlášení",
+		"email": "Email",
+		"password": "Heslo",
+		"confirmPassword": "Potvrdit heslo",
+		"emailPlaceholder": "Zadejte váš email",
+		"passwordPlaceholder": "Zadejte vaše heslo",
+		"confirmPasswordPlaceholder": "Potvrďte vaše heslo",
+		"signInDescription": "Přihlaste se ke svému účtu pro přístup k exkluzivním funkcím",
+		"signUpDescription": "Vytvořte si účet a začněte svou backpackerskou cestu",
+		"orContinueWith": "Nebo pokračujte pomocí",
+		"signInWithGoogle": "Pokračovat s Google",
+		"noAccount": "Nemáte účet?",
+		"alreadyHaveAccount": "Již máte účet?",
+		"verifyEmailTitle": "Ověřte svůj email",
+		"verifyEmailDescription": "Prosím zkontrolujte svůj email a klikněte na ověřovací odkaz pro dokončení nastavení účtu.",
+		"verificationEmailSent": "Ověřovací email byl úspěšně odeslán!",
+		"verificationEmailError": "Nepodařilo se odeslat ověřovací email. Zkuste to prosím znovu.",
+		"resendVerificationEmail": "Znovu odeslat email",
+		"refreshStatus": "Obnovit stav",
+		"tooManyAttempts": "Příliš mnoho pokusů o přihlášení. Zkuste to prosím později.",
+		"tryAgainIn": "Zkuste to znovu za {time}",
+		"remainingAttempts": "Zbývající pokusy: {count}",
+		"forgotPassword": "Zapomněli jste heslo?",
+		"forgotPasswordDescription": "Zadejte svůj email a pošleme vám odkaz pro obnovení hesla.",
+		"sendResetEmail": "Poslat email pro obnovení",
+		"passwordResetEmailSent": "Email pro obnovení hesla odeslán",
+		"passwordResetEmailDescription": "Zkontrolujte svůj email pro odkaz na obnovení hesla. Pokud se neobjeví do několika minut, zkontrolujte složku spam.",
+		"passwordResetError": "Nepodařilo se odeslat email pro obnovení hesla. Zkuste to prosím znovu.",
+		"backToLogin": "Zpět na přihlášení",
+		"timeoutWarning": "Vaše session vyprší za {time}",
+		"timeoutDescription": "Klikněte 'Prodloužit session' pro zůstání přihlášení, nebo 'Odhlásit se nyní' pro okamžité odhlášení.",
+		"extendSession": "Prodloužit session",
+		"logoutNow": "Odhlásit se nyní"
+	},
+	"navigation": {
+		"jobs": "Práce",
+		"vehicles": "Market",
+		"travel": "Cestování",
+		"community": "Komunita",
+		"myVehicles": "Moje vozidla"
+	},
+	"community": {
+		"title": "Komunita",
+		"description": "Propojte se s dalšími backpackery",
+		"noProfiles": "Zatím žádné veřejné profily."
+	},
+	"user": {
+		"profile": "Uživatelský profil",
+		"myProfile": "Můj profil",
+		"settings": "Nastavení"
+	},
+	"profile": {
+		"editProfile": "Upravit profil",
+		"createProfile": "Vytvořit profil",
+		"updateProfile": "Aktualizovat profil",
+		"profileDescription": "Dokončete svůj profil a spojte se s dalšími backpackery a objevte nové příležitosti.",
+		"noProfile": "Zatím žádný profil",
+		"createProfilePrompt": "Vytvořte si profil a začněte svou backpackerskou cestu.",
+		"basicInfo": "Základní informace",
+		"firstName": "Křestní jméno",
+		"lastName": "Příjmení",
+		"displayName": "Zobrazované jméno",
+		"bio": "O mně",
+		"location": "Poloha",
+		"nationality": "Národnost",
+		"dateOfBirth": "Datum narození",
+		"travelExperience": "Cestovatelské zkušenosti",
+		"firstNamePlaceholder": "Zadejte své křestní jméno",
+		"lastNamePlaceholder": "Zadejte své příjmení",
+		"displayNamePlaceholder": "Jak vás uvidí ostatní",
+		"bioPlaceholder": "Řekněte nám o sobě a svých cestovatelských snech...",
+		"locationPlaceholder": "Současné město nebo země",
+		"nationalityPlaceholder": "Vaše národnost",
+		"experienceBeginner": "Začátečník",
+		"experienceIntermediate": "Pokročilý",
+		"experienceExpert": "Expert",
+		"languages": "Jazyky",
+		"addLanguage": "Přidat jazyk",
+		"languagePlaceholder": "např. Angličtina, Španělština",
+		"interests": "Zájmy",
+		"addInterest": "Přidat zájem",
+		"interestPlaceholder": "např. Turistika, Fotografie",
+		"socialMedia": "Sociální sítě",
+		"privacy": "Nastavení soukromí",
+		"makeProfilePublic": "Zviditelnit můj profil ostatním backpackerům",
+		"profileInfo": "Informace o profilu",
+		"profileVisibility": "Viditelnost profilu",
+		"public": "Veřejný",
+		"private": "Soukromý",
+		"memberSince": "Člen od"
+	},
+	"common": {
+		"remove": "Odebrat",
+		"cancel": "Zrušit",
+		"save": "Uložit",
+		"edit": "Upravit",
+		"delete": "Smazat"
+	},
+	"homepage": {
+		"hero": {
+			"title": "Váš Ultimátní Backpackerský Průvodce",
+			"subtitle": "Najděte práci, spojte se s cestovateli a objevte zdroje pro vaše další dobrodružství - vše na jednom místě",
+			"getStarted": "Začít",
+			"learnMore": "Zjistit více"
+		},
+		"features": {
+			"title": "Vše Co Potřebujete Pro Vaši Cestu",
+			"subtitle": "Objevte příležitosti, spojte se s fellow cestovateli a získejte přístup k důležitým zdrojům",
+			"jobs": {
+				"title": "Pracovní Příležitosti",
+				"description": "Najděte sezónní práce, working holiday pozice a vzdálené pracovní příležitosti po celém světě",
+				"cta": "Procházet práce"
+			},
+			"community": {
+				"title": "Cestovatelská Komunita",
+				"description": "Spojte se s podobně smýšlejícími cestovateli, sdílejte zkušenosti a najděte cestovní společníky",
+				"cta": "Připojit se ke komunitě"
+			},
+			"resources": {
+				"title": "Cestovní Zdroje",
+				"description": "Přístup k průvodcům, visa informacím, rozpočtovým nástrojům a základním cestovním tipům",
+				"cta": "Prozkoumat zdroje"
+			}
+		},
+		"stats": {
+			"title": "Připojte se k tisícům cestovatelů",
+			"countries": "Zemí",
+			"jobs": "Pracovních příležitostí",
+			"travelers": "Aktivních cestovatelů",
+			"support": "Podpora"
+		},
+		"cta": {
+			"title": "Připraveni začít vaše dobrodružství?",
+			"subtitle": "Připojte se k naší komunitě a objevte nekonečné možnosti pro vaši backpackerskou cestu",
+			"button": "Registrovat se nyní"
+		}
+	},
+	"jobs": {
+		"my": {
+			"title": "Moje nabídky práce",
+			"menu": "Moje nabídky práce",
+			"empty": "Zatím nemáte žádné nabídky práce.",
+			"manage": "Spravovat nabídku"
+		},
+		"create": {
+			"new": "Vytvořit nabídku"
+		},
+		"title": "Pracovní příležitosti",
+		"description": "Objevte pracovní příležitosti perfektní pro backpackery a cestovatele po celém světě",
+		"searchPlaceholder": "Hledat práce, lokace nebo společnosti...",
+		"search": "Hledat",
+		"viewDetails": "Zobrazit detaily",
+		"filters": {
+			"title": "Filtrovat práce",
+			"location": "Lokace",
+			"category": "Kategorie",
+			"duration": "Délka",
+			"accommodation": "Ubytování",
+			"allLocations": "Všechny lokace",
+			"allCategories": "Všechny kategorie",
+			"allDurations": "Všechny délky",
+			"any": "Jakékoliv"
+		},
+		"noMoreResults": "Žádné další nabídky práce",
+		"noMoreResultsDescription": "Dosáhli jste konce aktuálních nabídek práce. Vytvořte upozornění pro oznámení o nových příležitostech.",
+		"createAlert": "Vytvořit upozornění na práci"
+	},
+	"vehicles": {
+		"my": {
+			"title": "Moje vozidla",
+			"empty": "Zatím nemáte žádná vozidla.",
+			"mileage": "Kilometry",
+			"listForSale": "Vystavit na prodej",
+			"takeOffSale": "Stáhnout z prodeje",
+			"publish": "Zveřejnit",
+			"public": "Veřejné"
+		},
+		"edit": {
+			"title": "Upravit vozidlo",
+			"notFound": "Vozidlo nebylo nalezeno."
+		},
+		"market": {
+			"title": "Market s vozidly",
+			"listingId": "Inzerát"
+		},
+		"actions": {
+			"create": "Přidat vozidlo"
+		},
+		"create": {
+			"title": "Přidat vozidlo"
+		},
+		"form": {
+			"title": "Název",
+			"make": "Značka",
+			"model": "Model",
+			"year": "Rok",
+			"mileage": "Kilometry (km)",
+			"location": "Lokace",
+			"description": "Popis"
+		},
+		"tooltips": {
+			"publish": "Zpřístupní vozidlo ostatním. Nejde o prodejní inzerát.",
+			"listForSale": "Vytvoří prodejní inzerát s cenou a zahájí prodejní proces."
+		},
+		"listModal": {
+			"title": "Vystavit vozidlo na prodej",
+			"price": "Cena",
+			"currency": "Měna (ISO)",
+			"confirm": "Vystavit",
+			"hint": "Vytvořením inzerátu zahájíte prodej. Převod vyžaduje potvrzení obou stran."
+		}
+	}
 }
