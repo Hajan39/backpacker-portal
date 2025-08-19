@@ -29,8 +29,9 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
   >(null);
-  const [lastReadAtByConversationId, setLastReadAtByConversationId] =
-    useState<Record<string, number>>({});
+  const [lastReadAtByConversationId, setLastReadAtByConversationId] = useState<
+    Record<string, number>
+  >({});
 
   const storageKey = currentUser ? `bp_lastRead_${currentUser.uid}` : '';
 
@@ -67,7 +68,10 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
     try {
-      localStorage.setItem(storageKey, JSON.stringify(lastReadAtByConversationId));
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify(lastReadAtByConversationId)
+      );
     } catch {
       // ignore
     }
@@ -75,7 +79,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Mark active conversation as read when opened
   useEffect(() => {
-    if (!activeConversationId || !currentUser) {
+    if (!(activeConversationId && currentUser)) {
       return;
     }
     setLastReadAtByConversationId((prev) => ({
@@ -89,11 +93,21 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!conv) {
       return false;
     }
-    const lastMsgMs = (conv.lastMessageAt as unknown as { toMillis?: () => number })?.toMillis?.() ?? 0;
+    const lastMsgMs =
+      (
+        conv.lastMessageAt as unknown as { toMillis?: () => number }
+      )?.toMillis?.() ?? 0;
     const lastReadMs = lastReadAtByConversationId[conversationId] ?? 0;
     // Unread only for the recipient: if last message exists, is newer than last-read, and sender != current user
-    const isRecipient = currentUser && conv.lastMessageSenderId && conv.lastMessageSenderId !== currentUser.uid;
-    return Boolean(conv.lastMessage) && lastMsgMs > lastReadMs && Boolean(isRecipient);
+    const isRecipient =
+      currentUser &&
+      conv.lastMessageSenderId &&
+      conv.lastMessageSenderId !== currentUser.uid;
+    return (
+      Boolean(conv.lastMessage) &&
+      lastMsgMs > lastReadMs &&
+      Boolean(isRecipient)
+    );
   };
 
   const unreadCount = useMemo(() => {

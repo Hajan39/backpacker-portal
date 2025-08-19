@@ -2,8 +2,8 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/ui';
-import { useMessages } from '../../contexts/messages/messages-context';
 import { useAuth } from '../../contexts/auth/auth-context';
+import { useMessages } from '../../contexts/messages/messages-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { Vehicle } from '../../types/vehicles';
 
@@ -90,7 +90,7 @@ function VehicleDetailPage() {
                       topicRef: { type: 'VEHICLE', id: vehicle.id },
                       participantIds: [vehicle.ownerId as string],
                     })
-                      .catch(() => { })
+                      .catch(() => {})
                       .finally(() => navigate({ to: '/messages' }));
                   } else {
                     navigate({ to: '/messages' });
@@ -135,14 +135,14 @@ function VehicleDetailPage() {
             <p className="text-gray-700">
               {vehicle.condition
                 ? {
-                  EXCELLENT: t('vehicles.condition.excellent', 'Výborný'),
-                  GOOD: t('vehicles.condition.good', 'Dobrý'),
-                  FAIR: t('vehicles.condition.fair', 'Uspokojivý'),
-                  NEEDS_ATTENTION: t(
-                    'vehicles.condition.needsAttention',
-                    'Vyžaduje pozornost'
-                  ),
-                }[vehicle.condition]
+                    EXCELLENT: t('vehicles.condition.excellent', 'Výborný'),
+                    GOOD: t('vehicles.condition.good', 'Dobrý'),
+                    FAIR: t('vehicles.condition.fair', 'Uspokojivý'),
+                    NEEDS_ATTENTION: t(
+                      'vehicles.condition.needsAttention',
+                      'Vyžaduje pozornost'
+                    ),
+                  }[vehicle.condition]
                 : t('common.notProvided', 'Neuvedeno')}
             </p>
             {vehicle.inspectionValidUntil && (

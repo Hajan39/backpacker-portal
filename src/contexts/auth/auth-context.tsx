@@ -19,6 +19,7 @@ import {
 } from 'react';
 import { UserService } from '../../services/user/user-service';
 import { auth } from '../../settings/firebase';
+import { SentryUtils } from '../../settings/sentry';
 
 // Types
 interface AuthContextType {
@@ -119,9 +120,33 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user);
 
-      // If user is authenticated, ensure profile exists
+      // If user is authenticated, ensure profile exists and set Sentry user context
       if (user) {
         await ensureUserProfile(user);
+
+        // Set Sentry user context pro error tracking
+        SentryUtils.setUser({
+          id: user.uid,
+          email: user.email || undefined,
+          username: user.displayName || undefined,
+        });
+
+        // Add breadcrumb pro login
+        SentryUtils.addBreadcrumb({
+          message: 'User authenticated',
+          category: 'auth',
+          level: 'info',
+        });
+      } else {
+        // Clear Sentry user context on logout
+        SentryUtils.setUser({ id: 'anonymous' });
+
+        // Add breadcrumb pro logout
+        SentryUtils.addBreadcrumb({
+          message: 'User logged out',
+          category: 'auth',
+          level: 'info',
+        });
       }
 
       setLoading(false);

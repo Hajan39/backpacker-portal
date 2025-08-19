@@ -6,6 +6,7 @@ import { useAuth } from '../../../contexts/auth/auth-context';
 import { useJobs } from '../../../contexts/jobs/jobs-context';
 import { useUser } from '../../../contexts/user/user-context';
 import type { CreateJobData } from '../../../types/jobs';
+import { sanitizeText } from '../../../utils/sanitization';
 import { ErrorMessage } from '../../common/error-message';
 import { Button } from '../../ui';
 import JobBasicsFields from './job-basics-fields';
@@ -86,10 +87,15 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
   ) => {
     const { name, value, type } = e.target;
 
+    // Sanitize text inputs (not checkboxes or selects)
+    const sanitizedValue =
+      type === 'checkbox'
+        ? (e.target as HTMLInputElement).checked
+        : sanitizeText(value, { maxLength: 1000 });
+
     setFormData((prev) => ({
       ...prev,
-      [name]:
-        type === 'checkbox' ? (e.target as HTMLInputElement).checked : value,
+      [name]: sanitizedValue,
     }));
 
     // Clear validation error when user starts typing
@@ -102,7 +108,11 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
   };
 
   const handleTagsChange = (tags: string[]) => {
-    setFormData((prev) => ({ ...prev, tags }));
+    // Sanitize tags
+    const sanitizedTags = tags.map((tag) =>
+      sanitizeText(tag, { maxLength: 50 })
+    );
+    setFormData((prev) => ({ ...prev, tags: sanitizedTags }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

@@ -6,6 +6,7 @@ import { useAuth } from '../../../contexts/auth/auth-context';
 import { VehiclesService } from '../../../services/vehicles/vehicles-service';
 import { storage } from '../../../settings/firebase';
 import type { CreateVehicleData } from '../../../types/vehicles';
+import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
 import { Button, Input } from '../../ui';
 
 interface CreateVehicleFormProps {
@@ -41,7 +42,19 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
 
   const updateField = (key: keyof CreateVehicleData, value: unknown) => {
     setForm((prev) => {
-      return { ...prev, [key]: value } as CreateVehicleData;
+      let sanitizedValue = value;
+
+      // Sanitize text fields
+      if (typeof value === 'string') {
+        sanitizedValue = sanitizeText(value, { maxLength: 1000 });
+      }
+
+      // Sanitize equipment array
+      if (key === 'equipment' && Array.isArray(value)) {
+        sanitizedValue = sanitizeTags(value);
+      }
+
+      return { ...prev, [key]: sanitizedValue } as CreateVehicleData;
     });
   };
 

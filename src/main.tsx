@@ -3,6 +3,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { routeTree } from './routeTree.gen';
 import './settings/i18n.ts';
+import { initSentry } from './settings/sentry';
+
+// Initialize Sentry pro error tracking
+initSentry();
 
 // Create a new router instance
 const router = createRouter({ routeTree });

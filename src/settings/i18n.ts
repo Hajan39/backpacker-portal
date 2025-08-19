@@ -10,7 +10,7 @@ i18n
   .use(initReactI18next) // pass the i18n instance to react-i18next.
   .init({
     fallbackLng: 'en',
-    debug: true,
+    debug: import.meta.env.DEV,
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default
     },

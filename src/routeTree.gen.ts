@@ -23,6 +23,7 @@ import { Route as VehiclesMyRouteImport } from './routes/vehicles/my'
 import { Route as VehiclesCreateRouteImport } from './routes/vehicles/create'
 import { Route as VehiclesVehicleIdRouteImport } from './routes/vehicles/$vehicleId'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
+import { Route as TravelPlanIdRouteImport } from './routes/travel.$planId'
 import { Route as JobsMyRouteImport } from './routes/jobs/my'
 import { Route as JobsCreateRouteImport } from './routes/jobs/create'
 import { Route as JobsLayoutRouteImport } from './routes/jobs/_layout'
@@ -100,6 +101,11 @@ const UsersUidRoute = UsersUidRouteImport.update({
   path: '/users/$uid',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TravelPlanIdRoute = TravelPlanIdRouteImport.update({
+  id: '/$planId',
+  path: '/$planId',
+  getParentRoute: () => TravelRoute,
+} as any)
 const JobsMyRoute = JobsMyRouteImport.update({
   id: '/my',
   path: '/my',
@@ -137,12 +143,13 @@ export interface FileRoutesByFullPath {
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
-  '/travel': typeof TravelRoute
+  '/travel': typeof TravelRouteWithChildren
   '/vehicles': typeof VehiclesRouteWithChildren
   '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs/create': typeof JobsCreateRoute
   '/jobs/my': typeof JobsMyRoute
+  '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
   '/vehicles/create': typeof VehiclesCreateRoute
@@ -157,12 +164,13 @@ export interface FileRoutesByTo {
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
-  '/travel': typeof TravelRoute
+  '/travel': typeof TravelRouteWithChildren
   '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs': typeof JobsIndexRoute
   '/jobs/create': typeof JobsCreateRoute
   '/jobs/my': typeof JobsMyRoute
+  '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
   '/vehicles/create': typeof VehiclesCreateRoute
@@ -178,13 +186,14 @@ export interface FileRoutesById {
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
-  '/travel': typeof TravelRoute
+  '/travel': typeof TravelRouteWithChildren
   '/vehicles': typeof VehiclesRouteWithChildren
   '/community/$uid': typeof CommunityUidRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/jobs/_layout': typeof JobsLayoutRoute
   '/jobs/create': typeof JobsCreateRoute
   '/jobs/my': typeof JobsMyRoute
+  '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
   '/vehicles/create': typeof VehiclesCreateRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/jobs/$jobId'
     | '/jobs/create'
     | '/jobs/my'
+    | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
     | '/vehicles/create'
@@ -228,6 +238,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/jobs/create'
     | '/jobs/my'
+    | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
     | '/vehicles/create'
@@ -249,6 +260,7 @@ export interface FileRouteTypes {
     | '/jobs/_layout'
     | '/jobs/create'
     | '/jobs/my'
+    | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
     | '/vehicles/create'
@@ -265,7 +277,7 @@ export interface RootRouteChildren {
   MessagesRoute: typeof MessagesRoute
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
-  TravelRoute: typeof TravelRoute
+  TravelRoute: typeof TravelRouteWithChildren
   VehiclesRoute: typeof VehiclesRouteWithChildren
   UsersUidRoute: typeof UsersUidRoute
 }
@@ -370,6 +382,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsersUidRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/travel/$planId': {
+      id: '/travel/$planId'
+      path: '/$planId'
+      fullPath: '/travel/$planId'
+      preLoaderRoute: typeof TravelPlanIdRouteImport
+      parentRoute: typeof TravelRoute
+    }
     '/jobs/my': {
       id: '/jobs/my'
       path: '/my'
@@ -445,6 +464,17 @@ const JobsRouteChildren: JobsRouteChildren = {
 
 const JobsRouteWithChildren = JobsRoute._addFileChildren(JobsRouteChildren)
 
+interface TravelRouteChildren {
+  TravelPlanIdRoute: typeof TravelPlanIdRoute
+}
+
+const TravelRouteChildren: TravelRouteChildren = {
+  TravelPlanIdRoute: TravelPlanIdRoute,
+}
+
+const TravelRouteWithChildren =
+  TravelRoute._addFileChildren(TravelRouteChildren)
+
 interface VehiclesVehicleIdRouteChildren {
   VehiclesVehicleIdEditRoute: typeof VehiclesVehicleIdEditRoute
 }
@@ -481,7 +511,7 @@ const rootRouteChildren: RootRouteChildren = {
   MessagesRoute: MessagesRoute,
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,
-  TravelRoute: TravelRoute,
+  TravelRoute: TravelRouteWithChildren,
   VehiclesRoute: VehiclesRouteWithChildren,
   UsersUidRoute: UsersUidRoute,
 }

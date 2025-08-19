@@ -3,6 +3,7 @@ import type React from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useUser } from '../../../contexts/user/user-context';
+import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
 import { validateRequired } from '../../../utils/validation';
 import { Button, Input } from '../../ui';
 
@@ -60,10 +61,35 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
       try {
         const profileData = {
           ...value,
-          languages: value.languages.filter((lang) => lang.trim() !== ''),
-          interests: value.interests.filter(
-            (interest) => interest.trim() !== ''
+          // Sanitize text fields
+          displayName: sanitizeText(value.displayName, { maxLength: 100 }),
+          firstName: sanitizeText(value.firstName, { maxLength: 50 }),
+          lastName: sanitizeText(value.lastName, { maxLength: 50 }),
+          bio: sanitizeText(value.bio, { maxLength: 500 }),
+          location: sanitizeText(value.location, { maxLength: 100 }),
+          nationality: sanitizeText(value.nationality, { maxLength: 50 }),
+          // Sanitize arrays
+          languages: sanitizeTags(
+            value.languages.filter((lang) => lang.trim() !== '')
           ),
+          interests: sanitizeTags(
+            value.interests.filter((interest) => interest.trim() !== '')
+          ),
+          // Sanitize social media
+          socialMedia: {
+            instagram: sanitizeText(value.socialMedia.instagram, {
+              maxLength: 100,
+              allowUrls: true,
+            }),
+            facebook: sanitizeText(value.socialMedia.facebook, {
+              maxLength: 100,
+              allowUrls: true,
+            }),
+            linkedin: sanitizeText(value.socialMedia.linkedin, {
+              maxLength: 100,
+              allowUrls: true,
+            }),
+          },
         };
 
         if (profile) {

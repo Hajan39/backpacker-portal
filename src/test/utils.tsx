@@ -1,0 +1,127 @@
+import { type RenderOptions, render } from "@testing-library/react";
+import type { ReactElement } from "react";
+
+// Test wrapper pro React komponenty
+const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
+	return <>{children}</>;
+};
+
+const customRender = (
+	ui: ReactElement,
+	options?: Omit<RenderOptions, "wrapper">,
+) => render(ui, { wrapper: AllTheProviders, ...options });
+
+// Firebase mock utilities
+export const createMockFirebaseDoc = (data: any, id = "test-id") => ({
+	id,
+	data: () => data,
+	exists: () => true,
+	metadata: {
+		fromCache: false,
+		hasPendingWrites: false,
+	},
+});
+
+export const createMockFirebaseQuerySnapshot = (docs: any[]) => ({
+	docs: docs.map((doc, index) => createMockFirebaseDoc(doc, `doc-${index}`)),
+	empty: docs.length === 0,
+	size: docs.length,
+	forEach: (callback: (doc: any) => void) => docs.forEach(callback),
+});
+
+// Mock data factories
+export const createMockUser = (overrides = {}) => ({
+	uid: "test-user-id",
+	email: "test@example.com",
+	displayName: "Test User",
+	photoURL: "https://example.com/photo.jpg",
+	...overrides,
+});
+
+export const createMockJob = (overrides = {}) => ({
+	id: "test-job-id",
+	title: "Test Job",
+	description: "Test job description",
+	location: "Test Location",
+	category: "test-category",
+	salary: "1000-2000",
+	isActive: true,
+	userId: "test-user-id",
+	createdAt: new Date(),
+	updatedAt: new Date(),
+	...overrides,
+});
+
+export const createMockVehicle = (overrides = {}) => ({
+	id: "test-vehicle-id",
+	title: "Test Vehicle",
+	description: "Test vehicle description",
+	make: "Test Make",
+	model: "Test Model",
+	year: 2020,
+	price: 5000,
+	location: "Test Location",
+	isActive: true,
+	userId: "test-user-id",
+	photos: ["https://example.com/photo1.jpg"],
+	createdAt: new Date(),
+	updatedAt: new Date(),
+	...overrides,
+});
+
+export const createMockUserProfile = (overrides = {}) => ({
+	id: "test-profile-id",
+	displayName: "Test User",
+	firstName: "Test",
+	lastName: "User",
+	bio: "Test bio",
+	location: "Test Location",
+	nationality: "Test Nationality",
+	dateOfBirth: "1990-01-01",
+	profilePicture: "https://example.com/photo.jpg",
+	languages: ["English", "Czech"],
+	interests: ["Travel", "Adventure"],
+	travelExperience: "beginner",
+	isPublic: true,
+	role: "USER",
+	createdAt: new Date(),
+	updatedAt: new Date(),
+	lastLogin: new Date(),
+	...overrides,
+});
+
+export const createMockConversation = (overrides = {}) => ({
+	id: "test-conversation-id",
+	type: "JOB" as const,
+	participantIds: ["user1", "user2"],
+	topicRef: {
+		type: "JOB",
+		id: "test-job-id",
+	},
+	lastMessageAt: new Date(),
+	createdAt: new Date(),
+	...overrides,
+});
+
+export const createMockMessage = (overrides = {}) => ({
+	id: "test-message-id",
+	conversationId: "test-conversation-id",
+	senderId: "test-user-id",
+	text: "Test message",
+	createdAt: new Date(),
+	...overrides,
+});
+
+// Test helpers
+export const waitFor = (ms: number) =>
+	new Promise((resolve) => setTimeout(resolve, ms));
+
+export const mockFirebaseError = (code: string, message: string) => ({
+	code,
+	message,
+	name: "FirebaseError",
+});
+
+// Re-export everything from testing library
+export * from "@testing-library/react";
+export { customRender as render };

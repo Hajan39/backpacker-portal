@@ -1,4 +1,8 @@
-import { createFileRoute, useNavigate, useParams } from '@tanstack/react-router';
+import {
+  createFileRoute,
+  useNavigate,
+  useParams,
+} from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { PageLayout } from '../components/common';
 import { Button } from '../components/ui';

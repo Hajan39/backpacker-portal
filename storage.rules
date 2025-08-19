@@ -1,0 +1,68 @@
+rules_version = '2';
+
+// Firebase Storage Security Rules pro Backpacker Portal
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper funkce pro validaci uživatele
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function isValidImageType() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    function isValidImageSize() {
+      return request.resource.size < 5 * 1024 * 1024; // 5MB limit
+    }
+    
+    // Vehicle photos - pouze vlastník může upravovat
+    match /vehicles/{userId}/{vehicleId}/{imageId} {
+      allow read: if true; // Veřejné čtení
+      allow write: if isAuthenticated() 
+                   && isOwner(userId)
+                   && isValidImageType()
+                   && isValidImageSize();
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // Profile pictures - pouze vlastník může upravovat
+    match /profiles/{userId}/profile-picture {
+      allow read: if true; // Veřejné čtení
+      allow write: if isAuthenticated() 
+                   && isOwner(userId)
+                   && isValidImageType()
+                   && isValidImageSize();
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // Travel plan images - pouze vlastník může upravovat
+    match /travel-plans/{userId}/{planId}/{imageId} {
+      allow read: if true; // Veřejné čtení
+      allow write: if isAuthenticated() 
+                   && isOwner(userId)
+                   && isValidImageType()
+                   && isValidImageSize();
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // Job attachments - pouze vlastník může upravovat
+    match /jobs/{userId}/{jobId}/{attachmentId} {
+      allow read: if true; // Veřejné čtení
+      allow write: if isAuthenticated() 
+                   && isOwner(userId)
+                   && isValidImageSize(); // Může být i PDF, DOC atd.
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // Deny všechny ostatní přístupy
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
