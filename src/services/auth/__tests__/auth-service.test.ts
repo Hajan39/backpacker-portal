@@ -167,7 +167,7 @@ describe("AuthService", () => {
 	describe("getCurrentUser", () => {
 		it("should return current user", () => {
 			const mockUser = createMockUser();
-			
+
 			// Mock the auth object from firebase settings
 			vi.doMock("../../settings/firebase", () => ({
 				auth: { currentUser: mockUser },
