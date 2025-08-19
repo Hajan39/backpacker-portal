@@ -44,8 +44,7 @@ deploy_prod:
     name: production
     url: $HOSTINGER_URL
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: manual
+    - when: manual
   allow_failure: true
 
 # Deploy Firebase rules and indexes (Firestore + Storage)
@@ -60,6 +59,5 @@ deploy_firebase_rules:
     - firebase use production
     - firebase deploy --only firestore:rules,storage
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: manual
+    - when: manual
   allow_failure: true 
