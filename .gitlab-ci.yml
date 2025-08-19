@@ -37,9 +37,9 @@ deploy_prod:
   image: alpine:latest
   before_script:
     - apk update && apk add lftp
-    - echo "FTP_USERNAME: $FTP_USERNAME"
-    - echo "FTP_SERVER: $FTP_SERVER"
-    - echo "FTP_PATH: $FTP_PATH"
+    - echo $FTP_USERNAME
+    - echo $FTP_SERVER
+    - echo $FTP_PATH
   script:
     - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER; mirror -Rev ./dist/ $FTP_PATH --ignore-time --parallel=10; quit"
     - echo "Deployment to production completed successfully"
