@@ -9,6 +9,7 @@
 		"lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
 		"preview": "vite preview",
 		"format": "npx ultracite format",
+		"format:check": "npx ultracite format --check",
 		"firebase:init": "firebase init",
 		"firebase:serve": "firebase serve",
 		"firebase:deploy": "yarn build && firebase deploy",
@@ -21,7 +22,8 @@
 		"test:ui": "vitest --ui",
 		"test:run": "vitest run",
 		"test:coverage": "vitest run --coverage",
-		"test:watch": "vitest --watch"
+		"test:watch": "vitest --watch",
+		"audit": "yarn audit"
 	},
 	"dependencies": {
 		"@sentry/react": "^10.5.0",

@@ -1,220 +1,167 @@
-# 🚀 Deployment Guide - Backpacker Portal
+# Deployment Guide
 
-## 📋 Přehled
+Tento dokument popisuje proces nasazení Backpacker Portal aplikace.
 
-Tento dokument popisuje proces nasazení aplikace Backpacker Portal na Firebase Hosting s automatizovaným CI/CD pomocí GitHub Actions.
+## Přehled
 
-## 🏗️ Architektura Deployment
+Aplikace používá **GitLab CI/CD** pro automatizované nasazení do Firebase hosting. Pipeline automaticky spouští testy, builduje aplikaci a umožňuje manuální deployment do různých prostředí.
 
-```
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────────┐
-│   Development   │    │     Staging      │    │     Production      │
-│                 │    │                  │    │                     │
-│ feature/mainv2  │───▶│    develop       │───▶│       main          │
-│ (auto deploy)   │    │  (auto deploy)   │    │  (manual approval)  │
-└─────────────────┘    └──────────────────┘    └─────────────────────┘
-```
+## GitLab CI/CD Pipeline
 
-## 🔧 Nastavení Firebase Projektů
+Pipeline je definován v `.gitlab-ci.yml` a automaticky se spouští při push do `develop` nebo `main` branch.
 
-### 1. Development Environment
-- **Project ID**: `backpacker-portal-dev`
-- **URL**: `https://backpacker-portal-dev.web.app`
-- **Branch**: `feature/mainv2`, `develop`
+### Etapy pipeline:
 
-### 2. Staging Environment
-- **Project ID**: `backpacker-portal-staging`
-- **URL**: `https://backpacker-portal-staging.web.app`
-- **Branch**: `develop`
+1. **Test** - spouští unit testy a kontroly kvality
+2. **Build** - kompiluje aplikaci
+3. **Deploy** - nasazuje do Firebase (manuální)
 
-### 3. Production Environment
-- **Project ID**: `backpacker-portal-prod`
-- **URL**: `https://backpacker-portal-prod.web.app`
-- **Branch**: `main`
+Více informací najdete v [GITLAB_CI.md](./GITLAB_CI.md).
 
-## 🛠️ Lokální Deployment
+## Firebase Projekty
 
-### Příprava
+Aplikace podporuje tři prostředí:
+
+- **Development** - pro testování nových funkcí
+- **Staging** - pro finální testování před production
+- **Production** - live aplikace
+
+## Lokální Development
+
+### Předpoklady
+
+- Node.js 18+
+- Yarn
+- Firebase CLI
+
+### Instalace
 
 ```bash
-# 1. Ujistěte se, že máte Firebase CLI
-npm install -g firebase-tools
+# Instalace závislostí
+yarn install
 
-# 2. Přihlášení do Firebase
+# Spuštění development serveru
+yarn dev
+
+# Build aplikace
+yarn build
+
+# Spuštění testů
+yarn test:run
+```
+
+### Firebase Setup
+
+```bash
+# Přihlášení do Firebase
 firebase login
 
-# 3. Nastavení projektu
-firebase use development  # nebo staging/production
+# Inicializace projektu
+yarn firebase:init
+
+# Lokální testování
+yarn firebase:serve
 ```
 
-### Build a Deploy
+## Deployment
+
+### Development
 
 ```bash
-# Development
+# Deployment do development prostředí
 yarn firebase:deploy:dev
+```
 
-# Staging
+### Staging
+
+```bash
+# Deployment do staging prostředí
 yarn firebase:deploy:staging
+```
 
-# Production
+### Production
+
+```bash
+# Deployment do production prostředí
 yarn firebase:deploy:prod
-
-# Pouze rules a indexy
-yarn firebase:rules
-yarn firebase:indexes
 ```
 
-## 🤖 Automatizované Deployment (CI/CD)
+## Environment Variables
 
-### GitHub Secrets Konfigurace
-
-V GitHub repository nastavte tyto secrets:
-
-#### Firebase Configuration
-```
-VITE_API_KEY=your_firebase_api_key
-VITE_AUTH_DOMAIN=your-project.firebaseapp.com
-VITE_PROJECT_ID=your-project-id
-VITE_STORAGE_BUCKET=your-project.appspot.com
-VITE_MESSAGING_SENDER_ID=123456789
-VITE_APP_ID=1:123456789:web:abcdef123456
-VITE_MEASUREMENT_ID=G-XXXXXXXXXX
-VITE_SENTRY_DSN=https://your-sentry-dsn@sentry.io/project
-```
-
-#### Firebase Service Accounts
-```
-FIREBASE_SERVICE_ACCOUNT_DEV={"type":"service_account"...}
-FIREBASE_SERVICE_ACCOUNT_STAGING={"type":"service_account"...}
-FIREBASE_SERVICE_ACCOUNT_PROD={"type":"service_account"...}
-```
-
-#### Firebase Project IDs
-```
-FIREBASE_PROJECT_ID_DEV=backpacker-portal-dev
-FIREBASE_PROJECT_ID_STAGING=backpacker-portal-staging
-FIREBASE_PROJECT_ID_PROD=backpacker-portal-prod
-```
-
-#### Firebase Token
-```
-FIREBASE_TOKEN=your_firebase_ci_token
-```
-
-### Workflow Triggers
-
-1. **Pull Request** → Preview deployment
-2. **Push to develop/feature/mainv2** → Development deployment
-3. **Push to main** → Production deployment
-
-## 📊 Monitoring a Logging
-
-### Sentry Integration
-- Chyby se automaticky odesílají do Sentry v produkci
-- Development mode má rozšířené console logy
-
-### Firebase Analytics
-- Performance monitoring
-- User behavior tracking
-- Error tracking
-
-## 🔒 Bezpečnost
-
-### Firestore Rules
-- Automaticky se nasazují s každým deployment
-- Testováno během CI/CD procesu
-
-### Storage Rules
-- Secure upload a download pravidla
-- Validace typů souborů a velikostí
-
-### Hosting Headers
-- Security headers (CSP, XSS Protection)
-- Cache kontrola pro optimalizaci
-
-## 🔄 Rollback Strategie
-
-### Rychlý Rollback
-```bash
-# Použití předchozí verze z Firebase console
-firebase hosting:clone SOURCE_SITE_ID:SOURCE_CHANNEL_ID TARGET_SITE_ID:live
-```
-
-### Git-based Rollback
-```bash
-# Revert commit a push
-git revert HEAD
-git push origin main
-```
-
-## 📈 Performance Optimalizace
-
-### Build Optimalizace
-- Tree shaking pro minimální bundle size
-- Image optimalizace
-- Lazy loading pro routes
-
-### Caching Strategie
-- Statické assety: 1 rok cache
-- HTML: No cache pro čerstvý obsah
-- Service Worker pro offline support
-
-## 🚨 Troubleshooting
-
-### Časté Problémy
-
-1. **Build selhává**
-   ```bash
-   # Vyčistit node_modules a reinstalovat
-   rm -rf node_modules yarn.lock
-   yarn install
-   ```
-
-2. **Firebase deployment selhává**
-   ```bash
-   # Zkontrolovat Firebase projekt
-   firebase projects:list
-   firebase use --add
-   ```
-
-3. **Environment variables chybí**
-   - Zkontrolujte GitHub Secrets
-   - Ověřte .env soubory
-
-### Debug Commands
+Vytvořte `.env.production` soubor s následujícími proměnnými:
 
 ```bash
-# Lokální Firebase emulator
-firebase emulators:start
-
-# Preview build
-yarn preview
-
-# Testování pravidel
-firebase emulators:exec "npm test" --only firestore
+VITE_API_KEY=your_api_key
+VITE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_PROJECT_ID=your_project_id
+VITE_STORAGE_BUCKET=your_project.appspot.com
+VITE_MESSAGING_SENDER_ID=your_sender_id
+VITE_APP_ID=your_app_id
+VITE_MEASUREMENT_ID=your_measurement_id
+VITE_SENTRY_DSN=your_sentry_dsn
 ```
 
-## 📝 Deployment Checklist
+## Monitoring
 
-### Před Deployment
-- [ ] Tests prošly
-- [ ] Linter bez chyb
-- [ ] Environment variables nastaveny
-- [ ] Firebase rules aktualizovány
-- [ ] Sentry DSN konfigurováno
+### Firebase Console
 
-### Po Deployment
-- [ ] Funkčnost aplikace
-- [ ] Sentry error tracking
-- [ ] Performance monitoring
-- [ ] User feedback
+- **Hosting** - stav nasazení
+- **Firestore** - databáze
+- **Storage** - soubory
+- **Authentication** - uživatelé
 
-## 📞 Podpora
+### GitLab CI/CD
 
-Pro problémy s deployment kontaktujte:
-- Development team: `dev-team@backpackerportal.com`
-- DevOps: `devops@backpackerportal.com`
+- **Pipelines** - stav buildů a testů
+- **Environments** - deployment historie
+- **Coverage** - pokrytí testy
 
----
+## Troubleshooting
 
-*Last updated: $(date)*
+### Build Errors
+
+```bash
+# Kontrola TypeScript chyb
+yarn build
+
+# Kontrola linting
+yarn lint
+
+# Oprava formátování
+yarn format
+```
+
+### Test Errors
+
+```bash
+# Spuštění testů
+yarn test:run
+
+# Spuštění s UI
+yarn test:ui
+
+# Coverage report
+yarn test:coverage
+```
+
+### Deployment Errors
+
+1. Zkontrolujte Firebase tokeny v GitLab variables
+2. Ověřte Firebase project aliasy
+3. Zkontrolujte build artifacts v pipeline
+
+## Bezpečnost
+
+- Firebase tokeny jsou maskované v GitLab
+- Production deployment vyžaduje tag
+- Všechny deploymenty jsou manuální
+- Security scan běží automaticky
+
+## Support
+
+Pro problémy s deploymentem:
+
+1. Zkontrolujte GitLab CI/CD pipeline logy
+2. Ověřte Firebase console
+3. Spusťte lokální testy
+4. Kontaktujte DevOps tým

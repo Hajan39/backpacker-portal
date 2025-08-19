@@ -1,0 +1,149 @@
+# GitLab CI/CD Pipeline pro Backpacker Portal
+# https://docs.gitlab.com/ee/ci/
+
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  NODE_VERSION: "18"
+  CACHE_KEY: "$CI_COMMIT_REF_SLUG"
+
+# Cache pro node_modules
+cache:
+  key: $CACHE_KEY
+  paths:
+    - node_modules/
+    - .yarn/
+
+# Test stage
+test:
+  stage: test
+  image: node:$NODE_VERSION
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn install --frozen-lockfile
+  script:
+    - yarn test:run
+    - yarn test:coverage
+  coverage: '/All files[^|]*\|[^|]*\|[^|]*\|[^|]*\s+(\d+)/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+    expire_in: 1 week
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# Build stage
+build:
+  stage: build
+  image: node:$NODE_VERSION
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn install --frozen-lockfile
+  script:
+    - yarn build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  only:
+    - develop
+    - main
+
+# Deploy to development
+deploy_dev:
+  stage: deploy
+  image: node:$NODE_VERSION
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn install --frozen-lockfile
+    - npm install -g firebase-tools
+  script:
+    - echo $FIREBASE_DEV_TOKEN | firebase login --no-localhost
+    - firebase use development
+    - firebase deploy --token $FIREBASE_DEV_TOKEN
+  environment:
+    name: development
+    url: https://backpacker-portal-dev.web.app
+  only:
+    - develop
+  when: manual
+
+# Deploy to staging
+deploy_staging:
+  stage: deploy
+  image: node:$NODE_VERSION
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn install --frozen-lockfile
+    - npm install -g firebase-tools
+  script:
+    - echo $FIREBASE_STAGING_TOKEN | firebase login --no-localhost
+    - firebase use staging
+    - firebase deploy --token $FIREBASE_STAGING_TOKEN
+  environment:
+    name: staging
+    url: https://backpacker-portal-staging.web.app
+  only:
+    - main
+  when: manual
+
+# Deploy to production
+deploy_prod:
+  stage: deploy
+  image: node:$NODE_VERSION
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn install --frozen-lockfile
+    - npm install -g firebase-tools
+  script:
+    - echo $FIREBASE_PROD_TOKEN | firebase login --no-localhost
+    - firebase use production
+    - firebase deploy --token $FIREBASE_PROD_TOKEN
+  environment:
+    name: production
+    url: https://backpacker-portal.web.app
+  only:
+    - main
+  when: manual
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+
+# Security scan
+security_scan:
+  stage: test
+  image: node:$NODE_VERSION
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn install --frozen-lockfile
+  script:
+    - yarn audit
+  allow_failure: true
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# Code quality
+code_quality:
+  stage: test
+  image: node:$NODE_VERSION
+  before_script:
+    - yarn config set cache-folder .yarn
+    - yarn install --frozen-lockfile
+  script:
+    - yarn format:check
+    - yarn lint
+  allow_failure: true
+  only:
+    - merge_requests
+    - develop
+    - main 
