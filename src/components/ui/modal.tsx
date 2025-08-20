@@ -20,7 +20,7 @@ const Modal: React.FC<ModalProps> = ({
   }
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-600 bg-opacity-50 p-4">
-      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl border border-primary-100">
+      <div className="w-full max-w-md rounded-lg border border-primary-100 bg-white p-6 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-semibold text-lg">{title}</h2>
           <button

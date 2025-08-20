@@ -11,14 +11,14 @@ import {
   setUser,
 } from '@sentry/react';
 
-// Regex patterns pro ignoreErrors (top-level pro performance)
+// Regex patterns for ignoreErrors (top-level for performance)
 const EXTENSION_CONTEXT_REGEX = /Extension context invalidated/;
 const REACT_DEVTOOLS_REGEX = /__REACT_DEVTOOLS_GLOBAL_HOOK__/;
 const SERVICE_WORKER_REGEX = /ServiceWorker/;
 
-// Sentry konfigurace pro error tracking a performance monitoring
+// Sentry configuration for error tracking and performance monitoring
 export function initSentry(): void {
-  // Kontrola, jestli jsme v produkci
+  // Check if we are in production
   if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
     initSentrySDK({
       dsn: import.meta.env.VITE_SENTRY_DSN,
@@ -38,14 +38,14 @@ export function initSentry(): void {
       // Debug mode
       debug: import.meta.env.DEV,
 
-      // Before send hook pro filtrování chyb
+      // Before send hook for error filtering
       beforeSend(event) {
-        // Filtrujeme Firebase auth chyby (nejsou relevantní pro Sentry)
+        // Filter Firebase auth errors (not relevant for Sentry)
         if (event.exception?.values?.[0]?.type === 'FirebaseError') {
           return null;
         }
 
-        // Filtrujeme network chyby (mohou být false positive)
+        // Filter network errors (may be false positive)
         if (
           event.exception?.values?.[0]?.type === 'TypeError' &&
           event.exception?.values?.[0]?.value?.includes('fetch')

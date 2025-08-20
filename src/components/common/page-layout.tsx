@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
-interface PageLayoutProps {
+type PageLayoutProps = {
   children: ReactNode;
   title?: string;
   description?: string;
   maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
   className?: string;
-}
+};
 
 import type React from 'react';
 
@@ -27,17 +27,21 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   };
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8 ${className}`}>
+    <div
+      className={`min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8 ${className}`}
+    >
       <div
         className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
       >
         {(title || description) && (
           <div className="mb-8">
             {title && (
-              <h1 className="mb-4 font-bold text-3xl text-primary-800">{title}</h1>
+              <h1 className="mb-4 font-bold text-3xl text-primary-800">
+                {title}
+              </h1>
             )}
             {description && (
-              <p className="text-primary-700 text-lg">{description}</p>
+              <p className="text-lg text-primary-700">{description}</p>
             )}
           </div>
         )}

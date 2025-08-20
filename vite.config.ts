@@ -1,106 +1,106 @@
-import tailwindcss from "@tailwindcss/vite";
-import { tanstackRouter } from "@tanstack/router-plugin/vite";
-import react from "@vitejs/plugin-react";
-import path from "path";
-import { defineConfig } from "vite";
+import { resolve } from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
+import { tanstackRouter } from '@tanstack/router-plugin/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-	plugins: [
-		tailwindcss(),
-		tanstackRouter({
-			target: "react",
-			autoCodeSplitting: true,
-		}),
-		react(),
-	],
-	resolve: {
-		alias: {
-			"@": path.resolve(__dirname, "src"),
-		},
-	},
-	build: {
-		rollupOptions: {
-			output: {
-				manualChunks: {
-					// Vendor chunks
-					"react-vendor": ["react", "react-dom"],
-					"router-vendor": ["@tanstack/react-router"],
-					"firebase-vendor": [
-						"firebase/app",
-						"firebase/auth",
-						"firebase/firestore",
-						"firebase/storage",
-						"firebase/analytics",
-					],
-					"ui-vendor": [
-						"lucide-react",
-						"react-i18next",
-						"i18next",
-						"i18next-browser-languagedetector",
-						"i18next-http-backend",
-					],
-					"form-vendor": ["@tanstack/react-form"],
-					"date-vendor": ["date-fns"],
-					"sentry-vendor": ["@sentry/react"],
+  plugins: [
+    tailwindcss(),
+    tanstackRouter({
+      target: 'react',
+      autoCodeSplitting: true,
+    }),
+    react(),
+  ],
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, 'src'),
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Vendor chunks
+          'react-vendor': ['react', 'react-dom'],
+          'router-vendor': ['@tanstack/react-router'],
+          'firebase-vendor': [
+            'firebase/app',
+            'firebase/auth',
+            'firebase/firestore',
+            'firebase/storage',
+            'firebase/analytics',
+          ],
+          'ui-vendor': [
+            'lucide-react',
+            'react-i18next',
+            'i18next',
+            'i18next-browser-languagedetector',
+            'i18next-http-backend',
+          ],
+          'form-vendor': ['@tanstack/react-form'],
+          'date-vendor': ['date-fns'],
+          'sentry-vendor': ['@sentry/react'],
 
-					// Feature chunks
-					"auth-features": [
-						"src/contexts/auth/auth-context.tsx",
-						"src/services/auth/auth-service.ts",
-						"src/components/forms/auth/login-form.tsx",
-						"src/components/forms/auth/register-form.tsx",
-						"src/components/forms/auth/forgot-password-form.tsx",
-						"src/components/forms/auth/email-verification-banner.tsx",
-					],
-					"feedback-features": [
-						"src/components/feedback/feedback-list.tsx",
-						"src/components/feedback/feedback-detail-modal.tsx",
-						"src/components/forms/feedback/feedback-form.tsx",
-						"src/services/feedback/feedback-service.ts",
-					],
-					"upload-features": [
-						"src/components/common/file-upload.tsx",
-						"src/services/file-upload/file-upload-service.ts",
-						"src/utils/file-validation.ts",
-						"src/services/security/malware-scanner.ts",
-					],
-					"gdpr-features": [
-						"src/components/banners/cookie-banner.tsx",
-						"src/components/banners/privacy-settings.tsx",
-						"src/services/gdpr/gdpr-service.ts",
-					],
-					"vehicle-features": [
-						"src/services/vehicles/vehicles-service.ts",
-						"src/components/pages/vehicles-market-page.tsx",
-						"src/components/pages/my-vehicles-page.tsx",
-						"src/components/pages/edit-vehicle-page.tsx",
-					],
-					"job-features": [
-						"src/services/jobs/jobs-service.ts",
-						"src/components/pages/jobs-page.tsx",
-						"src/components/pages/my-jobs-page.tsx",
-					],
-				},
-			},
-		},
-		// Increase chunk size warning limit
-		chunkSizeWarningLimit: 1000,
-		// Enable source maps for production debugging
-		sourcemap: process.env.NODE_ENV === "production" ? false : true,
-	},
-	// Performance optimizations
-	optimizeDeps: {
-		include: [
-			"react",
-			"react-dom",
-			"@tanstack/react-router",
-			"firebase/app",
-			"firebase/auth",
-			"firebase/firestore",
-			"lucide-react",
-			"react-i18next",
-			"date-fns",
-		],
-	},
+          // Feature chunks
+          'auth-features': [
+            'src/contexts/auth/auth-context.tsx',
+            'src/services/auth/auth-service.ts',
+            'src/components/forms/auth/login-form.tsx',
+            'src/components/forms/auth/register-form.tsx',
+            'src/components/forms/auth/forgot-password-form.tsx',
+            'src/components/forms/auth/email-verification-banner.tsx',
+          ],
+          'feedback-features': [
+            'src/components/feedback/feedback-list.tsx',
+            'src/components/feedback/feedback-detail-modal.tsx',
+            'src/components/forms/feedback/feedback-form.tsx',
+            'src/services/feedback/feedback-service.ts',
+          ],
+          'upload-features': [
+            'src/components/common/file-upload.tsx',
+            'src/services/file-upload/file-upload-service.ts',
+            'src/utils/file-validation.ts',
+            'src/services/security/malware-scanner.ts',
+          ],
+          'gdpr-features': [
+            'src/components/banners/cookie-banner.tsx',
+            'src/components/banners/privacy-settings.tsx',
+            'src/services/gdpr/gdpr-service.ts',
+          ],
+          'vehicle-features': [
+            'src/services/vehicles/vehicles-service.ts',
+            'src/components/pages/vehicles-market-page.tsx',
+            'src/components/pages/my-vehicles-page.tsx',
+            'src/components/pages/edit-vehicle-page.tsx',
+          ],
+          'job-features': [
+            'src/services/jobs/jobs-service.ts',
+            'src/components/pages/jobs-page.tsx',
+            'src/components/pages/my-jobs-page.tsx',
+          ],
+        },
+      },
+    },
+    // Increase chunk size warning limit
+    chunkSizeWarningLimit: 1000,
+    // Enable source maps for production debugging
+    sourcemap: process.env.NODE_ENV !== 'production',
+  },
+  // Performance optimizations
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      '@tanstack/react-router',
+      'firebase/app',
+      'firebase/auth',
+      'firebase/firestore',
+      'lucide-react',
+      'react-i18next',
+      'date-fns',
+    ],
+  },
 });

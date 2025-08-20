@@ -491,7 +491,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
         {/* Privacy */}
         <div className="space-y-4">
-          <h3 className="font-medium text-primary-800 text-lg">
+          <h3 className="font-medium text-lg text-primary-800">
             {t('profile.privacy')}
           </h3>
 

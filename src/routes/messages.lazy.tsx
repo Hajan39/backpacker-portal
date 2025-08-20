@@ -1,15 +1,15 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
 import { Button, FormInput } from '../components/ui';
 import { useAuth } from '../contexts/auth/auth-context';
 import { useMessages } from '../contexts/messages/messages-context';
-import { canAccessMessenger } from '../utils/auth-utils';
-import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
 import { JobsService } from '../services/jobs/jobs-service';
 import { MessagesService } from '../services/messages/messages-service';
 import { UserService } from '../services/user/user-service';
 import { VehiclesService } from '../services/vehicles/vehicles-service';
 import type { Message } from '../types/messages';
+import { canAccessMessenger } from '../utils/auth-utils';
 
 export const Route = createLazyFileRoute('/messages')({
   component: MessagesPage,
@@ -43,19 +43,17 @@ function MessagesPage() {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-primary-800 mb-4">
-              Zprávy
-            </h1>
-            <p className="text-lg text-primary-700 max-w-3xl mx-auto">
+          <div className="mb-8 text-center">
+            <h1 className="mb-4 font-bold text-3xl text-primary-800">Zprávy</h1>
+            <p className="mx-auto max-w-3xl text-lg text-primary-700">
               Komunikujte s ostatními uživateli, pracovníky a prodejci vozidel
             </p>
           </div>
-          
+
           <GuestRestrictionBanner
-            title="Messenger je pouze pro přihlášené uživatele"
-            message="Pro přístup k zprávám a komunikaci s ostatními uživateli se musíte přihlásit nebo zaregistrovat."
             actionType="both"
+            message="Pro přístup k zprávám a komunikaci s ostatními uživateli se musíte přihlásit nebo zaregistrovat."
+            title="Messenger je pouze pro přihlášené uživatele"
           />
         </div>
       </div>

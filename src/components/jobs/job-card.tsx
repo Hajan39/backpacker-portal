@@ -11,7 +11,11 @@ interface JobCardProps {
   canInteract?: boolean;
 }
 
-export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails, canInteract = true }) => {
+export const JobCard: React.FC<JobCardProps> = ({
+  job,
+  onViewDetails,
+  canInteract = true,
+}) => {
   const { t } = useTranslation();
 
   const formatDate = (date: Timestamp): string => {
@@ -190,7 +194,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails, canInterac
               {t('jobs.viewDetails', 'View details')}
             </Button>
           ) : (
-            <div className="text-center text-sm text-gray-500 p-2">
+            <div className="p-2 text-center text-gray-500 text-sm">
               {t('jobs.loginRequired', 'Login required to view details')}
             </div>
           )}

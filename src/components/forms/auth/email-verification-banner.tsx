@@ -1,128 +1,128 @@
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useAuth } from "../../../contexts/auth/auth-context";
-import { Button } from "../../ui";
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../../contexts/auth/auth-context';
+import { Button } from '../../ui';
 
 interface EmailVerificationBannerProps {
-	className?: string;
+  className?: string;
 }
 
 const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
-	className = "",
+  className = '',
 }) => {
-	const { t } = useTranslation();
-	const { currentUser } = useAuth();
-	const [loading, setLoading] = useState(false);
-	const [message, setMessage] = useState("");
+  const { t } = useTranslation();
+  const { currentUser } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
 
-	// Don't show if user is not logged in or email is already verified
-	if (!currentUser || currentUser.emailVerified) {
-		return null;
-	}
+  // Don't show if user is not logged in or email is already verified
+  if (!currentUser || currentUser.emailVerified) {
+    return null;
+  }
 
-	const handleResendVerification = async () => {
-		setLoading(true);
-		setMessage("");
+  const handleResendVerification = async () => {
+    setLoading(true);
+    setMessage('');
 
-		try {
-			// Import authService here to avoid circular dependency
-			const { authService } = await import(
-				"../../../services/auth/auth-service"
-			);
-			await authService.sendEmailVerification(currentUser);
-			setMessage(t("auth.verificationEmailSent"));
-		} catch (error) {
-			setMessage(
-				error instanceof Error
-					? error.message
-					: t("auth.verificationEmailError"),
-			);
-		} finally {
-			setLoading(false);
-		}
-	};
+    try {
+      // Import authService here to avoid circular dependency
+      const { authService } = await import(
+        '../../../services/auth/auth-service'
+      );
+      await authService.sendEmailVerification(currentUser);
+      setMessage(t('auth.verificationEmailSent'));
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : t('auth.verificationEmailError')
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-	const handleRefreshUser = async () => {
-		setLoading(true);
-		try {
-			// Reload user to check if email was verified
-			await currentUser.reload();
-			// Force re-render by updating auth context
-			window.location.reload();
-		} catch (error) {
-			console.error("Failed to reload user:", error);
-		} finally {
-			setLoading(false);
-		}
-	};
+  const handleRefreshUser = async () => {
+    setLoading(true);
+    try {
+      // Reload user to check if email was verified
+      await currentUser.reload();
+      // Force re-render by updating auth context
+      window.location.reload();
+    } catch (error) {
+      console.error('Failed to reload user:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-	return (
-		<div
-			className={`rounded-lg border border-warning-200 bg-warning-50 p-4 ${className}`}
-		>
-			<div className="flex items-start space-x-3">
-				<div className="flex-shrink-0">
-					<svg
-						className="h-5 w-5 text-warning-600"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<title>Warning Icon</title>
-						<path
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							strokeWidth={2}
-							d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
-						/>
-					</svg>
-				</div>
+  return (
+    <div
+      className={`rounded-lg border border-warning-200 bg-warning-50 p-4 ${className}`}
+    >
+      <div className="flex items-start space-x-3">
+        <div className="flex-shrink-0">
+          <svg
+            className="h-5 w-5 text-warning-600"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <title>Warning Icon</title>
+            <path
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+            />
+          </svg>
+        </div>
 
-				<div className="flex-1 min-w-0">
-					<h3 className="text-sm font-medium text-warning-800">
-						{t("auth.verifyEmailTitle")}
-					</h3>
-					<p className="mt-1 text-sm text-warning-700">
-						{t("auth.verifyEmailDescription")}
-					</p>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-medium text-sm text-warning-800">
+            {t('auth.verifyEmailTitle')}
+          </h3>
+          <p className="mt-1 text-sm text-warning-700">
+            {t('auth.verifyEmailDescription')}
+          </p>
 
-					{message && (
-						<p
-							className={`mt-2 text-sm ${
-								message.includes("sent")
-									? "text-success-600"
-									: "text-danger-600"
-							}`}
-						>
-							{message}
-						</p>
-					)}
+          {message && (
+            <p
+              className={`mt-2 text-sm ${
+                message.includes('sent')
+                  ? 'text-success-600'
+                  : 'text-danger-600'
+              }`}
+            >
+              {message}
+            </p>
+          )}
 
-					<div className="mt-3 flex flex-wrap gap-2">
-						<Button
-							size="sm"
-							variant="secondary"
-							onClick={handleResendVerification}
-							loading={loading}
-							disabled={loading}
-						>
-							{t("auth.resendVerificationEmail")}
-						</Button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button
+              disabled={loading}
+              loading={loading}
+              onClick={handleResendVerification}
+              size="sm"
+              variant="secondary"
+            >
+              {t('auth.resendVerificationEmail')}
+            </Button>
 
-						<Button
-							size="sm"
-							variant="secondary"
-							onClick={handleRefreshUser}
-							loading={loading}
-							disabled={loading}
-						>
-							{t("auth.refreshStatus")}
-						</Button>
-					</div>
-				</div>
-			</div>
-		</div>
-	);
+            <Button
+              disabled={loading}
+              loading={loading}
+              onClick={handleRefreshUser}
+              size="sm"
+              variant="secondary"
+            >
+              {t('auth.refreshStatus')}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default EmailVerificationBanner;

@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SentryUtils } from '../../settings/sentry';
 
 interface Props {
@@ -85,26 +86,47 @@ export class ErrorBoundary extends Component<Props, State> {
               </div>
 
               <h1 className="mb-2 font-semibold text-gray-900 text-xl">
-                Oops! Something went wrong
+                {this.getTranslation(
+                  'error.boundary.title',
+                  'Oops! Something went wrong'
+                )}
               </h1>
 
               <p className="mb-4 text-gray-600">
-                We're sorry, but something unexpected happened. Please try
-                refreshing the page.
+                {this.getTranslation(
+                  'error.boundary.message',
+                  "We're sorry, but something unexpected happened. Please try refreshing the page."
+                )}
               </p>
 
               {import.meta.env.DEV && this.state.error && (
                 <details className="text-left">
                   <summary className="mb-2 cursor-pointer text-danger-600 text-sm hover:text-danger-800">
-                    Error Details (Development)
+                    {this.getTranslation(
+                      'error.boundary.detailsTitle',
+                      'Error Details (Development)'
+                    )}
                   </summary>
                   <div className="overflow-auto rounded bg-gray-100 p-3 font-mono text-gray-800 text-xs">
                     <div className="mb-2">
-                      <strong>Error:</strong> {this.state.error.toString()}
+                      <strong>
+                        {this.getTranslation(
+                          'error.boundary.errorLabel',
+                          'Error'
+                        )}
+                        :
+                      </strong>{' '}
+                      {this.state.error.toString()}
                     </div>
                     {this.state.errorInfo && (
                       <div>
-                        <strong>Component Stack:</strong>
+                        <strong>
+                          {this.getTranslation(
+                            'error.boundary.stackLabel',
+                            'Component Stack'
+                          )}
+                          :
+                        </strong>
                         <pre className="mt-1 whitespace-pre-wrap">
                           {this.state.errorInfo.componentStack}
                         </pre>
@@ -120,7 +142,10 @@ export class ErrorBoundary extends Component<Props, State> {
                   onClick={() => window.location.reload()}
                   type="button"
                 >
-                  Refresh Page
+                  {this.getTranslation(
+                    'error.boundary.refreshButton',
+                    'Refresh Page'
+                  )}
                 </button>
 
                 <button
@@ -134,7 +159,10 @@ export class ErrorBoundary extends Component<Props, State> {
                   }
                   type="button"
                 >
-                  Try Again
+                  {this.getTranslation(
+                    'error.boundary.tryAgainButton',
+                    'Try Again'
+                  )}
                 </button>
               </div>
             </div>
@@ -144,6 +172,22 @@ export class ErrorBoundary extends Component<Props, State> {
     }
 
     return this.props.children;
+  }
+
+  private getTranslation(key: string, defaultValue: string): string {
+    // Since this is a class component, we can't use useTranslation hook
+    // We'll use a simple fallback mechanism
+    try {
+      // Try to get translation from window object if available
+      if (typeof window !== 'undefined' && (window as any).__TRANSLATIONS__) {
+        const translations = (window as any).__TRANSLATIONS__;
+        const currentLang = (window as any).__CURRENT_LANG__ || 'en';
+        return translations[currentLang]?.[key] || defaultValue;
+      }
+    } catch (error) {
+      // Fallback to default value
+    }
+    return defaultValue;
   }
 }
 

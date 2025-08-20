@@ -241,7 +241,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
           {t('vehicles.form.equipment', 'Vybavení (potvrďte Enterem)')}
         </label>
         <input
-          className="w-full rounded-md border border-primary-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 hover:border-primary-400"
+          className="w-full rounded-md border border-primary-300 px-3 py-2 shadow-sm hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
           id="vehicle-equipment"
           onKeyDown={(e) => {
             if (e.key === 'Enter') {

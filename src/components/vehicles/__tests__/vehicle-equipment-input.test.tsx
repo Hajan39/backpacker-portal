@@ -1,277 +1,277 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { BrowserRouter } from "react-router-dom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import VehicleEquipmentInput from "../vehicle-equipment-input";
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { BrowserRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import VehicleEquipmentInput from '../vehicle-equipment-input';
 
 // Mock dependencies
-vi.mock("react-i18next", () => ({
-	useTranslation: () => ({
-		t: (_key: string, defaultValue: string) => defaultValue,
-	}),
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (_key: string, defaultValue: string) => defaultValue,
+  }),
 }));
 
 // Test wrapper component
 const TestWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-	<BrowserRouter>{children}</BrowserRouter>
+  <BrowserRouter>{children}</BrowserRouter>
 );
 
-describe("VehicleEquipmentInput", () => {
-	const mockOnEquipmentChange = vi.fn();
+describe('VehicleEquipmentInput', () => {
+  const mockOnEquipmentChange = vi.fn();
 
-	beforeEach(() => {
-		vi.clearAllMocks();
-	});
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
-	it("renders correctly with empty equipment", () => {
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={[]}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+  it('renders correctly with empty equipment', () => {
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={[]}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		expect(screen.getByText("Vybavení (potvrďte Enterem)")).toBeInTheDocument();
-		expect(
-			screen.getByPlaceholderText("např. klimatizace, markýza, solární panel"),
-		).toBeInTheDocument();
+    expect(screen.getByText('Vybavení (potvrďte Enterem)')).toBeInTheDocument();
+    expect(
+      screen.getByPlaceholderText('např. klimatizace, markýza, solární panel')
+    ).toBeInTheDocument();
 
-		const input = screen.getByRole("textbox");
-		expect(input).toBeInTheDocument();
-		expect(input).toHaveValue("");
-	});
+    const input = screen.getByRole('textbox');
+    expect(input).toBeInTheDocument();
+    expect(input).toHaveValue('');
+  });
 
-	it("renders correctly with existing equipment", () => {
-		const equipment = ["klimatizace", "markýza", "solární panel"];
+  it('renders correctly with existing equipment', () => {
+    const equipment = ['klimatizace', 'markýza', 'solární panel'];
 
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={equipment}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={equipment}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		expect(screen.getByText("klimatizace")).toBeInTheDocument();
-		expect(screen.getByText("markýza")).toBeInTheDocument();
-		expect(screen.getByText("solární panel")).toBeInTheDocument();
+    expect(screen.getByText('klimatizace')).toBeInTheDocument();
+    expect(screen.getByText('markýza')).toBeInTheDocument();
+    expect(screen.getByText('solární panel')).toBeInTheDocument();
 
-		// Check that remove buttons are present
-		const removeButtons = screen.getAllByText("×");
-		expect(removeButtons).toHaveLength(3);
-	});
+    // Check that remove buttons are present
+    const removeButtons = screen.getAllByText('×');
+    expect(removeButtons).toHaveLength(3);
+  });
 
-	it("adds new equipment item on Enter key press", async () => {
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={[]}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+  it('adds new equipment item on Enter key press', async () => {
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={[]}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		const input = screen.getByRole("textbox");
+    const input = screen.getByRole('textbox');
 
-		// Type new equipment
-		fireEvent.change(input, { target: { value: "GPS navigace" } });
-		expect(input).toHaveValue("GPS navigace");
+    // Type new equipment
+    fireEvent.change(input, { target: { value: 'GPS navigace' } });
+    expect(input).toHaveValue('GPS navigace');
 
-		// Press Enter
-		fireEvent.keyDown(input, { key: "Enter", code: "Enter", charCode: 13 });
+    // Press Enter
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
-		await waitFor(() => {
-			expect(mockOnEquipmentChange).toHaveBeenCalledWith(["GPS navigace"]);
-		});
+    await waitFor(() => {
+      expect(mockOnEquipmentChange).toHaveBeenCalledWith(['GPS navigace']);
+    });
 
-		// Input should be cleared
-		expect(input).toHaveValue("");
-	});
+    // Input should be cleared
+    expect(input).toHaveValue('');
+  });
 
-	it("does not add empty equipment item", async () => {
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={[]}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+  it('does not add empty equipment item', async () => {
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={[]}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		const input = screen.getByRole("textbox");
+    const input = screen.getByRole('textbox');
 
-		// Press Enter with empty input
-		fireEvent.keyDown(input, { key: "Enter", code: "Enter", charCode: 13 });
+    // Press Enter with empty input
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
-		await waitFor(() => {
-			expect(mockOnEquipmentChange).not.toHaveBeenCalled();
-		});
-	});
+    await waitFor(() => {
+      expect(mockOnEquipmentChange).not.toHaveBeenCalled();
+    });
+  });
 
-	it("does not add duplicate equipment item", async () => {
-		const equipment = ["klimatizace"];
+  it('does not add duplicate equipment item', async () => {
+    const equipment = ['klimatizace'];
 
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={equipment}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={equipment}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		const input = screen.getByRole("textbox");
+    const input = screen.getByRole('textbox');
 
-		// Try to add existing equipment
-		fireEvent.change(input, { target: { value: "klimatizace" } });
-		fireEvent.keyDown(input, { key: "Enter", code: "Enter", charCode: 13 });
+    // Try to add existing equipment
+    fireEvent.change(input, { target: { value: 'klimatizace' } });
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
-		await waitFor(() => {
-			expect(mockOnEquipmentChange).not.toHaveBeenCalled();
-		});
-	});
+    await waitFor(() => {
+      expect(mockOnEquipmentChange).not.toHaveBeenCalled();
+    });
+  });
 
-	it("trims whitespace when adding equipment", async () => {
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={[]}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+  it('trims whitespace when adding equipment', async () => {
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={[]}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		const input = screen.getByRole("textbox");
+    const input = screen.getByRole('textbox');
 
-		// Type equipment with whitespace
-		fireEvent.change(input, { target: { value: "  GPS navigace  " } });
-		fireEvent.keyDown(input, { key: "Enter", code: "Enter", charCode: 13 });
+    // Type equipment with whitespace
+    fireEvent.change(input, { target: { value: '  GPS navigace  ' } });
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
-		await waitFor(() => {
-			expect(mockOnEquipmentChange).toHaveBeenCalledWith(["GPS navigace"]);
-		});
-	});
+    await waitFor(() => {
+      expect(mockOnEquipmentChange).toHaveBeenCalledWith(['GPS navigace']);
+    });
+  });
 
-	it("removes equipment item when remove button is clicked", async () => {
-		const equipment = ["klimatizace", "markýza", "GPS"];
+  it('removes equipment item when remove button is clicked', async () => {
+    const equipment = ['klimatizace', 'markýza', 'GPS'];
 
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={equipment}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={equipment}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		// Find and click remove button for "markýza"
-		const removeButtons = screen.getAllByText("×");
-		fireEvent.click(removeButtons[1]); // Second item (markýza)
+    // Find and click remove button for "markýza"
+    const removeButtons = screen.getAllByText('×');
+    fireEvent.click(removeButtons[1]); // Second item (markýza)
 
-		await waitFor(() => {
-			expect(mockOnEquipmentChange).toHaveBeenCalledWith([
-				"klimatizace",
-				"GPS",
-			]);
-		});
-	});
+    await waitFor(() => {
+      expect(mockOnEquipmentChange).toHaveBeenCalledWith([
+        'klimatizace',
+        'GPS',
+      ]);
+    });
+  });
 
-	it("adds equipment to existing list", async () => {
-		const equipment = ["klimatizace"];
+  it('adds equipment to existing list', async () => {
+    const equipment = ['klimatizace'];
 
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={equipment}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={equipment}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		const input = screen.getByRole("textbox");
+    const input = screen.getByRole('textbox');
 
-		fireEvent.change(input, { target: { value: "markýza" } });
-		fireEvent.keyDown(input, { key: "Enter", code: "Enter", charCode: 13 });
+    fireEvent.change(input, { target: { value: 'markýza' } });
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
-		await waitFor(() => {
-			expect(mockOnEquipmentChange).toHaveBeenCalledWith([
-				"klimatizace",
-				"markýza",
-			]);
-		});
-	});
+    await waitFor(() => {
+      expect(mockOnEquipmentChange).toHaveBeenCalledWith([
+        'klimatizace',
+        'markýza',
+      ]);
+    });
+  });
 
-	it("handles other key presses without adding equipment", async () => {
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={[]}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+  it('handles other key presses without adding equipment', async () => {
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={[]}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		const input = screen.getByRole("textbox");
+    const input = screen.getByRole('textbox');
 
-		fireEvent.change(input, { target: { value: "GPS navigace" } });
+    fireEvent.change(input, { target: { value: 'GPS navigace' } });
 
-		// Press different keys
-		fireEvent.keyDown(input, { key: "Space", code: "Space" });
-		fireEvent.keyDown(input, { key: "Escape", code: "Escape" });
-		fireEvent.keyDown(input, { key: "Tab", code: "Tab" });
+    // Press different keys
+    fireEvent.keyDown(input, { key: 'Space', code: 'Space' });
+    fireEvent.keyDown(input, { key: 'Escape', code: 'Escape' });
+    fireEvent.keyDown(input, { key: 'Tab', code: 'Tab' });
 
-		await waitFor(() => {
-			expect(mockOnEquipmentChange).not.toHaveBeenCalled();
-		});
+    await waitFor(() => {
+      expect(mockOnEquipmentChange).not.toHaveBeenCalled();
+    });
 
-		// Input value should remain
-		expect(input).toHaveValue("GPS navigace");
-	});
+    // Input value should remain
+    expect(input).toHaveValue('GPS navigace');
+  });
 
-	it("displays equipment items with correct styling", () => {
-		const equipment = ["klimatizace", "markýza"];
+  it('displays equipment items with correct styling', () => {
+    const equipment = ['klimatizace', 'markýza'];
 
-		render(
-			<TestWrapper>
-				<VehicleEquipmentInput
-					equipment={equipment}
-					onEquipmentChange={mockOnEquipmentChange}
-				/>
-			</TestWrapper>,
-		);
+    render(
+      <TestWrapper>
+        <VehicleEquipmentInput
+          equipment={equipment}
+          onEquipmentChange={mockOnEquipmentChange}
+        />
+      </TestWrapper>
+    );
 
-		const equipmentTags = screen.getAllByText(/klimatizace|markýza/);
-		equipmentTags.forEach((tag) => {
-			const parentSpan = tag.closest("span");
-			expect(parentSpan).toHaveClass(
-				"inline-flex",
-				"items-center",
-				"gap-1",
-				"rounded-full",
-				"bg-primary-100",
-				"px-2",
-				"py-1",
-				"text-primary-800",
-				"text-xs",
-			);
-		});
+    const equipmentTags = screen.getAllByText(/klimatizace|markýza/);
+    equipmentTags.forEach((tag) => {
+      const parentSpan = tag.closest('span');
+      expect(parentSpan).toHaveClass(
+        'inline-flex',
+        'items-center',
+        'gap-1',
+        'rounded-full',
+        'bg-primary-100',
+        'px-2',
+        'py-1',
+        'text-primary-800',
+        'text-xs'
+      );
+    });
 
-		const removeButtons = screen.getAllByText("×");
-		removeButtons.forEach((button) => {
-			expect(button).toHaveClass(
-				"ml-1",
-				"inline-flex",
-				"h-4",
-				"w-4",
-				"items-center",
-				"justify-center",
-				"rounded-full",
-				"bg-primary-200",
-				"text-primary-800",
-				"hover:bg-primary-300",
-			);
-		});
-	});
+    const removeButtons = screen.getAllByText('×');
+    removeButtons.forEach((button) => {
+      expect(button).toHaveClass(
+        'ml-1',
+        'inline-flex',
+        'h-4',
+        'w-4',
+        'items-center',
+        'justify-center',
+        'rounded-full',
+        'bg-primary-200',
+        'text-primary-800',
+        'hover:bg-primary-300'
+      );
+    });
+  });
 });

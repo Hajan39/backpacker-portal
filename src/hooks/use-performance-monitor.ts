@@ -1,199 +1,199 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 
 interface PerformanceMetrics {
-	domNodes: number;
-	memoryUsage: number;
-	renderTime: number;
-	fps: number;
-	timestamp: number;
+  domNodes: number;
+  memoryUsage: number;
+  renderTime: number;
+  fps: number;
+  timestamp: number;
 }
 
 interface UsePerformanceMonitorOptions {
-	enabled?: boolean;
-	interval?: number;
-	onMetricsUpdate?: (metrics: PerformanceMetrics) => void;
+  enabled?: boolean;
+  interval?: number;
+  onMetricsUpdate?: (metrics: PerformanceMetrics) => void;
 }
 
 export function usePerformanceMonitor(
-	options: UsePerformanceMonitorOptions = {},
+  options: UsePerformanceMonitorOptions = {}
 ) {
-	const { enabled = true, interval = 1000, onMetricsUpdate } = options;
-	const [metrics, setMetrics] = useState<PerformanceMetrics>({
-		domNodes: 0,
-		memoryUsage: 0,
-		renderTime: 0,
-		fps: 0,
-		timestamp: Date.now(),
-	});
+  const { enabled = true, interval = 1000, onMetricsUpdate } = options;
+  const [metrics, setMetrics] = useState<PerformanceMetrics>({
+    domNodes: 0,
+    memoryUsage: 0,
+    renderTime: 0,
+    fps: 0,
+    timestamp: Date.now(),
+  });
 
-	const frameCountRef = useRef(0);
-	const lastTimeRef = useRef(performance.now());
-	const intervalRef = useRef<NodeJS.Timeout>(null);
+  const frameCountRef = useRef(0);
+  const lastTimeRef = useRef(performance.now());
+  const intervalRef = useRef<NodeJS.Timeout>(null);
 
-	// Count DOM nodes
-	const countDOMNodes = () => {
-		if (typeof document !== "undefined") {
-			return document.querySelectorAll("*").length;
-		}
-		return 0;
-	};
+  // Count DOM nodes
+  const countDOMNodes = () => {
+    if (typeof document !== 'undefined') {
+      return document.querySelectorAll('*').length;
+    }
+    return 0;
+  };
 
-	// Get memory usage (if available)
-	const getMemoryUsage = () => {
-		if ("memory" in performance) {
-			const memory = (performance as any).memory;
-			return Math.round(memory.usedJSHeapSize / 1024 / 1024); // MB
-		}
-		return 0;
-	};
+  // Get memory usage (if available)
+  const getMemoryUsage = () => {
+    if ('memory' in performance) {
+      const memory = (performance as any).memory;
+      return Math.round(memory.usedJSHeapSize / 1024 / 1024); // MB
+    }
+    return 0;
+  };
 
-	// Measure render time
-	const measureRenderTime = () => {
-		const start = performance.now();
-		return new Promise<number>((resolve) => {
-			requestAnimationFrame(() => {
-				const end = performance.now();
-				resolve(end - start);
-			});
-		});
-	};
+  // Measure render time
+  const measureRenderTime = () => {
+    const start = performance.now();
+    return new Promise<number>((resolve) => {
+      requestAnimationFrame(() => {
+        const end = performance.now();
+        resolve(end - start);
+      });
+    });
+  };
 
-	// FPS counter
-	const updateFPS = () => {
-		frameCountRef.current++;
-		const currentTime = performance.now();
+  // FPS counter
+  const updateFPS = () => {
+    frameCountRef.current++;
+    const currentTime = performance.now();
 
-		if (currentTime - lastTimeRef.current >= 1000) {
-			const fps = Math.round(
-				(frameCountRef.current * 1000) / (currentTime - lastTimeRef.current),
-			);
-			frameCountRef.current = 0;
-			lastTimeRef.current = currentTime;
+    if (currentTime - lastTimeRef.current >= 1000) {
+      const fps = Math.round(
+        (frameCountRef.current * 1000) / (currentTime - lastTimeRef.current)
+      );
+      frameCountRef.current = 0;
+      lastTimeRef.current = currentTime;
 
-			return fps;
-		}
-		return metrics.fps;
-	};
+      return fps;
+    }
+    return metrics.fps;
+  };
 
-	// Update metrics
-	const updateMetrics = async () => {
-		const newMetrics: PerformanceMetrics = {
-			domNodes: countDOMNodes(),
-			memoryUsage: getMemoryUsage(),
-			renderTime: await measureRenderTime(),
-			fps: updateFPS(),
-			timestamp: Date.now(),
-		};
+  // Update metrics
+  const updateMetrics = async () => {
+    const newMetrics: PerformanceMetrics = {
+      domNodes: countDOMNodes(),
+      memoryUsage: getMemoryUsage(),
+      renderTime: await measureRenderTime(),
+      fps: updateFPS(),
+      timestamp: Date.now(),
+    };
 
-		setMetrics(newMetrics);
-		onMetricsUpdate?.(newMetrics);
-	};
+    setMetrics(newMetrics);
+    onMetricsUpdate?.(newMetrics);
+  };
 
-	// Start monitoring
-	useEffect(() => {
-		if (!enabled) return;
+  // Start monitoring
+  useEffect(() => {
+    if (!enabled) return;
 
-		// Initial update
-		updateMetrics();
+    // Initial update
+    updateMetrics();
 
-		// Set up interval
-		intervalRef.current = setInterval(updateMetrics, interval);
+    // Set up interval
+    intervalRef.current = setInterval(updateMetrics, interval);
 
-		// Cleanup
-		return () => {
-			if (intervalRef.current) {
-				clearInterval(intervalRef.current);
-			}
-		};
-	}, [enabled, interval]);
+    // Cleanup
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [enabled, interval]);
 
-	// Performance warning thresholds
-	const warnings = {
-		domNodes: {
-			low: 1000,
-			medium: 5000,
-			high: 10000,
-		},
-		memoryUsage: {
-			low: 50, // MB
-			medium: 100, // MB
-			high: 200, // MB
-		},
-		fps: {
-			low: 30,
-			medium: 45,
-			high: 60,
-		},
-	};
+  // Performance warning thresholds
+  const warnings = {
+    domNodes: {
+      low: 1000,
+      medium: 5000,
+      high: 10_000,
+    },
+    memoryUsage: {
+      low: 50, // MB
+      medium: 100, // MB
+      high: 200, // MB
+    },
+    fps: {
+      low: 30,
+      medium: 45,
+      high: 60,
+    },
+  };
 
-	const getPerformanceStatus = () => {
-		const status = {
-			domNodes: "good" as "good" | "warning" | "critical",
-			memoryUsage: "good" as "good" | "warning" | "critical",
-			fps: "good" as "good" | "warning" | "critical",
-		};
+  const getPerformanceStatus = () => {
+    const status = {
+      domNodes: 'good' as 'good' | 'warning' | 'critical',
+      memoryUsage: 'good' as 'good' | 'warning' | 'critical',
+      fps: 'good' as 'good' | 'warning' | 'critical',
+    };
 
-		// DOM nodes status
-		if (metrics.domNodes > warnings.domNodes.high) {
-			status.domNodes = "critical";
-		} else if (metrics.domNodes > warnings.domNodes.medium) {
-			status.domNodes = "warning";
-		}
+    // DOM nodes status
+    if (metrics.domNodes > warnings.domNodes.high) {
+      status.domNodes = 'critical';
+    } else if (metrics.domNodes > warnings.domNodes.medium) {
+      status.domNodes = 'warning';
+    }
 
-		// Memory usage status
-		if (metrics.memoryUsage > warnings.memoryUsage.high) {
-			status.memoryUsage = "critical";
-		} else if (metrics.memoryUsage > warnings.memoryUsage.medium) {
-			status.memoryUsage = "warning";
-		}
+    // Memory usage status
+    if (metrics.memoryUsage > warnings.memoryUsage.high) {
+      status.memoryUsage = 'critical';
+    } else if (metrics.memoryUsage > warnings.memoryUsage.medium) {
+      status.memoryUsage = 'warning';
+    }
 
-		// FPS status
-		if (metrics.fps < warnings.fps.low) {
-			status.fps = "critical";
-		} else if (metrics.fps < warnings.fps.medium) {
-			status.fps = "warning";
-		}
+    // FPS status
+    if (metrics.fps < warnings.fps.low) {
+      status.fps = 'critical';
+    } else if (metrics.fps < warnings.fps.medium) {
+      status.fps = 'warning';
+    }
 
-		return status;
-	};
+    return status;
+  };
 
-	const getOptimizationSuggestions = () => {
-		const suggestions: string[] = [];
-		const status = getPerformanceStatus();
+  const getOptimizationSuggestions = () => {
+    const suggestions: string[] = [];
+    const status = getPerformanceStatus();
 
-		if (status.domNodes === "critical") {
-			suggestions.push(
-				"Consider implementing virtual scrolling for large lists",
-			);
-			suggestions.push("Reduce unnecessary DOM elements");
-			suggestions.push("Use React.memo for expensive components");
-		}
+    if (status.domNodes === 'critical') {
+      suggestions.push(
+        'Consider implementing virtual scrolling for large lists'
+      );
+      suggestions.push('Reduce unnecessary DOM elements');
+      suggestions.push('Use React.memo for expensive components');
+    }
 
-		if (status.memoryUsage === "critical") {
-			suggestions.push("Check for memory leaks in useEffect cleanup");
-			suggestions.push("Implement proper cleanup for event listeners");
-			suggestions.push("Consider lazy loading for heavy components");
-		}
+    if (status.memoryUsage === 'critical') {
+      suggestions.push('Check for memory leaks in useEffect cleanup');
+      suggestions.push('Implement proper cleanup for event listeners');
+      suggestions.push('Consider lazy loading for heavy components');
+    }
 
-		if (status.fps === "critical") {
-			suggestions.push(
-				"Optimize expensive calculations with useMemo/useCallback",
-			);
-			suggestions.push("Reduce re-renders with React.memo");
-			suggestions.push("Consider using Web Workers for heavy computations");
-		}
+    if (status.fps === 'critical') {
+      suggestions.push(
+        'Optimize expensive calculations with useMemo/useCallback'
+      );
+      suggestions.push('Reduce re-renders with React.memo');
+      suggestions.push('Consider using Web Workers for heavy computations');
+    }
 
-		return suggestions;
-	};
+    return suggestions;
+  };
 
-	return {
-		metrics,
-		status: getPerformanceStatus(),
-		suggestions: getOptimizationSuggestions(),
-		updateMetrics,
-		resetMetrics: () => {
-			frameCountRef.current = 0;
-			lastTimeRef.current = performance.now();
-		},
-	};
+  return {
+    metrics,
+    status: getPerformanceStatus(),
+    suggestions: getOptimizationSuggestions(),
+    updateMetrics,
+    resetMetrics: () => {
+      frameCountRef.current = 0;
+      lastTimeRef.current = performance.now();
+    },
+  };
 }

@@ -1,37 +1,36 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.1.2/schema.json",
-	"extends": ["ultracite"],
-	"files": {
-		"includes": [
-			"**",
-			"!**/*.test.ts",
-			"!test",
-			"!node_modules",
-			"!src/routeTree.gen.ts"
-		]
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"recommended": true,
-			"nursery": {
-				"useJsonImportAttribute": "off",
-				"noShadow": "off"
-			},
-			"suspicious": {
-				"noConsole": "off"
-			},
-			"complexity": {
-				"noForEach": "off",
-				"noExcessiveCognitiveComplexity": "off",
-				"noVoid": "off"
-			},
-			"performance": {
-				"noImgElement": "off"
-			},
-			"style": {
-				"useFilenamingConvention": "off"
-			}
-		}
-	}
+  "$schema": "https://biomejs.dev/schemas/2.2.0/schema.json",
+  "extends": ["ultracite"],
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.test.ts",
+      "!test",
+      "!node_modules",
+      "!src/routeTree.gen.ts"
+    ]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "nursery": {
+        "noShadow": "off"
+      },
+      "suspicious": {
+        "noConsole": "off"
+      },
+      "complexity": {
+        "noForEach": "off",
+        "noExcessiveCognitiveComplexity": "off",
+        "noVoid": "off"
+      },
+      "performance": {
+        "noImgElement": "off"
+      },
+      "style": {
+        "useFilenamingConvention": "off"
+      }
+    }
+  }
 }

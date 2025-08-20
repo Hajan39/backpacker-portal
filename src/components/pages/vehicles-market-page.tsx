@@ -3,9 +3,9 @@ import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
-import { canCreate, canInteract } from '../../utils/auth-utils';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { Vehicle, VehicleListing } from '../../types/vehicles';
+import { canCreate, canInteract } from '../../utils/auth-utils';
 
 const VehiclesMarketPage: React.FC = () => {
   const { t } = useTranslation();
@@ -18,7 +18,7 @@ const VehiclesMarketPage: React.FC = () => {
 
   // Check if user can create vehicles
   const canCreateVehicles = canCreate(currentUser);
-  
+
   // Check if user can interact with vehicles
   const canInteractWithVehicles = canInteract(currentUser);
 
@@ -66,14 +66,14 @@ const VehiclesMarketPage: React.FC = () => {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">
           <h1 className="font-semibold text-2xl text-gray-900">
-            {t('vehicles.market.title', 'Market s vozidly')}
+            {t('vehicles.market.title', 'Vehicle Market')}
           </h1>
           {canCreateVehicles && (
             <Link
               className="inline-flex items-center rounded-md bg-primary-500 px-4 py-2 text-white hover:bg-primary-600"
               to="/vehicles/create"
             >
-              {t('vehicles.actions.create', 'Přidat vozidlo')}
+              {t('vehicles.actions.create', 'Add vehicle')}
             </Link>
           )}
         </div>
@@ -103,7 +103,7 @@ const VehiclesMarketPage: React.FC = () => {
                   </span>
                 </div>
                 <div className="mt-2 text-gray-600 text-sm">
-                  {vehicle?.title ?? t('vehicles.market.listingId', 'Inzerát')}:{' '}
+                  {vehicle?.title ?? t('vehicles.market.listingId', 'Listing')}:{' '}
                   {listing.id}
                 </div>
                 {photos.length > 1 && (
@@ -126,11 +126,14 @@ const VehiclesMarketPage: React.FC = () => {
                         params={{ vehicleId: vehicle.id }}
                         to="/vehicles/$vehicleId"
                       >
-                        {t('vehicles.market.viewDetails', 'Zobrazit detail')}
+                        {t('vehicles.market.viewDetails', 'View Details')}
                       </Link>
                     ) : (
-                      <div className="text-center text-sm text-gray-500 p-2 border border-gray-200 rounded">
-                        {t('vehicles.loginRequired', 'Přihlaste se pro zobrazení detailu')}
+                      <div className="rounded border border-gray-200 p-2 text-center text-gray-500 text-sm">
+                        {t(
+                          'vehicles.loginRequired',
+                          'Sign in to view details'
+                        )}
                       </div>
                     )}
                   </div>

@@ -1,63 +1,63 @@
-import * as React from "react";
-import { cn } from "@/lib/utils";
-import { Input } from "../ui/input";
-import { Label } from "../ui/label";
+import * as React from 'react';
+import { cn } from '@/lib/utils';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
 
 interface FormInputProps extends React.ComponentProps<typeof Input> {
-	label?: string;
-	error?: string;
-	helperText?: string;
+  label?: string;
+  error?: string;
+  helperText?: string;
 }
 
 const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
-	({ className, label, error, helperText, id, ...props }, ref) => {
-		const inputId = id || React.useId();
+  ({ className, label, error, helperText, id, ...props }, ref) => {
+    const inputId = id || React.useId();
 
-		return (
-			<div className="space-y-2">
-				{label && (
-					<Label
-						htmlFor={inputId}
-						className="text-sm font-medium text-gray-700"
-					>
-						{label}
-					</Label>
-				)}
-				<Input
-					ref={ref}
-					id={inputId}
-					className={cn(
-						error &&
-							"border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
-						className,
-					)}
-					aria-invalid={error ? "true" : "false"}
-					aria-describedby={
-						error || helperText
-							? `${inputId}-${error ? "error" : "description"}`
-							: undefined
-					}
-					{...props}
-				/>
-				{error && (
-					<p
-						id={`${inputId}-error`}
-						className="text-sm text-red-600"
-						role="alert"
-					>
-						{error}
-					</p>
-				)}
-				{helperText && !error && (
-					<p id={`${inputId}-description`} className="text-sm text-gray-500">
-						{helperText}
-					</p>
-				)}
-			</div>
-		);
-	},
+    return (
+      <div className="space-y-2">
+        {label && (
+          <Label
+            className="font-medium text-gray-700 text-sm"
+            htmlFor={inputId}
+          >
+            {label}
+          </Label>
+        )}
+        <Input
+          aria-describedby={
+            error || helperText
+              ? `${inputId}-${error ? 'error' : 'description'}`
+              : undefined
+          }
+          aria-invalid={error ? 'true' : 'false'}
+          className={cn(
+            error &&
+              'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50',
+            className
+          )}
+          id={inputId}
+          ref={ref}
+          {...props}
+        />
+        {error && (
+          <p
+            className="text-red-600 text-sm"
+            id={`${inputId}-error`}
+            role="alert"
+          >
+            {error}
+          </p>
+        )}
+        {helperText && !error && (
+          <p className="text-gray-500 text-sm" id={`${inputId}-description`}>
+            {helperText}
+          </p>
+        )}
+      </div>
+    );
+  }
 );
 
-FormInput.displayName = "FormInput";
+FormInput.displayName = 'FormInput';
 
 export { FormInput };

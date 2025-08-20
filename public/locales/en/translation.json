@@ -1,715 +1,715 @@
 {
-	"brand": {
-		"name": "Backpacker Portal"
-	},
-	"auth": {
-		"signIn": "Sign In",
-		"signUp": "Sign Up",
-		"signOut": "Sign Out",
-		"email": "Email",
-		"password": "Password",
-		"confirmPassword": "Confirm Password",
-		"emailPlaceholder": "Enter your email",
-		"passwordPlaceholder": "Enter your password",
-		"confirmPasswordPlaceholder": "Confirm your password",
-		"signInDescription": "Sign in to your account to access exclusive features",
-		"signUpDescription": "Create an account to start your backpacking journey",
-		"orContinueWith": "Or continue with",
-		"signInWithGoogle": "Continue with Google",
-		"noAccount": "Don't have an account?",
-		"alreadyHaveAccount": "Already have an account?",
-		"verifyEmailTitle": "Verify Your Email",
-		"verifyEmailDescription": "Please check your email and click the verification link to complete your account setup.",
-		"verificationEmailSent": "Verification email sent successfully!",
-		"verificationEmailError": "Failed to send verification email. Please try again.",
-		"resendVerificationEmail": "Resend Email",
-		"refreshStatus": "Refresh Status",
-		"tooManyAttempts": "Too many login attempts. Please try again later.",
-		"tryAgainIn": "Try again in {time}",
-		"remainingAttempts": "Remaining attempts: {count}",
-		"forgotPassword": "Forgot Password?",
-		"forgotPasswordDescription": "Enter your email address and we'll send you a link to reset your password.",
-		"sendResetEmail": "Send Reset Email",
-		"passwordResetEmailSent": "Password Reset Email Sent",
-		"passwordResetEmailDescription": "Check your email for a link to reset your password. If it doesn't appear within a few minutes, check your spam folder.",
-		"passwordResetError": "Failed to send password reset email. Please try again.",
-		"backToLogin": "Back to Login",
-		"timeoutWarning": "Your session will expire in {time}",
-		"timeoutDescription": "Click 'Extend Session' to stay logged in, or 'Logout Now' to sign out immediately.",
-		"extendSession": "Extend Session",
-		"logoutNow": "Logout Now",
-		"required": "Authentication required"
-	},
-	"navigation": {
-		"jobs": "Job Offers",
-		"vehicles": "Vehicles",
-		"travel": "Travel",
-		"community": "Community",
-		"myVehicles": "My Vehicles"
-	},
-	"footer": {
-		"company": {
-			"title": "BackpackerPortal",
-			"description": "Your gateway to jobs, vehicles, and community of travelers around the world."
-		},
-		"quickLinks": {
-			"title": "Quick Links"
-		},
-		"about": {
-			"title": "About Us",
-			"aboutUs": "About Us",
-			"contact": "Contact",
-			"help": "Help"
-		},
-		"legal": {
-			"title": "Legal Information",
-			"privacy": "Privacy Policy",
-			"terms": "Terms of Service",
-			"cookies": "Cookies"
-		},
-		"copyright": "All rights reserved.",
-		"madeWith": "Made with",
-		"forTravelers": "for travelers"
-	},
-	"homepage": {
-		"hero": {
-			"title": "Backpacker Portal",
-			"subtitle": "Platform for travelers - jobs, vehicle buying and selling, community",
-			"getStarted": "Find Jobs",
-			"learnMore": "Buy Vehicles",
-			"guestPrompt": "Want more options?",
-			"guestSignUp": "Sign up for free"
-		},
-		"features": {
-			"title": "What We Offer",
-			"subtitle": "Main platform features",
-			"jobs": {
-				"title": "Jobs",
-				"description": "Find work while traveling around the world",
-				"cta": "Browse Offers"
-			},
-			"vehicles": {
-				"title": "Vehicles",
-				"description": "Buy and sell vehicles for travel",
-				"cta": "Browse Vehicles"
-			},
-			"travel": {
-				"title": "Travel Planning",
-				"description": "Plan your trips and share them with others",
-				"cta": "Plan"
-			},
-			"community": {
-				"title": "Community",
-				"description": "Connect with other travelers",
-				"cta": "Join"
-			}
-		}
-	},
-	"common": {
-		"loading": "Loading...",
-		"back": "Back",
-		"invalidDate": "Invalid date",
-		"notProvided": "Not provided"
-	},
-	"jobs": {
-		"badge": {
-			"new": "New"
-		},
-		"accommodationIncluded": "Accommodation included",
-		"createdAt": "Created",
-		"apply": "Apply",
-		"edit": "Edit",
-		"description": "Description",
-		"tags": "Tags",
-		"moreTags": "More tags",
-		"additionalInfo": "Additional information",
-		"salary": "Salary",
-		"notFound": "Job not found",
-		"viewDetails": "View details",
-		"loginRequired": "Login required to view details",
-		"filters": {
-			"category": "Category",
-			"duration": "Duration",
-			"accommodation": "Accommodation",
-			"accommodationProvided": "Accommodation provided",
-			"accommodationNotProvided": "Accommodation not provided"
-		}
-	},
-	"vehicles": {
-		"form": {
-			"condition": "Condition",
-			"inspectionValidUntil": "Inspection valid until",
-			"equipment": "Equipment"
-		},
-		"condition": {
-			"excellent": "Excellent",
-			"good": "Good",
-			"fair": "Fair",
-			"needsAttention": "Needs attention"
-		},
-		"detail": {
-			"notFound": "Vehicle not found",
-			"mileage": "Mileage"
-		}
-	},
-	"messages": {
-		"contactSeller": "Contact seller"
-	},
-	"gdpr": {
-		"cookieBanner": {
-			"title": "We use cookies",
-			"description": "We use cookies to improve your experience and analyze site traffic.",
-			"essentialOnly": "Essential only",
-			"acceptAll": "Accept all",
-			"customize": "Customize",
-			"detailedSettings": "Detailed settings",
-			"learnMore": "Learn more",
-			"privacyPolicy": "Privacy Policy",
-			"termsOfService": "Terms of Service",
-			"and": "and",
-			"failedSummary": "Failed to save preferences",
-			"back": "Back",
-			"savePreferences": "Save preferences",
-			"retryFailed": "Retry"
-		},
-		"consent": {
-			"essential": "Essential",
-			"functional": "Functional",
-			"analytics": "Analytics",
-			"marketing": "Marketing",
-			"third_party": "Third party",
-			"data_processing": "Data processing",
-			"communication": "Communication",
-			"cookies": "Cookies",
-			"privacy_policy": "Privacy policy",
-			"terms_of_service": "Terms of service",
-			"failed": "Failed to save preferences"
-		}
-	},
-	"feedback": {
-		"pageTitle": "Community Feedback",
-		"pageDescription": "Help us improve BackpackerPortal by sharing your ideas, reporting bugs or asking questions. Your feedback drives our development priorities.",
-		"ctaTitle": "Have an idea or found a bug?",
-		"ctaDescription": "Share your feedback with the community and help us make BackpackerPortal better for everyone.",
-		"submitNew": "Submit Feedback",
-		"submitTitle": "Submit Feedback",
-		"types": {
-			"bug": "Bug Report",
-			"feature": "Feature Request",
-			"improvement": "Improvement",
-			"question": "Question",
-			"other": "Other"
-		},
-		"categories": {
-			"ui-ux": "UI/UX",
-			"functionality": "Functionality",
-			"performance": "Performance",
-			"mobile": "Mobile",
-			"accessibility": "Accessibility",
-			"security": "Security",
-			"internationalization": "Internationalization",
-			"documentation": "Documentation",
-			"other": "Other"
-		},
-		"priorities": {
-			"low": "Low",
-			"medium": "Medium",
-			"high": "High",
-			"critical": "Critical"
-		},
-		"statuses": {
-			"submitted": "Submitted",
-			"under-review": "Under Review",
-			"planned": "Planned",
-			"in-progress": "In Progress",
-			"testing": "Testing",
-			"completed": "Completed",
-			"rejected": "Rejected",
-			"duplicate": "Duplicate",
-			"closed": "Closed"
-		},
-		"form": {
-			"title": "Title",
-			"titlePlaceholder": "Brief description of your feedback",
-			"description": "Description",
-			"descriptionPlaceholder": "Detailed description of your feedback, bug report or feature request",
-			"type": "Type",
-			"category": "Category",
-			"priority": "Priority",
-			"tags": "Tags",
-			"tagsPlaceholder": "Add relevant tags (press Enter)",
-			"submit": "Submit Feedback",
-			"cancel": "Cancel"
-		},
-		"type": "Feedback type",
-		"category": "Category",
-		"priority": "Priority",
-		"title": "Title",
-		"titlePlaceholder": "Brief description of your feedback",
-		"description": "Description",
-		"descriptionPlaceholder": "Detailed description of your feedback, including steps to reproduce if it's a bug report",
-		"tagsPlaceholder": "Add tags...",
-		"tagsHelp": "Add relevant tags for better categorization of your feedback",
-		"submitting": "Submitting...",
-		"submit": "Submit Feedback",
-		"successMessage": "Thank you for helping improve BackpackerPortal!",
-		"errors": {
-			"titleRequired": "Title is required",
-			"titleTooShort": "Title must be at least 5 characters",
-			"titleTooLong": "Title must be less than 100 characters",
-			"descriptionRequired": "Description is required",
-			"descriptionTooShort": "Description must be at least 20 characters",
-			"descriptionTooLong": "Description must be less than 2000 characters"
-		},
-		"authRequired": "Sign in to submit feedback",
-		"successTitle": "Feedback submitted!",
-		"submitError": "Failed to submit feedback",
-		"communityFeedback": "Community Feedback",
-		"communityDescription": "Help shape the future of BackpackerPortal",
-		"searchPlaceholder": "Search feedback...",
-		"loadError": "Failed to load feedback",
-		"searchError": "Search failed",
-		"voteError": "Voting failed",
-		"voteSuccess": "Vote recorded!",
-		"voteSuccessMessage": "Thank you for your vote!",
-		"voteAuthRequired": "Sign in to vote",
-		"list": {
-			"noFeedback": "No feedback has been submitted yet.",
-			"loading": "Loading feedback...",
-			"error": "Failed to load feedback. Please try again.",
-			"votes": "votes",
-			"comments": "comments",
-			"submittedBy": "Submitted by",
-			"anonymous": "Anonymous",
-			"ago": "ago"
-		},
-		"anonymous": "Anonymous",
-		"detail": {
-			"title": "Feedback Details",
-			"close": "Close",
-			"type": "Type",
-			"category": "Category",
-			"priority": "Priority",
-			"status": "Status",
-			"submittedBy": "Submitted by",
-			"description": "Description",
-			"tags": "Tags",
-			"votes": "Votes",
-			"upvotes": "Positive votes",
-			"downvotes": "Negative votes",
-			"comments": "Comments",
-			"noComments": "No comments yet",
-			"addComment": "Add comment",
-			"commentPlaceholder": "Share your thoughts...",
-			"submitComment": "Submit"
-		},
-		"details": "Feedback Details"
-	},
-	"about": {
-		"hero": {
-			"badge": "About Us",
-			"title": "BackpackerPortal",
-			"subtitle": "Your gateway to jobs, vehicles, and community of travelers around the world",
-			"description": "We connect travelers with opportunities that change lives and open new horizons."
-		},
-		"mission": {
-			"title": "Our Mission",
-			"description": "We want to enable every traveler to find work, transportation, and community anywhere in the world. We believe that travel should be accessible, safe, and enriching for everyone."
-		},
-		"features": {
-			"jobs": {
-				"title": "Jobs Around the World",
-				"description": "Find work abroad that allows you to travel and earn money."
-			},
-			"vehicles": {
-				"title": "Vehicles for Travelers",
-				"description": "Rent or buy a vehicle for your adventure."
-			},
-			"community": {
-				"title": "Traveler Community",
-				"description": "Connect with other travelers and share experiences."
-			},
-			"safety": {
-				"title": "Safety and Trust",
-				"description": "Verified profiles and security measures for all users."
-			}
-		},
-		"stats": {
-			"title": "Our Numbers",
-			"countries": "Countries",
-			"users": "Users",
-			"jobs": "Job Offers",
-			"vehicles": "Vehicles"
-		},
-		"values": {
-			"title": "Our Values",
-			"passion": {
-				"title": "Passion for Travel",
-				"description": "We understand the desire for adventure and new experiences."
-			},
-			"quality": {
-				"title": "Service Quality",
-				"description": "We provide only verified and quality offers."
-			},
-			"transparency": {
-				"title": "Transparency",
-				"description": "All information is clear and understandable."
-			},
-			"innovation": {
-				"title": "Innovation",
-				"description": "We continuously improve our platform based on user needs."
-			}
-		},
-		"story": {
-			"title": "Our Story",
-			"description": "BackpackerPortal was born from the desire to make travel more accessible and easier. As former travelers, we experienced problems finding work, transportation, and connecting with local communities.",
-			"vision": "Today we're building a platform that solves these problems and enables every traveler to live their dream of adventure and discovery."
-		}
-	},
-	"contact": {
-		"hero": {
-			"badge": "Contact",
-			"title": "Get in Touch",
-			"subtitle": "Have questions? We're happy to help!"
-		},
-		"form": {
-			"title": "Write to Us",
-			"name": "Name",
-			"namePlaceholder": "Your name",
-			"email": "Email",
-			"emailPlaceholder": "your@email.com",
-			"subject": "Subject",
-			"subjectPlaceholder": "What would you like to discuss?",
-			"message": "Message",
-			"messagePlaceholder": "Write us your message...",
-			"send": "Send Message"
-		},
-		"info": {
-			"title": "Contact Information",
-			"email": {
-				"title": "Email",
-				"description": "Write to us anytime"
-			},
-			"phone": {
-				"title": "Phone",
-				"description": "Mon-Fri 9:00-17:00"
-			},
-			"address": {
-				"title": "Address",
-				"description": "Main office"
-			},
-			"hours": {
-				"title": "Opening Hours",
-				"description": "CET/CEST"
-			}
-		},
-		"departments": {
-			"title": "Departments",
-			"support": {
-				"title": "User Support",
-				"description": "Help with using the platform"
-			},
-			"business": {
-				"title": "Business Cooperation",
-				"description": "Partner programs and collaboration"
-			},
-			"feedback": {
-				"title": "Feedback and Suggestions",
-				"description": "Your opinions and suggestions for improvement"
-			}
-		},
-		"faq": {
-			"title": "Frequently Asked Questions",
-			"description": "You might find the answer to your question in our FAQ",
-			"button": "View FAQ"
-		}
-	},
-	"help": {
-		"hero": {
-			"badge": "Help",
-			"title": "How can we help you?",
-			"subtitle": "Find answers to your questions and learn how to use BackpackerPortal"
-		},
-		"search": {
-			"placeholder": "Search in help...",
-			"button": "Search"
-		},
-		"categories": {
-			"gettingStarted": {
-				"title": "Getting Started",
-				"description": "Basic information about using the platform"
-			},
-			"jobs": {
-				"title": "Jobs",
-				"description": "How to find and get jobs"
-			},
-			"vehicles": {
-				"title": "Vehicles",
-				"description": "Vehicle rental and purchase"
-			},
-			"community": {
-				"title": "Community",
-				"description": "Connecting with other travelers"
-			},
-			"communication": {
-				"title": "Communication",
-				"description": "Messages and notifications"
-			},
-			"account": {
-				"title": "Account and Settings",
-				"description": "Profile management and settings"
-			}
-		},
-		"faq": {
-			"howToStart": {
-				"question": "How to start using BackpackerPortal?",
-				"answer": "Register, create a profile and start browsing job offers, vehicles or join the traveler community."
-			},
-			"registration": {
-				"question": "Is registration free?",
-				"answer": "Yes, basic registration is completely free. Some premium features may be paid."
-			},
-			"jobSearch": {
-				"question": "How to find work abroad?",
-				"answer": "Use search by location, job type and other criteria. Contact employers directly through the platform."
-			},
-			"jobApplication": {
-				"question": "How to apply for a job?",
-				"answer": "Click on the job offer, read the details and use the 'Contact' button to connect with the employer."
-			},
-			"vehicleRental": {
-				"question": "How to rent a vehicle?",
-				"answer": "Browse available vehicles, contact owners and arrange rental terms."
-			},
-			"vehiclePurchase": {
-				"question": "Can I buy a vehicle through the platform?",
-				"answer": "Yes, the platform allows buying and selling vehicles. All transactions are safe and transparent."
-			}
-		}
-	},
-	"privacy": {
-		"hero": {
-			"badge": "Privacy Policy",
-			"title": "Privacy Policy",
-			"subtitle": "How we protect your personal data",
-			"description": "Your privacy is our priority. Read how we collect, use and protect your data.",
-			"lastUpdated": "Last updated"
-		},
-		"sections": {
-			"dataCollection": {
-				"title": "What data we collect",
-				"personal": "Personal data: name, email, phone, date of birth",
-				"profile": "Profile data: photos, resume, skills",
-				"usage": "Usage data: logins, activity, preferences",
-				"technical": "Technical data: IP address, browser type, cookies"
-			},
-			"dataUsage": {
-				"title": "How we use your data",
-				"service": "Providing our services and functions",
-				"communication": "Communicating with you and providing support",
-				"improvement": "Improving our services and developing new features",
-				"security": "Ensuring security and preventing abuse",
-				"legal": "Fulfilling legal obligations"
-			},
-			"dataSharing": {
-				"title": "Data sharing",
-				"users": "With other platform users (according to your settings)",
-				"partners": "With our partners and service providers",
-				"legal": "When required by law or court order",
-				"consent": "With your explicit consent"
-			},
-			"dataSecurity": {
-				"title": "Data security",
-				"encryption": "Encryption of sensitive data",
-				"access": "Limited access to data only for authorized persons",
-				"monitoring": "Regular security audits and monitoring",
-				"backup": "Data backup and recovery"
-			},
-			"yourRights": {
-				"title": "Your rights",
-				"access": "Right to access your data",
-				"correction": "Right to correct inaccurate data",
-				"deletion": "Right to delete data",
-				"portability": "Right to data portability",
-				"objection": "Right to object to processing",
-				"withdrawal": "Right to withdraw consent"
-			},
-			"dataRetention": {
-				"title": "Data retention",
-				"active": "We retain data for the duration of active account use",
-				"deletion": "After account deletion, we remove data within 30 days",
-				"legal": "Some data may be retained longer for legal purposes",
-				"backup": "Backups may be retained for up to 90 days"
-			}
-		},
-		"contact": {
-			"title": "Contact for privacy questions",
-			"description": "Have questions about privacy? Contact us:",
-			"email": {
-				"title": "Email"
-			},
-			"phone": {
-				"title": "Phone"
-			}
-		},
-		"introduction": {
-			"title": "Introduction",
-			"description": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform.",
-			"gdpr": "This policy complies with Regulation (EU) 2016/679 of the European Parliament and Council (GDPR) and other applicable data protection laws."
-		},
-		"cookies": {
-			"title": "Cookies and similar technologies",
-			"description": "We use cookies and similar technologies to improve your user experience, analyze usage of our services and personalize content.",
-			"essential": {
-				"title": "Essential cookies",
-				"description": "Necessary for basic platform functionality"
-			},
-			"analytics": {
-				"title": "Analytics cookies",
-				"description": "Help us understand how you use the platform"
-			},
-			"marketing": {
-				"title": "Marketing cookies",
-				"description": "We use them for ad personalization"
-			}
-		},
-		"updates": {
-			"title": "Updates to this policy",
-			"description": "We may update this policy from time to time. We will notify you of significant changes by email or notification on the platform."
-		}
-	},
-	"terms": {
-		"hero": {
-			"badge": "Terms of Service",
-			"title": "Terms of Service",
-			"subtitle": "Rules and conditions for using BackpackerPortal",
-			"description": "Please read these terms carefully before using our platform.",
-			"lastUpdated": "Last updated"
-		},
-		"sections": {
-			"acceptance": {
-				"title": "Acceptance of terms",
-				"usage": "By using BackpackerPortal you agree to these terms",
-				"age": "You must be over 18 years old or have parental consent",
-				"legal": "You must have the right to enter into legal obligations",
-				"changes": "You agree that terms may be changed"
-			},
-			"userObligations": {
-				"title": "User obligations",
-				"truthful": "Provide truthful and accurate information",
-				"respectful": "Behave respectfully to other users",
-				"legal": "Do not violate laws or third-party rights",
-				"security": "Protect your login credentials",
-				"content": "Do not send inappropriate or illegal content"
-			},
-			"prohibited": {
-				"title": "Prohibited activities",
-				"spam": "Spamming or harassing other users",
-				"fraud": "Fraudulent behavior or deception",
-				"illegal": "Offering illegal services or goods",
-				"hacking": "Attempts to gain unauthorized access to the system",
-				"violence": "Violence, hatred or discrimination"
-			},
-			"allowed": {
-				"title": "Allowed activities",
-				"jobs": "Finding and offering jobs",
-				"vehicles": "Vehicle rental and sale",
-				"community": "Connecting with the traveler community",
-				"communication": "Communication with other users",
-				"feedback": "Providing feedback"
-			},
-			"disclaimer": {
-				"title": "Disclaimer",
-				"service": "We provide services 'as is' without warranty",
-				"accuracy": "We do not guarantee the accuracy of user information",
-				"thirdParty": "We are not responsible for third-party actions",
-				"damages": "We are not liable for indirect damages"
-			},
-			"termination": {
-				"title": "Account termination",
-				"violation": "We may terminate account for terms violation",
-				"inactive": "Inactive accounts may be deactivated",
-				"request": "You can request account deletion",
-				"data": "Your data will be deleted within 30 days"
-			}
-		},
-		"contact": {
-			"title": "Contact for legal questions",
-			"description": "Have questions about terms of service? Contact us:",
-			"email": {
-				"title": "Email"
-			},
-			"phone": {
-				"title": "Phone"
-			}
-		}
-	},
-	"cookies": {
-		"hero": {
-			"badge": "Cookies",
-			"title": "Cookie Usage",
-			"subtitle": "How we use cookies on BackpackerPortal",
-			"description": "Cookies help us provide a better user experience. Read how we use them and how you can manage them.",
-			"lastUpdated": "Last updated"
-		},
-		"types": {
-			"essential": {
-				"title": "Essential cookies",
-				"description": "These cookies are necessary for basic website functionality and cannot be turned off.",
-				"examples": {
-					"session": "Session cookies for login",
-					"security": "Security cookies",
-					"preferences": "Basic preferences"
-				},
-				"duration": "Until browser closes"
-			},
-			"analytics": {
-				"title": "Analytics cookies",
-				"description": "Help us understand how visitors use the website so we can improve it.",
-				"examples": {
-					"visits": "Number of visits",
-					"pages": "Most visited pages",
-					"behavior": "User behavior"
-				},
-				"duration": "2 years"
-			},
-			"marketing": {
-				"title": "Marketing cookies",
-				"description": "We use them for ad personalization and measuring their effectiveness.",
-				"examples": {
-					"ads": "Personalized ads",
-					"social": "Social networks",
-					"tracking": "Conversion tracking"
-				},
-				"duration": "1 year"
-			}
-		},
-		"details": {
-			"title": "Detailed cookie list",
-			"description": "Complete list of all cookies used on our website:",
-			"session_id": {
-				"purpose": "User session identification",
-				"duration": "Until browser closes"
-			},
-			"user_preferences": {
-				"purpose": "Storing user preferences",
-				"duration": "1 year"
-			},
-			"_ga": {
-				"purpose": "Google Analytics - visit tracking",
-				"duration": "2 years"
-			},
-			"_fbp": {
-				"purpose": "Facebook Pixel - ad tracking",
-				"duration": "3 months"
-			}
-		},
-		"management": {
-			"title": "Cookie management",
-			"description": "You can manage your cookie preferences anytime:",
-			"button": "Manage cookies",
-			"browser": "Browser settings",
-			"browserDescription": "Most browsers allow blocking or deleting cookies"
-		}
-	}
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter your password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "signInDescription": "Sign in to your account to access exclusive features",
+    "signUpDescription": "Create an account to start your backpacking journey",
+    "orContinueWith": "Or continue with",
+    "signInWithGoogle": "Continue with Google",
+    "noAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "verifyEmailTitle": "Verify Your Email",
+    "verifyEmailDescription": "Please check your email and click the verification link to complete your account setup.",
+    "verificationEmailSent": "Verification email sent successfully!",
+    "verificationEmailError": "Failed to send verification email. Please try again.",
+    "resendVerificationEmail": "Resend Email",
+    "refreshStatus": "Refresh Status",
+    "tooManyAttempts": "Too many login attempts. Please try again later.",
+    "tryAgainIn": "Try again in {time}",
+    "remainingAttempts": "Remaining attempts: {count}",
+    "forgotPassword": "Forgot Password?",
+    "forgotPasswordDescription": "Enter your email address and we'll send you a link to reset your password.",
+    "sendResetEmail": "Send Reset Email",
+    "passwordResetEmailSent": "Password Reset Email Sent",
+    "passwordResetEmailDescription": "Check your email for a link to reset your password. If it doesn't appear within a few minutes, check your spam folder.",
+    "passwordResetError": "Failed to send password reset email. Please try again.",
+    "backToLogin": "Back to Login",
+    "timeoutWarning": "Your session will expire in {time}",
+    "timeoutDescription": "Click 'Extend Session' to stay logged in, or 'Logout Now' to sign out immediately.",
+    "extendSession": "Extend Session",
+    "logoutNow": "Logout Now",
+    "required": "Authentication required"
+  },
+  "navigation": {
+    "jobs": "Job Offers",
+    "vehicles": "Vehicles",
+    "travel": "Travel",
+    "community": "Community",
+    "myVehicles": "My Vehicles"
+  },
+  "footer": {
+    "company": {
+      "title": "BackpackerPortal",
+      "description": "Your gateway to jobs, vehicles, and community of travelers around the world."
+    },
+    "quickLinks": {
+      "title": "Quick Links"
+    },
+    "about": {
+      "title": "About Us",
+      "aboutUs": "About Us",
+      "contact": "Contact",
+      "help": "Help"
+    },
+    "legal": {
+      "title": "Legal Information",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookies"
+    },
+    "copyright": "All rights reserved.",
+    "madeWith": "Made with",
+    "forTravelers": "for travelers"
+  },
+  "homepage": {
+    "hero": {
+      "title": "Backpacker Portal",
+      "subtitle": "Platform for travelers - jobs, vehicle buying and selling, community",
+      "getStarted": "Find Jobs",
+      "learnMore": "Buy Vehicles",
+      "guestPrompt": "Want more options?",
+      "guestSignUp": "Sign up for free"
+    },
+    "features": {
+      "title": "What We Offer",
+      "subtitle": "Main platform features",
+      "jobs": {
+        "title": "Jobs",
+        "description": "Find work while traveling around the world",
+        "cta": "Browse Offers"
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "description": "Buy and sell vehicles for travel",
+        "cta": "Browse Vehicles"
+      },
+      "travel": {
+        "title": "Travel Planning",
+        "description": "Plan your trips and share them with others",
+        "cta": "Plan"
+      },
+      "community": {
+        "title": "Community",
+        "description": "Connect with other travelers",
+        "cta": "Join"
+      }
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "back": "Back",
+    "invalidDate": "Invalid date",
+    "notProvided": "Not provided"
+  },
+  "jobs": {
+    "badge": {
+      "new": "New"
+    },
+    "accommodationIncluded": "Accommodation included",
+    "createdAt": "Created",
+    "apply": "Apply",
+    "edit": "Edit",
+    "description": "Description",
+    "tags": "Tags",
+    "moreTags": "More tags",
+    "additionalInfo": "Additional information",
+    "salary": "Salary",
+    "notFound": "Job not found",
+    "viewDetails": "View details",
+    "loginRequired": "Login required to view details",
+    "filters": {
+      "category": "Category",
+      "duration": "Duration",
+      "accommodation": "Accommodation",
+      "accommodationProvided": "Accommodation provided",
+      "accommodationNotProvided": "Accommodation not provided"
+    }
+  },
+  "vehicles": {
+    "form": {
+      "condition": "Condition",
+      "inspectionValidUntil": "Inspection valid until",
+      "equipment": "Equipment"
+    },
+    "condition": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "needsAttention": "Needs attention"
+    },
+    "detail": {
+      "notFound": "Vehicle not found",
+      "mileage": "Mileage"
+    }
+  },
+  "messages": {
+    "contactSeller": "Contact seller"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "title": "We use cookies",
+      "description": "We use cookies to improve your experience and analyze site traffic.",
+      "essentialOnly": "Essential only",
+      "acceptAll": "Accept all",
+      "customize": "Customize",
+      "detailedSettings": "Detailed settings",
+      "learnMore": "Learn more",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfService": "Terms of Service",
+      "and": "and",
+      "failedSummary": "Failed to save preferences",
+      "back": "Back",
+      "savePreferences": "Save preferences",
+      "retryFailed": "Retry"
+    },
+    "consent": {
+      "essential": "Essential",
+      "functional": "Functional",
+      "analytics": "Analytics",
+      "marketing": "Marketing",
+      "third_party": "Third party",
+      "data_processing": "Data processing",
+      "communication": "Communication",
+      "cookies": "Cookies",
+      "privacy_policy": "Privacy policy",
+      "terms_of_service": "Terms of service",
+      "failed": "Failed to save preferences"
+    }
+  },
+  "feedback": {
+    "pageTitle": "Community Feedback",
+    "pageDescription": "Help us improve BackpackerPortal by sharing your ideas, reporting bugs or asking questions. Your feedback drives our development priorities.",
+    "ctaTitle": "Have an idea or found a bug?",
+    "ctaDescription": "Share your feedback with the community and help us make BackpackerPortal better for everyone.",
+    "submitNew": "Submit Feedback",
+    "submitTitle": "Submit Feedback",
+    "types": {
+      "bug": "Bug Report",
+      "feature": "Feature Request",
+      "improvement": "Improvement",
+      "question": "Question",
+      "other": "Other"
+    },
+    "categories": {
+      "ui-ux": "UI/UX",
+      "functionality": "Functionality",
+      "performance": "Performance",
+      "mobile": "Mobile",
+      "accessibility": "Accessibility",
+      "security": "Security",
+      "internationalization": "Internationalization",
+      "documentation": "Documentation",
+      "other": "Other"
+    },
+    "priorities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "statuses": {
+      "submitted": "Submitted",
+      "under-review": "Under Review",
+      "planned": "Planned",
+      "in-progress": "In Progress",
+      "testing": "Testing",
+      "completed": "Completed",
+      "rejected": "Rejected",
+      "duplicate": "Duplicate",
+      "closed": "Closed"
+    },
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "Brief description of your feedback",
+      "description": "Description",
+      "descriptionPlaceholder": "Detailed description of your feedback, bug report or feature request",
+      "type": "Type",
+      "category": "Category",
+      "priority": "Priority",
+      "tags": "Tags",
+      "tagsPlaceholder": "Add relevant tags (press Enter)",
+      "submit": "Submit Feedback",
+      "cancel": "Cancel"
+    },
+    "type": "Feedback type",
+    "category": "Category",
+    "priority": "Priority",
+    "title": "Title",
+    "titlePlaceholder": "Brief description of your feedback",
+    "description": "Description",
+    "descriptionPlaceholder": "Detailed description of your feedback, including steps to reproduce if it's a bug report",
+    "tagsPlaceholder": "Add tags...",
+    "tagsHelp": "Add relevant tags for better categorization of your feedback",
+    "submitting": "Submitting...",
+    "submit": "Submit Feedback",
+    "successMessage": "Thank you for helping improve BackpackerPortal!",
+    "errors": {
+      "titleRequired": "Title is required",
+      "titleTooShort": "Title must be at least 5 characters",
+      "titleTooLong": "Title must be less than 100 characters",
+      "descriptionRequired": "Description is required",
+      "descriptionTooShort": "Description must be at least 20 characters",
+      "descriptionTooLong": "Description must be less than 2000 characters"
+    },
+    "authRequired": "Sign in to submit feedback",
+    "successTitle": "Feedback submitted!",
+    "submitError": "Failed to submit feedback",
+    "communityFeedback": "Community Feedback",
+    "communityDescription": "Help shape the future of BackpackerPortal",
+    "searchPlaceholder": "Search feedback...",
+    "loadError": "Failed to load feedback",
+    "searchError": "Search failed",
+    "voteError": "Voting failed",
+    "voteSuccess": "Vote recorded!",
+    "voteSuccessMessage": "Thank you for your vote!",
+    "voteAuthRequired": "Sign in to vote",
+    "list": {
+      "noFeedback": "No feedback has been submitted yet.",
+      "loading": "Loading feedback...",
+      "error": "Failed to load feedback. Please try again.",
+      "votes": "votes",
+      "comments": "comments",
+      "submittedBy": "Submitted by",
+      "anonymous": "Anonymous",
+      "ago": "ago"
+    },
+    "anonymous": "Anonymous",
+    "detail": {
+      "title": "Feedback Details",
+      "close": "Close",
+      "type": "Type",
+      "category": "Category",
+      "priority": "Priority",
+      "status": "Status",
+      "submittedBy": "Submitted by",
+      "description": "Description",
+      "tags": "Tags",
+      "votes": "Votes",
+      "upvotes": "Positive votes",
+      "downvotes": "Negative votes",
+      "comments": "Comments",
+      "noComments": "No comments yet",
+      "addComment": "Add comment",
+      "commentPlaceholder": "Share your thoughts...",
+      "submitComment": "Submit"
+    },
+    "details": "Feedback Details"
+  },
+  "about": {
+    "hero": {
+      "badge": "About Us",
+      "title": "BackpackerPortal",
+      "subtitle": "Your gateway to jobs, vehicles, and community of travelers around the world",
+      "description": "We connect travelers with opportunities that change lives and open new horizons."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "description": "We want to enable every traveler to find work, transportation, and community anywhere in the world. We believe that travel should be accessible, safe, and enriching for everyone."
+    },
+    "features": {
+      "jobs": {
+        "title": "Jobs Around the World",
+        "description": "Find work abroad that allows you to travel and earn money."
+      },
+      "vehicles": {
+        "title": "Vehicles for Travelers",
+        "description": "Rent or buy a vehicle for your adventure."
+      },
+      "community": {
+        "title": "Traveler Community",
+        "description": "Connect with other travelers and share experiences."
+      },
+      "safety": {
+        "title": "Safety and Trust",
+        "description": "Verified profiles and security measures for all users."
+      }
+    },
+    "stats": {
+      "title": "Our Numbers",
+      "countries": "Countries",
+      "users": "Users",
+      "jobs": "Job Offers",
+      "vehicles": "Vehicles"
+    },
+    "values": {
+      "title": "Our Values",
+      "passion": {
+        "title": "Passion for Travel",
+        "description": "We understand the desire for adventure and new experiences."
+      },
+      "quality": {
+        "title": "Service Quality",
+        "description": "We provide only verified and quality offers."
+      },
+      "transparency": {
+        "title": "Transparency",
+        "description": "All information is clear and understandable."
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "We continuously improve our platform based on user needs."
+      }
+    },
+    "story": {
+      "title": "Our Story",
+      "description": "BackpackerPortal was born from the desire to make travel more accessible and easier. As former travelers, we experienced problems finding work, transportation, and connecting with local communities.",
+      "vision": "Today we're building a platform that solves these problems and enables every traveler to live their dream of adventure and discovery."
+    }
+  },
+  "contact": {
+    "hero": {
+      "badge": "Contact",
+      "title": "Get in Touch",
+      "subtitle": "Have questions? We're happy to help!"
+    },
+    "form": {
+      "title": "Write to Us",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "your@email.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "What would you like to discuss?",
+      "message": "Message",
+      "messagePlaceholder": "Write us your message...",
+      "send": "Send Message"
+    },
+    "info": {
+      "title": "Contact Information",
+      "email": {
+        "title": "Email",
+        "description": "Write to us anytime"
+      },
+      "phone": {
+        "title": "Phone",
+        "description": "Mon-Fri 9:00-17:00"
+      },
+      "address": {
+        "title": "Address",
+        "description": "Main office"
+      },
+      "hours": {
+        "title": "Opening Hours",
+        "description": "CET/CEST"
+      }
+    },
+    "departments": {
+      "title": "Departments",
+      "support": {
+        "title": "User Support",
+        "description": "Help with using the platform"
+      },
+      "business": {
+        "title": "Business Cooperation",
+        "description": "Partner programs and collaboration"
+      },
+      "feedback": {
+        "title": "Feedback and Suggestions",
+        "description": "Your opinions and suggestions for improvement"
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "description": "You might find the answer to your question in our FAQ",
+      "button": "View FAQ"
+    }
+  },
+  "help": {
+    "hero": {
+      "badge": "Help",
+      "title": "How can we help you?",
+      "subtitle": "Find answers to your questions and learn how to use BackpackerPortal"
+    },
+    "search": {
+      "placeholder": "Search in help...",
+      "button": "Search"
+    },
+    "categories": {
+      "gettingStarted": {
+        "title": "Getting Started",
+        "description": "Basic information about using the platform"
+      },
+      "jobs": {
+        "title": "Jobs",
+        "description": "How to find and get jobs"
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "description": "Vehicle rental and purchase"
+      },
+      "community": {
+        "title": "Community",
+        "description": "Connecting with other travelers"
+      },
+      "communication": {
+        "title": "Communication",
+        "description": "Messages and notifications"
+      },
+      "account": {
+        "title": "Account and Settings",
+        "description": "Profile management and settings"
+      }
+    },
+    "faq": {
+      "howToStart": {
+        "question": "How to start using BackpackerPortal?",
+        "answer": "Register, create a profile and start browsing job offers, vehicles or join the traveler community."
+      },
+      "registration": {
+        "question": "Is registration free?",
+        "answer": "Yes, basic registration is completely free. Some premium features may be paid."
+      },
+      "jobSearch": {
+        "question": "How to find work abroad?",
+        "answer": "Use search by location, job type and other criteria. Contact employers directly through the platform."
+      },
+      "jobApplication": {
+        "question": "How to apply for a job?",
+        "answer": "Click on the job offer, read the details and use the 'Contact' button to connect with the employer."
+      },
+      "vehicleRental": {
+        "question": "How to rent a vehicle?",
+        "answer": "Browse available vehicles, contact owners and arrange rental terms."
+      },
+      "vehiclePurchase": {
+        "question": "Can I buy a vehicle through the platform?",
+        "answer": "Yes, the platform allows buying and selling vehicles. All transactions are safe and transparent."
+      }
+    }
+  },
+  "privacy": {
+    "hero": {
+      "badge": "Privacy Policy",
+      "title": "Privacy Policy",
+      "subtitle": "How we protect your personal data",
+      "description": "Your privacy is our priority. Read how we collect, use and protect your data.",
+      "lastUpdated": "Last updated"
+    },
+    "sections": {
+      "dataCollection": {
+        "title": "What data we collect",
+        "personal": "Personal data: name, email, phone, date of birth",
+        "profile": "Profile data: photos, resume, skills",
+        "usage": "Usage data: logins, activity, preferences",
+        "technical": "Technical data: IP address, browser type, cookies"
+      },
+      "dataUsage": {
+        "title": "How we use your data",
+        "service": "Providing our services and functions",
+        "communication": "Communicating with you and providing support",
+        "improvement": "Improving our services and developing new features",
+        "security": "Ensuring security and preventing abuse",
+        "legal": "Fulfilling legal obligations"
+      },
+      "dataSharing": {
+        "title": "Data sharing",
+        "users": "With other platform users (according to your settings)",
+        "partners": "With our partners and service providers",
+        "legal": "When required by law or court order",
+        "consent": "With your explicit consent"
+      },
+      "dataSecurity": {
+        "title": "Data security",
+        "encryption": "Encryption of sensitive data",
+        "access": "Limited access to data only for authorized persons",
+        "monitoring": "Regular security audits and monitoring",
+        "backup": "Data backup and recovery"
+      },
+      "yourRights": {
+        "title": "Your rights",
+        "access": "Right to access your data",
+        "correction": "Right to correct inaccurate data",
+        "deletion": "Right to delete data",
+        "portability": "Right to data portability",
+        "objection": "Right to object to processing",
+        "withdrawal": "Right to withdraw consent"
+      },
+      "dataRetention": {
+        "title": "Data retention",
+        "active": "We retain data for the duration of active account use",
+        "deletion": "After account deletion, we remove data within 30 days",
+        "legal": "Some data may be retained longer for legal purposes",
+        "backup": "Backups may be retained for up to 90 days"
+      }
+    },
+    "contact": {
+      "title": "Contact for privacy questions",
+      "description": "Have questions about privacy? Contact us:",
+      "email": {
+        "title": "Email"
+      },
+      "phone": {
+        "title": "Phone"
+      }
+    },
+    "introduction": {
+      "title": "Introduction",
+      "description": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform.",
+      "gdpr": "This policy complies with Regulation (EU) 2016/679 of the European Parliament and Council (GDPR) and other applicable data protection laws."
+    },
+    "cookies": {
+      "title": "Cookies and similar technologies",
+      "description": "We use cookies and similar technologies to improve your user experience, analyze usage of our services and personalize content.",
+      "essential": {
+        "title": "Essential cookies",
+        "description": "Necessary for basic platform functionality"
+      },
+      "analytics": {
+        "title": "Analytics cookies",
+        "description": "Help us understand how you use the platform"
+      },
+      "marketing": {
+        "title": "Marketing cookies",
+        "description": "We use them for ad personalization"
+      }
+    },
+    "updates": {
+      "title": "Updates to this policy",
+      "description": "We may update this policy from time to time. We will notify you of significant changes by email or notification on the platform."
+    }
+  },
+  "terms": {
+    "hero": {
+      "badge": "Terms of Service",
+      "title": "Terms of Service",
+      "subtitle": "Rules and conditions for using BackpackerPortal",
+      "description": "Please read these terms carefully before using our platform.",
+      "lastUpdated": "Last updated"
+    },
+    "sections": {
+      "acceptance": {
+        "title": "Acceptance of terms",
+        "usage": "By using BackpackerPortal you agree to these terms",
+        "age": "You must be over 18 years old or have parental consent",
+        "legal": "You must have the right to enter into legal obligations",
+        "changes": "You agree that terms may be changed"
+      },
+      "userObligations": {
+        "title": "User obligations",
+        "truthful": "Provide truthful and accurate information",
+        "respectful": "Behave respectfully to other users",
+        "legal": "Do not violate laws or third-party rights",
+        "security": "Protect your login credentials",
+        "content": "Do not send inappropriate or illegal content"
+      },
+      "prohibited": {
+        "title": "Prohibited activities",
+        "spam": "Spamming or harassing other users",
+        "fraud": "Fraudulent behavior or deception",
+        "illegal": "Offering illegal services or goods",
+        "hacking": "Attempts to gain unauthorized access to the system",
+        "violence": "Violence, hatred or discrimination"
+      },
+      "allowed": {
+        "title": "Allowed activities",
+        "jobs": "Finding and offering jobs",
+        "vehicles": "Vehicle rental and sale",
+        "community": "Connecting with the traveler community",
+        "communication": "Communication with other users",
+        "feedback": "Providing feedback"
+      },
+      "disclaimer": {
+        "title": "Disclaimer",
+        "service": "We provide services 'as is' without warranty",
+        "accuracy": "We do not guarantee the accuracy of user information",
+        "thirdParty": "We are not responsible for third-party actions",
+        "damages": "We are not liable for indirect damages"
+      },
+      "termination": {
+        "title": "Account termination",
+        "violation": "We may terminate account for terms violation",
+        "inactive": "Inactive accounts may be deactivated",
+        "request": "You can request account deletion",
+        "data": "Your data will be deleted within 30 days"
+      }
+    },
+    "contact": {
+      "title": "Contact for legal questions",
+      "description": "Have questions about terms of service? Contact us:",
+      "email": {
+        "title": "Email"
+      },
+      "phone": {
+        "title": "Phone"
+      }
+    }
+  },
+  "cookies": {
+    "hero": {
+      "badge": "Cookies",
+      "title": "Cookie Usage",
+      "subtitle": "How we use cookies on BackpackerPortal",
+      "description": "Cookies help us provide a better user experience. Read how we use them and how you can manage them.",
+      "lastUpdated": "Last updated"
+    },
+    "types": {
+      "essential": {
+        "title": "Essential cookies",
+        "description": "These cookies are necessary for basic website functionality and cannot be turned off.",
+        "examples": {
+          "session": "Session cookies for login",
+          "security": "Security cookies",
+          "preferences": "Basic preferences"
+        },
+        "duration": "Until browser closes"
+      },
+      "analytics": {
+        "title": "Analytics cookies",
+        "description": "Help us understand how visitors use the website so we can improve it.",
+        "examples": {
+          "visits": "Number of visits",
+          "pages": "Most visited pages",
+          "behavior": "User behavior"
+        },
+        "duration": "2 years"
+      },
+      "marketing": {
+        "title": "Marketing cookies",
+        "description": "We use them for ad personalization and measuring their effectiveness.",
+        "examples": {
+          "ads": "Personalized ads",
+          "social": "Social networks",
+          "tracking": "Conversion tracking"
+        },
+        "duration": "1 year"
+      }
+    },
+    "details": {
+      "title": "Detailed cookie list",
+      "description": "Complete list of all cookies used on our website:",
+      "session_id": {
+        "purpose": "User session identification",
+        "duration": "Until browser closes"
+      },
+      "user_preferences": {
+        "purpose": "Storing user preferences",
+        "duration": "1 year"
+      },
+      "_ga": {
+        "purpose": "Google Analytics - visit tracking",
+        "duration": "2 years"
+      },
+      "_fbp": {
+        "purpose": "Facebook Pixel - ad tracking",
+        "duration": "3 months"
+      }
+    },
+    "management": {
+      "title": "Cookie management",
+      "description": "You can manage your cookie preferences anytime:",
+      "button": "Manage cookies",
+      "browser": "Browser settings",
+      "browserDescription": "Most browsers allow blocking or deleting cookies"
+    }
+  }
 }
