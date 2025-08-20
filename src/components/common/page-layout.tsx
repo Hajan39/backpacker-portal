@@ -27,17 +27,17 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   };
 
   return (
-    <div className={`min-h-screen bg-gray-50 py-8 ${className}`}>
+    <div className={`min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8 ${className}`}>
       <div
         className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
       >
         {(title || description) && (
           <div className="mb-8">
             {title && (
-              <h1 className="mb-4 font-bold text-3xl text-gray-900">{title}</h1>
+              <h1 className="mb-4 font-bold text-3xl text-primary-800">{title}</h1>
             )}
             {description && (
-              <p className="text-gray-600 text-lg">{description}</p>
+              <p className="text-primary-700 text-lg">{description}</p>
             )}
           </div>
         )}

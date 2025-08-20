@@ -49,19 +49,19 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
     const errors: Record<string, string> = {};
 
     if (!formData.title.trim()) {
-      errors.title = 'Název pozice je povinný';
+      errors.title = 'Job title is required';
     }
 
     if (!formData.location.trim()) {
-      errors.location = 'Lokace je povinná';
+      errors.location = 'Location is required';
     }
 
     if (!formData.company.trim()) {
-      errors.company = 'Název společnosti je povinný';
+      errors.company = 'Company name is required';
     }
 
     if (!formData.salary.trim()) {
-      errors.salary = 'Mzda je povinná';
+      errors.salary = 'Salary information is required';
     }
 
     if (!formData.description.trim()) {
@@ -153,7 +153,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
           <h2 className="mb-2 font-bold text-2xl text-gray-900">
             {t('jobs.create.title', 'Přidat novou pracovní nabídku')}
           </h2>
-          <p className="text-gray-600">
+          <p className="text-primary-700">
             {t(
               'jobs.create.description',
               'Vyplňte všechny potřebné informace o pracovní pozici.'
@@ -214,14 +214,14 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
         <div className="flex items-center">
           <input
             checked={formData.accommodation}
-            className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+            className="h-4 w-4 rounded border-primary-300 text-primary-600 focus:ring-primary-500"
             id="accommodation"
             name="accommodation"
             onChange={handleInputChange}
             type="checkbox"
           />
           <label
-            className="ml-2 block text-gray-900 text-sm"
+            className="ml-2 block text-primary-800 text-sm"
             htmlFor="accommodation"
           >
             {t('jobs.create.fields.accommodation', 'Ubytování je zahrnuto')}

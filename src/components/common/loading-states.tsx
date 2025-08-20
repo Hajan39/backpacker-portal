@@ -8,7 +8,7 @@ export const PageLoadingOverlay: React.FC<{ message?: string }> = ({
 	<div className="fixed inset-0 z-50 flex items-center justify-center bg-white bg-opacity-90 backdrop-blur-sm">
 		<div className="text-center">
 			<LoadingSpinner className="mx-auto mb-4" size="lg" />
-			<p className="font-medium text-gray-600 text-lg">{message}</p>
+			<p className="font-medium text-primary-700 text-lg">{message}</p>
 		</div>
 	</div>
 );

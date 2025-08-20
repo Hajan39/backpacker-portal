@@ -1,8 +1,10 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Input } from '../components/ui';
+import { Button, FormInput } from '../components/ui';
 import { useAuth } from '../contexts/auth/auth-context';
 import { useMessages } from '../contexts/messages/messages-context';
+import { canAccessMessenger } from '../utils/auth-utils';
+import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
 import { JobsService } from '../services/jobs/jobs-service';
 import { MessagesService } from '../services/messages/messages-service';
 import { UserService } from '../services/user/user-service';
@@ -26,12 +28,39 @@ function MessagesPage() {
   const [text, setText] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
 
+  // Check if user can access messenger
+  const canAccess = canAccessMessenger(currentUser);
+
   // Title caches to minimize reads
   const [vehicleTitleById, setVehicleTitleById] = useState<
     Record<string, string>
   >({});
   const [jobTitleById, setJobTitleById] = useState<Record<string, string>>({});
   const [userNameById, setUserNameById] = useState<Record<string, string>>({});
+
+  // Show restriction banner for unauthenticated users
+  if (!canAccess) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-primary-800 mb-4">
+              Zprávy
+            </h1>
+            <p className="text-lg text-primary-700 max-w-3xl mx-auto">
+              Komunikujte s ostatními uživateli, pracovníky a prodejci vozidel
+            </p>
+          </div>
+          
+          <GuestRestrictionBanner
+            title="Messenger je pouze pro přihlášené uživatele"
+            message="Pro přístup k zprávám a komunikaci s ostatními uživateli se musíte přihlásit nebo zaregistrovat."
+            actionType="both"
+          />
+        </div>
+      </div>
+    );
+  }
 
   // Default active conversation
   useEffect(() => {
@@ -173,7 +202,7 @@ function MessagesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-4 md:grid-cols-3">
           {/* Conversations list */}
@@ -256,7 +285,7 @@ function MessagesPage() {
                 {/* Composer */}
                 <div className="border-gray-100 border-t p-3">
                   <div className="flex gap-2">
-                    <Input
+                    <FormInput
                       aria-label="Type a message"
                       onChange={(e) => setText(e.target.value)}
                       onKeyDown={(e) => {

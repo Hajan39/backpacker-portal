@@ -28,14 +28,12 @@ function App() {
           <button
             onClick={() => changeLanguage('cs')}
             style={{ margin: '5px' }}
-            type="button"
           >
             Čeština
           </button>
           <button
             onClick={() => changeLanguage('es')}
             style={{ margin: '5px' }}
-            type="button"
           >
             Español
           </button>

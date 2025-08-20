@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-
-// import { useAuth } from '../../contexts/auth/auth-context';
+import { useAuth } from "../../contexts/auth/auth-context";
+import { canAccessCommunity, canSubmitFeedback } from "../../utils/auth-utils";
 
 interface NavigationProps {
 	className?: string;
@@ -10,15 +10,16 @@ interface NavigationProps {
 
 const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
 	const { t } = useTranslation();
+	const { currentUser } = useAuth();
 
 	return (
 		<nav className={`flex items-center gap-2 ${className}`}>
 			<Link
 				activeProps={{
 					className:
-						"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft",
+						"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft border border-primary-200",
 				}}
-				className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
+				className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700 hover:border-primary-200"
 				to="/jobs"
 			>
 				{t("navigation.jobs")}
@@ -28,46 +29,50 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
 				activeOptions={{ exact: true }}
 				activeProps={{
 					className:
-						"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft",
+						"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft border border-primary-200",
 				}}
-				className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
+				className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700 hover:border-primary-200"
 				to="/vehicles"
 			>
-				{t("navigation.vehicles", "Vozidla")}
+				{t("navigation.vehicles", "Vehicles")}
 			</Link>
 
 			<Link
 				activeProps={{
 					className:
-						"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft",
+						"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft border border-primary-200",
 				}}
-				className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
+				className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700 hover:border-primary-200"
 				to="/travel"
 			>
 				{t("navigation.travel")}
 			</Link>
 
-			<Link
-				activeProps={{
-					className:
-						"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft",
-				}}
-				className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
-				to="/community"
-			>
-				{t("navigation.community")}
-			</Link>
+			{canAccessCommunity(currentUser) && (
+				<Link
+					activeProps={{
+						className:
+							"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft border border-primary-200",
+					}}
+					className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700 hover:border-primary-200"
+					to="/community"
+				>
+					{t("navigation.community", "Komunita")}
+				</Link>
+			)}
 
-			<Link
-				activeProps={{
-					className:
-						"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft",
-				}}
-				className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700"
-				to="/feedback"
-			>
-				{t("navigation.feedback", "Feedback")}
-			</Link>
+			{canSubmitFeedback(currentUser) && (
+				<Link
+					activeProps={{
+						className:
+							"font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft border border-primary-200",
+					}}
+					className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:bg-primary-50 hover:text-primary-700 hover:border-primary-200"
+					to="/feedback"
+				>
+					{t("navigation.feedback", "Feedback")}
+				</Link>
+			)}
 		</nav>
 	);
 };

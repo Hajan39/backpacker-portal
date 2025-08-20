@@ -2,16 +2,25 @@ import { Link } from '@tanstack/react-router';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../contexts/auth/auth-context';
+import { canCreate, canInteract } from '../../utils/auth-utils';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { Vehicle, VehicleListing } from '../../types/vehicles';
 
 const VehiclesMarketPage: React.FC = () => {
   const { t } = useTranslation();
+  const { currentUser } = useAuth();
   const [listings, setListings] = useState<VehicleListing[]>([]);
   const [vehicleById, setVehicleById] = useState<
     Record<string, Vehicle | null>
   >({});
   const [loading, setLoading] = useState(true);
+
+  // Check if user can create vehicles
+  const canCreateVehicles = canCreate(currentUser);
+  
+  // Check if user can interact with vehicles
+  const canInteractWithVehicles = canInteract(currentUser);
 
   useEffect(() => {
     const load = async () => {
@@ -44,7 +53,7 @@ const VehiclesMarketPage: React.FC = () => {
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
-              {t('common.loading', 'Načítání...')}
+              {t('common.loading', 'Loading...')}
             </span>
           </div>
         </div>
@@ -59,12 +68,14 @@ const VehiclesMarketPage: React.FC = () => {
           <h1 className="font-semibold text-2xl text-gray-900">
             {t('vehicles.market.title', 'Market s vozidly')}
           </h1>
-          <Link
-            className="inline-flex items-center rounded-md bg-primary-500 px-4 py-2 text-white hover:bg-primary-600"
-            to="/vehicles/create"
-          >
-            {t('vehicles.actions.create', 'Přidat vozidlo')}
-          </Link>
+          {canCreateVehicles && (
+            <Link
+              className="inline-flex items-center rounded-md bg-primary-500 px-4 py-2 text-white hover:bg-primary-600"
+              to="/vehicles/create"
+            >
+              {t('vehicles.actions.create', 'Přidat vozidlo')}
+            </Link>
+          )}
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {listings.map((listing) => {
@@ -109,13 +120,19 @@ const VehiclesMarketPage: React.FC = () => {
                 )}
                 {vehicle && (
                   <div className="mt-4">
-                    <Link
-                      className="inline-flex w-full items-center justify-center rounded-md border border-primary-300 px-3 py-2 text-primary-700 hover:bg-primary-50"
-                      params={{ vehicleId: vehicle.id }}
-                      to="/vehicles/$vehicleId"
-                    >
-                      {t('vehicles.market.viewDetails', 'Zobrazit detail')}
-                    </Link>
+                    {canInteractWithVehicles ? (
+                      <Link
+                        className="inline-flex w-full items-center justify-center rounded-md border border-primary-300 px-3 py-2 text-primary-700 hover:bg-primary-50"
+                        params={{ vehicleId: vehicle.id }}
+                        to="/vehicles/$vehicleId"
+                      >
+                        {t('vehicles.market.viewDetails', 'Zobrazit detail')}
+                      </Link>
+                    ) : (
+                      <div className="text-center text-sm text-gray-500 p-2 border border-gray-200 rounded">
+                        {t('vehicles.loginRequired', 'Přihlaste se pro zobrazení detailu')}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

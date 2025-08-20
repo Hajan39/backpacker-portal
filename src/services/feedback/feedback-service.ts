@@ -1,6 +1,5 @@
 import {
 	addDoc,
-	arrayRemove,
 	arrayUnion,
 	collection,
 	deleteDoc,
@@ -12,7 +11,6 @@ import {
 	orderBy,
 	query,
 	serverTimestamp,
-	Timestamp,
 	updateDoc,
 	where,
 } from "firebase/firestore";
@@ -20,10 +18,7 @@ import { db } from "../../settings/firebase";
 import type {
 	Feedback,
 	FeedbackCategory,
-	FeedbackComment,
-	FeedbackFilters,
 	FeedbackPriority,
-	FeedbackStats,
 	FeedbackStatus,
 	FeedbackType,
 } from "../../types/feedback";
@@ -81,7 +76,14 @@ export class FeedbackService {
 	 * Get feedback list with filters
 	 */
 	async getFeedbackList(
-		filters: FeedbackFilters = {},
+		filters: {
+			type?: FeedbackType;
+			category?: FeedbackCategory;
+			priority?: FeedbackPriority;
+			status?: FeedbackStatus;
+			sortBy?: keyof Feedback;
+			sortOrder?: "asc" | "desc";
+		} = {},
 		pageSize: number = 20,
 	): Promise<Feedback[]> {
 		let q = query(collection(db, this.collectionName));
@@ -150,12 +152,13 @@ export class FeedbackService {
 	 */
 	async addComment(
 		feedbackId: string,
-		comment: Omit<FeedbackComment, "id" | "createdAt">,
+		comment: { text: string; userId: string; userName: string },
 	): Promise<void> {
 		const docRef = doc(db, this.collectionName, feedbackId);
 		const commentData = {
-			...comment,
-			id: Date.now().toString(), // Simple ID generation
+			text: comment.text,
+			userId: comment.userId,
+			userName: comment.userName,
 			createdAt: serverTimestamp(),
 		};
 
@@ -215,13 +218,25 @@ export class FeedbackService {
 	/**
 	 * Get feedback statistics
 	 */
-	async getFeedbackStats(): Promise<FeedbackStats> {
+	async getFeedbackStats(): Promise<{
+		total: number;
+		byType: Record<FeedbackType, number>;
+		byCategory: Record<FeedbackCategory, number>;
+		byPriority: Record<FeedbackPriority, number>;
+		byStatus: Record<FeedbackStatus, number>;
+	}> {
 		const q = query(collection(db, this.collectionName));
 		const querySnapshot = await withFirebaseRetry(() => getDocs(q));
 
-		const stats: FeedbackStats = {
+		const stats = {
 			total: querySnapshot.size,
-			byType: { bug: 0, feature: 0, improvement: 0, question: 0, other: 0 },
+			byType: {
+				bug: 0,
+				feature: 0,
+				improvement: 0,
+				question: 0,
+				other: 0,
+			},
 			byCategory: {
 				"ui-ux": 0,
 				performance: 0,
@@ -233,7 +248,12 @@ export class FeedbackService {
 				documentation: 0,
 				other: 0,
 			},
-			byPriority: { low: 0, medium: 0, high: 0, critical: 0 },
+			byPriority: {
+				low: 0,
+				medium: 0,
+				high: 0,
+				critical: 0,
+			},
 			byStatus: {
 				submitted: 0,
 				"under-review": 0,
@@ -244,65 +264,32 @@ export class FeedbackService {
 				rejected: 0,
 				duplicate: 0,
 			},
-			recentActivity: 0,
-			topContributors: [],
 		};
-
-		const contributors = new Map<
-			string,
-			{ userId: string; userName: string; contributions: number }
-		>();
-		const oneWeekAgo = new Date();
-		oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
 
 		querySnapshot.forEach((doc) => {
 			const data = doc.data();
-			const createdAt = data.createdAt?.toDate() || new Date();
-
-			// Count by type
-			if (data.type && stats.byType[data.type] !== undefined) {
-				stats.byType[data.type]++;
+			if (data.type && stats.byType[data.type as FeedbackType] !== undefined) {
+				stats.byType[data.type as FeedbackType]++;
 			}
-
-			// Count by category
-			if (data.category && stats.byCategory[data.category] !== undefined) {
-				stats.byCategory[data.category]++;
+			if (
+				data.category &&
+				stats.byCategory[data.category as FeedbackCategory] !== undefined
+			) {
+				stats.byCategory[data.category as FeedbackCategory]++;
 			}
-
-			// Count by priority
-			if (data.priority && stats.byPriority[data.priority] !== undefined) {
-				stats.byPriority[data.priority]++;
+			if (
+				data.priority &&
+				stats.byPriority[data.priority as FeedbackPriority] !== undefined
+			) {
+				stats.byPriority[data.priority as FeedbackPriority]++;
 			}
-
-			// Count by status
-			if (data.status && stats.byStatus[data.status] !== undefined) {
-				stats.byStatus[data.status]++;
-			}
-
-			// Count recent activity
-			if (createdAt > oneWeekAgo) {
-				stats.recentActivity++;
-			}
-
-			// Count contributor contributions
-			if (data.userId && data.userName) {
-				const existing = contributors.get(data.userId);
-				if (existing) {
-					existing.contributions++;
-				} else {
-					contributors.set(data.userId, {
-						userId: data.userId,
-						userName: data.userName,
-						contributions: 1,
-					});
-				}
+			if (
+				data.status &&
+				stats.byStatus[data.status as FeedbackStatus] !== undefined
+			) {
+				stats.byStatus[data.status as FeedbackStatus]++;
 			}
 		});
-
-		// Get top contributors
-		stats.topContributors = Array.from(contributors.values())
-			.sort((a, b) => b.contributions - a.contributions)
-			.slice(0, 5);
 
 		return stats;
 	}
@@ -312,7 +299,14 @@ export class FeedbackService {
 	 */
 	async searchFeedback(
 		searchTerm: string,
-		filters: FeedbackFilters = {},
+		filters: {
+			type?: FeedbackType;
+			category?: FeedbackCategory;
+			priority?: FeedbackPriority;
+			status?: FeedbackStatus;
+			sortBy?: keyof Feedback;
+			sortOrder?: "asc" | "desc";
+		} = {},
 	): Promise<Feedback[]> {
 		// Note: Firestore doesn't support full-text search natively
 		// This is a simple implementation - in production you might want to use Algolia or similar

@@ -1,12 +1,5 @@
 import { useForm } from "@tanstack/react-form";
-import {
-	Bug,
-	Lightbulb,
-	MessageSquare,
-	Plus,
-	Settings,
-	Star,
-} from "lucide-react";
+import { Bug, MessageSquare, Plus, Settings, Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../contexts/auth/auth-context";
@@ -15,9 +8,10 @@ import { feedbackService } from "../../../services/feedback/feedback-service";
 import type {
 	FeedbackCategory,
 	FeedbackPriority,
+	FeedbackStatus,
 	FeedbackType,
 } from "../../../types/feedback";
-import { Button, Input, TagsInput } from "../../ui";
+import { Button, FormInput, TagsInput } from "../../ui";
 
 interface FeedbackFormProps {
 	onSuccess?: () => void;
@@ -32,8 +26,8 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 
 	const form = useForm({
 		defaultValues: {
-			type: "feature" as FeedbackType,
-			category: "functionality" as FeedbackCategory,
+			type: "bug" as FeedbackType,
+			category: "ui-ux" as FeedbackCategory,
 			priority: "medium" as FeedbackPriority,
 			title: "",
 			description: "",
@@ -42,31 +36,36 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 		onSubmit: async ({ value }) => {
 			if (!currentUser) {
 				showError(
-					"Authentication required",
-					"Please sign in to submit feedback",
+					t("auth.required", "Authentication required"),
+					t("feedback.authRequired", "Please sign in to submit feedback"),
 				);
 				return;
 			}
 
 			setLoading(true);
-
 			try {
 				await feedbackService.submitFeedback({
 					userId: currentUser.uid,
 					userEmail: currentUser.email || "",
 					userName: currentUser.displayName || undefined,
+					status: "submitted" as FeedbackStatus,
 					...value,
 				});
 
 				showSuccess(
-					"Feedback submitted!",
-					"Thank you for your contribution to the community!",
+					t("feedback.successTitle", "Feedback submitted!"),
+					t(
+						"feedback.successMessage",
+						"Thank you for helping improve BackpackerPortal!",
+					),
 				);
 				onSuccess?.();
 			} catch (err: unknown) {
 				showError(
-					"Failed to submit feedback",
-					err instanceof Error ? err.message : "Please try again",
+					t("feedback.submitError", "Failed to submit feedback"),
+					err instanceof Error
+						? err.message
+						: t("common.tryAgain", "Please try again"),
 				);
 			} finally {
 				setLoading(false);
@@ -77,15 +76,15 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 	const getTypeIcon = (type: FeedbackType) => {
 		switch (type) {
 			case "bug":
-				return <Bug className="h-4 w-4" />;
+				return <Bug className="h-5 w-5" />;
 			case "feature":
-				return <Plus className="h-4 w-4" />;
+				return <Star className="h-5 w-5" />;
 			case "improvement":
-				return <Star className="h-4 w-4" />;
+				return <Settings className="h-5 w-5" />;
 			case "question":
-				return <MessageSquare className="h-4 w-4" />;
+				return <MessageSquare className="h-5 w-5" />;
 			default:
-				return <Settings className="h-4 w-4" />;
+				return <Plus className="h-5 w-5" />;
 		}
 	};
 
@@ -148,21 +147,21 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 	const getPriorityColor = (priority: FeedbackPriority) => {
 		switch (priority) {
 			case "low":
-				return "text-green-600 bg-green-100";
+				return "bg-green-100 text-green-800";
 			case "medium":
-				return "text-yellow-600 bg-yellow-100";
+				return "bg-yellow-100 text-yellow-800";
 			case "high":
-				return "text-orange-600 bg-orange-100";
+				return "bg-orange-100 text-orange-800";
 			case "critical":
-				return "text-red-600 bg-red-100";
+				return "bg-red-100 text-red-800";
 			default:
-				return "text-gray-600 bg-gray-100";
+				return "bg-gray-100 text-gray-800";
 		}
 	};
 
 	return (
-		<div className="w-full max-w-4xl space-y-6">
-			<div className="text-center">
+		<div className="max-w-2xl mx-auto">
+			<div className="text-center mb-6">
 				<h2 className="text-2xl font-bold text-gray-900">
 					{t("feedback.submitTitle", "Submit Feedback")}
 				</h2>
@@ -175,84 +174,80 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 			</div>
 
 			<form
-				className="space-y-6"
 				onSubmit={(e) => {
 					e.preventDefault();
 					e.stopPropagation();
 					form.handleSubmit();
 				}}
+				className="space-y-6"
 			>
-				{/* Type and Category Selection */}
-				<div className="grid gap-4 md:grid-cols-2">
-					<div>
-						<label className="block text-sm font-medium text-gray-700 mb-2">
-							{t("feedback.type", "Type")}
-						</label>
-						<div className="grid grid-cols-2 gap-2">
-							{(
-								[
-									"bug",
-									"feature",
-									"improvement",
-									"question",
-									"other",
-								] as FeedbackType[]
-							).map((type) => (
-								<button
-									key={type}
-									type="button"
-									onClick={() => form.setFieldValue("type", type)}
-									className={`flex items-center justify-center gap-2 p-3 rounded-lg border transition-colors ${
-										form.state.values.type === type
-											? "border-primary-500 bg-primary-50 text-primary-700"
-											: "border-gray-300 hover:border-gray-400"
-									}`}
-								>
-									{getTypeIcon(type)}
-									<span className="text-sm font-medium">
-										{getTypeLabel(type)}
-									</span>
-								</button>
-							))}
-						</div>
-					</div>
-
-					<div>
-						<label className="block text-sm font-medium text-gray-700 mb-2">
-							{t("feedback.category", "Category")}
-						</label>
-						<select
-							value={form.state.values.category}
-							onChange={(e) =>
-								form.setFieldValue(
-									"category",
-									e.target.value as FeedbackCategory,
-								)
-							}
-							className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-						>
-							{(
-								[
-									"ui-ux",
-									"performance",
-									"functionality",
-									"mobile",
-									"accessibility",
-									"internationalization",
-									"security",
-									"documentation",
-									"other",
-								] as FeedbackCategory[]
-							).map((category) => (
-								<option key={category} value={category}>
-									{getCategoryLabel(category)}
-								</option>
-							))}
-						</select>
+				{/* Feedback Type */}
+				<div>
+					<label className="block text-sm font-medium text-gray-700 mb-3">
+						{t("feedback.type", "Feedback Type")}
+					</label>
+					<div className="grid grid-cols-2 gap-2">
+						{(
+							[
+								"bug",
+								"feature",
+								"improvement",
+								"question",
+								"other",
+							] as FeedbackType[]
+						).map((type) => (
+							<button
+								key={type}
+								type="button"
+								onClick={() => form.setFieldValue("type", type)}
+								className={`flex items-center gap-2 p-3 rounded-lg border transition-colors ${
+									form.state.values.type === type
+										? "border-primary-500 bg-primary-50 text-primary-700 shadow-sm"
+										: "border-primary-200 hover:border-primary-300 hover:bg-primary-25"
+								}`}
+							>
+								{getTypeIcon(type)}
+								<span className="text-sm font-medium">
+									{getTypeLabel(type)}
+								</span>
+							</button>
+						))}
 					</div>
 				</div>
 
-				{/* Priority Selection */}
+				{/* Category */}
+				<div>
+					<label className="block text-sm font-medium text-gray-700 mb-2">
+						{t("feedback.category", "Category")}
+					</label>
+					<select
+						value={form.state.values.category}
+						onChange={(e) =>
+							form.setFieldValue("category", e.target.value as FeedbackCategory)
+						}
+						className="w-full rounded-lg border border-primary-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 hover:border-primary-400"
+					>
+						{(
+							[
+								"ui-ux",
+								"performance",
+								"functionality",
+								"mobile",
+								"accessibility",
+								"internationalization",
+								"security",
+								"documentation",
+								"other",
+							] as FeedbackCategory[]
+						).map((category) => (
+							<option key={category} value={category}>
+								{getCategoryLabel(category)}
+							</option>
+						))}
+					</select>
+				</div>
+
+				{/* Priority */}
 				<div>
 					<label className="block text-sm font-medium text-gray-700 mb-2">
 						{t("feedback.priority", "Priority")}
@@ -266,8 +261,8 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 									onClick={() => form.setFieldValue("priority", priority)}
 									className={`px-4 py-2 rounded-lg border transition-colors ${
 										form.state.values.priority === priority
-											? "border-primary-500 bg-primary-50 text-primary-700"
-											: "border-gray-300 hover:border-gray-400"
+											? "border-primary-500 bg-primary-50 text-primary-700 shadow-sm"
+											: "border-primary-200 hover:border-primary-300 hover:bg-primary-25"
 									}`}
 								>
 									<span
@@ -286,32 +281,44 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 					name="title"
 					validators={{
 						onChange: ({ value }) => {
-							if (!value || value.trim().length < 5) {
-								return "Title must be at least 5 characters long";
+							if (!value || value.trim().length === 0) {
+								return t("feedback.errors.titleRequired", "Title is required");
 							}
-							if (value.length > 100) {
-								return "Title must be less than 100 characters";
+							if (value.trim().length < 5) {
+								return t(
+									"feedback.errors.titleTooShort",
+									"Title must be at least 5 characters long",
+								);
 							}
+							if (value.trim().length > 100) {
+								return t(
+									"feedback.errors.titleTooLong",
+									"Title must be less than 100 characters",
+								);
+							}
+							return undefined;
 						},
 					}}
 				>
 					{(field) => (
-						<Input
-							error={
-								field.state.meta.isTouched ? field.state.meta.errors[0] : ""
-							}
-							label={t("feedback.title", "Title")}
-							onBlur={field.handleBlur}
-							onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-								field.handleChange(e.target.value)
-							}
-							placeholder={t(
-								"feedback.titlePlaceholder",
-								"Brief description of your feedback",
-							)}
-							required
-							value={field.state.value}
-						/>
+						<div>
+							<FormInput
+								error={
+									field.state.meta.isTouched ? field.state.meta.errors[0] : ""
+								}
+								label={t("feedback.title", "Title")}
+								onBlur={field.handleBlur}
+								onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+									field.handleChange(e.target.value)
+								}
+								placeholder={t(
+									"feedback.titlePlaceholder",
+									"Brief description of your feedback",
+								)}
+								required
+								value={field.state.value}
+							/>
+						</div>
 					)}
 				</form.Field>
 
@@ -320,12 +327,25 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 					name="description"
 					validators={{
 						onChange: ({ value }) => {
-							if (!value || value.trim().length < 20) {
-								return "Description must be at least 20 characters long";
+							if (!value || value.trim().length === 0) {
+								return t(
+									"feedback.errors.descriptionRequired",
+									"Description is required",
+								);
 							}
-							if (value.length > 2000) {
-								return "Description must be less than 2000 characters";
+							if (value.trim().length < 20) {
+								return t(
+									"feedback.errors.descriptionTooShort",
+									"Description must be at least 20 characters long",
+								);
 							}
+							if (value.trim().length > 2000) {
+								return t(
+									"feedback.errors.descriptionTooLong",
+									"Description must be less than 2000 characters",
+								);
+							}
+							return undefined;
 						},
 					}}
 				>
@@ -335,11 +355,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 								{t("feedback.description", "Description")}
 							</label>
 							<textarea
-								className={`w-full rounded-lg border px-3 py-2 focus:outline-none focus:ring-1 ${
-									field.state.meta.isTouched && field.state.meta.errors[0]
-										? "border-danger-500 focus:border-danger-500 focus:ring-danger-500"
-										: "border-gray-300 focus:border-primary-500 focus:ring-primary-500"
-								}`}
+								className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
 								onBlur={field.handleBlur}
 								onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
 									field.handleChange(e.target.value)
@@ -367,24 +383,31 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 				{/* Tags */}
 				<form.Field name="tags">
 					{(field) => (
-						<TagsInput
-							label={t("feedback.tags", "Tags")}
-							placeholder={t("feedback.tagsPlaceholder", "Add relevant tags")}
-							value={field.state.value}
-							onChange={(tags) => field.handleChange(tags)}
-						/>
+						<div>
+							<TagsInput
+								placeholder={t("feedback.tagsPlaceholder", "Add tags...")}
+								value={field.state.value}
+								onChange={(tags: string[]) => field.handleChange(tags)}
+							/>
+							<div className="mt-1 text-sm text-gray-500">
+								{t(
+									"feedback.tagsHelp",
+									"Add relevant tags to help categorize your feedback",
+								)}
+							</div>
+						</div>
 					)}
 				</form.Field>
 
-				{/* Submit and Cancel */}
-				<div className="flex justify-end gap-3">
+				{/* Actions */}
+				<div className="flex justify-end gap-3 pt-4">
 					{onCancel && (
-						<Button onClick={onCancel} variant="outline" type="button">
+						<Button onClick={onCancel} variant="outline">
 							{t("common.cancel", "Cancel")}
 						</Button>
 					)}
 					<Button
-						disabled={!form.state.canSubmit || loading}
+						disabled={!form.state.canSubmit}
 						loading={loading}
 						type="submit"
 					>

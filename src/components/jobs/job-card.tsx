@@ -8,9 +8,10 @@ import { Button } from '../ui';
 interface JobCardProps {
   job: Job;
   onViewDetails: (jobId: string) => void;
+  canInteract?: boolean;
 }
 
-export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails }) => {
+export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails, canInteract = true }) => {
   const { t } = useTranslation();
 
   const formatDate = (date: Timestamp): string => {
@@ -18,7 +19,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails }) => {
       const dateObj = date.toDate();
 
       if (Number.isNaN(dateObj.getTime())) {
-        return `${t('common.invalidDate', 'Neplatné datum')} ${JSON.stringify(date)}`;
+        return `${t('common.invalidDate', 'Invalid date')} ${JSON.stringify(date)}`;
       }
 
       return new Intl.DateTimeFormat(i18n.language, {
@@ -30,7 +31,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails }) => {
       }).format(dateObj);
     } catch (error) {
       console.error('Error formatting date:', error, 'Input date:', date);
-      return t('common.invalidDate', 'Neplatné datum');
+      return t('common.invalidDate', 'Invalid date');
     }
   };
 
@@ -47,7 +48,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails }) => {
   })();
 
   return (
-    <div className="group rounded-xl border border-gray-100 bg-white p-6 shadow-lg transition-all hover:border-primary-200 hover:shadow-primary-500/10 hover:shadow-xl">
+    <div className="group rounded-xl border border-primary-100 bg-white p-6 shadow-lg transition-all hover:border-primary-300 hover:shadow-primary-500/20 hover:shadow-xl">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between">
         <div className="flex-1">
           <div className="mb-3">
@@ -57,7 +58,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails }) => {
           <div className="mb-2 flex items-center justify-end">
             {isNewJob && (
               <span className="ml-3 rounded-full bg-primary-600 px-3 py-1 font-semibold text-white text-xs shadow-sm">
-                {t('jobs.badge.new', 'Nové')}
+                {t('jobs.badge.new', 'New')}
               </span>
             )}
           </div>
@@ -142,7 +143,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails }) => {
                     strokeWidth={2}
                   />
                 </svg>
-                {t('jobs.accommodationIncluded', 'Ubytování zahrnuto')}
+                {t('jobs.accommodationIncluded', 'Accommodation included')}
               </span>
             )}
           </div>
@@ -163,13 +164,13 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails }) => {
             ))}
             {job.tags.length > 3 && (
               <span className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs">
-                +{job.tags.length - 3} {t('jobs.moreTags', 'více')}
+                +{job.tags.length - 3} {t('jobs.moreTags', 'more')}
               </span>
             )}
           </div>
 
           <div className="mt-3 text-gray-500 text-xs">
-            {t('jobs.createdAt', 'Vytvořeno')}: {formatDate(job.createdAt)}
+            {t('jobs.createdAt', 'Created at')}: {formatDate(job.createdAt)}
           </div>
         </div>
 
@@ -179,14 +180,20 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onViewDetails }) => {
               {job.salary}
             </div>
           </div>
-          <Button
-            className="w-full"
-            onClick={() => onViewDetails(job.id)}
-            size="sm"
-            variant="outline"
-          >
-            {t('jobs.viewDetails', 'Zobrazit detail')}
-          </Button>
+          {canInteract ? (
+            <Button
+              className="w-full"
+              onClick={() => onViewDetails(job.id)}
+              size="sm"
+              variant="outline"
+            >
+              {t('jobs.viewDetails', 'View details')}
+            </Button>
+          ) : (
+            <div className="text-center text-sm text-gray-500 p-2">
+              {t('jobs.loginRequired', 'Login required to view details')}
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -23,7 +23,7 @@ const CreateVehiclePage: React.FC = () => {
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
-              {t('common.loading', 'Načítání...')}
+              {t('common.loading', 'Loading...')}
             </span>
           </div>
         </div>

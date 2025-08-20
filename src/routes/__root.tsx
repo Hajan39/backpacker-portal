@@ -1,8 +1,10 @@
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/router-devtools";
 import { ErrorBoundary } from "../components/common";
-import SessionTimeoutBanner from "../components/common/session-timeout-banner";
+import Footer from "../components/layout/footer";
 import Header from "../components/layout/header";
+import CookieBanner from "../components/banners/cookie-banner";
+import ScrollToTop from "../components/common/scroll-to-top";
 import { AuthProvider } from "../contexts/auth/auth-context";
 import { MessagesProvider } from "../contexts/messages/messages-context";
 import { ToastProvider } from "../contexts/toast/toast-context";
@@ -15,12 +17,14 @@ export const Route = createRootRoute({
 				<UserProvider>
 					<MessagesProvider>
 						<ToastProvider>
-							<div className="min-h-screen bg-gray-50">
-								<SessionTimeoutBanner />
+							<ScrollToTop />
+							<div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50">
 								<Header />
 								<main>
 									<Outlet />
 								</main>
+								<Footer />
+								<CookieBanner />
 								{import.meta.env.DEV && <TanStackRouterDevtools />}
 							</div>
 						</ToastProvider>

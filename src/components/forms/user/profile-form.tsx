@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useUser } from '../../../contexts/user/user-context';
 import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
 import { validateRequired } from '../../../utils/validation';
-import { Button, Input } from '../../ui';
+import { Button, FormInput } from '../../ui';
 
 interface ProfileFormData {
   displayName: string;
@@ -176,7 +176,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               }}
             >
               {(field) => (
-                <Input
+                <FormInput
                   error={
                     field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                   }
@@ -198,7 +198,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               }}
             >
               {(field) => (
-                <Input
+                <FormInput
                   error={
                     field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                   }
@@ -216,7 +216,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
           <form.Field name="displayName">
             {(field) => (
-              <Input
+              <FormInput
                 error={
                   field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                 }
@@ -257,7 +257,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <form.Field name="location">
               {(field) => (
-                <Input
+                <FormInput
                   error={
                     field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                   }
@@ -274,7 +274,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
             <form.Field name="nationality">
               {(field) => (
-                <Input
+                <FormInput
                   error={
                     field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                   }
@@ -292,7 +292,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
           <form.Field name="dateOfBirth">
             {(field) => (
-              <Input
+              <FormInput
                 error={
                   field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                 }
@@ -362,7 +362,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="space-y-2">
                 {field.state.value.map((language: string, index: number) => (
                   <div className="flex items-center space-x-2" key={language}>
-                    <Input
+                    <FormInput
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                         const newLanguages = [...field.state.value];
                         newLanguages[index] = e.target.value;
@@ -407,7 +407,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="space-y-2">
                 {field.state.value.map((interest: string, index: number) => (
                   <div className="flex items-center space-x-2" key={interest}>
-                    <Input
+                    <FormInput
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                         const newInterests = [...field.state.value];
                         newInterests[index] = e.target.value;
@@ -439,7 +439,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
           <form.Field name="socialMedia.instagram">
             {(field) => (
-              <Input
+              <FormInput
                 error={
                   field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                 }
@@ -456,7 +456,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
           <form.Field name="socialMedia.facebook">
             {(field) => (
-              <Input
+              <FormInput
                 error={
                   field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                 }
@@ -473,7 +473,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
           <form.Field name="socialMedia.linkedin">
             {(field) => (
-              <Input
+              <FormInput
                 error={
                   field.state.meta.isTouched ? field.state.meta.errors[0] : ''
                 }
@@ -491,7 +491,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
         {/* Privacy */}
         <div className="space-y-4">
-          <h3 className="font-medium text-gray-900 text-lg">
+          <h3 className="font-medium text-primary-800 text-lg">
             {t('profile.privacy')}
           </h3>
 
@@ -500,13 +500,13 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="flex items-center space-x-2">
                 <input
                   checked={field.state.value}
-                  className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                  className="h-4 w-4 rounded border-primary-300 text-primary-600 focus:ring-primary-500"
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     field.handleChange(e.target.checked)
                   }
                   type="checkbox"
                 />
-                <label className="text-gray-700 text-sm" htmlFor="isPublic">
+                <label className="text-primary-700 text-sm" htmlFor="isPublic">
                   {t('profile.makeProfilePublic')}
                 </label>
               </div>

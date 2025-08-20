@@ -7,7 +7,7 @@ import { VehiclesService } from '../../../services/vehicles/vehicles-service';
 import { storage } from '../../../settings/firebase';
 import type { CreateVehicleData } from '../../../types/vehicles';
 import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
-import { Button, Input } from '../../ui';
+import { Button, FormInput } from '../../ui';
 
 interface CreateVehicleFormProps {
   onSuccess?: () => void;
@@ -110,28 +110,28 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         </div>
       )}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Input
+        <FormInput
           id="vehicle-title"
           label={t('vehicles.form.title', 'Název')}
           onChange={(e) => updateField('title', e.target.value)}
           required
           value={form.title}
         />
-        <Input
+        <FormInput
           id="vehicle-make"
           label={t('vehicles.form.make', 'Značka')}
           onChange={(e) => updateField('make', e.target.value)}
           required
           value={form.make}
         />
-        <Input
+        <FormInput
           id="vehicle-model"
           label={t('vehicles.form.model', 'Model')}
           onChange={(e) => updateField('model', e.target.value)}
           required
           value={form.model}
         />
-        <Input
+        <FormInput
           id="vehicle-year"
           label={t('vehicles.form.year', 'Rok')}
           onChange={(e) => updateField('year', Number(e.target.value))}
@@ -139,7 +139,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
           type="number"
           value={form.year}
         />
-        <Input
+        <FormInput
           id="vehicle-mileage"
           label={t('vehicles.form.mileage', 'Kilometry')}
           onChange={(e) => updateField('mileageKm', Number(e.target.value))}
@@ -147,7 +147,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
           type="number"
           value={form.mileageKm}
         />
-        <Input
+        <FormInput
           id="vehicle-location"
           label={t('vehicles.form.location', 'Lokace')}
           onChange={(e) => updateField('location', e.target.value)}
@@ -181,7 +181,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
             </option>
           </select>
         </div>
-        <Input
+        <FormInput
           id="vehicle-stk"
           label={t('vehicles.form.inspectionValidUntil', 'STK platná do')}
           onChange={(e) => updateField('inspectionValidUntil', e.target.value)}
@@ -241,7 +241,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
           {t('vehicles.form.equipment', 'Vybavení (potvrďte Enterem)')}
         </label>
         <input
-          className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+          className="w-full rounded-md border border-primary-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 hover:border-primary-400"
           id="vehicle-equipment"
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
@@ -286,7 +286,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
       </div>
       <div>
         <label
-          className="mb-1 block font-medium text-gray-700 text-sm"
+          className="mb-1 block font-medium text-primary-800 text-sm"
           htmlFor="vehicle-inspectionsNotes"
         >
           {t(
@@ -304,7 +304,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
       </div>
       <div>
         <label
-          className="mb-1 block font-medium text-gray-700 text-sm"
+          className="mb-1 block font-medium text-primary-800 text-sm"
           htmlFor="vehicle-description"
         >
           {t('vehicles.form.description', 'Popis')}

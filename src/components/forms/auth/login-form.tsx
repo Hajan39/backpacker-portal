@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../contexts/auth/auth-context";
 import { useAuthThrottling } from "../../../hooks/use-auth-throttling";
 import { validateEmail, validatePassword } from "../../../utils/validation";
-import { Button, Input } from "../../ui";
+import { Button, FormInput } from "../../ui";
 
 interface LoginFormProps {
 	onToggleMode: () => void;
@@ -95,8 +95,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
 	return (
 		<div className="w-full max-w-md space-y-6">
 			<div className="text-center">
-				<h2 className="font-bold text-2xl text-gray-900">{t("auth.signIn")}</h2>
-				<p className="mt-2 text-gray-600 text-sm">
+				<h2 className="font-bold text-2xl text-primary-800">{t("auth.signIn")}</h2>
+				<p className="mt-2 text-primary-700 text-sm">
 					{t("auth.signInDescription")}
 				</p>
 			</div>
@@ -141,7 +141,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 					}}
 				>
 					{(field) => (
-						<Input
+						<FormInput
 							error={
 								field.state.meta.isTouched ? field.state.meta.errors[0] : ""
 							}
@@ -165,7 +165,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 					}}
 				>
 					{(field) => (
-						<Input
+						<FormInput
 							error={
 								field.state.meta.isTouched ? field.state.meta.errors[0] : ""
 							}
@@ -208,7 +208,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 					<div className="w-full border-gray-300 border-t" />
 				</div>
 				<div className="relative flex justify-center text-sm">
-					<span className="bg-white px-2 text-gray-500">
+					<span className="bg-white px-2 text-primary-600">
 						{t("auth.orContinueWith")}
 					</span>
 				</div>

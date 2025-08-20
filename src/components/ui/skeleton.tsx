@@ -8,7 +8,7 @@ interface SkeletonProps {
 const Skeleton: React.FC<SkeletonProps> = ({ className = "", children }) => {
 	return (
 		<div
-			className={`animate-pulse bg-gray-200 rounded ${className}`}
+			className={`animate-pulse bg-primary-100 rounded ${className}`}
 			aria-label="Loading..."
 		>
 			{children}

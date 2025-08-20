@@ -9,7 +9,7 @@ import {
 	validateEmail,
 	validatePassword,
 } from "../../../utils/validation";
-import { Button, Input } from "../../ui";
+import { Button, FormInput } from "../../ui";
 
 interface RegisterFormProps {
 	onToggleMode: () => void;
@@ -94,7 +94,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 					}}
 				>
 					{(field) => (
-						<Input
+						<FormInput
 							error={
 								field.state.meta.isTouched ? field.state.meta.errors[0] : ""
 							}
@@ -118,7 +118,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 					}}
 				>
 					{(field) => (
-						<Input
+						<FormInput
 							error={
 								field.state.meta.isTouched ? field.state.meta.errors[0] : ""
 							}
@@ -145,7 +145,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 					}}
 				>
 					{(field) => (
-						<Input
+						<FormInput
 							error={
 								field.state.meta.isTouched ? field.state.meta.errors[0] : ""
 							}

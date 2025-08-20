@@ -26,14 +26,26 @@ const SettingsLazyRouteImport = createFileRoute('/settings')()
 const ProfileLazyRouteImport = createFileRoute('/profile')()
 const MessagesLazyRouteImport = createFileRoute('/messages')()
 const FeedbackLazyRouteImport = createFileRoute('/feedback')()
+const FaqLazyRouteImport = createFileRoute('/faq')()
+const ContactLazyRouteImport = createFileRoute('/contact')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const IndexLazyRouteImport = createFileRoute('/')()
 const VehiclesIndexLazyRouteImport = createFileRoute('/vehicles/')()
 const JobsIndexLazyRouteImport = createFileRoute('/jobs/')()
 const VehiclesMyLazyRouteImport = createFileRoute('/vehicles/my')()
 const VehiclesCreateLazyRouteImport = createFileRoute('/vehicles/create')()
+const LegalTermsOfServiceLazyRouteImport = createFileRoute(
+  '/legal/terms-of-service',
+)()
+const LegalPrivacyPolicyLazyRouteImport = createFileRoute(
+  '/legal/privacy-policy',
+)()
+const LegalCookiesLazyRouteImport = createFileRoute('/legal/cookies')()
 const JobsMyLazyRouteImport = createFileRoute('/jobs/my')()
 const JobsCreateLazyRouteImport = createFileRoute('/jobs/create')()
+const InfoHelpLazyRouteImport = createFileRoute('/info/help')()
+const InfoContactLazyRouteImport = createFileRoute('/info/contact')()
+const InfoAboutLazyRouteImport = createFileRoute('/info/about')()
 
 const TravelLazyRoute = TravelLazyRouteImport.update({
   id: '/travel',
@@ -60,6 +72,16 @@ const FeedbackLazyRoute = FeedbackLazyRouteImport.update({
   path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/feedback.lazy').then((d) => d.Route))
+const FaqLazyRoute = FaqLazyRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/faq.lazy').then((d) => d.Route))
+const ContactLazyRoute = ContactLazyRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/contact.lazy').then((d) => d.Route))
 const CommunityLazyRoute = CommunityLazyRouteImport.update({
   id: '/community',
   path: '/community',
@@ -104,6 +126,25 @@ const VehiclesCreateLazyRoute = VehiclesCreateLazyRouteImport.update({
 } as any).lazy(() =>
   import('./routes/vehicles/create.lazy').then((d) => d.Route),
 )
+const LegalTermsOfServiceLazyRoute = LegalTermsOfServiceLazyRouteImport.update({
+  id: '/legal/terms-of-service',
+  path: '/legal/terms-of-service',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/legal/terms-of-service.lazy').then((d) => d.Route),
+)
+const LegalPrivacyPolicyLazyRoute = LegalPrivacyPolicyLazyRouteImport.update({
+  id: '/legal/privacy-policy',
+  path: '/legal/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/legal/privacy-policy.lazy').then((d) => d.Route),
+)
+const LegalCookiesLazyRoute = LegalCookiesLazyRouteImport.update({
+  id: '/legal/cookies',
+  path: '/legal/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/legal/cookies.lazy').then((d) => d.Route))
 const JobsMyLazyRoute = JobsMyLazyRouteImport.update({
   id: '/my',
   path: '/my',
@@ -114,6 +155,21 @@ const JobsCreateLazyRoute = JobsCreateLazyRouteImport.update({
   path: '/create',
   getParentRoute: () => JobsRoute,
 } as any).lazy(() => import('./routes/jobs/create.lazy').then((d) => d.Route))
+const InfoHelpLazyRoute = InfoHelpLazyRouteImport.update({
+  id: '/info/help',
+  path: '/info/help',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/info/help.lazy').then((d) => d.Route))
+const InfoContactLazyRoute = InfoContactLazyRouteImport.update({
+  id: '/info/contact',
+  path: '/info/contact',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/info/contact.lazy').then((d) => d.Route))
+const InfoAboutLazyRoute = InfoAboutLazyRouteImport.update({
+  id: '/info/about',
+  path: '/info/about',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/info/about.lazy').then((d) => d.Route))
 const VehiclesVehicleIdRoute = VehiclesVehicleIdRouteImport.update({
   id: '/$vehicleId',
   path: '/$vehicleId',
@@ -154,6 +210,8 @@ export interface FileRoutesByFullPath {
   '/jobs': typeof JobsLayoutRoute
   '/vehicles': typeof VehiclesRouteWithChildren
   '/community': typeof CommunityLazyRouteWithChildren
+  '/contact': typeof ContactLazyRoute
+  '/faq': typeof FaqLazyRoute
   '/feedback': typeof FeedbackLazyRoute
   '/messages': typeof MessagesLazyRoute
   '/profile': typeof ProfileLazyRoute
@@ -164,8 +222,14 @@ export interface FileRoutesByFullPath {
   '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
+  '/info/about': typeof InfoAboutLazyRoute
+  '/info/contact': typeof InfoContactLazyRoute
+  '/info/help': typeof InfoHelpLazyRoute
   '/jobs/create': typeof JobsCreateLazyRoute
   '/jobs/my': typeof JobsMyLazyRoute
+  '/legal/cookies': typeof LegalCookiesLazyRoute
+  '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
+  '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
   '/vehicles/create': typeof VehiclesCreateLazyRoute
   '/vehicles/my': typeof VehiclesMyLazyRoute
   '/jobs/': typeof JobsIndexLazyRoute
@@ -175,6 +239,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
   '/community': typeof CommunityLazyRouteWithChildren
+  '/contact': typeof ContactLazyRoute
+  '/faq': typeof FaqLazyRoute
   '/feedback': typeof FeedbackLazyRoute
   '/messages': typeof MessagesLazyRoute
   '/profile': typeof ProfileLazyRoute
@@ -186,8 +252,14 @@ export interface FileRoutesByTo {
   '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
+  '/info/about': typeof InfoAboutLazyRoute
+  '/info/contact': typeof InfoContactLazyRoute
+  '/info/help': typeof InfoHelpLazyRoute
   '/jobs/create': typeof JobsCreateLazyRoute
   '/jobs/my': typeof JobsMyLazyRoute
+  '/legal/cookies': typeof LegalCookiesLazyRoute
+  '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
+  '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
   '/vehicles/create': typeof VehiclesCreateLazyRoute
   '/vehicles/my': typeof VehiclesMyLazyRoute
   '/vehicles': typeof VehiclesIndexLazyRoute
@@ -199,6 +271,8 @@ export interface FileRoutesById {
   '/jobs': typeof JobsRouteWithChildren
   '/vehicles': typeof VehiclesRouteWithChildren
   '/community': typeof CommunityLazyRouteWithChildren
+  '/contact': typeof ContactLazyRoute
+  '/faq': typeof FaqLazyRoute
   '/feedback': typeof FeedbackLazyRoute
   '/messages': typeof MessagesLazyRoute
   '/profile': typeof ProfileLazyRoute
@@ -210,8 +284,14 @@ export interface FileRoutesById {
   '/travel/$planId': typeof TravelPlanIdRoute
   '/users/$uid': typeof UsersUidRoute
   '/vehicles/$vehicleId': typeof VehiclesVehicleIdRouteWithChildren
+  '/info/about': typeof InfoAboutLazyRoute
+  '/info/contact': typeof InfoContactLazyRoute
+  '/info/help': typeof InfoHelpLazyRoute
   '/jobs/create': typeof JobsCreateLazyRoute
   '/jobs/my': typeof JobsMyLazyRoute
+  '/legal/cookies': typeof LegalCookiesLazyRoute
+  '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
+  '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
   '/vehicles/create': typeof VehiclesCreateLazyRoute
   '/vehicles/my': typeof VehiclesMyLazyRoute
   '/jobs/': typeof JobsIndexLazyRoute
@@ -225,6 +305,8 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/vehicles'
     | '/community'
+    | '/contact'
+    | '/faq'
     | '/feedback'
     | '/messages'
     | '/profile'
@@ -235,8 +317,14 @@ export interface FileRouteTypes {
     | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
+    | '/info/about'
+    | '/info/contact'
+    | '/info/help'
     | '/jobs/create'
     | '/jobs/my'
+    | '/legal/cookies'
+    | '/legal/privacy-policy'
+    | '/legal/terms-of-service'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/jobs/'
@@ -246,6 +334,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/community'
+    | '/contact'
+    | '/faq'
     | '/feedback'
     | '/messages'
     | '/profile'
@@ -257,8 +347,14 @@ export interface FileRouteTypes {
     | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
+    | '/info/about'
+    | '/info/contact'
+    | '/info/help'
     | '/jobs/create'
     | '/jobs/my'
+    | '/legal/cookies'
+    | '/legal/privacy-policy'
+    | '/legal/terms-of-service'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/vehicles'
@@ -269,6 +365,8 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/vehicles'
     | '/community'
+    | '/contact'
+    | '/faq'
     | '/feedback'
     | '/messages'
     | '/profile'
@@ -280,8 +378,14 @@ export interface FileRouteTypes {
     | '/travel/$planId'
     | '/users/$uid'
     | '/vehicles/$vehicleId'
+    | '/info/about'
+    | '/info/contact'
+    | '/info/help'
     | '/jobs/create'
     | '/jobs/my'
+    | '/legal/cookies'
+    | '/legal/privacy-policy'
+    | '/legal/terms-of-service'
     | '/vehicles/create'
     | '/vehicles/my'
     | '/jobs/'
@@ -294,12 +398,20 @@ export interface RootRouteChildren {
   JobsRoute: typeof JobsRouteWithChildren
   VehiclesRoute: typeof VehiclesRouteWithChildren
   CommunityLazyRoute: typeof CommunityLazyRouteWithChildren
+  ContactLazyRoute: typeof ContactLazyRoute
+  FaqLazyRoute: typeof FaqLazyRoute
   FeedbackLazyRoute: typeof FeedbackLazyRoute
   MessagesLazyRoute: typeof MessagesLazyRoute
   ProfileLazyRoute: typeof ProfileLazyRoute
   SettingsLazyRoute: typeof SettingsLazyRoute
   TravelLazyRoute: typeof TravelLazyRouteWithChildren
   UsersUidRoute: typeof UsersUidRoute
+  InfoAboutLazyRoute: typeof InfoAboutLazyRoute
+  InfoContactLazyRoute: typeof InfoContactLazyRoute
+  InfoHelpLazyRoute: typeof InfoHelpLazyRoute
+  LegalCookiesLazyRoute: typeof LegalCookiesLazyRoute
+  LegalPrivacyPolicyLazyRoute: typeof LegalPrivacyPolicyLazyRoute
+  LegalTermsOfServiceLazyRoute: typeof LegalTermsOfServiceLazyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -337,6 +449,20 @@ declare module '@tanstack/react-router' {
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -395,6 +521,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehiclesCreateLazyRouteImport
       parentRoute: typeof VehiclesRoute
     }
+    '/legal/terms-of-service': {
+      id: '/legal/terms-of-service'
+      path: '/legal/terms-of-service'
+      fullPath: '/legal/terms-of-service'
+      preLoaderRoute: typeof LegalTermsOfServiceLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/privacy-policy': {
+      id: '/legal/privacy-policy'
+      path: '/legal/privacy-policy'
+      fullPath: '/legal/privacy-policy'
+      preLoaderRoute: typeof LegalPrivacyPolicyLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/cookies': {
+      id: '/legal/cookies'
+      path: '/legal/cookies'
+      fullPath: '/legal/cookies'
+      preLoaderRoute: typeof LegalCookiesLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jobs/my': {
       id: '/jobs/my'
       path: '/my'
@@ -408,6 +555,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/jobs/create'
       preLoaderRoute: typeof JobsCreateLazyRouteImport
       parentRoute: typeof JobsRoute
+    }
+    '/info/help': {
+      id: '/info/help'
+      path: '/info/help'
+      fullPath: '/info/help'
+      preLoaderRoute: typeof InfoHelpLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/info/contact': {
+      id: '/info/contact'
+      path: '/info/contact'
+      fullPath: '/info/contact'
+      preLoaderRoute: typeof InfoContactLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/info/about': {
+      id: '/info/about'
+      path: '/info/about'
+      fullPath: '/info/about'
+      preLoaderRoute: typeof InfoAboutLazyRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/vehicles/$vehicleId': {
       id: '/vehicles/$vehicleId'
@@ -537,12 +705,20 @@ const rootRouteChildren: RootRouteChildren = {
   JobsRoute: JobsRouteWithChildren,
   VehiclesRoute: VehiclesRouteWithChildren,
   CommunityLazyRoute: CommunityLazyRouteWithChildren,
+  ContactLazyRoute: ContactLazyRoute,
+  FaqLazyRoute: FaqLazyRoute,
   FeedbackLazyRoute: FeedbackLazyRoute,
   MessagesLazyRoute: MessagesLazyRoute,
   ProfileLazyRoute: ProfileLazyRoute,
   SettingsLazyRoute: SettingsLazyRoute,
   TravelLazyRoute: TravelLazyRouteWithChildren,
   UsersUidRoute: UsersUidRoute,
+  InfoAboutLazyRoute: InfoAboutLazyRoute,
+  InfoContactLazyRoute: InfoContactLazyRoute,
+  InfoHelpLazyRoute: InfoHelpLazyRoute,
+  LegalCookiesLazyRoute: LegalCookiesLazyRoute,
+  LegalPrivacyPolicyLazyRoute: LegalPrivacyPolicyLazyRoute,
+  LegalTermsOfServiceLazyRoute: LegalTermsOfServiceLazyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

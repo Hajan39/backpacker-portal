@@ -25,7 +25,7 @@ import type {
 	FeedbackStatus,
 	FeedbackType,
 } from "../../types/feedback";
-import { Button, Input, SkeletonCard } from "../ui";
+import { Button, FormInput, SkeletonCard } from "../ui";
 
 interface FeedbackListProps {
 	onFeedbackClick?: (feedback: Feedback) => void;
@@ -56,8 +56,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 			setFeedbacks(data);
 		} catch (err: unknown) {
 			showError(
-				"Failed to load feedback",
-				err instanceof Error ? err.message : "Please try again",
+				t("feedback.loadError", "Failed to load feedback"),
+				err instanceof Error
+					? err.message
+					: t("common.tryAgain", "Please try again"),
 			);
 		} finally {
 			setLoading(false);
@@ -76,8 +78,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 			setFeedbacks(results);
 		} catch (err: unknown) {
 			showError(
-				"Search failed",
-				err instanceof Error ? err.message : "Please try again",
+				t("feedback.searchError", "Search failed"),
+				err instanceof Error
+					? err.message
+					: t("common.tryAgain", "Please try again"),
 			);
 		} finally {
 			setLoading(false);
@@ -86,7 +90,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
 	const handleVote = async (feedbackId: string, isUpvote: boolean) => {
 		if (!currentUser) {
-			showError("Authentication required", "Please sign in to vote");
+			showError(
+				t("auth.required", "Authentication required"),
+				t("feedback.voteAuthRequired", "Please sign in to vote"),
+			);
 			return;
 		}
 
@@ -111,11 +118,16 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 				}),
 			);
 
-			showSuccess("Vote recorded!", "Thank you for your feedback!");
+			showSuccess(
+				t("feedback.voteSuccess", "Vote recorded!"),
+				t("feedback.voteSuccessMessage", "Thank you for your feedback!"),
+			);
 		} catch (err: unknown) {
 			showError(
-				"Vote failed",
-				err instanceof Error ? err.message : "Please try again",
+				t("feedback.voteError", "Vote failed"),
+				err instanceof Error
+					? err.message
+					: t("common.tryAgain", "Please try again"),
 			);
 		}
 	};
@@ -248,7 +260,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 			<div className="space-y-4">
 				<div className="flex gap-3">
 					<div className="flex-1">
-						<Input
+						<FormInput
 							placeholder={t(
 								"feedback.searchPlaceholder",
 								"Search feedback...",

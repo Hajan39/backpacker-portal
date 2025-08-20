@@ -52,7 +52,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
   };
 
   return (
-    <div className="w-full rounded-md border border-gray-300 px-2 py-2 shadow-sm focus-within:ring-2 focus-within:ring-primary-500">
+    <div className="w-full rounded-md border border-primary-300 px-2 py-2 shadow-sm focus-within:ring-2 focus-within:ring-primary-500 hover:border-primary-400">
       <div className="flex flex-wrap items-center gap-2">
         {value.map((tag) => (
           <span

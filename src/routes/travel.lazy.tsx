@@ -1,7 +1,7 @@
 import { useNavigate, createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { PageLayout } from '../components/common';
-import { Button, Input, TagsInput } from '../components/ui';
+import { Button, FormInput, TagsInput } from '../components/ui';
 import { useAuth } from '../contexts/auth/auth-context';
 import { TravelService } from '../services/travel/travel-service';
 import type { TravelPlan } from '../types/travel';
@@ -43,20 +43,20 @@ const TravelPage: React.FC = () => {
     <PageLayout description="Plan your backpacking adventures" title="Travel">
       <div className="mx-auto max-w-5xl py-8">
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-bold text-2xl text-gray-900">Travel Planning</h2>
+          <h2 className="font-bold text-2xl text-primary-800">Travel Planning</h2>
           {currentUser && (
             <div className="flex flex-wrap gap-2">
-              <Input
+              <FormInput
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Trip title"
                 value={title}
               />
-              <Input
+              <FormInput
                 onChange={(e) => setStartDate(e.target.value)}
                 type="date"
                 value={startDate}
               />
-              <Input
+              <FormInput
                 onChange={(e) => setEndDate(e.target.value)}
                 type="date"
                 value={endDate}
@@ -66,7 +66,7 @@ const TravelPage: React.FC = () => {
                 placeholder="Add destination and press Enter"
                 value={destinations}
               />
-              <Input
+              <FormInput
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Notes"
                 value={notes}
@@ -106,9 +106,9 @@ const TravelPage: React.FC = () => {
         </div>
 
         {loading ? (
-          <div className="text-gray-600">Loading…</div>
+          <div className="text-primary-700">Loading…</div>
         ) : plans.length === 0 ? (
-          <div className="rounded-md border bg-white p-6 text-center text-gray-600">
+          <div className="rounded-md border bg-white p-6 text-center text-primary-700">
             No plans yet.
           </div>
         ) : (
@@ -123,10 +123,10 @@ const TravelPage: React.FC = () => {
                   navigate({ to: '/travel/$planId', params: { planId: p.id } });
                 }}
               >
-                <div className="mb-1 font-semibold text-gray-900">
+                <div className="mb-1 font-semibold text-primary-800">
                   {p.title}
                 </div>
-                <div className="text-gray-600 text-sm">
+                <div className="text-primary-700 text-sm">
                   {(p.destinations || []).join(' · ') || '—'}
                 </div>
               </a>
@@ -136,9 +136,9 @@ const TravelPage: React.FC = () => {
 
         {currentUser && (
           <div className="mt-8">
-            <h3 className="mb-2 font-semibold text-gray-900">Shared with me</h3>
+            <h3 className="mb-2 font-semibold text-primary-800">Shared with me</h3>
             {shared.length === 0 ? (
-              <div className="rounded-md border bg-white p-4 text-gray-600">
+              <div className="rounded-md border bg-white p-4 text-primary-700">
                 —
               </div>
             ) : (
@@ -156,10 +156,10 @@ const TravelPage: React.FC = () => {
                       });
                     }}
                   >
-                    <div className="mb-1 font-semibold text-gray-900">
+                    <div className="mb-1 font-semibold text-primary-800">
                       {p.title}
                     </div>
-                    <div className="text-gray-600 text-sm">
+                    <div className="text-primary-700 text-sm">
                       {(p.destinations || []).join(' · ') || '—'}
                     </div>
                   </a>

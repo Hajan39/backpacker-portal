@@ -1,0 +1,375 @@
+import {
+	FILE_CATEGORIES,
+	type FileCategory,
+	type FileInfo,
+	type FileUploadConfig,
+	type FileValidationError,
+	FileValidationErrorCode,
+	type FileValidationResult,
+	type FileValidationWarning,
+	FileValidationWarningCode,
+} from "../types/file-upload";
+
+/**
+ * Validuje soubor podle konfigurace
+ */
+export function validateFile(
+	file: File,
+	config: FileUploadConfig,
+): FileValidationResult {
+	const errors: FileValidationError[] = [];
+	const warnings: FileValidationWarning[] = [];
+
+	const fileInfo: FileInfo = {
+		name: file.name,
+		size: file.size,
+		type: file.type,
+		extension: getFileExtension(file.name),
+		lastModified: file.lastModified,
+	};
+
+	// Validace velikosti souboru
+	if (file.size > config.maxFileSize) {
+		errors.push({
+			code: FileValidationErrorCode.FILE_TOO_LARGE,
+			message: `File size ${formatFileSize(file.size)} exceeds maximum allowed size ${formatFileSize(config.maxFileSize)}`,
+			field: "size",
+		});
+	}
+
+	// Warning pro velké soubory (80% z max)
+	if (file.size > config.maxFileSize * 0.8) {
+		warnings.push({
+			code: FileValidationWarningCode.LARGE_FILE_SIZE,
+			message: `File size ${formatFileSize(file.size)} is approaching the maximum limit`,
+			field: "size",
+		});
+	}
+
+	// Validace MIME typu
+	if (!config.allowedTypes.includes(file.type)) {
+		errors.push({
+			code: FileValidationErrorCode.INVALID_FILE_TYPE,
+			message: `File type "${file.type}" is not allowed. Allowed types: ${config.allowedTypes.join(", ")}`,
+			field: "type",
+		});
+	}
+
+	// Validace extension
+	const extension = getFileExtension(file.name).toLowerCase();
+	if (!config.allowedExtensions.includes(extension)) {
+		errors.push({
+			code: FileValidationErrorCode.INVALID_FILE_EXTENSION,
+			message: `File extension "${extension}" is not allowed. Allowed extensions: ${config.allowedExtensions.join(", ")}`,
+			field: "extension",
+		});
+	}
+
+	// Validace prázdného souboru
+	if (file.size === 0) {
+		errors.push({
+			code: FileValidationErrorCode.FILE_CORRUPTED,
+			message: "File appears to be empty or corrupted",
+			field: "size",
+		});
+	}
+
+	// Warning pro neobvyklé typy souborů
+	if (!isCommonFileType(file.type)) {
+		warnings.push({
+			code: FileValidationWarningCode.UNCOMMON_FILE_TYPE,
+			message: `File type "${file.type}" is uncommon and may not be supported by all systems`,
+			field: "type",
+		});
+	}
+
+	// Warning pro staré soubory (starší než 1 rok)
+	const oneYearAgo = Date.now() - 365 * 24 * 60 * 60 * 1000;
+	if (file.lastModified < oneYearAgo) {
+		warnings.push({
+			code: FileValidationWarningCode.OLD_FILE,
+			message: "File was last modified more than a year ago",
+			field: "lastModified",
+		});
+	}
+
+	// Recommendation pro kompresi obrázků
+	if (
+		isImageFile(file) &&
+		file.size > 1024 * 1024 &&
+		config.compressionEnabled
+	) {
+		warnings.push({
+			code: FileValidationWarningCode.COMPRESSION_RECOMMENDED,
+			message: "Image compression is recommended to reduce file size",
+			field: "compression",
+		});
+	}
+
+	return {
+		isValid: errors.length === 0,
+		errors,
+		warnings,
+		fileInfo,
+	};
+}
+
+/**
+ * Validuje seznam souborů
+ */
+export function validateFiles(
+	files: File[],
+	config: FileUploadConfig,
+): FileValidationResult[] {
+	const results: FileValidationResult[] = [];
+
+	// Validace počtu souborů
+	if (files.length > config.maxFiles) {
+		const errorResult: FileValidationResult = {
+			isValid: false,
+			errors: [
+				{
+					code: FileValidationErrorCode.TOO_MANY_FILES,
+					message: `Too many files selected. Maximum allowed: ${config.maxFiles}, selected: ${files.length}`,
+					field: "count",
+				},
+			],
+			warnings: [],
+			fileInfo: {
+				name: "",
+				size: 0,
+				type: "",
+				extension: "",
+				lastModified: 0,
+			},
+		};
+		return [errorResult];
+	}
+
+	// Validace jednotlivých souborů
+	for (const file of files) {
+		results.push(validateFile(file, config));
+	}
+
+	// Detekce duplicitních souborů
+	const duplicateResults = detectDuplicateFiles(files);
+	results.push(...duplicateResults);
+
+	return results;
+}
+
+/**
+ * Detekuje duplicitní soubory podle názvu a velikosti
+ */
+export function detectDuplicateFiles(files: File[]): FileValidationResult[] {
+	const seenFiles = new Map<string, number>();
+	const duplicateResults: FileValidationResult[] = [];
+
+	for (let i = 0; i < files.length; i++) {
+		const file = files[i];
+		const key = `${file.name}_${file.size}`;
+
+		if (seenFiles.has(key)) {
+			duplicateResults.push({
+				isValid: false,
+				errors: [
+					{
+						code: FileValidationErrorCode.DUPLICATE_FILE,
+						message: `Duplicate file detected: "${file.name}"`,
+						field: "duplicate",
+					},
+				],
+				warnings: [],
+				fileInfo: {
+					name: file.name,
+					size: file.size,
+					type: file.type,
+					extension: getFileExtension(file.name),
+					lastModified: file.lastModified,
+				},
+			});
+		} else {
+			seenFiles.set(key, i);
+		}
+	}
+
+	return duplicateResults;
+}
+
+/**
+ * Získá extension ze souboru
+ */
+export function getFileExtension(fileName: string): string {
+	const lastDotIndex = fileName.lastIndexOf(".");
+	return lastDotIndex !== -1 ? fileName.substring(lastDotIndex) : "";
+}
+
+/**
+ * Formátuje velikost souboru do lidsky čitelného formátu
+ */
+export function formatFileSize(bytes: number): string {
+	const units = ["B", "KB", "MB", "GB", "TB"];
+	let size = bytes;
+	let unitIndex = 0;
+
+	while (size >= 1024 && unitIndex < units.length - 1) {
+		size /= 1024;
+		unitIndex++;
+	}
+
+	return `${size.toFixed(1)} ${units[unitIndex]}`;
+}
+
+/**
+ * Zkontroluje zda je soubor obrázek
+ */
+export function isImageFile(file: File): boolean {
+	return (FILE_CATEGORIES.IMAGES as readonly string[]).includes(file.type);
+}
+
+/**
+ * Zkontroluje zda je soubor dokument
+ */
+export function isDocumentFile(file: File): boolean {
+	return (FILE_CATEGORIES.DOCUMENTS as readonly string[]).includes(file.type);
+}
+
+/**
+ * Zkontroluje zda je typ souboru běžný
+ */
+export function isCommonFileType(mimeType: string): boolean {
+	const commonTypes = [
+		"image/jpeg",
+		"image/png",
+		"image/gif",
+		"image/webp",
+		"application/pdf",
+		"text/plain",
+		"application/msword",
+		"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+	];
+	return commonTypes.includes(mimeType);
+}
+
+/**
+ * Získá kategorii souboru
+ */
+export function getFileCategory(mimeType: string): FileCategory | null {
+	for (const [category, types] of Object.entries(FILE_CATEGORIES)) {
+		if ((types as readonly string[]).includes(mimeType)) {
+			return category as FileCategory;
+		}
+	}
+	return null;
+}
+
+/**
+ * Vytvoří MD5 hash ze souboru
+ */
+export async function generateFileHash(file: File): Promise<string> {
+	const arrayBuffer = await file.arrayBuffer();
+	const hashBuffer = await crypto.subtle.digest("SHA-256", arrayBuffer);
+	const hashArray = Array.from(new Uint8Array(hashBuffer));
+	return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Komprimuje obrázek pokud je to možné
+ */
+export function compressImage(
+	file: File,
+	quality: number = 0.8,
+	maxWidth: number = 1920,
+	maxHeight: number = 1080,
+): Promise<File> {
+	return new Promise((resolve, reject) => {
+		if (!isImageFile(file)) {
+			resolve(file);
+			return;
+		}
+
+		const canvas = document.createElement("canvas");
+		const ctx = canvas.getContext("2d");
+		const img = new Image();
+
+		img.onload = () => {
+			// Vypočítej nové rozměry
+			let { width, height } = img;
+			if (width > maxWidth) {
+				height = (height * maxWidth) / width;
+				width = maxWidth;
+			}
+			if (height > maxHeight) {
+				width = (width * maxHeight) / height;
+				height = maxHeight;
+			}
+
+			canvas.width = width;
+			canvas.height = height;
+
+			// Nakreslí komprimovaný obrázek
+			ctx?.drawImage(img, 0, 0, width, height);
+
+			canvas.toBlob(
+				(blob) => {
+					if (blob) {
+						const compressedFile = new File([blob], file.name, {
+							type: file.type,
+							lastModified: file.lastModified,
+						});
+						resolve(compressedFile);
+					} else {
+						reject(new Error("Failed to compress image"));
+					}
+				},
+				file.type,
+				quality,
+			);
+		};
+
+		img.onerror = () => reject(new Error("Failed to load image"));
+		img.src = URL.createObjectURL(file);
+	});
+}
+
+/**
+ * Vytvoří thumbnail pro obrázek
+ */
+export function createImageThumbnail(
+	file: File,
+	maxSize: number = 200,
+): Promise<string> {
+	return new Promise((resolve, reject) => {
+		if (!isImageFile(file)) {
+			reject(new Error("File is not an image"));
+			return;
+		}
+
+		const canvas = document.createElement("canvas");
+		const ctx = canvas.getContext("2d");
+		const img = new Image();
+
+		img.onload = () => {
+			const { width, height } = img;
+			const aspectRatio = width / height;
+
+			let thumbnailWidth = maxSize;
+			let thumbnailHeight = maxSize;
+
+			if (aspectRatio > 1) {
+				thumbnailHeight = maxSize / aspectRatio;
+			} else {
+				thumbnailWidth = maxSize * aspectRatio;
+			}
+
+			canvas.width = thumbnailWidth;
+			canvas.height = thumbnailHeight;
+
+			ctx?.drawImage(img, 0, 0, thumbnailWidth, thumbnailHeight);
+			resolve(canvas.toDataURL("image/jpeg", 0.8));
+		};
+
+		img.onerror = () => reject(new Error("Failed to load image"));
+		img.src = URL.createObjectURL(file);
+	});
+}

@@ -10,18 +10,18 @@ interface UseImageLazyLoadingReturn {
 	isInView: boolean;
 	isLoaded: boolean;
 	hasError: boolean;
-	ref: React.RefObject<HTMLElement>;
+	ref: React.RefObject<HTMLElement | null>;
 	loadImage: () => void;
 }
 
 export const useImageLazyLoading = (
 	options: UseImageLazyLoadingOptions = {},
 ): UseImageLazyLoadingReturn => {
-	const { threshold = 0.1, rootMargin = "50px", fallbackSrc } = options;
+	const { threshold = 0.1, rootMargin = "50px" } = options;
 
 	const [isInView, setIsInView] = useState(false);
-	const [isLoaded, setIsLoaded] = useState(false);
-	const [hasError, setHasError] = useState(false);
+	const [isLoaded] = useState(false);
+	const [hasError] = useState(false);
 	const ref = useRef<HTMLElement>(null);
 
 	const loadImage = useCallback(() => {
@@ -52,24 +52,12 @@ export const useImageLazyLoading = (
 		};
 	}, [threshold, rootMargin]);
 
-	const handleImageLoad = useCallback(() => {
-		setIsLoaded(true);
-		setHasError(false);
-	}, []);
-
-	const handleImageError = useCallback(() => {
-		setHasError(true);
-		setIsLoaded(false);
-	}, []);
-
 	return {
 		isInView,
 		isLoaded,
 		hasError,
 		ref,
 		loadImage,
-		handleImageLoad,
-		handleImageError,
 	};
 };
 

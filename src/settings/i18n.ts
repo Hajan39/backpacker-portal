@@ -10,6 +10,7 @@ i18n
   .use(initReactI18next) // pass the i18n instance to react-i18next.
   .init({
     fallbackLng: 'en',
+    lng: 'en', // Set English as default language
     debug: import.meta.env.DEV,
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default
