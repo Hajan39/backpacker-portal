@@ -2,13 +2,13 @@
  * Image optimization utilities
  */
 
-export interface ImageOptimizationOptions {
+export type ImageOptimizationOptions = {
   width?: number;
   height?: number;
   quality?: number;
   format?: 'webp' | 'jpeg' | 'png';
   fit?: 'cover' | 'contain' | 'fill' | 'inside' | 'outside';
-}
+};
 
 /**
  * Generate optimized image URL with parameters
@@ -20,11 +20,21 @@ export const generateOptimizedImageUrl = (
   const url = new URL(originalUrl);
 
   // Add optimization parameters
-  if (options.width) url.searchParams.set('w', options.width.toString());
-  if (options.height) url.searchParams.set('h', options.height.toString());
-  if (options.quality) url.searchParams.set('q', options.quality.toString());
-  if (options.format) url.searchParams.set('f', options.format);
-  if (options.fit) url.searchParams.set('fit', options.fit);
+  if (options.width) {
+    url.searchParams.set('w', options.width.toString());
+  }
+  if (options.height) {
+    url.searchParams.set('h', options.height.toString());
+  }
+  if (options.quality) {
+    url.searchParams.set('q', options.quality.toString());
+  }
+  if (options.format) {
+    url.searchParams.set('f', options.format);
+  }
+  if (options.fit) {
+    url.searchParams.set('fit', options.fit);
+  }
 
   return url.toString();
 };
@@ -63,7 +73,9 @@ export const generateSrcSet = (
  * Check if WebP is supported by the browser
  */
 export const isWebPSupported = (): boolean => {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined') {
+    return false;
+  }
 
   const canvas = document.createElement('canvas');
   canvas.width = 1;

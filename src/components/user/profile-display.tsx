@@ -5,10 +5,10 @@ import { formatDate } from '../../utils/formatting';
 import { LoadingSpinner } from '../common';
 import { Button } from '../ui';
 
-interface ProfileDisplayProps {
+type ProfileDisplayProps = {
   onEdit?: () => void;
   showEditButton?: boolean;
-}
+};
 
 const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
   onEdit,

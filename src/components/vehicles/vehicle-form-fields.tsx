@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import type { UpdateVehicleData } from '../../types/vehicles';
 import { FormInput } from '../ui';
 
-interface VehicleFormFieldsProps {
+type VehicleFormFieldsProps = {
   form: UpdateVehicleData;
   onFieldChange: (key: keyof UpdateVehicleData, value: unknown) => void;
-}
+};
 
 const VehicleFormFields: React.FC<VehicleFormFieldsProps> = ({
   form,

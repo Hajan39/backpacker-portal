@@ -17,7 +17,9 @@ const CommunityPage: React.FC = () => {
   const canAccess = canAccessCommunity(currentUser);
 
   useEffect(() => {
-    if (!canAccess) return;
+    if (!canAccess) {
+      return;
+    }
 
     const load = async () => {
       try {

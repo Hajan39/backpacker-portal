@@ -127,7 +127,7 @@ export function sanitizeUrl(url: string): string {
 
   // Ensure protocol
   if (!sanitized.match(/^https?:\/\//)) {
-    sanitized = 'https://' + sanitized;
+    sanitized = `https://${sanitized}`;
   }
 
   // Remove dangerous protocols
@@ -147,7 +147,7 @@ export function sanitizeUrl(url: string): string {
  */
 export function sanitizeNumber(input: string | number): number | null {
   if (typeof input === 'number') {
-    return isFinite(input) ? input : null;
+    return Number.isFinite(input) ? input : null;
   }
 
   if (typeof input !== 'string') {
@@ -157,7 +157,7 @@ export function sanitizeNumber(input: string | number): number | null {
   const cleaned = input.replace(/[^\d.-]/g, '');
   const parsed = Number.parseFloat(cleaned);
 
-  return isFinite(parsed) ? parsed : null;
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 /**
@@ -165,10 +165,12 @@ export function sanitizeNumber(input: string | number): number | null {
  */
 export function sanitizeInteger(input: string | number): number | null {
   const num = sanitizeNumber(input);
-  if (num === null) return null;
+  if (num === null) {
+    return null;
+  }
 
   const integer = Math.floor(num);
-  return isFinite(integer) ? integer : null;
+  return Number.isFinite(integer) ? integer : null;
 }
 
 /**

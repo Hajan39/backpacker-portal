@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-interface VirtualScrollingOptions {
+type VirtualScrollingOptions = {
   itemHeight: number;
   containerHeight: number;
   overscan?: number;
   scrollContainer?: HTMLElement | null;
-}
+};
 
-interface VirtualScrollingReturn<T> {
+type VirtualScrollingReturn<T> = {
   virtualItems: Array<{
     index: number;
     start: number;
@@ -23,7 +23,7 @@ interface VirtualScrollingReturn<T> {
     style: React.CSSProperties;
   };
   containerRef: React.RefObject<HTMLElement | null>;
-}
+};
 
 export function useVirtualScrolling<T>(
   items: T[],
@@ -73,20 +73,19 @@ export function useVirtualScrolling<T>(
     return itemsToRender;
   }, [items, startIndex, endIndex, itemHeight]);
 
+  const scrollToOffset = useCallback((offset: number) => {
+    if (containerRef.current) {
+      containerRef.current.scrollTop = offset;
+    }
+  }, []);
   // Scroll handlers
   const scrollToIndex = useCallback(
     (index: number) => {
       const offset = index * itemHeight;
       scrollToOffset(offset);
     },
-    [itemHeight]
+    [itemHeight, scrollToOffset]
   );
-
-  const scrollToOffset = useCallback((offset: number) => {
-    if (containerRef.current) {
-      containerRef.current.scrollTop = offset;
-    }
-  }, []);
 
   // Handle scroll events
   const handleScroll = useCallback((event: Event) => {

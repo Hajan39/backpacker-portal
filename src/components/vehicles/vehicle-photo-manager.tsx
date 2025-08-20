@@ -1,12 +1,12 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
 
-interface VehiclePhotoManagerProps {
+type VehiclePhotoManagerProps = {
   photos: string[];
   mainPhotoIdx: number;
   onMainPhotoChange: (index: number) => void;
   onNewFilesChange: (files: File[]) => void;
-}
+};
 
 const VehiclePhotoManager: React.FC<VehiclePhotoManagerProps> = ({
   photos,

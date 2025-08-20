@@ -130,10 +130,7 @@ const VehiclesMarketPage: React.FC = () => {
                       </Link>
                     ) : (
                       <div className="rounded border border-gray-200 p-2 text-center text-gray-500 text-sm">
-                        {t(
-                          'vehicles.loginRequired',
-                          'Sign in to view details'
-                        )}
+                        {t('vehicles.loginRequired', 'Sign in to view details')}
                       </div>
                     )}
                   </div>

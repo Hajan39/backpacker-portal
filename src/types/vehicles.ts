@@ -2,7 +2,7 @@ import type { Timestamp } from 'firebase/firestore';
 
 export type VehicleVisibility = 'PRIVATE' | 'PUBLIC';
 
-export interface Vehicle {
+export type Vehicle = {
   id: string;
   ownerId: string;
   title: string;
@@ -20,9 +20,9 @@ export interface Vehicle {
   visibility: VehicleVisibility;
   createdAt: Timestamp;
   updatedAt: Timestamp;
-}
+};
 
-export interface CreateVehicleData {
+export type CreateVehicleData = {
   title: string;
   make: string;
   model: string;
@@ -36,7 +36,7 @@ export interface CreateVehicleData {
   inspectionValidUntil?: string;
   inspectionsNotes?: string;
   visibility?: VehicleVisibility;
-}
+};
 
 export interface UpdateVehicleData extends Partial<CreateVehicleData> {}
 
@@ -52,7 +52,7 @@ export type ListingStatus =
   | 'SOLD'
   | 'CANCELLED';
 
-export interface VehicleListing {
+export type VehicleListing = {
   id: string;
   vehicleId: string;
   sellerId: string;
@@ -63,13 +63,13 @@ export interface VehicleListing {
   transferId?: string;
   createdAt: Timestamp;
   updatedAt: Timestamp;
-}
+};
 
-export interface CreateVehicleListingData {
+export type CreateVehicleListingData = {
   vehicleId: string;
   price: number;
   currency: string;
-}
+};
 
 export interface UpdateVehicleListingData
   extends Partial<
@@ -81,7 +81,7 @@ export interface UpdateVehicleListingData
 
 export type TransferStatus = 'PENDING' | 'COMPLETED' | 'CANCELLED';
 
-export interface VehicleTransfer {
+export type VehicleTransfer = {
   id: string;
   listingId: string;
   vehicleId: string;
@@ -93,4 +93,4 @@ export interface VehicleTransfer {
   createdAt: Timestamp;
   updatedAt: Timestamp;
   completedAt?: Timestamp;
-}
+};

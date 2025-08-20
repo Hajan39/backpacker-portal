@@ -1,13 +1,13 @@
 import type React from 'react';
 import { useState } from 'react';
 
-interface TagsInputProps {
+type TagsInputProps = {
   id?: string;
   name?: string;
   value: string[];
   placeholder?: string;
   onChange: (tags: string[]) => void;
-}
+};
 
 const TagsInput: React.FC<TagsInputProps> = ({
   id,

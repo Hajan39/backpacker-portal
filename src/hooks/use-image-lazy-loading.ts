@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-interface UseImageLazyLoadingOptions {
+type UseImageLazyLoadingOptions = {
   threshold?: number;
   rootMargin?: string;
   fallbackSrc?: string;
-}
+};
 
-interface UseImageLazyLoadingReturn {
+type UseImageLazyLoadingReturn = {
   isInView: boolean;
   isLoaded: boolean;
   hasError: boolean;
   ref: React.RefObject<HTMLElement | null>;
   loadImage: () => void;
-}
+};
 
 export const useImageLazyLoading = (
   options: UseImageLazyLoadingOptions = {}
@@ -30,7 +30,9 @@ export const useImageLazyLoading = (
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element) {
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -70,7 +72,9 @@ export const useImagePreloader = (imageUrls: string[]) => {
 
   const preloadImage = useCallback(
     async (url: string) => {
-      if (loadedImages.has(url) || loadingImages.has(url)) return;
+      if (loadedImages.has(url) || loadingImages.has(url)) {
+        return;
+      }
 
       setLoadingImages((prev) => new Set(prev).add(url));
 

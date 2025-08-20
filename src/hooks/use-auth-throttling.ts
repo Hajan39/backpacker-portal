@@ -1,16 +1,16 @@
 import { useCallback, useRef, useState } from 'react';
 
-interface ThrottleOptions {
+type ThrottleOptions = {
   maxAttempts: number;
   timeWindow: number; // in milliseconds
   cooldownPeriod: number; // in milliseconds
-}
+};
 
-interface ThrottleState {
+type ThrottleState = {
   attempts: number;
   lastAttempt: number;
   blockedUntil: number;
-}
+};
 
 const DEFAULT_OPTIONS: ThrottleOptions = {
   maxAttempts: 5,
@@ -83,13 +83,17 @@ export const useAuthThrottling = (options: Partial<ThrottleOptions> = {}) => {
   }, [config.maxAttempts]);
 
   const getTimeUntilReset = useCallback((): number => {
-    if (!(isBlocked && blockedUntil)) return 0;
+    if (!(isBlocked && blockedUntil)) {
+      return 0;
+    }
     return Math.max(0, blockedUntil.getTime() - Date.now());
   }, [isBlocked, blockedUntil]);
 
   const formatTimeRemaining = useCallback((): string => {
     const timeLeft = getTimeUntilReset();
-    if (timeLeft === 0) return '';
+    if (timeLeft === 0) {
+      return '';
+    }
 
     const minutes = Math.floor(timeLeft / 60_000);
     const seconds = Math.floor((timeLeft % 60_000) / 1000);

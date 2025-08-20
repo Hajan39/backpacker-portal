@@ -8,11 +8,11 @@ import { useAuthThrottling } from '../../../hooks/use-auth-throttling';
 import { validateEmail, validatePassword } from '../../../utils/validation';
 import { Button, FormInput } from '../../ui';
 
-interface LoginFormProps {
+type LoginFormProps = {
   onToggleMode: () => void;
   onSuccess?: () => void;
   onForgotPassword?: () => void;
-}
+};
 
 const LoginForm: React.FC<LoginFormProps> = ({
   onToggleMode,
@@ -34,7 +34,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
   // Update countdown timer
   useEffect(() => {
-    if (!isBlocked) return;
+    if (!isBlocked) {
+      return;
+    }
 
     const interval = setInterval(() => {
       // Force re-render to update timer

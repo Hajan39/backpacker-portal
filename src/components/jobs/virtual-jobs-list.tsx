@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from 'date-fns';
 import { Briefcase, Building, Clock, DollarSign, MapPin } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '../../contexts/toast/toast-context';
 import { JobsService } from '../../services/jobs/jobs-service';
@@ -8,11 +8,11 @@ import type { Job, JobFilters } from '../../types/jobs';
 import { VirtualList } from '../layout';
 import { SkeletonCard } from '../ui';
 
-interface VirtualJobsListProps {
+type VirtualJobsListProps = {
   filters?: JobFilters;
   onJobClick?: (job: Job) => void;
   className?: string;
-}
+};
 
 const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
   filters = {},
@@ -28,11 +28,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
   const ITEM_HEIGHT = 120; // Height of each job card
   const CONTAINER_HEIGHT = 600; // Height of the visible container
 
-  useEffect(() => {
-    loadJobs();
-  }, [filters]);
-
-  const loadJobs = async () => {
+  const loadJobs = useCallback(async () => {
     setLoading(true);
     try {
       const result = await JobsService.getAllJobs(filters); // Load more for virtual scrolling
@@ -45,97 +41,107 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
     } finally {
       setLoading(false);
     }
-  };
+  }, [filters, showError]);
 
-  const handleJobClick = (job: Job) => {
-    onJobClick?.(job);
-  };
+  useEffect(() => {
+    loadJobs();
+  }, [loadJobs]);
 
-  const renderJobItem = (job: Job) => (
-    <div
-      className="cursor-pointer rounded-lg border border-primary-200 bg-white p-4 transition-shadow hover:border-primary-300 hover:shadow-md"
-      onClick={() => handleJobClick(job)}
-    >
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
-          <div className="mb-2 flex items-center gap-2">
-            <Briefcase className="h-4 w-4 text-primary-600" />
-            <h3 className="line-clamp-1 font-semibold text-lg text-primary-800">
-              {job.title}
-            </h3>
-            {job.accommodation && (
-              <span className="inline-flex items-center rounded-full bg-green-100 px-2 py-1 font-medium text-green-800 text-xs">
-                {t('jobs.accommodation', 'Accommodation')}
-              </span>
-            )}
-          </div>
+  const handleJobClick = useCallback(
+    (job: Job) => {
+      onJobClick?.(job);
+    },
+    [onJobClick]
+  );
 
-          <div className="mb-2 flex items-center gap-4 text-primary-700 text-sm">
-            <div className="flex items-center gap-1">
-              <Building className="h-4 w-4" />
-              <span>{job.company}</span>
-            </div>
-            {job.location && (
-              <div className="flex items-center gap-1">
-                <MapPin className="h-4 w-4" />
-                <span>{job.location}</span>
-              </div>
-            )}
-            {job.duration && (
-              <div className="flex items-center gap-1">
-                <Clock className="h-4 w-4" />
-                <span>{job.duration}</span>
-              </div>
-            )}
-          </div>
-
-          {job.salary && (
-            <div className="mb-2 flex items-center gap-1 text-primary-700 text-sm">
-              <DollarSign className="h-4 w-4" />
-              <span>{job.salary}</span>
-            </div>
-          )}
-
-          {job.description && (
-            <p className="line-clamp-2 text-primary-700 text-sm">
-              {job.description}
-            </p>
-          )}
-
-          {job.tags && job.tags.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {job.tags.slice(0, 3).map((tag) => (
-                <span
-                  className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs"
-                  key={tag}
-                >
-                  {tag}
-                </span>
-              ))}
-              {job.tags.length > 3 && (
-                <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs">
-                  +{job.tags.length - 3} {t('jobs.tags.more', 'more')}
+  const renderJobItem = useCallback(
+    (job: Job) => (
+      <div
+        className="cursor-pointer rounded-lg border border-primary-200 bg-white p-4 transition-shadow hover:border-primary-300 hover:shadow-md"
+        onClick={() => handleJobClick(job)}
+      >
+        <div className="flex items-start justify-between">
+          <div className="flex-1">
+            <div className="mb-2 flex items-center gap-2">
+              <Briefcase className="h-4 w-4 text-primary-600" />
+              <h3 className="line-clamp-1 font-semibold text-lg text-primary-800">
+                {job.title}
+              </h3>
+              {job.accommodation && (
+                <span className="inline-flex items-center rounded-full bg-green-100 px-2 py-1 font-medium text-green-800 text-xs">
+                  {t('jobs.accommodation', 'Accommodation')}
                 </span>
               )}
             </div>
-          )}
 
-          <div className="mt-3 flex items-center justify-between text-gray-500 text-sm">
-            <div className="flex items-center gap-2">
+            <div className="mb-2 flex items-center gap-4 text-primary-700 text-sm">
+              <div className="flex items-center gap-1">
+                <Building className="h-4 w-4" />
+                <span>{job.company}</span>
+              </div>
+              {job.location && (
+                <div className="flex items-center gap-1">
+                  <MapPin className="h-4 w-4" />
+                  <span>{job.location}</span>
+                </div>
+              )}
+              {job.duration && (
+                <div className="flex items-center gap-1">
+                  <Clock className="h-4 w-4" />
+                  <span>{job.duration}</span>
+                </div>
+              )}
+            </div>
+
+            {job.salary && (
+              <div className="mb-2 flex items-center gap-1 text-primary-700 text-sm">
+                <DollarSign className="h-4 w-4" />
+                <span>{job.salary}</span>
+              </div>
+            )}
+
+            {job.description && (
+              <p className="line-clamp-2 text-primary-700 text-sm">
+                {job.description}
+              </p>
+            )}
+
+            {job.tags && job.tags.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {job.tags.slice(0, 3).map((tag) => (
+                  <span
+                    className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs"
+                    key={tag}
+                  >
+                    {tag}
+                  </span>
+                ))}
+                {job.tags.length > 3 && (
+                  <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs">
+                    +{job.tags.length - 3} {t('jobs.tags.more', 'more')}
+                  </span>
+                )}
+              </div>
+            )}
+
+            <div className="mt-3 flex items-center justify-between text-gray-500 text-sm">
+              <div className="flex items-center gap-2">
+                <span>
+                  {t('jobs.postedBy', 'Posted by')}{' '}
+                  {job.authorId || t('jobs.author.anonymous', 'Anonymous')}
+                </span>
+              </div>
               <span>
-                {t('jobs.postedBy', 'Posted by')}{' '}
-                {job.authorId || t('jobs.author.anonymous', 'Anonymous')}
+                {formatDistanceToNow(job.createdAt.toDate(), {
+                  addSuffix: true,
+                })}
               </span>
             </div>
-            <span>
-              {formatDistanceToNow(job.createdAt.toDate(), {
-                addSuffix: true,
-              })}
-            </span>
           </div>
         </div>
       </div>
-    </div>
+    ),
+    [handleJobClick, t]
   );
 
   if (loading) {

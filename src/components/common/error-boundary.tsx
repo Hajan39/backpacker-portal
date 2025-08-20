@@ -1,18 +1,17 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import { SentryUtils } from '../../settings/sentry';
 
-interface Props {
+type Props = {
   children: ReactNode;
   fallback?: ReactNode;
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
-}
+};
 
-interface State {
+type State = {
   hasError: boolean;
   error: Error | null;
   errorInfo: ErrorInfo | null;
-}
+};
 
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
@@ -184,7 +183,7 @@ export class ErrorBoundary extends Component<Props, State> {
         const currentLang = (window as any).__CURRENT_LANG__ || 'en';
         return translations[currentLang]?.[key] || defaultValue;
       }
-    } catch (error) {
+    } catch (_error) {
       // Fallback to default value
     }
     return defaultValue;

@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 
-interface PerformanceMetrics {
+type PerformanceMetrics = {
   domNodes: number;
   memoryUsage: number;
   renderTime: number;
   fps: number;
   timestamp: number;
-}
+};
 
-interface UsePerformanceMonitorOptions {
+type UsePerformanceMonitorOptions = {
   enabled?: boolean;
   interval?: number;
   onMetricsUpdate?: (metrics: PerformanceMetrics) => void;
-}
+};
 
 export function usePerformanceMonitor(
   options: UsePerformanceMonitorOptions = {}
@@ -91,7 +91,9 @@ export function usePerformanceMonitor(
 
   // Start monitoring
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {
+      return;
+    }
 
     // Initial update
     updateMetrics();
@@ -105,7 +107,7 @@ export function usePerformanceMonitor(
         clearInterval(intervalRef.current);
       }
     };
-  }, [enabled, interval]);
+  }, [enabled, interval, updateMetrics]);
 
   // Performance warning thresholds
   const warnings = {

@@ -2,14 +2,14 @@ import { Lock, LogIn, UserPlus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../ui';
 
-interface GuestRestrictionBannerProps {
+type GuestRestrictionBannerProps = {
   title: string;
   message: string;
   actionType?: 'login' | 'register' | 'both';
   onLoginClick?: () => void;
   onRegisterClick?: () => void;
   className?: string;
-}
+};
 
 const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
   title,

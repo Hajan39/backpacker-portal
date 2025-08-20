@@ -27,7 +27,7 @@ import { malwareScanner } from '../security/malware-scanner';
 
 export class FileUploadService {
   private config: FileUploadConfig;
-  private uploadTasks: Map<string, UploadTask> = new Map();
+  private readonly uploadTasks: Map<string, UploadTask> = new Map();
 
   constructor(config: FileUploadConfig = DEFAULT_FILE_UPLOAD_CONFIG) {
     this.config = config;

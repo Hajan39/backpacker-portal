@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 import type { Feedback } from '../../types/feedback';
 import { Modal } from '../ui';
 
-interface FeedbackDetailModalProps {
+type FeedbackDetailModalProps = {
   feedback: Feedback | null;
   onClose: () => void;
-}
+};
 
 const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
   feedback,
@@ -15,7 +15,9 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  if (!feedback) return null;
+  if (!feedback) {
+    return null;
+  }
 
   const getTypeIcon = (type: string) => {
     switch (type) {

@@ -4,7 +4,7 @@ import { SentryUtils } from '../settings/sentry';
 export type ErrorSeverity = 'low' | 'medium' | 'high' | 'critical';
 
 // Error context interface
-export interface ErrorContext {
+export type ErrorContext = {
   userId?: string;
   action?: string;
   component?: string;
@@ -12,7 +12,7 @@ export interface ErrorContext {
   timestamp?: Date;
   userAgent?: string;
   [key: string]: unknown;
-}
+};
 
 // Map internal severity to Sentry level
 function mapSeverityToSentryLevel(

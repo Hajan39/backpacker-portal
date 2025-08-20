@@ -17,7 +17,7 @@ import type {
 import type { UserProfile } from '../../types/user';
 import { AuthorizationError } from '../../utils/auth-utils';
 
-interface JobsContextType {
+type JobsContextType = {
   jobs: Job[];
   loading: boolean;
   error: string | null;
@@ -44,11 +44,11 @@ interface JobsContextType {
   ) => Promise<boolean>;
   // Utility
   clearError: () => void;
-}
+};
 
-interface JobsProviderProps {
+type JobsProviderProps = {
   children: ReactNode;
-}
+};
 
 const JobsContext = createContext<JobsContextType | undefined>(undefined);
 

@@ -1,4 +1,4 @@
-export interface GDPRConsent {
+export type GDPRConsent = {
   id: string;
   userId: string;
   consentType: ConsentType;
@@ -9,7 +9,7 @@ export interface GDPRConsent {
   ipAddress?: string;
   userAgent?: string;
   metadata?: Record<string, any>;
-}
+};
 
 export type ConsentType =
   | 'essential' // Essential cookies (always required)
@@ -23,7 +23,7 @@ export type ConsentType =
   | 'privacy_policy' // Privacy policy acceptance
   | 'terms_of_service'; // Terms of service acceptance
 
-export interface PrivacySettings {
+export type PrivacySettings = {
   userId: string;
   allowAnalytics: boolean;
   allowMarketing: boolean;
@@ -32,9 +32,9 @@ export interface PrivacySettings {
   allowCommunications: boolean;
   allowCookies: boolean;
   lastUpdated: Date;
-}
+};
 
-export interface DataRequest {
+export type DataRequest = {
   id: string;
   userId: string;
   requestType: DataRequestType;
@@ -43,7 +43,7 @@ export interface DataRequest {
   completedAt?: Date;
   description?: string;
   metadata?: Record<string, any>;
-}
+};
 
 export type DataRequestType =
   | 'data_export' // Export user data
@@ -59,23 +59,23 @@ export type DataRequestStatus =
   | 'rejected' // Request rejected
   | 'cancelled'; // Request cancelled
 
-export interface CookiePolicy {
+export type CookiePolicy = {
   essential: CookieCategory;
   functional: CookieCategory;
   analytics: CookieCategory;
   marketing: CookieCategory;
   thirdParty: CookieCategory;
-}
+};
 
-export interface CookieCategory {
+export type CookieCategory = {
   name: string;
   description: string;
   cookies: Cookie[];
   required: boolean;
   expiry: string;
-}
+};
 
-export interface Cookie {
+export type Cookie = {
   name: string;
   description: string;
   expiry: string;
@@ -83,23 +83,23 @@ export interface Cookie {
   secure: boolean;
   httpOnly: boolean;
   sameSite: 'Strict' | 'Lax' | 'None';
-}
+};
 
-export interface PrivacyPolicy {
+export type PrivacyPolicy = {
   version: string;
   effectiveDate: Date;
   lastUpdated: Date;
   sections: PrivacyPolicySection[];
-}
+};
 
-export interface PrivacyPolicySection {
+export type PrivacyPolicySection = {
   id: string;
   title: string;
   content: string;
   order: number;
-}
+};
 
-export interface GDPRComplianceConfig {
+export type GDPRComplianceConfig = {
   enableCookieBanner: boolean;
   enablePrivacySettings: boolean;
   enableDataRequests: boolean;
@@ -112,4 +112,4 @@ export interface GDPRComplianceConfig {
   termsOfServiceUrl: string;
   contactEmail: string;
   dataProtectionOfficer?: string;
-}
+};

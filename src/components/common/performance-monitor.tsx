@@ -11,11 +11,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePerformanceMonitor } from '../../hooks/use-performance-monitor';
 
-interface PerformanceMonitorProps {
+type PerformanceMonitorProps = {
   className?: string;
   showDetails?: boolean;
   showSuggestions?: boolean;
-}
+};
 
 const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
   className = '',

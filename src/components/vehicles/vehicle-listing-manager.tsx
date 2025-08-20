@@ -6,11 +6,11 @@ import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { VehicleListing } from '../../types/vehicles';
 import { Button, FormInput } from '../ui';
 
-interface VehicleListingManagerProps {
+type VehicleListingManagerProps = {
   vehicleId: string;
   listing: VehicleListing | null;
   onListingChange: (listing: VehicleListing | null) => void;
-}
+};
 
 const VehicleListingManager: React.FC<VehicleListingManagerProps> = ({
   vehicleId,
@@ -25,7 +25,9 @@ const VehicleListingManager: React.FC<VehicleListingManagerProps> = ({
   );
 
   const handleUpdateListing = async () => {
-    if (!(currentUser && listing)) return;
+    if (!(currentUser && listing)) {
+      return;
+    }
 
     try {
       const updated = await VehiclesService.updateListing(
@@ -40,7 +42,9 @@ const VehicleListingManager: React.FC<VehicleListingManagerProps> = ({
   };
 
   const handleToggleListingStatus = async (newStatus: string) => {
-    if (!(currentUser && listing)) return;
+    if (!(currentUser && listing)) {
+      return;
+    }
 
     try {
       const updated = await VehiclesService.updateListing(
@@ -55,7 +59,9 @@ const VehicleListingManager: React.FC<VehicleListingManagerProps> = ({
   };
 
   const handleCreateListing = async () => {
-    if (!currentUser) return;
+    if (!currentUser) {
+      return;
+    }
 
     try {
       const created = await VehiclesService.createListing(

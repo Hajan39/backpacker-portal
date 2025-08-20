@@ -1,7 +1,7 @@
 import React from 'react';
 import { useVirtualScrolling } from '../../hooks/use-virtual-scrolling';
 
-interface VirtualListProps<T> {
+type VirtualListProps<T> = {
   items: T[];
   itemHeight: number;
   containerHeight: number;
@@ -10,7 +10,7 @@ interface VirtualListProps<T> {
   className?: string;
   onScroll?: (scrollTop: number) => void;
   scrollToIndex?: number;
-}
+};
 
 function VirtualList<T>({
   items,

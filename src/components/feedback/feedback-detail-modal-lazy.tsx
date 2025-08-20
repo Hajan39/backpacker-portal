@@ -8,10 +8,10 @@ const FeedbackDetailModalComponent = lazy(
   () => import('./feedback-detail-modal')
 );
 
-interface FeedbackDetailModalProps {
+type FeedbackDetailModalProps = {
   feedback: Feedback | null;
   onClose: () => void;
-}
+};
 
 // Loading skeleton for the modal content
 const FeedbackDetailSkeleton = () => (
@@ -45,7 +45,9 @@ const FeedbackDetailModalLazy: React.FC<FeedbackDetailModalProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  if (!feedback) return null;
+  if (!feedback) {
+    return null;
+  }
 
   return (
     <Modal

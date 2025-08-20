@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { Cookie, Settings, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { useToast } from '../../contexts/toast/toast-context';
@@ -8,10 +8,12 @@ import { gdprService } from '../../services/gdpr/gdpr-service';
 import type { ConsentType } from '../../types/gdpr';
 import { Button } from '../ui';
 
-interface CookieBannerProps {
+const THIRTY_DAYS = 30;
+
+type CookieBannerProps = {
   className?: string;
   onConsentChange?: (consents: Record<ConsentType, boolean>) => void;
-}
+};
 
 const CookieBanner: React.FC<CookieBannerProps> = ({
   className = '',
@@ -38,12 +40,32 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
   const [failedConsents, setFailedConsents] = useState<string[]>([]);
   const [retryCount, setRetryCount] = useState(0);
 
-  useEffect(() => {
-    // Check if user has already made consent choices
-    checkExistingConsents();
+  // Load consents from localStorage
+  const loadConsentsLocally = useCallback((): Record<
+    ConsentType,
+    boolean
+  > | null => {
+    try {
+      const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
+      const stored = localStorage.getItem(storageKey);
+      if (stored) {
+        const data = JSON.parse(stored);
+        // Check if the stored data is recent (within 30 days)
+        const storedDate = new Date(data.timestamp);
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - THIRTY_DAYS);
+
+        if (storedDate > thirtyDaysAgo && data.consents) {
+          return data.consents;
+        }
+      }
+    } catch (error) {
+      console.error('Failed to load consents from localStorage:', error);
+    }
+    return null;
   }, [currentUser]);
 
-  const checkExistingConsents = async () => {
+  const checkExistingConsents = useCallback(async () => {
     if (!currentUser) {
       // Show banner for non-authenticated users
       setIsVisible(true);
@@ -64,7 +86,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
         }
         setIsVisible(true);
       }
-    } catch (error) {
+    } catch (_error) {
       // If there's an error, check for local consents and show banner
       const localConsents = loadConsentsLocally();
       if (localConsents) {
@@ -76,38 +98,170 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       }
       setIsVisible(true);
     }
-  };
+  }, [currentUser, loadConsentsLocally]);
 
-  // Load consents from localStorage
-  const loadConsentsLocally = (): Record<ConsentType, boolean> | null => {
-    try {
-      const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
-      const stored = localStorage.getItem(storageKey);
-      if (stored) {
-        const data = JSON.parse(stored);
-        // Check if the stored data is recent (within 30 days)
-        const storedDate = new Date(data.timestamp);
-        const thirtyDaysAgo = new Date();
-        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  useEffect(() => {
+    // Check if user has already made consent choices
+    checkExistingConsents();
+  }, [checkExistingConsents]);
 
-        if (storedDate > thirtyDaysAgo && data.consents) {
-          return data.consents;
-        }
+  const handleConsentChange = useCallback(
+    (consentType: ConsentType, value: boolean) => {
+      setConsents((prev) => ({
+        ...prev,
+        [consentType]: value,
+      }));
+    },
+    []
+  );
+
+  const handleSaveConsents = useCallback(
+    async (consentsToSave: Record<ConsentType, boolean>) => {
+      if (!currentUser) {
+        // For non-authenticated users, just hide the banner
+        setIsVisible(false);
+        onConsentChange?.(consentsToSave);
+        return;
       }
-    } catch (error) {
-      console.error('Failed to load consents from localStorage:', error);
-    }
-    return null;
-  };
 
-  const handleConsentChange = (consentType: ConsentType, value: boolean) => {
-    setConsents((prev) => ({
-      ...prev,
-      [consentType]: value,
-    }));
-  };
+      // Additional authentication checks
+      if (!(currentUser.uid && currentUser.emailVerified)) {
+        console.warn('User not properly authenticated:', {
+          uid: currentUser.uid,
+          emailVerified: currentUser.emailVerified,
+        });
+        showError(
+          'Authentication required',
+          'Please ensure you are properly signed in before saving preferences.'
+        );
+        return;
+      }
 
-  const handleAcceptEssential = () => {
+      setLoading(true);
+      try {
+        console.log('Starting to save consents for user:', currentUser.uid);
+        console.log('Consents to save:', consentsToSave);
+
+        // Test Firebase connection first
+        try {
+          console.log('Testing Firebase connection...');
+          // Simple test to see if we can access Firestore
+          const testDoc = await gdprService.hasConsent(
+            currentUser.uid,
+            'essential'
+          );
+          console.log(
+            'Firebase connection test successful, existing consent check result:',
+            testDoc
+          );
+        } catch (connectionError) {
+          console.error('Firebase connection test failed:', connectionError);
+          // Store preferences locally as fallback
+          storeConsentsLocally(consentsToSave);
+          showError(
+            'Connection error',
+            'Unable to connect to the server. Preferences saved locally. Please try again later.'
+          );
+          setIsVisible(false);
+          onConsentChange?.(consentsToSave);
+          return;
+        }
+
+        // Save each consent type individually to better handle errors
+        const results = [];
+        for (const [type, granted] of Object.entries(consentsToSave)) {
+          try {
+            console.log(`Attempting to save consent for ${type}:`, granted);
+            const result = await gdprService.saveConsent({
+              userId: currentUser.uid,
+              consentType: type as ConsentType,
+              consentVersion: '1.0',
+              granted,
+              ipAddress: '127.0.0.1', // In production, get real IP
+              userAgent: navigator.userAgent,
+            });
+            console.log(`Successfully saved consent for ${type}:`, result);
+            results.push({ type, success: true, result });
+          } catch (error) {
+            console.error(`Failed to save consent for ${type}:`, error);
+            // Log more details about the error
+            if (error instanceof Error) {
+              console.error(`Error details for ${type}:`, {
+                message: error.message,
+                name: error.name,
+                stack: error.stack,
+              });
+            }
+            results.push({ type, success: false, error });
+          }
+        }
+
+        // Check if all consents were saved successfully
+        const failedConsents = results.filter((r) => !r.success);
+        const successfulConsents = results.filter((r) => r.success);
+
+        console.log('Consent save results:', {
+          total: results.length,
+          successful: successfulConsents.length,
+          failed: failedConsents.length,
+          failedTypes: failedConsents.map((r) => r.type),
+        });
+
+        if (failedConsents.length > 0) {
+          console.warn('Some consents failed to save:', failedConsents);
+
+          // Store preferences locally as fallback
+          storeConsentsLocally(consentsToSave);
+
+          // Track failed consents for retry
+          setFailedConsents(failedConsents.map((r) => r.type));
+
+          // If all consents failed, show a different message
+          if (successfulConsents.length === 0) {
+            showError(
+              'Failed to save preferences',
+              'All preferences failed to save. Preferences saved locally. Please check your connection and try again.'
+            );
+          } else {
+            showError(
+              'Partially saved preferences',
+              `${successfulConsents.length} of ${results.length} preferences saved. Remaining preferences saved locally. Please try again.`
+            );
+          }
+
+          // Still allow user to continue with their preferences
+          setIsVisible(false);
+          onConsentChange?.(consentsToSave);
+          return;
+        }
+
+        // Clear any previous failed consents
+        setFailedConsents([]);
+        setRetryCount(0);
+
+        showSuccess(
+          'Cookie preferences saved',
+          'Your privacy settings have been updated'
+        );
+        setIsVisible(false);
+        onConsentChange?.(consentsToSave);
+      } catch (error) {
+        console.error('Failed to save preferences:', error);
+        // Store preferences locally as fallback
+        storeConsentsLocally(consentsToSave);
+        showError(
+          'Failed to save preferences',
+          'Preferences saved locally. Please try again later.'
+        );
+        setIsVisible(false);
+        onConsentChange?.(consentsToSave);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [currentUser, showError, showSuccess, onConsentChange]
+  );
+  const handleAcceptEssential = useCallback(() => {
     const essentialOnly = {
       essential: true,
       functional: false,
@@ -132,9 +286,9 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       setIsVisible(false);
       onConsentChange?.(essentialOnly);
     });
-  };
+  }, [handleSaveConsents, onConsentChange]);
 
-  const handleAcceptAll = () => {
+  const handleAcceptAll = useCallback(() => {
     const allAccepted = {
       essential: true,
       functional: true,
@@ -159,157 +313,13 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       setIsVisible(false);
       onConsentChange?.(allAccepted);
     });
-  };
-
-  const handleSaveConsents = async (
-    consentsToSave: Record<ConsentType, boolean>
-  ) => {
-    if (!currentUser) {
-      // For non-authenticated users, just hide the banner
-      setIsVisible(false);
-      onConsentChange?.(consentsToSave);
-      return;
-    }
-
-    // Additional authentication checks
-    if (!(currentUser.uid && currentUser.emailVerified)) {
-      console.warn('User not properly authenticated:', {
-        uid: currentUser.uid,
-        emailVerified: currentUser.emailVerified,
-      });
-      showError(
-        'Authentication required',
-        'Please ensure you are properly signed in before saving preferences.'
-      );
-      return;
-    }
-
-    setLoading(true);
-    try {
-      console.log('Starting to save consents for user:', currentUser.uid);
-      console.log('Consents to save:', consentsToSave);
-
-      // Test Firebase connection first
-      try {
-        console.log('Testing Firebase connection...');
-        // Simple test to see if we can access Firestore
-        const testDoc = await gdprService.hasConsent(
-          currentUser.uid,
-          'essential'
-        );
-        console.log(
-          'Firebase connection test successful, existing consent check result:',
-          testDoc
-        );
-      } catch (connectionError) {
-        console.error('Firebase connection test failed:', connectionError);
-        // Store preferences locally as fallback
-        storeConsentsLocally(consentsToSave);
-        showError(
-          'Connection error',
-          'Unable to connect to the server. Preferences saved locally. Please try again later.'
-        );
-        setIsVisible(false);
-        onConsentChange?.(consentsToSave);
-        return;
-      }
-
-      // Save each consent type individually to better handle errors
-      const results = [];
-      for (const [type, granted] of Object.entries(consentsToSave)) {
-        try {
-          console.log(`Attempting to save consent for ${type}:`, granted);
-          const result = await gdprService.saveConsent({
-            userId: currentUser.uid,
-            consentType: type as ConsentType,
-            consentVersion: '1.0',
-            granted,
-            ipAddress: '127.0.0.1', // In production, get real IP
-            userAgent: navigator.userAgent,
-          });
-          console.log(`Successfully saved consent for ${type}:`, result);
-          results.push({ type, success: true, result });
-        } catch (error) {
-          console.error(`Failed to save consent for ${type}:`, error);
-          // Log more details about the error
-          if (error instanceof Error) {
-            console.error(`Error details for ${type}:`, {
-              message: error.message,
-              name: error.name,
-              stack: error.stack,
-            });
-          }
-          results.push({ type, success: false, error });
-        }
-      }
-
-      // Check if all consents were saved successfully
-      const failedConsents = results.filter((r) => !r.success);
-      const successfulConsents = results.filter((r) => r.success);
-
-      console.log('Consent save results:', {
-        total: results.length,
-        successful: successfulConsents.length,
-        failed: failedConsents.length,
-        failedTypes: failedConsents.map((r) => r.type),
-      });
-
-      if (failedConsents.length > 0) {
-        console.warn('Some consents failed to save:', failedConsents);
-
-        // Store preferences locally as fallback
-        storeConsentsLocally(consentsToSave);
-
-        // Track failed consents for retry
-        setFailedConsents(failedConsents.map((r) => r.type));
-
-        // If all consents failed, show a different message
-        if (successfulConsents.length === 0) {
-          showError(
-            'Failed to save preferences',
-            'All preferences failed to save. Preferences saved locally. Please check your connection and try again.'
-          );
-        } else {
-          showError(
-            'Partially saved preferences',
-            `${successfulConsents.length} of ${results.length} preferences saved. Remaining preferences saved locally. Please try again.`
-          );
-        }
-
-        // Still allow user to continue with their preferences
-        setIsVisible(false);
-        onConsentChange?.(consentsToSave);
-        return;
-      }
-
-      // Clear any previous failed consents
-      setFailedConsents([]);
-      setRetryCount(0);
-
-      showSuccess(
-        'Cookie preferences saved',
-        'Your privacy settings have been updated'
-      );
-      setIsVisible(false);
-      onConsentChange?.(consentsToSave);
-    } catch (error) {
-      console.error('Failed to save preferences:', error);
-      // Store preferences locally as fallback
-      storeConsentsLocally(consentsToSave);
-      showError(
-        'Failed to save preferences',
-        'Preferences saved locally. Please try again later.'
-      );
-      setIsVisible(false);
-      onConsentChange?.(consentsToSave);
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [handleSaveConsents, onConsentChange]);
 
   // Retry saving failed consents
-  const retryFailedConsents = async () => {
-    if (failedConsents.length === 0) return;
+  const retryFailedConsents = useCallback(async () => {
+    if (failedConsents.length === 0) {
+      return;
+    }
 
     setRetryCount((prev) => prev + 1);
     setLoading(true);
@@ -327,7 +337,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       for (const [type, granted] of Object.entries(consentsToRetry)) {
         try {
           const result = await gdprService.saveConsent({
-            userId: currentUser!.uid,
+            userId: currentUser?.uid || '',
             consentType: type as ConsentType,
             consentVersion: '1.0',
             granted,
@@ -363,84 +373,90 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentUser, failedConsents, showError, showSuccess, consents]);
 
   // Fallback method to store consents locally
-  const storeConsentsLocally = (
-    consents: Record<ConsentType, boolean>
-  ): void => {
-    try {
-      const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
-      const consentData = {
-        consents,
-        timestamp: new Date().toISOString(),
-        userId: currentUser?.uid || 'anonymous',
-      };
-      localStorage.setItem(storageKey, JSON.stringify(consentData));
-      console.log('Consents stored locally as fallback:', consentData);
-    } catch (error) {
-      console.error('Failed to store consents locally:', error);
-    }
-  };
+  const storeConsentsLocally = useCallback(
+    (consents: Record<ConsentType, boolean>): void => {
+      try {
+        const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
+        const consentData = {
+          consents,
+          timestamp: new Date().toISOString(),
+          userId: currentUser?.uid || 'anonymous',
+        };
+        localStorage.setItem(storageKey, JSON.stringify(consentData));
+        console.log('Consents stored locally as fallback:', consentData);
+      } catch (error) {
+        console.error('Failed to store consents locally:', error);
+      }
+    },
+    [currentUser]
+  );
 
-  const getConsentDescription = (consentType: ConsentType): string => {
-    switch (consentType) {
-      case 'essential':
-        return t(
-          'gdpr.consent.essential.description',
-          'Required for the website to function properly'
-        );
-      case 'functional':
-        return t(
-          'gdpr.consent.functional.description',
-          'Enhances user experience and functionality'
-        );
-      case 'analytics':
-        return t(
-          'gdpr.consent.analytics.description',
-          'Helps us understand how visitors use our website'
-        );
-      case 'marketing':
-        return t(
-          'gdpr.consent.marketing.description',
-          'Used to deliver personalized advertisements'
-        );
-      case 'third_party':
-        return t(
-          'gdpr.consent.third_party.description',
-          'Allows third-party services to function'
-        );
-      case 'data_processing':
-        return t(
-          'gdpr.consent.data_processing.description',
-          'Required for processing your data'
-        );
-      case 'communication':
-        return t(
-          'gdpr.consent.communication.description',
-          'Allows us to send you updates and notifications'
-        );
-      case 'cookies':
-        return t(
-          'gdpr.consent.cookies.description',
-          'General cookie consent for all non-essential cookies'
-        );
-      case 'privacy_policy':
-        return t(
-          'gdpr.consent.privacy_policy.description',
-          'Acceptance of our privacy policy'
-        );
-      case 'terms_of_service':
-        return t(
-          'gdpr.consent.terms_of_service.description',
-          'Acceptance of our terms of service'
-        );
-      default:
-        return '';
-    }
-  };
+  const getConsentDescription = useCallback(
+    (consentType: ConsentType): string => {
+      switch (consentType) {
+        case 'essential':
+          return t(
+            'gdpr.consent.essential.description',
+            'Required for the website to function properly'
+          );
+        case 'functional':
+          return t(
+            'gdpr.consent.functional.description',
+            'Enhances user experience and functionality'
+          );
+        case 'analytics':
+          return t(
+            'gdpr.consent.analytics.description',
+            'Helps us understand how visitors use our website'
+          );
+        case 'marketing':
+          return t(
+            'gdpr.consent.marketing.description',
+            'Used to deliver personalized advertisements'
+          );
+        case 'third_party':
+          return t(
+            'gdpr.consent.third_party.description',
+            'Allows third-party services to function'
+          );
+        case 'data_processing':
+          return t(
+            'gdpr.consent.data_processing.description',
+            'Required for processing your data'
+          );
+        case 'communication':
+          return t(
+            'gdpr.consent.communication.description',
+            'Allows us to send you updates and notifications'
+          );
+        case 'cookies':
+          return t(
+            'gdpr.consent.cookies.description',
+            'General cookie consent for all non-essential cookies'
+          );
+        case 'privacy_policy':
+          return t(
+            'gdpr.consent.privacy_policy.description',
+            'Acceptance of our privacy policy'
+          );
+        case 'terms_of_service':
+          return t(
+            'gdpr.consent.terms_of_service.description',
+            'Acceptance of our terms of service'
+          );
+        default:
+          return '';
+      }
+    },
+    [t]
+  );
 
-  if (!isVisible) return null;
+  if (!isVisible) {
+    return null;
+  }
 
   return (
     <div

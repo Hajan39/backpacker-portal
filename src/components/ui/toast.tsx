@@ -1,18 +1,18 @@
 import { AlertTriangle, CheckCircle, Info, X, XCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-export interface Toast {
+export type Toast = {
   id: string;
   type: 'success' | 'error' | 'warning' | 'info';
   title: string;
   message?: string;
   duration?: number;
-}
+};
 
-interface ToastProps {
+type ToastProps = {
   toast: Toast;
   onRemove: (id: string) => void;
-}
+};
 
 const ToastItem: React.FC<ToastProps> = ({ toast, onRemove }) => {
   const [isVisible, setIsVisible] = useState(false);

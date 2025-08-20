@@ -30,14 +30,14 @@ const preloadRoutes = {
   community: () => import('../routes/community.lazy'),
 };
 
-interface PreloaderOptions {
+type PreloaderOptions = {
   delay?: number;
   onIdle?: boolean;
-}
+};
 
 class ComponentPreloader {
-  private preloaded = new Set<string>();
-  private preloading = new Set<string>();
+  private readonly preloaded = new Set<string>();
+  private readonly preloading = new Set<string>();
 
   /**
    * Preload a specific component

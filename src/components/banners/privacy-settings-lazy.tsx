@@ -4,11 +4,11 @@ import { Modal } from '../ui';
 // Lazy load the privacy settings component
 const PrivacySettingsComponent = lazy(() => import('./privacy-settings'));
 
-interface PrivacySettingsProps {
+type PrivacySettingsProps = {
   isOpen: boolean;
   onClose: () => void;
   className?: string;
-}
+};
 
 // Loading skeleton for privacy settings
 const PrivacySettingsSkeleton = () => (

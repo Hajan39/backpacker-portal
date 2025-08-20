@@ -1,4 +1,4 @@
-export interface Feedback {
+export type Feedback = {
   id: string;
   userId: string;
   userEmail: string;
@@ -19,7 +19,7 @@ export interface Feedback {
   assignedTo?: string;
   estimatedEffort?: string;
   roadmap?: string;
-}
+};
 
 export type FeedbackType =
   | 'bug'
@@ -51,7 +51,7 @@ export type FeedbackStatus =
   | 'rejected'
   | 'duplicate';
 
-export interface FeedbackComment {
+export type FeedbackComment = {
   id: string;
   userId: string;
   userName: string;
@@ -59,9 +59,9 @@ export interface FeedbackComment {
   content: string;
   createdAt: Date;
   isStaff?: boolean;
-}
+};
 
-export interface FeedbackFilters {
+export type FeedbackFilters = {
   type?: FeedbackType;
   category?: FeedbackCategory;
   priority?: FeedbackPriority;
@@ -69,9 +69,9 @@ export interface FeedbackFilters {
   search?: string;
   sortBy?: 'createdAt' | 'priority' | 'upvotes' | 'updatedAt';
   sortOrder?: 'asc' | 'desc';
-}
+};
 
-export interface FeedbackStats {
+export type FeedbackStats = {
   total: number;
   byType: Record<FeedbackType, number>;
   byCategory: Record<FeedbackCategory, number>;
@@ -83,4 +83,4 @@ export interface FeedbackStats {
     userName: string;
     contributions: number;
   }>;
-}
+};

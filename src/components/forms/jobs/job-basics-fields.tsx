@@ -1,12 +1,12 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
 
-interface Props {
+type Props = {
   title: string;
   company: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   errors: { title?: string; company?: string };
-}
+};
 
 const JobBasicsFields: React.FC<Props> = ({
   title,

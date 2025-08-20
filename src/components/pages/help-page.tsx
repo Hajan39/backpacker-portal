@@ -323,7 +323,9 @@ const HelpPage: React.FC = () => {
             const category = helpCategories.find(
               (cat) => cat.id === categoryId
             );
-            if (!category) return null;
+            if (!category) {
+              return null;
+            }
 
             return (
               <div key={categoryId}>

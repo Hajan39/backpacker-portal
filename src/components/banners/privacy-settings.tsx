@@ -1,17 +1,17 @@
 import { Download, Edit3, Eye, Settings, Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { useToast } from '../../contexts/toast/toast-context';
 import { gdprService } from '../../services/gdpr/gdpr-service';
-import type { PrivacySettings } from '../../types/gdpr';
+import type { DataRequestType, PrivacySettings } from '../../types/gdpr';
 import { Button, Modal } from '../ui';
 
-interface PrivacySettingsProps {
+type PrivacySettingsProps = {
   isOpen: boolean;
   onClose: () => void;
   className?: string;
-}
+};
 
 const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
   isOpen,
@@ -26,14 +26,10 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
   const [dataRequestType, setDataRequestType] = useState<string>('');
   const [dataRequestDescription, setDataRequestDescription] = useState('');
 
-  useEffect(() => {
-    if (isOpen && currentUser) {
-      loadPrivacySettings();
+  const loadPrivacySettings = useCallback(async () => {
+    if (!currentUser) {
+      return;
     }
-  }, [isOpen, currentUser]);
-
-  const loadPrivacySettings = async () => {
-    if (!currentUser) return;
 
     try {
       const userSettings = await gdprService.getPrivacySettings(
@@ -55,26 +51,39 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
         };
         setSettings(defaultSettings);
       }
-    } catch (error) {
+    } catch (_error) {
       showError('Failed to load privacy settings', 'Please try again');
     }
-  };
+  }, [currentUser, showError]);
 
-  const handleSettingChange = (key: keyof PrivacySettings, value: boolean) => {
-    if (!settings) return;
+  useEffect(() => {
+    if (isOpen && currentUser) {
+      loadPrivacySettings();
+    }
+  }, [isOpen, currentUser, loadPrivacySettings]);
 
-    setSettings((prev) =>
-      prev
-        ? {
-            ...prev,
-            [key]: value,
-          }
-        : null
-    );
-  };
+  const handleSettingChange = useCallback(
+    (key: keyof PrivacySettings, value: boolean) => {
+      if (!settings) {
+        return;
+      }
 
-  const handleSaveSettings = async () => {
-    if (!(settings && currentUser)) return;
+      setSettings((prev) =>
+        prev
+          ? {
+              ...prev,
+              [key]: value,
+            }
+          : null
+      );
+    },
+    [settings]
+  );
+
+  const handleSaveSettings = useCallback(async () => {
+    if (!(settings && currentUser)) {
+      return;
+    }
 
     setLoading(true);
     try {
@@ -90,16 +99,18 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentUser, settings, showError, showSuccess]);
 
-  const handleDataRequest = async () => {
-    if (!(currentUser && dataRequestType)) return;
+  const handleDataRequest = useCallback(async () => {
+    if (!(currentUser && dataRequestType)) {
+      return;
+    }
 
     setLoading(true);
     try {
       await gdprService.createDataRequest({
         userId: currentUser.uid,
-        requestType: dataRequestType as any,
+        requestType: dataRequestType as DataRequestType,
         description: dataRequestDescription,
       });
 
@@ -110,15 +121,23 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
       setShowDataRequestModal(false);
       setDataRequestType('');
       setDataRequestDescription('');
-    } catch (error) {
+    } catch (_error) {
       showError('Failed to submit request', 'Please try again');
     } finally {
       setLoading(false);
     }
-  };
+  }, [
+    currentUser,
+    dataRequestDescription,
+    dataRequestType,
+    showError,
+    showSuccess,
+  ]);
 
-  const handleExportData = async () => {
-    if (!currentUser) return;
+  const handleExportData = useCallback(async () => {
+    if (!currentUser) {
+      return;
+    }
 
     setLoading(true);
     try {
@@ -138,21 +157,25 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
       URL.revokeObjectURL(url);
 
       showSuccess('Data exported', 'Your data has been downloaded');
-    } catch (error) {
+    } catch (_error) {
       showError('Failed to export data', 'Please try again');
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentUser, showError, showSuccess]);
 
-  const handleDeleteData = async () => {
-    if (!currentUser) return;
+  const handleDeleteData = useCallback(async () => {
+    if (!currentUser) {
+      return;
+    }
 
     const confirmed = window.confirm(
       'Are you sure you want to delete all your data? This action cannot be undone.'
     );
 
-    if (!confirmed) return;
+    if (!confirmed) {
+      return;
+    }
 
     setLoading(true);
     try {
@@ -161,14 +184,16 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
         'Data deletion request submitted',
         'We will process your request within 30 days'
       );
-    } catch (error) {
+    } catch (_error) {
       showError('Failed to submit deletion request', 'Please try again');
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentUser, showError, showSuccess]);
 
-  if (!settings) return null;
+  if (!settings) {
+    return null;
+  }
 
   return (
     <>

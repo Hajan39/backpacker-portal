@@ -1,10 +1,10 @@
 import type React from 'react';
 
-interface ErrorMessageProps {
+type ErrorMessageProps = {
   message: string;
   onDismiss?: () => void;
   className?: string;
-}
+};
 
 export const ErrorMessage: React.FC<ErrorMessageProps> = ({
   message,

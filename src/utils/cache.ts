@@ -2,14 +2,14 @@
  * Simple memory cache for API responses and data
  */
 
-interface CacheEntry<T> {
+type CacheEntry<T> = {
   data: T;
   timestamp: number;
   ttl: number; // Time to live in milliseconds
-}
+};
 
 class MemoryCache {
-  private cache = new Map<string, CacheEntry<any>>();
+  private readonly cache = new Map<string, CacheEntry<any>>();
   private readonly defaultTTL = 5 * 60 * 1000; // 5 minutes
 
   /**

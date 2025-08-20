@@ -2,10 +2,10 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { Label } from '../../ui/label';
 
-interface FormSelectOption {
+type FormSelectOption = {
   value: string;
   label: string;
-}
+};
 
 interface FormSelectProps
   extends Omit<React.ComponentProps<'select'>, 'value' | 'onChange'> {

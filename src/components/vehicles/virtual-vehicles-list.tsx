@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from 'date-fns';
 import { Calendar, Car, MapPin, User } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '../../contexts/toast/toast-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
@@ -8,10 +8,10 @@ import type { Vehicle } from '../../types/vehicles';
 import { VirtualGrid } from '../layout';
 import { SkeletonCard } from '../ui';
 
-interface VirtualVehiclesListProps {
+type VirtualVehiclesListProps = {
   onVehicleClick?: (vehicle: Vehicle) => void;
   className?: string;
-}
+};
 
 const VirtualVehiclesList: React.FC<VirtualVehiclesListProps> = ({
   onVehicleClick,
@@ -28,11 +28,7 @@ const VirtualVehiclesList: React.FC<VirtualVehiclesListProps> = ({
   const CONTAINER_WIDTH = 1200; // Width of the visible container
   const CONTAINER_HEIGHT = 600; // Height of the visible container
 
-  useEffect(() => {
-    loadVehicles();
-  }, []);
-
-  const loadVehicles = async () => {
+  const loadVehicles = useCallback(async () => {
     setLoading(true);
     try {
       const result = await VehiclesService.getPublicVehicles(); // Load more for virtual scrolling
@@ -45,7 +41,11 @@ const VirtualVehiclesList: React.FC<VirtualVehiclesListProps> = ({
     } finally {
       setLoading(false);
     }
-  };
+  }, [showError]);
+
+  useEffect(() => {
+    loadVehicles();
+  }, [loadVehicles]);
 
   const handleVehicleClick = (vehicle: Vehicle) => {
     onVehicleClick?.(vehicle);

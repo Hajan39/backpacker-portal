@@ -177,7 +177,9 @@ export class FeedbackService {
     const docRef = doc(db, this.collectionName, feedbackId);
     const feedback = await this.getFeedback(feedbackId);
 
-    if (!feedback) return;
+    if (!feedback) {
+      return;
+    }
 
     const updatedComments = feedback.comments.filter((c) => c.id !== commentId);
 

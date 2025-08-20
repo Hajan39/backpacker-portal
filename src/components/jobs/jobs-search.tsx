@@ -2,12 +2,12 @@ import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../ui';
 
-interface JobsSearchProps {
+type JobsSearchProps = {
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
   onSearch: () => void;
   loading: boolean;
-}
+};
 
 export const JobsSearch: React.FC<JobsSearchProps> = ({
   searchQuery,

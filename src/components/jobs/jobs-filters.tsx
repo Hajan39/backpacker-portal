@@ -3,14 +3,14 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { JobFilters } from '../../types/jobs';
 
-interface JobsFiltersProps {
+type JobsFiltersProps = {
   filters: JobFilters;
   onFilterChange: (field: keyof JobFilters, value: string) => void;
   onClearFilter: (field: keyof JobFilters) => void;
   onClearAllFilters: () => void;
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
-}
+};
 
 export const JobsFilters: React.FC<JobsFiltersProps> = ({
   filters,

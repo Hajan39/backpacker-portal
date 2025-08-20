@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { canAccessCommunity, canSubmitFeedback } from '../../utils/auth-utils';
 
-interface NavigationProps {
+type NavigationProps = {
   className?: string;
-}
+};
 
 const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
   const { t } = useTranslation();

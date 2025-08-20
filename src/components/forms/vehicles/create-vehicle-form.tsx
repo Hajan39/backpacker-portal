@@ -9,10 +9,10 @@ import type { CreateVehicleData } from '../../../types/vehicles';
 import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
 import { Button, FormInput } from '../../ui';
 
-interface CreateVehicleFormProps {
+type CreateVehicleFormProps = {
   onSuccess?: () => void;
   onCancel?: () => void;
-}
+};
 
 const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
   onSuccess,

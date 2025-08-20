@@ -1,20 +1,20 @@
-export interface ApiResponse<T = unknown> {
+export type ApiResponse<T = unknown> = {
   data: T;
   message?: string;
   success: boolean;
-}
+};
 
-export interface PaginatedResponse<T = unknown> {
+export type PaginatedResponse<T = unknown> = {
   data: T[];
   total: number;
   page: number;
   limit: number;
   totalPages: number;
-}
+};
 
-export interface ValidationError {
+export type ValidationError = {
   field: string;
   message: string;
-}
+};
 
 export type LoadingState = 'idle' | 'loading' | 'success' | 'error';

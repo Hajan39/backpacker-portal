@@ -1,6 +1,6 @@
 import type { Timestamp } from 'firebase/firestore';
 
-export interface Job {
+export type Job = {
   id: string;
   title: string;
   location: string;
@@ -14,15 +14,15 @@ export interface Job {
   createdAt: Timestamp;
   updatedAt: Timestamp;
   authorId: string; // ID of user who created the job
-}
+};
 
-export interface JobFilters {
+export type JobFilters = {
   location?: string;
   category?: string;
   duration?: string;
   accommodation?: boolean;
   search?: string;
-}
+};
 
 export interface JobSearchParams extends JobFilters {
   page?: number;

@@ -1,6 +1,6 @@
 import type { Timestamp } from 'firebase/firestore';
 
-export interface TravelPlan {
+export type TravelPlan = {
   id: string;
   ownerId: string;
   title: string;
@@ -13,9 +13,9 @@ export interface TravelPlan {
   itinerary?: TravelItineraryItem[];
   createdAt: Timestamp;
   updatedAt: Timestamp;
-}
+};
 
-export interface CreateTravelPlanData {
+export type CreateTravelPlanData = {
   title: string;
   startDate?: string;
   endDate?: string;
@@ -24,14 +24,14 @@ export interface CreateTravelPlanData {
   visibility?: 'PRIVATE' | 'PUBLIC';
   participantIds?: string[];
   itinerary?: TravelItineraryItem[];
-}
+};
 
 export interface UpdateTravelPlanData extends Partial<CreateTravelPlanData> {}
 
-export interface TravelItineraryItem {
+export type TravelItineraryItem = {
   id: string;
   date?: string; // ISO date
   title: string;
   note?: string;
   location?: string;
-}
+};

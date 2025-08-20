@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from '../ui/select';
 
-interface FormSelectProps {
+type FormSelectProps = {
   label?: string;
   error?: string;
   helperText?: string;
@@ -20,7 +20,7 @@ interface FormSelectProps {
   disabled?: boolean;
   required?: boolean;
   className?: string;
-}
+};
 
 const FormSelect = React.forwardRef<HTMLButtonElement, FormSelectProps>(
   (

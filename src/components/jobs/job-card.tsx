@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next';
 import type { Job } from '../../types/jobs';
 import { Button } from '../ui';
 
-interface JobCardProps {
+type JobCardProps = {
   job: Job;
   onViewDetails: (jobId: string) => void;
   canInteract?: boolean;
-}
+};
 
 export const JobCard: React.FC<JobCardProps> = ({
   job,

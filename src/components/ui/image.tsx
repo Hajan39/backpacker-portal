@@ -27,7 +27,9 @@ const Image: React.FC<ImageProps> = ({
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
-    if (!lazy) return;
+    if (!lazy) {
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -73,7 +75,9 @@ const Image: React.FC<ImageProps> = ({
   };
 
   const getWebpSrc = () => {
-    if (hasError || !isInView) return;
+    if (hasError || !isInView) {
+      return;
+    }
     return webpSrc;
   };
 

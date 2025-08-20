@@ -4,11 +4,11 @@ import { useAuth } from '../../contexts/auth/auth-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import { Button } from '../ui';
 
-interface VehicleVisibilityToggleProps {
+type VehicleVisibilityToggleProps = {
   vehicleId: string;
   visibility: string;
   onVisibilityChange: (visibility: string) => void;
-}
+};
 
 const VehicleVisibilityToggle: React.FC<VehicleVisibilityToggleProps> = ({
   vehicleId,
@@ -19,7 +19,9 @@ const VehicleVisibilityToggle: React.FC<VehicleVisibilityToggleProps> = ({
   const { currentUser } = useAuth();
 
   const handleToggleVisibility = async () => {
-    if (!currentUser) return;
+    if (!currentUser) {
+      return;
+    }
 
     try {
       const newVisibility = visibility === 'PRIVATE' ? 'PUBLIC' : 'PRIVATE';

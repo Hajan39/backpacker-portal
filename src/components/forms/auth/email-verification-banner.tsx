@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../contexts/auth/auth-context';
 import { Button } from '../../ui';
 
-interface EmailVerificationBannerProps {
+type EmailVerificationBannerProps = {
   className?: string;
-}
+};
 
 const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
   className = '',

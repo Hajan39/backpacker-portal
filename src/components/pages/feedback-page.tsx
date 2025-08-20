@@ -10,9 +10,9 @@ import FeedbackList from '../feedback/feedback-list';
 import FeedbackForm from '../forms/feedback/feedback-form';
 import { Button, Modal } from '../ui';
 
-interface FeedbackPageProps {
+type FeedbackPageProps = {
   className?: string;
-}
+};
 
 const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = '' }) => {
   const { t } = useTranslation();

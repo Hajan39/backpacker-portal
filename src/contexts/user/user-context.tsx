@@ -15,9 +15,9 @@ import type {
 } from '../../types/user';
 import { useAuth } from '../auth/auth-context';
 
-interface UserProviderProps {
+type UserProviderProps = {
   children: ReactNode;
-}
+};
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 

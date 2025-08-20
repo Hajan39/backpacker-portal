@@ -16,9 +16,9 @@ import { useAuth } from '../../contexts/auth/auth-context';
 import { canAccessCommunity, canSubmitFeedback } from '../../utils/auth-utils';
 import { Button, Image } from '../ui';
 
-interface HomepageProps {
+type HomepageProps = {
   onShowAuthModal?: (mode: 'login' | 'register') => void;
-}
+};
 
 const Homepage: React.FC<HomepageProps> = ({ onShowAuthModal }) => {
   const { t } = useTranslation();

@@ -15,14 +15,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Modal } from '../ui';
 
-interface FAQItem {
+type FAQItem = {
   id: string;
   question: string;
   answer: string;
   category: 'general' | 'future' | 'technical';
-}
+};
 
-interface FutureFeature {
+type FutureFeature = {
   id: string;
   title: string;
   description: string;
@@ -30,14 +30,14 @@ interface FutureFeature {
   priority: 'low' | 'medium' | 'high';
   estimatedVersion: string;
   icon: React.ReactNode;
-}
+};
 
-interface ChangelogEntry {
+type ChangelogEntry = {
   version: string;
   date: string;
   changes: string[];
   type: 'feature' | 'improvement' | 'bugfix' | 'breaking';
-}
+};
 
 const FAQPage: React.FC = () => {
   const { t } = useTranslation();

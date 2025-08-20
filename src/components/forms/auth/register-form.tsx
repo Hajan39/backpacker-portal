@@ -11,10 +11,10 @@ import {
 } from '../../../utils/validation';
 import { Button, FormInput } from '../../ui';
 
-interface RegisterFormProps {
+type RegisterFormProps = {
   onToggleMode: () => void;
   onSuccess?: () => void;
-}
+};
 
 const RegisterForm: React.FC<RegisterFormProps> = ({
   onToggleMode,

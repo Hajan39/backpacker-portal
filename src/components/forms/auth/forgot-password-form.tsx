@@ -6,10 +6,10 @@ import { authService } from '../../../services/auth/auth-service';
 import { validateEmail } from '../../../utils/validation';
 import { Button, FormInput } from '../../ui';
 
-interface ForgotPasswordFormProps {
+type ForgotPasswordFormProps = {
   onBackToLogin: () => void;
   onSuccess?: () => void;
-}
+};
 
 const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
   onBackToLogin,

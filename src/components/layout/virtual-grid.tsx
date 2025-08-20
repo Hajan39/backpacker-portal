@@ -6,15 +6,15 @@ import React, {
   useState,
 } from 'react';
 
-interface VirtualGridOptions {
+type VirtualGridOptions = {
   itemWidth: number;
   itemHeight: number;
   containerWidth: number;
   containerHeight: number;
   overscan?: number;
-}
+};
 
-interface VirtualGridReturn<T> {
+type VirtualGridReturn<T> = {
   virtualItems: Array<{
     index: number;
     row: number;
@@ -31,7 +31,7 @@ interface VirtualGridReturn<T> {
     ref: (node: HTMLElement | null) => void;
     style: React.CSSProperties;
   };
-}
+};
 
 export function useVirtualGrid<T>(
   items: T[],
@@ -89,6 +89,12 @@ export function useVirtualGrid<T>(
     return itemsToRender;
   }, [items, startRow, endRow, columnsCount, itemWidth, itemHeight]);
 
+  const scrollToPosition = useCallback((x: number, y: number) => {
+    if (containerRef.current) {
+      containerRef.current.scrollLeft = x;
+      containerRef.current.scrollTop = y;
+    }
+  }, []);
   // Scroll handlers
   const scrollToIndex = useCallback(
     (index: number) => {
@@ -96,15 +102,8 @@ export function useVirtualGrid<T>(
       const y = row * itemHeight;
       scrollToPosition(0, y);
     },
-    [columnsCount, itemHeight]
+    [columnsCount, itemHeight, scrollToPosition]
   );
-
-  const scrollToPosition = useCallback((x: number, y: number) => {
-    if (containerRef.current) {
-      containerRef.current.scrollLeft = x;
-      containerRef.current.scrollTop = y;
-    }
-  }, []);
 
   // Handle scroll events
   const handleScroll = useCallback((event: Event) => {
@@ -149,7 +148,7 @@ export function useVirtualGrid<T>(
   };
 }
 
-interface VirtualGridProps<T> {
+type VirtualGridProps<T> = {
   items: T[];
   itemWidth: number;
   itemHeight: number;
@@ -164,7 +163,7 @@ interface VirtualGridProps<T> {
   ) => React.ReactNode;
   className?: string;
   onScroll?: (scrollTop: number, scrollLeft: number) => void;
-}
+};
 
 function VirtualGrid<T>({
   items,

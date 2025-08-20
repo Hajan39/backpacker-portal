@@ -13,10 +13,10 @@ import type {
 } from '../../../types/feedback';
 import { Button, FormInput, TagsInput } from '../../ui';
 
-interface FeedbackFormProps {
+type FeedbackFormProps = {
   onSuccess?: () => void;
   onCancel?: () => void;
-}
+};
 
 const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
   const { t } = useTranslation();

@@ -8,14 +8,14 @@ import type {
 } from '../../types/messages';
 import { useAuth } from '../auth/auth-context';
 
-interface MessagesContextType {
+type MessagesContextType = {
   conversations: Conversation[];
   activeConversationId: string | null;
   setActiveConversationId: (id: string | null) => void;
   unreadCount: number;
   openOrStartConversation: (data: CreateConversationData) => Promise<string>;
   isUnread: (conversationId: string) => boolean;
-}
+};
 
 const MessagesContext = createContext<MessagesContextType | undefined>(
   undefined
@@ -62,7 +62,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       setLastReadAtByConversationId({});
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser]);
+  }, [currentUser, storageKey]);
 
   // Persist last-read map
   useEffect(() => {
@@ -91,7 +91,9 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [activeConversationId, currentUser]);
 
   const isUnread = (conversationId: string): boolean => {
-    if (!currentUser) return false;
+    if (!currentUser) {
+      return false;
+    }
 
     const conv = conversations.find((c) => c.id === conversationId);
     if (!conv) {
@@ -115,9 +117,11 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const unreadCount = useMemo(() => {
-    if (!currentUser) return 0;
+    if (!currentUser) {
+      return 0;
+    }
     return conversations.filter((c) => isUnread(c.id)).length;
-  }, [conversations, lastReadAtByConversationId, currentUser]);
+  }, [conversations, currentUser, isUnread]);
 
   const openOrStartConversation = async (
     data: CreateConversationData

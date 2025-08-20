@@ -1,5 +1,5 @@
 // File Upload Types
-export interface FileUploadConfig {
+export type FileUploadConfig = {
   maxFileSize: number; // v bytes
   allowedTypes: string[]; // MIME types
   allowedExtensions: string[]; // file extensions
@@ -8,37 +8,37 @@ export interface FileUploadConfig {
   enableVirusScan: boolean;
   compressionEnabled: boolean;
   compressionQuality: number; // 0-100 pro image compression
-}
+};
 
-export interface FileValidationResult {
+export type FileValidationResult = {
   isValid: boolean;
   errors: FileValidationError[];
   warnings: FileValidationWarning[];
   fileInfo: FileInfo;
-}
+};
 
-export interface FileValidationError {
+export type FileValidationError = {
   code: FileValidationErrorCode;
   message: string;
   field?: string;
-}
+};
 
-export interface FileValidationWarning {
+export type FileValidationWarning = {
   code: FileValidationWarningCode;
   message: string;
   field?: string;
-}
+};
 
-export interface FileInfo {
+export type FileInfo = {
   name: string;
   size: number;
   type: string;
   extension: string;
   lastModified: number;
   hash?: string; // MD5 hash pro duplicate detection
-}
+};
 
-export interface UploadProgress {
+export type UploadProgress = {
   fileId: string;
   fileName: string;
   bytesUploaded: number;
@@ -48,17 +48,17 @@ export interface UploadProgress {
   error?: string;
   uploadedUrl?: string;
   thumbnailUrl?: string; // pro images
-}
+};
 
-export interface MalwareScanResult {
+export type MalwareScanResult = {
   isClean: boolean;
   scanEngine: string;
   threatFound?: string;
   scanTime: Date;
   scanId: string;
-}
+};
 
-export interface UploadedFile {
+export type UploadedFile = {
   id: string;
   originalName: string;
   fileName: string;
@@ -72,7 +72,7 @@ export interface UploadedFile {
   uploadedBy: string;
   malwareScanResult?: MalwareScanResult;
   metadata?: Record<string, any>;
-}
+};
 
 // Enums
 export enum FileValidationErrorCode {

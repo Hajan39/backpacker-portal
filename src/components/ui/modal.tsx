@@ -1,12 +1,12 @@
 import type React from 'react';
 
-interface ModalProps {
+type ModalProps = {
   open: boolean;
   title?: string;
   onClose: () => void;
   children: React.ReactNode;
   footer?: React.ReactNode;
-}
+};
 
 const Modal: React.FC<ModalProps> = ({
   open,

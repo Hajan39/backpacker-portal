@@ -8,20 +8,20 @@ import {
 import type { Toast } from '../../components/ui/toast';
 import ToastContainer from '../../components/ui/toast-container';
 
-interface ToastContextType {
+type ToastContextType = {
   showToast: (toast: Omit<Toast, 'id'>) => void;
   showSuccess: (title: string, message?: string) => void;
   showError: (title: string, message?: string) => void;
   showWarning: (title: string, message?: string) => void;
   showInfo: (title: string, message?: string) => void;
   removeToast: (id: string) => void;
-}
+};
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
-interface ToastProviderProps {
+type ToastProviderProps = {
   children: ReactNode;
-}
+};
 
 export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
   const [toasts, setToasts] = useState<Toast[]>([]);

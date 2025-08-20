@@ -2,13 +2,13 @@
  * Retry utility with exponential backoff for Firebase operations
  */
 
-export interface RetryOptions {
+export type RetryOptions = {
   maxAttempts?: number;
   baseDelay?: number;
   maxDelay?: number;
   backoffMultiplier?: number;
   shouldRetry?: (error: unknown) => boolean;
-}
+};
 
 export type RetryResult<T> =
   | {

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
-interface SkeletonProps {
+type SkeletonProps = {
   className?: string;
   children?: ReactNode;
-}
+};
 
 const Skeleton: React.FC<SkeletonProps> = ({ className = '', children }) => {
   return (

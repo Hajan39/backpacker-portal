@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../contexts/auth/auth-context';
 
-interface SessionTimeoutOptions {
+type SessionTimeoutOptions = {
   timeoutMinutes: number; // Session timeout v minutách
   warningMinutes: number; // Kdy zobrazit varování (např. 5 minut před timeoutem)
   extendSession: boolean; // Zda umožnit prodloužení session
-}
+};
 
 const DEFAULT_OPTIONS: SessionTimeoutOptions = {
   timeoutMinutes: 30 * 24 * 60, // 30 dní (měsíc)
@@ -33,8 +33,12 @@ export const useSessionTimeout = (
     setShowWarning(false);
 
     // Clear existing timers
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    if (warningRef.current) clearTimeout(warningRef.current);
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    if (warningRef.current) {
+      clearTimeout(warningRef.current);
+    }
 
     // Set new warning timer
     const warningTime = config.timeoutMinutes - config.warningMinutes;
@@ -67,7 +71,9 @@ export const useSessionTimeout = (
 
   // Update countdown timer
   useEffect(() => {
-    if (!showWarning) return;
+    if (!showWarning) {
+      return;
+    }
 
     const interval = setInterval(() => {
       const remaining = Math.max(0, timeRemaining - 1);
@@ -110,8 +116,12 @@ export const useSessionTimeout = (
         document.removeEventListener(event, handleActivity);
       });
 
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      if (warningRef.current) clearTimeout(warningRef.current);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      if (warningRef.current) {
+        clearTimeout(warningRef.current);
+      }
     };
   }, [isActive, resetTimer]);
 
@@ -120,8 +130,12 @@ export const useSessionTimeout = (
     const handleVisibilityChange = () => {
       if (document.hidden) {
         setIsActive(false);
-        if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        if (warningRef.current) clearTimeout(warningRef.current);
+        if (timeoutRef.current) {
+          clearTimeout(timeoutRef.current);
+        }
+        if (warningRef.current) {
+          clearTimeout(warningRef.current);
+        }
       } else {
         setIsActive(true);
         resetTimer();

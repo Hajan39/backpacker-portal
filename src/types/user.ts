@@ -4,7 +4,7 @@ import type { FieldValue } from 'firebase/firestore';
 
 export type UserRole = 'USER' | 'JOB_POSTER' | 'ADMIN';
 
-export interface UserProfile {
+export type UserProfile = {
   uid: string;
   email: string;
   role: UserRole;
@@ -33,7 +33,7 @@ export interface UserProfile {
   createdAt: Date;
   updatedAt: Date;
   lastLogin: FieldValue;
-}
+};
 
 export interface CreateUserProfileData
   extends Omit<UserProfile, 'uid' | 'email' | 'createdAt' | 'updatedAt'> {}
@@ -41,11 +41,11 @@ export interface CreateUserProfileData
 export interface UpdateUserProfileData
   extends Partial<Omit<UserProfile, 'uid' | 'email' | 'createdAt'>> {}
 
-export interface UserContextType {
+export type UserContextType = {
   profile: UserProfile | null;
   loading: boolean;
   createProfile: (data: CreateUserProfileData) => Promise<void>;
   updateProfile: (data: UpdateUserProfileData) => Promise<void>;
   deleteProfile: () => Promise<void>;
   refreshProfile: () => Promise<void>;
-}
+};

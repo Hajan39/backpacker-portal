@@ -31,7 +31,7 @@ const MAX_RETRIES = 3;
 
 const UPLOAD_DELAY = 2000;
 
-export type FileUploadProps = {
+type FileUploadProps = {
   config?: FileUploadConfig;
   folder?: string;
   onUploadComplete?: (files: UploadedFile[]) => void;
@@ -276,6 +276,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
     onUploadComplete,
     showSuccess,
     showError,
+    t,
   ]);
 
   // Get file icon

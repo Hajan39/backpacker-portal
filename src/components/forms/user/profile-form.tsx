@@ -7,7 +7,7 @@ import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
 import { validateRequired } from '../../../utils/validation';
 import { Button, FormInput } from '../../ui';
 
-interface ProfileFormData {
+type ProfileFormData = {
   displayName: string;
   firstName: string;
   lastName: string;
@@ -24,12 +24,12 @@ interface ProfileFormData {
     facebook: string;
     linkedin: string;
   };
-}
+};
 
-interface ProfileFormProps {
+type ProfileFormProps = {
   onSuccess?: () => void;
   onCancel?: () => void;
-}
+};
 
 const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
   const { t } = useTranslation();

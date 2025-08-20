@@ -22,18 +22,18 @@ import { auth } from '../../settings/firebase';
 import { SentryUtils } from '../../settings/sentry';
 
 // Types
-interface AuthContextType {
+type AuthContextType = {
   currentUser: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<UserCredential>;
   signUp: (email: string, password: string) => Promise<UserCredential>;
   signInWithGoogle: () => Promise<UserCredential>;
   logout: () => Promise<void>;
-}
+};
 
-interface AuthProviderProps {
+type AuthProviderProps = {
   children: ReactNode;
-}
+};
 
 // Context
 const AuthContext = createContext<AuthContextType | undefined>(undefined);

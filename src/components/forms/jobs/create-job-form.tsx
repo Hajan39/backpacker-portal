@@ -14,10 +14,10 @@ import JobCategoryDurationFields from './job-category-duration-fields';
 import JobDescriptionTagsFields from './job-description-tags-fields';
 import JobLocationSalaryFields from './job-location-salary-fields';
 
-interface CreateJobFormProps {
+type CreateJobFormProps = {
   onSuccess?: () => void;
   onCancel?: () => void;
-}
+};
 
 const CreateJobForm: React.FC<CreateJobFormProps> = ({
   onSuccess,

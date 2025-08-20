@@ -1,10 +1,10 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
 
-interface VehicleEquipmentInputProps {
+type VehicleEquipmentInputProps = {
   equipment: string[];
   onEquipmentChange: (equipment: string[]) => void;
-}
+};
 
 const VehicleEquipmentInput: React.FC<VehicleEquipmentInputProps> = ({
   equipment,

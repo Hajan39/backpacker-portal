@@ -12,7 +12,7 @@ import {
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { useToast } from '../../contexts/toast/toast-context';
@@ -27,10 +27,10 @@ import type {
 } from '../../types/feedback';
 import { Button, FormInput, SkeletonCard } from '../ui';
 
-interface FeedbackListProps {
+type FeedbackListProps = {
   onFeedbackClick?: (feedback: Feedback) => void;
   onNewFeedback?: () => void;
-}
+};
 
 const FeedbackList: React.FC<FeedbackListProps> = ({
   onFeedbackClick,
@@ -45,11 +45,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   const [showFilters, setShowFilters] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
-  useEffect(() => {
-    loadFeedbacks();
-  }, [filters]);
-
-  const loadFeedbacks = async () => {
+  const loadFeedbacks = useCallback(async () => {
     setLoading(true);
     try {
       const data = await feedbackService.getFeedbackList(filters);
@@ -64,7 +60,11 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     } finally {
       setLoading(false);
     }
-  };
+  }, [filters, showError, t]);
+
+  useEffect(() => {
+    loadFeedbacks();
+  }, [loadFeedbacks]);
 
   const handleSearch = async () => {
     if (!searchTerm.trim()) {
@@ -88,51 +88,54 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     }
   };
 
-  const handleVote = async (feedbackId: string, isUpvote: boolean) => {
-    if (!currentUser) {
-      showError(
-        t('auth.required', 'Authentication required'),
-        t('feedback.voteAuthRequired', 'Please sign in to vote')
-      );
-      return;
-    }
-
-    try {
-      if (isUpvote) {
-        await feedbackService.upvoteFeedback(feedbackId);
-      } else {
-        await feedbackService.downvoteFeedback(feedbackId);
+  const handleVote = useCallback(
+    async (feedbackId: string, isUpvote: boolean) => {
+      if (!currentUser) {
+        showError(
+          t('auth.required', 'Authentication required'),
+          t('feedback.voteAuthRequired', 'Please sign in to vote')
+        );
+        return;
       }
 
-      // Update local state
-      setFeedbacks((prev) =>
-        prev.map((f) => {
-          if (f.id === feedbackId) {
-            return {
-              ...f,
-              upvotes: isUpvote ? f.upvotes + 1 : f.upvotes,
-              downvotes: isUpvote ? f.downvotes : f.downvotes + 1,
-            };
-          }
-          return f;
-        })
-      );
+      try {
+        if (isUpvote) {
+          await feedbackService.upvoteFeedback(feedbackId);
+        } else {
+          await feedbackService.downvoteFeedback(feedbackId);
+        }
 
-      showSuccess(
-        t('feedback.voteSuccess', 'Vote recorded!'),
-        t('feedback.voteSuccessMessage', 'Thank you for your feedback!')
-      );
-    } catch (err: unknown) {
-      showError(
-        t('feedback.voteError', 'Vote failed'),
-        err instanceof Error
-          ? err.message
-          : t('common.tryAgain', 'Please try again')
-      );
-    }
-  };
+        // Update local state
+        setFeedbacks((prev) =>
+          prev.map((f) => {
+            if (f.id === feedbackId) {
+              return {
+                ...f,
+                upvotes: isUpvote ? f.upvotes + 1 : f.upvotes,
+                downvotes: isUpvote ? f.downvotes : f.downvotes + 1,
+              };
+            }
+            return f;
+          })
+        );
 
-  const getTypeIcon = (type: FeedbackType) => {
+        showSuccess(
+          t('feedback.voteSuccess', 'Vote recorded!'),
+          t('feedback.voteSuccessMessage', 'Thank you for your feedback!')
+        );
+      } catch (err: unknown) {
+        showError(
+          t('feedback.voteError', 'Vote failed'),
+          err instanceof Error
+            ? err.message
+            : t('common.tryAgain', 'Please try again')
+        );
+      }
+    },
+    [currentUser, showError, showSuccess, t]
+  );
+
+  const getTypeIcon = useCallback((type: FeedbackType) => {
     switch (type) {
       case 'bug':
         return <Bug className="h-4 w-4" />;
@@ -145,24 +148,27 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
       default:
         return <Settings className="h-4 w-4" />;
     }
-  };
+  }, []);
 
-  const getTypeLabel = (type: FeedbackType) => {
-    switch (type) {
-      case 'bug':
-        return t('feedback.types.bug', 'Bug Report');
-      case 'feature':
-        return t('feedback.types.feature', 'Feature Request');
-      case 'improvement':
-        return t('feedback.types.improvement', 'Improvement');
-      case 'question':
-        return t('feedback.types.question', 'Question');
-      default:
-        return t('feedback.types.other', 'Other');
-    }
-  };
+  const getTypeLabel = useCallback(
+    (type: FeedbackType) => {
+      switch (type) {
+        case 'bug':
+          return t('feedback.types.bug', 'Bug Report');
+        case 'feature':
+          return t('feedback.types.feature', 'Feature Request');
+        case 'improvement':
+          return t('feedback.types.improvement', 'Improvement');
+        case 'question':
+          return t('feedback.types.question', 'Question');
+        default:
+          return t('feedback.types.other', 'Other');
+      }
+    },
+    [t]
+  );
 
-  const getPriorityColor = (priority: FeedbackPriority) => {
+  const getPriorityColor = useCallback((priority: FeedbackPriority) => {
     switch (priority) {
       case 'low':
         return 'text-green-600 bg-green-100';
@@ -175,53 +181,59 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
       default:
         return 'text-gray-600 bg-gray-100';
     }
-  };
+  }, []);
 
-  const getStatusColor = (status: FeedbackStatus) => {
-    switch (status) {
-      case 'submitted':
-        return 'text-blue-600 bg-blue-100';
-      case 'under-review':
-        return 'text-purple-600 bg-purple-100';
-      case 'planned':
-        return 'text-indigo-600 bg-indigo-100';
-      case 'in-progress':
-        return 'text-orange-600 bg-orange-100';
-      case 'testing':
-        return 'text-yellow-600 bg-yellow-100';
-      case 'completed':
-        return 'text-green-600 bg-green-100';
-      case 'rejected':
-        return 'text-red-600 bg-red-100';
-      case 'duplicate':
-        return 'text-gray-600 bg-gray-100';
-      default:
-        return 'text-gray-600 bg-gray-100';
-    }
-  };
+  const getStatusColor = useCallback(
+    (status: FeedbackStatus) => {
+      switch (status) {
+        case 'submitted':
+          return 'text-blue-600 bg-blue-100';
+        case 'under-review':
+          return 'text-purple-600 bg-purple-100';
+        case 'planned':
+          return 'text-indigo-600 bg-indigo-100';
+        case 'in-progress':
+          return 'text-orange-600 bg-orange-100';
+        case 'testing':
+          return 'text-yellow-600 bg-yellow-100';
+        case 'completed':
+          return 'text-green-600 bg-green-100';
+        case 'rejected':
+          return 'text-red-600 bg-red-100';
+        case 'duplicate':
+          return 'text-gray-600 bg-gray-100';
+        default:
+          return 'text-gray-600 bg-gray-100';
+      }
+    },
+    [t]
+  );
 
-  const getStatusLabel = (status: FeedbackStatus) => {
-    switch (status) {
-      case 'submitted':
-        return t('feedback.status.submitted', 'Submitted');
-      case 'under-review':
-        return t('feedback.status.under-review', 'Under Review');
-      case 'planned':
-        return t('feedback.status.planned', 'Planned');
-      case 'in-progress':
-        return t('feedback.status.in-progress', 'In Progress');
-      case 'testing':
-        return t('feedback.status.testing', 'Testing');
-      case 'completed':
-        return t('feedback.status.completed', 'Completed');
-      case 'rejected':
-        return t('feedback.status.rejected', 'Rejected');
-      case 'duplicate':
-        return t('feedback.status.duplicate', 'Duplicate');
-      default:
-        return status;
-    }
-  };
+  const getStatusLabel = useCallback(
+    (status: FeedbackStatus) => {
+      switch (status) {
+        case 'submitted':
+          return t('feedback.status.submitted', 'Submitted');
+        case 'under-review':
+          return t('feedback.status.under-review', 'Under Review');
+        case 'planned':
+          return t('feedback.status.planned', 'Planned');
+        case 'in-progress':
+          return t('feedback.status.in-progress', 'In Progress');
+        case 'testing':
+          return t('feedback.status.testing', 'Testing');
+        case 'completed':
+          return t('feedback.status.completed', 'Completed');
+        case 'rejected':
+          return t('feedback.status.rejected', 'Rejected');
+        case 'duplicate':
+          return t('feedback.status.duplicate', 'Duplicate');
+        default:
+          return status;
+      }
+    },
+    [t]
+  );
 
   if (loading && feedbacks.length === 0) {
     return (

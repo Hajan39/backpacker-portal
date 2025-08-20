@@ -2,13 +2,13 @@ import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import { TagsInput } from '../../ui';
 
-interface Props {
+type Props = {
   description: string;
   onDescriptionChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   tags: string[];
   onTagsChange: (tags: string[]) => void;
   error?: string;
-}
+};
 
 const JobDescriptionTagsFields: React.FC<Props> = ({
   description,
