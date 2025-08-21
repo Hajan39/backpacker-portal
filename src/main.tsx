@@ -1,6 +1,7 @@
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { HelmetProvider } from 'react-helmet-async';
 import { routeTree } from './routeTree.gen';
 import './settings/i18n.ts';
 import { initSentry } from './settings/sentry';
@@ -12,12 +13,7 @@ initSentry();
 // Create a new router instance
 const router = createRouter({ routeTree });
 
-// Register the router instance for type safety
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router;
-  }
-}
+// Router instance created
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -26,6 +22,8 @@ if (!rootElement) {
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <HelmetProvider>
+      <RouterProvider router={router} />
+    </HelmetProvider>
   </React.StrictMode>
 );

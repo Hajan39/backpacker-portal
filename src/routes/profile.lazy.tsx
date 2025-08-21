@@ -1,31 +1,38 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { PageLayout } from '../components/common';
 import ProfileForm from '../components/forms/user/profile-form';
+import { ProfilePageSEO } from '../components/seo/seo-wrapper';
 import ProfileDisplay from '../components/user/profile-display';
 
 const ProfilePage: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
 
-  const handleEditSuccess = () => {
+  const handleEditSuccess = useCallback(() => {
     setIsEditing(false);
-  };
+  }, []);
 
-  const handleEditCancel = () => {
+  const handleEditCancel = useCallback(() => {
     setIsEditing(false);
-  };
+  }, []);
+
+  const handleEdit = useCallback(() => {
+    setIsEditing(true);
+  }, []);
 
   return (
-    <PageLayout>
-      {isEditing ? (
-        <ProfileForm
-          onCancel={handleEditCancel}
-          onSuccess={handleEditSuccess}
-        />
-      ) : (
-        <ProfileDisplay onEdit={() => setIsEditing(true)} />
-      )}
-    </PageLayout>
+    <ProfilePageSEO>
+      <PageLayout>
+        {isEditing ? (
+          <ProfileForm
+            onCancel={handleEditCancel}
+            onSuccess={handleEditSuccess}
+          />
+        ) : (
+          <ProfileDisplay onEdit={handleEdit} />
+        )}
+      </PageLayout>
+    </ProfilePageSEO>
   );
 };
 

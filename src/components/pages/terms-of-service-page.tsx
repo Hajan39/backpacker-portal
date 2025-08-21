@@ -10,6 +10,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { TermsOfServicePageSEO } from '../seo/seo-wrapper';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
@@ -170,283 +171,288 @@ const TermsOfServicePage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-        <div className="container mx-auto px-4 py-16">
-          <div className="mx-auto max-w-4xl text-center">
-            <Badge
-              className="mb-4 bg-white text-primary-800"
-              variant="secondary"
-            >
-              {t('terms.hero.badge', 'Terms of use')}
-            </Badge>
-            <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-              {t('terms.hero.title', 'Terms of use')}
-            </h1>
-            <p className="text-primary-100 text-xl md:text-2xl">
-              {t(
-                'terms.hero.subtitle',
-                'Read the rules and terms of use for BackpackerPortal'
-              )}
-            </p>
-            <div className="mt-6 text-primary-200">
-              {t('terms.hero.lastUpdated', 'Last update')}: {lastUpdated}
+    <TermsOfServicePageSEO>
+      <div className="min-h-screen bg-gray-50">
+        {/* Hero Section */}
+        <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+          <div className="container mx-auto px-4 py-16">
+            <div className="mx-auto max-w-4xl text-center">
+              <Badge
+                className="mb-4 bg-white text-primary-800"
+                variant="secondary"
+              >
+                {t('terms.hero.badge', 'Terms of use')}
+              </Badge>
+              <h1 className="mb-6 font-bold text-4xl md:text-6xl">
+                {t('terms.hero.title', 'Terms of use')}
+              </h1>
+              <p className="text-primary-100 text-xl md:text-2xl">
+                {t(
+                  'terms.hero.subtitle',
+                  'Read the rules and terms of use for BackpackerPortal'
+                )}
+              </p>
+              <div className="mt-6 text-primary-200">
+                {t('terms.hero.lastUpdated', 'Last update')}: {lastUpdated}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="container mx-auto px-4 py-16">
-        {/* Introduction */}
-        <div className="mx-auto mb-16 max-w-4xl">
-          <Card>
-            <CardContent className="p-8">
-              <div className="mb-6 flex items-start gap-4">
-                <FileText className="mt-1 h-8 w-8 text-primary-600" />
-                <div>
-                  <h2 className="mb-4 font-bold text-2xl text-gray-900">
-                    {t('terms.introduction.title', 'Introduction')}
-                  </h2>
-                  <p className="mb-4 text-gray-600">
-                    {t(
-                      'terms.introduction.description',
-                      "These terms of use (hereinafter referred to as 'Terms') regulate your use of the BackpackerPortal platform and all related services. By using our services, you agree to these terms."
-                    )}
-                  </p>
-                  <p className="text-gray-600">
-                    {t(
-                      'terms.introduction.important',
-                      'Important: These Terms constitute a legally binding agreement between you and BackpackerPortal. Please read them carefully before using our services.'
-                    )}
-                  </p>
+        <div className="container mx-auto px-4 py-16">
+          {/* Introduction */}
+          <div className="mx-auto mb-16 max-w-4xl">
+            <Card>
+              <CardContent className="p-8">
+                <div className="mb-6 flex items-start gap-4">
+                  <FileText className="mt-1 h-8 w-8 text-primary-600" />
+                  <div>
+                    <h2 className="mb-4 font-bold text-2xl text-gray-900">
+                      {t('terms.introduction.title', 'Introduction')}
+                    </h2>
+                    <p className="mb-4 text-gray-600">
+                      {t(
+                        'terms.introduction.description',
+                        "These terms of use (hereinafter referred to as 'Terms') regulate your use of the BackpackerPortal platform and all related services. By using our services, you agree to these terms."
+                      )}
+                    </p>
+                    <p className="text-gray-600">
+                      {t(
+                        'terms.introduction.important',
+                        'Important: These Terms constitute a legally binding agreement between you and BackpackerPortal. Please read them carefully before using our services.'
+                      )}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              </CardContent>
+            </Card>
+          </div>
 
-        {/* Main Sections */}
-        <div className="mx-auto max-w-6xl space-y-8">
-          {sections.map((section, index) => (
-            <Card key={index}>
+          {/* Main Sections */}
+          <div className="mx-auto max-w-6xl space-y-8">
+            {sections.map((section, index) => (
+              <Card key={index}>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    {section.icon}
+                    {section.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {section.content.map((item, itemIndex) => (
+                      <li className="flex items-start gap-3" key={itemIndex}>
+                        <div className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary-600" />
+                        <span className="text-gray-700">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Intellectual Property */}
+          <div className="mx-auto mt-16 max-w-4xl">
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
-                  {section.icon}
-                  {section.title}
+                  <FileText className="h-6 w-6 text-primary-600" />
+                  {t(
+                    'terms.intellectualProperty.title',
+                    'Intellectual Property'
+                  )}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-3">
-                  {section.content.map((item, itemIndex) => (
-                    <li className="flex items-start gap-3" key={itemIndex}>
-                      <div className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary-600" />
-                      <span className="text-gray-700">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Intellectual Property */}
-        <div className="mx-auto mt-16 max-w-4xl">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3">
-                <FileText className="h-6 w-6 text-primary-600" />
-                {t('terms.intellectualProperty.title', 'Intellectual Property')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <p className="text-gray-700">
-                  {t(
-                    'terms.intellectualProperty.description',
-                    'All texts, images, logos, design and software on BackpackerPortal are protected by copyright and other intellectual property rights.'
-                  )}
-                </p>
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="rounded-lg bg-blue-50 p-4">
-                    <h4 className="mb-2 font-semibold text-blue-900">
-                      {t(
-                        'terms.intellectualProperty.youKeep.title',
-                        'What you keep'
-                      )}
-                    </h4>
-                    <ul className="space-y-1 text-blue-700 text-sm">
-                      <li>
-                        •{' '}
-                        {t(
-                          'terms.intellectualProperty.youKeep.content',
-                          'Content you create'
-                        )}
-                      </li>
-                      <li>
-                        •{' '}
-                        {t(
-                          'terms.intellectualProperty.youKeep.photos',
-                          'Your photos and videos'
-                        )}
-                      </li>
-                      <li>
-                        •{' '}
-                        {t(
-                          'terms.intellectualProperty.youKeep.profile',
-                          'Your profile and information'
-                        )}
-                      </li>
-                    </ul>
-                  </div>
-                  <div className="rounded-lg bg-green-50 p-4">
-                    <h4 className="mb-2 font-semibold text-green-900">
-                      {t(
-                        'terms.intellectualProperty.weKeep.title',
-                        'What we keep'
-                      )}
-                    </h4>
-                    <ul className="space-y-1 text-green-700 text-sm">
-                      <li>
-                        •{' '}
-                        {t(
-                          'terms.intellectualProperty.weKeep.platform',
-                          'The platform and software'
-                        )}
-                      </li>
-                      <li>
-                        •{' '}
-                        {t(
-                          'terms.intellectualProperty.weKeep.branding',
-                          'The brand and design'
-                        )}
-                      </li>
-                      <li>
-                        •{' '}
-                        {t(
-                          'terms.intellectualProperty.weKeep.analytics',
-                          'Analytical data'
-                        )}
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Limitation of Liability */}
-        <div className="mx-auto mt-16 max-w-4xl">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3">
-                <AlertTriangle className="h-6 w-6 text-primary-600" />
-                {t('terms.liability.title', 'Limitation of Liability')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <p className="text-gray-700">
-                  {t(
-                    'terms.liability.description',
-                    'BackpackerPortal is not liable for damages resulting from the use of our services, including but not limited to:'
-                  )}
-                </p>
-                <ul className="space-y-2 text-gray-700">
-                  <li>
-                    •{' '}
+                <div className="space-y-4">
+                  <p className="text-gray-700">
                     {t(
-                      'terms.liability.items.technical',
-                      'Technical issues or service interruptions'
+                      'terms.intellectualProperty.description',
+                      'All texts, images, logos, design and software on BackpackerPortal are protected by copyright and other intellectual property rights.'
                     )}
-                  </li>
-                  <li>
-                    •{' '}
-                    {t(
-                      'terms.liability.items.userContent',
-                      'Content created by other users'
-                    )}
-                  </li>
-                  <li>
-                    •{' '}
-                    {t(
-                      'terms.liability.items.thirdParty',
-                      'Actions of third parties or partners'
-                    )}
-                  </li>
-                  <li>
-                    •{' '}
-                    {t(
-                      'terms.liability.items.dataLoss',
-                      'Loss or damage to data'
-                    )}
-                  </li>
-                  <li>
-                    •{' '}
-                    {t(
-                      'terms.liability.items.indirect',
-                      'Indirect or consequential damages'
-                    )}
-                  </li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Contact Information */}
-        <div className="mx-auto mt-16 max-w-4xl">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                {t('terms.contact.title', 'Contact for legal questions')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="mb-6 text-gray-700">
-                {t(
-                  'terms.contact.description',
-                  'If you have any questions regarding these terms of use or need legal advice, please do not hesitate to contact us:'
-                )}
-              </p>
-              <div className="grid gap-6 md:grid-cols-2">
-                {contactInfo.map((info, index) => (
-                  <div className="flex items-center gap-3" key={index}>
-                    {info.icon}
-                    <div>
-                      <h4 className="font-semibold text-gray-900">
-                        {info.title}
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="rounded-lg bg-blue-50 p-4">
+                      <h4 className="mb-2 font-semibold text-blue-900">
+                        {t(
+                          'terms.intellectualProperty.youKeep.title',
+                          'What you keep'
+                        )}
                       </h4>
-                      <p className="text-primary-600">{info.value}</p>
+                      <ul className="space-y-1 text-blue-700 text-sm">
+                        <li>
+                          •{' '}
+                          {t(
+                            'terms.intellectualProperty.youKeep.content',
+                            'Content you create'
+                          )}
+                        </li>
+                        <li>
+                          •{' '}
+                          {t(
+                            'terms.intellectualProperty.youKeep.photos',
+                            'Your photos and videos'
+                          )}
+                        </li>
+                        <li>
+                          •{' '}
+                          {t(
+                            'terms.intellectualProperty.youKeep.profile',
+                            'Your profile and information'
+                          )}
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="rounded-lg bg-green-50 p-4">
+                      <h4 className="mb-2 font-semibold text-green-900">
+                        {t(
+                          'terms.intellectualProperty.weKeep.title',
+                          'What we keep'
+                        )}
+                      </h4>
+                      <ul className="space-y-1 text-green-700 text-sm">
+                        <li>
+                          •{' '}
+                          {t(
+                            'terms.intellectualProperty.weKeep.platform',
+                            'The platform and software'
+                          )}
+                        </li>
+                        <li>
+                          •{' '}
+                          {t(
+                            'terms.intellectualProperty.weKeep.branding',
+                            'The brand and design'
+                          )}
+                        </li>
+                        <li>
+                          •{' '}
+                          {t(
+                            'terms.intellectualProperty.weKeep.analytics',
+                            'Analytical data'
+                          )}
+                        </li>
+                      </ul>
                     </div>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
 
-        {/* Updates Notice */}
-        <div className="mx-auto mt-16 max-w-4xl">
-          <Card>
-            <CardContent className="p-6">
-              <div className="text-center">
-                <h3 className="mb-3 font-semibold text-gray-900 text-lg">
-                  {t('terms.updates.title', 'Terms updates')}
-                </h3>
-                <p className="text-gray-600">
+          {/* Limitation of Liability */}
+          <div className="mx-auto mt-16 max-w-4xl">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                  <AlertTriangle className="h-6 w-6 text-primary-600" />
+                  {t('terms.liability.title', 'Limitation of Liability')}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <p className="text-gray-700">
+                    {t(
+                      'terms.liability.description',
+                      'BackpackerPortal is not liable for damages resulting from the use of our services, including but not limited to:'
+                    )}
+                  </p>
+                  <ul className="space-y-2 text-gray-700">
+                    <li>
+                      •{' '}
+                      {t(
+                        'terms.liability.items.technical',
+                        'Technical issues or service interruptions'
+                      )}
+                    </li>
+                    <li>
+                      •{' '}
+                      {t(
+                        'terms.liability.items.userContent',
+                        'Content created by other users'
+                      )}
+                    </li>
+                    <li>
+                      •{' '}
+                      {t(
+                        'terms.liability.items.thirdParty',
+                        'Actions of third parties or partners'
+                      )}
+                    </li>
+                    <li>
+                      •{' '}
+                      {t(
+                        'terms.liability.items.dataLoss',
+                        'Loss or damage to data'
+                      )}
+                    </li>
+                    <li>
+                      •{' '}
+                      {t(
+                        'terms.liability.items.indirect',
+                        'Indirect or consequential damages'
+                      )}
+                    </li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Contact Information */}
+          <div className="mx-auto mt-16 max-w-4xl">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-2xl">
+                  {t('terms.contact.title', 'Contact for legal questions')}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-6 text-gray-700">
                   {t(
-                    'terms.updates.description',
-                    'We may update these terms from time to time. We will inform you about significant changes by email or on the platform. By continuing to use the services, you agree to the updated terms.'
+                    'terms.contact.description',
+                    'If you have any questions regarding these terms of use or need legal advice, please do not hesitate to contact us:'
                   )}
                 </p>
-              </div>
-            </CardContent>
-          </Card>
+                <div className="grid gap-6 md:grid-cols-2">
+                  {contactInfo.map((info, index) => (
+                    <div className="flex items-center gap-3" key={index}>
+                      {info.icon}
+                      <div>
+                        <h4 className="font-semibold text-gray-900">
+                          {info.title}
+                        </h4>
+                        <p className="text-primary-600">{info.value}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Updates Notice */}
+          <div className="mx-auto mt-16 max-w-4xl">
+            <Card>
+              <CardContent className="p-6">
+                <div className="text-center">
+                  <h3 className="mb-3 font-semibold text-gray-900 text-lg">
+                    {t('terms.updates.title', 'Terms updates')}
+                  </h3>
+                  <p className="text-gray-600">
+                    {t(
+                      'terms.updates.description',
+                      'We may update these terms from time to time. We will inform you about significant changes by email or on the platform. By continuing to use the services, you agree to the updated terms.'
+                    )}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
-    </div>
+    </TermsOfServicePageSEO>
   );
 };
 

@@ -37,6 +37,8 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
         return <AlertTriangle className="h-4 w-4 text-yellow-500" />;
       case 'critical':
         return <AlertTriangle className="h-4 w-4 text-red-500" />;
+      default:
+        return <AlertTriangle className="h-4 w-4 text-gray-500" />;
     }
   };
 
@@ -48,6 +50,8 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
         return 'text-yellow-600 bg-yellow-100';
       case 'critical':
         return 'text-red-600 bg-red-100';
+      default:
+        return 'text-gray-600 bg-gray-100';
     }
   };
 
@@ -59,6 +63,8 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
         return t('performance.status.warning', 'Warning');
       case 'critical':
         return t('performance.status.critical', 'Critical');
+      default:
+        return t('performance.status.unknown', 'Unknown');
     }
   };
 
@@ -77,6 +83,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
         <button
           className="text-gray-400 transition-colors hover:text-gray-600"
           onClick={() => setIsExpanded(!isExpanded)}
+          type="button"
         >
           {isExpanded ? '−' : '+'}
         </button>

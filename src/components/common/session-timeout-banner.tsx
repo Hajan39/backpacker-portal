@@ -2,12 +2,18 @@ import { useTranslation } from 'react-i18next';
 import { useSessionTimeout } from '../../hooks/use-session-timeout';
 import { Button } from '../ui';
 
+// Constants for session timeout configuration
+const SESSION_TIMEOUT_DAYS = 30;
+const DAYS_IN_MONTH = 24;
+const HOURS_IN_DAY = 60;
+const WARNING_MINUTES = 5;
+
 const SessionTimeoutBanner: React.FC = () => {
   const { t } = useTranslation();
   const { showWarning, formatTimeRemaining, extendSession, logoutNow } =
     useSessionTimeout({
-      timeoutMinutes: 30 * 24 * 60, // 30 days (month)
-      warningMinutes: 5, // 5 minutes warning
+      timeoutMinutes: SESSION_TIMEOUT_DAYS * DAYS_IN_MONTH * HOURS_IN_DAY, // 30 days (month)
+      warningMinutes: WARNING_MINUTES, // 5 minutes warning
       extendSession: true,
     });
 

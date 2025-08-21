@@ -1,6 +1,7 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
+import { MessagesPageSEO } from '../components/seo/seo-wrapper';
 import { Button, FormInput } from '../components/ui';
 import { useAuth } from '../contexts/auth/auth-context';
 import { useMessages } from '../contexts/messages/messages-context';
@@ -28,9 +29,6 @@ function MessagesPage() {
   const [text, setText] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
 
-  // Check if user can access messenger
-  const canAccess = canAccessMessenger(currentUser);
-
   // Title caches to minimize reads
   const [vehicleTitleById, setVehicleTitleById] = useState<
     Record<string, string>
@@ -38,27 +36,8 @@ function MessagesPage() {
   const [jobTitleById, setJobTitleById] = useState<Record<string, string>>({});
   const [userNameById, setUserNameById] = useState<Record<string, string>>({});
 
-  // Show restriction banner for unauthenticated users
-  if (!canAccess) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 text-center">
-            <h1 className="mb-4 font-bold text-3xl text-primary-800">Zprávy</h1>
-            <p className="mx-auto max-w-3xl text-lg text-primary-700">
-              Komunikujte s ostatními uživateli, pracovníky a prodejci vozidel
-            </p>
-          </div>
-
-          <GuestRestrictionBanner
-            actionType="both"
-            message="Pro přístup k zprávám a komunikaci s ostatními uživateli se musíte přihlásit nebo zaregistrovat."
-            title="Messenger je pouze pro přihlášené uživatele"
-          />
-        </div>
-      </div>
-    );
-  }
+  // Check if user can access messenger
+  const canAccess = canAccessMessenger(currentUser);
 
   // Default active conversation
   useEffect(() => {
@@ -99,10 +78,11 @@ function MessagesPage() {
                 c.topicRef?.id &&
                 !vehicleTitleById[c.topicRef.id]
             )
-            .slice(0, 10)
             .map((c) => c.topicRef?.id)
+            .filter((id): id is string => Boolean(id))
         )
-      );
+      ).slice(0, 10);
+
       const jobsToLoad = Array.from(
         new Set(
           conversations
@@ -112,106 +92,181 @@ function MessagesPage() {
                 c.topicRef?.id &&
                 !jobTitleById[c.topicRef.id]
             )
-            .slice(0, 10)
             .map((c) => c.topicRef?.id)
-        )
-      );
-      const usersToLoad = Array.from(
-        new Set(
-          conversations
-            .filter((c) => c.type === 'USER')
-            .map((c) => c.participantIds.find((id) => id !== currentUser?.uid))
-            .filter(
-              (id): id is string => Boolean(id) && !userNameById[id as string]
-            )
+            .filter((id): id is string => Boolean(id))
         )
       ).slice(0, 10);
 
-      await Promise.all([
-        ...vehiclesToLoad.map(async (id) => {
-          if (id) {
-            const v = await VehiclesService.getVehicleById(id);
-            if (v?.title) {
-              setVehicleTitleById((prev) => ({ ...prev, [id]: v.title }));
-            }
+      const usersToLoad = Array.from(
+        new Set(
+          conversations
+            .filter(
+              (c) =>
+                c.type === 'USER' &&
+                c.topicRef?.id &&
+                !userNameById[c.topicRef.id]
+            )
+            .map((c) => c.topicRef?.id)
+            .filter((id): id is string => Boolean(id))
+        )
+      ).slice(0, 10);
+
+      // Load vehicle titles
+      for (const vehicleId of vehiclesToLoad) {
+        try {
+          const vehicle = await VehiclesService.getVehicleById(vehicleId);
+          if (vehicle?.title) {
+            setVehicleTitleById((prev) => ({
+              ...prev,
+              [vehicleId]: vehicle.title,
+            }));
           }
-        }),
-        ...jobsToLoad.map(async (id) => {
-          if (id) {
-            const j = await JobsService.getJobById(id);
-            if (j?.title) {
-              setJobTitleById((prev) => ({ ...prev, [id]: j.title }));
-            }
+        } catch (error) {
+          console.error('Failed to load vehicle title:', error);
+        }
+      }
+
+      // Load job titles
+      for (const jobId of jobsToLoad) {
+        try {
+          const job = await JobsService.getJobById(jobId);
+          if (job?.title) {
+            setJobTitleById((prev) => ({
+              ...prev,
+              [jobId]: job.title,
+            }));
           }
-        }),
-        ...usersToLoad.map(async (id) => {
-          const p = await UserService.getProfile(id);
-          const name = p?.displayName || p?.email || id;
-          setUserNameById((prev) => ({ ...prev, [id]: name }));
-        }),
-      ]);
+        } catch (error) {
+          console.error('Failed to load job title:', error);
+        }
+      }
+
+      // Load user names
+      for (const userId of usersToLoad) {
+        try {
+          const user = await UserService.getProfile(userId);
+          if (user) {
+            const name = user.displayName || user.email || userId;
+            setUserNameById((prev) => ({
+              ...prev,
+              [userId]: name,
+            }));
+          }
+        } catch (error) {
+          console.error('Failed to load user name:', error);
+        }
+      }
     };
-    void load();
-  }, [
-    conversations,
-    currentUser,
-    vehicleTitleById,
-    jobTitleById,
-    userNameById,
-  ]);
 
-  const getConversationTitle = (cId: string): string => {
-    const c = conversations.find((x) => x.id === cId);
-    if (!c) {
-      return 'Conversation';
+    if (conversations.length > 0) {
+      void load();
     }
-    if (c.type === 'VEHICLE') {
-      return (c.topicRef?.id && vehicleTitleById[c.topicRef.id]) || 'Vehicle';
-    }
-    if (c.type === 'JOB') {
-      return (c.topicRef?.id && jobTitleById[c.topicRef.id]) || 'Job';
-    }
-    // USER
-    const other = c.participantIds.find((id) => id !== currentUser?.uid);
-    return (other && userNameById[other]) || 'User';
-  };
+  }, [conversations, vehicleTitleById, jobTitleById, userNameById]);
 
-  const activeConversation = useMemo(
-    () => conversations.find((c) => c.id === activeConversationId) || null,
-    [conversations, activeConversationId]
+  const getConversationTitle = useMemo(
+    () => (conversationId: string) => {
+      const conversation = conversations.find((c) => c.id === conversationId);
+      if (!conversation) {
+        return 'Unknown';
+      }
+
+      switch (conversation.type) {
+        case 'VEHICLE': {
+          return conversation.topicRef?.id
+            ? vehicleTitleById[conversation.topicRef.id] || 'Loading...'
+            : 'Vehicle';
+        }
+        case 'JOB': {
+          return conversation.topicRef?.id
+            ? jobTitleById[conversation.topicRef.id] || 'Loading...'
+            : 'Job';
+        }
+        case 'USER': {
+          return conversation.topicRef?.id
+            ? userNameById[conversation.topicRef.id] || 'Loading...'
+            : 'User';
+        }
+        default: {
+          return 'Unknown';
+        }
+      }
+    },
+    [conversations, vehicleTitleById, jobTitleById, userNameById]
   );
 
   const handleSend = async () => {
-    const trimmed = text.trim();
-    if (!(trimmed && activeConversationId && currentUser)) {
+    const trimmedText = text.trim();
+    const hasValidInput = trimmedText && activeConversationId && currentUser;
+
+    if (!hasValidInput) {
       return;
     }
+
     try {
       await MessagesService.sendMessage(
         activeConversationId,
-        { text: trimmed },
+        { text: trimmedText },
         currentUser
       );
       setText('');
-    } catch (e) {
-      // Silent fail for now
-      console.error('Failed to send message', e);
+    } catch (error) {
+      console.error('Failed to send message:', error);
     }
   };
 
+  const activeConversation = conversations.find(
+    (conv) => conv.id === activeConversationId
+  );
+
+  // Show restriction banner for unauthenticated users
+  if (!canAccess) {
+    return (
+      <MessagesPageSEO>
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 text-center">
+              <h1 className="mb-4 font-bold text-3xl text-primary-800">
+                Zprávy
+              </h1>
+              <p className="mx-auto max-w-3xl text-lg text-primary-700">
+                Komunikujte s ostatními uživateli, pracovníky a prodejci vozidel
+              </p>
+            </div>
+
+            <GuestRestrictionBanner
+              actionType="both"
+              message="Pro přístup k zprávám a komunikaci s ostatními uživateli se musíte přihlásit nebo zaregistrovat."
+              title="Messenger je pouze pro přihlášené uživatele"
+            />
+          </div>
+        </div>
+      </MessagesPageSEO>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-4 md:grid-cols-3">
-          {/* Conversations list */}
-          <div className="rounded-lg border bg-white p-4 shadow-sm">
-            <h2 className="mb-3 font-semibold text-gray-900">Inbox</h2>
-            <div className="-mx-4 divide-y">
-              {conversations.map((c) => {
-                const isActive = c.id === activeConversationId;
-                return (
+    <MessagesPageSEO>
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <h1 className="mb-4 font-bold text-3xl text-primary-800">Zprávy</h1>
+            <p className="mx-auto max-w-3xl text-lg text-primary-700">
+              Komunikujte s ostatními uživateli, pracovníky a prodejci vozidel
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {/* Conversations list */}
+            <div className="rounded-lg border bg-white shadow-sm">
+              <div className="border-gray-100 border-b p-4">
+                <div className="font-semibold text-gray-900">Konverzace</div>
+              </div>
+              <div className="max-h-[420px] overflow-y-auto">
+                {conversations.map((c) => (
                   <button
-                    className={`block w-full px-4 py-3 text-left hover:bg-gray-50 ${isActive ? 'bg-primary-50' : ''}`}
+                    className={`w-full border-gray-100 border-b p-4 text-left transition-colors hover:bg-gray-50 ${
+                      c.id === activeConversationId ? 'bg-primary-50' : ''
+                    }`}
                     key={c.id}
                     onClick={() => setActiveConversationId(c.id)}
                     type="button"
@@ -232,82 +287,82 @@ function MessagesPage() {
                       {c.lastMessage || '—'}
                     </div>
                   </button>
-                );
-              })}
-              {conversations.length === 0 && (
-                <div className="px-4 py-6 text-center text-gray-500 text-sm">
-                  No conversations yet.
+                ))}
+                {conversations.length === 0 && (
+                  <div className="px-4 py-6 text-center text-gray-500 text-sm">
+                    No conversations yet.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Message thread */}
+            <div className="flex min-h-[420px] flex-col rounded-lg border bg-white shadow-sm md:col-span-2">
+              {activeConversation ? (
+                <>
+                  {/* Header */}
+                  <div className="border-gray-100 border-b p-4">
+                    <div className="font-semibold text-gray-900">
+                      {getConversationTitle(activeConversation.id)}
+                    </div>
+                  </div>
+
+                  {/* Messages list */}
+                  <div
+                    className="flex-1 space-y-2 overflow-y-auto p-4"
+                    ref={listRef}
+                  >
+                    {messages.map((m) => {
+                      const mine = m.senderId === currentUser?.uid;
+                      return (
+                        <div
+                          className={`flex ${mine ? 'justify-end' : 'justify-start'}`}
+                          key={m.id}
+                        >
+                          <div
+                            className={`max-w-[75%] rounded-lg px-3 py-2 text-sm ${mine ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-900'}`}
+                          >
+                            <div>{m.text}</div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    {messages.length === 0 && (
+                      <div className="py-8 text-center text-gray-500 text-sm">
+                        No messages yet.
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Composer */}
+                  <div className="border-gray-100 border-t p-3">
+                    <div className="flex gap-2">
+                      <FormInput
+                        aria-label="Type a message"
+                        onChange={(e) => setText(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            void handleSend();
+                          }
+                        }}
+                        placeholder="Type a message..."
+                        value={text}
+                      />
+                      <Button onClick={handleSend}>Send</Button>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-1 items-center justify-center p-8 text-gray-600">
+                  Select a conversation…
                 </div>
               )}
             </div>
           </div>
-
-          {/* Message thread */}
-          <div className="flex min-h-[420px] flex-col rounded-lg border bg-white shadow-sm md:col-span-2">
-            {activeConversation ? (
-              <>
-                {/* Header */}
-                <div className="border-gray-100 border-b p-4">
-                  <div className="font-semibold text-gray-900">
-                    {getConversationTitle(activeConversation.id)}
-                  </div>
-                </div>
-
-                {/* Messages list */}
-                <div
-                  className="flex-1 space-y-2 overflow-y-auto p-4"
-                  ref={listRef}
-                >
-                  {messages.map((m) => {
-                    const mine = m.senderId === currentUser?.uid;
-                    return (
-                      <div
-                        className={`flex ${mine ? 'justify-end' : 'justify-start'}`}
-                        key={m.id}
-                      >
-                        <div
-                          className={`max-w-[75%] rounded-lg px-3 py-2 text-sm ${mine ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-900'}`}
-                        >
-                          <div>{m.text}</div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                  {messages.length === 0 && (
-                    <div className="py-8 text-center text-gray-500 text-sm">
-                      No messages yet.
-                    </div>
-                  )}
-                </div>
-
-                {/* Composer */}
-                <div className="border-gray-100 border-t p-3">
-                  <div className="flex gap-2">
-                    <FormInput
-                      aria-label="Type a message"
-                      onChange={(e) => setText(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' && !e.shiftKey) {
-                          e.preventDefault();
-                          void handleSend();
-                        }
-                      }}
-                      placeholder="Type a message..."
-                      value={text}
-                    />
-                    <Button onClick={handleSend}>Send</Button>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <div className="flex flex-1 items-center justify-center p-8 text-gray-600">
-                Select a conversation…
-              </div>
-            )}
-          </div>
         </div>
       </div>
-    </div>
+    </MessagesPageSEO>
   );
 }
 

@@ -11,6 +11,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { PrivacyPolicyPageSEO } from '../seo/seo-wrapper';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
@@ -165,205 +166,210 @@ const PrivacyPolicyPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-        <div className="container mx-auto px-4 py-16">
-          <div className="mx-auto max-w-4xl text-center">
-            <Badge
-              className="mb-4 bg-white text-primary-800"
-              variant="secondary"
-            >
-              {t('privacy.hero.badge', 'Ochrana osobních údajů')}
-            </Badge>
-            <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-              {t('privacy.hero.title', 'Ochrana osobních údajů')}
-            </h1>
-            <p className="text-primary-100 text-xl md:text-2xl">
-              {t(
-                'privacy.hero.subtitle',
-                'Informace o tom, jak chráníme a zpracováváme vaše údaje'
-              )}
-            </p>
-            <div className="mt-6 text-primary-200">
-              {t('privacy.hero.lastUpdated', 'Poslední aktualizace')}:{' '}
-              {lastUpdated}
+    <PrivacyPolicyPageSEO>
+      <div className="min-h-screen bg-gray-50">
+        {/* Hero Section */}
+        <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+          <div className="container mx-auto px-4 py-16">
+            <div className="mx-auto max-w-4xl text-center">
+              <Badge
+                className="mb-4 bg-white text-primary-800"
+                variant="secondary"
+              >
+                {t('privacy.hero.badge', 'Ochrana osobních údajů')}
+              </Badge>
+              <h1 className="mb-6 font-bold text-4xl md:text-6xl">
+                {t('privacy.hero.title', 'Ochrana osobních údajů')}
+              </h1>
+              <p className="text-primary-100 text-xl md:text-2xl">
+                {t(
+                  'privacy.hero.subtitle',
+                  'Informace o tom, jak chráníme a zpracováváme vaše údaje'
+                )}
+              </p>
+              <div className="mt-6 text-primary-200">
+                {t('privacy.hero.lastUpdated', 'Poslední aktualizace')}:{' '}
+                {lastUpdated}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="container mx-auto px-4 py-16">
-        {/* Introduction */}
-        <div className="mx-auto mb-16 max-w-4xl">
-          <Card>
-            <CardContent className="p-8">
-              <div className="mb-6 flex items-start gap-4">
-                <Shield className="mt-1 h-8 w-8 text-primary-600" />
-                <div>
-                  <h2 className="mb-4 font-bold text-2xl text-gray-900">
-                    {t('privacy.introduction.title', 'Úvod')}
-                  </h2>
-                  <p className="mb-4 text-gray-600">
-                    {t(
-                      'privacy.introduction.description',
-                      "BackpackerPortal (dále jen 'my', 'nás', 'naše') se zavazuje chránit vaše soukromí a osobní údaje. Tato politika ochrany osobních údajů vysvětluje, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy."
-                    )}
-                  </p>
-                  <p className="text-gray-600">
-                    {t(
-                      'privacy.introduction.gdpr',
-                      'Tato politika je v souladu s Nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a dalšími platnými právními předpisy o ochraně osobních údajů.'
-                    )}
-                  </p>
+        <div className="container mx-auto px-4 py-16">
+          {/* Introduction */}
+          <div className="mx-auto mb-16 max-w-4xl">
+            <Card>
+              <CardContent className="p-8">
+                <div className="mb-6 flex items-start gap-4">
+                  <Shield className="mt-1 h-8 w-8 text-primary-600" />
+                  <div>
+                    <h2 className="mb-4 font-bold text-2xl text-gray-900">
+                      {t('privacy.introduction.title', 'Úvod')}
+                    </h2>
+                    <p className="mb-4 text-gray-600">
+                      {t(
+                        'privacy.introduction.description',
+                        "BackpackerPortal (dále jen 'my', 'nás', 'naše') se zavazuje chránit vaše soukromí a osobní údaje. Tato politika ochrany osobních údajů vysvětluje, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy."
+                      )}
+                    </p>
+                    <p className="text-gray-600">
+                      {t(
+                        'privacy.introduction.gdpr',
+                        'Tato politika je v souladu s Nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a dalšími platnými právními předpisy o ochraně osobních údajů.'
+                      )}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              </CardContent>
+            </Card>
+          </div>
 
-        {/* Main Sections */}
-        <div className="mx-auto max-w-6xl space-y-8">
-          {sections.map((section, index) => (
-            <Card key={index}>
+          {/* Main Sections */}
+          <div className="mx-auto max-w-6xl space-y-8">
+            {sections.map((section, index) => (
+              <Card key={index}>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    {section.icon}
+                    {section.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {section.content.map((item, itemIndex) => (
+                      <li className="flex items-start gap-3" key={itemIndex}>
+                        <div className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary-600" />
+                        <span className="text-gray-700">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Cookies Section */}
+          <div className="mx-auto mt-16 max-w-4xl">
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
-                  {section.icon}
-                  {section.title}
+                  <FileText className="h-6 w-6 text-primary-600" />
+                  {t('privacy.cookies.title', 'Cookies a podobné technologie')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-3">
-                  {section.content.map((item, itemIndex) => (
-                    <li className="flex items-start gap-3" key={itemIndex}>
-                      <div className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary-600" />
-                      <span className="text-gray-700">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Cookies Section */}
-        <div className="mx-auto mt-16 max-w-4xl">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3">
-                <FileText className="h-6 w-6 text-primary-600" />
-                {t('privacy.cookies.title', 'Cookies a podobné technologie')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <p className="text-gray-700">
-                  {t(
-                    'privacy.cookies.description',
-                    'Používáme cookies a podobné technologie pro zlepšení vašeho uživatelského zážitku, analýzu používání našich služeb a personalizaci obsahu.'
-                  )}
-                </p>
-                <div className="grid gap-4 md:grid-cols-3">
-                  <div className="rounded-lg bg-blue-50 p-4">
-                    <h4 className="mb-2 font-semibold text-blue-900">
-                      {t('privacy.cookies.essential.title', 'Nezbytné cookies')}
-                    </h4>
-                    <p className="text-blue-700 text-sm">
-                      {t(
-                        'privacy.cookies.essential.description',
-                        'Potřebné pro základní funkce platformy'
-                      )}
-                    </p>
-                  </div>
-                  <div className="rounded-lg bg-green-50 p-4">
-                    <h4 className="mb-2 font-semibold text-green-900">
-                      {t(
-                        'privacy.cookies.analytics.title',
-                        'Analytické cookies'
-                      )}
-                    </h4>
-                    <p className="text-green-700 text-sm">
-                      {t(
-                        'privacy.cookies.analytics.description',
-                        'Pomáhají nám pochopit, jak používáte platformu'
-                      )}
-                    </p>
-                  </div>
-                  <div className="rounded-lg bg-purple-50 p-4">
-                    <h4 className="mb-2 font-semibold text-purple-900">
-                      {t(
-                        'privacy.cookies.marketing.title',
-                        'Marketingové cookies'
-                      )}
-                    </h4>
-                    <p className="text-purple-700 text-sm">
-                      {t(
-                        'privacy.cookies.marketing.description',
-                        'Používáme je pro personalizaci reklam'
-                      )}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Contact Information */}
-        <div className="mx-auto mt-16 max-w-4xl">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                {t(
-                  'privacy.contact.title',
-                  'Kontakt pro otázky ohledně ochrany osobních údajů'
-                )}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="mb-6 text-gray-700">
-                {t(
-                  'privacy.contact.description',
-                  'Máte-li jakékoliv otázky ohledně této politiky ochrany osobních údajů nebo chcete uplatnit svá práva, neváhejte nás kontaktovat:'
-                )}
-              </p>
-              <div className="grid gap-6 md:grid-cols-2">
-                {contactInfo.map((info, index) => (
-                  <div className="flex items-center gap-3" key={index}>
-                    {info.icon}
-                    <div>
-                      <h4 className="font-semibold text-gray-900">
-                        {info.title}
+                <div className="space-y-4">
+                  <p className="text-gray-700">
+                    {t(
+                      'privacy.cookies.description',
+                      'Používáme cookies a podobné technologie pro zlepšení vašeho uživatelského zážitku, analýzu používání našich služeb a personalizaci obsahu.'
+                    )}
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    <div className="rounded-lg bg-blue-50 p-4">
+                      <h4 className="mb-2 font-semibold text-blue-900">
+                        {t(
+                          'privacy.cookies.essential.title',
+                          'Nezbytné cookies'
+                        )}
                       </h4>
-                      <p className="text-primary-600">{info.value}</p>
+                      <p className="text-blue-700 text-sm">
+                        {t(
+                          'privacy.cookies.essential.description',
+                          'Potřebné pro základní funkce platformy'
+                        )}
+                      </p>
+                    </div>
+                    <div className="rounded-lg bg-green-50 p-4">
+                      <h4 className="mb-2 font-semibold text-green-900">
+                        {t(
+                          'privacy.cookies.analytics.title',
+                          'Analytické cookies'
+                        )}
+                      </h4>
+                      <p className="text-green-700 text-sm">
+                        {t(
+                          'privacy.cookies.analytics.description',
+                          'Pomáhají nám pochopit, jak používáte platformu'
+                        )}
+                      </p>
+                    </div>
+                    <div className="rounded-lg bg-purple-50 p-4">
+                      <h4 className="mb-2 font-semibold text-purple-900">
+                        {t(
+                          'privacy.cookies.marketing.title',
+                          'Marketingové cookies'
+                        )}
+                      </h4>
+                      <p className="text-purple-700 text-sm">
+                        {t(
+                          'privacy.cookies.marketing.description',
+                          'Používáme je pro personalizaci reklam'
+                        )}
+                      </p>
                     </div>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
 
-        {/* Updates Notice */}
-        <div className="mx-auto mt-16 max-w-4xl">
-          <Card>
-            <CardContent className="p-6">
-              <div className="text-center">
-                <h3 className="mb-3 font-semibold text-gray-900 text-lg">
-                  {t('privacy.updates.title', 'Aktualizace této politiky')}
-                </h3>
-                <p className="text-gray-600">
+          {/* Contact Information */}
+          <div className="mx-auto mt-16 max-w-4xl">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-2xl">
                   {t(
-                    'privacy.updates.description',
-                    'Tuto politiku můžeme čas od času aktualizovat. O významných změnách vás budeme informovat e-mailem nebo oznámením na platformě.'
+                    'privacy.contact.title',
+                    'Kontakt pro otázky ohledně ochrany osobních údajů'
+                  )}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-6 text-gray-700">
+                  {t(
+                    'privacy.contact.description',
+                    'Máte-li jakékoliv otázky ohledně této politiky ochrany osobních údajů nebo chcete uplatnit svá práva, neváhejte nás kontaktovat:'
                   )}
                 </p>
-              </div>
-            </CardContent>
-          </Card>
+                <div className="grid gap-6 md:grid-cols-2">
+                  {contactInfo.map((info, index) => (
+                    <div className="flex items-center gap-3" key={index}>
+                      {info.icon}
+                      <div>
+                        <h4 className="font-semibold text-gray-900">
+                          {info.title}
+                        </h4>
+                        <p className="text-primary-600">{info.value}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Updates Notice */}
+          <div className="mx-auto mt-16 max-w-4xl">
+            <Card>
+              <CardContent className="p-6">
+                <div className="text-center">
+                  <h3 className="mb-3 font-semibold text-gray-900 text-lg">
+                    {t('privacy.updates.title', 'Aktualizace této politiky')}
+                  </h3>
+                  <p className="text-gray-600">
+                    {t(
+                      'privacy.updates.description',
+                      'Tuto politiku můžeme čas od času aktualizovat. O významných změnách vás budeme informovat e-mailem nebo oznámením na platformě.'
+                    )}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
-    </div>
+    </PrivacyPolicyPageSEO>
   );
 };
 

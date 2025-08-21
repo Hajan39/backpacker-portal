@@ -105,6 +105,24 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
     checkExistingConsents();
   }, [checkExistingConsents]);
 
+  // Fallback method to store consents locally
+  const storeConsentsLocally = useCallback(
+    (consents: Record<ConsentType, boolean>): void => {
+      try {
+        const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
+        const consentData = {
+          consents,
+          timestamp: new Date().toISOString(),
+          userId: currentUser?.uid || 'anonymous',
+        };
+        localStorage.setItem(storageKey, JSON.stringify(consentData));
+        console.log('Consents stored locally as fallback:', consentData);
+      } catch (error) {
+        console.error('Failed to store consents locally:', error);
+      }
+    },
+    [currentUser]
+  );
   const handleConsentChange = useCallback(
     (consentType: ConsentType, value: boolean) => {
       setConsents((prev) => ({
@@ -259,7 +277,13 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
         setLoading(false);
       }
     },
-    [currentUser, showError, showSuccess, onConsentChange]
+    [
+      currentUser,
+      showError,
+      showSuccess,
+      onConsentChange, // Store preferences locally as fallback
+      storeConsentsLocally,
+    ]
   );
   const handleAcceptEssential = useCallback(() => {
     const essentialOnly = {
@@ -374,25 +398,6 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       setLoading(false);
     }
   }, [currentUser, failedConsents, showError, showSuccess, consents]);
-
-  // Fallback method to store consents locally
-  const storeConsentsLocally = useCallback(
-    (consents: Record<ConsentType, boolean>): void => {
-      try {
-        const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
-        const consentData = {
-          consents,
-          timestamp: new Date().toISOString(),
-          userId: currentUser?.uid || 'anonymous',
-        };
-        localStorage.setItem(storageKey, JSON.stringify(consentData));
-        console.log('Consents stored locally as fallback:', consentData);
-      } catch (error) {
-        console.error('Failed to store consents locally:', error);
-      }
-    },
-    [currentUser]
-  );
 
   const getConsentDescription = useCallback(
     (consentType: ConsentType): string => {

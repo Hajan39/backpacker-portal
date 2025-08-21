@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
 import type React from 'react';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../contexts/auth/auth-context';
 import { useJobs } from '../../../contexts/jobs/jobs-context';
@@ -45,7 +45,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
     Record<string, string>
   >({});
 
-  const validateForm = (): boolean => {
+  const validateForm = useCallback((): boolean => {
     const errors: Record<string, string> = {};
 
     if (!formData.title.trim()) {
@@ -78,7 +78,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
 
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
-  };
+  }, [formData]);
 
   const handleInputChange = (
     e: React.ChangeEvent<
@@ -115,35 +115,46 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
     setFormData((prev) => ({ ...prev, tags: sanitizedTags }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
 
-    if (!validateForm()) {
-      return;
-    }
-
-    try {
-      const newJob = await createJob(formData, currentUser, profile);
-
-      if (newJob) {
-        if (onSuccess) {
-          onSuccess();
-        } else {
-          navigate({ to: '/jobs' });
-        }
+      if (!validateForm()) {
+        return;
       }
-    } catch (err) {
-      console.error('Failed to create job:', err);
-    }
-  };
 
-  const handleCancel = () => {
+      try {
+        const newJob = await createJob(formData, currentUser, profile);
+
+        if (newJob) {
+          if (onSuccess) {
+            onSuccess();
+          } else {
+            navigate({ to: '/jobs' });
+          }
+        }
+      } catch (err) {
+        console.error('Failed to create job:', err);
+      }
+    },
+    [
+      createJob,
+      formData,
+      currentUser,
+      profile,
+      onSuccess,
+      navigate,
+      validateForm,
+    ]
+  );
+
+  const handleCancel = useCallback(() => {
     if (onCancel) {
       onCancel();
     } else {
       navigate({ to: '/jobs' });
     }
-  };
+  }, [onCancel, navigate]);
 
   return (
     <div className="mx-auto max-w-2xl">

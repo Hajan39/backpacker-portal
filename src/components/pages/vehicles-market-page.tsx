@@ -6,6 +6,7 @@ import { useAuth } from '../../contexts/auth/auth-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { Vehicle, VehicleListing } from '../../types/vehicles';
 import { canCreate, canInteract } from '../../utils/auth-utils';
+import { VehiclesPageSEO } from '../seo/seo-wrapper';
 
 const VehiclesMarketPage: React.FC = () => {
   const { t } = useTranslation();
@@ -62,85 +63,91 @@ const VehiclesMarketPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="font-semibold text-2xl text-gray-900">
-            {t('vehicles.market.title', 'Vehicle Market')}
-          </h1>
-          {canCreateVehicles && (
-            <Link
-              className="inline-flex items-center rounded-md bg-primary-500 px-4 py-2 text-white hover:bg-primary-600"
-              to="/vehicles/create"
-            >
-              {t('vehicles.actions.create', 'Add vehicle')}
-            </Link>
-          )}
-        </div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {listings.map((listing) => {
-            const vehicle = vehicleById[listing.vehicleId];
-            const photos = vehicle?.photos ?? [];
-            const mainPhoto = photos[0];
-            return (
-              <div
-                className="rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md"
-                key={listing.id}
+    <VehiclesPageSEO>
+      <div className="min-h-screen bg-gray-50 py-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 flex items-center justify-between">
+            <h1 className="font-semibold text-2xl text-gray-900">
+              {t('vehicles.market.title', 'Vehicle Market')}
+            </h1>
+            {canCreateVehicles && (
+              <Link
+                className="inline-flex items-center rounded-md bg-primary-500 px-4 py-2 text-white hover:bg-primary-600"
+                to="/vehicles/create"
               >
-                {mainPhoto && (
-                  <img
-                    alt={vehicle?.title ?? 'Vehicle'}
-                    className="mb-3 aspect-video w-full rounded-md object-cover"
-                    src={mainPhoto}
-                  />
-                )}
-                <div className="flex items-start justify-between">
-                  <div className="font-medium text-gray-900 text-lg">
-                    {listing.currency} {listing.price.toLocaleString()}
+                {t('vehicles.actions.create', 'Add vehicle')}
+              </Link>
+            )}
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {listings.map((listing) => {
+              const vehicle = vehicleById[listing.vehicleId];
+              const photos = vehicle?.photos ?? [];
+              const mainPhoto = photos[0];
+              return (
+                <div
+                  className="rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md"
+                  key={listing.id}
+                >
+                  {mainPhoto && (
+                    <img
+                      alt={vehicle?.title ?? 'Vehicle'}
+                      className="mb-3 aspect-video w-full rounded-md object-cover"
+                      src={mainPhoto}
+                    />
+                  )}
+                  <div className="flex items-start justify-between">
+                    <div className="font-medium text-gray-900 text-lg">
+                      {listing.currency} {listing.price.toLocaleString()}
+                    </div>
+                    <span className="rounded-full bg-primary-100 px-2 py-0.5 font-medium text-primary-800 text-xs">
+                      {listing.status}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-primary-100 px-2 py-0.5 font-medium text-primary-800 text-xs">
-                    {listing.status}
-                  </span>
+                  <div className="mt-2 text-gray-600 text-sm">
+                    {vehicle?.title ??
+                      t('vehicles.market.listingId', 'Listing')}
+                    : {listing.id}
+                  </div>
+                  {photos.length > 1 && (
+                    <div className="mt-3 flex gap-2">
+                      {photos.slice(1, 5).map((p) => (
+                        <img
+                          alt="thumb"
+                          className="h-12 w-16 rounded object-cover ring-1 ring-gray-200"
+                          key={p}
+                          src={p}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  {vehicle && (
+                    <div className="mt-4">
+                      {canInteractWithVehicles ? (
+                        <Link
+                          className="inline-flex w-full items-center justify-center rounded-md border border-primary-300 px-3 py-2 text-primary-700 hover:bg-primary-50"
+                          params={{ vehicleId: vehicle.id }}
+                          to="/vehicles/$vehicleId"
+                        >
+                          {t('vehicles.market.viewDetails', 'View Details')}
+                        </Link>
+                      ) : (
+                        <div className="rounded border border-gray-200 p-2 text-center text-gray-500 text-sm">
+                          {t(
+                            'vehicles.loginRequired',
+                            'Sign in to view details'
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
-                <div className="mt-2 text-gray-600 text-sm">
-                  {vehicle?.title ?? t('vehicles.market.listingId', 'Listing')}:{' '}
-                  {listing.id}
-                </div>
-                {photos.length > 1 && (
-                  <div className="mt-3 flex gap-2">
-                    {photos.slice(1, 5).map((p) => (
-                      <img
-                        alt="thumb"
-                        className="h-12 w-16 rounded object-cover ring-1 ring-gray-200"
-                        key={p}
-                        src={p}
-                      />
-                    ))}
-                  </div>
-                )}
-                {vehicle && (
-                  <div className="mt-4">
-                    {canInteractWithVehicles ? (
-                      <Link
-                        className="inline-flex w-full items-center justify-center rounded-md border border-primary-300 px-3 py-2 text-primary-700 hover:bg-primary-50"
-                        params={{ vehicleId: vehicle.id }}
-                        to="/vehicles/$vehicleId"
-                      >
-                        {t('vehicles.market.viewDetails', 'View Details')}
-                      </Link>
-                    ) : (
-                      <div className="rounded border border-gray-200 p-2 text-center text-gray-500 text-sm">
-                        {t('vehicles.loginRequired', 'Sign in to view details')}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
-    </div>
+    </VehiclesPageSEO>
   );
 };
 

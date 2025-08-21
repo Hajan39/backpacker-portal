@@ -10,6 +10,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { AboutPageSEO } from '../seo/seo-wrapper';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
@@ -110,131 +111,133 @@ const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+    <AboutPageSEO>
+      <div className="min-h-screen bg-gray-50">
+        {/* Hero Section */}
+        <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+          <div className="container mx-auto px-4 py-16">
+            <div className="mx-auto max-w-4xl text-center">
+              <Badge
+                className="mb-4 bg-white text-primary-800"
+                variant="secondary"
+              >
+                {t('about.hero.badge', 'O nás')}
+              </Badge>
+              <h1 className="mb-6 font-bold text-4xl md:text-6xl">
+                {t('about.hero.title', 'BackpackerPortal')}
+              </h1>
+              <p className="mb-8 text-primary-100 text-xl md:text-2xl">
+                {t(
+                  'about.hero.subtitle',
+                  'Vaše brána k práci, vozidlům a komunitě cestovatelů po celém světě'
+                )}
+              </p>
+              <p className="text-lg text-primary-200">
+                {t(
+                  'about.hero.description',
+                  'Spojujeme cestovatele s příležitostmi, které mění životy a otevírají nové obzory.'
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Mission Section */}
         <div className="container mx-auto px-4 py-16">
-          <div className="mx-auto max-w-4xl text-center">
-            <Badge
-              className="mb-4 bg-white text-primary-800"
-              variant="secondary"
-            >
-              {t('about.hero.badge', 'O nás')}
-            </Badge>
-            <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-              {t('about.hero.title', 'BackpackerPortal')}
-            </h1>
-            <p className="mb-8 text-primary-100 text-xl md:text-2xl">
+          <div className="mx-auto mb-16 max-w-3xl text-center">
+            <h2 className="mb-6 font-bold text-3xl text-gray-900 md:text-4xl">
+              {t('about.mission.title', 'Naše mise')}
+            </h2>
+            <p className="text-gray-600 text-lg">
               {t(
-                'about.hero.subtitle',
-                'Vaše brána k práci, vozidlům a komunitě cestovatelů po celém světě'
-              )}
-            </p>
-            <p className="text-lg text-primary-200">
-              {t(
-                'about.hero.description',
-                'Spojujeme cestovatele s příležitostmi, které mění životy a otevírají nové obzory.'
+                'about.mission.description',
+                'Chceme umožnit každému cestovateli najít práci, dopravu a komunitu kdekoli na světě. Věříme, že cestování by mělo být dostupné, bezpečné a obohacující pro všechny.'
               )}
             </p>
           </div>
-        </div>
-      </div>
 
-      {/* Mission Section */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <h2 className="mb-6 font-bold text-3xl text-gray-900 md:text-4xl">
-            {t('about.mission.title', 'Naše mise')}
-          </h2>
-          <p className="text-gray-600 text-lg">
-            {t(
-              'about.mission.description',
-              'Chceme umožnit každému cestovateli najít práci, dopravu a komunitu kdekoli na světě. Věříme, že cestování by mělo být dostupné, bezpečné a obohacující pro všechny.'
-            )}
-          </p>
-        </div>
-
-        {/* Features Grid */}
-        <div className="mb-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature, index) => (
-            <Card
-              className="text-center transition-shadow hover:shadow-lg"
-              key={index}
-            >
-              <CardHeader>
-                <div className="mx-auto mb-4">{feature.icon}</div>
-                <CardTitle className="text-lg">{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">{feature.description}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Stats Section */}
-        <div className="mb-16 rounded-2xl bg-white p-8 shadow-lg">
-          <h3 className="mb-8 text-center font-bold text-2xl text-gray-900">
-            {t('about.stats.title', 'Naše čísla')}
-          </h3>
-          <div className="grid gap-8 md:grid-cols-4">
-            {stats.map((stat, index) => (
-              <div className="text-center" key={index}>
-                <div className="mb-3 flex justify-center">{stat.icon}</div>
-                <div className="mb-2 font-bold text-3xl text-primary-600">
-                  {stat.value}
-                </div>
-                <div className="text-gray-600">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Values Section */}
-        <div className="mb-16 text-center">
-          <h3 className="mb-8 font-bold text-3xl text-gray-900">
-            {t('about.values.title', 'Naše hodnoty')}
-          </h3>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {values.map((value, index) => (
+          {/* Features Grid */}
+          <div className="mb-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {features.map((feature) => (
               <Card
                 className="text-center transition-shadow hover:shadow-lg"
-                key={index}
+                key={`feature-${feature.title}-${feature.description}`}
               >
                 <CardHeader>
-                  <div className="mx-auto mb-4">{value.icon}</div>
-                  <CardTitle className="text-lg">{value.title}</CardTitle>
+                  <div className="mx-auto mb-4">{feature.icon}</div>
+                  <CardTitle className="text-lg">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-600">{value.description}</p>
+                  <p className="text-gray-600">{feature.description}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
-        </div>
 
-        {/* Story Section */}
-        <div className="rounded-2xl bg-white p-8 shadow-lg">
-          <div className="mx-auto max-w-4xl text-center">
-            <h3 className="mb-6 font-bold text-3xl text-gray-900">
-              {t('about.story.title', 'Náš příběh')}
+          {/* Stats Section */}
+          <div className="mb-16 rounded-2xl bg-white p-8 shadow-lg">
+            <h3 className="mb-8 text-center font-bold text-2xl text-gray-900">
+              {t('about.stats.title', 'Naše čísla')}
             </h3>
-            <p className="mb-6 text-gray-600 text-lg">
-              {t(
-                'about.story.description',
-                'BackpackerPortal vznikl z touhy po tom, aby cestování bylo dostupnější a jednodušší. Jako bývalí cestovatelé jsme zažili problémy s hledáním práce, dopravy a spojení s místní komunitou.'
-              )}
-            </p>
-            <p className="text-gray-600 text-lg">
-              {t(
-                'about.story.vision',
-                'Dnes budujeme platformu, která tyto problémy řeší a umožňuje každému cestovateli žít svůj sen o dobrodružství a objevování.'
-              )}
-            </p>
+            <div className="grid gap-8 md:grid-cols-4">
+              {stats.map((stat, index) => (
+                <div className="text-center" key={`stat-${index}`}>
+                  <div className="mb-3 flex justify-center">{stat.icon}</div>
+                  <div className="mb-2 font-bold text-3xl text-primary-600">
+                    {stat.value}
+                  </div>
+                  <div className="text-gray-600">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Values Section */}
+          <div className="mb-16 text-center">
+            <h3 className="mb-8 font-bold text-3xl text-gray-900">
+              {t('about.values.title', 'Naše hodnoty')}
+            </h3>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {values.map((value, index) => (
+                <Card
+                  className="text-center transition-shadow hover:shadow-lg"
+                  key={`value-${index}`}
+                >
+                  <CardHeader>
+                    <div className="mx-auto mb-4">{value.icon}</div>
+                    <CardTitle className="text-lg">{value.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600">{value.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Story Section */}
+          <div className="rounded-2xl bg-white p-8 shadow-lg">
+            <div className="mx-auto max-w-4xl text-center">
+              <h3 className="mb-6 font-bold text-3xl text-gray-900">
+                {t('about.story.title', 'Náš příběh')}
+              </h3>
+              <p className="mb-6 text-gray-600 text-lg">
+                {t(
+                  'about.story.description',
+                  'BackpackerPortal vznikl z touhy po tom, aby cestování bylo dostupnější a jednodušší. Jako bývalí cestovatelé jsme zažili problémy s hledáním práce, dopravy a spojení s místní komunitou.'
+                )}
+              </p>
+              <p className="text-gray-600 text-lg">
+                {t(
+                  'about.story.vision',
+                  'Dnes budujeme platformu, která tyto problémy řeší a umožňuje každému cestovateli žít svůj sen o dobrodružství a objevování.'
+                )}
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </AboutPageSEO>
   );
 };
 

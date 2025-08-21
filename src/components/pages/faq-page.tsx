@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FAQPageSEO } from '../seo/seo-wrapper';
 import { Button, Modal } from '../ui';
 
 type FAQItem = {
@@ -325,184 +326,191 @@ const FAQPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-12 text-center">
-          <h1 className="mb-4 font-bold text-4xl text-gray-900 md:text-5xl">
-            {t('faq.page.title', 'FAQ & Plány')}
-          </h1>
-          <p className="mx-auto max-w-3xl text-gray-600 text-xl">
-            {t(
-              'faq.page.subtitle',
-              'Odpovědi na často kladené otázky a přehled plánovaných funkcí pro Backpacker Portal'
-            )}
-          </p>
-        </div>
-
-        {/* Category Tabs */}
-        <div className="mb-8 flex justify-center">
-          <div className="flex space-x-1 rounded-lg bg-white p-1 shadow-sm">
-            {[
-              { key: 'general', label: t('faq.categories.general', 'Obecné') },
-              { key: 'future', label: t('faq.categories.future', 'Budoucí') },
-              {
-                key: 'technical',
-                label: t('faq.categories.technical', 'Technické'),
-              },
-            ].map((category) => (
-              <button
-                className={`rounded-md px-4 py-2 font-medium text-sm transition-colors ${
-                  selectedCategory === category.key
-                    ? 'bg-blue-600 text-white'
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-                key={category.key}
-                onClick={() => setSelectedCategory(category.key as any)}
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* FAQ Content */}
-        <div className="mb-16">
-          <div className="grid gap-6 md:grid-cols-2">
-            {faqData
-              .filter((item) => item.category === selectedCategory)
-              .map((item) => (
-                <div
-                  className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
-                  key={item.id}
-                >
-                  <h3 className="mb-3 font-semibold text-gray-900 text-lg">
-                    {item.question}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">{item.answer}</p>
-                </div>
-              ))}
-          </div>
-        </div>
-
-        {/* Future Features */}
-        <div className="mb-16">
-          <div className="mb-8 text-center">
-            <h2 className="mb-4 font-bold text-3xl text-gray-900">
-              {t('faq.futureFeatures.title', 'Plánované funkce')}
-            </h2>
-            <p className="mx-auto max-w-2xl text-gray-600 text-xl">
+    <FAQPageSEO>
+      <div className="min-h-screen bg-gray-50 py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="mb-12 text-center">
+            <h1 className="mb-4 font-bold text-4xl text-gray-900 md:text-5xl">
+              {t('faq.page.title', 'FAQ & Plány')}
+            </h1>
+            <p className="mx-auto max-w-3xl text-gray-600 text-xl">
               {t(
-                'faq.futureFeatures.subtitle',
-                'Co připravujeme pro budoucí verze Backpacker Portal'
+                'faq.page.subtitle',
+                'Odpovědi na často kladené otázky a přehled plánovaných funkcí pro Backpacker Portal'
               )}
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {futureFeatures.map((feature) => (
-              <div
-                className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-                key={feature.id}
-              >
-                <div className="mb-4 flex items-center gap-3">
-                  <div className="text-blue-600">{feature.icon}</div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">
-                      {feature.title}
+          {/* Category Tabs */}
+          <div className="mb-8 flex justify-center">
+            <div className="flex space-x-1 rounded-lg bg-white p-1 shadow-sm">
+              {[
+                {
+                  key: 'general',
+                  label: t('faq.categories.general', 'Obecné'),
+                },
+                { key: 'future', label: t('faq.categories.future', 'Budoucí') },
+                {
+                  key: 'technical',
+                  label: t('faq.categories.technical', 'Technické'),
+                },
+              ].map((category) => (
+                <button
+                  className={`rounded-md px-4 py-2 font-medium text-sm transition-colors ${
+                    selectedCategory === category.key
+                      ? 'bg-blue-600 text-white'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                  key={category.key}
+                  onClick={() => setSelectedCategory(category.key as any)}
+                >
+                  {category.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* FAQ Content */}
+          <div className="mb-16">
+            <div className="grid gap-6 md:grid-cols-2">
+              {faqData
+                .filter((item) => item.category === selectedCategory)
+                .map((item) => (
+                  <div
+                    className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
+                    key={item.id}
+                  >
+                    <h3 className="mb-3 font-semibold text-gray-900 text-lg">
+                      {item.question}
                     </h3>
-                    <div className="flex gap-2">
-                      <span
-                        className={`rounded-full px-2 py-1 font-medium text-xs ${getStatusColor(
-                          feature.status
-                        )}`}
-                      >
-                        {t(`faq.status.${feature.status}`, feature.status)}
-                      </span>
-                      <span
-                        className={`rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(
-                          feature.priority
-                        )}`}
-                      >
-                        {t(
-                          `faq.priority.${feature.priority}`,
-                          feature.priority
-                        )}
-                      </span>
+                    <p className="text-gray-600 leading-relaxed">
+                      {item.answer}
+                    </p>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* Future Features */}
+          <div className="mb-16">
+            <div className="mb-8 text-center">
+              <h2 className="mb-4 font-bold text-3xl text-gray-900">
+                {t('faq.futureFeatures.title', 'Plánované funkce')}
+              </h2>
+              <p className="mx-auto max-w-2xl text-gray-600 text-xl">
+                {t(
+                  'faq.futureFeatures.subtitle',
+                  'Co připravujeme pro budoucí verze Backpacker Portal'
+                )}
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {futureFeatures.map((feature) => (
+                <div
+                  className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                  key={feature.id}
+                >
+                  <div className="mb-4 flex items-center gap-3">
+                    <div className="text-blue-600">{feature.icon}</div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">
+                        {feature.title}
+                      </h3>
+                      <div className="flex gap-2">
+                        <span
+                          className={`rounded-full px-2 py-1 font-medium text-xs ${getStatusColor(
+                            feature.status
+                          )}`}
+                        >
+                          {t(`faq.status.${feature.status}`, feature.status)}
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(
+                            feature.priority
+                          )}`}
+                        >
+                          {t(
+                            `faq.priority.${feature.priority}`,
+                            feature.priority
+                          )}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <p className="mb-4 text-gray-600 text-sm leading-relaxed">
-                  {feature.description}
-                </p>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-500">
-                    {t('faq.features.estimatedVersion', 'Verze')}:{' '}
-                    {feature.estimatedVersion}
-                  </span>
-                  <Clock className="h-4 w-4 text-gray-400" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Changelog Button */}
-        <div className="text-center">
-          <Button
-            className="bg-gray-800 hover:bg-gray-900"
-            onClick={() => setShowChangelog(true)}
-            size="lg"
-          >
-            <History className="mr-2 h-5 w-5" />
-            {t('faq.viewChangelog', 'Zobrazit Changelog')}
-          </Button>
-        </div>
-
-        {/* Changelog Modal */}
-        <Modal
-          onClose={() => setShowChangelog(false)}
-          open={showChangelog}
-          title="Changelog"
-        >
-          <div className="max-h-96 space-y-6 overflow-y-auto">
-            {changelog.map((entry) => (
-              <div
-                className="border-gray-200 border-b pb-4 last:border-b-0"
-                key={entry.version}
-              >
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <h3 className="font-semibold text-gray-900 text-lg">
-                      {entry.version}
-                    </h3>
-                    <span
-                      className={`rounded-full px-2 py-1 font-medium text-xs ${getTypeColor(
-                        entry.type
-                      )}`}
-                    >
-                      {t(`faq.changelog.${entry.type}`, entry.type)}
+                  <p className="mb-4 text-gray-600 text-sm leading-relaxed">
+                    {feature.description}
+                  </p>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-gray-500">
+                      {t('faq.features.estimatedVersion', 'Verze')}:{' '}
+                      {feature.estimatedVersion}
                     </span>
+                    <Clock className="h-4 w-4 text-gray-400" />
                   </div>
-                  <span className="text-gray-500 text-sm">{entry.date}</span>
                 </div>
-                <ul className="space-y-1">
-                  {entry.changes.map((change, index) => (
-                    <li
-                      className="flex items-start gap-2 text-gray-600 text-sm"
-                      key={index}
-                    >
-                      <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
-                      {change}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </Modal>
+
+          {/* Changelog Button */}
+          <div className="text-center">
+            <Button
+              className="bg-gray-800 hover:bg-gray-900"
+              onClick={() => setShowChangelog(true)}
+              size="lg"
+            >
+              <History className="mr-2 h-5 w-5" />
+              {t('faq.viewChangelog', 'Zobrazit Changelog')}
+            </Button>
+          </div>
+
+          {/* Changelog Modal */}
+          <Modal
+            onClose={() => setShowChangelog(false)}
+            open={showChangelog}
+            title="Changelog"
+          >
+            <div className="max-h-96 space-y-6 overflow-y-auto">
+              {changelog.map((entry) => (
+                <div
+                  className="border-gray-200 border-b pb-4 last:border-b-0"
+                  key={entry.version}
+                >
+                  <div className="mb-3 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <h3 className="font-semibold text-gray-900 text-lg">
+                        {entry.version}
+                      </h3>
+                      <span
+                        className={`rounded-full px-2 py-1 font-medium text-xs ${getTypeColor(
+                          entry.type
+                        )}`}
+                      >
+                        {t(`faq.changelog.${entry.type}`, entry.type)}
+                      </span>
+                    </div>
+                    <span className="text-gray-500 text-sm">{entry.date}</span>
+                  </div>
+                  <ul className="space-y-1">
+                    {entry.changes.map((change, index) => (
+                      <li
+                        className="flex items-start gap-2 text-gray-600 text-sm"
+                        key={index}
+                      >
+                        <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                        {change}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Modal>
+        </div>
       </div>
-    </div>
+    </FAQPageSEO>
   );
 };
 

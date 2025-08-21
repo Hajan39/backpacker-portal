@@ -183,31 +183,28 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     }
   }, []);
 
-  const getStatusColor = useCallback(
-    (status: FeedbackStatus) => {
-      switch (status) {
-        case 'submitted':
-          return 'text-blue-600 bg-blue-100';
-        case 'under-review':
-          return 'text-purple-600 bg-purple-100';
-        case 'planned':
-          return 'text-indigo-600 bg-indigo-100';
-        case 'in-progress':
-          return 'text-orange-600 bg-orange-100';
-        case 'testing':
-          return 'text-yellow-600 bg-yellow-100';
-        case 'completed':
-          return 'text-green-600 bg-green-100';
-        case 'rejected':
-          return 'text-red-600 bg-red-100';
-        case 'duplicate':
-          return 'text-gray-600 bg-gray-100';
-        default:
-          return 'text-gray-600 bg-gray-100';
-      }
-    },
-    [t]
-  );
+  const getStatusColor = useCallback((status: FeedbackStatus) => {
+    switch (status) {
+      case 'submitted':
+        return 'text-blue-600 bg-blue-100';
+      case 'under-review':
+        return 'text-purple-600 bg-purple-100';
+      case 'planned':
+        return 'text-indigo-600 bg-indigo-100';
+      case 'in-progress':
+        return 'text-orange-600 bg-orange-100';
+      case 'testing':
+        return 'text-yellow-600 bg-yellow-100';
+      case 'completed':
+        return 'text-green-600 bg-green-100';
+      case 'rejected':
+        return 'text-red-600 bg-red-100';
+      case 'duplicate':
+        return 'text-gray-600 bg-gray-100';
+      default:
+        return 'text-gray-600 bg-gray-100';
+    }
+  }, []);
 
   const getStatusLabel = useCallback(
     (status: FeedbackStatus) => {
