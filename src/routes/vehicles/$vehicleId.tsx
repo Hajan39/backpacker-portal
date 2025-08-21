@@ -90,7 +90,9 @@ function VehicleDetailPage() {
                       topicRef: { type: 'VEHICLE', id: vehicle.id },
                       participantIds: [vehicle.ownerId as string],
                     })
-                      .catch(() => {})
+                      .catch(() => {
+                        // no-op
+                      })
                       .finally(() => navigate({ to: '/messages' }));
                   } else {
                     navigate({ to: '/messages' });
@@ -109,8 +111,10 @@ function VehicleDetailPage() {
               <img
                 alt="vehicle"
                 className="w-full rounded-lg object-cover"
+                height="100%"
                 key={src}
                 src={src}
+                width="100%"
               />
             ))}
           </div>

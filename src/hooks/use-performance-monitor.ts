@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 type PerformanceMetrics = {
   domNodes: number;
@@ -31,24 +31,26 @@ export function usePerformanceMonitor(
   const intervalRef = useRef<NodeJS.Timeout>(null);
 
   // Count DOM nodes
-  const countDOMNodes = () => {
+  const countDOMNodes = useCallback(() => {
     if (typeof document !== 'undefined') {
       return document.querySelectorAll('*').length;
     }
     return 0;
-  };
+  }, []);
 
   // Get memory usage (if available)
-  const getMemoryUsage = () => {
+  const getMemoryUsage = useCallback(() => {
     if ('memory' in performance) {
-      const memory = (performance as any).memory;
+      const memory = (
+        performance as unknown as { memory: { usedJSHeapSize: number } }
+      ).memory;
       return Math.round(memory.usedJSHeapSize / 1024 / 1024); // MB
     }
     return 0;
-  };
+  }, []);
 
   // Measure render time
-  const measureRenderTime = () => {
+  const measureRenderTime = useCallback(() => {
     const start = performance.now();
     return new Promise<number>((resolve) => {
       requestAnimationFrame(() => {
@@ -56,10 +58,10 @@ export function usePerformanceMonitor(
         resolve(end - start);
       });
     });
-  };
+  }, []);
 
   // FPS counter
-  const updateFPS = () => {
+  const updateFPS = useCallback(() => {
     frameCountRef.current++;
     const currentTime = performance.now();
 
@@ -73,10 +75,10 @@ export function usePerformanceMonitor(
       return fps;
     }
     return metrics.fps;
-  };
+  }, [metrics.fps]);
 
   // Update metrics
-  const updateMetrics = async () => {
+  const updateMetrics = useCallback(async () => {
     const newMetrics: PerformanceMetrics = {
       domNodes: countDOMNodes(),
       memoryUsage: getMemoryUsage(),
@@ -87,7 +89,13 @@ export function usePerformanceMonitor(
 
     setMetrics(newMetrics);
     onMetricsUpdate?.(newMetrics);
-  };
+  }, [
+    countDOMNodes,
+    getMemoryUsage,
+    measureRenderTime,
+    onMetricsUpdate,
+    updateFPS,
+  ]);
 
   // Start monitoring
   useEffect(() => {
@@ -128,7 +136,7 @@ export function usePerformanceMonitor(
     },
   };
 
-  const getPerformanceStatus = () => {
+  const getPerformanceStatus = useCallback(() => {
     const status = {
       domNodes: 'good' as 'good' | 'warning' | 'critical',
       memoryUsage: 'good' as 'good' | 'warning' | 'critical',
@@ -157,9 +165,9 @@ export function usePerformanceMonitor(
     }
 
     return status;
-  };
+  }, [metrics.domNodes, metrics.fps, metrics.memoryUsage]);
 
-  const getOptimizationSuggestions = () => {
+  const getOptimizationSuggestions = useCallback(() => {
     const suggestions: string[] = [];
     const status = getPerformanceStatus();
 
@@ -186,7 +194,7 @@ export function usePerformanceMonitor(
     }
 
     return suggestions;
-  };
+  }, [getPerformanceStatus]);
 
   return {
     metrics,

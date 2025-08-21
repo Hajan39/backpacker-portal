@@ -93,7 +93,9 @@ export const MessagesService = {
     requireAuthentication(currentUser);
     if (!currentUser) {
       // Return a no-op unsubscribe function for unauthenticated users
-      return () => {};
+      return () => {
+        // no-op
+      };
     }
 
     const convsRef = collection(db, COLLECTIONS.CONVERSATIONS);

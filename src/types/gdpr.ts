@@ -8,7 +8,7 @@ export type GDPRConsent = {
   revokedAt?: Date;
   ipAddress?: string;
   userAgent?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, string>;
 };
 
 export type ConsentType =
@@ -42,7 +42,7 @@ export type DataRequest = {
   requestedAt: Date;
   completedAt?: Date;
   description?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, string>;
 };
 
 export type DataRequestType =

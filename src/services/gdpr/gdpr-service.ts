@@ -263,7 +263,7 @@ export class GDPRService {
   /**
    * Export user data (GDPR compliance)
    */
-  async exportUserData(userId: string): Promise<Record<string, any>> {
+  async exportUserData(userId: string): Promise<Record<string, unknown>> {
     // This would typically gather data from multiple collections
     // For now, we'll return a basic structure
     const consents = await this.getUserConsents(userId);

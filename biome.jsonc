@@ -21,7 +21,8 @@
         "useMaxParams": "off"
       },
       "suspicious": {
-        "noConsole": "off"
+        "noConsole": "off",
+        "noUnknownAtRules": "off"
       },
       "complexity": {
         "noForEach": "off",

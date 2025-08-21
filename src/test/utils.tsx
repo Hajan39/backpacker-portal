@@ -12,7 +12,7 @@ const customRender = (
 ) => render(ui, { wrapper: AllTheProviders, ...options });
 
 // Firebase mock utilities
-export const createMockFirebaseDoc = (data: any, id = 'test-id') => ({
+export const createMockFirebaseDoc = (data: unknown, id = 'test-id') => ({
   id,
   data: () => data,
   exists: () => true,
@@ -22,11 +22,11 @@ export const createMockFirebaseDoc = (data: any, id = 'test-id') => ({
   },
 });
 
-export const createMockFirebaseQuerySnapshot = (docs: any[]) => ({
+export const createMockFirebaseQuerySnapshot = (docs: unknown[]) => ({
   docs: docs.map((doc, index) => createMockFirebaseDoc(doc, `doc-${index}`)),
   empty: docs.length === 0,
   size: docs.length,
-  forEach: (callback: (doc: any) => void) => docs.forEach(callback),
+  forEach: (callback: (doc: unknown) => void) => docs.forEach(callback),
 });
 
 // Mock data factories
@@ -123,5 +123,4 @@ export const mockFirebaseError = (code: string, message: string) => ({
 });
 
 // Re-export everything from testing library
-export * from '@testing-library/react';
 export { customRender as render };

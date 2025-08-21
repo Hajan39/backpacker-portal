@@ -18,13 +18,13 @@ export type FileValidationResult = {
 };
 
 export type FileValidationError = {
-  code: FileValidationErrorCode;
+  code: keyof typeof FileValidationErrorCode;
   message: string;
   field?: string;
 };
 
 export type FileValidationWarning = {
-  code: FileValidationWarningCode;
+  code: keyof typeof FileValidationWarningCode;
   message: string;
   field?: string;
 };
@@ -44,7 +44,7 @@ export type UploadProgress = {
   bytesUploaded: number;
   totalBytes: number;
   percentage: number;
-  status: UploadStatus;
+  status: keyof typeof UploadStatus;
   error?: string;
   uploadedUrl?: string;
   thumbnailUrl?: string; // pro images
@@ -71,40 +71,40 @@ export type UploadedFile = {
   uploadedAt: Date;
   uploadedBy: string;
   malwareScanResult?: MalwareScanResult;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 };
 
 // Enums
-export enum FileValidationErrorCode {
-  FILE_TOO_LARGE = 'FILE_TOO_LARGE',
-  INVALID_FILE_TYPE = 'INVALID_FILE_TYPE',
-  INVALID_FILE_EXTENSION = 'INVALID_FILE_EXTENSION',
-  FILE_CORRUPTED = 'FILE_CORRUPTED',
-  MALWARE_DETECTED = 'MALWARE_DETECTED',
-  VIRUS_DETECTED = 'VIRUS_DETECTED',
-  TOO_MANY_FILES = 'TOO_MANY_FILES',
-  DUPLICATE_FILE = 'DUPLICATE_FILE',
-  UPLOAD_FAILED = 'UPLOAD_FAILED',
-  NETWORK_ERROR = 'NETWORK_ERROR',
-  PERMISSION_DENIED = 'PERMISSION_DENIED',
-}
+export const FileValidationErrorCode = {
+  FILE_TOO_LARGE: 'FILE_TOO_LARGE',
+  INVALID_FILE_TYPE: 'INVALID_FILE_TYPE',
+  INVALID_FILE_EXTENSION: 'INVALID_FILE_EXTENSION',
+  FILE_CORRUPTED: 'FILE_CORRUPTED',
+  MALWARE_DETECTED: 'MALWARE_DETECTED',
+  VIRUS_DETECTED: 'VIRUS_DETECTED',
+  TOO_MANY_FILES: 'TOO_MANY_FILES',
+  DUPLICATE_FILE: 'DUPLICATE_FILE',
+  UPLOAD_FAILED: 'UPLOAD_FAILED',
+  NETWORK_ERROR: 'NETWORK_ERROR',
+  PERMISSION_DENIED: 'PERMISSION_DENIED',
+} as const;
 
-export enum FileValidationWarningCode {
-  LARGE_FILE_SIZE = 'LARGE_FILE_SIZE',
-  UNCOMMON_FILE_TYPE = 'UNCOMMON_FILE_TYPE',
-  OLD_FILE = 'OLD_FILE',
-  COMPRESSION_RECOMMENDED = 'COMPRESSION_RECOMMENDED',
-}
+export const FileValidationWarningCode = {
+  LARGE_FILE_SIZE: 'LARGE_FILE_SIZE',
+  UNCOMMON_FILE_TYPE: 'UNCOMMON_FILE_TYPE',
+  OLD_FILE: 'OLD_FILE',
+  COMPRESSION_RECOMMENDED: 'COMPRESSION_RECOMMENDED',
+} as const;
 
-export enum UploadStatus {
-  PENDING = 'PENDING',
-  UPLOADING = 'UPLOADING',
-  PROCESSING = 'PROCESSING',
-  SCANNING = 'SCANNING',
-  COMPLETED = 'COMPLETED',
-  FAILED = 'FAILED',
-  CANCELLED = 'CANCELLED',
-}
+export const UploadStatus = {
+  PENDING: 'PENDING',
+  UPLOADING: 'UPLOADING',
+  PROCESSING: 'PROCESSING',
+  SCANNING: 'SCANNING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+} as const;
 
 // Predefined configurations
 export const DEFAULT_FILE_UPLOAD_CONFIG: FileUploadConfig = {

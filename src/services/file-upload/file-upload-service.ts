@@ -130,9 +130,7 @@ export class FileUploadService {
             status: UploadStatus.UPLOADING,
           };
 
-          if (onProgress) {
-            onProgress([progress]);
-          }
+          onProgress?.([progress]);
         },
         (error) => {
           // Error handling
@@ -316,7 +314,7 @@ export class FileUploadService {
     onProgress?: (progress: UploadProgress[]) => void
   ): Promise<UploadedFile[]> {
     let attempt = 1;
-    let lastError: Error;
+    let lastError: Error | undefined;
 
     while (attempt <= maxRetries) {
       try {
@@ -336,7 +334,11 @@ export class FileUploadService {
       }
     }
 
-    throw lastError!;
+    if (lastError) {
+      throw lastError;
+    }
+
+    return [];
   }
 }
 
