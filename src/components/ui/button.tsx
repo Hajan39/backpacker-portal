@@ -1,6 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
-import * as React from 'react';
+import { Children, type ComponentProps } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -47,14 +47,13 @@ function Button({
   loading = false,
   children,
   ...props
-}: React.ComponentProps<'button'> &
+}: ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
     loading?: boolean;
   }) {
   // Pokud je loading nebo máme více children, nemůžeme použít Slot
-  const shouldUseSlot =
-    asChild && !loading && React.Children.count(children) === 1;
+  const shouldUseSlot = asChild && !loading && Children.count(children) === 1;
   const Comp = shouldUseSlot ? Slot : 'button';
 
   return (
@@ -71,6 +70,7 @@ function Button({
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
         >
+          <title>Loading spinner</title>
           <circle
             className="opacity-25"
             cx="12"

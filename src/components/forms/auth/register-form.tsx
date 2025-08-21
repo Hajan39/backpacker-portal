@@ -9,7 +9,8 @@ import {
   validateEmail,
   validatePassword,
 } from '../../../utils/validation';
-import { Button, FormInput } from '../../ui';
+import { Button } from '../../ui/button';
+import { FormInput } from '../form-input';
 
 type RegisterFormProps = {
   onToggleMode: () => void;

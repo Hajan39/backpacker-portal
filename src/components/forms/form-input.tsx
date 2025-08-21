@@ -1,24 +1,26 @@
-import * as React from 'react';
+import type { ComponentProps } from 'react';
+import { forwardRef, useId } from 'react';
 import { cn } from '@/lib/utils';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 
-interface FormInputProps extends React.ComponentProps<typeof Input> {
+interface FormInputProps extends ComponentProps<typeof Input> {
   label?: string;
   error?: string;
   helperText?: string;
 }
 
-const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
+const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
   ({ className, label, error, helperText, id, ...props }, ref) => {
-    const inputId = id || React.useId();
+    const inputId = useId();
+    const finalId = id || inputId;
 
     return (
       <div className="space-y-2">
         {label && (
           <Label
             className="font-medium text-gray-700 text-sm"
-            htmlFor={inputId}
+            htmlFor={finalId}
           >
             {label}
           </Label>
@@ -26,7 +28,7 @@ const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
         <Input
           aria-describedby={
             error || helperText
-              ? `${inputId}-${error ? 'error' : 'description'}`
+              ? `${finalId}-${error ? 'error' : 'description'}`
               : undefined
           }
           aria-invalid={error ? 'true' : 'false'}
@@ -35,21 +37,21 @@ const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
               'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50',
             className
           )}
-          id={inputId}
+          id={finalId}
           ref={ref}
           {...props}
         />
         {error && (
           <p
             className="text-red-600 text-sm"
-            id={`${inputId}-error`}
+            id={`${finalId}-error`}
             role="alert"
           >
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p className="text-gray-500 text-sm" id={`${inputId}-description`}>
+          <p className="text-gray-500 text-sm" id={`${finalId}-description`}>
             {helperText}
           </p>
         )}

@@ -14,8 +14,11 @@ const HelpPageSkeleton = () => (
       <div className="mb-4 h-4 w-2/3 rounded bg-gray-200" />
       <div className="mb-8 h-4 w-1/2 rounded bg-gray-200" />
       <div className="space-y-4">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div className="h-16 rounded bg-gray-200" key={i} />
+        {Array.from({ length: 6 }).map(() => (
+          <div
+            className="h-16 rounded bg-gray-200"
+            key={`help-skeleton-${crypto.randomUUID()}`}
+          />
         ))}
       </div>
     </div>

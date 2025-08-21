@@ -11,12 +11,20 @@ import type {
   FeedbackStatus,
   FeedbackType,
 } from '../../../types/feedback';
-import { Button, FormInput, TagsInput } from '../../ui';
+import { Button } from '../../ui/button';
+import TagsInput from '../../ui/tags-input';
+import { FormInput } from '../form-input';
 
 type FeedbackFormProps = {
   onSuccess?: () => void;
   onCancel?: () => void;
 };
+
+// Validation constants
+const MIN_TITLE_LENGTH = 5;
+const MAX_TITLE_LENGTH = 100;
+const MIN_DESCRIPTION_LENGTH = 20;
+const MAX_DESCRIPTION_LENGTH = 2000;
 
 const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
   const { t } = useTranslation();
@@ -74,89 +82,98 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
   });
 
   const getTypeIcon = (type: FeedbackType) => {
-    switch (type) {
-      case 'bug':
-        return <Bug className="h-5 w-5" />;
-      case 'feature':
-        return <Star className="h-5 w-5" />;
-      case 'improvement':
-        return <Settings className="h-5 w-5" />;
-      case 'question':
-        return <MessageSquare className="h-5 w-5" />;
-      default:
-        return <Plus className="h-5 w-5" />;
+    if (type === 'bug') {
+      return <Bug className="h-5 w-5" />;
     }
+    if (type === 'feature') {
+      return <Star className="h-5 w-5" />;
+    }
+    if (type === 'improvement') {
+      return <Settings className="h-5 w-5" />;
+    }
+    if (type === 'question') {
+      return <MessageSquare className="h-5 w-5" />;
+    }
+    return <Plus className="h-5 w-5" />;
   };
 
   const getTypeLabel = (type: FeedbackType) => {
-    switch (type) {
-      case 'bug':
-        return t('feedback.types.bug', 'Bug Report');
-      case 'feature':
-        return t('feedback.types.feature', 'Feature Request');
-      case 'improvement':
-        return t('feedback.types.improvement', 'Improvement');
-      case 'question':
-        return t('feedback.types.question', 'Question');
-      default:
-        return t('feedback.types.other', 'Other');
+    if (type === 'bug') {
+      return t('feedback.types.bug', 'Bug Report');
     }
+    if (type === 'feature') {
+      return t('feedback.types.feature', 'Feature Request');
+    }
+    if (type === 'improvement') {
+      return t('feedback.types.improvement', 'Improvement');
+    }
+    if (type === 'question') {
+      return t('feedback.types.question', 'Question');
+    }
+    return t('feedback.types.other', 'Other');
   };
 
   const getCategoryLabel = (category: FeedbackCategory) => {
-    switch (category) {
-      case 'ui-ux':
-        return t('feedback.categories.ui-ux', 'UI/UX');
-      case 'performance':
-        return t('feedback.categories.performance', 'Performance');
-      case 'functionality':
-        return t('feedback.categories.functionality', 'Functionality');
-      case 'mobile':
-        return t('feedback.categories.mobile', 'Mobile');
-      case 'accessibility':
-        return t('feedback.categories.accessibility', 'Accessibility');
-      case 'internationalization':
-        return t(
-          'feedback.categories.internationalization',
-          'Internationalization'
-        );
-      case 'security':
-        return t('feedback.categories.security', 'Security');
-      case 'documentation':
-        return t('feedback.categories.documentation', 'Documentation');
-      default:
-        return t('feedback.categories.other', 'Other');
+    if (category === 'ui-ux') {
+      return t('feedback.categories.ui-ux', 'UI/UX');
     }
+    if (category === 'performance') {
+      return t('feedback.categories.performance', 'Performance');
+    }
+    if (category === 'functionality') {
+      return t('feedback.categories.functionality', 'Functionality');
+    }
+    if (category === 'mobile') {
+      return t('feedback.categories.mobile', 'Mobile');
+    }
+    if (category === 'accessibility') {
+      return t('feedback.categories.accessibility', 'Accessibility');
+    }
+    if (category === 'internationalization') {
+      return t(
+        'feedback.categories.internationalization',
+        'Internationalization'
+      );
+    }
+    if (category === 'security') {
+      return t('feedback.categories.security', 'Security');
+    }
+    if (category === 'documentation') {
+      return t('feedback.categories.documentation', 'Documentation');
+    }
+    return t('feedback.categories.other', 'Other');
   };
 
   const getPriorityLabel = (priority: FeedbackPriority) => {
-    switch (priority) {
-      case 'low':
-        return t('feedback.priorities.low', 'Low');
-      case 'medium':
-        return t('feedback.priorities.medium', 'Medium');
-      case 'high':
-        return t('feedback.priorities.high', 'High');
-      case 'critical':
-        return t('feedback.priorities.critical', 'Critical');
-      default:
-        return priority;
+    if (priority === 'low') {
+      return t('feedback.priorities.low', 'Low');
     }
+    if (priority === 'medium') {
+      return t('feedback.priorities.medium', 'Medium');
+    }
+    if (priority === 'high') {
+      return t('feedback.priorities.high', 'High');
+    }
+    if (priority === 'critical') {
+      return t('feedback.priorities.critical', 'Critical');
+    }
+    return priority;
   };
 
   const getPriorityColor = (priority: FeedbackPriority) => {
-    switch (priority) {
-      case 'low':
-        return 'bg-green-100 text-green-800';
-      case 'medium':
-        return 'bg-yellow-100 text-yellow-800';
-      case 'high':
-        return 'bg-orange-100 text-orange-800';
-      case 'critical':
-        return 'bg-red-100 text-red-800';
-      default:
-        return 'bg-gray-100 text-gray-800';
+    if (priority === 'low') {
+      return 'bg-green-100 text-green-800';
     }
+    if (priority === 'medium') {
+      return 'bg-yellow-100 text-yellow-800';
+    }
+    if (priority === 'high') {
+      return 'bg-orange-100 text-orange-800';
+    }
+    if (priority === 'critical') {
+      return 'bg-red-100 text-red-800';
+    }
+    return 'bg-gray-100 text-gray-800';
   };
 
   return (
@@ -183,9 +200,9 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
       >
         {/* Feedback Type */}
         <div>
-          <label className="mb-3 block font-medium text-gray-700 text-sm">
+          <div className="mb-3 block font-medium text-gray-700 text-sm">
             {t('feedback.type', 'Feedback Type')}
-          </label>
+          </div>
           <div className="grid grid-cols-2 gap-2">
             {(
               [
@@ -217,9 +234,9 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 
         {/* Category */}
         <div>
-          <label className="mb-2 block font-medium text-gray-700 text-sm">
+          <div className="mb-2 block font-medium text-gray-700 text-sm">
             {t('feedback.category', 'Category')}
-          </label>
+          </div>
           <select
             className="w-full rounded-lg border border-primary-300 px-3 py-2 hover:border-primary-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
             onChange={(e) =>
@@ -249,9 +266,9 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 
         {/* Priority */}
         <div>
-          <label className="mb-2 block font-medium text-gray-700 text-sm">
+          <div className="mb-2 block font-medium text-gray-700 text-sm">
             {t('feedback.priority', 'Priority')}
-          </label>
+          </div>
           <div className="flex gap-2">
             {(['low', 'medium', 'high', 'critical'] as FeedbackPriority[]).map(
               (priority) => (
@@ -284,13 +301,13 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
               if (!value || value.trim().length === 0) {
                 return t('feedback.errors.titleRequired', 'Title is required');
               }
-              if (value.trim().length < 5) {
+              if (value.trim().length < MIN_TITLE_LENGTH) {
                 return t(
                   'feedback.errors.titleTooShort',
                   'Title must be at least 5 characters long'
                 );
               }
-              if (value.trim().length > 100) {
+              if (value.trim().length > MAX_TITLE_LENGTH) {
                 return t(
                   'feedback.errors.titleTooLong',
                   'Title must be less than 100 characters'
@@ -333,13 +350,13 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                   'Description is required'
                 );
               }
-              if (value.trim().length < 20) {
+              if (value.trim().length < MIN_DESCRIPTION_LENGTH) {
                 return t(
                   'feedback.errors.descriptionTooShort',
                   'Description must be at least 20 characters long'
                 );
               }
-              if (value.trim().length > 2000) {
+              if (value.trim().length > MAX_DESCRIPTION_LENGTH) {
                 return t(
                   'feedback.errors.descriptionTooLong',
                   'Description must be less than 2000 characters'
@@ -351,9 +368,9 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
         >
           {(field) => (
             <div>
-              <label className="mb-2 block font-medium text-gray-700 text-sm">
+              <div className="mb-2 block font-medium text-gray-700 text-sm">
                 {t('feedback.description', 'Description')}
-              </label>
+              </div>
               <textarea
                 className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
                 onBlur={field.handleBlur}

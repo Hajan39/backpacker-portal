@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
-import type { VehicleListing } from '../../types/vehicles';
-import { Button, FormInput } from '../ui';
+import type { ListingStatus, VehicleListing } from '../../types/vehicles';
+import { FormInput } from '../forms/form-input';
+import { Button } from '../ui/button';
 
 type VehicleListingManagerProps = {
   vehicleId: string;
@@ -49,7 +50,7 @@ const VehicleListingManager: React.FC<VehicleListingManagerProps> = ({
     try {
       const updated = await VehiclesService.updateListing(
         listing.id,
-        { status: newStatus as any },
+        { status: newStatus as ListingStatus },
         currentUser
       );
       onListingChange(updated);

@@ -253,8 +253,8 @@ const ContactPage: React.FC = () => {
                   {t('contact.info.title', 'Kontaktní informace')}
                 </h3>
                 <div className="space-y-4">
-                  {contactInfo.map((info, index) => (
-                    <Card key={`contact-${index}`}>
+                  {contactInfo.map((info) => (
+                    <Card key={`contact-${crypto.randomUUID()}`}>
                       <CardContent className="p-4">
                         <div className="flex items-start space-x-4">
                           <div className="mt-1 flex-shrink-0">{info.icon}</div>
@@ -282,8 +282,8 @@ const ContactPage: React.FC = () => {
                   {t('contact.departments.title', 'Oddělení')}
                 </h3>
                 <div className="space-y-4">
-                  {departments.map((dept, index) => (
-                    <Card key={`dept-${index}`}>
+                  {departments.map((dept) => (
+                    <Card key={`dept-${crypto.randomUUID()}`}>
                       <CardContent className="p-4">
                         <div className="flex items-start space-x-4">
                           <div className="mt-1 flex-shrink-0">{dept.icon}</div>

@@ -2,6 +2,28 @@ import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LoadingSpinner } from './loading-spinner';
 
+// Helper function to generate unique keys for skeleton items
+const generateSkeletonKey = (
+  prefix: string,
+  index: number,
+  additional?: string
+) => {
+  const RANDOM_LENGTH = 9;
+  const BASE_36 = 36;
+  return `${prefix}-${additional || 'item'}-${index}-${Math.random().toString(BASE_36).substr(2, RANDOM_LENGTH)}`;
+};
+
+// Helper function to generate unique keys for table items
+const generateTableKey = (
+  rowIndex: number,
+  colIndex: number,
+  prefix: string
+) => {
+  const RANDOM_LENGTH = 5;
+  const BASE_36 = 36;
+  return `${prefix}-row-${rowIndex}-col-${colIndex}-${Math.random().toString(BASE_36).substr(2, RANDOM_LENGTH)}`;
+};
+
 // Loading overlay for entire page
 export const PageLoadingOverlay: React.FC<{ message?: string }> = ({
   message,
@@ -50,7 +72,9 @@ export const CardListSkeleton: React.FC<{
 }> = ({ count = 3, className = '' }) => (
   <div className={`space-y-4 ${className}`}>
     {Array.from({ length: count }).map((_, index) => (
-      <CardSkeleton key={`card-skeleton-${index}`} />
+      <CardSkeleton
+        key={generateSkeletonKey('card-skeleton', index, count.toString())}
+      />
     ))}
   </div>
 );
@@ -89,19 +113,22 @@ export const TableSkeleton: React.FC<{
           {Array.from({ length: columns }).map((_, index) => (
             <div
               className="h-4 w-20 rounded bg-gray-200"
-              key={`header-col-${index}`}
+              key={generateSkeletonKey('header-col', index, columns.toString())}
             />
           ))}
         </div>
       </div>
       <div className="divide-y divide-gray-200">
         {Array.from({ length: rows }).map((_, rowIndex) => (
-          <div className="px-6 py-4" key={`row-${rowIndex}`}>
+          <div
+            className="px-6 py-4"
+            key={generateSkeletonKey('row', rowIndex, rows.toString())}
+          >
             <div className="flex space-x-6">
               {Array.from({ length: columns }).map((_, colIndex) => (
                 <div
                   className="h-4 w-24 rounded bg-gray-200"
-                  key={`cell-${rowIndex}-${colIndex}`}
+                  key={generateTableKey(rowIndex, colIndex, 'cell')}
                 />
               ))}
             </div>
@@ -126,7 +153,10 @@ export const GridSkeleton: React.FC<{
     }}
   >
     {Array.from({ length: rows * columns }).map((_, index) => (
-      <CardSkeleton className={itemClassName} key={`grid-item-${index}`} />
+      <CardSkeleton
+        className={itemClassName}
+        key={generateSkeletonKey('grid-item', index, `${rows}-${columns}`)}
+      />
     ))}
   </div>
 );
@@ -153,7 +183,7 @@ export const ProfileSkeleton: React.FC<{ className?: string }> = ({
         {Array.from({ length: 4 }).map((_, index) => (
           <div
             className="h-6 w-16 rounded-full bg-gray-200"
-            key={`tag-${index}`}
+            key={generateSkeletonKey('tag', index, '4')}
           />
         ))}
       </div>
@@ -167,7 +197,10 @@ export const MessageSkeleton: React.FC<{ className?: string }> = ({
 }) => (
   <div className={`animate-pulse space-y-4 ${className}`}>
     {Array.from({ length: 3 }).map((_, index) => (
-      <div className="flex space-x-3" key={`message-${index}`}>
+      <div
+        className="flex space-x-3"
+        key={generateSkeletonKey('message', index, '3')}
+      >
         <div className="h-8 w-8 rounded-full bg-gray-200" />
         <div className="flex-1 space-y-2">
           <div className="h-4 w-32 rounded bg-gray-200" />
@@ -189,7 +222,7 @@ export const NavigationSkeleton: React.FC<{ className?: string }> = ({
         {Array.from({ length: 5 }).map((_, index) => (
           <div
             className="h-4 w-16 rounded bg-gray-200"
-            key={`nav-item-${index}`}
+            key={generateSkeletonKey('nav-item', index, '5')}
           />
         ))}
       </div>
@@ -205,7 +238,7 @@ export const SidebarSkeleton: React.FC<{ className?: string }> = ({
     {Array.from({ length: 6 }).map((_, index) => (
       <div
         className="flex items-center space-x-3"
-        key={`sidebar-item-${index}`}
+        key={generateSkeletonKey('sidebar-item', index, '6')}
       >
         <div className="h-5 w-5 rounded bg-gray-200" />
         <div className="h-4 w-24 rounded bg-gray-200" />
@@ -247,7 +280,7 @@ export const GallerySkeleton: React.FC<{
     {Array.from({ length: rows * columns }).map((_, index) => (
       <div
         className={`animate-pulse rounded-lg bg-gray-200 ${itemClassName}`}
-        key={`gallery-item-${index}`}
+        key={generateSkeletonKey('gallery-item', index, `${rows}-${columns}`)}
         style={{ aspectRatio: '1/1' }}
       />
     ))}
@@ -261,7 +294,10 @@ export const CommentsSkeleton: React.FC<{
 }> = ({ count = 3, className = '' }) => (
   <div className={`space-y-4 ${className}`}>
     {Array.from({ length: count }).map((_, index) => (
-      <div className="animate-pulse space-y-3" key={`comment-${index}`}>
+      <div
+        className="animate-pulse space-y-3"
+        key={generateSkeletonKey('comment', index, count.toString())}
+      >
         <div className="flex items-center space-x-3">
           <div className="h-8 w-8 rounded-full bg-gray-200" />
           <div className="space-y-1">
@@ -292,7 +328,7 @@ export const StatsSkeleton: React.FC<{
     {Array.from({ length: count }).map((_, index) => (
       <div
         className="animate-pulse rounded-lg bg-white p-6 shadow-sm"
-        key={`stat-${index}`}
+        key={generateSkeletonKey('stat', index, count.toString())}
       >
         <div className="space-y-3">
           <div className="h-4 w-20 rounded bg-gray-200" />

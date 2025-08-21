@@ -25,21 +25,26 @@ export const validateEmail = (email: string): string | undefined => {
 };
 
 export const validatePassword = (password: string): string | undefined => {
+  const MIN_PASSWORD_LENGTH = 8;
+  const MAX_PASSWORD_LENGTH = 128;
+
   if (!password) {
     return 'Password is required';
   }
 
   // Sanitize password input
-  const sanitizedPassword = sanitizeText(password, { maxLength: 128 });
+  const sanitizedPassword = sanitizeText(password, {
+    maxLength: MAX_PASSWORD_LENGTH,
+  });
   if (sanitizedPassword !== password) {
     return 'Password contains invalid characters';
   }
 
-  if (password.length < 8) {
-    return 'Password must be at least 8 characters';
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
   }
-  if (password.length > 128) {
-    return 'Password must be less than 128 characters';
+  if (password.length > MAX_PASSWORD_LENGTH) {
+    return `Password must be less than ${MAX_PASSWORD_LENGTH} characters`;
   }
 
   // Check for at least one uppercase letter
@@ -82,12 +87,14 @@ export const validateRequired = (
   value: string,
   fieldName: string
 ): string | undefined => {
+  const MAX_FIELD_LENGTH = 500;
+
   if (!value?.trim()) {
     return `${fieldName} is required`;
   }
 
   // Sanitize required input
-  const sanitizedValue = sanitizeText(value, { maxLength: 500 });
+  const sanitizedValue = sanitizeText(value, { maxLength: MAX_FIELD_LENGTH });
   if (sanitizedValue !== value) {
     return `${fieldName} contains invalid characters`;
   }

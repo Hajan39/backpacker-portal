@@ -7,10 +7,7 @@ type SkeletonProps = {
 
 const Skeleton: React.FC<SkeletonProps> = ({ className = '', children }) => {
   return (
-    <div
-      aria-label="Loading..."
-      className={`animate-pulse rounded bg-primary-100 ${className}`}
-    >
+    <div className={`animate-pulse rounded bg-primary-100 ${className}`}>
       {children}
     </div>
   );
@@ -25,7 +22,7 @@ export const SkeletonText: React.FC<{ lines?: number; className?: string }> = ({
       {Array.from({ length: lines }).map((_, index) => (
         <Skeleton
           className={`h-4 ${index === lines - 1 ? 'w-3/4' : 'w-full'}`}
-          key={index}
+          key={`skeleton-text-${crypto.randomUUID()}`}
         />
       ))}
     </div>
@@ -89,16 +86,25 @@ export const SkeletonTable: React.FC<{
     <div className={`space-y-2 ${className}`}>
       {/* Header */}
       <div className="flex space-x-2">
-        {Array.from({ length: columns }).map((_, index) => (
-          <Skeleton className="h-6 flex-1" key={index} />
+        {Array.from({ length: columns }).map(() => (
+          <Skeleton
+            className="h-6 flex-1"
+            key={`skeleton-header-${crypto.randomUUID()}`}
+          />
         ))}
       </div>
 
       {/* Rows */}
-      {Array.from({ length: rows }).map((_, rowIndex) => (
-        <div className="flex space-x-2" key={rowIndex}>
-          {Array.from({ length: columns }).map((_, colIndex) => (
-            <Skeleton className="h-4 flex-1" key={colIndex} />
+      {Array.from({ length: rows }).map(() => (
+        <div
+          className="flex space-x-2"
+          key={`skeleton-row-${crypto.randomUUID()}`}
+        >
+          {Array.from({ length: columns }).map(() => (
+            <Skeleton
+              className="h-4 flex-1"
+              key={`skeleton-cell-${crypto.randomUUID()}`}
+            />
           ))}
         </div>
       ))}

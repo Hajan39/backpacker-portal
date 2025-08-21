@@ -226,8 +226,8 @@ const PrivacyPolicyPage: React.FC = () => {
 
           {/* Main Sections */}
           <div className="mx-auto max-w-6xl space-y-8">
-            {sections.map((section, index) => (
-              <Card key={index}>
+            {sections.map((section) => (
+              <Card key={`privacy-section-${crypto.randomUUID()}`}>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
                     {section.icon}
@@ -236,8 +236,11 @@ const PrivacyPolicyPage: React.FC = () => {
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3">
-                    {section.content.map((item, itemIndex) => (
-                      <li className="flex items-start gap-3" key={itemIndex}>
+                    {section.content.map((item) => (
+                      <li
+                        className="flex items-start gap-3"
+                        key={`privacy-item-${crypto.randomUUID()}`}
+                      >
                         <div className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary-600" />
                         <span className="text-gray-700">{item}</span>
                       </li>
@@ -333,8 +336,11 @@ const PrivacyPolicyPage: React.FC = () => {
                   )}
                 </p>
                 <div className="grid gap-6 md:grid-cols-2">
-                  {contactInfo.map((info, index) => (
-                    <div className="flex items-center gap-3" key={index}>
+                  {contactInfo.map((info) => (
+                    <div
+                      className="flex items-center gap-3"
+                      key={`contact-info-${crypto.randomUUID()}`}
+                    >
                       {info.icon}
                       <div>
                         <h4 className="font-semibold text-gray-900">

@@ -10,15 +10,17 @@ import type {
   UpdateVehicleData,
   Vehicle,
   VehicleListing,
+  VehicleVisibility,
 } from '../../types/vehicles';
-import { Button } from '../ui';
-import {
-  VehicleEquipmentInput,
-  VehicleFormFields,
-  VehicleListingManager,
-  VehiclePhotoManager,
-  VehicleVisibilityToggle,
-} from '../vehicles';
+import { Button } from '../ui/button';
+import VehicleEquipmentInput from '../vehicles/vehicle-equipment-input';
+import VehicleFormFields from '../vehicles/vehicle-form-fields';
+import VehicleListingManager from '../vehicles/vehicle-listing-manager';
+import VehiclePhotoManager from '../vehicles/vehicle-photo-manager';
+import VehicleVisibilityToggle from '../vehicles/vehicle-visibility-toggle';
+
+// Constants for magic numbers
+const MAX_PHOTOS = 5;
 
 const EditVehiclePage: React.FC = () => {
   const { t } = useTranslation();
@@ -92,7 +94,7 @@ const EditVehiclePage: React.FC = () => {
       }
       // Upload new files (limit total to 5)
       if (newFiles.length > 0) {
-        const canAdd = Math.max(0, 5 - photos.length);
+        const canAdd = Math.max(0, MAX_PHOTOS - photos.length);
         const toUpload = newFiles.slice(0, canAdd);
         const uploaded = await Promise.all(
           toUpload.map(async (file) => {
@@ -102,7 +104,7 @@ const EditVehiclePage: React.FC = () => {
             return await getDownloadURL(r);
           })
         );
-        photos = [...photos, ...uploaded].slice(0, 5);
+        photos = [...photos, ...uploaded].slice(0, MAX_PHOTOS);
       }
 
       await VehiclesService.updateVehicle(
@@ -134,7 +136,12 @@ const EditVehiclePage: React.FC = () => {
               <VehicleVisibilityToggle
                 onVisibilityChange={(newVisibility) => {
                   setVehicle((prev) =>
-                    prev ? { ...prev, visibility: newVisibility as any } : null
+                    prev
+                      ? {
+                          ...prev,
+                          visibility: newVisibility as VehicleVisibility,
+                        }
+                      : null
                   );
                 }}
                 vehicleId={vehicleId}

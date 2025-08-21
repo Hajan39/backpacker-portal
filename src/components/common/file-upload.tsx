@@ -25,7 +25,7 @@ import {
   getFileCategory,
   isImageFile,
 } from '../../utils/file-validation';
-import { Button } from '../ui';
+import { Button } from '../ui/button';
 
 const MAX_RETRIES = 3;
 
@@ -301,14 +301,15 @@ const FileUpload: React.FC<FileUploadProps> = ({
   return (
     <div className={`space-y-4 ${className}`}>
       {/* Drop Zone */}
-      <div
-        className={`rounded-lg border-2 border-dashed p-8 text-center transition-colors${
+      <button
+        className={`w-full rounded-lg border-2 border-dashed p-8 text-center transition-colors${
           dragOver
             ? 'border-primary-500 bg-primary-50'
             : 'border-gray-300 hover:border-gray-400'
         }
 					${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
 				`}
+        disabled={disabled}
         onClick={() => {
           if (!disabled && fileInputRef.current) {
             fileInputRef.current.click();
@@ -317,6 +318,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         onDragLeave={handleDragLeave}
         onDragOver={handleDragOver}
         onDrop={handleDrop}
+        type="button"
       >
         <input
           accept={accept || config.allowedTypes.join(',')}
@@ -354,7 +356,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             {t('fileUpload.malwareScanEnabled', 'Malware scanning enabled')}
           </div>
         )}
-      </div>
+      </button>
 
       {/* File List */}
       {selectedFiles.length > 0 && (
@@ -385,7 +387,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             {selectedFiles.map((fileWithValidation, index) => (
               <div
                 className="flex items-center space-x-3 rounded-lg border bg-gray-50 p-3"
-                key={index}
+                key={`file-${index}-${fileWithValidation.file.name}`}
               >
                 {/* File Preview/Icon */}
                 <div className="flex-shrink-0">
@@ -393,7 +395,9 @@ const FileUpload: React.FC<FileUploadProps> = ({
                     <img
                       alt={fileWithValidation.file.name}
                       className="h-12 w-12 rounded object-cover"
+                      height={48}
                       src={fileWithValidation.preview}
+                      width={48}
                     />
                   ) : (
                     getFileIcon(fileWithValidation.file)
@@ -428,7 +432,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
                     <div className="mt-1">
                       {fileWithValidation.validation.errors.map(
                         (error, errorIndex) => (
-                          <p className="text-red-600 text-xs" key={errorIndex}>
+                          <p
+                            className="text-red-600 text-xs"
+                            key={`error-${errorIndex}-${error.message.substring(0, 10)}`}
+                          >
                             {error.message}
                           </p>
                         )
@@ -444,7 +451,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
                           (warning, warningIndex) => (
                             <p
                               className="text-xs text-yellow-600"
-                              key={warningIndex}
+                              key={`warning-${warningIndex}-${warning.message.substring(0, 10)}`}
                             >
                               {warning.message}
                             </p>

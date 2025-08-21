@@ -9,7 +9,7 @@ type CacheEntry<T> = {
 };
 
 class MemoryCache {
-  private readonly cache = new Map<string, CacheEntry<any>>();
+  private readonly cache = new Map<string, CacheEntry<unknown>>();
   private readonly defaultTTL = 5 * 60 * 1000; // 5 minutes
 
   /**
@@ -28,7 +28,7 @@ class MemoryCache {
       return null;
     }
 
-    return entry.data;
+    return entry.data as T;
   }
 
   /**
@@ -108,7 +108,7 @@ export const createCacheKey = (...parts: (string | number)[]): string => {
 };
 
 // Cache decorators/wrappers
-export const withCache = <T extends any[], R>(
+export const withCache = <T extends unknown[], R>(
   fn: (...args: T) => Promise<R>,
   keyGenerator: (...args: T) => string,
   ttl?: number

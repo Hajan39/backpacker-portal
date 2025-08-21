@@ -1,6 +1,13 @@
 import type { User } from 'firebase/auth';
 import type React from 'react';
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { MessagesService } from '../../services/messages/messages-service';
 import type {
   Conversation,
@@ -90,31 +97,34 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     }));
   }, [activeConversationId, currentUser]);
 
-  const isUnread = (conversationId: string): boolean => {
-    if (!currentUser) {
-      return false;
-    }
+  const isUnread = useCallback(
+    (conversationId: string): boolean => {
+      if (!currentUser) {
+        return false;
+      }
 
-    const conv = conversations.find((c) => c.id === conversationId);
-    if (!conv) {
-      return false;
-    }
-    const lastMsgMs =
-      (
-        conv.lastMessageAt as unknown as { toMillis?: () => number }
-      )?.toMillis?.() ?? 0;
-    const lastReadMs = lastReadAtByConversationId[conversationId] ?? 0;
-    // Unread only for the recipient: if last message exists, is newer than last-read, and sender != current user
-    const isRecipient =
-      currentUser &&
-      conv.lastMessageSenderId &&
-      conv.lastMessageSenderId !== currentUser.uid;
-    return (
-      Boolean(conv.lastMessage) &&
-      lastMsgMs > lastReadMs &&
-      Boolean(isRecipient)
-    );
-  };
+      const conv = conversations.find((c) => c.id === conversationId);
+      if (!conv) {
+        return false;
+      }
+      const lastMsgMs =
+        (
+          conv.lastMessageAt as unknown as { toMillis?: () => number }
+        )?.toMillis?.() ?? 0;
+      const lastReadMs = lastReadAtByConversationId[conversationId] ?? 0;
+      // Unread only for the recipient: if last message exists, is newer than last-read, and sender != current user
+      const isRecipient =
+        currentUser &&
+        conv.lastMessageSenderId &&
+        conv.lastMessageSenderId !== currentUser.uid;
+      return (
+        Boolean(conv.lastMessage) &&
+        lastMsgMs > lastReadMs &&
+        Boolean(isRecipient)
+      );
+    },
+    [conversations, currentUser, lastReadAtByConversationId]
+  );
 
   const unreadCount = useMemo(() => {
     if (!currentUser) {
@@ -123,19 +133,20 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     return conversations.filter((c) => isUnread(c.id)).length;
   }, [conversations, currentUser, isUnread]);
 
-  const openOrStartConversation = async (
-    data: CreateConversationData
-  ): Promise<string> => {
-    if (!currentUser) {
-      throw new Error('Not authenticated');
-    }
-    const conv = await MessagesService.getOrCreateConversation(
-      data,
-      currentUser as unknown as User
-    );
-    setActiveConversationId(conv.id);
-    return conv.id;
-  };
+  const openOrStartConversation = useCallback(
+    async (data: CreateConversationData): Promise<string> => {
+      if (!currentUser) {
+        throw new Error('Not authenticated');
+      }
+      const conv = await MessagesService.getOrCreateConversation(
+        data,
+        currentUser as unknown as User
+      );
+      setActiveConversationId(conv.id);
+      return conv.id;
+    },
+    [currentUser]
+  );
 
   const value = useMemo(
     () => ({
@@ -160,9 +171,9 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     const minimalValue = {
       conversations: [],
       activeConversationId: null,
-      setActiveConversationId: () => {},
+      setActiveConversationId: () => null,
       unreadCount: 0,
-      openOrStartConversation: async () => {
+      openOrStartConversation: () => {
         throw new Error('Authentication required');
       },
       isUnread: () => false,

@@ -2,6 +2,13 @@
  * Preloader for critical components and resources
  */
 
+// Constants for magic numbers
+const CRITICAL_DELAY = 50;
+const DEFAULT_DELAY = 100;
+const SERVICES_DELAY = 1000;
+const ROUTES_DELAY = 2000;
+const INITIAL_DELAY = 1000;
+
 // Preload critical components
 const preloadComponents = {
   fileUpload: () => import('../components/common/file-upload'),
@@ -42,7 +49,7 @@ class ComponentPreloader {
   /**
    * Preload a specific component
    */
-  async preload(key: string, loader: () => Promise<any>): Promise<void> {
+  async preload(key: string, loader: () => Promise<unknown>): Promise<void> {
     if (this.preloaded.has(key) || this.preloading.has(key)) {
       return;
     }
@@ -63,13 +70,13 @@ class ComponentPreloader {
   /**
    * Preload multiple items
    */
-  async preloadBatch(
-    items: Record<string, () => Promise<any>>,
+  preloadBatch(
+    items: Record<string, () => Promise<unknown>>,
     options: PreloaderOptions = {}
-  ): Promise<void> {
-    const { delay = 100, onIdle = true } = options;
+  ): void {
+    const { delay = DEFAULT_DELAY, onIdle = true } = options;
 
-    const preloadItem = async (key: string, loader: () => Promise<any>) => {
+    const preloadItem = async (key: string, loader: () => Promise<unknown>) => {
       if (delay > 0) {
         await new Promise((resolve) => setTimeout(resolve, delay));
       }
@@ -93,21 +100,21 @@ class ComponentPreloader {
    * Preload components likely to be used soon
    */
   preloadCritical(): void {
-    this.preloadBatch(preloadComponents, { delay: 50 });
+    this.preloadBatch(preloadComponents, { delay: CRITICAL_DELAY });
   }
 
   /**
    * Preload services for faster API calls
    */
   preloadServices(): void {
-    this.preloadBatch(preloadServices, { delay: 200 });
+    this.preloadBatch(preloadServices, { delay: SERVICES_DELAY });
   }
 
   /**
    * Preload routes user might navigate to
    */
   preloadRoutes(): void {
-    this.preloadBatch(preloadRoutes, { delay: 500 });
+    this.preloadBatch(preloadRoutes, { delay: ROUTES_DELAY });
   }
 
   /**
@@ -115,13 +122,13 @@ class ComponentPreloader {
    */
   preloadAll(): void {
     // Stage 1: Critical components (immediate)
-    setTimeout(() => this.preloadCritical(), 100);
+    setTimeout(() => this.preloadCritical(), DEFAULT_DELAY);
 
     // Stage 2: Services (after 1 second)
-    setTimeout(() => this.preloadServices(), 1000);
+    setTimeout(() => this.preloadServices(), SERVICES_DELAY);
 
     // Stage 3: Routes (after 2 seconds)
-    setTimeout(() => this.preloadRoutes(), 2000);
+    setTimeout(() => this.preloadRoutes(), ROUTES_DELAY);
   }
 
   /**
@@ -144,5 +151,5 @@ if (typeof window !== 'undefined') {
   // Wait for initial render to complete
   setTimeout(() => {
     preloader.preloadAll();
-  }, 1000);
+  }, INITIAL_DELAY);
 }

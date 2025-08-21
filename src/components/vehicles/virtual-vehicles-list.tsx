@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { useToast } from '../../contexts/toast/toast-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { Vehicle } from '../../types/vehicles';
-import { VirtualGrid } from '../layout';
-import { SkeletonCard } from '../ui';
+import VirtualGrid from '../layout/virtual-grid';
+import { SkeletonCard } from '../ui/skeleton';
 
 type VirtualVehiclesListProps = {
   onVehicleClick?: (vehicle: Vehicle) => void;
@@ -52,9 +52,10 @@ const VirtualVehiclesList: React.FC<VirtualVehiclesListProps> = ({
   };
 
   const renderVehicleItem = (vehicle: Vehicle) => (
-    <div
+    <button
       className="h-full cursor-pointer rounded-lg border border-primary-200 bg-white p-4 transition-shadow hover:border-primary-300 hover:shadow-md"
       onClick={() => handleVehicleClick(vehicle)}
+      type="button"
     >
       <div className="flex h-full flex-col">
         {/* Vehicle Image Placeholder */}
@@ -136,14 +137,14 @@ const VirtualVehiclesList: React.FC<VirtualVehiclesListProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </button>
   );
 
   if (loading) {
     return (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {Array.from({ length: 8 }).map((_, index) => (
-          <SkeletonCard key={index} />
+          <SkeletonCard key={`skeleton-${index}-${Math.random()}`} />
         ))}
       </div>
     );

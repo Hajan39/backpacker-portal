@@ -4,8 +4,8 @@ import {
   useParams,
 } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { PageLayout } from '../components/common';
-import { Button } from '../components/ui';
+import { PageLayout } from '../components/common/page-layout';
+import { Button } from '../components/ui/button';
 import { useMessages } from '../contexts/messages/messages-context';
 import { UserService } from '../services/user/user-service';
 import type { UserProfile } from '../types/user';
@@ -56,7 +56,9 @@ const UserPublicProfilePage: React.FC = () => {
               <img
                 alt={profile.displayName || profile.email}
                 className="h-20 w-20 rounded-full object-cover"
+                height={80}
                 src={profile.profilePicture}
+                width={80}
               />
             ) : (
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary-100 font-bold text-2xl text-primary-700">

@@ -31,19 +31,23 @@ const VehiclePhotoManager: React.FC<VehiclePhotoManagerProps> = ({
           </div>
           <div className="flex flex-wrap gap-3">
             {photos.map((src, idx) => (
-              <div
-                className={`relative rounded-md ring-2 ${
+              <button
+                className={`relative cursor-pointer rounded-md ring-2 ${
                   mainPhotoIdx === idx ? 'ring-primary-500' : 'ring-transparent'
-                } cursor-pointer`}
-                key={idx}
+                }`}
+                key={`${src}`}
                 onClick={() => onMainPhotoChange(idx)}
+                tabIndex={0}
+                type="button"
               >
                 <img
                   alt={t('vehicles.form.mainPhoto', 'Main photo')}
                   className="h-20 w-28 rounded object-cover"
+                  height={80}
                   src={src}
+                  width={112}
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../contexts/auth/auth-context';
-import { Button } from '../../ui';
+import { Button } from '../../ui/button';
 
 type EmailVerificationBannerProps = {
   className?: string;

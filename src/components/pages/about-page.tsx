@@ -181,7 +181,10 @@ const AboutPage: React.FC = () => {
             </h3>
             <div className="grid gap-8 md:grid-cols-4">
               {stats.map((stat, index) => (
-                <div className="text-center" key={`stat-${index}`}>
+                <div
+                  className="text-center"
+                  key={`stat-${index}-${stat.label}`}
+                >
                   <div className="mb-3 flex justify-center">{stat.icon}</div>
                   <div className="mb-2 font-bold text-3xl text-primary-600">
                     {stat.value}
@@ -201,7 +204,7 @@ const AboutPage: React.FC = () => {
               {values.map((value, index) => (
                 <Card
                   className="text-center transition-shadow hover:shadow-lg"
-                  key={`value-${index}`}
+                  key={`value-${index}-${value.title}`}
                 >
                   <CardHeader>
                     <div className="mx-auto mb-4">{value.icon}</div>

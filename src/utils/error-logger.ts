@@ -18,18 +18,16 @@ export type ErrorContext = {
 function mapSeverityToSentryLevel(
   severity: ErrorSeverity
 ): 'fatal' | 'error' | 'warning' | 'log' | 'info' | 'debug' {
-  switch (severity) {
-    case 'critical':
-      return 'fatal';
-    case 'high':
-      return 'error';
-    case 'medium':
-      return 'warning';
-    case 'low':
-      return 'info';
-    default:
-      return 'error';
-  }
+  const sentryLevel: Record<
+    ErrorSeverity,
+    'fatal' | 'error' | 'warning' | 'log' | 'info' | 'debug'
+  > = {
+    critical: 'fatal',
+    high: 'error',
+    medium: 'warning',
+    low: 'info',
+  };
+  return sentryLevel[severity] ?? 'error';
 }
 
 /**

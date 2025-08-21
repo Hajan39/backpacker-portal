@@ -1,6 +1,6 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { TagsInput } from '../../ui';
+import TagsInput from '../../ui/tags-input';
 
 type Props = {
   description: string;

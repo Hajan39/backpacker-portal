@@ -6,7 +6,7 @@ import { useAuth } from '../../contexts/auth/auth-context';
 import { useToast } from '../../contexts/toast/toast-context';
 import { gdprService } from '../../services/gdpr/gdpr-service';
 import type { ConsentType } from '../../types/gdpr';
-import { Button } from '../ui';
+import { Button } from '../ui/button';
 
 const THIRTY_DAYS = 30;
 
@@ -186,7 +186,12 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
         }
 
         // Save each consent type individually to better handle errors
-        const results = [];
+        const results: Array<{
+          type: string;
+          success: boolean;
+          result?: unknown;
+          error?: unknown;
+        }> = [];
         for (const [type, granted] of Object.entries(consentsToSave)) {
           try {
             console.log(`Attempting to save consent for ${type}:`, granted);
@@ -357,7 +362,12 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
       console.log('Retrying failed consents:', consentsToRetry);
 
-      const results = [];
+      const results: Array<{
+        type: string;
+        success: boolean;
+        result?: unknown;
+        error?: unknown;
+      }> = [];
       for (const [type, granted] of Object.entries(consentsToRetry)) {
         try {
           const result = await gdprService.saveConsent({
@@ -401,60 +411,67 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
   const getConsentDescription = useCallback(
     (consentType: ConsentType): string => {
-      switch (consentType) {
-        case 'essential':
-          return t(
-            'gdpr.consent.essential.description',
-            'Required for the website to function properly'
-          );
-        case 'functional':
-          return t(
-            'gdpr.consent.functional.description',
-            'Enhances user experience and functionality'
-          );
-        case 'analytics':
-          return t(
-            'gdpr.consent.analytics.description',
-            'Helps us understand how visitors use our website'
-          );
-        case 'marketing':
-          return t(
-            'gdpr.consent.marketing.description',
-            'Used to deliver personalized advertisements'
-          );
-        case 'third_party':
-          return t(
-            'gdpr.consent.third_party.description',
-            'Allows third-party services to function'
-          );
-        case 'data_processing':
-          return t(
-            'gdpr.consent.data_processing.description',
-            'Required for processing your data'
-          );
-        case 'communication':
-          return t(
-            'gdpr.consent.communication.description',
-            'Allows us to send you updates and notifications'
-          );
-        case 'cookies':
-          return t(
-            'gdpr.consent.cookies.description',
-            'General cookie consent for all non-essential cookies'
-          );
-        case 'privacy_policy':
-          return t(
-            'gdpr.consent.privacy_policy.description',
-            'Acceptance of our privacy policy'
-          );
-        case 'terms_of_service':
-          return t(
-            'gdpr.consent.terms_of_service.description',
-            'Acceptance of our terms of service'
-          );
-        default:
-          return '';
+      if (consentType === 'essential') {
+        return t(
+          'gdpr.consent.essential.description',
+          'Required for the website to function properly'
+        );
       }
+      if (consentType === 'functional') {
+        return t(
+          'gdpr.consent.functional.description',
+          'Enhances user experience and functionality'
+        );
+      }
+      if (consentType === 'analytics') {
+        return t(
+          'gdpr.consent.analytics.description',
+          'Helps us understand how visitors use our website'
+        );
+      }
+      if (consentType === 'marketing') {
+        return t(
+          'gdpr.consent.marketing.description',
+          'Used to deliver personalized advertisements'
+        );
+      }
+      if (consentType === 'third_party') {
+        return t(
+          'gdpr.consent.third_party.description',
+          'Allows third-party services to function'
+        );
+      }
+      if (consentType === 'data_processing') {
+        return t(
+          'gdpr.consent.data_processing.description',
+          'Required for processing your data'
+        );
+      }
+      if (consentType === 'communication') {
+        return t(
+          'gdpr.consent.communication.description',
+          'Allows us to send you updates and notifications'
+        );
+      }
+      if (consentType === 'cookies') {
+        return t(
+          'gdpr.consent.cookies.description',
+          'General cookie consent for all non-essential cookies'
+        );
+      }
+      if (consentType === 'privacy_policy') {
+        return t(
+          'gdpr.consent.privacy_policy.description',
+          'Acceptance of our privacy policy'
+        );
+      }
+      if (consentType === 'terms_of_service') {
+        return t(
+          'gdpr.consent.terms_of_service.description',
+          'Acceptance of our terms of service'
+        );
+      }
+      return '';
     },
     [t]
   );
@@ -512,6 +529,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
             <button
               className="text-gray-400 transition-colors hover:text-gray-600"
               onClick={() => setIsVisible(false)}
+              type="button"
             >
               <X className="h-5 w-5" />
             </button>
@@ -528,6 +546,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
               <button
                 className="text-gray-400 transition-colors hover:text-gray-600"
                 onClick={() => setShowDetails(false)}
+                type="button"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -1,8 +1,9 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
+import { FormInput } from '../components/forms/form-input';
 import { MessagesPageSEO } from '../components/seo/seo-wrapper';
-import { Button, FormInput } from '../components/ui';
+import { Button } from '../components/ui/button';
 import { useAuth } from '../contexts/auth/auth-context';
 import { useMessages } from '../contexts/messages/messages-context';
 import { JobsService } from '../services/jobs/jobs-service';

@@ -9,7 +9,7 @@ import EmailVerificationBanner from '../forms/auth/email-verification-banner';
 import ForgotPasswordForm from '../forms/auth/forgot-password-form';
 import LoginForm from '../forms/auth/login-form';
 import RegisterForm from '../forms/auth/register-form';
-import { Button } from '../ui';
+import { Button } from '../ui/button';
 import Navigation from './navigation';
 
 const Header: React.FC = () => {

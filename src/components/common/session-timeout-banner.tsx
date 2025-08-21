@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useSessionTimeout } from '../../hooks/use-session-timeout';
-import { Button } from '../ui';
+import { Button } from '../ui/button';
 
 // Constants for session timeout configuration
 const SESSION_TIMEOUT_DAYS = 30;

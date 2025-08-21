@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { useToast } from '../../contexts/toast/toast-context';
 import { JobsService } from '../../services/jobs/jobs-service';
 import type { Job, JobFilters } from '../../types/jobs';
-import { VirtualList } from '../layout';
-import { SkeletonCard } from '../ui';
+import VirtualList from '../layout/virtual-list';
+import { SkeletonCard } from '../ui/skeleton';
 
 type VirtualJobsListProps = {
   filters?: JobFilters;
@@ -27,6 +27,10 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
   // Virtual scrolling configuration
   const ITEM_HEIGHT = 120; // Height of each job card
   const CONTAINER_HEIGHT = 600; // Height of the visible container
+
+  // Constants for magic numbers
+  const MAX_TAGS_TO_SHOW = 3;
+  const SKELETON_ITEMS_COUNT = 5;
 
   const loadJobs = useCallback(async () => {
     setLoading(true);
@@ -56,9 +60,16 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
 
   const renderJobItem = useCallback(
     (job: Job) => (
-      <div
-        className="cursor-pointer rounded-lg border border-primary-200 bg-white p-4 transition-shadow hover:border-primary-300 hover:shadow-md"
+      <button
+        className="w-full cursor-pointer rounded-lg border border-primary-200 bg-white p-4 text-left transition-shadow hover:border-primary-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
         onClick={() => handleJobClick(job)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleJobClick(job);
+          }
+        }}
+        type="button"
       >
         <div className="flex items-start justify-between">
           <div className="flex-1">
@@ -108,7 +119,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
 
             {job.tags && job.tags.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
-                {job.tags.slice(0, 3).map((tag) => (
+                {job.tags.slice(0, MAX_TAGS_TO_SHOW).map((tag) => (
                   <span
                     className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs"
                     key={tag}
@@ -116,9 +127,10 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
                     {tag}
                   </span>
                 ))}
-                {job.tags.length > 3 && (
+                {job.tags.length > MAX_TAGS_TO_SHOW && (
                   <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs">
-                    +{job.tags.length - 3} {t('jobs.tags.more', 'more')}
+                    +{job.tags.length - MAX_TAGS_TO_SHOW}{' '}
+                    {t('jobs.tags.more', 'more')}
                   </span>
                 )}
               </div>
@@ -139,7 +151,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
             </div>
           </div>
         </div>
-      </div>
+      </button>
     ),
     [handleJobClick, t]
   );
@@ -147,8 +159,8 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
   if (loading) {
     return (
       <div className="space-y-4">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <SkeletonCard key={index} />
+        {Array.from({ length: SKELETON_ITEMS_COUNT }).map((_, index) => (
+          <SkeletonCard key={`skeleton-${index}-${Math.random()}`} />
         ))}
       </div>
     );

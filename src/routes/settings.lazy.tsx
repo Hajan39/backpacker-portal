@@ -1,8 +1,8 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useCallback, useState } from 'react';
-import { PageLayout } from '../components/common';
+import { PageLayout } from '../components/common/page-layout';
 import { SettingsPageSEO } from '../components/seo/seo-wrapper';
-import { Button } from '../components/ui';
+import { Button } from '../components/ui/button';
 
 const SettingsPage: React.FC = () => {
   const [notifications, setNotifications] = useState({
@@ -119,11 +119,15 @@ const SettingsPage: React.FC = () => {
               </h2>
               <div className="space-y-4">
                 <div>
-                  <label className="mb-2 block font-medium text-gray-700 text-sm">
+                  <label
+                    className="mb-2 block font-medium text-gray-700 text-sm"
+                    htmlFor="profile-visibility"
+                  >
                     Profile Visibility
                   </label>
                   <select
                     className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    id="profile-visibility"
                     onChange={(e) =>
                       handlePrivacyChange('profileVisibility', e.target.value)
                     }

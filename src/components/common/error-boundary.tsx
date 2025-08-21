@@ -178,10 +178,22 @@ export class ErrorBoundary extends Component<Props, State> {
     // We'll use a simple fallback mechanism
     try {
       // Try to get translation from window object if available
-      if (typeof window !== 'undefined' && (window as any).__TRANSLATIONS__) {
-        const translations = (window as any).__TRANSLATIONS__;
-        const currentLang = (window as any).__CURRENT_LANG__ || 'en';
-        return translations[currentLang]?.[key] || defaultValue;
+      if (
+        typeof window !== 'undefined' &&
+        (
+          window as Window & {
+            __TRANSLATIONS__?: Record<string, Record<string, string>>;
+            __CURRENT_LANG__?: string;
+          }
+        ).__TRANSLATIONS__
+      ) {
+        const windowWithTranslations = window as Window & {
+          __TRANSLATIONS__?: Record<string, Record<string, string>>;
+          __CURRENT_LANG__?: string;
+        };
+        const translations = windowWithTranslations.__TRANSLATIONS__;
+        const currentLang = windowWithTranslations.__CURRENT_LANG__ || 'en';
+        return translations?.[currentLang]?.[key] || defaultValue;
       }
     } catch (_error) {
       // Fallback to default value

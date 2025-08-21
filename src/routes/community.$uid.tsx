@@ -1,6 +1,6 @@
 import { createFileRoute, useParams } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { PageLayout } from '../components/common';
+import { PageLayout } from '../components/common/page-layout';
 import { UserService } from '../services/user/user-service';
 import type { UserProfile } from '../types/user';
 
@@ -48,7 +48,9 @@ const PublicProfilePage: React.FC = () => {
               <img
                 alt={profile.displayName || profile.email}
                 className="h-20 w-20 rounded-full object-cover"
+                height={80}
                 src={profile.profilePicture}
+                width={80}
               />
             ) : (
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary-100 font-bold text-2xl text-primary-700">

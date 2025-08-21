@@ -1,7 +1,7 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/router-devtools';
 import CookieBanner from '../components/banners/cookie-banner';
-import { ErrorBoundary } from '../components/common';
+import { ErrorBoundary } from '../components/common/error-boundary';
 import ScrollToTop from '../components/common/scroll-to-top';
 import Footer from '../components/layout/footer';
 import Header from '../components/layout/header';

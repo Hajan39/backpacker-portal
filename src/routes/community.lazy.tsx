@@ -1,7 +1,7 @@
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
-import { PageLayout } from '../components/common';
 import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
+import { PageLayout } from '../components/common/page-layout';
 import { CommunityPageSEO } from '../components/seo/seo-wrapper';
 import { useAuth } from '../contexts/auth/auth-context';
 import { UserService } from '../services/user/user-service';

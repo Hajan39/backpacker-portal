@@ -1,8 +1,8 @@
 import { createLazyFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { PageLayout } from '../components/common';
+import { PageLayout } from '../components/common/page-layout';
+import { CreateTravelPlanForm } from '../components/forms/travel/create-travel-plan-form';
 import { TravelPageSEO } from '../components/seo/seo-wrapper';
-import { Button, FormInput, TagsInput } from '../components/ui';
 import { useAuth } from '../contexts/auth/auth-context';
 import { TravelService } from '../services/travel/travel-service';
 import type { TravelPlan } from '../types/travel';
@@ -13,11 +13,6 @@ const TravelPage: React.FC = () => {
   const [plans, setPlans] = useState<TravelPlan[]>([]);
   const [shared, setShared] = useState<TravelPlan[]>([]);
   const [loading, setLoading] = useState(false);
-  const [title, setTitle] = useState('');
-  const [destinations, setDestinations] = useState<string[]>([]);
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [notes, setNotes] = useState('');
 
   useEffect(() => {
     const load = async () => {
@@ -49,63 +44,10 @@ const TravelPage: React.FC = () => {
               Travel Planning
             </h2>
             {currentUser && (
-              <div className="flex flex-wrap gap-2">
-                <FormInput
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Trip title"
-                  value={title}
-                />
-                <FormInput
-                  onChange={(e) => setStartDate(e.target.value)}
-                  type="date"
-                  value={startDate}
-                />
-                <FormInput
-                  onChange={(e) => setEndDate(e.target.value)}
-                  type="date"
-                  value={endDate}
-                />
-                <TagsInput
-                  onChange={setDestinations}
-                  placeholder="Add destination and press Enter"
-                  value={destinations}
-                />
-                <FormInput
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Notes"
-                  value={notes}
-                />
-                <Button
-                  onClick={async () => {
-                    if (!title.trim()) {
-                      return;
-                    }
-                    const created = await TravelService.createPlan(
-                      {
-                        title: title.trim(),
-                        destinations,
-                        startDate,
-                        endDate,
-                        notes,
-                        visibility: 'PRIVATE',
-                      },
-                      currentUser
-                    );
-                    setPlans((p) => [created, ...p]);
-                    setTitle('');
-                    setDestinations([]);
-                    setStartDate('');
-                    setEndDate('');
-                    setNotes('');
-                    navigate({
-                      to: '/travel/$planId',
-                      params: { planId: created.id },
-                    });
-                  }}
-                >
-                  Create
-                </Button>
-              </div>
+              <CreateTravelPlanForm
+                currentUser={currentUser}
+                onPlanCreated={(created) => setPlans((p) => [created, ...p])}
+              />
             )}
           </div>
 

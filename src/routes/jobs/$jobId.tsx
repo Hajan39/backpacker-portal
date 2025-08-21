@@ -4,7 +4,7 @@ import i18n from 'i18next';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ErrorMessage } from '../../components/common/error-message';
-import { Button } from '../../components/ui';
+import { Button } from '../../components/ui/button';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { useJobs } from '../../contexts/jobs/jobs-context';
 import { useMessages } from '../../contexts/messages/messages-context';

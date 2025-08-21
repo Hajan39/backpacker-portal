@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Feedback } from '../../types/feedback';
-import { Modal } from '../ui';
+import Modal from '../ui/modal';
 
 // Lazy load the feedback detail modal
 const FeedbackDetailModalComponent = lazy(

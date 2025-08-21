@@ -5,7 +5,8 @@ import { useAuth } from '../../contexts/auth/auth-context';
 import { useToast } from '../../contexts/toast/toast-context';
 import { gdprService } from '../../services/gdpr/gdpr-service';
 import type { DataRequestType, PrivacySettings } from '../../types/gdpr';
-import { Button, Modal } from '../ui';
+import { Button } from '../ui/button';
+import Modal from '../ui/modal';
 
 type PrivacySettingsProps = {
   isOpen: boolean;
@@ -391,11 +392,15 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-2 block font-medium text-gray-700 text-sm">
+            <label
+              className="mb-2 block font-medium text-gray-700 text-sm"
+              htmlFor="data-request-type"
+            >
               {t('gdpr.dataRequest.type', 'Request Type')}
             </label>
             <select
               className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+              id="data-request-type"
               onChange={(e) => setDataRequestType(e.target.value)}
               value={dataRequestType}
             >
@@ -415,11 +420,15 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
           </div>
 
           <div>
-            <label className="mb-2 block font-medium text-gray-700 text-sm">
+            <label
+              className="mb-2 block font-medium text-gray-700 text-sm"
+              htmlFor="data-request-description"
+            >
               {t('gdpr.dataRequest.description', 'Description')}
             </label>
             <textarea
               className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+              id="data-request-description"
               onChange={(e) => setDataRequestDescription(e.target.value)}
               placeholder={t(
                 'gdpr.dataRequest.descriptionPlaceholder',

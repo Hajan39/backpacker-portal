@@ -3,7 +3,15 @@ import i18n from 'i18next';
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Job } from '../../types/jobs';
-import { Button } from '../ui';
+import { Button } from '../ui/button';
+
+// Constants for magic numbers
+const DAYS_IN_WEEK = 7;
+const HOURS_IN_DAY = 24;
+const MINUTES_IN_HOUR = 60;
+const SECONDS_IN_MINUTE = 60;
+const MILLISECONDS_IN_SECOND = 1000;
+const MAX_TAGS_TO_SHOW = 3;
 
 type JobCardProps = {
   job: Job;
@@ -44,7 +52,12 @@ export const JobCard: React.FC<JobCardProps> = ({
       const createdDate = job.createdAt.toDate();
       return (
         !Number.isNaN(createdDate.getTime()) &&
-        Date.now() - createdDate.getTime() < 7 * 24 * 60 * 60 * 1000
+        Date.now() - createdDate.getTime() <
+          DAYS_IN_WEEK *
+            HOURS_IN_DAY *
+            MINUTES_IN_HOUR *
+            SECONDS_IN_MINUTE *
+            MILLISECONDS_IN_SECOND
       );
     } catch {
       return false;
@@ -158,7 +171,7 @@ export const JobCard: React.FC<JobCardProps> = ({
             <span className="rounded-full bg-primary-100 px-3 py-1 font-medium text-primary-800 text-xs">
               {job.category}
             </span>
-            {job.tags.slice(0, 3).map((tag) => (
+            {job.tags.slice(0, MAX_TAGS_TO_SHOW).map((tag) => (
               <span
                 className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs"
                 key={tag}
@@ -166,9 +179,10 @@ export const JobCard: React.FC<JobCardProps> = ({
                 {tag}
               </span>
             ))}
-            {job.tags.length > 3 && (
+            {job.tags.length > MAX_TAGS_TO_SHOW && (
               <span className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs">
-                +{job.tags.length - 3} {t('jobs.moreTags', 'more')}
+                +{job.tags.length - MAX_TAGS_TO_SHOW}{' '}
+                {t('jobs.moreTags', 'more')}
               </span>
             )}
           </div>

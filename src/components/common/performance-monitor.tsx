@@ -30,42 +30,33 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
   });
 
   const getStatusIcon = (status: 'good' | 'warning' | 'critical') => {
-    switch (status) {
-      case 'good':
-        return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case 'warning':
-        return <AlertTriangle className="h-4 w-4 text-yellow-500" />;
-      case 'critical':
-        return <AlertTriangle className="h-4 w-4 text-red-500" />;
-      default:
-        return <AlertTriangle className="h-4 w-4 text-gray-500" />;
+    if (status === 'good') {
+      return <CheckCircle className="h-4 w-4 text-green-500" />;
     }
+    if (status === 'warning') {
+      return <AlertTriangle className="h-4 w-4 text-yellow-500" />;
+    }
+    return <AlertTriangle className="h-4 w-4 text-red-500" />;
   };
 
   const getStatusColor = (status: 'good' | 'warning' | 'critical') => {
-    switch (status) {
-      case 'good':
-        return 'text-green-600 bg-green-100';
-      case 'warning':
-        return 'text-yellow-600 bg-yellow-100';
-      case 'critical':
-        return 'text-red-600 bg-red-100';
-      default:
-        return 'text-gray-600 bg-gray-100';
+    if (status === 'good') {
+      return 'text-green-600 bg-green-100';
     }
+    if (status === 'warning') {
+      return 'text-yellow-600 bg-yellow-100';
+    }
+    return 'text-red-600 bg-red-100';
   };
 
   const getStatusText = (status: 'good' | 'warning' | 'critical') => {
-    switch (status) {
-      case 'good':
-        return t('performance.status.good', 'Good');
-      case 'warning':
-        return t('performance.status.warning', 'Warning');
-      case 'critical':
-        return t('performance.status.critical', 'Critical');
-      default:
-        return t('performance.status.unknown', 'Unknown');
+    if (status === 'good') {
+      return t('performance.status.good', 'Good');
     }
+    if (status === 'warning') {
+      return t('performance.status.warning', 'Warning');
+    }
+    return t('performance.status.critical', 'Critical');
   };
 
   return (
@@ -185,7 +176,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
                 {suggestions.map((suggestion, index) => (
                   <li
                     className="flex items-start gap-2 text-gray-600 text-xs"
-                    key={index}
+                    key={`suggestion-${index}-${suggestion.substring(0, 10)}`}
                   >
                     <span className="mt-1 text-blue-500">•</span>
                     <span>{suggestion}</span>

@@ -95,6 +95,7 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onRemove }) => {
           <button
             className="inline-flex text-gray-400 hover:text-gray-600 focus:text-gray-600 focus:outline-none"
             onClick={handleRemove}
+            type="button"
           >
             <X className="h-5 w-5" />
           </button>

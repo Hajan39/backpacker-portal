@@ -3,6 +3,52 @@
  * Protects against XSS, injection attacks, and malicious input
  */
 
+// Regex patterns for sanitization (defined at top level for performance)
+// Note: Control character removal is handled by a dedicated function to avoid regex issues
+
+// Character code constants
+const PRINTABLE_CHAR_START = 32;
+const PRINTABLE_CHAR_END = 126;
+const TAB_CHAR = 9;
+const NEWLINE_CHAR = 10;
+const CARRIAGE_RETURN_CHAR = 13;
+const SCRIPT_TAG_REGEX = /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi;
+const JAVASCRIPT_PROTOCOL_REGEX = /javascript:/gi;
+const EVENT_HANDLER_REGEX = /on\w+\s*=/gi;
+const DATA_PROTOCOL_REGEX = /data:/gi;
+const VBSCRIPT_PROTOCOL_REGEX = /vbscript:/gi;
+const EXPRESSION_REGEX = /expression\s*\(/gi;
+const EVAL_REGEX = /eval\s*\(/gi;
+const IFRAME_REGEX = /<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi;
+const HTML_TAG_REGEX = /<[^>]*>/g;
+const URL_REGEX = /https?:\/\/[^\s]+/g;
+const WWW_REGEX = /www\.[^\s]+/g;
+const EMAIL_REGEX = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+const HTTPS_PROTOCOL_REGEX = /^https?:\/\//;
+const FILE_SYSTEM_CHARS_REGEX = /[<>:"/\\|?*]/g;
+const OBJECT_TAG_REGEX = /<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/i;
+const EMBED_TAG_REGEX = /<embed\b[^<]*(?:(?!<\/embed>)<[^<]*)*<\/embed>/i;
+
+/**
+ * Remove control characters from a string to avoid regex issues
+ */
+function removeControlCharacters(input: string): string {
+  let result = '';
+  for (let i = 0; i < input.length; i++) {
+    const charCode = input.charCodeAt(i);
+    // Allow printable characters (32-126) and some safe whitespace
+    if (
+      (charCode >= PRINTABLE_CHAR_START && charCode <= PRINTABLE_CHAR_END) ||
+      charCode === TAB_CHAR || // tab
+      charCode === NEWLINE_CHAR || // newline
+      charCode === CARRIAGE_RETURN_CHAR // carriage return
+    ) {
+      result += input[i];
+    }
+  }
+  return result;
+}
+
 /**
  * HTML entities mapping for safe text rendering
  */
@@ -54,7 +100,7 @@ export function sanitizeText(
   let sanitized = input.trim();
 
   // Remove null bytes and control characters
-  sanitized = sanitized.replace(/[\u0000-\u001F\u007F]/g, '');
+  sanitized = removeControlCharacters(sanitized);
 
   // Remove script tags and dangerous patterns
   sanitized = sanitized.replace(
@@ -70,21 +116,18 @@ export function sanitizeText(
 
   // Remove HTML if not allowed
   if (!allowHtml) {
-    sanitized = sanitized.replace(/<[^>]*>/g, '');
+    sanitized = sanitized.replace(HTML_TAG_REGEX, '');
   }
 
   // Remove URLs if not allowed
   if (!allowUrls) {
-    sanitized = sanitized.replace(/https?:\/\/[^\s]+/g, '');
-    sanitized = sanitized.replace(/www\.[^\s]+/g, '');
+    sanitized = sanitized.replace(URL_REGEX, '');
+    sanitized = sanitized.replace(WWW_REGEX, '');
   }
 
   // Remove emails if not allowed
   if (!allowEmails) {
-    sanitized = sanitized.replace(
-      /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,
-      ''
-    );
+    sanitized = sanitized.replace(EMAIL_REGEX, '');
   }
 
   // Limit length
@@ -126,7 +169,7 @@ export function sanitizeUrl(url: string): string {
   let sanitized = url.trim();
 
   // Ensure protocol
-  if (!sanitized.match(/^https?:\/\//)) {
+  if (!sanitized.match(HTTPS_PROTOCOL_REGEX)) {
     sanitized = `https://${sanitized}`;
   }
 
@@ -204,7 +247,9 @@ export function sanitizeFileName(fileName: string): string {
   let sanitized = fileName.trim();
 
   // Remove dangerous characters for file systems
-  sanitized = sanitized.replace(/[<>:"/\\|?*\u0000-\u001F]/g, '');
+  sanitized = sanitized.replace(FILE_SYSTEM_CHARS_REGEX, '');
+  // Remove control characters
+  sanitized = removeControlCharacters(sanitized);
 
   // Remove multiple dots (except file extension)
   sanitized = sanitized.replace(/\.{2,}/g, '.');
@@ -232,7 +277,7 @@ export function sanitizeTags(tags: string[]): string[] {
 /**
  * Sanitize object with string values
  */
-export function sanitizeObject<T extends Record<string, any>>(
+export function sanitizeObject<T extends Record<string, unknown>>(
   obj: T,
   options: {
     maxLength?: number;
@@ -245,13 +290,16 @@ export function sanitizeObject<T extends Record<string, any>>(
 
   for (const [key, value] of Object.entries(sanitized)) {
     if (typeof value === 'string') {
-      (sanitized as any)[key] = sanitizeText(value, options);
+      (sanitized as Record<string, unknown>)[key] = sanitizeText(
+        value,
+        options
+      );
     } else if (
       Array.isArray(value) &&
       value.length > 0 &&
       typeof value[0] === 'string'
     ) {
-      (sanitized as any)[key] = sanitizeTags(value);
+      (sanitized as Record<string, unknown>)[key] = sanitizeTags(value);
     }
   }
 
@@ -267,16 +315,16 @@ export function containsDangerousContent(input: string): boolean {
   }
 
   const dangerousPatterns = [
-    /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/i,
-    /javascript:/i,
-    /on\w+\s*=/i,
-    /data:/i,
-    /vbscript:/i,
-    /expression\s*\(/i,
-    /eval\s*\(/i,
-    /<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/i,
-    /<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/i,
-    /<embed\b[^<]*(?:(?!<\/embed>)<[^<]*)*<\/embed>/i,
+    SCRIPT_TAG_REGEX,
+    JAVASCRIPT_PROTOCOL_REGEX,
+    EVENT_HANDLER_REGEX,
+    DATA_PROTOCOL_REGEX,
+    VBSCRIPT_PROTOCOL_REGEX,
+    EXPRESSION_REGEX,
+    EVAL_REGEX,
+    IFRAME_REGEX,
+    OBJECT_TAG_REGEX,
+    EMBED_TAG_REGEX,
   ];
 
   return dangerousPatterns.some((pattern) => pattern.test(input));

@@ -7,6 +7,7 @@ type TagsInputProps = {
   value: string[];
   placeholder?: string;
   onChange: (tags: string[]) => void;
+  disabled?: boolean;
 };
 
 const TagsInput: React.FC<TagsInputProps> = ({
@@ -15,6 +16,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
   value,
   placeholder,
   onChange,
+  disabled = false,
 }) => {
   const [inputValue, setInputValue] = useState<string>('');
 
@@ -84,6 +86,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
         ))}
         <input
           className="flex-1 border-0 bg-transparent px-2 py-1 text-sm outline-none focus:ring-0"
+          disabled={disabled}
           id={id}
           name={name}
           onChange={(e) => setInputValue(e.target.value)}

@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
-import { PageLayout } from '../components/common';
-import { Button, FormInput } from '../components/ui';
+import { PageLayout } from '../components/common/page-layout';
+import { FormInput } from '../components/forms/form-input';
+import { Button } from '../components/ui/button';
 import { useAuth } from '../contexts/auth/auth-context';
 import { useMessages } from '../contexts/messages/messages-context';
 import { TravelService } from '../services/travel/travel-service';
@@ -39,7 +40,7 @@ function TravelPlanDetail() {
           setTitle(p.title);
           setNotes(p.notes || '');
           setItinerary(p.itinerary || []);
-          setVisibility((p.visibility as any) || 'PRIVATE');
+          setVisibility((p.visibility as 'PRIVATE' | 'PUBLIC') || 'PRIVATE');
         }
       } finally {
         setLoading(false);
@@ -80,10 +81,15 @@ function TravelPlanDetail() {
                 value={notes}
               />
               <div className="flex items-center gap-2 text-sm">
-                <label className="text-gray-700">Visibility</label>
+                <label className="text-gray-700" htmlFor="visibility-select">
+                  Visibility
+                </label>
                 <select
                   className="rounded border px-2 py-1"
-                  onChange={(e) => setVisibility(e.target.value as any)}
+                  id="visibility-select"
+                  onChange={(e) =>
+                    setVisibility(e.target.value as 'PRIVATE' | 'PUBLIC')
+                  }
                   value={visibility}
                 >
                   <option value="PRIVATE">Private</option>
@@ -150,8 +156,12 @@ function TravelPlanDetail() {
                     return;
                   }
                   setItinerary((prev) => [...prev, item]);
-                  titleInput && (titleInput.value = '');
-                  dateInput && (dateInput.value = '');
+                  if (titleInput) {
+                    titleInput.value = '';
+                  }
+                  if (dateInput) {
+                    dateInput.value = '';
+                  }
                 }}
               >
                 Add

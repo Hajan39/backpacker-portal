@@ -214,9 +214,23 @@ describe('FeedbackDetailModal', () => {
     const feedbackWithComments = {
       ...mockFeedback,
       comments: [
-        { id: '1', text: 'Comment 1' },
-        { id: '2', text: 'Comment 2' },
-      ] as any[],
+        {
+          id: '1',
+          userId: 'user1',
+          userName: 'User 1',
+          userEmail: 'user1@example.com',
+          content: 'Comment 1',
+          createdAt: new Date(),
+        },
+        {
+          id: '2',
+          userId: 'user2',
+          userName: 'User 2',
+          userEmail: 'user2@example.com',
+          content: 'Comment 2',
+          createdAt: new Date(),
+        },
+      ],
     };
 
     render(
@@ -231,7 +245,7 @@ describe('FeedbackDetailModal', () => {
     expect(screen.getByText('💬 2')).toBeInTheDocument();
   });
 
-  it('calls onClose when modal close is triggered', async () => {
+  it('calls onClose when modal close is triggered', () => {
     render(
       <TestWrapper>
         <FeedbackDetailModal feedback={mockFeedback} onClose={mockOnClose} />
@@ -254,7 +268,10 @@ describe('FeedbackDetailModal', () => {
     ];
 
     feedbackTypes.forEach((type) => {
-      const typedFeedback = { ...mockFeedback, type: type as any };
+      const typedFeedback = {
+        ...mockFeedback,
+        type: type as 'bug' | 'feature' | 'improvement' | 'question' | 'other',
+      };
 
       const { unmount } = render(
         <TestWrapper>

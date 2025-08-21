@@ -16,7 +16,8 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { canAccessCommunity, canSubmitFeedback } from '../../utils/auth-utils';
 import { SEOWrapper } from '../seo/seo-wrapper';
-import { Button, Image } from '../ui';
+import { Button } from '../ui/button';
+import Image from '../ui/image';
 
 type HomepageProps = {
   onShowAuthModal?: (mode: 'login' | 'register') => void;

@@ -23,4 +23,4 @@ const FileUploadLazy: React.FC<FileUploadProps> = (props) => {
 };
 
 export default FileUploadLazy;
-export type { FileUploadProps };
+export type { FileUploadProps } from './file-upload';

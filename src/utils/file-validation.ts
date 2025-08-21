@@ -10,6 +10,23 @@ import {
   FileValidationWarningCode,
 } from '../types/file-upload';
 
+// Constants for magic numbers
+const LARGE_FILE_THRESHOLD = 0.8;
+const DAYS_IN_YEAR = 365;
+const HOURS_IN_DAY = 24;
+const MINUTES_IN_HOUR = 60;
+const SECONDS_IN_MINUTE = 60;
+const MILLISECONDS_IN_SECOND = 1000;
+const BYTES_IN_KB = 1024;
+const BYTES_IN_MB = 1024 * 1024;
+const HEX_BASE = 16;
+const HEX_PADDING = 2;
+const DEFAULT_IMAGE_QUALITY = 0.8;
+const DEFAULT_MAX_WIDTH = 1920;
+const DEFAULT_MAX_HEIGHT = 1080;
+const DEFAULT_THUMBNAIL_SIZE = 200;
+const JPEG_QUALITY = 0.8;
+
 /**
  * Validates file according to configuration
  */
@@ -38,7 +55,7 @@ export function validateFile(
   }
 
   // Warning for large files (80% of max)
-  if (file.size > config.maxFileSize * 0.8) {
+  if (file.size > config.maxFileSize * LARGE_FILE_THRESHOLD) {
     warnings.push({
       code: FileValidationWarningCode.LARGE_FILE_SIZE,
       message: `File size ${formatFileSize(file.size)} is approaching the maximum limit`,
@@ -84,7 +101,13 @@ export function validateFile(
   }
 
   // Warning pro staré soubory (starší než 1 rok)
-  const oneYearAgo = Date.now() - 365 * 24 * 60 * 60 * 1000;
+  const oneYearAgo =
+    Date.now() -
+    DAYS_IN_YEAR *
+      HOURS_IN_DAY *
+      MINUTES_IN_HOUR *
+      SECONDS_IN_MINUTE *
+      MILLISECONDS_IN_SECOND;
   if (file.lastModified < oneYearAgo) {
     warnings.push({
       code: FileValidationWarningCode.OLD_FILE,
@@ -96,7 +119,7 @@ export function validateFile(
   // Recommendation pro kompresi obrázků
   if (
     isImageFile(file) &&
-    file.size > 1024 * 1024 &&
+    file.size > BYTES_IN_MB &&
     config.compressionEnabled
   ) {
     warnings.push({
@@ -212,8 +235,8 @@ export function formatFileSize(bytes: number): string {
   let size = bytes;
   let unitIndex = 0;
 
-  while (size >= 1024 && unitIndex < units.length - 1) {
-    size /= 1024;
+  while (size >= BYTES_IN_KB && unitIndex < units.length - 1) {
+    size /= BYTES_IN_KB;
     unitIndex++;
   }
 
@@ -270,7 +293,9 @@ export async function generateFileHash(file: File): Promise<string> {
   const arrayBuffer = await file.arrayBuffer();
   const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+  return hashArray
+    .map((b) => b.toString(HEX_BASE).padStart(HEX_PADDING, '0'))
+    .join('');
 }
 
 /**
@@ -278,9 +303,9 @@ export async function generateFileHash(file: File): Promise<string> {
  */
 export function compressImage(
   file: File,
-  quality = 0.8,
-  maxWidth = 1920,
-  maxHeight = 1080
+  quality = DEFAULT_IMAGE_QUALITY,
+  maxWidth = DEFAULT_MAX_WIDTH,
+  maxHeight = DEFAULT_MAX_HEIGHT
 ): Promise<File> {
   return new Promise((resolve, reject) => {
     if (!isImageFile(file)) {
@@ -337,7 +362,7 @@ export function compressImage(
  */
 export function createImageThumbnail(
   file: File,
-  maxSize = 200
+  maxSize = DEFAULT_THUMBNAIL_SIZE
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     if (!isImageFile(file)) {
@@ -366,7 +391,7 @@ export function createImageThumbnail(
       canvas.height = thumbnailHeight;
 
       ctx?.drawImage(img, 0, 0, thumbnailWidth, thumbnailHeight);
-      resolve(canvas.toDataURL('image/jpeg', 0.8));
+      resolve(canvas.toDataURL('image/jpeg', JPEG_QUALITY));
     };
 
     img.onerror = () => reject(new Error('Failed to load image'));

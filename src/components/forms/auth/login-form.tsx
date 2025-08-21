@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../contexts/auth/auth-context';
 import { useAuthThrottling } from '../../../hooks/use-auth-throttling';
 import { validateEmail, validatePassword } from '../../../utils/validation';
-import { Button, FormInput } from '../../ui';
+import { Button } from '../../ui/button';
+import { FormInput } from '../form-input';
 
 type LoginFormProps = {
   onToggleMode: () => void;
@@ -32,16 +33,19 @@ const LoginForm: React.FC<LoginFormProps> = ({
     formatTimeRemaining,
   } = useAuthThrottling();
 
+  const WARNING_THRESHOLD = 5;
+
   // Update countdown timer
   useEffect(() => {
     if (!isBlocked) {
       return;
     }
 
+    const REFRESH_INTERVAL_MS = 1000;
     const interval = setInterval(() => {
       // Force re-render to update timer
       setLoading(false);
-    }, 1000);
+    }, REFRESH_INTERVAL_MS);
 
     return () => clearInterval(interval);
   }, [isBlocked]);
@@ -122,7 +126,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
       )}
 
       {/* Remaining Attempts */}
-      {!isBlocked && remainingAttempts < 5 && (
+      {!isBlocked && remainingAttempts < WARNING_THRESHOLD && (
         <div className="rounded-md border border-info-200 bg-info-50 p-3">
           <p className="text-info-800 text-sm">
             {t('auth.remainingAttempts', { count: remainingAttempts })}

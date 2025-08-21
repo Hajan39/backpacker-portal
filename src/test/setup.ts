@@ -64,9 +64,15 @@ Object.defineProperty(window, 'scrollTo', {
 // Mock console methods in tests
 const originalConsole = { ...console };
 beforeEach(() => {
-  vi.spyOn(console, 'log').mockImplementation(() => {});
-  vi.spyOn(console, 'warn').mockImplementation(() => {});
-  vi.spyOn(console, 'error').mockImplementation(() => {});
+  vi.spyOn(console, 'log').mockImplementation(() => {
+    // Mock implementation - no logging in tests
+  });
+  vi.spyOn(console, 'warn').mockImplementation(() => {
+    // Mock implementation - no warnings in tests
+  });
+  vi.spyOn(console, 'error').mockImplementation(() => {
+    // Mock implementation - no errors in tests
+  });
 });
 
 afterEach(() => {

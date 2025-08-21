@@ -5,9 +5,11 @@
     "includes": [
       "**",
       "!**/*.test.ts",
+      "!**/*.test.tsx",
       "!test",
       "!node_modules",
-      "!src/routeTree.gen.ts"
+      "!src/routeTree.gen.ts",
+      "!**/__tests__"
     ]
   },
   "linter": {
@@ -15,7 +17,8 @@
     "rules": {
       "recommended": true,
       "nursery": {
-        "noShadow": "off"
+        "noShadow": "off",
+        "useMaxParams": "off"
       },
       "suspicious": {
         "noConsole": "off"
@@ -29,7 +32,8 @@
         "noImgElement": "off"
       },
       "style": {
-        "useFilenamingConvention": "off"
+        "useFilenamingConvention": "off",
+        "noMagicNumbers": "off"
       }
     }
   }

@@ -204,8 +204,11 @@ const CookiesPage: React.FC = () => {
               {t('cookies.types.title', 'Typy cookies, které používáme')}
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
-              {cookieTypes.map((type, index) => (
-                <Card className={`border-2 ${type.color}`} key={index}>
+              {cookieTypes.map((type) => (
+                <Card
+                  className={`border-2 ${type.color}`}
+                  key={`cookie-type-${crypto.randomUUID()}`}
+                >
                   <CardHeader>
                     <div className="mb-4 flex items-center justify-between">
                       {type.icon}
@@ -226,10 +229,10 @@ const CookiesPage: React.FC = () => {
                         {t('cookies.types.examples', 'Příklady:')}
                       </h4>
                       <ul className="space-y-1 text-gray-600 text-sm">
-                        {type.examples.map((example, exampleIndex) => (
+                        {type.examples.map((example) => (
                           <li
                             className="flex items-start gap-2"
-                            key={exampleIndex}
+                            key={`example-${crypto.randomUUID()}`}
                           >
                             <div className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gray-400" />
                             {example}
@@ -334,8 +337,11 @@ const CookiesPage: React.FC = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {cookieDetails.map((cookie, index) => (
-                        <tr className="border-gray-100 border-b" key={index}>
+                      {cookieDetails.map((cookie) => (
+                        <tr
+                          className="border-gray-100 border-b"
+                          key={`cookie-${crypto.randomUUID()}`}
+                        >
                           <td className="px-4 py-3 font-mono text-gray-900 text-sm">
                             {cookie.name}
                           </td>

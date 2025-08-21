@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { useUser } from '../../../contexts/user/user-context';
 import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
 import { validateRequired } from '../../../utils/validation';
-import { Button, FormInput } from '../../ui';
+import { Button } from '../../ui/button';
+import { FormInput } from '../form-input';
 
 type ProfileFormData = {
   displayName: string;

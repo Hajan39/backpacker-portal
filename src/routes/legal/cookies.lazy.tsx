@@ -14,8 +14,11 @@ const CookiesPageSkeleton = () => (
       <div className="mb-4 h-4 w-2/3 rounded bg-gray-200" />
       <div className="mb-8 h-4 w-1/2 rounded bg-gray-200" />
       <div className="grid gap-6 md:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div className="h-32 rounded bg-gray-200" key={i} />
+        {Array.from({ length: 3 }).map(() => (
+          <div
+            className="h-32 rounded bg-gray-200"
+            key={`cookies-skeleton-${crypto.randomUUID()}`}
+          />
         ))}
       </div>
     </div>

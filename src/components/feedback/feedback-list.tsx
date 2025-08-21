@@ -12,7 +12,7 @@ import {
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { useToast } from '../../contexts/toast/toast-context';
@@ -25,7 +25,9 @@ import type {
   FeedbackStatus,
   FeedbackType,
 } from '../../types/feedback';
-import { Button, FormInput, SkeletonCard } from '../ui';
+import { FormInput } from '../forms/form-input';
+import { Button } from '../ui/button';
+import { SkeletonCard } from '../ui/skeleton';
 
 type FeedbackListProps = {
   onFeedbackClick?: (feedback: Feedback) => void;
@@ -44,6 +46,12 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   const [filters, setFilters] = useState<FeedbackFilters>({});
   const [showFilters, setShowFilters] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+
+  // Generate unique IDs for accessibility
+  const typeSelectId = useId();
+  const categorySelectId = useId();
+  const prioritySelectId = useId();
+  const statusSelectId = useId();
 
   const loadFeedbacks = useCallback(async () => {
     setLoading(true);
@@ -136,98 +144,111 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   );
 
   const getTypeIcon = useCallback((type: FeedbackType) => {
-    switch (type) {
-      case 'bug':
-        return <Bug className="h-4 w-4" />;
-      case 'feature':
-        return <Plus className="h-4 w-4" />;
-      case 'improvement':
-        return <Star className="h-4 w-4" />;
-      case 'question':
-        return <MessageSquare className="h-4 w-4" />;
-      default:
-        return <Settings className="h-4 w-4" />;
+    if (type === 'bug') {
+      return <Bug className="h-4 w-4" />;
     }
+    if (type === 'feature') {
+      return <Plus className="h-4 w-4" />;
+    }
+    if (type === 'improvement') {
+      return <Star className="h-4 w-4" />;
+    }
+    if (type === 'question') {
+      return <MessageSquare className="h-4 w-4" />;
+    }
+    return <Settings className="h-4 w-4" />;
   }, []);
 
   const getTypeLabel = useCallback(
     (type: FeedbackType) => {
-      switch (type) {
-        case 'bug':
-          return t('feedback.types.bug', 'Bug Report');
-        case 'feature':
-          return t('feedback.types.feature', 'Feature Request');
-        case 'improvement':
-          return t('feedback.types.improvement', 'Improvement');
-        case 'question':
-          return t('feedback.types.question', 'Question');
-        default:
-          return t('feedback.types.other', 'Other');
+      if (type === 'bug') {
+        return t('feedback.types.bug', 'Bug Report');
       }
+      if (type === 'feature') {
+        return t('feedback.types.feature', 'Feature Request');
+      }
+      if (type === 'improvement') {
+        return t('feedback.types.improvement', 'Improvement');
+      }
+      if (type === 'question') {
+        return t('feedback.types.question', 'Question');
+      }
+      return t('feedback.types.other', 'Other');
     },
     [t]
   );
 
   const getPriorityColor = useCallback((priority: FeedbackPriority) => {
-    switch (priority) {
-      case 'low':
-        return 'text-green-600 bg-green-100';
-      case 'medium':
-        return 'text-yellow-600 bg-yellow-100';
-      case 'high':
-        return 'text-orange-600 bg-orange-100';
-      case 'critical':
-        return 'text-red-600 bg-red-100';
-      default:
-        return 'text-gray-600 bg-gray-100';
+    if (priority === 'low') {
+      return 'text-green-600 bg-green-100';
     }
+    if (priority === 'medium') {
+      return 'text-yellow-600 bg-yellow-100';
+    }
+    if (priority === 'high') {
+      return 'text-orange-600 bg-orange-100';
+    }
+    if (priority === 'critical') {
+      return 'text-red-600 bg-red-100';
+    }
+    return 'text-gray-600 bg-gray-100';
   }, []);
 
   const getStatusColor = useCallback((status: FeedbackStatus) => {
-    switch (status) {
-      case 'submitted':
-        return 'text-blue-600 bg-blue-100';
-      case 'under-review':
-        return 'text-purple-600 bg-purple-100';
-      case 'planned':
-        return 'text-indigo-600 bg-indigo-100';
-      case 'in-progress':
-        return 'text-orange-600 bg-orange-100';
-      case 'testing':
-        return 'text-yellow-600 bg-yellow-100';
-      case 'completed':
-        return 'text-green-600 bg-green-100';
-      case 'rejected':
-        return 'text-red-600 bg-red-100';
-      case 'duplicate':
-        return 'text-gray-600 bg-gray-100';
-      default:
-        return 'text-gray-600 bg-gray-100';
+    if (status === 'submitted') {
+      return 'text-blue-600 bg-blue-100';
     }
+    if (status === 'under-review') {
+      return 'text-purple-600 bg-purple-100';
+    }
+    if (status === 'planned') {
+      return 'text-indigo-600 bg-indigo-100';
+    }
+    if (status === 'in-progress') {
+      return 'text-orange-600 bg-orange-100';
+    }
+    if (status === 'testing') {
+      return 'text-yellow-600 bg-yellow-100';
+    }
+    if (status === 'completed') {
+      return 'text-green-600 bg-green-100';
+    }
+    if (status === 'rejected') {
+      return 'text-red-600 bg-red-100';
+    }
+    if (status === 'duplicate') {
+      return 'text-gray-600 bg-gray-100';
+    }
+    return 'text-gray-600 bg-gray-100';
   }, []);
 
   const getStatusLabel = useCallback(
     (status: FeedbackStatus) => {
-      switch (status) {
-        case 'submitted':
-          return t('feedback.status.submitted', 'Submitted');
-        case 'under-review':
-          return t('feedback.status.under-review', 'Under Review');
-        case 'planned':
-          return t('feedback.status.planned', 'Planned');
-        case 'in-progress':
-          return t('feedback.status.in-progress', 'In Progress');
-        case 'testing':
-          return t('feedback.status.testing', 'Testing');
-        case 'completed':
-          return t('feedback.status.completed', 'Completed');
-        case 'rejected':
-          return t('feedback.status.rejected', 'Rejected');
-        case 'duplicate':
-          return t('feedback.status.duplicate', 'Duplicate');
-        default:
-          return status;
+      if (status === 'submitted') {
+        return t('feedback.status.submitted', 'Submitted');
       }
+      if (status === 'under-review') {
+        return t('feedback.status.under-review', 'Under Review');
+      }
+      if (status === 'planned') {
+        return t('feedback.status.planned', 'Planned');
+      }
+      if (status === 'in-progress') {
+        return t('feedback.status.in-progress', 'In Progress');
+      }
+      if (status === 'testing') {
+        return t('feedback.status.testing', 'Testing');
+      }
+      if (status === 'completed') {
+        return t('feedback.status.completed', 'Completed');
+      }
+      if (status === 'rejected') {
+        return t('feedback.status.rejected', 'Rejected');
+      }
+      if (status === 'duplicate') {
+        return t('feedback.status.duplicate', 'Duplicate');
+      }
+      return status;
     },
     [t]
   );
@@ -236,7 +257,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     return (
       <div className="space-y-4">
         {Array.from({ length: 5 }).map((_, index) => (
-          <SkeletonCard key={index} />
+          <SkeletonCard key={`skeleton-${index}-${Math.random()}`} />
         ))}
       </div>
     );
@@ -301,11 +322,15 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
           <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
             <div className="grid gap-4 md:grid-cols-4">
               <div>
-                <label className="mb-2 block font-medium text-gray-700 text-sm">
+                <label
+                  className="mb-2 block font-medium text-gray-700 text-sm"
+                  htmlFor={typeSelectId}
+                >
                   {t('feedback.type', 'Type')}
                 </label>
                 <select
                   className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
+                  id={typeSelectId}
                   onChange={(e) =>
                     setFilters((prev) => ({
                       ...prev,
@@ -334,11 +359,15 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
               </div>
 
               <div>
-                <label className="mb-2 block font-medium text-gray-700 text-sm">
+                <label
+                  className="mb-2 block font-medium text-gray-700 text-sm"
+                  htmlFor={categorySelectId}
+                >
                   {t('feedback.category', 'Category')}
                 </label>
                 <select
                   className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
+                  id={categorySelectId}
                   onChange={(e) =>
                     setFilters((prev) => ({
                       ...prev,
@@ -383,11 +412,15 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
               </div>
 
               <div>
-                <label className="mb-2 block font-medium text-gray-700 text-sm">
+                <label
+                  className="mb-2 block font-medium text-gray-700 text-sm"
+                  htmlFor={prioritySelectId}
+                >
                   {t('feedback.priority', 'Priority')}
                 </label>
                 <select
                   className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
+                  id={prioritySelectId}
                   onChange={(e) =>
                     setFilters((prev) => ({
                       ...prev,
@@ -414,11 +447,15 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
               </div>
 
               <div>
-                <label className="mb-2 block font-medium text-gray-700 text-sm">
+                <label
+                  className="mb-2 block font-medium text-gray-700 text-sm"
+                  htmlFor={statusSelectId}
+                >
                   {t('feedback.status', 'Status')}
                 </label>
                 <select
                   className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
+                  id={statusSelectId}
                   onChange={(e) =>
                     setFilters((prev) => ({
                       ...prev,
@@ -486,10 +523,17 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
           </div>
         ) : (
           feedbacks.map((feedback) => (
-            <div
-              className="cursor-pointer rounded-lg border border-gray-200 bg-white p-6 transition-shadow hover:shadow-md"
+            <button
+              className="w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-6 text-left transition-shadow hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               key={feedback.id}
               onClick={() => onFeedbackClick?.(feedback)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onFeedbackClick?.(feedback);
+                }
+              }}
+              type="button"
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -557,6 +601,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                       e.stopPropagation();
                       handleVote(feedback.id, true);
                     }}
+                    type="button"
                   >
                     <ThumbsUp className="h-5 w-5 text-gray-600" />
                     <span className="font-medium text-gray-900 text-sm">
@@ -569,6 +614,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                       e.stopPropagation();
                       handleVote(feedback.id, false);
                     }}
+                    type="button"
                   >
                     <ThumbsDown className="h-5 w-5 text-gray-600" />
                     <span className="font-medium text-gray-900 text-sm">
@@ -577,7 +623,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                   </button>
                 </div>
               </div>
-            </div>
+            </button>
           ))
         )}
       </div>

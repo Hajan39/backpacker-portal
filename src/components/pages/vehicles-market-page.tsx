@@ -8,6 +8,9 @@ import type { Vehicle, VehicleListing } from '../../types/vehicles';
 import { canCreate, canInteract } from '../../utils/auth-utils';
 import { VehiclesPageSEO } from '../seo/seo-wrapper';
 
+// Constants for magic numbers
+const MAX_THUMBNAIL_PHOTOS = 5;
+
 const VehiclesMarketPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
@@ -93,7 +96,9 @@ const VehiclesMarketPage: React.FC = () => {
                     <img
                       alt={vehicle?.title ?? 'Vehicle'}
                       className="mb-3 aspect-video w-full rounded-md object-cover"
+                      height={200}
                       src={mainPhoto}
+                      width={400}
                     />
                   )}
                   <div className="flex items-start justify-between">
@@ -111,12 +116,14 @@ const VehiclesMarketPage: React.FC = () => {
                   </div>
                   {photos.length > 1 && (
                     <div className="mt-3 flex gap-2">
-                      {photos.slice(1, 5).map((p) => (
+                      {photos.slice(1, MAX_THUMBNAIL_PHOTOS).map((p) => (
                         <img
                           alt="thumb"
                           className="h-12 w-16 rounded object-cover ring-1 ring-gray-200"
+                          height={48}
                           key={p}
                           src={p}
+                          width={64}
                         />
                       ))}
                     </div>

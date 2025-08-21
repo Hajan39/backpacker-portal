@@ -115,13 +115,16 @@ export const generatePlaceholderUrl = (
   return `https://via.placeholder.com/${width}x${height}?${params.toString()}`;
 };
 
+// Constants for image calculations
+const DEFAULT_ASPECT_RATIO = 16 / 9;
+
 /**
  * Calculate optimal image dimensions based on container
  */
 export const calculateOptimalDimensions = (
   containerWidth: number,
   containerHeight: number,
-  aspectRatio: number = 16 / 9
+  aspectRatio: number = DEFAULT_ASPECT_RATIO
 ): { width: number; height: number } => {
   let width = containerWidth;
   let height = containerWidth / aspectRatio;

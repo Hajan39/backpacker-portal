@@ -360,10 +360,10 @@ const HelpPage: React.FC = () => {
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-4">
-                          {items.map((item, index) => (
+                          {items.map((item) => (
                             <div
                               className="border-gray-200 border-b pb-4 last:border-b-0"
-                              key={index}
+                              key={`help-item-${crypto.randomUUID()}`}
                             >
                               <h4 className="mb-2 font-medium text-gray-900">
                                 {item.question}
@@ -388,8 +388,11 @@ const HelpPage: React.FC = () => {
               {t('help.guides.title', 'Uživatelské průvodce')}
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
-              {guides.map((guide, index) => (
-                <Card className="transition-shadow hover:shadow-lg" key={index}>
+              {guides.map((guide) => (
+                <Card
+                  className="transition-shadow hover:shadow-lg"
+                  key={`guide-${crypto.randomUUID()}`}
+                >
                   <CardContent className="p-6">
                     <h3 className="mb-3 font-semibold text-gray-900 text-lg">
                       {guide.title}

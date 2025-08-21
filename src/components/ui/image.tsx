@@ -20,8 +20,6 @@ const Image: React.FC<ImageProps> = ({
   className = '',
   ...props
 }) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [hasError, setHasError] = useState(false);
   const [isInView, setIsInView] = useState(!lazy);
   const imgRef = useRef<HTMLImageElement>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
@@ -57,25 +55,12 @@ const Image: React.FC<ImageProps> = ({
     };
   }, [lazy]);
 
-  const handleLoad = () => {
-    setIsLoaded(true);
-    setHasError(false);
-  };
-
-  const handleError = () => {
-    setHasError(true);
-    setIsLoaded(false);
-  };
-
   const getImageSrc = () => {
-    if (hasError && fallbackSrc) {
-      return fallbackSrc;
-    }
     return isInView ? src : placeholder;
   };
 
   const getWebpSrc = () => {
-    if (hasError || !isInView) {
+    if (!isInView) {
       return;
     }
     return webpSrc;
@@ -89,14 +74,12 @@ const Image: React.FC<ImageProps> = ({
           <source srcSet={getWebpSrc()} type="image/webp" />
           <img
             alt={alt}
-            className={`h-full w-full object-cover transition-opacity duration-300 ${
-              isLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="h-full w-full object-cover transition-opacity duration-300"
+            height={100}
             loading={lazy ? 'lazy' : 'eager'}
-            onError={handleError}
-            onLoad={handleLoad}
             ref={imgRef}
             src={getImageSrc()}
+            width={100}
             {...props}
           />
         </picture>
@@ -106,27 +89,25 @@ const Image: React.FC<ImageProps> = ({
       {!getWebpSrc() && (
         <img
           alt={alt}
-          className={`h-full w-full object-cover transition-opacity duration-300 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          className="h-full w-full object-cover transition-opacity duration-300"
+          height={100}
           loading={lazy ? 'lazy' : 'eager'}
-          onError={handleError}
-          onLoad={handleLoad}
           ref={imgRef}
           src={getImageSrc()}
+          width={100}
           {...props}
         />
       )}
 
       {/* Loading Placeholder */}
-      {!isLoaded && (
+      {!isInView && (
         <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-gray-200">
           <div className="text-gray-400 text-sm">Loading...</div>
         </div>
       )}
 
       {/* Error State */}
-      {hasError && !fallbackSrc && (
+      {fallbackSrc && (
         <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
           <div className="text-center text-gray-500 text-sm">
             <div>⚠️</div>

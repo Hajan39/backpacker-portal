@@ -7,7 +7,11 @@ import { VehiclesService } from '../../../services/vehicles/vehicles-service';
 import { storage } from '../../../settings/firebase';
 import type { CreateVehicleData } from '../../../types/vehicles';
 import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
-import { Button, FormInput } from '../../ui';
+import { Button } from '../../ui/button';
+import { FormInput } from '../form-input';
+
+// Constants for magic numbers
+const MAX_PHOTOS = 5;
 
 type CreateVehicleFormProps = {
   onSuccess?: () => void;
@@ -69,7 +73,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
       // Upload photos if provided (max 5)
       let photoUrls: string[] = form.photos ?? [];
       if (files.length > 0) {
-        const limited = files.slice(0, 5);
+        const limited = files.slice(0, MAX_PHOTOS);
         const uploaded = await Promise.all(
           limited.map(async (file) => {
             const path = `vehicles/${currentUser.uid}/${Date.now()}-${file.name}`;
@@ -211,7 +215,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
               {t('vehicles.form.mainPhoto', 'Vyberte hlavní fotku')}:
             </div>
             <div className="flex flex-wrap gap-3">
-              {files.slice(0, 5).map((f, idx) => {
+              {files.slice(0, MAX_PHOTOS).map((f, idx) => {
                 const url = URL.createObjectURL(f);
                 return (
                   <button
@@ -224,7 +228,9 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
                     <img
                       alt={f.name}
                       className="h-20 w-28 rounded object-cover"
+                      height={80}
                       src={url}
+                      width={112}
                     />
                   </button>
                 );

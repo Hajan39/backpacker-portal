@@ -1,4 +1,4 @@
-import * as React from 'react';
+import { forwardRef, useId } from 'react';
 import { cn } from '@/lib/utils';
 import { Label } from '../ui/label';
 import {
@@ -22,7 +22,7 @@ type FormSelectProps = {
   className?: string;
 };
 
-const FormSelect = React.forwardRef<HTMLButtonElement, FormSelectProps>(
+const FormSelect = forwardRef<HTMLButtonElement, FormSelectProps>(
   (
     {
       className,
@@ -38,7 +38,7 @@ const FormSelect = React.forwardRef<HTMLButtonElement, FormSelectProps>(
     },
     ref
   ) => {
-    const selectId = React.useId();
+    const selectId = useId();
 
     return (
       <div className="space-y-2">

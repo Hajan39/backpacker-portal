@@ -1,4 +1,5 @@
-import * as React from 'react';
+import type { ComponentProps } from 'react';
+import { forwardRef, useId } from 'react';
 import { cn } from '@/lib/utils';
 import { Label } from '../../ui/label';
 
@@ -8,7 +9,7 @@ type FormSelectOption = {
 };
 
 interface FormSelectProps
-  extends Omit<React.ComponentProps<'select'>, 'value' | 'onChange'> {
+  extends Omit<ComponentProps<'select'>, 'value' | 'onChange'> {
   label?: string;
   error?: string;
   helperText?: string;
@@ -26,12 +27,13 @@ interface FormSelectProps
   };
 }
 
-const TanStackFormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
+const TanStackFormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
   (
     { className, label, error, helperText, options, field, id, ...props },
     ref
   ) => {
-    const selectId = id || React.useId();
+    const selectId = useId();
+    const finalId = id || selectId;
     const fieldError = field.state.meta.isTouched
       ? field.state.meta.errors?.[0]
       : undefined;
@@ -42,7 +44,7 @@ const TanStackFormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
         {label && (
           <Label
             className="font-medium text-gray-700 text-sm"
-            htmlFor={selectId}
+            htmlFor={finalId}
           >
             {label}
           </Label>
@@ -50,7 +52,7 @@ const TanStackFormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
         <select
           aria-describedby={
             displayError || helperText
-              ? `${selectId}-${displayError ? 'error' : 'description'}`
+              ? `${finalId}-${displayError ? 'error' : 'description'}`
               : undefined
           }
           aria-invalid={displayError ? 'true' : 'false'}
@@ -60,7 +62,7 @@ const TanStackFormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
               'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50',
             className
           )}
-          id={selectId}
+          id={finalId}
           onBlur={field.handleBlur}
           onChange={(e) => field.handleChange(e.target.value)}
           ref={ref}
@@ -76,14 +78,14 @@ const TanStackFormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
         {displayError && (
           <p
             className="text-red-600 text-sm"
-            id={`${selectId}-error`}
+            id={`${finalId}-error`}
             role="alert"
           >
             {displayError}
           </p>
         )}
         {helperText && !displayError && (
-          <p className="text-gray-500 text-sm" id={`${selectId}-description`}>
+          <p className="text-gray-500 text-sm" id={`${finalId}-description`}>
             {helperText}
           </p>
         )}

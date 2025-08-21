@@ -5,8 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { Vehicle, VehicleListing } from '../../types/vehicles';
+import { FormInput } from '../forms/form-input';
 import { MyVehiclesPageSEO } from '../seo/seo-wrapper';
-import { Button, FormInput, Modal } from '../ui';
+import { Button } from '../ui/button';
+import Modal from '../ui/modal';
 
 const MyVehiclesPage: React.FC = () => {
   const { t } = useTranslation();

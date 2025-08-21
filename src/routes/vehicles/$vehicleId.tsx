@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '../../components/ui';
+import { Button } from '../../components/ui/button';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { useMessages } from '../../contexts/messages/messages-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';

@@ -222,7 +222,7 @@
       "new": "Vytvořit nabídku"
     },
     "title": "Pracovní příležitosti",
-    "description": "Objevte pracovní příležitosti perfektní pro backpackery a cestovatele po celém světě",
+    "pageDescription": "Objevte pracovní příležitosti perfektní pro backpackery a cestovatele po celém světě",
     "searchPlaceholder": "Hledat práce, lokace nebo společnosti...",
     "search": "Hledat",
     "viewDetails": "Zobrazit detaily",
@@ -247,15 +247,15 @@
     "createdAt": "Vytvořeno",
     "apply": "Odpovědět na nabídku",
     "edit": "Upravit nabídku",
-    "description": "Popis pozice",
+    "jobDescription": "Popis pozice",
     "tags": "Klíčová slova",
     "moreTags": "více",
     "additionalInfo": "Další informace",
     "salary": "Mzda",
     "notFound": "Pracovní nabídka nebyla nalezena",
-    "viewDetails": "Zobrazit detail",
+    "viewJobDetails": "Zobrazit detail",
     "loginRequired": "Přihlaste se pro zobrazení detailu",
-    "filters": {
+    "jobFilters": {
       "category": "Kategorie",
       "duration": "Délka trvání",
       "accommodation": "Ubytování",

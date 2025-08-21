@@ -14,7 +14,8 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FAQPageSEO } from '../seo/seo-wrapper';
-import { Button, Modal } from '../ui';
+import { Button } from '../ui/button';
+import Modal from '../ui/modal';
 
 type FAQItem = {
   id: string;
@@ -363,7 +364,12 @@ const FAQPage: React.FC = () => {
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                   key={category.key}
-                  onClick={() => setSelectedCategory(category.key as any)}
+                  onClick={() =>
+                    setSelectedCategory(
+                      category.key as 'general' | 'future' | 'technical'
+                    )
+                  }
+                  type="button"
                 >
                   {category.label}
                 </button>
@@ -494,10 +500,10 @@ const FAQPage: React.FC = () => {
                     <span className="text-gray-500 text-sm">{entry.date}</span>
                   </div>
                   <ul className="space-y-1">
-                    {entry.changes.map((change, index) => (
+                    {entry.changes.map((change) => (
                       <li
                         className="flex items-start gap-2 text-gray-600 text-sm"
-                        key={index}
+                        key={`change-${crypto.randomUUID()}`}
                       >
                         <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
                         {change}

@@ -8,7 +8,7 @@ import { useUser } from '../../../contexts/user/user-context';
 import type { CreateJobData } from '../../../types/jobs';
 import { sanitizeText } from '../../../utils/sanitization';
 import { ErrorMessage } from '../../common/error-message';
-import { Button } from '../../ui';
+import { Button } from '../../ui/button';
 import JobBasicsFields from './job-basics-fields';
 import JobCategoryDurationFields from './job-category-duration-fields';
 import JobDescriptionTagsFields from './job-description-tags-fields';

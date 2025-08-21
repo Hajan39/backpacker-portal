@@ -2,7 +2,7 @@ import { Bug, MessageSquare, Settings, Star } from 'lucide-react';
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Feedback } from '../../types/feedback';
-import { Modal } from '../ui';
+import Modal from '../ui/modal';
 
 type FeedbackDetailModalProps = {
   feedback: Feedback | null;

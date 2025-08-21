@@ -9,7 +9,8 @@ import FeedbackDetailModal from '../feedback/feedback-detail-modal-lazy';
 import FeedbackList from '../feedback/feedback-list';
 import FeedbackForm from '../forms/feedback/feedback-form';
 import { FeedbackPageSEO } from '../seo/seo-wrapper';
-import { Button, Modal } from '../ui';
+import { Button } from '../ui/button';
+import Modal from '../ui/modal';
 
 type FeedbackPageProps = {
   className?: string;

@@ -1,6 +1,9 @@
 import type React from 'react';
 import { useEffect, useState } from 'react';
 
+// Constants for magic numbers
+const CLS_DECIMAL_PLACES = 3;
+
 export type PerformanceMetrics = {
   fcp: number | null;
   lcp: number | null;
@@ -58,8 +61,12 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
       let clsValue = 0;
       const clsObserver = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
-          if (!entry.hadRecentInput) {
-            clsValue += (entry as PerformanceEntry & { value: number }).value;
+          const layoutShiftEntry = entry as PerformanceEntry & {
+            hadRecentInput?: boolean;
+            value: number;
+          };
+          if (!layoutShiftEntry.hadRecentInput) {
+            clsValue += layoutShiftEntry.value;
           }
         }
         setMetrics((prev) => ({ ...prev, cls: clsValue }));
@@ -69,7 +76,10 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
       // First Input Delay (FID)
       const fidObserver = new PerformanceObserver((list) => {
         const entries = list.getEntries();
-        const fidEntry = entries[0];
+        const fidEntry = entries[0] as PerformanceEntry & {
+          processingStart: number;
+          startTime: number;
+        };
         if (fidEntry) {
           setMetrics((prev) => ({
             ...prev,
@@ -103,7 +113,9 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     metric: keyof PerformanceMetrics,
     value: number | null
   ): string => {
-    if (value === null) return 'text-gray-400';
+    if (value === null) {
+      return 'text-gray-400';
+    }
 
     const thresholds: Record<
       string,
@@ -117,10 +129,16 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     };
 
     const threshold = thresholds[metric];
-    if (!threshold) return 'text-gray-400';
+    if (!threshold) {
+      return 'text-gray-400';
+    }
 
-    if (value <= threshold.good) return 'text-green-600';
-    if (value <= threshold.needsImprovement) return 'text-yellow-600';
+    if (value <= threshold.good) {
+      return 'text-green-600';
+    }
+    if (value <= threshold.needsImprovement) {
+      return 'text-yellow-600';
+    }
     return 'text-red-600';
   };
 
@@ -128,7 +146,9 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     metric: keyof PerformanceMetrics,
     value: number | null
   ): string => {
-    if (value === null) return 'N/A';
+    if (value === null) {
+      return 'N/A';
+    }
 
     const thresholds: Record<
       string,
@@ -142,10 +162,16 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     };
 
     const threshold = thresholds[metric];
-    if (!threshold) return 'N/A';
+    if (!threshold) {
+      return 'N/A';
+    }
 
-    if (value <= threshold.good) return 'Good';
-    if (value <= threshold.needsImprovement) return 'Needs Improvement';
+    if (value <= threshold.good) {
+      return 'Good';
+    }
+    if (value <= threshold.needsImprovement) {
+      return 'Needs Improvement';
+    }
     return 'Poor';
   };
 
@@ -153,9 +179,13 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     metric: keyof PerformanceMetrics,
     value: number | null
   ): string => {
-    if (value === null) return 'N/A';
+    if (value === null) {
+      return 'N/A';
+    }
 
-    if (metric === 'cls') return value.toFixed(3);
+    if (metric === 'cls') {
+      return value.toFixed(CLS_DECIMAL_PLACES);
+    }
     if (
       metric === 'fid' ||
       metric === 'fcp' ||

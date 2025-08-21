@@ -2,8 +2,8 @@ import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useUser } from '../../contexts/user/user-context';
 import { formatDate } from '../../utils/formatting';
-import { LoadingSpinner } from '../common';
-import { Button } from '../ui';
+import { LoadingSpinner } from '../common/loading-spinner';
+import { Button } from '../ui/button';
 
 type ProfileDisplayProps = {
   onEdit?: () => void;

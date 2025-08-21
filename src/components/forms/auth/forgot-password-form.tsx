@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { authService } from '../../../services/auth/auth-service';
 import { validateEmail } from '../../../utils/validation';
-import { Button, FormInput } from '../../ui';
+import { Button } from '../../ui/button';
+import { FormInput } from '../form-input';
 
 type ForgotPasswordFormProps = {
   onBackToLogin: () => void;
