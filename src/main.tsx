@@ -4,7 +4,7 @@ import ReactDOM from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import { routeTree } from './routeTree.gen';
 import './settings/i18n.ts';
-import { initSentry } from './settings/sentry';
+import { initSentry } from '@/settings/sentry';
 import './utils/preloader';
 
 // Initialize Sentry pro error tracking

@@ -1,12 +1,13 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useToast } from '@contexts/toast/toast-context';
+import { gdprService } from '@services/gdpr/gdpr-service';
 import { Link } from '@tanstack/react-router';
+import { Button } from '@ui/button';
 import { Cookie, Settings, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useToast } from '../../contexts/toast/toast-context';
-import { gdprService } from '../../services/gdpr/gdpr-service';
-import type { ConsentType } from '../../types/gdpr';
-import { Button } from '../ui/button';
+import type { ConsentType } from '@/types/gdpr';
+import CookieBannerConsents from './cookie-banner-consents';
 
 const THIRTY_DAYS = 30;
 
@@ -552,57 +553,12 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
               </button>
             </div>
 
-            <div className="space-y-4">
-              {Object.entries(consents).map(([type, granted]) => {
-                const consentType = type as ConsentType;
-                const isEssential = consentType === 'essential';
-                const hasFailed = failedConsents.includes(consentType);
-
-                return (
-                  <div
-                    className={`flex items-start justify-between rounded-lg border p-3 ${
-                      hasFailed
-                        ? 'border-danger-200 bg-danger-50'
-                        : 'border-gray-200 bg-white'
-                    }`}
-                    key={consentType}
-                  >
-                    <div className="flex-1">
-                      <h4 className="font-medium text-gray-900 text-sm">
-                        {t(
-                          `gdpr.consent.${consentType}.title`,
-                          consentType.replace(/_/g, ' ')
-                        )}
-                      </h4>
-                      <p className="mt-1 text-gray-600 text-xs">
-                        {getConsentDescription(consentType)}
-                      </p>
-                      {hasFailed && (
-                        <p className="mt-1 text-danger-600 text-xs">
-                          {t(
-                            'gdpr.consent.failed',
-                            'Failed to save - will retry automatically'
-                          )}
-                        </p>
-                      )}
-                    </div>
-                    <label className="flex items-center">
-                      <input
-                        checked={granted}
-                        className={`h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 ${
-                          hasFailed ? 'border-danger-300' : ''
-                        }`}
-                        disabled={isEssential}
-                        onChange={(e) =>
-                          handleConsentChange(consentType, e.target.checked)
-                        }
-                        type="checkbox"
-                      />
-                    </label>
-                  </div>
-                );
-              })}
-            </div>
+            <CookieBannerConsents
+              consents={consents}
+              failedConsents={failedConsents}
+              getConsentDescription={getConsentDescription}
+              onConsentChange={handleConsentChange}
+            />
 
             <div className="flex items-center justify-between border-gray-200 border-t pt-4">
               <div className="text-gray-500 text-sm">

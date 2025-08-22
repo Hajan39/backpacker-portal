@@ -6,7 +6,17 @@ import VehicleEquipmentInput from '../vehicle-equipment-input';
 // Mock dependencies
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (_key: string, defaultValue: string) => defaultValue,
+    t: (key: string, defaultValue: string) => {
+      // Return Czech translations for tests
+      const translations: Record<string, string> = {
+        'vehicles.form.equipment': 'Vybavení (potvrďte Enterem)',
+        'vehicles.form.equipmentPlaceholder': 'např. klimatizace, markýza, solární panel',
+        'vehicles.form.photos': 'Fotky vozidla (max 5)',
+        'vehicles.form.selectMainPhoto': 'Vyberte hlavní fotku:',
+        'vehicles.form.mainPhoto': 'Hlavní fotografie',
+      };
+      return translations[key] || defaultValue;
+    },
   }),
 }));
 
@@ -80,7 +90,7 @@ describe('VehicleEquipmentInput', () => {
     expect(input).toHaveValue('GPS navigace');
 
     // Press Enter
-    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
+    fireEvent.keyPress(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
     await waitFor(() => {
       expect(mockOnEquipmentChange).toHaveBeenCalledWith(['GPS navigace']);
@@ -103,7 +113,7 @@ describe('VehicleEquipmentInput', () => {
     const input = screen.getByRole('textbox');
 
     // Press Enter with empty input
-    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
+    fireEvent.keyPress(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
     await waitFor(() => {
       expect(mockOnEquipmentChange).not.toHaveBeenCalled();
@@ -126,7 +136,7 @@ describe('VehicleEquipmentInput', () => {
 
     // Try to add existing equipment
     fireEvent.change(input, { target: { value: 'klimatizace' } });
-    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
+    fireEvent.keyPress(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
     await waitFor(() => {
       expect(mockOnEquipmentChange).not.toHaveBeenCalled();
@@ -147,7 +157,7 @@ describe('VehicleEquipmentInput', () => {
 
     // Type equipment with whitespace
     fireEvent.change(input, { target: { value: '  GPS navigace  ' } });
-    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
+    fireEvent.keyPress(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
     await waitFor(() => {
       expect(mockOnEquipmentChange).toHaveBeenCalledWith(['GPS navigace']);
@@ -193,7 +203,7 @@ describe('VehicleEquipmentInput', () => {
     const input = screen.getByRole('textbox');
 
     fireEvent.change(input, { target: { value: 'markýza' } });
-    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', charCode: 13 });
+    fireEvent.keyPress(input, { key: 'Enter', code: 'Enter', charCode: 13 });
 
     await waitFor(() => {
       expect(mockOnEquipmentChange).toHaveBeenCalledWith([

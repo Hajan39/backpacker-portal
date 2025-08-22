@@ -1,14 +1,14 @@
+import { useMessages } from '@contexts/messages/messages-context';
+import { UserService } from '@services/user/user-service';
 import {
   createFileRoute,
   useNavigate,
   useParams,
 } from '@tanstack/react-router';
+import { Button } from '@ui/button';
 import { useEffect, useState } from 'react';
+import type { UserProfile } from '@/types/user';
 import { PageLayout } from '../components/common/page-layout';
-import { Button } from '../components/ui/button';
-import { useMessages } from '../contexts/messages/messages-context';
-import { UserService } from '../services/user/user-service';
-import type { UserProfile } from '../types/user';
 
 const UserPublicProfilePage: React.FC = () => {
   const { uid } = useParams({ from: '/users/$uid' });

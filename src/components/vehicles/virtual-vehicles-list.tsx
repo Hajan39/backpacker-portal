@@ -1,12 +1,12 @@
+import { useToast } from '@contexts/toast/toast-context';
+import { VehiclesService } from '@services/vehicles/vehicles-service';
+import { SkeletonCard } from '@ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 import { Calendar, Car, MapPin, User } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useToast } from '../../contexts/toast/toast-context';
-import { VehiclesService } from '../../services/vehicles/vehicles-service';
-import type { Vehicle } from '../../types/vehicles';
+import type { Vehicle } from '@/types/vehicles';
 import VirtualGrid from '../layout/virtual-grid';
-import { SkeletonCard } from '../ui/skeleton';
 
 type VirtualVehiclesListProps = {
   onVehicleClick?: (vehicle: Vehicle) => void;

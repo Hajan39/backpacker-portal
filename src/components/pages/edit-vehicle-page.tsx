@@ -1,18 +1,18 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { VehiclesService } from '@services/vehicles/vehicles-service';
 import { useNavigate, useParams } from '@tanstack/react-router';
+import { Button } from '@ui/button';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { VehiclesService } from '../../services/vehicles/vehicles-service';
-import { storage } from '../../settings/firebase';
+import { storage } from '@/settings/firebase';
 import type {
   UpdateVehicleData,
   Vehicle,
   VehicleListing,
   VehicleVisibility,
-} from '../../types/vehicles';
-import { Button } from '../ui/button';
+} from '@/types/vehicles';
 import VehicleEquipmentInput from '../vehicles/vehicle-equipment-input';
 import VehicleFormFields from '../vehicles/vehicle-form-fields';
 import VehicleListingManager from '../vehicles/vehicle-listing-manager';

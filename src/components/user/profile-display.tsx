@@ -1,9 +1,9 @@
+import { useUser } from '@contexts/user/user-context';
+import { Button } from '@ui/button';
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useUser } from '../../contexts/user/user-context';
-import { formatDate } from '../../utils/formatting';
+import { formatDate } from '@/utils/formatting';
 import { LoadingSpinner } from '../common/loading-spinner';
-import { Button } from '../ui/button';
 
 type ProfileDisplayProps = {
   onEdit?: () => void;
@@ -222,7 +222,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
             {t('profile.languages')}
           </h2>
           <div className="flex flex-wrap gap-2">
-            {profile.languages.map((language) => (
+            {profile.languages.map((language: string) => (
               <span
                 className="inline-flex rounded-full bg-info-100 px-3 py-1 font-medium text-info-800 text-sm"
                 key={language}
@@ -241,7 +241,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
             {t('profile.interests')}
           </h2>
           <div className="flex flex-wrap gap-2">
-            {profile.interests.map((interest) => (
+            {profile.interests.map((interest: string) => (
               <span
                 className="inline-flex rounded-full bg-purple-100 px-3 py-1 font-medium text-purple-800 text-sm"
                 key={interest}

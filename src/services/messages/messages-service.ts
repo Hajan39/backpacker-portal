@@ -14,17 +14,14 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db } from '../../settings/firebase';
+import { db } from '@/settings/firebase';
 import type {
   Conversation,
   CreateConversationData,
   CreateMessageData,
   Message,
-} from '../../types/messages';
-import {
-  AuthorizationError,
-  requireAuthentication,
-} from '../../utils/auth-utils';
+} from '@/types/messages';
+import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils';
 
 const COLLECTIONS = {
   CONVERSATIONS: 'conversations',

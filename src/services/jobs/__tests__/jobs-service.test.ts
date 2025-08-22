@@ -21,7 +21,7 @@ vi.mock("firebase/firestore", () => ({
 	limit: vi.fn(),
 	getDocs: vi.fn(),
 	addDoc: vi.fn(),
-	getFirestore: vi.fn(),
+	getFirestore: vi.fn(() => ({})),
 	serverTimestamp: vi.fn(() => new Date()),
 }));
 
@@ -126,7 +126,7 @@ describe("JobsService", () => {
 			const result = await JobsService.getJobById(jobId);
 
 			expect(firebaseFirestore.doc).toHaveBeenCalledWith(
-				expect.any(Object),
+				{},
 				"jobs",
 				jobId,
 			);
@@ -193,7 +193,7 @@ describe("JobsService", () => {
 			const result = await JobsService.getAllJobs();
 
 			expect(firebaseFirestore.collection).toHaveBeenCalledWith(
-				expect.any(Object),
+				{},
 				"jobs",
 			);
 			expect(firebaseFirestore.orderBy).toHaveBeenCalledWith(
@@ -320,7 +320,7 @@ describe("JobsService", () => {
 			const result = await JobsService.getMyJobs(mockUser as any);
 
 			expect(firebaseFirestore.collection).toHaveBeenCalledWith(
-				expect.any(Object),
+				{},
 				"jobs",
 			);
 			expect(firebaseFirestore.where).toHaveBeenCalledWith(

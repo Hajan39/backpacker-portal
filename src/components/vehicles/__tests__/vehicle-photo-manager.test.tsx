@@ -6,7 +6,14 @@ import VehiclePhotoManager from '../vehicle-photo-manager';
 // Mock dependencies
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (_key: string, defaultValue: string) => defaultValue,
+    t: (key: string, defaultValue: string) => {
+      // Return Czech translations for tests
+      const translations: Record<string, string> = {
+        'vehicles.form.photos': 'Fotky vozidla (max 5)',
+        'vehicles.form.mainPhoto': 'Hlavní fotografie',
+      };
+      return translations[key] || defaultValue;
+    },
   }),
 }));
 
@@ -41,7 +48,7 @@ describe('VehiclePhotoManager', () => {
     );
 
     expect(screen.getByText('Fotky vozidla (max 5)')).toBeInTheDocument();
-    expect(screen.getByText('Vyberte hlavní fotku:')).toBeInTheDocument();
+    expect(screen.getByText('Hlavní fotografie:')).toBeInTheDocument();
 
     // Check that all photos are rendered
     const photoButtons = screen.getAllByRole('button');
@@ -68,7 +75,7 @@ describe('VehiclePhotoManager', () => {
     );
 
     expect(screen.getByText('Fotky vozidla (max 5)')).toBeInTheDocument();
-    expect(screen.queryByText('Vyberte hlavní fotku:')).not.toBeInTheDocument();
+    expect(screen.queryByText('Hlavní fotografie:')).not.toBeInTheDocument();
 
     // Check file input still exists
     const fileInput = screen.getByLabelText('Fotky vozidla (max 5)');

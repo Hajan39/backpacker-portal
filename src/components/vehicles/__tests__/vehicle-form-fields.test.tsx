@@ -7,7 +7,26 @@ import VehicleFormFields from '../vehicle-form-fields';
 // Mock dependencies
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (_key: string, defaultValue: string) => defaultValue,
+    t: (key: string, defaultValue: string) => {
+      // Return Czech translations for tests
+      const translations: Record<string, string> = {
+        'vehicles.form.title': 'Název',
+        'vehicles.form.make': 'Značka',
+        'vehicles.form.model': 'Model',
+        'vehicles.form.year': 'Rok',
+        'vehicles.form.mileage': 'Najeto (km)',
+        'vehicles.form.location': 'Lokace',
+        'vehicles.form.condition': 'Technický stav',
+        'vehicles.form.inspectionValidUntil': 'STK platná do',
+        'vehicles.form.inspectionsNotes': 'Poznámky k prohlídkám / servisu',
+        'vehicles.form.description': 'Popis',
+        'vehicles.condition.excellent': 'Výborný',
+        'vehicles.condition.good': 'Dobrý',
+        'vehicles.condition.fair': 'Uspokojivý',
+        'vehicles.condition.needsAttention': 'Vyžaduje pozornost',
+      };
+      return translations[key] || defaultValue;
+    },
   }),
 }));
 
@@ -162,7 +181,7 @@ describe('VehicleFormFields', () => {
       </TestWrapper>
     );
 
-    const mileageInput = screen.getByLabelText('Kilometry');
+    const mileageInput = screen.getByLabelText('Najeto (km)');
     fireEvent.change(mileageInput, { target: { value: '60000' } });
 
     await waitFor(() => {
@@ -313,12 +332,12 @@ describe('VehicleFormFields', () => {
     expect(screen.getByLabelText('Značka')).toHaveAttribute('required');
     expect(screen.getByLabelText('Model')).toHaveAttribute('required');
     expect(screen.getByLabelText('Rok')).toHaveAttribute('required');
-    expect(screen.getByLabelText('Kilometry')).toHaveAttribute('required');
+    expect(screen.getByLabelText('Najeto (km)')).toHaveAttribute('required');
     expect(screen.getByLabelText('Lokace')).toHaveAttribute('required');
 
     // Check input types
     expect(screen.getByLabelText('Rok')).toHaveAttribute('type', 'number');
-    expect(screen.getByLabelText('Kilometry')).toHaveAttribute(
+    expect(screen.getByLabelText('Najeto (km)')).toHaveAttribute(
       'type',
       'number'
     );

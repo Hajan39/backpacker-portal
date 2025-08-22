@@ -1,7 +1,7 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { Button } from '@ui/button';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../../contexts/auth/auth-context';
-import { Button } from '../../ui/button';
 
 type EmailVerificationBannerProps = {
   className?: string;
@@ -100,21 +100,19 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
           <div className="mt-3 flex flex-wrap gap-2">
             <Button
-              disabled={loading}
+              className="h-8 px-3 py-1 text-xs"
               loading={loading}
               onClick={handleResendVerification}
-              size="sm"
-              variant="secondary"
+              variant="outline"
             >
               {t('auth.resendVerificationEmail')}
             </Button>
 
             <Button
-              disabled={loading}
+              className="h-8 px-3 py-1 text-xs"
               loading={loading}
               onClick={handleRefreshUser}
-              size="sm"
-              variant="secondary"
+              variant="outline"
             >
               {t('auth.refreshStatus')}
             </Button>

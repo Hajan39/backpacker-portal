@@ -1,3 +1,5 @@
+import { Badge } from '@ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
 import {
   AlertTriangle,
   CheckCircle,
@@ -11,8 +13,6 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { TermsOfServicePageSEO } from '../seo/seo-wrapper';
-import { Badge } from '../ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const TermsOfServicePage: React.FC = () => {
   const { t } = useTranslation();

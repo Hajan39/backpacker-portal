@@ -1,12 +1,8 @@
-import { useForm } from '@tanstack/react-form';
-import type React from 'react';
+import { useUser } from '@contexts/user/user-context';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useUser } from '../../../contexts/user/user-context';
-import { sanitizeTags, sanitizeText } from '../../../utils/sanitization';
-import { validateRequired } from '../../../utils/validation';
-import { Button } from '../../ui/button';
-import { FormInput } from '../form-input';
+import { sanitizeTags, sanitizeText } from '@/utils/sanitization';
+import { useAppForm } from '../form-context';
 
 type ProfileFormData = {
   displayName: string;
@@ -37,7 +33,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
   const { profile, updateProfile, createProfile, loading } = useUser();
   const [error, setError] = useState<string>('');
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues: {
       displayName: profile?.displayName || '',
       firstName: profile?.firstName || '',
@@ -170,176 +166,96 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
           </h3>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <form.Field
-              name="firstName"
-              validators={{
-                onChange: ({ value }) => validateRequired(value, 'First name'),
-              }}
-            >
+            <form.AppField name="firstName">
               {(field) => (
-                <FormInput
-                  error={
-                    field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                  }
+                <field.TextField
                   label={t('profile.firstName')}
-                  onBlur={field.handleBlur}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    field.handleChange(e.target.value)
-                  }
+                  name="firstName"
                   placeholder={t('profile.firstNamePlaceholder')}
-                  value={field.state.value}
                 />
               )}
-            </form.Field>
+            </form.AppField>
 
-            <form.Field
-              name="lastName"
-              validators={{
-                onChange: ({ value }) => validateRequired(value, 'Last name'),
-              }}
-            >
+            <form.AppField name="lastName">
               {(field) => (
-                <FormInput
-                  error={
-                    field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                  }
+                <field.TextField
                   label={t('profile.lastName')}
-                  onBlur={field.handleBlur}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    field.handleChange(e.target.value)
-                  }
+                  name="lastName"
                   placeholder={t('profile.lastNamePlaceholder')}
-                  value={field.state.value}
                 />
               )}
-            </form.Field>
+            </form.AppField>
           </div>
 
-          <form.Field name="displayName">
+          <form.AppField name="displayName">
             {(field) => (
-              <FormInput
-                error={
-                  field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                }
+              <field.TextField
                 label={t('profile.displayName')}
-                onBlur={field.handleBlur}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  field.handleChange(e.target.value)
-                }
+                name="displayName"
                 placeholder={t('profile.displayNamePlaceholder')}
-                value={field.state.value}
               />
             )}
-          </form.Field>
+          </form.AppField>
 
-          <form.Field name="bio">
+          <form.AppField name="bio">
             {(field) => (
-              <div className="space-y-2">
-                <label
-                  className="block font-medium text-gray-700 text-sm"
-                  htmlFor="bio"
-                >
-                  {t('profile.bio')}
-                </label>
-                <textarea
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  onBlur={field.handleBlur}
-                  onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                    field.handleChange(e.target.value)
-                  }
-                  placeholder={t('profile.bioPlaceholder')}
-                  rows={4}
-                  value={field.state.value}
-                />
-              </div>
+              <field.Textarea
+                label={t('profile.bio')}
+                name="bio"
+                placeholder={t('profile.bioPlaceholder')}
+                rows={4}
+              />
             )}
-          </form.Field>
+          </form.AppField>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <form.Field name="location">
+            <form.AppField name="location">
               {(field) => (
-                <FormInput
-                  error={
-                    field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                  }
+                <field.TextField
                   label={t('profile.location')}
-                  onBlur={field.handleBlur}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    field.handleChange(e.target.value)
-                  }
+                  name="location"
                   placeholder={t('profile.locationPlaceholder')}
-                  value={field.state.value}
                 />
               )}
-            </form.Field>
+            </form.AppField>
 
-            <form.Field name="nationality">
+            <form.AppField name="nationality">
               {(field) => (
-                <FormInput
-                  error={
-                    field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                  }
+                <field.TextField
                   label={t('profile.nationality')}
-                  onBlur={field.handleBlur}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    field.handleChange(e.target.value)
-                  }
+                  name="nationality"
                   placeholder={t('profile.nationalityPlaceholder')}
-                  value={field.state.value}
                 />
               )}
-            </form.Field>
+            </form.AppField>
           </div>
 
-          <form.Field name="dateOfBirth">
+          <form.AppField name="dateOfBirth">
             {(field) => (
-              <FormInput
-                error={
-                  field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                }
+              <field.TextField
                 label={t('profile.dateOfBirth')}
-                onBlur={field.handleBlur}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  field.handleChange(e.target.value)
-                }
+                name="dateOfBirth"
                 type="date"
-                value={field.state.value}
               />
             )}
-          </form.Field>
+          </form.AppField>
 
-          <form.Field name="travelExperience">
+          <form.AppField name="travelExperience">
             {(field) => (
-              <div className="space-y-2">
-                <label
-                  className="block font-medium text-gray-700 text-sm"
-                  htmlFor="travelExperience"
-                >
-                  {t('profile.travelExperience')}
-                </label>
-                <select
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  onBlur={field.handleBlur}
-                  onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-                    field.handleChange(
-                      e.target.value as 'beginner' | 'intermediate' | 'expert'
-                    )
-                  }
-                  value={field.state.value}
-                >
-                  <option value="beginner">
-                    {t('profile.experienceBeginner')}
-                  </option>
-                  <option value="intermediate">
-                    {t('profile.experienceIntermediate')}
-                  </option>
-                  <option value="expert">
-                    {t('profile.experienceExpert')}
-                  </option>
-                </select>
-              </div>
+              <field.Select
+                label={t('profile.travelExperience')}
+                name="travelExperience"
+                options={[
+                  { value: 'beginner', label: t('profile.experienceBeginner') },
+                  {
+                    value: 'intermediate',
+                    label: t('profile.experienceIntermediate'),
+                  },
+                  { value: 'expert', label: t('profile.experienceExpert') },
+                ]}
+              />
             )}
-          </form.Field>
+          </form.AppField>
         </div>
 
         {/* Languages */}
@@ -348,14 +264,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             <h3 className="font-medium text-gray-900 text-lg">
               {t('profile.languages')}
             </h3>
-            <Button
-              onClick={addLanguage}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
+            <form.CancelButton onClick={addLanguage}>
               {t('profile.addLanguage')}
-            </Button>
+            </form.CancelButton>
           </div>
 
           <form.Field name="languages">
@@ -363,23 +274,29 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="space-y-2">
                 {field.state.value.map((language: string, index: number) => (
                   <div className="flex items-center space-x-2" key={language}>
-                    <FormInput
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        const newLanguages = [...field.state.value];
-                        newLanguages[index] = e.target.value;
-                        field.handleChange(newLanguages);
-                      }}
-                      placeholder={t('profile.languagePlaceholder')}
-                      value={language}
-                    />
-                    <Button
+                    <form.AppField name="languages">
+                      {(fieldItem) => (
+                        <fieldItem.TextField
+                          name="languages"
+                          onChange={(
+                            e: React.ChangeEvent<HTMLInputElement>
+                          ) => {
+                            const newLanguages = [...field.state.value];
+                            newLanguages[index] = e.target.value;
+                            field.handleChange(newLanguages);
+                          }}
+                          placeholder={t('profile.languagePlaceholder')}
+                          value={language}
+                        />
+                      )}
+                    </form.AppField>
+                    <form.Button
+                      className="rounded-md bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
                       onClick={() => removeLanguage(index)}
-                      size="sm"
                       type="button"
-                      variant="danger"
                     >
                       {t('common.remove')}
-                    </Button>
+                    </form.Button>
                   </div>
                 ))}
               </div>
@@ -393,14 +310,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             <h3 className="font-medium text-gray-900 text-lg">
               {t('profile.interests')}
             </h3>
-            <Button
-              onClick={addInterest}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
+            <form.CancelButton onClick={addInterest}>
               {t('profile.addInterest')}
-            </Button>
+            </form.CancelButton>
           </div>
 
           <form.Field name="interests">
@@ -408,23 +320,29 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="space-y-2">
                 {field.state.value.map((interest: string, index: number) => (
                   <div className="flex items-center space-x-2" key={interest}>
-                    <FormInput
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        const newInterests = [...field.state.value];
-                        newInterests[index] = e.target.value;
-                        field.handleChange(newInterests);
-                      }}
-                      placeholder={t('profile.interestPlaceholder')}
-                      value={interest}
-                    />
-                    <Button
+                    <form.AppField name="interests">
+                      {(fieldItem) => (
+                        <fieldItem.TextField
+                          name="interests"
+                          onChange={(
+                            e: React.ChangeEvent<HTMLInputElement>
+                          ) => {
+                            const newInterests = [...field.state.value];
+                            newInterests[index] = e.target.value;
+                            field.handleChange(newInterests);
+                          }}
+                          placeholder={t('profile.interestPlaceholder')}
+                          value={interest}
+                        />
+                      )}
+                    </form.AppField>
+                    <form.Button
+                      className="rounded-md bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
                       onClick={() => removeInterest(index)}
-                      size="sm"
                       type="button"
-                      variant="danger"
                     >
                       {t('common.remove')}
-                    </Button>
+                    </form.Button>
                   </div>
                 ))}
               </div>
@@ -438,56 +356,35 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             {t('profile.socialMedia')}
           </h3>
 
-          <form.Field name="socialMedia.instagram">
+          <form.AppField name="socialMedia.instagram">
             {(field) => (
-              <FormInput
-                error={
-                  field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                }
+              <field.TextField
                 label="Instagram"
-                onBlur={field.handleBlur}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  field.handleChange(e.target.value)
-                }
+                name="socialMedia.instagram"
                 placeholder="@username"
-                value={field.state.value}
               />
             )}
-          </form.Field>
+          </form.AppField>
 
-          <form.Field name="socialMedia.facebook">
+          <form.AppField name="socialMedia.facebook">
             {(field) => (
-              <FormInput
-                error={
-                  field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                }
+              <field.TextField
                 label="Facebook"
-                onBlur={field.handleBlur}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  field.handleChange(e.target.value)
-                }
+                name="socialMedia.facebook"
                 placeholder="facebook.com/username"
-                value={field.state.value}
               />
             )}
-          </form.Field>
+          </form.AppField>
 
-          <form.Field name="socialMedia.linkedin">
+          <form.AppField name="socialMedia.linkedin">
             {(field) => (
-              <FormInput
-                error={
-                  field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                }
+              <field.TextField
                 label="LinkedIn"
-                onBlur={field.handleBlur}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  field.handleChange(e.target.value)
-                }
+                name="socialMedia.linkedin"
                 placeholder="linkedin.com/in/username"
-                value={field.state.value}
               />
             )}
-          </form.Field>
+          </form.AppField>
         </div>
 
         {/* Privacy */}
@@ -496,39 +393,26 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             {t('profile.privacy')}
           </h3>
 
-          <form.Field name="isPublic">
+          <form.AppField name="isPublic">
             {(field) => (
-              <div className="flex items-center space-x-2">
-                <input
-                  checked={field.state.value}
-                  className="h-4 w-4 rounded border-primary-300 text-primary-600 focus:ring-primary-500"
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    field.handleChange(e.target.checked)
-                  }
-                  type="checkbox"
-                />
-                <label className="text-primary-700 text-sm" htmlFor="isPublic">
-                  {t('profile.makeProfilePublic')}
-                </label>
-              </div>
+              <field.Checkbox
+                label={t('profile.makeProfilePublic')}
+                name="isPublic"
+              />
             )}
-          </form.Field>
+          </form.AppField>
         </div>
 
         {/* Form Actions */}
         <div className="flex justify-end space-x-3 border-gray-200 border-t pt-6">
           {onCancel && (
-            <Button onClick={onCancel} type="button" variant="ghost">
+            <form.CancelButton onClick={onCancel}>
               {t('common.cancel')}
-            </Button>
+            </form.CancelButton>
           )}
-          <Button
-            disabled={!form.state.canSubmit}
-            loading={loading}
-            type="submit"
-          >
+          <form.SubmitButton loading={loading}>
             {profile ? t('profile.updateProfile') : t('profile.createProfile')}
-          </Button>
+          </form.SubmitButton>
         </div>
       </form>
     </div>

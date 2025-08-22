@@ -1,11 +1,8 @@
+import { TravelService } from '@services/travel/travel-service';
 import { useNavigate } from '@tanstack/react-router';
 import type { User } from 'firebase/auth';
-import { useState } from 'react';
-import { TravelService } from '../../../services/travel/travel-service';
-import type { TravelPlan } from '../../../types/travel';
-import { Button } from '../../ui/button';
-import TagsInput from '../../ui/tags-input';
-import { FormInput } from '../form-input';
+import type { TravelPlan } from '@/types/travel';
+import { useAppForm } from '../form-context';
 
 type CreateTravelPlanFormProps = {
   currentUser: User;
@@ -17,88 +14,110 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
   onPlanCreated,
 }) => {
   const navigate = useNavigate();
-  const [title, setTitle] = useState('');
-  const [destinations, setDestinations] = useState<string[]>([]);
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [notes, setNotes] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async () => {
-    if (!title.trim()) {
-      return;
-    }
+  const form = useAppForm({
+    defaultValues: {
+      title: '',
+      destinations: [] as string[],
+      startDate: '',
+      endDate: '',
+      notes: '',
+      visibility: 'PRIVATE' as const,
+    },
+    onSubmit: async ({ value }) => {
+      if (!value.title.trim()) {
+        return;
+      }
 
-    setIsSubmitting(true);
-    try {
-      const created = await TravelService.createPlan(
-        {
-          title: title.trim(),
-          destinations,
-          startDate,
-          endDate,
-          notes,
-          visibility: 'PRIVATE',
-        },
-        currentUser
-      );
+      try {
+        const created = await TravelService.createPlan(
+          {
+            title: value.title.trim(),
+            destinations: value.destinations,
+            startDate: value.startDate,
+            endDate: value.endDate,
+            notes: value.notes,
+            visibility: value.visibility,
+          },
+          currentUser
+        );
 
-      onPlanCreated(created);
+        onPlanCreated(created);
 
-      // Reset form
-      setTitle('');
-      setDestinations([]);
-      setStartDate('');
-      setEndDate('');
-      setNotes('');
-
-      // Navigate to the created plan
-      navigate({
-        to: '/travel/$planId',
-        params: { planId: created.id },
-      });
-    } catch (error) {
-      console.error('Failed to create travel plan:', error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+        // Navigate to the created plan
+        navigate({
+          to: '/travel/$planId',
+          params: { planId: created.id },
+        });
+      } catch (error) {
+        console.error('Failed to create travel plan:', error);
+      }
+    },
+  });
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <FormInput
-        disabled={isSubmitting}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder="Trip title"
-        value={title}
-      />
-      <FormInput
-        disabled={isSubmitting}
-        onChange={(e) => setStartDate(e.target.value)}
-        type="date"
-        value={startDate}
-      />
-      <FormInput
-        disabled={isSubmitting}
-        onChange={(e) => setEndDate(e.target.value)}
-        type="date"
-        value={endDate}
-      />
-      <TagsInput
-        disabled={isSubmitting}
-        onChange={setDestinations}
-        placeholder="Add destination and press Enter"
-        value={destinations}
-      />
-      <FormInput
-        disabled={isSubmitting}
-        onChange={(e) => setNotes(e.target.value)}
-        placeholder="Notes"
-        value={notes}
-      />
-      <Button disabled={isSubmitting || !title.trim()} onClick={handleSubmit}>
-        {isSubmitting ? 'Creating...' : 'Create'}
-      </Button>
-    </div>
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        form.handleSubmit();
+      }}
+    >
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <form.AppField name="title">
+          {(field) => (
+            <field.TextField
+              label="Trip title"
+              name="title"
+              placeholder="Trip title"
+              required
+            />
+          )}
+        </form.AppField>
+        <form.AppField name="startDate">
+          {(field) => (
+            <field.TextField
+              label="Start date"
+              name="startDate"
+              required
+              type="date"
+            />
+          )}
+        </form.AppField>
+        <form.AppField name="endDate">
+          {(field) => (
+            <field.TextField
+              label="End date"
+              name="endDate"
+              required
+              type="date"
+            />
+          )}
+        </form.AppField>
+        <form.AppField name="destinations">
+          {(field) => (
+            <field.TagsInput
+              label="Destinations"
+              name="destinations"
+              placeholder="Add destination and press Enter"
+            />
+          )}
+        </form.AppField>
+      </div>
+      <form.AppField name="notes">
+        {(field) => (
+          <field.Textarea
+            label="Notes"
+            name="notes"
+            placeholder="Notes"
+            rows={3}
+          />
+        )}
+      </form.AppField>
+      <div className="flex justify-end">
+        <form.SubmitButton>Create</form.SubmitButton>
+      </div>
+    </form>
   );
 };

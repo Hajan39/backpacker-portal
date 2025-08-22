@@ -1,18 +1,18 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useJobs } from '@contexts/jobs/jobs-context';
+import { useUser } from '@contexts/user/user-context';
+import { JobCard } from '@jobs/job-card';
+import { JobsFilters } from '@jobs/jobs-filters';
+import { JobsSearch } from '@jobs/jobs-search';
 import { useNavigate } from '@tanstack/react-router';
+import { Button } from '@ui/button';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useJobs } from '../../contexts/jobs/jobs-context';
-import { useUser } from '../../contexts/user/user-context';
-import type { JobFilters } from '../../types/jobs';
-import { canCreate, canInteract, hasAnyRole } from '../../utils/auth-utils';
+import type { JobFilters } from '@/types/jobs';
+import { canCreate, canInteract, hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../common/error-message';
-import { JobCard } from '../jobs/job-card';
-import { JobsFilters } from '../jobs/jobs-filters';
-import { JobsSearch } from '../jobs/jobs-search';
 import { JobsPageSEO } from '../seo/seo-wrapper';
-import { Button } from '../ui/button';
 
 const JobOffersPage: React.FC = () => {
   const { t } = useTranslation();

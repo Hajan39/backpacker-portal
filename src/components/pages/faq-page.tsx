@@ -1,3 +1,5 @@
+import { Button } from '@ui/button';
+import Modal from '@ui/modal';
 import {
   BookOpen,
   CheckCircle,
@@ -14,8 +16,6 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FAQPageSEO } from '../seo/seo-wrapper';
-import { Button } from '../ui/button';
-import Modal from '../ui/modal';
 
 type FAQItem = {
   id: string;

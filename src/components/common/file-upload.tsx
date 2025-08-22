@@ -10,6 +10,11 @@ import {
 } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import {
+  formatFileSize,
+  getFileCategory,
+  isImageFile,
+} from '@/utils/file-validation';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { useToast } from '../../contexts/toast/toast-context';
 import { fileUploadService } from '../../services/file-upload/file-upload-service';
@@ -20,11 +25,6 @@ import {
   type UploadedFile,
   type UploadProgress,
 } from '../../types/file-upload';
-import {
-  formatFileSize,
-  getFileCategory,
-  isImageFile,
-} from '../../utils/file-validation';
 import { Button } from '../ui/button';
 
 const MAX_RETRIES = 3;

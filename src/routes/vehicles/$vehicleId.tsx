@@ -1,10 +1,10 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useMessages } from '@contexts/messages/messages-context';
+import { VehiclesService } from '@services/vehicles/vehicles-service';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { Button } from '@ui/button';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '../../components/ui/button';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useMessages } from '../../contexts/messages/messages-context';
-import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { Vehicle } from '../../types/vehicles';
 
 export const Route = createFileRoute('/vehicles/$vehicleId')({

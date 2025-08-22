@@ -1,3 +1,4 @@
+import { cn } from '@lib/utils';
 import {
   Content,
   Group,
@@ -17,8 +18,6 @@ import {
 } from '@radix-ui/react-select';
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import type React from 'react';
-
-import { cn } from '@/lib/utils';
 
 function Select({ ...props }: React.ComponentProps<typeof Root>) {
   return <Root data-slot="select" {...props} />;

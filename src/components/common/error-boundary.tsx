@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { SentryUtils } from '../../settings/sentry';
+import { SentryUtils } from '@/settings/sentry';
 
 type Props = {
   children: ReactNode;

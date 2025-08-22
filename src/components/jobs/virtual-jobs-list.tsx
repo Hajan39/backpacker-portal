@@ -1,12 +1,12 @@
+import { useToast } from '@contexts/toast/toast-context';
+import { JobsService } from '@services/jobs/jobs-service';
+import { SkeletonCard } from '@ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 import { Briefcase, Building, Clock, DollarSign, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useToast } from '../../contexts/toast/toast-context';
-import { JobsService } from '../../services/jobs/jobs-service';
-import type { Job, JobFilters } from '../../types/jobs';
+import type { Job, JobFilters } from '@/types/jobs';
 import VirtualList from '../layout/virtual-list';
-import { SkeletonCard } from '../ui/skeleton';
 
 type VirtualJobsListProps = {
   filters?: JobFilters;

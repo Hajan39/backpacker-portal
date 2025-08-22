@@ -1,3 +1,4 @@
+import { usePerformanceMonitor } from '@hooks/use-performance-monitor';
 import {
   Activity,
   AlertTriangle,
@@ -9,7 +10,6 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { usePerformanceMonitor } from '../../hooks/use-performance-monitor';
 
 type PerformanceMonitorProps = {
   className?: string;

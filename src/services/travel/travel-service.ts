@@ -13,16 +13,13 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db } from '../../settings/firebase';
+import { db } from '@/settings/firebase';
 import type {
   CreateTravelPlanData,
   TravelPlan,
   UpdateTravelPlanData,
-} from '../../types/travel';
-import {
-  AuthorizationError,
-  requireAuthentication,
-} from '../../utils/auth-utils';
+} from '@/types/travel';
+import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils';
 
 const COLLECTION = 'travelPlans';
 

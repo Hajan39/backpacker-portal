@@ -55,7 +55,7 @@ const VehiclePhotoManager: React.FC<VehiclePhotoManagerProps> = ({
       <input
         accept="image/*"
         className="block w-full text-gray-600 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary-600 file:px-3 file:py-2 file:text-white hover:file:bg-primary-700"
-        id="photos"
+        id="vehicle-photos"
         multiple
         onChange={(e) => onNewFilesChange(Array.from(e.target.files ?? []))}
         type="file"

@@ -15,20 +15,20 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db } from '../../settings/firebase';
+import { db } from '@/settings/firebase';
 import type {
   CreateJobData,
   Job,
   JobFilters,
   JobsServiceError,
   UpdateJobData,
-} from '../../types/jobs';
-import type { UserProfile } from '../../types/user';
+} from '@/types/jobs';
+import type { UserProfile } from '@/types/user';
 import {
   AuthorizationError,
   requireAuthentication,
   requireRole,
-} from '../../utils/auth-utils';
+} from '@/utils/auth-utils';
 
 /**
  * Firestore collection names

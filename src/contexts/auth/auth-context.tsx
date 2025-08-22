@@ -1,3 +1,4 @@
+import { UserService } from '@services/user/user-service';
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -17,9 +18,8 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { UserService } from '../../services/user/user-service';
-import { auth } from '../../settings/firebase';
-import { SentryUtils } from '../../settings/sentry';
+import { auth } from '@/settings/firebase';
+import { SentryUtils } from '@/settings/sentry';
 
 // Types
 type AuthContextType = {

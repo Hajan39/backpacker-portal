@@ -1,8 +1,8 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { VehiclesService } from '@services/vehicles/vehicles-service';
+import { Button } from '@ui/button';
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { VehiclesService } from '../../services/vehicles/vehicles-service';
-import { Button } from '../ui/button';
 
 type VehicleVisibilityToggleProps = {
   vehicleId: string;

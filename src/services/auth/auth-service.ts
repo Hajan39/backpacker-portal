@@ -9,8 +9,8 @@ import {
   type User,
   type UserCredential,
 } from 'firebase/auth';
-import { auth } from '../../settings/firebase';
-import { withAuthRetry } from '../../utils/retry';
+import { auth } from '@/settings/firebase';
+import { withAuthRetry } from '@/utils/retry';
 
 export const authService = {
   async signIn(email: string, password: string): Promise<UserCredential> {

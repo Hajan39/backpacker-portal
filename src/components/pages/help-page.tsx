@@ -1,4 +1,8 @@
 import { useNavigate } from '@tanstack/react-router';
+import { Badge } from '@ui/badge';
+import { Button } from '@ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
+import { Input } from '@ui/input';
 import {
   BookOpen,
   Briefcase,
@@ -14,10 +18,6 @@ import {
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { HelpPageSEO } from '../seo/seo-wrapper';
-import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { Input } from '../ui/input';
 
 const HelpPage: React.FC = () => {
   const { t } = useTranslation();

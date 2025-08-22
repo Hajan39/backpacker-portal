@@ -1,16 +1,8 @@
-import { useForm } from '@tanstack/react-form';
+import { useAuth } from '@contexts/auth/auth-context';
 import { Chrome } from 'lucide-react';
-import type React from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../../contexts/auth/auth-context';
-import {
-  validateConfirmPassword,
-  validateEmail,
-  validatePassword,
-} from '../../../utils/validation';
-import { Button } from '../../ui/button';
-import { FormInput } from '../form-input';
+import { useAppForm } from '../form-context';
 
 type RegisterFormProps = {
   onToggleMode: () => void;
@@ -26,7 +18,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>('');
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues: {
       email: '',
       password: '',
@@ -88,89 +80,45 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           form.handleSubmit();
         }}
       >
-        <form.Field
-          name="email"
-          validators={{
-            onChange: ({ value }) => validateEmail(value),
-          }}
-        >
+        <form.AppField name="email">
           {(field) => (
-            <FormInput
-              error={
-                field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-              }
+            <field.TextField
               label={t('auth.email')}
-              onBlur={field.handleBlur}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                field.handleChange(e.target.value)
-              }
+              name="email"
               placeholder={t('auth.emailPlaceholder')}
               required
               type="email"
-              value={field.state.value}
             />
           )}
-        </form.Field>
+        </form.AppField>
 
-        <form.Field
-          name="password"
-          validators={{
-            onChange: ({ value }) => validatePassword(value),
-          }}
-        >
+        <form.AppField name="password">
           {(field) => (
-            <FormInput
-              error={
-                field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-              }
+            <field.TextField
               label={t('auth.password')}
-              onBlur={field.handleBlur}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                field.handleChange(e.target.value)
-              }
+              name="password"
               placeholder={t('auth.passwordPlaceholder')}
               required
               type="password"
-              value={field.state.value}
             />
           )}
-        </form.Field>
+        </form.AppField>
 
-        <form.Field
-          name="confirmPassword"
-          validators={{
-            onChange: ({ value, fieldApi }) => {
-              const password = fieldApi.form.getFieldValue('password');
-              return validateConfirmPassword(password, value);
-            },
-          }}
-        >
+        <form.AppField name="confirmPassword">
           {(field) => (
-            <FormInput
-              error={
-                field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-              }
+            <field.TextField
               label={t('auth.confirmPassword')}
-              onBlur={field.handleBlur}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                field.handleChange(e.target.value)
-              }
+              name="confirmPassword"
               placeholder={t('auth.confirmPasswordPlaceholder')}
               required
               type="password"
-              value={field.state.value}
             />
           )}
-        </form.Field>
+        </form.AppField>
 
-        <Button
-          className="w-full"
-          disabled={!form.state.canSubmit}
-          loading={loading}
-          type="submit"
-        >
+        <form.SubmitButton className="w-full" loading={loading}>
           {t('auth.signUp')}
-        </Button>
+        </form.SubmitButton>
       </form>
 
       <div className="relative">
@@ -184,24 +132,19 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         </div>
       </div>
 
-      <Button
-        className="w-full"
-        loading={loading}
-        onClick={handleGoogleSignIn}
-        variant="secondary"
-      >
+      <form.CancelButton className="w-full" onClick={handleGoogleSignIn}>
         <Chrome className="mr-2 h-5 w-5" />
         {t('auth.signInWithGoogle')}
-      </Button>
+      </form.CancelButton>
 
       <div className="text-center">
-        <button
+        <form.Button
           className="text-primary-600 text-sm hover:text-primary-700"
           onClick={onToggleMode}
           type="button"
         >
           {t('auth.alreadyHaveAccount')} {t('auth.signIn')}
-        </button>
+        </form.Button>
       </div>
     </div>
   );

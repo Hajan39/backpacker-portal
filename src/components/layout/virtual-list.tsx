@@ -1,5 +1,5 @@
+import { useVirtualScrolling } from '@hooks/use-virtual-scrolling';
 import React from 'react';
-import { useVirtualScrolling } from '../../hooks/use-virtual-scrolling';
 
 type VirtualListProps<T> = {
   items: T[];

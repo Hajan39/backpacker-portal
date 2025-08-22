@@ -1,9 +1,8 @@
 'use client';
 
+import { cn } from '@lib/utils';
 import { Root } from '@radix-ui/react-label';
 import type React from 'react';
-
-import { cn } from '@/lib/utils';
 
 function Label({ className, ...props }: React.ComponentProps<typeof Root>) {
   return (

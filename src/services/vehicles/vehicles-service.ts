@@ -15,7 +15,7 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db } from '../../settings/firebase';
+import { db } from '@/settings/firebase';
 import type {
   CreateVehicleData,
   CreateVehicleListingData,
@@ -24,13 +24,10 @@ import type {
   Vehicle,
   VehicleListing,
   VehicleTransfer,
-} from '../../types/vehicles';
-// import type { UserProfile } from '../../types/user';
-import {
-  AuthorizationError,
-  requireAuthentication,
-} from '../../utils/auth-utils';
-import { apiCache, createCacheKey } from '../../utils/cache';
+} from '@/types/vehicles';
+// import type { UserProfile } from '@/types/user';
+import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils';
+import { apiCache, createCacheKey } from '@/utils/cache';
 
 const COLLECTIONS = {
   VEHICLES: 'vehicles',

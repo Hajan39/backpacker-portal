@@ -1,3 +1,4 @@
+import { MessagesService } from '@services/messages/messages-service';
 import type { User } from 'firebase/auth';
 import type React from 'react';
 import {
@@ -8,11 +9,7 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { MessagesService } from '../../services/messages/messages-service';
-import type {
-  Conversation,
-  CreateConversationData,
-} from '../../types/messages';
+import type { Conversation, CreateConversationData } from '@/types/messages';
 import { useAuth } from '../auth/auth-context';
 
 type MessagesContextType = {

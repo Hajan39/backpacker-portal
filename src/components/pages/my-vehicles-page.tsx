@@ -1,14 +1,13 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import VehicleListingForm from '@forms/vehicles/vehicle-listing-form';
+import { VehiclesService } from '@services/vehicles/vehicles-service';
 import { Link, useNavigate } from '@tanstack/react-router';
+import Modal from '@ui/modal';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { VehiclesService } from '../../services/vehicles/vehicles-service';
-import type { Vehicle, VehicleListing } from '../../types/vehicles';
-import { FormInput } from '../forms/form-input';
+import type { Vehicle, VehicleListing } from '@/types/vehicles';
 import { MyVehiclesPageSEO } from '../seo/seo-wrapper';
-import { Button } from '../ui/button';
-import Modal from '../ui/modal';
 
 const MyVehiclesPage: React.FC = () => {
   const { t } = useTranslation();
@@ -236,64 +235,33 @@ const MyVehiclesPage: React.FC = () => {
             </div>
           )}
           <Modal
-            footer={
-              <>
-                <Button
-                  onClick={() => setShowListModal({ open: false })}
-                  variant="secondary"
-                >
-                  {t('common.cancel', 'Cancel')}
-                </Button>
-                <Button
-                  onClick={async () => {
-                    if (!(currentUser && showListModal.vehicleId)) {
-                      return;
-                    }
-                    const created = await VehiclesService.createListing(
-                      { vehicleId: showListModal.vehicleId, price, currency },
-                      currentUser
-                    );
-                    setShowListModal({ open: false });
-                    setListingByVehicleId((prev) => ({
-                      ...prev,
-                      [showListModal.vehicleId as string]: created,
-                    }));
-                  }}
-                >
-                  {t('vehicles.listModal.confirm', 'List')}
-                </Button>
-              </>
-            }
             onClose={() => setShowListModal({ open: false })}
             open={showListModal.open}
             title={t('vehicles.listModal.title', 'List for sale')}
           >
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <FormInput
-                  id="listing-price"
-                  label={t('vehicles.listModal.price', 'Price')}
-                  min={0}
-                  onChange={(e) => setPrice(Number(e.target.value))}
-                  required
-                  type="number"
-                  value={price}
-                />
-                <FormInput
-                  id="listing-currency"
-                  label={t('vehicles.listModal.currency', 'Currency (ISO)')}
-                  maxLength={3}
-                  onChange={(e) => setCurrency(e.target.value.toUpperCase())}
-                  value={currency}
-                />
-              </div>
-              <p className="text-gray-600 text-sm">
-                {t(
-                  'vehicles.listModal.hint',
-                  'By entering a price you will create a listing for sale. Transfer requires confirmation from both parties.'
-                )}
-              </p>
-            </div>
+            <VehicleListingForm
+              initialData={{ price, currency }}
+              onCancel={() => setShowListModal({ open: false })}
+              onSubmit={async (data) => {
+                if (!(currentUser && showListModal.vehicleId)) {
+                  return;
+                }
+                const created = await VehiclesService.createListing(
+                  {
+                    vehicleId: showListModal.vehicleId,
+                    price: data.price,
+                    currency: data.currency,
+                  },
+                  currentUser
+                );
+                setShowListModal({ open: false });
+                setListingByVehicleId((prev) => ({
+                  ...prev,
+                  [showListModal.vehicleId as string]: created,
+                }));
+              }}
+              submitLabel={t('vehicles.listModal.confirm', 'List')}
+            />
           </Modal>
         </div>
       </div>

@@ -1,9 +1,9 @@
+import { Button } from '@ui/button';
 import type { Timestamp } from 'firebase/firestore';
 import i18n from 'i18next';
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Job } from '../../types/jobs';
-import { Button } from '../ui/button';
+import type { Job } from '@/types/jobs';
 
 // Constants for magic numbers
 const DAYS_IN_WEEK = 7;

@@ -1,7 +1,7 @@
+import ProfileForm from '@forms/user/profile-form';
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useCallback, useState } from 'react';
 import { PageLayout } from '../components/common/page-layout';
-import ProfileForm from '../components/forms/user/profile-form';
 import { ProfilePageSEO } from '../components/seo/seo-wrapper';
 import ProfileDisplay from '../components/user/profile-display';
 

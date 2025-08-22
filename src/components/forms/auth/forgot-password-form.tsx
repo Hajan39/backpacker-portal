@@ -1,11 +1,7 @@
-import { useForm } from '@tanstack/react-form';
-import type React from 'react';
+import { authService } from '@services/auth/auth-service';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { authService } from '../../../services/auth/auth-service';
-import { validateEmail } from '../../../utils/validation';
-import { Button } from '../../ui/button';
-import { FormInput } from '../form-input';
+import { useAppForm } from '../form-context';
 
 type ForgotPasswordFormProps = {
   onBackToLogin: () => void;
@@ -21,7 +17,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
   const [error, setError] = useState<string>('');
   const [success, setSuccess] = useState(false);
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues: {
       email: '',
     },
@@ -74,13 +70,9 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
         </div>
 
         <div className="space-y-3">
-          <Button
-            className="w-full"
-            onClick={onBackToLogin}
-            variant="secondary"
-          >
+          <form.CancelButton className="w-full" onClick={onBackToLogin}>
             {t('auth.backToLogin')}
-          </Button>
+          </form.CancelButton>
         </div>
       </div>
     );
@@ -112,48 +104,31 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
           form.handleSubmit();
         }}
       >
-        <form.Field
-          name="email"
-          validators={{
-            onChange: ({ value }) => validateEmail(value),
-          }}
-        >
+        <form.AppField name="email">
           {(field) => (
-            <FormInput
-              error={
-                field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-              }
+            <field.TextField
               label={t('auth.email')}
-              onBlur={field.handleBlur}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                field.handleChange(e.target.value)
-              }
+              name="email"
               placeholder={t('auth.emailPlaceholder')}
               required
               type="email"
-              value={field.state.value}
             />
           )}
-        </form.Field>
+        </form.AppField>
 
-        <Button
-          className="w-full"
-          disabled={!form.state.canSubmit}
-          loading={loading}
-          type="submit"
-        >
+        <form.SubmitButton className="w-full" loading={loading}>
           {t('auth.sendResetEmail')}
-        </Button>
+        </form.SubmitButton>
       </form>
 
       <div className="text-center">
-        <button
+        <form.Button
           className="text-primary-600 text-sm hover:text-primary-700"
           onClick={onBackToLogin}
           type="button"
         >
           {t('auth.backToLogin')}
-        </button>
+        </form.Button>
       </div>
     </div>
   );

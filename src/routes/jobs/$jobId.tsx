@@ -1,16 +1,16 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useJobs } from '@contexts/jobs/jobs-context';
+import { useMessages } from '@contexts/messages/messages-context';
+import { useUser } from '@contexts/user/user-context';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { Button } from '@ui/button';
 import type { Timestamp } from 'firebase/firestore';
 import i18n from 'i18next';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { Job } from '@/types/jobs';
+import { hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../../components/common/error-message';
-import { Button } from '../../components/ui/button';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useJobs } from '../../contexts/jobs/jobs-context';
-import { useMessages } from '../../contexts/messages/messages-context';
-import { useUser } from '../../contexts/user/user-context';
-import type { Job } from '../../types/jobs';
-import { hasAnyRole } from '../../utils/auth-utils';
 
 const JobDetailPage = () => {
   const { jobId } = Route.useParams();

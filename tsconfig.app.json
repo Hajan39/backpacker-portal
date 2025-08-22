@@ -15,15 +15,33 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["./src/*"]
-    },
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@ui/*": ["./src/components/ui/*"],
+      "@pages/*": ["./src/components/pages/*"],
+      "@forms/*": ["./src/components/forms/*"],
+      "@banners/*": ["./src/components/banners/*"],
+      "@layout/*": ["./src/components/layout/*"],
+      "@common/*": ["./src/components/common/*"],
+      "@seo/*": ["./src/components/seo/*"],
+      "@feedback/*": ["./src/components/feedback/*"],
+      "@jobs/*": ["./src/components/jobs/*"],
+      "@vehicles/*": ["./src/components/vehicles/*"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@services/*": ["./src/services/*"],
+      "@types/*": ["./src/types/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@assets/*": ["./src/assets/*"],
+      "@components/*": ["./src/components/*"],
+      "@routes/*": ["./src/routes/*"],
+      "@contexts/*": ["./src/contexts/*"],
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["src"]
 }

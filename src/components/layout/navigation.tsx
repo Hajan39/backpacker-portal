@@ -1,8 +1,8 @@
+import { useAuth } from '@contexts/auth/auth-context';
 import { Link } from '@tanstack/react-router';
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { canAccessCommunity, canSubmitFeedback } from '../../utils/auth-utils';
+import { canAccessCommunity, canSubmitFeedback } from '@/utils/auth-utils';
 
 type NavigationProps = {
   className?: string;

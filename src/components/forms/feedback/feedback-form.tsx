@@ -1,30 +1,21 @@
-import { useForm } from '@tanstack/react-form';
+import { useAuth } from '@contexts/auth/auth-context';
+import { useToast } from '@contexts/toast/toast-context';
+import { feedbackService } from '@services/feedback/feedback-service';
 import { Bug, MessageSquare, Plus, Settings, Star } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../../contexts/auth/auth-context';
-import { useToast } from '../../../contexts/toast/toast-context';
-import { feedbackService } from '../../../services/feedback/feedback-service';
 import type {
   FeedbackCategory,
   FeedbackPriority,
   FeedbackStatus,
   FeedbackType,
-} from '../../../types/feedback';
-import { Button } from '../../ui/button';
-import TagsInput from '../../ui/tags-input';
-import { FormInput } from '../form-input';
+} from '@/types/feedback';
+import { useAppForm } from '../form-context';
 
 type FeedbackFormProps = {
   onSuccess?: () => void;
   onCancel?: () => void;
 };
-
-// Validation constants
-const MIN_TITLE_LENGTH = 5;
-const MAX_TITLE_LENGTH = 100;
-const MIN_DESCRIPTION_LENGTH = 20;
-const MAX_DESCRIPTION_LENGTH = 2000;
 
 const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
   const { t } = useTranslation();
@@ -32,7 +23,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
   const { showSuccess, showError } = useToast();
   const [loading, setLoading] = useState(false);
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues: {
       type: 'bug' as FeedbackType,
       category: 'ui-ux' as FeedbackCategory,
@@ -213,7 +204,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                 'other',
               ] as FeedbackType[]
             ).map((type) => (
-              <button
+              <form.Button
                 className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${
                   form.state.values.type === type
                     ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
@@ -227,42 +218,36 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                 <span className="font-medium text-sm">
                   {getTypeLabel(type)}
                 </span>
-              </button>
+              </form.Button>
             ))}
           </div>
         </div>
 
         {/* Category */}
-        <div>
-          <div className="mb-2 block font-medium text-gray-700 text-sm">
-            {t('feedback.category', 'Category')}
-          </div>
-          <select
-            className="w-full rounded-lg border border-primary-300 px-3 py-2 hover:border-primary-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-            onChange={(e) =>
-              form.setFieldValue('category', e.target.value as FeedbackCategory)
-            }
-            value={form.state.values.category}
-          >
-            {(
-              [
-                'ui-ux',
-                'performance',
-                'functionality',
-                'mobile',
-                'accessibility',
-                'internationalization',
-                'security',
-                'documentation',
-                'other',
-              ] as FeedbackCategory[]
-            ).map((category) => (
-              <option key={category} value={category}>
-                {getCategoryLabel(category)}
-              </option>
-            ))}
-          </select>
-        </div>
+        <form.AppField name="category">
+          {(field) => (
+            <field.Select
+              label={t('feedback.category', 'Category')}
+              name="category"
+              options={(
+                [
+                  'ui-ux',
+                  'performance',
+                  'functionality',
+                  'mobile',
+                  'accessibility',
+                  'internationalization',
+                  'security',
+                  'documentation',
+                  'other',
+                ] as FeedbackCategory[]
+              ).map((category) => ({
+                value: category,
+                label: getCategoryLabel(category),
+              }))}
+            />
+          )}
+        </form.AppField>
 
         {/* Priority */}
         <div>
@@ -272,7 +257,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
           <div className="flex gap-2">
             {(['low', 'medium', 'high', 'critical'] as FeedbackPriority[]).map(
               (priority) => (
-                <button
+                <form.Button
                   className={`rounded-lg border px-4 py-2 transition-colors ${
                     form.state.values.priority === priority
                       ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
@@ -287,151 +272,72 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                   >
                     {getPriorityLabel(priority)}
                   </span>
-                </button>
+                </form.Button>
               )
             )}
           </div>
         </div>
 
         {/* Title */}
-        <form.Field
-          name="title"
-          validators={{
-            onChange: ({ value }) => {
-              if (!value || value.trim().length === 0) {
-                return t('feedback.errors.titleRequired', 'Title is required');
-              }
-              if (value.trim().length < MIN_TITLE_LENGTH) {
-                return t(
-                  'feedback.errors.titleTooShort',
-                  'Title must be at least 5 characters long'
-                );
-              }
-              if (value.trim().length > MAX_TITLE_LENGTH) {
-                return t(
-                  'feedback.errors.titleTooLong',
-                  'Title must be less than 100 characters'
-                );
-              }
-              return;
-            },
-          }}
-        >
+        <form.AppField name="title">
           {(field) => (
-            <div>
-              <FormInput
-                error={
-                  field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-                }
-                label={t('feedback.title', 'Title')}
-                onBlur={field.handleBlur}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  field.handleChange(e.target.value)
-                }
-                placeholder={t(
-                  'feedback.titlePlaceholder',
-                  'Brief description of your feedback'
-                )}
-                required
-                value={field.state.value}
-              />
-            </div>
+            <field.TextField
+              label={t('feedback.title', 'Title')}
+              name="title"
+              placeholder={t(
+                'feedback.titlePlaceholder',
+                'Brief description of your feedback'
+              )}
+              required
+            />
           )}
-        </form.Field>
+        </form.AppField>
 
         {/* Description */}
-        <form.Field
-          name="description"
-          validators={{
-            onChange: ({ value }) => {
-              if (!value || value.trim().length === 0) {
-                return t(
-                  'feedback.errors.descriptionRequired',
-                  'Description is required'
-                );
-              }
-              if (value.trim().length < MIN_DESCRIPTION_LENGTH) {
-                return t(
-                  'feedback.errors.descriptionTooShort',
-                  'Description must be at least 20 characters long'
-                );
-              }
-              if (value.trim().length > MAX_DESCRIPTION_LENGTH) {
-                return t(
-                  'feedback.errors.descriptionTooLong',
-                  'Description must be less than 2000 characters'
-                );
-              }
-              return;
-            },
-          }}
-        >
+        <form.AppField name="description">
           {(field) => (
-            <div>
-              <div className="mb-2 block font-medium text-gray-700 text-sm">
-                {t('feedback.description', 'Description')}
-              </div>
-              <textarea
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-                onBlur={field.handleBlur}
-                onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                  field.handleChange(e.target.value)
-                }
-                placeholder={t(
-                  'feedback.descriptionPlaceholder',
-                  "Detailed description of your feedback, including steps to reproduce if it's a bug report"
-                )}
-                required
-                rows={6}
-                value={field.state.value}
-              />
-              {field.state.meta.isTouched && field.state.meta.errors[0] && (
-                <p className="mt-1 text-danger-600 text-sm">
-                  {field.state.meta.errors[0]}
-                </p>
+            <field.Textarea
+              label={t('feedback.description', 'Description')}
+              name="description"
+              placeholder={t(
+                'feedback.descriptionPlaceholder',
+                "Detailed description of your feedback, including steps to reproduce if it's a bug report"
               )}
-              <div className="mt-1 text-gray-500 text-sm">
-                {field.state.value.length}/2000 characters
-              </div>
-            </div>
+              required
+              rows={6}
+            />
           )}
-        </form.Field>
+        </form.AppField>
 
         {/* Tags */}
-        <form.Field name="tags">
+        <form.AppField name="tags">
           {(field) => (
-            <div>
-              <TagsInput
-                onChange={(tags: string[]) => field.handleChange(tags)}
-                placeholder={t('feedback.tagsPlaceholder', 'Add tags...')}
-                value={field.state.value}
-              />
-              <div className="mt-1 text-gray-500 text-sm">
-                {t(
-                  'feedback.tagsHelp',
-                  'Add relevant tags to help categorize your feedback'
-                )}
-              </div>
-            </div>
+            <field.TagsInput
+              label={t('feedback.tags', 'Tags')}
+              name="tags"
+              placeholder={t('feedback.tagsPlaceholder', 'Add tags...')}
+            />
           )}
-        </form.Field>
+        </form.AppField>
+        <div className="mt-1 text-gray-500 text-sm">
+          {t(
+            'feedback.tagsHelp',
+            'Add relevant tags to help categorize your feedback'
+          )}
+        </div>
 
         {/* Actions */}
         <div className="flex justify-end gap-3 pt-4">
           {onCancel && (
-            <Button onClick={onCancel} variant="outline">
+            <form.CancelButton onClick={onCancel}>
               {t('common.cancel', 'Cancel')}
-            </Button>
+            </form.CancelButton>
           )}
-          <Button
-            disabled={!form.state.canSubmit}
-            loading={loading}
-            type="submit"
-          >
+          <form.SubmitButton loading={loading}>
             {loading
               ? t('feedback.submitting', 'Submitting...')
               : t('feedback.submit', 'Submit Feedback')}
-          </Button>
+          </form.SubmitButton>
         </div>
       </form>
     </div>

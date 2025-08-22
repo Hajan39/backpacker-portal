@@ -1,3 +1,4 @@
+import { UserService } from '@services/user/user-service';
 import {
   createContext,
   type ReactNode,
@@ -6,13 +7,12 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { UserService } from '../../services/user/user-service';
 import type {
   CreateUserProfileData,
   UpdateUserProfileData,
   UserContextType,
   UserProfile,
-} from '../../types/user';
+} from '@/types/user';
 import { useAuth } from '../auth/auth-context';
 
 type UserProviderProps = {

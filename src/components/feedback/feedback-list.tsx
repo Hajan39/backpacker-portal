@@ -1,3 +1,10 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useToast } from '@contexts/toast/toast-context';
+import FeedbackFiltersForm from '@forms/feedback/feedback-filters-form';
+import FeedbackSearchForm from '@forms/feedback/feedback-search-form';
+import { feedbackService } from '@services/feedback/feedback-service';
+import { Button } from '@ui/button';
+import { SkeletonCard } from '@ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 import {
   Bug,
@@ -6,28 +13,20 @@ import {
   Filter,
   MessageSquare,
   Plus,
-  Search,
   Settings,
   Star,
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react';
-import { useCallback, useEffect, useId, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useToast } from '../../contexts/toast/toast-context';
-import { feedbackService } from '../../services/feedback/feedback-service';
 import type {
   Feedback,
-  FeedbackCategory,
   FeedbackFilters,
   FeedbackPriority,
   FeedbackStatus,
   FeedbackType,
-} from '../../types/feedback';
-import { FormInput } from '../forms/form-input';
-import { Button } from '../ui/button';
-import { SkeletonCard } from '../ui/skeleton';
+} from '@/types/feedback';
 
 type FeedbackListProps = {
   onFeedbackClick?: (feedback: Feedback) => void;
@@ -46,12 +45,6 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   const [filters, setFilters] = useState<FeedbackFilters>({});
   const [showFilters, setShowFilters] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-
-  // Generate unique IDs for accessibility
-  const typeSelectId = useId();
-  const categorySelectId = useId();
-  const prioritySelectId = useId();
-  const statusSelectId = useId();
 
   const loadFeedbacks = useCallback(async () => {
     setLoading(true);
@@ -290,19 +283,13 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
       <div className="space-y-4">
         <div className="flex gap-3">
           <div className="flex-1">
-            <FormInput
-              onChange={(e) => setSearchTerm(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-              placeholder={t(
-                'feedback.searchPlaceholder',
-                'Search feedback...'
-              )}
-              value={searchTerm}
+            <FeedbackSearchForm
+              onSubmit={async (data) => {
+                setSearchTerm(data.searchTerm);
+                await handleSearch();
+              }}
             />
           </div>
-          <Button onClick={handleSearch} variant="outline">
-            <Search className="h-4 w-4" />
-          </Button>
           <Button
             onClick={() => setShowFilters(!showFilters)}
             variant="outline"
@@ -319,190 +306,16 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
         {/* Filters Panel */}
         {showFilters && (
-          <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
-            <div className="grid gap-4 md:grid-cols-4">
-              <div>
-                <label
-                  className="mb-2 block font-medium text-gray-700 text-sm"
-                  htmlFor={typeSelectId}
-                >
-                  {t('feedback.type', 'Type')}
-                </label>
-                <select
-                  className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
-                  id={typeSelectId}
-                  onChange={(e) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      type: (e.target.value as FeedbackType) || undefined,
-                    }))
-                  }
-                  value={filters.type || ''}
-                >
-                  <option value="">{t('common.all', 'All')}</option>
-                  <option value="bug">
-                    {t('feedback.types.bug', 'Bug Report')}
-                  </option>
-                  <option value="feature">
-                    {t('feedback.types.feature', 'Feature Request')}
-                  </option>
-                  <option value="improvement">
-                    {t('feedback.types.improvement', 'Improvement')}
-                  </option>
-                  <option value="question">
-                    {t('feedback.types.question', 'Question')}
-                  </option>
-                  <option value="other">
-                    {t('feedback.types.other', 'Other')}
-                  </option>
-                </select>
-              </div>
-
-              <div>
-                <label
-                  className="mb-2 block font-medium text-gray-700 text-sm"
-                  htmlFor={categorySelectId}
-                >
-                  {t('feedback.category', 'Category')}
-                </label>
-                <select
-                  className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
-                  id={categorySelectId}
-                  onChange={(e) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      category:
-                        (e.target.value as FeedbackCategory) || undefined,
-                    }))
-                  }
-                  value={filters.category || ''}
-                >
-                  <option value="">{t('common.all', 'All')}</option>
-                  <option value="ui-ux">
-                    {t('feedback.categories.ui-ux', 'UI/UX')}
-                  </option>
-                  <option value="performance">
-                    {t('feedback.categories.performance', 'Performance')}
-                  </option>
-                  <option value="functionality">
-                    {t('feedback.categories.functionality', 'Functionality')}
-                  </option>
-                  <option value="mobile">
-                    {t('feedback.categories.mobile', 'Mobile')}
-                  </option>
-                  <option value="accessibility">
-                    {t('feedback.categories.accessibility', 'Accessibility')}
-                  </option>
-                  <option value="internationalization">
-                    {t(
-                      'feedback.categories.internationalization',
-                      'Internationalization'
-                    )}
-                  </option>
-                  <option value="security">
-                    {t('feedback.categories.security', 'Security')}
-                  </option>
-                  <option value="documentation">
-                    {t('feedback.categories.documentation', 'Documentation')}
-                  </option>
-                  <option value="other">
-                    {t('feedback.categories.other', 'Other')}
-                  </option>
-                </select>
-              </div>
-
-              <div>
-                <label
-                  className="mb-2 block font-medium text-gray-700 text-sm"
-                  htmlFor={prioritySelectId}
-                >
-                  {t('feedback.priority', 'Priority')}
-                </label>
-                <select
-                  className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
-                  id={prioritySelectId}
-                  onChange={(e) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      priority:
-                        (e.target.value as FeedbackPriority) || undefined,
-                    }))
-                  }
-                  value={filters.priority || ''}
-                >
-                  <option value="">{t('common.all', 'All')}</option>
-                  <option value="low">
-                    {t('feedback.priorities.low', 'Low')}
-                  </option>
-                  <option value="medium">
-                    {t('feedback.priorities.medium', 'Medium')}
-                  </option>
-                  <option value="high">
-                    {t('feedback.priorities.high', 'High')}
-                  </option>
-                  <option value="critical">
-                    {t('feedback.priorities.critical', 'Critical')}
-                  </option>
-                </select>
-              </div>
-
-              <div>
-                <label
-                  className="mb-2 block font-medium text-gray-700 text-sm"
-                  htmlFor={statusSelectId}
-                >
-                  {t('feedback.status', 'Status')}
-                </label>
-                <select
-                  className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
-                  id={statusSelectId}
-                  onChange={(e) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      status: (e.target.value as FeedbackStatus) || undefined,
-                    }))
-                  }
-                  value={filters.status || ''}
-                >
-                  <option value="">{t('common.all', 'All')}</option>
-                  <option value="submitted">
-                    {t('feedback.status.submitted', 'Submitted')}
-                  </option>
-                  <option value="under-review">
-                    {t('feedback.status.under-review', 'Under Review')}
-                  </option>
-                  <option value="planned">
-                    {t('feedback.status.planned', 'Planned')}
-                  </option>
-                  <option value="in-progress">
-                    {t('feedback.status.in-progress', 'In Progress')}
-                  </option>
-                  <option value="testing">
-                    {t('feedback.status.testing', 'Testing')}
-                  </option>
-                  <option value="completed">
-                    {t('feedback.status.completed', 'Completed')}
-                  </option>
-                  <option value="rejected">
-                    {t('feedback.status.rejected', 'Rejected')}
-                  </option>
-                  <option value="duplicate">
-                    {t('feedback.status.duplicate', 'Duplicate')}
-                  </option>
-                </select>
-              </div>
-            </div>
-
-            <div className="flex justify-end">
-              <Button
-                onClick={() => setFilters({})}
-                size="sm"
-                variant="outline"
-              >
-                {t('common.clearFilters', 'Clear Filters')}
-              </Button>
-            </div>
-          </div>
+          <FeedbackFiltersForm
+            onReset={() => {
+              setFilters({});
+              void loadFeedbacks();
+            }}
+            onSubmit={(newFilters) => {
+              setFilters(newFilters);
+              void loadFeedbacks();
+            }}
+          />
         )}
       </div>
 

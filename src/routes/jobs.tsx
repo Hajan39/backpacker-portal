@@ -1,5 +1,5 @@
+import { JobsProvider } from '@contexts/jobs/jobs-context';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-import { JobsProvider } from '../contexts/jobs/jobs-context';
 
 export const Route = createFileRoute('/jobs')({
   component: RouteComponent,

@@ -14,15 +14,15 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db } from '../../settings/firebase';
+import { db } from '@/settings/firebase';
 import type {
   Feedback,
   FeedbackCategory,
   FeedbackPriority,
   FeedbackStatus,
   FeedbackType,
-} from '../../types/feedback';
-import { withFirebaseRetry } from '../../utils/retry';
+} from '@/types/feedback';
+import { withFirebaseRetry } from '@/utils/retry';
 
 export class FeedbackService {
   private readonly collectionName = 'feedback';

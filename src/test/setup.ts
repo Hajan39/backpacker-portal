@@ -1,6 +1,59 @@
 import '@testing-library/jest-dom';
 import { afterEach, beforeEach, vi } from 'vitest';
 
+// Mock Firebase modules
+vi.mock('firebase/auth', () => ({
+  createUserWithEmailAndPassword: vi.fn(),
+  signInWithEmailAndPassword: vi.fn(),
+  signOut: vi.fn(),
+  sendPasswordResetEmail: vi.fn(),
+  sendEmailVerification: vi.fn(),
+  updateProfile: vi.fn(),
+  onAuthStateChanged: vi.fn(),
+  getAuth: vi.fn(() => ({
+    currentUser: null,
+    onAuthStateChanged: vi.fn(),
+  })),
+  User: vi.fn().mockImplementation(() => ({
+    uid: 'test-user-id',
+    email: 'test@example.com',
+    displayName: 'Test User',
+    photoURL: 'https://example.com/photo.jpg',
+  })),
+  GoogleAuthProvider: vi.fn(),
+  signInWithPopup: vi.fn(),
+  signInWithRedirect: vi.fn(),
+  getRedirectResult: vi.fn(),
+  updatePassword: vi.fn(),
+  reauthenticateWithCredential: vi.fn(),
+  EmailAuthProvider: vi.fn(),
+  deleteUser: vi.fn(),
+}));
+
+vi.mock('firebase/firestore', () => ({
+  getFirestore: vi.fn(),
+  doc: vi.fn(),
+  collection: vi.fn(),
+  addDoc: vi.fn(),
+  updateDoc: vi.fn(),
+  deleteDoc: vi.fn(),
+  getDoc: vi.fn(),
+  getDocs: vi.fn(),
+  query: vi.fn(),
+  where: vi.fn(),
+  orderBy: vi.fn(),
+  limit: vi.fn(),
+  startAfter: vi.fn(),
+  endBefore: vi.fn(),
+  onSnapshot: vi.fn(),
+  serverTimestamp: vi.fn(() => new Date()),
+  arrayUnion: vi.fn(),
+  arrayRemove: vi.fn(),
+  increment: vi.fn(),
+  writeBatch: vi.fn(),
+  runTransaction: vi.fn(),
+}));
+
 // Mock environment variables
 vi.mock('import.meta.env', () => ({
   VITE_API_KEY: 'test-api-key',
@@ -17,8 +70,21 @@ vi.mock('import.meta.env', () => ({
   PROD: true,
 }));
 
+// Mock react-helmet-async
+vi.mock('react-helmet-async', () => ({
+  Helmet: ({ children }: { children: unknown }) => {
+    const div = document.createElement('div');
+    div.setAttribute('data-testid', 'helmet');
+    if (children) {
+      div.appendChild(children as Node);
+    }
+    return div;
+  },
+  HelmetProvider: ({ children }: { children: unknown }) => children,
+}));
+
 // Mock Sentry
-vi.mock('@/settings/sentry', () => ({
+vi.mock('@settings/sentry', () => ({
   initSentry: vi.fn(),
   SentryUtils: {
     captureException: vi.fn(),
@@ -76,7 +142,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  vi.restoreAllMocks();
+  vi.clearAllMocks(); // Clear mock call history but keep mocks
   console.log = originalConsole.log;
   console.warn = originalConsole.warn;
   console.error = originalConsole.error;

@@ -1,11 +1,11 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { CreateTravelPlanForm } from '@forms/travel/create-travel-plan-form';
+import { TravelService } from '@services/travel/travel-service';
 import { createLazyFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import type { TravelPlan } from '@/types/travel';
 import { PageLayout } from '../components/common/page-layout';
-import { CreateTravelPlanForm } from '../components/forms/travel/create-travel-plan-form';
 import { TravelPageSEO } from '../components/seo/seo-wrapper';
-import { useAuth } from '../contexts/auth/auth-context';
-import { TravelService } from '../services/travel/travel-service';
-import type { TravelPlan } from '../types/travel';
 
 const TravelPage: React.FC = () => {
   const { currentUser } = useAuth();

@@ -1,5 +1,5 @@
+import { useAuth } from '@contexts/auth/auth-context';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useAuth } from '../contexts/auth/auth-context';
 
 type SessionTimeoutOptions = {
   timeoutMinutes: number; // Session timeout v minutách

@@ -1,5 +1,5 @@
+import Modal from '@ui/modal';
 import { lazy, Suspense } from 'react';
-import Modal from '../ui/modal';
 
 // Lazy load the privacy settings component
 const PrivacySettingsComponent = lazy(() => import('./privacy-settings'));

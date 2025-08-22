@@ -1,8 +1,7 @@
+import { cn } from '@lib/utils';
 import { Indicator, Root } from '@radix-ui/react-checkbox';
 import { CheckIcon } from 'lucide-react';
 import type React from 'react';
-
-import { cn } from '@/lib/utils';
 
 function Checkbox({ className, ...props }: React.ComponentProps<typeof Root>) {
   return (

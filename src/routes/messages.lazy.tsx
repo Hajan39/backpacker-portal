@@ -1,17 +1,16 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useMessages } from '@contexts/messages/messages-context';
+import MessageComposerForm from '@forms/messages/message-composer-form';
+import { JobsService } from '@services/jobs/jobs-service';
+import { MessagesService } from '@services/messages/messages-service';
+import { UserService } from '@services/user/user-service';
+import { VehiclesService } from '@services/vehicles/vehicles-service';
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Message } from '@/types/messages';
+import { canAccessMessenger } from '@/utils/auth-utils';
 import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
-import { FormInput } from '../components/forms/form-input';
 import { MessagesPageSEO } from '../components/seo/seo-wrapper';
-import { Button } from '../components/ui/button';
-import { useAuth } from '../contexts/auth/auth-context';
-import { useMessages } from '../contexts/messages/messages-context';
-import { JobsService } from '../services/jobs/jobs-service';
-import { MessagesService } from '../services/messages/messages-service';
-import { UserService } from '../services/user/user-service';
-import { VehiclesService } from '../services/vehicles/vehicles-service';
-import type { Message } from '../types/messages';
-import { canAccessMessenger } from '../utils/auth-utils';
 
 export const Route = createLazyFileRoute('/messages')({
   component: MessagesPage,
@@ -337,21 +336,12 @@ function MessagesPage() {
 
                   {/* Composer */}
                   <div className="border-gray-100 border-t p-3">
-                    <div className="flex gap-2">
-                      <FormInput
-                        aria-label="Type a message"
-                        onChange={(e) => setText(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' && !e.shiftKey) {
-                            e.preventDefault();
-                            void handleSend();
-                          }
-                        }}
-                        placeholder="Type a message..."
-                        value={text}
-                      />
-                      <Button onClick={handleSend}>Send</Button>
-                    </div>
+                    <MessageComposerForm
+                      onSubmit={async (data) => {
+                        setText(data.text);
+                        await handleSend();
+                      }}
+                    />
                   </div>
                 </>
               ) : (

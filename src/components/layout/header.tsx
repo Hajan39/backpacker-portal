@@ -1,15 +1,15 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useMessages } from '@contexts/messages/messages-context';
+import EmailVerificationBanner from '@forms/auth/email-verification-banner';
+import ForgotPasswordForm from '@forms/auth/forgot-password-form';
+import LoginForm from '@forms/auth/login-form';
+import RegisterForm from '@forms/auth/register-form';
 import { Link } from '@tanstack/react-router';
+import { Button } from '@ui/button';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useMessages } from '../../contexts/messages/messages-context';
-import { canAccessMessenger } from '../../utils/auth-utils';
-import EmailVerificationBanner from '../forms/auth/email-verification-banner';
-import ForgotPasswordForm from '../forms/auth/forgot-password-form';
-import LoginForm from '../forms/auth/login-form';
-import RegisterForm from '../forms/auth/register-form';
-import { Button } from '../ui/button';
+import { canAccessMessenger } from '@/utils/auth-utils';
 import Navigation from './navigation';
 
 const Header: React.FC = () => {

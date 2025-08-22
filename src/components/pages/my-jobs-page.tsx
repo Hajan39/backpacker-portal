@@ -1,10 +1,10 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { JobsService } from '@services/jobs/jobs-service';
 import { Link, useNavigate } from '@tanstack/react-router';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { JobsService } from '../../services/jobs/jobs-service';
-import type { Job } from '../../types/jobs';
+import type { Job } from '@/types/jobs';
 import { MyJobsPageSEO } from '../seo/seo-wrapper';
 
 const MyJobsPage: React.FC = () => {

@@ -1,4 +1,7 @@
+import { useAuth } from '@contexts/auth/auth-context';
 import { Link } from '@tanstack/react-router';
+import { Button } from '@ui/button';
+import Image from '@ui/image';
 import {
   BookOpen,
   Briefcase,
@@ -13,11 +16,8 @@ import {
 import type React from 'react';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { canAccessCommunity, canSubmitFeedback } from '../../utils/auth-utils';
+import { canAccessCommunity, canSubmitFeedback } from '@/utils/auth-utils';
 import { SEOWrapper } from '../seo/seo-wrapper';
-import { Button } from '../ui/button';
-import Image from '../ui/image';
 
 type HomepageProps = {
   onShowAuthModal?: (mode: 'login' | 'register') => void;

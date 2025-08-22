@@ -1,5 +1,6 @@
 import { type RenderOptions, render } from '@testing-library/react';
 import type { ReactElement } from 'react';
+import { vi } from 'vitest';
 
 // Test wrapper for React components
 const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
@@ -35,6 +36,22 @@ export const createMockUser = (overrides = {}) => ({
   email: 'test@example.com',
   displayName: 'Test User',
   photoURL: 'https://example.com/photo.jpg',
+  emailVerified: false,
+  isAnonymous: false,
+  metadata: {
+    creationTime: '2023-01-01T00:00:00.000Z',
+    lastSignInTime: '2023-01-01T00:00:00.000Z',
+  },
+  providerData: [],
+  refreshToken: 'test-refresh-token',
+  tenantId: null,
+  delete: vi.fn(),
+  getIdToken: vi.fn(),
+  getIdTokenResult: vi.fn(),
+  reload: vi.fn(),
+  toJSON: vi.fn(),
+  phoneNumber: null,
+  providerId: 'firebase',
   ...overrides,
 });
 

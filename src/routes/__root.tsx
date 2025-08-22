@@ -1,3 +1,7 @@
+import { AuthProvider } from '@contexts/auth/auth-context';
+import { MessagesProvider } from '@contexts/messages/messages-context';
+import { ToastProvider } from '@contexts/toast/toast-context';
+import { UserProvider } from '@contexts/user/user-context';
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/router-devtools';
 import CookieBanner from '../components/banners/cookie-banner';
@@ -5,10 +9,6 @@ import { ErrorBoundary } from '../components/common/error-boundary';
 import ScrollToTop from '../components/common/scroll-to-top';
 import Footer from '../components/layout/footer';
 import Header from '../components/layout/header';
-import { AuthProvider } from '../contexts/auth/auth-context';
-import { MessagesProvider } from '../contexts/messages/messages-context';
-import { ToastProvider } from '../contexts/toast/toast-context';
-import { UserProvider } from '../contexts/user/user-context';
 
 export const Route = createRootRoute({
   component: () => (

@@ -7,7 +7,21 @@ import VehicleListingManager from '../vehicle-listing-manager';
 // Mock dependencies
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (_key: string, defaultValue: string) => defaultValue,
+    t: (key: string, defaultValue: string) => {
+      // Return Czech translations for tests
+      const translations: Record<string, string> = {
+        'vehicles.edit.listing': 'Prodejní inzerát',
+        'vehicles.listModal.price': 'Cena',
+        'vehicles.listModal.currency': 'Měna (ISO)',
+        'vehicles.listModal.confirm': 'Vystavit',
+        'vehicles.my.listing': 'Inzerát',
+        'vehicles.my.takeOffSale': 'Stáhnout z prodeje',
+        'vehicles.my.listForSale': 'Vystavit na prodej',
+        'vehicles.my.listingStatus': 'Inzerát',
+        'common.save': 'Uložit',
+      };
+      return translations[key] || defaultValue;
+    },
   }),
 }));
 

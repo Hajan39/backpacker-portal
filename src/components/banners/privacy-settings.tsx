@@ -1,12 +1,14 @@
-import { Download, Edit3, Eye, Settings, Trash2 } from 'lucide-react';
+import { useAuth } from '@contexts/auth/auth-context';
+import { useToast } from '@contexts/toast/toast-context';
+import { gdprService } from '@services/gdpr/gdpr-service';
+import { Button } from '@ui/button';
+import Modal from '@ui/modal';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useToast } from '../../contexts/toast/toast-context';
-import { gdprService } from '../../services/gdpr/gdpr-service';
-import type { DataRequestType, PrivacySettings } from '../../types/gdpr';
-import { Button } from '../ui/button';
-import Modal from '../ui/modal';
+import type { DataRequestType, PrivacySettings } from '@/types/gdpr';
+import PrivacySettingsCheckbox from './privacy-settings-checkbox';
+import PrivacySettingsDataActions from './privacy-settings-data-actions';
+import PrivacySettingsDataRequestModal from './privacy-settings-data-request-modal';
 
 type PrivacySettingsProps = {
   isOpen: boolean;
@@ -213,167 +215,19 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
               )}
             </h3>
 
-            <div className="space-y-3">
-              {/* Analytics */}
-              <div className="flex items-center justify-between rounded-lg border border-gray-200 p-3">
-                <div className="flex items-center gap-3">
-                  <Eye className="h-5 w-5 text-blue-500" />
-                  <div>
-                    <h4 className="font-medium text-gray-900">
-                      {t('gdpr.privacySettings.analytics', 'Analytics Cookies')}
-                    </h4>
-                    <p className="text-gray-600 text-sm">
-                      {t(
-                        'gdpr.privacySettings.analyticsDescription',
-                        'Help us understand how you use our website'
-                      )}
-                    </p>
-                  </div>
-                </div>
-                <label className="flex items-center">
-                  <input
-                    checked={settings.allowAnalytics}
-                    className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-                    onChange={(e) =>
-                      handleSettingChange('allowAnalytics', e.target.checked)
-                    }
-                    type="checkbox"
-                  />
-                </label>
-              </div>
-
-              {/* Marketing */}
-              <div className="flex items-center justify-between rounded-lg border border-gray-200 p-3">
-                <div className="flex items-center gap-3">
-                  <Eye className="h-5 w-5 text-green-500" />
-                  <div>
-                    <h4 className="font-medium text-gray-900">
-                      {t('gdpr.privacySettings.marketing', 'Marketing Cookies')}
-                    </h4>
-                    <p className="text-gray-600 text-sm">
-                      {t(
-                        'gdpr.privacySettings.marketingDescription',
-                        'Used to deliver personalized advertisements'
-                      )}
-                    </p>
-                  </div>
-                </div>
-                <label className="flex items-center">
-                  <input
-                    checked={settings.allowMarketing}
-                    className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-                    onChange={(e) =>
-                      handleSettingChange('allowMarketing', e.target.checked)
-                    }
-                    type="checkbox"
-                  />
-                </label>
-              </div>
-
-              {/* Third Party */}
-              <div className="flex items-center justify-between rounded-lg border border-gray-200 p-3">
-                <div className="flex items-center gap-3">
-                  <Settings className="h-5 w-5 text-purple-500" />
-                  <div>
-                    <h4 className="font-medium text-gray-900">
-                      {t(
-                        'gdpr.privacySettings.thirdParty',
-                        'Third-Party Services'
-                      )}
-                    </h4>
-                    <p className="text-gray-600 text-sm">
-                      {t(
-                        'gdpr.privacySettings.thirdPartyDescription',
-                        'Allow third-party services to function'
-                      )}
-                    </p>
-                  </div>
-                </div>
-                <label className="flex items-center">
-                  <input
-                    checked={settings.allowThirdParty}
-                    className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-                    onChange={(e) =>
-                      handleSettingChange('allowThirdParty', e.target.checked)
-                    }
-                    type="checkbox"
-                  />
-                </label>
-              </div>
-
-              {/* Communications */}
-              <div className="flex items-center justify-between rounded-lg border border-gray-200 p-3">
-                <div className="flex items-center gap-3">
-                  <Eye className="h-5 w-5 text-orange-500" />
-                  <div>
-                    <h4 className="font-medium text-gray-900">
-                      {t(
-                        'gdpr.privacySettings.communications',
-                        'Communications'
-                      )}
-                    </h4>
-                    <p className="text-gray-600 text-sm">
-                      {t(
-                        'gdpr.privacySettings.communicationsDescription',
-                        'Receive updates and notifications'
-                      )}
-                    </p>
-                  </div>
-                </div>
-                <label className="flex items-center">
-                  <input
-                    checked={settings.allowCommunications}
-                    className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-                    onChange={(e) =>
-                      handleSettingChange(
-                        'allowCommunications',
-                        e.target.checked
-                      )
-                    }
-                    type="checkbox"
-                  />
-                </label>
-              </div>
-            </div>
+            <PrivacySettingsCheckbox
+              onSettingChange={handleSettingChange}
+              settings={settings}
+            />
           </div>
 
           {/* Data Actions */}
-          <div className="space-y-4">
-            <h3 className="font-medium text-lg text-primary-800">
-              {t('gdpr.privacySettings.dataActions', 'Data Actions')}
-            </h3>
-
-            <div className="grid gap-3 md:grid-cols-2">
-              <Button
-                className="justify-start"
-                loading={loading}
-                onClick={handleExportData}
-                variant="outline"
-              >
-                <Download className="mr-2 h-4 w-4" />
-                {t('gdpr.privacySettings.exportData', 'Export My Data')}
-              </Button>
-
-              <Button
-                className="justify-start"
-                onClick={() => setShowDataRequestModal(true)}
-                variant="outline"
-              >
-                <Edit3 className="mr-2 h-4 w-4" />
-                {t('gdpr.privacySettings.requestData', 'Request Data Changes')}
-              </Button>
-
-              <Button
-                className="justify-start text-red-600 hover:text-red-700"
-                loading={loading}
-                onClick={handleDeleteData}
-                variant="outline"
-              >
-                <Trash2 className="mr-2 h-4 w-4" />
-                {t('gdpr.privacySettings.deleteData', 'Delete My Data')}
-              </Button>
-            </div>
-          </div>
+          <PrivacySettingsDataActions
+            loading={loading}
+            onDeleteData={handleDeleteData}
+            onExportData={handleExportData}
+            onRequestData={() => setShowDataRequestModal(true)}
+          />
 
           {/* Save Button */}
           <div className="flex justify-end border-gray-200 border-t pt-4">
@@ -385,77 +239,16 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
       </Modal>
 
       {/* Data Request Modal */}
-      <Modal
+      <PrivacySettingsDataRequestModal
+        dataRequestDescription={dataRequestDescription}
+        dataRequestType={dataRequestType}
+        isOpen={showDataRequestModal}
+        loading={loading}
         onClose={() => setShowDataRequestModal(false)}
-        open={showDataRequestModal}
-        title={t('gdpr.dataRequest.title', 'Data Request')}
-      >
-        <div className="space-y-4">
-          <div>
-            <label
-              className="mb-2 block font-medium text-gray-700 text-sm"
-              htmlFor="data-request-type"
-            >
-              {t('gdpr.dataRequest.type', 'Request Type')}
-            </label>
-            <select
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-              id="data-request-type"
-              onChange={(e) => setDataRequestType(e.target.value)}
-              value={dataRequestType}
-            >
-              <option value="">
-                {t('gdpr.dataRequest.selectType', 'Select request type')}
-              </option>
-              <option value="data_correction">
-                {t('gdpr.dataRequest.correction', 'Correct My Data')}
-              </option>
-              <option value="consent_withdrawal">
-                {t('gdpr.dataRequest.withdrawal', 'Withdraw Consent')}
-              </option>
-              <option value="data_portability">
-                {t('gdpr.dataRequest.portability', 'Data Portability')}
-              </option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              className="mb-2 block font-medium text-gray-700 text-sm"
-              htmlFor="data-request-description"
-            >
-              {t('gdpr.dataRequest.description', 'Description')}
-            </label>
-            <textarea
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-              id="data-request-description"
-              onChange={(e) => setDataRequestDescription(e.target.value)}
-              placeholder={t(
-                'gdpr.dataRequest.descriptionPlaceholder',
-                'Please describe your request...'
-              )}
-              rows={4}
-              value={dataRequestDescription}
-            />
-          </div>
-
-          <div className="flex justify-end gap-3 pt-4">
-            <Button
-              onClick={() => setShowDataRequestModal(false)}
-              variant="outline"
-            >
-              {t('common.cancel', 'Cancel')}
-            </Button>
-            <Button
-              disabled={!dataRequestType}
-              loading={loading}
-              onClick={handleDataRequest}
-            >
-              {t('gdpr.dataRequest.submit', 'Submit Request')}
-            </Button>
-          </div>
-        </div>
-      </Modal>
+        onDataRequestDescriptionChange={setDataRequestDescription}
+        onDataRequestTypeChange={setDataRequestType}
+        onSubmit={handleDataRequest}
+      />
     </>
   );
 };

@@ -1,12 +1,12 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useUser } from '@contexts/user/user-context';
+import CreateJobForm from '@forms/jobs/create-job-form';
 import { useNavigate } from '@tanstack/react-router';
 import type React from 'react';
 import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useUser } from '../../contexts/user/user-context';
-import { hasAnyRole } from '../../utils/auth-utils';
+import { hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../common/error-message';
-import CreateJobForm from '../forms/jobs/create-job-form';
 import { CreateJobPageSEO } from '../seo/seo-wrapper';
 
 const CreateJobPage: React.FC = () => {

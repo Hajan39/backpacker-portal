@@ -1,12 +1,12 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { UserService } from '@services/user/user-service';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
+import type { UserProfile } from '@/types/user';
+import { canAccessCommunity } from '@/utils/auth-utils';
 import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
 import { PageLayout } from '../components/common/page-layout';
 import { CommunityPageSEO } from '../components/seo/seo-wrapper';
-import { useAuth } from '../contexts/auth/auth-context';
-import { UserService } from '../services/user/user-service';
-import type { UserProfile } from '../types/user';
-import { canAccessCommunity } from '../utils/auth-utils';
 
 const CommunityPage: React.FC = () => {
   const { currentUser } = useAuth();

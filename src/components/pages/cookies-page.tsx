@@ -1,4 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
+import { Badge } from '@ui/badge';
+import { Button } from '@ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
 import {
   BarChart3,
   CheckCircle,
@@ -11,9 +14,6 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CookiesPageSEO } from '../seo/seo-wrapper';
-import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const CookiesPage: React.FC = () => {
   const { t } = useTranslation();

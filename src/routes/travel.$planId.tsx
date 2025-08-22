@@ -1,12 +1,14 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useMessages } from '@contexts/messages/messages-context';
+import TravelBasicsForm from '@forms/travel/travel-basics-form';
+import TravelItineraryForm from '@forms/travel/travel-itinerary-form';
+import TravelParticipantsForm from '@forms/travel/travel-participants-form';
+import { TravelService } from '@services/travel/travel-service';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { Button } from '@ui/button';
 import { useEffect, useMemo, useState } from 'react';
+import type { TravelItineraryItem, TravelPlan } from '@/types/travel';
 import { PageLayout } from '../components/common/page-layout';
-import { FormInput } from '../components/forms/form-input';
-import { Button } from '../components/ui/button';
-import { useAuth } from '../contexts/auth/auth-context';
-import { useMessages } from '../contexts/messages/messages-context';
-import { TravelService } from '../services/travel/travel-service';
-import type { TravelItineraryItem, TravelPlan } from '../types/travel';
 
 export const Route = createFileRoute('/travel/$planId')({
   component: TravelPlanDetail,
@@ -22,7 +24,6 @@ function TravelPlanDetail() {
   const [notes, setNotes] = useState('');
   const [itinerary, setItinerary] = useState<TravelItineraryItem[]>([]);
   const [visibility, setVisibility] = useState<'PRIVATE' | 'PUBLIC'>('PRIVATE');
-  const [participantInput, setParticipantInput] = useState('');
   const { openOrStartConversation } = useMessages();
 
   const isOwner = useMemo(
@@ -70,45 +71,22 @@ function TravelPlanDetail() {
         <div className="rounded-lg border bg-white p-4">
           <div className="mb-2 font-semibold text-gray-900">Basics</div>
           {isOwner ? (
-            <div className="space-y-2">
-              <FormInput
-                onChange={(e) => setTitle(e.target.value)}
-                value={title}
+            <div className="space-y-4">
+              <TravelBasicsForm
+                initialData={{ title, notes, visibility }}
+                onSubmit={async (data) => {
+                  const updated = await TravelService.updatePlan(
+                    plan.id,
+                    { ...data, itinerary },
+                    currentUser
+                  );
+                  setPlan(updated);
+                  setTitle(data.title);
+                  setNotes(data.notes);
+                  setVisibility(data.visibility);
+                }}
               />
-              <FormInput
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Notes"
-                value={notes}
-              />
-              <div className="flex items-center gap-2 text-sm">
-                <label className="text-gray-700" htmlFor="visibility-select">
-                  Visibility
-                </label>
-                <select
-                  className="rounded border px-2 py-1"
-                  id="visibility-select"
-                  onChange={(e) =>
-                    setVisibility(e.target.value as 'PRIVATE' | 'PUBLIC')
-                  }
-                  value={visibility}
-                >
-                  <option value="PRIVATE">Private</option>
-                  <option value="PUBLIC">Public</option>
-                </select>
-              </div>
               <div className="flex gap-2">
-                <Button
-                  onClick={async () => {
-                    const updated = await TravelService.updatePlan(
-                      plan.id,
-                      { title, notes, itinerary, visibility },
-                      currentUser
-                    );
-                    setPlan(updated);
-                  }}
-                >
-                  Save
-                </Button>
                 <Button
                   onClick={() => navigate({ to: '/travel' })}
                   variant="outline"
@@ -136,49 +114,27 @@ function TravelPlanDetail() {
         <div className="rounded-lg border bg-white p-4">
           <div className="mb-2 font-semibold text-gray-900">Itinerary</div>
           {isOwner && (
-            <div className="mb-3 flex gap-2">
-              <FormInput id="it-date" type="date" />
-              <FormInput id="it-title" placeholder="Activity title" />
-              <Button
-                onClick={() => {
-                  const dateInput = document.getElementById(
-                    'it-date'
-                  ) as HTMLInputElement | null;
-                  const titleInput = document.getElementById(
-                    'it-title'
-                  ) as HTMLInputElement | null;
-                  const item: TravelItineraryItem = {
-                    id: Math.random().toString(36).slice(2),
-                    date: dateInput?.value || undefined,
-                    title: titleInput?.value || '',
-                  };
-                  if (!item.title.trim()) {
-                    return;
-                  }
+            <div className="mb-3">
+              <TravelItineraryForm
+                onSubmit={(item) => {
                   setItinerary((prev) => [...prev, item]);
-                  if (titleInput) {
-                    titleInput.value = '';
-                  }
-                  if (dateInput) {
-                    dateInput.value = '';
-                  }
                 }}
-              >
-                Add
-              </Button>
-              <Button
-                onClick={async () => {
-                  const updated = await TravelService.updatePlan(
-                    plan.id,
-                    { itinerary },
-                    currentUser
-                  );
-                  setPlan(updated);
-                }}
-                variant="outline"
-              >
-                Save itinerary
-              </Button>
+              />
+              <div className="mt-2">
+                <Button
+                  onClick={async () => {
+                    const updated = await TravelService.updatePlan(
+                      plan.id,
+                      { itinerary },
+                      currentUser
+                    );
+                    setPlan(updated);
+                  }}
+                  variant="outline"
+                >
+                  Save itinerary
+                </Button>
+              </div>
             </div>
           )}
           {itinerary.length === 0 ? (
@@ -214,21 +170,12 @@ function TravelPlanDetail() {
 
         <div className="rounded-lg border bg-white p-4">
           <div className="mb-2 font-semibold text-gray-900">Participants</div>
-          {isOwner ? (
-            <div className="mb-3 flex gap-2">
-              <FormInput
-                onChange={(e) => setParticipantInput(e.target.value)}
-                placeholder="Enter user UID to invite"
-                value={participantInput}
-              />
-              <Button
-                onClick={async () => {
-                  const uid = participantInput.trim();
-                  if (!uid) {
-                    return;
-                  }
+          {isOwner && (
+            <div className="mb-3">
+              <TravelParticipantsForm
+                onSubmit={async (participantId) => {
                   const list = Array.from(
-                    new Set([...(plan.participantIds || []), uid])
+                    new Set([...(plan.participantIds || []), participantId])
                   );
                   const updated = await TravelService.updatePlan(
                     plan.id,
@@ -236,13 +183,10 @@ function TravelPlanDetail() {
                     currentUser
                   );
                   setPlan(updated);
-                  setParticipantInput('');
                 }}
-              >
-                Add
-              </Button>
+              />
             </div>
-          ) : null}
+          )}
           <div className="space-y-2">
             {(plan.participantIds || []).length === 0 ? (
               <div className="text-gray-600">No participants.</div>

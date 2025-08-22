@@ -1,8 +1,8 @@
+import { UserService } from '@services/user/user-service';
 import { createFileRoute, useParams } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import type { UserProfile } from '@/types/user';
 import { PageLayout } from '../components/common/page-layout';
-import { UserService } from '../services/user/user-service';
-import type { UserProfile } from '../types/user';
 
 const PublicProfilePage: React.FC = () => {
   const { uid } = useParams({ from: '/community/$uid' });

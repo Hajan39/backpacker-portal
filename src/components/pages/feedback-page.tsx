@@ -1,16 +1,16 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useToast } from '@contexts/toast/toast-context';
+import FeedbackForm from '@forms/feedback/feedback-form';
+import { Button } from '@ui/button';
+import Modal from '@ui/modal';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { useToast } from '../../contexts/toast/toast-context';
-import type { Feedback } from '../../types/feedback';
-import { canSubmitFeedback } from '../../utils/auth-utils';
+import type { Feedback } from '@/types/feedback';
+import { canSubmitFeedback } from '@/utils/auth-utils';
 import GuestRestrictionBanner from '../common/guest-restriction-banner';
 import FeedbackDetailModal from '../feedback/feedback-detail-modal-lazy';
 import FeedbackList from '../feedback/feedback-list';
-import FeedbackForm from '../forms/feedback/feedback-form';
 import { FeedbackPageSEO } from '../seo/seo-wrapper';
-import { Button } from '../ui/button';
-import Modal from '../ui/modal';
 
 type FeedbackPageProps = {
   className?: string;

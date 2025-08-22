@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { VehiclesService } from '../../services/vehicles/vehicles-service';
 import type { ListingStatus, VehicleListing } from '../../types/vehicles';
-import { FormInput } from '../forms/form-input';
+import { useAppForm } from '../forms/form-context';
 import { Button } from '../ui/button';
 
 type VehicleListingManagerProps = {
@@ -24,6 +24,16 @@ const VehicleListingManager: React.FC<VehicleListingManagerProps> = ({
   const [listingCurrency, setListingCurrency] = useState<string>(
     listing?.currency ?? 'EUR'
   );
+
+  const form = useAppForm({
+    defaultValues: {
+      price: listingPrice,
+      currency: listingCurrency,
+    },
+    onSubmit: () => {
+      // This form is for display only, not submission
+    },
+  });
 
   const handleUpdateListing = async () => {
     if (!(currentUser && listing)) {
@@ -87,21 +97,29 @@ const VehicleListingManager: React.FC<VehicleListingManagerProps> = ({
       {listing ? (
         <div className="space-y-3">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormInput
-              id="price"
-              label={t('vehicles.listModal.price', 'Price')}
-              onChange={(e) => setListingPrice(Number(e.target.value))}
-              placeholder="0"
-              type="number"
-              value={listingPrice}
-            />
-            <FormInput
-              id="currency"
-              label={t('vehicles.listModal.currency', 'Currency (ISO)')}
-              onChange={(e) => setListingCurrency(e.target.value.toUpperCase())}
-              placeholder="EUR"
-              value={listingCurrency}
-            />
+            <form.AppField name="price">
+              {(field) => (
+                <field.TextField
+                  label={t('vehicles.listModal.price', 'Price')}
+                  name="price"
+                  onChange={(e) => setListingPrice(Number(e.target.value))}
+                  type="number"
+                  value={listingPrice}
+                />
+              )}
+            </form.AppField>
+            <form.AppField name="currency">
+              {(field) => (
+                <field.TextField
+                  label={t('vehicles.listModal.currency', 'Currency (ISO)')}
+                  name="currency"
+                  onChange={(e) =>
+                    setListingCurrency(e.target.value.toUpperCase())
+                  }
+                  value={listingCurrency}
+                />
+              )}
+            </form.AppField>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded bg-primary-100 px-3 py-1 text-primary-800 text-sm">
@@ -127,19 +145,29 @@ const VehicleListingManager: React.FC<VehicleListingManagerProps> = ({
       ) : (
         <div className="space-y-3">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormInput
-              id="new-listing-price"
-              label={t('vehicles.listModal.price', 'Price')}
-              onChange={(e) => setListingPrice(Number(e.target.value))}
-              type="number"
-              value={listingPrice}
-            />
-            <FormInput
-              id="new-listing-currency"
-              label={t('vehicles.listModal.currency', 'Currency (ISO)')}
-              onChange={(e) => setListingCurrency(e.target.value.toUpperCase())}
-              value={listingCurrency}
-            />
+            <form.AppField name="price">
+              {(field) => (
+                <field.TextField
+                  label={t('vehicles.listModal.price', 'Price')}
+                  name="price"
+                  onChange={(e) => setListingPrice(Number(e.target.value))}
+                  type="number"
+                  value={listingPrice}
+                />
+              )}
+            </form.AppField>
+            <form.AppField name="currency">
+              {(field) => (
+                <field.TextField
+                  label={t('vehicles.listModal.currency', 'Currency (ISO)')}
+                  name="currency"
+                  onChange={(e) =>
+                    setListingCurrency(e.target.value.toUpperCase())
+                  }
+                  value={listingCurrency}
+                />
+              )}
+            </form.AppField>
           </div>
           <div>
             <Button onClick={handleCreateListing}>

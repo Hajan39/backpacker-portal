@@ -5,7 +5,7 @@ import {
   type UploadTask,
   uploadBytesResumable,
 } from 'firebase/storage';
-import { storage } from '../../settings/firebase';
+import { storage } from '@/settings/firebase';
 import {
   DEFAULT_FILE_UPLOAD_CONFIG,
   type FileUploadConfig,
@@ -14,7 +14,7 @@ import {
   type UploadedFile,
   type UploadProgress,
   UploadStatus,
-} from '../../types/file-upload';
+} from '@/types/file-upload';
 import {
   compressImage,
   createImageThumbnail,
@@ -22,7 +22,7 @@ import {
   generateFileHash,
   isImageFile,
   validateFiles,
-} from '../../utils/file-validation';
+} from '@/utils/file-validation';
 import { malwareScanner } from '../security/malware-scanner';
 
 export class FileUploadService {

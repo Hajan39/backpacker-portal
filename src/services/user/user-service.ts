@@ -12,12 +12,12 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db } from '../../settings/firebase';
+import { db } from '@/settings/firebase';
 import type {
   CreateUserProfileData,
   UpdateUserProfileData,
   UserProfile,
-} from '../../types/user';
+} from '@/types/user';
 
 const USERS_COLLECTION = 'users';
 

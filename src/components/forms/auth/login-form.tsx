@@ -1,13 +1,9 @@
-import { useForm } from '@tanstack/react-form';
+import { useAuth } from '@contexts/auth/auth-context';
+import { useAuthThrottling } from '@hooks/use-auth-throttling';
 import { Chrome } from 'lucide-react';
-import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../../contexts/auth/auth-context';
-import { useAuthThrottling } from '../../../hooks/use-auth-throttling';
-import { validateEmail, validatePassword } from '../../../utils/validation';
-import { Button } from '../../ui/button';
-import { FormInput } from '../form-input';
+import { useAppForm } from '../form-context';
 
 type LoginFormProps = {
   onToggleMode: () => void;
@@ -50,7 +46,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
     return () => clearInterval(interval);
   }, [isBlocked]);
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues: {
       email: '',
       password: '',
@@ -142,72 +138,43 @@ const LoginForm: React.FC<LoginFormProps> = ({
           form.handleSubmit();
         }}
       >
-        <form.Field
-          name="email"
-          validators={{
-            onChange: ({ value }) => validateEmail(value),
-          }}
-        >
+        <form.AppField name="email">
           {(field) => (
-            <FormInput
-              error={
-                field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-              }
+            <field.TextField
               label={t('auth.email')}
-              onBlur={field.handleBlur}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                field.handleChange(e.target.value)
-              }
+              name="email"
               placeholder={t('auth.emailPlaceholder')}
               required
               type="email"
-              value={field.state.value}
             />
           )}
-        </form.Field>
+        </form.AppField>
 
-        <form.Field
-          name="password"
-          validators={{
-            onChange: ({ value }) => validatePassword(value),
-          }}
-        >
+        <form.AppField name="password">
           {(field) => (
-            <FormInput
-              error={
-                field.state.meta.isTouched ? field.state.meta.errors[0] : ''
-              }
+            <field.TextField
               label={t('auth.password')}
-              onBlur={field.handleBlur}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                field.handleChange(e.target.value)
-              }
+              name="password"
               placeholder={t('auth.passwordPlaceholder')}
               required
               type="password"
-              value={field.state.value}
             />
           )}
-        </form.Field>
+        </form.AppField>
 
-        <Button
-          className="w-full"
-          disabled={!form.state.canSubmit}
-          loading={loading}
-          type="submit"
-        >
+        <form.SubmitButton className="w-full" loading={loading}>
           {t('auth.signIn')}
-        </Button>
+        </form.SubmitButton>
 
         {/* Forgot Password Link */}
         <div className="text-center">
-          <button
+          <form.Button
             className="text-primary-600 text-sm hover:text-primary-700"
             onClick={onForgotPassword}
             type="button"
           >
             {t('auth.forgotPassword')}
-          </button>
+          </form.Button>
         </div>
       </form>
 
@@ -222,24 +189,19 @@ const LoginForm: React.FC<LoginFormProps> = ({
         </div>
       </div>
 
-      <Button
-        className="w-full"
-        loading={loading}
-        onClick={handleGoogleSignIn}
-        variant="secondary"
-      >
+      <form.CancelButton className="w-full" onClick={handleGoogleSignIn}>
         <Chrome className="mr-2 h-5 w-5" />
         {t('auth.signInWithGoogle')}
-      </Button>
+      </form.CancelButton>
 
       <div className="text-center">
-        <button
+        <form.Button
           className="text-primary-600 text-sm hover:text-primary-700"
           onClick={onToggleMode}
           type="button"
         >
           {t('auth.noAccount')} {t('auth.signUp')}
-        </button>
+        </form.Button>
       </div>
     </div>
   );

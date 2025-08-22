@@ -1,3 +1,5 @@
+import { Badge } from '@ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
 import {
   Calendar,
   Database,
@@ -12,8 +14,6 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PrivacyPolicyPageSEO } from '../seo/seo-wrapper';
-import { Badge } from '../ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const PrivacyPolicyPage: React.FC = () => {
   const { t } = useTranslation();

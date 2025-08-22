@@ -1,68 +1,43 @@
-import type React from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAppForm } from '../form-context';
 
-type Props = {
-  location: string;
-  salary: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  errors: { location?: string; salary?: string };
-};
-
-const JobLocationSalaryFields: React.FC<Props> = ({
-  location,
-  salary,
-  onChange,
-  errors,
-}) => {
+const JobLocationSalaryFields: React.FC = () => {
   const { t } = useTranslation();
+  const form = useAppForm({
+    defaultValues: {},
+    onSubmit: async () => {
+      // Not used, but required for useAppForm
+    },
+  });
+
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <div>
-        <label
-          className="mb-2 block font-medium text-gray-700 text-sm"
-          htmlFor="location"
-        >
-          {t('jobs.create.fields.location', 'Location')} *
-        </label>
-        <input
-          className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${errors.location ? 'border-danger-500' : 'border-gray-300'}`}
-          id="location"
-          name="location"
-          onChange={onChange}
-          placeholder={t(
-            'jobs.create.placeholders.location',
-            'e.g. Prague, Czech Republic'
-          )}
-          type="text"
-          value={location}
-        />
-        {errors.location && (
-          <p className="mt-1 text-danger-600 text-sm">{errors.location}</p>
+      <form.AppField name="location">
+        {(field) => (
+          <field.TextField
+            label={t('jobs.create.fields.location', 'Location')}
+            name="location"
+            placeholder={t(
+              'jobs.create.placeholders.location',
+              'e.g. Prague, Czech Republic'
+            )}
+            required
+          />
         )}
-      </div>
-      <div>
-        <label
-          className="mb-2 block font-medium text-gray-700 text-sm"
-          htmlFor="salary"
-        >
-          {t('jobs.create.fields.salary', 'Salary')} *
-        </label>
-        <input
-          className={`w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${errors.salary ? 'border-danger-500' : 'border-gray-300'}`}
-          id="salary"
-          name="salary"
-          onChange={onChange}
-          placeholder={t(
-            'jobs.create.placeholders.salary',
-            'e.g. €1,200/month'
-          )}
-          type="text"
-          value={salary}
-        />
-        {errors.salary && (
-          <p className="mt-1 text-danger-600 text-sm">{errors.salary}</p>
+      </form.AppField>
+      <form.AppField name="salary">
+        {(field) => (
+          <field.TextField
+            label={t('jobs.create.fields.salary', 'Salary')}
+            name="salary"
+            placeholder={t(
+              'jobs.create.placeholders.salary',
+              'e.g. €1,200/month'
+            )}
+            required
+          />
         )}
-      </div>
+      </form.AppField>
     </div>
   );
 };

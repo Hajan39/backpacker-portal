@@ -1,5 +1,5 @@
 import type { User } from 'firebase/auth';
-import type { UserProfile, UserRole } from '../types/user';
+import type { UserProfile, UserRole } from '@/types/user';
 
 /**
  * Role checking utilities for authorization

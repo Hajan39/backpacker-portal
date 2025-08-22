@@ -1,4 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
+import { Badge } from '@ui/badge';
+import { Button } from '@ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
 import {
   Building,
   Clock,
@@ -11,12 +14,8 @@ import {
 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAppForm } from '../forms/form-context';
 import { ContactPageSEO } from '../seo/seo-wrapper';
-import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { Input } from '../ui/input';
-import { Textarea } from '../ui/textarea';
 
 const ContactPage: React.FC = () => {
   const { t } = useTranslation();
@@ -26,6 +25,21 @@ const ContactPage: React.FC = () => {
     email: '',
     subject: '',
     message: '',
+  });
+
+  const form = useAppForm({
+    defaultValues: formData,
+    onSubmit: ({ value }) => {
+      // TODO: Implement form submission
+      console.log('Form submitted:', value);
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+      });
+    },
   });
 
   const contactInfo = [
@@ -88,33 +102,6 @@ const ContactPage: React.FC = () => {
     },
   ];
 
-  const handleInputChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const { name, value } = e.target;
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-    },
-    []
-  );
-
-  const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
-      e.preventDefault();
-      // TODO: Implement form submission
-      console.log('Form submitted:', formData);
-      // Reset form
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-      });
-    },
-    [formData]
-  );
-
   const handleShowFAQ = useCallback(() => {
     navigate({ to: '/faq' });
   }, [navigate]);
@@ -153,93 +140,73 @@ const ContactPage: React.FC = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <form className="space-y-4" onSubmit={handleSubmit}>
+                  <form
+                    className="space-y-4"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      form.handleSubmit();
+                    }}
+                  >
                     <div className="grid gap-4 md:grid-cols-2">
-                      <div>
-                        <label
-                          className="mb-2 block font-medium text-gray-700 text-sm"
-                          htmlFor="name"
-                        >
-                          {t('contact.form.name', 'Jméno')} *
-                        </label>
-                        <Input
-                          id="name"
-                          name="name"
-                          onChange={handleInputChange}
+                      <form.AppField name="name">
+                        {(field) => (
+                          <field.TextField
+                            label={`${t('contact.form.name', 'Jméno')} *`}
+                            name="name"
+                            placeholder={t(
+                              'contact.form.namePlaceholder',
+                              'Vaše jméno'
+                            )}
+                            required
+                          />
+                        )}
+                      </form.AppField>
+                      <form.AppField name="email">
+                        {(field) => (
+                          <field.TextField
+                            label={`${t('contact.form.email', 'Email')} *`}
+                            name="email"
+                            placeholder={t(
+                              'contact.form.emailPlaceholder',
+                              'vas@email.com'
+                            )}
+                            required
+                            type="email"
+                          />
+                        )}
+                      </form.AppField>
+                    </div>
+                    <form.AppField name="subject">
+                      {(field) => (
+                        <field.TextField
+                          label={`${t('contact.form.subject', 'Předmět')} *`}
+                          name="subject"
                           placeholder={t(
-                            'contact.form.namePlaceholder',
-                            'Vaše jméno'
+                            'contact.form.subjectPlaceholder',
+                            'O čem se chcete bavit?'
                           )}
                           required
-                          type="text"
-                          value={formData.name}
                         />
-                      </div>
-                      <div>
-                        <label
-                          className="mb-2 block font-medium text-gray-700 text-sm"
-                          htmlFor="email"
-                        >
-                          {t('contact.form.email', 'Email')} *
-                        </label>
-                        <Input
-                          id="email"
-                          name="email"
-                          onChange={handleInputChange}
+                      )}
+                    </form.AppField>
+                    <form.AppField name="message">
+                      {(field) => (
+                        <field.Textarea
+                          label={`${t('contact.form.message', 'Zpráva')} *`}
+                          name="message"
                           placeholder={t(
-                            'contact.form.emailPlaceholder',
-                            'vas@email.com'
+                            'contact.form.messagePlaceholder',
+                            'Napište nám vaši zprávu...'
                           )}
                           required
-                          type="email"
-                          value={formData.email}
+                          rows={6}
                         />
-                      </div>
-                    </div>
-                    <div>
-                      <label
-                        className="mb-2 block font-medium text-gray-700 text-sm"
-                        htmlFor="subject"
-                      >
-                        {t('contact.form.subject', 'Předmět')} *
-                      </label>
-                      <Input
-                        id="subject"
-                        name="subject"
-                        onChange={handleInputChange}
-                        placeholder={t(
-                          'contact.form.subjectPlaceholder',
-                          'O čem se chcete bavit?'
-                        )}
-                        required
-                        type="text"
-                        value={formData.subject}
-                      />
-                    </div>
-                    <div>
-                      <label
-                        className="mb-2 block font-medium text-gray-700 text-sm"
-                        htmlFor="message"
-                      >
-                        {t('contact.form.message', 'Zpráva')} *
-                      </label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        onChange={handleInputChange}
-                        placeholder={t(
-                          'contact.form.messagePlaceholder',
-                          'Napište nám vaši zprávu...'
-                        )}
-                        required
-                        rows={6}
-                        value={formData.message}
-                      />
-                    </div>
-                    <Button className="w-full" size="lg" type="submit">
+                      )}
+                    </form.AppField>
+                    <form.SubmitButton className="w-full">
                       <Send className="mr-2 h-4 w-4" />
                       {t('contact.form.send', 'Odeslat zprávu')}
-                    </Button>
+                    </form.SubmitButton>
                   </form>
                 </CardContent>
               </Card>

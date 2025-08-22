@@ -1,11 +1,11 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { VehiclesService } from '@services/vehicles/vehicles-service';
 import { Link } from '@tanstack/react-router';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { VehiclesService } from '../../services/vehicles/vehicles-service';
-import type { Vehicle, VehicleListing } from '../../types/vehicles';
-import { canCreate, canInteract } from '../../utils/auth-utils';
+import type { Vehicle, VehicleListing } from '@/types/vehicles';
+import { canCreate, canInteract } from '@/utils/auth-utils';
 import { VehiclesPageSEO } from '../seo/seo-wrapper';
 
 // Constants for magic numbers

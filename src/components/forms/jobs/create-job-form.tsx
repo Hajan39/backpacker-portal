@@ -1,14 +1,13 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { useJobs } from '@contexts/jobs/jobs-context';
+import { useUser } from '@contexts/user/user-context';
 import { useNavigate } from '@tanstack/react-router';
-import type React from 'react';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../../contexts/auth/auth-context';
-import { useJobs } from '../../../contexts/jobs/jobs-context';
-import { useUser } from '../../../contexts/user/user-context';
-import type { CreateJobData } from '../../../types/jobs';
-import { sanitizeText } from '../../../utils/sanitization';
+import type { CreateJobData } from '@/types/jobs';
+import { sanitizeText } from '@/utils/sanitization';
 import { ErrorMessage } from '../../common/error-message';
-import { Button } from '../../ui/button';
+import { useAppForm } from '../form-context';
 import JobBasicsFields from './job-basics-fields';
 import JobCategoryDurationFields from './job-category-duration-fields';
 import JobDescriptionTagsFields from './job-description-tags-fields';
@@ -29,124 +28,48 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
   const { profile } = useUser();
   const { createJob, loading, error } = useJobs();
 
-  const [formData, setFormData] = useState<CreateJobData>({
-    title: '',
-    location: '',
-    company: '',
-    salary: '',
-    description: '',
-    category: '',
-    duration: '',
-    accommodation: false,
-    tags: [],
+  const form = useAppForm({
+    defaultValues: {
+      title: '',
+      location: '',
+      company: '',
+      salary: '',
+      description: '',
+      category: '',
+      duration: '',
+      accommodation: false,
+      tags: [],
+    } as CreateJobData,
+    onSubmit: async ({ value }) => {
+      await handleSubmit(value);
+    },
   });
 
-  const [validationErrors, setValidationErrors] = useState<
-    Record<string, string>
-  >({});
-
-  const validateForm = useCallback((): boolean => {
-    const errors: Record<string, string> = {};
-
-    if (!formData.title.trim()) {
-      errors.title = 'Job title is required';
+  const handleSubmit = async (value: CreateJobData) => {
+    if (!currentUser) {
+      return;
     }
 
-    if (!formData.location.trim()) {
-      errors.location = 'Location is required';
-    }
+    try {
+      const sanitizedData = {
+        ...value,
+        title: sanitizeText(value.title, { maxLength: 1000 }),
+        location: sanitizeText(value.location, { maxLength: 1000 }),
+        company: sanitizeText(value.company, { maxLength: 1000 }),
+        salary: sanitizeText(value.salary, { maxLength: 1000 }),
+        description: sanitizeText(value.description, { maxLength: 1000 }),
+        category: sanitizeText(value.category, { maxLength: 1000 }),
+        duration: sanitizeText(value.duration, { maxLength: 1000 }),
+        tags: value.tags.map((tag) => sanitizeText(tag, { maxLength: 50 })),
+      };
 
-    if (!formData.company.trim()) {
-      errors.company = 'Company name is required';
-    }
-
-    if (!formData.salary.trim()) {
-      errors.salary = 'Salary information is required';
-    }
-
-    if (!formData.description.trim()) {
-      errors.description = 'Popis pozice je povinný';
-    }
-
-    if (!formData.category.trim()) {
-      errors.category = 'Kategorie je povinná';
-    }
-
-    if (!formData.duration.trim()) {
-      errors.duration = 'Délka trvání je povinná';
-    }
-
-    setValidationErrors(errors);
-    return Object.keys(errors).length === 0;
-  }, [formData]);
-
-  const handleInputChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) => {
-    const { name, value, type } = e.target;
-
-    // Sanitize text inputs (not checkboxes or selects)
-    const sanitizedValue =
-      type === 'checkbox'
-        ? (e.target as HTMLInputElement).checked
-        : sanitizeText(value, { maxLength: 1000 });
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: sanitizedValue,
-    }));
-
-    // Clear validation error when user starts typing
-    if (validationErrors[name]) {
-      setValidationErrors((prev) => ({
-        ...prev,
-        [name]: '',
-      }));
+      await createJob(sanitizedData, currentUser, profile);
+      onSuccess?.();
+      navigate({ to: '/jobs' });
+    } catch (err) {
+      console.error('Error creating job:', err);
     }
   };
-
-  const handleTagsChange = (tags: string[]) => {
-    // Sanitize tags
-    const sanitizedTags = tags.map((tag) =>
-      sanitizeText(tag, { maxLength: 50 })
-    );
-    setFormData((prev) => ({ ...prev, tags: sanitizedTags }));
-  };
-
-  const handleSubmit = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
-
-      if (!validateForm()) {
-        return;
-      }
-
-      try {
-        const newJob = await createJob(formData, currentUser, profile);
-
-        if (newJob) {
-          if (onSuccess) {
-            onSuccess();
-          } else {
-            navigate({ to: '/jobs' });
-          }
-        }
-      } catch (err) {
-        console.error('Failed to create job:', err);
-      }
-    },
-    [
-      createJob,
-      formData,
-      currentUser,
-      profile,
-      onSuccess,
-      navigate,
-      validateForm,
-    ]
-  );
 
   const handleCancel = useCallback(() => {
     if (onCancel) {
@@ -158,7 +81,14 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
 
   return (
     <div className="mx-auto max-w-2xl">
-      <form className="space-y-6" onSubmit={handleSubmit}>
+      <form
+        className="space-y-6"
+        onSubmit={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          form.handleSubmit();
+        }}
+      >
         {/* Form Header */}
         <div className="mb-8">
           <h2 className="mb-2 font-bold text-2xl text-gray-900">
@@ -175,85 +105,36 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
         {/* Error Display */}
         {error && <ErrorMessage message={error} />}
 
-        <JobBasicsFields
-          company={formData.company}
-          errors={{
-            title: validationErrors.title,
-            company: validationErrors.company,
-          }}
-          onChange={handleInputChange}
-          title={formData.title}
-        />
+        <JobBasicsFields />
 
-        <JobLocationSalaryFields
-          errors={{
-            location: validationErrors.location,
-            salary: validationErrors.salary,
-          }}
-          location={formData.location}
-          onChange={handleInputChange}
-          salary={formData.salary}
-        />
+        <JobLocationSalaryFields />
 
-        <JobCategoryDurationFields
-          category={formData.category}
-          duration={formData.duration}
-          errors={{
-            category: validationErrors.category,
-            duration: validationErrors.duration,
-          }}
-          onChange={
-            handleInputChange as unknown as (
-              e: React.ChangeEvent<HTMLSelectElement>
-            ) => void
-          }
-        />
+        <JobCategoryDurationFields />
 
-        <JobDescriptionTagsFields
-          description={formData.description}
-          error={validationErrors.description}
-          onDescriptionChange={
-            handleInputChange as unknown as (
-              e: React.ChangeEvent<HTMLTextAreaElement>
-            ) => void
-          }
-          onTagsChange={handleTagsChange}
-          tags={formData.tags}
-        />
+        <JobDescriptionTagsFields />
 
-        {/* Accommodation */}
-        <div className="flex items-center">
-          <input
-            checked={formData.accommodation}
-            className="h-4 w-4 rounded border-primary-300 text-primary-600 focus:ring-primary-500"
-            id="accommodation"
-            name="accommodation"
-            onChange={handleInputChange}
-            type="checkbox"
-          />
-          <label
-            className="ml-2 block text-primary-800 text-sm"
-            htmlFor="accommodation"
-          >
-            {t('jobs.create.fields.accommodation', 'Ubytování je zahrnuto')}
-          </label>
-        </div>
+        <form.AppField name="accommodation">
+          {(field) => (
+            <field.Checkbox
+              label={t(
+                'jobs.create.fields.accommodation',
+                'Ubytování je zahrnuto'
+              )}
+              name="accommodation"
+            />
+          )}
+        </form.AppField>
 
         {/* Form Actions */}
         <div className="flex justify-end space-x-4 border-t pt-6">
-          <Button
-            disabled={loading}
-            onClick={handleCancel}
-            type="button"
-            variant="secondary"
-          >
+          <form.CancelButton onClick={handleCancel}>
             {t('common.cancel', 'Zrušit')}
-          </Button>
-          <Button disabled={loading} type="submit">
+          </form.CancelButton>
+          <form.SubmitButton loading={loading}>
             {loading
               ? t('jobs.create.submitting', 'Vytváření...')
               : t('jobs.create.submit', 'Vytvořit nabídku')}
-          </Button>
+          </form.SubmitButton>
         </div>
       </form>
     </div>

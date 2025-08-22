@@ -1,4 +1,4 @@
-import { SentryUtils } from '../settings/sentry';
+import { SentryUtils } from '@/settings/sentry';
 
 // Error severity levels
 export type ErrorSeverity = 'low' | 'medium' | 'high' | 'critical';

@@ -13,7 +13,7 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db } from '../../settings/firebase';
+import { db } from '@/settings/firebase';
 import type {
   ConsentType,
   DataRequest,
@@ -21,8 +21,8 @@ import type {
   GDPRComplianceConfig,
   GDPRConsent,
   PrivacySettings,
-} from '../../types/gdpr';
-import { withFirebaseRetry } from '../../utils/retry';
+} from '@/types/gdpr';
+import { withFirebaseRetry } from '@/utils/retry';
 
 export class GDPRService {
   private readonly consentCollection = 'gdpr_consents';

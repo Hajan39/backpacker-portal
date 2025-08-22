@@ -1,3 +1,5 @@
+import type { Toast } from '@ui/toast';
+import ToastContainer from '@ui/toast-container';
 import {
   createContext,
   type ReactNode,
@@ -5,8 +7,6 @@ import {
   useContext,
   useState,
 } from 'react';
-import type { Toast } from '../../components/ui/toast';
-import ToastContainer from '../../components/ui/toast-container';
 
 type ToastContextType = {
   showToast: (toast: Omit<Toast, 'id'>) => void;

@@ -1,3 +1,4 @@
+import { JobsService } from '@services/jobs/jobs-service';
 import type { User } from 'firebase/auth';
 import {
   createContext,
@@ -6,16 +7,15 @@ import {
   useContext,
   useState,
 } from 'react';
-import { JobsService } from '../../services/jobs/jobs-service';
 import type {
   CreateJobData,
   Job,
   JobFilters,
   JobsServiceError,
   UpdateJobData,
-} from '../../types/jobs';
-import type { UserProfile } from '../../types/user';
-import { AuthorizationError } from '../../utils/auth-utils';
+} from '@/types/jobs';
+import type { UserProfile } from '@/types/user';
+import { AuthorizationError } from '@/utils/auth-utils';
 
 type JobsContextType = {
   jobs: Job[];

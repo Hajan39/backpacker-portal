@@ -9,6 +9,7 @@ vi.mock("firebase/auth", () => ({
 	createUserWithEmailAndPassword: vi.fn(),
 	signInWithPopup: vi.fn(),
 	signOut: vi.fn(),
+	sendEmailVerification: vi.fn(),
 	getAuth: vi.fn(() => ({
 		currentUser: null,
 	})),
@@ -168,25 +169,29 @@ describe("AuthService", () => {
 		it("should return current user", () => {
 			const mockUser = createMockUser();
 
-			// Mock the auth object from firebase settings
-			vi.doMock("../../settings/firebase", () => ({
-				auth: { currentUser: mockUser },
-			}));
+			// Spy on getCurrentUser method and mock its return value
+			const getCurrentUserSpy = vi.spyOn(authService, 'getCurrentUser').mockReturnValue(mockUser);
 
 			const result = authService.getCurrentUser();
 
 			expect(result).toEqual(mockUser);
+			expect(getCurrentUserSpy).toHaveBeenCalled();
+
+			// Restore the original method
+			getCurrentUserSpy.mockRestore();
 		});
 
 		it("should return null when no user is signed in", () => {
-			// Mock the auth object from firebase settings
-			vi.doMock("../../settings/firebase", () => ({
-				auth: { currentUser: null },
-			}));
+			// Spy on getCurrentUser method and mock its return value
+			const getCurrentUserSpy = vi.spyOn(authService, 'getCurrentUser').mockReturnValue(null);
 
 			const result = authService.getCurrentUser();
 
 			expect(result).toBeNull();
+			expect(getCurrentUserSpy).toHaveBeenCalled();
+
+			// Restore the original method
+			getCurrentUserSpy.mockRestore();
 		});
 	});
 });

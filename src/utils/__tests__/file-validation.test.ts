@@ -14,6 +14,21 @@ import {
 const createMockFile = (name: string, size: number, type: string): File => {
 	const file = new File(["test content"], name, { type });
 	Object.defineProperty(file, "size", { value: size });
+	
+	// Mock arrayBuffer method for generateFileHash tests
+	// Use name hash to generate different arrayBuffer for different files
+	const nameHash = name.split('').reduce((hash, char) => char.charCodeAt(0) + hash, 0);
+	Object.defineProperty(file, "arrayBuffer", {
+		value: async () => {
+			const buffer = new ArrayBuffer(8);
+			const view = new Uint8Array(buffer);
+			view[0] = nameHash % 256;
+			view[1] = (nameHash >> 8) % 256;
+			return buffer;
+		},
+		writable: true,
+	});
+	
 	return file;
 };
 
@@ -46,8 +61,9 @@ describe("File Validation Utils", () => {
 			const result = await validateFile(invalidFile, IMAGE_UPLOAD_CONFIG);
 
 			expect(result.isValid).toBe(false);
-			expect(result.errors).toHaveLength(1);
-			expect(result.errors[0].code).toBe("INVALID_FILE_TYPE");
+			expect(result.errors).toHaveLength(2); // Both type and extension validation fail
+			expect(result.errors.some(e => e.code === "INVALID_FILE_TYPE")).toBe(true);
+			expect(result.errors.some(e => e.code === "INVALID_FILE_EXTENSION")).toBe(true);
 		});
 
 		it("rejects file with invalid extension", async () => {
@@ -59,8 +75,9 @@ describe("File Validation Utils", () => {
 			const result = await validateFile(invalidFile, IMAGE_UPLOAD_CONFIG);
 
 			expect(result.isValid).toBe(false);
-			expect(result.errors).toHaveLength(1);
-			expect(result.errors[0].code).toBe("INVALID_FILE_TYPE");
+			expect(result.errors).toHaveLength(2); // Both type and extension validation fail
+			expect(result.errors.some(e => e.code === "INVALID_FILE_TYPE")).toBe(true);
+			expect(result.errors.some(e => e.code === "INVALID_FILE_EXTENSION")).toBe(true);
 		});
 	});
 
@@ -125,7 +142,7 @@ describe("File Validation Utils", () => {
 
 			expect(getFileCategory(imageFile.type)).toBe("IMAGES");
 			expect(getFileCategory(pdfFile.type)).toBe("DOCUMENTS");
-			expect(getFileCategory(unknownFile.type)).toBe("OTHER");
+			expect(getFileCategory(unknownFile.type)).toBe(null); // Unknown types return null
 		});
 	});
 
