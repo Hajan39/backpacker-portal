@@ -180,15 +180,50 @@
     "badge": {
       "new": "New"
     },
+    "seo": {
+      "title": "Job Details",
+      "description": "View detailed information about this job opportunity"
+    },
+    "restriction": {
+      "title": "Access Restricted",
+      "message": "You need to be logged in to view job details"
+    },
+    "error": {
+      "title": "Error Loading Job",
+      "loadFailed": "Failed to load job details",
+      "notFound": "Job not found",
+      "backToList": "Back to Jobs"
+    },
+    "badges": {
+      "accommodation": "Accommodation",
+      "urgent": "Urgent"
+    },
+    "details": {
+      "location": "Location",
+      "salary": "Salary",
+      "salaryNotSpecified": "Not specified",
+      "duration": "Duration",
+      "type": "Job Type"
+    },
+    "description": {
+      "title": "Job Description"
+    },
+    "contact": {
+      "title": "Contact Information",
+      "employer": "Employer",
+      "author": "Author",
+      "emailSubject": "Job Application: {title}"
+    },
+    "actions": {
+      "apply": "Apply Now",
+      "backToList": "Back to Jobs"
+    },
     "accommodationIncluded": "Accommodation included",
     "createdAt": "Created",
-    "apply": "Apply",
     "edit": "Edit",
-    "description": "Description",
     "tags": "Tags",
     "moreTags": "More tags",
     "additionalInfo": "Additional information",
-    "salary": "Salary",
     "notFound": "Job not found",
     "notFoundDescription": "The offer may no longer exist or has been deleted",
     "viewDetails": "View details",
@@ -204,6 +239,55 @@
   "vehicles": {
     "create": {
       "title": "Add Vehicle"
+    },
+    "seo": {
+      "title": "Vehicle Details",
+      "description": "View detailed information about this vehicle"
+    },
+    "restriction": {
+      "title": "Access Restricted",
+      "message": "You need to be logged in to view vehicle details"
+    },
+    "error": {
+      "title": "Error Loading Vehicle",
+      "loadFailed": "Failed to load vehicle details",
+      "notFound": "Vehicle not found",
+      "backToList": "Back to Vehicles"
+    },
+    "badges": {
+      "public": "Public"
+    },
+    "details": {
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "mileage": "Mileage",
+      "mileageNotSpecified": "Not specified",
+      "location": "Location",
+      "condition": "Condition"
+    },
+    "photos": {
+      "title": "Vehicle Photos",
+      "photo": "Photo"
+    },
+    "description": {
+      "title": "Vehicle Description"
+    },
+    "equipment": {
+      "title": "Equipment"
+    },
+    "inspections": {
+      "title": "Inspections"
+    },
+    "contact": {
+      "title": "Contact Information",
+      "owner": "Owner",
+      "email": "Email",
+      "emailSubject": "Vehicle Inquiry: {title}"
+    },
+    "actions": {
+      "contact": "Contact Owner",
+      "backToList": "Back to Vehicles"
     },
     "form": {
       "title": "Title",
@@ -234,7 +318,21 @@
     }
   },
   "messages": {
-    "contactSeller": "Contact seller"
+    "contactSeller": "Contact seller",
+    "seo": {
+      "title": "Messages",
+      "description": "Manage your messages and communications"
+    },
+    "restriction": {
+      "title": "Access Restricted",
+      "message": "You need to be logged in to access messages"
+    },
+    "title": "Messages",
+    "subtitle": "Stay connected with other travelers",
+    "comingSoon": {
+      "title": "Coming Soon",
+      "description": "The messaging system is currently under development. You'll be able to send and receive messages with other travelers soon."
+    }
   },
   "gdpr": {
     "cookieBanner": {

@@ -261,6 +261,44 @@
       "accommodation": "Ubytování",
       "accommodationProvided": "Zahrnuto",
       "accommodationNotProvided": "Nezahrnuto"
+    },
+    "seo": {
+      "title": "Detaily práce",
+      "description": "Zobrazit detailní informace o této pracovní příležitosti"
+    },
+    "restriction": {
+      "title": "Přístup omezen",
+      "message": "Pro zobrazení detailů práce se musíte přihlásit"
+    },
+    "error": {
+      "title": "Chyba načítání práce",
+      "loadFailed": "Nepodařilo se načíst detaily práce",
+      "notFound": "Práce nenalezena",
+      "backToList": "Zpět na práce"
+    },
+    "badges": {
+      "accommodation": "Ubytování",
+      "urgent": "Naléhavé"
+    },
+    "details": {
+      "location": "Lokace",
+      "salary": "Plat",
+      "salaryNotSpecified": "Není specifikováno",
+      "duration": "Doba trvání",
+      "type": "Typ práce"
+    },
+    "description": {
+      "title": "Popis práce"
+    },
+    "contact": {
+      "title": "Kontaktní informace",
+      "employer": "Zaměstnavatel",
+      "author": "Autor",
+      "emailSubject": "Přihláška na práci: {title}"
+    },
+    "actions": {
+      "apply": "Přihlásit se",
+      "backToList": "Zpět na práce"
     }
   },
   "vehicles": {
@@ -284,8 +322,54 @@
     "actions": {
       "create": "Přidat vozidlo"
     },
-    "create": {
-      "title": "Přidat vozidlo"
+    "seo": {
+      "title": "Detaily vozidla",
+      "description": "Zobrazit detailní informace o tomto vozidle"
+    },
+    "restriction": {
+      "title": "Přístup omezen",
+      "message": "Pro zobrazení detailů vozidla se musíte přihlásit"
+    },
+    "error": {
+      "title": "Chyba načítání vozidla",
+      "loadFailed": "Nepodařilo se načíst detaily vozidla",
+      "notFound": "Vozidlo nenalezeno",
+      "backToList": "Zpět na vozidla"
+    },
+    "badges": {
+      "public": "Veřejné"
+    },
+    "details": {
+      "make": "Značka",
+      "model": "Model",
+      "year": "Rok",
+      "mileage": "Najeto",
+      "mileageNotSpecified": "Není specifikováno",
+      "location": "Lokace",
+      "condition": "Stav"
+    },
+    "photos": {
+      "title": "Fotografie vozidla",
+      "photo": "Fotografie"
+    },
+    "description": {
+      "title": "Popis vozidla"
+    },
+    "equipment": {
+      "title": "Vybavení"
+    },
+    "inspections": {
+      "title": "Kontroly"
+    },
+    "contact": {
+      "title": "Kontaktní informace",
+      "owner": "Majitel",
+      "email": "Email",
+      "emailSubject": "Dotaz na vozidlo: {title}"
+    },
+    "vehicleActions": {
+      "contact": "Kontaktovat majitele",
+      "backToList": "Zpět na vozidla"
     },
     "form": {
       "title": "Název",
@@ -327,7 +411,21 @@
     }
   },
   "messages": {
-    "contactSeller": "Kontaktovat prodejce"
+    "contactSeller": "Kontaktovat prodávajícího",
+    "seo": {
+      "title": "Zprávy",
+      "description": "Spravujte své zprávy a komunikaci"
+    },
+    "restriction": {
+      "title": "Přístup omezen",
+      "message": "Pro přístup ke zprávám se musíte přihlásit"
+    },
+    "title": "Zprávy",
+    "subtitle": "Zůstaňte v kontaktu s ostatními cestovateli",
+    "comingSoon": {
+      "title": "Brzy k dispozici",
+      "description": "Systém zpráv je momentálně ve vývoji. Brzy budete moci posílat a přijímat zprávy s ostatními cestovateli."
+    }
   },
   "gdpr": {
     "cookieBanner": {

@@ -38,7 +38,9 @@ const CommunityPage: React.FC = () => {
           await UserService.getPublicProfiles(MAX_PROFILES_TO_LOAD);
         setProfiles(result);
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : t('community.error.loadFailed'));
+        setError(
+          e instanceof Error ? e.message : t('community.error.loadFailed')
+        );
       } finally {
         setLoading(false);
       }

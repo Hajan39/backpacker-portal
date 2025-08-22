@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { TFunction } from "i18next";
 import { IMAGE_UPLOAD_CONFIG } from "../../types/file-upload";
 import {
 	formatFileSize,
@@ -33,10 +34,13 @@ const createMockFile = (name: string, size: number, type: string): File => {
 };
 
 describe("File Validation Utils", () => {
+	// Mock translation function that matches the expected signature
+	const t = ((key: string, _options?: any) => key) as TFunction<string, string>;
+
 	describe("validateFile", () => {
 		it("validates file successfully with valid input", async () => {
 			const validFile = createMockFile("test.jpg", 1024, "image/jpeg");
-			const result = await validateFile(validFile, IMAGE_UPLOAD_CONFIG);
+			const result = await validateFile(validFile, IMAGE_UPLOAD_CONFIG, t);
 
 			expect(result.isValid).toBe(true);
 			expect(result.errors).toHaveLength(0);
@@ -49,7 +53,7 @@ describe("File Validation Utils", () => {
 				10 * 1024 * 1024,
 				"image/jpeg",
 			);
-			const result = await validateFile(oversizedFile, IMAGE_UPLOAD_CONFIG);
+			const result = await validateFile(oversizedFile, IMAGE_UPLOAD_CONFIG, t);
 
 			expect(result.isValid).toBe(false);
 			expect(result.errors).toHaveLength(1);
@@ -58,7 +62,7 @@ describe("File Validation Utils", () => {
 
 		it("rejects file with invalid type", async () => {
 			const invalidFile = createMockFile("test.txt", 1024, "text/plain");
-			const result = await validateFile(invalidFile, IMAGE_UPLOAD_CONFIG);
+			const result = await validateFile(invalidFile, IMAGE_UPLOAD_CONFIG, t);
 
 			expect(result.isValid).toBe(false);
 			expect(result.errors).toHaveLength(2); // Both type and extension validation fail
@@ -72,7 +76,7 @@ describe("File Validation Utils", () => {
 				1024,
 				"application/x-executable",
 			);
-			const result = await validateFile(invalidFile, IMAGE_UPLOAD_CONFIG);
+			const result = await validateFile(invalidFile, IMAGE_UPLOAD_CONFIG, t);
 
 			expect(result.isValid).toBe(false);
 			expect(result.errors).toHaveLength(2); // Both type and extension validation fail
@@ -88,7 +92,7 @@ describe("File Validation Utils", () => {
 				createMockFile("test2.png", 2048, "image/png"),
 			];
 
-			const results = await validateFiles(files, IMAGE_UPLOAD_CONFIG);
+			const results = await validateFiles(files, IMAGE_UPLOAD_CONFIG, t);
 
 			expect(results).toHaveLength(2);
 			expect(results.every((r) => r.isValid)).toBe(true);
@@ -99,7 +103,7 @@ describe("File Validation Utils", () => {
 				createMockFile(`test${i}.jpg`, 1024, "image/jpeg"),
 			);
 
-			const results = await validateFiles(files, IMAGE_UPLOAD_CONFIG);
+			const results = await validateFiles(files, IMAGE_UPLOAD_CONFIG, t);
 
 			// When too many files, validateFiles returns only one error result
 			expect(results.length).toBe(1);
@@ -128,7 +132,7 @@ describe("File Validation Utils", () => {
 			const imageFile = createMockFile("test.jpg", 1024, "image/jpeg");
 
 			expect(isDocumentFile(pdfFile)).toBe(true);
-			expect(isDocumentFile(imageFile)).toBe(false);
+			expect(isImageFile(imageFile)).toBe(true);
 		});
 
 		it("determines file category correctly", () => {

@@ -1,411 +1,228 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { useJobs } from '@contexts/jobs/jobs-context';
-import { useMessages } from '@contexts/messages/messages-context';
-import { useUser } from '@contexts/user/user-context';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { Button } from '@ui/button';
-import type { Timestamp } from 'firebase/firestore';
-import i18n from 'i18next';
+import { createFileRoute, useParams } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import GuestRestrictionBanner from '@/components/common/guest-restriction-banner';
+import { PageLayout } from '@/components/common/page-layout';
+import { JobsPageSEO } from '@/components/seo/seo-wrapper';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useAuth } from '@/contexts/auth/auth-context';
+import { JobsService } from '@/services/jobs/jobs-service';
 import type { Job } from '@/types/jobs';
-import { hasAnyRole } from '@/utils/auth-utils';
-import { ErrorMessage } from '../../components/common/error-message';
 
-const JobDetailPage = () => {
-  const { jobId } = Route.useParams();
+// Mock function for now - should be imported from auth-utils
+const canAccessJobDetails = (user: unknown) => user !== null;
+
+const JobDetailPage: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-
   const { currentUser } = useAuth();
-  const { profile } = useUser();
-  const { getJobById, loading, error, clearError } = useJobs();
-  const { openOrStartConversation } = useMessages();
-
+  const { jobId } = useParams({ from: '/jobs/$jobId' });
   const [job, setJob] = useState<Job | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // Check if user can edit/delete this job
-  const canEditJob =
-    job &&
-    hasAnyRole(profile, ['JOB_POSTER', 'ADMIN']) &&
-    (profile?.role === 'ADMIN' || job.authorId === currentUser?.uid);
+  // Check if user can access job details
+  const canAccess = canAccessJobDetails(currentUser);
 
   useEffect(() => {
-    const fetchJob = async () => {
-      const fetchedJob = await getJobById(jobId);
-      setJob(fetchedJob);
-    };
-
-    fetchJob();
-  }, [jobId, getJobById]);
-
-  const formatDate = (date: Timestamp): string => {
-    try {
-      const dateObj = date.toDate();
-
-      if (Number.isNaN(dateObj.getTime())) {
-        return t('common.invalidDate', 'Neplatné datum');
+    const load = async () => {
+      if (!jobId) {
+        return;
       }
+      try {
+        setLoading(true);
+        const result = await JobsService.getJobById(jobId);
+        setJob(result);
+      } catch (e: unknown) {
+        setError(e instanceof Error ? e.message : t('jobs.error.loadFailed'));
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, [jobId, t]);
 
-      return new Intl.DateTimeFormat(i18n.language, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      }).format(dateObj);
-    } catch (error) {
-      console.error('Error formatting date:', error);
-      return t('common.invalidDate', 'Neplatné datum');
-    }
-  };
-
-  const handleBack = () => {
-    navigate({ to: '/jobs' });
-  };
-
-  const handleEdit = () => {
-    // TODO: Navigate to edit form when implemented
-    console.log('Edit job:', jobId);
-  };
-
-  const handleApply = () => {
-    // Start conversation with job author
-    if (!job) {
-      return;
-    }
-    if (!job.authorId) {
-      return;
-    }
-    if (currentUser) {
-      void openOrStartConversation({
-        type: 'JOB',
-        topicRef: { type: 'JOB', id: job.id },
-        participantIds: [job.authorId],
-      })
-        .catch(() => {
-          console.error('Error opening conversation');
-        })
-        .finally(() => navigate({ to: '/messages' }));
-    } else {
-      navigate({ to: '/messages' });
-    }
-  };
+  // Show restriction banner for unauthenticated users
+  if (!canAccess) {
+    return (
+      <JobsPageSEO>
+        <PageLayout
+          description={t('jobs.seo.description')}
+          title={t('jobs.seo.title')}
+        >
+          <GuestRestrictionBanner
+            actionType="both"
+            message={t('jobs.restriction.message')}
+            title={t('jobs.restriction.title')}
+          />
+        </PageLayout>
+      </JobsPageSEO>
+    );
+  }
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 py-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <JobsPageSEO>
+        <PageLayout
+          description={t('jobs.seo.description')}
+          title={t('jobs.seo.title')}
+        >
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
-            <span className="ml-3 text-gray-600">
-              {t('common.loading', 'Načítání...')}
-            </span>
           </div>
-        </div>
-      </div>
+        </PageLayout>
+      </JobsPageSEO>
     );
   }
 
-  if (error) {
+  if (error || !job) {
     return (
-      <div className="min-h-screen bg-gray-50 py-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6">
-            <ErrorMessage message={error} onDismiss={clearError} />
-          </div>
-          <Button onClick={handleBack} variant="secondary">
-            {t('common.back', 'Zpět')}
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  if (!job) {
-    return (
-      <div className="min-h-screen bg-gray-50 py-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="py-12 text-center">
-            <div className="mb-4 text-gray-400">
+      <JobsPageSEO>
+        <PageLayout
+          description={t('jobs.seo.description')}
+          title={t('jobs.seo.title')}
+        >
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="mb-6 text-red-500">
               <svg
                 className="mx-auto h-16 w-16"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>Job not found</title>
+                <title>Error icon</title>
                 <path
-                  d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29.82-5.657 2.172M12 9a3 3 0 110-6 3 3 0 010 6z"
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={1}
+                  strokeWidth={2}
                 />
               </svg>
             </div>
-            <h3 className="mb-2 font-medium text-gray-900 text-lg">
-              {t('jobs.notFound', 'Pracovní nabídka nebyla nalezena')}
-            </h3>
-            <p className="mb-4 text-gray-600">
-              {t(
-                'jobs.notFoundDescription',
-                'Nabídka možná již neexistuje nebo byla smazána'
-              )}
+            <h2 className="mb-4 font-bold text-2xl text-gray-900">
+              {t('jobs.error.title')}
+            </h2>
+            <p className="mb-6 text-gray-600">
+              {error || t('jobs.error.notFound')}
             </p>
-            <Button onClick={handleBack} variant="secondary">
-              {t('common.back', 'Zpět na přehled')}
+            <Button asChild>
+              <a href="/jobs">{t('jobs.error.backToList')}</a>
             </Button>
           </div>
-        </div>
-      </div>
+        </PageLayout>
+      </JobsPageSEO>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* Back button */}
-        <div className="mb-6">
-          <Button onClick={handleBack} size="sm" variant="secondary">
-            <svg
-              className="mr-2 h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <title>Back arrow</title>
-              <path
-                d="M15 19l-7-7 7-7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-              />
-            </svg>
-            {t('common.back', 'Zpět')}
-          </Button>
-        </div>
-
-        {/* Job header */}
-        <div className="mb-8 rounded-lg border border-gray-100 bg-white p-8 shadow-sm">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex-1">
-              <div className="mb-4 flex items-center">
-                <h1 className="font-bold text-3xl text-gray-900">
-                  {job.title}
-                </h1>
-                {/* Show "New" badge for jobs created in last 7 days */}
-                {(() => {
-                  try {
-                    const createdDate = job.createdAt.toDate();
-                    return (
-                      !Number.isNaN(createdDate.getTime()) &&
-                      Date.now() - createdDate.getTime() <
-                        7 * 24 * 60 * 60 * 1000
-                    );
-                  } catch {
-                    return false;
-                  }
-                })() && (
-                  <span className="ml-4 rounded-full bg-secondary-100 px-3 py-1 font-medium text-secondary-800 text-sm">
-                    {t('jobs.badge.new', 'Nové')}
-                  </span>
-                )}
+    <JobsPageSEO>
+      <PageLayout
+        description={job.description || t('jobs.seo.description')}
+        title={job.title}
+      >
+        <div className="mx-auto max-w-4xl">
+          {/* Job Header */}
+          <div className="mb-8 rounded-lg bg-white p-6 shadow-sm">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <Badge variant="secondary">{job.category}</Badge>
+              {job.accommodation && (
+                <Badge variant="outline">
+                  {t('jobs.badges.accommodation')}
+                </Badge>
+              )}
+              {job.tags.includes('urgent') && (
+                <Badge variant="destructive">{t('jobs.badges.urgent')}</Badge>
+              )}
+            </div>
+            <h1 className="mb-4 font-bold text-3xl text-gray-900">
+              {job.title}
+            </h1>
+            <div className="mb-4 grid gap-4 md:grid-cols-2">
+              <div>
+                <div className="mb-1 font-medium text-gray-700 text-sm">
+                  {t('jobs.details.location')}
+                </div>
+                <div className="text-gray-900">{job.location}</div>
               </div>
-
-              <div className="mb-6 flex flex-wrap items-center gap-6 text-gray-600">
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <title>Company</title>
-                    <path
-                      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                  <span className="font-medium">{job.company}</span>
+              <div>
+                <div className="mb-1 font-medium text-gray-700 text-sm">
+                  {t('jobs.details.salary')}
                 </div>
-
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <title>Location</title>
-                    <path
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                    <path
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                  <span>{job.location}</span>
+                <div className="text-gray-900">
+                  {job.salary || t('jobs.details.salaryNotSpecified')}
                 </div>
-
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <title>Duration</title>
-                    <path
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                  <span>{job.duration}</span>
+              </div>
+              <div>
+                <div className="mb-1 font-medium text-gray-700 text-sm">
+                  {t('jobs.details.duration')}
                 </div>
+                <div className="text-gray-900">{job.duration}</div>
+              </div>
+              <div>
+                <div className="mb-1 font-medium text-gray-700 text-sm">
+                  {t('jobs.details.type')}
+                </div>
+                <div className="text-gray-900">{job.duration}</div>
+              </div>
+            </div>
+          </div>
 
-                {job.accommodation && (
-                  <div className="flex items-center">
-                    <svg
-                      className="mr-2 h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <title>Accommodation</title>
-                      <path
-                        d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2z"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                      />
-                      <path
-                        d="M8 21v-4a2 2 0 012-2h4a2 2 0 012 2v4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                      />
-                    </svg>
-                    <span>
-                      {t('jobs.accommodationIncluded', 'Ubytování zahrnuto')}
-                    </span>
+          {/* Job Description */}
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle>{t('jobs.description.title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="prose max-w-none">
+                <p className="whitespace-pre-wrap text-gray-700">
+                  {job.description}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Contact Information */}
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle>{t('jobs.contact.title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4 md:grid-cols-2">
+                <div>
+                  <div className="mb-1 font-medium text-gray-700 text-sm">
+                    {t('jobs.contact.employer')}
                   </div>
-                )}
-              </div>
-
-              <div className="mb-6">
-                <span className="rounded-full bg-primary-100 px-4 py-2 font-medium text-primary-800 text-sm">
-                  {job.category}
-                </span>
-              </div>
-
-              <div className="text-gray-500 text-sm">
-                {t('jobs.createdAt', 'Vytvořeno')}: {formatDate(job.createdAt)}
-              </div>
-            </div>
-
-            <div className="mt-6 lg:mt-0 lg:ml-8">
-              <div className="text-center">
-                <div className="mb-4 font-bold text-4xl text-gray-900">
-                  {job.salary}
+                  <div className="text-gray-900">{job.company}</div>
                 </div>
-                <div className="space-y-2">
-                  <Button className="w-full" onClick={handleApply}>
-                    {t('jobs.apply', 'Odpovědět na nabídku')}
-                  </Button>
-                  {canEditJob && (
-                    <Button
-                      className="w-full"
-                      onClick={handleEdit}
-                      variant="outline"
-                    >
-                      {t('jobs.edit', 'Upravit nabídku')}
-                    </Button>
-                  )}
+                <div>
+                  <div className="mb-1 font-medium text-gray-700 text-sm">
+                    {t('jobs.contact.author')}
+                  </div>
+                  <div className="text-gray-900">ID: {job.authorId}</div>
                 </div>
               </div>
-            </div>
+            </CardContent>
+          </Card>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap gap-4">
+            <Button asChild size="lg">
+              <a
+                href={`mailto:info@example.com?subject=${encodeURIComponent(
+                  t('jobs.contact.emailSubject', { title: job.title })
+                )}`}
+              >
+                {t('jobs.actions.apply')}
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href="/jobs">{t('jobs.actions.backToList')}</a>
+            </Button>
           </div>
         </div>
-
-        {/* Job description */}
-        <div className="mb-8 rounded-lg border border-gray-100 bg-white p-8 shadow-sm">
-          <h2 className="mb-4 font-semibold text-gray-900 text-xl">
-            {t('jobs.description', 'Popis pozice')}
-          </h2>
-          <div className="prose max-w-none text-gray-700">
-            <p className="whitespace-pre-wrap leading-relaxed">
-              {job.description}
-            </p>
-          </div>
-        </div>
-
-        {/* Tags */}
-        {job.tags.length > 0 && (
-          <div className="mb-8 rounded-lg border border-gray-100 bg-white p-8 shadow-sm">
-            <h2 className="mb-4 font-semibold text-gray-900 text-xl">
-              {t('jobs.tags', 'Klíčová slova')}
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {job.tags.map((tag) => (
-                <span
-                  className="rounded-full bg-gray-100 px-4 py-2 font-medium text-gray-800 text-sm"
-                  key={tag}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Additional info */}
-        <div className="rounded-lg border border-gray-100 bg-white p-8 shadow-sm">
-          <h2 className="mb-4 font-semibold text-gray-900 text-xl">
-            {t('jobs.additionalInfo', 'Další informace')}
-          </h2>
-          <dl className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <dt className="font-medium text-gray-900 text-sm">
-                {t('jobs.filters.category', 'Kategorie')}
-              </dt>
-              <dd className="mt-1 text-gray-700 text-sm">{job.category}</dd>
-            </div>
-            <div>
-              <dt className="font-medium text-gray-900 text-sm">
-                {t('jobs.filters.duration', 'Délka trvání')}
-              </dt>
-              <dd className="mt-1 text-gray-700 text-sm">{job.duration}</dd>
-            </div>
-            <div>
-              <dt className="font-medium text-gray-900 text-sm">
-                {t('jobs.filters.accommodation', 'Ubytování')}
-              </dt>
-              <dd className="mt-1 text-gray-700 text-sm">
-                {job.accommodation
-                  ? t('jobs.filters.accommodationProvided', 'Zahrnuto')
-                  : t('jobs.filters.accommodationNotProvided', 'Nezahrnuto')}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-medium text-gray-900 text-sm">
-                {t('jobs.salary', 'Mzda')}
-              </dt>
-              <dd className="mt-1 text-gray-700 text-sm">{job.salary}</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </div>
+      </PageLayout>
+    </JobsPageSEO>
   );
 };
 

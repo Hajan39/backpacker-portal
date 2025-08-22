@@ -86,7 +86,8 @@ const FileUpload: React.FC<FileUploadProps> = ({
       }
 
       // Validate files
-      const validationResults = fileUploadService.validateFiles(files);
+      const validationResults = fileUploadService.validateFiles(files, t);
+      console.log('validationResults', validationResults);
       const invalidResults = validationResults.filter(
         (result) => !result.isValid
       );
@@ -130,7 +131,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
       setSelectedFiles((prev) => [...prev, ...filesWithValidation]);
     },
-    [onValidationError, showPreview]
+    [onValidationError, showPreview, t]
   );
 
   // Handle drag and drop
@@ -221,6 +222,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       const uploadedFiles = await fileUploadService.uploadFilesWithRetry(
         files,
         currentUser.uid,
+        t,
         folder,
         MAX_RETRIES,
         (progress) => {

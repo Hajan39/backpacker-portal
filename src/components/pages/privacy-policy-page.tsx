@@ -1,6 +1,6 @@
 import { Badge } from '@ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
-import { Shield, Users, Eye, Lock, Database, Globe } from 'lucide-react';
+import { Database, Eye, Globe, Lock, Shield, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PrivacyPolicyPageSEO } from '../seo/seo-wrapper';
 
@@ -215,9 +215,7 @@ const PrivacyPolicyPage: React.FC = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="mb-4 text-gray-600">
-                      {category.description}
-                    </p>
+                    <p className="mb-4 text-gray-600">{category.description}</p>
                     <div className="mb-4">
                       <h4 className="mb-2 font-semibold text-gray-900">
                         {t('privacy.data.examples')}:
@@ -299,7 +297,7 @@ const PrivacyPolicyPage: React.FC = () => {
                   key={`right-${crypto.randomUUID()}`}
                 >
                   <CardContent className="p-6">
-                    <h3 className="mb-3 font-semibold text-primary-600 text-lg">
+                    <h3 className="mb-3 font-semibold text-lg text-primary-600">
                       {right.right}
                     </h3>
                     <p className="text-gray-600">{right.description}</p>

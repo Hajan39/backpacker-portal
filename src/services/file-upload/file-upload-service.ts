@@ -5,6 +5,7 @@ import {
   type UploadTask,
   uploadBytesResumable,
 } from 'firebase/storage';
+import type { TFunction } from 'i18next';
 import { storage } from '@/settings/firebase';
 import {
   DEFAULT_FILE_UPLOAD_CONFIG,
@@ -39,11 +40,12 @@ export class FileUploadService {
   async uploadFiles(
     files: File[],
     userId: string,
+    t: TFunction,
     folder = 'uploads',
     onProgress?: (progress: UploadProgress[]) => void
   ): Promise<UploadedFile[]> {
     // Validace souborů
-    const validationResults = validateFiles(files, this.config);
+    const validationResults = validateFiles(files, this.config, t);
     const invalidResults = validationResults.filter(
       (result) => !result.isValid
     );
@@ -240,8 +242,11 @@ export class FileUploadService {
   /**
    * Validuje soubory před nahráním
    */
-  validateFiles(files: File[]): FileValidationResult[] {
-    return validateFiles(files, this.config);
+  validateFiles(
+    files: File[],
+    t: TFunction<string, string>
+  ): FileValidationResult[] {
+    return validateFiles(files, this.config, t);
   }
 
   /**
@@ -309,6 +314,7 @@ export class FileUploadService {
   async uploadFilesWithRetry(
     files: File[],
     userId: string,
+    t: TFunction,
     folder = 'uploads',
     maxRetries = 3,
     onProgress?: (progress: UploadProgress[]) => void
@@ -318,7 +324,7 @@ export class FileUploadService {
 
     while (attempt <= maxRetries) {
       try {
-        return await this.uploadFiles(files, userId, folder, onProgress);
+        return await this.uploadFiles(files, userId, t, folder, onProgress);
       } catch (error) {
         lastError = error as Error;
         console.warn(`Upload attempt ${attempt} failed:`, error);

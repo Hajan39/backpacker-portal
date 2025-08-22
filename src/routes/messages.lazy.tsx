@@ -1,360 +1,80 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { useMessages } from '@contexts/messages/messages-context';
-import MessageComposerForm from '@forms/messages/message-composer-form';
-import { JobsService } from '@services/jobs/jobs-service';
-import { MessagesService } from '@services/messages/messages-service';
-import { UserService } from '@services/user/user-service';
-import { VehiclesService } from '@services/vehicles/vehicles-service';
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Message } from '@/types/messages';
+import { useTranslation } from 'react-i18next';
+import GuestRestrictionBanner from '@/components/common/guest-restriction-banner';
+import { PageLayout } from '@/components/common/page-layout';
+import { MessagesPageSEO } from '@/components/seo/seo-wrapper';
+import { useAuth } from '@/contexts/auth/auth-context';
 import { canAccessMessenger } from '@/utils/auth-utils';
-import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
-import { MessagesPageSEO } from '../components/seo/seo-wrapper';
 
-export const Route = createLazyFileRoute('/messages')({
-  component: MessagesPage,
-});
-
-function MessagesPage() {
+const MessagesPage: React.FC = () => {
+  const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const {
-    conversations,
-    activeConversationId,
-    setActiveConversationId,
-    isUnread,
-  } = useMessages();
 
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [text, setText] = useState('');
-  const listRef = useRef<HTMLDivElement>(null);
-
-  // Title caches to minimize reads
-  const [vehicleTitleById, setVehicleTitleById] = useState<
-    Record<string, string>
-  >({});
-  const [jobTitleById, setJobTitleById] = useState<Record<string, string>>({});
-  const [userNameById, setUserNameById] = useState<Record<string, string>>({});
-
-  // Check if user can access messenger
+  // Check if user can access messages
   const canAccess = canAccessMessenger(currentUser);
-
-  // Default active conversation
-  useEffect(() => {
-    if (!activeConversationId && conversations.length > 0) {
-      setActiveConversationId(conversations[0].id);
-    }
-  }, [activeConversationId, conversations, setActiveConversationId]);
-
-  // Subscribe to messages for active conversation
-  useEffect(() => {
-    if (!activeConversationId) {
-      setMessages([]);
-      return;
-    }
-    const unsub = MessagesService.subscribeMessages(
-      activeConversationId,
-      setMessages
-    );
-    return () => unsub();
-  }, [activeConversationId]);
-
-  // Auto-scroll to bottom on new messages
-  useEffect(() => {
-    if (listRef.current) {
-      listRef.current.scrollTop = listRef.current.scrollHeight;
-    }
-  }, []);
-
-  // Lazy load conversation titles (bounded) to keep costs low
-  useEffect(() => {
-    const load = async () => {
-      const vehiclesToLoad = Array.from(
-        new Set(
-          conversations
-            .filter(
-              (c) =>
-                c.type === 'VEHICLE' &&
-                c.topicRef?.id &&
-                !vehicleTitleById[c.topicRef.id]
-            )
-            .map((c) => c.topicRef?.id)
-            .filter((id): id is string => Boolean(id))
-        )
-      ).slice(0, 10);
-
-      const jobsToLoad = Array.from(
-        new Set(
-          conversations
-            .filter(
-              (c) =>
-                c.type === 'JOB' &&
-                c.topicRef?.id &&
-                !jobTitleById[c.topicRef.id]
-            )
-            .map((c) => c.topicRef?.id)
-            .filter((id): id is string => Boolean(id))
-        )
-      ).slice(0, 10);
-
-      const usersToLoad = Array.from(
-        new Set(
-          conversations
-            .filter(
-              (c) =>
-                c.type === 'USER' &&
-                c.topicRef?.id &&
-                !userNameById[c.topicRef.id]
-            )
-            .map((c) => c.topicRef?.id)
-            .filter((id): id is string => Boolean(id))
-        )
-      ).slice(0, 10);
-
-      // Load vehicle titles
-      for (const vehicleId of vehiclesToLoad) {
-        try {
-          const vehicle = await VehiclesService.getVehicleById(vehicleId);
-          if (vehicle?.title) {
-            setVehicleTitleById((prev) => ({
-              ...prev,
-              [vehicleId]: vehicle.title,
-            }));
-          }
-        } catch (error) {
-          console.error('Failed to load vehicle title:', error);
-        }
-      }
-
-      // Load job titles
-      for (const jobId of jobsToLoad) {
-        try {
-          const job = await JobsService.getJobById(jobId);
-          if (job?.title) {
-            setJobTitleById((prev) => ({
-              ...prev,
-              [jobId]: job.title,
-            }));
-          }
-        } catch (error) {
-          console.error('Failed to load job title:', error);
-        }
-      }
-
-      // Load user names
-      for (const userId of usersToLoad) {
-        try {
-          const user = await UserService.getProfile(userId);
-          if (user) {
-            const name = user.displayName || user.email || userId;
-            setUserNameById((prev) => ({
-              ...prev,
-              [userId]: name,
-            }));
-          }
-        } catch (error) {
-          console.error('Failed to load user name:', error);
-        }
-      }
-    };
-
-    if (conversations.length > 0) {
-      void load();
-    }
-  }, [conversations, vehicleTitleById, jobTitleById, userNameById]);
-
-  const getConversationTitle = useMemo(
-    () => (conversationId: string) => {
-      const conversation = conversations.find((c) => c.id === conversationId);
-      if (!conversation) {
-        return 'Unknown';
-      }
-
-      switch (conversation.type) {
-        case 'VEHICLE': {
-          return conversation.topicRef?.id
-            ? vehicleTitleById[conversation.topicRef.id] || 'Loading...'
-            : 'Vehicle';
-        }
-        case 'JOB': {
-          return conversation.topicRef?.id
-            ? jobTitleById[conversation.topicRef.id] || 'Loading...'
-            : 'Job';
-        }
-        case 'USER': {
-          return conversation.topicRef?.id
-            ? userNameById[conversation.topicRef.id] || 'Loading...'
-            : 'User';
-        }
-        default: {
-          return 'Unknown';
-        }
-      }
-    },
-    [conversations, vehicleTitleById, jobTitleById, userNameById]
-  );
-
-  const handleSend = async () => {
-    const trimmedText = text.trim();
-    const hasValidInput = trimmedText && activeConversationId && currentUser;
-
-    if (!hasValidInput) {
-      return;
-    }
-
-    try {
-      await MessagesService.sendMessage(
-        activeConversationId,
-        { text: trimmedText },
-        currentUser
-      );
-      setText('');
-    } catch (error) {
-      console.error('Failed to send message:', error);
-    }
-  };
-
-  const activeConversation = conversations.find(
-    (conv) => conv.id === activeConversationId
-  );
 
   // Show restriction banner for unauthenticated users
   if (!canAccess) {
     return (
       <MessagesPageSEO>
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-8 text-center">
-              <h1 className="mb-4 font-bold text-3xl text-primary-800">
-                Zprávy
-              </h1>
-              <p className="mx-auto max-w-3xl text-lg text-primary-700">
-                Komunikujte s ostatními uživateli, pracovníky a prodejci vozidel
-              </p>
-            </div>
-
-            <GuestRestrictionBanner
-              actionType="both"
-              message="Pro přístup k zprávám a komunikaci s ostatními uživateli se musíte přihlásit nebo zaregistrovat."
-              title="Messenger je pouze pro přihlášené uživatele"
-            />
-          </div>
-        </div>
+        <PageLayout
+          description={t('messages.seo.description')}
+          title={t('messages.seo.title')}
+        >
+          <GuestRestrictionBanner
+            actionType="both"
+            message={t('messages.restriction.message')}
+            title={t('messages.restriction.title')}
+          />
+        </PageLayout>
       </MessagesPageSEO>
     );
   }
 
   return (
     <MessagesPageSEO>
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <PageLayout
+        description={t('messages.seo.description')}
+        title={t('messages.seo.title')}
+      >
+        <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-center">
-            <h1 className="mb-4 font-bold text-3xl text-primary-800">Zprávy</h1>
-            <p className="mx-auto max-w-3xl text-lg text-primary-700">
-              Komunikujte s ostatními uživateli, pracovníky a prodejci vozidel
+            <h1 className="mb-4 font-bold text-4xl text-gray-900">
+              {t('messages.title')}
+            </h1>
+            <p className="text-gray-600 text-lg">{t('messages.subtitle')}</p>
+          </div>
+
+          <div className="rounded-lg bg-gray-50 p-8 text-center">
+            <div className="mb-4 text-gray-400">
+              <svg
+                className="mx-auto h-16 w-16"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <title>Messages icon</title>
+                <path
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                />
+              </svg>
+            </div>
+            <h3 className="mb-2 font-semibold text-gray-900 text-lg">
+              {t('messages.comingSoon.title')}
+            </h3>
+            <p className="text-gray-600">
+              {t('messages.comingSoon.description')}
             </p>
           </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {/* Conversations list */}
-            <div className="rounded-lg border bg-white shadow-sm">
-              <div className="border-gray-100 border-b p-4">
-                <div className="font-semibold text-gray-900">Konverzace</div>
-              </div>
-              <div className="max-h-[420px] overflow-y-auto">
-                {conversations.map((c) => (
-                  <button
-                    className={`w-full border-gray-100 border-b p-4 text-left transition-colors hover:bg-gray-50 ${
-                      c.id === activeConversationId ? 'bg-primary-50' : ''
-                    }`}
-                    key={c.id}
-                    onClick={() => setActiveConversationId(c.id)}
-                    type="button"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div
-                        className={`font-medium ${isUnread(c.id) ? 'text-gray-900' : 'text-gray-800'}`}
-                      >
-                        {getConversationTitle(c.id)}
-                      </div>
-                      {isUnread(c.id) && (
-                        <span className="ml-2 inline-flex items-center rounded-full bg-primary-600 px-2 py-0.5 text-white text-xs">
-                          New
-                        </span>
-                      )}
-                    </div>
-                    <div className="line-clamp-1 text-gray-600 text-sm">
-                      {c.lastMessage || '—'}
-                    </div>
-                  </button>
-                ))}
-                {conversations.length === 0 && (
-                  <div className="px-4 py-6 text-center text-gray-500 text-sm">
-                    No conversations yet.
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Message thread */}
-            <div className="flex min-h-[420px] flex-col rounded-lg border bg-white shadow-sm md:col-span-2">
-              {activeConversation ? (
-                <>
-                  {/* Header */}
-                  <div className="border-gray-100 border-b p-4">
-                    <div className="font-semibold text-gray-900">
-                      {getConversationTitle(activeConversation.id)}
-                    </div>
-                  </div>
-
-                  {/* Messages list */}
-                  <div
-                    className="flex-1 space-y-2 overflow-y-auto p-4"
-                    ref={listRef}
-                  >
-                    {messages.map((m) => {
-                      const mine = m.senderId === currentUser?.uid;
-                      return (
-                        <div
-                          className={`flex ${mine ? 'justify-end' : 'justify-start'}`}
-                          key={m.id}
-                        >
-                          <div
-                            className={`max-w-[75%] rounded-lg px-3 py-2 text-sm ${mine ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-900'}`}
-                          >
-                            <div>{m.text}</div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                    {messages.length === 0 && (
-                      <div className="py-8 text-center text-gray-500 text-sm">
-                        No messages yet.
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Composer */}
-                  <div className="border-gray-100 border-t p-3">
-                    <MessageComposerForm
-                      onSubmit={async (data) => {
-                        setText(data.text);
-                        await handleSend();
-                      }}
-                    />
-                  </div>
-                </>
-              ) : (
-                <div className="flex flex-1 items-center justify-center p-8 text-gray-600">
-                  Select a conversation…
-                </div>
-              )}
-            </div>
-          </div>
         </div>
-      </div>
+      </PageLayout>
     </MessagesPageSEO>
   );
-}
+};
 
-export default MessagesPage;
+export const Route = createLazyFileRoute('/messages')({
+  component: MessagesPage,
+});

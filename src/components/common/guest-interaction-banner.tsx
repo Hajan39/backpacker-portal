@@ -37,7 +37,7 @@ const GuestInteractionBanner: React.FC<GuestInteractionBannerProps> = ({
                 className="flex items-center gap-1 text-xs"
                 onClick={onLoginClick}
                 size="sm"
-                variant="primary"
+                variant="default"
               >
                 <LogIn className="h-3 w-3" />
                 {t('auth.signIn', 'Sign In')}

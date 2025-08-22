@@ -181,8 +181,7 @@ const Footer: React.FC = () => {
               {t('footer.copyright')}
             </p>
             <p>
-              {t('footer.madeWith')} ❤️{' '}
-              {t('footer.forTravelers')}
+              {t('footer.madeWith')} ❤️ {t('footer.forTravelers')}
             </p>
           </div>
         </div>

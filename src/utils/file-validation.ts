@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import {
   FILE_CATEGORIES,
   type FileCategory,
@@ -32,7 +33,8 @@ const JPEG_QUALITY = 0.8;
  */
 export function validateFile(
   file: File,
-  config: FileUploadConfig
+  config: FileUploadConfig,
+  t: TFunction<string, string>
 ): FileValidationResult {
   const errors: FileValidationError[] = [];
   const warnings: FileValidationWarning[] = [];
@@ -49,7 +51,10 @@ export function validateFile(
   if (file.size > config.maxFileSize) {
     errors.push({
       code: FileValidationErrorCode.FILE_TOO_LARGE,
-      message: `File size ${formatFileSize(file.size)} exceeds maximum allowed size ${formatFileSize(config.maxFileSize)}`,
+      message: t('file-validation.fileTooLarge', {
+        size: formatFileSize(file.size),
+        maxSize: formatFileSize(config.maxFileSize),
+      }),
       field: 'size',
     });
   }
@@ -58,7 +63,9 @@ export function validateFile(
   if (file.size > config.maxFileSize * LARGE_FILE_THRESHOLD) {
     warnings.push({
       code: FileValidationWarningCode.LARGE_FILE_SIZE,
-      message: `File size ${formatFileSize(file.size)} is approaching the maximum limit`,
+      message: t('file-validation.fileSizeApproachingMax', {
+        size: formatFileSize(file.size),
+      }),
       field: 'size',
     });
   }
@@ -67,7 +74,10 @@ export function validateFile(
   if (!config.allowedTypes.includes(file.type)) {
     errors.push({
       code: FileValidationErrorCode.INVALID_FILE_TYPE,
-      message: `File type "${file.type}" is not allowed. Allowed types: ${config.allowedTypes.join(', ')}`,
+      message: t('file-validation.invalidFileType', {
+        type: file.type,
+        allowedTypes: config.allowedTypes.join(', '),
+      }),
       field: 'type',
     });
   }
@@ -77,7 +87,10 @@ export function validateFile(
   if (!config.allowedExtensions.includes(extension)) {
     errors.push({
       code: FileValidationErrorCode.INVALID_FILE_EXTENSION,
-      message: `File extension "${extension}" is not allowed. Allowed extensions: ${config.allowedExtensions.join(', ')}`,
+      message: t('file-validation.invalidFileExtension', {
+        extension,
+        allowedExtensions: config.allowedExtensions.join(', '),
+      }),
       field: 'extension',
     });
   }
@@ -86,7 +99,7 @@ export function validateFile(
   if (file.size === 0) {
     errors.push({
       code: FileValidationErrorCode.FILE_CORRUPTED,
-      message: 'File appears to be empty or corrupted',
+      message: t('file-validation.fileCorrupted'),
       field: 'size',
     });
   }
@@ -95,7 +108,9 @@ export function validateFile(
   if (!isCommonFileType(file.type)) {
     warnings.push({
       code: FileValidationWarningCode.UNCOMMON_FILE_TYPE,
-      message: `File type "${file.type}" is uncommon and may not be supported by all systems`,
+      message: t('file-validation.uncommonFileType', {
+        type: file.type,
+      }),
       field: 'type',
     });
   }
@@ -111,7 +126,7 @@ export function validateFile(
   if (file.lastModified < oneYearAgo) {
     warnings.push({
       code: FileValidationWarningCode.OLD_FILE,
-      message: 'File was last modified more than a year ago',
+      message: t('file-validation.oldFile'),
       field: 'lastModified',
     });
   }
@@ -124,7 +139,7 @@ export function validateFile(
   ) {
     warnings.push({
       code: FileValidationWarningCode.COMPRESSION_RECOMMENDED,
-      message: 'Image compression is recommended to reduce file size',
+      message: t('file-validation.imageCompressionRecommended'),
       field: 'compression',
     });
   }
@@ -142,7 +157,8 @@ export function validateFile(
  */
 export function validateFiles(
   files: File[],
-  config: FileUploadConfig
+  config: FileUploadConfig,
+  t: TFunction<string, string>
 ): FileValidationResult[] {
   const results: FileValidationResult[] = [];
 
@@ -153,7 +169,10 @@ export function validateFiles(
       errors: [
         {
           code: FileValidationErrorCode.TOO_MANY_FILES,
-          message: `Too many files selected. Maximum allowed: ${config.maxFiles}, selected: ${files.length}`,
+          message: t('file-validation.tooManyFiles', {
+            maxFiles: config.maxFiles,
+            selectedFiles: files.length,
+          }),
           field: 'count',
         },
       ],
@@ -171,11 +190,11 @@ export function validateFiles(
 
   // Individual file validation
   for (const file of files) {
-    results.push(validateFile(file, config));
+    results.push(validateFile(file, config, t));
   }
 
   // Duplicate file detection
-  const duplicateResults = detectDuplicateFiles(files);
+  const duplicateResults = detectDuplicateFiles(files, t);
   results.push(...duplicateResults);
 
   return results;
@@ -184,7 +203,10 @@ export function validateFiles(
 /**
  * Detects duplicate files by name and size
  */
-export function detectDuplicateFiles(files: File[]): FileValidationResult[] {
+export function detectDuplicateFiles(
+  files: File[],
+  t: TFunction<string, string>
+): FileValidationResult[] {
   const seenFiles = new Map<string, number>();
   const duplicateResults: FileValidationResult[] = [];
 
@@ -198,7 +220,9 @@ export function detectDuplicateFiles(files: File[]): FileValidationResult[] {
         errors: [
           {
             code: FileValidationErrorCode.DUPLICATE_FILE,
-            message: `Duplicate file detected: "${file.name}"`,
+            message: t('file-validation.duplicateFile', {
+              name: file.name,
+            }),
             field: 'duplicate',
           },
         ],

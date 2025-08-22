@@ -90,9 +90,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         form.handleSubmit();
       }}
     >
-      <h2 className="font-semibold text-xl">
-        {t('vehicles.create.title')}
-      </h2>
+      <h2 className="font-semibold text-xl">{t('vehicles.create.title')}</h2>
       {error && (
         <div className="rounded border border-danger-200 bg-danger-50 p-3 text-danger-700 text-sm">
           {error}
@@ -234,9 +232,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
           </form.CancelButton>
         )}
         <form.SubmitButton loading={loading}>
-          {loading
-            ? t('common.saving')
-            : t('common.save')}
+          {loading ? t('common.saving') : t('common.save')}
         </form.SubmitButton>
       </div>
     </form>

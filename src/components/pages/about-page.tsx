@@ -194,9 +194,7 @@ const AboutPage: React.FC = () => {
               <p className="mb-6 text-gray-600 text-lg">
                 {t('about.story.description')}
               </p>
-              <p className="text-gray-600 text-lg">
-                {t('about.story.vision')}
-              </p>
+              <p className="text-gray-600 text-lg">{t('about.story.vision')}</p>
             </div>
           </div>
         </div>

@@ -14,6 +14,7 @@ export type Vehicle = {
   location: string;
   photos: string[];
   equipment?: string[];
+  contactEmail?: string;
   condition?: VehicleCondition;
   inspectionValidUntil?: string; // ISO date: YYYY-MM-DD
   inspectionsNotes?: string;

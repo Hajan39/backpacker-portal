@@ -1,93 +1,109 @@
-import { useAuth } from '@contexts/auth/auth-context';
+import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '@/contexts/auth/auth-context';
 
-type SessionTimeoutOptions = {
-  timeoutMinutes: number; // Session timeout v minutách
-  warningMinutes: number; // Kdy zobrazit varování (např. 5 minut před timeoutem)
-  extendSession: boolean; // Zda umožnit prodloužení session
+type UseSessionTimeoutOptions = {
+  timeoutMinutes?: number;
+  warningMinutes?: number;
+  onTimeout?: () => void;
+  onWarning?: () => void;
 };
 
-const DEFAULT_OPTIONS: SessionTimeoutOptions = {
-  timeoutMinutes: 30 * 24 * 60, // 30 dní (měsíc)
-  warningMinutes: 5, // 5 minut varování
-  extendSession: true,
+type SessionTimeoutState = {
+  isWarning: boolean;
+  timeRemaining: number;
+  isActive: boolean;
 };
 
-export const useSessionTimeout = (
-  options: Partial<SessionTimeoutOptions> = {}
-) => {
-  const config = { ...DEFAULT_OPTIONS, ...options };
+export const useSessionTimeout = ({
+  timeoutMinutes = 30,
+  warningMinutes = 5,
+  onTimeout,
+  onWarning,
+}: UseSessionTimeoutOptions = {}): SessionTimeoutState => {
   const { logout } = useAuth();
-  const [showWarning, setShowWarning] = useState(false);
-  const [timeRemaining, setTimeRemaining] = useState<number>(0);
-  const [isActive, setIsActive] = useState(true);
+  const navigate = useNavigate();
+  const [state, setState] = useState<SessionTimeoutState>({
+    isWarning: false,
+    timeRemaining: timeoutMinutes * 60,
+    isActive: false,
+  });
 
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const warningRef = useRef<NodeJS.Timeout | null>(null);
-  const lastActivityRef = useRef<number>(Date.now());
+  const timeoutRef = useRef<NodeJS.Timeout>(null);
+  const warningRef = useRef<NodeJS.Timeout>(null);
+  const activityRef = useRef<NodeJS.Timeout>(null);
 
-  // Reset timer při user aktivitě
-  const resetTimer = useCallback(() => {
-    lastActivityRef.current = Date.now();
-    setIsActive(true);
-    setShowWarning(false);
-
-    // Clear existing timers
+  const resetTimers = useCallback(() => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
     if (warningRef.current) {
       clearTimeout(warningRef.current);
     }
-
-    // Set new warning timer
-    const warningTime = config.timeoutMinutes - config.warningMinutes;
-    warningRef.current = setTimeout(
-      () => {
-        setShowWarning(true);
-        setTimeRemaining(config.warningMinutes);
-      },
-      warningTime * 60 * 1000
-    );
-
-    // Set new timeout timer
-    timeoutRef.current = setTimeout(
-      () => {
-        logout();
-      },
-      config.timeoutMinutes * 60 * 1000
-    );
-  }, [config.timeoutMinutes, config.warningMinutes, logout]);
-
-  // Extend session
-  const extendSession = useCallback(() => {
-    resetTimer();
-  }, [resetTimer]);
-
-  // Logout now
-  const logoutNow = useCallback(() => {
-    logout();
-  }, [logout]);
-
-  // Update countdown timer
-  useEffect(() => {
-    if (!showWarning) {
-      return;
+    if (activityRef.current) {
+      clearTimeout(activityRef.current);
     }
 
-    const interval = setInterval(() => {
-      const remaining = Math.max(0, timeRemaining - 1);
-      setTimeRemaining(remaining);
+    const warningTime = (timeoutMinutes - warningMinutes) * 60;
+    const timeoutTime = timeoutMinutes * 60;
 
-      if (remaining === 0) {
-        logout();
+    // Set warning timer
+    warningRef.current = setTimeout(() => {
+      setState((prev) => ({
+        ...prev,
+        isWarning: true,
+        timeRemaining: warningMinutes * 60,
+      }));
+      if (onWarning) {
+        onWarning();
       }
-    }, 1000);
+    }, warningTime * 1000);
 
-    return () => clearInterval(interval);
-  }, [showWarning, timeRemaining, logout]);
+    // Set timeout timer
+    timeoutRef.current = setTimeout(() => {
+      setState((prev) => ({
+        ...prev,
+        isActive: false,
+        isWarning: false,
+        timeRemaining: 0,
+      }));
+      if (onTimeout) {
+        onTimeout();
+      }
+      logout();
+      navigate({ to: '/auth/login' });
+    }, timeoutTime * 1000);
 
-  // Setup activity listeners
+    // Set activity timer for countdown
+    const startCountdown = () => {
+      activityRef.current = setInterval(() => {
+        setState((prev) => {
+          if (prev.timeRemaining <= 1) {
+            return prev;
+          }
+          return {
+            ...prev,
+            timeRemaining: prev.timeRemaining - 1,
+          };
+        });
+      }, 1000);
+    };
+
+    startCountdown();
+  }, [timeoutMinutes, warningMinutes, onTimeout, onWarning, logout, navigate]);
+
+  const handleUserActivity = useCallback(() => {
+    if (state.isWarning) {
+      setState((prev) => ({
+        ...prev,
+        isWarning: false,
+        timeRemaining: timeoutMinutes * 60,
+      }));
+    }
+    resetTimers();
+  }, [state.isWarning, timeoutMinutes, resetTimers]);
+
   useEffect(() => {
     const events = [
       'mousedown',
@@ -98,22 +114,15 @@ export const useSessionTimeout = (
       'click',
     ];
 
-    const handleActivity = () => {
-      if (isActive) {
-        resetTimer();
-      }
-    };
-
     events.forEach((event) => {
-      document.addEventListener(event, handleActivity, { passive: true });
+      document.addEventListener(event, handleUserActivity, true);
     });
 
-    // Initial timer setup
-    resetTimer();
+    resetTimers();
 
     return () => {
       events.forEach((event) => {
-        document.removeEventListener(event, handleActivity);
+        document.removeEventListener(event, handleUserActivity, true);
       });
 
       if (timeoutRef.current) {
@@ -122,48 +131,65 @@ export const useSessionTimeout = (
       if (warningRef.current) {
         clearTimeout(warningRef.current);
       }
-    };
-  }, [isActive, resetTimer]);
-
-  // Pause timer when tab is not visible
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        setIsActive(false);
-        if (timeoutRef.current) {
-          clearTimeout(timeoutRef.current);
-        }
-        if (warningRef.current) {
-          clearTimeout(warningRef.current);
-        }
-      } else {
-        setIsActive(true);
-        resetTimer();
+      if (activityRef.current) {
+        clearInterval(activityRef.current);
       }
     };
+  }, [handleUserActivity, resetTimers]);
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () =>
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-  }, [resetTimer]);
+  useEffect(() => {
+    setState((prev) => ({
+      ...prev,
+      isActive: true,
+    }));
+  }, []);
 
-  const formatTimeRemaining = useCallback((): string => {
-    const minutes = Math.floor(timeRemaining / 60);
-    const seconds = timeRemaining % 60;
+  return state;
+};
 
-    if (minutes > 0) {
-      return `${minutes}m ${seconds}s`;
+export const useSessionTimeoutBanner = (timeoutMinutes = 30) => {
+  const { t } = useTranslation();
+  const { isWarning, timeRemaining, isActive } = useSessionTimeout({
+    timeoutMinutes,
+    warningMinutes: 5,
+    onWarning: () => {
+      // Show warning banner
+      console.log(t('session.warning.message'));
+    },
+    onTimeout: () => {
+      // Handle timeout
+      console.log(t('session.timeout.message'));
+    },
+  });
+
+  const formatTime = useCallback((seconds: number): string => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+  }, []);
+
+  const getWarningMessage = useCallback((): string => {
+    if (!isWarning) {
+      return '';
     }
-    return `${seconds}s`;
-  }, [timeRemaining]);
+    return t('session.warning.banner', {
+      time: formatTime(timeRemaining),
+    });
+  }, [isWarning, timeRemaining, formatTime, t]);
+
+  const getTimeoutMessage = useCallback((): string => {
+    if (timeRemaining > 0) {
+      return '';
+    }
+    return t('session.timeout.banner');
+  }, [timeRemaining, t]);
 
   return {
-    showWarning,
-    timeRemaining,
-    formatTimeRemaining,
-    extendSession,
-    logoutNow,
+    isWarning,
     isActive,
-    config,
+    timeRemaining,
+    formatTime,
+    getWarningMessage,
+    getTimeoutMessage,
   };
 };

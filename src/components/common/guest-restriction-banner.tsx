@@ -63,7 +63,7 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
             className="flex items-center gap-2"
             onClick={handleLoginClick}
             size="sm"
-            variant="primary"
+            variant="default"
           >
             <LogIn className="h-4 w-4" />
             {t('auth.signIn', 'Sign In')}

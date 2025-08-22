@@ -1,23 +1,33 @@
-import { useSessionTimeout } from '@hooks/use-session-timeout';
-import { Button } from '@ui/button';
+import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/contexts/auth/auth-context';
+import { useSessionTimeoutBanner } from '@/hooks/use-session-timeout';
 
 // Constants for session timeout configuration
 const SESSION_TIMEOUT_DAYS = 30;
 const DAYS_IN_MONTH = 24;
 const HOURS_IN_DAY = 60;
-const WARNING_MINUTES = 5;
 
 const SessionTimeoutBanner: React.FC = () => {
   const { t } = useTranslation();
-  const { showWarning, formatTimeRemaining, extendSession, logoutNow } =
-    useSessionTimeout({
-      timeoutMinutes: SESSION_TIMEOUT_DAYS * DAYS_IN_MONTH * HOURS_IN_DAY, // 30 days (month)
-      warningMinutes: WARNING_MINUTES, // 5 minutes warning
-      extendSession: true,
-    });
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const { isWarning, getWarningMessage } = useSessionTimeoutBanner(
+    SESSION_TIMEOUT_DAYS * DAYS_IN_MONTH * HOURS_IN_DAY
+  );
 
-  if (!showWarning) {
+  const extendSession = () => {
+    // Reset timers by triggering user activity
+    window.dispatchEvent(new Event('mousemove'));
+  };
+
+  const logoutNow = () => {
+    logout();
+    navigate({ to: '/auth/login' });
+  };
+
+  if (!isWarning) {
     return null;
   }
 
@@ -25,9 +35,7 @@ const SessionTimeoutBanner: React.FC = () => {
     <div className="fixed top-0 right-0 left-0 z-50 bg-warning-600 px-4 py-3 text-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         <div>
-          <p className="font-medium">
-            {t('session.timeoutWarning', { time: formatTimeRemaining() })}
-          </p>
+          <p className="font-medium">{getWarningMessage()}</p>
           <p className="text-sm text-warning-200">
             {t(
               'session.timeoutDescription',
