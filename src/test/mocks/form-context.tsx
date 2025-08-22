@@ -48,7 +48,7 @@ export const mockUseAppForm = () => ({
         </div>
       ),
     }),
-  SubmitButton: ({ children, ...props }: ButtonProps) => (
+  SubmitButton: ({ children, ...props }: any) => (
     <button type="submit" {...props}>
       {children}
     </button>

@@ -24,52 +24,40 @@ const CookiesPage: React.FC = () => {
   const cookieTypes = [
     {
       icon: <CheckCircle className="h-6 w-6 text-green-600" />,
-      title: t('cookies.types.essential.title', 'Essential cookies'),
-      description: t(
-        'cookies.types.essential.description',
-        'These cookies are necessary for basic website functionality and cannot be turned off.'
-      ),
+      title: t('cookies.types.essential.title'),
+      description: t('cookies.types.essential.description'),
       examples: [
-        t(
-          'cookies.types.essential.examples.session',
-          'Session cookies for login'
-        ),
-        t('cookies.types.essential.examples.security', 'Security cookies'),
-        t('cookies.types.essential.examples.preferences', 'Basic preferences'),
+        t('cookies.types.essential.examples.session'),
+        t('cookies.types.essential.examples.security'),
+        t('cookies.types.essential.examples.preferences'),
       ],
-      duration: t('cookies.types.essential.duration', 'Until browser closes'),
+      duration: t('cookies.types.essential.duration'),
       color: 'bg-green-50 border-green-200',
       required: true,
     },
     {
       icon: <BarChart3 className="h-6 w-6 text-blue-600" />,
-      title: t('cookies.types.analytics.title', 'Analytics cookies'),
-      description: t(
-        'cookies.types.analytics.description',
-        'Help us understand how visitors use the website so we can improve it.'
-      ),
+      title: t('cookies.types.analytics.title'),
+      description: t('cookies.types.analytics.description'),
       examples: [
-        t('cookies.types.analytics.examples.visits', 'Number of visits'),
-        t('cookies.types.analytics.examples.pages', 'Most visited pages'),
-        t('cookies.types.analytics.examples.behavior', 'User behavior'),
+        t('cookies.types.analytics.examples.visits'),
+        t('cookies.types.analytics.examples.pages'),
+        t('cookies.types.analytics.examples.behavior'),
       ],
-      duration: t('cookies.types.analytics.duration', '2 years'),
+      duration: t('cookies.types.analytics.duration'),
       color: 'bg-blue-50 border-blue-200',
       required: false,
     },
     {
       icon: <Target className="h-6 w-6 text-purple-600" />,
-      title: t('cookies.types.marketing.title', 'Marketing cookies'),
-      description: t(
-        'cookies.types.marketing.description',
-        'We use them for ad personalization and measuring their effectiveness.'
-      ),
+      title: t('cookies.types.marketing.title'),
+      description: t('cookies.types.marketing.description'),
       examples: [
-        t('cookies.types.marketing.examples.ads', 'Personalized ads'),
-        t('cookies.types.marketing.examples.social', 'Social networks'),
-        t('cookies.types.marketing.examples.tracking', 'Conversion tracking'),
+        t('cookies.types.marketing.examples.ads'),
+        t('cookies.types.marketing.examples.social'),
+        t('cookies.types.marketing.examples.tracking'),
       ],
-      duration: t('cookies.types.marketing.duration', '1 year'),
+      duration: t('cookies.types.marketing.duration'),
       color: 'bg-purple-50 border-purple-200',
       required: false,
     },
@@ -78,45 +66,30 @@ const CookiesPage: React.FC = () => {
   const cookieDetails = [
     {
       name: 'session_id',
-      purpose: t(
-        'cookies.details.session_id.purpose',
-        'Identifikace uživatelské session'
-      ),
-      provider: 'BackpackerPortal',
-      duration: t(
-        'cookies.details.session_id.duration',
-        'Do zavření prohlížeče'
-      ),
+      purpose: t('cookies.details.session_id.purpose'),
+      provider: t('cookies.details.session_id.provider'),
+      duration: t('cookies.details.session_id.duration'),
       type: 'essential',
     },
     {
       name: 'user_preferences',
-      purpose: t(
-        'cookies.details.user_preferences.purpose',
-        'Uložení uživatelských preferencí'
-      ),
-      provider: 'BackpackerPortal',
-      duration: t('cookies.details.user_preferences.duration', '1 rok'),
+      purpose: t('cookies.details.user_preferences.purpose'),
+      provider: t('cookies.details.user_preferences.provider'),
+      duration: t('cookies.details.user_preferences.duration'),
       type: 'essential',
     },
     {
       name: '_ga',
-      purpose: t(
-        'cookies.details._ga.purpose',
-        'Google Analytics - sledování návštěv'
-      ),
-      provider: 'Google',
-      duration: t('cookies.details._ga.duration', '2 roky'),
+      purpose: t('cookies.details._ga.purpose'),
+      provider: t('cookies.details._ga.provider'),
+      duration: t('cookies.details._ga.duration'),
       type: 'analytics',
     },
     {
       name: '_fbp',
-      purpose: t(
-        'cookies.details._fbp.purpose',
-        'Facebook Pixel - sledování reklam'
-      ),
-      provider: 'Facebook',
-      duration: t('cookies.details._fbp.duration', '3 měsíce'),
+      purpose: t('cookies.details._fbp.purpose'),
+      provider: t('cookies.details._fbp.provider'),
+      duration: t('cookies.details._fbp.duration'),
       type: 'marketing',
     },
   ];
@@ -150,20 +123,16 @@ const CookiesPage: React.FC = () => {
                 className="mb-4 bg-white text-primary-800"
                 variant="secondary"
               >
-                {t('cookies.hero.badge', 'Cookies')}
+                {t('cookies.hero.badge')}
               </Badge>
               <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t('cookies.hero.title', 'Používáme cookies')}
+                {t('cookies.hero.title')}
               </h1>
               <p className="text-primary-100 text-xl md:text-2xl">
-                {t(
-                  'cookies.hero.subtitle',
-                  'Informace o tom, jak a proč používáme cookies na BackpackerPortal'
-                )}
+                {t('cookies.hero.subtitle')}
               </p>
               <div className="mt-6 text-primary-200">
-                {t('cookies.hero.lastUpdated', 'Poslední aktualizace')}:{' '}
-                {lastUpdated}
+                {t('cookies.hero.lastUpdated')}: {lastUpdated}
               </div>
             </div>
           </div>
@@ -178,19 +147,13 @@ const CookiesPage: React.FC = () => {
                   <Cookie className="mt-1 h-8 w-8 text-primary-600" />
                   <div>
                     <h2 className="mb-4 font-bold text-2xl text-gray-900">
-                      {t('cookies.introduction.title', 'Co jsou cookies?')}
+                      {t('cookies.introduction.title')}
                     </h2>
                     <p className="mb-4 text-gray-600">
-                      {t(
-                        'cookies.introduction.description',
-                        'Cookies jsou malé textové soubory, které se ukládají do vašeho prohlížeče při návštěvě webových stránek. Pomáhají nám poskytovat lepší uživatelský zážitek a vylepšovat naše služby.'
-                      )}
+                      {t('cookies.introduction.description')}
                     </p>
                     <p className="text-gray-600">
-                      {t(
-                        'cookies.introduction.importance',
-                        'Cookies jsou důležité pro správné fungování BackpackerPortal a pomáhají nám personalizovat obsah podle vašich potřeb.'
-                      )}
+                      {t('cookies.introduction.importance')}
                     </p>
                   </div>
                 </div>
@@ -201,7 +164,7 @@ const CookiesPage: React.FC = () => {
           {/* Cookie Types */}
           <div className="mx-auto mb-16 max-w-6xl">
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
-              {t('cookies.types.title', 'Typy cookies, které používáme')}
+              {t('cookies.types.title')}
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
               {cookieTypes.map((type) => (
@@ -214,7 +177,7 @@ const CookiesPage: React.FC = () => {
                       {type.icon}
                       {type.required && (
                         <Badge className="text-xs" variant="secondary">
-                          {t('cookies.types.required', 'Povinné')}
+                          {t('cookies.types.required')}
                         </Badge>
                       )}
                     </div>
@@ -226,7 +189,7 @@ const CookiesPage: React.FC = () => {
                     </p>
                     <div className="mb-4">
                       <h4 className="mb-2 font-semibold text-gray-900 text-sm">
-                        {t('cookies.types.examples', 'Příklady:')}
+                        {t('cookies.types.examples')}:
                       </h4>
                       <ul className="space-y-1 text-gray-600 text-sm">
                         {type.examples.map((example) => (
@@ -242,8 +205,7 @@ const CookiesPage: React.FC = () => {
                     </div>
                     <div className="flex items-center gap-2 text-gray-500 text-sm">
                       <Clock className="h-4 w-4" />
-                      {t('cookies.types.duration', 'Doba uchování')}:{' '}
-                      {type.duration}
+                      {t('cookies.types.duration')}: {type.duration}
                     </div>
                   </CardContent>
                 </Card>
@@ -257,50 +219,35 @@ const CookiesPage: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Settings className="h-6 w-6 text-primary-600" />
-                  {t('cookies.management.title', 'Správa cookies')}
+                  {t('cookies.management.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <p className="text-gray-700">
-                    {t(
-                      'cookies.management.description',
-                      'Máte plnou kontrolu nad cookies, které používáme. Můžete je kdykoliv spravovat nebo vypnout.'
-                    )}
+                    {t('cookies.management.description')}
                   </p>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="rounded-lg bg-blue-50 p-4">
                       <h4 className="mb-2 font-semibold text-blue-900">
-                        {t(
-                          'cookies.management.browser.title',
-                          'Nastavení prohlížeče'
-                        )}
+                        {t('cookies.management.browser.title')}
                       </h4>
                       <p className="text-blue-700 text-sm">
-                        {t(
-                          'cookies.management.browser.description',
-                          'Vypněte cookies v nastavení vašeho prohlížeče'
-                        )}
+                        {t('cookies.management.browser.description')}
                       </p>
                     </div>
                     <div className="rounded-lg bg-green-50 p-4">
                       <h4 className="mb-2 font-semibold text-green-900">
-                        {t(
-                          'cookies.management.platform.title',
-                          'Nastavení platformy'
-                        )}
+                        {t('cookies.management.platform.title')}
                       </h4>
                       <p className="text-green-700 text-sm">
-                        {t(
-                          'cookies.management.platform.description',
-                          'Spravujte cookies přímo na BackpackerPortal'
-                        )}
+                        {t('cookies.management.platform.description')}
                       </p>
                     </div>
                   </div>
                   <div className="pt-4 text-center">
                     <Button onClick={manageCookies} size="lg">
-                      {t('cookies.management.button', 'Spravovat cookies')}
+                      {t('cookies.management.button')}
                     </Button>
                   </div>
                 </div>
@@ -311,7 +258,7 @@ const CookiesPage: React.FC = () => {
           {/* Detailed Cookie List */}
           <div className="mx-auto mb-16 max-w-6xl">
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
-              {t('cookies.details.title', 'Detailní seznam cookies')}
+              {t('cookies.details.title')}
             </h2>
             <Card>
               <CardContent className="p-6">
@@ -320,19 +267,19 @@ const CookiesPage: React.FC = () => {
                     <thead>
                       <tr className="border-gray-200 border-b">
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.name', 'Název')}
+                          {t('cookies.details.table.name')}
                         </th>
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.purpose', 'Účel')}
+                          {t('cookies.details.table.purpose')}
                         </th>
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.provider', 'Poskytovatel')}
+                          {t('cookies.details.table.provider')}
                         </th>
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.duration', 'Doba uchování')}
+                          {t('cookies.details.table.duration')}
                         </th>
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.type', 'Typ')}
+                          {t('cookies.details.table.type')}
                         </th>
                       </tr>
                     </thead>
@@ -363,10 +310,7 @@ const CookiesPage: React.FC = () => {
                                   : 'secondary'
                               }
                             >
-                              {t(
-                                `cookies.types.${cookie.type}.title`,
-                                cookie.type
-                              )}
+                              {t(`cookies.types.${cookie.type}.title`)}
                             </Badge>
                           </td>
                         </tr>
@@ -384,32 +328,23 @@ const CookiesPage: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Globe className="h-6 w-6 text-primary-600" />
-                  {t('cookies.thirdParty.title', 'Cookies třetích stran')}
+                  {t('cookies.thirdParty.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <p className="text-gray-700">
-                    {t(
-                      'cookies.thirdParty.description',
-                      'Některé cookies na našem webu jsou nastaveny třetími stranami, jako jsou Google Analytics, Facebook Pixel a další služby.'
-                    )}
+                    {t('cookies.thirdParty.description')}
                   </p>
                   <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-4">
                     <div className="flex items-start gap-3">
                       <Info className="mt-0.5 h-5 w-5 text-yellow-600" />
                       <div>
                         <h4 className="mb-1 font-semibold text-yellow-900">
-                          {t(
-                            'cookies.thirdParty.important',
-                            'Důležité upozornění'
-                          )}
+                          {t('cookies.thirdParty.important')}
                         </h4>
                         <p className="text-sm text-yellow-700">
-                          {t(
-                            'cookies.thirdParty.warning',
-                            'Tyto služby mají vlastní zásady ochrany osobních údajů a cookies. Doporučujeme si je přečíst.'
-                          )}
+                          {t('cookies.thirdParty.warning')}
                         </p>
                       </div>
                     </div>
@@ -424,15 +359,12 @@ const CookiesPage: React.FC = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="text-2xl">
-                  {t('cookies.contact.title', 'Máte otázky ohledně cookies?')}
+                  {t('cookies.contact.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="mb-6 text-gray-700">
-                  {t(
-                    'cookies.contact.description',
-                    'Pokud máte jakékoliv otázky ohledně našich cookies nebo chcete změnit svá nastavení, neváhejte nás kontaktovat.'
-                  )}
+                  {t('cookies.contact.description')}
                 </p>
                 <div className="text-center">
                   <Button
@@ -440,7 +372,7 @@ const CookiesPage: React.FC = () => {
                     size="lg"
                     variant="outline"
                   >
-                    {t('cookies.contact.button', 'Kontaktovat podporu')}
+                    {t('cookies.contact.button')}
                   </Button>
                 </div>
               </CardContent>

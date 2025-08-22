@@ -1,167 +1,136 @@
 import { Badge } from '@ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
-import {
-  Calendar,
-  Database,
-  Eye,
-  FileText,
-  Globe,
-  Lock,
-  Mail,
-  Phone,
-  Shield,
-  UserCheck,
-} from 'lucide-react';
+import { Shield, Users, Eye, Lock, Database, Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PrivacyPolicyPageSEO } from '../seo/seo-wrapper';
 
 const PrivacyPolicyPage: React.FC = () => {
   const { t } = useTranslation();
 
-  const lastUpdated = '2024-01-15';
-
-  const sections = [
+  const privacyPrinciples = [
     {
-      icon: <Eye className="h-6 w-6 text-primary-600" />,
-      title: t('privacy.sections.dataCollection.title', 'What data we collect'),
-      content: [
-        t(
-          'privacy.sections.dataCollection.personal',
-          'Personal data: name, email, phone, date of birth'
-        ),
-        t(
-          'privacy.sections.dataCollection.profile',
-          'Profile data: photos, resume, skills'
-        ),
-        t(
-          'privacy.sections.dataCollection.usage',
-          'Usage data: logins, activity, preferences'
-        ),
-        t(
-          'privacy.sections.dataCollection.technical',
-          'Technical data: IP address, browser type, cookies'
-        ),
-      ],
+      icon: <Shield className="h-8 w-8 text-primary-600" />,
+      title: t('privacy.principles.transparency.title'),
+      description: t('privacy.principles.transparency.description'),
     },
     {
-      icon: <Database className="h-6 w-6 text-primary-600" />,
-      title: t('privacy.sections.dataUsage.title', 'How we use your data'),
-      content: [
-        t(
-          'privacy.sections.dataUsage.service',
-          'Providing our services and functions'
-        ),
-        t(
-          'privacy.sections.dataUsage.communication',
-          'Communicating with you and providing support'
-        ),
-        t(
-          'privacy.sections.dataUsage.improvement',
-          'Improving our services and developing new features'
-        ),
-        t(
-          'privacy.sections.dataUsage.security',
-          'Ensuring security and preventing abuse'
-        ),
-        t('privacy.sections.dataUsage.legal', 'Fulfilling legal obligations'),
-      ],
+      icon: <Users className="h-8 w-8 text-primary-600" />,
+      title: t('privacy.principles.userControl.title'),
+      description: t('privacy.principles.userControl.description'),
     },
     {
-      icon: <Globe className="h-6 w-6 text-primary-600" />,
-      title: t('privacy.sections.dataSharing.title', 'Data sharing'),
-      content: [
-        t(
-          'privacy.sections.dataSharing.users',
-          'With other platform users (according to your settings)'
-        ),
-        t(
-          'privacy.sections.dataSharing.partners',
-          'With our partners and service providers'
-        ),
-        t(
-          'privacy.sections.dataSharing.legal',
-          'When required by law or court order'
-        ),
-        t('privacy.sections.dataSharing.consent', 'With your explicit consent'),
-      ],
+      icon: <Eye className="h-8 w-8 text-primary-600" />,
+      title: t('privacy.principles.minimalData.title'),
+      description: t('privacy.principles.minimalData.description'),
     },
     {
-      icon: <Lock className="h-6 w-6 text-primary-600" />,
-      title: t('privacy.sections.dataSecurity.title', 'Data security'),
-      content: [
-        t(
-          'privacy.sections.dataSecurity.encryption',
-          'Encryption of sensitive data'
-        ),
-        t(
-          'privacy.sections.dataSecurity.access',
-          'Limited access to data only for authorized persons'
-        ),
-        t(
-          'privacy.sections.dataSecurity.monitoring',
-          'Regular security audits and monitoring'
-        ),
-        t('privacy.sections.dataSecurity.backup', 'Data backup and recovery'),
-      ],
+      icon: <Lock className="h-8 w-8 text-primary-600" />,
+      title: t('privacy.principles.security.title'),
+      description: t('privacy.principles.security.description'),
     },
     {
-      icon: <UserCheck className="h-6 w-6 text-primary-600" />,
-      title: t('privacy.sections.yourRights.title', 'Your rights'),
-      content: [
-        t('privacy.sections.yourRights.access', 'Right to access your data'),
-        t(
-          'privacy.sections.yourRights.correction',
-          'Right to correct inaccurate data'
-        ),
-        t('privacy.sections.yourRights.deletion', 'Right to delete data'),
-        t(
-          'privacy.sections.yourRights.portability',
-          'Right to data portability'
-        ),
-        t(
-          'privacy.sections.yourRights.objection',
-          'Right to object to processing'
-        ),
-        t(
-          'privacy.sections.yourRights.withdrawal',
-          'Right to withdraw consent'
-        ),
-      ],
+      icon: <Database className="h-8 w-8 text-primary-600" />,
+      title: t('privacy.principles.dataRetention.title'),
+      description: t('privacy.principles.dataRetention.description'),
     },
     {
-      icon: <Calendar className="h-6 w-6 text-primary-600" />,
-      title: t('privacy.sections.dataRetention.title', 'Data retention'),
-      content: [
-        t(
-          'privacy.sections.dataRetention.active',
-          'We retain data for the duration of active account use'
-        ),
-        t(
-          'privacy.sections.dataRetention.deletion',
-          'After account deletion, we remove data within 30 days'
-        ),
-        t(
-          'privacy.sections.dataRetention.legal',
-          'Some data may be retained longer for legal purposes'
-        ),
-        t(
-          'privacy.sections.dataRetention.backup',
-          'Backups may be retained for up to 90 days'
-        ),
-      ],
+      icon: <Globe className="h-8 w-8 text-primary-600" />,
+      title: t('privacy.principles.globalCompliance.title'),
+      description: t('privacy.principles.globalCompliance.description'),
     },
   ];
 
-  const contactInfo = [
+  const dataCategories = [
     {
-      icon: <Mail className="h-5 w-5 text-primary-600" />,
-      title: t('privacy.contact.email.title', 'Email'),
-      value: 'privacy@backpackerportal.com',
+      category: t('privacy.data.personal.title'),
+      description: t('privacy.data.personal.description'),
+      examples: [
+        t('privacy.data.personal.examples.name'),
+        t('privacy.data.personal.examples.email'),
+        t('privacy.data.personal.examples.phone'),
+        t('privacy.data.personal.examples.location'),
+      ],
+      purpose: t('privacy.data.personal.purpose'),
     },
     {
-      icon: <Phone className="h-5 w-5 text-primary-600" />,
-      title: t('privacy.contact.phone.title', 'Telefon'),
-      value: '+420 123 456 789',
+      category: t('privacy.data.profile.title'),
+      description: t('privacy.data.profile.description'),
+      examples: [
+        t('privacy.data.profile.examples.bio'),
+        t('privacy.data.profile.examples.skills'),
+        t('privacy.data.profile.examples.preferences'),
+        t('privacy.data.profile.examples.photo'),
+      ],
+      purpose: t('privacy.data.profile.purpose'),
+    },
+    {
+      category: t('privacy.data.usage.title'),
+      description: t('privacy.data.usage.description'),
+      examples: [
+        t('privacy.data.usage.examples.pages'),
+        t('privacy.data.usage.examples.actions'),
+        t('privacy.data.usage.examples.preferences'),
+        t('privacy.data.usage.examples.device'),
+      ],
+      purpose: t('privacy.data.usage.purpose'),
+    },
+    {
+      category: t('privacy.data.communication.title'),
+      description: t('privacy.data.communication.description'),
+      examples: [
+        t('privacy.data.communication.examples.messages'),
+        t('privacy.data.communication.examples.feedback'),
+        t('privacy.data.communication.examples.reviews'),
+      ],
+      purpose: t('privacy.data.communication.purpose'),
+    },
+  ];
+
+  const dataSharing = [
+    {
+      partner: t('privacy.sharing.serviceProviders.title'),
+      purpose: t('privacy.sharing.serviceProviders.purpose'),
+      data: t('privacy.sharing.serviceProviders.data'),
+      safeguards: t('privacy.sharing.serviceProviders.safeguards'),
+    },
+    {
+      partner: t('privacy.sharing.analytics.title'),
+      purpose: t('privacy.sharing.analytics.purpose'),
+      data: t('privacy.sharing.analytics.data'),
+      safeguards: t('privacy.sharing.analytics.safeguards'),
+    },
+    {
+      partner: t('privacy.sharing.legal.title'),
+      purpose: t('privacy.sharing.legal.purpose'),
+      data: t('privacy.sharing.legal.data'),
+      safeguards: t('privacy.sharing.legal.safeguards'),
+    },
+  ];
+
+  const userRights = [
+    {
+      right: t('privacy.rights.access.title'),
+      description: t('privacy.rights.access.description'),
+    },
+    {
+      right: t('privacy.rights.correction.title'),
+      description: t('privacy.rights.correction.description'),
+    },
+    {
+      right: t('privacy.rights.deletion.title'),
+      description: t('privacy.rights.deletion.description'),
+    },
+    {
+      right: t('privacy.rights.portability.title'),
+      description: t('privacy.rights.portability.description'),
+    },
+    {
+      right: t('privacy.rights.restriction.title'),
+      description: t('privacy.rights.restriction.description'),
+    },
+    {
+      right: t('privacy.rights.objection.title'),
+      description: t('privacy.rights.objection.description'),
     },
   ];
 
@@ -176,21 +145,14 @@ const PrivacyPolicyPage: React.FC = () => {
                 className="mb-4 bg-white text-primary-800"
                 variant="secondary"
               >
-                {t('privacy.hero.badge', 'Ochrana osobních údajů')}
+                {t('privacy.hero.badge')}
               </Badge>
               <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t('privacy.hero.title', 'Ochrana osobních údajů')}
+                {t('privacy.hero.title')}
               </h1>
               <p className="text-primary-100 text-xl md:text-2xl">
-                {t(
-                  'privacy.hero.subtitle',
-                  'Informace o tom, jak chráníme a zpracováváme vaše údaje'
-                )}
+                {t('privacy.hero.subtitle')}
               </p>
-              <div className="mt-6 text-primary-200">
-                {t('privacy.hero.lastUpdated', 'Poslední aktualizace')}:{' '}
-                {lastUpdated}
-              </div>
             </div>
           </div>
         </div>
@@ -198,176 +160,173 @@ const PrivacyPolicyPage: React.FC = () => {
         <div className="container mx-auto px-4 py-16">
           {/* Introduction */}
           <div className="mx-auto mb-16 max-w-4xl">
-            <Card>
-              <CardContent className="p-8">
-                <div className="mb-6 flex items-start gap-4">
-                  <Shield className="mt-1 h-8 w-8 text-primary-600" />
-                  <div>
-                    <h2 className="mb-4 font-bold text-2xl text-gray-900">
-                      {t('privacy.introduction.title', 'Úvod')}
-                    </h2>
+            <h2 className="mb-6 font-bold text-3xl text-gray-900">
+              {t('privacy.introduction.title')}
+            </h2>
+            <p className="mb-4 text-gray-600 text-lg">
+              {t('privacy.introduction.description')}
+            </p>
+            <p className="text-gray-600 text-lg">
+              {t('privacy.introduction.commitment')}
+            </p>
+          </div>
+
+          {/* Privacy Principles */}
+          <div className="mb-16">
+            <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
+              {t('privacy.principles.title')}
+            </h2>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {privacyPrinciples.map((principle) => (
+                <Card
+                  className="border-0 bg-white shadow-lg"
+                  key={`principle-${crypto.randomUUID()}`}
+                >
+                  <CardContent className="p-6 text-center">
+                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-50">
+                      {principle.icon}
+                    </div>
+                    <h3 className="mb-3 font-semibold text-gray-900 text-lg">
+                      {principle.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                      {principle.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Data Collection */}
+          <div className="mb-16">
+            <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
+              {t('privacy.data.title')}
+            </h2>
+            <div className="space-y-6">
+              {dataCategories.map((category) => (
+                <Card
+                  className="border-0 bg-white shadow-lg"
+                  key={`category-${crypto.randomUUID()}`}
+                >
+                  <CardHeader>
+                    <CardTitle className="text-primary-600">
+                      {category.category}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
                     <p className="mb-4 text-gray-600">
-                      {t(
-                        'privacy.introduction.description',
-                        "BackpackerPortal (dále jen 'my', 'nás', 'naše') se zavazuje chránit vaše soukromí a osobní údaje. Tato politika ochrany osobních údajů vysvětluje, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy."
-                      )}
+                      {category.description}
                     </p>
-                    <p className="text-gray-600">
-                      {t(
-                        'privacy.introduction.gdpr',
-                        'Tato politika je v souladu s Nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a dalšími platnými právními předpisy o ochraně osobních údajů.'
-                      )}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                    <div className="mb-4">
+                      <h4 className="mb-2 font-semibold text-gray-900">
+                        {t('privacy.data.examples')}:
+                      </h4>
+                      <ul className="list-inside list-disc space-y-1 text-gray-600">
+                        {category.examples.map((example) => (
+                          <li key={`example-${crypto.randomUUID()}`}>
+                            {example}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="mb-2 font-semibold text-gray-900">
+                        {t('privacy.data.purpose')}:
+                      </h4>
+                      <p className="text-gray-600">{category.purpose}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
 
-          {/* Main Sections */}
-          <div className="mx-auto max-w-6xl space-y-8">
-            {sections.map((section) => (
-              <Card key={`privacy-section-${crypto.randomUUID()}`}>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    {section.icon}
-                    {section.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3">
-                    {section.content.map((item) => (
-                      <li
-                        className="flex items-start gap-3"
-                        key={`privacy-item-${crypto.randomUUID()}`}
-                      >
-                        <div className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary-600" />
-                        <span className="text-gray-700">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
+          {/* Data Sharing */}
+          <div className="mb-16">
+            <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
+              {t('privacy.sharing.title')}
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse border border-gray-200 bg-white">
+                <thead>
+                  <tr className="bg-gray-50">
+                    <th className="border border-gray-200 p-3 text-left font-semibold text-gray-900">
+                      {t('privacy.sharing.table.partner')}
+                    </th>
+                    <th className="border border-gray-200 p-3 text-left font-semibold text-gray-900">
+                      {t('privacy.sharing.table.purpose')}
+                    </th>
+                    <th className="border border-gray-200 p-3 text-left font-semibold text-gray-900">
+                      {t('privacy.sharing.table.data')}
+                    </th>
+                    <th className="border border-gray-200 p-3 text-left font-semibold text-gray-900">
+                      {t('privacy.sharing.table.safeguards')}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {dataSharing.map((sharing) => (
+                    <tr key={`sharing-${crypto.randomUUID()}`}>
+                      <td className="border border-gray-200 p-3 font-medium text-gray-900">
+                        {sharing.partner}
+                      </td>
+                      <td className="border border-gray-200 p-3 text-gray-600">
+                        {sharing.purpose}
+                      </td>
+                      <td className="border border-gray-200 p-3 text-gray-600">
+                        {sharing.data}
+                      </td>
+                      <td className="border border-gray-200 p-3 text-gray-600">
+                        {sharing.safeguards}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          {/* Cookies Section */}
-          <div className="mx-auto mt-16 max-w-4xl">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <FileText className="h-6 w-6 text-primary-600" />
-                  {t('privacy.cookies.title', 'Cookies a podobné technologie')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <p className="text-gray-700">
-                    {t(
-                      'privacy.cookies.description',
-                      'Používáme cookies a podobné technologie pro zlepšení vašeho uživatelského zážitku, analýzu používání našich služeb a personalizaci obsahu.'
-                    )}
-                  </p>
-                  <div className="grid gap-4 md:grid-cols-3">
-                    <div className="rounded-lg bg-blue-50 p-4">
-                      <h4 className="mb-2 font-semibold text-blue-900">
-                        {t(
-                          'privacy.cookies.essential.title',
-                          'Nezbytné cookies'
-                        )}
-                      </h4>
-                      <p className="text-blue-700 text-sm">
-                        {t(
-                          'privacy.cookies.essential.description',
-                          'Potřebné pro základní funkce platformy'
-                        )}
-                      </p>
-                    </div>
-                    <div className="rounded-lg bg-green-50 p-4">
-                      <h4 className="mb-2 font-semibold text-green-900">
-                        {t(
-                          'privacy.cookies.analytics.title',
-                          'Analytické cookies'
-                        )}
-                      </h4>
-                      <p className="text-green-700 text-sm">
-                        {t(
-                          'privacy.cookies.analytics.description',
-                          'Pomáhají nám pochopit, jak používáte platformu'
-                        )}
-                      </p>
-                    </div>
-                    <div className="rounded-lg bg-purple-50 p-4">
-                      <h4 className="mb-2 font-semibold text-purple-900">
-                        {t(
-                          'privacy.cookies.marketing.title',
-                          'Marketingové cookies'
-                        )}
-                      </h4>
-                      <p className="text-purple-700 text-sm">
-                        {t(
-                          'privacy.cookies.marketing.description',
-                          'Používáme je pro personalizaci reklam'
-                        )}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          {/* User Rights */}
+          <div className="mb-16">
+            <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
+              {t('privacy.rights.title')}
+            </h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {userRights.map((right) => (
+                <Card
+                  className="border-0 bg-white shadow-lg"
+                  key={`right-${crypto.randomUUID()}`}
+                >
+                  <CardContent className="p-6">
+                    <h3 className="mb-3 font-semibold text-primary-600 text-lg">
+                      {right.right}
+                    </h3>
+                    <p className="text-gray-600">{right.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
 
           {/* Contact Information */}
-          <div className="mx-auto mt-16 max-w-4xl">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-2xl">
-                  {t(
-                    'privacy.contact.title',
-                    'Kontakt pro otázky ohledně ochrany osobních údajů'
-                  )}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="mb-6 text-gray-700">
-                  {t(
-                    'privacy.contact.description',
-                    'Máte-li jakékoliv otázky ohledně této politiky ochrany osobních údajů nebo chcete uplatnit svá práva, neváhejte nás kontaktovat:'
-                  )}
+          <div className="mx-auto max-w-2xl text-center">
+            <Card className="border-0 bg-primary-50">
+              <CardContent className="p-8">
+                <h3 className="mb-4 font-bold text-2xl text-gray-900">
+                  {t('privacy.contact.title')}
+                </h3>
+                <p className="mb-6 text-gray-600">
+                  {t('privacy.contact.description')}
                 </p>
-                <div className="grid gap-6 md:grid-cols-2">
-                  {contactInfo.map((info) => (
-                    <div
-                      className="flex items-center gap-3"
-                      key={`contact-info-${crypto.randomUUID()}`}
-                    >
-                      {info.icon}
-                      <div>
-                        <h4 className="font-semibold text-gray-900">
-                          {info.title}
-                        </h4>
-                        <p className="text-primary-600">{info.value}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Updates Notice */}
-          <div className="mx-auto mt-16 max-w-4xl">
-            <Card>
-              <CardContent className="p-6">
-                <div className="text-center">
-                  <h3 className="mb-3 font-semibold text-gray-900 text-lg">
-                    {t('privacy.updates.title', 'Aktualizace této politiky')}
-                  </h3>
-                  <p className="text-gray-600">
-                    {t(
-                      'privacy.updates.description',
-                      'Tuto politiku můžeme čas od času aktualizovat. O významných změnách vás budeme informovat e-mailem nebo oznámením na platformě.'
-                    )}
+                <div className="space-y-2 text-gray-600">
+                  <p>
+                    <strong>{t('privacy.contact.email')}:</strong>{' '}
+                    {t('privacy.contact.emailValue')}
+                  </p>
+                  <p>
+                    <strong>{t('privacy.contact.address')}:</strong>{' '}
+                    {t('privacy.contact.addressValue')}
                   </p>
                 </div>
               </CardContent>

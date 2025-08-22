@@ -2,6 +2,7 @@ import { useAuth } from '@contexts/auth/auth-context';
 import { UserService } from '@services/user/user-service';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { UserProfile } from '@/types/user';
 import { canAccessCommunity } from '@/utils/auth-utils';
 import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
@@ -9,6 +10,7 @@ import { PageLayout } from '../components/common/page-layout';
 import { CommunityPageSEO } from '../components/seo/seo-wrapper';
 
 const CommunityPage: React.FC = () => {
+  const { t } = useTranslation();
   const { currentUser } = useAuth();
   const [profiles, setProfiles] = useState<UserProfile[]>([]);
   const [loading, setLoading] = useState(false);
@@ -36,26 +38,26 @@ const CommunityPage: React.FC = () => {
           await UserService.getPublicProfiles(MAX_PROFILES_TO_LOAD);
         setProfiles(result);
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : 'Failed to load community');
+        setError(e instanceof Error ? e.message : t('community.error.loadFailed'));
       } finally {
         setLoading(false);
       }
     };
     load();
-  }, [canAccess]);
+  }, [canAccess, t]);
 
   // Show restriction banner for unauthenticated users
   if (!canAccess) {
     return (
       <CommunityPageSEO>
         <PageLayout
-          description="Connect with fellow backpackers"
-          title="Community"
+          description={t('community.seo.description')}
+          title={t('community.seo.title')}
         >
           <GuestRestrictionBanner
             actionType="both"
-            message="Pro přístup ke komunitě se musíte přihlásit nebo zaregistrovat."
-            title="Komunita je pouze pro přihlášené uživatele"
+            message={t('community.restriction.message')}
+            title={t('community.restriction.title')}
           />
         </PageLayout>
       </CommunityPageSEO>
@@ -65,8 +67,8 @@ const CommunityPage: React.FC = () => {
   return (
     <CommunityPageSEO>
       <PageLayout
-        description="Connect with fellow backpackers"
-        title="Community"
+        description={t('community.seo.description')}
+        title={t('community.seo.title')}
       >
         {loading && (
           <div className="flex items-center justify-center py-12">
@@ -128,7 +130,7 @@ const CommunityPage: React.FC = () => {
             ))}
             {profiles.length === 0 && (
               <div className="col-span-full py-12 text-center text-primary-700">
-                No public profiles yet.
+                {t('community.empty.message')}
               </div>
             )}
           </div>

@@ -295,9 +295,13 @@
       "mileage": "Kilometry (km)",
       "location": "Lokace",
       "description": "Popis",
+      "photos": "Fotky vozidla (max 5)",
+      "equipment": "Vybavení (potvrďte Enterem)",
+      "equipmentPlaceholder": "např. klimatizace, markýza, solární panel",
       "condition": "Technický stav",
       "inspectionValidUntil": "STK platná do",
-      "equipment": "Vybavení"
+      "inspectionsNotes": "Poznámky k prohlídkám / servisu",
+      "visibility": "Viditelnost"
     },
     "condition": {
       "excellent": "Výborný",
@@ -318,6 +322,7 @@
     },
     "detail": {
       "notFound": "Vozidlo nebylo nalezeno",
+      "notFoundDesc": "Zkontrolujte URL nebo kontaktujte vlastníka.",
       "mileage": "Kilometry"
     }
   },

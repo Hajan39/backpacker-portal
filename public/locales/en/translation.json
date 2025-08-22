@@ -38,14 +38,16 @@
     "timeoutDescription": "Click 'Extend Session' to stay logged in, or 'Logout Now' to sign out immediately.",
     "extendSession": "Extend Session",
     "logoutNow": "Logout Now",
-    "required": "Authentication required"
+    "required": "Authentication required",
+    "notLoggedIn": "You are not logged in"
   },
   "navigation": {
     "jobs": "Job Offers",
     "vehicles": "Vehicles",
     "travel": "Travel",
     "community": "Community",
-    "myVehicles": "My Vehicles"
+    "myVehicles": "My Vehicles",
+    "feedback": "Feedback"
   },
   "footer": {
     "company": {
@@ -102,14 +104,77 @@
         "title": "Community",
         "description": "Connect with other travelers",
         "cta": "Join"
+      },
+      "feedback": {
+        "title": "Feedback",
+        "description": "Share your experiences",
+        "cta": "Add"
+      },
+      "guest": {
+        "title": "More Options",
+        "description": "Registration gives you access to community, feedback and other features",
+        "cta": "Register"
       }
+    },
+    "marketplace": {
+      "title": "Vehicle Marketplace",
+      "subtitle": "Buy and sell vehicles for travel",
+      "buy": {
+        "title": "Buy",
+        "description": "Browse vehicle offers from other travelers",
+        "cta": "Browse Offers"
+      },
+      "sell": {
+        "title": "Sell",
+        "description": "List your vehicle for sale",
+        "cta": "List Vehicle"
+      },
+      "manage": {
+        "title": "Manage",
+        "description": "Manage your vehicles and listings",
+        "cta": "My Vehicles"
+      }
+    },
+    "demo": {
+      "title": "Feature Demo",
+      "subtitle": "Try out what we can do",
+      "jobs": {
+        "title": "Jobs while traveling",
+        "description": "Find work around the world",
+        "cta": "Browse"
+      },
+      "vehicles": {
+        "title": "Vehicle marketplace",
+        "description": "Buy and sell vehicles",
+        "cta": "Browse"
+      },
+      "community": {
+        "title": "Traveler community",
+        "description": "Connect with others",
+        "cta": "Register"
+      }
+    },
+    "cta": {
+      "title": "Get Started Now",
+      "subtitle": "Jobs, vehicle buying or joining the community",
+      "guestPrompt": "Want more options?",
+      "guestSignUp": "Register for free"
     }
   },
   "common": {
     "loading": "Loading...",
     "back": "Back",
     "invalidDate": "Invalid date",
-    "notProvided": "Not provided"
+    "notProvided": "Not provided",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving...",
+    "remove": "Remove",
+    "tryAgain": "Please try again",
+    "filters": "Filters",
+    "all": "All",
+    "edit": "Edit",
+    "delete": "Delete"
   },
   "jobs": {
     "badge": {
@@ -125,6 +190,7 @@
     "additionalInfo": "Additional information",
     "salary": "Salary",
     "notFound": "Job not found",
+    "notFoundDescription": "The offer may no longer exist or has been deleted",
     "viewDetails": "View details",
     "loginRequired": "Login required to view details",
     "filters": {
@@ -136,10 +202,24 @@
     }
   },
   "vehicles": {
+    "create": {
+      "title": "Add Vehicle"
+    },
     "form": {
-      "condition": "Condition",
+      "title": "Title",
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "mileage": "Mileage (km)",
+      "location": "Location",
+      "description": "Description",
+      "photos": "Vehicle photos (max 5)",
+      "equipment": "Equipment (confirm with Enter)",
+      "equipmentPlaceholder": "e.g. air conditioning, awning, solar panel",
+      "condition": "Technical condition",
       "inspectionValidUntil": "Inspection valid until",
-      "equipment": "Equipment"
+      "inspectionsNotes": "Notes on inspections / service",
+      "visibility": "Visibility"
     },
     "condition": {
       "excellent": "Excellent",
@@ -149,6 +229,7 @@
     },
     "detail": {
       "notFound": "Vehicle not found",
+      "notFoundDesc": "Check the URL or contact the owner",
       "mileage": "Mileage"
     }
   },
@@ -388,18 +469,22 @@
       "title": "Contact Information",
       "email": {
         "title": "Email",
+        "value": "info@backpackerportal.com",
         "description": "Write to us anytime"
       },
       "phone": {
         "title": "Phone",
+        "value": "+420 123 456 789",
         "description": "Mon-Fri 9:00-17:00"
       },
       "address": {
         "title": "Address",
+        "value": "Prague, Czech Republic",
         "description": "Main office"
       },
       "hours": {
         "title": "Opening Hours",
+        "value": "Mon-Fri 9:00-17:00",
         "description": "CET/CEST"
       }
     },
@@ -407,14 +492,17 @@
       "title": "Departments",
       "support": {
         "title": "User Support",
+        "email": "support@backpackerportal.com",
         "description": "Help with using the platform"
       },
       "business": {
         "title": "Business Cooperation",
+        "email": "business@backpackerportal.com",
         "description": "Partner programs and collaboration"
       },
       "feedback": {
         "title": "Feedback and Suggestions",
+        "email": "feedback@backpackerportal.com",
         "description": "Your opinions and suggestions for improvement"
       }
     },
@@ -484,7 +572,44 @@
       "vehiclePurchase": {
         "question": "Can I buy a vehicle through the platform?",
         "answer": "Yes, the platform allows buying and selling vehicles. All transactions are safe and transparent."
+      },
+      "communityJoin": {
+        "question": "How to join the community?",
+        "answer": "Create a profile, join groups based on your interests and start communicating with others."
+      },
+      "messaging": {
+        "question": "How to send a message to another user?",
+        "answer": "Go to the user's profile and use the 'Send Message' button or go to the Messages section."
+      },
+      "profileEdit": {
+        "question": "How to edit my profile?",
+        "answer": "Go to Settings > Profile and edit your information, photos and preferences."
+      },
+      "passwordChange": {
+        "question": "How to change password?",
+        "answer": "In Settings > Security you can change your password or set up two-factor authentication."
       }
+    },
+    "guides": {
+      "title": "User Guides",
+      "profile": {
+        "title": "Creating the Perfect Profile",
+        "description": "Learn how to create an attractive profile that will impress employers and the community."
+      },
+      "jobSearch": {
+        "title": "Job Search Guide",
+        "description": "Tips and tricks for effective job search abroad."
+      },
+      "safety": {
+        "title": "Travel Safety",
+        "description": "Important information about safety when working and traveling abroad."
+      },
+      "readMore": "Read More"
+    },
+    "contact": {
+      "title": "Couldn't find an answer?",
+      "description": "Our support team is here for you. Contact us and we'll be happy to help.",
+      "button": "Contact Support"
     }
   },
   "privacy": {
@@ -546,10 +671,12 @@
       "title": "Contact for privacy questions",
       "description": "Have questions about privacy? Contact us:",
       "email": {
-        "title": "Email"
+        "title": "Email",
+        "value": "privacy@backpackerportal.com"
       },
       "phone": {
-        "title": "Phone"
+        "title": "Phone",
+        "value": "+420 123 456 789"
       }
     },
     "introduction": {
@@ -652,7 +779,13 @@
       "description": "Cookies help us provide a better user experience. Read how we use them and how you can manage them.",
       "lastUpdated": "Last updated"
     },
+    "introduction": {
+      "title": "What are cookies?",
+      "description": "Cookies are small text files that are stored in your browser when you visit websites. They help us provide a better user experience and improve our services.",
+      "importance": "Cookies are important for the proper functioning of BackpackerPortal and help us personalize content according to your needs."
+    },
     "types": {
+      "title": "Types of cookies we use",
       "essential": {
         "title": "Essential cookies",
         "description": "These cookies are necessary for basic website functionality and cannot be turned off.",
@@ -661,7 +794,8 @@
           "security": "Security cookies",
           "preferences": "Basic preferences"
         },
-        "duration": "Until browser closes"
+        "duration": "Until browser closes",
+        "required": "Required"
       },
       "analytics": {
         "title": "Analytics cookies",
@@ -682,34 +816,191 @@
           "tracking": "Conversion tracking"
         },
         "duration": "1 year"
+      },
+      "examples": "Examples:",
+      "duration": "Retention period",
+      "required": "Required"
+    },
+    "management": {
+      "title": "Cookie management",
+      "description": "You have full control over the cookies we use. You can manage or turn them off anytime.",
+      "button": "Manage cookies",
+      "browser": {
+        "title": "Browser settings",
+        "description": "Turn off cookies in your browser settings"
+      },
+      "platform": {
+        "title": "Platform settings",
+        "description": "Manage cookies directly on BackpackerPortal"
       }
     },
     "details": {
       "title": "Detailed cookie list",
-      "description": "Complete list of all cookies used on our website:",
+      "table": {
+        "name": "Name",
+        "purpose": "Purpose",
+        "provider": "Provider",
+        "duration": "Retention period",
+        "type": "Type"
+      },
       "session_id": {
         "purpose": "User session identification",
-        "duration": "Until browser closes"
+        "provider": "BackpackerPortal",
+        "duration": "Until browser closes",
+        "type": "essential"
       },
       "user_preferences": {
         "purpose": "Storing user preferences",
-        "duration": "1 year"
+        "provider": "BackpackerPortal",
+        "duration": "1 year",
+        "type": "essential"
       },
       "_ga": {
         "purpose": "Google Analytics - visit tracking",
-        "duration": "2 years"
+        "provider": "Google",
+        "duration": "2 years",
+        "type": "analytics"
       },
       "_fbp": {
         "purpose": "Facebook Pixel - ad tracking",
-        "duration": "3 months"
+        "provider": "Facebook",
+        "duration": "3 months",
+        "type": "marketing"
       }
     },
-    "management": {
-      "title": "Cookie management",
-      "description": "You can manage your cookie preferences anytime:",
-      "button": "Manage cookies",
-      "browser": "Browser settings",
-      "browserDescription": "Most browsers allow blocking or deleting cookies"
+    "thirdParty": {
+      "title": "Third-party cookies",
+      "description": "Some cookies on our website are set by third parties, such as Google Analytics, Facebook Pixel and other services.",
+      "important": "Important notice",
+      "warning": "These services have their own privacy policies and cookie policies. We recommend reading them."
+    },
+    "contact": {
+      "title": "Have questions about cookies?",
+      "description": "If you have any questions about our cookies or want to change your settings, don't hesitate to contact us.",
+      "button": "Contact Support"
     }
+  },
+  "faq": {
+    "page": {
+      "title": "FAQ & Plans",
+      "subtitle": "Answers to frequently asked questions and overview of planned features for Backpacker Portal"
+    },
+    "categories": {
+      "general": "General",
+      "future": "Future",
+      "technical": "Technical"
+    },
+    "general": {
+      "whatIs": "What is Backpacker Portal?",
+      "whatIsAnswer": "Backpacker Portal is a platform for travelers that connects people looking for jobs, buying and selling vehicles, and building community. The goal is to create a safe and useful environment for backpackers.",
+      "howToUse": "How to use the platform?",
+      "howToUseAnswer": "Register, create a profile and start browsing job offers, vehicles or join the community. All features are intuitive and easy to use.",
+      "safety": "Is the platform safe?",
+      "safetyAnswer": "Yes, we use Firebase Authentication, GDPR compliance, cookie consent and other security measures. All data is encrypted and protected."
+    },
+    "future": {
+      "whatsNext": "What features are you planning?",
+      "whatsNextAnswer": "We're planning vehicle rental, offline support, dark mode, PWA features, advanced search, AI recommendations and much more. Follow our development roadmap!",
+      "mobileApp": "Will there be a mobile app?",
+      "mobileAppAnswer": "Yes! We're planning native mobile apps for iOS and Android with push notifications, offline mode and better UX for mobile devices.",
+      "languages": "What languages do you support?",
+      "languagesAnswer": "Currently Czech and English. We plan to add Spanish, German, French and other European languages."
+    },
+    "technical": {
+      "performance": "How is performance optimized?",
+      "performanceAnswer": "We use lazy loading, code splitting, virtual scrolling, image optimization, caching and other modern techniques for maximum speed.",
+      "techStack": "What technologies do you use?",
+      "techStackAnswer": "React 18, TypeScript, TanStack Router, Firebase, Tailwind CSS, Vite and other modern tools for the best performance and developer experience."
+    },
+    "futureFeatures": {
+      "title": "Planned Features",
+      "subtitle": "What we're preparing for future versions of Backpacker Portal"
+    },
+    "features": {
+      "vehicleRental": "Vehicle Rental",
+      "vehicleRentalDesc": "Extension of current marketplace with vehicle rental for short-term and long-term periods with insurance and rating system.",
+      "offlineSupport": "Offline Support",
+      "offlineSupportDesc": "Service Worker for offline access to basic functions, data synchronization when connection is restored.",
+      "darkMode": "Dark Mode",
+      "darkModeDesc": "Dark mode for better reading at night and battery saving on mobile devices.",
+      "mobileApps": "Mobile Apps",
+      "mobileAppsDesc": "Native apps for iOS and Android with push notifications and better UX.",
+      "aiRecommendations": "AI Recommendations",
+      "aiRecommendationsDesc": "Intelligent recommendations for jobs, vehicles and travelers based on user preferences and behavior.",
+      "advancedSearch": "Advanced Search",
+      "advancedSearchDesc": "Full-text search, filters by location, price, availability and other criteria.",
+      "pwaFeatures": "PWA Features",
+      "pwaFeaturesDesc": "Progressive Web App with home screen installation, offline mode and push notifications.",
+      "multiLanguage": "Multi-language Support",
+      "multiLanguageDesc": "Support for Spanish, German, French and other European languages.",
+      "estimatedVersion": "Version"
+    },
+    "status": {
+      "planned": "Planned",
+      "in-progress": "In Progress",
+      "completed": "Completed"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "viewChangelog": "View Changelog",
+    "changelog": {
+      "feature": "Feature",
+      "improvement": "Improvement",
+      "bugfix": "Bug Fix",
+      "breaking": "Breaking Change"
+    }
+  },
+  "community": {
+    "title": "Community",
+    "description": "Connect with fellow backpackers",
+    "noProfiles": "No public profiles yet."
+  },
+  "user": {
+    "profile": "User Profile",
+    "myProfile": "My Profile",
+    "settings": "Settings"
+  },
+  "profile": {
+    "editProfile": "Edit Profile",
+    "createProfile": "Create Profile",
+    "updateProfile": "Update Profile",
+    "profileDescription": "Complete your profile and connect with other backpackers to discover new opportunities.",
+    "noProfile": "No profile yet",
+    "createProfilePrompt": "Create a profile and start your backpacking journey.",
+    "basicInfo": "Basic Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "displayName": "Display Name",
+    "bio": "About Me",
+    "location": "Location",
+    "nationality": "Nationality",
+    "dateOfBirth": "Date of Birth",
+    "travelExperience": "Travel Experience",
+    "firstNamePlaceholder": "Enter your first name",
+    "lastNamePlaceholder": "Enter your last name",
+    "displayNamePlaceholder": "How others will see you",
+    "bioPlaceholder": "Tell us about yourself and your travel dreams...",
+    "locationPlaceholder": "Current city or country",
+    "nationalityPlaceholder": "Your nationality",
+    "experienceBeginner": "Beginner",
+    "experienceIntermediate": "Intermediate",
+    "experienceExpert": "Expert",
+    "languages": "Languages",
+    "addLanguage": "Add Language",
+    "languagePlaceholder": "e.g. English, Spanish",
+    "interests": "Interests",
+    "addInterest": "Add Interest",
+    "interestPlaceholder": "e.g. Hiking, Photography",
+    "socialMedia": "Social Media",
+    "privacy": "Privacy Settings",
+    "makeProfilePublic": "Make my profile visible to other backpackers",
+    "profileInfo": "Profile Information",
+    "profileVisibility": "Profile Visibility",
+    "public": "Public",
+    "private": "Private",
+    "memberSince": "Member since"
   }
 }

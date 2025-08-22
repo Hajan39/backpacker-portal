@@ -48,7 +48,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
 
   const handleSubmit = async (value: CreateVehicleData) => {
     if (!currentUser) {
-      setError(t('common.notLoggedIn'));
+      setError(t('auth.notLoggedIn'));
       return;
     }
     setLoading(true);
@@ -91,7 +91,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
       }}
     >
       <h2 className="font-semibold text-xl">
-        {t('vehicles.create.title', 'Přidat vozidlo')}
+        {t('vehicles.create.title')}
       </h2>
       {error && (
         <div className="rounded border border-danger-200 bg-danger-50 p-3 text-danger-700 text-sm">
@@ -102,7 +102,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <form.AppField name="title">
           {(field) => (
             <field.TextField
-              label={t('vehicles.form.title', 'Název')}
+              label={t('vehicles.form.title')}
               name="title"
               required
             />
@@ -111,7 +111,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <form.AppField name="make">
           {(field) => (
             <field.TextField
-              label={t('vehicles.form.make', 'Značka')}
+              label={t('vehicles.form.make')}
               name="make"
               required
             />
@@ -120,7 +120,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <form.AppField name="model">
           {(field) => (
             <field.TextField
-              label={t('vehicles.form.model', 'Model')}
+              label={t('vehicles.form.model')}
               name="model"
               required
             />
@@ -129,7 +129,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <form.AppField name="year">
           {(field) => (
             <field.TextField
-              label={t('vehicles.form.year', 'Rok')}
+              label={t('vehicles.form.year')}
               name="year"
               required
               type="number"
@@ -139,7 +139,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <form.AppField name="mileageKm">
           {(field) => (
             <field.TextField
-              label={t('vehicles.form.mileage', 'Kilometry')}
+              label={t('vehicles.form.mileage')}
               name="mileageKm"
               required
               type="number"
@@ -149,7 +149,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <form.AppField name="location">
           {(field) => (
             <field.TextField
-              label={t('vehicles.form.location', 'Lokace')}
+              label={t('vehicles.form.location')}
               name="location"
               required
             />
@@ -158,24 +158,21 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <form.AppField name="condition">
           {(field) => (
             <field.Select
-              label={t('vehicles.form.condition', 'Technický stav')}
+              label={t('vehicles.form.condition')}
               name="condition"
               options={[
                 {
                   value: 'EXCELLENT',
-                  label: t('vehicles.condition.excellent', 'Výborný'),
+                  label: t('vehicles.condition.excellent'),
                 },
-                { value: 'GOOD', label: t('vehicles.condition.good', 'Dobrý') },
+                { value: 'GOOD', label: t('vehicles.condition.good') },
                 {
                   value: 'FAIR',
-                  label: t('vehicles.condition.fair', 'Uspokojivý'),
+                  label: t('vehicles.condition.fair'),
                 },
                 {
                   value: 'NEEDS_ATTENTION',
-                  label: t(
-                    'vehicles.condition.needsAttention',
-                    'Vyžaduje pozornost'
-                  ),
+                  label: t('vehicles.condition.needsAttention'),
                 },
               ]}
             />
@@ -184,7 +181,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <form.AppField name="inspectionValidUntil">
           {(field) => (
             <field.TextField
-              label={t('vehicles.form.inspectionValidUntil', 'STK platná do')}
+              label={t('vehicles.form.inspectionValidUntil')}
               name="inspectionValidUntil"
               placeholder="YYYY-MM-DD"
               type="date"
@@ -196,7 +193,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         {(field) => (
           <field.ImagesUpload
             accept="image/*"
-            label={t('vehicles.form.photos', 'Fotky vozidla (max 5)')}
+            label={t('vehicles.form.photos')}
             maxFiles={MAX_PHOTOS}
             name="photos"
             onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
@@ -206,22 +203,16 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
       <form.AppField name="equipment">
         {(field) => (
           <field.TagsInput
-            label={t('vehicles.form.equipment', 'Vybavení (potvrďte Enterem)')}
+            label={t('vehicles.form.equipment')}
             name="equipment"
-            placeholder={t(
-              'vehicles.form.equipmentPlaceholder',
-              'např. klimatizace, markýza, solární panel'
-            )}
+            placeholder={t('vehicles.form.equipmentPlaceholder')}
           />
         )}
       </form.AppField>
       <form.AppField name="inspectionsNotes">
         {(field) => (
           <field.Textarea
-            label={t(
-              'vehicles.form.inspectionsNotes',
-              'Poznámky k prohlídkám / servisu'
-            )}
+            label={t('vehicles.form.inspectionsNotes')}
             name="inspectionsNotes"
             rows={3}
           />
@@ -230,7 +221,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
       <form.AppField name="description">
         {(field) => (
           <field.Textarea
-            label={t('vehicles.form.description', 'Popis')}
+            label={t('vehicles.form.description')}
             name="description"
             rows={4}
           />
@@ -239,13 +230,13 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
       <div className="flex items-center gap-3">
         {onCancel && (
           <form.CancelButton onClick={onCancel}>
-            {t('common.cancel', 'Zrušit')}
+            {t('common.cancel')}
           </form.CancelButton>
         )}
         <form.SubmitButton loading={loading}>
           {loading
-            ? t('common.saving', 'Ukládám...')
-            : t('common.save', 'Uložit')}
+            ? t('common.saving')
+            : t('common.save')}
         </form.SubmitButton>
       </div>
     </form>

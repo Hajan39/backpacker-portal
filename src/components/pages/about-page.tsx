@@ -20,35 +20,23 @@ const AboutPage: React.FC = () => {
   const features = [
     {
       icon: <Briefcase className="h-8 w-8 text-primary-600" />,
-      title: t('about.features.jobs.title', 'Jobs Around the World'),
-      description: t(
-        'about.features.jobs.description',
-        'Find work abroad that allows you to travel and earn money.'
-      ),
+      title: t('about.features.jobs.title'),
+      description: t('about.features.jobs.description'),
     },
     {
       icon: <Car className="h-8 w-8 text-primary-600" />,
-      title: t('about.features.vehicles.title', 'Vehicles for Travelers'),
-      description: t(
-        'about.features.vehicles.description',
-        'Rent or buy a vehicle for your adventure.'
-      ),
+      title: t('about.features.vehicles.title'),
+      description: t('about.features.vehicles.description'),
     },
     {
       icon: <Users className="h-8 w-8 text-primary-600" />,
-      title: t('about.features.community.title', 'Traveler Community'),
-      description: t(
-        'about.features.community.description',
-        'Connect with other travelers and share experiences.'
-      ),
+      title: t('about.features.community.title'),
+      description: t('about.features.community.description'),
     },
     {
       icon: <Shield className="h-8 w-8 text-primary-600" />,
-      title: t('about.features.safety.title', 'Safety and Trust'),
-      description: t(
-        'about.features.safety.description',
-        'Verified profiles and security measures for all users.'
-      ),
+      title: t('about.features.safety.title'),
+      description: t('about.features.safety.description'),
     },
   ];
 
@@ -56,57 +44,45 @@ const AboutPage: React.FC = () => {
     {
       icon: <Globe className="h-6 w-6 text-primary-600" />,
       value: '50+',
-      label: t('about.stats.countries', 'Countries'),
+      label: t('about.stats.countries'),
     },
     {
       icon: <Users className="h-6 w-6 text-primary-600" />,
       value: '10,000+',
-      label: t('about.stats.users', 'Users'),
+      label: t('about.stats.users'),
     },
     {
       icon: <Briefcase className="h-6 w-6 text-primary-600" />,
       value: '5,000+',
-      label: t('about.stats.jobs', 'Job Offers'),
+      label: t('about.stats.jobs'),
     },
     {
       icon: <Car className="h-6 w-6 text-primary-600" />,
       value: '2,000+',
-      label: t('about.stats.vehicles', 'Vehicles'),
+      label: t('about.stats.vehicles'),
     },
   ];
 
   const values = [
     {
       icon: <Heart className="h-6 w-6 text-primary-600" />,
-      title: t('about.values.passion.title', 'Passion for Travel'),
-      description: t(
-        'about.values.passion.description',
-        'We understand the desire for adventure and new experiences.'
-      ),
+      title: t('about.values.passion.title'),
+      description: t('about.values.passion.description'),
     },
     {
       icon: <Target className="h-6 w-6 text-primary-600" />,
-      title: t('about.values.quality.title', 'Service Quality'),
-      description: t(
-        'about.values.quality.description',
-        'We provide only verified and quality offers.'
-      ),
+      title: t('about.values.quality.title'),
+      description: t('about.values.quality.description'),
     },
     {
       icon: <Eye className="h-6 w-6 text-primary-600" />,
-      title: t('about.values.transparency.title', 'Transparency'),
-      description: t(
-        'about.values.transparency.description',
-        'All information is clear and understandable.'
-      ),
+      title: t('about.values.transparency.title'),
+      description: t('about.values.transparency.description'),
     },
     {
       icon: <Zap className="h-6 w-6 text-primary-600" />,
-      title: t('about.values.innovation.title', 'Innovation'),
-      description: t(
-        'about.values.innovation.description',
-        'We continuously improve our platform based on user needs.'
-      ),
+      title: t('about.values.innovation.title'),
+      description: t('about.values.innovation.description'),
     },
   ];
 
@@ -121,22 +97,16 @@ const AboutPage: React.FC = () => {
                 className="mb-4 bg-white text-primary-800"
                 variant="secondary"
               >
-                {t('about.hero.badge', 'O nás')}
+                {t('about.hero.badge')}
               </Badge>
               <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t('about.hero.title', 'BackpackerPortal')}
+                {t('about.hero.title')}
               </h1>
               <p className="mb-8 text-primary-100 text-xl md:text-2xl">
-                {t(
-                  'about.hero.subtitle',
-                  'Vaše brána k práci, vozidlům a komunitě cestovatelů po celém světě'
-                )}
+                {t('about.hero.subtitle')}
               </p>
               <p className="text-lg text-primary-200">
-                {t(
-                  'about.hero.description',
-                  'Spojujeme cestovatele s příležitostmi, které mění životy a otevírají nové obzory.'
-                )}
+                {t('about.hero.description')}
               </p>
             </div>
           </div>
@@ -146,13 +116,10 @@ const AboutPage: React.FC = () => {
         <div className="container mx-auto px-4 py-16">
           <div className="mx-auto mb-16 max-w-3xl text-center">
             <h2 className="mb-6 font-bold text-3xl text-gray-900 md:text-4xl">
-              {t('about.mission.title', 'Naše mise')}
+              {t('about.mission.title')}
             </h2>
             <p className="text-gray-600 text-lg">
-              {t(
-                'about.mission.description',
-                'Chceme umožnit každému cestovateli najít práci, dopravu a komunitu kdekoli na světě. Věříme, že cestování by mělo být dostupné, bezpečné a obohacující pro všechny.'
-              )}
+              {t('about.mission.description')}
             </p>
           </div>
 
@@ -177,7 +144,7 @@ const AboutPage: React.FC = () => {
           {/* Stats Section */}
           <div className="mb-16 rounded-2xl bg-white p-8 shadow-lg">
             <h3 className="mb-8 text-center font-bold text-2xl text-gray-900">
-              {t('about.stats.title', 'Naše čísla')}
+              {t('about.stats.title')}
             </h3>
             <div className="grid gap-8 md:grid-cols-4">
               {stats.map((stat, index) => (
@@ -198,7 +165,7 @@ const AboutPage: React.FC = () => {
           {/* Values Section */}
           <div className="mb-16 text-center">
             <h3 className="mb-8 font-bold text-3xl text-gray-900">
-              {t('about.values.title', 'Naše hodnoty')}
+              {t('about.values.title')}
             </h3>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {values.map((value, index) => (
@@ -222,19 +189,13 @@ const AboutPage: React.FC = () => {
           <div className="rounded-2xl bg-white p-8 shadow-lg">
             <div className="mx-auto max-w-4xl text-center">
               <h3 className="mb-6 font-bold text-3xl text-gray-900">
-                {t('about.story.title', 'Náš příběh')}
+                {t('about.story.title')}
               </h3>
               <p className="mb-6 text-gray-600 text-lg">
-                {t(
-                  'about.story.description',
-                  'BackpackerPortal vznikl z touhy po tom, aby cestování bylo dostupnější a jednodušší. Jako bývalí cestovatelé jsme zažili problémy s hledáním práce, dopravy a spojení s místní komunitou.'
-                )}
+                {t('about.story.description')}
               </p>
               <p className="text-gray-600 text-lg">
-                {t(
-                  'about.story.vision',
-                  'Dnes budujeme platformu, která tyto problémy řeší a umožňuje každému cestovateli žít svůj sen o dobrodružství a objevování.'
-                )}
+                {t('about.story.vision')}
               </p>
             </div>
           </div>

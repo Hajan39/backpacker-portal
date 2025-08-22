@@ -45,60 +45,48 @@ const ContactPage: React.FC = () => {
   const contactInfo = [
     {
       icon: <Mail className="h-6 w-6 text-primary-600" />,
-      title: t('contact.info.email.title', 'Email'),
-      value: 'info@backpackerportal.com',
-      description: t('contact.info.email.description', 'Write to us anytime'),
+      title: t('contact.info.email.title'),
+      value: t('contact.info.email.value'),
+      description: t('contact.info.email.description'),
     },
     {
       icon: <Phone className="h-6 w-6 text-primary-600" />,
-      title: t('contact.info.phone.title', 'Phone'),
-      value: '+420 123 456 789',
-      description: t('contact.info.phone.description', 'Mon-Fri 9:00-17:00'),
+      title: t('contact.info.phone.title'),
+      value: t('contact.info.phone.value'),
+      description: t('contact.info.phone.description'),
     },
     {
       icon: <MapPin className="h-6 w-6 text-primary-600" />,
-      title: t('contact.info.address.title', 'Address'),
-      value: 'Prague, Czech Republic',
-      description: t('contact.info.address.description', 'Main office'),
+      title: t('contact.info.address.title'),
+      value: t('contact.info.address.value'),
+      description: t('contact.info.address.description'),
     },
     {
       icon: <Clock className="h-6 w-6 text-primary-600" />,
-      title: t('contact.info.hours.title', 'Opening Hours'),
-      value: 'Mon-Fri 9:00-17:00',
-      description: t('contact.info.hours.description', 'CET/CEST'),
+      title: t('contact.info.hours.title'),
+      value: t('contact.info.hours.value'),
+      description: t('contact.info.hours.description'),
     },
   ];
 
   const departments = [
     {
       icon: <User className="h-5 w-5 text-primary-600" />,
-      title: t('contact.departments.support.title', 'User Support'),
-      email: 'support@backpackerportal.com',
-      description: t(
-        'contact.departments.support.description',
-        'Help with using the platform'
-      ),
+      title: t('contact.departments.support.title'),
+      email: t('contact.departments.support.email'),
+      description: t('contact.departments.support.description'),
     },
     {
       icon: <Building className="h-5 w-5 text-primary-600" />,
-      title: t('contact.departments.business.title', 'Business Cooperation'),
-      email: 'business@backpackerportal.com',
-      description: t(
-        'contact.departments.business.description',
-        'Partner programs and collaboration'
-      ),
+      title: t('contact.departments.business.title'),
+      email: t('contact.departments.business.email'),
+      description: t('contact.departments.business.description'),
     },
     {
       icon: <MessageSquare className="h-5 w-5 text-primary-600" />,
-      title: t(
-        'contact.departments.feedback.title',
-        'Feedback and Suggestions'
-      ),
-      email: 'feedback@backpackerportal.com',
-      description: t(
-        'contact.departments.feedback.description',
-        'Your opinions and suggestions for improvement'
-      ),
+      title: t('contact.departments.feedback.title'),
+      email: t('contact.departments.feedback.email'),
+      description: t('contact.departments.feedback.description'),
     },
   ];
 
@@ -117,13 +105,13 @@ const ContactPage: React.FC = () => {
                 className="mb-4 bg-white text-primary-800"
                 variant="secondary"
               >
-                {t('contact.hero.badge', 'Kontakt')}
+                {t('contact.hero.badge')}
               </Badge>
               <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t('contact.hero.title', 'Spojte se s námi')}
+                {t('contact.hero.title')}
               </h1>
               <p className="text-primary-100 text-xl md:text-2xl">
-                {t('contact.hero.subtitle', 'Máte otázky? Rádi vám pomůžeme!')}
+                {t('contact.hero.subtitle')}
               </p>
             </div>
           </div>
@@ -136,7 +124,7 @@ const ContactPage: React.FC = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-2xl">
-                    {t('contact.form.title', 'Napište nám')}
+                    {t('contact.form.title')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -151,12 +139,9 @@ const ContactPage: React.FC = () => {
                       <form.AppField name="name">
                         {(field) => (
                           <field.TextField
-                            label={`${t('contact.form.name', 'Jméno')} *`}
+                            label={`${t('contact.form.name')} *`}
                             name="name"
-                            placeholder={t(
-                              'contact.form.namePlaceholder',
-                              'Vaše jméno'
-                            )}
+                            placeholder={t('contact.form.namePlaceholder')}
                             required
                           />
                         )}
@@ -164,12 +149,9 @@ const ContactPage: React.FC = () => {
                       <form.AppField name="email">
                         {(field) => (
                           <field.TextField
-                            label={`${t('contact.form.email', 'Email')} *`}
+                            label={`${t('contact.form.email')} *`}
                             name="email"
-                            placeholder={t(
-                              'contact.form.emailPlaceholder',
-                              'vas@email.com'
-                            )}
+                            placeholder={t('contact.form.emailPlaceholder')}
                             required
                             type="email"
                           />
@@ -179,12 +161,9 @@ const ContactPage: React.FC = () => {
                     <form.AppField name="subject">
                       {(field) => (
                         <field.TextField
-                          label={`${t('contact.form.subject', 'Předmět')} *`}
+                          label={`${t('contact.form.subject')} *`}
                           name="subject"
-                          placeholder={t(
-                            'contact.form.subjectPlaceholder',
-                            'O čem se chcete bavit?'
-                          )}
+                          placeholder={t('contact.form.subjectPlaceholder')}
                           required
                         />
                       )}
@@ -192,12 +171,9 @@ const ContactPage: React.FC = () => {
                     <form.AppField name="message">
                       {(field) => (
                         <field.Textarea
-                          label={`${t('contact.form.message', 'Zpráva')} *`}
+                          label={`${t('contact.form.message')} *`}
                           name="message"
-                          placeholder={t(
-                            'contact.form.messagePlaceholder',
-                            'Napište nám vaši zprávu...'
-                          )}
+                          placeholder={t('contact.form.messagePlaceholder')}
                           required
                           rows={6}
                         />
@@ -205,7 +181,7 @@ const ContactPage: React.FC = () => {
                     </form.AppField>
                     <form.SubmitButton className="w-full">
                       <Send className="mr-2 h-4 w-4" />
-                      {t('contact.form.send', 'Odeslat zprávu')}
+                      {t('contact.form.send')}
                     </form.SubmitButton>
                   </form>
                 </CardContent>
@@ -217,7 +193,7 @@ const ContactPage: React.FC = () => {
               {/* General Contact Info */}
               <div>
                 <h3 className="mb-6 font-bold text-2xl text-gray-900">
-                  {t('contact.info.title', 'Kontaktní informace')}
+                  {t('contact.info.title')}
                 </h3>
                 <div className="space-y-4">
                   {contactInfo.map((info) => (
@@ -246,7 +222,7 @@ const ContactPage: React.FC = () => {
               {/* Departments */}
               <div>
                 <h3 className="mb-6 font-bold text-2xl text-gray-900">
-                  {t('contact.departments.title', 'Oddělení')}
+                  {t('contact.departments.title')}
                 </h3>
                 <div className="space-y-4">
                   {departments.map((dept) => (
@@ -276,20 +252,17 @@ const ContactPage: React.FC = () => {
               <Card>
                 <CardContent className="p-6 text-center">
                   <h4 className="mb-2 font-semibold text-gray-900 text-lg">
-                    {t('contact.faq.title', 'Často kladené otázky')}
+                    {t('contact.faq.title')}
                   </h4>
                   <p className="mb-4 text-gray-600">
-                    {t(
-                      'contact.faq.description',
-                      'Možná najdete odpověď na vaši otázku v našem FAQ'
-                    )}
+                    {t('contact.faq.description')}
                   </p>
                   <Button
                     className="w-full"
                     onClick={handleShowFAQ}
                     variant="outline"
                   >
-                    {t('contact.faq.button', 'Zobrazit FAQ')}
+                    {t('contact.faq.button')}
                   </Button>
                 </CardContent>
               </Card>

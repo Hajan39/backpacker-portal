@@ -51,74 +51,50 @@ const FAQPage: React.FC = () => {
   const faqData: FAQItem[] = [
     {
       id: 'what-is',
-      question: t('faq.general.whatIs', 'What is Backpacker Portal?'),
-      answer: t(
-        'faq.general.whatIsAnswer',
-        'Backpacker Portal is a platform for travelers that connects people looking for jobs, buying and selling vehicles, and building community. The goal is to create a safe and useful environment for backpackers.'
-      ),
+      question: t('faq.general.whatIs'),
+      answer: t('faq.general.whatIsAnswer'),
       category: 'general',
     },
     {
       id: 'how-to-use',
-      question: t('faq.general.howToUse', 'How to use the platform?'),
-      answer: t(
-        'faq.general.howToUseAnswer',
-        'Register, create a profile and start browsing job offers, vehicles or join the community. All features are intuitive and easy to use.'
-      ),
+      question: t('faq.general.howToUse'),
+      answer: t('faq.general.howToUseAnswer'),
       category: 'general',
     },
     {
       id: 'safety',
-      question: t('faq.general.safety', 'Is the platform safe?'),
-      answer: t(
-        'faq.general.safetyAnswer',
-        'Yes, we use Firebase Authentication, GDPR compliance, cookie consent and other security measures. All data is encrypted and protected.'
-      ),
+      question: t('faq.general.safety'),
+      answer: t('faq.general.safetyAnswer'),
       category: 'general',
     },
     {
       id: 'whats-next',
-      question: t('faq.future.whatsNext', 'What features are you planning?'),
-      answer: t(
-        'faq.future.whatsNextAnswer',
-        "We're planning vehicle rental, offline support, dark mode, PWA features, advanced search, AI recommendations and much more. Follow our development roadmap!"
-      ),
+      question: t('faq.future.whatsNext'),
+      answer: t('faq.future.whatsNextAnswer'),
       category: 'future',
     },
     {
       id: 'mobile-app',
-      question: t('faq.future.mobileApp', 'Will there be a mobile app?'),
-      answer: t(
-        'faq.future.mobileAppAnswer',
-        "Yes! We're planning native mobile apps for iOS and Android with push notifications, offline mode and better UX for mobile devices."
-      ),
+      question: t('faq.future.mobileApp'),
+      answer: t('faq.future.mobileAppAnswer'),
       category: 'future',
     },
     {
       id: 'languages',
-      question: t('faq.future.languages', 'What languages do you support?'),
-      answer: t(
-        'faq.future.languagesAnswer',
-        'Currently Czech and English. We plan to add Spanish, German, French and other European languages.'
-      ),
+      question: t('faq.future.languages'),
+      answer: t('faq.future.languagesAnswer'),
       category: 'future',
     },
     {
       id: 'performance',
-      question: t('faq.technical.performance', 'How is performance optimized?'),
-      answer: t(
-        'faq.technical.performanceAnswer',
-        'We use lazy loading, code splitting, virtual scrolling, image optimization, caching and other modern techniques for maximum speed.'
-      ),
+      question: t('faq.technical.performance'),
+      answer: t('faq.technical.performanceAnswer'),
       category: 'technical',
     },
     {
       id: 'tech-stack',
-      question: t('faq.technical.techStack', 'What technologies do you use?'),
-      answer: t(
-        'faq.technical.techStackAnswer',
-        'React 18, TypeScript, TanStack Router, Firebase, Tailwind CSS, Vite and other modern tools for the best performance and developer experience.'
-      ),
+      question: t('faq.technical.techStack'),
+      answer: t('faq.technical.techStackAnswer'),
       category: 'technical',
     },
   ];
@@ -126,11 +102,8 @@ const FAQPage: React.FC = () => {
   const futureFeatures: FutureFeature[] = [
     {
       id: 'vehicle-rental',
-      title: t('faq.features.vehicleRental', 'Půjčování vozidel'),
-      description: t(
-        'faq.features.vehicleRentalDesc',
-        'Rozšíření současného marketu o možnost půjčování vozidel na krátkodobé i dlouhodobé období s pojištěním a rating systémem.'
-      ),
+      title: t('faq.features.vehicleRental'),
+      description: t('faq.features.vehicleRentalDesc'),
       status: 'planned',
       priority: 'high',
       estimatedVersion: 'v2.0',
@@ -138,11 +111,8 @@ const FAQPage: React.FC = () => {
     },
     {
       id: 'offline-support',
-      title: t('faq.features.offlineSupport', 'Offline podpora'),
-      description: t(
-        'faq.features.offlineSupportDesc',
-        'Service Worker pro offline přístup k základním funkcím, synchronizace dat při obnovení připojení.'
-      ),
+      title: t('faq.features.offlineSupport'),
+      description: t('faq.features.offlineSupportDesc'),
       status: 'planned',
       priority: 'medium',
       estimatedVersion: 'v1.8',
@@ -150,11 +120,8 @@ const FAQPage: React.FC = () => {
     },
     {
       id: 'dark-mode',
-      title: t('faq.features.darkMode', 'Dark mode'),
-      description: t(
-        'faq.features.darkModeDesc',
-        'Tmavý režim pro lepší čtení v noci a úsporu baterie na mobilních zařízeních.'
-      ),
+      title: t('faq.features.darkMode'),
+      description: t('faq.features.darkModeDesc'),
       status: 'planned',
       priority: 'medium',
       estimatedVersion: 'v1.7',
@@ -162,11 +129,8 @@ const FAQPage: React.FC = () => {
     },
     {
       id: 'mobile-apps',
-      title: t('faq.features.mobileApps', 'Mobilní aplikace'),
-      description: t(
-        'faq.features.mobileAppsDesc',
-        'Nativní aplikace pro iOS a Android s push notifikacemi a lepším UX.'
-      ),
+      title: t('faq.features.mobileApps'),
+      description: t('faq.features.mobileAppsDesc'),
       status: 'planned',
       priority: 'high',
       estimatedVersion: 'v2.1',
@@ -174,11 +138,8 @@ const FAQPage: React.FC = () => {
     },
     {
       id: 'ai-recommendations',
-      title: t('faq.features.aiRecommendations', 'AI doporučení'),
-      description: t(
-        'faq.features.aiRecommendationsDesc',
-        'Inteligentní doporučení prací, vozidel a cestovatelů na základě uživatelských preferencí a chování.'
-      ),
+      title: t('faq.features.aiRecommendations'),
+      description: t('faq.features.aiRecommendationsDesc'),
       status: 'planned',
       priority: 'low',
       estimatedVersion: 'v2.5',
@@ -186,11 +147,8 @@ const FAQPage: React.FC = () => {
     },
     {
       id: 'advanced-search',
-      title: t('faq.features.advancedSearch', 'Pokročilé vyhledávání'),
-      description: t(
-        'faq.features.advancedSearchDesc',
-        'Full-text search, filtry podle lokace, ceny, dostupnosti a dalších kritérií.'
-      ),
+      title: t('faq.features.advancedSearch'),
+      description: t('faq.features.advancedSearchDesc'),
       status: 'in-progress',
       priority: 'medium',
       estimatedVersion: 'v1.6',
@@ -198,11 +156,8 @@ const FAQPage: React.FC = () => {
     },
     {
       id: 'pwa-features',
-      title: t('faq.features.pwaFeatures', 'PWA funkce'),
-      description: t(
-        'faq.features.pwaFeaturesDesc',
-        'Progressive Web App s instalací na domovskou obrazovku, offline mode a push notifikacemi.'
-      ),
+      title: t('faq.features.pwaFeatures'),
+      description: t('faq.features.pwaFeaturesDesc'),
       status: 'planned',
       priority: 'medium',
       estimatedVersion: 'v1.9',
@@ -210,11 +165,8 @@ const FAQPage: React.FC = () => {
     },
     {
       id: 'multi-language',
-      title: t('faq.features.multiLanguage', 'Vícejazyčnost'),
-      description: t(
-        'faq.features.multiLanguageDesc',
-        'Podpora pro španělštinu, němčinu, francouzštinu a další evropské jazyky.'
-      ),
+      title: t('faq.features.multiLanguage'),
+      description: t('faq.features.multiLanguageDesc'),
       status: 'planned',
       priority: 'low',
       estimatedVersion: 'v2.2',
@@ -228,9 +180,9 @@ const FAQPage: React.FC = () => {
       date: '2024-12-19',
       type: 'feature',
       changes: [
-        'Přidána kompletní patička s FAQ a changelog',
-        'Vylepšena homepage pro vehicle marketplace',
-        'Přidány překlady pro všechny nové funkce',
+        'Added complete footer with FAQ and changelog',
+        'Improved homepage for vehicle marketplace',
+        'Added translations for all new features',
       ],
     },
     {
@@ -238,9 +190,9 @@ const FAQPage: React.FC = () => {
       date: '2024-12-18',
       type: 'feature',
       changes: [
-        'Implementován GDPR compliance systém',
-        'Přidán cookie banner a privacy settings',
-        'Vytvořen community feedback systém',
+        'Implemented GDPR compliance system',
+        'Added cookie banner and privacy settings',
+        'Created community feedback system',
       ],
     },
     {
@@ -248,9 +200,9 @@ const FAQPage: React.FC = () => {
       date: '2024-12-17',
       type: 'feature',
       changes: [
-        'Přidán virtual scrolling pro dlouhé seznamy',
-        'Implementováno lazy loading pro všechny routes',
-        'Optimalizován bundle size s code splitting',
+        'Added virtual scrolling for long lists',
+        'Implemented lazy loading for all routes',
+        'Optimized bundle size with code splitting',
       ],
     },
     {
@@ -258,9 +210,9 @@ const FAQPage: React.FC = () => {
       date: '2024-12-16',
       type: 'feature',
       changes: [
-        'Přidán file upload systém s validací',
-        'Implementováno image optimization',
-        'Vytvořen malware scanner service',
+        'Added file upload system with validation',
+        'Implemented image optimization',
+        'Created malware scanner service',
       ],
     },
     {
@@ -268,9 +220,9 @@ const FAQPage: React.FC = () => {
       date: '2024-12-15',
       type: 'feature',
       changes: [
-        'Přidán vehicle marketplace',
-        'Implementován job management systém',
-        'Vytvořena komunita a messaging',
+        'Added vehicle marketplace',
+        'Implemented job management system',
+        'Created community and messaging',
       ],
     },
     {
@@ -278,9 +230,9 @@ const FAQPage: React.FC = () => {
       date: '2024-12-14',
       type: 'feature',
       changes: [
-        'První veřejná verze Backpacker Portal',
-        'Základní autentifikace a uživatelské profily',
-        'Firebase backend a hosting',
+        'First public version of Backpacker Portal',
+        'Basic authentication and user profiles',
+        'Firebase backend and hosting',
       ],
     },
   ];
@@ -333,13 +285,10 @@ const FAQPage: React.FC = () => {
           {/* Header */}
           <div className="mb-12 text-center">
             <h1 className="mb-4 font-bold text-4xl text-gray-900 md:text-5xl">
-              {t('faq.page.title', 'FAQ & Plány')}
+              {t('faq.page.title')}
             </h1>
             <p className="mx-auto max-w-3xl text-gray-600 text-xl">
-              {t(
-                'faq.page.subtitle',
-                'Odpovědi na často kladené otázky a přehled plánovaných funkcí pro Backpacker Portal'
-              )}
+              {t('faq.page.subtitle')}
             </p>
           </div>
 
@@ -349,12 +298,12 @@ const FAQPage: React.FC = () => {
               {[
                 {
                   key: 'general',
-                  label: t('faq.categories.general', 'Obecné'),
+                  label: t('faq.categories.general'),
                 },
-                { key: 'future', label: t('faq.categories.future', 'Budoucí') },
+                { key: 'future', label: t('faq.categories.future') },
                 {
                   key: 'technical',
-                  label: t('faq.categories.technical', 'Technické'),
+                  label: t('faq.categories.technical'),
                 },
               ].map((category) => (
                 <button
@@ -402,13 +351,10 @@ const FAQPage: React.FC = () => {
           <div className="mb-16">
             <div className="mb-8 text-center">
               <h2 className="mb-4 font-bold text-3xl text-gray-900">
-                {t('faq.futureFeatures.title', 'Plánované funkce')}
+                {t('faq.futureFeatures.title')}
               </h2>
               <p className="mx-auto max-w-2xl text-gray-600 text-xl">
-                {t(
-                  'faq.futureFeatures.subtitle',
-                  'Co připravujeme pro budoucí verze Backpacker Portal'
-                )}
+                {t('faq.futureFeatures.subtitle')}
               </p>
             </div>
 
@@ -430,17 +376,14 @@ const FAQPage: React.FC = () => {
                             feature.status
                           )}`}
                         >
-                          {t(`faq.status.${feature.status}`, feature.status)}
+                          {t(`faq.status.${feature.status}`)}
                         </span>
                         <span
                           className={`rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(
                             feature.priority
                           )}`}
                         >
-                          {t(
-                            `faq.priority.${feature.priority}`,
-                            feature.priority
-                          )}
+                          {t(`faq.priority.${feature.priority}`)}
                         </span>
                       </div>
                     </div>
@@ -450,7 +393,7 @@ const FAQPage: React.FC = () => {
                   </p>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-gray-500">
-                      {t('faq.features.estimatedVersion', 'Verze')}:{' '}
+                      {t('faq.features.estimatedVersion')}:{' '}
                       {feature.estimatedVersion}
                     </span>
                     <Clock className="h-4 w-4 text-gray-400" />
@@ -468,7 +411,7 @@ const FAQPage: React.FC = () => {
               size="lg"
             >
               <History className="mr-2 h-5 w-5" />
-              {t('faq.viewChangelog', 'Zobrazit Changelog')}
+              {t('faq.viewChangelog')}
             </Button>
           </div>
 
@@ -494,7 +437,7 @@ const FAQPage: React.FC = () => {
                           entry.type
                         )}`}
                       >
-                        {t(`faq.changelog.${entry.type}`, entry.type)}
+                        {t(`faq.changelog.${entry.type}`)}
                       </span>
                     </div>
                     <span className="text-gray-500 text-sm">{entry.date}</span>
