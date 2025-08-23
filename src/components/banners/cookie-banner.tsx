@@ -48,17 +48,29 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
   > | null => {
     try {
       const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
+      console.log('Loading consents from localStorage with key:', storageKey);
       const stored = localStorage.getItem(storageKey);
       if (stored) {
+        console.log('Found stored data:', stored);
         const data = JSON.parse(stored);
         // Check if the stored data is recent (within 30 days)
         const storedDate = new Date(data.timestamp);
         const thirtyDaysAgo = new Date();
         thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - THIRTY_DAYS);
 
+        console.log(
+          'Stored date:',
+          storedDate,
+          'Thirty days ago:',
+          thirtyDaysAgo
+        );
         if (storedDate > thirtyDaysAgo && data.consents) {
+          console.log('Returning valid local consents:', data.consents);
           return data.consents;
         }
+        console.log('Stored consents are too old or invalid');
+      } else {
+        console.log('No stored data found for key:', storageKey);
       }
     } catch (error) {
       console.error('Failed to load consents from localStorage:', error);
@@ -67,38 +79,80 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
   }, [currentUser]);
 
   const checkExistingConsents = useCallback(async () => {
-    if (!currentUser) {
-      // Show banner for non-authenticated users
-      setIsVisible(true);
+    // First check localStorage for any existing consents
+    const localConsents = loadConsentsLocally();
+
+    if (localConsents) {
+      console.log('Found locally stored consents:', localConsents);
+      setConsents(localConsents);
+
+      // If we have local consents, don't show banner
+      setIsVisible(false);
       return;
     }
 
-    try {
-      const hasConsented = await gdprService.hasConsent(
-        currentUser.uid,
-        'cookies'
-      );
-      if (!hasConsented) {
-        // Check if there are locally stored consents
+    if (currentUser) {
+      try {
+        const hasConsented = await gdprService.hasConsent(
+          currentUser.uid,
+          'cookies'
+        );
+        if (hasConsented) {
+          // User has consented, don't show banner
+          setIsVisible(false);
+        } else {
+          // Check if there are locally stored consents
+          const localConsents = loadConsentsLocally();
+          if (localConsents) {
+            console.log(
+              'Found locally stored consents after error:',
+              localConsents
+            );
+            setConsents(localConsents);
+            setIsVisible(false);
+          } else {
+            setIsVisible(true);
+          }
+        }
+      } catch (_error) {
+        // If there's an error, check for local consents and show banner
         const localConsents = loadConsentsLocally();
         if (localConsents) {
-          console.log('Found locally stored consents:', localConsents);
+          console.log(
+            'Found locally stored consents after error:',
+            localConsents
+          );
           setConsents(localConsents);
+          setIsVisible(false);
+        } else {
+          setIsVisible(true);
         }
-        setIsVisible(true);
       }
-    } catch (_error) {
-      // If there's an error, check for local consents and show banner
-      const localConsents = loadConsentsLocally();
-      if (localConsents) {
-        console.log(
-          'Found locally stored consents after error:',
-          localConsents
-        );
-        setConsents(localConsents);
-      }
-      setIsVisible(true);
+      return;
     }
+
+    // For non-authenticated users, check if they have anonymous consents
+    const anonymousConsents = localStorage.getItem('cookie_consents_anonymous');
+    if (anonymousConsents) {
+      try {
+        const data = JSON.parse(anonymousConsents);
+        const storedDate = new Date(data.timestamp);
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - THIRTY_DAYS);
+
+        if (storedDate > thirtyDaysAgo && data.consents) {
+          console.log('Found anonymous consents:', data.consents);
+          setConsents(data.consents);
+          setIsVisible(false);
+          return;
+        }
+      } catch (error) {
+        console.error('Failed to parse anonymous consents:', error);
+      }
+    }
+
+    // Show banner for non-authenticated users without consents
+    setIsVisible(true);
   }, [currentUser, loadConsentsLocally]);
 
   useEffect(() => {
@@ -116,8 +170,14 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
           timestamp: new Date().toISOString(),
           userId: currentUser?.uid || 'anonymous',
         };
+        console.log('Storing consents locally with key:', storageKey);
+        console.log('Consent data to store:', consentData);
         localStorage.setItem(storageKey, JSON.stringify(consentData));
-        console.log('Consents stored locally as fallback:', consentData);
+        console.log('Consents stored locally successfully');
+
+        // Verify storage
+        const stored = localStorage.getItem(storageKey);
+        console.log('Verification - stored data:', stored);
       } catch (error) {
         console.error('Failed to store consents locally:', error);
       }
@@ -306,6 +366,14 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
     };
     setConsents(essentialOnly);
 
+    // Store locally first for immediate effect
+    if (!currentUser) {
+      storeConsentsLocally(essentialOnly);
+      setIsVisible(false);
+      onConsentChange?.(essentialOnly);
+      return;
+    }
+
     // Try to save to database, but don't block the user if it fails
     handleSaveConsents(essentialOnly).catch((error) => {
       console.warn(
@@ -316,7 +384,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       setIsVisible(false);
       onConsentChange?.(essentialOnly);
     });
-  }, [handleSaveConsents, onConsentChange]);
+  }, [currentUser, handleSaveConsents, onConsentChange, storeConsentsLocally]);
 
   const handleAcceptAll = useCallback(() => {
     const allAccepted = {
@@ -333,6 +401,14 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
     };
     setConsents(allAccepted);
 
+    // Store locally first for immediate effect
+    if (!currentUser) {
+      storeConsentsLocally(allAccepted);
+      setIsVisible(false);
+      onConsentChange?.(allAccepted);
+      return;
+    }
+
     // Try to save to database, but don't block the user if it fails
     handleSaveConsents(allAccepted).catch((error) => {
       console.warn(
@@ -343,7 +419,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       setIsVisible(false);
       onConsentChange?.(allAccepted);
     });
-  }, [handleSaveConsents, onConsentChange]);
+  }, [currentUser, handleSaveConsents, onConsentChange, storeConsentsLocally]);
 
   // Retry saving failed consents
   const retryFailedConsents = useCallback(async () => {
@@ -524,6 +600,35 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
                     <Settings className="mr-2 h-4 w-4" />
                     {t('gdpr.cookieBanner.customize', 'Customize')}
                   </Button>
+                  {import.meta.env.DEV && (
+                    <Button
+                      onClick={() => {
+                        console.log('=== DEBUG INFO ===');
+                        console.log('Current user:', currentUser);
+                        console.log(
+                          'Local storage keys:',
+                          Object.keys(localStorage)
+                        );
+                        console.log(
+                          'Cookie consents anonymous:',
+                          localStorage.getItem('cookie_consents_anonymous')
+                        );
+                        if (currentUser) {
+                          console.log(
+                            'Cookie consents user:',
+                            localStorage.getItem(
+                              `cookie_consents_${currentUser.uid}`
+                            )
+                          );
+                        }
+                        console.log('==================');
+                      }}
+                      size="sm"
+                      variant="outline"
+                    >
+                      Debug
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>

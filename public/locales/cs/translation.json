@@ -73,10 +73,12 @@
   },
   "homepage": {
     "hero": {
+      "badge": "Backpacker Portal",
       "title": "Backpacker Portal",
       "subtitle": "Platforma pro cestovatele - práce, nákup a prodej vozidel, komunita",
       "getStarted": "Najít práci",
       "learnMore": "Nakupovat vozidla",
+      "exploreJobs": "Procházet práce",
       "guestPrompt": "Chcete více možností?",
       "guestSignUp": "Registrovat se zdarma"
     },
@@ -107,6 +109,10 @@
         "title": "Feedback",
         "description": "Podělte se o své zkušenosti",
         "cta": "Přidat"
+      },
+      "messaging": {
+        "title": "Zprávy",
+        "description": "Komunikujte s ostatními cestovateli"
       }
     },
     "marketplace": {
@@ -144,7 +150,75 @@
     },
     "cta": {
       "title": "Začněte hned",
-      "subtitle": "Práce, nákup vozidel nebo připojení ke komunitě"
+      "subtitle": "Práce, nákup vozidel nebo připojení ke komunitě",
+      "jobs": {
+        "title": "Práce",
+        "description": "Najděte práci při cestování po celém světě",
+        "button": "Procházet nabídky"
+      },
+      "vehicles": {
+        "title": "Vozidla",
+        "description": "Nakupujte a prodávejte vozidla pro cestování",
+        "button": "Procházet vozidla"
+      },
+      "community": {
+        "title": "Komunita",
+        "description": "Spojte se s ostatními cestovateli",
+        "button": "Připojit se"
+      }
+    },
+    "stats": {
+      "title": "Naše čísla",
+      "subtitle": "Statistiky platformy",
+      "users": {
+        "label": "Uživatelů"
+      },
+      "jobs": {
+        "label": "Pracovních nabídek"
+      },
+      "vehicles": {
+        "label": "Vozidel"
+      },
+      "countries": {
+        "label": "Zemí"
+      }
+    },
+    "values": {
+      "title": "Naše hodnoty",
+      "subtitle": "Co nás odlišuje",
+      "trust": {
+        "title": "Důvěra",
+        "description": "Bezpečná a ověřená komunita cestovatelů"
+      },
+      "global": {
+        "title": "Globální dosah",
+        "description": "Příležitosti po celém světě"
+      },
+      "quality": {
+        "title": "Kvalita",
+        "description": "Pouze ověřené a kvalitní nabídky"
+      }
+    },
+    "testimonials": {
+      "title": "Co říkají cestovatelé",
+      "subtitle": "Zkušenosti našich uživatelů",
+      "sarah": {
+        "location": "Austrálie",
+        "text": "BackpackerPortal mi pomohl najít práci v Austrálii. Skvělá platforma pro cestovatele!"
+      },
+      "miguel": {
+        "location": "Španělsko",
+        "text": "Koupil jsem si van přes platformu. Všechno proběhlo bezpečně a rychle."
+      },
+      "emma": {
+        "location": "Nizozemsko",
+        "text": "Spojila jsem se s úžasnou komunitou cestovatelů. Doporučuji všem!"
+      }
+    },
+    "finalCta": {
+      "title": "Začněte svou cestu",
+      "subtitle": "Připojte se k BackpackerPortal a objevte svět nových možností",
+      "button": "Začít nyní"
     }
   },
   "community": {

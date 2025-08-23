@@ -70,19 +70,6 @@ vi.mock('import.meta.env', () => ({
   PROD: true,
 }));
 
-// Mock react-helmet-async
-vi.mock('react-helmet-async', () => ({
-  Helmet: ({ children }: { children: unknown }) => {
-    const div = document.createElement('div');
-    div.setAttribute('data-testid', 'helmet');
-    if (children) {
-      div.appendChild(children as Node);
-    }
-    return div;
-  },
-  HelmetProvider: ({ children }: { children: unknown }) => children,
-}));
-
 // Mock Sentry
 vi.mock('@settings/sentry', () => ({
   initSentry: vi.fn(),

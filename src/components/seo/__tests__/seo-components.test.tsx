@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-// Mock react-helmet-async
 import { describe, expect, it, vi } from 'vitest';
 import { Breadcrumbs } from '../breadcrumbs';
 import { SEOHead } from '../seo-head';
@@ -8,12 +7,6 @@ import {
   JobStructuredData,
   OrganizationStructuredData,
 } from '../structured-data';
-
-vi.mock('react-helmet-async', () => ({
-  Helmet: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="helmet">{children}</div>
-  ),
-}));
 
 // Mock @tanstack/react-router
 vi.mock('@tanstack/react-router', () => ({
@@ -26,7 +19,7 @@ vi.mock('@tanstack/react-router', () => ({
 
 describe('SEO Components', () => {
   describe('SEOHead', () => {
-    it('renders with basic props', () => {
+    it('updates document title and meta tags', () => {
       render(
         <SEOHead
           description="Test description"
@@ -35,10 +28,12 @@ describe('SEO Components', () => {
         />
       );
 
-      expect(screen.getByTestId('helmet')).toBeInTheDocument();
+      expect(document.title).toBe('Test Page | Backpacker Portal');
+      expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', 'Test description');
+      expect(document.querySelector('meta[name="keywords"]')).toHaveAttribute('content', 'backpacker,travel,jobs,vehicles,community,test,seo');
     });
 
-    it('renders with all optional props', () => {
+    it('updates document title and meta tags with all optional props', () => {
       render(
         <SEOHead
           author="Test Author"
@@ -57,7 +52,10 @@ describe('SEO Components', () => {
         />
       );
 
-      expect(screen.getByTestId('helmet')).toBeInTheDocument();
+      expect(document.title).toBe('Test Page | Backpacker Portal');
+      expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', 'Test description');
+      expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute('content', 'Test Page | Backpacker Portal');
+      expect(document.querySelector('meta[property="og:type"]')).toHaveAttribute('content', 'article');
     });
   });
 

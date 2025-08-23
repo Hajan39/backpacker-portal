@@ -75,10 +75,12 @@
   },
   "homepage": {
     "hero": {
+      "badge": "Backpacker Portal",
       "title": "Backpacker Portal",
       "subtitle": "Platform for travelers - jobs, vehicle buying and selling, community",
       "getStarted": "Find Jobs",
       "learnMore": "Buy Vehicles",
+      "exploreJobs": "Browse Jobs",
       "guestPrompt": "Want more options?",
       "guestSignUp": "Sign up for free"
     },
@@ -109,6 +111,10 @@
         "title": "Feedback",
         "description": "Share your experiences",
         "cta": "Add"
+      },
+      "messaging": {
+        "title": "Messages",
+        "description": "Communicate with other travelers"
       },
       "guest": {
         "title": "More Options",
@@ -157,8 +163,76 @@
     "cta": {
       "title": "Get Started Now",
       "subtitle": "Jobs, vehicle buying or joining the community",
+      "jobs": {
+        "title": "Jobs",
+        "description": "Find work while traveling around the world",
+        "button": "Browse Offers"
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "description": "Buy and sell vehicles for travel",
+        "button": "Browse Vehicles"
+      },
+      "community": {
+        "title": "Community",
+        "description": "Connect with other travelers",
+        "button": "Join"
+      },
       "guestPrompt": "Want more options?",
       "guestSignUp": "Register for free"
+    },
+    "stats": {
+      "title": "Our Numbers",
+      "subtitle": "Platform statistics",
+      "users": {
+        "label": "Users"
+      },
+      "jobs": {
+        "label": "Job Offers"
+      },
+      "vehicles": {
+        "label": "Vehicles"
+      },
+      "countries": {
+        "label": "Countries"
+      }
+    },
+    "values": {
+      "title": "Our Values",
+      "subtitle": "What makes us different",
+      "trust": {
+        "title": "Trust",
+        "description": "Safe and verified community of travelers"
+      },
+      "global": {
+        "title": "Global Reach",
+        "description": "Opportunities around the world"
+      },
+      "quality": {
+        "title": "Quality",
+        "description": "Only verified and quality offers"
+      }
+    },
+    "testimonials": {
+      "title": "What Travelers Say",
+      "subtitle": "Experiences of our users",
+      "sarah": {
+        "location": "Australia",
+        "text": "BackpackerPortal helped me find work in Australia. Great platform for travelers!"
+      },
+      "miguel": {
+        "location": "Spain",
+        "text": "I bought a van through the platform. Everything went safely and quickly."
+      },
+      "emma": {
+        "location": "Netherlands",
+        "text": "I connected with an amazing community of travelers. I recommend it to everyone!"
+      }
+    },
+    "finalCta": {
+      "title": "Start Your Journey",
+      "subtitle": "Join BackpackerPortal and discover a world of new opportunities",
+      "button": "Start Now"
     }
   },
   "common": {

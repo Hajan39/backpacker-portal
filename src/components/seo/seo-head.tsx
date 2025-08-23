@@ -1,5 +1,5 @@
 import type React from 'react';
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 
 export type SEOHeadProps = {
   title: string;
@@ -55,83 +55,143 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     ? ogImage
     : `https://backpackerportal.com${ogImage}`;
 
-  return (
-    <Helmet>
-      {/* Basic Meta Tags */}
-      <title>{fullTitle}</title>
-      <meta content={fullDescription} name="description" />
-      <meta content={fullKeywords} name="keywords" />
-      <meta content={author || 'Backpacker Portal'} name="author" />
-      <meta
-        content={`${noIndex ? 'noindex' : 'index'}, ${noFollow ? 'nofollow' : 'follow'}`}
-        name="robots"
-      />
+  useEffect(() => {
+    // Update document title
+    document.title = fullTitle;
 
-      {/* Canonical URL */}
-      {canonicalUrl && <link href={canonicalUrl} rel="canonical" />}
+    // Update or create meta tags
+    const updateMetaTag = (
+      name: string,
+      content: string,
+      property?: string
+    ) => {
+      const selector = property
+        ? `meta[property="${property}"]`
+        : `meta[name="${name}"]`;
+      let meta = document.querySelector(selector) as HTMLMetaElement;
 
-      {/* Open Graph Meta Tags */}
-      <meta content={fullTitle} property="og:title" />
-      <meta content={fullDescription} property="og:description" />
-      <meta content={ogType} property="og:type" />
-      <meta content={ogImageUrl} property="og:image" />
-      <meta content="1200" property="og:image:width" />
-      <meta content="630" property="og:image:height" />
-      <meta content={title} property="og:image:alt" />
-      <meta content={canonicalUrl || window.location.href} property="og:url" />
-      <meta content="Backpacker Portal" property="og:site_name" />
-      <meta content="en_US" property="og:locale" />
+      if (!meta) {
+        meta = document.createElement('meta');
+        if (property) {
+          meta.setAttribute('property', property);
+        } else {
+          meta.setAttribute('name', name);
+        }
+        document.head.appendChild(meta);
+      }
 
-      {/* Twitter Card Meta Tags */}
-      <meta content="summary_large_image" name="twitter:card" />
-      <meta content={fullTitle} name="twitter:title" />
-      <meta content={fullDescription} name="twitter:description" />
-      <meta content={ogImageUrl} name="twitter:image" />
-      <meta content={title} name="twitter:image:alt" />
-      <meta content="@backpackerportal" name="twitter:site" />
+      meta.setAttribute('content', content);
+    };
 
-      {/* Article specific meta tags */}
-      {ogType === 'article' && (
-        <>
-          {author && <meta content={author} property="article:author" />}
-          {publishedTime && (
-            <meta content={publishedTime} property="article:published_time" />
-          )}
-          {modifiedTime && (
-            <meta content={modifiedTime} property="article:modified_time" />
-          )}
-          {section && <meta content={section} property="article:section" />}
-          {tags.map((tag) => (
-            <meta content={tag} key={tag} property="article:tag" />
-          ))}
-        </>
-      )}
+    // Basic Meta Tags
+    updateMetaTag('description', fullDescription);
+    updateMetaTag('keywords', fullKeywords);
+    updateMetaTag('author', author || 'Backpacker Portal');
+    updateMetaTag(
+      'robots',
+      `${noIndex ? 'noindex' : 'index'}, ${noFollow ? 'nofollow' : 'follow'}`
+    );
 
-      {/* Structured Data */}
-      {structuredData && (
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      )}
+    // Open Graph Meta Tags
+    updateMetaTag('og:title', fullTitle, 'og:title');
+    updateMetaTag('og:description', fullDescription, 'og:description');
+    updateMetaTag('og:type', ogType, 'og:type');
+    updateMetaTag('og:image', ogImageUrl, 'og:image');
+    updateMetaTag('og:image:width', '1200', 'og:image:width');
+    updateMetaTag('og:image:height', '630', 'og:image:height');
+    updateMetaTag('og:image:alt', title, 'og:image:alt');
+    updateMetaTag('og:url', canonicalUrl || window.location.href, 'og:url');
+    updateMetaTag('og:site_name', 'Backpacker Portal', 'og:site_name');
+    updateMetaTag('og:locale', 'en_US', 'og:locale');
 
-      {/* Additional SEO Meta Tags */}
-      <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-      <meta content="#0f766e" name="theme-color" />
-      <meta content="#0f766e" name="msapplication-TileColor" />
+    // Twitter Card Meta Tags
+    updateMetaTag('twitter:card', 'summary_large_image', 'twitter:card');
+    updateMetaTag('twitter:title', fullTitle, 'twitter:title');
+    updateMetaTag(
+      'twitter:description',
+      fullDescription,
+      'twitter:description'
+    );
+    updateMetaTag('twitter:image', ogImageUrl, 'twitter:image');
+    updateMetaTag('twitter:image:alt', title, 'twitter:image:alt');
+    updateMetaTag('twitter:site', '@backpackerportal', 'twitter:site');
 
-      {/* Preconnect to external domains for performance */}
-      <link href="https://fonts.googleapis.com" rel="preconnect" />
-      <link
-        crossOrigin="anonymous"
-        href="https://fonts.gstatic.com"
-        rel="preconnect"
-      />
-      <link href="https://firebaseapp.com" rel="preconnect" />
+    // Article specific meta tags
+    if (ogType === 'article') {
+      if (author) {
+        updateMetaTag('article:author', author, 'article:author');
+      }
+      if (publishedTime) {
+        updateMetaTag(
+          'article:published_time',
+          publishedTime,
+          'article:published_time'
+        );
+      }
+      if (modifiedTime) {
+        updateMetaTag(
+          'article:modified_time',
+          modifiedTime,
+          'article:modified_time'
+        );
+      }
+      if (section) {
+        updateMetaTag('article:section', section, 'article:section');
+      }
+      tags.forEach((tag) => {
+        updateMetaTag('article:tag', tag, 'article:tag');
+      });
+    }
 
-      {/* Favicon and app icons */}
-      <link href="/favicon.png" rel="icon" sizes="32x32" type="image/png" />
-      <link href="/favicon.png" rel="icon" sizes="16x16" type="image/png" />
-      <link href="/favicon.png" rel="apple-touch-icon" sizes="180x180" />
-    </Helmet>
-  );
+    // Canonical URL
+    if (canonicalUrl) {
+      let canonical = document.querySelector(
+        'link[rel="canonical"]'
+      ) as HTMLLinkElement;
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', canonicalUrl);
+    }
+
+    // Structured Data
+    if (structuredData) {
+      let script = document.querySelector(
+        'script[type="application/ld+json"]'
+      ) as HTMLScriptElement;
+      if (!script) {
+        script = document.createElement('script');
+        script.setAttribute('type', 'application/ld+json');
+        document.head.appendChild(script);
+      }
+      script.textContent = JSON.stringify(structuredData);
+    }
+
+    // Cleanup function
+    return () => {
+      // Reset title to default when component unmounts
+      document.title = 'Backpacker Portal';
+    };
+  }, [
+    fullTitle,
+    fullDescription,
+    fullKeywords,
+    ogImageUrl,
+    canonicalUrl,
+    structuredData,
+    ogType,
+    author,
+    publishedTime,
+    modifiedTime,
+    section,
+    tags,
+    noIndex,
+    noFollow,
+    title,
+  ]);
+
+  // This component doesn't render anything visible
+  return null;
 };
