@@ -2,23 +2,36 @@ import { useAuth } from '@contexts/auth/auth-context';
 import { VehiclesService } from '@services/vehicles/vehicles-service';
 import { Link } from '@tanstack/react-router';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Vehicle, VehicleListing } from '@/types/vehicles';
+import type { Vehicle, VehicleListing, VehicleCondition } from '@/types/vehicles';
 import { canCreate, canInteract } from '@/utils/auth-utils';
 import { VehiclesPageSEO } from '../seo/seo-wrapper';
+import VehicleCard from '../vehicles/vehicle-card';
+import VehiclesFilters from '../vehicles/vehicles-filters';
+import { Search, Filter as FilterIcon } from 'lucide-react';
 
-// Constants for magic numbers
-const MAX_THUMBNAIL_PHOTOS = 5;
+type Filters = {
+  make?: string;
+  model?: string;
+  year?: string;
+  priceMin?: string;
+  priceMax?: string;
+  location?: string;
+  condition?: VehicleCondition;
+};
 
 const VehiclesMarketPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const [listings, setListings] = useState<VehicleListing[]>([]);
-  const [vehicleById, setVehicleById] = useState<
-    Record<string, Vehicle | null>
-  >({});
+  const [listingsWithVehicles, setListingsWithVehicles] = useState<
+    { listing: VehicleListing; vehicle: Vehicle }[]
+  >([]);
   const [loading, setLoading] = useState(true);
+  const [filters, setFilters] = useState<Filters>({});
+  const [sortBy, setSortBy] = useState('newest');
+  const [showFilters, setShowFilters] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Check if user can create vehicles
   const canCreateVehicles = canCreate(currentUser);
@@ -26,34 +39,99 @@ const VehiclesMarketPage: React.FC = () => {
   // Check if user can interact with vehicles
   const canInteractWithVehicles = canInteract(currentUser);
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const data = await VehiclesService.getActiveListings();
-        setListings(data);
-        // Load related vehicles for thumbnails
-        const entries = await Promise.all(
-          data.map(async (l) => {
-            const v = await VehiclesService.getVehicleById(l.vehicleId);
-            return [l.vehicleId, v] as const;
-          })
-        );
-        const map: Record<string, Vehicle | null> = {};
-        for (const [vid, v] of entries) {
-          map[vid] = v;
-        }
-        setVehicleById(map);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
+  const loadVehicles = useCallback(async () => {
+    try {
+      const data = await VehiclesService.getActiveListingsWithVehicles();
+      setListingsWithVehicles(data);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    loadVehicles();
+  }, [loadVehicles]);
+
+  const handleFilterChange = (key: string, value: string) => {
+    setFilters(prev => ({
+      ...prev,
+      [key]: value || undefined
+    }));
+  };
+
+  const handleSortChange = (newSortBy: string) => {
+    setSortBy(newSortBy);
+  };
+
+  const handleClearFilters = () => {
+    setFilters({});
+    setSearchQuery('');
+  };
+
+  const filteredAndSortedListings = listingsWithVehicles
+    .filter(({ listing, vehicle }) => {
+      // Search query filter
+      if (searchQuery) {
+        const searchLower = searchQuery.toLowerCase();
+        const matchesSearch = 
+          vehicle.title.toLowerCase().includes(searchLower) ||
+          vehicle.make.toLowerCase().includes(searchLower) ||
+          vehicle.model.toLowerCase().includes(searchLower) ||
+          vehicle.location.toLowerCase().includes(searchLower) ||
+          vehicle.description.toLowerCase().includes(searchLower);
+        if (!matchesSearch) {
+          return false;
+        }
+      }
+
+      // Apply filters
+      if (filters.make && !vehicle.make.toLowerCase().includes(filters.make.toLowerCase())) {
+        return false;
+      }
+      if (filters.model && !vehicle.model.toLowerCase().includes(filters.model.toLowerCase())) {
+        return false;
+      }
+      if (filters.year && vehicle.year.toString() !== filters.year) {
+        return false;
+      }
+      if (filters.priceMin && listing.price < parseInt(filters.priceMin, 10)) {
+        return false;
+      }
+      if (filters.priceMax && listing.price > parseInt(filters.priceMax, 10)) {
+        return false;
+      }
+      if (filters.location && !vehicle.location.toLowerCase().includes(filters.location.toLowerCase())) {
+        return false;
+      }
+      if (filters.condition && vehicle.condition !== filters.condition) {
+        return false;
+      }
+
+      return true;
+    })
+    .sort((a, b) => {
+      switch (sortBy) {
+        case 'newest':
+          return b.vehicle.createdAt.toMillis() - a.vehicle.createdAt.toMillis();
+        case 'oldest':
+          return a.vehicle.createdAt.toMillis() - b.vehicle.createdAt.toMillis();
+        case 'priceLow':
+          return a.listing.price - b.listing.price;
+        case 'priceHigh':
+          return b.listing.price - a.listing.price;
+        case 'mileageLow':
+          return a.vehicle.mileageKm - b.vehicle.mileageKm;
+        case 'mileageHigh':
+          return b.vehicle.mileageKm - a.vehicle.mileageKm;
+        default:
+          return 0;
+      }
+    });
 
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 py-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
@@ -68,90 +146,117 @@ const VehiclesMarketPage: React.FC = () => {
   return (
     <VehiclesPageSEO>
       <div className="min-h-screen bg-gray-50 py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex items-center justify-between">
-            <h1 className="font-semibold text-2xl text-gray-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="mb-8 text-center">
+            <h1 className="mb-4 text-4xl font-bold text-gray-900">
               {t('vehicles.market.title', 'Vehicle Market')}
             </h1>
-            {canCreateVehicles && (
-              <Link
-                className="inline-flex items-center rounded-md bg-primary-500 px-4 py-2 text-white hover:bg-primary-600"
-                to="/vehicles/create"
+            <p className="mx-auto max-w-2xl text-lg text-gray-600">
+              {t('vehicles.market.subtitle', 'Discover the perfect vehicle for your travels')}
+            </p>
+          </div>
+
+          {/* Search and Actions Bar */}
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            {/* Search Bar */}
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+              <input
+                className="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                placeholder={t('vehicles.market.search.placeholder', 'Search vehicles...')}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <button
+                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                onClick={() => setShowFilters(!showFilters)}
+                type="button"
               >
-                {t('vehicles.actions.create', 'Add vehicle')}
-              </Link>
+                <FilterIcon className="h-4 w-4" />
+                {t('vehicles.market.filters.title', 'Filters')}
+              </button>
+              {canCreateVehicles && (
+                <Link
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  to="/vehicles/create"
+                >
+                  {t('vehicles.actions.create', 'Add vehicle')}
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* Filters */}
+          {showFilters && (
+            <div className="mb-6">
+              <VehiclesFilters
+                filters={filters}
+                sortBy={sortBy}
+                onFilterChange={handleFilterChange}
+                onSortChange={handleSortChange}
+                onClearFilters={handleClearFilters}
+              />
+            </div>
+          )}
+
+          {/* Debug Info */}
+          <div className="mb-4 rounded-lg bg-blue-50 p-4 text-sm text-blue-800">
+            <p><strong>Debug Info:</strong></p>
+            <p>Total listings with vehicles: {listingsWithVehicles.length}</p>
+            <p>Filtered results: {filteredAndSortedListings.length}</p>
+            <p>Loading: {loading ? 'Yes' : 'No'}</p>
+          </div>
+
+          {/* Results Count */}
+          <div className="mb-6 flex items-center justify-between">
+            <p className="text-sm text-gray-600">
+              {t('vehicles.market.results', 'Showing {{count}} vehicles', { 
+                count: filteredAndSortedListings.length 
+              })}
+            </p>
+            {Object.values(filters).some(Boolean) && (
+              <button
+                className="text-sm text-primary-600 hover:text-primary-700"
+                onClick={handleClearFilters}
+                type="button"
+              >
+                {t('vehicles.market.filters.clearAll', 'Clear all filters')}
+              </button>
             )}
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {listings.map((listing) => {
-              const vehicle = vehicleById[listing.vehicleId];
-              const photos = vehicle?.photos ?? [];
-              const mainPhoto = photos[0];
-              return (
-                <div
-                  className="rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md"
+
+          {/* Vehicles Grid */}
+          {filteredAndSortedListings.length > 0 ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredAndSortedListings.map(({ listing, vehicle }) => (
+                <VehicleCard
                   key={listing.id}
-                >
-                  {mainPhoto && (
-                    <img
-                      alt={vehicle?.title ?? 'Vehicle'}
-                      className="mb-3 aspect-video w-full rounded-md object-cover"
-                      height={200}
-                      src={mainPhoto}
-                      width={400}
-                    />
-                  )}
-                  <div className="flex items-start justify-between">
-                    <div className="font-medium text-gray-900 text-lg">
-                      {listing.currency} {listing.price.toLocaleString()}
-                    </div>
-                    <span className="rounded-full bg-primary-100 px-2 py-0.5 font-medium text-primary-800 text-xs">
-                      {listing.status}
-                    </span>
-                  </div>
-                  <div className="mt-2 text-gray-600 text-sm">
-                    {vehicle?.title ??
-                      t('vehicles.market.listingId', 'Listing')}
-                    : {listing.id}
-                  </div>
-                  {photos.length > 1 && (
-                    <div className="mt-3 flex gap-2">
-                      {photos.slice(1, MAX_THUMBNAIL_PHOTOS).map((p) => (
-                        <img
-                          alt="thumb"
-                          className="h-12 w-16 rounded object-cover ring-1 ring-gray-200"
-                          height={48}
-                          key={p}
-                          src={p}
-                          width={64}
-                        />
-                      ))}
-                    </div>
-                  )}
-                  {vehicle && (
-                    <div className="mt-4">
-                      {canInteractWithVehicles ? (
-                        <Link
-                          className="inline-flex w-full items-center justify-center rounded-md border border-primary-300 px-3 py-2 text-primary-700 hover:bg-primary-50"
-                          params={{ vehicleId: vehicle.id }}
-                          to="/vehicles/$vehicleId"
-                        >
-                          {t('vehicles.market.viewDetails', 'View Details')}
-                        </Link>
-                      ) : (
-                        <div className="rounded border border-gray-200 p-2 text-center text-gray-500 text-sm">
-                          {t(
-                            'vehicles.loginRequired',
-                            'Sign in to view details'
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                  listing={listing}
+                  vehicle={vehicle}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="py-16 text-center">
+              <div className="mx-auto mb-4 h-16 w-16 text-gray-400">
+                <svg className="h-full w-full" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </div>
+              <h3 className="mb-2 text-lg font-medium text-gray-900">
+                {t('vehicles.market.noResults.title', 'No vehicles found')}
+              </h3>
+              <p className="text-gray-500">
+                {t('vehicles.market.noResults.description', 'Try adjusting your filters or check back later')}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </VehiclesPageSEO>

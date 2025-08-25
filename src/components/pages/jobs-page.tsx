@@ -3,7 +3,6 @@ import { useJobs } from '@contexts/jobs/jobs-context';
 import { useUser } from '@contexts/user/user-context';
 import { JobCard } from '@jobs/job-card';
 import { JobsFilters } from '@jobs/jobs-filters';
-import { JobsSearch } from '@jobs/jobs-search';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import type React from 'react';
@@ -13,6 +12,7 @@ import type { JobFilters } from '@/types/jobs';
 import { canCreate, canInteract, hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../common/error-message';
 import { JobsPageSEO } from '../seo/seo-wrapper';
+import { Search, Filter as FilterIcon, Plus } from 'lucide-react';
 
 const JobOffersPage: React.FC = () => {
   const { t } = useTranslation();
@@ -29,6 +29,7 @@ const JobOffersPage: React.FC = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<JobFilters>({});
+  const [showFilters, setShowFilters] = useState(false);
 
   // Check if user can create jobs
   const canCreateJobs =
@@ -85,37 +86,57 @@ const JobOffersPage: React.FC = () => {
     navigate({ to: '/jobs/$jobId', params: { jobId } });
   };
 
+  const hasActiveFilters = Object.values(filters).some(Boolean) || searchQuery.trim();
+
   return (
     <JobsPageSEO>
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="mb-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h1 className="font-bold text-3xl text-gray-900">
-                  {t('jobs.title', 'Job offers')}
-                </h1>
-                <p className="mt-2 text-gray-600">
-                  {t(
-                    'jobs.description',
-                    'Find work while traveling or find workers'
-                  )}
-                </p>
-              </div>
+          <div className="mb-8 text-center">
+            <h1 className="mb-4 text-4xl font-bold text-gray-900">
+              {t('jobs.title', 'Job offers')}
+            </h1>
+            <p className="mx-auto max-w-2xl text-lg text-gray-600">
+              {t(
+                'jobs.description',
+                'Find work while traveling or find workers'
+              )}
+            </p>
+          </div>
+
+          {/* Search and Actions Bar */}
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            {/* Search Bar */}
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+              <input
+                className="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                placeholder={t('jobs.search.placeholder', 'Search jobs...')}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+              />
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <button
+                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                onClick={() => setShowFilters(!showFilters)}
+                type="button"
+              >
+                <FilterIcon className="h-4 w-4" />
+                {t('jobs.filters.title', 'Filters')}
+              </button>
               {canCreateJobs && (
-                <Button onClick={handleCreateJob}>
+                <Button onClick={handleCreateJob} className="flex items-center gap-2">
+                  <Plus className="h-4 w-4" />
                   {t('jobs.createNew', 'Add offer')}
                 </Button>
               )}
             </div>
-
-            <JobsSearch
-              loading={jobsLoading}
-              onSearch={handleSearch}
-              onSearchQueryChange={setSearchQuery}
-              searchQuery={searchQuery}
-            />
           </div>
 
           {/* Error Display */}
@@ -126,14 +147,34 @@ const JobOffersPage: React.FC = () => {
           )}
 
           {/* Filters */}
-          <JobsFilters
-            filters={filters}
-            onClearAllFilters={clearAllFilters}
-            onClearFilter={clearFilter}
-            onFilterChange={handleFilterChange}
-            onSearchQueryChange={setSearchQuery}
-            searchQuery={searchQuery}
-          />
+          {showFilters && (
+            <div className="mb-6">
+              <JobsFilters
+                filters={filters}
+                onClearAllFilters={clearAllFilters}
+                onClearFilter={clearFilter}
+                onFilterChange={handleFilterChange}
+                onSearchQueryChange={setSearchQuery}
+                searchQuery={searchQuery}
+              />
+            </div>
+          )}
+
+          {/* Results Count and Clear Filters */}
+          <div className="mb-6 flex items-center justify-between">
+            <p className="text-sm text-gray-600">
+              {t('jobs.results', 'Showing {{count}} jobs', { count: jobs.length })}
+            </p>
+            {hasActiveFilters && (
+              <button
+                className="text-sm text-primary-600 hover:text-primary-700"
+                onClick={clearAllFilters}
+                type="button"
+              >
+                {t('jobs.filters.clearAll', 'Clear all filters')}
+              </button>
+            )}
+          </div>
 
           {/* Loading State */}
           {jobsLoading && (
@@ -147,7 +188,7 @@ const JobOffersPage: React.FC = () => {
 
           {/* Job Cards */}
           {!jobsLoading && (
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {jobs.length > 0 ? (
                 jobs.map((job) => (
                   <JobCard
@@ -176,7 +217,7 @@ const JobOffersPage: React.FC = () => {
                         />
                       </svg>
                     </div>
-                    <h3 className="mb-3 font-bold text-gray-900 text-xl">
+                    <h3 className="mb-3 text-xl font-bold text-gray-900">
                       {t('jobs.noResults', 'No offers found')}
                     </h3>
                     <p className="mb-6 text-gray-600">

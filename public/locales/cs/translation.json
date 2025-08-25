@@ -699,7 +699,88 @@
       },
       "vehicles": {
         "title": "Vozidla pro cestovatele",
-        "description": "Pronajměte si nebo kupte vozidlo pro vaše dobrodružství."
+        "description": "Pronajměte si nebo kupte vozidlo pro vaše dobrodružství.",
+        "market": {
+          "title": "Trh s vozidly",
+          "subtitle": "Objevte perfektní vozidlo pro vaše cestování",
+          "filters": {
+            "title": "Filtry",
+            "make": "Značka",
+            "model": "Model",
+            "year": "Rok výroby",
+            "price": "Cena",
+            "location": "Lokalita",
+            "condition": "Stav",
+            "clearAll": "Vymazat vše"
+          },
+          "sort": {
+            "title": "Řazení",
+            "newest": "Nejnovější",
+            "oldest": "Nejstarší",
+            "priceLow": "Cena: od nejnižší",
+            "priceHigh": "Cena: od nejvyšší",
+            "mileageLow": "Najeto: od nejnižšího",
+            "mileageHigh": "Najeto: od nejvyššího"
+          },
+          "listing": {
+            "viewDetails": "Zobrazit detaily",
+            "contactOwner": "Kontaktovat majitele",
+            "loginRequired": "Přihlaste se pro zobrazení detailů",
+            "status": {
+              "active": "Aktivní",
+              "pending": "Čeká na schválení",
+              "sold": "Prodáno",
+              "cancelled": "Zrušeno"
+            }
+          },
+          "noResults": {
+            "title": "Žádné vozidlo nenalezeno",
+            "description": "Zkuste upravit filtry nebo se vraťte později"
+          },
+          "search": {
+            "placeholder": "Hledat vozidla..."
+          },
+          "results": "Zobrazuji {{count}} vozidel"
+        },
+        "jobs": {
+          "search": {
+            "placeholder": "Hledat práce..."
+          },
+          "results": "Zobrazuji {{count}} pracovních nabídek",
+          "filters": {
+            "title": "Filtry",
+            "clearAll": "Vymazat vše"
+          }
+        },
+        "community": {
+          "title": "Komunita cestovatelů",
+          "description": "Spojte se s ostatními cestovateli z celého světa",
+          "search": {
+            "placeholder": "Hledat cestovatele..."
+          },
+          "results": "Zobrazuji {{count}} cestovatelů",
+          "filters": {
+            "title": "Filtry",
+            "clearAll": "Vymazat vše",
+            "location": "Lokalita",
+            "languages": "Jazyky"
+          },
+          "noResults": {
+            "title": "Žádní cestovatelé nenalezeni",
+            "description": "Zkuste upravit filtry nebo vyhledávací termín"
+          }
+        },
+        "card": {
+          "price": "Cena",
+          "location": "Lokalita",
+          "year": "Rok",
+          "mileage": "Najeto",
+          "condition": "Stav",
+          "photos": "Fotografie",
+          "morePhotos": "dalších {count}",
+          "equipment": "Vybavení",
+          "moreEquipment": "dalších {count} položek"
+        }
       },
       "community": {
         "title": "Komunita cestovatelů",

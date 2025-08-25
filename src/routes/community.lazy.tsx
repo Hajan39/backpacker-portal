@@ -8,13 +8,25 @@ import { canAccessCommunity } from '@/utils/auth-utils';
 import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
 import { PageLayout } from '../components/common/page-layout';
 import { CommunityPageSEO } from '../components/seo/seo-wrapper';
+import { Search, Filter as FilterIcon, Users, MapPin, Languages } from 'lucide-react';
+
+type CommunityFilters = {
+  search?: string;
+  location?: string;
+  languages?: string[];
+  interests?: string[];
+};
 
 const CommunityPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const [profiles, setProfiles] = useState<UserProfile[]>([]);
+  const [filteredProfiles, setFilteredProfiles] = useState<UserProfile[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filters, setFilters] = useState<CommunityFilters>({});
+  const [showFilters, setShowFilters] = useState(false);
 
   // Constants
   const MAX_PROFILES_TO_LOAD = 48;
@@ -37,6 +49,7 @@ const CommunityPage: React.FC = () => {
         const result =
           await UserService.getPublicProfiles(MAX_PROFILES_TO_LOAD);
         setProfiles(result);
+        setFilteredProfiles(result);
       } catch (e: unknown) {
         setError(
           e instanceof Error ? e.message : t('community.error.loadFailed')
@@ -47,6 +60,49 @@ const CommunityPage: React.FC = () => {
     };
     load();
   }, [canAccess, t]);
+
+  // Filter profiles based on search and filters
+  useEffect(() => {
+    let filtered = [...profiles];
+
+    // Search filter
+    if (searchQuery.trim()) {
+      const searchLower = searchQuery.toLowerCase();
+      filtered = filtered.filter(profile =>
+        profile.displayName?.toLowerCase().includes(searchLower) ||
+        profile.email?.toLowerCase().includes(searchLower) ||
+        profile.bio?.toLowerCase().includes(searchLower) ||
+        profile.location?.toLowerCase().includes(searchLower)
+      );
+    }
+
+    // Location filter
+    if (filters.location) {
+      filtered = filtered.filter(profile =>
+        profile.location?.toLowerCase().includes(filters.location!.toLowerCase())
+      );
+    }
+
+    // Languages filter
+    if (filters.languages && filters.languages.length > 0) {
+      filtered = filtered.filter(profile =>
+        filters.languages!.some(lang =>
+          profile.languages?.some(profileLang =>
+            profileLang.toLowerCase().includes(lang.toLowerCase())
+          )
+        )
+      );
+    }
+
+    setFilteredProfiles(filtered);
+  }, [profiles, searchQuery, filters]);
+
+  const clearFilters = () => {
+    setSearchQuery('');
+    setFilters({});
+  };
+
+  const hasActiveFilters = searchQuery.trim() || Object.values(filters).some(Boolean);
 
   // Show restriction banner for unauthenticated users
   if (!canAccess) {
@@ -72,71 +128,209 @@ const CommunityPage: React.FC = () => {
         description={t('community.seo.description')}
         title={t('community.seo.title')}
       >
-        {loading && (
-          <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
-          </div>
-        )}
-        {error && (
-          <div className="mb-6 rounded-md border border-error-200 bg-error-50 p-3 text-error-800">
-            {error}
-          </div>
-        )}
-        {!(loading || error) && (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {profiles.map((p) => (
-              <Link
-                className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500"
-                key={p.uid}
-                params={{ uid: p.uid }}
-                to="/users/$uid"
-              >
-                <div className="flex h-full cursor-pointer flex-col rounded-lg border border-primary-100 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md">
-                  <div className="mb-3 flex items-center gap-3">
-                    {p.profilePicture ? (
-                      <img
-                        alt={p.displayName || p.email}
-                        className="h-12 w-12 rounded-full object-cover"
-                        height={48}
-                        src={p.profilePicture}
-                        width={48}
-                      />
-                    ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
-                        {(p.displayName || p.email || '?')
-                          .charAt(0)
-                          .toUpperCase()}
-                      </div>
-                    )}
-                    <div>
-                      <div className="font-semibold text-primary-800">
-                        {p.displayName || p.email}
-                      </div>
-                      <div className="text-primary-700 text-sm">
-                        {p.location}
-                      </div>
-                    </div>
-                  </div>
-                  {p.bio && (
-                    <p className="line-clamp-3 text-primary-700 text-sm">
-                      {p.bio}
-                    </p>
+        <div className="min-h-screen bg-gray-50 py-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {/* Header */}
+            <div className="mb-8 text-center">
+              <h1 className="mb-4 text-4xl font-bold text-gray-900">
+                {t('community.title', 'Traveler Community')}
+              </h1>
+              <p className="mx-auto max-w-2xl text-lg text-gray-600">
+                {t('community.description', 'Connect with fellow travelers from around the world')}
+              </p>
+            </div>
+
+            {/* Search and Actions Bar */}
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              {/* Search Bar */}
+              <div className="relative flex-1 max-w-md">
+                <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <input
+                  className="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                  placeholder={t('community.search.placeholder', 'Search travelers...')}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <button
+                  className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  onClick={() => setShowFilters(!showFilters)}
+                  type="button"
+                >
+                  <FilterIcon className="h-4 w-4" />
+                  {t('community.filters.title', 'Filters')}
+                </button>
+              </div>
+            </div>
+
+            {/* Filters */}
+            {showFilters && (
+              <div className="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <div className="mb-4 flex items-center justify-between">
+                  <h3 className="font-medium text-gray-900">
+                    {t('community.filters.title', 'Filters')}
+                  </h3>
+                  {hasActiveFilters && (
+                    <button
+                      className="text-sm text-primary-600 hover:text-primary-700"
+                      onClick={clearFilters}
+                      type="button"
+                    >
+                      {t('community.filters.clearAll', 'Clear all')}
+                    </button>
                   )}
-                  <div className="mt-auto pt-3 text-primary-600 text-xs">
-                    {(p.languages || [])
-                      .slice(0, MAX_LANGUAGES_TO_DISPLAY)
-                      .join(' • ')}
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {/* Location Filter */}
+                  <div>
+                    <label className="block mb-2 text-sm font-medium text-gray-700" htmlFor="location-filter">
+                      {t('community.filters.location', 'Location')}
+                    </label>
+                    <input
+                      className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                      id="location-filter"
+                      placeholder="e.g. Prague"
+                      type="text"
+                      value={filters.location || ''}
+                      onChange={(e) => setFilters(prev => ({ ...prev, location: e.target.value }))}
+                    />
+                  </div>
+
+                  {/* Languages Filter */}
+                  <div>
+                    <label className="block mb-2 text-sm font-medium text-gray-700" htmlFor="languages-filter">
+                      {t('community.filters.languages', 'Languages')}
+                    </label>
+                    <input
+                      className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                      id="languages-filter"
+                      placeholder="e.g. English, Czech"
+                      type="text"
+                      value={filters.languages?.join(', ') || ''}
+                      onChange={(e) => setFilters(prev => ({
+                        ...prev,
+                        languages: e.target.value.split(',').map(l => l.trim()).filter(Boolean)
+                      }))}
+                    />
                   </div>
                 </div>
-              </Link>
-            ))}
-            {profiles.length === 0 && (
-              <div className="col-span-full py-12 text-center text-primary-700">
-                {t('community.empty.message')}
+              </div>
+            )}
+
+            {/* Results Count */}
+            <div className="mb-6 flex items-center justify-between">
+              <p className="text-sm text-gray-600">
+                {t('community.results', 'Showing {{count}} travelers', { count: filteredProfiles.length })}
+              </p>
+            </div>
+
+            {/* Loading State */}
+            {loading && (
+              <div className="flex items-center justify-center py-12">
+                <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+                <span className="ml-3 text-gray-600">
+                  {t('common.loading', 'Loading...')}
+                </span>
+              </div>
+            )}
+
+            {/* Error Display */}
+            {error && (
+              <div className="mb-6 rounded-md border border-error-200 bg-error-50 p-3 text-error-800">
+                {error}
+              </div>
+            )}
+
+            {/* Community Grid */}
+            {!(loading || error) && (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {filteredProfiles.length > 0 ? (
+                  filteredProfiles.map((profile) => (
+                    <Link
+                      className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500"
+                      key={profile.uid}
+                      params={{ uid: profile.uid }}
+                      to="/users/$uid"
+                    >
+                      <div className="flex h-full cursor-pointer flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md">
+                        <div className="mb-3 flex items-center gap-3">
+                          {profile.profilePicture ? (
+                            <img
+                              alt={profile.displayName || profile.email}
+                              className="h-12 w-12 rounded-full object-cover"
+                              height={48}
+                              src={profile.profilePicture}
+                              width={48}
+                            />
+                          ) : (
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
+                              {(profile.displayName || profile.email || '?')
+                                .charAt(0)
+                                .toUpperCase()}
+                            </div>
+                          )}
+                          <div>
+                            <div className="font-semibold text-primary-800">
+                              {profile.displayName || profile.email}
+                            </div>
+                            {profile.location && (
+                              <div className="flex items-center gap-1 text-primary-700 text-sm">
+                                <MapPin className="h-3 w-3" />
+                                <span>{profile.location}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {profile.bio && (
+                          <p className="line-clamp-3 text-primary-700 text-sm mb-3">
+                            {profile.bio}
+                          </p>
+                        )}
+
+                        {profile.languages && profile.languages.length > 0 && (
+                          <div className="mt-auto pt-3">
+                            <div className="flex items-center gap-1 text-primary-600 text-xs mb-1">
+                              <Languages className="h-3 w-3" />
+                              <span>Languages:</span>
+                            </div>
+                            <div className="text-primary-600 text-xs">
+                              {profile.languages
+                                .slice(0, MAX_LANGUAGES_TO_DISPLAY)
+                                .join(' • ')}
+                              {profile.languages.length > MAX_LANGUAGES_TO_DISPLAY && (
+                                <span className="text-primary-400">
+                                  {' '}+{profile.languages.length - MAX_LANGUAGES_TO_DISPLAY}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+                  ))
+                ) : (
+                  <div className="col-span-full py-12 text-center">
+                    <div className="mx-auto mb-4 h-16 w-16 text-gray-400">
+                      <Users className="h-full w-full" />
+                    </div>
+                    <h3 className="mb-2 text-lg font-medium text-gray-900">
+                      {t('community.noResults.title', 'No travelers found')}
+                    </h3>
+                    <p className="text-gray-500">
+                      {t('community.noResults.description', 'Try adjusting your filters or search term')}
+                    </p>
+                  </div>
+                )}
               </div>
             )}
           </div>
-        )}
+        </div>
       </PageLayout>
     </CommunityPageSEO>
   );

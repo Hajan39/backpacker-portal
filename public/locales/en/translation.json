@@ -314,6 +314,87 @@
     "create": {
       "title": "Add Vehicle"
     },
+    "market": {
+      "title": "Vehicle Market",
+      "subtitle": "Discover the perfect vehicle for your travels",
+      "filters": {
+        "title": "Filters",
+        "make": "Make",
+        "model": "Model",
+        "year": "Year",
+        "price": "Price",
+        "location": "Location",
+        "condition": "Condition",
+        "clearAll": "Clear all"
+      },
+      "sort": {
+        "title": "Sort by",
+        "newest": "Newest",
+        "oldest": "Oldest",
+        "priceLow": "Price: Low to High",
+        "priceHigh": "Price: High to Low",
+        "mileageLow": "Mileage: Low to High",
+        "mileageHigh": "Mileage: High to Low"
+      },
+      "listing": {
+        "viewDetails": "View Details",
+        "contactOwner": "Contact Owner",
+        "loginRequired": "Sign in to view details",
+        "status": {
+          "active": "Active",
+          "pending": "Pending",
+          "sold": "Sold",
+          "cancelled": "Cancelled"
+        }
+      },
+      "noResults": {
+        "title": "No vehicles found",
+        "description": "Try adjusting your filters or check back later"
+      },
+      "search": {
+        "placeholder": "Search vehicles..."
+      },
+      "results": "Showing {{count}} vehicles"
+    },
+    "jobs": {
+      "search": {
+        "placeholder": "Search jobs..."
+      },
+      "results": "Showing {{count}} jobs",
+      "filters": {
+        "title": "Filters",
+        "clearAll": "Clear all"
+      }
+    },
+    "community": {
+      "title": "Traveler Community",
+      "description": "Connect with fellow travelers from around the world",
+      "search": {
+        "placeholder": "Search travelers..."
+      },
+      "results": "Showing {{count}} travelers",
+      "filters": {
+        "title": "Filters",
+        "clearAll": "Clear all",
+        "location": "Location",
+        "languages": "Languages"
+      },
+      "noResults": {
+        "title": "No travelers found",
+        "description": "Try adjusting your filters or search term"
+      }
+    },
+    "card": {
+      "price": "Price",
+      "location": "Location",
+      "year": "Year",
+      "mileage": "Mileage",
+      "condition": "Condition",
+      "photos": "Photos",
+      "morePhotos": "{count} more",
+      "equipment": "Equipment",
+      "moreEquipment": "{count} more items"
+    },
     "seo": {
       "title": "Vehicle Details",
       "description": "View detailed information about this vehicle"

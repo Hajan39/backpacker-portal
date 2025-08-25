@@ -354,6 +354,57 @@ export const VehiclesService = {
     });
   },
 
+  async getActiveListingsWithVehicles(): Promise<{ listing: VehicleListing; vehicle: Vehicle }[]> {
+    const cacheKey = createCacheKey('vehicles', 'active-listings-with-vehicles');
+    const cached = apiCache.get<{ listing: VehicleListing; vehicle: Vehicle }[]>(cacheKey);
+
+    if (cached) {
+      return cached;
+    }
+
+    // Get all active listings
+    const listings = await this.getActiveListings();
+    
+    if (listings.length === 0) {
+      return [];
+    }
+
+    // Get all vehicle IDs from listings
+    const vehicleIds = [...new Set(listings.map(l => l.vehicleId))];
+    
+    // Get all vehicles in one batch
+    const vehiclesRef = collection(db, COLLECTIONS.VEHICLES);
+    const vehicleDocs = await Promise.all(
+      vehicleIds.map(id => getDoc(doc(vehiclesRef, id)))
+    );
+    
+    // Create a map of vehicle ID to vehicle
+    const vehicleMap = new Map<string, Vehicle>();
+    vehicleDocs.forEach((doc, index) => {
+      if (doc.exists()) {
+        const vehicle = { id: doc.id, ...(doc.data() as Omit<Vehicle, 'id'>) };
+        vehicleMap.set(vehicleIds[index], vehicle);
+      }
+    });
+
+    // Combine listings with vehicles
+    const result = listings
+      .map(listing => {
+        const vehicle = vehicleMap.get(listing.vehicleId);
+        return vehicle ? { listing, vehicle } : null;
+      })
+      .filter((item): item is { listing: VehicleListing; vehicle: Vehicle } => item !== null)
+      .sort((a, b) => {
+        const aTime = (a.vehicle.createdAt as unknown as { toMillis?: () => number })?.toMillis?.() ?? 0;
+        const bTime = (b.vehicle.createdAt as unknown as { toMillis?: () => number })?.toMillis?.() ?? 0;
+        return bTime - aTime;
+      });
+
+    // Cache for 2 minutes
+    apiCache.set(cacheKey, result, 2 * 60 * 1000);
+    return result;
+  },
+
   async getListingForVehicle(
     vehicleId: string,
     currentUser: User | null
