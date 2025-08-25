@@ -117,6 +117,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = '' }) => {
         <Modal
           onClose={() => setShowForm(false)}
           open={showForm}
+          size="lg"
           title={t('feedback.submitTitle', 'Submit Feedback')}
         >
           <FeedbackForm

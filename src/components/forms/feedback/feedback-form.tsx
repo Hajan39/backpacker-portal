@@ -190,38 +190,41 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
         }}
       >
         {/* Feedback Type */}
-        <div>
-          <div className="mb-3 block font-medium text-gray-700 text-sm">
-            {t('feedback.type', 'Feedback Type')}
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            {(
-              [
-                'bug',
-                'feature',
-                'improvement',
-                'question',
-                'other',
-              ] as FeedbackType[]
-            ).map((type) => (
-              <form.Button
-                className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${
-                  form.state.values.type === type
-                    ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
-                    : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
-                }`}
-                key={type}
-                onClick={() => form.setFieldValue('type', type)}
-                type="button"
-              >
-                {getTypeIcon(type)}
-                <span className="font-medium text-sm">
-                  {getTypeLabel(type)}
-                </span>
-              </form.Button>
-            ))}
-          </div>
-        </div>
+        <form.AppField name="type">
+          {(field) => (
+            <div>
+              <div className="mb-3 block font-medium text-gray-700 text-sm">
+                {t('feedback.type', 'Feedback Type')}
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {(
+                  [
+                    'bug',
+                    'feature',
+                    'improvement',
+                    'question',
+                    'other',
+                  ] as FeedbackType[]
+                ).map((type) => (
+                  <button
+                    className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${field.state.value === type
+                        ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
+                        : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
+                      }`}
+                    key={type}
+                    onClick={() => field.handleChange(type)}
+                    type="button"
+                  >
+                    {getTypeIcon(type)}
+                    <span className="font-medium text-sm">
+                      {getTypeLabel(type)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </form.AppField>
 
         {/* Category */}
         <form.AppField name="category">
@@ -250,33 +253,36 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
         </form.AppField>
 
         {/* Priority */}
-        <div>
-          <div className="mb-2 block font-medium text-gray-700 text-sm">
-            {t('feedback.priority', 'Priority')}
-          </div>
-          <div className="flex gap-2">
-            {(['low', 'medium', 'high', 'critical'] as FeedbackPriority[]).map(
-              (priority) => (
-                <form.Button
-                  className={`rounded-lg border px-4 py-2 transition-colors ${
-                    form.state.values.priority === priority
-                      ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
-                      : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
-                  }`}
-                  key={priority}
-                  onClick={() => form.setFieldValue('priority', priority)}
-                  type="button"
-                >
-                  <span
-                    className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(priority)}`}
-                  >
-                    {getPriorityLabel(priority)}
-                  </span>
-                </form.Button>
-              )
-            )}
-          </div>
-        </div>
+        <form.AppField name="priority">
+          {(field) => (
+            <div>
+              <div className="mb-2 block font-medium text-gray-700 text-sm">
+                {t('feedback.priority', 'Priority')}
+              </div>
+              <div className="flex gap-2">
+                {(['low', 'medium', 'high', 'critical'] as FeedbackPriority[]).map(
+                  (priority) => (
+                    <button
+                      className={`rounded-lg border px-4 py-2 transition-colors ${field.state.value === priority
+                          ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
+                          : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
+                        }`}
+                      key={priority}
+                      onClick={() => field.handleChange(priority)}
+                      type="button"
+                    >
+                      <span
+                        className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(priority)}`}
+                      >
+                        {getPriorityLabel(priority)}
+                      </span>
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+          )}
+        </form.AppField>
 
         {/* Title */}
         <form.AppField name="title">

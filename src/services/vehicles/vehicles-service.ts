@@ -94,19 +94,22 @@ export const VehiclesService = {
     return vehicles;
   },
 
-  async getVehicleById(vehicleId: string): Promise<Vehicle | null> {
-    const cacheKey = createCacheKey('vehicle', vehicleId);
-    const cached = apiCache.get<Vehicle | null>(cacheKey);
+  async getVehicleById(vehicleId: string): Promise<Vehicle> {
+    const cacheKey = createCacheKey('vehicles', 'by-id', vehicleId);
+    const cached = apiCache.get<Vehicle>(cacheKey);
 
-    if (cached !== undefined) {
+    if (cached !== null) {
       return cached;
     }
 
     const ref = doc(db, COLLECTIONS.VEHICLES, vehicleId);
     const snap = await getDoc(ref);
-    const vehicle = snap.exists()
-      ? { id: snap.id, ...(snap.data() as Omit<Vehicle, 'id'>) }
-      : null;
+
+    if (!snap.exists()) {
+      throw new Error('Vehicle not found');
+    }
+
+    const vehicle = { id: snap.id, ...(snap.data() as Omit<Vehicle, 'id'>) };
 
     // Cache for 5 minutes
     apiCache.set(cacheKey, vehicle, 5 * 60 * 1000);
@@ -171,8 +174,7 @@ export const VehiclesService = {
     if (!currentUser) {
       throw new AuthorizationError('Authentication required');
     }
-    const isOwner = existing.data().ownerId === currentUser.uid;
-    if (!isOwner) {
+    if (existing.data().ownerId !== currentUser.uid) {
       throw new AuthorizationError('Only owner can update vehicle');
     }
 
@@ -364,20 +366,20 @@ export const VehiclesService = {
 
     // Get all active listings
     const listings = await this.getActiveListings();
-    
+
     if (listings.length === 0) {
       return [];
     }
 
     // Get all vehicle IDs from listings
     const vehicleIds = [...new Set(listings.map(l => l.vehicleId))];
-    
+
     // Get all vehicles in one batch
     const vehiclesRef = collection(db, COLLECTIONS.VEHICLES);
     const vehicleDocs = await Promise.all(
       vehicleIds.map(id => getDoc(doc(vehiclesRef, id)))
     );
-    
+
     // Create a map of vehicle ID to vehicle
     const vehicleMap = new Map<string, Vehicle>();
     vehicleDocs.forEach((doc, index) => {
@@ -523,11 +525,11 @@ export const VehiclesService = {
     // If both confirmed, finalize: set COMPLETED, move vehicle ownership, mark listing SOLD
     const sellerHasConfirmed = Boolean(
       (update.sellerConfirmed as boolean | undefined) ??
-        Boolean(transfer.sellerConfirmed)
+      Boolean(transfer.sellerConfirmed)
     );
     const buyerHasConfirmed = Boolean(
       (update.buyerConfirmed as boolean | undefined) ??
-        Boolean(transfer.buyerConfirmed)
+      Boolean(transfer.buyerConfirmed)
     );
     const bothConfirmed = sellerHasConfirmed && buyerHasConfirmed;
     if (bothConfirmed) {

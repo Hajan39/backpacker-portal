@@ -7,6 +7,14 @@ import { VehiclesPageSEO } from '@/components/seo/seo-wrapper';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from '@/components/ui/carousel';
 import { useAuth } from '@/contexts/auth/auth-context';
 import { VehiclesService } from '@/services/vehicles/vehicles-service';
 import type { Vehicle } from '@/types/vehicles';
@@ -21,6 +29,8 @@ const VehicleDetailPage: React.FC = () => {
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
 
   // Check if user can access vehicle details
   const canAccess = canAccessVehicleDetails(currentUser);
@@ -28,15 +38,19 @@ const VehicleDetailPage: React.FC = () => {
   useEffect(() => {
     const load = async () => {
       if (!vehicleId) {
+        setError('Vehicle ID is required');
         return;
       }
+
       try {
         setLoading(true);
+        setError(null);
         const result = await VehiclesService.getVehicleById(vehicleId);
         setVehicle(result);
       } catch (e: unknown) {
+        console.error('Error loading vehicle:', e);
         setError(
-          e instanceof Error ? e.message : t('vehicles.error.loadFailed')
+          e instanceof Error ? e.message : t('vehicles.error.loadFailed', 'Failed to load vehicle')
         );
       } finally {
         setLoading(false);
@@ -44,6 +58,23 @@ const VehicleDetailPage: React.FC = () => {
     };
     load();
   }, [vehicleId, t]);
+
+  // Carousel API effect
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+
+    setCurrent(api.selectedScrollSnap() + 1);
+
+    api.on('select', () => {
+      setCurrent(api.selectedScrollSnap() + 1);
+    });
+  }, [api]);
+
+  const scrollTo = (index: number) => {
+    api?.scrollTo(index);
+  };
 
   // Show restriction banner for unauthenticated users
   if (!canAccess) {
@@ -72,6 +103,9 @@ const VehicleDetailPage: React.FC = () => {
         >
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+            <span className="ml-3 text-gray-600">
+              {t('common.loading', 'Loading...')}
+            </span>
           </div>
         </PageLayout>
       </VehiclesPageSEO>
@@ -103,13 +137,16 @@ const VehicleDetailPage: React.FC = () => {
               </svg>
             </div>
             <h2 className="mb-4 font-bold text-2xl text-gray-900">
-              {t('vehicles.error.title')}
+              {t('vehicles.error.title', 'Error loading vehicle')}
             </h2>
             <p className="mb-6 text-gray-600">
-              {error || t('vehicles.error.notFound')}
+              {error || t('vehicles.error.notFound', 'Vehicle not found')}
+            </p>
+            <p className="mb-6 text-sm text-gray-500">
+              Vehicle ID: {vehicleId}
             </p>
             <Button asChild>
-              <a href="/vehicles">{t('vehicles.error.backToList')}</a>
+              <a href="/vehicles">{t('vehicles.error.backToList', 'Back to vehicles')}</a>
             </Button>
           </div>
         </PageLayout>
@@ -131,7 +168,7 @@ const VehicleDetailPage: React.FC = () => {
                 {vehicle.condition || 'Vehicle'}
               </Badge>
               {vehicle.visibility === 'PUBLIC' && (
-                <Badge variant="outline">{t('vehicles.badges.public')}</Badge>
+                <Badge variant="outline">{t('vehicles.badges.public', 'Public')}</Badge>
               )}
             </div>
             <h1 className="mb-4 font-bold text-3xl text-gray-900">
@@ -140,41 +177,41 @@ const VehicleDetailPage: React.FC = () => {
             <div className="mb-4 grid gap-4 md:grid-cols-2">
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.make')}
+                  {t('vehicles.details.make', 'Make')}
                 </div>
                 <div className="text-gray-900">{vehicle.make}</div>
               </div>
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.model')}
+                  {t('vehicles.details.model', 'Model')}
                 </div>
                 <div className="text-gray-900">{vehicle.model}</div>
               </div>
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.year')}
+                  {t('vehicles.details.year', 'Year')}
                 </div>
                 <div className="text-gray-900">{vehicle.year}</div>
               </div>
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.mileage')}
+                  {t('vehicles.details.mileage', 'Mileage')}
                 </div>
                 <div className="text-gray-900">
                   {vehicle.mileageKm
-                    ? `${vehicle.mileageKm} km`
-                    : t('vehicles.details.mileageNotSpecified')}
+                    ? `${vehicle.mileageKm.toLocaleString()} km`
+                    : t('vehicles.details.mileageNotSpecified', 'Not specified')}
                 </div>
               </div>
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.location')}
+                  {t('vehicles.details.location', 'Location')}
                 </div>
                 <div className="text-gray-900">{vehicle.location}</div>
               </div>
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.condition')}
+                  {t('vehicles.details.condition', 'Condition')}
                 </div>
                 <div className="text-gray-900">{vehicle.condition}</div>
               </div>
@@ -185,25 +222,62 @@ const VehicleDetailPage: React.FC = () => {
           {vehicle.photos && vehicle.photos.length > 0 && (
             <Card className="mb-8">
               <CardHeader>
-                <CardTitle>{t('vehicles.photos.title')}</CardTitle>
+                <CardTitle>{t('vehicles.photos.title', 'Photos')}</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {vehicle.photos.map((photo, index) => (
-                    <div
-                      className="overflow-hidden rounded-lg"
-                      key={`photo-${vehicle.id}-${index}`}
-                    >
-                      <img
-                        alt={`${vehicle.title} - ${t('vehicles.photos.photo')} ${index + 1}`}
-                        className="h-64 w-full object-cover"
-                        height={256}
-                        src={photo}
-                        width={400}
-                      />
-                    </div>
-                  ))}
+                {/* Main Carousel */}
+                <div className="mb-6">
+                  <Carousel setApi={setApi} className="w-full">
+                    <CarouselContent>
+                      {vehicle.photos.map((photo, index) => (
+                        <CarouselItem key={`photo-${vehicle.id}-${index}`}>
+                          <div className="aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img
+                              alt={`${vehicle.title} - ${t('vehicles.photos.photo', 'Photo')} ${index + 1}`}
+                              className="h-full w-full object-cover"
+                              height={400}
+                              src={photo}
+                              width={800}
+                            />
+                          </div>
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                    
+                    {vehicle.photos.length > 1 && (
+                      <>
+                        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2" />
+                        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2" />
+                      </>
+                    )}
+                  </Carousel>
                 </div>
+
+                {/* Thumbnail Navigation */}
+                {vehicle.photos.length > 1 && (
+                  <div className="flex gap-3 overflow-x-auto">
+                    {vehicle.photos.map((photo, index) => (
+                      <button
+                        key={`thumbnail-${vehicle.id}-${index}`}
+                        type="button"
+                        onClick={() => scrollTo(index)}
+                        className={`flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
+                          current === index + 1
+                            ? 'border-primary-500 ring-2 ring-primary-200'
+                            : 'border-gray-200 hover:border-gray-300'
+                        }`}
+                      >
+                        <img
+                          alt={`${vehicle.title} thumbnail ${index + 1}`}
+                          className="h-20 w-20 object-cover"
+                          src={photo}
+                          width={80}
+                          height={80}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </CardContent>
             </Card>
           )}
@@ -211,7 +285,7 @@ const VehicleDetailPage: React.FC = () => {
           {/* Vehicle Description */}
           <Card className="mb-8">
             <CardHeader>
-              <CardTitle>{t('vehicles.description.title')}</CardTitle>
+              <CardTitle>{t('vehicles.description.title', 'Description')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="prose max-w-none">
@@ -226,7 +300,7 @@ const VehicleDetailPage: React.FC = () => {
           {vehicle.equipment && vehicle.equipment.length > 0 && (
             <Card className="mb-8">
               <CardHeader>
-                <CardTitle>{t('vehicles.equipment.title')}</CardTitle>
+                <CardTitle>{t('vehicles.equipment.title', 'Equipment')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2">
@@ -247,7 +321,7 @@ const VehicleDetailPage: React.FC = () => {
           {vehicle.inspectionsNotes && (
             <Card className="mb-8">
               <CardHeader>
-                <CardTitle>{t('vehicles.inspections.title')}</CardTitle>
+                <CardTitle>{t('vehicles.inspections.title', 'Inspections')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="prose max-w-none">
@@ -262,19 +336,19 @@ const VehicleDetailPage: React.FC = () => {
           {/* Contact Information */}
           <Card className="mb-8">
             <CardHeader>
-              <CardTitle>{t('vehicles.contact.title')}</CardTitle>
+              <CardTitle>{t('vehicles.contact.title', 'Contact Information')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
                   <div className="mb-1 font-medium text-gray-700 text-sm">
-                    {t('vehicles.contact.owner')}
+                    {t('vehicles.contact.owner', 'Owner')}
                   </div>
                   <div className="text-gray-900">ID: {vehicle.ownerId}</div>
                 </div>
                 <div>
                   <div className="mb-1 font-medium text-gray-700 text-sm">
-                    {t('vehicles.contact.email')}
+                    {t('vehicles.contact.email', 'Email')}
                   </div>
                   <div className="text-gray-900">
                     <a
@@ -297,11 +371,11 @@ const VehicleDetailPage: React.FC = () => {
                   t('vehicles.contact.emailSubject', { title: vehicle.title })
                 )}`}
               >
-                {t('vehicles.actions.contact')}
+                {t('vehicles.actions.contact', 'Contact Owner')}
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="/vehicles">{t('vehicles.vehicleActions.backToList')}</a>
+              <a href="/vehicles">{t('vehicles.vehicleActions.backToList', 'Back to vehicles')}</a>
             </Button>
           </div>
         </div>

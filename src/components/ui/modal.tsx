@@ -6,6 +6,7 @@ type ModalProps = {
   onClose: () => void;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
 };
 
 const Modal: React.FC<ModalProps> = ({
@@ -14,18 +15,29 @@ const Modal: React.FC<ModalProps> = ({
   onClose,
   children,
   footer,
+  size = 'md',
 }) => {
   if (!open) {
     return null;
   }
+
+  const sizeClasses = {
+    sm: 'max-w-sm',
+    md: 'max-w-2xl',
+    lg: 'max-w-4xl',
+    xl: 'max-w-6xl',
+    full: 'max-w-[95vw]',
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-600 bg-opacity-50 p-4">
-      <div className="w-full max-w-md rounded-lg border border-primary-100 bg-white p-6 shadow-xl">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-semibold text-lg">{title}</h2>
+      <div className={`w-full ${sizeClasses[size]} max-h-[90vh] rounded-lg border border-primary-100 bg-white shadow-xl flex flex-col`}>
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+          <h2 className="font-semibold text-lg text-gray-900">{title}</h2>
           <button
             aria-label="Close modal"
-            className="text-primary-400 hover:text-primary-600"
+            className="rounded-full p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors"
             onClick={onClose}
             title="Close"
             type="button"
@@ -47,9 +59,15 @@ const Modal: React.FC<ModalProps> = ({
             </svg>
           </button>
         </div>
-        <div>{children}</div>
+
+        {/* Content - scrollable */}
+        <div className="flex-1 overflow-y-auto px-6 py-4">
+          {children}
+        </div>
+
+        {/* Footer */}
         {footer && (
-          <div className="mt-6 flex items-center justify-end gap-3">
+          <div className="border-t border-gray-200 px-6 py-4">
             {footer}
           </div>
         )}

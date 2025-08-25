@@ -133,9 +133,6 @@ const VehicleCard: React.FC<VehicleCardProps> = ({
               <div className="font-bold text-gray-900 text-lg">
                 {listing.currency} {listing.price.toLocaleString()}
               </div>
-              <div className="text-gray-500 text-xs">
-                {t('vehicles.card.price', 'Price')}
-              </div>
             </div>
           </div>
         </div>
