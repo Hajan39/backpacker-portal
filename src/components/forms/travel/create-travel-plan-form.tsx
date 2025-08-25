@@ -3,6 +3,9 @@ import { useNavigate } from '@tanstack/react-router';
 import type { User } from 'firebase/auth';
 import type { TravelPlan } from '@/types/travel';
 import { useAppForm } from '../form-context';
+import { useState } from 'react';
+import { MapPin, Calendar, Users, Eye, EyeOff, Globe, Plus, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 type CreateTravelPlanFormProps = {
   currentUser: User;
@@ -14,6 +17,9 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
   onPlanCreated,
 }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [participantEmail, setParticipantEmail] = useState('');
 
   const form = useAppForm({
     defaultValues: {
@@ -23,12 +29,20 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       endDate: '',
       notes: '',
       visibility: 'PRIVATE' as const,
+      participantIds: [] as string[],
     },
     onSubmit: async ({ value }) => {
       if (!value.title.trim()) {
         return;
       }
 
+      // Validate dates
+      if (value.startDate && value.endDate && value.startDate >= value.endDate) {
+        alert(t('travel.create.errors.invalidDates', 'Start date must be before end date'));
+        return;
+      }
+
+      setIsSubmitting(true);
       try {
         const created = await TravelService.createPlan(
           {
@@ -38,6 +52,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
             endDate: value.endDate,
             notes: value.notes,
             visibility: value.visibility,
+            participantIds: value.participantIds,
           },
           currentUser
         );
@@ -51,72 +66,331 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         });
       } catch (error) {
         console.error('Failed to create travel plan:', error);
+        alert(t('travel.create.errors.failed', 'Failed to create travel plan. Please try again.'));
+      } finally {
+        setIsSubmitting(false);
       }
     },
   });
 
+  const addDestination = (destination: string) => {
+    if (destination.trim() && !form.state.values.destinations.includes(destination.trim())) {
+      form.setFieldValue('destinations', [...form.state.values.destinations, destination.trim()]);
+    }
+  };
+
+  const removeDestination = (index: number) => {
+    const newDestinations = form.state.values.destinations.filter((_, i) => i !== index);
+    form.setFieldValue('destinations', newDestinations);
+  };
+
+  const addParticipant = () => {
+    if (participantEmail.trim() && !form.state.values.participantIds.includes(participantEmail.trim())) {
+      form.setFieldValue('participantIds', [...form.state.values.participantIds, participantEmail.trim()]);
+      setParticipantEmail('');
+    }
+  };
+
+  const removeParticipant = (index: number) => {
+    const newParticipants = form.state.values.participantIds.filter((_, i) => i !== index);
+    form.setFieldValue('participantIds', newParticipants);
+  };
+
+  const getDuration = () => {
+    const { startDate, endDate } = form.state.values;
+    if (!startDate || !endDate) return '';
+    
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const diffTime = Math.abs(end.getTime() - start.getTime());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return `${diffDays} days`;
+  };
+
   return (
     <form
-      className="space-y-4"
+      className="space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
         form.handleSubmit();
       }}
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <form.AppField name="title">
-          {(field) => (
-            <field.TextField
-              label="Trip title"
-              name="title"
-              placeholder="Trip title"
-              required
+      {/* Basic Information */}
+      <div className="space-y-4">
+        <h4 className="text-lg font-medium text-gray-900">
+          {t('travel.create.basicInfo', 'Basic Information')}
+        </h4>
+        
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <form.AppField name="title">
+            {(field) => (
+              <field.TextField
+                label={t('travel.create.tripTitle', 'Trip Title')}
+                name="title"
+                placeholder={t('travel.create.titlePlaceholder', 'e.g. Backpacking Europe 2024')}
+                required
+              />
+            )}
+          </form.AppField>
+
+          <div className="flex items-center gap-2">
+            <form.AppField name="startDate">
+              {(field) => (
+                <field.TextField
+                  label={t('travel.create.startDate', 'Start Date')}
+                  name="startDate"
+                  required
+                  type="date"
+                />
+              )}
+            </form.AppField>
+
+            <form.AppField name="endDate">
+              {(field) => (
+                <field.TextField
+                  label={t('travel.create.endDate', 'End Date')}
+                  name="endDate"
+                  required
+                  type="date"
+                />
+              )}
+            </form.AppField>
+          </div>
+        </div>
+
+        {/* Duration Display */}
+        {form.state.values.startDate && form.state.values.endDate && (
+          <div className="flex items-center gap-2 text-sm text-primary-600">
+            <Calendar className="h-4 w-4" />
+            <span>{t('travel.create.duration', 'Duration')}: {getDuration()}</span>
+          </div>
+        )}
+      </div>
+
+      {/* Destinations */}
+      <div className="space-y-4">
+        <h4 className="text-lg font-medium text-gray-900">
+          {t('travel.create.destinations', 'Destinations')}
+        </h4>
+        
+        <div className="space-y-3">
+          {/* Add Destination Input */}
+          <div className="flex gap-2">
+            <input
+              className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+              placeholder={t('travel.create.destinationPlaceholder', 'Add destination...')}
+              type="text"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  addDestination(e.currentTarget.value);
+                  e.currentTarget.value = '';
+                }
+              }}
             />
+            <button
+              className="flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+              onClick={(e) => {
+                e.preventDefault();
+                const input = e.currentTarget.previousElementSibling as HTMLInputElement;
+                addDestination(input.value);
+                input.value = '';
+              }}
+              type="button"
+            >
+              <Plus className="h-4 w-4" />
+              {t('travel.create.add', 'Add')}
+            </button>
+          </div>
+
+          {/* Destinations List */}
+          {form.state.values.destinations.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {form.state.values.destinations.map((destination, index) => (
+                <div
+                  className="flex items-center gap-2 rounded-full bg-primary-100 px-3 py-1 text-sm text-primary-800"
+                  key={index}
+                >
+                  <MapPin className="h-3 w-3" />
+                  <span>{destination}</span>
+                  <button
+                    className="text-primary-600 hover:text-primary-800"
+                    onClick={() => removeDestination(index)}
+                    type="button"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
           )}
-        </form.AppField>
-        <form.AppField name="startDate">
-          {(field) => (
-            <field.TextField
-              label="Start date"
-              name="startDate"
-              required
-              type="date"
+        </div>
+      </div>
+
+      {/* Participants */}
+      <div className="space-y-4">
+        <h4 className="text-lg font-medium text-gray-900">
+          {t('travel.create.participants', 'Participants')}
+        </h4>
+        
+        <div className="space-y-3">
+          {/* Add Participant Input */}
+          <div className="flex gap-2">
+            <input
+              className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+              placeholder={t('travel.create.participantPlaceholder', 'Add participant email...')}
+              type="email"
+              value={participantEmail}
+              onChange={(e) => setParticipantEmail(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  addParticipant();
+                }
+              }}
             />
+            <button
+              className="flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+              onClick={(e) => {
+                e.preventDefault();
+                addParticipant();
+              }}
+              type="button"
+            >
+              <Plus className="h-4 w-4" />
+              {t('travel.create.add', 'Add')}
+            </button>
+          </div>
+
+          {/* Participants List */}
+          {form.state.values.participantIds.length > 0 && (
+            <div className="space-y-2">
+              {form.state.values.participantIds.map((participant, index) => (
+                <div
+                  className="flex items-center justify-between rounded-md bg-gray-100 px-3 py-2 text-sm"
+                  key={index}
+                >
+                  <div className="flex items-center gap-2">
+                    <Users className="h-4 w-4 text-gray-500" />
+                    <span>{participant}</span>
+                  </div>
+                  <button
+                    className="text-gray-500 hover:text-gray-700"
+                    onClick={() => removeParticipant(index)}
+                    type="button"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
           )}
-        </form.AppField>
-        <form.AppField name="endDate">
+        </div>
+      </div>
+
+      {/* Notes */}
+      <div className="space-y-4">
+        <h4 className="text-lg font-medium text-gray-900">
+          {t('travel.create.notes', 'Notes & Details')}
+        </h4>
+        
+        <form.AppField name="notes">
           {(field) => (
-            <field.TextField
-              label="End date"
-              name="endDate"
-              required
-              type="date"
-            />
-          )}
-        </form.AppField>
-        <form.AppField name="destinations">
-          {(field) => (
-            <field.TagsInput
-              label="Destinations"
-              name="destinations"
-              placeholder="Add destination and press Enter"
+            <field.Textarea
+              label={t('travel.create.notesLabel', 'Additional Notes')}
+              name="notes"
+              placeholder={t('travel.create.notesPlaceholder', 'Describe your trip, special requirements, or any other details...')}
+              rows={4}
             />
           )}
         </form.AppField>
       </div>
-      <form.AppField name="notes">
-        {(field) => (
-          <field.Textarea
-            label="Notes"
-            name="notes"
-            placeholder="Notes"
-            rows={3}
-          />
-        )}
-      </form.AppField>
-      <div className="flex justify-end">
-        <form.SubmitButton>Create</form.SubmitButton>
+
+      {/* Visibility */}
+      <div className="space-y-4">
+        <h4 className="text-lg font-medium text-gray-900">
+          {t('travel.create.visibility', 'Visibility & Sharing')}
+        </h4>
+        
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <form.AppField name="visibility">
+            {(field) => (
+              <div>
+                <label className="block mb-2 text-sm font-medium text-gray-700">
+                  {t('travel.create.visibilityLabel', 'Who can see this plan?')}
+                </label>
+                <div className="space-y-3">
+                  <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50">
+                    <input
+                      checked={field.state.value === 'PRIVATE'}
+                      className="h-4 w-4 text-primary-600 focus:ring-primary-500"
+                      name="visibility"
+                      type="radio"
+                      value="PRIVATE"
+                      onChange={(e) => field.handleChange(e.target.value)}
+                    />
+                    <div className="flex items-center gap-2">
+                      <EyeOff className="h-4 w-4 text-gray-500" />
+                      <div>
+                        <div className="font-medium text-gray-900">
+                          {t('travel.visibility.private', 'Private')}
+                        </div>
+                        <div className="text-sm text-gray-500">
+                          {t('travel.visibility.privateDesc', 'Only you and invited participants can see this plan')}
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+
+                  <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50">
+                    <input
+                      checked={field.state.value === 'PUBLIC'}
+                      className="h-4 w-4 text-primary-600 focus:ring-primary-500"
+                      name="visibility"
+                      type="radio"
+                      value="PUBLIC"
+                      onChange={(e) => field.handleChange(e.target.value)}
+                    />
+                    <div className="flex items-center gap-2">
+                      <Eye className="h-4 w-4 text-gray-500" />
+                      <div>
+                        <div className="font-medium text-gray-900">
+                          {t('travel.visibility.public', 'Public')}
+                        </div>
+                        <div className="text-sm text-gray-500">
+                          {t('travel.visibility.publicDesc', 'Anyone can discover and view this plan')}
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            )}
+          </form.AppField>
+        </div>
+      </div>
+
+      {/* Submit Button */}
+      <div className="flex justify-end gap-3 pt-4">
+        <button
+          className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+          onClick={(e) => {
+            e.preventDefault();
+            // Reset form or close modal
+          }}
+          type="button"
+        >
+          {t('travel.create.cancel', 'Cancel')}
+        </button>
+        <button
+          className="flex items-center gap-2 rounded-lg bg-primary-600 px-6 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50"
+          disabled={isSubmitting}
+          type="submit"
+        >
+          <Globe className="h-4 w-4" />
+          {isSubmitting ? t('travel.create.creating', 'Creating...') : t('travel.create.create', 'Create Plan')}
+        </button>
       </div>
     </form>
   );

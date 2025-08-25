@@ -765,12 +765,74 @@
             "location": "Lokalita",
             "languages": "Jazyky"
           },
-          "noResults": {
-            "title": "Žádní cestovatelé nenalezeni",
-            "description": "Zkuste upravit filtry nebo vyhledávací termín"
-          }
-        },
-        "card": {
+              "noResults": {
+      "title": "Žádní cestovatelé nenalezeni",
+      "description": "Zkuste upravit filtry nebo vyhledávací termín"
+    }
+  },
+  "travel": {
+    "title": "Plánování cest",
+    "description": "Naplánujte si své dobrodružství a spojte se s ostatními cestovateli",
+    "search": {
+      "placeholder": "Hledat cestovní plány..."
+    },
+    "results": "Zobrazuji {{count}} cestovních plánů",
+    "createNew": "Vytvořit plán",
+    "create": {
+      "title": "Vytvořit nový cestovní plán",
+      "basicInfo": "Základní informace",
+      "tripTitle": "Název cesty",
+      "titlePlaceholder": "např. Backpacking Evropa 2024",
+      "startDate": "Datum začátku",
+      "endDate": "Datum konce",
+      "duration": "Doba trvání",
+      "destinations": "Destinace",
+      "destinationPlaceholder": "Přidat destinaci...",
+      "add": "Přidat",
+      "participants": "Účastníci",
+      "participantPlaceholder": "Přidat email účastníka...",
+      "notes": "Poznámky a detaily",
+      "notesLabel": "Další poznámky",
+      "notesPlaceholder": "Popište svou cestu, speciální požadavky nebo jiné detaily...",
+      "visibility": "Viditelnost a sdílení",
+      "visibilityLabel": "Kdo může vidět tento plán?",
+      "cancel": "Zrušit",
+      "create": "Vytvořit plán",
+      "creating": "Vytvářím...",
+      "errors": {
+        "invalidDates": "Datum začátku musí být před datem konce",
+        "failed": "Nepodařilo se vytvořit cestovní plán. Zkuste to znovu."
+      }
+    },
+    "filters": {
+      "title": "Filtry",
+      "clearAll": "Vymazat vše",
+      "destinations": "Destinace",
+      "startDate": "Datum začátku",
+      "endDate": "Datum konce",
+      "visibility": "Viditelnost",
+      "all": "Vše"
+    },
+    "visibility": {
+      "public": "Veřejný",
+      "private": "Soukromý",
+      "publicDesc": "Kdokoli může objevit a zobrazit tento plán",
+      "privateDesc": "Pouze vy a pozvaní účastníci mohou vidět tento plán"
+    },
+    "duration": "Doba trvání",
+    "participants": "účastníků",
+    "public": "Veřejný",
+    "private": "Soukromý",
+    "noResults": {
+      "title": "Žádné cestovní plány nenalezeny",
+      "description": "Zkuste upravit filtry nebo vytvořte svůj první cestovní plán"
+    },
+    "shared": {
+      "title": "Sdílené se mnou",
+      "badge": "Sdílené"
+    }
+  },
+  "card": {
           "price": "Cena",
           "location": "Lokalita",
           "year": "Rok",

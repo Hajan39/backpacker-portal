@@ -379,12 +379,74 @@
         "location": "Location",
         "languages": "Languages"
       },
-      "noResults": {
-        "title": "No travelers found",
-        "description": "Try adjusting your filters or search term"
+          "noResults": {
+      "title": "No travelers found",
+      "description": "Try adjusting your filters or search term"
+    }
+  },
+  "travel": {
+    "title": "Travel Planning",
+    "description": "Plan your backpacking adventures and connect with fellow travelers",
+    "search": {
+      "placeholder": "Search travel plans..."
+    },
+    "results": "Showing {{count}} travel plans",
+    "createNew": "Create Plan",
+    "create": {
+      "title": "Create New Travel Plan",
+      "basicInfo": "Basic Information",
+      "tripTitle": "Trip Title",
+      "titlePlaceholder": "e.g. Backpacking Europe 2024",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "duration": "Duration",
+      "destinations": "Destinations",
+      "destinationPlaceholder": "Add destination...",
+      "add": "Add",
+      "participants": "Participants",
+      "participantPlaceholder": "Add participant email...",
+      "notes": "Notes & Details",
+      "notesLabel": "Additional Notes",
+      "notesPlaceholder": "Describe your trip, special requirements, or any other details...",
+      "visibility": "Visibility & Sharing",
+      "visibilityLabel": "Who can see this plan?",
+      "cancel": "Cancel",
+      "create": "Create Plan",
+      "creating": "Creating...",
+      "errors": {
+        "invalidDates": "Start date must be before end date",
+        "failed": "Failed to create travel plan. Please try again."
       }
     },
-    "card": {
+    "filters": {
+      "title": "Filters",
+      "clearAll": "Clear all",
+      "destinations": "Destinations",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "visibility": "Visibility",
+      "all": "All"
+    },
+    "visibility": {
+      "public": "Public",
+      "private": "Private",
+      "publicDesc": "Anyone can discover and view this plan",
+      "privateDesc": "Only you and invited participants can see this plan"
+    },
+    "duration": "Duration",
+    "participants": "participants",
+    "public": "Public",
+    "private": "Private",
+    "noResults": {
+      "title": "No travel plans found",
+      "description": "Try adjusting your filters or create your first travel plan"
+    },
+    "shared": {
+      "title": "Shared with me",
+      "badge": "Shared"
+    }
+  },
+  "card": {
       "price": "Price",
       "location": "Location",
       "year": "Year",
