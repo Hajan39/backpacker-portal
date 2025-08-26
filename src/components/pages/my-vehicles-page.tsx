@@ -94,7 +94,7 @@ const MyVehiclesPage: React.FC = () => {
             </h1>
             <Link
               className="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
-              to="/vehicles/create"
+              to="/marketplace/vehicles/create"
             >
               {t('vehicles.actions.create', 'Add vehicle')}
             </Link>
@@ -136,7 +136,7 @@ const MyVehiclesPage: React.FC = () => {
                     <Link
                       className="inline-flex items-center rounded-md bg-gray-600 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
                       params={{ vehicleId: v.id }}
-                      to="/vehicles/$vehicleId/edit"
+                      to="/marketplace/vehicles/$vehicleId/edit"
                     >
                       {t('common.edit', 'Edit')}
                     </Link>

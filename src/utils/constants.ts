@@ -26,7 +26,7 @@ export const CONTINENTS = [
 
 export const ROUTES = {
   HOME: '/',
-  JOBS: '/jobs',
+  JOBS: '/marketplace/jobs',
   AUTH_LOGIN: '/auth/login',
   AUTH_REGISTER: '/auth/register',
 } as const;

@@ -65,7 +65,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
 
       await createJob(sanitizedData, currentUser, profile);
       onSuccess?.();
-      navigate({ to: '/jobs' });
+      navigate({ to: '/marketplace/jobs' });
     } catch (err) {
       console.error('Error creating job:', err);
     }
@@ -75,7 +75,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
     if (onCancel) {
       onCancel();
     } else {
-      navigate({ to: '/jobs' });
+      navigate({ to: '/marketplace/jobs' });
     }
   }, [onCancel, navigate]);
 

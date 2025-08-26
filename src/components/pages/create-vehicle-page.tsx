@@ -12,11 +12,17 @@ const CreateVehiclePage: React.FC = () => {
   const { currentUser } = useAuth();
 
   const handleCancel = useCallback(
-    () => navigate({ to: '/vehicles' }),
+    () =>
+      navigate({
+        to: '/marketplace/vehicles',
+      }),
     [navigate]
   );
   const handleSuccess = useCallback(
-    () => navigate({ to: '/vehicles' }),
+    () =>
+      navigate({
+        to: '/marketplace/vehicles',
+      }),
     [navigate]
   );
 

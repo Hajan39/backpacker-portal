@@ -17,7 +17,7 @@ const canAccessJobDetails = (user: unknown) => user !== null;
 const JobDetailPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { jobId } = useParams({ from: '/jobs/$jobId' });
+  const { jobId } = useParams({ from: '/marketplace/jobs/$jobId' });
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -226,6 +226,6 @@ const JobDetailPage: React.FC = () => {
   );
 };
 
-export const Route = createFileRoute('/jobs/$jobId')({
+export const Route = createFileRoute('/marketplace/jobs/$jobId')({
   component: JobDetailPage,
 });

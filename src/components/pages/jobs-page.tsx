@@ -5,6 +5,7 @@ import { JobCard } from '@jobs/job-card';
 import { JobsFilters } from '@jobs/jobs-filters';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@ui/button';
+import { Filter as FilterIcon, Plus, Search } from 'lucide-react';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +13,6 @@ import type { JobFilters } from '@/types/jobs';
 import { canCreate, canInteract, hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../common/error-message';
 import { JobsPageSEO } from '../seo/seo-wrapper';
-import { Search, Filter as FilterIcon, Plus } from 'lucide-react';
 
 const JobOffersPage: React.FC = () => {
   const { t } = useTranslation();
@@ -79,14 +79,15 @@ const JobOffersPage: React.FC = () => {
       navigate({ to: '/' });
       return;
     }
-    navigate({ to: '/jobs/create' });
+    navigate({ to: '/marketplace/jobs/create' });
   };
 
   const handleJobDetails = (jobId: string) => {
-    navigate({ to: '/jobs/$jobId', params: { jobId } });
+    navigate({ to: '/marketplace/jobs/$jobId', params: { jobId } });
   };
 
-  const hasActiveFilters = Object.values(filters).some(Boolean) || searchQuery.trim();
+  const hasActiveFilters =
+    Object.values(filters).some(Boolean) || searchQuery.trim();
 
   return (
     <JobsPageSEO>
@@ -94,10 +95,10 @@ const JobOffersPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="mb-8 text-center">
-            <h1 className="mb-4 text-4xl font-bold text-gray-900">
+            <h1 className="mb-4 font-bold text-4xl text-gray-900">
               {t('jobs.title', 'Job offers')}
             </h1>
-            <p className="mx-auto max-w-2xl text-lg text-gray-600">
+            <p className="mx-auto max-w-2xl text-gray-600 text-lg">
               {t(
                 'jobs.description',
                 'Find work while traveling or find workers'
@@ -108,22 +109,22 @@ const JobOffersPage: React.FC = () => {
           {/* Search and Actions Bar */}
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {/* Search Bar */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+            <div className="relative max-w-md flex-1">
+              <Search className="-translate-y-1/2 absolute top-1/2 left-3 h-5 w-5 text-gray-400" />
               <input
-                className="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                className="w-full rounded-lg border border-gray-300 py-2 pr-4 pl-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                 placeholder={t('jobs.search.placeholder', 'Search jobs...')}
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
               />
             </div>
 
             {/* Action Buttons */}
             <div className="flex gap-3">
               <button
-                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 text-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
                 onClick={() => setShowFilters(!showFilters)}
                 type="button"
               >
@@ -131,7 +132,10 @@ const JobOffersPage: React.FC = () => {
                 {t('jobs.filters.title', 'Filters')}
               </button>
               {canCreateJobs && (
-                <Button onClick={handleCreateJob} className="flex items-center gap-2">
+                <Button
+                  className="flex items-center gap-2"
+                  onClick={handleCreateJob}
+                >
                   <Plus className="h-4 w-4" />
                   {t('jobs.createNew', 'Add offer')}
                 </Button>
@@ -162,12 +166,14 @@ const JobOffersPage: React.FC = () => {
 
           {/* Results Count and Clear Filters */}
           <div className="mb-6 flex items-center justify-between">
-            <p className="text-sm text-gray-600">
-              {t('jobs.results', 'Showing {{count}} jobs', { count: jobs.length })}
+            <p className="text-gray-600 text-sm">
+              {t('jobs.results', 'Showing {{count}} jobs', {
+                count: jobs.length,
+              })}
             </p>
             {hasActiveFilters && (
               <button
-                className="text-sm text-primary-600 hover:text-primary-700"
+                className="text-primary-600 text-sm hover:text-primary-700"
                 onClick={clearAllFilters}
                 type="button"
               >
@@ -217,7 +223,7 @@ const JobOffersPage: React.FC = () => {
                         />
                       </svg>
                     </div>
-                    <h3 className="mb-3 text-xl font-bold text-gray-900">
+                    <h3 className="mb-3 font-bold text-gray-900 text-xl">
                       {t('jobs.noResults', 'No offers found')}
                     </h3>
                     <p className="mb-6 text-gray-600">

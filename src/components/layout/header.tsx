@@ -98,7 +98,7 @@ const Header: React.FC = () => {
               {currentUser && canAccessMessenger(currentUser) && (
                 <Link
                   className="relative inline-flex items-center"
-                  to="/messages"
+                  to="/user/messages"
                 >
                   <svg
                     className="h-6 w-6 text-gray-600 hover:text-gray-800"
@@ -190,7 +190,7 @@ const Header: React.FC = () => {
                       <Link
                         className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                         onClick={() => setShowUserMenu(false)}
-                        to="/profile"
+                        to="/user/profile"
                       >
                         <div className="flex items-center space-x-2">
                           <svg
@@ -213,7 +213,7 @@ const Header: React.FC = () => {
                       <Link
                         className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                         onClick={() => setShowUserMenu(false)}
-                        to="/jobs/my"
+                        to="/marketplace/jobs/my"
                       >
                         <div className="flex items-center space-x-2">
                           <svg
@@ -237,7 +237,7 @@ const Header: React.FC = () => {
                       <Link
                         className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                         onClick={() => setShowUserMenu(false)}
-                        to="/vehicles/my"
+                        to="/marketplace/vehicles/my"
                       >
                         <div className="flex items-center space-x-2">
                           <svg
@@ -263,7 +263,33 @@ const Header: React.FC = () => {
                       <Link
                         className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                         onClick={() => setShowUserMenu(false)}
-                        to="/settings"
+                        to="/travel/my"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <title>My travel plans</title>
+                            <path
+                              d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4m0 0L9 7"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                            />
+                          </svg>
+                          <span>
+                            {t('navigation.myTravelPlans', 'My travel plans')}
+                          </span>
+                        </div>
+                      </Link>
+
+                      <Link
+                        className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                        onClick={() => setShowUserMenu(false)}
+                        to="/user/settings"
                       >
                         <div className="flex items-center space-x-2">
                           <svg

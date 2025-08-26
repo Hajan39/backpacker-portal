@@ -1,6 +1,13 @@
 import { useAuth } from '@contexts/auth/auth-context';
 import { UserService } from '@services/user/user-service';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
+import {
+  Filter as FilterIcon,
+  Languages,
+  MapPin,
+  Search,
+  Users,
+} from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { UserProfile } from '@/types/user';
@@ -8,7 +15,6 @@ import { canAccessCommunity } from '@/utils/auth-utils';
 import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
 import { PageLayout } from '../components/common/page-layout';
 import { CommunityPageSEO } from '../components/seo/seo-wrapper';
-import { Search, Filter as FilterIcon, Users, MapPin, Languages } from 'lucide-react';
 
 type CommunityFilters = {
   search?: string;
@@ -68,26 +74,28 @@ const CommunityPage: React.FC = () => {
     // Search filter
     if (searchQuery.trim()) {
       const searchLower = searchQuery.toLowerCase();
-      filtered = filtered.filter(profile =>
-        profile.displayName?.toLowerCase().includes(searchLower) ||
-        profile.email?.toLowerCase().includes(searchLower) ||
-        profile.bio?.toLowerCase().includes(searchLower) ||
-        profile.location?.toLowerCase().includes(searchLower)
+      filtered = filtered.filter(
+        (profile) =>
+          profile.displayName?.toLowerCase().includes(searchLower) ||
+          profile.email?.toLowerCase().includes(searchLower) ||
+          profile.bio?.toLowerCase().includes(searchLower) ||
+          profile.location?.toLowerCase().includes(searchLower)
       );
     }
 
     // Location filter
     if (filters.location) {
-      filtered = filtered.filter(profile =>
-        profile.location?.toLowerCase().includes(filters.location!.toLowerCase())
+      const location = filters.location.toLowerCase();
+      filtered = filtered.filter((profile) =>
+        profile.location?.toLowerCase().includes(location)
       );
     }
 
     // Languages filter
     if (filters.languages && filters.languages.length > 0) {
-      filtered = filtered.filter(profile =>
-        filters.languages!.some(lang =>
-          profile.languages?.some(profileLang =>
+      filtered = filtered.filter((profile) =>
+        filters.languages?.some((lang) =>
+          profile.languages?.some((profileLang) =>
             profileLang.toLowerCase().includes(lang.toLowerCase())
           )
         )
@@ -102,7 +110,8 @@ const CommunityPage: React.FC = () => {
     setFilters({});
   };
 
-  const hasActiveFilters = searchQuery.trim() || Object.values(filters).some(Boolean);
+  const hasActiveFilters =
+    searchQuery.trim() || Object.values(filters).some(Boolean);
 
   // Show restriction banner for unauthenticated users
   if (!canAccess) {
@@ -132,32 +141,38 @@ const CommunityPage: React.FC = () => {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Header */}
             <div className="mb-8 text-center">
-              <h1 className="mb-4 text-4xl font-bold text-gray-900">
+              <h1 className="mb-4 font-bold text-4xl text-gray-900">
                 {t('community.title', 'Traveler Community')}
               </h1>
-              <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                {t('community.description', 'Connect with fellow travelers from around the world')}
+              <p className="mx-auto max-w-2xl text-gray-600 text-lg">
+                {t(
+                  'community.description',
+                  'Connect with fellow travelers from around the world'
+                )}
               </p>
             </div>
 
             {/* Search and Actions Bar */}
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {/* Search Bar */}
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+              <div className="relative max-w-md flex-1">
+                <Search className="-translate-y-1/2 absolute top-1/2 left-3 h-5 w-5 text-gray-400" />
                 <input
-                  className="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-                  placeholder={t('community.search.placeholder', 'Search travelers...')}
+                  className="w-full rounded-lg border border-gray-300 py-2 pr-4 pl-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t(
+                    'community.search.placeholder',
+                    'Search travelers...'
+                  )}
                   type="text"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
 
               {/* Action Buttons */}
               <div className="flex gap-3">
                 <button
-                  className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 text-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
                   onClick={() => setShowFilters(!showFilters)}
                   type="button"
                 >
@@ -176,7 +191,7 @@ const CommunityPage: React.FC = () => {
                   </h3>
                   {hasActiveFilters && (
                     <button
-                      className="text-sm text-primary-600 hover:text-primary-700"
+                      className="text-primary-600 text-sm hover:text-primary-700"
                       onClick={clearFilters}
                       type="button"
                     >
@@ -188,34 +203,50 @@ const CommunityPage: React.FC = () => {
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {/* Location Filter */}
                   <div>
-                    <label className="block mb-2 text-sm font-medium text-gray-700" htmlFor="location-filter">
+                    <label
+                      className="mb-2 block font-medium text-gray-700 text-sm"
+                      htmlFor="location-filter"
+                    >
                       {t('community.filters.location', 'Location')}
                     </label>
                     <input
                       className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
                       id="location-filter"
+                      onChange={(e) =>
+                        setFilters((prev) => ({
+                          ...prev,
+                          location: e.target.value,
+                        }))
+                      }
                       placeholder="e.g. Prague"
                       type="text"
                       value={filters.location || ''}
-                      onChange={(e) => setFilters(prev => ({ ...prev, location: e.target.value }))}
                     />
                   </div>
 
                   {/* Languages Filter */}
                   <div>
-                    <label className="block mb-2 text-sm font-medium text-gray-700" htmlFor="languages-filter">
+                    <label
+                      className="mb-2 block font-medium text-gray-700 text-sm"
+                      htmlFor="languages-filter"
+                    >
                       {t('community.filters.languages', 'Languages')}
                     </label>
                     <input
                       className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
                       id="languages-filter"
+                      onChange={(e) =>
+                        setFilters((prev) => ({
+                          ...prev,
+                          languages: e.target.value
+                            .split(',')
+                            .map((l) => l.trim())
+                            .filter(Boolean),
+                        }))
+                      }
                       placeholder="e.g. English, Czech"
                       type="text"
                       value={filters.languages?.join(', ') || ''}
-                      onChange={(e) => setFilters(prev => ({
-                        ...prev,
-                        languages: e.target.value.split(',').map(l => l.trim()).filter(Boolean)
-                      }))}
                     />
                   </div>
                 </div>
@@ -224,8 +255,10 @@ const CommunityPage: React.FC = () => {
 
             {/* Results Count */}
             <div className="mb-6 flex items-center justify-between">
-              <p className="text-sm text-gray-600">
-                {t('community.results', 'Showing {{count}} travelers', { count: filteredProfiles.length })}
+              <p className="text-gray-600 text-sm">
+                {t('community.results', 'Showing {{count}} travelers', {
+                  count: filteredProfiles.length,
+                })}
               </p>
             </div>
 
@@ -288,14 +321,14 @@ const CommunityPage: React.FC = () => {
                         </div>
 
                         {profile.bio && (
-                          <p className="line-clamp-3 text-primary-700 text-sm mb-3">
+                          <p className="mb-3 line-clamp-3 text-primary-700 text-sm">
                             {profile.bio}
                           </p>
                         )}
 
                         {profile.languages && profile.languages.length > 0 && (
                           <div className="mt-auto pt-3">
-                            <div className="flex items-center gap-1 text-primary-600 text-xs mb-1">
+                            <div className="mb-1 flex items-center gap-1 text-primary-600 text-xs">
                               <Languages className="h-3 w-3" />
                               <span>Languages:</span>
                             </div>
@@ -303,9 +336,13 @@ const CommunityPage: React.FC = () => {
                               {profile.languages
                                 .slice(0, MAX_LANGUAGES_TO_DISPLAY)
                                 .join(' • ')}
-                              {profile.languages.length > MAX_LANGUAGES_TO_DISPLAY && (
+                              {profile.languages.length >
+                                MAX_LANGUAGES_TO_DISPLAY && (
                                 <span className="text-primary-400">
-                                  {' '}+{profile.languages.length - MAX_LANGUAGES_TO_DISPLAY}
+                                  {' '}
+                                  +
+                                  {profile.languages.length -
+                                    MAX_LANGUAGES_TO_DISPLAY}
                                 </span>
                               )}
                             </div>
@@ -319,11 +356,14 @@ const CommunityPage: React.FC = () => {
                     <div className="mx-auto mb-4 h-16 w-16 text-gray-400">
                       <Users className="h-full w-full" />
                     </div>
-                    <h3 className="mb-2 text-lg font-medium text-gray-900">
+                    <h3 className="mb-2 font-medium text-gray-900 text-lg">
                       {t('community.noResults.title', 'No travelers found')}
                     </h3>
                     <p className="text-gray-500">
-                      {t('community.noResults.description', 'Try adjusting your filters or search term')}
+                      {t(
+                        'community.noResults.description',
+                        'Try adjusting your filters or search term'
+                      )}
                     </p>
                   </div>
                 )}

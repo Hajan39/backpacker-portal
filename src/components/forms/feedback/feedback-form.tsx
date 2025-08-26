@@ -207,10 +207,11 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                   ] as FeedbackType[]
                 ).map((type) => (
                   <button
-                    className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${field.state.value === type
+                    className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${
+                      field.state.value === type
                         ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
                         : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
-                      }`}
+                    }`}
                     key={type}
                     onClick={() => field.handleChange(type)}
                     type="button"
@@ -260,25 +261,26 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                 {t('feedback.priority', 'Priority')}
               </div>
               <div className="flex gap-2">
-                {(['low', 'medium', 'high', 'critical'] as FeedbackPriority[]).map(
-                  (priority) => (
-                    <button
-                      className={`rounded-lg border px-4 py-2 transition-colors ${field.state.value === priority
-                          ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
-                          : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
-                        }`}
-                      key={priority}
-                      onClick={() => field.handleChange(priority)}
-                      type="button"
+                {(
+                  ['low', 'medium', 'high', 'critical'] as FeedbackPriority[]
+                ).map((priority) => (
+                  <button
+                    className={`rounded-lg border px-4 py-2 transition-colors ${
+                      field.state.value === priority
+                        ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
+                        : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
+                    }`}
+                    key={priority}
+                    onClick={() => field.handleChange(priority)}
+                    type="button"
+                  >
+                    <span
+                      className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(priority)}`}
                     >
-                      <span
-                        className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(priority)}`}
-                      >
-                        {getPriorityLabel(priority)}
-                      </span>
-                    </button>
-                  )
-                )}
+                      {getPriorityLabel(priority)}
+                    </span>
+                  </button>
+                ))}
               </div>
             </div>
           )}

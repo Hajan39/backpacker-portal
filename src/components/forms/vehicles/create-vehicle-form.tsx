@@ -1,14 +1,14 @@
 import { useAuth } from '@contexts/auth/auth-context';
 import { VehiclesService } from '@services/vehicles/vehicles-service';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { storage } from '@/settings/firebase';
+import FileUpload from '@/components/common/file-upload';
+import type { UploadedFile } from '@/types/file-upload';
 import type { CreateVehicleData } from '@/types/vehicles';
 import { useAppForm } from '../form-context';
 
 // Constants for magic numbers
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 8; // Zvýšeno podle VEHICLE_IMAGE_UPLOAD_CONFIG
 
 type CreateVehicleFormProps = {
   onSuccess?: () => void;
@@ -23,7 +23,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
   const { currentUser } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [files, setFiles] = useState<File[]>([]);
+  const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
 
   const form = useAppForm({
     defaultValues: {
@@ -54,19 +54,11 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
     setLoading(true);
     setError(null);
     try {
-      // Upload photos if provided (max 5)
+      // Upload photos if provided (max 8)
       let photoUrls: string[] = [];
-      if (files.length > 0) {
-        const limited = files.slice(0, MAX_PHOTOS);
-        const uploaded = await Promise.all(
-          limited.map(async (file: File) => {
-            const path = `vehicles/${currentUser.uid}/${Date.now()}-${file.name}`;
-            const r = ref(storage, path);
-            await uploadBytes(r, file);
-            return await getDownloadURL(r);
-          })
-        );
-        photoUrls = uploaded;
+      if (uploadedFiles.length > 0) {
+        const limited = uploadedFiles.slice(0, MAX_PHOTOS);
+        photoUrls = limited.map((file: UploadedFile) => file.url);
       }
 
       await VehiclesService.createVehicle(
@@ -187,17 +179,29 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
           )}
         </form.AppField>
       </div>
-      <form.AppField name="photos">
-        {(field) => (
-          <field.ImagesUpload
-            accept="image/*"
-            label={t('vehicles.form.photos')}
-            maxFiles={MAX_PHOTOS}
-            name="photos"
-            onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
-          />
-        )}
-      </form.AppField>
+      <div className="space-y-2">
+        <label
+          className="block font-medium text-gray-700 text-sm"
+          htmlFor="vehicle-photos"
+        >
+          {t('vehicles.form.photos')}
+        </label>
+        <FileUpload
+          accept="image/*"
+          folder="vehicles"
+          multiple
+          onUploadComplete={setUploadedFiles}
+          showPreview
+          showValidation
+          uploadType="vehicle"
+        />
+        <p className="text-gray-500 text-xs">
+          {t(
+            'vehicles.form.photosHelp',
+            'Max 8 photos, will be automatically compressed for optimal performance'
+          )}
+        </p>
+      </div>
       <form.AppField name="equipment">
         {(field) => (
           <field.TagsInput

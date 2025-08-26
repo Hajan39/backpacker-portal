@@ -1,9 +1,9 @@
+import { PageLayout } from '@components/common/page-layout';
+import { useAppForm } from '@components/forms/form-context';
+import { SettingsPageSEO } from '@components/seo/seo-wrapper';
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import { useCallback, useState } from 'react';
-import { PageLayout } from '../components/common/page-layout';
-import { useAppForm } from '../components/forms/form-context';
-import { SettingsPageSEO } from '../components/seo/seo-wrapper';
 
 const SettingsPage: React.FC = () => {
   const [notifications, setNotifications] = useState({
@@ -204,6 +204,6 @@ const SettingsPage: React.FC = () => {
   );
 };
 
-export const Route = createLazyFileRoute('/settings')({
+export const Route = createLazyFileRoute('/user/settings')({
   component: SettingsPage,
 });

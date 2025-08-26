@@ -356,9 +356,15 @@ export const VehiclesService = {
     });
   },
 
-  async getActiveListingsWithVehicles(): Promise<{ listing: VehicleListing; vehicle: Vehicle }[]> {
-    const cacheKey = createCacheKey('vehicles', 'active-listings-with-vehicles');
-    const cached = apiCache.get<{ listing: VehicleListing; vehicle: Vehicle }[]>(cacheKey);
+  async getActiveListingsWithVehicles(): Promise<
+    { listing: VehicleListing; vehicle: Vehicle }[]
+  > {
+    const cacheKey = createCacheKey(
+      'vehicles',
+      'active-listings-with-vehicles'
+    );
+    const cached =
+      apiCache.get<{ listing: VehicleListing; vehicle: Vehicle }[]>(cacheKey);
 
     if (cached) {
       return cached;
@@ -372,12 +378,12 @@ export const VehiclesService = {
     }
 
     // Get all vehicle IDs from listings
-    const vehicleIds = [...new Set(listings.map(l => l.vehicleId))];
+    const vehicleIds = [...new Set(listings.map((l) => l.vehicleId))];
 
     // Get all vehicles in one batch
     const vehiclesRef = collection(db, COLLECTIONS.VEHICLES);
     const vehicleDocs = await Promise.all(
-      vehicleIds.map(id => getDoc(doc(vehiclesRef, id)))
+      vehicleIds.map((id) => getDoc(doc(vehiclesRef, id)))
     );
 
     // Create a map of vehicle ID to vehicle
@@ -391,14 +397,23 @@ export const VehiclesService = {
 
     // Combine listings with vehicles
     const result = listings
-      .map(listing => {
+      .map((listing) => {
         const vehicle = vehicleMap.get(listing.vehicleId);
         return vehicle ? { listing, vehicle } : null;
       })
-      .filter((item): item is { listing: VehicleListing; vehicle: Vehicle } => item !== null)
+      .filter(
+        (item): item is { listing: VehicleListing; vehicle: Vehicle } =>
+          item !== null
+      )
       .sort((a, b) => {
-        const aTime = (a.vehicle.createdAt as unknown as { toMillis?: () => number })?.toMillis?.() ?? 0;
-        const bTime = (b.vehicle.createdAt as unknown as { toMillis?: () => number })?.toMillis?.() ?? 0;
+        const aTime =
+          (
+            a.vehicle.createdAt as unknown as { toMillis?: () => number }
+          )?.toMillis?.() ?? 0;
+        const bTime =
+          (
+            b.vehicle.createdAt as unknown as { toMillis?: () => number }
+          )?.toMillis?.() ?? 0;
         return bTime - aTime;
       });
 
@@ -525,11 +540,11 @@ export const VehiclesService = {
     // If both confirmed, finalize: set COMPLETED, move vehicle ownership, mark listing SOLD
     const sellerHasConfirmed = Boolean(
       (update.sellerConfirmed as boolean | undefined) ??
-      Boolean(transfer.sellerConfirmed)
+        Boolean(transfer.sellerConfirmed)
     );
     const buyerHasConfirmed = Boolean(
       (update.buyerConfirmed as boolean | undefined) ??
-      Boolean(transfer.buyerConfirmed)
+        Boolean(transfer.buyerConfirmed)
     );
     const bothConfirmed = sellerHasConfirmed && buyerHasConfirmed;
     if (bothConfirmed) {

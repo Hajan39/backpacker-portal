@@ -166,6 +166,17 @@ export const DOCUMENT_UPLOAD_CONFIG: FileUploadConfig = {
   compressionQuality: 100,
 };
 
+export const VEHICLE_IMAGE_UPLOAD_CONFIG: FileUploadConfig = {
+  maxFileSize: 3 * 1024 * 1024, // 3MB - menší limit pro rychlejší nahrávání
+  allowedTypes: ['image/jpeg', 'image/png', 'image/webp'],
+  allowedExtensions: ['.jpg', '.jpeg', '.png', '.webp'],
+  maxFiles: 8, // více fotek pro vozidla
+  enableMalwareScan: true,
+  enableVirusScan: false, // není potřeba pro obrázky
+  compressionEnabled: true,
+  compressionQuality: 75, // nižší kvalita pro menší velikost
+};
+
 // File categories
 export const FILE_CATEGORIES = {
   IMAGES: [

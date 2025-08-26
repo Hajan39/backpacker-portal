@@ -62,7 +62,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
 // Predefined breadcrumbs for common pages
 export const getJobsBreadcrumbs = (jobTitle?: string): BreadcrumbItem[] => {
-  const items: BreadcrumbItem[] = [{ name: 'Jobs', url: '/jobs' }];
+  const items: BreadcrumbItem[] = [{ name: 'Jobs', url: '/marketplace/jobs' }];
 
   if (jobTitle) {
     items.push({ name: jobTitle, url: '#', isCurrentPage: true });
@@ -74,7 +74,9 @@ export const getJobsBreadcrumbs = (jobTitle?: string): BreadcrumbItem[] => {
 export const getVehiclesBreadcrumbs = (
   vehicleTitle?: string
 ): BreadcrumbItem[] => {
-  const items: BreadcrumbItem[] = [{ name: 'Vehicles', url: '/vehicles' }];
+  const items: BreadcrumbItem[] = [
+    { name: 'Vehicles', url: '/marketplace/vehicles' },
+  ];
 
   if (vehicleTitle) {
     items.push({ name: vehicleTitle, url: '#', isCurrentPage: true });
@@ -84,13 +86,17 @@ export const getVehiclesBreadcrumbs = (
 };
 
 export const getCreateJobBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Jobs', url: '/jobs' },
-  { name: 'Create Job', url: '/jobs/create', isCurrentPage: true },
+  { name: 'Jobs', url: '/marketplace/jobs' },
+  { name: 'Create Job', url: '/marketplace/jobs/create', isCurrentPage: true },
 ];
 
 export const getCreateVehicleBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Vehicles', url: '/vehicles' },
-  { name: 'Create Vehicle', url: '/vehicles/create', isCurrentPage: true },
+  { name: 'Vehicles', url: '/marketplace/vehicles' },
+  {
+    name: 'Create Vehicle',
+    url: '/marketplace/vehicles/create',
+    isCurrentPage: true,
+  },
 ];
 
 export const getProfileBreadcrumbs = (): BreadcrumbItem[] => [

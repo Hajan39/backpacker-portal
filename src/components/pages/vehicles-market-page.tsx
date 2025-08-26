@@ -1,15 +1,19 @@
 import { useAuth } from '@contexts/auth/auth-context';
 import { VehiclesService } from '@services/vehicles/vehicles-service';
 import { Link } from '@tanstack/react-router';
+import { Filter as FilterIcon, Search } from 'lucide-react';
 import type React from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Vehicle, VehicleListing, VehicleCondition } from '@/types/vehicles';
-import { canCreate, canInteract } from '@/utils/auth-utils';
+import type {
+  Vehicle,
+  VehicleCondition,
+  VehicleListing,
+} from '@/types/vehicles';
+import { canCreate } from '@/utils/auth-utils';
 import { VehiclesPageSEO } from '../seo/seo-wrapper';
 import VehicleCard from '../vehicles/vehicle-card';
 import VehiclesFilters from '../vehicles/vehicles-filters';
-import { Search, Filter as FilterIcon } from 'lucide-react';
 
 type Filters = {
   make?: string;
@@ -37,7 +41,7 @@ const VehiclesMarketPage: React.FC = () => {
   const canCreateVehicles = canCreate(currentUser);
 
   // Check if user can interact with vehicles
-  const canInteractWithVehicles = canInteract(currentUser);
+  // const canInteractWithVehicles = canInteract(currentUser);
 
   const loadVehicles = useCallback(async () => {
     try {
@@ -53,9 +57,9 @@ const VehiclesMarketPage: React.FC = () => {
   }, [loadVehicles]);
 
   const handleFilterChange = (key: string, value: string) => {
-    setFilters(prev => ({
+    setFilters((prev) => ({
       ...prev,
-      [key]: value || undefined
+      [key]: value || undefined,
     }));
   };
 
@@ -73,7 +77,7 @@ const VehiclesMarketPage: React.FC = () => {
       // Search query filter
       if (searchQuery) {
         const searchLower = searchQuery.toLowerCase();
-        const matchesSearch = 
+        const matchesSearch =
           vehicle.title.toLowerCase().includes(searchLower) ||
           vehicle.make.toLowerCase().includes(searchLower) ||
           vehicle.model.toLowerCase().includes(searchLower) ||
@@ -85,22 +89,37 @@ const VehiclesMarketPage: React.FC = () => {
       }
 
       // Apply filters
-      if (filters.make && !vehicle.make.toLowerCase().includes(filters.make.toLowerCase())) {
+      if (
+        filters.make &&
+        !vehicle.make.toLowerCase().includes(filters.make.toLowerCase())
+      ) {
         return false;
       }
-      if (filters.model && !vehicle.model.toLowerCase().includes(filters.model.toLowerCase())) {
+      if (
+        filters.model &&
+        !vehicle.model.toLowerCase().includes(filters.model.toLowerCase())
+      ) {
         return false;
       }
       if (filters.year && vehicle.year.toString() !== filters.year) {
         return false;
       }
-      if (filters.priceMin && listing.price < parseInt(filters.priceMin, 10)) {
+      if (
+        filters.priceMin &&
+        listing.price < Number.parseInt(filters.priceMin, 10)
+      ) {
         return false;
       }
-      if (filters.priceMax && listing.price > parseInt(filters.priceMax, 10)) {
+      if (
+        filters.priceMax &&
+        listing.price > Number.parseInt(filters.priceMax, 10)
+      ) {
         return false;
       }
-      if (filters.location && !vehicle.location.toLowerCase().includes(filters.location.toLowerCase())) {
+      if (
+        filters.location &&
+        !vehicle.location.toLowerCase().includes(filters.location.toLowerCase())
+      ) {
         return false;
       }
       if (filters.condition && vehicle.condition !== filters.condition) {
@@ -112,9 +131,13 @@ const VehiclesMarketPage: React.FC = () => {
     .sort((a, b) => {
       switch (sortBy) {
         case 'newest':
-          return b.vehicle.createdAt.toMillis() - a.vehicle.createdAt.toMillis();
+          return (
+            b.vehicle.createdAt.toMillis() - a.vehicle.createdAt.toMillis()
+          );
         case 'oldest':
-          return a.vehicle.createdAt.toMillis() - b.vehicle.createdAt.toMillis();
+          return (
+            a.vehicle.createdAt.toMillis() - b.vehicle.createdAt.toMillis()
+          );
         case 'priceLow':
           return a.listing.price - b.listing.price;
         case 'priceHigh':
@@ -149,32 +172,38 @@ const VehiclesMarketPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="mb-8 text-center">
-            <h1 className="mb-4 text-4xl font-bold text-gray-900">
+            <h1 className="mb-4 font-bold text-4xl text-gray-900">
               {t('vehicles.market.title', 'Vehicle Market')}
             </h1>
-            <p className="mx-auto max-w-2xl text-lg text-gray-600">
-              {t('vehicles.market.subtitle', 'Discover the perfect vehicle for your travels')}
+            <p className="mx-auto max-w-2xl text-gray-600 text-lg">
+              {t(
+                'vehicles.market.subtitle',
+                'Discover the perfect vehicle for your travels'
+              )}
             </p>
           </div>
 
           {/* Search and Actions Bar */}
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {/* Search Bar */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+            <div className="relative max-w-md flex-1">
+              <Search className="-translate-y-1/2 absolute top-1/2 left-3 h-5 w-5 text-gray-400" />
               <input
-                className="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-                placeholder={t('vehicles.market.search.placeholder', 'Search vehicles...')}
+                className="w-full rounded-lg border border-gray-300 py-2 pr-4 pl-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t(
+                  'vehicles.market.search.placeholder',
+                  'Search vehicles...'
+                )}
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
 
             {/* Action Buttons */}
             <div className="flex gap-3">
               <button
-                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 text-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
                 onClick={() => setShowFilters(!showFilters)}
                 type="button"
               >
@@ -183,7 +212,7 @@ const VehiclesMarketPage: React.FC = () => {
               </button>
               {canCreateVehicles && (
                 <Link
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 font-medium text-sm text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
                   to="/vehicles/create"
                 >
                   {t('vehicles.actions.create', 'Add vehicle')}
@@ -197,17 +226,19 @@ const VehiclesMarketPage: React.FC = () => {
             <div className="mb-6">
               <VehiclesFilters
                 filters={filters}
-                sortBy={sortBy}
+                onClearFilters={handleClearFilters}
                 onFilterChange={handleFilterChange}
                 onSortChange={handleSortChange}
-                onClearFilters={handleClearFilters}
+                sortBy={sortBy}
               />
             </div>
           )}
 
           {/* Debug Info */}
-          <div className="mb-4 rounded-lg bg-blue-50 p-4 text-sm text-blue-800">
-            <p><strong>Debug Info:</strong></p>
+          <div className="mb-4 rounded-lg bg-blue-50 p-4 text-blue-800 text-sm">
+            <p>
+              <strong>Debug Info:</strong>
+            </p>
             <p>Total listings with vehicles: {listingsWithVehicles.length}</p>
             <p>Filtered results: {filteredAndSortedListings.length}</p>
             <p>Loading: {loading ? 'Yes' : 'No'}</p>
@@ -215,14 +246,14 @@ const VehiclesMarketPage: React.FC = () => {
 
           {/* Results Count */}
           <div className="mb-6 flex items-center justify-between">
-            <p className="text-sm text-gray-600">
-              {t('vehicles.market.results', 'Showing {{count}} vehicles', { 
-                count: filteredAndSortedListings.length 
+            <p className="text-gray-600 text-sm">
+              {t('vehicles.market.results', 'Showing {{count}} vehicles', {
+                count: filteredAndSortedListings.length,
               })}
             </p>
             {Object.values(filters).some(Boolean) && (
               <button
-                className="text-sm text-primary-600 hover:text-primary-700"
+                className="text-primary-600 text-sm hover:text-primary-700"
                 onClick={handleClearFilters}
                 type="button"
               >
@@ -245,15 +276,29 @@ const VehiclesMarketPage: React.FC = () => {
           ) : (
             <div className="py-16 text-center">
               <div className="mx-auto mb-4 h-16 w-16 text-gray-400">
-                <svg className="h-full w-full" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                <svg
+                  className="h-full w-full"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <title>No vehicles found</title>
+                  <path
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                  />
                 </svg>
               </div>
-              <h3 className="mb-2 text-lg font-medium text-gray-900">
+              <h3 className="mb-2 font-medium text-gray-900 text-lg">
                 {t('vehicles.market.noResults.title', 'No vehicles found')}
               </h3>
               <p className="text-gray-500">
-                {t('vehicles.market.noResults.description', 'Try adjusting your filters or check back later')}
+                {t(
+                  'vehicles.market.noResults.description',
+                  'Try adjusting your filters or check back later'
+                )}
               </p>
             </div>
           )}

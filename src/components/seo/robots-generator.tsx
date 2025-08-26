@@ -21,7 +21,15 @@ export const RobotsGenerator: React.FC<RobotsGeneratorProps> = ({
   const defaultRules: RobotsRule[] = [
     {
       userAgent: '*',
-      allow: ['/', '/jobs', '/vehicles', '/about', '/contact', '/faq', '/help'],
+      allow: [
+        '/',
+        '/marketplace/jobs',
+        '/marketplace/vehicles',
+        '/about',
+        '/contact',
+        '/faq',
+        '/help',
+      ],
       disallow: [
         '/admin/',
         '/api/',

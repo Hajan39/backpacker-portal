@@ -75,6 +75,6 @@ const MessagesPage: React.FC = () => {
   );
 };
 
-export const Route = createLazyFileRoute('/messages')({
+export const Route = createLazyFileRoute('/user/messages')({
   component: MessagesPage,
 });

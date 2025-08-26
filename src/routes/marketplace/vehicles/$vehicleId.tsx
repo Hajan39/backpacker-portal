@@ -9,11 +9,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Carousel,
+  type CarouselApi,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-  type CarouselApi,
 } from '@/components/ui/carousel';
 import { useAuth } from '@/contexts/auth/auth-context';
 import { VehiclesService } from '@/services/vehicles/vehicles-service';
@@ -25,7 +25,7 @@ const canAccessVehicleDetails = (user: unknown) => user !== null;
 const VehicleDetailPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { vehicleId } = useParams({ from: '/vehicles/$vehicleId' });
+  const { vehicleId } = useParams({ from: '/marketplace/vehicles/$vehicleId' });
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,7 +50,9 @@ const VehicleDetailPage: React.FC = () => {
       } catch (e: unknown) {
         console.error('Error loading vehicle:', e);
         setError(
-          e instanceof Error ? e.message : t('vehicles.error.loadFailed', 'Failed to load vehicle')
+          e instanceof Error
+            ? e.message
+            : t('vehicles.error.loadFailed', 'Failed to load vehicle')
         );
       } finally {
         setLoading(false);
@@ -142,11 +144,13 @@ const VehicleDetailPage: React.FC = () => {
             <p className="mb-6 text-gray-600">
               {error || t('vehicles.error.notFound', 'Vehicle not found')}
             </p>
-            <p className="mb-6 text-sm text-gray-500">
+            <p className="mb-6 text-gray-500 text-sm">
               Vehicle ID: {vehicleId}
             </p>
             <Button asChild>
-              <a href="/vehicles">{t('vehicles.error.backToList', 'Back to vehicles')}</a>
+              <a href="/vehicles">
+                {t('vehicles.error.backToList', 'Back to vehicles')}
+              </a>
             </Button>
           </div>
         </PageLayout>
@@ -168,7 +172,9 @@ const VehicleDetailPage: React.FC = () => {
                 {vehicle.condition || 'Vehicle'}
               </Badge>
               {vehicle.visibility === 'PUBLIC' && (
-                <Badge variant="outline">{t('vehicles.badges.public', 'Public')}</Badge>
+                <Badge variant="outline">
+                  {t('vehicles.badges.public', 'Public')}
+                </Badge>
               )}
             </div>
             <h1 className="mb-4 font-bold text-3xl text-gray-900">
@@ -200,7 +206,10 @@ const VehicleDetailPage: React.FC = () => {
                 <div className="text-gray-900">
                   {vehicle.mileageKm
                     ? `${vehicle.mileageKm.toLocaleString()} km`
-                    : t('vehicles.details.mileageNotSpecified', 'Not specified')}
+                    : t(
+                        'vehicles.details.mileageNotSpecified',
+                        'Not specified'
+                      )}
                 </div>
               </div>
               <div>
@@ -227,7 +236,7 @@ const VehicleDetailPage: React.FC = () => {
               <CardContent>
                 {/* Main Carousel */}
                 <div className="mb-6">
-                  <Carousel setApi={setApi} className="w-full">
+                  <Carousel className="w-full" setApi={setApi}>
                     <CarouselContent>
                       {vehicle.photos.map((photo, index) => (
                         <CarouselItem key={`photo-${vehicle.id}-${index}`}>
@@ -243,11 +252,11 @@ const VehicleDetailPage: React.FC = () => {
                         </CarouselItem>
                       ))}
                     </CarouselContent>
-                    
+
                     {vehicle.photos.length > 1 && (
                       <>
-                        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2" />
-                        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2" />
+                        <CarouselPrevious className="-translate-y-1/2 absolute top-1/2 left-4" />
+                        <CarouselNext className="-translate-y-1/2 absolute top-1/2 right-4" />
                       </>
                     )}
                   </Carousel>
@@ -258,21 +267,21 @@ const VehicleDetailPage: React.FC = () => {
                   <div className="flex gap-3 overflow-x-auto">
                     {vehicle.photos.map((photo, index) => (
                       <button
-                        key={`thumbnail-${vehicle.id}-${index}`}
-                        type="button"
-                        onClick={() => scrollTo(index)}
                         className={`flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
                           current === index + 1
                             ? 'border-primary-500 ring-2 ring-primary-200'
                             : 'border-gray-200 hover:border-gray-300'
                         }`}
+                        key={`thumbnail-${vehicle.id}-${index}`}
+                        onClick={() => scrollTo(index)}
+                        type="button"
                       >
                         <img
                           alt={`${vehicle.title} thumbnail ${index + 1}`}
                           className="h-20 w-20 object-cover"
+                          height={80}
                           src={photo}
                           width={80}
-                          height={80}
                         />
                       </button>
                     ))}
@@ -285,7 +294,9 @@ const VehicleDetailPage: React.FC = () => {
           {/* Vehicle Description */}
           <Card className="mb-8">
             <CardHeader>
-              <CardTitle>{t('vehicles.description.title', 'Description')}</CardTitle>
+              <CardTitle>
+                {t('vehicles.description.title', 'Description')}
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="prose max-w-none">
@@ -300,7 +311,9 @@ const VehicleDetailPage: React.FC = () => {
           {vehicle.equipment && vehicle.equipment.length > 0 && (
             <Card className="mb-8">
               <CardHeader>
-                <CardTitle>{t('vehicles.equipment.title', 'Equipment')}</CardTitle>
+                <CardTitle>
+                  {t('vehicles.equipment.title', 'Equipment')}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2">
@@ -321,7 +334,9 @@ const VehicleDetailPage: React.FC = () => {
           {vehicle.inspectionsNotes && (
             <Card className="mb-8">
               <CardHeader>
-                <CardTitle>{t('vehicles.inspections.title', 'Inspections')}</CardTitle>
+                <CardTitle>
+                  {t('vehicles.inspections.title', 'Inspections')}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="prose max-w-none">
@@ -336,7 +351,9 @@ const VehicleDetailPage: React.FC = () => {
           {/* Contact Information */}
           <Card className="mb-8">
             <CardHeader>
-              <CardTitle>{t('vehicles.contact.title', 'Contact Information')}</CardTitle>
+              <CardTitle>
+                {t('vehicles.contact.title', 'Contact Information')}
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 md:grid-cols-2">
@@ -375,7 +392,9 @@ const VehicleDetailPage: React.FC = () => {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="/vehicles">{t('vehicles.vehicleActions.backToList', 'Back to vehicles')}</a>
+              <a href="/vehicles">
+                {t('vehicles.vehicleActions.backToList', 'Back to vehicles')}
+              </a>
             </Button>
           </div>
         </div>
@@ -384,6 +403,6 @@ const VehicleDetailPage: React.FC = () => {
   );
 };
 
-export const Route = createFileRoute('/vehicles/$vehicleId')({
+export const Route = createFileRoute('/marketplace/vehicles/$vehicleId')({
   component: VehicleDetailPage,
 });

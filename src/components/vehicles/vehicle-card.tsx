@@ -105,9 +105,12 @@ const VehicleCard: React.FC<VehicleCardProps> = ({
 
         {/* Additional Photos Overlay */}
         {additionalPhotos.length > 0 && (
-          <div className="absolute bottom-2 right-2 flex gap-1">
+          <div className="absolute right-2 bottom-2 flex gap-1">
             {additionalPhotos.map((photo, index) => (
-              <div className="relative" key={`${vehicle.id}-photo-${index + 1}`}>
+              <div
+                className="relative"
+                key={`${vehicle.id}-photo-${index + 1}`}
+              >
                 <img
                   alt={`${vehicle.title} ${index + 2}`}
                   className="h-8 w-8 rounded object-cover ring-2 ring-white"
@@ -214,7 +217,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({
             <Link
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 font-medium text-sm text-white transition-colors hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
               params={{ vehicleId: vehicle.id }}
-              to="/vehicles/$vehicleId"
+              to="/marketplace/vehicles/$vehicleId"
             >
               <Eye className="h-4 w-4" />
               {t('vehicles.market.listing.viewDetails', 'View Details')}

@@ -24,11 +24,13 @@ const HomePage: React.FC = () => {
   }, [navigate]);
 
   const handleExploreJobs = useCallback(() => {
-    navigate({ to: '/jobs' });
+    navigate({ to: '/marketplace/jobs' });
   }, [navigate]);
 
   const handleExploreVehicles = useCallback(() => {
-    navigate({ to: '/vehicles' });
+    navigate({
+      to: '/marketplace/vehicles',
+    });
   }, [navigate]);
 
   const handleJoinCommunity = useCallback(() => {

@@ -7,8 +7,8 @@ import { TravelService } from '@services/travel/travel-service';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import { useEffect, useMemo, useState } from 'react';
+import { PageLayout } from '@/components/common/page-layout';
 import type { TravelItineraryItem, TravelPlan } from '@/types/travel';
-import { PageLayout } from '../components/common/page-layout';
 
 export const Route = createFileRoute('/travel/$planId')({
   component: TravelPlanDetail,

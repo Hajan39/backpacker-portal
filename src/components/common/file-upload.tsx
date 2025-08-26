@@ -14,6 +14,7 @@ import {
   formatFileSize,
   getFileCategory,
   isImageFile,
+  validateFiles,
 } from '@/utils/file-validation';
 import { useAuth } from '../../contexts/auth/auth-context';
 import { useToast } from '../../contexts/toast/toast-context';
@@ -24,6 +25,7 @@ import {
   type FileValidationResult,
   type UploadedFile,
   type UploadProgress,
+  VEHICLE_IMAGE_UPLOAD_CONFIG,
 } from '../../types/file-upload';
 import { Button } from '../ui/button';
 
@@ -34,6 +36,7 @@ const UPLOAD_DELAY = 2000;
 type FileUploadProps = {
   config?: FileUploadConfig;
   folder?: string;
+  uploadType?: 'vehicle' | 'general';
   onUploadComplete?: (files: UploadedFile[]) => void;
   onUploadProgress?: (progress: UploadProgress[]) => void;
   onValidationError?: (errors: FileValidationResult[]) => void;
@@ -57,6 +60,7 @@ type FileWithValidation = {
 const FileUpload: React.FC<FileUploadProps> = ({
   config = DEFAULT_FILE_UPLOAD_CONFIG,
   folder = 'uploads',
+  uploadType = 'general',
   onUploadComplete,
   onUploadProgress,
   onValidationError,
@@ -70,6 +74,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const { showSuccess, showError } = useToast();
+
+  // Použijeme konfiguraci pro vozidla pokud je specifikováno
+  const effectiveConfig =
+    uploadType === 'vehicle' ? VEHICLE_IMAGE_UPLOAD_CONFIG : config;
 
   const [selectedFiles, setSelectedFiles] = useState<FileWithValidation[]>([]);
   const [dragOver, setDragOver] = useState(false);
@@ -86,7 +94,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       }
 
       // Validate files
-      const validationResults = fileUploadService.validateFiles(files, t);
+      const validationResults = validateFiles(files, effectiveConfig, t);
       console.log('validationResults', validationResults);
       const invalidResults = validationResults.filter(
         (result) => !result.isValid
@@ -131,7 +139,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
       setSelectedFiles((prev) => [...prev, ...filesWithValidation]);
     },
-    [onValidationError, showPreview, t]
+    [onValidationError, showPreview, t, effectiveConfig]
   );
 
   // Handle drag and drop
@@ -219,19 +227,37 @@ const FileUpload: React.FC<FileUploadProps> = ({
     try {
       const files = validFiles.map((f) => f.file);
 
-      const uploadedFiles = await fileUploadService.uploadFilesWithRetry(
-        files,
-        currentUser.uid,
-        t,
-        folder,
-        MAX_RETRIES,
-        (progress) => {
-          setUploadProgress(progress);
-          if (onUploadProgress) {
-            onUploadProgress(progress);
+      let uploadedFiles: UploadedFile[];
+
+      if (uploadType === 'vehicle') {
+        // Použijeme specializovanou metodu pro vozidla
+        uploadedFiles = await fileUploadService.uploadVehicleImages(
+          files,
+          currentUser.uid,
+          t,
+          (progress) => {
+            setUploadProgress(progress);
+            if (onUploadProgress) {
+              onUploadProgress(progress);
+            }
           }
-        }
-      );
+        );
+      } else {
+        // Použijeme standardní metodu
+        uploadedFiles = await fileUploadService.uploadFilesWithRetry(
+          files,
+          currentUser.uid,
+          t,
+          folder,
+          MAX_RETRIES,
+          (progress) => {
+            setUploadProgress(progress);
+            if (onUploadProgress) {
+              onUploadProgress(progress);
+            }
+          }
+        );
+      }
 
       // Mark files as uploaded
       setSelectedFiles((prev) =>
@@ -279,6 +305,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
     showSuccess,
     showError,
     t,
+    uploadType,
   ]);
 
   // Get file icon
@@ -323,7 +350,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         type="button"
       >
         <input
-          accept={accept || config.allowedTypes.join(',')}
+          accept={accept || effectiveConfig.allowedTypes.join(',')}
           className="hidden"
           disabled={disabled}
           multiple={multiple}
@@ -343,16 +370,16 @@ const FileUpload: React.FC<FileUploadProps> = ({
           </p>
           <p className="text-gray-500 text-sm">
             {t('fileUpload.dropZoneSubtitle', 'Supports')}:{' '}
-            {config.allowedExtensions.join(', ')}
+            {effectiveConfig.allowedExtensions.join(', ')}
           </p>
           <p className="text-gray-400 text-xs">
             {t('fileUpload.maxSize', 'Max size')}:{' '}
-            {formatFileSize(config.maxFileSize)} •
-            {t('fileUpload.maxFiles', 'Max files')}: {config.maxFiles}
+            {formatFileSize(effectiveConfig.maxFileSize)} •
+            {t('fileUpload.maxFiles', 'Max files')}: {effectiveConfig.maxFiles}
           </p>
         </div>
 
-        {config.enableMalwareScan && (
+        {effectiveConfig.enableMalwareScan && (
           <div className="mt-4 flex items-center justify-center text-gray-500 text-sm">
             <Shield className="mr-2 h-4 w-4" />
             {t('fileUpload.malwareScanEnabled', 'Malware scanning enabled')}

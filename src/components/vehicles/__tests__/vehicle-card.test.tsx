@@ -137,9 +137,9 @@ describe('VehicleCard', () => {
 
   it('shows correct status badge colors', () => {
     const soldListing = { ...mockListing, status: 'SOLD' as const };
-    
+
     render(<VehicleCard vehicle={mockVehicle} listing={soldListing} />);
-    
+
     const statusBadge = screen.getByText('Sold');
     expect(statusBadge).toHaveClass('bg-gray-100', 'text-gray-800');
   });
@@ -149,7 +149,7 @@ describe('VehicleCard', () => {
 
     const viewButton = screen.getByRole('link', { name: /view details/i });
     expect(viewButton).toBeInTheDocument();
-    expect(viewButton).toHaveAttribute('href', '/vehicles/$vehicleId');
+    expect(viewButton).toHaveAttribute('href', '/marketplace/vehicles/$vehicleId');
   });
 
   it('shows login required message for unauthenticated users', () => {

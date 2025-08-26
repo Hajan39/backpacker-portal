@@ -71,8 +71,8 @@ ${urls
 export const getDefaultSitemapUrls = (): SitemapUrl[] => [
   // Main pages
   { loc: '/', changefreq: 'daily', priority: 1.0 },
-  { loc: '/jobs', changefreq: 'hourly', priority: 0.9 },
-  { loc: '/vehicles', changefreq: 'hourly', priority: 0.9 },
+  { loc: '/marketplace/jobs', changefreq: 'hourly', priority: 0.9 },
+  { loc: '/marketplace/vehicles', changefreq: 'hourly', priority: 0.9 },
   { loc: '/about', changefreq: 'monthly', priority: 0.7 },
   { loc: '/contact', changefreq: 'monthly', priority: 0.7 },
   { loc: '/faq', changefreq: 'monthly', priority: 0.6 },
@@ -90,12 +90,12 @@ export const getDefaultSitemapUrls = (): SitemapUrl[] => [
 
   // Dynamic content (these would be generated from database)
   // Jobs
-  { loc: '/jobs/create', changefreq: 'weekly', priority: 0.8 },
-  { loc: '/jobs/my', changefreq: 'daily', priority: 0.7 },
+  { loc: '/marketplace/jobs/create', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/marketplace/jobs/my', changefreq: 'daily', priority: 0.7 },
 
   // Vehicles
-  { loc: '/vehicles/create', changefreq: 'weekly', priority: 0.8 },
-  { loc: '/vehicles/my', changefreq: 'daily', priority: 0.7 },
+  { loc: '/marketplace/vehicles/create', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/marketplace/vehicles/my', changefreq: 'daily', priority: 0.7 },
 
   // Community
   { loc: '/community', changefreq: 'daily', priority: 0.8 },
@@ -108,7 +108,7 @@ export const generateJobsSitemap = (
   jobs: Array<{ id: string; updatedAt: string }>
 ): SitemapUrl[] => {
   return jobs.map((job) => ({
-    loc: `/jobs/${job.id}`,
+    loc: `/marketplace/jobs/${job.id}`,
     lastmod: job.updatedAt,
     changefreq: 'weekly',
     priority: 0.8,
@@ -119,7 +119,7 @@ export const generateVehiclesSitemap = (
   vehicles: Array<{ id: string; updatedAt: string }>
 ): SitemapUrl[] => {
   return vehicles.map((vehicle) => ({
-    loc: `/vehicles/${vehicle.id}`,
+    loc: `/marketplace/vehicles/${vehicle.id}`,
     lastmod: vehicle.updatedAt,
     changefreq: 'weekly',
     priority: 0.8,
@@ -130,7 +130,7 @@ export const generateUsersSitemap = (
   users: Array<{ uid: string; updatedAt: string }>
 ): SitemapUrl[] => {
   return users.map((user) => ({
-    loc: `/users/${user.uid}`,
+    loc: `/user/${user.uid}`,
     lastmod: user.updatedAt,
     changefreq: 'monthly',
     priority: 0.6,

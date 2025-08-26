@@ -19,11 +19,11 @@ const CreateJobPage: React.FC = () => {
   const canCreateJobs = hasAnyRole(profile, ['JOB_POSTER', 'ADMIN']);
 
   const handleSuccess = useCallback(() => {
-    navigate({ to: '/jobs' });
+    navigate({ to: '/marketplace/jobs' });
   }, [navigate]);
 
   const handleCancel = useCallback(() => {
-    navigate({ to: '/jobs' });
+    navigate({ to: '/marketplace/jobs' });
   }, [navigate]);
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const CreateJobPage: React.FC = () => {
 
     // Redirect if user doesn't have permission
     if (!loading && profile && !canCreateJobs) {
-      navigate({ to: '/jobs' });
+      navigate({ to: '/marketplace/jobs' });
       return;
     }
   }, [currentUser, profile, loading, canCreateJobs, navigate]);

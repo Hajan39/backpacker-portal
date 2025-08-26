@@ -28,6 +28,12 @@ const DEFAULT_MAX_HEIGHT = 1080;
 const DEFAULT_THUMBNAIL_SIZE = 200;
 const JPEG_QUALITY = 0.8;
 
+// Vehicle-specific constants
+const VEHICLE_MAX_WIDTH = 1600; // menší rozměry pro vozidla
+const VEHICLE_MAX_HEIGHT = 1200;
+const VEHICLE_IMAGE_QUALITY = 0.75; // nižší kvalita pro menší velikost
+const VEHICLE_THUMBNAIL_SIZE = 150; // menší náhledy
+
 /**
  * Validates file according to configuration
  */
@@ -382,6 +388,18 @@ export function compressImage(
 }
 
 /**
+ * Compresses vehicle image with optimized settings
+ */
+export function compressVehicleImage(file: File): Promise<File> {
+  return compressImage(
+    file,
+    VEHICLE_IMAGE_QUALITY,
+    VEHICLE_MAX_WIDTH,
+    VEHICLE_MAX_HEIGHT
+  );
+}
+
+/**
  * Creates thumbnail for image
  */
 export function createImageThumbnail(
@@ -421,4 +439,11 @@ export function createImageThumbnail(
     img.onerror = () => reject(new Error('Failed to load image'));
     img.src = URL.createObjectURL(file);
   });
+}
+
+/**
+ * Creates vehicle thumbnail with optimized size
+ */
+export function createVehicleThumbnail(file: File): Promise<string> {
+  return createImageThumbnail(file, VEHICLE_THUMBNAIL_SIZE);
 }

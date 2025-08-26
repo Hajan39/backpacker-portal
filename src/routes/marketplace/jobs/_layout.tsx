@@ -9,6 +9,6 @@ const JobsLayout = () => {
   );
 };
 
-export const Route = createFileRoute('/jobs/_layout')({
+export const Route = createFileRoute('/marketplace/jobs/_layout')({
   component: JobsLayout,
 });

@@ -87,7 +87,7 @@ describe('SEO Components', () => {
     it('renders breadcrumbs with items', () => {
       const items = [
         { name: 'Home', url: '/' },
-        { name: 'Jobs', url: '/jobs' },
+        { name: 'Jobs', url: '/marketplace/jobs' },
         { name: 'Current Page', url: '#', isCurrentPage: true },
       ];
 
@@ -101,7 +101,7 @@ describe('SEO Components', () => {
 
     it('renders breadcrumbs without home when showHome is false', () => {
       const items = [
-        { name: 'Jobs', url: '/jobs' },
+        { name: 'Jobs', url: '/marketplace/jobs' },
         { name: 'Current Page', url: '#', isCurrentPage: true },
       ];
 
@@ -152,7 +152,7 @@ describe('SEO Components', () => {
     it('renders JobsPageSEO', () => {
       render(
         <SEOWrapper
-          breadcrumbs={[{ name: 'Jobs', url: '/jobs', isCurrentPage: true }]}
+          breadcrumbs={[{ name: 'Jobs', url: '/marketplace/jobs', isCurrentPage: true }]}
           description="Test description"
           title="Test Page"
         >
@@ -167,7 +167,7 @@ describe('SEO Components', () => {
     it('renders VehiclesPageSEO', () => {
       render(
         <SEOWrapper
-          breadcrumbs={[{ name: 'Vehicles', url: '/vehicles', isCurrentPage: true }]}
+          breadcrumbs={[{ name: 'Vehicles', url: '/marketplace/vehicles', isCurrentPage: true }]}
           description="Test description"
           title="Test Page"
         >

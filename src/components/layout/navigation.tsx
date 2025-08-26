@@ -20,7 +20,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
             'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft border border-primary-200',
         }}
         className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700"
-        to="/jobs"
+        to="/marketplace/jobs"
       >
         {t('navigation.jobs')}
       </Link>
@@ -32,7 +32,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
             'font-semibold text-primary-800 bg-primary-100 rounded-md shadow-soft border border-primary-200',
         }}
         className="rounded-md px-3 py-2 font-medium text-gray-800 transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700"
-        to="/vehicles"
+        to="/marketplace/vehicles"
       >
         {t('navigation.vehicles', 'Vehicles')}
       </Link>

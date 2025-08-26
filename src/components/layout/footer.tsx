@@ -66,7 +66,7 @@ const Footer: React.FC = () => {
               <li>
                 <Link
                   className="flex items-center gap-2 transition-colors hover:text-white"
-                  to="/jobs"
+                  to="/marketplace/jobs"
                 >
                   <Briefcase className="h-4 w-4" />
                   {t('navigation.jobs')}
@@ -75,7 +75,7 @@ const Footer: React.FC = () => {
               <li>
                 <Link
                   className="flex items-center gap-2 transition-colors hover:text-white"
-                  to="/vehicles"
+                  to="/marketplace/vehicles"
                 >
                   <BookOpen className="h-4 w-4" />
                   {t('navigation.vehicles')}

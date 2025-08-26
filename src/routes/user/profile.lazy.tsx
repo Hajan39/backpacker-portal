@@ -1,9 +1,9 @@
 import ProfileForm from '@forms/user/profile-form';
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useCallback, useState } from 'react';
-import { PageLayout } from '../components/common/page-layout';
-import { ProfilePageSEO } from '../components/seo/seo-wrapper';
-import ProfileDisplay from '../components/user/profile-display';
+import { PageLayout } from '@/components/common/page-layout';
+import { ProfilePageSEO } from '@/components/seo/seo-wrapper';
+import ProfileDisplay from '@/components/user/profile-display';
 
 const ProfilePage: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
@@ -36,6 +36,6 @@ const ProfilePage: React.FC = () => {
   );
 };
 
-export const Route = createLazyFileRoute('/profile')({
+export const Route = createLazyFileRoute('/user/profile')({
   component: ProfilePage,
 });

@@ -26,7 +26,7 @@ const EditVehiclePage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const params = useParams({ from: '/vehicles/$vehicleId/edit' });
+  const params = useParams({ from: '/marketplace/vehicles/$vehicleId/edit' });
   const vehicleId = params.vehicleId as string;
 
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
@@ -112,7 +112,9 @@ const EditVehiclePage: React.FC = () => {
         { ...form, photos },
         currentUser
       );
-      navigate({ to: '/vehicles/my' });
+      navigate({
+        to: '/marketplace/vehicles/my',
+      });
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -179,12 +181,16 @@ const EditVehiclePage: React.FC = () => {
           className="space-y-4 rounded-lg bg-white p-6 shadow"
           onSubmit={handleSave}
         >
-          <h1 className="font-semibold text-xl">
+          <h1 className="font-semibold text-2xl text-gray-900">
             {t('vehicles.edit.title', 'Edit vehicle')}
           </h1>
 
+          <h2 className="mb-4 font-semibold text-gray-900 text-lg">
+            {t('vehicles.edit.formTitle', 'Vehicle Details')}
+          </h2>
+
           {error && (
-            <div className="rounded border border-danger-200 bg-danger-50 p-3 text-danger-700 text-sm">
+            <div className="mb-4 rounded border border-danger-200 bg-danger-50 p-3 text-danger-700 text-sm">
               {error}
             </div>
           )}
@@ -208,7 +214,11 @@ const EditVehiclePage: React.FC = () => {
           <div className="flex items-center gap-3">
             <Button
               disabled={saving}
-              onClick={() => navigate({ to: '/vehicles/my' })}
+              onClick={() =>
+                navigate({
+                  to: '/marketplace/vehicles/my',
+                })
+              }
               type="button"
               variant="secondary"
             >
