@@ -47,7 +47,13 @@ deploy_prod:
     name: production
     url: $HOSTINGER_URL
   rules:
+    # Automatický deploy při commitech začínajících na [deploy]
+    - if: $CI_COMMIT_MESSAGE =~ /^\[deploy\]/
+    # Automatický deploy při commitech na main branch
+    - if: $CI_COMMIT_BRANCH == "main"
+    # Manuální deploy pro ostatní případy
     - when: manual
+      allow_failure: true
   allow_failure: true
 
 # Deploy Firebase rules and indexes (Firestore + Storage)
@@ -62,5 +68,11 @@ deploy_firebase_rules:
     - firebase use production
     - firebase deploy --only firestore:rules,storage
   rules:
+    # Automatický deploy při commitech začínajících na [deploy]
+    - if: $CI_COMMIT_MESSAGE =~ /^\[deploy\]/
+    # Automatický deploy při commitech na main branch
+    - if: $CI_COMMIT_BRANCH == "main"
+    # Manuální deploy pro ostatní případy
     - when: manual
+      allow_failure: true
   allow_failure: true 

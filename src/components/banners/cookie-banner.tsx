@@ -79,8 +79,12 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
   }, [currentUser]);
 
   const checkExistingConsents = useCallback(async () => {
+    console.log('=== checkExistingConsents called ===');
+    console.log('Current user:', currentUser);
+
     // First check localStorage for any existing consents
     const localConsents = loadConsentsLocally();
+    console.log('Local consents loaded:', localConsents);
 
     if (localConsents) {
       console.log('Found locally stored consents:', localConsents);
@@ -88,10 +92,12 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
       // If we have local consents, don't show banner
       setIsVisible(false);
+      console.log('Banner hidden due to existing local consents');
       return;
     }
 
     if (currentUser) {
+      console.log('User is authenticated, checking database consents...');
       try {
         const hasConsented = await gdprService.hasConsent(
           currentUser.uid,
@@ -99,64 +105,28 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
         );
         if (hasConsented) {
           // User has consented, don't show banner
+          console.log('User has consented in database, hiding banner');
           setIsVisible(false);
         } else {
-          // Check if there are locally stored consents
-          const localConsents = loadConsentsLocally();
-          if (localConsents) {
-            console.log(
-              'Found locally stored consents after error:',
-              localConsents
-            );
-            setConsents(localConsents);
-            setIsVisible(false);
-          } else {
-            setIsVisible(true);
-          }
-        }
-      } catch (_error) {
-        // If there's an error, check for local consents and show banner
-        const localConsents = loadConsentsLocally();
-        if (localConsents) {
-          console.log(
-            'Found locally stored consents after error:',
-            localConsents
-          );
-          setConsents(localConsents);
-          setIsVisible(false);
-        } else {
+          console.log('User has not consented, showing banner');
           setIsVisible(true);
         }
+      } catch (error) {
+        console.error('Error checking database consents:', error);
+        // If there's an error, show banner
+        setIsVisible(true);
       }
       return;
     }
 
-    // For non-authenticated users, check if they have anonymous consents
-    const anonymousConsents = localStorage.getItem('cookie_consents_anonymous');
-    if (anonymousConsents) {
-      try {
-        const data = JSON.parse(anonymousConsents);
-        const storedDate = new Date(data.timestamp);
-        const thirtyDaysAgo = new Date();
-        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - THIRTY_DAYS);
-
-        if (storedDate > thirtyDaysAgo && data.consents) {
-          console.log('Found anonymous consents:', data.consents);
-          setConsents(data.consents);
-          setIsVisible(false);
-          return;
-        }
-      } catch (error) {
-        console.error('Failed to parse anonymous consents:', error);
-      }
-    }
-
-    // Show banner for non-authenticated users without consents
+    // For non-authenticated users without local consents, show banner
+    console.log('No authenticated user and no local consents, showing banner');
     setIsVisible(true);
   }, [currentUser, loadConsentsLocally]);
 
   useEffect(() => {
     // Check if user has already made consent choices
+    console.log('useEffect triggered - checking existing consents');
     checkExistingConsents();
   }, [checkExistingConsents]);
 
@@ -197,7 +167,9 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
   const handleSaveConsents = useCallback(
     async (consentsToSave: Record<ConsentType, boolean>) => {
       if (!currentUser) {
-        // For non-authenticated users, just hide the banner
+        // For non-authenticated users, store locally and hide the banner
+        console.log('User not authenticated, storing consents locally');
+        storeConsentsLocally(consentsToSave);
         setIsVisible(false);
         onConsentChange?.(consentsToSave);
         return;
@@ -368,13 +340,14 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
     // Store locally first for immediate effect
     if (!currentUser) {
+      console.log('User not authenticated, storing essential consents locally');
       storeConsentsLocally(essentialOnly);
       setIsVisible(false);
       onConsentChange?.(essentialOnly);
       return;
     }
 
-    // Try to save to database, but don't block the user if it fails
+    // For authenticated users, try to save to database
     handleSaveConsents(essentialOnly).catch((error) => {
       console.warn(
         'Failed to save essential consents to database, but allowing user to continue:',
@@ -403,13 +376,14 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
     // Store locally first for immediate effect
     if (!currentUser) {
+      console.log('User not authenticated, storing all consents locally');
       storeConsentsLocally(allAccepted);
       setIsVisible(false);
       onConsentChange?.(allAccepted);
       return;
     }
 
-    // Try to save to database, but don't block the user if it fails
+    // For authenticated users, try to save to database
     handleSaveConsents(allAccepted).catch((error) => {
       console.warn(
         'Failed to save all consents to database, but allowing user to continue:',
@@ -605,6 +579,8 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
                       onClick={() => {
                         console.log('=== DEBUG INFO ===');
                         console.log('Current user:', currentUser);
+                        console.log('Is banner visible:', isVisible);
+                        console.log('Current consents state:', consents);
                         console.log(
                           'Local storage keys:',
                           Object.keys(localStorage)
@@ -621,6 +597,16 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
                             )
                           );
                         }
+
+                        // Check all cookie consent keys
+                        const cookieKeys = Object.keys(localStorage).filter(key =>
+                          key.startsWith('cookie_consents_')
+                        );
+                        console.log('All cookie consent keys:', cookieKeys);
+                        cookieKeys.forEach(key => {
+                          console.log(`${key}:`, localStorage.getItem(key));
+                        });
+
                         console.log('==================');
                       }}
                       size="sm"

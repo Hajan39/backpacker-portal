@@ -14,6 +14,9 @@ export default defineConfig({
     }),
     react(),
   ],
+  esbuild: {
+    drop: ["console", "debugger"],
+  },
   resolve: {
     alias: {
       '@ui': resolve(__dirname, 'src/components/ui'),
