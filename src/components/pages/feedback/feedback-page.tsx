@@ -7,10 +7,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Feedback } from '@/types/feedback';
 import { canSubmitFeedback } from '@/utils/auth-utils';
-import GuestRestrictionBanner from '../common/guest-restriction-banner';
-import FeedbackDetailModal from '../feedback/feedback-detail-modal-lazy';
-import FeedbackList from '../feedback/feedback-list';
-import { FeedbackPageSEO } from '../seo/seo-wrapper';
+import GuestRestrictionBanner from '../../common/guest-restriction-banner';
+import FeedbackDetailModal from '../../feedback/feedback-detail-modal-lazy';
+import FeedbackList from '../../feedback/feedback-list';
+import { FeedbackPageSEO } from '../../seo/seo-wrapper';
 
 type FeedbackPageProps = {
   className?: string;

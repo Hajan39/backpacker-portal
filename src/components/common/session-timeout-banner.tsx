@@ -24,7 +24,7 @@ const SessionTimeoutBanner: React.FC = () => {
 
   const logoutNow = () => {
     logout();
-    navigate({ to: '/auth/login' });
+    navigate({ to: '/' });
   };
 
   if (!isWarning) {

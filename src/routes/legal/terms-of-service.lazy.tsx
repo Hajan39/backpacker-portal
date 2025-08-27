@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 
 // Lazy load the terms of service page component
 const TermsOfServicePageComponent = lazy(
-  () => import('../../components/pages/terms-of-service-page')
+  () => import('../../components/pages/legal/terms-of-service-page')
 );
 
 // Loading skeleton for terms of service page

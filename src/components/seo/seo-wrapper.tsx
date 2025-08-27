@@ -631,3 +631,39 @@ export const TravelPageSEO: React.FC<{
     {children}
   </SEOWrapper>
 );
+
+export const CreateTravelPlanPageSEO: React.FC<{
+  children: React.ReactNode;
+  title?: string;
+  description?: string;
+  keywords?: string[];
+}> = ({
+  children,
+  title = 'Create Travel Plan',
+  description = 'Create a new travel plan on Backpacker Portal. Plan your backpacking adventure and share it with fellow travelers.',
+  keywords = [
+    'create travel plan',
+    'plan trip',
+    'backpacking adventure',
+    'travel planning',
+    'trip itinerary',
+    'travel destinations',
+  ],
+}) => (
+  <SEOWrapper
+    breadcrumbs={[
+      { name: 'Travel', url: '/travel', isCurrentPage: false },
+      {
+        name: 'Create Plan',
+        url: '/travel/create',
+        isCurrentPage: true,
+      },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);

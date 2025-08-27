@@ -72,7 +72,7 @@ export const useSessionTimeout = ({
         onTimeout();
       }
       logout();
-      navigate({ to: '/auth/login' });
+      navigate({ to: '/' });
     }, timeoutTime * 1000);
 
     // Set activity timer for countdown

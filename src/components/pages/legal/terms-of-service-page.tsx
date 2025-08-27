@@ -12,7 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { TermsOfServicePageSEO } from '../seo/seo-wrapper';
+import { TermsOfServicePageSEO } from '../../seo/seo-wrapper';
 
 const TermsOfServicePage: React.FC = () => {
   const { t } = useTranslation();

@@ -15,7 +15,7 @@ import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TravelPlan } from '@/types/travel';
-import { MyTravelPlansPageSEO } from '../seo/seo-wrapper';
+import { MyTravelPlansPageSEO } from '../../seo/seo-wrapper';
 
 const MyTravelPlansPage: React.FC = () => {
   const { t } = useTranslation();
@@ -147,19 +147,14 @@ const MyTravelPlansPage: React.FC = () => {
                       </span>
                     </div>
                     <div className="flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-                      <button
+                      <Link
                         className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
-                        onClick={() =>
-                          navigate({
-                            to: '/travel/$planId',
-                            params: { planId: plan.id },
-                          })
-                        }
+                        params={{ planId: plan.id }}
                         title={t('travel.actions.edit', 'Edit plan')}
-                        type="button"
+                        to="/travel/$planId/edit"
                       >
                         <Edit className="h-4 w-4" />
-                      </button>
+                      </Link>
                       <button
                         className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-red-600"
                         onClick={() => handleDeletePlan(plan.id)}

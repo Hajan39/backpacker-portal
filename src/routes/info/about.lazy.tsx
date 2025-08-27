@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 
 // Lazy load the about page component
 const AboutPageComponent = lazy(
-  () => import('../../components/pages/about-page')
+  () => import('../../components/pages/info/about-page')
 );
 
 // Loading skeleton for about page

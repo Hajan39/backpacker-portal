@@ -393,6 +393,10 @@
       },
       "results": "Showing {{count}} travel plans",
       "createNew": "Create Plan",
+      "page": {
+        "title": "Create New Travel Plan",
+        "description": "Plan your next adventure and share it with fellow travelers"
+      },
       "create": {
         "title": "Create New Travel Plan",
         "basicInfo": "Basic Information",

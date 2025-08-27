@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 
 // Lazy load the privacy policy page component
 const PrivacyPolicyPageComponent = lazy(
-  () => import('../../components/pages/privacy-policy-page')
+  () => import('../../components/pages/legal/privacy-policy-page')
 );
 
 // Loading skeleton for privacy policy page

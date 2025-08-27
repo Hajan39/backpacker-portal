@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FAQPageSEO } from '../seo/seo-wrapper';
+import { FAQPageSEO } from '../../seo/seo-wrapper';
 
 type FAQItem = {
   id: string;

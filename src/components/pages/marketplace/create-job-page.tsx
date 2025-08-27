@@ -6,8 +6,8 @@ import type React from 'react';
 import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { hasAnyRole } from '@/utils/auth-utils';
-import { ErrorMessage } from '../common/error-message';
-import { CreateJobPageSEO } from '../seo/seo-wrapper';
+import { ErrorMessage } from '../../common/error-message';
+import { CreateJobPageSEO } from '../../seo/seo-wrapper';
 
 const CreateJobPage: React.FC = () => {
   const { t } = useTranslation();

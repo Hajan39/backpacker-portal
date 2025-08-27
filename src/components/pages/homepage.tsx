@@ -20,7 +20,7 @@ const HomePage: React.FC = () => {
   const navigate = useNavigate();
 
   const handleGetStarted = useCallback(() => {
-    navigate({ to: '/auth/register' });
+    navigate({ to: '/' });
   }, [navigate]);
 
   const handleExploreJobs = useCallback(() => {

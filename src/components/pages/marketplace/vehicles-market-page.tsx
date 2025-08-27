@@ -11,9 +11,9 @@ import type {
   VehicleListing,
 } from '@/types/vehicles';
 import { canCreate } from '@/utils/auth-utils';
-import { VehiclesPageSEO } from '../seo/seo-wrapper';
-import VehicleCard from '../vehicles/vehicle-card';
-import VehiclesFilters from '../vehicles/vehicles-filters';
+import { VehiclesPageSEO } from '../../seo/seo-wrapper';
+import VehicleCard from '../../vehicles/vehicle-card';
+import VehiclesFilters from '../../vehicles/vehicles-filters';
 
 type Filters = {
   make?: string;
@@ -213,7 +213,7 @@ const VehiclesMarketPage: React.FC = () => {
               {canCreateVehicles && (
                 <Link
                   className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 font-medium text-sm text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-                  to="/vehicles/create"
+                  to="/marketplace/vehicles/create"
                 >
                   {t('vehicles.actions.create', 'Add vehicle')}
                 </Link>

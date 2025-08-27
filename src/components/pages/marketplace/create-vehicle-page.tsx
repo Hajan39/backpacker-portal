@@ -4,7 +4,7 @@ import { useNavigate } from '@tanstack/react-router';
 import type React from 'react';
 import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CreateVehiclePageSEO } from '../seo/seo-wrapper';
+import { CreateVehiclePageSEO } from '../../seo/seo-wrapper';
 
 const CreateVehiclePage: React.FC = () => {
   const { t } = useTranslation();

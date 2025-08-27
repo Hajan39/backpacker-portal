@@ -775,6 +775,10 @@
         "travel": {
           "title": "Plánování cest",
           "description": "Naplánujte si své dobrodružství a spojte se s ostatními cestovateli",
+          "page": {
+            "title": "Vytvořit nový cestovní plán",
+            "description": "Naplánujte si své další dobrodružství a sdílejte ho s ostatními cestovateli"
+          },
           "search": {
             "placeholder": "Hledat cestovní plány..."
           },

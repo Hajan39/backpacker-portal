@@ -31,9 +31,10 @@ const preloadServices = {
 
 // Preload critical routes
 const preloadRoutes = {
-  jobs: () => import('../components/pages/jobs-page'),
-  vehicles: () => import('../components/pages/vehicles-market-page'),
-  feedback: () => import('../components/pages/feedback-page'),
+  jobs: () => import('../components/pages/marketplace/jobs-page'),
+  vehicles: () =>
+    import('../components/pages/marketplace/vehicles-market-page'),
+  feedback: () => import('../components/pages/feedback/feedback-page'),
   community: () => import('../routes/community.lazy'),
 };
 

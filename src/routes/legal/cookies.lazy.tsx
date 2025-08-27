@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 
 // Lazy load the cookies page component
 const CookiesPageComponent = lazy(
-  () => import('../../components/pages/cookies-page')
+  () => import('../../components/pages/legal/cookies-page')
 );
 
 // Loading skeleton for cookies page

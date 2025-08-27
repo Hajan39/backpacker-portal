@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 
 // Lazy load the help page component
 const HelpPageComponent = lazy(
-  () => import('../../components/pages/help-page')
+  () => import('../../components/pages/info/help-page')
 );
 
 // Loading skeleton for help page

@@ -7,7 +7,7 @@ import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Vehicle, VehicleListing } from '@/types/vehicles';
-import { MyVehiclesPageSEO } from '../seo/seo-wrapper';
+import { MyVehiclesPageSEO } from '../../seo/seo-wrapper';
 
 const MyVehiclesPage: React.FC = () => {
   const { t } = useTranslation();

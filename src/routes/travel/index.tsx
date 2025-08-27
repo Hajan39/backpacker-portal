@@ -1,5 +1,5 @@
 import { useAuth } from '@contexts/auth/auth-context';
-import { CreateTravelPlanForm } from '@forms/travel/create-travel-plan-form';
+
 import { TravelService } from '@services/travel/travel-service';
 import { createFileRoute, Outlet, useNavigate } from '@tanstack/react-router';
 import {
@@ -37,7 +37,6 @@ const TravelPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<TravelFilters>({});
   const [showFilters, setShowFilters] = useState(false);
-  const [showCreateForm, setShowCreateForm] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -118,11 +117,6 @@ const TravelPage: React.FC = () => {
   const hasActiveFilters =
     searchQuery.trim() || Object.values(filters).some(Boolean);
 
-  const handlePlanCreated = (created: TravelPlan) => {
-    setPlans((p) => [created, ...p]);
-    setShowCreateForm(false);
-  };
-
   const formatDate = (dateString?: string) => {
     if (!dateString) {
       return '—';
@@ -189,7 +183,7 @@ const TravelPage: React.FC = () => {
                 {currentUser && (
                   <button
                     className="flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 font-medium text-sm text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-                    onClick={() => setShowCreateForm(!showCreateForm)}
+                    onClick={() => navigate({ to: '/travel/create' })}
                     type="button"
                   >
                     <Plus className="h-4 w-4" />
@@ -198,28 +192,6 @@ const TravelPage: React.FC = () => {
                 )}
               </div>
             </div>
-
-            {/* Create Form */}
-            {showCreateForm && currentUser && (
-              <div className="mb-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-                <div className="mb-4 flex items-center justify-between">
-                  <h3 className="font-medium text-gray-900 text-lg">
-                    {t('travel.create.title', 'Create New Travel Plan')}
-                  </h3>
-                  <button
-                    className="text-gray-400 hover:text-gray-600"
-                    onClick={() => setShowCreateForm(false)}
-                    type="button"
-                  >
-                    ×
-                  </button>
-                </div>
-                <CreateTravelPlanForm
-                  currentUser={currentUser}
-                  onPlanCreated={handlePlanCreated}
-                />
-              </div>
-            )}
 
             {/* Filters */}
             {showFilters && (

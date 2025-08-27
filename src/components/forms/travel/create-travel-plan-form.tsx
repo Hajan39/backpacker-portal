@@ -1,5 +1,4 @@
 import { TravelService } from '@services/travel/travel-service';
-import { useNavigate } from '@tanstack/react-router';
 import type { User } from 'firebase/auth';
 import {
   Calendar,
@@ -19,13 +18,14 @@ import { useAppForm } from '../form-context';
 type CreateTravelPlanFormProps = {
   currentUser: User;
   onPlanCreated: (plan: TravelPlan) => void;
+  onCancel?: () => void;
 };
 
 export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
   currentUser,
   onPlanCreated,
+  onCancel,
 }) => {
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [participantEmail, setParticipantEmail] = useState('');
@@ -76,12 +76,6 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         );
 
         onPlanCreated(created);
-
-        // Navigate to the created plan
-        navigate({
-          to: '/travel/$planId',
-          params: { planId: created.id },
-        });
       } catch (error) {
         console.error('Failed to create travel plan:', error);
         alert(
@@ -458,7 +452,9 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
           className="rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 text-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
           onClick={(e) => {
             e.preventDefault();
-            // Reset form or close modal
+            if (onCancel) {
+              onCancel();
+            }
           }}
           type="button"
         >

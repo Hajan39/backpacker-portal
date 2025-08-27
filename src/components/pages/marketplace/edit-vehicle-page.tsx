@@ -1,11 +1,12 @@
 import { useAuth } from '@contexts/auth/auth-context';
 import { VehiclesService } from '@services/vehicles/vehicles-service';
-import { useNavigate, useParams } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Route } from '@/routes/marketplace/vehicles_/$vehicleId/edit';
 import { storage } from '@/settings/firebase';
 import type {
   UpdateVehicleData,
@@ -13,11 +14,11 @@ import type {
   VehicleListing,
   VehicleVisibility,
 } from '@/types/vehicles';
-import VehicleEquipmentInput from '../vehicles/vehicle-equipment-input';
-import VehicleFormFields from '../vehicles/vehicle-form-fields';
-import VehicleListingManager from '../vehicles/vehicle-listing-manager';
-import VehiclePhotoManager from '../vehicles/vehicle-photo-manager';
-import VehicleVisibilityToggle from '../vehicles/vehicle-visibility-toggle';
+import VehicleEquipmentInput from '../../vehicles/vehicle-equipment-input';
+import VehicleFormFields from '../../vehicles/vehicle-form-fields';
+import VehicleListingManager from '../../vehicles/vehicle-listing-manager';
+import VehiclePhotoManager from '../../vehicles/vehicle-photo-manager';
+import VehicleVisibilityToggle from '../../vehicles/vehicle-visibility-toggle';
 
 // Constants for magic numbers
 const MAX_PHOTOS = 5;
@@ -26,8 +27,7 @@ const EditVehiclePage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const params = useParams({ from: '/marketplace/vehicles/$vehicleId/edit' });
-  const vehicleId = params.vehicleId as string;
+  const { vehicleId } = Route.useParams();
 
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [form, setForm] = useState<UpdateVehicleData>({});

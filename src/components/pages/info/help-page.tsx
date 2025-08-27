@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HelpPageSEO } from '../seo/seo-wrapper';
+import { HelpPageSEO } from '../../seo/seo-wrapper';
 
 const HelpPage: React.FC = () => {
   const { t } = useTranslation();

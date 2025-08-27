@@ -14,16 +14,19 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TravelIndexRouteImport } from './routes/travel/index'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
 import { Route as UserLayoutRouteImport } from './routes/user/_layout'
+import { Route as TravelCreateRouteImport } from './routes/travel/create'
 import { Route as TravelLayoutRouteImport } from './routes/travel/_layout'
 import { Route as TravelPlanIdRouteImport } from './routes/travel/$planId'
 import { Route as MarketplaceVehiclesRouteImport } from './routes/marketplace/vehicles'
 import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
 import { Route as MarketplaceLayoutRouteImport } from './routes/marketplace/_layout'
 import { Route as CommunityUidRouteImport } from './routes/community.$uid'
+import { Route as TravelPlanIdEditRouteImport } from './routes/travel_/$planId/edit'
 import { Route as MarketplaceVehiclesVehicleIdRouteImport } from './routes/marketplace/vehicles/$vehicleId'
 import { Route as MarketplaceJobsLayoutRouteImport } from './routes/marketplace/jobs/_layout'
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
-import { Route as MarketplaceVehiclesVehicleIdEditRouteImport } from './routes/marketplace/vehicles/$vehicleId.edit'
+import { Route as MarketplaceVehiclesVehicleIdEditRouteImport } from './routes/marketplace/vehicles_/$vehicleId/edit'
+import { Route as MarketplaceJobsJobIdEditRouteImport } from './routes/marketplace/jobs_/$jobId/edit'
 
 const UserRouteImport = createFileRoute('/user')()
 const TravelRouteImport = createFileRoute('/travel')()
@@ -173,6 +176,11 @@ const UserLayoutRoute = UserLayoutRouteImport.update({
   id: '/_layout',
   getParentRoute: () => UserRoute,
 } as any)
+const TravelCreateRoute = TravelCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => TravelRoute,
+} as any)
 const TravelLayoutRoute = TravelLayoutRouteImport.update({
   id: '/_layout',
   getParentRoute: () => TravelRoute,
@@ -248,6 +256,11 @@ const MarketplaceJobsCreateLazyRoute =
   } as any).lazy(() =>
     import('./routes/marketplace/jobs/create.lazy').then((d) => d.Route),
   )
+const TravelPlanIdEditRoute = TravelPlanIdEditRouteImport.update({
+  id: '/travel_/$planId/edit',
+  path: '/travel/$planId/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketplaceVehiclesVehicleIdRoute =
   MarketplaceVehiclesVehicleIdRouteImport.update({
     id: '/$vehicleId',
@@ -265,9 +278,15 @@ const MarketplaceJobsJobIdRoute = MarketplaceJobsJobIdRouteImport.update({
 } as any)
 const MarketplaceVehiclesVehicleIdEditRoute =
   MarketplaceVehiclesVehicleIdEditRouteImport.update({
-    id: '/edit',
-    path: '/edit',
-    getParentRoute: () => MarketplaceVehiclesVehicleIdRoute,
+    id: '/vehicles_/$vehicleId/edit',
+    path: '/vehicles/$vehicleId/edit',
+    getParentRoute: () => MarketplaceRoute,
+  } as any)
+const MarketplaceJobsJobIdEditRoute =
+  MarketplaceJobsJobIdEditRouteImport.update({
+    id: '/jobs_/$jobId/edit',
+    path: '/jobs/$jobId/edit',
+    getParentRoute: () => MarketplaceRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -282,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/vehicles': typeof MarketplaceVehiclesRouteWithChildren
   '/travel/$planId': typeof TravelPlanIdRoute
   '/travel': typeof TravelLayoutRoute
+  '/travel/create': typeof TravelCreateRoute
   '/user': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
@@ -296,13 +316,15 @@ export interface FileRoutesByFullPath {
   '/user/settings': typeof UserSettingsLazyRoute
   '/travel/': typeof TravelIndexRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
-  '/marketplace/vehicles/$vehicleId': typeof MarketplaceVehiclesVehicleIdRouteWithChildren
+  '/marketplace/vehicles/$vehicleId': typeof MarketplaceVehiclesVehicleIdRoute
+  '/travel/$planId/edit': typeof TravelPlanIdEditRoute
   '/marketplace/jobs/create': typeof MarketplaceJobsCreateLazyRoute
   '/marketplace/jobs/my': typeof MarketplaceJobsMyLazyRoute
   '/marketplace/vehicles/create': typeof MarketplaceVehiclesCreateLazyRoute
   '/marketplace/vehicles/my': typeof MarketplaceVehiclesMyLazyRoute
   '/marketplace/jobs/': typeof MarketplaceJobsIndexLazyRoute
   '/marketplace/vehicles/': typeof MarketplaceVehiclesIndexLazyRoute
+  '/marketplace/jobs/$jobId/edit': typeof MarketplaceJobsJobIdEditRoute
   '/marketplace/vehicles/$vehicleId/edit': typeof MarketplaceVehiclesVehicleIdEditRoute
 }
 export interface FileRoutesByTo {
@@ -315,6 +337,7 @@ export interface FileRoutesByTo {
   '/marketplace': typeof MarketplaceLayoutRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/travel': typeof TravelIndexRoute
+  '/travel/create': typeof TravelCreateRoute
   '/user': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
@@ -329,12 +352,14 @@ export interface FileRoutesByTo {
   '/user/settings': typeof UserSettingsLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/jobs': typeof MarketplaceJobsIndexLazyRoute
-  '/marketplace/vehicles/$vehicleId': typeof MarketplaceVehiclesVehicleIdRouteWithChildren
+  '/marketplace/vehicles/$vehicleId': typeof MarketplaceVehiclesVehicleIdRoute
+  '/travel/$planId/edit': typeof TravelPlanIdEditRoute
   '/marketplace/jobs/create': typeof MarketplaceJobsCreateLazyRoute
   '/marketplace/jobs/my': typeof MarketplaceJobsMyLazyRoute
   '/marketplace/vehicles/create': typeof MarketplaceVehiclesCreateLazyRoute
   '/marketplace/vehicles/my': typeof MarketplaceVehiclesMyLazyRoute
   '/marketplace/vehicles': typeof MarketplaceVehiclesIndexLazyRoute
+  '/marketplace/jobs/$jobId/edit': typeof MarketplaceJobsJobIdEditRoute
   '/marketplace/vehicles/$vehicleId/edit': typeof MarketplaceVehiclesVehicleIdEditRoute
 }
 export interface FileRoutesById {
@@ -352,6 +377,7 @@ export interface FileRoutesById {
   '/travel/$planId': typeof TravelPlanIdRoute
   '/travel': typeof TravelRouteWithChildren
   '/travel/_layout': typeof TravelLayoutRoute
+  '/travel/create': typeof TravelCreateRoute
   '/user': typeof UserRouteWithChildren
   '/user/_layout': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
@@ -368,14 +394,16 @@ export interface FileRoutesById {
   '/travel/': typeof TravelIndexRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/jobs/_layout': typeof MarketplaceJobsLayoutRoute
-  '/marketplace/vehicles/$vehicleId': typeof MarketplaceVehiclesVehicleIdRouteWithChildren
+  '/marketplace/vehicles/$vehicleId': typeof MarketplaceVehiclesVehicleIdRoute
+  '/travel_/$planId/edit': typeof TravelPlanIdEditRoute
   '/marketplace/jobs/create': typeof MarketplaceJobsCreateLazyRoute
   '/marketplace/jobs/my': typeof MarketplaceJobsMyLazyRoute
   '/marketplace/vehicles/create': typeof MarketplaceVehiclesCreateLazyRoute
   '/marketplace/vehicles/my': typeof MarketplaceVehiclesMyLazyRoute
   '/marketplace/jobs/': typeof MarketplaceJobsIndexLazyRoute
   '/marketplace/vehicles/': typeof MarketplaceVehiclesIndexLazyRoute
-  '/marketplace/vehicles/$vehicleId/edit': typeof MarketplaceVehiclesVehicleIdEditRoute
+  '/marketplace/jobs_/$jobId/edit': typeof MarketplaceJobsJobIdEditRoute
+  '/marketplace/vehicles_/$vehicleId/edit': typeof MarketplaceVehiclesVehicleIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -391,6 +419,7 @@ export interface FileRouteTypes {
     | '/marketplace/vehicles'
     | '/travel/$planId'
     | '/travel'
+    | '/travel/create'
     | '/user'
     | '/users/$uid'
     | '/info/about'
@@ -406,12 +435,14 @@ export interface FileRouteTypes {
     | '/travel/'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/vehicles/$vehicleId'
+    | '/travel/$planId/edit'
     | '/marketplace/jobs/create'
     | '/marketplace/jobs/my'
     | '/marketplace/vehicles/create'
     | '/marketplace/vehicles/my'
     | '/marketplace/jobs/'
     | '/marketplace/vehicles/'
+    | '/marketplace/jobs/$jobId/edit'
     | '/marketplace/vehicles/$vehicleId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -424,6 +455,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/travel/$planId'
     | '/travel'
+    | '/travel/create'
     | '/user'
     | '/users/$uid'
     | '/info/about'
@@ -439,11 +471,13 @@ export interface FileRouteTypes {
     | '/marketplace/jobs/$jobId'
     | '/marketplace/jobs'
     | '/marketplace/vehicles/$vehicleId'
+    | '/travel/$planId/edit'
     | '/marketplace/jobs/create'
     | '/marketplace/jobs/my'
     | '/marketplace/vehicles/create'
     | '/marketplace/vehicles/my'
     | '/marketplace/vehicles'
+    | '/marketplace/jobs/$jobId/edit'
     | '/marketplace/vehicles/$vehicleId/edit'
   id:
     | '__root__'
@@ -460,6 +494,7 @@ export interface FileRouteTypes {
     | '/travel/$planId'
     | '/travel'
     | '/travel/_layout'
+    | '/travel/create'
     | '/user'
     | '/user/_layout'
     | '/users/$uid'
@@ -477,13 +512,15 @@ export interface FileRouteTypes {
     | '/marketplace/jobs/$jobId'
     | '/marketplace/jobs/_layout'
     | '/marketplace/vehicles/$vehicleId'
+    | '/travel_/$planId/edit'
     | '/marketplace/jobs/create'
     | '/marketplace/jobs/my'
     | '/marketplace/vehicles/create'
     | '/marketplace/vehicles/my'
     | '/marketplace/jobs/'
     | '/marketplace/vehicles/'
-    | '/marketplace/vehicles/$vehicleId/edit'
+    | '/marketplace/jobs_/$jobId/edit'
+    | '/marketplace/vehicles_/$vehicleId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -503,6 +540,7 @@ export interface RootRouteChildren {
   LegalCookiesLazyRoute: typeof LegalCookiesLazyRoute
   LegalPrivacyPolicyLazyRoute: typeof LegalPrivacyPolicyLazyRoute
   LegalTermsOfServiceLazyRoute: typeof LegalTermsOfServiceLazyRoute
+  TravelPlanIdEditRoute: typeof TravelPlanIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -654,6 +692,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserLayoutRouteImport
       parentRoute: typeof UserRoute
     }
+    '/travel/create': {
+      id: '/travel/create'
+      path: '/create'
+      fullPath: '/travel/create'
+      preLoaderRoute: typeof TravelCreateRouteImport
+      parentRoute: typeof TravelRoute
+    }
     '/travel/_layout': {
       id: '/travel/_layout'
       path: '/travel'
@@ -738,6 +783,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceJobsCreateLazyRouteImport
       parentRoute: typeof MarketplaceJobsRoute
     }
+    '/travel_/$planId/edit': {
+      id: '/travel_/$planId/edit'
+      path: '/travel/$planId/edit'
+      fullPath: '/travel/$planId/edit'
+      preLoaderRoute: typeof TravelPlanIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marketplace/vehicles/$vehicleId': {
       id: '/marketplace/vehicles/$vehicleId'
       path: '/$vehicleId'
@@ -759,12 +811,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceJobsJobIdRouteImport
       parentRoute: typeof MarketplaceJobsRoute
     }
-    '/marketplace/vehicles/$vehicleId/edit': {
-      id: '/marketplace/vehicles/$vehicleId/edit'
-      path: '/edit'
+    '/marketplace/vehicles_/$vehicleId/edit': {
+      id: '/marketplace/vehicles_/$vehicleId/edit'
+      path: '/vehicles/$vehicleId/edit'
       fullPath: '/marketplace/vehicles/$vehicleId/edit'
       preLoaderRoute: typeof MarketplaceVehiclesVehicleIdEditRouteImport
-      parentRoute: typeof MarketplaceVehiclesVehicleIdRoute
+      parentRoute: typeof MarketplaceRoute
+    }
+    '/marketplace/jobs_/$jobId/edit': {
+      id: '/marketplace/jobs_/$jobId/edit'
+      path: '/jobs/$jobId/edit'
+      fullPath: '/marketplace/jobs/$jobId/edit'
+      preLoaderRoute: typeof MarketplaceJobsJobIdEditRouteImport
+      parentRoute: typeof MarketplaceRoute
     }
   }
 }
@@ -801,31 +860,15 @@ const MarketplaceJobsRouteWithChildren = MarketplaceJobsRoute._addFileChildren(
   MarketplaceJobsRouteChildren,
 )
 
-interface MarketplaceVehiclesVehicleIdRouteChildren {
-  MarketplaceVehiclesVehicleIdEditRoute: typeof MarketplaceVehiclesVehicleIdEditRoute
-}
-
-const MarketplaceVehiclesVehicleIdRouteChildren: MarketplaceVehiclesVehicleIdRouteChildren =
-  {
-    MarketplaceVehiclesVehicleIdEditRoute:
-      MarketplaceVehiclesVehicleIdEditRoute,
-  }
-
-const MarketplaceVehiclesVehicleIdRouteWithChildren =
-  MarketplaceVehiclesVehicleIdRoute._addFileChildren(
-    MarketplaceVehiclesVehicleIdRouteChildren,
-  )
-
 interface MarketplaceVehiclesRouteChildren {
-  MarketplaceVehiclesVehicleIdRoute: typeof MarketplaceVehiclesVehicleIdRouteWithChildren
+  MarketplaceVehiclesVehicleIdRoute: typeof MarketplaceVehiclesVehicleIdRoute
   MarketplaceVehiclesCreateLazyRoute: typeof MarketplaceVehiclesCreateLazyRoute
   MarketplaceVehiclesMyLazyRoute: typeof MarketplaceVehiclesMyLazyRoute
   MarketplaceVehiclesIndexLazyRoute: typeof MarketplaceVehiclesIndexLazyRoute
 }
 
 const MarketplaceVehiclesRouteChildren: MarketplaceVehiclesRouteChildren = {
-  MarketplaceVehiclesVehicleIdRoute:
-    MarketplaceVehiclesVehicleIdRouteWithChildren,
+  MarketplaceVehiclesVehicleIdRoute: MarketplaceVehiclesVehicleIdRoute,
   MarketplaceVehiclesCreateLazyRoute: MarketplaceVehiclesCreateLazyRoute,
   MarketplaceVehiclesMyLazyRoute: MarketplaceVehiclesMyLazyRoute,
   MarketplaceVehiclesIndexLazyRoute: MarketplaceVehiclesIndexLazyRoute,
@@ -838,12 +881,16 @@ interface MarketplaceRouteChildren {
   MarketplaceLayoutRoute: typeof MarketplaceLayoutRoute
   MarketplaceJobsRoute: typeof MarketplaceJobsRouteWithChildren
   MarketplaceVehiclesRoute: typeof MarketplaceVehiclesRouteWithChildren
+  MarketplaceJobsJobIdEditRoute: typeof MarketplaceJobsJobIdEditRoute
+  MarketplaceVehiclesVehicleIdEditRoute: typeof MarketplaceVehiclesVehicleIdEditRoute
 }
 
 const MarketplaceRouteChildren: MarketplaceRouteChildren = {
   MarketplaceLayoutRoute: MarketplaceLayoutRoute,
   MarketplaceJobsRoute: MarketplaceJobsRouteWithChildren,
   MarketplaceVehiclesRoute: MarketplaceVehiclesRouteWithChildren,
+  MarketplaceJobsJobIdEditRoute: MarketplaceJobsJobIdEditRoute,
+  MarketplaceVehiclesVehicleIdEditRoute: MarketplaceVehiclesVehicleIdEditRoute,
 }
 
 const MarketplaceRouteWithChildren = MarketplaceRoute._addFileChildren(
@@ -852,12 +899,14 @@ const MarketplaceRouteWithChildren = MarketplaceRoute._addFileChildren(
 
 interface TravelRouteChildren {
   TravelLayoutRoute: typeof TravelLayoutRoute
+  TravelCreateRoute: typeof TravelCreateRoute
   TravelMyLazyRoute: typeof TravelMyLazyRoute
   TravelIndexRoute: typeof TravelIndexRoute
 }
 
 const TravelRouteChildren: TravelRouteChildren = {
   TravelLayoutRoute: TravelLayoutRoute,
+  TravelCreateRoute: TravelCreateRoute,
   TravelMyLazyRoute: TravelMyLazyRoute,
   TravelIndexRoute: TravelIndexRoute,
 }
@@ -898,6 +947,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalCookiesLazyRoute: LegalCookiesLazyRoute,
   LegalPrivacyPolicyLazyRoute: LegalPrivacyPolicyLazyRoute,
   LegalTermsOfServiceLazyRoute: LegalTermsOfServiceLazyRoute,
+  TravelPlanIdEditRoute: TravelPlanIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

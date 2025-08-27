@@ -13,7 +13,7 @@ import {
   Target,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { CookiesPageSEO } from '../seo/seo-wrapper';
+import { CookiesPageSEO } from '../../seo/seo-wrapper';
 
 const CookiesPage: React.FC = () => {
   const { t } = useTranslation();
@@ -104,7 +104,7 @@ const CookiesPage: React.FC = () => {
       // Fallback: zobrazíme toast nebo navigujeme na settings
       console.log('Opening cookie management');
       // Můžeme také otevřít modal nebo navigovat na settings
-      navigate({ to: '/settings' });
+      navigate({ to: '/user/settings' });
     }
   };
 

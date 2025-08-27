@@ -80,7 +80,7 @@ const UserPublicProfilePage: React.FC = () => {
                 void openOrStartConversation({
                   type: 'USER',
                   participantIds: [uid],
-                }).then(() => navigate({ to: '/messages' }));
+                }).then(() => navigate({ to: '/user/messages' }));
               }}
             >
               Napsat zprávu

@@ -14,8 +14,8 @@ import {
 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../forms/form-context';
-import { ContactPageSEO } from '../seo/seo-wrapper';
+import { useAppForm } from '../../forms/form-context';
+import { ContactPageSEO } from '../../seo/seo-wrapper';
 
 const ContactPage: React.FC = () => {
   const { t } = useTranslation();

@@ -11,8 +11,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { JobFilters } from '@/types/jobs';
 import { canCreate, canInteract, hasAnyRole } from '@/utils/auth-utils';
-import { ErrorMessage } from '../common/error-message';
-import { JobsPageSEO } from '../seo/seo-wrapper';
+import { ErrorMessage } from '../../common/error-message';
+import { JobsPageSEO } from '../../seo/seo-wrapper';
 
 const JobOffersPage: React.FC = () => {
   const { t } = useTranslation();

@@ -5,7 +5,7 @@ import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Job } from '@/types/jobs';
-import { MyJobsPageSEO } from '../seo/seo-wrapper';
+import { MyJobsPageSEO } from '../../seo/seo-wrapper';
 
 const MyJobsPage: React.FC = () => {
   const { t } = useTranslation();
@@ -57,7 +57,7 @@ const MyJobsPage: React.FC = () => {
             </h1>
             <Link
               className="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
-              to="/jobs/create"
+              to="/marketplace/jobs/create"
             >
               {t('jobs.create.new', 'Create Offer')}
             </Link>
@@ -81,14 +81,14 @@ const MyJobsPage: React.FC = () => {
                     <Link
                       className="inline-flex items-center rounded-md bg-gray-100 px-3 py-1.5 text-gray-800 text-sm hover:bg-gray-200"
                       params={{ jobId: job.id }}
-                      to="/jobs/$jobId"
+                      to="/marketplace/jobs/$jobId"
                     >
                       {t('jobs.viewDetails')}
                     </Link>
                     <Link
                       className="inline-flex items-center rounded-md bg-primary-600 px-3 py-1.5 text-sm text-white hover:bg-primary-700"
                       params={{ jobId: job.id }}
-                      to="/jobs/$jobId"
+                      to="/marketplace/jobs/$jobId/edit"
                     >
                       {t('common.edit', 'Edit')}
                     </Link>

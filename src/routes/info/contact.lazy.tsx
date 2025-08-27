@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 
 // Lazy load the contact page component
 const ContactPageComponent = lazy(
-  () => import('../../components/pages/contact-page')
+  () => import('../../components/pages/info/contact-page')
 );
 
 // Loading skeleton for contact page

@@ -12,7 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { AboutPageSEO } from '../seo/seo-wrapper';
+import { AboutPageSEO } from '../../seo/seo-wrapper';
 
 const AboutPage: React.FC = () => {
   const { t } = useTranslation();

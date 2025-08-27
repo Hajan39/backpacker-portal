@@ -2,7 +2,7 @@ import { Badge } from '@ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
 import { Database, Eye, Globe, Lock, Shield, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { PrivacyPolicyPageSEO } from '../seo/seo-wrapper';
+import { PrivacyPolicyPageSEO } from '../../seo/seo-wrapper';
 
 const PrivacyPolicyPage: React.FC = () => {
   const { t } = useTranslation();
