@@ -6,6 +6,7 @@ import Modal from '@ui/modal';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { InitiateTransferModal } from '@/components/vehicles/InitiateTransferModal';
 import type { Vehicle, VehicleListing } from '@/types/vehicles';
 import { MyVehiclesPageSEO } from '../../seo/seo-wrapper';
 
@@ -24,6 +25,38 @@ const MyVehiclesPage: React.FC = () => {
   const [price, setPrice] = useState<number>(0);
   const [currency, setCurrency] = useState<string>('EUR');
   const [loading, setLoading] = useState(true);
+
+  // Funkce pro obnovení dat po převodu vozidla
+  const refreshDataAfterTransfer = async () => {
+    if (!currentUser) {
+      return;
+    }
+
+    try {
+      // Obnovit vozidla
+      const data = await VehiclesService.getMyVehicles(currentUser);
+      setVehicles(data);
+
+      // Obnovit listingy
+      const entries = await Promise.all(
+        data.map(async (vehicle) => {
+          const listing = await VehiclesService.getListingForVehicle(
+            vehicle.id,
+            currentUser
+          );
+          return [vehicle.id, listing] as const;
+        })
+      );
+
+      const map: Record<string, VehicleListing | null> = {};
+      for (const [vid, l] of entries) {
+        map[vid] = l;
+      }
+      setListingByVehicleId(map);
+    } catch (error) {
+      console.error('Chyba při obnovování dat:', error);
+    }
+  };
 
   useEffect(() => {
     if (!currentUser) {
@@ -75,7 +108,7 @@ const MyVehiclesPage: React.FC = () => {
             <div className="flex items-center justify-center py-12">
               <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
               <span className="ml-3 text-gray-600">
-                {t('common.loading', 'Loading...')}
+                {t('loading', 'Loading...')}
               </span>
             </div>
           </div>
@@ -90,145 +123,189 @@ const MyVehiclesPage: React.FC = () => {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-6 flex items-center justify-between">
             <h1 className="font-semibold text-2xl">
-              {t('vehicles.my.title', 'My vehicles')}
+              {t('myVehicles', 'My vehicles')}
             </h1>
             <Link
               className="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
               to="/marketplace/vehicles/create"
             >
-              {t('vehicles.actions.create', 'Add vehicle')}
+              {t('add', 'Add vehicle')}
             </Link>
           </div>
           {vehicles.length === 0 ? (
             <div className="rounded-lg border bg-white p-8 text-center text-gray-600">
-              {t('vehicles.my.empty', "You don't have any vehicles yet.")}
+              {t('myVehicles.empty', "You don't have any vehicles yet.")}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4">
               {vehicles.map((v) => (
                 <div
                   className="rounded-lg border bg-white p-4 shadow-sm"
                   key={v.id}
                 >
-                  <div className="mb-2 font-medium text-lg">{v.title}</div>
-                  <div className="text-gray-600 text-sm">
-                    {v.make} {v.model} • {v.year}
-                  </div>
-                  <div className="text-gray-600 text-sm">
-                    {t('vehicles.my.mileage', 'Mileage')}:{' '}
-                    {v.mileageKm.toLocaleString()}
-                  </div>
-                  {listingByVehicleId[v.id] && (
-                    <div className="mt-2 text-xs">
-                      <span className="inline-flex items-center rounded bg-secondary-100 px-2 py-0.5 text-secondary-800">
-                        {t('vehicles.my.listing', 'Listing')}:{' '}
-                        {listingByVehicleId[v.id]?.status}
-                      </span>
-                      {listingByVehicleId[v.id]?.price !== undefined && (
-                        <span className="ml-2 text-gray-600">
-                          {listingByVehicleId[v.id]?.currency}{' '}
-                          {listingByVehicleId[v.id]?.price?.toLocaleString?.()}
-                        </span>
+                  {/* Horizontální layout - informace vlevo, tlačítka vpravo */}
+                  <div className="flex items-center justify-between">
+                    {/* Levá strana - informace o vozidle */}
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-medium text-lg">
+                        {v.title}
+                      </div>
+                      <div className="text-gray-600 text-sm">
+                        {v.make} {v.model} • {v.year}
+                      </div>
+                      <div className="text-gray-600 text-sm">
+                        {t('mileage', 'Mileage')}:{' '}
+                        {v.mileageKm.toLocaleString()}
+                      </div>
+                      {listingByVehicleId[v.id] && (
+                        <div className="mt-1 text-xs">
+                          <span className="inline-flex items-center rounded bg-secondary-100 px-2 py-0.5 text-secondary-800">
+                            {t('listing', 'Listing')}:{' '}
+                            {listingByVehicleId[v.id]?.status}
+                          </span>
+                          {listingByVehicleId[v.id]?.price !== undefined && (
+                            <span className="ml-2 text-gray-600">
+                              {listingByVehicleId[v.id]?.currency}{' '}
+                              {listingByVehicleId[
+                                v.id
+                              ]?.price?.toLocaleString?.()}
+                            </span>
+                          )}
+                        </div>
                       )}
                     </div>
-                  )}
-                  <div className="mt-3 flex items-center gap-3">
-                    <Link
-                      className="inline-flex items-center rounded-md bg-gray-600 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
-                      params={{ vehicleId: v.id }}
-                      to="/marketplace/vehicles/$vehicleId/edit"
-                    >
-                      {t('common.edit', 'Edit')}
-                    </Link>
-                    <button
-                      aria-label={t(
-                        'vehicles.tooltips.listForSale',
-                        'Creates a listing with price and starts the selling process.'
-                      )}
-                      className="inline-flex items-center rounded-md bg-primary-600 px-3 py-1.5 text-sm text-white hover:bg-primary-700"
-                      onClick={async () => {
-                        if (!currentUser) {
-                          return;
-                        }
-                        const existing =
-                          listingByVehicleId[v.id] ??
-                          (await VehiclesService.getListingForVehicle(
-                            v.id,
-                            currentUser
-                          ));
-                        if (existing && existing.status === 'ACTIVE') {
-                          const updated = await VehiclesService.updateListing(
-                            existing.id,
-                            { status: 'CANCELLED' },
-                            currentUser
-                          );
-                          setListingByVehicleId((prev) => ({
-                            ...prev,
-                            [v.id]: updated,
-                          }));
-                        } else if (
-                          !existing ||
-                          existing.status === 'CANCELLED'
-                        ) {
-                          setShowListModal({ open: true, vehicleId: v.id });
-                          setPrice(0);
-                          setCurrency('EUR');
-                          return;
-                        }
-                        // Refresh listing in map
-                        const latest =
-                          await VehiclesService.getListingForVehicle(
-                            v.id,
-                            currentUser
-                          );
-                        setListingByVehicleId((prev) => ({
-                          ...prev,
-                          [v.id]: latest,
-                        }));
-                      }}
-                      title={t(
-                        'vehicles.tooltips.listForSale',
-                        'Creates a listing with price and starts the selling process.'
-                      )}
-                      type="button"
-                    >
-                      {listingByVehicleId[v.id]?.status === 'ACTIVE'
-                        ? t('vehicles.my.takeOffSale', 'Remove from sale')
-                        : t('vehicles.my.listForSale', 'List for sale')}
-                    </button>
-                    {v.visibility === 'PRIVATE' ? (
+
+                    {/* Pravá strana - tlačítka */}
+                    <div className="ml-4 flex flex-col gap-2">
+                      <Link
+                        className="inline-flex items-center rounded-md bg-gray-600 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
+                        params={{ vehicleId: v.id }}
+                        to="/marketplace/vehicles/$vehicleId/edit"
+                      >
+                        {t('edit', 'Edit')}
+                      </Link>
+                      {/* Tlačítko pro převod vozidla - pouze pokud je na prodeji */}
+                      {listingByVehicleId[v.id]?.status === 'ACTIVE' &&
+                        listingByVehicleId[v.id] && (
+                          <InitiateTransferModal
+                            listing={listingByVehicleId[v.id] as VehicleListing}
+                            onTransferInitiated={refreshDataAfterTransfer}
+                            vehicle={v}
+                          >
+                            <button
+                              className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-orange-500 to-red-500 px-3 py-1.5 text-sm text-white shadow-md transition-all duration-200 hover:from-orange-600 hover:to-red-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 active:scale-95"
+                              title={t('transfer', 'Převést vozidlo')}
+                              type="button"
+                            >
+                              <svg
+                                className="h-4 w-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <title>Transfer icon</title>
+                                <path
+                                  d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                />
+                              </svg>
+                              {t('transfer', 'Převést vozidlo')}
+                            </button>
+                          </InitiateTransferModal>
+                        )}
                       <button
                         aria-label={t(
-                          'vehicles.tooltips.publish',
-                          'Makes vehicle public. This is not a listing for sale.'
+                          'listModal.hint',
+                          'Creates a listing with price and starts the selling process.'
                         )}
-                        className="inline-flex items-center rounded-md bg-green-600 px-3 py-1.5 text-sm text-white hover:bg-green-700"
+                        className="inline-flex items-center rounded-md bg-primary-600 px-3 py-1.5 text-sm text-white hover:bg-primary-700"
                         onClick={async () => {
                           if (!currentUser) {
                             return;
                           }
-                          await VehiclesService.updateVehicle(
-                            v.id,
-                            { visibility: 'PUBLIC' },
-                            currentUser
-                          );
-                          const data =
-                            await VehiclesService.getMyVehicles(currentUser);
-                          setVehicles(data);
+                          const existing =
+                            listingByVehicleId[v.id] ??
+                            (await VehiclesService.getListingForVehicle(
+                              v.id,
+                              currentUser
+                            ));
+                          if (existing && existing.status === 'ACTIVE') {
+                            const updated = await VehiclesService.updateListing(
+                              existing.id,
+                              { status: 'CANCELLED' },
+                              currentUser
+                            );
+                            setListingByVehicleId((prev) => ({
+                              ...prev,
+                              [v.id]: updated,
+                            }));
+                          } else if (
+                            !existing ||
+                            existing.status === 'CANCELLED'
+                          ) {
+                            setShowListModal({ open: true, vehicleId: v.id });
+                            setPrice(0);
+                            setCurrency('EUR');
+                            return;
+                          }
+                          // Refresh listing in map
+                          const latest =
+                            await VehiclesService.getListingForVehicle(
+                              v.id,
+                              currentUser
+                            );
+                          setListingByVehicleId((prev) => ({
+                            ...prev,
+                            [v.id]: latest,
+                          }));
                         }}
                         title={t(
-                          'vehicles.tooltips.publish',
-                          'Makes vehicle public. This is not a listing for sale.'
+                          'listModal.hint',
+                          'Creates a listing with price and starts the selling process.'
                         )}
                         type="button"
                       >
-                        {t('vehicles.my.publish', 'Publish')}
+                        {listingByVehicleId[v.id]?.status === 'ACTIVE'
+                          ? t('takeOffSale', 'Remove from sale')
+                          : t('listForSale', 'List for sale')}
                       </button>
-                    ) : (
-                      <span className="inline-flex items-center rounded-md bg-gray-100 px-3 py-1.5 text-gray-700 text-sm">
-                        {t('vehicles.my.public', 'Public')}
-                      </span>
-                    )}
+                      {v.visibility === 'PRIVATE' ? (
+                        <button
+                          aria-label={t(
+                            'publish',
+                            'Makes vehicle public. This is not a listing for sale.'
+                          )}
+                          className="inline-flex items-center rounded-md bg-green-600 px-3 py-1.5 text-sm text-white hover:bg-green-700"
+                          onClick={async () => {
+                            if (!currentUser) {
+                              return;
+                            }
+                            await VehiclesService.updateVehicle(
+                              v.id,
+                              { visibility: 'PUBLIC' },
+                              currentUser
+                            );
+                            const data =
+                              await VehiclesService.getMyVehicles(currentUser);
+                            setVehicles(data);
+                          }}
+                          title={t(
+                            'publish',
+                            'Makes vehicle public. This is not a listing for sale.'
+                          )}
+                          type="button"
+                        >
+                          {t('publish', 'Publish')}
+                        </button>
+                      ) : (
+                        <span className="inline-flex items-center rounded-md bg-gray-100 px-3 py-1.5 text-gray-700 text-sm">
+                          {t('public', 'Public')}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -237,7 +314,7 @@ const MyVehiclesPage: React.FC = () => {
           <Modal
             onClose={() => setShowListModal({ open: false })}
             open={showListModal.open}
-            title={t('vehicles.listModal.title', 'List for sale')}
+            title={t('listModal.title', 'List for sale')}
           >
             <VehicleListingForm
               initialData={{ price, currency }}
@@ -260,7 +337,7 @@ const MyVehiclesPage: React.FC = () => {
                   [showListModal.vehicleId as string]: created,
                 }));
               }}
-              submitLabel={t('vehicles.listModal.confirm', 'List')}
+              submitLabel={t('listModal.confirm', 'List')}
             />
           </Modal>
         </div>

@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { canAccessMessenger } from '@/utils/auth-utils';
 import Navigation from './navigation';
+import NotificationsBell from './notifications-bell';
 
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -93,8 +94,9 @@ const Header: React.FC = () => {
               <Navigation />
             </div>
 
-            {/* Right: Messages, Auth and Language */}
+            {/* Right: Notifications, Messages, Auth and Language */}
             <div className="flex items-center justify-end space-x-4">
+              {currentUser && <NotificationsBell />}
               {currentUser && canAccessMessenger(currentUser) && (
                 <Link
                   className="relative inline-flex items-center"

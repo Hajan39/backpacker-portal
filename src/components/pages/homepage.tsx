@@ -1,16 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
-import { Badge } from '@ui/badge';
 import { Button } from '@ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
-import {
-  ArrowRight,
-  Briefcase,
-  Car,
-  MapPin,
-  MessageSquare,
-  Star,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, Briefcase, Car, MapPin, Star, Users } from 'lucide-react';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SEOWrapper } from '../seo/seo-wrapper';
@@ -53,30 +44,12 @@ const HomePage: React.FC = () => {
       title: t('homepage.features.community.title'),
       description: t('homepage.features.community.description'),
     },
-    {
-      icon: <MessageSquare className="h-8 w-8 text-primary-600" />,
-      title: t('homepage.features.messaging.title'),
-      description: t('homepage.features.messaging.description'),
-    },
   ];
 
   const stats = [
-    {
-      number: '10,000+',
-      label: t('homepage.stats.users.label'),
-    },
-    {
-      number: '5,000+',
-      label: t('homepage.stats.jobs.label'),
-    },
-    {
-      number: '2,000+',
-      label: t('homepage.stats.vehicles.label'),
-    },
-    {
-      number: '50+',
-      label: t('homepage.stats.countries.label'),
-    },
+    { number: '10k+', label: t('homepage.stats.users.label') },
+    { number: '5k+', label: t('homepage.stats.jobs.label') },
+    { number: '2k+', label: t('homepage.stats.vehicles.label') },
   ];
 
   const values = [
@@ -89,11 +62,6 @@ const HomePage: React.FC = () => {
       icon: <MapPin className="h-6 w-6 text-blue-500" />,
       title: t('homepage.values.global.title'),
       description: t('homepage.values.global.description'),
-    },
-    {
-      icon: <Star className="h-6 w-6 text-yellow-500" />,
-      title: t('homepage.values.quality.title'),
-      description: t('homepage.values.quality.description'),
     },
   ];
 
@@ -136,96 +104,74 @@ const HomePage: React.FC = () => {
       title="Backpacker Portal - Travel Jobs, Vehicles & Community"
     >
       <div className="min-h-screen">
-        {/* Hero Section */}
-        <section className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-          <div className="container mx-auto px-4 py-20">
-            <div className="mx-auto max-w-4xl text-center">
-              <Badge
-                className="mb-6 bg-white text-primary-800"
-                variant="secondary"
+        {/* Hero Section - simplified */}
+        <section className="bg-white">
+          <div className="mx-auto max-w-5xl px-4 py-16 text-center">
+            <h1 className="mb-4 font-bold text-4xl text-gray-900">
+              {t('homepage.hero.title')}
+            </h1>
+            <p className="mx-auto mb-8 max-w-2xl text-gray-600">
+              {t('homepage.hero.subtitle')}
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <Button onClick={handleExploreJobs} size="lg">
+                {t('homepage.hero.exploreJobs')}
+              </Button>
+              <Button
+                onClick={handleExploreVehicles}
+                size="lg"
+                variant="outline"
               >
-                {t('homepage.hero.badge')}
-              </Badge>
-              <h1 className="mb-6 font-bold text-5xl md:text-7xl">
-                {t('homepage.hero.title')}
-              </h1>
-              <p className="mb-8 text-primary-100 text-xl md:text-2xl">
-                {t('homepage.hero.subtitle')}
-              </p>
-              <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-                <Button
-                  className="bg-white text-primary-800 hover:bg-gray-100"
-                  onClick={handleGetStarted}
-                  size="lg"
-                >
-                  {t('homepage.hero.getStarted')}
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button
-                  className="border-white text-white hover:bg-white hover:text-primary-800"
-                  onClick={handleExploreJobs}
-                  size="lg"
-                  variant="outline"
-                >
-                  {t('homepage.hero.exploreJobs')}
-                </Button>
-              </div>
+                {t('homepage.hero.exploreVehicles', 'Explore vehicles')}
+              </Button>
             </div>
           </div>
         </section>
 
-        {/* Features Section */}
-        <section className="py-20">
+        {/* Features - concise */}
+        <section className="py-12">
           <div className="container mx-auto px-4">
-            <div className="mx-auto mb-16 max-w-3xl text-center">
-              <h2 className="mb-6 font-bold text-4xl text-gray-900">
+            <div className="mx-auto mb-8 max-w-2xl text-center">
+              <h2 className="mb-3 font-semibold text-2xl text-gray-900">
                 {t('homepage.features.title')}
               </h2>
-              <p className="text-gray-600 text-lg">
-                {t('homepage.features.subtitle')}
-              </p>
+              <p className="text-gray-600">{t('homepage.features.subtitle')}</p>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((feature) => (
-                <Card
-                  className="border-0 bg-gray-50 text-center shadow-none"
-                  key={`feature-${crypto.randomUUID()}`}
+                <div
+                  className="rounded-lg border bg-white p-6 text-center shadow-sm"
+                  key={`feature-${feature.title}`}
                 >
-                  <CardContent className="p-6">
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-md">
-                      {feature.icon}
-                    </div>
-                    <h3 className="mb-3 font-semibold text-gray-900 text-lg">
-                      {feature.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gray-50">
+                    {feature.icon}
+                  </div>
+                  <h3 className="mb-2 font-medium text-gray-900">
+                    {feature.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm">{feature.description}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Stats Section */}
-        <section className="bg-gray-50 py-20">
+        {/* Stats - concise */}
+        <section className="bg-gray-50 py-12">
           <div className="container mx-auto px-4">
-            <div className="mx-auto mb-16 max-w-3xl text-center">
-              <h2 className="mb-6 font-bold text-4xl text-gray-900">
+            <div className="mx-auto mb-8 max-w-2xl text-center">
+              <h2 className="mb-3 font-semibold text-2xl text-gray-900">
                 {t('homepage.stats.title')}
               </h2>
-              <p className="text-gray-600 text-lg">
-                {t('homepage.stats.subtitle')}
-              </p>
+              <p className="text-gray-600">{t('homepage.stats.subtitle')}</p>
             </div>
-            <div className="grid gap-8 md:grid-cols-4">
+            <div className="grid gap-6 sm:grid-cols-3">
               {stats.map((stat) => (
                 <div
                   className="text-center"
                   key={`stat-${crypto.randomUUID()}`}
                 >
-                  <div className="mb-2 font-bold text-4xl text-primary-600">
+                  <div className="mb-1 font-bold text-3xl text-primary-600">
                     {stat.number}
                   </div>
                   <div className="text-gray-600">{stat.label}</div>
@@ -235,33 +181,29 @@ const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* Values Section */}
-        <section className="py-20">
+        {/* Values - concise */}
+        <section className="py-12">
           <div className="container mx-auto px-4">
-            <div className="mx-auto mb-16 max-w-3xl text-center">
-              <h2 className="mb-6 font-bold text-4xl text-gray-900">
+            <div className="mx-auto mb-8 max-w-2xl text-center">
+              <h2 className="mb-3 font-semibold text-2xl text-gray-900">
                 {t('homepage.values.title')}
               </h2>
-              <p className="text-gray-600 text-lg">
-                {t('homepage.values.subtitle')}
-              </p>
+              <p className="text-gray-600">{t('homepage.values.subtitle')}</p>
             </div>
-            <div className="grid gap-8 md:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2">
               {values.map((value) => (
-                <Card
-                  className="border-0 bg-gray-50 text-center shadow-none"
-                  key={`value-${crypto.randomUUID()}`}
+                <div
+                  className="rounded-lg border bg-white p-6 text-center shadow-sm"
+                  key={`value-${value.title}`}
                 >
-                  <CardContent className="p-6">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md">
-                      {value.icon}
-                    </div>
-                    <h3 className="mb-3 font-semibold text-gray-900 text-lg">
-                      {value.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm">{value.description}</p>
-                  </CardContent>
-                </Card>
+                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-gray-50">
+                    {value.icon}
+                  </div>
+                  <h3 className="mb-2 font-medium text-gray-900">
+                    {value.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm">{value.description}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -337,68 +279,62 @@ const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* Testimonials Section */}
-        <section className="py-20">
+        {/* Testimonials - optional trimmed */}
+        <section className="py-12">
           <div className="container mx-auto px-4">
-            <div className="mx-auto mb-16 max-w-3xl text-center">
-              <h2 className="mb-6 font-bold text-4xl text-gray-900">
+            <div className="mx-auto mb-8 max-w-2xl text-center">
+              <h2 className="mb-3 font-semibold text-2xl text-gray-900">
                 {t('homepage.testimonials.title')}
               </h2>
-              <p className="text-gray-600 text-lg">
+              <p className="text-gray-600">
                 {t('homepage.testimonials.subtitle')}
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {testimonials.map((testimonial) => (
-                <Card
-                  className="border-0 bg-gray-50 shadow-none"
-                  key={`testimonial-${crypto.randomUUID()}`}
+                <div
+                  className="rounded-lg border bg-white p-6 shadow-sm"
+                  key={`testimonial-${testimonial.name}`}
                 >
-                  <CardContent className="p-6">
-                    <div className="mb-4 flex">
-                      {new Array(testimonial.rating).fill(null).map((_, i) => (
-                        <Star
-                          className="h-5 w-5 fill-yellow-400 text-yellow-400"
-                          key={`star-${testimonial.name}-${i}`}
-                        />
-                      ))}
-                    </div>
-                    <p className="mb-4 text-gray-700 italic">
-                      "{testimonial.text}"
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-full bg-primary-600" />
-                      <div>
-                        <div className="font-semibold text-gray-900">
-                          {testimonial.name}
-                        </div>
-                        <div className="flex items-center gap-1 text-gray-500 text-sm">
-                          <MapPin className="h-4 w-4" />
-                          {testimonial.location}
-                        </div>
+                  <div className="mb-3 flex">
+                    {new Array(testimonial.rating).fill(null).map((_, i) => (
+                      <Star
+                        className="h-5 w-5 fill-yellow-400 text-yellow-400"
+                        key={`star-${testimonial.name}-${i}`}
+                      />
+                    ))}
+                  </div>
+                  <p className="mb-3 text-gray-700 italic">
+                    "{testimonial.text}"
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-full bg-primary-600" />
+                    <div>
+                      <div className="font-medium text-gray-900">
+                        {testimonial.name}
+                      </div>
+                      <div className="flex items-center gap-1 text-gray-500 text-sm">
+                        <MapPin className="h-4 w-4" />
+                        {testimonial.location}
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="bg-primary-600 py-20 text-white">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="mb-6 font-bold text-4xl">
+        {/* Final CTA - minimal */}
+        <section className="py-12">
+          <div className="mx-auto max-w-3xl px-4 text-center">
+            <h2 className="mb-3 font-semibold text-2xl text-gray-900">
               {t('homepage.finalCta.title')}
             </h2>
-            <p className="mb-8 text-lg text-primary-100">
+            <p className="mb-6 text-gray-600">
               {t('homepage.finalCta.subtitle')}
             </p>
-            <Button
-              className="bg-white text-primary-800 hover:bg-gray-100"
-              onClick={handleGetStarted}
-              size="lg"
-            >
+            <Button onClick={handleGetStarted} size="lg">
               {t('homepage.finalCta.button')}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>

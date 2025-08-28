@@ -9,6 +9,8 @@ import { Button } from '@ui/button';
 import { useEffect, useMemo, useState } from 'react';
 import { PageLayout } from '@/components/common/page-layout';
 import type { TravelItineraryItem, TravelPlan } from '@/types/travel';
+import type { UserProfile } from '@/types/user';
+import { UserService } from '@/services/user/user-service';
 
 export const Route = createFileRoute('/travel/$planId')({
   component: TravelPlanDetail,
@@ -25,6 +27,7 @@ function TravelPlanDetail() {
   const [itinerary, setItinerary] = useState<TravelItineraryItem[]>([]);
   const [visibility, setVisibility] = useState<'PRIVATE' | 'PUBLIC'>('PRIVATE');
   const { openOrStartConversation } = useMessages();
+  const [participants, setParticipants] = useState<Record<string, UserProfile | null>>({});
 
   const isOwner = useMemo(
     () => plan && currentUser && plan.ownerId === currentUser.uid,
@@ -42,6 +45,27 @@ function TravelPlanDetail() {
           setNotes(p.notes || '');
           setItinerary(p.itinerary || []);
           setVisibility((p.visibility as 'PRIVATE' | 'PUBLIC') || 'PRIVATE');
+          // Load participant profiles for nicer display
+          const ids = p.participantIds || [];
+          if (ids.length > 0) {
+            const entries = await Promise.all(
+              ids.map(async (id) => {
+                try {
+                  const prof = await UserService.getProfile(id);
+                  return [id, prof] as const;
+                } catch {
+                  return [id, null] as const;
+                }
+              }),
+            );
+            const map: Record<string, UserProfile | null> = {};
+            for (const [id, prof] of entries) {
+              map[id] = prof;
+            }
+            setParticipants(map);
+          } else {
+            setParticipants({});
+          }
         }
       } finally {
         setLoading(false);
@@ -196,7 +220,9 @@ function TravelPlanDetail() {
                   className="flex items-center justify-between rounded border p-2 text-sm"
                   key={uid}
                 >
-                  <span className="text-gray-800">{uid}</span>
+                  <span className="text-gray-800">
+                    {participants[uid]?.displayName || participants[uid]?.email || uid}
+                  </span>
                   <div className="flex gap-2">
                     <Button
                       onClick={() => {

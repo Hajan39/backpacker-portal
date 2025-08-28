@@ -31,6 +31,7 @@ import { Route as MarketplaceJobsJobIdEditRouteImport } from './routes/marketpla
 const UserRouteImport = createFileRoute('/user')()
 const TravelRouteImport = createFileRoute('/travel')()
 const MarketplaceRouteImport = createFileRoute('/marketplace')()
+const TransfersLazyRouteImport = createFileRoute('/transfers')()
 const FeedbackLazyRouteImport = createFileRoute('/feedback')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
 const ContactLazyRouteImport = createFileRoute('/contact')()
@@ -83,6 +84,11 @@ const MarketplaceRoute = MarketplaceRouteImport.update({
   path: '/marketplace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TransfersLazyRoute = TransfersLazyRouteImport.update({
+  id: '/transfers',
+  path: '/transfers',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/transfers.lazy').then((d) => d.Route))
 const FeedbackLazyRoute = FeedbackLazyRouteImport.update({
   id: '/feedback',
   path: '/feedback',
@@ -295,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
   '/feedback': typeof FeedbackLazyRoute
+  '/transfers': typeof TransfersLazyRoute
   '/community/$uid': typeof CommunityUidRoute
   '/marketplace': typeof MarketplaceLayoutRoute
   '/marketplace/jobs': typeof MarketplaceJobsLayoutRoute
@@ -333,6 +340,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
   '/feedback': typeof FeedbackLazyRoute
+  '/transfers': typeof TransfersLazyRoute
   '/community/$uid': typeof CommunityUidRoute
   '/marketplace': typeof MarketplaceLayoutRoute
   '/travel/$planId': typeof TravelPlanIdRoute
@@ -369,6 +377,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
   '/feedback': typeof FeedbackLazyRoute
+  '/transfers': typeof TransfersLazyRoute
   '/community/$uid': typeof CommunityUidRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/marketplace/_layout': typeof MarketplaceLayoutRoute
@@ -413,6 +422,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/feedback'
+    | '/transfers'
     | '/community/$uid'
     | '/marketplace'
     | '/marketplace/jobs'
@@ -451,6 +461,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/feedback'
+    | '/transfers'
     | '/community/$uid'
     | '/marketplace'
     | '/travel/$planId'
@@ -486,6 +497,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/feedback'
+    | '/transfers'
     | '/community/$uid'
     | '/marketplace'
     | '/marketplace/_layout'
@@ -529,6 +541,7 @@ export interface RootRouteChildren {
   ContactLazyRoute: typeof ContactLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
   FeedbackLazyRoute: typeof FeedbackLazyRoute
+  TransfersLazyRoute: typeof TransfersLazyRoute
   MarketplaceRoute: typeof MarketplaceRouteWithChildren
   TravelPlanIdRoute: typeof TravelPlanIdRoute
   TravelRoute: typeof TravelRouteWithChildren
@@ -564,6 +577,13 @@ declare module '@tanstack/react-router' {
       path: '/marketplace'
       fullPath: '/marketplace'
       preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transfers': {
+      id: '/transfers'
+      path: '/transfers'
+      fullPath: '/transfers'
+      preLoaderRoute: typeof TransfersLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feedback': {
@@ -936,6 +956,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactLazyRoute: ContactLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
   FeedbackLazyRoute: FeedbackLazyRoute,
+  TransfersLazyRoute: TransfersLazyRoute,
   MarketplaceRoute: MarketplaceRouteWithChildren,
   TravelPlanIdRoute: TravelPlanIdRoute,
   TravelRoute: TravelRouteWithChildren,

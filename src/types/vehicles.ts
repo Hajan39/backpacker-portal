@@ -87,11 +87,35 @@ export type VehicleTransfer = {
   listingId: string;
   vehicleId: string;
   sellerId: string;
-  buyerId: string;
+  buyerId?: string | null;
+  buyerEmail: string; // Email kupujícího pro notifikace
   sellerConfirmed: boolean;
   buyerConfirmed: boolean;
   status: TransferStatus;
   createdAt: Timestamp;
   updatedAt: Timestamp;
   completedAt?: Timestamp;
+};
+
+export type CreateVehicleTransferData = {
+  listingId: string;
+  vehicleId: string;
+  sellerId: string;
+  buyerId?: string | null;
+  buyerEmail: string;
+};
+
+export type TransferNotification = {
+  id: string;
+  transferId: string;
+  userId: string;
+  type:
+    | 'TRANSFER_INITIATED'
+    | 'TRANSFER_CONFIRMED'
+    | 'TRANSFER_COMPLETED'
+    | 'TRANSFER_CANCELLED';
+  title: string;
+  message: string;
+  read: boolean;
+  createdAt: Timestamp;
 };

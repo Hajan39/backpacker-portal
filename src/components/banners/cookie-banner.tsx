@@ -599,11 +599,11 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
                         }
 
                         // Check all cookie consent keys
-                        const cookieKeys = Object.keys(localStorage).filter(key =>
-                          key.startsWith('cookie_consents_')
+                        const cookieKeys = Object.keys(localStorage).filter(
+                          (key) => key.startsWith('cookie_consents_')
                         );
                         console.log('All cookie consent keys:', cookieKeys);
-                        cookieKeys.forEach(key => {
+                        cookieKeys.forEach((key) => {
                           console.log(`${key}:`, localStorage.getItem(key));
                         });
 

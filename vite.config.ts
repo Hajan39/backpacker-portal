@@ -15,7 +15,7 @@ export default defineConfig({
     react(),
   ],
   esbuild: {
-    drop: ["console", "debugger"],
+    drop: ['console', 'debugger'],
   },
   resolve: {
     alias: {

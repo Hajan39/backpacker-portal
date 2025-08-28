@@ -1,0 +1,168 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useAuth } from '@/contexts/auth/auth-context';
+import { useToast } from '@/contexts/toast/toast-context';
+import { VehicleTransferService } from '@/services/vehicles/vehicle-transfer-service';
+import type { TransferNotification } from '@/types/vehicles';
+
+type NotificationsBellProps = {
+  className?: string;
+};
+
+export function NotificationsBell({ className = '' }: NotificationsBellProps) {
+  const { currentUser } = useAuth();
+  const { showError } = useToast();
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [items, setItems] = useState<TransferNotification[]>([]);
+  const bellRef = useRef<HTMLDivElement>(null);
+
+  const unreadCount = items.filter((n) => !n.read).length;
+
+  const load = useCallback(async () => {
+    if (!currentUser) {
+      return;
+    }
+    try {
+      setLoading(true);
+      const list = await VehicleTransferService.getMyNotifications(currentUser);
+      // Keep most recent first
+      setItems(list);
+    } catch {
+      showError('Chyba', 'Nepodařilo se načíst notifikace.');
+    } finally {
+      setLoading(false);
+    }
+  }, [currentUser, showError]);
+
+  useEffect(() => {
+    if (!currentUser) {
+      return;
+    }
+    load();
+  }, [currentUser, load]);
+
+  useEffect(() => {
+    const onClickOutside = (event: MouseEvent) => {
+      if (bellRef.current && !bellRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, []);
+
+  const markAllAsRead = async () => {
+    if (!currentUser) {
+      return;
+    }
+    try {
+      setLoading(true);
+      const unread = items.filter((n) => !n.read);
+      await Promise.all(
+        unread.map((n) =>
+          VehicleTransferService.markNotificationAsRead(n.id, currentUser)
+        )
+      );
+      await load();
+    } catch {
+      showError('Chyba', 'Nepodařilo se označit notifikace jako přečtené.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!currentUser) {
+    return null;
+  }
+
+  return (
+    <div className={`relative ${className}`} ref={bellRef}>
+      <button
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-label="Notifications"
+        className="relative inline-flex items-center rounded p-1.5 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+        onClick={() => setOpen((v) => !v)}
+        type="button"
+      >
+        <svg
+          className="h-6 w-6 text-gray-600 hover:text-gray-800"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <title>Notifications</title>
+          <path
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V4a2 2 0 10-4 0v1.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+          />
+        </svg>
+        {unreadCount > 0 && (
+          <span className="-right-1.5 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-600 px-1 text-white text-xs">
+            {unreadCount}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div
+          aria-label="Notifications list"
+          className="absolute top-full right-0 z-50 mt-2 w-80 max-w-[90vw] rounded-md bg-white py-2 shadow-lg ring-1 ring-black ring-opacity-5"
+          role="menu"
+        >
+          <div className="px-4 pt-1 pb-2">
+            <div className="flex items-center justify-between">
+              <span className="font-medium text-gray-900 text-sm">
+                Notifikace
+              </span>
+              <button
+                className="rounded px-2 py-1 text-gray-600 text-xs hover:bg-gray-100"
+                disabled={loading || unreadCount === 0}
+                onClick={markAllAsRead}
+                type="button"
+              >
+                Označit jako přečtené
+              </button>
+            </div>
+          </div>
+          <div className="max-h-96 overflow-auto">
+            {items.length === 0 && (
+              <div className="px-4 py-6 text-center text-gray-500 text-sm">
+                Žádné notifikace
+              </div>
+            )}
+            {items.map((n) => (
+              <button
+                className="flex w-full items-start gap-3 px-4 py-2 text-left hover:bg-gray-50"
+                key={n.id}
+                role="menuitem"
+                type="button"
+              >
+                <span
+                  aria-hidden
+                  className={`mt-1 inline-block h-2 w-2 rounded-full ${n.read ? 'bg-gray-300' : 'bg-blue-600'}`}
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium text-gray-900 text-sm">
+                      {n.title}
+                    </span>
+                    <span className="text-gray-400 text-xs">
+                      {/* Firestore Timestamp compatible */}
+                      {n.createdAt?.toDate?.()?.toLocaleString?.() || ''}
+                    </span>
+                  </div>
+                  <p className="truncate text-gray-600 text-sm">{n.message}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default NotificationsBell;

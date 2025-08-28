@@ -19,6 +19,7 @@ import { db } from '@/settings/firebase';
 import type {
   CreateVehicleData,
   CreateVehicleListingData,
+  TransferNotification,
   UpdateVehicleData,
   UpdateVehicleListingData,
   Vehicle,
@@ -28,6 +29,7 @@ import type {
 // import type { UserProfile } from '@/types/user';
 import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils';
 import { apiCache, createCacheKey } from '@/utils/cache';
+import { VehicleTransferService } from './vehicle-transfer-service';
 
 const COLLECTIONS = {
   VEHICLES: 'vehicles',
@@ -459,159 +461,66 @@ export const VehiclesService = {
     buyerId: string,
     currentUser: User | null
   ): Promise<VehicleTransfer> {
+    // Redirect to the dedicated service to avoid drift
     requireAuthentication(currentUser);
     const listingRef = doc(db, COLLECTIONS.LISTINGS, listingId);
     const listingDoc = await getDoc(listingRef);
     if (!listingDoc.exists()) {
       throw new Error('Listing not found');
     }
-    const listingData = listingDoc.data();
-    if (!currentUser) {
-      throw new AuthorizationError('Authentication required');
-    }
-    if (listingData.sellerId !== currentUser.uid) {
-      throw new AuthorizationError('Only seller can initiate transfer');
-    }
-    if (listingData.status !== 'ACTIVE') {
-      throw new Error('Listing is not active');
-    }
-
-    const transfersRef = collection(db, COLLECTIONS.TRANSFERS);
-    const transferData = {
+    // Use seller's email for invitation-less flows: we don't know buyer's email here,
+    // so we keep current behavior: set buyer by id path is not supported in the new flow.
+    // Fallback: if seller calls this legacy method, create email placeholder from buyerId
+    // (not ideal, but ensures backward compatibility for callers still using this API).
+    const pseudoEmail = `${buyerId}@example.com`;
+    const created = await VehicleTransferService.initiateTransfer(
       listingId,
-      vehicleId: listingData.vehicleId,
-      sellerId: listingData.sellerId,
-      buyerId,
-      sellerConfirmed: false,
-      buyerConfirmed: false,
-      status: 'PENDING',
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    } satisfies Omit<VehicleTransfer, 'id' | 'createdAt' | 'updatedAt'> & {
-      createdAt: unknown;
-      updatedAt: unknown;
-    };
-
-    const transferRef = await addDoc(transfersRef, transferData);
-    // Link transfer to listing and mark listing as pending
-    await updateDoc(listingRef, {
-      status: 'PENDING_TRANSFER',
-      buyerId,
-      transferId: transferRef.id,
-      updatedAt: serverTimestamp(),
-    } satisfies UpdateData<VehicleListing>);
-
-    const createdDoc = await getDoc(transferRef);
-    return {
-      id: createdDoc.id,
-      ...(createdDoc.data() as Omit<VehicleTransfer, 'id'>),
-    };
+      pseudoEmail,
+      currentUser
+    );
+    // Immediately bind buyerId if possible by confirming as buyer isn't feasible here;
+    // leave as-is to be confirmed by real buyer.
+    return created;
   },
 
   async confirmTransfer(
     transferId: string,
     actorUser: User | null
   ): Promise<VehicleTransfer> {
-    requireAuthentication(actorUser);
-    if (!actorUser) {
-      throw new AuthorizationError('Authentication required');
-    }
-    const transferRef = doc(db, COLLECTIONS.TRANSFERS, transferId);
-    const transferDoc = await getDoc(transferRef);
-    if (!transferDoc.exists()) {
-      throw new Error('Transfer not found');
-    }
-    const transfer = transferDoc.data();
-
-    const isSeller = transfer.sellerId === actorUser.uid;
-    const isBuyer = transfer.buyerId === actorUser.uid;
-    if (!(isSeller || isBuyer)) {
-      throw new AuthorizationError('Only participants can confirm transfer');
-    }
-
-    const update: Record<string, unknown> = { updatedAt: serverTimestamp() };
-    if (isSeller) {
-      update.sellerConfirmed = true;
-    }
-    if (isBuyer) {
-      update.buyerConfirmed = true;
-    }
-
-    // If both confirmed, finalize: set COMPLETED, move vehicle ownership, mark listing SOLD
-    const sellerHasConfirmed = Boolean(
-      (update.sellerConfirmed as boolean | undefined) ??
-        Boolean(transfer.sellerConfirmed)
+    const result = await VehicleTransferService.confirmTransfer(
+      transferId,
+      actorUser
     );
-    const buyerHasConfirmed = Boolean(
-      (update.buyerConfirmed as boolean | undefined) ??
-        Boolean(transfer.buyerConfirmed)
-    );
-    const bothConfirmed = sellerHasConfirmed && buyerHasConfirmed;
-    if (bothConfirmed) {
-      update.status = 'COMPLETED';
-      update.completedAt = serverTimestamp();
-
-      // Reassign vehicle ownership
-      const vehicleRef = doc(db, COLLECTIONS.VEHICLES, transfer.vehicleId);
-      await updateDoc(vehicleRef, {
-        ownerId: transfer.buyerId,
-        updatedAt: serverTimestamp(),
-      } as UpdateData<Vehicle>);
-
-      // Mark listing sold
-      const listingRef = doc(db, COLLECTIONS.LISTINGS, transfer.listingId);
-      await updateDoc(listingRef, {
-        status: 'SOLD',
-        updatedAt: serverTimestamp(),
-      } as UpdateData<VehicleListing>);
-    }
-
-    await updateDoc(transferRef, update as UpdateData<VehicleTransfer>);
-    const updated = await getDoc(transferRef);
-    return {
-      id: updated.id,
-      ...(updated.data() as Omit<VehicleTransfer, 'id'>),
-    };
+    return result;
   },
 
   async cancelTransfer(
     transferId: string,
     actorUser: User | null
   ): Promise<VehicleTransfer> {
-    requireAuthentication(actorUser);
-    if (!actorUser) {
-      throw new AuthorizationError('Authentication required');
-    }
-    const transferRef = doc(db, COLLECTIONS.TRANSFERS, transferId);
-    const transferDoc = await getDoc(transferRef);
-    if (!transferDoc.exists()) {
-      throw new Error('Transfer not found');
-    }
-    const transfer = transferDoc.data();
-    if (
-      transfer.sellerId !== actorUser.uid &&
-      transfer.buyerId !== actorUser.uid
-    ) {
-      throw new AuthorizationError('Only participants can cancel transfer');
-    }
+    const result = await VehicleTransferService.cancelTransfer(
+      transferId,
+      actorUser
+    );
+    return result;
+  },
 
-    // Restore listing to ACTIVE if pending
-    const listingRef = doc(db, COLLECTIONS.LISTINGS, transfer.listingId);
-    await updateDoc(listingRef, {
-      status: 'ACTIVE',
-      buyerId: null,
-      transferId: null,
-      updatedAt: serverTimestamp(),
-    } as unknown as UpdateData<VehicleListing>);
-
-    await updateDoc(transferRef, {
-      status: 'CANCELLED',
-      updatedAt: serverTimestamp(),
-    } as UpdateData<VehicleTransfer>);
-    const updated = await getDoc(transferRef);
-    return {
-      id: updated.id,
-      ...(updated.data() as Omit<VehicleTransfer, 'id'>),
-    };
+  // Notifikační systém
+  async createTransferNotification(
+    transferId: string,
+    userId: string,
+    type: TransferNotification['type'],
+    title: string,
+    message: string,
+    currentUser: User | null
+  ): Promise<void> {
+    await VehicleTransferService.createTransferNotification(
+      transferId,
+      userId,
+      type,
+      title,
+      message,
+      currentUser
+    );
   },
 };
