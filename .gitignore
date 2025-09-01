@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 .tanstack
+playwright-report
+test-results
