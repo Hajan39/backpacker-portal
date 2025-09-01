@@ -37,14 +37,15 @@ vi.mock('react-i18next', () => ({
 vi.mock('../../form-context', () => ({
   useAppForm: () => ({
     AppField: ({ name, children }: any) => {
-      const fieldValue = {
+      const objevaluated: { [key: string]: string | string[] } = {
         type: 'feature',
         category: 'ui-ux',
         priority: 'medium',
         title: '',
         description: '',
         tags: [],
-      }[name] || '';
+      };
+      const fieldValue: string | string[] | undefined = objevaluated[name] || '';
 
       return children({
         state: { value: fieldValue },
