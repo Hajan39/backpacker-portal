@@ -2,28 +2,21 @@ import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
-import preload from 'vite-plugin-preload';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vite';
 import vike from 'vike/plugin';
-import { createRequire } from 'module';
-
-const require = createRequire(import.meta.url);
 
 // https://vitejs.dev/config/
-const isSSR = process.env.BUILD_SSR === 'true';
-
 export default defineConfig({
   plugins: [
-    !isSSR && tailwindcss(),
+    tailwindcss(),
     tanstackRouter({
       target: 'react',
       autoCodeSplitting: true,
     }),
     react(),
     vike(),
-    !isSSR && preload(),
-    !isSSR && VitePWA({
+    VitePWA({
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
@@ -114,114 +107,31 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      output: process.env.BUILD_SSR === 'true' ? {} : {
-        manualChunks: {
-          // Critical vendor chunks (loaded first)
-          'react-vendor': ['react', 'react-dom'],
-          'router-vendor': ['@tanstack/react-router'],
-          'ui-vendor': [
-            'lucide-react',
-            'react-i18next',
-            'i18next',
-            'i18next-browser-languagedetector',
-            'i18next-http-backend',
-          ],
-
-          // High-priority vendor chunks
-          'form-vendor': ['@tanstack/react-form'],
-          'date-vendor': ['date-fns'],
-
-          // Lower-priority vendor chunks (lazy loaded)
-          'firebase-vendor': [
-            'firebase/app',
-            'firebase/auth',
-            'firebase/firestore',
-            'firebase/storage',
-            'firebase/analytics',
-          ],
-          'sentry-vendor': ['@sentry/react'],
-
-          // Feature chunks (lazy loaded)
-          'auth-features': [
-            'src/contexts/auth/auth-context.tsx',
-            'src/services/auth/auth-service.ts',
-            'src/components/forms/auth/login-form.tsx',
-            'src/components/forms/auth/register-form.tsx',
-            'src/components/forms/auth/forgot-password-form.tsx',
-            'src/components/forms/auth/email-verification-banner.tsx',
-          ],
-          'feedback-features': [
-            'src/components/feedback/feedback-list.tsx',
-            'src/components/feedback/feedback-detail-modal.tsx',
-            'src/components/forms/feedback/feedback-form.tsx',
-            'src/services/feedback/feedback-service.ts',
-          ],
-          'upload-features': [
-            'src/components/common/file-upload.tsx',
-            'src/services/file-upload/file-upload-service.ts',
-            'src/utils/file-validation.ts',
-            'src/services/security/malware-scanner.ts',
-          ],
-          'gdpr-features': [
-            'src/components/banners/cookie-banner.tsx',
-            'src/components/banners/privacy-settings.tsx',
-            'src/services/gdpr/gdpr-service.ts',
-          ],
-          'vehicle-features': [
-            'src/services/vehicles/vehicles-service.ts',
-            'src/components/pages/marketplace/vehicles-market-page.tsx',
-            'src/components/pages/marketplace/my-vehicles-page.tsx',
-            'src/components/pages/marketplace/edit-vehicle-page.tsx',
-          ],
-          'job-features': [
-            'src/services/jobs/jobs-service.ts',
-            'src/components/pages/marketplace/jobs-page.tsx',
-            'src/components/pages/marketplace/my-jobs-page.tsx',
-          ],
-        },
-        // Optimize chunk loading order
-        chunkFileNames: (chunkInfo) => {
-          // Critical chunks get higher priority
-          if (chunkInfo.name?.includes('react-vendor') ||
-            chunkInfo.name?.includes('router-vendor') ||
-            chunkInfo.name?.includes('ui-vendor') ||
-            chunkInfo.name?.includes('auth-features')) {
-            return 'assets/[name]-[hash].js';
+      output: {
+        manualChunks: (id) => {
+          // Vendor chunks
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom')) {
+              return 'react-vendor';
+            }
+            if (id.includes('@tanstack/react-router')) {
+              return 'router-vendor';
+            }
+            if (id.includes('lucide-react') || id.includes('react-i18next')) {
+              return 'ui-vendor';
+            }
+            if (id.includes('firebase')) {
+              return 'firebase-vendor';
+            }
+            return 'vendor';
           }
-          return 'assets/[name]-[hash].js';
+          // Feature chunks
+          if (id.includes('auth') || id.includes('login') || id.includes('register')) {
+            return 'auth-features';
+          }
         },
       },
     },
-    // Increase chunk size warning limit
     chunkSizeWarningLimit: 1000,
-    // Enable source maps for production debugging
-    sourcemap: process.env.NODE_ENV !== 'production',
-    // Additional optimizations
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true,
-        pure_funcs: ['console.log', 'console.info', 'console.debug'],
-      },
-    },
-    // CSS optimizations
-    cssCodeSplit: true,
-    cssMinify: true,
-
-  },
-  // Performance optimizations
-  optimizeDeps: {
-    include: [
-      'react',
-      'react-dom',
-      '@tanstack/react-router',
-      'firebase/app',
-      'firebase/auth',
-      'firebase/firestore',
-      'lucide-react',
-      'react-i18next',
-      'date-fns',
-    ],
   },
 });

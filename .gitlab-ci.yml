@@ -31,7 +31,7 @@ build:
   before_script:
     - npm ci
   script:
-    - npm run build:ssr
+    - npm run build
   artifacts:
     paths:
       - dist/

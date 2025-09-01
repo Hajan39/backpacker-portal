@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && cross-env BUILD_SSR=false vike build",
-    "build:ssr": "tsc -b && cross-env BUILD_SSR=true vike build",
+    "build": "tsc -b && vike build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "tsc": "tsc --noEmit -p tsconfig.app.json",
