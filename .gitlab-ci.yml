@@ -31,7 +31,7 @@ build:
   before_script:
     - npm ci
   script:
-    - npm run build
+    - npm run build:ssr
   artifacts:
     paths:
       - dist/
@@ -50,8 +50,7 @@ deploy_prod:
     - lftp -c "
         set ftp:ssl-allow no;
         open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER;
-        rm -r $FTP_PATH/*;
-        mirror -R ./dist/ $FTP_PATH --verbose --parallel=3;
+        mirror -R ./dist/client/ $FTP_PATH --delete --verbose --parallel=10;
         quit"
     - echo "Deployment to production completed successfully"
   environment:

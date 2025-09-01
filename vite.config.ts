@@ -5,21 +5,25 @@ import react from '@vitejs/plugin-react';
 import preload from 'vite-plugin-preload';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vite';
+import vike from 'vike/plugin';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 
 // https://vitejs.dev/config/
+const isSSR = process.env.BUILD_SSR === 'true';
+
 export default defineConfig({
   plugins: [
-    tailwindcss(),
+    !isSSR && tailwindcss(),
     tanstackRouter({
       target: 'react',
       autoCodeSplitting: true,
     }),
     react(),
-    preload(),
-    VitePWA({
+    vike(),
+    !isSSR && preload(),
+    !isSSR && VitePWA({
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
@@ -110,7 +114,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      output: {
+      output: process.env.BUILD_SSR === 'true' ? {} : {
         manualChunks: {
           // Critical vendor chunks (loaded first)
           'react-vendor': ['react', 'react-dom'],
