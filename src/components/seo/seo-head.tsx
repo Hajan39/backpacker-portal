@@ -49,7 +49,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     'vehicles',
     'community',
     ...keywords,
-  ].join(', ');
+  ].join(',');
 
   const ogImageUrl = ogImage.startsWith('http')
     ? ogImage

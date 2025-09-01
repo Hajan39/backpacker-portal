@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import VehicleCard from '../vehicle-card';
 import type { Vehicle, VehicleListing } from '@/types/vehicles';
+import { canInteract } from '@/utils/auth-utils';
 
 // Mock react-i18next
 vi.mock('react-i18next', () => ({
@@ -46,7 +47,7 @@ vi.mock('@contexts/auth/auth-context', () => ({
 
 // Mock canInteract function
 vi.mock('@/utils/auth-utils', () => ({
-  canInteract: () => true,
+  canInteract: vi.fn(() => true),
 }));
 
 // Mock data
@@ -131,8 +132,8 @@ describe('VehicleCard', () => {
 
     render(<VehicleCard vehicle={vehicleWithoutPhotos} listing={mockListing} />);
 
-    // Should show car icon placeholder
-    expect(screen.getByAltText('Toyota Camper Van')).not.toBeInTheDocument();
+    // Should show car icon placeholder, not an image
+    expect(screen.queryByAltText('Toyota Camper Van')).not.toBeInTheDocument();
   });
 
   it('shows correct status badge colors', () => {
@@ -154,9 +155,7 @@ describe('VehicleCard', () => {
 
   it('shows login required message for unauthenticated users', () => {
     // Mock canInteract to return false for this test
-    vi.doMock('@/utils/auth-utils', () => ({
-      canInteract: () => false,
-    }));
+    vi.mocked(canInteract).mockReturnValue(false);
 
     render(<VehicleCard vehicle={mockVehicle} listing={mockListing} />);
 

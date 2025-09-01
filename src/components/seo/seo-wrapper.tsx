@@ -25,7 +25,7 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
   ...seoProps
 }) => {
   return (
-    <>
+    <div data-testid="helmet">
       {/* SEO Head with meta tags */}
       <SEOHead {...seoProps} />
 
@@ -44,7 +44,7 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
 
       {/* Page content */}
       {children}
-    </>
+    </div>
   );
 };
 

@@ -36,45 +36,58 @@ vi.mock('react-i18next', () => ({
 // Mock useAppForm
 vi.mock('../../form-context', () => ({
   useAppForm: () => ({
-    AppField: ({ children }: any) => children({
-      TextField: ({ name, label, ...props }: any) => (
-        <div>
-          <label htmlFor={name}>{label}</label>
-          <input id={name} name={name} {...props} />
-        </div>
-      ),
-      Select: ({ name, label, children, ...props }: any) => (
-        <div>
-          <label htmlFor={name}>{label}</label>
-          <select id={name} name={name} {...props}>
-            {children}
-          </select>
-        </div>
-      ),
-      Textarea: ({ name, label, ...props }: any) => (
-        <div>
-          <label htmlFor={name}>{label}</label>
-          <textarea id={name} name={name} {...props} />
-        </div>
-      ),
-      Checkbox: ({ name, label, ...props }: any) => (
-        <div>
-          <label htmlFor={name}>
-            <input type="checkbox" id={name} name={name} {...props} />
-            {label}
-          </label>
-        </div>
-      ),
-      Button: ({ children, ...props }: any) => (
-        <button {...props}>{children}</button>
-      ),
-      TagsInput: ({ name, label, ...props }: any) => (
-        <div>
-          <label htmlFor={name}>{label}</label>
-          <input type="text" id={name} name={name} {...props} />
-        </div>
-      ),
-    }),
+    AppField: ({ name, children }: any) => {
+      const fieldValue = {
+        type: 'feature',
+        category: 'ui-ux',
+        priority: 'medium',
+        title: '',
+        description: '',
+        tags: [],
+      }[name] || '';
+
+      return children({
+        state: { value: fieldValue },
+        handleChange: vi.fn(),
+        TextField: ({ name, label, ...props }: any) => (
+          <div>
+            <label htmlFor={name}>{label}</label>
+            <input id={name} name={name} {...props} />
+          </div>
+        ),
+        Select: ({ name, label, children, ...props }: any) => (
+          <div>
+            <label htmlFor={name}>{label}</label>
+            <select id={name} name={name} {...props}>
+              {children}
+            </select>
+          </div>
+        ),
+        Textarea: ({ name, label, ...props }: any) => (
+          <div>
+            <label htmlFor={name}>{label}</label>
+            <textarea id={name} name={name} {...props} />
+          </div>
+        ),
+        Checkbox: ({ name, label, ...props }: any) => (
+          <div>
+            <label htmlFor={name}>
+              <input type="checkbox" id={name} name={name} {...props} />
+              {label}
+            </label>
+          </div>
+        ),
+        Button: ({ children, ...props }: any) => (
+          <button {...props}>{children}</button>
+        ),
+        TagsInput: ({ name, label, ...props }: any) => (
+          <div>
+            <label htmlFor={name}>{label}</label>
+            <input type="text" id={name} name={name} {...props} />
+          </div>
+        ),
+      });
+    },
     Button: ({ children, ...props }: any) => (
       <button {...props}>{children}</button>
     ),
@@ -102,20 +115,20 @@ vi.mock('../../form-context', () => ({
 describe('FeedbackForm', () => {
   it('renders feedback form structure', () => {
     render(<FeedbackForm />);
-    
+
     expect(screen.getByRole('heading', { name: 'Submit Feedback' })).toBeInTheDocument();
     expect(screen.getByText('Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions.')).toBeInTheDocument();
   });
 
   it('renders form title', () => {
     render(<FeedbackForm />);
-    
+
     expect(screen.getByRole('heading', { name: 'Submit Feedback' })).toBeInTheDocument();
   });
 
   it('renders all form field components', () => {
     render(<FeedbackForm />);
-    
+
     // Check that all field components are rendered
     expect(screen.getByText('Feedback Type')).toBeInTheDocument();
     expect(screen.getByText('Category')).toBeInTheDocument();
@@ -127,16 +140,16 @@ describe('FeedbackForm', () => {
 
   it('renders submit button', () => {
     render(<FeedbackForm />);
-    
+
     expect(screen.getByRole('button', { name: 'Submit Feedback' })).toBeInTheDocument();
   });
 
   it('applies correct CSS classes', () => {
     const { container } = render(<FeedbackForm />);
-    
+
     const form = container.querySelector('form');
     expect(form).toHaveClass('space-y-6');
-    
+
     const header = container.querySelector('h2');
     expect(header).toHaveClass('font-bold', 'text-2xl', 'text-gray-900');
   });

@@ -62,6 +62,14 @@ vi.mock('@/settings/firebase', () => ({
   storage: {},
 }));
 
+// Mock toast context
+vi.mock('@contexts/toast/toast-context', () => ({
+  useToast: () => ({
+    showSuccess: vi.fn(),
+    showError: vi.fn(),
+  }),
+}));
+
 describe('CreateVehicleForm', () => {
   const mockOnSuccess = vi.fn();
   const mockOnCancel = vi.fn();
@@ -119,7 +127,8 @@ describe('CreateVehicleForm', () => {
   it('renders photo upload input', () => {
     render(<CreateVehicleForm {...defaultProps} />);
 
-    const photoInput = screen.getByLabelText('Fotky vozidla (max 5)');
+    // Look for the file input by id since it's hidden
+    const photoInput = document.getElementById('vehicle-photos') as HTMLInputElement;
     expect(photoInput).toBeInTheDocument();
     expect(photoInput).toHaveAttribute('type', 'file');
     expect(photoInput).toHaveAttribute('multiple');

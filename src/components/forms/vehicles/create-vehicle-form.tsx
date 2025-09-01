@@ -189,6 +189,7 @@ const CreateVehicleForm: React.FC<CreateVehicleFormProps> = ({
         <FileUpload
           accept="image/*"
           folder="vehicles"
+          id="vehicle-photos"
           multiple
           onUploadComplete={setUploadedFiles}
           showPreview

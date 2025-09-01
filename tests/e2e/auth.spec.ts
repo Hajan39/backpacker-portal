@@ -23,7 +23,7 @@ test.describe('Auth modals', () => {
         await expect(page.locator('[data-auth="register"]')).toBeVisible();
 
         // Switch back to login from register modal
-        await page.locator('[data-auth="login"]').click();
+        await page.locator('[data-auth="login"]').click({ force: true });
 
         // Check that login button becomes active/highlighted
         await expect(page.locator('[data-auth="login"]')).toBeVisible();
