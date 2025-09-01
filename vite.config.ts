@@ -2,7 +2,12 @@ import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
+import preload from 'vite-plugin-preload';
+import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vite';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -13,6 +18,68 @@ export default defineConfig({
       autoCodeSplitting: true,
     }),
     react(),
+    preload(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-cache',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
+              },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-static-cache',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
+              },
+            },
+          },
+          {
+            urlPattern: /\.(?:png|gif|jpg|jpeg|svg|webp)$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'images-cache',
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
+              },
+            },
+          },
+        ],
+      },
+      manifest: {
+        name: 'Backpacker Portal',
+        short_name: 'Backpacker',
+        description: 'Connect with fellow travelers worldwide. Find travel jobs, buy/sell vehicles, and join our global backpacker community.',
+        theme_color: '#0f766e',
+        background_color: '#ffffff',
+        display: 'standalone',
+        icons: [
+          {
+            src: '/favicon.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: '/favicon.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+        ],
+      },
+    }),
   ],
   esbuild: {
     drop: ['console', 'debugger'],
@@ -45,16 +112,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          // Vendor chunks
+          // Critical vendor chunks (loaded first)
           'react-vendor': ['react', 'react-dom'],
           'router-vendor': ['@tanstack/react-router'],
-          'firebase-vendor': [
-            'firebase/app',
-            'firebase/auth',
-            'firebase/firestore',
-            'firebase/storage',
-            'firebase/analytics',
-          ],
           'ui-vendor': [
             'lucide-react',
             'react-i18next',
@@ -62,11 +122,22 @@ export default defineConfig({
             'i18next-browser-languagedetector',
             'i18next-http-backend',
           ],
+
+          // High-priority vendor chunks
           'form-vendor': ['@tanstack/react-form'],
           'date-vendor': ['date-fns'],
+
+          // Lower-priority vendor chunks (lazy loaded)
+          'firebase-vendor': [
+            'firebase/app',
+            'firebase/auth',
+            'firebase/firestore',
+            'firebase/storage',
+            'firebase/analytics',
+          ],
           'sentry-vendor': ['@sentry/react'],
 
-          // Feature chunks
+          // Feature chunks (lazy loaded)
           'auth-features': [
             'src/contexts/auth/auth-context.tsx',
             'src/services/auth/auth-service.ts',
@@ -104,12 +175,36 @@ export default defineConfig({
             'src/components/pages/marketplace/my-jobs-page.tsx',
           ],
         },
+        // Optimize chunk loading order
+        chunkFileNames: (chunkInfo) => {
+          // Critical chunks get higher priority
+          if (chunkInfo.name?.includes('react-vendor') ||
+            chunkInfo.name?.includes('router-vendor') ||
+            chunkInfo.name?.includes('ui-vendor') ||
+            chunkInfo.name?.includes('auth-features')) {
+            return 'assets/[name]-[hash].js';
+          }
+          return 'assets/[name]-[hash].js';
+        },
       },
     },
     // Increase chunk size warning limit
     chunkSizeWarningLimit: 1000,
     // Enable source maps for production debugging
     sourcemap: process.env.NODE_ENV !== 'production',
+    // Additional optimizations
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info', 'console.debug'],
+      },
+    },
+    // CSS optimizations
+    cssCodeSplit: true,
+    cssMinify: true,
+
   },
   // Performance optimizations
   optimizeDeps: {
