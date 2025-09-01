@@ -6,10 +6,15 @@ import LoginForm from '@forms/auth/login-form';
 import RegisterForm from '@forms/auth/register-form';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@ui/button';
+import { Menu, X } from 'lucide-react';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { canAccessMessenger } from '@/utils/auth-utils';
+import {
+  canAccessCommunity,
+  canAccessMessenger,
+  canSubmitFeedback,
+} from '@/utils/auth-utils';
 import Navigation from './navigation';
 import NotificationsBell from './notifications-bell';
 
@@ -22,6 +27,7 @@ const Header: React.FC = () => {
     'login' | 'register' | 'forgot-password'
   >('login');
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
   // Close user menu when clicking outside
@@ -75,27 +81,43 @@ const Header: React.FC = () => {
           <div className="grid h-16 grid-cols-3 items-center">
             {/* Left: Logo and Brand */}
             <div className="flex items-center">
-              <Link className="flex items-center gap-3" to="/">
+              <Link className="flex items-center gap-2 sm:gap-3" to="/">
                 <img
                   alt="BackpackerPortal logo"
-                  className="h-9 w-9 rounded-md shadow-soft"
-                  height={36}
+                  className="h-8 w-8 rounded-md shadow-soft sm:h-9 sm:w-9"
+                  height={32}
                   src="/favicon.png"
-                  width={36}
+                  width={32}
                 />
-                <span className="font-bold text-primary-800 text-xl">
+                <span className="font-bold text-lg text-primary-800 sm:text-xl">
                   {t('brand.name')}
                 </span>
               </Link>
             </div>
 
-            {/* Center: Navigation Menu */}
-            <div className="flex justify-center">
+            {/* Center: Navigation Menu - Desktop */}
+            <div className="hidden justify-center md:flex">
               <Navigation />
             </div>
 
-            {/* Right: Notifications, Messages, Auth and Language */}
-            <div className="flex items-center justify-end space-x-4">
+            {/* Mobile Menu Button */}
+            <div className="flex justify-end md:hidden">
+              <button
+                aria-label="Toggle menu"
+                className="rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                type="button"
+              >
+                {isMobileMenuOpen ? (
+                  <X className="h-6 w-6" />
+                ) : (
+                  <Menu className="h-6 w-6" />
+                )}
+              </button>
+            </div>
+
+            {/* Right: Desktop Notifications, Messages, Auth and Language */}
+            <div className="hidden items-center justify-end space-x-4 md:flex">
               {currentUser && <NotificationsBell />}
               {currentUser && canAccessMessenger(currentUser) && (
                 <Link
@@ -136,7 +158,7 @@ const Header: React.FC = () => {
                 </label>
                 <select
                   aria-label="Language selector"
-                  className="rounded-md border border-primary-300 bg-white px-2 py-1 text-sm hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="rounded-md border border-primary-300 bg-white px-3 py-1 text-sm hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   id="language-select"
                   onChange={(e) => changeLanguage(e.target.value)}
                   value={i18n.language}
@@ -366,6 +388,181 @@ const Header: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="border-gray-200 border-t bg-white shadow-lg md:hidden">
+            <div className="space-y-4 px-4 py-4">
+              {/* Navigation Links */}
+              <div className="space-y-2">
+                <Link
+                  className="block rounded-md px-3 py-2 font-medium text-base text-gray-800 hover:bg-primary-50 hover:text-primary-700"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  to="/marketplace/jobs"
+                >
+                  {t('navigation.jobs')}
+                </Link>
+                <Link
+                  className="block rounded-md px-3 py-2 font-medium text-base text-gray-800 hover:bg-primary-50 hover:text-primary-700"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  to="/marketplace/vehicles"
+                >
+                  {t('navigation.vehicles', 'Vehicles')}
+                </Link>
+                <Link
+                  className="block rounded-md px-3 py-2 font-medium text-base text-gray-800 hover:bg-primary-50 hover:text-primary-700"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  to="/travel"
+                >
+                  {t('navigation.travel')}
+                </Link>
+                {canAccessCommunity(currentUser) && (
+                  <Link
+                    className="block rounded-md px-3 py-2 font-medium text-base text-gray-800 hover:bg-primary-50 hover:text-primary-700"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    to="/community"
+                  >
+                    {t('navigation.community', 'Komunita')}
+                  </Link>
+                )}
+                {canSubmitFeedback(currentUser) && (
+                  <Link
+                    className="block rounded-md px-3 py-2 font-medium text-base text-gray-800 hover:bg-primary-50 hover:text-primary-700"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    to="/feedback"
+                  >
+                    {t('navigation.feedback', 'Feedback')}
+                  </Link>
+                )}
+              </div>
+
+              {/* Mobile Auth and User Menu */}
+              <div className="border-gray-200 border-t pt-4">
+                {currentUser ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center px-3 py-2">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-200 ring-1 ring-primary-300">
+                        <span className="font-medium text-primary-800 text-sm">
+                          {currentUser.email?.charAt(0).toUpperCase()}
+                        </span>
+                      </div>
+                      <div className="ml-3">
+                        <div className="font-medium text-gray-900 text-sm">
+                          {currentUser.displayName || t('user.profile')}
+                        </div>
+                        <div className="text-gray-500 text-xs">
+                          {currentUser.email}
+                        </div>
+                      </div>
+                    </div>
+
+                    <Link
+                      className="block px-3 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        setShowUserMenu(false);
+                      }}
+                      to="/user/profile"
+                    >
+                      {t('user.myProfile')}
+                    </Link>
+                    <Link
+                      className="block px-3 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        setShowUserMenu(false);
+                      }}
+                      to="/marketplace/jobs/my"
+                    >
+                      {t('jobs.my.menu', 'My job offers')}
+                    </Link>
+                    <Link
+                      className="block px-3 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        setShowUserMenu(false);
+                      }}
+                      to="/marketplace/vehicles/my"
+                    >
+                      {t('navigation.myVehicles', 'My vehicles')}
+                    </Link>
+                    <Link
+                      className="block px-3 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        setShowUserMenu(false);
+                      }}
+                      to="/user/settings"
+                    >
+                      {t('user.settings')}
+                    </Link>
+
+                    <button
+                      className="block w-full px-3 py-2 text-left text-gray-700 text-sm hover:bg-gray-100"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        void handleLogout();
+                      }}
+                      type="button"
+                    >
+                      {t('auth.signOut')}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <Button
+                      className="w-full"
+                      data-auth="login"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        openAuthModal('login');
+                      }}
+                      size="sm"
+                      variant="ghost"
+                    >
+                      {t('auth.signIn')}
+                    </Button>
+                    <Button
+                      className="w-full"
+                      data-auth="register"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        openAuthModal('register');
+                      }}
+                      size="sm"
+                    >
+                      {t('auth.signUp')}
+                    </Button>
+                  </div>
+                )}
+
+                {/* Language Switcher */}
+                <div className="mt-4 border-gray-200 border-t pt-4">
+                  <label
+                    className="mb-2 block font-medium text-gray-700 text-sm"
+                    htmlFor="mobile-language-select"
+                  >
+                    {t('common.language', 'Language')}
+                  </label>
+                  <select
+                    aria-label="Language selector"
+                    className="w-full rounded-md border border-primary-300 bg-white px-3 py-2 text-sm hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    id="mobile-language-select"
+                    onChange={(e) => changeLanguage(e.target.value)}
+                    value={i18n.language}
+                  >
+                    <option value="en">
+                      {t('languages.english', 'English')}
+                    </option>
+                    <option value="cs">
+                      {t('languages.czech', 'Čeština')}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Email Verification Banner */}

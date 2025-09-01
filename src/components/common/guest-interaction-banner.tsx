@@ -1,3 +1,4 @@
+
 import { Button } from '@ui/button';
 import { Lock, LogIn, UserPlus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +8,7 @@ type GuestInteractionBannerProps = {
   message: string;
   actionType?: 'login' | 'register' | 'both';
   onLoginClick?: () => void;
+  onRegisterClick?: () => void;
   className?: string;
 };
 
@@ -15,6 +17,7 @@ const GuestInteractionBanner: React.FC<GuestInteractionBannerProps> = ({
   message,
   actionType = 'both',
   onLoginClick,
+  onRegisterClick,
   className = '',
 }) => {
   const { t } = useTranslation();
@@ -47,9 +50,7 @@ const GuestInteractionBanner: React.FC<GuestInteractionBannerProps> = ({
             {actionType === 'register' || actionType === 'both' ? (
               <Button
                 className="flex items-center gap-1 text-xs"
-                onClick={() => {
-                  window.location.href = '/auth/register';
-                }}
+                onClick={onRegisterClick}
                 size="sm"
                 variant="outline"
               >

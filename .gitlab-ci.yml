@@ -1,3 +1,31 @@
+stages:
+  - test
+
+e2e:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.45.0-jammy
+  variables:
+    CI: 'true'
+    E2E_BASE_URL: 'http://localhost:5173'
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - node_modules/
+  before_script:
+    - npm ci
+  script:
+    - npx playwright install --with-deps
+    - npm run build
+    - npx http-server dist -p 5173 &
+    - npx wait-on http://localhost:5173
+    - npm run e2e
+  artifacts:
+    when: always
+    paths:
+      - playwright-report
+      - test-results
+    expire_in: 7 days
+
 # GitLab CI/CD Pipeline pro Backpacker Portal
 # https://docs.gitlab.com/ee/ci/
 

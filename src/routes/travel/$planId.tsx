@@ -8,9 +8,9 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import { useEffect, useMemo, useState } from 'react';
 import { PageLayout } from '@/components/common/page-layout';
+import { UserService } from '@/services/user/user-service';
 import type { TravelItineraryItem, TravelPlan } from '@/types/travel';
 import type { UserProfile } from '@/types/user';
-import { UserService } from '@/services/user/user-service';
 
 export const Route = createFileRoute('/travel/$planId')({
   component: TravelPlanDetail,
@@ -27,7 +27,9 @@ function TravelPlanDetail() {
   const [itinerary, setItinerary] = useState<TravelItineraryItem[]>([]);
   const [visibility, setVisibility] = useState<'PRIVATE' | 'PUBLIC'>('PRIVATE');
   const { openOrStartConversation } = useMessages();
-  const [participants, setParticipants] = useState<Record<string, UserProfile | null>>({});
+  const [participants, setParticipants] = useState<
+    Record<string, UserProfile | null>
+  >({});
 
   const isOwner = useMemo(
     () => plan && currentUser && plan.ownerId === currentUser.uid,
@@ -56,7 +58,7 @@ function TravelPlanDetail() {
                 } catch {
                   return [id, null] as const;
                 }
-              }),
+              })
             );
             const map: Record<string, UserProfile | null> = {};
             for (const [id, prof] of entries) {
@@ -221,7 +223,9 @@ function TravelPlanDetail() {
                   key={uid}
                 >
                   <span className="text-gray-800">
-                    {participants[uid]?.displayName || participants[uid]?.email || uid}
+                    {participants[uid]?.displayName ||
+                      participants[uid]?.email ||
+                      uid}
                   </span>
                   <div className="flex gap-2">
                     <Button

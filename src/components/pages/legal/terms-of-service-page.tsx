@@ -155,6 +155,74 @@ const TermsOfServicePage: React.FC = () => {
         ),
       ],
     },
+    {
+      icon: <Shield className="h-6 w-6 text-primary-600" />,
+      title: t('terms.sections.ugc.title', 'User-generated content & license'),
+      content: [
+        t(
+          'terms.sections.ugc.ownership',
+          'You retain ownership of content you post; by posting you grant us a non-exclusive, worldwide, royalty-free license to host, store, reproduce, and display it for the purpose of operating and improving the service'
+        ),
+        t(
+          'terms.sections.ugc.rights',
+          'You represent you have all rights to the content you submit and that it does not infringe third-party rights'
+        ),
+        t(
+          'terms.sections.ugc.removal',
+          'We may remove content that violates these Terms or applicable law'
+        ),
+      ],
+    },
+    {
+      icon: <FileText className="h-6 w-6 text-primary-600" />,
+      title: t('terms.sections.payments.title', 'Payments & fees'),
+      content: [
+        t(
+          'terms.sections.payments.platform',
+          'Some features may be subject to fees; where applicable, prices and taxes are shown before purchase'
+        ),
+        t(
+          'terms.sections.payments.refunds',
+          'Refunds, if any, are handled according to the policy communicated at purchase time and applicable consumer law'
+        ),
+        t(
+          'terms.sections.payments.thirdparty',
+          'Payments may be processed by third‑party providers; we are not liable for their errors beyond what the law mandates'
+        ),
+      ],
+    },
+    {
+      icon: <Info className="h-6 w-6 text-primary-600" />,
+      title: t('terms.sections.governingLaw.title', 'Governing law & jurisdiction'),
+      content: [
+        t(
+          'terms.sections.governingLaw.law',
+          'These Terms are governed by the laws of the Czech Republic, without regard to conflict of law principles'
+        ),
+        t(
+          'terms.sections.governingLaw.courts',
+          'Any disputes will be resolved by the competent courts of the Czech Republic unless mandatory consumer laws grant you different rights'
+        ),
+      ],
+    },
+    {
+      icon: <CheckCircle className="h-6 w-6 text-primary-600" />,
+      title: t('terms.sections.misc.title', 'Miscellaneous'),
+      content: [
+        t(
+          'terms.sections.misc.severability',
+          'If any provision is found invalid or unenforceable, the remaining provisions remain in full force and effect'
+        ),
+        t(
+          'terms.sections.misc.assignment',
+          'You may not assign these Terms without our consent; we may assign them in connection with a merger, acquisition, or sale of assets'
+        ),
+        t(
+          'terms.sections.misc.changes',
+          'We will notify you of material changes to these Terms in advance; continued use after the effective date constitutes acceptance'
+        ),
+      ],
+    },
   ];
 
   const contactInfo = [

@@ -131,8 +131,8 @@ export const DEFAULT_FILE_UPLOAD_CONFIG: FileUploadConfig = {
     '.docx',
   ],
   maxFiles: 5,
-  enableMalwareScan: true,
-  enableVirusScan: true,
+  enableMalwareScan: import.meta.env.VITE_ENABLE_MALWARE_SCAN === 'true',
+  enableVirusScan: import.meta.env.VITE_ENABLE_MALWARE_SCAN === 'true',
   compressionEnabled: true,
   compressionQuality: 80,
 };
@@ -142,7 +142,7 @@ export const IMAGE_UPLOAD_CONFIG: FileUploadConfig = {
   allowedTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
   allowedExtensions: ['.jpg', '.jpeg', '.png', '.webp', '.gif'],
   maxFiles: 10,
-  enableMalwareScan: true,
+  enableMalwareScan: import.meta.env.VITE_ENABLE_MALWARE_SCAN === 'true',
   enableVirusScan: false,
   compressionEnabled: true,
   compressionQuality: 85,
@@ -160,8 +160,8 @@ export const DOCUMENT_UPLOAD_CONFIG: FileUploadConfig = {
   ],
   allowedExtensions: ['.pdf', '.txt', '.doc', '.docx', '.xls', '.xlsx'],
   maxFiles: 3,
-  enableMalwareScan: true,
-  enableVirusScan: true,
+  enableMalwareScan: import.meta.env.VITE_ENABLE_MALWARE_SCAN === 'true',
+  enableVirusScan: import.meta.env.VITE_ENABLE_MALWARE_SCAN === 'true',
   compressionEnabled: false,
   compressionQuality: 100,
 };
@@ -171,7 +171,7 @@ export const VEHICLE_IMAGE_UPLOAD_CONFIG: FileUploadConfig = {
   allowedTypes: ['image/jpeg', 'image/png', 'image/webp'],
   allowedExtensions: ['.jpg', '.jpeg', '.png', '.webp'],
   maxFiles: 8, // více fotek pro vozidla
-  enableMalwareScan: true,
+  enableMalwareScan: import.meta.env.VITE_ENABLE_MALWARE_SCAN === 'true',
   enableVirusScan: false, // není potřeba pro obrázky
   compressionEnabled: true,
   compressionQuality: 75, // nižší kvalita pro menší velikost
