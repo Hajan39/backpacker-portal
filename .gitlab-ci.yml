@@ -1,5 +1,10 @@
+# GitLab CI/CD Pipeline pro Backpacker Portal
+# https://docs.gitlab.com/ee/ci/
+
 stages:
   - test
+  - build
+  - deploy
 
 e2e:
   stage: test
@@ -25,13 +30,6 @@ e2e:
       - playwright-report
       - test-results
     expire_in: 7 days
-
-# GitLab CI/CD Pipeline pro Backpacker Portal
-# https://docs.gitlab.com/ee/ci/
-
-stages:
-  - build
-  - deploy
 
 variables:
   NODE_VERSION: "22"
