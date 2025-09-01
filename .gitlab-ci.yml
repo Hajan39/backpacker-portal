@@ -50,7 +50,7 @@ deploy_prod:
     - echo "The server is $FTP_SERVER"
     - echo "The path is $FTP_PATH"
   script:
-    - lftp -c "set ftp:ssl-allow no set net:timeout 20 set net:max-retries 2 set net:reconnect-interval-base 5 open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER mirror -Rev ./dist/ $FTP_PATH --parallel=3 --delete --verbose --only-newer --overwrite quit"
+    - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER; mirror -Rev ./dist/ $FTP_PATH --ignore-time --parallel=10; quit"
     - echo "Deployment to production completed successfully"
   environment:
     name: production
