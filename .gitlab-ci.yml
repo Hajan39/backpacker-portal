@@ -34,7 +34,7 @@ build:
     - npm run build
   artifacts:
     paths:
-      - dist/
+      - dist/client/
     expire_in: 1 week
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"

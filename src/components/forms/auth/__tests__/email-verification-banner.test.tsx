@@ -1,5 +1,5 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import EmailVerificationBanner from '../email-verification-banner';
 
 // Mock react-i18next
@@ -44,6 +44,10 @@ describe('EmailVerificationBanner', () => {
     mockCurrentUser.emailVerified = false;
   });
 
+  afterEach(() => {
+    vi.clearAllTimers();
+  });
+
   it('renders email verification banner', () => {
     render(<EmailVerificationBanner />);
 
@@ -60,14 +64,14 @@ describe('EmailVerificationBanner', () => {
 
   it('does not render when user email is verified', () => {
     mockCurrentUser.emailVerified = true;
-    
+
     const { container } = render(<EmailVerificationBanner />);
     expect(container.firstChild).toBeNull();
   });
 
   it('applies custom className', () => {
     const { container } = render(<EmailVerificationBanner className="custom-class" />);
-    
+
     const banner = container.firstChild;
     expect(banner).toHaveClass('custom-class');
   });
@@ -107,15 +111,20 @@ describe('EmailVerificationBanner', () => {
     expect(refreshButton).toHaveClass('h-8', 'px-3', 'py-1', 'text-xs');
   });
 
-  it('can click buttons without errors', () => {
+  it('can click buttons without errors', async () => {
     render(<EmailVerificationBanner />);
 
     const resendButton = screen.getByRole('button', { name: 'Resend Email' });
     const refreshButton = screen.getByRole('button', { name: 'Refresh' });
 
-    expect(() => {
-      fireEvent.click(resendButton);
-      fireEvent.click(refreshButton);
-    }).not.toThrow();
+    // Click buttons
+    fireEvent.click(resendButton);
+    fireEvent.click(refreshButton);
+
+    // Wait for any async operations to complete
+    await waitFor(() => {
+      expect(resendButton).toBeInTheDocument();
+      expect(refreshButton).toBeInTheDocument();
+    });
   });
 });

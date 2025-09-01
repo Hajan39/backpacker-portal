@@ -48,7 +48,10 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
       // Reload user to check if email was verified
       await currentUser.reload();
       // Force re-render by updating auth context
-      window.location.reload();
+      // Use window.location.reload() only if window is available (not in test environment)
+      if (typeof window !== 'undefined') {
+        window.location.reload();
+      }
     } catch (error) {
       console.error('Failed to reload user:', error);
     } finally {
@@ -88,11 +91,10 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
           {message && (
             <p
-              className={`mt-2 text-sm ${
-                message.includes('sent')
+              className={`mt-2 text-sm ${message.includes('sent')
                   ? 'text-success-600'
                   : 'text-danger-600'
-              }`}
+                }`}
             >
               {message}
             </p>
