@@ -25,7 +25,6 @@ root.render(
     <RouterProvider router={router} />
   </StrictMode>
 );
-
 // Dispatch a custom event when the app is considered hydrated/ready
 if (typeof window !== 'undefined') {
   // Wait for next tick to ensure initial paint
@@ -35,3 +34,4 @@ if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('app-hydrated'));
   });
 }
+
