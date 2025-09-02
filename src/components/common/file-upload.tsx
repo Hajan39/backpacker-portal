@@ -333,10 +333,11 @@ const FileUpload: React.FC<FileUploadProps> = ({
     <div className={`space-y-4 ${className}`}>
       {/* Drop Zone */}
       <button
-        className={`w-full rounded-lg border-2 border-dashed p-8 text-center transition-colors${dragOver
+        className={`w-full rounded-lg border-2 border-dashed p-8 text-center transition-colors${
+          dragOver
             ? 'border-primary-500 bg-primary-50'
             : 'border-gray-300 hover:border-gray-400'
-          }
+        }
 					${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
 				`}
         disabled={disabled}

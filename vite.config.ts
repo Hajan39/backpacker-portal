@@ -2,8 +2,8 @@ import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
-import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -57,7 +57,8 @@ export default defineConfig({
       manifest: {
         name: 'Backpacker Portal',
         short_name: 'Backpacker',
-        description: 'Connect with fellow travelers worldwide. Find travel jobs, buy/sell vehicles, and join our global backpacker community.',
+        description:
+          'Connect with fellow travelers worldwide. Find travel jobs, buy/sell vehicles, and join our global backpacker community.',
         theme_color: '#0f766e',
         background_color: '#ffffff',
         display: 'standalone',
@@ -125,13 +126,30 @@ export default defineConfig({
             return 'vendor';
           }
           // Feature chunks
-          if (id.includes('auth') || id.includes('login') || id.includes('register')) {
+          if (
+            id.includes('auth') ||
+            id.includes('login') ||
+            id.includes('register')
+          ) {
             return 'auth-features';
           }
         },
+        // Ensure proper MIME types for JavaScript modules
+        assetFileNames: (assetInfo) => {
+          if (assetInfo.name?.endsWith('.js')) {
+            return 'assets/[name]-[hash][extname]';
+          }
+          return 'assets/[name]-[hash][extname]';
+        },
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
       },
     },
     cssCodeSplit: false, // Vytvoří jeden CSS soubor místo rozdělení
     chunkSizeWarningLimit: 1000,
+    // Ensure proper module handling
+    modulePreload: {
+      polyfill: false,
+    },
   },
 });

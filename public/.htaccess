@@ -8,6 +8,9 @@ RewriteEngine On
   AddType application/javascript .mjs
   AddType text/javascript .js
   AddType application/x-javascript .js
+  AddType module .js
+  AddType application/javascript .ts
+  AddType application/javascript .tsx
 
   # CSS files
   AddType text/css .css

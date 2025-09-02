@@ -188,7 +188,9 @@ const JobDetailPage: React.FC = () => {
                 size="lg"
                 variant="outline"
               >
-                <Link to="/marketplace/jobs">{t('jobs.actions.backToList')}</Link>
+                <Link to="/marketplace/jobs">
+                  {t('jobs.actions.backToList')}
+                </Link>
               </Button>
             </div>
           </div>

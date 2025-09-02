@@ -289,9 +289,9 @@ const VehicleDetailPage: React.FC = () => {
                   {vehicle.mileageKm
                     ? `${vehicle.mileageKm.toLocaleString()} km`
                     : t(
-                      'vehicles.details.mileageNotSpecified',
-                      'Not specified'
-                    )}
+                        'vehicles.details.mileageNotSpecified',
+                        'Not specified'
+                      )}
                 </div>
               </div>
               <div>
@@ -351,10 +351,11 @@ const VehicleDetailPage: React.FC = () => {
                   <div className="flex gap-2 overflow-x-auto pb-2 sm:gap-3">
                     {vehicle.photos.map((photo, index) => (
                       <button
-                        className={`flex-shrink-0 touch-manipulation overflow-hidden rounded-lg border-2 transition-all ${current === index + 1
+                        className={`flex-shrink-0 touch-manipulation overflow-hidden rounded-lg border-2 transition-all ${
+                          current === index + 1
                             ? 'border-primary-500 ring-2 ring-primary-200'
                             : 'border-gray-200 hover:border-gray-300'
-                          }`}
+                        }`}
                         key={`thumbnail-${vehicle.id}-${index}`}
                         onClick={() => scrollTo(index)}
                         type="button"

@@ -193,7 +193,10 @@ const TermsOfServicePage: React.FC = () => {
     },
     {
       icon: <Info className="h-6 w-6 text-primary-600" />,
-      title: t('terms.sections.governingLaw.title', 'Governing law & jurisdiction'),
+      title: t(
+        'terms.sections.governingLaw.title',
+        'Governing law & jurisdiction'
+      ),
       content: [
         t(
           'terms.sections.governingLaw.law',

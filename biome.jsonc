@@ -9,8 +9,10 @@
       "!**/test",
       "!node_modules",
       "!src/routeTree.gen.ts",
-      "!**/__tests__"
-    ]
+      "!**/__tests__",
+      "!public/countries-sm.json"
+    ],
+    "maxSize": 5242880
   },
   "linter": {
     "enabled": true,

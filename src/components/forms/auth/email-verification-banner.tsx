@@ -17,9 +17,12 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
   // Prevent state updates after unmount (avoids unhandled rejections in tests)
   const isMountedRef = useRef(true);
-  useEffect(() => () => {
-    isMountedRef.current = false;
-  }, []);
+  useEffect(
+    () => () => {
+      isMountedRef.current = false;
+    },
+    []
+  );
 
   // Don't show if user is not logged in or email is already verified
   if (!currentUser || currentUser.emailVerified) {
@@ -27,7 +30,9 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
   }
 
   const handleResendVerification = async () => {
-    if (!isMountedRef.current) return;
+    if (!isMountedRef.current) {
+      return;
+    }
     setLoading(true);
     setMessage('');
 
@@ -37,21 +42,29 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
         '../../../services/auth/auth-service'
       );
       await authService.sendEmailVerification(currentUser);
-      if (isMountedRef.current) setMessage(t('auth.verificationEmailSent'));
+      if (isMountedRef.current) {
+        setMessage(t('auth.verificationEmailSent'));
+      }
     } catch (error) {
-      if (!isMountedRef.current) return;
+      if (!isMountedRef.current) {
+        return;
+      }
       setMessage(
         error instanceof Error
           ? error.message
           : t('auth.verificationEmailError')
       );
     } finally {
-      if (isMountedRef.current) setLoading(false);
+      if (isMountedRef.current) {
+        setLoading(false);
+      }
     }
   };
 
   const handleRefreshUser = async () => {
-    if (!isMountedRef.current) return;
+    if (!isMountedRef.current) {
+      return;
+    }
     setLoading(true);
     try {
       // Reload user to check if email was verified
@@ -64,7 +77,9 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
     } catch (error) {
       console.error('Failed to reload user:', error);
     } finally {
-      if (isMountedRef.current) setLoading(false);
+      if (isMountedRef.current) {
+        setLoading(false);
+      }
     }
   };
 
@@ -100,10 +115,11 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
           {message && (
             <p
-              className={`mt-2 text-sm ${message.includes('sent')
-                ? 'text-success-600'
-                : 'text-danger-600'
-                }`}
+              className={`mt-2 text-sm ${
+                message.includes('sent')
+                  ? 'text-success-600'
+                  : 'text-danger-600'
+              }`}
             >
               {message}
             </p>
