@@ -3,9 +3,11 @@ RewriteEngine On
 
 # Set correct MIME types for static assets
 <IfModule mod_mime.c>
-  # JavaScript files
+  # JavaScript files - ensure ES modules are served correctly
   AddType application/javascript .js
   AddType application/javascript .mjs
+  AddType text/javascript .js
+  AddType application/x-javascript .js
 
   # CSS files
   AddType text/css .css
@@ -17,6 +19,7 @@ RewriteEngine On
   AddType font/woff2 .woff2
   AddType font/woff .woff
   AddType application/font-ttf .ttf
+  AddType font/ttf .ttf
 
   # Images
   AddType image/webp .webp
@@ -25,6 +28,9 @@ RewriteEngine On
   AddType image/jpeg .jpeg
   AddType image/gif .gif
   AddType image/svg+xml .svg
+
+  # WebAssembly
+  AddType application/wasm .wasm
 </IfModule>
 
 # Security headers

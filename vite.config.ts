@@ -64,13 +64,14 @@ export default defineConfig({
         icons: [
           {
             src: '/favicon.png',
-            sizes: '192x192',
+            sizes: '32x32',
             type: 'image/png',
           },
           {
-            src: '/favicon.png',
-            sizes: '512x512',
+            src: '/favicon-white.png',
+            sizes: '32x32',
             type: 'image/png',
+            purpose: 'any maskable',
           },
         ],
       },
