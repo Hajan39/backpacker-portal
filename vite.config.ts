@@ -42,7 +42,6 @@ export default defineConfig({
     },
   },
   build: {
-
     cssCodeSplit: false, // Vytvoří jeden CSS soubor místo rozdělení
     chunkSizeWarningLimit: 1000,
     // Ensure proper module handling

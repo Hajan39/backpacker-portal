@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { generateId } from '@/utils/utils';
 import { FAQPageSEO } from '../../seo/seo-wrapper';
 
 type FAQItem = {
@@ -446,7 +447,7 @@ const FAQPage: React.FC = () => {
                     {entry.changes.map((change) => (
                       <li
                         className="flex items-start gap-2 text-gray-600 text-sm"
-                        key={`change-${crypto.randomUUID()}`}
+                        key={`change-${generateId()}`}
                       >
                         <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
                         {change}

@@ -1,5 +1,6 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
+import { generateId } from '@/utils/utils';
 
 // Lazy load the help page component
 const HelpPageComponent = lazy(
@@ -17,7 +18,7 @@ const HelpPageSkeleton = () => (
         {Array.from({ length: 6 }).map(() => (
           <div
             className="h-16 rounded bg-gray-200"
-            key={`help-skeleton-${crypto.randomUUID()}`}
+            key={`help-skeleton-${generateId()}`}
           />
         ))}
       </div>

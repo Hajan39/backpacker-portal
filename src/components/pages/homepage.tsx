@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
 import { ArrowRight, Briefcase, Car, MapPin, Star, Users } from 'lucide-react';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { generateId } from '@/utils/utils';
 import { SEOWrapper } from '../seo/seo-wrapper';
 
 const HomePage: React.FC = () => {
@@ -167,10 +168,7 @@ const HomePage: React.FC = () => {
             </div>
             <div className="grid gap-6 sm:grid-cols-3">
               {stats.map((stat) => (
-                <div
-                  className="text-center"
-                  key={`stat-${crypto.randomUUID()}`}
-                >
+                <div className="text-center" key={`stat-${generateId()}`}>
                   <div className="mb-1 font-bold text-3xl text-primary-600">
                     {stat.number}
                   </div>

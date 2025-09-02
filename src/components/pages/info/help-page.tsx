@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { generateId } from '@/utils/utils';
 import { HelpPageSEO } from '../../seo/seo-wrapper';
 
 const HelpPage: React.FC = () => {
@@ -276,7 +277,7 @@ const HelpPage: React.FC = () => {
                           {items.map((item) => (
                             <div
                               className="border-gray-200 border-b pb-4 last:border-b-0"
-                              key={`help-item-${crypto.randomUUID()}`}
+                              key={`help-item-${generateId()}`}
                             >
                               <h4 className="mb-2 font-medium text-gray-900">
                                 {item.question}
@@ -304,7 +305,7 @@ const HelpPage: React.FC = () => {
               {guides.map((guide) => (
                 <Card
                   className="transition-shadow hover:shadow-lg"
-                  key={`guide-${crypto.randomUUID()}`}
+                  key={`guide-${generateId()}`}
                 >
                   <CardContent className="p-6">
                     <h3 className="mb-3 font-semibold text-gray-900 text-lg">

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { generateId } from '@/utils/utils';
 import { useAppForm } from '../../forms/form-context';
 import { ContactPageSEO } from '../../seo/seo-wrapper';
 
@@ -197,7 +198,7 @@ const ContactPage: React.FC = () => {
                 </h3>
                 <div className="space-y-4">
                   {contactInfo.map((info) => (
-                    <Card key={`contact-${crypto.randomUUID()}`}>
+                    <Card key={`contact-${generateId()}`}>
                       <CardContent className="p-4">
                         <div className="flex items-start space-x-4">
                           <div className="mt-1 flex-shrink-0">{info.icon}</div>
@@ -226,7 +227,7 @@ const ContactPage: React.FC = () => {
                 </h3>
                 <div className="space-y-4">
                   {departments.map((dept) => (
-                    <Card key={`dept-${crypto.randomUUID()}`}>
+                    <Card key={`dept-${generateId()}`}>
                       <CardContent className="p-4">
                         <div className="flex items-start space-x-4">
                           <div className="mt-1 flex-shrink-0">{dept.icon}</div>

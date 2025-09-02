@@ -1,5 +1,6 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
+import { generateId } from '@/utils/utils';
 
 // Lazy load the terms of service page component
 const TermsOfServicePageComponent = lazy(
@@ -17,7 +18,7 @@ const TermsOfServicePageSkeleton = () => (
         {Array.from({ length: 8 }).map(() => (
           <div
             className="h-20 rounded bg-gray-200"
-            key={`terms-skeleton-${crypto.randomUUID()}`}
+            key={`terms-skeleton-${generateId()}`}
           />
         ))}
       </div>

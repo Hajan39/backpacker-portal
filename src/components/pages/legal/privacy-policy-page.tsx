@@ -2,6 +2,7 @@ import { Badge } from '@ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
 import { Database, Eye, Globe, Lock, Shield, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { generateId } from '@/utils/utils';
 import { PrivacyPolicyPageSEO } from '../../seo/seo-wrapper';
 
 const PrivacyPolicyPage: React.FC = () => {
@@ -180,7 +181,7 @@ const PrivacyPolicyPage: React.FC = () => {
               {privacyPrinciples.map((principle) => (
                 <Card
                   className="border-0 bg-white shadow-lg"
-                  key={`principle-${crypto.randomUUID()}`}
+                  key={`principle-${generateId()}`}
                 >
                   <CardContent className="p-6 text-center">
                     <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-50">
@@ -207,7 +208,7 @@ const PrivacyPolicyPage: React.FC = () => {
               {dataCategories.map((category) => (
                 <Card
                   className="border-0 bg-white shadow-lg"
-                  key={`category-${crypto.randomUUID()}`}
+                  key={`category-${generateId()}`}
                 >
                   <CardHeader>
                     <CardTitle className="text-primary-600">
@@ -222,9 +223,7 @@ const PrivacyPolicyPage: React.FC = () => {
                       </h4>
                       <ul className="list-inside list-disc space-y-1 text-gray-600">
                         {category.examples.map((example) => (
-                          <li key={`example-${crypto.randomUUID()}`}>
-                            {example}
-                          </li>
+                          <li key={`example-${generateId()}`}>{example}</li>
                         ))}
                       </ul>
                     </div>
@@ -265,7 +264,7 @@ const PrivacyPolicyPage: React.FC = () => {
                 </thead>
                 <tbody>
                   {dataSharing.map((sharing) => (
-                    <tr key={`sharing-${crypto.randomUUID()}`}>
+                    <tr key={`sharing-${generateId()}`}>
                       <td className="border border-gray-200 p-3 font-medium text-gray-900">
                         {sharing.partner}
                       </td>
@@ -294,7 +293,7 @@ const PrivacyPolicyPage: React.FC = () => {
               {userRights.map((right) => (
                 <Card
                   className="border-0 bg-white shadow-lg"
-                  key={`right-${crypto.randomUUID()}`}
+                  key={`right-${generateId()}`}
                 >
                   <CardContent className="p-6">
                     <h3 className="mb-3 font-semibold text-lg text-primary-600">

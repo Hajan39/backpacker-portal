@@ -1,5 +1,6 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
+import { generateId } from '@/utils/utils';
 
 // Lazy load the about page component
 const AboutPageComponent = lazy(
@@ -17,7 +18,7 @@ const AboutPageSkeleton = () => (
         {Array.from({ length: 4 }).map(() => (
           <div
             className="h-32 rounded bg-gray-200"
-            key={`about-skeleton-${crypto.randomUUID()}`}
+            key={`about-skeleton-${generateId()}`}
           />
         ))}
       </div>

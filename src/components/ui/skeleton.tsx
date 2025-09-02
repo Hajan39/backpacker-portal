@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { generateId } from '@/utils/utils';
 
 type SkeletonProps = {
   className?: string;
@@ -22,7 +23,7 @@ export const SkeletonText: React.FC<{ lines?: number; className?: string }> = ({
       {Array.from({ length: lines }).map((_, index) => (
         <Skeleton
           className={`h-4 ${index === lines - 1 ? 'w-3/4' : 'w-full'}`}
-          key={`skeleton-text-${crypto.randomUUID()}`}
+          key={`skeleton-text-${generateId()}`}
         />
       ))}
     </div>
@@ -89,21 +90,18 @@ export const SkeletonTable: React.FC<{
         {Array.from({ length: columns }).map(() => (
           <Skeleton
             className="h-6 flex-1"
-            key={`skeleton-header-${crypto.randomUUID()}`}
+            key={`skeleton-header-${generateId()}`}
           />
         ))}
       </div>
 
       {/* Rows */}
       {Array.from({ length: rows }).map(() => (
-        <div
-          className="flex space-x-2"
-          key={`skeleton-row-${crypto.randomUUID()}`}
-        >
+        <div className="flex space-x-2" key={`skeleton-row-${generateId()}`}>
           {Array.from({ length: columns }).map(() => (
             <Skeleton
               className="h-4 flex-1"
-              key={`skeleton-cell-${crypto.randomUUID()}`}
+              key={`skeleton-cell-${generateId()}`}
             />
           ))}
         </div>

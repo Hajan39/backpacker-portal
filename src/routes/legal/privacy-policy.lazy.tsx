@@ -1,5 +1,6 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
+import { generateId } from '@/utils/utils';
 
 // Lazy load the privacy policy page component
 const PrivacyPolicyPageComponent = lazy(
@@ -17,7 +18,7 @@ const PrivacyPolicyPageSkeleton = () => (
         {Array.from({ length: 8 }).map(() => (
           <div
             className="h-20 rounded bg-gray-200"
-            key={`privacy-skeleton-${crypto.randomUUID()}`}
+            key={`privacy-skeleton-${generateId()}`}
           />
         ))}
       </div>

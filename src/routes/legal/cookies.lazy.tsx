@@ -1,5 +1,6 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
+import { generateId } from '@/utils/utils';
 
 // Lazy load the cookies page component
 const CookiesPageComponent = lazy(
@@ -17,7 +18,7 @@ const CookiesPageSkeleton = () => (
         {Array.from({ length: 3 }).map(() => (
           <div
             className="h-32 rounded bg-gray-200"
-            key={`cookies-skeleton-${crypto.randomUUID()}`}
+            key={`cookies-skeleton-${generateId()}`}
           />
         ))}
       </div>

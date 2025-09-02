@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { generateId } from '@/utils/utils';
 import { TermsOfServicePageSEO } from '../../seo/seo-wrapper';
 
 const TermsOfServicePage: React.FC = () => {
@@ -302,7 +303,7 @@ const TermsOfServicePage: React.FC = () => {
           {/* Main Sections */}
           <div className="mx-auto max-w-6xl space-y-8">
             {sections.map((section) => (
-              <Card key={`terms-section-${crypto.randomUUID()}`}>
+              <Card key={`terms-section-${generateId()}`}>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
                     {section.icon}
@@ -314,7 +315,7 @@ const TermsOfServicePage: React.FC = () => {
                     {section.content.map((item) => (
                       <li
                         className="flex items-start gap-3"
-                        key={`terms-item-${crypto.randomUUID()}`}
+                        key={`terms-item-${generateId()}`}
                       >
                         <div className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary-600" />
                         <span className="text-gray-700">{item}</span>
@@ -493,7 +494,7 @@ const TermsOfServicePage: React.FC = () => {
                   {contactInfo.map((info) => (
                     <div
                       className="flex items-center gap-3"
-                      key={`contact-info-${crypto.randomUUID()}`}
+                      key={`contact-info-${generateId()}`}
                     >
                       {info.icon}
                       <div>

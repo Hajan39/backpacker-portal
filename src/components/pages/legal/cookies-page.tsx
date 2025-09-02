@@ -13,6 +13,7 @@ import {
   Target,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { generateId } from '@/utils/utils';
 import { CookiesPageSEO } from '../../seo/seo-wrapper';
 
 const CookiesPage: React.FC = () => {
@@ -170,7 +171,7 @@ const CookiesPage: React.FC = () => {
               {cookieTypes.map((type) => (
                 <Card
                   className={`border-2 ${type.color}`}
-                  key={`cookie-type-${crypto.randomUUID()}`}
+                  key={`cookie-type-${generateId()}`}
                 >
                   <CardHeader>
                     <div className="mb-4 flex items-center justify-between">
@@ -195,7 +196,7 @@ const CookiesPage: React.FC = () => {
                         {type.examples.map((example) => (
                           <li
                             className="flex items-start gap-2"
-                            key={`example-${crypto.randomUUID()}`}
+                            key={`example-${generateId()}`}
                           >
                             <div className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gray-400" />
                             {example}
@@ -287,7 +288,7 @@ const CookiesPage: React.FC = () => {
                       {cookieDetails.map((cookie) => (
                         <tr
                           className="border-gray-100 border-b"
-                          key={`cookie-${crypto.randomUUID()}`}
+                          key={`cookie-${generateId()}`}
                         >
                           <td className="px-4 py-3 font-mono text-gray-900 text-sm">
                             {cookie.name}
