@@ -1,6 +1,7 @@
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
+import './index.css';
 import './settings/i18n.ts';
 import { initSentry } from '@/settings/sentry';
 import './utils/preloader';

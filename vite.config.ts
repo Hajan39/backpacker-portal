@@ -132,6 +132,7 @@ export default defineConfig({
         },
       },
     },
+    cssCodeSplit: false, // Vytvoří jeden CSS soubor místo rozdělení
     chunkSizeWarningLimit: 1000,
   },
 });
