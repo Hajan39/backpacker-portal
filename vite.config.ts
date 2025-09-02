@@ -42,47 +42,7 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
-      output: {
-        manualChunks: (id) => {
-          // Vendor chunks
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom')) {
-              return 'react-vendor';
-            }
-            if (id.includes('@tanstack/react-router')) {
-              return 'router-vendor';
-            }
-            if (id.includes('lucide-react') || id.includes('react-i18next')) {
-              return 'ui-vendor';
-            }
-            if (id.includes('firebase')) {
-              return 'firebase-vendor';
-            }
-            return 'vendor';
-          }
-          // Feature chunks
-          if (
-            id.includes('auth') ||
-            id.includes('login') ||
-            id.includes('register')
-          ) {
-            return 'auth-features';
-          }
-        },
-        // Ensure proper MIME types for JavaScript modules
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.name?.endsWith('.js')) {
-            return 'assets/[name]-[hash][extname]';
-          }
-          return 'assets/[name]-[hash][extname]';
-        },
-        chunkFileNames: 'assets/[name]-[hash].js',
-        entryFileNames: 'assets/[name]-[hash].js',
-        // Disable inline scripts generation
-        inlineDynamicImports: false,
-      },
-    },
+
     cssCodeSplit: false, // Vytvoří jeden CSS soubor místo rozdělení
     chunkSizeWarningLimit: 1000,
     // Ensure proper module handling
