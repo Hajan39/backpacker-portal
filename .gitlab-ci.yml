@@ -34,7 +34,7 @@ build:
     - npm run build
   artifacts:
     paths:
-      - dist/client/
+      - dist/
     expire_in: 1 week
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
@@ -50,7 +50,7 @@ deploy_prod:
     - lftp -c "
         set ftp:ssl-allow no;
         open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER;
-        mirror -R ./dist/client/ $FTP_PATH --delete --verbose --parallel=10;
+        mirror -R ./dist/ $FTP_PATH --delete --verbose --parallel=10;
         quit"
     - echo "Deployment to production completed successfully"
   environment:
