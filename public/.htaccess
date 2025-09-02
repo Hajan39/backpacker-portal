@@ -1,118 +1,18 @@
 # Enable rewrite engine
 RewriteEngine On
 
-# Set correct MIME types for static assets
+# MIME types for JavaScript modules
 <IfModule mod_mime.c>
-  # JavaScript files - ensure ES modules are served correctly
   AddType application/javascript .js
-  AddType application/javascript .mjs
   AddType text/javascript .js
-  AddType application/x-javascript .js
-  AddType module .js
-  AddType application/javascript .ts
-  AddType application/javascript .tsx
-
-  # CSS files
-  AddType text/css .css
-
-  # JSON files
   AddType application/json .json
-
-  # Web fonts
-  AddType font/woff2 .woff2
-  AddType font/woff .woff
-  AddType application/font-ttf .ttf
-  AddType font/ttf .ttf
-
-  # Images
-  AddType image/webp .webp
-  AddType image/png .png
-  AddType image/jpeg .jpg
-  AddType image/jpeg .jpeg
-  AddType image/gif .gif
-  AddType image/svg+xml .svg
-
-  # WebAssembly
-  AddType application/wasm .wasm
-</IfModule>
-
-# Security headers
-<IfModule mod_headers.c>
-  # Enable HSTS
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-
-  # Prevent MIME type sniffing
-  Header always set X-Content-Type-Options "nosniff"
-
-  # Enable XSS protection
-  Header always set X-XSS-Protection "1; mode=block"
-
-  # Prevent clickjacking
-  Header always set X-Frame-Options "SAMEORIGIN"
-
-  # Referrer policy
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-</IfModule>
-
-# Cache static assets
-<IfModule mod_expires.c>
-  ExpiresActive On
-
-  # CSS and JavaScript
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType application/json "access plus 1 year"
-
-  # Images
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/gif "access plus 1 year"
-
-  # Fonts
-  ExpiresByType font/woff2 "access plus 1 year"
-  ExpiresByType font/woff .woff
-  ExpiresByType application/font-ttf "access plus 1 year"
 </IfModule>
 
 # Handle client-side routing
-# Redirect all requests to index.html except for existing files/directories
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} !^/assets/
-RewriteCond %{REQUEST_URI} !^/locales/
-RewriteCond %{REQUEST_URI} !^/images/
-RewriteCond %{REQUEST_URI} !\.(js|css|png|jpg|jpeg|gif|webp|svg|ico|woff|woff2|ttf|json)$ [NC]
+RewriteCond %{REQUEST_URI} !\.(js|css|png|jpg|jpeg|gif|webp|svg|ico|json)$ [NC]
 RewriteRule . /index.html [L]
-
-# Prevent access to sensitive files
-<Files "env.*">
-  Order allow,deny
-  Deny from all
-</Files>
-
-<Files ".htaccess">
-  Order allow,deny
-  Deny from all
-</Files>
-
-# Gzip compression
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/plain
-  AddOutputFilterByType DEFLATE text/html
-  AddOutputFilterByType DEFLATE text/xml
-  AddOutputFilterByType DEFLATE text/css
-  AddOutputFilterByType DEFLATE application/xml
-  AddOutputFilterByType DEFLATE application/xhtml+xml
-  AddOutputFilterByType DEFLATE application/rss+xml
-  AddOutputFilterByType DEFLATE application/javascript
-  AddOutputFilterByType DEFLATE application/x-javascript
-  AddOutputFilterByType DEFLATE application/json
-</IfModule>
 
 # Prevent directory listing
 Options -Indexes
-
-# Set default charset
-AddDefaultCharset UTF-8
