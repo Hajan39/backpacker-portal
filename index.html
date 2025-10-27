@@ -2,7 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Backpacker Portal" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="msapplication-TileColor" content="#0f766e" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
     <title>Backpacker Portal - Travel Jobs, Vehicles & Community</title>
     <meta name="title" content="Backpacker Portal - Travel Jobs, Vehicles & Community" />
     <meta name="description" content="Connect with fellow travelers worldwide. Find travel jobs, buy/sell vehicles, and join our global backpacker community." />
@@ -24,10 +31,51 @@
     <meta property="twitter:image" content="https://backpackerportal.com/images/backpacker.webp" />
    <!-- Theme Color -->
     <meta name="theme-color" content="#0f766e" />
+
+    <!-- iOS PWA Icons -->
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
+    <link rel="apple-touch-startup-image" href="/images/backpacker.webp" />
+
+    <!-- Android PWA Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/src/index.css" as="style" />
+    <link rel="preload" href="/src/main.tsx" as="script" />
+
+    <!-- Preload critical images -->
+    <link rel="preload" href="/images/backpacker.webp" as="image" type="image/webp" />
+    <link rel="preload" href="/images/jobs.webp" as="image" type="image/webp" />
+
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="//firestore.googleapis.com" />
+    <link rel="dns-prefetch" href="//www.googleapis.com" />
+
     <link href="/src/index.css" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Register service worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('[SW] Service worker registered:', registration);
+            })
+            .catch(error => {
+              console.error('[SW] Service worker registration failed:', error);
+            });
+        });
+      }
+    </script>
   </body>
 </html>

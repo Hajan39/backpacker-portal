@@ -1,10 +1,5 @@
-import {
-  createFileRoute,
-  Link,
-  useNavigate,
-  useParams,
-} from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { createFileRoute, Link, useParams } from '@tanstack/react-router';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import GuestRestrictionBanner from '@/components/common/guest-restriction-banner';
 import { PageLayout } from '@/components/common/page-layout';
@@ -12,19 +7,32 @@ import { VehiclesPageSEO } from '@/components/seo/seo-wrapper';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Carousel,
-  type CarouselApi,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
+
+// Lazy loaded components
+const VehicleDetailHeader = lazy(() =>
+  import('@/components/vehicles/detail/VehicleDetailHeader').then((module) => ({
+    default: module.VehicleDetailHeader,
+  }))
+);
+const VehicleImageCarousel = lazy(() =>
+  import('@/components/vehicles/detail/VehicleImageCarousel').then(
+    (module) => ({ default: module.VehicleImageCarousel })
+  )
+);
+const VehicleOwnerInfo = lazy(() =>
+  import('@/components/vehicles/detail/VehicleOwnerInfo').then((module) => ({
+    default: module.VehicleOwnerInfo,
+  }))
+);
+const VehicleActionButtons = lazy(() =>
+  import('@/components/vehicles/detail/VehicleActionButtons').then(
+    (module) => ({ default: module.VehicleActionButtons })
+  )
+);
+
 import { useAuth } from '@/contexts/auth/auth-context';
-import { MessagesService } from '@/services/messages/messages-service';
 import { UserService } from '@/services/user/user-service';
 import { VehiclesService } from '@/services/vehicles/vehicles-service';
-import type { CreateConversationData } from '@/types/messages';
 import type { UserProfile } from '@/types/user';
 import type { Vehicle } from '@/types/vehicles';
 
@@ -34,13 +42,10 @@ const canAccessVehicleDetails = (user: unknown) => user !== null;
 const VehicleDetailPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const navigate = useNavigate();
   const { vehicleId } = useParams({ from: '/marketplace/vehicles/$vehicleId' });
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
   const [ownerProfile, setOwnerProfile] = useState<UserProfile | null>(null);
 
   // Check if user can access vehicle details
@@ -88,23 +93,6 @@ const VehicleDetailPage: React.FC = () => {
     };
     void run();
   }, [vehicle?.ownerId]);
-
-  // Carousel API effect
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-
-    setCurrent(api.selectedScrollSnap() + 1);
-
-    api.on('select', () => {
-      setCurrent(api.selectedScrollSnap() + 1);
-    });
-  }, [api]);
-
-  const scrollTo = (index: number) => {
-    api?.scrollTo(index);
-  };
 
   // Show restriction banner for unauthenticated users
   if (!canAccess) {
@@ -195,184 +183,40 @@ const VehicleDetailPage: React.FC = () => {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {/* Mobile Sticky Action Buttons */}
           <div className="fixed right-4 bottom-4 left-4 z-50 md:hidden">
-            <div className="flex gap-3 rounded-lg border bg-white p-4 shadow-lg">
-              {currentUser && currentUser.uid !== vehicle?.ownerId && (
-                <Button
-                  className="h-12 flex-1 font-medium text-sm"
-                  onClick={async () => {
-                    console.log('Message Owner button clicked');
-                    try {
-                      console.log('Creating conversation data...');
-                      const data: CreateConversationData = {
-                        type: 'VEHICLE',
-                        topicRef: { type: 'VEHICLE', id: vehicle.id },
-                        participantIds: [vehicle.ownerId],
-                      };
-                      console.log('Data:', data);
-
-                      const conv =
-                        await MessagesService.getOrCreateConversation(
-                          data,
-                          currentUser
-                        );
-                      console.log('Conversation created:', conv);
-
-                      console.log('Navigating to messages...');
-                      await navigate({
-                        to: '/user/messages',
-                        search: { convId: conv.id },
-                      });
-                      console.log('Navigation completed');
-                    } catch (error) {
-                      console.error('Failed to create conversation:', error);
-                    }
-                  }}
-                  size="lg"
-                  type="button"
-                  variant="outline"
-                >
-                  {t('vehicles.actions.messageOwner', 'Message Owner')}
-                </Button>
-              )}
-              <Button
-                asChild
-                className="h-12 flex-1 font-medium text-sm"
-                size="lg"
-                variant="outline"
+            <div className="rounded-lg border bg-white p-4 shadow-lg">
+              <Suspense
+                fallback={
+                  <div className="h-12 animate-pulse rounded-lg bg-gray-200" />
+                }
               >
-                <Link to="/marketplace/vehicles">
-                  {t('vehicles.vehicleActions.backToList', 'Back to vehicles')}
-                </Link>
-              </Button>
+                <VehicleActionButtons
+                  canAccess={canAccess}
+                  currentUser={currentUser}
+                  ownerProfile={ownerProfile}
+                  vehicle={vehicle}
+                />
+              </Suspense>
             </div>
           </div>
 
           {/* Vehicle Header */}
-          <div className="mb-6 rounded-lg bg-white p-4 pb-24 shadow-sm sm:mb-8 sm:p-6 md:pb-6">
-            <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4">
-              <Badge className="text-xs" variant="secondary">
-                {vehicle.condition || 'Vehicle'}
-              </Badge>
-              {vehicle.visibility === 'PUBLIC' && (
-                <Badge className="text-xs" variant="outline">
-                  {t('vehicles.badges.public', 'Public')}
-                </Badge>
-              )}
-            </div>
-            <h1 className="mb-3 font-bold text-2xl text-gray-900 leading-tight sm:mb-4 sm:text-3xl">
-              {vehicle.title}
-            </h1>
-            <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-              <div>
-                <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.make', 'Make')}
-                </div>
-                <div className="text-gray-900">{vehicle.make}</div>
-              </div>
-              <div>
-                <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.model', 'Model')}
-                </div>
-                <div className="text-gray-900">{vehicle.model}</div>
-              </div>
-              <div>
-                <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.year', 'Year')}
-                </div>
-                <div className="text-gray-900">{vehicle.year}</div>
-              </div>
-              <div>
-                <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.mileage', 'Mileage')}
-                </div>
-                <div className="text-gray-900">
-                  {vehicle.mileageKm
-                    ? `${vehicle.mileageKm.toLocaleString()} km`
-                    : t(
-                        'vehicles.details.mileageNotSpecified',
-                        'Not specified'
-                      )}
-                </div>
-              </div>
-              <div>
-                <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.location', 'Location')}
-                </div>
-                <div className="text-gray-900">{vehicle.location}</div>
-              </div>
-              <div>
-                <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('vehicles.details.condition', 'Condition')}
-                </div>
-                <div className="text-gray-900">{vehicle.condition}</div>
-              </div>
-            </div>
-          </div>
+          <Suspense
+            fallback={
+              <div className="mb-6 h-48 animate-pulse rounded-lg bg-gray-200 sm:mb-8" />
+            }
+          >
+            <VehicleDetailHeader canAccess={canAccess} vehicle={vehicle} />
+          </Suspense>
 
           {/* Vehicle Photos */}
           {vehicle.photos && vehicle.photos.length > 0 && (
-            <Card className="mb-6 sm:mb-8">
-              <CardHeader className="pb-3 sm:pb-6">
-                <CardTitle className="text-lg sm:text-xl">
-                  {t('vehicles.photos.title', 'Photos')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {/* Main Carousel */}
-                <div className="mb-4 sm:mb-6">
-                  <Carousel className="w-full" setApi={setApi}>
-                    <CarouselContent>
-                      {vehicle.photos.map((photo, index) => (
-                        <CarouselItem key={`photo-${vehicle.id}-${index}`}>
-                          <div className="aspect-[4/3] w-full overflow-hidden rounded-lg sm:aspect-[16/9]">
-                            <img
-                              alt={`${vehicle.title} - ${t('vehicles.photos.photo', 'Photo')} ${index + 1}`}
-                              className="h-full w-full object-cover"
-                              height={300}
-                              src={photo}
-                              width={400}
-                            />
-                          </div>
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-
-                    {vehicle.photos.length > 1 && (
-                      <>
-                        <CarouselPrevious className="-translate-y-1/2 absolute top-1/2 left-2 h-8 w-8 sm:left-4 sm:h-10 sm:w-10" />
-                        <CarouselNext className="-translate-y-1/2 absolute top-1/2 right-2 h-8 w-8 sm:right-4 sm:h-10 sm:w-10" />
-                      </>
-                    )}
-                  </Carousel>
-                </div>
-
-                {/* Thumbnail Navigation */}
-                {vehicle.photos.length > 1 && (
-                  <div className="flex gap-2 overflow-x-auto pb-2 sm:gap-3">
-                    {vehicle.photos.map((photo, index) => (
-                      <button
-                        className={`flex-shrink-0 touch-manipulation overflow-hidden rounded-lg border-2 transition-all ${
-                          current === index + 1
-                            ? 'border-primary-500 ring-2 ring-primary-200'
-                            : 'border-gray-200 hover:border-gray-300'
-                        }`}
-                        key={`thumbnail-${vehicle.id}-${index}`}
-                        onClick={() => scrollTo(index)}
-                        type="button"
-                      >
-                        <img
-                          alt={`${vehicle.title} thumbnail ${index + 1}`}
-                          className="h-16 w-16 object-cover sm:h-20 sm:w-20"
-                          height={64}
-                          src={photo}
-                          width={64}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+            <Suspense
+              fallback={
+                <div className="mb-6 h-64 animate-pulse rounded-lg bg-gray-200 sm:mb-8" />
+              }
+            >
+              <VehicleImageCarousel vehicle={vehicle} />
+            </Suspense>
           )}
 
           {/* Vehicle Description */}
@@ -433,79 +277,28 @@ const VehicleDetailPage: React.FC = () => {
           )}
 
           {/* Contact Information */}
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle>
-                {t('vehicles.contact.title', 'Contact Information')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid gap-4 md:grid-cols-2">
-                <div>
-                  <div className="mb-1 font-medium text-gray-700 text-sm">
-                    {t('vehicles.contact.owner', 'Owner')}
-                  </div>
-                  <div className="text-gray-900">
-                    {ownerProfile?.displayName ||
-                      ownerProfile?.email ||
-                      vehicle.ownerId}
-                  </div>
-                </div>
-                <div>
-                  <div className="mb-1 font-medium text-gray-700 text-sm">
-                    {t('vehicles.contact.email', 'Email')}
-                  </div>
-                  <div className="break-all text-gray-900">
-                    {vehicle.contactEmail}
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <Suspense
+            fallback={
+              <div className="mb-8 h-32 animate-pulse rounded-lg bg-gray-200" />
+            }
+          >
+            <VehicleOwnerInfo ownerProfile={ownerProfile} />
+          </Suspense>
 
           {/* Action Buttons - Desktop Only */}
-          <div className="relative z-10 hidden flex-wrap gap-4 md:flex">
-            {currentUser && currentUser.uid !== vehicle?.ownerId && (
-              <Button
-                onClick={async () => {
-                  console.log('Message Owner button clicked');
-                  try {
-                    console.log('Creating conversation data...');
-                    const data: CreateConversationData = {
-                      type: 'VEHICLE',
-                      topicRef: { type: 'VEHICLE', id: vehicle.id },
-                      participantIds: [vehicle.ownerId],
-                    };
-                    console.log('Data:', data);
-
-                    const conv = await MessagesService.getOrCreateConversation(
-                      data,
-                      currentUser
-                    );
-                    console.log('Conversation created:', conv);
-
-                    console.log('Navigating to messages...');
-                    await navigate({
-                      to: '/user/messages',
-                      search: { convId: conv.id },
-                    });
-                    console.log('Navigation completed');
-                  } catch (error) {
-                    console.error('Failed to create conversation:', error);
-                  }
-                }}
-                size="lg"
-                type="button"
-                variant="outline"
-              >
-                {t('vehicles.actions.messageOwner', 'Message Owner')}
-              </Button>
-            )}
-            <Button asChild size="lg" variant="outline">
-              <Link to="/marketplace/vehicles">
-                {t('vehicles.vehicleActions.backToList', 'Back to vehicles')}
-              </Link>
-            </Button>
+          <div className="relative z-10 hidden md:flex">
+            <Suspense
+              fallback={
+                <div className="h-12 w-64 animate-pulse rounded-lg bg-gray-200" />
+              }
+            >
+              <VehicleActionButtons
+                canAccess={canAccess}
+                currentUser={currentUser}
+                ownerProfile={ownerProfile}
+                vehicle={vehicle}
+              />
+            </Suspense>
           </div>
 
           {/* Mobile Bottom Spacing */}

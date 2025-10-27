@@ -3,8 +3,8 @@ import { useJobs } from '@contexts/jobs/jobs-context';
 import { useUser } from '@contexts/user/user-context';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
 import type { CreateJobData } from '@/types/jobs';
+import { useTranslation } from '@/utils/i18n-helpers';
 import { sanitizeText } from '@/utils/sanitization';
 import { ErrorMessage } from '../../common/error-message';
 import { useAppForm } from '../form-context';
@@ -97,7 +97,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
           <p className="text-primary-700">
             {t(
               'jobs.create.description',
-              'Vyplňte všechny potřebné informace o pracovní pozici.'
+              'Fill in all the necessary information about the job position.'
             )}
           </p>
         </div>
@@ -118,7 +118,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
             <field.Checkbox
               label={t(
                 'jobs.create.fields.accommodation',
-                'Ubytování je zahrnuto'
+                'Accommodation is included'
               )}
               name="accommodation"
             />
@@ -132,8 +132,8 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
           </form.CancelButton>
           <form.SubmitButton loading={loading}>
             {loading
-              ? t('jobs.create.submitting', 'Vytváření...')
-              : t('jobs.create.submit', 'Vytvořit nabídku')}
+              ? t('jobs.create.submitting', 'Creating...')
+              : t('jobs.create.submit', 'Create Job Posting')}
           </form.SubmitButton>
         </div>
       </form>

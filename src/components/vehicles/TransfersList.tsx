@@ -1,5 +1,6 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/auth/auth-context';
 import { VehicleTransferService } from '@/services/vehicles/vehicle-transfer-service';
 import { VehiclesService } from '@/services/vehicles/vehicles-service';
@@ -20,6 +21,7 @@ export function TransfersList({
   className = '',
   onTransferUpdated,
 }: TransfersListProps) {
+  const { t } = useTranslation();
   const [transfers, setTransfers] = useState<VehicleTransfer[]>([]);
   const [vehicles, setVehicles] = useState<Record<string, Vehicle>>({});
   const [listings, setListings] = useState<Record<string, VehicleListing>>({});
@@ -126,7 +128,12 @@ export function TransfersList({
   if (transfers.length === 0) {
     return (
       <div className={`py-8 text-center ${className}`}>
-        <p className="text-gray-500">Nemáte žádné aktivní převody vozidel.</p>
+        <p className="text-gray-500">
+          {t(
+            'vehicles.transfers.noTransfers',
+            "You don't have any active vehicle transfers."
+          )}
+        </p>
       </div>
     );
   }
@@ -139,25 +146,25 @@ export function TransfersList({
       case 'PENDING':
         return (
           <span className={`${baseClasses} bg-yellow-100 text-yellow-800`}>
-            Čeká na potvrzení
+            {t('vehicles.transfers.status.pending', 'Waiting for confirmation')}
           </span>
         );
       case 'COMPLETED':
         return (
           <span className={`${baseClasses} bg-green-100 text-green-800`}>
-            Dokončeno
+            {t('vehicles.transfers.status.completed', 'Completed')}
           </span>
         );
       case 'CANCELLED':
         return (
           <span className={`${baseClasses} bg-red-100 text-red-800`}>
-            Zrušeno
+            {t('vehicles.transfers.status.cancelled', 'Cancelled')}
           </span>
         );
       default:
         return (
           <span className={`${baseClasses} bg-gray-100 text-gray-800`}>
-            Neznámý stav
+            {t('vehicles.transfers.status.unknown', 'Unknown status')}
           </span>
         );
     }
@@ -167,7 +174,7 @@ export function TransfersList({
     const vehicle = vehicles[transfer.vehicleId];
     if (!vehicle) {
       return {
-        title: 'Načítání...',
+        title: t('vehicles.transfers.loading', 'Loading...'),
         make: '',
         model: '',
         year: 0,
@@ -192,7 +199,7 @@ export function TransfersList({
   return (
     <div className={`space-y-4 ${className}`}>
       <h2 className="font-semibold text-gray-900 text-lg">
-        Moje převody vozidel
+        {t('vehicles.transfers.title', 'My Vehicle Transfers')}
       </h2>
 
       <div className="space-y-3">
@@ -230,20 +237,31 @@ export function TransfersList({
 
               <div className="mb-3 flex items-center justify-between text-gray-600 text-sm">
                 <div>
-                  <span className="font-medium">Prodejce:</span>{' '}
-                  {isSeller ? 'Vy' : 'Prodejce'}
+                  <span className="font-medium">
+                    {t('vehicles.confirmation.labels.seller', 'Seller:')}
+                  </span>{' '}
+                  {isSeller
+                    ? t('vehicles.confirmation.labels.you', 'You')
+                    : t(
+                        'vehicles.confirmation.labels.seller',
+                        'Seller:'
+                      ).replace(':', '')}
                 </div>
                 <div>
-                  <span className="font-medium">Kupující:</span>{' '}
-                  {isBuyer ? 'Vy' : transfer.buyerEmail}
+                  <span className="font-medium">
+                    {t('vehicles.confirmation.labels.buyer', 'Buyer:')}
+                  </span>{' '}
+                  {isBuyer
+                    ? t('vehicles.confirmation.labels.you', 'You')
+                    : transfer.buyerEmail}
                 </div>
               </div>
 
               <div className="flex items-center justify-between">
                 <div className="text-gray-500 text-sm">
-                  Vytvořeno:{' '}
+                  {t('vehicles.transfers.created', 'Created:')}{' '}
                   {transfer.createdAt?.toDate?.()?.toLocaleDateString() ||
-                    'Neznámé'}
+                    t('vehicles.transfers.unknown', 'Unknown')}
                 </div>
 
                 <TransferConfirmationModal
@@ -256,7 +274,7 @@ export function TransfersList({
                     className="font-medium text-primary-600 text-sm hover:text-primary-700"
                     type="button"
                   >
-                    Zobrazit detail
+                    {t('vehicles.transfers.viewDetails', 'View details')}
                   </button>
                 </TransferConfirmationModal>
               </div>

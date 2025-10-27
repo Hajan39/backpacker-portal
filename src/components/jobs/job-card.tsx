@@ -2,8 +2,8 @@ import { Button } from '@ui/button';
 import type { Timestamp } from 'firebase/firestore';
 import i18n from 'i18next';
 import type React from 'react';
-import { useTranslation } from 'react-i18next';
 import type { Job } from '@/types/jobs';
+import { useTranslation } from '@/utils/i18n-helpers';
 
 // Constants for magic numbers
 const DAYS_IN_WEEK = 7;
@@ -88,7 +88,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>Location</title>
+                <title>{t('jobs.common.location', 'Location')}</title>
                 <path
                   d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
                   strokeLinecap="round"
@@ -111,7 +111,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>Duration</title>
+                <title>{t('jobs.common.duration', 'Duration')}</title>
                 <path
                   d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                   strokeLinecap="round"
@@ -128,7 +128,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>Company</title>
+                <title>{t('jobs.common.company', 'Company')}</title>
                 <path
                   d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
                   strokeLinecap="round"

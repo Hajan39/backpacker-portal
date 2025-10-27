@@ -49,20 +49,20 @@ vi.mock('../form-context', () => ({
 describe('CreateJobForm', () => {
   it('renders create job form structure', () => {
     render(<CreateJobForm />);
-    
+
     expect(screen.getByText('Přidat novou pracovní nabídku')).toBeInTheDocument();
-    expect(screen.getByText('Vyplňte všechny potřebné informace o pracovní pozici.')).toBeInTheDocument();
+    expect(screen.getByText('Fill in all the necessary information about the job position.')).toBeInTheDocument();
   });
 
   it('renders form title', () => {
     render(<CreateJobForm />);
-    
+
     expect(screen.getByRole('heading', { name: 'Přidat novou pracovní nabídku' })).toBeInTheDocument();
   });
 
   it('renders all form field components', () => {
     render(<CreateJobForm />);
-    
+
     // Check that all field components are rendered
     expect(screen.getByText('Job title')).toBeInTheDocument();
     expect(screen.getByText('Company name')).toBeInTheDocument();
@@ -72,22 +72,22 @@ describe('CreateJobForm', () => {
     expect(screen.getByText('Duration')).toBeInTheDocument();
     expect(screen.getByText('Job description')).toBeInTheDocument();
     expect(screen.getByText('Tags')).toBeInTheDocument();
-    expect(screen.getByText('Ubytování je zahrnuto')).toBeInTheDocument();
+    expect(screen.getByText('Accommodation is included')).toBeInTheDocument();
   });
 
   it('renders submit and cancel buttons', () => {
     render(<CreateJobForm />);
-    
+
     expect(screen.getByText('Zrušit')).toBeInTheDocument();
-    expect(screen.getByText('Vytvořit nabídku')).toBeInTheDocument();
+    expect(screen.getByText('Create Job Posting')).toBeInTheDocument();
   });
 
   it('applies correct CSS classes', () => {
     const { container } = render(<CreateJobForm />);
-    
+
     const form = container.querySelector('form');
     expect(form).toHaveClass('space-y-6');
-    
+
     const header = container.querySelector('h2');
     expect(header).toHaveClass('font-bold', 'text-2xl', 'text-gray-900');
   });

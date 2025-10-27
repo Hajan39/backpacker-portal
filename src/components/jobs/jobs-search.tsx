@@ -1,6 +1,6 @@
 import { Button } from '@ui/button';
 import type React from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/utils/i18n-helpers';
 
 type JobsSearchProps = {
   searchQuery: string;

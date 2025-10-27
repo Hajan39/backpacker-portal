@@ -26,7 +26,7 @@ const MyVehiclesPage: React.FC = () => {
   const [currency, setCurrency] = useState<string>('EUR');
   const [loading, setLoading] = useState(true);
 
-  // Funkce pro obnovení dat po převodu vozidla
+  // Function to refresh data after vehicle transfer
   const refreshDataAfterTransfer = async () => {
     if (!currentUser) {
       return;
@@ -54,7 +54,10 @@ const MyVehiclesPage: React.FC = () => {
       }
       setListingByVehicleId(map);
     } catch (error) {
-      console.error('Chyba při obnovování dat:', error);
+      console.error(
+        t('vehicles.myVehicles.refreshError', 'Error refreshing data:'),
+        error
+      );
     }
   };
 
@@ -143,9 +146,9 @@ const MyVehiclesPage: React.FC = () => {
                   className="rounded-lg border bg-white p-4 shadow-sm"
                   key={v.id}
                 >
-                  {/* Horizontální layout - informace vlevo, tlačítka vpravo */}
+                  {/* Horizontal layout - information on left, buttons on right */}
                   <div className="flex items-center justify-between">
-                    {/* Levá strana - informace o vozidle */}
+                    {/* Left side - vehicle information */}
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-medium text-lg">
                         {v.title}
@@ -175,7 +178,7 @@ const MyVehiclesPage: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Pravá strana - tlačítka */}
+                    {/* Right side - buttons */}
                     <div className="ml-4 flex flex-col gap-2">
                       <Link
                         className="inline-flex items-center rounded-md bg-gray-600 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
@@ -184,7 +187,7 @@ const MyVehiclesPage: React.FC = () => {
                       >
                         {t('edit', 'Edit')}
                       </Link>
-                      {/* Tlačítko pro převod vozidla - pouze pokud je na prodeji */}
+                      {/* Transfer button - only if vehicle is for sale */}
                       {listingByVehicleId[v.id]?.status === 'ACTIVE' &&
                         listingByVehicleId[v.id] && (
                           <InitiateTransferModal

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/auth/auth-context';
 import { useToast } from '@/contexts/toast/toast-context';
 import { VehicleTransferService } from '@/services/vehicles/vehicle-transfer-service';
@@ -9,6 +10,7 @@ type NotificationsBellProps = {
 };
 
 export function NotificationsBell({ className = '' }: NotificationsBellProps) {
+  const { t } = useTranslation();
   const { currentUser } = useAuth();
   const { showError } = useToast();
   const [open, setOpen] = useState(false);
@@ -28,7 +30,10 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
       // Keep most recent first
       setItems(list);
     } catch {
-      showError('Chyba', 'Nepodařilo se načíst notifikace.');
+      showError(
+        t('common.error', 'Error'),
+        t('common.notifications.loadError', 'Failed to load notifications.')
+      );
     } finally {
       setLoading(false);
     }
@@ -65,7 +70,13 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
       );
       await load();
     } catch {
-      showError('Chyba', 'Nepodařilo se označit notifikace jako přečtené.');
+      showError(
+        t('common.error', 'Error'),
+        t(
+          'common.notifications.markAsReadError',
+          'Failed to mark notifications as read.'
+        )
+      );
     } finally {
       setLoading(false);
     }
@@ -80,7 +91,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
       <button
         aria-expanded={open}
         aria-haspopup="true"
-        aria-label="Notifications"
+        aria-label={t('ui.notifications.ariaLabel', 'Notifications')}
         className="relative inline-flex items-center rounded p-1.5 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
         onClick={() => setOpen((v) => !v)}
         type="button"
@@ -91,7 +102,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
           stroke="currentColor"
           viewBox="0 0 24 24"
         >
-          <title>Notifications</title>
+          <title>{t('ui.notifications.title', 'Notifications')}</title>
           <path
             d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V4a2 2 0 10-4 0v1.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
             strokeLinecap="round"
@@ -108,14 +119,14 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
 
       {open && (
         <div
-          aria-label="Notifications list"
+          aria-label={t('ui.notifications.list', 'Notifications list')}
           className="absolute top-full right-0 z-50 mt-2 w-80 max-w-[90vw] rounded-md bg-white py-2 shadow-lg ring-1 ring-black ring-opacity-5"
           role="menu"
         >
           <div className="px-4 pt-1 pb-2">
             <div className="flex items-center justify-between">
               <span className="font-medium text-gray-900 text-sm">
-                Notifikace
+                {t('common.notifications.title', 'Notifications')}
               </span>
               <button
                 className="rounded px-2 py-1 text-gray-600 text-xs hover:bg-gray-100"
@@ -123,14 +134,14 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
                 onClick={markAllAsRead}
                 type="button"
               >
-                Označit jako přečtené
+                {t('ui.notifications.markAllAsRead', 'Mark all as read')}
               </button>
             </div>
           </div>
           <div className="max-h-96 overflow-auto">
             {items.length === 0 && (
               <div className="px-4 py-6 text-center text-gray-500 text-sm">
-                Žádné notifikace
+                {t('common.notifications.noNotifications', 'No notifications')}
               </div>
             )}
             {items.map((n) => (

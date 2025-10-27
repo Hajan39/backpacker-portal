@@ -38,15 +38,43 @@
     "timeoutDescription": "Klikněte 'Prodloužit session' pro zůstání přihlášení, nebo 'Odhlásit se nyní' pro okamžité odhlášení.",
     "extendSession": "Prodloužit session",
     "logoutNow": "Odhlásit se nyní",
-    "required": "Přihlášení vyžadováno"
+    "required": "Přihlášení vyžadováno",
+    "notLoggedIn": "Nejste přihlášeni"
   },
   "navigation": {
     "jobs": "Práce",
-    "vehicles": "Market",
+    "vehicles": "Vozidla",
     "travel": "Cestování",
     "community": "Komunita",
+    "marketplace": "Tržiště",
+    "feedback": "Zpětná vazba",
     "myVehicles": "Moje vozidla",
-    "myTravelPlans": "Moje cestovatelské plány"
+    "myTravelPlans": "Moje cestovatelské plány",
+    "home": "Domů",
+    "profile": "Profil",
+    "settings": "Nastavení",
+    "messages": "Zprávy",
+    "createJob": "Vytvořit práci",
+    "market": "Trh"
+  },
+  "marketplace": {
+    "title": "Tržiště backpackerů",
+    "subtitle": "Najděte vše, co potřebujete pro své backpackerské dobrodružství",
+    "description": "Spojte se s cestovateli po celém světě a najděte práci, vozidla a spolucestující",
+    "browse": "Procházet",
+    "create": "Vytvořit",
+    "jobs": {
+      "description": "Najděte pracovní příležitosti a práci v cestování po celém světě"
+    },
+    "vehicles": {
+      "description": "Kupte, prodávejte nebo pronajměte vozidla pro své cesty"
+    }
+  },
+  "languages": {
+    "english": "English",
+    "czech": "Čeština",
+    "spanish": "Español",
+    "currentLanguage": "Aktuální jazyk"
   },
   "footer": {
     "company": {
@@ -95,6 +123,11 @@
         "title": "Vozidla",
         "description": "Nakupujte a prodávejte vozidla pro cestování",
         "cta": "Procházet vozidla"
+      },
+      "guest": {
+        "title": "Více možností",
+        "description": "Registrace vám dá přístup ke komunitě, zpětné vazbě a dalším funkcím",
+        "cta": "Registrovat se"
       },
       "travel": {
         "title": "Plánování cest",
@@ -152,6 +185,8 @@
     "cta": {
       "title": "Začněte hned",
       "subtitle": "Práce, nákup vozidel nebo připojení ke komunitě",
+      "guestPrompt": "Chcete více možností?",
+      "guestSignUp": "Registrovat se zdarma",
       "jobs": {
         "title": "Práce",
         "description": "Najděte práci při cestování po celém světě",
@@ -282,9 +317,18 @@
     "edit": "Upravit",
     "delete": "Smazat",
     "loading": "Načítání...",
+    "saving": "Ukládám...",
     "back": "Zpět",
     "invalidDate": "Neplatné datum",
-    "notProvided": "Neuvedeno"
+    "notProvided": "Neuvedeno",
+    "error": "Chyba",
+    "notifications": {
+      "title": "Notifikace",
+      "markAllAsRead": "Označit jako přečtené",
+      "noNotifications": "Žádné notifikace",
+      "loadError": "Nepodařilo se načíst notifikace.",
+      "markAsReadError": "Nepodařilo se označit notifikace jako přečtené."
+    }
   },
   "jobs": {
     "my": {
@@ -307,6 +351,8 @@
       "category": "Kategorie",
       "duration": "Délka",
       "accommodation": "Ubytování",
+      "accommodationProvided": "Ubytování zahrnuto",
+      "accommodationNotProvided": "Ubytování nezahrnuto",
       "allLocations": "Všechny lokace",
       "allCategories": "Všechny kategorie",
       "allDurations": "Všechny délky",
@@ -328,6 +374,7 @@
     "additionalInfo": "Další informace",
     "salary": "Mzda",
     "notFound": "Pracovní nabídka nebyla nalezena",
+    "notFoundDescription": "Nabídka práce už nemusí existovat nebo mohla být odstraněna",
     "viewJobDetails": "Zobrazit detail",
     "loginRequired": "Přihlaste se pro zobrazení detailu",
     "jobFilters": {
@@ -335,7 +382,53 @@
       "duration": "Délka trvání",
       "accommodation": "Ubytování",
       "accommodationProvided": "Zahrnuto",
-      "accommodationNotProvided": "Nezahrnuto"
+      "accommodationNotProvided": "Nezahrnuto",
+      "allCategories": "Všechny kategorie",
+      "allDurations": "Všechny délky",
+      "any": "Jakékoliv",
+      "durationOptions": {
+        "1-3months": "1-3 měsíce",
+        "3-6months": "3-6 měsíců",
+        "6+months": "6+ měsíců",
+        "permanent": "Trvalá pozice"
+      }
+    },
+    "create": {
+      "title": "Přidat novou pracovní nabídku",
+      "description": "Vyplňte všechny potřebné informace o pracovní pozici.",
+      "submit": "Vytvořit nabídku",
+      "submitting": "Vytváření...",
+      "fields": {
+        "accommodation": "Ubytování je zahrnuto"
+      }
+    },
+    "errors": {
+      "insufficientPermissions": "Nedostatečná oprávnění:",
+      "noPermission": "Pro tuto akci nemáte oprávnění",
+      "unexpectedError": "Došlo k neočekávané chybě",
+      "jobNotFound": "Pracovní nabídka nebyla nalezena",
+      "invalidData": "Neplatná data"
+    },
+    "filters": {
+      "title": "Filtry",
+      "category": "Kategorie",
+      "location": "Lokalita",
+      "locationPlaceholder": "Město, země...",
+      "duration": "Délka trvání",
+      "accommodation": "Ubytování",
+      "accommodationProvided": "Ubytování zahrnuto",
+      "accommodationNotProvided": "Ubytování nezahrnuto",
+      "allCategories": "Všechny kategorie",
+      "allDurations": "Všechny délky",
+      "any": "Jakékoliv",
+      "active": "Aktivní:",
+      "clearAll": "Vymazat vše",
+      "durationOptions": {
+        "1-3months": "1-3 měsíce",
+        "3-6months": "3-6 měsíců",
+        "6+months": "6+ měsíců",
+        "permanent": "Trvalá pozice"
+      }
     },
     "seo": {
       "title": "Detaily práce",
@@ -396,6 +489,9 @@
     },
     "actions": {
       "create": "Přidat vozidlo"
+    },
+    "create": {
+      "title": "Přidat vozidlo"
     },
     "seo": {
       "title": "Detaily vozidla",
@@ -484,6 +580,103 @@
       "notFound": "Vozidlo nebylo nalezeno",
       "notFoundDesc": "Zkontrolujte URL nebo kontaktujte vlastníka.",
       "mileage": "Kilometry"
+    },
+    "transfer": {
+      "initiate": {
+        "title": "Iniciovat převod vozidla",
+        "description": "Zadejte email kupujícího pro převod vozidla \"{vehicleTitle}\".",
+        "descriptionNote": "Kupující bude notifikován a bude muset potvrdit převzetí.",
+        "buyerEmail": "Email kupujícího",
+        "buyerEmailPlaceholder": "Zadejte email kupujícího",
+        "cancel": "Zrušit",
+        "initiate": "Iniciovat převod",
+        "initiating": "Iniciuje se...",
+        "successTitle": "Převod iniciován",
+        "successMessage": "Kupující byl notifikován o převodu vozidla.",
+        "errorTitle": "Chyba",
+        "errorMessage": "Nepodařilo se iniciovat převod vozidla."
+      }
+    },
+    "transfer": "Převést vozidlo",
+    "myVehicles": "Moje vozidla",
+    "add": "Přidat vozidlo",
+    "mileage": "Najeto",
+    "listing": "Inzerát",
+    "takeOffSale": "Odstranit z prodeje",
+    "listForSale": "Vystavit na prodej",
+    "publish": "Zveřejnit",
+    "public": "Veřejné",
+    "listModal": {
+      "title": "Vystavit na prodej",
+      "hint": "Vytvoří inzerát s cenou a spustí proces prodeje.",
+      "confirm": "Vystavit"
+    },
+    "myVehicles": {
+      "empty": "Zatím nemáte žádná vozidla.",
+      "refreshError": "Chyba při obnovování dat:"
+    },
+    "confirmation": {
+      "title": "Detail převodu vozidla",
+      "status": "Stav převodu",
+      "participants": "Účastníci",
+      "confirm": {
+        "title": "Potvrdit převod",
+        "description": "Potvrďte, že chcete převést vozidlo kupujícímu.",
+        "receive": {
+          "title": "Potvrdit převzetí",
+          "description": "Potvrďte, že chcete převzít vozidlo od prodejce."
+        }
+      },
+      "cancel": "Zrušit převod",
+      "close": "Zavřít",
+      "success": {
+        "confirmed": "Převod potvrzen",
+        "confirmedSeller": "Potvrdili jste převod vozidla. Čeká se na potvrzení kupujícího.",
+        "confirmedBuyer": "Potvrdili jste převzetí vozidla. Čeká se na potvrzení prodejce.",
+        "cancelled": "Převod zrušen",
+        "cancelledMessage": "Převod vozidla byl úspěšně zrušen."
+      },
+      "error": {
+        "confirmFailed": "Nepodařilo se potvrdit převod vozidla.",
+        "cancelFailed": "Nepodařilo se zrušit převod vozidla."
+      },
+      "statusText": {
+        "completed": "Převod byl dokončen",
+        "cancelled": "Převod byl zrušen",
+        "bothConfirmed": "Oba účastníci potvrdili převod. Čeká se na dokončení.",
+        "sellerConfirmed": "Prodejce potvrdil převod. Čeká se na potvrzení kupujícího.",
+        "buyerConfirmed": "Kupující potvrdil převod. Čeká se na potvrzení prodejce.",
+        "waiting": "Čeká se na potvrzení obou stran."
+      },
+      "labels": {
+        "seller": "Prodejce:",
+        "buyer": "Kupující:",
+        "you": "Vy"
+      }
+    },
+    "transfers": {
+      "title": "Moje převody vozidel",
+      "noTransfers": "Nemáte žádné aktivní převody vozidel.",
+      "status": {
+        "pending": "Čeká na potvrzení",
+        "completed": "Dokončeno",
+        "cancelled": "Zrušeno",
+        "unknown": "Neznámý stav"
+      },
+      "loading": "Načítání...",
+      "created": "Vytvořeno:",
+      "unknown": "Neznámé",
+      "viewDetails": "Zobrazit detail",
+      "page": {
+        "title": "Převody vozidel",
+        "description": "Spravujte své převody vozidel - iniciujte nové převody, potvrzujte převzetí a sledujte stav všech transakcí.",
+        "keywords": [
+          "převody vozidel",
+          "prodej vozidel",
+          "nákup vozidel",
+          "transakce"
+        ]
+      }
     }
   },
   "messages": {

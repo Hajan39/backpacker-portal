@@ -26,6 +26,9 @@
         "noConsole": "off",
         "noUnknownAtRules": "off"
       },
+      "correctness": {
+        "useJsonImportAttributes": "off"
+      },
       "complexity": {
         "noForEach": "off",
         "noExcessiveCognitiveComplexity": "off",

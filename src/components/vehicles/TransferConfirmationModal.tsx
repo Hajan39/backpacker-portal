@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import Modal from '@/components/ui/modal';
 import { useAuth } from '@/contexts/auth/auth-context';
@@ -23,6 +24,7 @@ export function TransferConfirmationModal({
 }: TransferConfirmationModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const { t } = useTranslation();
   const { currentUser } = useAuth();
   const { showSuccess, showError } = useToast();
 
@@ -40,10 +42,16 @@ export function TransferConfirmationModal({
       await VehicleTransferService.confirmTransfer(transfer.id, currentUser);
 
       showSuccess(
-        'Převod potvrzen',
+        t('vehicles.confirmation.success.confirmed', 'Transfer Confirmed'),
         isSeller
-          ? 'Potvrdili jste převod vozidla. Čeká se na potvrzení kupujícího.'
-          : 'Potvrdili jste převzetí vozidla. Čeká se na potvrzení prodejce.'
+          ? t(
+              'vehicles.confirmation.success.confirmedSeller',
+              'You have confirmed the vehicle transfer. Waiting for buyer confirmation.'
+            )
+          : t(
+              'vehicles.confirmation.success.confirmedBuyer',
+              'You have confirmed receipt of the vehicle. Waiting for seller confirmation.'
+            )
       );
 
       setIsOpen(false);
@@ -51,10 +59,11 @@ export function TransferConfirmationModal({
     } catch (error) {
       console.error('Failed to confirm transfer:', error);
       showError(
-        'Chyba',
-        error instanceof Error
-          ? error.message
-          : 'Nepodařilo se potvrdit převod vozidla.'
+        t(
+          'vehicles.confirmation.error.confirmFailed',
+          'Failed to confirm vehicle transfer.'
+        ),
+        error instanceof Error ? error.message : ''
       );
     } finally {
       setIsLoading(false);
@@ -70,17 +79,24 @@ export function TransferConfirmationModal({
     try {
       await VehicleTransferService.cancelTransfer(transfer.id, currentUser);
 
-      showSuccess('Převod zrušen', 'Převod vozidla byl úspěšně zrušen.');
+      showSuccess(
+        t('vehicles.confirmation.success.cancelled', 'Transfer Cancelled'),
+        t(
+          'vehicles.confirmation.success.cancelledMessage',
+          'The vehicle transfer has been successfully cancelled.'
+        )
+      );
 
       setIsOpen(false);
       onTransferCancelled?.();
     } catch (error) {
       console.error('Failed to cancel transfer:', error);
       showError(
-        'Chyba',
-        error instanceof Error
-          ? error.message
-          : 'Nepodařilo se zrušit převod vozidla.'
+        t(
+          'vehicles.confirmation.error.cancelFailed',
+          'Failed to cancel vehicle transfer.'
+        ),
+        error instanceof Error ? error.message : ''
       );
     } finally {
       setIsLoading(false);
@@ -93,22 +109,40 @@ export function TransferConfirmationModal({
 
   const getStatusText = () => {
     if (transfer.status === 'COMPLETED') {
-      return 'Převod byl dokončen';
+      return t(
+        'vehicles.confirmation.statusText.completed',
+        'Transfer completed'
+      );
     }
     if (transfer.status === 'CANCELLED') {
-      return 'Převod byl zrušen';
+      return t(
+        'vehicles.confirmation.statusText.cancelled',
+        'Transfer cancelled'
+      );
     }
 
     if (transfer.sellerConfirmed && transfer.buyerConfirmed) {
-      return 'Oba účastníci potvrdili převod. Čeká se na dokončení.';
+      return t(
+        'vehicles.confirmation.statusText.bothConfirmed',
+        'Both participants have confirmed the transfer. Waiting for completion.'
+      );
     }
     if (transfer.sellerConfirmed) {
-      return 'Prodejce potvrdil převod. Čeká se na potvrzení kupujícího.';
+      return t(
+        'vehicles.confirmation.statusText.sellerConfirmed',
+        'Seller has confirmed the transfer. Waiting for buyer confirmation.'
+      );
     }
     if (transfer.buyerConfirmed) {
-      return 'Kupující potvrdil převod. Čeká se na potvrzení prodejce.';
+      return t(
+        'vehicles.confirmation.statusText.buyerConfirmed',
+        'Buyer has confirmed the transfer. Waiting for seller confirmation.'
+      );
     }
-    return 'Čeká se na potvrzení obou stran.';
+    return t(
+      'vehicles.confirmation.statusText.waiting',
+      'Waiting for confirmation from both parties.'
+    );
   };
 
   const getActionButton = () => {
@@ -121,10 +155,13 @@ export function TransferConfirmationModal({
         <Button
           disabled={isLoading}
           loading={isLoading}
-          loadingText="Potvrzuji..."
+          loadingText={t(
+            'vehicles.confirmation.confirm.title',
+            'Confirm Transfer'
+          )}
           onClick={handleConfirm}
         >
-          Potvrdit převod
+          {t('vehicles.confirmation.confirm.title', 'Confirm Transfer')}
         </Button>
       );
     }
@@ -134,10 +171,13 @@ export function TransferConfirmationModal({
         <Button
           disabled={isLoading}
           loading={isLoading}
-          loadingText="Potvrzuji..."
+          loadingText={t(
+            'vehicles.confirmation.confirm.receive.title',
+            'Confirm Receipt'
+          )}
           onClick={handleConfirm}
         >
-          Potvrdit převzetí
+          {t('vehicles.confirmation.confirm.receive.title', 'Confirm Receipt')}
         </Button>
       );
     }
@@ -154,7 +194,7 @@ export function TransferConfirmationModal({
           type="button"
           variant="outline"
         >
-          Zrušit převod
+          {t('vehicles.confirmation.cancel', 'Cancel Transfer')}
         </Button>
       )}
       <Button
@@ -163,7 +203,7 @@ export function TransferConfirmationModal({
         type="button"
         variant="outline"
       >
-        Zavřít
+        {t('vehicles.confirmation.close', 'Close')}
       </Button>
       {getActionButton()}
     </div>
@@ -187,7 +227,7 @@ export function TransferConfirmationModal({
         footer={footer}
         onClose={handleClose}
         open={isOpen}
-        title="Detail převodu vozidla"
+        title={t('vehicles.confirmation.title', 'Vehicle Transfer Details')}
       >
         <div className="space-y-4">
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
@@ -198,31 +238,47 @@ export function TransferConfirmationModal({
               {vehicle.make} {vehicle.model} ({vehicle.year})
             </p>
             <p className="text-gray-600 text-sm">
-              Najeto: {vehicle.mileageKm.toLocaleString()} km
+              {t('vehicles.detail.mileage', 'Mileage')}:{' '}
+              {vehicle.mileageKm.toLocaleString()} km
             </p>
-            <p className="text-gray-600 text-sm">Lokace: {vehicle.location}</p>
+            <p className="text-gray-600 text-sm">
+              {t('vehicles.form.location', 'Location')}: {vehicle.location}
+            </p>
           </div>
 
           <div className="space-y-3">
             <div>
-              <h4 className="mb-2 font-medium text-gray-900">Stav převodu</h4>
+              <h4 className="mb-2 font-medium text-gray-900">
+                {t('vehicles.confirmation.status', 'Transfer Status')}
+              </h4>
               <p className="text-gray-600 text-sm">{getStatusText()}</p>
             </div>
 
             <div>
-              <h4 className="mb-2 font-medium text-gray-900">Účastníci</h4>
+              <h4 className="mb-2 font-medium text-gray-900">
+                {t('vehicles.confirmation.participants', 'Participants')}
+              </h4>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Prodejce:</span>
+                  <span className="text-gray-600">
+                    {t('vehicles.confirmation.labels.seller', 'Seller:')}
+                  </span>
                   <span className="font-medium">
-                    {transfer.sellerId === currentUser?.uid ? 'Vy' : 'Prodejce'}
+                    {transfer.sellerId === currentUser?.uid
+                      ? t('vehicles.confirmation.labels.you', 'You')
+                      : t(
+                          'vehicles.confirmation.labels.seller',
+                          'Seller:'
+                        ).replace(':', '')}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Kupující:</span>
+                  <span className="text-gray-600">
+                    {t('vehicles.confirmation.labels.buyer', 'Buyer:')}
+                  </span>
                   <span className="font-medium">
                     {transfer.buyerId === currentUser?.uid
-                      ? 'Vy'
+                      ? t('vehicles.confirmation.labels.you', 'You')
                       : transfer.buyerEmail}
                   </span>
                 </div>
@@ -233,8 +289,14 @@ export function TransferConfirmationModal({
               <div className="rounded-lg border border-blue-200 bg-blue-50 p-3">
                 <p className="text-blue-800 text-sm">
                   {isSeller
-                    ? 'Potvrďte, že chcete převést vozidlo kupujícímu.'
-                    : 'Potvrďte, že chcete převzít vozidlo od prodejce.'}
+                    ? t(
+                        'vehicles.confirmation.confirm.description',
+                        'Confirm that you want to transfer the vehicle to the buyer.'
+                      )
+                    : t(
+                        'vehicles.confirmation.confirm.receive.description',
+                        'Confirm that you want to receive the vehicle from the seller.'
+                      )}
                 </p>
               </div>
             )}

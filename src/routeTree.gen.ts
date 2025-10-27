@@ -37,6 +37,7 @@ const FaqLazyRouteImport = createFileRoute('/faq')()
 const ContactLazyRouteImport = createFileRoute('/contact')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const IndexLazyRouteImport = createFileRoute('/')()
+const MarketplaceIndexLazyRouteImport = createFileRoute('/marketplace/')()
 const UserSettingsLazyRouteImport = createFileRoute('/user/settings')()
 const UserProfileLazyRouteImport = createFileRoute('/user/profile')()
 const UserMessagesLazyRouteImport = createFileRoute('/user/messages')()
@@ -114,6 +115,13 @@ const IndexLazyRoute = IndexLazyRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
+const MarketplaceIndexLazyRoute = MarketplaceIndexLazyRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MarketplaceRoute,
+} as any).lazy(() =>
+  import('./routes/marketplace/index.lazy').then((d) => d.Route),
+)
 const TravelIndexRoute = TravelIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -322,6 +330,7 @@ export interface FileRoutesByFullPath {
   '/user/profile': typeof UserProfileLazyRoute
   '/user/settings': typeof UserSettingsLazyRoute
   '/travel/': typeof TravelIndexRoute
+  '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/vehicles/$vehicleId': typeof MarketplaceVehiclesVehicleIdRoute
   '/travel/$planId/edit': typeof TravelPlanIdEditRoute
@@ -342,7 +351,7 @@ export interface FileRoutesByTo {
   '/feedback': typeof FeedbackLazyRoute
   '/transfers': typeof TransfersLazyRoute
   '/community/$uid': typeof CommunityUidRoute
-  '/marketplace': typeof MarketplaceLayoutRoute
+  '/marketplace': typeof MarketplaceIndexLazyRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/travel': typeof TravelIndexRoute
   '/travel/create': typeof TravelCreateRoute
@@ -401,6 +410,7 @@ export interface FileRoutesById {
   '/user/profile': typeof UserProfileLazyRoute
   '/user/settings': typeof UserSettingsLazyRoute
   '/travel/': typeof TravelIndexRoute
+  '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/jobs/_layout': typeof MarketplaceJobsLayoutRoute
   '/marketplace/vehicles/$vehicleId': typeof MarketplaceVehiclesVehicleIdRoute
@@ -443,6 +453,7 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/user/settings'
     | '/travel/'
+    | '/marketplace/'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/vehicles/$vehicleId'
     | '/travel/$planId/edit'
@@ -521,6 +532,7 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/user/settings'
     | '/travel/'
+    | '/marketplace/'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/jobs/_layout'
     | '/marketplace/vehicles/$vehicleId'
@@ -620,6 +632,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexLazyRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/marketplace/': {
+      id: '/marketplace/'
+      path: '/'
+      fullPath: '/marketplace/'
+      preLoaderRoute: typeof MarketplaceIndexLazyRouteImport
+      parentRoute: typeof MarketplaceRoute
     }
     '/travel/': {
       id: '/travel/'
@@ -901,6 +920,7 @@ interface MarketplaceRouteChildren {
   MarketplaceLayoutRoute: typeof MarketplaceLayoutRoute
   MarketplaceJobsRoute: typeof MarketplaceJobsRouteWithChildren
   MarketplaceVehiclesRoute: typeof MarketplaceVehiclesRouteWithChildren
+  MarketplaceIndexLazyRoute: typeof MarketplaceIndexLazyRoute
   MarketplaceJobsJobIdEditRoute: typeof MarketplaceJobsJobIdEditRoute
   MarketplaceVehiclesVehicleIdEditRoute: typeof MarketplaceVehiclesVehicleIdEditRoute
 }
@@ -909,6 +929,7 @@ const MarketplaceRouteChildren: MarketplaceRouteChildren = {
   MarketplaceLayoutRoute: MarketplaceLayoutRoute,
   MarketplaceJobsRoute: MarketplaceJobsRouteWithChildren,
   MarketplaceVehiclesRoute: MarketplaceVehiclesRouteWithChildren,
+  MarketplaceIndexLazyRoute: MarketplaceIndexLazyRoute,
   MarketplaceJobsJobIdEditRoute: MarketplaceJobsJobIdEditRoute,
   MarketplaceVehiclesVehicleIdEditRoute: MarketplaceVehiclesVehicleIdEditRoute,
 }

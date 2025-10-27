@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { ChevronRight, Home } from 'lucide-react';
 import type React from 'react';
+import { useTranslation } from 'react-i18next';
 
 export type BreadcrumbItem = {
   name: string;
@@ -19,13 +20,22 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   showHome = true,
   className = '',
 }) => {
+  const { t } = useTranslation();
+
   const allItems = showHome
-    ? [{ name: 'Home', url: '/', isCurrentPage: false }, ...items]
+    ? [
+        {
+          name: t('ui.navigation.home', 'Home'),
+          url: '/',
+          isCurrentPage: false,
+        },
+        ...items,
+      ]
     : items;
 
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={t('ui.navigation.breadcrumb', 'Breadcrumb')}
       className={`flex items-center space-x-2 text-sm ${className}`}
     >
       <ol className="flex items-center space-x-2">

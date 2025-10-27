@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 type TagsInputProps = {
   id?: string;
@@ -18,6 +19,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
   onChange,
   disabled = false,
 }) => {
+  const { t } = useTranslation();
   const [inputValue, setInputValue] = useState<string>('');
 
   const addTag = (raw: string) => {
@@ -63,7 +65,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
           >
             {tag}
             <button
-              aria-label={`Remove tag ${tag}`}
+              aria-label={t('ui.tagsInput.removeTag', 'Remove tag')}
               className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-primary-200 text-primary-800 hover:bg-primary-300"
               onClick={() => removeTag(tag)}
               type="button"
@@ -77,7 +79,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
                 strokeWidth="2"
                 viewBox="0 0 24 24"
               >
-                <title>Remove tag</title>
+                <title>{t('ui.tagsInput.removeTag', 'Remove tag')}</title>
                 <line x1="18" x2="6" y1="6" y2="18" />
                 <line x1="6" x2="18" y1="6" y2="18" />
               </svg>

@@ -4,8 +4,8 @@ import { SkeletonCard } from '@ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 import { Briefcase, Building, Clock, DollarSign, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import type { Job, JobFilters } from '@/types/jobs';
+import { useTranslation } from '@/utils/i18n-helpers';
 import VirtualList from '../layout/virtual-list';
 
 type VirtualJobsListProps = {
@@ -130,7 +130,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
                 {job.tags.length > MAX_TAGS_TO_SHOW && (
                   <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs">
                     +{job.tags.length - MAX_TAGS_TO_SHOW}{' '}
-                    {t('jobs.tags.more', 'more')}
+                    {t('jobs.moreTags', 'more')}
                   </span>
                 )}
               </div>

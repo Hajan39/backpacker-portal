@@ -51,7 +51,7 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
   return (
     <div className="mb-8 rounded-xl border border-primary-100 bg-white p-6 shadow-lg">
       <h3 className="mb-4 font-semibold text-lg text-primary-800">
-        {t('jobs.filters.title', 'Filtry')}
+        {t('jobs.filters.title', 'Filters')}
       </h3>
 
       <div className="grid gap-4 md:grid-cols-4">
@@ -78,14 +78,41 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
               options={[
                 {
                   value: '',
-                  label: t('jobs.filters.allCategories', 'Všechny kategorie'),
+                  label: t('jobs.filters.allCategories', 'All categories'),
                 },
-                { value: 'hospitality', label: 'Hospitality' },
-                { value: 'agriculture', label: 'Agriculture' },
-                { value: 'tourism', label: 'Tourism' },
-                { value: 'retail', label: 'Retail' },
-                { value: 'construction', label: 'Construction' },
-                { value: 'healthcare', label: 'Healthcare' },
+                {
+                  value: 'hospitality',
+                  label: t(
+                    'jobs.filters.categories.hospitality',
+                    'Hospitality'
+                  ),
+                },
+                {
+                  value: 'agriculture',
+                  label: t(
+                    'jobs.filters.categories.agriculture',
+                    'Agriculture'
+                  ),
+                },
+                {
+                  value: 'tourism',
+                  label: t('jobs.filters.categories.tourism', 'Tourism'),
+                },
+                {
+                  value: 'retail',
+                  label: t('jobs.filters.categories.retail', 'Retail'),
+                },
+                {
+                  value: 'construction',
+                  label: t(
+                    'jobs.filters.categories.construction',
+                    'Construction'
+                  ),
+                },
+                {
+                  value: 'healthcare',
+                  label: t('jobs.filters.categories.healthcare', 'Healthcare'),
+                },
               ]}
             />
           )}
@@ -94,17 +121,41 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
         <form.AppField name="duration">
           {(field) => (
             <field.Select
-              label={t('jobs.filters.duration', 'Délka trvání')}
+              label={t('jobs.filters.duration', 'Duration')}
               name="duration"
               options={[
                 {
                   value: '',
                   label: t('jobs.filters.allDurations', 'Všechny délky'),
                 },
-                { value: '1-3 months', label: '1-3 měsíce' },
-                { value: '3-6 months', label: '3-6 měsíců' },
-                { value: '6+ months', label: '6+ měsíců' },
-                { value: 'permanent', label: 'Trvalá pozice' },
+                {
+                  value: '1-3 months',
+                  label: t(
+                    'jobs.filters.durationOptions.1-3months',
+                    '1-3 měsíce'
+                  ),
+                },
+                {
+                  value: '3-6 months',
+                  label: t(
+                    'jobs.filters.durationOptions.3-6months',
+                    '3-6 měsíců'
+                  ),
+                },
+                {
+                  value: '6+ months',
+                  label: t(
+                    'jobs.filters.durationOptions.6+months',
+                    '6+ měsíců'
+                  ),
+                },
+                {
+                  value: 'permanent',
+                  label: t(
+                    'jobs.filters.durationOptions.permanent',
+                    'Trvalá pozice'
+                  ),
+                },
               ]}
             />
           )}
@@ -136,14 +187,19 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
 
       {hasActiveFilters && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-gray-600 text-sm">Active:</span>
+          <span className="mr-1 text-gray-600 text-sm">
+            {t('jobs.filters.active', 'Active:')}
+          </span>
           {filters.location && (
             <form.Button
               className="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1 text-primary-800 text-xs ring-1 ring-primary-200"
               onClick={() => onClearFilter('location')}
               type="button"
             >
-              <span>Location: {filters.location}</span>
+              <span>
+                {t('jobs.filters.activeFilters.location', 'Location:')}{' '}
+                {filters.location}
+              </span>
               <span aria-hidden>×</span>
             </form.Button>
           )}
@@ -153,7 +209,10 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
               onClick={() => onClearFilter('category')}
               type="button"
             >
-              <span>Category: {filters.category}</span>
+              <span>
+                {t('jobs.filters.activeFilters.category', 'Category:')}{' '}
+                {filters.category}
+              </span>
               <span aria-hidden>×</span>
             </form.Button>
           )}
@@ -163,7 +222,10 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
               onClick={() => onClearFilter('duration')}
               type="button"
             >
-              <span>Duration: {filters.duration}</span>
+              <span>
+                {t('jobs.filters.activeFilters.duration', 'Duration:')}{' '}
+                {filters.duration}
+              </span>
               <span aria-hidden>×</span>
             </form.Button>
           )}
@@ -174,8 +236,19 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
               type="button"
             >
               <span>
-                Accommodation:{' '}
-                {filters.accommodation ? 'provided' : 'not-provided'}
+                {t(
+                  'jobs.filters.activeFilters.accommodation',
+                  'Accommodation:'
+                )}{' '}
+                {filters.accommodation
+                  ? t(
+                      'jobs.filters.activeFilters.accommodationValues.provided',
+                      'included'
+                    )
+                  : t(
+                      'jobs.filters.activeFilters.accommodationValues.not-provided',
+                      'not included'
+                    )}
               </span>
               <span aria-hidden>×</span>
             </form.Button>
@@ -186,7 +259,10 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
               onClick={() => onSearchQueryChange('')}
               type="button"
             >
-              <span>Search: "{searchQuery.trim()}"</span>
+              <span>
+                {t('jobs.filters.activeFilters.search', 'Search:')} "
+                {searchQuery.trim()}"
+              </span>
               <span aria-hidden>×</span>
             </form.Button>
           )}
@@ -195,7 +271,7 @@ export const JobsFilters: React.FC<JobsFiltersProps> = ({
             onClick={onClearAllFilters}
             type="button"
           >
-            Clear all
+            {t('jobs.filters.clearAll', 'Clear all')}
           </form.Button>
         </div>
       )}

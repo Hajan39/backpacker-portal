@@ -9,6 +9,7 @@ import { ErrorBoundary } from '../components/common/error-boundary';
 import ScrollToTop from '../components/common/scroll-to-top';
 import Footer from '../components/layout/footer';
 import Header from '../components/layout/header';
+import { MobileBottomNav } from '../components/layout/mobile-bottom-nav';
 
 export const Route = createRootRoute({
   component: () => (
@@ -20,11 +21,12 @@ export const Route = createRootRoute({
               <ScrollToTop />
               <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50">
                 <Header />
-                <main>
+                <main className="md:pb-0 pb-20">
                   <Outlet />
                 </main>
                 <Footer />
                 <CookieBanner />
+                <MobileBottomNav />
                 {import.meta.env.DEV && <TanStackRouterDevtools />}
               </div>
             </ToastProvider>

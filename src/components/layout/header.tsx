@@ -156,7 +156,7 @@ const Header: React.FC = () => {
                 {/* Language Switcher */}
                 <div>
                   <label className="sr-only" htmlFor="language-select">
-                    {t('common.language', 'Language')}
+                    {'Language'}
                   </label>
                   <select
                     aria-label="Language selector"
@@ -184,7 +184,8 @@ const Header: React.FC = () => {
                     >
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-200 ring-1 ring-primary-300">
                         <span className="font-medium text-primary-800 text-xs">
-                          {currentUser.email?.charAt(0).toUpperCase()}
+                          {currentUser.displayName?.charAt(0).toUpperCase() ||
+                            currentUser.email?.charAt(0).toUpperCase()}
                         </span>
                       </div>
                       <svg
@@ -624,23 +625,25 @@ const Header: React.FC = () => {
                     </h3>
                     <div className="flex space-x-2">
                       <button
-                        className={`flex-1 rounded-lg px-3 py-2 font-medium text-sm transition-colors ${currentLanguage === 'cs'
+                        className={`flex-1 rounded-lg px-3 py-2 font-medium text-sm transition-colors ${
+                          currentLanguage === 'cs'
                             ? 'bg-primary-100 text-primary-700'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                          }`}
+                        }`}
                         onClick={() => {
                           changeLanguage('cs');
                           setIsMobileMenuOpen(false);
                         }}
                         type="button"
                       >
-                        🇨🇿 Čeština
+                        🇨🇿 {t('languages.czech', 'Čeština')}
                       </button>
                       <button
-                        className={`flex-1 rounded-lg px-3 py-2 font-medium text-sm transition-colors ${currentLanguage === 'en'
+                        className={`flex-1 rounded-lg px-3 py-2 font-medium text-sm transition-colors ${
+                          currentLanguage === 'en'
                             ? 'bg-primary-100 text-primary-700'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                          }`}
+                        }`}
                         onClick={() => {
                           changeLanguage('en');
                           setIsMobileMenuOpen(false);

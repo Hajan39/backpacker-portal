@@ -1,4 +1,5 @@
 import type React from 'react';
+import { useTranslation } from 'react-i18next';
 
 type ModalProps = {
   open: boolean;
@@ -17,6 +18,8 @@ const Modal: React.FC<ModalProps> = ({
   footer,
   size = 'md',
 }) => {
+  const { t } = useTranslation();
+
   if (!open) {
     return null;
   }
@@ -38,14 +41,14 @@ const Modal: React.FC<ModalProps> = ({
         <div className="flex items-center justify-between border-gray-200 border-b px-6 py-4">
           <h2 className="font-semibold text-gray-900 text-lg">{title}</h2>
           <button
-            aria-label="Close modal"
+            aria-label={t('ui.modal.close', 'Close modal')}
             className="rounded-full p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
             onClick={onClose}
-            title="Close"
+            title={t('ui.modal.close', 'Close')}
             type="button"
           >
             <svg
-              aria-label="Close"
+              aria-label={t('ui.modal.close', 'Close')}
               className="h-6 w-6"
               fill="none"
               role="img"

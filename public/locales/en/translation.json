@@ -39,7 +39,9 @@
     "extendSession": "Extend Session",
     "logoutNow": "Logout Now",
     "required": "Authentication required",
-    "notLoggedIn": "You are not logged in"
+    "notLoggedIn": "You are not logged in",
+    "login": "Login",
+    "register": "Register"
   },
   "navigation": {
     "jobs": "Job Offers",
@@ -48,7 +50,42 @@
     "community": "Community",
     "myVehicles": "My Vehicles",
     "myTravelPlans": "My Travel Plans",
-    "feedback": "Feedback"
+    "marketplace": "Marketplace",
+    "feedback": "Feedback",
+    "menu": "Menu",
+    "main": "Main Navigation",
+    "home": "Home",
+    "about": "About",
+    "travelPlans": "Travel Plans",
+    "myProfile": "My Profile",
+    "profile": "Profile",
+    "settings": "Settings",
+    "bookmarks": "Bookmarks",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "market": "Market",
+    "createJob": "Create Job",
+    "authentication": "Authentication",
+    "language": "Language"
+  },
+  "marketplace": {
+    "title": "Backpacker Marketplace",
+    "subtitle": "Find everything you need for your backpacking adventures",
+    "description": "Connect with travelers worldwide to find jobs, vehicles, and travel companions",
+    "browse": "Browse",
+    "create": "Create",
+    "jobs": {
+      "description": "Find travel jobs and opportunities worldwide"
+    },
+    "vehicles": {
+      "description": "Buy, sell, or rent vehicles for your travels"
+    }
+  },
+  "languages": {
+    "english": "English",
+    "czech": "Czech",
+    "spanish": "Spanish",
+    "currentLanguage": "Current language"
   },
   "footer": {
     "company": {
@@ -244,6 +281,15 @@
     "cancel": "Cancel",
     "save": "Save",
     "saving": "Saving...",
+    "error": "Error",
+    "language": "Language",
+    "notifications": {
+      "title": "Notifications",
+      "markAllAsRead": "Mark all as read",
+      "noNotifications": "No notifications",
+      "loadError": "Failed to load notifications.",
+      "markAsReadError": "Failed to mark notifications as read."
+    },
     "remove": "Remove",
     "tryAgain": "Please try again",
     "filters": "Filters",
@@ -252,6 +298,24 @@
     "delete": "Delete"
   },
   "jobs": {
+    "my": {
+      "menu": "My job offers"
+    },
+    "searchPlaceholder": "Search in offers...",
+    "search": "Search",
+    "accommodation": "Accommodation",
+    "tags": {
+      "more": "more"
+    },
+    "postedBy": "Posted by",
+    "author": {
+      "anonymous": "Anonymous"
+    },
+    "noJobsFound": "No jobs found",
+    "noJobsDescription": "Try adjusting your search or filters",
+    "performance": {
+      "info": "Performance information"
+    },
     "badge": {
       "new": "New"
     },
@@ -304,11 +368,83 @@
     "viewDetails": "View details",
     "loginRequired": "Login required to view details",
     "filters": {
+      "title": "Filters",
+      "location": "Location",
+      "locationPlaceholder": "City, country...",
       "category": "Category",
+      "allCategories": "All categories",
+      "categories": {
+        "hospitality": "Hospitality",
+        "agriculture": "Agriculture",
+        "tourism": "Tourism",
+        "retail": "Retail",
+        "construction": "Construction",
+        "healthcare": "Healthcare"
+      },
+      "duration": "Duration",
+      "allDurations": "All durations",
+      "durationOptions": {
+        "1-3months": "1-3 months",
+        "3-6months": "3-6 months",
+        "6+months": "6+ months",
+        "permanent": "Permanent"
+      },
+      "accommodation": "Accommodation",
+      "any": "Any",
+      "accommodationProvided": "Included",
+      "accommodationNotProvided": "Not included",
+      "active": "Active:",
+      "activeFilters": {
+        "location": "Location:",
+        "category": "Category:",
+        "duration": "Duration:",
+        "accommodation": "Accommodation:",
+        "accommodationValues": {
+          "provided": "included",
+          "not-provided": "not included"
+        },
+        "search": "Search:"
+      },
+      "clearAll": "Clear all"
+    },
+    "badge": {
+      "new": "New"
+    },
+    "common": {
+      "location": "Location",
+      "company": "Company",
       "duration": "Duration",
       "accommodation": "Accommodation",
-      "accommodationProvided": "Accommodation provided",
-      "accommodationNotProvided": "Accommodation not provided"
+      "invalidDate": "Invalid date"
+    },
+    "ui": {
+      "removeTag": "Remove tag",
+      "tagsInput": {
+        "removeTag": "Remove tag"
+      },
+      "notifications": {
+        "ariaLabel": "Notifications",
+        "title": "Notifications",
+        "list": "Notifications list",
+        "markAllAsRead": "Mark all as read"
+      },
+      "loadingSpinner": "Loading spinner"
+    },
+    "create": {
+      "title": "Create New Job Posting",
+      "description": "Fill in all the necessary information about the job position.",
+      "submit": "Create Job Posting",
+      "submitting": "Creating...",
+      "fields": {
+        "accommodation": "Accommodation is included"
+      }
+    },
+    "errors": {
+      "insufficientPermissions": "Insufficient permissions:",
+      "noPermission": "You don't have permission for this action",
+      "unexpectedError": "An unexpected error occurred",
+      "jobNotFound": "Job posting not found",
+      "invalidData": "Invalid data"
     }
   },
   "vehicles": {
@@ -356,6 +492,103 @@
         "placeholder": "Search vehicles..."
       },
       "results": "Showing {{count}} vehicles"
+    },
+    "transfer": {
+      "initiate": {
+        "title": "Initiate Vehicle Transfer",
+        "description": "Enter the buyer's email to transfer ownership of \"{vehicleTitle}\".",
+        "descriptionNote": "The buyer will be notified and will need to confirm the transfer.",
+        "buyerEmail": "Buyer's Email",
+        "buyerEmailPlaceholder": "Enter buyer's email address",
+        "cancel": "Cancel",
+        "initiate": "Initiate Transfer",
+        "initiating": "Initiating...",
+        "successTitle": "Transfer Initiated",
+        "successMessage": "Buyer has been notified about the vehicle transfer.",
+        "errorTitle": "Error",
+        "errorMessage": "Failed to initiate vehicle transfer."
+      }
+    },
+    "transfer": "Transfer vehicle",
+    "myVehicles": "My vehicles",
+    "add": "Add vehicle",
+    "mileage": "Mileage",
+    "listing": "Listing",
+    "takeOffSale": "Remove from sale",
+    "listForSale": "List for sale",
+    "publish": "Publish",
+    "public": "Public",
+    "listModal": {
+      "title": "List for sale",
+      "hint": "Creates a listing with price and starts the selling process.",
+      "confirm": "List"
+    },
+    "myVehicles": {
+      "empty": "You don't have any vehicles yet.",
+      "refreshError": "Error refreshing data:"
+    },
+    "confirmation": {
+      "title": "Vehicle Transfer Details",
+      "status": "Transfer Status",
+      "participants": "Participants",
+      "confirm": {
+        "title": "Confirm Transfer",
+        "description": "Confirm that you want to transfer the vehicle to the buyer.",
+        "receive": {
+          "title": "Confirm Receipt",
+          "description": "Confirm that you want to receive the vehicle from the seller."
+        }
+      },
+      "cancel": "Cancel Transfer",
+      "close": "Close",
+      "success": {
+        "confirmed": "Transfer Confirmed",
+        "confirmedSeller": "You have confirmed the vehicle transfer. Waiting for buyer confirmation.",
+        "confirmedBuyer": "You have confirmed receipt of the vehicle. Waiting for seller confirmation.",
+        "cancelled": "Transfer Cancelled",
+        "cancelledMessage": "The vehicle transfer has been successfully cancelled."
+      },
+      "error": {
+        "confirmFailed": "Failed to confirm vehicle transfer.",
+        "cancelFailed": "Failed to cancel vehicle transfer."
+      },
+      "statusText": {
+        "completed": "Transfer completed",
+        "cancelled": "Transfer cancelled",
+        "bothConfirmed": "Both participants have confirmed the transfer. Waiting for completion.",
+        "sellerConfirmed": "Seller has confirmed the transfer. Waiting for buyer confirmation.",
+        "buyerConfirmed": "Buyer has confirmed the transfer. Waiting for seller confirmation.",
+        "waiting": "Waiting for confirmation from both parties."
+      },
+      "labels": {
+        "seller": "Seller:",
+        "buyer": "Buyer:",
+        "you": "You"
+      }
+    },
+    "transfers": {
+      "title": "My Vehicle Transfers",
+      "noTransfers": "You don't have any active vehicle transfers.",
+      "status": {
+        "pending": "Waiting for confirmation",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "unknown": "Unknown status"
+      },
+      "loading": "Loading...",
+      "created": "Created:",
+      "unknown": "Unknown",
+      "viewDetails": "View details",
+      "page": {
+        "title": "Vehicle Transfers",
+        "description": "Manage your vehicle transfers - initiate new transfers, confirm receipts and track the status of all transactions.",
+        "keywords": [
+          "vehicle transfers",
+          "vehicle sales",
+          "vehicle purchases",
+          "transactions"
+        ]
+      }
     },
     "jobs": {
       "search": {
@@ -1336,5 +1569,22 @@
     "public": "Public",
     "private": "Private",
     "memberSince": "Member since"
+  },
+  "ui": {
+    "drawer": {
+      "close": "Close drawer",
+      "closeMenu": "Close menu"
+    },
+    "modal": {
+      "close": "Close modal"
+    },
+    "error": {
+      "dismiss": "Dismiss error"
+    },
+    "navigation": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home"
+    },
+    "loadingSpinner": "Loading spinner"
   }
 }

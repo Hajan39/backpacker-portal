@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -24,6 +25,7 @@ export function InitiateTransferModal({
   const [isOpen, setIsOpen] = useState(false);
   const [buyerEmail, setBuyerEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const { t } = useTranslation();
   const { currentUser } = useAuth();
   const { showSuccess, showError } = useToast();
 
@@ -42,8 +44,11 @@ export function InitiateTransferModal({
       );
 
       showSuccess(
-        'Převod iniciován',
-        'Kupující byl notifikován o převodu vozidla.'
+        t('vehicles.transfer.initiate.successTitle', 'Transfer Initiated'),
+        t(
+          'vehicles.transfer.initiate.successMessage',
+          'Buyer has been notified about the vehicle transfer.'
+        )
       );
 
       setBuyerEmail('');
@@ -52,10 +57,13 @@ export function InitiateTransferModal({
     } catch (error) {
       console.error('Failed to initiate transfer:', error);
       showError(
-        'Chyba',
+        t('vehicles.transfer.initiate.errorTitle', 'Error'),
         error instanceof Error
           ? error.message
-          : 'Nepodařilo se iniciovat převod vozidla.'
+          : t(
+              'vehicles.transfer.initiate.errorMessage',
+              'Failed to initiate vehicle transfer.'
+            )
       );
     } finally {
       setIsLoading(false);
@@ -75,16 +83,19 @@ export function InitiateTransferModal({
         type="button"
         variant="outline"
       >
-        Zrušit
+        {t('vehicles.transfer.initiate.cancel', 'Cancel')}
       </Button>
       <Button
         disabled={isLoading}
         form="transfer-form"
         loading={isLoading}
-        loadingText="Iniciuji..."
+        loadingText={t(
+          'vehicles.transfer.initiate.initiating',
+          'Initiating...'
+        )}
         type="submit"
       >
-        Iniciovat převod
+        {t('vehicles.transfer.initiate.initiate', 'Initiate Transfer')}
       </Button>
     </div>
   );
@@ -107,12 +118,22 @@ export function InitiateTransferModal({
         footer={footer}
         onClose={handleClose}
         open={isOpen}
-        title="Iniciovat převod vozidla"
+        title={t(
+          'vehicles.transfer.initiate.title',
+          'Initiate Vehicle Transfer'
+        )}
       >
         <div className="space-y-4">
           <p className="text-gray-600">
-            Zadejte email kupujícího pro převod vozidla "{vehicle.title}".
-            Kupující bude notifikován a bude muset potvrdit převzetí.
+            {t(
+              'vehicles.transfer.initiate.description',
+              'Enter the buyer\'s email to transfer ownership of "{vehicleTitle}".',
+              { vehicleTitle: vehicle.title }
+            )}
+            {t(
+              'vehicles.transfer.initiate.descriptionNote',
+              'The buyer will be notified and will need to confirm the transfer.'
+            )}
           </p>
 
           <form

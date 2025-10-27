@@ -7,6 +7,7 @@ import {
   useContext,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import type {
   CreateJobData,
   Job,
@@ -61,6 +62,7 @@ export const useJobs = (): JobsContextType => {
 };
 
 export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
+  const { t } = useTranslation();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -73,24 +75,35 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
     console.error('Jobs context error:', err);
 
     if (err instanceof AuthorizationError) {
-      setError(`Nedostatečná oprávnění: ${err.message}`);
+      setError(
+        `${t('jobs.errors.insufficientPermissions', 'Insufficient permissions:')} ${err.message}`
+      );
     } else if (err instanceof Error) {
       const jobsError = err as JobsServiceError;
       switch (jobsError.code) {
         case 'NOT_FOUND':
-          setError('Pracovní nabídka nebyla nalezena');
+          setError(t('jobs.errors.jobNotFound', 'Job posting not found'));
           break;
         case 'UNAUTHORIZED':
-          setError('Pro tuto akci nemáte oprávnění');
+          setError(
+            t(
+              'jobs.errors.noPermission',
+              "You don't have permission for this action"
+            )
+          );
           break;
         case 'VALIDATION_ERROR':
-          setError('Neplatná data');
+          setError(t('jobs.errors.invalidData', 'Invalid data'));
           break;
         default:
-          setError('Došlo k neočekávané chybě');
+          setError(
+            t('jobs.errors.unexpectedError', 'An unexpected error occurred')
+          );
       }
     } else {
-      setError('Došlo k neočekávané chybě');
+      setError(
+        t('jobs.errors.unexpectedError', 'An unexpected error occurred')
+      );
     }
   }, []);
 

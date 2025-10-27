@@ -1,7 +1,7 @@
 import { useAuth } from '@contexts/auth/auth-context';
 import { Chrome } from 'lucide-react';
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/utils/i18n-helpers';
 import { useAppForm } from '../form-context';
 
 type RegisterFormProps = {
