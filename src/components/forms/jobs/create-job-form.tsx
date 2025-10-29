@@ -31,15 +31,14 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
   const form = useAppForm({
     defaultValues: {
       title: '',
-      location: '',
       company: '',
       salary: '',
       description: '',
-      category: '',
-      duration: '',
+      category: 'OTHER',
+      duration: 'FULL_TIME',
       accommodation: false,
-      tags: [],
-    } as CreateJobData,
+      tags: [] as string[],
+    } as unknown as CreateJobData,
     onSubmit: async ({ value }) => {
       await handleSubmit(value);
     },
@@ -60,7 +59,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
         description: sanitizeText(value.description, { maxLength: 1000 }),
         category: sanitizeText(value.category, { maxLength: 1000 }),
         duration: sanitizeText(value.duration, { maxLength: 1000 }),
-        tags: value.tags.map((tag) => sanitizeText(tag, { maxLength: 50 })),
+        tags: value.tags?.map((tag) => sanitizeText(tag, { maxLength: 50 })) || [],
       };
 
       await createJob(sanitizedData, currentUser, profile);

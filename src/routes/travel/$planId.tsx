@@ -4,7 +4,7 @@ import TravelBasicsForm from '@forms/travel/travel-basics-form';
 import TravelItineraryForm from '@forms/travel/travel-itinerary-form';
 import TravelParticipantsForm from '@forms/travel/travel-participants-form';
 import { TravelService } from '@services/travel/travel-service';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import { useEffect, useMemo, useState } from 'react';
 import { PageLayout } from '@/components/common/page-layout';
@@ -19,12 +19,12 @@ export const Route = createFileRoute('/travel/$planId')({
 function TravelPlanDetail() {
   const { planId } = Route.useParams();
   const { currentUser } = useAuth();
-  const navigate = useNavigate();
+  const navigate = Route.useNavigate();
   const [plan, setPlan] = useState<TravelPlan | null>(null);
   const [loading, setLoading] = useState(false);
   const [title, setTitle] = useState('');
   const [notes, setNotes] = useState('');
-  const [itinerary, setItinerary] = useState<TravelItineraryItem[]>([]);
+  const [itinerary, setItinerary] = useState<TravelPlan['itinerary']>([]);
   const [visibility, setVisibility] = useState<'PRIVATE' | 'PUBLIC'>('PRIVATE');
   const { openOrStartConversation } = useMessages();
   const [participants, setParticipants] = useState<
@@ -32,7 +32,7 @@ function TravelPlanDetail() {
   >({});
 
   const isOwner = useMemo(
-    () => plan && currentUser && plan.ownerId === currentUser.uid,
+    () => plan && currentUser && plan.owner_id === currentUser.id,
     [plan, currentUser]
   );
 
@@ -48,7 +48,7 @@ function TravelPlanDetail() {
           setItinerary(p.itinerary || []);
           setVisibility((p.visibility as 'PRIVATE' | 'PUBLIC') || 'PRIVATE');
           // Load participant profiles for nicer display
-          const ids = p.participantIds || [];
+          const ids = p.participant_ids || [];
           if (ids.length > 0) {
             const entries = await Promise.all(
               ids.map(async (id) => {
@@ -143,7 +143,7 @@ function TravelPlanDetail() {
             <div className="mb-3">
               <TravelItineraryForm
                 onSubmit={(item) => {
-                  setItinerary((prev) => [...prev, item]);
+                  setItinerary((prev) => [...(prev || []), item]);
                 }}
               />
               <div className="mt-2">
@@ -163,7 +163,7 @@ function TravelPlanDetail() {
               </div>
             </div>
           )}
-          {itinerary.length === 0 ? (
+          {itinerary && itinerary.length === 0 ? (
             <div className="text-gray-600">No items.</div>
           ) : (
             <div className="space-y-2">
@@ -180,7 +180,7 @@ function TravelPlanDetail() {
                     <Button
                       onClick={() =>
                         setItinerary((prev) =>
-                          prev.filter((x) => x.id !== it.id)
+                          prev?.filter((x: TravelItineraryItem) => x.id !== it.id)
                         )
                       }
                       variant="secondary"
@@ -201,11 +201,11 @@ function TravelPlanDetail() {
               <TravelParticipantsForm
                 onSubmit={async (participantId) => {
                   const list = Array.from(
-                    new Set([...(plan.participantIds || []), participantId])
+                    new Set([...(plan.participant_ids || []), participantId])
                   );
                   const updated = await TravelService.updatePlan(
                     plan.id,
-                    { participantIds: list },
+                    { participant_ids: list },
                     currentUser
                   );
                   setPlan(updated);
@@ -214,16 +214,16 @@ function TravelPlanDetail() {
             </div>
           )}
           <div className="space-y-2">
-            {(plan.participantIds || []).length === 0 ? (
+            {(plan.participant_ids || []).length === 0 ? (
               <div className="text-gray-600">No participants.</div>
             ) : (
-              (plan.participantIds || []).map((uid) => (
+              (plan.participant_ids || []).map((uid) => (
                 <div
                   className="flex items-center justify-between rounded border p-2 text-sm"
                   key={uid}
                 >
                   <span className="text-gray-800">
-                    {participants[uid]?.displayName ||
+                    {participants[uid]?.display_name ||
                       participants[uid]?.email ||
                       uid}
                   </span>
@@ -232,7 +232,7 @@ function TravelPlanDetail() {
                       onClick={() => {
                         void openOrStartConversation({
                           type: 'USER',
-                          participantIds: [uid],
+                          participant_ids: [uid],
                         });
                       }}
                       variant="outline"
@@ -242,12 +242,12 @@ function TravelPlanDetail() {
                     {isOwner && (
                       <Button
                         onClick={async () => {
-                          const list = (plan.participantIds || []).filter(
+                          const list = (plan.participant_ids || []).filter(
                             (x) => x !== uid
                           );
                           const updated = await TravelService.updatePlan(
                             plan.id,
-                            { participantIds: list },
+                            { participant_ids: list },
                             currentUser
                           );
                           setPlan(updated);

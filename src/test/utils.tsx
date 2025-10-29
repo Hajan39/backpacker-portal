@@ -32,11 +32,11 @@ export const createMockFirebaseQuerySnapshot = (docs: unknown[]) => ({
 
 // Mock data factories
 export const createMockUser = (overrides = {}) => ({
-  uid: 'test-user-id',
+  id: 'test-user-id',
   email: 'test@example.com',
   displayName: 'Test User',
   photoURL: 'https://example.com/photo.jpg',
-  emailVerified: false,
+  email_confirmed_at: null,
   isAnonymous: false,
   metadata: {
     creationTime: '2023-01-01T00:00:00.000Z',
@@ -89,8 +89,8 @@ export const createMockVehicle = (overrides = {}) => ({
 export const createMockUserProfile = (overrides = {}) => ({
   id: 'test-profile-id',
   displayName: 'Test User',
-  firstName: 'Test',
-  lastName: 'User',
+  first_name: 'Test',
+  last_name: 'User',
   bio: 'Test bio',
   location: 'Test Location',
   nationality: 'Test Nationality',

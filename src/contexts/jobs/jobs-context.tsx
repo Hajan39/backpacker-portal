@@ -1,12 +1,12 @@
-import { JobsService } from '@services/jobs/jobs-service';
-import type { User } from 'firebase/auth';
+import { JobsService } from '@services/jobs/jobs-service'
+import type { User } from '@supabase/supabase-js'
 import {
   createContext,
   type ReactNode,
   useCallback,
   useContext,
   useState,
-} from 'react';
+} from 'react'
 import { useTranslation } from 'react-i18next';
 import type {
   CreateJobData,
@@ -71,52 +71,58 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
     setError(null);
   }, []);
 
-  const handleError = useCallback((err: unknown) => {
-    console.error('Jobs context error:', err);
+  const handleError = useCallback(
+    (err: unknown) => {
+      console.error('Jobs context error:', err)
 
-    if (err instanceof AuthorizationError) {
-      setError(
-        `${t('jobs.errors.insufficientPermissions', 'Insufficient permissions:')} ${err.message}`
-      );
-    } else if (err instanceof Error) {
-      const jobsError = err as JobsServiceError;
-      switch (jobsError.code) {
-        case 'NOT_FOUND':
-          setError(t('jobs.errors.jobNotFound', 'Job posting not found'));
-          break;
-        case 'UNAUTHORIZED':
-          setError(
-            t(
-              'jobs.errors.noPermission',
-              "You don't have permission for this action"
+      if (err instanceof AuthorizationError) {
+        setError(
+          `${t('jobs.errors.insufficientPermissions', 'Insufficient permissions:')} ${err.message}`,
+        )
+      } else if (err instanceof Error) {
+        const jobsError = err as JobsServiceError
+        switch (jobsError.code) {
+          case 'NOT_FOUND':
+            setError(t('jobs.errors.jobNotFound', 'Job posting not found'))
+            break
+          case 'UNAUTHORIZED':
+            setError(
+              t(
+                'jobs.errors.noPermission',
+                "You don't have permission for this action",
+              ),
             )
-          );
-          break;
-        case 'VALIDATION_ERROR':
-          setError(t('jobs.errors.invalidData', 'Invalid data'));
-          break;
-        default:
-          setError(
-            t('jobs.errors.unexpectedError', 'An unexpected error occurred')
-          );
+            break
+          case 'VALIDATION_ERROR':
+            setError(t('jobs.errors.invalidData', 'Invalid data'))
+            break
+          default:
+            setError(
+              t('jobs.errors.unexpectedError', 'An unexpected error occurred'),
+            )
+        }
+      } else {
+        setError(
+          t('jobs.errors.unexpectedError', 'An unexpected error occurred'),
+        )
       }
-    } else {
-      setError(
-        t('jobs.errors.unexpectedError', 'An unexpected error occurred')
-      );
-    }
-  }, []);
+    },
+    [t],
+  )
 
   // Read operations (public access)
   const getAllJobs = useCallback(
     async (filters?: JobFilters) => {
+      console.log('[JobsContext] getAllJobs called with filters:', filters);
       setLoading(true);
       setError(null);
 
       try {
         const fetchedJobs = await JobsService.getAllJobs(filters);
+        console.log('[JobsContext] Fetched jobs:', fetchedJobs.length);
         setJobs(fetchedJobs);
       } catch (err) {
+        console.error('[JobsContext] Error fetching jobs:', err);
         handleError(err);
       } finally {
         setLoading(false);

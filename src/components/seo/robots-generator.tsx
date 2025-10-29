@@ -40,7 +40,6 @@ export const RobotsGenerator: React.FC<RobotsGeneratorProps> = ({
         '/search?',
         '/login',
         '/register',
-        '/profile',
         '/settings',
         '/messages',
         '/my-jobs',

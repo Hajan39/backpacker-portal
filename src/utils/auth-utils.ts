@@ -1,5 +1,5 @@
-import type { User } from 'firebase/auth';
-import type { UserProfile, UserRole } from '@/types/user';
+import type { User } from '@supabase/supabase-js'
+import type { UserProfile, UserRole } from '@/types/user'
 
 /**
  * Role checking utilities for authorization
@@ -46,7 +46,7 @@ export const hasAnyRole = (
     return true;
   }
 
-  return roles.includes(userProfile.role);
+  return roles.includes(userProfile.role as UserRole);
 };
 
 /**

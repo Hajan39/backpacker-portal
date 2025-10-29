@@ -1,25 +1,25 @@
-import type { User } from 'firebase/auth';
+import type { User } from '@supabase/supabase-js'
 
-export interface AuthUser extends User {
+export type AuthUser = User & {
   // Additional user properties can be added here
 }
 
 export type LoginFormData = {
-  email: string;
-  password: string;
-};
+  email: string
+  password: string
+}
 
 export type RegisterFormData = {
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
+  email: string
+  password: string
+  confirmPassword: string
+}
 
 export type AuthContextType = {
-  currentUser: User | null;
-  loading: boolean;
-  signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<void>;
-  signInWithGoogle: () => Promise<void>;
-  logout: () => Promise<void>;
-};
+  currentUser: User | null
+  loading: boolean
+  signIn: (email: string, password: string) => Promise<void>
+  signUp: (email: string, password: string) => Promise<void>
+  signInWithGoogle: () => Promise<void>
+  logout: () => Promise<void>
+}

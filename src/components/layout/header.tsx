@@ -8,9 +8,9 @@ import { Link } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import {
   Bell,
-  Bookmark,
   Briefcase,
   Car,
+  Globe,
   Home,
   Info,
   LogIn,
@@ -28,6 +28,8 @@ import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { canAccessMessenger } from '@/utils/auth-utils';
+import { getUserDisplayName } from '@/utils/user-utils';
+import LanguageModal from './language-modal';
 import Navigation from './navigation';
 import NotificationsBell from './notifications-bell';
 
@@ -41,6 +43,7 @@ const Header: React.FC = () => {
   >('login');
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [showLanguageModal, setShowLanguageModal] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
   // Close user menu when clicking outside
@@ -92,7 +95,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="border-primary-200 border-b bg-white/90 shadow-sm backdrop-blur supports-backdrop-filter:bg-white/70">
+      <header className="sticky top-0 z-50 border-primary-200 border-b bg-white shadow-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Left: Logo and Brand */}
@@ -124,7 +127,7 @@ const Header: React.FC = () => {
                 {currentUser && canAccessMessenger(currentUser) && (
                   <Link
                     className="relative inline-flex items-center"
-                    to="/user/messages"
+                    to="/me/messages"
                   >
                     <svg
                       className="h-6 w-6 text-gray-600 hover:text-gray-800"
@@ -154,25 +157,35 @@ const Header: React.FC = () => {
                   </Link>
                 )}
                 {/* Language Switcher */}
-                <div>
-                  <label className="sr-only" htmlFor="language-select">
-                    {'Language'}
-                  </label>
-                  <select
-                    aria-label="Language selector"
-                    className="rounded-md border border-primary-300 bg-white px-3 py-1 text-sm hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    id="language-select"
-                    onChange={(e) => changeLanguage(e.target.value)}
-                    value={i18n.language}
-                  >
-                    <option value="en">
-                      {t('languages.english', 'English')}
-                    </option>
-                    <option value="cs">
-                      {t('languages.czech', 'Čeština')}
-                    </option>
-                  </select>
-                </div>
+                <button
+                  onClick={() => setShowLanguageModal(true)}
+                  className="group relative flex items-center space-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm transition-all duration-200 hover:border-primary-300 hover:bg-primary-50 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  aria-label="Language selector"
+                >
+                  <div className="flex items-center space-x-2">
+                    <span className="text-lg transition-transform duration-200 group-hover:scale-110">
+                      {i18n.language === 'en' ? '🇬🇧' :
+                        i18n.language === 'cs' ? '🇨🇿' :
+                          i18n.language === 'es' ? '🇪🇸' :
+                            i18n.language === 'de' ? '🇩🇪' :
+                              i18n.language === 'fr' ? '🇫🇷' :
+                                i18n.language === 'it' ? '🇮🇹' :
+                                  i18n.language === 'pt' ? '🇵🇹' :
+                                    i18n.language === 'pl' ? '🇵🇱' : '🌐'}
+                    </span>
+                    <span className="hidden font-medium text-gray-700 sm:inline">
+                      {i18n.language === 'en' ? 'EN' :
+                        i18n.language === 'cs' ? 'CS' :
+                          i18n.language === 'es' ? 'ES' :
+                            i18n.language === 'de' ? 'DE' :
+                              i18n.language === 'fr' ? 'FR' :
+                                i18n.language === 'it' ? 'IT' :
+                                  i18n.language === 'pt' ? 'PT' :
+                                    i18n.language === 'pl' ? 'PL' : 'LANG'}
+                    </span>
+                    <Globe className="h-3 w-3 text-gray-400 transition-colors duration-200 group-hover:text-primary-500" />
+                  </div>
+                </button>
 
                 {/* Auth Section */}
                 {currentUser ? (
@@ -182,12 +195,21 @@ const Header: React.FC = () => {
                       onClick={() => setShowUserMenu(!showUserMenu)}
                       type="button"
                     >
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-200 ring-1 ring-primary-300">
-                        <span className="font-medium text-primary-800 text-xs">
-                          {currentUser.displayName?.charAt(0).toUpperCase() ||
-                            currentUser.email?.charAt(0).toUpperCase()}
-                        </span>
-                      </div>
+                      {/* Avatar - Google picture or initials */}
+                      {currentUser.user_metadata?.avatar_url ? (
+                        <img
+                          alt="User avatar"
+                          className="h-8 w-8 rounded-full ring-1 ring-primary-300 object-cover"
+                          src={currentUser.user_metadata.avatar_url}
+                        />
+                      ) : (
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-200 ring-1 ring-primary-300">
+                          <span className="font-medium text-primary-800 text-xs">
+                            {getUserDisplayName(currentUser)?.charAt(0).toUpperCase() ||
+                              currentUser.email?.charAt(0).toUpperCase()}
+                          </span>
+                        </div>
+                      )}
                       <svg
                         className={`h-4 w-4 transition-transform ${showUserMenu ? 'rotate-180' : ''}`}
                         fill="none"
@@ -206,10 +228,10 @@ const Header: React.FC = () => {
 
                     {/* User Dropdown Menu */}
                     {showUserMenu && (
-                      <div className="absolute top-full right-0 z-50 mt-2 w-56 rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
+                      <div className="absolute top-full right-0 z-[100] mt-2 w-56 rounded-md bg-white py-1 shadow-xl ring-1 ring-black ring-opacity-5 border border-gray-200">
                         <div className="border-gray-100 border-b px-4 py-3">
                           <p className="font-medium text-gray-900 text-sm">
-                            {currentUser.displayName || t('user.profile')}
+                            {getUserDisplayName(currentUser) || t('user.profile')}
                           </p>
                           <p className="truncate text-gray-500 text-sm">
                             {currentUser.email}
@@ -219,7 +241,7 @@ const Header: React.FC = () => {
                         <Link
                           className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                           onClick={() => setShowUserMenu(false)}
-                          to="/user/profile"
+                          to="/me/profile"
                         >
                           <div className="flex items-center space-x-2">
                             <svg
@@ -242,7 +264,7 @@ const Header: React.FC = () => {
                         <Link
                           className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                           onClick={() => setShowUserMenu(false)}
-                          to="/marketplace/jobs/my"
+                          to="/me/jobs"
                         >
                           <div className="flex items-center space-x-2">
                             <svg
@@ -266,7 +288,7 @@ const Header: React.FC = () => {
                         <Link
                           className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                           onClick={() => setShowUserMenu(false)}
-                          to="/marketplace/vehicles/my"
+                          to="/me/listings"
                         >
                           <div className="flex items-center space-x-2">
                             <svg
@@ -275,7 +297,7 @@ const Header: React.FC = () => {
                               stroke="currentColor"
                               viewBox="0 0 24 24"
                             >
-                              <title>My vehicles</title>
+                              <title>My listings</title>
                               <path
                                 d="M3 13l2-5h14l2 5M5 13h14M7 16h10M7 16l-2 3M17 16l2 3"
                                 strokeLinecap="round"
@@ -284,7 +306,7 @@ const Header: React.FC = () => {
                               />
                             </svg>
                             <span>
-                              {t('navigation.myVehicles', 'My vehicles')}
+                              {t('navigation.myListings', 'My listings')}
                             </span>
                           </div>
                         </Link>
@@ -318,7 +340,7 @@ const Header: React.FC = () => {
                         <Link
                           className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                           onClick={() => setShowUserMenu(false)}
-                          to="/user/settings"
+                          to="/me/settings"
                         >
                           <div className="flex items-center space-x-2">
                             <svg
@@ -544,7 +566,7 @@ const Header: React.FC = () => {
                         <Link
                           className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                           onClick={() => setIsMobileMenuOpen(false)}
-                          to="/profile"
+                          to="/me/profile"
                         >
                           <User className="mr-3 h-4 w-4" />
                           {t('navigation.profile', 'Profil')}
@@ -552,7 +574,7 @@ const Header: React.FC = () => {
                         <Link
                           className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                           onClick={() => setIsMobileMenuOpen(false)}
-                          to="/profile/settings"
+                          to="/me/settings"
                         >
                           <Settings className="mr-3 h-4 w-4" />
                           {t('navigation.settings', 'Nastavení')}
@@ -560,15 +582,7 @@ const Header: React.FC = () => {
                         <Link
                           className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                           onClick={() => setIsMobileMenuOpen(false)}
-                          to="/profile/bookmarks"
-                        >
-                          <Bookmark className="mr-3 h-4 w-4" />
-                          {t('navigation.bookmarks', 'Záložky')}
-                        </Link>
-                        <Link
-                          className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          to="/profile/messages"
+                          to="/me/messages"
                         >
                           <MessageCircle className="mr-3 h-4 w-4" />
                           {t('navigation.messages', 'Zprávy')}
@@ -576,7 +590,7 @@ const Header: React.FC = () => {
                         <Link
                           className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                           onClick={() => setIsMobileMenuOpen(false)}
-                          to="/profile/notifications"
+                          to="/me/notifications"
                         >
                           <Bell className="mr-3 h-4 w-4" />
                           {t('navigation.notifications', 'Notifikace')}
@@ -623,36 +637,42 @@ const Header: React.FC = () => {
                     <h3 className="mb-3 font-medium text-gray-500 text-sm uppercase tracking-wide">
                       {t('navigation.language', 'Jazyk')}
                     </h3>
-                    <div className="flex space-x-2">
-                      <button
-                        className={`flex-1 rounded-lg px-3 py-2 font-medium text-sm transition-colors ${
-                          currentLanguage === 'cs'
-                            ? 'bg-primary-100 text-primary-700'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                        }`}
-                        onClick={() => {
-                          changeLanguage('cs');
-                          setIsMobileMenuOpen(false);
-                        }}
-                        type="button"
-                      >
-                        🇨🇿 {t('languages.czech', 'Čeština')}
-                      </button>
-                      <button
-                        className={`flex-1 rounded-lg px-3 py-2 font-medium text-sm transition-colors ${
-                          currentLanguage === 'en'
-                            ? 'bg-primary-100 text-primary-700'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                        }`}
-                        onClick={() => {
-                          changeLanguage('en');
-                          setIsMobileMenuOpen(false);
-                        }}
-                        type="button"
-                      >
-                        🇬🇧 English
-                      </button>
-                    </div>
+                    <button
+                      onClick={() => {
+                        setShowLanguageModal(true);
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className="group w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-left transition-all duration-200 hover:border-primary-300 hover:bg-primary-50 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    >
+                      <div className="flex items-center space-x-3">
+                        <span className="text-xl transition-transform duration-200 group-hover:scale-110">
+                          {currentLanguage === 'en' ? '🇬🇧' :
+                            currentLanguage === 'cs' ? '🇨🇿' :
+                              currentLanguage === 'es' ? '🇪🇸' :
+                                currentLanguage === 'de' ? '🇩🇪' :
+                                  currentLanguage === 'fr' ? '🇫🇷' :
+                                    currentLanguage === 'it' ? '🇮🇹' :
+                                      currentLanguage === 'pt' ? '🇵🇹' :
+                                        currentLanguage === 'pl' ? '🇵🇱' : '🌐'}
+                        </span>
+                        <div className="flex-1">
+                          <div className="font-medium text-gray-900">
+                            {currentLanguage === 'en' ? 'English' :
+                              currentLanguage === 'cs' ? 'Čeština' :
+                                currentLanguage === 'es' ? 'Español' :
+                                  currentLanguage === 'de' ? 'Deutsch' :
+                                    currentLanguage === 'fr' ? 'Français' :
+                                      currentLanguage === 'it' ? 'Italiano' :
+                                        currentLanguage === 'pt' ? 'Português' :
+                                          currentLanguage === 'pl' ? 'Polski' : 'Select Language'}
+                          </div>
+                          <div className="text-sm text-gray-500">
+                            {t('navigation.language', 'Language')}
+                          </div>
+                        </div>
+                        <Globe className="h-4 w-4 text-gray-400 transition-colors duration-200 group-hover:text-primary-500" />
+                      </div>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -713,6 +733,14 @@ const Header: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Language Modal */}
+      <LanguageModal
+        isOpen={showLanguageModal}
+        onClose={() => setShowLanguageModal(false)}
+        currentLanguage={i18n.language}
+        onLanguageChange={changeLanguage}
+      />
     </>
   );
 };

@@ -57,7 +57,7 @@ const MyJobsPage: React.FC = () => {
             </h1>
             <Link
               className="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
-              to="/marketplace/jobs/create"
+              to="/me/jobs/create"
             >
               {t('jobs.create.new', 'Create Offer')}
             </Link>
@@ -81,7 +81,7 @@ const MyJobsPage: React.FC = () => {
                     <Link
                       className="inline-flex items-center rounded-md bg-gray-100 px-3 py-1.5 text-gray-800 text-sm hover:bg-gray-200"
                       params={{ jobId: job.id }}
-                      to="/marketplace/jobs/$jobId"
+                      to="/me/jobs/$jobId"
                     >
                       {t('jobs.viewDetails')}
                     </Link>

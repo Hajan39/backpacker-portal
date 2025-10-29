@@ -5,12 +5,12 @@ import { useNavigate } from '@tanstack/react-router';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route } from '@/routes/marketplace/jobs_/$jobId/edit';
 import type { Job } from '@/types/jobs';
 import { hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../../common/error-message';
 import EditJobForm from '../../forms/jobs/edit-job-form';
 import { CreateJobPageSEO } from '../../seo/seo-wrapper';
+import { Route } from '../../../routes/me/jobs.$id';
 
 const EditJobPage: React.FC = () => {
   const { t } = useTranslation();
@@ -18,7 +18,7 @@ const EditJobPage: React.FC = () => {
   const { currentUser } = useAuth();
   const { profile, loading: profileLoading } = useUser();
   const { getJobById } = useJobs();
-  const { jobId } = Route.useParams();
+  const { id: jobId } = Route.useParams();
 
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true);
@@ -44,11 +44,11 @@ const EditJobPage: React.FC = () => {
   }, [jobId, getJobById]);
 
   const handleSuccess = () => {
-    navigate({ to: '/marketplace/jobs' });
+    navigate({ to: '/me/jobs' });
   };
 
   const handleCancel = () => {
-    navigate({ to: '/marketplace/jobs' });
+    navigate({ to: '/me/jobs' });
   };
 
   if (isLoading) {
@@ -121,7 +121,7 @@ const EditJobPage: React.FC = () => {
     );
   }
 
-  if (job.authorId !== currentUser.uid) {
+  if (job.author_id !== currentUser.id) {
     return (
       <CreateJobPageSEO>
         <div className="min-h-screen bg-gray-50 py-8">

@@ -10,10 +10,18 @@ import {
 import type {
   CreateUserProfileData,
   UpdateUserProfileData,
-  UserContextType,
   UserProfile,
 } from '@/types/user';
 import { useAuth } from '../auth/auth-context';
+
+type UserContextType = {
+  profile: UserProfile | null;
+  loading: boolean;
+  createProfile: (data: CreateUserProfileData) => Promise<void>;
+  updateProfile: (data: UpdateUserProfileData) => Promise<void>;
+  deleteProfile: () => Promise<void>;
+  refreshProfile: () => Promise<void>;
+};
 
 type UserProviderProps = {
   children: ReactNode;
@@ -41,7 +49,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
     setLoading(true);
     try {
-      const userProfile = await UserService.getProfile(currentUser.uid);
+      const userProfile = await UserService.getProfile(currentUser.id);
       setProfile(userProfile);
     } catch (error) {
       console.error('Failed to load user profile:', error);
@@ -84,7 +92,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     try {
       // UserService.updateProfile now returns the updated profile
       const updatedProfile = await UserService.updateProfile(
-        currentUser.uid,
+        currentUser.id,
         data
       );
       setProfile(updatedProfile);
@@ -103,7 +111,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
     setLoading(true);
     try {
-      await UserService.deleteProfile(currentUser.uid);
+      await UserService.deleteProfile(currentUser.id);
       setProfile(null);
     } catch (error) {
       console.error('Failed to delete user profile:', error);

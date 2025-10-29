@@ -1,57 +1,24 @@
-import type { User } from 'firebase/auth';
-import {
-  addDoc,
-  collection,
-  type DocumentData,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  orderBy,
-  type QueryDocumentSnapshot,
-  query,
-  serverTimestamp,
-  type UpdateData,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
-import { db } from '@/settings/firebase';
+import type { User } from '@supabase/supabase-js'
+import { supabase } from '@/settings/supabase'
 import type {
   CreateJobData,
   Job,
-  JobFilters,
   JobsServiceError,
   UpdateJobData,
-} from '@/types/jobs';
-import type { UserProfile } from '@/types/user';
+  Application,
+  CreateApplicationData,
+  ApplicationWithDetails,
+  JobFilters,
+} from '@/types/jobs'
+import type { UserProfile } from '@/types/user'
 import {
   AuthorizationError,
   requireAuthentication,
   requireRole,
-} from '@/utils/auth-utils';
+} from '@/utils/auth-utils'
 
 /**
- * Firestore collection names
- */
-const COLLECTIONS = {
-  JOBS: 'jobs',
-  USERS: 'users',
-} as const;
-
-/**
- * Convert Firestore document to Job object
- */
-const firestoreToJob = (
-  doc: QueryDocumentSnapshot<DocumentData, DocumentData>
-): Job => {
-  return {
-    id: doc.id,
-    ...(doc.data() as Omit<Job, 'id'>),
-  };
-};
-
-/**
- * Jobs Service with role-based access control and Firestore integration
+ * Jobs Service with role-based access control and Supabase integration
  * - Read operations (getAllJobs, getJobById) - available to all users
  * - Write operations (createJob, updateJob, deleteJob) - requires JOB_POSTER role
  */
@@ -61,85 +28,71 @@ export const JobsService = {
    */
   async getMyJobs(currentUser: User | null): Promise<Job[]> {
     try {
-      requireAuthentication(currentUser);
+      requireAuthentication(currentUser)
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required');
+        throw new AuthorizationError('Authentication required')
       }
-      const jobsCollection = collection(db, COLLECTIONS.JOBS);
-      const jobsQuery = query(
-        jobsCollection,
-        where('authorId', '==', currentUser.uid)
-      );
-      const snapshot = await getDocs(jobsQuery);
-      const jobs: Job[] = snapshot.docs.map(firestoreToJob);
-      // sort by createdAt desc if present
-      return jobs.sort((a, b) => {
-        const aTime =
-          (
-            a.createdAt as unknown as { toMillis?: () => number }
-          )?.toMillis?.() ?? 0;
-        const bTime =
-          (
-            b.createdAt as unknown as { toMillis?: () => number }
-          )?.toMillis?.() ?? 0;
-        return bTime - aTime;
-      });
+
+      const { data, error } = await supabase
+        .from('jobs')
+        .select('*')
+        .eq('author_id', currentUser.id)
+        .order('created_at', { ascending: false })
+
+      if (error) {
+        throw new Error(`Failed to fetch jobs: ${error.message}`)
+      }
+
+      return data as Job[]
     } catch (error) {
-      console.error('Error fetching my jobs from Firestore:', error);
-      throw error;
+      console.error('Error fetching my jobs:', error)
+      throw error
     }
   },
+
   /**
    * Get all jobs with optional filters (PUBLIC ACCESS)
    */
   async getAllJobs(filters?: JobFilters): Promise<Job[]> {
     try {
-      console.log('Getting jobs from Firestore with filters:', filters);
+      console.log('Getting jobs with filters:', filters)
 
-      const jobsCollection = collection(db, COLLECTIONS.JOBS);
-      let jobsQuery = query(jobsCollection, orderBy('createdAt', 'desc'));
+      let query = supabase
+        .from('jobs')
+        .select('*')
+        .order('created_at', { ascending: false })
 
       // Apply filters
       if (filters?.category) {
-        jobsQuery = query(jobsQuery, where('category', '==', filters.category));
+        query = query.ilike('category', `%${filters.category}%`)
       }
       if (filters?.location) {
-        jobsQuery = query(jobsQuery, where('location', '>=', filters.location));
+        query = query.ilike('location', `%${filters.location}%`)
       }
       if (filters?.accommodation !== undefined) {
-        jobsQuery = query(
-          jobsQuery,
-          where('accommodation', '==', filters.accommodation)
-        );
+        query = query.eq('accommodation', filters.accommodation as boolean)
       }
-
-      const querySnapshot = await getDocs(jobsQuery);
-      const jobs: Job[] = querySnapshot.docs.map(firestoreToJob);
-
-      // Client-side filtering for complex queries
-      let filteredJobs = jobs;
-
-      if (filters?.search) {
-        const searchTerm = filters.search.toLowerCase();
-        filteredJobs = jobs.filter(
-          (job) =>
-            job.title.toLowerCase().includes(searchTerm) ||
-            job.location.toLowerCase().includes(searchTerm) ||
-            job.company.toLowerCase().includes(searchTerm) ||
-            job.description.toLowerCase().includes(searchTerm)
-        );
-      }
-
       if (filters?.duration) {
-        filteredJobs = filteredJobs.filter(
-          (job) => filters.duration && job.duration.includes(filters.duration)
-        );
+        query = query.eq('duration', filters.duration)
+      }
+      if (filters?.title) {
+        // Full-text search across multiple fields
+        const searchTerm = filters.title.toLowerCase()
+        query = query.or(
+          `title.ilike.%${searchTerm}%,location.ilike.%${searchTerm}%,company.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%`,
+        )
       }
 
-      return filteredJobs;
+      const { data, error } = await query
+
+      if (error) {
+        throw new Error(`Failed to fetch jobs: ${error.message}`)
+      }
+
+      return data as Job[]
     } catch (error) {
-      console.error('Error fetching jobs from Firestore:', error);
-      throw error;
+      console.error('Error fetching jobs:', error)
+      throw error
     }
   },
 
@@ -148,44 +101,45 @@ export const JobsService = {
    */
   async getJobById(id: string): Promise<Job | null> {
     try {
-      console.log('Getting job by ID from Firestore:', id);
+      console.log('Getting job by ID:', id)
 
-      const jobDoc = doc(db, COLLECTIONS.JOBS, id);
-      const docSnapshot = await getDoc(jobDoc);
+      const { data, error } = await supabase
+        .from('jobs')
+        .select('*')
+        .eq('id', id)
+        .single()
 
-      if (!docSnapshot.exists()) {
-        return null;
+      if (error) {
+        if (error.code === 'PGRST116') {
+          return null
+        }
+        throw new Error(`Failed to fetch job: ${error.message}`)
       }
 
-      return firestoreToJob(docSnapshot);
+      return data as Job
     } catch (error) {
-      console.error('Error fetching job from Firestore:', error);
-      throw error;
+      console.error('Error fetching job:', error)
+      throw error
     }
   },
 
   /**
    * Search jobs by query (PUBLIC ACCESS)
    */
-  async searchJobs(queryString: string, filters?: JobFilters): Promise<Job[]> {
+    async searchJobs(queryString: string, filters?: JobFilters): Promise<Job[]> {
     try {
-      console.log(
-        'Searching jobs in Firestore:',
-        queryString,
-        'with filters:',
-        filters
-      );
+      console.log('Searching jobs:', queryString, 'with filters:', filters)
 
       // Use getAllJobs with search filter
       const searchFilters: JobFilters = {
+        title: queryString,
         ...filters,
-        search: queryString,
-      };
+      }
 
-      return await this.getAllJobs(searchFilters);
+      return await this.getAllJobs(searchFilters )
     } catch (error) {
-      console.error('Error searching jobs in Firestore:', error);
-      throw error;
+      console.error('Error searching jobs:', error)
+      throw error
     }
   },
 
@@ -195,49 +149,46 @@ export const JobsService = {
   async createJob(
     jobData: CreateJobData,
     currentUser: User | null,
-    userProfile: UserProfile | null
+    userProfile: UserProfile | null,
   ): Promise<Job> {
     try {
       // Check authentication
-      requireAuthentication(currentUser);
+      requireAuthentication(currentUser)
 
       // Check authorization
-      requireRole(userProfile, 'JOB_POSTER');
+      requireRole(userProfile, 'JOB_POSTER')
 
-      console.log('Creating job in Firestore:', jobData);
-
-      const jobsCollection = collection(db, COLLECTIONS.JOBS);
-
-      // Prepare data for Firestore
-      const firestoreData = {
-        title: jobData.title,
-        location: jobData.location,
-        company: jobData.company,
-        salary: jobData.salary,
-        description: jobData.description,
-        category: jobData.category,
-        duration: jobData.duration,
-        accommodation: jobData.accommodation,
-        tags: jobData.tags || [],
-        authorId: currentUser?.uid,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      };
-
-      // Add document to Firestore
-      const docRef = await addDoc(jobsCollection, firestoreData);
-
-      // Get the created document to return it
-      const createdDoc = await getDoc(docRef);
-
-      if (!createdDoc.exists()) {
-        throw new Error('Failed to create job');
+      if (!currentUser) {
+        throw new AuthorizationError('Authentication required')
       }
 
-      return firestoreToJob(createdDoc);
+      console.log('Creating job:', jobData)
+
+      const { data, error } = await supabase
+        .from('jobs')
+        .insert({
+          title: jobData.title,
+          location: jobData.location,
+          company: jobData.company,
+          salary: jobData.salary,
+          description: jobData.description,
+          category: jobData.category,
+          duration: jobData.duration,
+          accommodation: jobData.accommodation,
+          tags: jobData.tags || [],
+          author_id: currentUser.id,
+        })
+        .select()
+        .single()
+
+      if (error) {
+        throw new Error(`Failed to create job: ${error.message}`)
+      }
+
+      return data as Job
     } catch (error) {
-      console.error('Error creating job in Firestore:', error);
-      throw error;
+      console.error('Error creating job:', error)
+      throw error
     }
   },
 
@@ -248,88 +199,82 @@ export const JobsService = {
     jobId: string,
     updateData: UpdateJobData,
     currentUser: User | null,
-    userProfile: UserProfile | null
+    userProfile: UserProfile | null,
   ): Promise<Job> {
     try {
       // Check authentication
-      requireAuthentication(currentUser);
+      requireAuthentication(currentUser)
 
       // Check authorization
-      requireRole(userProfile, 'JOB_POSTER');
+      requireRole(userProfile, 'JOB_POSTER')
+
+      if (!currentUser) {
+        throw new AuthorizationError('Authentication required')
+      }
 
       // Get existing job
-      const existingJob = await this.getJobById(jobId);
+      const existingJob = await this.getJobById(jobId)
       if (!existingJob) {
-        const error = new Error('Job not found') as JobsServiceError;
-        error.code = 'NOT_FOUND';
-        throw error;
+        const error = new Error('Job not found') as JobsServiceError
+        error.code = 'NOT_FOUND'
+        throw error
       }
 
       // Check ownership (unless user is ADMIN)
       if (
         userProfile?.role !== 'ADMIN' &&
-        existingJob.authorId !== currentUser?.uid
+        existingJob.author_id !== currentUser.id
       ) {
-        throw new AuthorizationError('You can only edit jobs you created');
+        throw new AuthorizationError('You can only edit jobs you created')
       }
 
-      console.log(
-        'Updating job in Firestore:',
-        jobId,
-        'with data:',
-        updateData
-      );
+      console.log('Updating job:', jobId, 'with data:', updateData)
 
-      const jobDoc = doc(db, COLLECTIONS.JOBS, jobId);
-
-      // Prepare update data for Firestore
-      const firestoreUpdateData: UpdateData<Job> = {
-        updatedAt: serverTimestamp(),
-      };
-
-      // Only include fields that are being updated
+      // Build update object with snake_case keys
+      const supabaseUpdateData: Record<string, unknown> = {}
       if (updateData.title !== undefined) {
-        firestoreUpdateData.title = updateData.title;
+        supabaseUpdateData.title = updateData.title
       }
       if (updateData.location !== undefined) {
-        firestoreUpdateData.location = updateData.location;
+        supabaseUpdateData.location = updateData.location
       }
       if (updateData.company !== undefined) {
-        firestoreUpdateData.company = updateData.company;
+        supabaseUpdateData.company = updateData.company
       }
       if (updateData.salary !== undefined) {
-        firestoreUpdateData.salary = updateData.salary;
+        supabaseUpdateData.salary = updateData.salary
       }
       if (updateData.description !== undefined) {
-        firestoreUpdateData.description = updateData.description;
+        supabaseUpdateData.description = updateData.description
       }
       if (updateData.category !== undefined) {
-        firestoreUpdateData.category = updateData.category;
+        supabaseUpdateData.category = updateData.category
       }
       if (updateData.duration !== undefined) {
-        firestoreUpdateData.duration = updateData.duration;
+        supabaseUpdateData.duration = updateData.duration
       }
       if (updateData.accommodation !== undefined) {
-        firestoreUpdateData.accommodation = updateData.accommodation;
+        supabaseUpdateData.accommodation = updateData.accommodation
       }
       if (updateData.tags !== undefined) {
-        firestoreUpdateData.tags = updateData.tags;
+        supabaseUpdateData.tags = updateData.tags
       }
 
-      // Update document in Firestore
-      await updateDoc(jobDoc, firestoreUpdateData);
+      const { data, error } = await supabase
+        .from('jobs')
+        .update(supabaseUpdateData)
+        .eq('id', jobId)
+        .select()
+        .single()
 
-      // Get updated document
-      const updatedDoc = await getDoc(jobDoc);
-
-      if (!updatedDoc.exists()) {
-        throw new Error('Failed to update job');
+      if (error) {
+        throw new Error(`Failed to update job: ${error.message}`)
       }
 
-      return firestoreToJob(updatedDoc);
+      return data as Job
     } catch (error) {
-      console.error('Error updating job in Firestore:', error);
-      throw error;
+      console.error('Error updating job:', error)
+      throw error
     }
   },
 
@@ -339,40 +284,304 @@ export const JobsService = {
   async deleteJob(
     jobId: string,
     currentUser: User | null,
-    userProfile: UserProfile | null
+    userProfile: UserProfile | null,
   ): Promise<void> {
     try {
       // Check authentication
-      requireAuthentication(currentUser);
+      requireAuthentication(currentUser)
 
       // Check authorization
-      requireRole(userProfile, 'JOB_POSTER');
+      requireRole(userProfile, 'JOB_POSTER')
+
+      if (!currentUser) {
+        throw new AuthorizationError('Authentication required')
+      }
 
       // Get existing job
-      const existingJob = await this.getJobById(jobId);
+      const existingJob = await this.getJobById(jobId)
       if (!existingJob) {
-        const error = new Error('Job not found') as JobsServiceError;
-        error.code = 'NOT_FOUND';
-        throw error;
+        const error = new Error('Job not found') as JobsServiceError
+        error.code = 'NOT_FOUND'
+        throw error
       }
 
       // Check ownership (unless user is ADMIN)
       if (
         userProfile?.role !== 'ADMIN' &&
-        existingJob.authorId !== currentUser?.uid
+        existingJob.author_id !== currentUser.id
       ) {
-        throw new AuthorizationError('You can only delete jobs you created');
+        throw new AuthorizationError('You can only delete jobs you created')
       }
 
-      console.log('Deleting job from Firestore:', jobId);
+      console.log('Deleting job:', jobId)
 
-      const jobDoc = doc(db, COLLECTIONS.JOBS, jobId);
-      await deleteDoc(jobDoc);
+      const { error } = await supabase.from('jobs').delete().eq('id', jobId)
 
-      console.log('Job deleted successfully from Firestore');
+      if (error) {
+        throw new Error(`Failed to delete job: ${error.message}`)
+      }
+
+      console.log('Job deleted successfully')
     } catch (error) {
-      console.error('Error deleting job from Firestore:', error);
-      throw error;
+      console.error('Error deleting job:', error)
+      throw error
     }
   },
-};
+
+  // =====================================================
+  // JOB APPLICATIONS
+  // =====================================================
+
+  /**
+   * Apply for a job (REQUIRES AUTHENTICATION)
+   */
+  async applyForJob(
+    jobId: string,
+    applicationData: CreateApplicationData,
+    currentUser: User | null,
+  ): Promise<Application> {
+    try {
+      requireAuthentication(currentUser)
+
+      if (!currentUser) {
+        throw new AuthorizationError('Authentication required')
+      }
+
+      // Check if job exists
+      const job = await this.getJobById(jobId)
+      if (!job) {
+        const error = new Error('Job not found') as JobsServiceError
+        error.code = 'NOT_FOUND'
+        throw error
+      }
+
+      // Check if already applied
+      const existingApplication = await this.getApplicationByJobAndApplicant(
+        jobId,
+        currentUser.id,
+      )
+      if (existingApplication) {
+        throw new Error('You have already applied for this job')
+      }
+
+      console.log('Applying for job:', jobId)
+
+      const { data, error } = await supabase
+        .from('applications')
+        .insert({
+          job_id: jobId,
+          applicant_id: currentUser.id,
+          status: applicationData.status || 'PENDING',
+          cover_letter: applicationData.cover_letter,
+          resume_url: applicationData.resume_url,
+        })
+        .select()
+        .single()
+
+      if (error) {
+        throw new Error(`Failed to apply for job: ${error.message}`)
+      }
+
+      return data as Application
+    } catch (error) {
+      console.error('Error applying for job:', error)
+      throw error
+    }
+  },
+
+  /**
+   * Get applications for a specific job (JOB OWNER ONLY)
+   */
+  async getJobApplications(
+    jobId: string,
+    currentUser: User | null,
+  ): Promise<ApplicationWithDetails[]> {
+    try {
+      requireAuthentication(currentUser)
+
+      if (!currentUser) {
+        throw new AuthorizationError('Authentication required')
+      }
+
+      // Check if user owns the job
+      const job = await this.getJobById(jobId)
+      if (!job) {
+        const error = new Error('Job not found') as JobsServiceError
+        error.code = 'NOT_FOUND'
+        throw error
+      }
+
+      if (job.author_id !== currentUser.id) {
+        throw new AuthorizationError('You can only view applications for your own jobs')
+      }
+
+      const { data, error } = await supabase
+        .from('applications')
+        .select(
+          `
+          *,
+          job:job_id (
+            id,
+            title,
+            company,
+            location
+          ),
+          applicant:applicant_id (
+            id,
+            name,
+            profile_picture,
+            email
+          )
+        `,
+        )
+        .eq('job_id', jobId)
+        .order('created_at', { ascending: false })
+
+      if (error) {
+        throw new Error(`Failed to fetch job applications: ${error.message}`)
+      }
+
+      return (data as ApplicationWithDetails[]) || []
+    } catch (error) {
+      console.error('Error fetching job applications:', error)
+      throw error
+    }
+  },
+
+  /**
+   * Get user's own applications (REQUIRES AUTHENTICATION)
+   */
+  async getMyApplications(currentUser: User | null): Promise<ApplicationWithDetails[]> {
+    try {
+      requireAuthentication(currentUser)
+
+      if (!currentUser) {
+        throw new AuthorizationError('Authentication required')
+      }
+
+      const { data, error } = await supabase
+        .from('applications')
+        .select(
+          `
+          *,
+          job:job_id (
+            id,
+            title,
+            company,
+            location
+          )
+        `,
+        )
+        .eq('applicant_id', currentUser.id)
+        .order('created_at', { ascending: false })
+
+      if (error) {
+        throw new Error(`Failed to fetch applications: ${error.message}`)
+      }
+
+      return (data as ApplicationWithDetails[]) || []
+    } catch (error) {
+      console.error('Error fetching my applications:', error)
+      throw error
+    }
+  },
+
+  /**
+   * Get application by job and applicant
+   */
+  async getApplicationByJobAndApplicant(
+    jobId: string,
+    applicantId: string,
+  ): Promise<Application | null> {
+    try {
+      const { data, error } = await supabase
+        .from('applications')
+        .select('*')
+        .eq('job_id', jobId)
+        .eq('applicant_id', applicantId)
+        .single()
+
+      if (error) {
+        if (error.code === 'PGRST116') {
+          return null
+        }
+        throw new Error(`Failed to fetch application: ${error.message}`)
+      }
+
+      return data as Application
+    } catch (error) {
+      console.error('Error fetching application:', error)
+      throw error
+    }
+  },
+
+  /**
+   * Update application status (JOB OWNER ONLY)
+   */
+  async updateApplicationStatus(
+    applicationId: string,
+    status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN',
+    currentUser: User | null,
+  ): Promise<Application> {
+    try {
+      requireAuthentication(currentUser)
+
+      if (!currentUser) {
+        throw new AuthorizationError('Authentication required')
+      }
+
+      // Get application
+      const { data: application, error: appError } = await supabase
+        .from('applications')
+        .select('*, job:job_id(author_id)')
+        .eq('id', applicationId)
+        .single()
+
+      if (appError || !application) {
+        const error = new Error('Application not found') as JobsServiceError
+        error.code = 'NOT_FOUND'
+        throw error
+      }
+
+      // Check if user owns the job (only job owner can change status to ACCEPTED/REJECTED)
+      const jobAuthorId = (application.job as { author_id: string })?.author_id
+      if (
+        (status === 'ACCEPTED' || status === 'REJECTED') &&
+        jobAuthorId !== currentUser.id
+      ) {
+        throw new AuthorizationError('Only job owner can accept or reject applications')
+      }
+
+      // Applicant can only withdraw their own application
+      if (status === 'WITHDRAWN' && application.applicant_id !== currentUser.id) {
+        throw new AuthorizationError('You can only withdraw your own application')
+      }
+
+      const { data, error } = await supabase
+        .from('applications')
+        .update({ status })
+        .eq('id', applicationId)
+        .select()
+        .single()
+
+      if (error) {
+        throw new Error(`Failed to update application: ${error.message}`)
+      }
+
+      return data as Application
+    } catch (error) {
+      console.error('Error updating application status:', error)
+      throw error
+    }
+  },
+
+  /**
+   * Withdraw application (APPLICANT ONLY)
+   */
+  async withdrawApplication(
+    applicationId: string,
+    currentUser: User | null,
+  ): Promise<Application> {
+    return this.updateApplicationStatus(applicationId, 'WITHDRAWN', currentUser)
+  },
+}

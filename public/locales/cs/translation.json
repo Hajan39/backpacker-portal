@@ -46,7 +46,10 @@
     "vehicles": "Vozidla",
     "travel": "Cestování",
     "community": "Komunita",
+    "groups": "Skupiny",
+    "travel_stories": "Příběhy",
     "marketplace": "Tržiště",
+    "listings": "Tržiště",
     "feedback": "Zpětná vazba",
     "myVehicles": "Moje vozidla",
     "myTravelPlans": "Moje cestovatelské plány",
@@ -54,6 +57,7 @@
     "profile": "Profil",
     "settings": "Nastavení",
     "messages": "Zprávy",
+    "notifications": "Notifikace",
     "createJob": "Vytvořit práci",
     "market": "Trh"
   },
@@ -108,6 +112,7 @@
       "getStarted": "Najít práci",
       "learnMore": "Nakupovat vozidla",
       "exploreJobs": "Procházet práce",
+      "exploreVehicles": "Prozkoumat vozidla",
       "guestPrompt": "Chcete více možností?",
       "guestSignUp": "Registrovat se zdarma"
     },
@@ -305,7 +310,18 @@
     "profileVisibility": "Viditelnost profilu",
     "public": "Veřejný",
     "private": "Soukromý",
-    "memberSince": "Člen od"
+    "memberSince": "Člen od",
+    "uploadProfilePicture": "Klikněte na ikonu pro nahrání profilového obrázku",
+    "locationInfo": "Lokace a cestování",
+    "imageUploadSuccess": "Obrázek byl úspěšně nahrán",
+    "imageUploadFailed": "Nepodařilo se nahrát obrázek",
+    "invalidImageType": "Prosím nahrajte obrázek",
+    "imageTooLarge": "Obrázek je příliš velký (max 5MB)",
+    "updateSuccess": "Profil byl úspěšně aktualizován",
+    "createSuccess": "Profil byl úspěšně vytvořen",
+    "saveFailed": "Nepodařilo se uložit profil",
+    "noLanguages": "Zatím nebyly přidány žádné jazyky",
+    "noInterests": "Zatím nebyly přidány žádné zájmy"
   },
   "common": {
     "remove": "Odebrat",
@@ -322,6 +338,7 @@
     "invalidDate": "Neplatné datum",
     "notProvided": "Neuvedeno",
     "error": "Chyba",
+    "success": "Úspěch",
     "notifications": {
       "title": "Notifikace",
       "markAllAsRead": "Označit jako přečtené",
@@ -337,13 +354,18 @@
       "empty": "Zatím nemáte žádné nabídky práce.",
       "manage": "Spravovat nabídku"
     },
-    "create": {
-      "new": "Vytvořit nabídku"
-    },
     "title": "Pracovní příležitosti",
     "pageDescription": "Objevte pracovní příležitosti perfektní pro backpackery a cestovatele po celém světě",
     "searchPlaceholder": "Hledat práce, lokace nebo společnosti...",
     "search": "Hledat",
+    "results": "Zobrazuji {{count}} pracovních nabídek",
+    "noResults": "Žádné pracovní nabídky nebyly nalezeny",
+    "noResultsDescription": "Zkuste upravit filtry nebo se vraťte později",
+    "noResultsSearch": "Zkuste upravit hledání nebo se vraťte později",
+    "noResultsSearchDescription": "Zkuste upravit hledání nebo se vraťte později",
+    "noResultsSearchPlaceholder": "Hledat práce, lokace nebo společnosti...",
+    "noResultsSearchButton": "Hledat",
+    "noResultsSearchButtonDescription": "Hledat práce, lokace nebo společnosti...",
     "viewDetails": "Zobrazit detaily",
     "filters": {
       "title": "Filtrovat práce",
@@ -356,7 +378,16 @@
       "allLocations": "Všechny lokace",
       "allCategories": "Všechny kategorie",
       "allDurations": "Všechny délky",
-      "any": "Jakékoliv"
+      "any": "Jakékoliv",
+      "locationPlaceholder": "Město, země...",
+      "active": "Aktivní:",
+      "clearAll": "Vymazat vše",
+      "durationOptions": {
+        "1-3months": "1-3 měsíce",
+        "3-6months": "3-6 měsíců",
+        "6+months": "6+ měsíců",
+        "permanent": "Trvalá pozice"
+      }
     },
     "noMoreResults": "Žádné další nabídky práce",
     "noMoreResultsDescription": "Dosáhli jste konce aktuálních nabídek práce. Vytvořte upozornění pro oznámení o nových příležitostech.",
@@ -394,6 +425,7 @@
       }
     },
     "create": {
+      "new": "Vytvořit nabídku",
       "title": "Přidat novou pracovní nabídku",
       "description": "Vyplňte všechny potřebné informace o pracovní pozici.",
       "submit": "Vytvořit nabídku",
@@ -408,27 +440,6 @@
       "unexpectedError": "Došlo k neočekávané chybě",
       "jobNotFound": "Pracovní nabídka nebyla nalezena",
       "invalidData": "Neplatná data"
-    },
-    "filters": {
-      "title": "Filtry",
-      "category": "Kategorie",
-      "location": "Lokalita",
-      "locationPlaceholder": "Město, země...",
-      "duration": "Délka trvání",
-      "accommodation": "Ubytování",
-      "accommodationProvided": "Ubytování zahrnuto",
-      "accommodationNotProvided": "Ubytování nezahrnuto",
-      "allCategories": "Všechny kategorie",
-      "allDurations": "Všechny délky",
-      "any": "Jakékoliv",
-      "active": "Aktivní:",
-      "clearAll": "Vymazat vše",
-      "durationOptions": {
-        "1-3months": "1-3 měsíce",
-        "3-6months": "3-6 měsíců",
-        "6+months": "6+ měsíců",
-        "permanent": "Trvalá pozice"
-      }
     },
     "seo": {
       "title": "Detaily práce",
@@ -1442,6 +1453,27 @@
       "button": "Spravovat cookies",
       "browser": "Nastavení prohlížeče",
       "browserDescription": "Většina prohlížečů umožňuje blokovat nebo mazat cookies"
+    }
+  },
+  "ui": {
+    "drawer": {
+      "close": "Zavřít drawer",
+      "closeMenu": "Zavřít menu"
+    },
+    "modal": {
+      "close": "Zavřít modal"
+    },
+    "error": {
+      "dismiss": "Zavřít chybu"
+    },
+    "navigation": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Domů"
+    },
+    "loadingSpinner": "Načítání",
+    "notifications": {
+      "ariaLabel": "Notifikace",
+      "title": "Notifikace"
     }
   }
 }

@@ -21,7 +21,7 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type {
-  Feedback,
+  FeedbackWithDetails,
   FeedbackFilters,
   FeedbackPriority,
   FeedbackStatus,
@@ -29,7 +29,7 @@ import type {
 } from '@/types/feedback';
 
 type FeedbackListProps = {
-  onFeedbackClick?: (feedback: Feedback) => void;
+  onFeedbackClick?: (feedback: FeedbackWithDetails) => void;
   onNewFeedback?: () => void;
 };
 
@@ -40,7 +40,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const { showSuccess, showError } = useToast();
-  const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
+  const [feedbacks, setFeedbacks] = useState<FeedbackWithDetails[]>([]);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<FeedbackFilters>({});
   const [showFilters, setShowFilters] = useState(false);
@@ -112,8 +112,8 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
             if (f.id === feedbackId) {
               return {
                 ...f,
-                upvotes: isUpvote ? f.upvotes + 1 : f.upvotes,
-                downvotes: isUpvote ? f.downvotes : f.downvotes + 1,
+                upvotes: isUpvote ? (f.upvotes || 0) + 1 : (f.upvotes || 0),
+                downvotes: isUpvote ? (f.downvotes || 0) : (f.downvotes || 0) + 1,
               };
             }
             return f;
@@ -352,18 +352,18 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                 <div className="flex-1">
                   <div className="mb-2 flex items-center gap-3">
                     <div className="flex items-center gap-2 text-gray-600 text-sm">
-                      {getTypeIcon(feedback.type)}
-                      <span>{getTypeLabel(feedback.type)}</span>
+                      {getTypeIcon(feedback.type as FeedbackType)}
+                      <span>{getTypeLabel(feedback.type as FeedbackType)}</span>
                     </div>
                     <span
-                      className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(feedback.priority)}`}
+                      className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(feedback.priority as FeedbackPriority)}`}
                     >
                       {feedback.priority}
                     </span>
                     <span
-                      className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getStatusColor(feedback.status)}`}
+                      className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getStatusColor(feedback.status as FeedbackStatus)}`}
                     >
-                      {getStatusLabel(feedback.status)}
+                      {getStatusLabel(feedback.status as FeedbackStatus)}
                     </span>
                   </div>
 
@@ -377,7 +377,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
                   {feedback.tags && feedback.tags.length > 0 && (
                     <div className="mb-3 flex flex-wrap gap-2">
-                      {feedback.tags.map((tag) => (
+                      {feedback.tags.map((tag: string) => (
                         <span
                           className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs"
                           key={tag}
@@ -390,16 +390,16 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
                   <div className="flex items-center justify-between text-gray-500 text-sm">
                     <div className="flex items-center gap-4">
-                      <span>By {feedback.userName || feedback.userEmail}</span>
+                      <span>By {feedback.userName || feedback.userEmail || 'Anonymous'}</span>
                       <span>
-                        {formatDistanceToNow(feedback.createdAt, {
+                        {formatDistanceToNow(new Date(feedback.createdAt || feedback.created_at || new Date()), {
                           addSuffix: true,
                         })}
                       </span>
-                      {feedback.comments.length > 0 && (
+                      {(feedback.comments?.length || 0) > 0 && (
                         <span className="flex items-center gap-1">
                           <MessageSquare className="h-4 w-4" />
-                          {feedback.comments.length}
+                          {feedback.comments?.length || 0}
                         </span>
                       )}
                     </div>
@@ -418,7 +418,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                   >
                     <ThumbsUp className="h-5 w-5 text-gray-600" />
                     <span className="font-medium text-gray-900 text-sm">
-                      {feedback.upvotes}
+                      {feedback.upvotes || 0}
                     </span>
                   </button>
                   <button
@@ -431,7 +431,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                   >
                     <ThumbsDown className="h-5 w-5 text-gray-600" />
                     <span className="font-medium text-gray-900 text-sm">
-                      {feedback.downvotes}
+                      {feedback.downvotes || 0}
                     </span>
                   </button>
                 </div>

@@ -1,51 +1,28 @@
-import type { FieldValue } from 'firebase/firestore';
-
 // User types for profile management
+// Note: Primary UserProfile type is now defined in database.types.ts as Tables<'users'>
+// This file maintains compatibility types for the old Firebase structure
 
-export type UserRole = 'USER' | 'JOB_POSTER' | 'ADMIN';
+import { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
-export type UserProfile = {
-  uid: string;
-  email: string;
-  role: UserRole;
-  displayName?: string;
-  firstName?: string;
-  lastName?: string;
-  bio?: string;
-  location?: string;
-  nationality?: string;
-  dateOfBirth?: string;
-  profilePicture?: string;
-  languages?: string[];
-  interests?: string[];
-  travelExperience?: 'beginner' | 'intermediate' | 'expert';
-  socialMedia?: {
-    instagram?: string;
-    facebook?: string;
-    linkedin?: string;
-  };
-  preferences?: {
-    accommodation?: string[];
-    workTypes?: string[];
-    destinations?: string[];
-  };
-  isPublic: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-  lastLogin: FieldValue;
-};
+export type UserProfile = Tables<'users'> & {
+  profile_data?: {
+    languages?: string[]
+    interests?: string[]
+    social_media?: {
+      instagram?: string
+      facebook?: string
+      linkedin?: string
+    }
+    preferences?: {
+      accommodation?: string[]
+      work_types?: string[]
+      destinations?: string[]
+    }
+  }
+}
+export type CreateUserProfileData = TablesInsert<'users'>;
+export type UpdateUserProfileData = TablesUpdate<'users'>;
 
-export interface CreateUserProfileData
-  extends Omit<UserProfile, 'uid' | 'email' | 'createdAt' | 'updatedAt'> {}
+export type UserRole = 'USER' | 'JOB_POSTER' | 'ADMIN'
 
-export interface UpdateUserProfileData
-  extends Partial<Omit<UserProfile, 'uid' | 'email' | 'createdAt'>> {}
 
-export type UserContextType = {
-  profile: UserProfile | null;
-  loading: boolean;
-  createProfile: (data: CreateUserProfileData) => Promise<void>;
-  updateProfile: (data: UpdateUserProfileData) => Promise<void>;
-  deleteProfile: () => Promise<void>;
-  refreshProfile: () => Promise<void>;
-};

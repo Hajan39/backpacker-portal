@@ -22,8 +22,8 @@ import type { TravelPlan } from '@/types/travel';
 type TravelFilters = {
   search?: string;
   destinations?: string[];
-  startDate?: string;
-  endDate?: string;
+  start_date?: string;
+  end_date?: string;
   visibility?: 'PRIVATE' | 'PUBLIC';
 };
 
@@ -66,7 +66,7 @@ const TravelPage: React.FC = () => {
       const searchLower = searchQuery.toLowerCase();
       const matchesSearch =
         plan.title.toLowerCase().includes(searchLower) ||
-        plan.destinations.some((dest) =>
+        plan.destinations?.some((dest) =>
           dest.toLowerCase().includes(searchLower)
         ) ||
         plan.notes?.toLowerCase().includes(searchLower);
@@ -78,7 +78,7 @@ const TravelPage: React.FC = () => {
     // Destinations filter
     if (filters.destinations && filters.destinations.length > 0) {
       const hasMatchingDestination = filters.destinations.some((filterDest) =>
-        plan.destinations.some((planDest) =>
+        plan.destinations?.some((planDest) =>
           planDest.toLowerCase().includes(filterDest.toLowerCase())
         )
       );
@@ -89,15 +89,15 @@ const TravelPage: React.FC = () => {
 
     // Start date filter
     if (
-      filters.startDate &&
-      plan.startDate &&
-      plan.startDate < filters.startDate
+      filters.start_date &&
+      plan.start_date &&
+      plan.start_date < filters.start_date
     ) {
       return false;
     }
 
     // End date filter
-    if (filters.endDate && plan.endDate && plan.endDate > filters.endDate) {
+    if (filters.end_date && plan.end_date && plan.end_date > filters.end_date) {
       return false;
     }
 
@@ -117,15 +117,15 @@ const TravelPage: React.FC = () => {
   const hasActiveFilters =
     searchQuery.trim() || Object.values(filters).some(Boolean);
 
-  const formatDate = (dateString?: string) => {
+  const formatDate = (dateString?: string | null) => {
     if (!dateString) {
       return '—';
     }
     return new Date(dateString).toLocaleDateString();
   };
 
-  const getDuration = (startDate?: string, endDate?: string) => {
-    if (!(startDate && endDate)) {
+  const getDuration = (startDate?: string | null, endDate?: string | null) => {
+    if (!startDate || !endDate) {
       return '—';
     }
     const start = new Date(startDate);
@@ -252,11 +252,11 @@ const TravelPage: React.FC = () => {
                       onChange={(e) =>
                         setFilters((prev) => ({
                           ...prev,
-                          startDate: e.target.value,
+                          start_date: e.target.value,
                         }))
                       }
                       type="date"
-                      value={filters.startDate || ''}
+                      value={filters.start_date || ''}
                     />
                   </div>
 
@@ -274,11 +274,11 @@ const TravelPage: React.FC = () => {
                       onChange={(e) =>
                         setFilters((prev) => ({
                           ...prev,
-                          endDate: e.target.value,
+                          end_date: e.target.value,
                         }))
                       }
                       type="date"
-                      value={filters.endDate || ''}
+                      value={filters.end_date || ''}
                     />
                   </div>
 
@@ -367,7 +367,7 @@ const TravelPage: React.FC = () => {
                       </div>
 
                       {/* Destinations */}
-                      {plan.destinations.length > 0 && (
+                      {plan.destinations && plan.destinations.length > 0 && (
                         <div className="mb-3 flex items-center gap-2 text-gray-600 text-sm">
                           <MapPin className="h-4 w-4 text-gray-400" />
                           <span className="line-clamp-1">
@@ -381,13 +381,13 @@ const TravelPage: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <Calendar className="h-4 w-4 text-gray-400" />
                           <span>
-                            {formatDate(plan.startDate)} -{' '}
-                            {formatDate(plan.endDate)}
+                            {formatDate(plan.start_date)} -{' '}
+                            {formatDate(plan.end_date)}
                           </span>
                         </div>
                         <div className="ml-6 text-gray-500 text-xs">
                           {t('travel.duration', 'Duration')}:{' '}
-                          {getDuration(plan.startDate, plan.endDate)}
+                          {getDuration(plan.start_date, plan.end_date)}
                         </div>
                       </div>
 
@@ -403,8 +403,8 @@ const TravelPage: React.FC = () => {
                         <div className="flex items-center gap-1">
                           <Users className="h-3 w-3" />
                           <span>
-                            {plan.participantIds
-                              ? plan.participantIds.length + 1
+                            {plan.participant_ids
+                              ? plan.participant_ids.length + 1
                               : 1}{' '}
                             {t('travel.participants', 'participants')}
                           </span>
@@ -467,7 +467,7 @@ const TravelPage: React.FC = () => {
                       <h3 className="mb-2 line-clamp-2 font-semibold text-gray-900">
                         {plan.title}
                       </h3>
-                      {plan.destinations.length > 0 && (
+                      {plan.destinations && plan.destinations?.length > 0 && (
                         <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
                           <MapPin className="h-4 w-4 text-gray-400" />
                           <span className="line-clamp-1">
@@ -476,8 +476,8 @@ const TravelPage: React.FC = () => {
                         </div>
                       )}
                       <div className="text-gray-500 text-xs">
-                        {formatDate(plan.startDate)} -{' '}
-                        {formatDate(plan.endDate)}
+                        {formatDate(plan.start_date)} -{' '}
+                        {formatDate(plan.end_date)}
                       </div>
                     </button>
                   ))}

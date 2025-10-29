@@ -1,75 +1,64 @@
-import {
-  addDoc,
-  arrayUnion,
-  collection,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  increment,
-  limit,
-  orderBy,
-  query,
-  serverTimestamp,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
-import { db } from '@/settings/firebase';
+import { supabase } from '@/settings/supabase'
 import type {
   Feedback,
   FeedbackCategory,
   FeedbackPriority,
   FeedbackStatus,
   FeedbackType,
-} from '@/types/feedback';
-import { withFirebaseRetry } from '@/utils/retry';
+} from '@/types/feedback'
 
 export class FeedbackService {
-  private readonly collectionName = 'feedback';
-
   /**
    * Submit new feedback
    */
   async submitFeedback(
     feedback: Omit<
       Feedback,
-      'id' | 'createdAt' | 'updatedAt' | 'upvotes' | 'downvotes' | 'comments'
-    >
+      'id' | 'created_at' | 'updated_at' | 'upvotes' | 'downvotes' | 'comments'
+    >,
   ): Promise<string> {
-    const feedbackData = {
-      ...feedback,
-      upvotes: 0,
-      downvotes: 0,
-      comments: [],
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    };
+    const { data, error } = await supabase
+      .from('feedback')
+      .insert({
+        user_id: feedback.user_id,
+        type: feedback.type,
+        category: feedback.category,
+        title: feedback.title,
+        description: feedback.description,
+        priority: feedback.priority || 'MEDIUM',
+        status: feedback.status || 'OPEN',
+        attachments: feedback.attachments || [],
+        user_agent: feedback.user_agent,
+        url: feedback.url,
+      })
+      .select()
+      .single()
 
-    const docRef = await withFirebaseRetry(() =>
-      addDoc(collection(db, this.collectionName), feedbackData)
-    );
+    if (error) {
+      throw new Error(`Failed to submit feedback: ${error.message}`)
+    }
 
-    return docRef.id;
+    return data.id
   }
 
   /**
    * Get feedback by ID
    */
   async getFeedback(id: string): Promise<Feedback | null> {
-    const docRef = doc(db, this.collectionName, id);
-    const docSnap = await withFirebaseRetry(() => getDoc(docRef));
+    const { data, error } = await supabase
+      .from('feedback')
+      .select('*')
+      .eq('id', id)
+      .single()
 
-    if (!docSnap.exists()) {
-      return null;
+    if (error) {
+      if (error.code === 'PGRST116') {
+        return null
+      }
+      throw new Error(`Failed to fetch feedback: ${error.message}`)
     }
 
-    const data = docSnap.data();
-    return {
-      id: docSnap.id,
-      ...data,
-      createdAt: data.createdAt?.toDate() || new Date(),
-      updatedAt: data.updatedAt?.toDate() || new Date(),
-    } as Feedback;
+    return data as Feedback
   }
 
   /**
@@ -77,168 +66,164 @@ export class FeedbackService {
    */
   async getFeedbackList(
     filters: {
-      type?: FeedbackType;
-      category?: FeedbackCategory;
-      priority?: FeedbackPriority;
-      status?: FeedbackStatus;
-      sortBy?: keyof Feedback;
-      sortOrder?: 'asc' | 'desc';
+      type?: FeedbackType
+      category?: FeedbackCategory
+      priority?: FeedbackPriority
+      status?: FeedbackStatus
+      sortBy?: keyof Feedback
+      sortOrder?: 'asc' | 'desc'
     } = {},
-    pageSize = 20
+    pageSize = 20,
   ): Promise<Feedback[]> {
-    let q = query(collection(db, this.collectionName));
+    let query = supabase.from('feedback').select('*')
 
     // Apply filters
     if (filters.type) {
-      q = query(q, where('type', '==', filters.type));
+      query = query.eq('type', filters.type)
     }
     if (filters.category) {
-      q = query(q, where('category', '==', filters.category));
+      query = query.eq('category', filters.category)
     }
     if (filters.priority) {
-      q = query(q, where('priority', '==', filters.priority));
+      query = query.eq('priority', filters.priority)
     }
     if (filters.status) {
-      q = query(q, where('status', '==', filters.status));
+      query = query.eq('status', filters.status)
     }
 
     // Apply sorting
-    const sortBy = filters.sortBy || 'createdAt';
-    const sortOrder = filters.sortOrder || 'desc';
-    q = query(q, orderBy(sortBy, sortOrder === 'desc' ? 'desc' : 'asc'));
+    const sortBy = filters.sortBy || 'created_at'
+    const sortOrder = filters.sortOrder || 'desc'
+    query = query.order(sortBy, { ascending: sortOrder === 'asc' })
 
     // Apply pagination
-    q = query(q, limit(pageSize));
+    query = query.limit(pageSize)
 
-    const querySnapshot = await withFirebaseRetry(() => getDocs(q));
-    const feedbacks: Feedback[] = [];
+    const { data, error } = await query
 
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      feedbacks.push({
-        id: doc.id,
-        ...data,
-        createdAt: data.createdAt?.toDate() || new Date(),
-        updatedAt: data.updatedAt?.toDate() || new Date(),
-      } as Feedback);
-    });
+    if (error) {
+      throw new Error(`Failed to fetch feedback list: ${error.message}`)
+    }
 
-    return feedbacks;
+    return data as Feedback[]
   }
 
   /**
    * Update feedback
    */
   async updateFeedback(id: string, updates: Partial<Feedback>): Promise<void> {
-    const docRef = doc(db, this.collectionName, id);
-    await withFirebaseRetry(() =>
-      updateDoc(docRef, {
-        ...updates,
-        updatedAt: serverTimestamp(),
-      })
-    );
+    const updateData: Record<string, unknown> = {}
+    if (updates.type !== undefined) {
+      updateData.type = updates.type
+    }
+    if (updates.category !== undefined) {
+      updateData.category = updates.category
+    }
+    if (updates.title !== undefined) {
+      updateData.title = updates.title
+    }
+    if (updates.description !== undefined) {
+      updateData.description = updates.description
+    }
+    if (updates.priority !== undefined) {
+      updateData.priority = updates.priority
+    }
+    if (updates.status !== undefined) {
+      updateData.status = updates.status
+    }
+    if (updates.attachments !== undefined) {
+      updateData.attachments = updates.attachments
+    }
+
+    const { error } = await supabase
+      .from('feedback')
+      .update(updateData)
+      .eq('id', id)
+
+    if (error) {
+      throw new Error(`Failed to update feedback: ${error.message}`)
+    }
   }
 
   /**
    * Delete feedback
    */
   async deleteFeedback(id: string): Promise<void> {
-    const docRef = doc(db, this.collectionName, id);
-    await withFirebaseRetry(() => deleteDoc(docRef));
+    const { error } = await supabase.from('feedback').delete().eq('id', id)
+
+    if (error) {
+      throw new Error(`Failed to delete feedback: ${error.message}`)
+    }
   }
 
   /**
    * Add comment to feedback
+   * Note: Comments functionality requires additional table structure
+   * This is a placeholder for future implementation
    */
   async addComment(
-    feedbackId: string,
-    comment: { text: string; userId: string; userName: string }
+    _feedbackId: string,
+    _comment: { text: string; userId: string; userName: string },
   ): Promise<void> {
-    const docRef = doc(db, this.collectionName, feedbackId);
-    const commentData = {
-      text: comment.text,
-      userId: comment.userId,
-      userName: comment.userName,
-      createdAt: serverTimestamp(),
-    };
-
-    await withFirebaseRetry(() =>
-      updateDoc(docRef, {
-        comments: arrayUnion(commentData),
-        updatedAt: serverTimestamp(),
-      })
-    );
+    console.warn('Comments functionality not yet implemented in Supabase migration')
+    return
   }
 
   /**
    * Remove comment from feedback
+   * Note: Comments functionality requires additional table structure
+   * This is a placeholder for future implementation
    */
-  async removeComment(feedbackId: string, commentId: string): Promise<void> {
-    const docRef = doc(db, this.collectionName, feedbackId);
-    const feedback = await this.getFeedback(feedbackId);
-
-    if (!feedback) {
-      return;
-    }
-
-    const updatedComments = feedback.comments.filter((c) => c.id !== commentId);
-
-    await withFirebaseRetry(() =>
-      updateDoc(docRef, {
-        comments: updatedComments,
-        updatedAt: serverTimestamp(),
-      })
-    );
+  async removeComment(_feedbackId: string, _commentId: string): Promise<void> {
+    console.warn('Comments functionality not yet implemented in Supabase migration')
+    return
   }
 
   /**
    * Upvote feedback
+   * Note: Upvotes functionality requires additional table structure
+   * This is a placeholder for future implementation
    */
-  async upvoteFeedback(id: string): Promise<void> {
-    const docRef = doc(db, this.collectionName, id);
-    await withFirebaseRetry(() =>
-      updateDoc(docRef, {
-        upvotes: increment(1),
-        updatedAt: serverTimestamp(),
-      })
-    );
+  async upvoteFeedback(_id: string): Promise<void> {
+    console.warn('Upvotes functionality not yet implemented in Supabase migration')
+    return
   }
 
   /**
    * Downvote feedback
+   * Note: Downvotes functionality requires additional table structure
+   * This is a placeholder for future implementation
    */
-  async downvoteFeedback(id: string): Promise<void> {
-    const docRef = doc(db, this.collectionName, id);
-    await withFirebaseRetry(() =>
-      updateDoc(docRef, {
-        downvotes: increment(1),
-        updatedAt: serverTimestamp(),
-      })
-    );
+  async downvoteFeedback(_id: string): Promise<void> {
+    console.warn('Downvotes functionality not yet implemented in Supabase migration')
+    return
   }
 
   /**
    * Get feedback statistics
    */
   async getFeedbackStats(): Promise<{
-    total: number;
-    byType: Record<FeedbackType, number>;
-    byCategory: Record<FeedbackCategory, number>;
-    byPriority: Record<FeedbackPriority, number>;
-    byStatus: Record<FeedbackStatus, number>;
+    total: number
+    byType: Record<FeedbackType, number>
+    byCategory: Record<FeedbackCategory, number>
+    byPriority: Record<FeedbackPriority, number>
+    byStatus: Record<FeedbackStatus, number>
   }> {
-    const q = query(collection(db, this.collectionName));
-    const querySnapshot = await withFirebaseRetry(() => getDocs(q));
+    const { data, error } = await supabase.from('feedback').select('*')
+
+    if (error) {
+      throw new Error(`Failed to fetch feedback stats: ${error.message}`)
+    }
 
     const stats = {
-      total: querySnapshot.size,
+      total: data.length,
       byType: {
         bug: 0,
         feature: 0,
         improvement: 0,
         question: 0,
         other: 0,
-      },
+      } as Record<FeedbackType, number>,
       byCategory: {
         'ui-ux': 0,
         performance: 0,
@@ -249,13 +234,13 @@ export class FeedbackService {
         security: 0,
         documentation: 0,
         other: 0,
-      },
+      } as Record<FeedbackCategory, number>,
       byPriority: {
         low: 0,
         medium: 0,
         high: 0,
         critical: 0,
-      },
+      } as Record<FeedbackPriority, number>,
       byStatus: {
         submitted: 0,
         'under-review': 0,
@@ -265,35 +250,34 @@ export class FeedbackService {
         completed: 0,
         rejected: 0,
         duplicate: 0,
-      },
-    };
+      } as Record<FeedbackStatus, number>,
+    }
 
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      if (data.type && stats.byType[data.type as FeedbackType] !== undefined) {
-        stats.byType[data.type as FeedbackType]++;
+    for (const item of data) {
+      if (item.type && stats.byType[item.type as FeedbackType] !== undefined) {
+        stats.byType[item.type as FeedbackType]++
       }
       if (
-        data.category &&
-        stats.byCategory[data.category as FeedbackCategory] !== undefined
+        item.category &&
+        stats.byCategory[item.category as FeedbackCategory] !== undefined
       ) {
-        stats.byCategory[data.category as FeedbackCategory]++;
+        stats.byCategory[item.category as FeedbackCategory]++
       }
       if (
-        data.priority &&
-        stats.byPriority[data.priority as FeedbackPriority] !== undefined
+        item.priority &&
+        stats.byPriority[item.priority as FeedbackPriority] !== undefined
       ) {
-        stats.byPriority[data.priority as FeedbackPriority]++;
+        stats.byPriority[item.priority as FeedbackPriority]++
       }
       if (
-        data.status &&
-        stats.byStatus[data.status as FeedbackStatus] !== undefined
+        item.status &&
+        stats.byStatus[item.status as FeedbackStatus] !== undefined
       ) {
-        stats.byStatus[data.status as FeedbackStatus]++;
+        stats.byStatus[item.status as FeedbackStatus]++
       }
-    });
+    }
 
-    return stats;
+    return stats
   }
 
   /**
@@ -302,27 +286,47 @@ export class FeedbackService {
   async searchFeedback(
     searchTerm: string,
     filters: {
-      type?: FeedbackType;
-      category?: FeedbackCategory;
-      priority?: FeedbackPriority;
-      status?: FeedbackStatus;
-      sortBy?: keyof Feedback;
-      sortOrder?: 'asc' | 'desc';
-    } = {}
+      type?: FeedbackType
+      category?: FeedbackCategory
+      priority?: FeedbackPriority
+      status?: FeedbackStatus
+      sortBy?: keyof Feedback
+      sortOrder?: 'asc' | 'desc'
+    } = {},
   ): Promise<Feedback[]> {
-    // Note: Firestore doesn't support full-text search natively
-    // This is a simple implementation - in production you might want to use Algolia or similar
-    const allFeedback = await this.getFeedbackList(filters, 1000);
+    let query = supabase.from('feedback').select('*')
 
-    return allFeedback.filter(
-      (feedback) =>
-        feedback.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        feedback.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        feedback.tags?.some((tag) =>
-          tag.toLowerCase().includes(searchTerm.toLowerCase())
-        )
-    );
+    // Apply filters
+    if (filters.type) {
+      query = query.eq('type', filters.type)
+    }
+    if (filters.category) {
+      query = query.eq('category', filters.category)
+    }
+    if (filters.priority) {
+      query = query.eq('priority', filters.priority)
+    }
+    if (filters.status) {
+      query = query.eq('status', filters.status)
+    }
+
+    // Apply text search
+    const search = searchTerm.toLowerCase()
+    query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`)
+
+    // Apply sorting
+    const sortBy = filters.sortBy || 'created_at'
+    const sortOrder = filters.sortOrder || 'desc'
+    query = query.order(sortBy, { ascending: sortOrder === 'asc' })
+
+    const { data, error } = await query
+
+    if (error) {
+      throw new Error(`Failed to search feedback: ${error.message}`)
+    }
+
+    return data as Feedback[]
   }
 }
 
-export const feedbackService = new FeedbackService();
+export const feedbackService = new FeedbackService()

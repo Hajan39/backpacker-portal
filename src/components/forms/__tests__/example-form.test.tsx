@@ -51,8 +51,8 @@ vi.mock('../form-context', () => ({
     handleSubmit: vi.fn(),
     state: {
       values: {
-        firstName: '',
-        lastName: '',
+        first_name: '',
+        last_name: '',
         email: '',
         message: '',
         newsletter: false,

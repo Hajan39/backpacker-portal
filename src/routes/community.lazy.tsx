@@ -76,7 +76,7 @@ const CommunityPage: React.FC = () => {
       const searchLower = searchQuery.toLowerCase();
       filtered = filtered.filter(
         (profile) =>
-          profile.displayName?.toLowerCase().includes(searchLower) ||
+          profile.display_name?.toLowerCase().includes(searchLower) ||
           profile.email?.toLowerCase().includes(searchLower) ||
           profile.bio?.toLowerCase().includes(searchLower) ||
           profile.location?.toLowerCase().includes(searchLower)
@@ -95,8 +95,8 @@ const CommunityPage: React.FC = () => {
     if (filters.languages && filters.languages.length > 0) {
       filtered = filtered.filter((profile) =>
         filters.languages?.some((lang) =>
-          profile.languages?.some((profileLang) =>
-            profileLang.toLowerCase().includes(lang.toLowerCase())
+          profile.profile_data?.languages?.some((profileLang: string) =>
+            profileLang?.toLowerCase().includes(lang.toLowerCase())
           )
         )
       );
@@ -286,30 +286,30 @@ const CommunityPage: React.FC = () => {
                   filteredProfiles.map((profile) => (
                     <Link
                       className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      key={profile.uid}
-                      params={{ uid: profile.uid }}
-                      to="/users/$uid"
+                      key={profile.id || profile.id}
+                      params={{ id: profile.id || profile.id }}
+                      to="/users/$id"
                     >
                       <div className="flex h-full cursor-pointer flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md">
                         <div className="mb-3 flex items-center gap-3">
-                          {profile.profilePicture ? (
+                          {profile.profile_picture ? (
                             <img
-                              alt={profile.displayName || profile.email}
+                              alt={profile.display_name || profile.email}
                               className="h-12 w-12 rounded-full object-cover"
                               height={48}
-                              src={profile.profilePicture}
+                              src={profile.profile_picture}
                               width={48}
                             />
                           ) : (
                             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
-                              {(profile.displayName || profile.email || '?')
+                              {(profile.display_name || profile.email || '?')
                                 .charAt(0)
                                 .toUpperCase()}
                             </div>
                           )}
                           <div>
                             <div className="font-semibold text-primary-800">
-                              {profile.displayName || profile.email}
+                              {profile.display_name || profile.email}
                             </div>
                             {profile.location && (
                               <div className="flex items-center gap-1 text-primary-700 text-sm">
@@ -326,25 +326,25 @@ const CommunityPage: React.FC = () => {
                           </p>
                         )}
 
-                        {profile.languages && profile.languages.length > 0 && (
+                        {profile.profile_data?.languages && profile.profile_data?.languages.length > 0 && (
                           <div className="mt-auto pt-3">
                             <div className="mb-1 flex items-center gap-1 text-primary-600 text-xs">
                               <Languages className="h-3 w-3" />
                               <span>Languages:</span>
                             </div>
                             <div className="text-primary-600 text-xs">
-                              {profile.languages
+                              {profile.profile_data?.languages
                                 .slice(0, MAX_LANGUAGES_TO_DISPLAY)
                                 .join(' • ')}
-                              {profile.languages.length >
+                              {profile.profile_data?.languages.length >
                                 MAX_LANGUAGES_TO_DISPLAY && (
-                                <span className="text-primary-400">
-                                  {' '}
-                                  +
-                                  {profile.languages.length -
-                                    MAX_LANGUAGES_TO_DISPLAY}
-                                </span>
-                              )}
+                                  <span className="text-primary-400">
+                                    {' '}
+                                    +
+                                    {profile.profile_data?.languages.length -
+                                      MAX_LANGUAGES_TO_DISPLAY}
+                                  </span>
+                                )}
                             </div>
                           </div>
                         )}

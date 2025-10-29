@@ -9,10 +9,10 @@ import { Filter as FilterIcon, Plus, Search } from 'lucide-react';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { JobFilters } from '@/types/jobs';
 import { canCreate, canInteract, hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../../common/error-message';
 import { JobsPageSEO } from '../../seo/seo-wrapper';
+import { JobFilters } from '../../../types/jobs';
 
 const JobOffersPage: React.FC = () => {
   const { t } = useTranslation();
@@ -27,6 +27,8 @@ const JobOffersPage: React.FC = () => {
     clearError,
   } = useJobs();
 
+  console.log('[JobOffersPage] Render:', { jobs: jobs.length, loading: jobsLoading, error });
+
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<JobFilters>({});
   const [showFilters, setShowFilters] = useState(false);
@@ -40,20 +42,26 @@ const JobOffersPage: React.FC = () => {
 
   // Load jobs on component mount
   useEffect(() => {
-    getAllJobs();
-  }, [getAllJobs]);
+    console.log('[JobOffersPage] useEffect - loading jobs');
+    const load = async () => {
+      console.log('[JobOffersPage] Calling getAllJobs');
+      await getAllJobs();
+      console.log('[JobOffersPage] getAllJobs completed');
+    };
+    void load();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearch = () => {
     const searchFilters: JobFilters = {
       ...filters,
-      search: searchQuery.trim() || undefined,
+      title: searchQuery.trim() || undefined,
     };
     getAllJobs(searchFilters);
   };
 
   const clearFilter = (field: keyof JobFilters) => {
     const newFilters: JobFilters = { ...filters };
-    delete (newFilters as Record<string, unknown>)[field];
+    delete (newFilters as Record<keyof JobFilters, unknown>)[field];
     setFilters(newFilters);
     getAllJobs(newFilters);
   };
@@ -65,7 +73,7 @@ const JobOffersPage: React.FC = () => {
   };
 
   const handleFilterChange = (field: keyof JobFilters, value: string) => {
-    const newFilters = {
+    const newFilters: JobFilters = {
       ...filters,
       [field]: value || undefined,
     };
@@ -100,7 +108,7 @@ const JobOffersPage: React.FC = () => {
             </h1>
             <p className="mx-auto max-w-2xl text-gray-600 text-lg">
               {t(
-                'jobs.description',
+                'marketplace.jobs.description',
                 'Find work while traveling or find workers'
               )}
             </p>
@@ -156,8 +164,8 @@ const JobOffersPage: React.FC = () => {
               <JobsFilters
                 filters={filters}
                 onClearAllFilters={clearAllFilters}
-                onClearFilter={clearFilter}
-                onFilterChange={handleFilterChange}
+                onClearFilter={(field: keyof JobFilters) => clearFilter(field)}
+                onFilterChange={(field: keyof JobFilters, value: string) => handleFilterChange(field, value)}
                 onSearchQueryChange={setSearchQuery}
                 searchQuery={searchQuery}
               />

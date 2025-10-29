@@ -15,7 +15,7 @@ const PublicProfilePage: React.FC = () => {
       try {
         setLoading(true);
         const p = await UserService.getProfile(uid);
-        if (p?.isPublic) {
+        if (p?.is_visible_in_community) {
           setProfile(p);
         } else {
           setError('Profile is private or not available');
@@ -30,7 +30,7 @@ const PublicProfilePage: React.FC = () => {
   }, [uid]);
 
   return (
-    <PageLayout title={profile?.displayName || 'Public profile'}>
+    <PageLayout title={profile?.display_name || 'Public profile'}>
       {loading && (
         <div className="flex items-center justify-center py-12">
           <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
@@ -44,24 +44,24 @@ const PublicProfilePage: React.FC = () => {
       {profile && (
         <div className="mx-auto max-w-2xl rounded-lg bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center gap-4">
-            {profile.profilePicture ? (
+            {profile.profile_picture ? (
               <img
-                alt={profile.displayName || profile.email}
+                alt={profile.display_name || profile.email}
                 className="h-20 w-20 rounded-full object-cover"
                 height={80}
-                src={profile.profilePicture}
+                src={profile.profile_picture}
                 width={80}
               />
             ) : (
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary-100 font-bold text-2xl text-primary-700">
-                {(profile.displayName || profile.email || '?')
+                {(profile.display_name || profile.email || '?')
                   .charAt(0)
                   .toUpperCase()}
               </div>
             )}
             <div>
               <div className="font-bold text-2xl text-gray-900">
-                {profile.displayName || profile.email}
+                {profile.display_name || profile.email}
               </div>
               <div className="text-gray-600">{profile.location}</div>
             </div>
@@ -73,7 +73,7 @@ const PublicProfilePage: React.FC = () => {
                 Languages
               </div>
               <div className="text-gray-600 text-sm">
-                {(profile.languages || []).join(', ') || '—'}
+                {(profile.profile_data?.languages || []).join(', ') || '—'}
               </div>
             </div>
             <div className="rounded-md bg-gray-50 p-3">
@@ -81,7 +81,7 @@ const PublicProfilePage: React.FC = () => {
                 Interests
               </div>
               <div className="text-gray-600 text-sm">
-                {(profile.interests || []).join(', ') || '—'}
+                {(profile.profile_data?.interests || []).join(', ') || '—'}
               </div>
             </div>
             <div className="rounded-md bg-gray-50 p-3">
@@ -97,36 +97,36 @@ const PublicProfilePage: React.FC = () => {
                 Experience
               </div>
               <div className="text-gray-600 text-sm">
-                {profile.travelExperience || '—'}
+                {profile.travel_experience || '—'}
               </div>
             </div>
           </div>
-          {profile.socialMedia && (
+          {profile.profile_data?.social_media && (
             <div className="mt-4 flex flex-wrap gap-3 text-primary-700 text-sm">
-              {profile.socialMedia.instagram && (
+              {profile.profile_data?.social_media?.instagram && (
                 <a
                   className="hover:underline"
-                  href={`https://instagram.com/${profile.socialMedia.instagram.replace('@', '')}`}
+                  href={`https://instagram.com/${profile.profile_data?.social_media?.instagram.replace('@', '')}`}
                   rel="noreferrer"
                   target="_blank"
                 >
                   Instagram
                 </a>
               )}
-              {profile.socialMedia.facebook && (
+              {profile.profile_data?.social_media?.facebook && (
                 <a
                   className="hover:underline"
-                  href={`https://${profile.socialMedia.facebook}`}
+                  href={`https://${profile.profile_data?.social_media?.facebook}`}
                   rel="noreferrer"
                   target="_blank"
                 >
                   Facebook
                 </a>
               )}
-              {profile.socialMedia.linkedin && (
+              {profile.profile_data?.social_media?.linkedin && (
                 <a
                   className="hover:underline"
-                  href={`https://${profile.socialMedia.linkedin}`}
+                  href={`https://${profile.profile_data?.social_media?.linkedin}`}
                   rel="noreferrer"
                   target="_blank"
                 >

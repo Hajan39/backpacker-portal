@@ -1,17 +1,17 @@
 import { useAuth } from '@contexts/auth/auth-context';
 import { useUser } from '@contexts/user/user-context';
 import CreateJobForm from '@forms/jobs/create-job-form';
-import { useNavigate } from '@tanstack/react-router';
 import type React from 'react';
 import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../../common/error-message';
 import { CreateJobPageSEO } from '../../seo/seo-wrapper';
+import { Route } from '../../../routes/me/jobs.create.lazy';
 
 const CreateJobPage: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = Route.useNavigate();
   const { currentUser } = useAuth();
   const { profile, loading } = useUser();
 
@@ -19,11 +19,11 @@ const CreateJobPage: React.FC = () => {
   const canCreateJobs = hasAnyRole(profile, ['JOB_POSTER', 'ADMIN']);
 
   const handleSuccess = useCallback(() => {
-    navigate({ to: '/marketplace/jobs' });
+    navigate({ to: '/me/jobs' });
   }, [navigate]);
 
   const handleCancel = useCallback(() => {
-    navigate({ to: '/marketplace/jobs' });
+    navigate({ to: '/me/jobs' });
   }, [navigate]);
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const CreateJobPage: React.FC = () => {
 
     // Redirect if user doesn't have permission
     if (!loading && profile && !canCreateJobs) {
-      navigate({ to: '/marketplace/jobs' });
+      navigate({ to: '/me/jobs' });
       return;
     }
   }, [currentUser, profile, loading, canCreateJobs, navigate]);

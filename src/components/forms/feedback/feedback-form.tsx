@@ -44,10 +44,11 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
       setLoading(true);
       try {
         await feedbackService.submitFeedback({
-          userId: currentUser.uid,
-          userEmail: currentUser.email || '',
-          userName: currentUser.displayName || undefined,
+          user_id: currentUser.id,
           status: 'submitted' as FeedbackStatus,
+          attachments: null,
+          url: null,
+          user_agent: null,
           ...value,
         });
 
@@ -207,11 +208,10 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                   ] as FeedbackType[]
                 ).map((type) => (
                   <button
-                    className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${
-                      field.state.value === type
-                        ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
-                        : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
-                    }`}
+                    className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${field.state.value === type
+                      ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
+                      : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
+                      }`}
                     key={type}
                     onClick={() => field.handleChange(type)}
                     type="button"
@@ -265,11 +265,10 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                   ['low', 'medium', 'high', 'critical'] as FeedbackPriority[]
                 ).map((priority) => (
                   <button
-                    className={`rounded-lg border px-4 py-2 transition-colors ${
-                      field.state.value === priority
-                        ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
-                        : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
-                    }`}
+                    className={`rounded-lg border px-4 py-2 transition-colors ${field.state.value === priority
+                      ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-sm'
+                      : 'border-primary-200 hover:border-primary-300 hover:bg-primary-25'
+                      }`}
                     key={priority}
                     onClick={() => field.handleChange(priority)}
                     type="button"

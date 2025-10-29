@@ -1,6 +1,5 @@
-import { MessagesService } from '@services/messages/messages-service';
-import type { User } from 'firebase/auth';
-import type React from 'react';
+import { MessagesService } from '@services/messages/messages-service'
+import type React from 'react'
 import {
   createContext,
   useCallback,
@@ -37,7 +36,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     Record<string, number>
   >({});
 
-  const storageKey = currentUser ? `bp_lastRead_${currentUser.uid}` : '';
+  const storageKey = currentUser ? `bp_lastRead_${currentUser.id}` : ''
 
   useEffect(() => {
     if (!currentUser) {
@@ -47,10 +46,10 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
     const unsub = MessagesService.subscribeConversations(
-      currentUser as unknown as User,
-      setConversations
-    );
-    return () => unsub();
+      currentUser,
+      setConversations,
+    )
+    return () => unsub()
   }, [currentUser]);
 
   // Load last-read map from localStorage on user change
@@ -100,22 +99,21 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
         return false;
       }
 
-      const conv = conversations.find((c) => c.id === conversationId);
+      const conv = conversations.find((c) => c.id === conversationId)
       if (!conv) {
-        return false;
+        return false
       }
-      const lastMsgMs =
-        (
-          conv.lastMessageAt as unknown as { toMillis?: () => number }
-        )?.toMillis?.() ?? 0;
-      const lastReadMs = lastReadAtByConversationId[conversationId] ?? 0;
+      const lastMsgMs = conv.last_message_at
+        ? new Date(conv.last_message_at).getTime()
+        : 0
+      const lastReadMs = lastReadAtByConversationId[conversationId] ?? 0
       // Unread only for the recipient: if last message exists, is newer than last-read, and sender != current user
       const isRecipient =
         currentUser &&
-        conv.lastMessageSenderId &&
-        conv.lastMessageSenderId !== currentUser.uid;
+        conv.last_message_sender_id &&
+        conv.last_message_sender_id !== currentUser.id
       return (
-        Boolean(conv.lastMessage) &&
+        Boolean(conv.last_message) &&
         lastMsgMs > lastReadMs &&
         Boolean(isRecipient)
       );
@@ -135,12 +133,9 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       if (!currentUser) {
         throw new Error('Not authenticated');
       }
-      const conv = await MessagesService.getOrCreateConversation(
-        data,
-        currentUser as unknown as User
-      );
-      setActiveConversationId(conv.id);
-      return conv.id;
+      const conv = await MessagesService.getOrCreateConversation(data, currentUser)
+      setActiveConversationId(conv.id)
+      return conv.id
     },
     [currentUser]
   );

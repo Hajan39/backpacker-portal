@@ -122,7 +122,7 @@ const MyTravelPlansPage: React.FC = () => {
             </div>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {plans.map((plan) => (
+              {plans.map((plan: TravelPlan) => (
                 <div
                   className="group relative rounded-xl border bg-white p-4 shadow-sm transition-all hover:shadow-md"
                   key={plan.id}
@@ -135,11 +135,10 @@ const MyTravelPlansPage: React.FC = () => {
                         <EyeOff className="h-4 w-4 text-gray-600" />
                       )}
                       <span
-                        className={`font-medium text-xs ${
-                          plan.visibility === 'PUBLIC'
+                        className={`font-medium text-xs ${plan.visibility === 'PUBLIC'
                             ? 'text-green-600'
                             : 'text-gray-600'
-                        }`}
+                          }`}
                       >
                         {plan.visibility === 'PUBLIC'
                           ? t('travel.visibility.public', 'Public')
@@ -170,11 +169,11 @@ const MyTravelPlansPage: React.FC = () => {
                     {plan.title}
                   </h3>
 
-                  {plan.destinations.length > 0 && (
+                  {plan.destinations && plan.destinations.length > 0 && (
                     <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
                       <MapPin className="h-4 w-4 text-gray-400" />
                       <span className="line-clamp-1">
-                        {plan.destinations.join(' • ')}
+                        {plan.destinations?.join(' • ')}
                       </span>
                     </div>
                   )}
@@ -182,15 +181,15 @@ const MyTravelPlansPage: React.FC = () => {
                   <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
                     <Calendar className="h-4 w-4 text-gray-400" />
                     <span>
-                      {formatDate(plan.startDate)} - {formatDate(plan.endDate)}
+                      {formatDate(plan.start_date ?? '')} - {formatDate(plan.end_date ?? '')}
                     </span>
                   </div>
 
-                  {plan.participantIds && plan.participantIds.length > 0 && (
+                  {plan.participant_ids && plan.participant_ids.length > 0 && (
                     <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
                       <Users className="h-4 w-4 text-gray-400" />
                       <span>
-                        {plan.participantIds.length}{' '}
+                        {plan.participant_ids.length}{' '}
                         {t('travel.participants', 'participants')}
                       </span>
                     </div>

@@ -1,42 +1,52 @@
-import type { Timestamp } from 'firebase/firestore';
+import { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
-export type Job = {
-  id: string;
-  title: string;
-  location: string;
-  company: string;
-  salary: string;
-  description: string;
-  category: string;
-  duration: string;
-  accommodation: boolean;
-  tags: string[];
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
-  authorId: string; // ID of user who created the job
+export type Job = Tables<'jobs'>;
+export type CreateJobData = TablesInsert<'jobs'>;
+export type UpdateJobData = TablesUpdate<'jobs'>;
+
+
+export type JobsServiceError = Error & {
+  code: 'UNAUTHORIZED' | 'NOT_FOUND' | 'VALIDATION_ERROR' | 'UNKNOWN'
+}
+
+// =====================================================
+// APPLICATION TYPES (Job Applications)
+// =====================================================
+
+// Database types
+export type Application = Tables<'applications'>;
+export type CreateApplicationData = TablesInsert<'applications'>;
+export type UpdateApplicationData = TablesUpdate<'applications'>;
+
+// Application status enum
+export enum ApplicationStatus {
+  PENDING = 'PENDING',
+  ACCEPTED = 'ACCEPTED',
+  REJECTED = 'REJECTED',
+  WITHDRAWN = 'WITHDRAWN',
+}
+
+// Extended type with job and applicant details
+export type ApplicationWithDetails = Application & {
+  job?: {
+    id: string;
+    title: string;
+    company: string;
+    location: string;
+  };
+  applicant?: {
+    id: string;
+    name: string;
+    profile_picture: string | null;
+    email?: string;
+  };
 };
 
+// Filters for querying jobs
 export type JobFilters = {
-  location?: string;
   category?: string;
-  duration?: string;
+  location?: string;
   accommodation?: boolean;
-  search?: string;
+  duration?: string;
+  title?: string;
 };
-
-export interface JobSearchParams extends JobFilters {
-  page?: number;
-  limit?: number;
-  sortBy?: 'createdAt' | 'salary' | 'title';
-  sortOrder?: 'asc' | 'desc';
-}
-
-export interface CreateJobData
-  extends Omit<Job, 'id' | 'createdAt' | 'updatedAt' | 'authorId'> {}
-
-export interface UpdateJobData
-  extends Partial<Omit<Job, 'id' | 'createdAt' | 'updatedAt' | 'authorId'>> {}
-
-export interface JobsServiceError extends Error {
-  code: 'UNAUTHORIZED' | 'NOT_FOUND' | 'VALIDATION_ERROR' | 'UNKNOWN';
-}

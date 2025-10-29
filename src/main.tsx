@@ -12,7 +12,6 @@ initSentry();
 
 // Create a new router instance
 const router = createRouter({ routeTree });
-// Router instance created
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

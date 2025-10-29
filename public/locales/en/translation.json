@@ -48,9 +48,12 @@
     "vehicles": "Vehicles",
     "travel": "Travel",
     "community": "Community",
+    "groups": "Groups",
+    "travel_stories": "Stories",
     "myVehicles": "My Vehicles",
     "myTravelPlans": "My Travel Plans",
     "marketplace": "Marketplace",
+    "listings": "Marketplace",
     "feedback": "Feedback",
     "menu": "Menu",
     "main": "Main Navigation",
@@ -119,6 +122,7 @@
       "getStarted": "Find Jobs",
       "learnMore": "Buy Vehicles",
       "exploreJobs": "Browse Jobs",
+      "exploreVehicles": "Explore vehicles",
       "guestPrompt": "Want more options?",
       "guestSignUp": "Sign up for free"
     },
@@ -282,6 +286,7 @@
     "save": "Save",
     "saving": "Saving...",
     "error": "Error",
+    "success": "Success",
     "language": "Language",
     "notifications": {
       "title": "Notifications",
@@ -1568,7 +1573,18 @@
     "profileVisibility": "Profile Visibility",
     "public": "Public",
     "private": "Private",
-    "memberSince": "Member since"
+    "memberSince": "Member since",
+    "uploadProfilePicture": "Click the icon to upload profile picture",
+    "locationInfo": "Location & Travel",
+    "imageUploadSuccess": "Image uploaded successfully",
+    "imageUploadFailed": "Failed to upload image",
+    "invalidImageType": "Please upload an image file",
+    "imageTooLarge": "Image is too large (max 5MB)",
+    "updateSuccess": "Profile updated successfully",
+    "createSuccess": "Profile created successfully",
+    "saveFailed": "Failed to save profile",
+    "noLanguages": "No languages added yet",
+    "noInterests": "No interests added yet"
   },
   "ui": {
     "drawer": {
@@ -1585,6 +1601,10 @@
       "breadcrumb": "Breadcrumb",
       "home": "Home"
     },
-    "loadingSpinner": "Loading spinner"
+    "loadingSpinner": "Loading spinner",
+    "notifications": {
+      "ariaLabel": "Notifications",
+      "title": "Notifications"
+    }
   }
 }

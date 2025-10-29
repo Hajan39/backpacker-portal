@@ -1,0 +1,163 @@
+{
+    "brand": {
+        "name": "Backpacker Portal"
+    },
+    "auth": {
+        "signIn": "Iniciar sesión",
+        "signUp": "Registrarse",
+        "signOut": "Cerrar sesión",
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "confirmPassword": "Confirmar contraseña",
+        "emailPlaceholder": "Ingresa tu correo electrónico",
+        "passwordPlaceholder": "Ingresa tu contraseña",
+        "confirmPasswordPlaceholder": "Confirma tu contraseña",
+        "signInDescription": "Inicia sesión en tu cuenta para acceder a funciones exclusivas",
+        "signUpDescription": "Crea una cuenta para comenzar tu viaje de mochilero",
+        "orContinueWith": "O continúa con",
+        "signInWithGoogle": "Continuar con Google",
+        "noAccount": "¿No tienes cuenta?",
+        "alreadyHaveAccount": "¿Ya tienes cuenta?",
+        "verifyEmailTitle": "Verifica tu correo electrónico",
+        "verifyEmailDescription": "Por favor revisa tu correo electrónico y haz clic en el enlace de verificación para completar la configuración de tu cuenta.",
+        "verificationEmailSent": "¡Correo de verificación enviado exitosamente!",
+        "verificationEmailError": "No se pudo enviar el correo de verificación. Por favor intenta de nuevo.",
+        "resendVerificationEmail": "Reenviar correo",
+        "refreshStatus": "Actualizar estado",
+        "tooManyAttempts": "Demasiados intentos de inicio de sesión. Por favor intenta más tarde.",
+        "tryAgainIn": "Intenta de nuevo en {time}",
+        "remainingAttempts": "Intentos restantes: {count}",
+        "forgotPassword": "¿Olvidaste tu contraseña?",
+        "forgotPasswordDescription": "Ingresa tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+        "sendResetEmail": "Enviar correo de restablecimiento",
+        "passwordResetEmailSent": "Correo de restablecimiento de contraseña enviado",
+        "passwordResetEmailDescription": "Revisa tu correo electrónico para un enlace para restablecer tu contraseña. Si no aparece en unos minutos, revisa tu carpeta de spam.",
+        "passwordResetError": "No se pudo enviar el correo de restablecimiento de contraseña. Por favor intenta de nuevo.",
+        "backToLogin": "Volver al inicio de sesión",
+        "timeoutWarning": "Tu sesión expirará en {time}",
+        "timeoutDescription": "Haz clic en 'Extender sesión' para mantenerte conectado, o 'Cerrar sesión ahora' para salir inmediatamente.",
+        "extendSession": "Extender sesión",
+        "logoutNow": "Cerrar sesión ahora",
+        "required": "Autenticación requerida",
+        "notLoggedIn": "No estás conectado",
+        "login": "Iniciar sesión",
+        "register": "Registrarse"
+    },
+    "navigation": {
+        "jobs": "Ofertas de trabajo",
+        "vehicles": "Vehículos",
+        "travel": "Viajes",
+        "community": "Comunidad",
+        "groups": "Grupos",
+        "travel_stories": "Historias",
+        "myVehicles": "Mis vehículos",
+        "myTravelPlans": "Mis planes de viaje",
+        "marketplace": "Mercado",
+        "listings": "Mercado",
+        "feedback": "Comentarios",
+        "menu": "Menú",
+        "main": "Navegación principal",
+        "home": "Inicio",
+        "about": "Acerca de",
+        "travelPlans": "Planes de viaje",
+        "myProfile": "Mi perfil",
+        "profile": "Perfil",
+        "settings": "Configuración",
+        "bookmarks": "Marcadores",
+        "messages": "Mensajes",
+        "notifications": "Notificaciones",
+        "market": "Mercado",
+        "createJob": "Crear trabajo",
+        "authentication": "Autenticación",
+        "language": "Idioma"
+    },
+    "marketplace": {
+        "title": "Mercado de mochileros",
+        "subtitle": "Encuentra todo lo que necesitas para tus aventuras de mochilero",
+        "description": "Conecta con viajeros de todo el mundo para encontrar trabajos, vehículos y compañeros de viaje",
+        "browse": "Explorar",
+        "create": "Crear",
+        "jobs": {
+            "description": "Encuentra trabajos de viaje y oportunidades en todo el mundo"
+        },
+        "vehicles": {
+            "description": "Compra, vende o alquila vehículos para tus viajes"
+        }
+    },
+    "languages": {
+        "english": "Inglés",
+        "czech": "Checo",
+        "spanish": "Español",
+        "currentLanguage": "Idioma actual"
+    },
+    "footer": {
+        "company": {
+            "title": "BackpackerPortal",
+            "description": "Tu puerta de entrada a trabajos, vehículos y comunidad de viajeros alrededor del mundo."
+        },
+        "quickLinks": {
+            "title": "Enlaces rápidos"
+        },
+        "about": {
+            "title": "Acerca de nosotros",
+            "aboutUs": "Acerca de nosotros",
+            "contact": "Contacto",
+            "help": "Ayuda"
+        },
+        "legal": {
+            "title": "Información legal",
+            "privacy": "Política de privacidad",
+            "terms": "Términos de servicio",
+            "cookies": "Cookies"
+        },
+        "copyright": "Todos los derechos reservados.",
+        "madeWith": "Hecho con",
+        "forTravelers": "para viajeros"
+    },
+    "common": {
+        "loading": "Cargando...",
+        "back": "Atrás",
+        "invalidDate": "Fecha inválida",
+        "notProvided": "No proporcionado",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando...",
+        "error": "Error",
+        "success": "Éxito",
+        "language": "Idioma",
+        "notifications": {
+            "title": "Notificaciones",
+            "markAllAsRead": "Marcar todo como leído",
+            "noNotifications": "Sin notificaciones",
+            "loadError": "Error al cargar notificaciones.",
+            "markAsReadError": "Error al marcar notificaciones como leídas."
+        },
+        "remove": "Eliminar",
+        "tryAgain": "Por favor intenta de nuevo",
+        "filters": "Filtros",
+        "all": "Todo",
+        "edit": "Editar",
+        "delete": "Eliminar"
+    },
+    "ui": {
+        "drawer": {
+            "close": "Cerrar cajón",
+            "closeMenu": "Cerrar menú"
+        },
+        "modal": {
+            "close": "Cerrar modal"
+        },
+        "error": {
+            "dismiss": "Descartar error"
+        },
+        "navigation": {
+            "breadcrumb": "Navegación",
+            "home": "Inicio"
+        },
+        "loadingSpinner": "Cargando",
+        "notifications": {
+            "ariaLabel": "Notificaciones",
+            "title": "Notificaciones"
+        }
+    }
+}

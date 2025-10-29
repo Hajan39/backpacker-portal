@@ -1,184 +1,214 @@
-import type { User } from 'firebase/auth';
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  orderBy,
-  query,
-  serverTimestamp,
-  type UpdateData,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
-import { db } from '@/settings/firebase';
+import type { User } from '@supabase/supabase-js'
+import { supabase } from '@/settings/supabase'
 import type {
   CreateTravelPlanData,
   TravelPlan,
   UpdateTravelPlanData,
-} from '@/types/travel';
-import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils';
-
-const COLLECTION = 'travelPlans';
+} from '@/types/travel'
+import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils'
 
 export const TravelService = {
   async getMyPlans(currentUser: User | null): Promise<TravelPlan[]> {
-    requireAuthentication(currentUser);
+    requireAuthentication(currentUser)
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required');
+      throw new AuthorizationError('Authentication required')
     }
-    const plansRef = collection(db, COLLECTION);
-    const q = query(
-      plansRef,
-      where('ownerId', '==', currentUser.uid),
-      orderBy('createdAt', 'desc')
-    );
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => ({
-      id: d.id,
-      ...(d.data() as Omit<TravelPlan, 'id'>),
-    }));
+
+    const { data, error } = await supabase
+      .from('travel_plans')
+      .select('*')
+      .eq('owner_id', currentUser.id)
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      throw new Error(`Failed to fetch travel plans: ${error.message}`)
+    }
+
+    return data as TravelPlan[]
   },
 
   async getPublicPlans(limitCount = 20): Promise<TravelPlan[]> {
-    const plansRef = collection(db, COLLECTION);
-    const q = query(
-      plansRef,
-      where('visibility', '==', 'PUBLIC'),
-      orderBy('createdAt', 'desc')
-    );
-    const snap = await getDocs(q);
-    return snap.docs
-      .slice(0, limitCount)
-      .map((d) => ({ id: d.id, ...(d.data() as Omit<TravelPlan, 'id'>) }));
+    const { data, error } = await supabase
+      .from('travel_plans')
+      .select('*')
+      .eq('visibility', 'PUBLIC')
+      .order('created_at', { ascending: false })
+      .limit(limitCount)
+
+    if (error) {
+      throw new Error(`Failed to fetch public travel plans: ${error.message}`)
+    }
+
+    return data as TravelPlan[]
   },
 
   async getSharedWithMe(currentUser: User | null): Promise<TravelPlan[]> {
-    requireAuthentication(currentUser);
+    requireAuthentication(currentUser)
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required');
+      throw new AuthorizationError('Authentication required')
     }
-    const plansRef = collection(db, COLLECTION);
-    const q = query(
-      plansRef,
-      where('participantIds', 'array-contains', currentUser.uid),
-      orderBy('createdAt', 'desc')
-    );
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => ({
-      id: d.id,
-      ...(d.data() as Omit<TravelPlan, 'id'>),
-    }));
+
+    const { data, error } = await supabase
+      .from('travel_plans')
+      .select('*')
+      .contains('participant_ids', [currentUser.id])
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      throw new Error(
+        `Failed to fetch shared travel plans: ${error.message}`,
+      )
+    }
+
+    return data as TravelPlan[]
   },
 
   async getById(id: string): Promise<TravelPlan | null> {
-    const ref = doc(db, COLLECTION, id);
-    const snap = await getDoc(ref);
-    return snap.exists()
-      ? { id: snap.id, ...(snap.data() as Omit<TravelPlan, 'id'>) }
-      : null;
+    const { data, error } = await supabase
+      .from('travel_plans')
+      .select('*')
+      .eq('id', id)
+      .single()
+
+    if (error) {
+      if (error.code === 'PGRST116') {
+        return null
+      }
+      throw new Error(`Failed to fetch travel plan: ${error.message}`)
+    }
+
+    return data as TravelPlan
   },
 
   async createPlan(
     data: CreateTravelPlanData,
-    currentUser: User | null
+    currentUser: User | null,
   ): Promise<TravelPlan> {
-    requireAuthentication(currentUser);
+    requireAuthentication(currentUser)
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required');
+      throw new AuthorizationError('Authentication required')
     }
-    const plansRef = collection(db, COLLECTION);
-    const firestoreData = {
-      ownerId: currentUser.uid,
-      title: data.title,
-      startDate: data.startDate || undefined,
-      endDate: data.endDate || undefined,
-      destinations: data.destinations || [],
-      notes: data.notes || '',
-      participantIds: data.participantIds || [],
-      itinerary: data.itinerary || [],
-      visibility: data.visibility || 'PRIVATE',
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    } satisfies Omit<TravelPlan, 'id' | 'createdAt' | 'updatedAt'> & {
-      createdAt: unknown;
-      updatedAt: unknown;
-    };
-    const created = await addDoc(plansRef, firestoreData);
-    const snap = await getDoc(created);
-    if (!snap.exists()) {
-      throw new Error('Failed to create travel plan');
+
+    const { data: travelPlan, error } = await supabase
+      .from('travel_plans')
+      .insert({
+        owner_id: currentUser.id,
+        title: data.title,
+        start_date: data.start_date || null,
+        end_date: data.end_date || null,
+        destinations: data.destinations || [],
+        notes: data.notes || null,
+        participant_ids: data.participant_ids || [],
+        itinerary: data.itinerary || [],
+        visibility: data.visibility || 'PRIVATE',
+      })
+      .select()
+      .single()
+
+    if (error) {
+      throw new Error(`Failed to create travel plan: ${error.message}`)
     }
-    return { id: snap.id, ...(snap.data() as Omit<TravelPlan, 'id'>) };
+
+    return travelPlan as TravelPlan
   },
 
   async updatePlan(
     id: string,
     data: UpdateTravelPlanData,
-    currentUser: User | null
+    currentUser: User | null,
   ): Promise<TravelPlan> {
-    requireAuthentication(currentUser);
+    requireAuthentication(currentUser)
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required');
-    }
-    const ref = doc(db, COLLECTION, id);
-    const existing = await getDoc(ref);
-    if (!existing.exists()) {
-      throw new Error('Travel plan not found');
-    }
-    if (existing.data().ownerId !== currentUser.uid) {
-      throw new AuthorizationError('Only owner can update plan');
+      throw new AuthorizationError('Authentication required')
     }
 
-    const update: UpdateData<TravelPlan> = {
-      updatedAt: serverTimestamp(),
-    } as unknown as UpdateData<TravelPlan>;
+    // Check ownership
+    const { data: existing, error: fetchError } = await supabase
+      .from('travel_plans')
+      .select('owner_id')
+      .eq('id', id)
+      .single()
+
+    if (fetchError) {
+      if (fetchError.code === 'PGRST116') {
+        throw new Error('Travel plan not found')
+      }
+      throw new Error(`Failed to fetch travel plan: ${fetchError.message}`)
+    }
+
+    if (existing.owner_id !== currentUser.id) {
+      throw new AuthorizationError('Only owner can update plan')
+    }
+
+    // Build update object with snake_case keys
+    const updateData: Record<string, unknown> = {}
     if (data.title !== undefined) {
-      update.title = data.title as TravelPlan['title'];
+      updateData.title = data.title
     }
-    if (data.startDate !== undefined) {
-      update.startDate = data.startDate as TravelPlan['startDate'];
+    if (data.start_date !== undefined) {
+          updateData.start_date = data.start_date
     }
-    if (data.endDate !== undefined) {
-      update.endDate = data.endDate as TravelPlan['endDate'];
+    if (data.end_date !== undefined) {
+      updateData.end_date = data.end_date
     }
     if (data.destinations !== undefined) {
-      update.destinations = data.destinations as TravelPlan['destinations'];
+      updateData.destinations = data.destinations
     }
     if (data.notes !== undefined) {
-      update.notes = data.notes as TravelPlan['notes'];
+      updateData.notes = data.notes
     }
-    if (data.participantIds !== undefined) {
-      update.participantIds =
-        data.participantIds as TravelPlan['participantIds'];
+    if (data.participant_ids !== undefined) {
+      updateData.participant_ids = data.participant_ids
     }
     if (data.itinerary !== undefined) {
-      update.itinerary = data.itinerary as TravelPlan['itinerary'];
+      updateData.itinerary = data.itinerary
     }
     if (data.visibility !== undefined) {
-      update.visibility = data.visibility as TravelPlan['visibility'];
+      updateData.visibility = data.visibility
     }
 
-    await updateDoc(ref, update);
-    const snap = await getDoc(ref);
-    return { id: snap.id, ...(snap.data() as Omit<TravelPlan, 'id'>) };
+    const { data: updated, error } = await supabase
+      .from('travel_plans')
+      .update(updateData)
+      .eq('id', id)
+      .select()
+      .single()
+
+    if (error) {
+      throw new Error(`Failed to update travel plan: ${error.message}`)
+    }
+
+    return updated as TravelPlan
   },
 
   async deletePlan(id: string, currentUser: User | null): Promise<void> {
-    requireAuthentication(currentUser);
+    requireAuthentication(currentUser)
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required');
+      throw new AuthorizationError('Authentication required')
     }
-    const ref = doc(db, COLLECTION, id);
-    const existing = await getDoc(ref);
-    if (!existing.exists()) {
-      return;
+
+    // Check ownership
+    const { data: existing, error: fetchError } = await supabase
+      .from('travel_plans')
+      .select('owner_id')
+      .eq('id', id)
+      .single()
+
+    if (fetchError) {
+      if (fetchError.code === 'PGRST116') {
+        return // Already deleted or doesn't exist
+      }
+      throw new Error(`Failed to fetch travel plan: ${fetchError.message}`)
     }
-    if (existing.data().ownerId !== currentUser.uid) {
-      throw new AuthorizationError('Only owner can delete plan');
+
+    if (existing.owner_id !== currentUser.id) {
+      throw new AuthorizationError('Only owner can delete plan')
     }
-    await deleteDoc(ref);
+
+    const { error } = await supabase.from('travel_plans').delete().eq('id', id)
+
+    if (error) {
+      throw new Error(`Failed to delete travel plan: ${error.message}`)
+    }
   },
-};
+}

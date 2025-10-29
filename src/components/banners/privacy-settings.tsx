@@ -36,14 +36,14 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
 
     try {
       const userSettings = await gdprService.getPrivacySettings(
-        currentUser.uid
+        currentUser.id
       );
       if (userSettings) {
         setSettings(userSettings);
       } else {
         // Create default settings
         const defaultSettings: PrivacySettings = {
-          userId: currentUser.uid,
+          userId: currentUser.id,
           allowAnalytics: false,
           allowMarketing: false,
           allowThirdParty: false,
@@ -74,9 +74,9 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
       setSettings((prev) =>
         prev
           ? {
-              ...prev,
-              [key]: value,
-            }
+            ...prev,
+            [key]: value,
+          }
           : null
       );
     },
@@ -112,7 +112,7 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
     setLoading(true);
     try {
       await gdprService.createDataRequest({
-        userId: currentUser.uid,
+        userId: currentUser.id,
         requestType: dataRequestType as DataRequestType,
         description: dataRequestDescription,
       });
@@ -144,7 +144,7 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
 
     setLoading(true);
     try {
-      const data = await gdprService.exportUserData(currentUser.uid);
+      const data = await gdprService.exportUserData(currentUser.id);
 
       // Create and download JSON file
       const blob = new Blob([JSON.stringify(data, null, 2)], {
@@ -153,7 +153,7 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `user-data-${currentUser.uid}-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `user-data-${currentUser.id}-${new Date().toISOString().split('T')[0]}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -182,7 +182,7 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
 
     setLoading(true);
     try {
-      await gdprService.deleteUserData(currentUser.uid);
+      await gdprService.deleteUserData(currentUser.id);
       showSuccess(
         'Data deletion request submitted',
         'We will process your request within 30 days'

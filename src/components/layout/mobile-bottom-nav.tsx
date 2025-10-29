@@ -30,8 +30,8 @@ export const MobileBottomNav: React.FC = () => {
             badge: undefined,
         },
         {
-            to: '/marketplace',
-            label: t('navigation.market', 'Market'),
+            to: '/marketplace/listings',
+            label: t('navigation.listings', 'Listings'),
             icon: Store,
             exact: false,
             badge: undefined,
@@ -45,11 +45,30 @@ export const MobileBottomNav: React.FC = () => {
         },
     ];
 
+    // Groups & Stories - připraveno pro budoucí fázi
+    // Když budete chtít aktivovat, odkomentujte zde a přidejte imports:
+    // import { UsersRound, BookOpen } from 'lucide-react'
+    // A také přidejte do navItems array:
+    // {
+    //     to: '/groups',
+    //     label: t('navigation.groups', 'Groups'),
+    //     icon: UsersRound,
+    //     exact: false,
+    //     badge: undefined,
+    // },
+    // {
+    //     to: '/travel-logs',
+    //     label: t('navigation.travel_stories', 'Stories'),
+    //     icon: BookOpen,
+    //     exact: false,
+    //     badge: undefined,
+    // },
+
     const actionItems = [
         ...(currentUser && canAccessMessenger(currentUser)
             ? [
                 {
-                    to: '/user/messages',
+                    to: '/me/messages',
                     label: t('navigation.messages', 'Messages'),
                     icon: MessageCircle,
                     exact: false,
@@ -58,7 +77,7 @@ export const MobileBottomNav: React.FC = () => {
             ]
             : []),
         {
-            to: '/user/settings',
+            to: '/me/settings',
             label: t('navigation.settings', 'Settings'),
             icon: Settings,
             exact: false,

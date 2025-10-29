@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Feedback } from '../../../types/feedback';
+import type { FeedbackWithDetails } from '../../../types/feedback';
 import FeedbackDetailModal from '../feedback-detail-modal';
 
 // Mock dependencies
@@ -18,9 +18,9 @@ const TestWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 describe('FeedbackDetailModal', () => {
   const mockOnClose = vi.fn();
-  const mockFeedback: Feedback = {
+  const mockFeedback: FeedbackWithDetails = {
     id: 'test-feedback-id',
-    userId: 'test-user-id',
+    user_id: 'test-user-id',
     userEmail: 'test@example.com',
     userName: 'Test User',
     title: 'Test Bug Report',
@@ -33,8 +33,12 @@ describe('FeedbackDetailModal', () => {
     upvotes: 5,
     downvotes: 1,
     comments: [],
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: new Date().toISOString(),
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+    attachments: null,
+    url: null,
+    user_agent: null,
   };
 
   beforeEach(() => {

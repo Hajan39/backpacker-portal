@@ -1,16 +1,11 @@
-import { Button } from '@ui/button';
-import type { Timestamp } from 'firebase/firestore';
-import i18n from 'i18next';
-import type React from 'react';
-import type { Job } from '@/types/jobs';
-import { useTranslation } from '@/utils/i18n-helpers';
+import { Button } from '@ui/button'
+import type React from 'react'
+import type { Job } from '@/types/jobs'
+import { useTranslation } from '@/utils/i18n-helpers'
+import dayjs from 'dayjs'
 
 // Constants for magic numbers
 const DAYS_IN_WEEK = 7;
-const HOURS_IN_DAY = 24;
-const MINUTES_IN_HOUR = 60;
-const SECONDS_IN_MINUTE = 60;
-const MILLISECONDS_IN_SECOND = 1000;
 const MAX_TAGS_TO_SHOW = 3;
 
 type JobCardProps = {
@@ -26,43 +21,21 @@ export const JobCard: React.FC<JobCardProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const formatDate = (date: Timestamp): string => {
-    try {
-      const dateObj = date.toDate();
 
-      if (Number.isNaN(dateObj.getTime())) {
-        return `${t('common.invalidDate', 'Invalid date')} ${JSON.stringify(date)}`;
-      }
-
-      return new Intl.DateTimeFormat(i18n.language, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      }).format(dateObj);
-    } catch (error) {
-      console.error('Error formatting date:', error, 'Input date:', date);
-      return t('common.invalidDate', 'Invalid date');
-    }
-  };
 
   const isNewJob = (() => {
     try {
-      const createdDate = job.createdAt.toDate();
+      const createdDate = job.created_at ? dayjs(job.created_at) : null;
+      if (!createdDate) {
+        return false;
+      }
       return (
-        !Number.isNaN(createdDate.getTime()) &&
-        Date.now() - createdDate.getTime() <
-          DAYS_IN_WEEK *
-            HOURS_IN_DAY *
-            MINUTES_IN_HOUR *
-            SECONDS_IN_MINUTE *
-            MILLISECONDS_IN_SECOND
-      );
+        dayjs().diff(createdDate, 'week') < DAYS_IN_WEEK
+      )
     } catch {
-      return false;
+      return false
     }
-  })();
+  })()
 
   return (
     <div className="group rounded-xl border border-primary-100 bg-white p-6 shadow-lg transition-all hover:border-primary-300 hover:shadow-primary-500/20 hover:shadow-xl">
@@ -171,7 +144,7 @@ export const JobCard: React.FC<JobCardProps> = ({
             <span className="rounded-full bg-primary-100 px-3 py-1 font-medium text-primary-800 text-xs">
               {job.category}
             </span>
-            {job.tags.slice(0, MAX_TAGS_TO_SHOW).map((tag) => (
+            {job.tags && job.tags.slice(0, MAX_TAGS_TO_SHOW).map((tag) => (
               <span
                 className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs"
                 key={tag}
@@ -179,7 +152,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 {tag}
               </span>
             ))}
-            {job.tags.length > MAX_TAGS_TO_SHOW && (
+            {job.tags && job.tags.length > MAX_TAGS_TO_SHOW && (
               <span className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs">
                 +{job.tags.length - MAX_TAGS_TO_SHOW}{' '}
                 {t('jobs.moreTags', 'more')}
@@ -188,7 +161,7 @@ export const JobCard: React.FC<JobCardProps> = ({
           </div>
 
           <div className="mt-3 text-gray-500 text-xs">
-            {t('jobs.createdAt', 'Created at')}: {formatDate(job.createdAt)}
+            {t('jobs.createdAt', 'Created at')}: {job.created_at ? dayjs(job.created_at).format('DD.MM.YYYY HH:mm') : ''}
           </div>
         </div>
 

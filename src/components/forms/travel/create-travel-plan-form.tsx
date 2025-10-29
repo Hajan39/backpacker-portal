@@ -1,5 +1,5 @@
-import { TravelService } from '@services/travel/travel-service';
-import type { User } from 'firebase/auth';
+import { TravelService } from '@services/travel/travel-service'
+import type { User } from '@supabase/supabase-js'
 import {
   Calendar,
   Eye,
@@ -9,7 +9,7 @@ import {
   Plus,
   Users,
   X,
-} from 'lucide-react';
+} from 'lucide-react'
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TravelPlan } from '@/types/travel';
@@ -34,11 +34,11 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
     defaultValues: {
       title: '',
       destinations: [] as string[],
-      startDate: '',
-      endDate: '',
+      start_date: '',
+      end_date: '',
       notes: '',
       visibility: 'PRIVATE' as 'PRIVATE' | 'PUBLIC',
-      participantIds: [] as string[],
+      participant_ids: [] as string[],
     },
     onSubmit: async ({ value }) => {
       if (!value.title.trim()) {
@@ -47,9 +47,9 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
 
       // Validate dates
       if (
-        value.startDate &&
-        value.endDate &&
-        value.startDate >= value.endDate
+        value.start_date &&
+        value.end_date &&
+        value.start_date >= value.end_date
       ) {
         alert(
           t(
@@ -65,12 +65,13 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         const created = await TravelService.createPlan(
           {
             title: value.title.trim(),
-            destinations: value.destinations,
-            startDate: value.startDate,
-            endDate: value.endDate,
+            destinations: value.destinations || [],
+            start_date: value.start_date,
+            end_date: value.end_date,
             notes: value.notes,
+            owner_id: currentUser.id,
             visibility: value.visibility,
-            participantIds: value.participantIds,
+            participant_ids: value.participant_ids,
           },
           currentUser
         );
@@ -93,17 +94,17 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
   const addDestination = (destination: string) => {
     if (
       destination.trim() &&
-      !form.state.values.destinations.includes(destination.trim())
+      !form.state.values.destinations?.includes(destination.trim())
     ) {
       form.setFieldValue('destinations', [
-        ...form.state.values.destinations,
+        ...form.state.values.destinations || [],
         destination.trim(),
       ]);
     }
   };
 
   const removeDestination = (index: number) => {
-    const newDestinations = form.state.values.destinations.filter(
+    const newDestinations = form.state.values.destinations?.filter(
       (_, i) => i !== index
     );
     form.setFieldValue('destinations', newDestinations);
@@ -112,10 +113,10 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
   const addParticipant = () => {
     if (
       participantEmail.trim() &&
-      !form.state.values.participantIds.includes(participantEmail.trim())
+      !form.state.values.participant_ids.includes(participantEmail.trim())
     ) {
-      form.setFieldValue('participantIds', [
-        ...form.state.values.participantIds,
+      form.setFieldValue('participant_ids', [
+        ...form.state.values.participant_ids,
         participantEmail.trim(),
       ]);
       setParticipantEmail('');
@@ -123,20 +124,20 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
   };
 
   const removeParticipant = (index: number) => {
-    const newParticipants = form.state.values.participantIds.filter(
+    const newParticipants = form.state.values.participant_ids.filter(
       (_, i) => i !== index
     );
-    form.setFieldValue('participantIds', newParticipants);
+    form.setFieldValue('participant_ids', newParticipants);
   };
 
   const getDuration = () => {
-    const { startDate, endDate } = form.state.values;
-    if (!(startDate && endDate)) {
+    const { start_date, end_date } = form.state.values;
+    if (!start_date || !end_date) {
       return '';
     }
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
+    const start = new Date(start_date);
+    const end = new Date(end_date);
     const diffTime = Math.abs(end.getTime() - start.getTime());
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     return `${diffDays} days`;
@@ -173,22 +174,22 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
           </form.AppField>
 
           <div className="flex items-center gap-2">
-            <form.AppField name="startDate">
+            <form.AppField name="start_date">
               {(field) => (
                 <field.TextField
                   label={t('travel.create.startDate', 'Start Date')}
-                  name="startDate"
+                  name="start_date"
                   required
                   type="date"
                 />
               )}
             </form.AppField>
 
-            <form.AppField name="endDate">
+            <form.AppField name="end_date">
               {(field) => (
                 <field.TextField
                   label={t('travel.create.endDate', 'End Date')}
-                  name="endDate"
+                  name="end_date"
                   required
                   type="date"
                 />
@@ -198,7 +199,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         </div>
 
         {/* Duration Display */}
-        {form.state.values.startDate && form.state.values.endDate && (
+        {form.state.values.start_date && form.state.values.end_date && (
           <div className="flex items-center gap-2 text-primary-600 text-sm">
             <Calendar className="h-4 w-4" />
             <span>
@@ -249,9 +250,9 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
           </div>
 
           {/* Destinations List */}
-          {form.state.values.destinations.length > 0 && (
+          {form.state.values.destinations?.length > 0 && (
             <div className="flex flex-wrap gap-2">
-              {form.state.values.destinations.map((destination, index) => (
+              {form.state.values.destinations?.map((destination, index) => (
                 <div
                   className="flex items-center gap-2 rounded-full bg-primary-100 px-3 py-1 text-primary-800 text-sm"
                   key={destination}
@@ -311,9 +312,9 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
           </div>
 
           {/* Participants List */}
-          {form.state.values.participantIds.length > 0 && (
+          {form.state.values.participant_ids?.length > 0 && (
             <div className="space-y-2">
-              {form.state.values.participantIds.map((participant, index) => (
+              {form.state.values.participant_ids?.map((participant, index) => (
                 <div
                   className="flex items-center justify-between rounded-md bg-gray-100 px-3 py-2 text-sm"
                   key={participant}

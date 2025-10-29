@@ -15,7 +15,7 @@ vi.mock('firebase/auth', () => ({
     onAuthStateChanged: vi.fn(),
   })),
   User: vi.fn().mockImplementation(() => ({
-    uid: 'test-user-id',
+    id: 'test-user-id',
     email: 'test@example.com',
     displayName: 'Test User',
     photoURL: 'https://example.com/photo.jpg',

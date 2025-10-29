@@ -6,6 +6,7 @@ import { Button } from '@ui/button';
 import { Cookie, Settings, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { isEmailVerified } from '@/utils/user-utils';
 import type { ConsentType } from '@/types/gdpr';
 import CookieBannerConsents from './cookie-banner-consents';
 
@@ -47,7 +48,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
     boolean
   > | null => {
     try {
-      const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
+      const storageKey = `cookie_consents_${currentUser?.id || 'anonymous'}`;
       console.log('Loading consents from localStorage with key:', storageKey);
       const stored = localStorage.getItem(storageKey);
       if (stored) {
@@ -100,7 +101,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       console.log('User is authenticated, checking database consents...');
       try {
         const hasConsented = await gdprService.hasConsent(
-          currentUser.uid,
+          currentUser.id,
           'cookies'
         );
         if (hasConsented) {
@@ -134,11 +135,11 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
   const storeConsentsLocally = useCallback(
     (consents: Record<ConsentType, boolean>): void => {
       try {
-        const storageKey = `cookie_consents_${currentUser?.uid || 'anonymous'}`;
+        const storageKey = `cookie_consents_${currentUser?.id || 'anonymous'}`;
         const consentData = {
           consents,
           timestamp: new Date().toISOString(),
-          userId: currentUser?.uid || 'anonymous',
+          userId: currentUser?.id || 'anonymous',
         };
         console.log('Storing consents locally with key:', storageKey);
         console.log('Consent data to store:', consentData);
@@ -176,10 +177,10 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       }
 
       // Additional authentication checks
-      if (!(currentUser.uid && currentUser.emailVerified)) {
+      if (!(currentUser.id && isEmailVerified(currentUser))) {
         console.warn('User not properly authenticated:', {
-          uid: currentUser.uid,
-          emailVerified: currentUser.emailVerified,
+          uid: currentUser.id,
+          emailVerified: isEmailVerified(currentUser),
         });
         showError(
           'Authentication required',
@@ -190,7 +191,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
       setLoading(true);
       try {
-        console.log('Starting to save consents for user:', currentUser.uid);
+        console.log('Starting to save consents for user:', currentUser.id);
         console.log('Consents to save:', consentsToSave);
 
         // Test Firebase connection first
@@ -198,7 +199,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
           console.log('Testing Firebase connection...');
           // Simple test to see if we can access Firestore
           const testDoc = await gdprService.hasConsent(
-            currentUser.uid,
+            currentUser.id,
             'essential'
           );
           console.log(
@@ -229,7 +230,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
           try {
             console.log(`Attempting to save consent for ${type}:`, granted);
             const result = await gdprService.saveConsent({
-              userId: currentUser.uid,
+              userId: currentUser.id,
               consentType: type as ConsentType,
               consentVersion: '1.0',
               granted,
@@ -422,7 +423,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       for (const [type, granted] of Object.entries(consentsToRetry)) {
         try {
           const result = await gdprService.saveConsent({
-            userId: currentUser?.uid || '',
+            userId: currentUser?.id || '',
             consentType: type as ConsentType,
             consentVersion: '1.0',
             granted,
@@ -593,7 +594,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
                           console.log(
                             'Cookie consents user:',
                             localStorage.getItem(
-                              `cookie_consents_${currentUser.uid}`
+                              `cookie_consents_${currentUser.id}`
                             )
                           );
                         }

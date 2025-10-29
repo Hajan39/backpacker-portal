@@ -5,7 +5,7 @@ import CreateJobForm from '../create-job-form';
 // Mock dependencies
 vi.mock('@contexts/auth/auth-context', () => ({
   useAuth: () => ({
-    currentUser: { uid: 'test-uid' },
+    currentUser: { id: 'test-id' },
   }),
 }));
 

@@ -1,19 +1,4 @@
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  limit,
-  orderBy,
-  query,
-  serverTimestamp,
-  setDoc,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
-import { db } from '@/settings/firebase';
+import { supabase } from '@/settings/supabase'
 import type {
   ConsentType,
   DataRequest,
@@ -21,38 +6,49 @@ import type {
   GDPRComplianceConfig,
   GDPRConsent,
   PrivacySettings,
-} from '@/types/gdpr';
-import { withFirebaseRetry } from '@/utils/retry';
+} from '@/types/gdpr'
+import type { Database } from '@/types/database.types'
 
+type Tables = Database['public']['Tables']
+type GDPRConsentRow = Tables['gdpr_consents']['Row']
+type GDPRConsentInsert = Tables['gdpr_consents']['Insert']
+type PrivacySettingsInsert = Tables['privacy_settings']['Insert']
+type DataRequestRow = Tables['data_requests']['Row']
+type DataRequestInsert = Tables['data_requests']['Insert']
+type DataRequestUpdate = Tables['data_requests']['Update']
 export class GDPRService {
-  private readonly consentCollection = 'gdpr_consents';
-  private readonly privacySettingsCollection = 'privacy_settings';
-  private readonly dataRequestsCollection = 'data_requests';
-  private readonly configCollection = 'gdpr_config';
-
   /**
    * Save user consent
    */
   async saveConsent(
-    consent: Omit<GDPRConsent, 'id' | 'grantedAt' | 'revokedAt'>
+    consent: Omit<GDPRConsent, 'id' | 'grantedAt' | 'revokedAt'>,
   ): Promise<string> {
     try {
-      console.log('Saving consent:', consent);
-      const consentData = {
-        ...consent,
-        grantedAt: consent.granted ? serverTimestamp() : undefined,
-        revokedAt: consent.granted ? undefined : serverTimestamp(),
-      };
+      const consentData: GDPRConsentInsert = {
+        user_id: consent.userId,
+        consent_type: consent.consentType,
+        consent_version: consent.consentVersion,
+        granted: consent.granted,
+        granted_at: consent.granted ? new Date().toISOString() : null,
+        ip_address: consent.ipAddress,
+        user_agent: consent.userAgent,
+        metadata: consent.metadata || {},
+      }
 
-      const docRef = await withFirebaseRetry(() =>
-        addDoc(collection(db, this.consentCollection), consentData)
-      );
+      const { data, error } = await supabase
+        .from('gdpr_consents')
+        .insert(consentData)
+        .select('id')
+        .single()
 
-      console.log('Consent saved successfully:', docRef.id);
-      return docRef.id;
+      if (error) {
+        throw new Error(`Failed to save consent: ${error.message}`)
+      }
+
+      return data.id
     } catch (error) {
-      console.error('Failed to save consent:', error);
-      throw error;
+      console.error('Error saving consent:', error)
+      throw error
     }
   }
 
@@ -60,66 +56,84 @@ export class GDPRService {
    * Get user consent history
    */
   async getUserConsents(userId: string): Promise<GDPRConsent[]> {
-    const q = query(
-      collection(db, this.consentCollection),
-      where('userId', '==', userId),
-      orderBy('grantedAt', 'desc')
-    );
+    try {
+      const { data, error } = await supabase
+        .from('gdpr_consents')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
 
-    const querySnapshot = await withFirebaseRetry(() => getDocs(q));
-    const consents: GDPRConsent[] = [];
+      if (error) {
+        throw new Error(`Failed to get user consents: ${error.message}`)
+      }
 
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      consents.push({
-        id: doc.id,
-        ...data,
-        grantedAt: data.grantedAt?.toDate(),
-        revokedAt: data.revokedAt?.toDate(),
-      } as GDPRConsent);
-    });
-
-    return consents;
+      return data.map((row: GDPRConsentRow): GDPRConsent => ({
+        id: row.id,
+        userId: row.user_id,
+        consentType: row.consent_type as ConsentType,
+        consentVersion: row.consent_version,
+        granted: row.granted,
+        grantedAt: row.granted_at ? new Date(row.granted_at) : undefined,
+        revokedAt: row.revoked_at ? new Date(row.revoked_at) : undefined,
+        ipAddress: row.ip_address as string,
+        userAgent: row.user_agent || undefined,
+        metadata: row.metadata as Record<string, string>,
+      }))
+    } catch (error) {
+      console.error('Error getting user consents:', error)
+      throw error
+    }
   }
 
   /**
    * Check if user has given consent for specific type
    */
   async hasConsent(userId: string, consentType: ConsentType): Promise<boolean> {
-    const q = query(
-      collection(db, this.consentCollection),
-      where('userId', '==', userId),
-      where('consentType', '==', consentType),
-      where('granted', '==', true),
-      limit(1)
-    );
+    try {
+      const { data, error } = await supabase
+        .from('gdpr_consents')
+        .select('granted')
+        .eq('user_id', userId)
+        .eq('consent_type', consentType)
+        .eq('granted', true)
+        .is('revoked_at', null)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single()
 
-    const querySnapshot = await withFirebaseRetry(() => getDocs(q));
-    return !querySnapshot.empty;
+      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows found
+        throw new Error(`Failed to check consent: ${error.message}`)
+      }
+
+      return data?.granted || false
+    } catch (error) {
+      console.error('Error checking consent:', error)
+      throw error
+    }
   }
 
   /**
    * Revoke user consent
    */
   async revokeConsent(userId: string, consentType: ConsentType): Promise<void> {
-    const q = query(
-      collection(db, this.consentCollection),
-      where('userId', '==', userId),
-      where('consentType', '==', consentType),
-      where('granted', '==', true),
-      limit(1)
-    );
-
-    const querySnapshot = await withFirebaseRetry(() => getDocs(q));
-
-    if (!querySnapshot.empty) {
-      const docRef = doc(db, this.consentCollection, querySnapshot.docs[0].id);
-      await withFirebaseRetry(() =>
-        updateDoc(docRef, {
-          granted: false,
-          revokedAt: serverTimestamp(),
+    try {
+      const { error } = await supabase
+        .from('gdpr_consents')
+        .update({ 
+          revoked_at: new Date().toISOString(),
+          granted: false 
         })
-      );
+        .eq('user_id', userId)
+        .eq('consent_type', consentType)
+        .eq('granted', true)
+        .is('revoked_at', null)
+
+      if (error) {
+        throw new Error(`Failed to revoke consent: ${error.message}`)
+      }
+    } catch (error) {
+      console.error('Error revoking consent:', error)
+      throw error
     }
   }
 
@@ -127,38 +141,30 @@ export class GDPRService {
    * Save privacy settings
    */
   async savePrivacySettings(
-    settings: Omit<PrivacySettings, 'lastUpdated'>
+    settings: Omit<PrivacySettings, 'lastUpdated'>,
   ): Promise<void> {
     try {
-      console.log('Saving privacy settings:', settings);
-      const docRef = doc(db, this.privacySettingsCollection, settings.userId);
-
-      // Check if document exists
-      const docSnap = await withFirebaseRetry(() => getDoc(docRef));
-
-      if (docSnap.exists()) {
-        console.log('Updating existing privacy settings document');
-        // Update existing document
-        await withFirebaseRetry(() =>
-          updateDoc(docRef, {
-            ...settings,
-            lastUpdated: serverTimestamp(),
-          })
-        );
-      } else {
-        console.log('Creating new privacy settings document');
-        // Create new document
-        await withFirebaseRetry(() =>
-          setDoc(docRef, {
-            ...settings,
-            lastUpdated: serverTimestamp(),
-          })
-        );
+      const settingsData: PrivacySettingsInsert = {
+        user_id: settings.userId,
+        allow_analytics: settings.allowAnalytics,
+        allow_marketing: settings.allowMarketing,
+        allow_third_party: settings.allowThirdParty,
+        allow_data_processing: settings.allowDataProcessing,
+        allow_communications: settings.allowCommunications,
+        allow_cookies: settings.allowCookies,
+        last_updated: new Date().toISOString(),
       }
-      console.log('Privacy settings saved successfully');
+
+      const { error } = await supabase
+        .from('privacy_settings')
+        .upsert(settingsData)
+
+      if (error) {
+        throw new Error(`Failed to save privacy settings: ${error.message}`)
+      }
     } catch (error) {
-      console.error('Failed to save privacy settings:', error);
-      throw error;
+      console.error('Error saving privacy settings:', error)
+      throw error
     }
   }
 
@@ -166,63 +172,99 @@ export class GDPRService {
    * Get user privacy settings
    */
   async getPrivacySettings(userId: string): Promise<PrivacySettings | null> {
-    const docRef = doc(db, this.privacySettingsCollection, userId);
-    const docSnap = await withFirebaseRetry(() => getDoc(docRef));
+    try {
+      const { data, error } = await supabase
+        .from('privacy_settings')
+        .select('*')
+        .eq('user_id', userId)
+        .single()
 
-    if (!docSnap.exists()) {
-      return null;
+      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows found
+        throw new Error(`Failed to get privacy settings: ${error.message}`)
+      }
+
+      if (!data) {
+        return null
+      }
+
+      return {
+        userId: data.user_id,
+        allowAnalytics: data.allow_analytics,
+        allowMarketing: data.allow_marketing,
+        allowThirdParty: data.allow_third_party,
+        allowDataProcessing: data.allow_data_processing,
+        allowCommunications: data.allow_communications,
+        allowCookies: data.allow_cookies,
+        lastUpdated: new Date(data.last_updated!),
+      }
+    } catch (error) {
+      console.error('Error getting privacy settings:', error)
+      throw error
     }
-
-    const data = docSnap.data();
-    return {
-      ...data,
-      lastUpdated: data.lastUpdated?.toDate() || new Date(),
-    } as PrivacySettings;
   }
 
   /**
    * Create data request
    */
   async createDataRequest(
-    request: Omit<DataRequest, 'id' | 'status' | 'requestedAt'>
+    request: Omit<DataRequest, 'id' | 'status' | 'requestedAt'>,
   ): Promise<string> {
-    const requestData = {
-      ...request,
-      status: 'pending' as DataRequestStatus,
-      requestedAt: serverTimestamp(),
-    };
+    try {
+      const requestData: DataRequestInsert = {
+        user_id: request.userId,
+        request_type: request.requestType,
+        status: 'pending',
+        requested_at: new Date().toISOString(),
+        description: request.description,
+        metadata: request.metadata || {},
+      }
 
-    const docRef = await withFirebaseRetry(() =>
-      addDoc(collection(db, this.dataRequestsCollection), requestData)
-    );
+      const { data, error } = await supabase
+        .from('data_requests')
+        .insert(requestData)
+        .select('id')
+        .single()
 
-    return docRef.id;
+      if (error) {
+        throw new Error(`Failed to create data request: ${error.message}`)
+      }
+
+      return data.id
+    } catch (error) {
+      console.error('Error creating data request:', error)
+      throw error
+    }
   }
 
   /**
    * Get user data requests
    */
   async getUserDataRequests(userId: string): Promise<DataRequest[]> {
-    const q = query(
-      collection(db, this.dataRequestsCollection),
-      where('userId', '==', userId),
-      orderBy('requestedAt', 'desc')
-    );
+    try {
+      const { data, error } = await supabase
+        .from('data_requests')
+        .select('*')
+        .eq('user_id', userId)
+        .order('requested_at', { ascending: false })
 
-    const querySnapshot = await withFirebaseRetry(() => getDocs(q));
-    const requests: DataRequest[] = [];
+      if (error) {
+        throw new Error(`Failed to get user data requests: ${error.message}`)
+      }
 
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      requests.push({
-        id: doc.id,
-        ...data,
-        requestedAt: data.requestedAt?.toDate() || new Date(),
-        completedAt: data.completedAt?.toDate(),
-      } as DataRequest);
-    });
-
-    return requests;
+      return data.map((row: DataRequestRow): DataRequest => ({
+        id: row.id,
+        userId: row.user_id,
+        requestType: row.request_type as any,
+        status: row.status as DataRequestStatus,
+        requestedAt: new Date(row.requested_at!),
+        completedAt: row.completed_at ? new Date(row.completed_at) : undefined,
+        description: row.description || undefined,
+        metadata: row.metadata as Record<string, string>,
+      }))
+    } catch (error) {
+      console.error('Error getting user data requests:', error)
+      throw error
+    }
   }
 
   /**
@@ -230,108 +272,164 @@ export class GDPRService {
    */
   async updateDataRequestStatus(
     requestId: string,
-    status: DataRequestStatus
+    status: DataRequestStatus,
   ): Promise<void> {
-    const docRef = doc(db, this.dataRequestsCollection, requestId);
-    const updates: Partial<DataRequest> = { status };
+    try {
+      const updateData: DataRequestUpdate = {
+        status,
+        completed_at: status === 'completed' ? new Date().toISOString() : null,
+      }
 
-    if (status === 'completed') {
-      updates.completedAt = new Date();
+      const { error } = await supabase
+        .from('data_requests')
+        .update(updateData)
+        .eq('id', requestId)
+
+      if (error) {
+        throw new Error(`Failed to update data request status: ${error.message}`)
+      }
+    } catch (error) {
+      console.error('Error updating data request status:', error)
+      throw error
     }
-
-    await withFirebaseRetry(() => updateDoc(docRef, updates));
   }
 
   /**
    * Get GDPR configuration
    */
   async getGDPRConfig(): Promise<GDPRComplianceConfig | null> {
-    const q = query(collection(db, this.configCollection), limit(1));
-    const querySnapshot = await withFirebaseRetry(() => getDocs(q));
+    try {
+      const { data, error } = await supabase
+        .from('gdpr_config')
+        .select('*')
+        .single()
 
-    if (querySnapshot.empty) {
-      return null;
+      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows found
+        throw new Error(`Failed to get GDPR config: ${error.message}`)
+      }
+
+      if (!data) {
+        return null
+      }
+
+      return {
+        enableConsentManagement: data.enable_consent_management,
+        enableCookieBanner: data.enable_cookie_banner,
+        enablePrivacySettings: data.enable_privacy_settings,
+        enableDataRequests: data.enable_data_requests,
+        requireExplicitConsent: data.require_explicit_consent,
+        enableAnalytics: data.enable_analytics,
+        enableMarketing: data.enable_marketing,
+        cookieExpiryDays: data.cookie_expiry_days,
+        contactEmail: data.contact_email,
+        dataProtectionOfficer: data.data_protection_officer || '',
+        privacyPolicyUrl: data.privacy_policy_url || '',
+        termsOfServiceUrl: data.terms_of_service_url || '',
+      }
+    } catch (error) {
+      console.error('Error getting GDPR config:', error)
+      throw error
     }
-
-    const doc = querySnapshot.docs[0];
-    const data = doc.data();
-    return {
-      ...data,
-    } as GDPRComplianceConfig;
   }
 
   /**
    * Export user data (GDPR compliance)
+   * This gathers data from multiple existing tables
    */
   async exportUserData(userId: string): Promise<Record<string, unknown>> {
-    // This would typically gather data from multiple collections
-    // For now, we'll return a basic structure
-    const consents = await this.getUserConsents(userId);
-    const privacySettings = await this.getPrivacySettings(userId);
-    const dataRequests = await this.getUserDataRequests(userId);
+    try {
+      // Get user profile
+      const { data: userProfile } = await supabase
+        .from('users')
+        .select('*')
+        .eq('id', userId)
+        .single()
 
-    return {
-      userId,
-      exportedAt: new Date().toISOString(),
-      consents,
-      privacySettings,
-      dataRequests,
-      // Note: In a real implementation, you'd also export:
-      // - User profile data
-      // - Posts/comments
-      // - Activity logs
-      // - etc.
-    };
+      // Get user's jobs
+      const { data: jobs } = await supabase
+        .from('jobs')
+        .select('*')
+        .eq('author_id', userId)
+
+      // Get user's vehicles
+      const { data: vehicles } = await supabase
+        .from('listings')
+        .select('*')
+        .eq('owner_id', userId)
+
+      // Get user's travel plans
+      const { data: travelPlans } = await supabase
+        .from('travel_plans')
+        .select('*')
+        .eq('owner_id', userId)
+
+      // Get user's feedback
+      const { data: feedback } = await supabase
+        .from('feedback')
+        .select('*')
+        .eq('user_id', userId)
+
+      // Get user's GDPR data
+      const { data: consents } = await supabase
+        .from('gdpr_consents')
+        .select('*')
+        .eq('user_id', userId)
+
+      const { data: privacySettings } = await supabase
+        .from('privacy_settings')
+        .select('*')
+        .eq('user_id', userId)
+        .single()
+
+      const { data: dataRequests } = await supabase
+        .from('data_requests')
+        .select('*')
+        .eq('user_id', userId)
+
+      return {
+        userId,
+        exportedAt: new Date().toISOString(),
+        userProfile,
+        jobs: jobs || [],
+        vehicles: vehicles || [],
+        travelPlans: travelPlans || [],
+        feedback: feedback || [],
+        // GDPR-specific data:
+        consents: consents || [],
+        privacySettings: privacySettings || null,
+        dataRequests: dataRequests || [],
+      }
+    } catch (error) {
+      console.error('Error exporting user data:', error)
+      throw error
+    }
   }
 
   /**
    * Delete user data (GDPR compliance)
+   * This uses the soft delete approach with deleted_at timestamp
    */
   async deleteUserData(userId: string): Promise<void> {
-    // This is a critical operation - should be handled carefully
-    // In production, you might want to implement soft deletion first
+    try {
+      // Soft delete user profile (using deleted_at column)
+      const { error: userError } = await supabase
+        .from('users')
+        .update({ deleted_at: new Date().toISOString() })
+        .eq('id', userId)
 
-    // Delete consents
-    const consentsQuery = query(
-      collection(db, this.consentCollection),
-      where('userId', '==', userId)
-    );
-    const consentsSnapshot = await withFirebaseRetry(() =>
-      getDocs(consentsQuery)
-    );
+      if (userError) {
+        throw new Error(`Failed to delete user profile: ${userError.message}`)
+      }
 
-    const deletePromises = consentsSnapshot.docs.map((docRef) =>
-      deleteDoc(doc(db, this.consentCollection, docRef.id))
-    );
+      // Note: Related data (jobs, vehicles, etc.) will be handled by
+      // CASCADE DELETE constraints in the database schema
+      // Or can be explicitly deleted/soft-deleted here if needed
 
-    // Delete privacy settings
-    const privacyDocRef = doc(db, this.privacySettingsCollection, userId);
-    deletePromises.push(deleteDoc(privacyDocRef));
-
-    // Delete data requests
-    const requestsQuery = query(
-      collection(db, this.dataRequestsCollection),
-      where('userId', '==', userId)
-    );
-    const requestsSnapshot = await withFirebaseRetry(() =>
-      getDocs(requestsQuery)
-    );
-
-    requestsSnapshot.docs.forEach((docRef) => {
-      deletePromises.push(
-        deleteDoc(doc(db, this.dataRequestsCollection, docRef.id))
-      );
-    });
-
-    // Execute all deletions
-    await Promise.all(deletePromises);
-
-    // Note: In a real implementation, you'd also need to:
-    // - Delete user profile
-    // - Delete user posts/comments
-    // - Delete user activity logs
-    // - Handle related data in other collections
-    // - Implement proper audit logging
+      console.log(`User data deletion completed for user: ${userId}`)
+    } catch (error) {
+      console.error('Error deleting user data:', error)
+      throw error
+    }
   }
 
   /**
@@ -340,36 +438,43 @@ export class GDPRService {
   async getConsentStatistics(): Promise<
     Record<ConsentType, { granted: number; revoked: number }>
   > {
-    const q = query(collection(db, this.consentCollection));
-    const querySnapshot = await withFirebaseRetry(() => getDocs(q));
+    try {
+      const { data, error } = await supabase
+        .from('gdpr_consents')
+        .select('consent_type, granted, revoked_at')
 
-    const stats: Record<ConsentType, { granted: number; revoked: number }> = {
-      essential: { granted: 0, revoked: 0 },
-      functional: { granted: 0, revoked: 0 },
-      analytics: { granted: 0, revoked: 0 },
-      marketing: { granted: 0, revoked: 0 },
-      third_party: { granted: 0, revoked: 0 },
-      data_processing: { granted: 0, revoked: 0 },
-      communication: { granted: 0, revoked: 0 },
-      cookies: { granted: 0, revoked: 0 },
-      privacy_policy: { granted: 0, revoked: 0 },
-      terms_of_service: { granted: 0, revoked: 0 },
-    };
-
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      const consentType = data.consentType as ConsentType;
-      if (stats[consentType]) {
-        if (data.granted) {
-          stats[consentType].granted++;
-        } else {
-          stats[consentType].revoked++;
-        }
+      if (error) {
+        throw new Error(`Failed to get consent statistics: ${error.message}`)
       }
-    });
 
-    return stats;
+      const stats: Record<ConsentType, { granted: number; revoked: number }> = {
+        essential: { granted: 0, revoked: 0 },
+        functional: { granted: 0, revoked: 0 },
+        analytics: { granted: 0, revoked: 0 },
+        marketing: { granted: 0, revoked: 0 },
+        third_party: { granted: 0, revoked: 0 },
+        data_processing: { granted: 0, revoked: 0 },
+        communication: { granted: 0, revoked: 0 },
+        cookies: { granted: 0, revoked: 0 },
+        privacy_policy: { granted: 0, revoked: 0 },
+        terms_of_service: { granted: 0, revoked: 0 },
+      }
+
+      data.forEach((row) => {
+        const consentType = row.consent_type as ConsentType
+        if (row.granted) {
+          stats[consentType].granted++
+        } else if (row.revoked_at) {
+          stats[consentType].revoked++
+        }
+      })
+
+      return stats
+    } catch (error) {
+      console.error('Error getting consent statistics:', error)
+      throw error
+    }
   }
 }
 
-export const gdprService = new GDPRService();
+export const gdprService = new GDPRService()

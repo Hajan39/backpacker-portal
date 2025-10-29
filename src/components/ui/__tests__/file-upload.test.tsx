@@ -15,7 +15,7 @@ vi.mock('../../../services/file-upload/file-upload-service', () => ({
 // Mock useAuth
 vi.mock('../../../contexts/auth/auth-context', () => ({
   useAuth: () => ({
-    currentUser: { uid: 'test-user-id' },
+    currentUser: { id: 'test-user-id' },
   }),
 }));
 
@@ -78,7 +78,7 @@ describe('FileUpload Component', () => {
       screen.getAllByText((_content, element) => {
         return Boolean(
           element?.textContent?.includes('Max size') &&
-            element?.textContent?.includes('5.0 MB')
+          element?.textContent?.includes('5.0 MB')
         );
       })[0]
     ).toBeInTheDocument();
@@ -86,7 +86,7 @@ describe('FileUpload Component', () => {
       screen.getAllByText((_content, element) => {
         return Boolean(
           element?.textContent?.includes('Max files') &&
-            element?.textContent?.includes('3')
+          element?.textContent?.includes('3')
         );
       })[0]
     ).toBeInTheDocument();

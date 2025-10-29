@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/auth/auth-context';
 import { useToast } from '@/contexts/toast/toast-context';
-import { VehicleTransferService } from '@/services/vehicles/vehicle-transfer-service';
-import type { TransferNotification } from '@/types/vehicles';
+import { getMyListingTransferNotifications, markTransferNotificationAsRead } from '@/services/listings/listings-service';
+import type { ListingTransferNotification } from '@/types/listings';
+import dayjs from 'dayjs';
 
 type NotificationsBellProps = {
   className?: string;
@@ -15,7 +16,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
   const { showError } = useToast();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [items, setItems] = useState<TransferNotification[]>([]);
+  const [items, setItems] = useState<ListingTransferNotification[]>([]);
   const bellRef = useRef<HTMLDivElement>(null);
 
   const unreadCount = items.filter((n) => !n.read).length;
@@ -26,7 +27,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
     }
     try {
       setLoading(true);
-      const list = await VehicleTransferService.getMyNotifications(currentUser);
+      const list = await getMyListingTransferNotifications(currentUser.id);
       // Keep most recent first
       setItems(list);
     } catch {
@@ -65,7 +66,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
       const unread = items.filter((n) => !n.read);
       await Promise.all(
         unread.map((n) =>
-          VehicleTransferService.markNotificationAsRead(n.id, currentUser)
+          markTransferNotificationAsRead(n.id)
         )
       );
       await load();
@@ -162,7 +163,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
                     </span>
                     <span className="text-gray-400 text-xs">
                       {/* Firestore Timestamp compatible */}
-                      {n.createdAt?.toDate?.()?.toLocaleString?.() || ''}
+                      {n.created_at ? dayjs(n.created_at).format('DD.MM.YYYY HH:mm') : ''}
                     </span>
                   </div>
                   <p className="truncate text-gray-600 text-sm">{n.message}</p>

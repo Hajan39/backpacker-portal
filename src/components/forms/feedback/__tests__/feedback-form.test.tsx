@@ -5,7 +5,7 @@ import FeedbackForm from '../feedback-form';
 // Mock dependencies
 vi.mock('@contexts/auth/auth-context', () => ({
   useAuth: () => ({
-    currentUser: { uid: 'test-uid', email: 'test@example.com', displayName: 'Test User' },
+    currentUser: { id: 'test-id', email: 'test@example.com', user_metadata: { full_name: 'Test User' } },
   }),
 }));
 

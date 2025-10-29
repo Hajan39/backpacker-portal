@@ -21,7 +21,7 @@ vi.mock('react-i18next', () => ({
 
 // Mock useAuth hook
 const mockCurrentUser = {
-  emailVerified: false,
+  email_confirmed_at: null as string | null,
   reload: vi.fn(),
 };
 
@@ -41,7 +41,7 @@ vi.mock('../../../services/auth/auth-service', () => ({
 describe('EmailVerificationBanner', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockCurrentUser.emailVerified = false;
+    mockCurrentUser.email_confirmed_at = null;
   });
 
   afterEach(() => {
@@ -63,7 +63,7 @@ describe('EmailVerificationBanner', () => {
   });
 
   it('does not render when user email is verified', () => {
-    mockCurrentUser.emailVerified = true;
+    mockCurrentUser.email_confirmed_at = new Date().toISOString();
 
     const { container } = render(<EmailVerificationBanner />);
     expect(container.firstChild).toBeNull();

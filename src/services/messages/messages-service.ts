@@ -1,179 +1,226 @@
-import type { User } from 'firebase/auth';
-import {
-  addDoc,
-  collection,
-  doc,
-  getDoc,
-  limit,
-  onSnapshot,
-  orderBy,
-  query,
-  serverTimestamp,
-  setDoc,
-  type Unsubscribe,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
-import { db } from '@/settings/firebase';
+import type { User } from '@supabase/supabase-js'
+import { supabase } from '@/settings/supabase'
 import type {
   Conversation,
   CreateConversationData,
   CreateMessageData,
   Message,
-} from '@/types/messages';
-import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils';
+} from '@/types/messages'
+import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils'
 
-const COLLECTIONS = {
-  CONVERSATIONS: 'conversations',
-} as const;
+// Unsubscribe function type for compatibility
+type Unsubscribe = () => void
 
 export const MessagesService = {
   async getOrCreateConversation(
     data: CreateConversationData,
-    currentUser: User | null
+    currentUser: User | null,
   ): Promise<Conversation> {
-    requireAuthentication(currentUser);
+    requireAuthentication(currentUser)
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required');
+      throw new AuthorizationError('Authentication required')
     }
 
     // Ensure current user is included as a participant
     const participants = [
-      ...new Set([currentUser.uid, ...data.participantIds]),
-    ].sort();
-    const convsRef = collection(db, COLLECTIONS.CONVERSATIONS);
+      ...new Set([currentUser.id, ...data.participant_ids]),
+    ].sort()
+
     // Deterministic key to identify conversation with same participants/topic/type
     const convKey = [
       data.type,
-      data.topicRef?.type ?? '',
-      data.topicRef?.id ?? '',
+      data.topic_ref_type ?? '',
+      data.topic_ref_id ?? '',
       participants.join('|'),
-    ].join('#');
-    // Use deterministic document id to eliminate index requirements and avoid duplicates
-    const safeId = convKey.replace(/[^a-zA-Z0-9_-]/g, '_');
-    const convDocRef = doc(convsRef, safeId);
-    const existingSnap = await getDoc(convDocRef);
-    const existing = existingSnap.exists()
-      ? ({
-          id: existingSnap.id,
-          ...(existingSnap.data() as Omit<Conversation, 'id'>),
-        } as Conversation)
-      : undefined;
-    if (existing) {
-      return existing;
+    ].join('#')
+
+    // Use deterministic document id to eliminate duplicates
+    const safeId = convKey.replace(/[^a-zA-Z0-9_-]/g, '_')
+
+    // Check if conversation exists
+    const { data: existingConv, error: fetchError } = await supabase
+      .from('conversations')
+      .select('*')
+      .eq('id', safeId)
+      .single()
+
+    if (!fetchError && existingConv) {
+      return existingConv as Conversation
     }
 
-    const convData = {
-      type: data.type,
-      topicRef: data.topicRef ?? null,
-      participantIds: participants,
-      lastMessage: '',
-      lastMessageSenderId: undefined,
-      lastMessageAt: serverTimestamp(),
-      unreadBy: participants.filter((id: string) => id !== currentUser.uid),
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    };
+    // Create new conversation
+    const { data: newConv, error: createError } = await supabase
+      .from('conversations')
+      .insert({
+        id: safeId,
+        type: data.type,
+        topic_ref_type: data.topic_ref_type || null,
+        topic_ref_id: data.topic_ref_id || null,
+        participant_ids: participants,
+        last_message: '',
+        last_message_sender_id: null,
+        last_message_at: new Date().toISOString(),
+        unread_by: participants.filter((id: string) => id !== currentUser.id),
+      })
+      .select()
+      .single()
 
-    await setDoc(convDocRef, convData);
+    if (createError) {
+      throw new Error(`Failed to create conversation: ${createError.message}`)
+    }
 
-    return {
-      id: safeId,
-      ...convData,
-    } as Conversation;
+    return newConv as Conversation
   },
 
+  /**
+   * Subscribe to conversations for a user using Supabase Realtime
+   */
   subscribeConversations(
     currentUser: User | null,
-    onChange: (conversations: Conversation[]) => void
+    onChange: (conversations: Conversation[]) => void,
   ): Unsubscribe {
-    requireAuthentication(currentUser);
+    requireAuthentication(currentUser)
     if (!currentUser) {
       // Return a no-op unsubscribe function for unauthenticated users
       return () => {
         // no-op
-      };
+      }
     }
 
-    const convsRef = collection(db, COLLECTIONS.CONVERSATIONS);
-    const q = query(
-      convsRef,
-      where('participantIds', 'array-contains', currentUser?.uid ?? ''),
-      limit(50)
-    );
-    return onSnapshot(q, (snap) => {
-      const list: Conversation[] = snap.docs.map((d) => ({
-        id: d.id,
-        ...(d.data() as Omit<Conversation, 'id'>),
-      }));
-      onChange(list);
-    });
+    // Initial fetch
+    const fetchConversations = async () => {
+      const { data, error } = await supabase
+        .from('conversations')
+        .select('*')
+        .contains('participant_ids', [currentUser.id])
+        .order('last_message_at', { ascending: false })
+        .limit(50)
+
+      if (!error && data) {
+        onChange(data as Conversation[])
+      }
+    }
+
+    fetchConversations()
+
+    // Set up realtime subscription
+    const channel = supabase
+      .channel(`conversations:${currentUser.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'conversations',
+          filter: `participant_ids=cs.{${currentUser.id}}`,
+        },
+        () => {
+          // Refetch conversations on any change
+          fetchConversations()
+        },
+      )
+      .subscribe()
+
+    // Return unsubscribe function
+    return () => {
+      supabase.removeChannel(channel)
+    }
   },
 
+  /**
+   * Subscribe to messages in a conversation using Supabase Realtime
+   */
   subscribeMessages(
     conversationId: string,
-    onChange: (messages: Message[]) => void
+    onChange: (messages: Message[]) => void,
   ): Unsubscribe {
-    // This function should only be called by authenticated users
-    // The context will handle the authentication check
-    const messagesRef = collection(
-      db,
-      COLLECTIONS.CONVERSATIONS,
-      conversationId,
-      'messages'
-    );
-    const q = query(messagesRef, orderBy('createdAt', 'asc'), limit(100));
-    return onSnapshot(q, (snap) => {
-      const list: Message[] = snap.docs.map((d) => ({
-        id: d.id,
-        ...(d.data() as Omit<Message, 'id'>),
-      }));
-      onChange(list);
-    });
+    // Initial fetch
+    const fetchMessages = async () => {
+      const { data, error } = await supabase
+        .from('messages')
+        .select('*')
+        .eq('conversation_id', conversationId)
+        .order('created_at', { ascending: true })
+        .limit(100)
+
+      if (!error && data) {
+        onChange(data as Message[])
+      }
+    }
+
+    fetchMessages()
+
+    // Set up realtime subscription
+    const channel = supabase
+      .channel(`messages:${conversationId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'messages',
+          filter: `conversation_id=eq.${conversationId}`,
+        },
+        () => {
+          // Refetch messages on any change
+          fetchMessages()
+        },
+      )
+      .subscribe()
+
+    // Return unsubscribe function
+    return () => {
+      supabase.removeChannel(channel)
+    }
   },
 
   async sendMessage(
     conversationId: string,
     data: CreateMessageData,
-    currentUser: User | null
+    currentUser: User | null,
   ): Promise<string> {
-    requireAuthentication(currentUser);
+    requireAuthentication(currentUser)
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required');
+      throw new AuthorizationError('Authentication required')
     }
 
-    const messagesRef = collection(
-      db,
-      COLLECTIONS.CONVERSATIONS,
-      conversationId,
-      'messages'
-    );
+    // Insert message
+    const { data: message, error: messageError } = await supabase
+      .from('messages')
+      .insert({
+        conversation_id: conversationId,
+        sender_id: currentUser.id,
+        text: data.text,
+        read_by: [currentUser.id],
+        attachments: data.attachments ?? [],
+      })
+      .select()
+      .single()
 
-    const messageData = {
-      senderId: currentUser.uid,
-      text: data.text,
-      createdAt: serverTimestamp(),
-      readBy: [currentUser.uid],
-      attachments: data.attachments ?? [],
-    };
-
-    const docRef = await addDoc(messagesRef, messageData);
+    if (messageError) {
+      throw new Error(`Failed to send message: ${messageError.message}`)
+    }
 
     // Update conversation with last message info
-    const convRef = doc(db, COLLECTIONS.CONVERSATIONS, conversationId);
-    await updateDoc(convRef, {
-      lastMessage: data.text,
-      lastMessageSenderId: currentUser.uid,
-      lastMessageAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-      unreadBy: [], // Will be updated based on conversation participants
-    });
+    const { error: updateError } = await supabase
+      .from('conversations')
+      .update({
+        last_message: data.text,
+        last_message_sender_id: currentUser.id,
+        last_message_at: new Date().toISOString(),
+        unread_by: [], // Will be updated based on conversation participants
+      })
+      .eq('id', conversationId)
 
-    return docRef.id;
+    if (updateError) {
+      console.error('Failed to update conversation:', updateError)
+    }
+
+    return message.id
   },
 
   markAsRead(_conversationId: string, _currentUser: User | null): void {
-    // No-op to avoid extra writes; can be handled via Cloud Functions later
-    return;
+    // No-op to avoid extra writes; can be handled later
+    return
   },
-};
+}

@@ -105,7 +105,7 @@ const CookiesPage: React.FC = () => {
       // Fallback: zobrazíme toast nebo navigujeme na settings
       console.log('Opening cookie management');
       // Můžeme také otevřít modal nebo navigovat na settings
-      navigate({ to: '/user/settings' });
+      navigate({ to: '/me/settings' });
     }
   };
 

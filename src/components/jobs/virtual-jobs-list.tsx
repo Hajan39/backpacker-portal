@@ -1,12 +1,12 @@
 import { useToast } from '@contexts/toast/toast-context';
 import { JobsService } from '@services/jobs/jobs-service';
 import { SkeletonCard } from '@ui/skeleton';
-import { formatDistanceToNow } from 'date-fns';
 import { Briefcase, Building, Clock, DollarSign, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import type { Job, JobFilters } from '@/types/jobs';
 import { useTranslation } from '@/utils/i18n-helpers';
 import VirtualList from '../layout/virtual-list';
+import dayjs from 'dayjs';
 
 type VirtualJobsListProps = {
   filters?: JobFilters;
@@ -140,13 +140,11 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
               <div className="flex items-center gap-2">
                 <span>
                   {t('jobs.postedBy', 'Posted by')}{' '}
-                  {job.authorId || t('jobs.author.anonymous', 'Anonymous')}
+                  {job.author_id || t('jobs.author.anonymous', 'Anonymous')}
                 </span>
               </div>
               <span>
-                {formatDistanceToNow(job.createdAt.toDate(), {
-                  addSuffix: true,
-                })}
+                {job.created_at ? dayjs(job.created_at).format('DD.MM.YYYY') : ''}
               </span>
             </div>
           </div>

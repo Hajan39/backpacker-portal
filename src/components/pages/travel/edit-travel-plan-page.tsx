@@ -9,14 +9,14 @@ import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '@/components/common/page-layout';
-import { Route } from '@/routes/travel_/$planId/edit';
+import { Route } from '@/routes/me/travel.$id';
 import type { TravelPlan, UpdateTravelPlanData } from '@/types/travel';
 
 const EditTravelPlanPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const { planId } = Route.useParams();
+  const { id: planId } = Route.useParams();
 
   const [plan, setPlan] = useState<TravelPlan | null>(null);
   const [form, setForm] = useState<UpdateTravelPlanData>({});
@@ -33,11 +33,11 @@ const EditTravelPlanPage: React.FC = () => {
           setForm({
             title: data.title,
             notes: data.notes || '',
-            startDate: data.startDate,
-            endDate: data.endDate,
+            start_date: data.start_date,
+            end_date: data.end_date,
             destinations: data.destinations || [],
             itinerary: data.itinerary || [],
-            participantIds: data.participantIds || [],
+            participant_ids: data.participant_ids || [],
             visibility: data.visibility,
           });
         }
@@ -104,7 +104,7 @@ const EditTravelPlanPage: React.FC = () => {
     );
   }
 
-  if (!plan || plan.ownerId !== currentUser.uid) {
+  if (!plan || plan.owner_id !== currentUser.id) {
     return (
       <PageLayout title="Edit Travel Plan">
         <div className="p-6 text-gray-600">
@@ -125,7 +125,7 @@ const EditTravelPlanPage: React.FC = () => {
             initialData={{
               title: form.title || '',
               notes: form.notes || '',
-              visibility: form.visibility || 'PRIVATE',
+              visibility: form.visibility as 'PRIVATE' | 'PUBLIC' || 'PRIVATE',
             }}
             onSubmit={(data) => {
               updateField('title', data.title);
@@ -147,7 +147,7 @@ const EditTravelPlanPage: React.FC = () => {
           <div className="mb-4 font-semibold text-gray-900">Participants</div>
           <TravelParticipantsForm
             onSubmit={(data) => {
-              updateField('participantIds', data);
+              updateField('participant_ids', data);
               return Promise.resolve();
             }}
           />

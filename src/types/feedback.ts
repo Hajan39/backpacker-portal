@@ -1,25 +1,20 @@
-export type Feedback = {
-  id: string;
-  userId: string;
-  userEmail: string;
-  userName?: string;
-  type: FeedbackType;
-  category: FeedbackCategory;
-  title: string;
-  description: string;
-  priority: FeedbackPriority;
-  status: FeedbackStatus;
-  attachments?: string[];
+import { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
+
+export type Feedback = Tables<'feedback'>;
+export type CreateFeedbackData = TablesInsert<'feedback'>;
+export type UpdateFeedbackData = TablesUpdate<'feedback'>;
+
+// Extended feedback type with additional properties
+export type FeedbackWithDetails = Feedback & {
   tags?: string[];
-  upvotes: number;
-  downvotes: number;
-  comments: FeedbackComment[];
-  createdAt: Date;
-  updatedAt: Date;
-  assignedTo?: string;
-  estimatedEffort?: string;
-  roadmap?: string;
+  upvotes?: number;
+  downvotes?: number;
+  comments?: FeedbackComment[];
+  userName?: string;
+  userEmail?: string;
+  createdAt?: string;
 };
+
 
 export type FeedbackType =
   | 'bug'
@@ -67,7 +62,7 @@ export type FeedbackFilters = {
   priority?: FeedbackPriority;
   status?: FeedbackStatus;
   search?: string;
-  sortBy?: 'createdAt' | 'priority' | 'upvotes' | 'updatedAt';
+  sortBy?: keyof Feedback;
   sortOrder?: 'asc' | 'desc';
 };
 

@@ -1,37 +1,16 @@
-import type { Timestamp } from 'firebase/firestore';
+import { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
-export type TravelPlan = {
-  id: string;
-  ownerId: string;
-  title: string;
-  startDate?: string; // ISO date (YYYY-MM-DD)
-  endDate?: string; // ISO date (YYYY-MM-DD)
-  destinations: string[];
-  notes?: string;
-  visibility?: 'PRIVATE' | 'PUBLIC';
-  participantIds?: string[]; // invited companions (uids)
-  itinerary?: TravelItineraryItem[];
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+export type TravelPlan = Tables<'travel_plans'> & {
+  itinerary: TravelItineraryItem[];
 };
-
-export type CreateTravelPlanData = {
-  title: string;
-  startDate?: string;
-  endDate?: string;
-  destinations?: string[];
-  notes?: string;
-  visibility?: 'PRIVATE' | 'PUBLIC';
-  participantIds?: string[];
-  itinerary?: TravelItineraryItem[];
-};
-
-export interface UpdateTravelPlanData extends Partial<CreateTravelPlanData> {}
 
 export type TravelItineraryItem = {
-  id: string;
-  date?: string; // ISO date
-  title: string;
-  note?: string;
-  location?: string;
-};
+  id: string
+  date?: string // ISO date
+  title: string
+  note?: string
+  location?: string
+}
+
+export type CreateTravelPlanData = TablesInsert<'travel_plans'>;
+export type UpdateTravelPlanData = TablesUpdate<'travel_plans'>;

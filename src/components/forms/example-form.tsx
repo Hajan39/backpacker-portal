@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { useAppForm } from './form-context';
 
 type ExampleFormData = {
-  firstName: string;
-  lastName: string;
+  first_name: string;
+  last_name: string;
   email: string;
   message: string;
   newsletter: boolean;
@@ -25,8 +25,8 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
 
   const form = useAppForm({
     defaultValues: {
-      firstName: '',
-      lastName: '',
+      first_name: '',
+      last_name: '',
       email: '',
       message: '',
       newsletter: false,
@@ -55,11 +55,11 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
       }}
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <form.AppField name="firstName">
+        <form.AppField name="first_name">
           {(field) => (
             <field.TextField
-              label={t('common.firstName', 'First Name')}
-              name="firstName"
+              label={t('common.first_name', 'First Name')}
+              name="first_name"
               placeholder={t(
                 'common.firstNamePlaceholder',
                 'Enter your first name'
@@ -69,11 +69,11 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
           )}
         </form.AppField>
 
-        <form.AppField name="lastName">
+        <form.AppField name="last_name">
           {(field) => (
             <field.TextField
-              label={t('common.lastName', 'Last Name')}
-              name="lastName"
+              label={t('common.last_name', 'Last Name')}
+              name="last_name"
               placeholder={t(
                 'common.lastNamePlaceholder',
                 'Enter your last name'

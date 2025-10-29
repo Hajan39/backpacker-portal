@@ -22,7 +22,7 @@ const preloadComponents = {
 
 // Preload critical services
 const preloadServices = {
-  vehiclesService: () => import('../services/vehicles/vehicles-service'),
+  listingsService: () => import('../services/listings/listings-service'),
   jobsService: () => import('../services/jobs/jobs-service'),
   feedbackService: () => import('../services/feedback/feedback-service'),
   fileUploadService: () =>
@@ -32,8 +32,6 @@ const preloadServices = {
 // Preload critical routes
 const preloadRoutes = {
   jobs: () => import('../components/pages/marketplace/jobs-page'),
-  vehicles: () =>
-    import('../components/pages/marketplace/vehicles-market-page'),
   feedback: () => import('../components/pages/feedback/feedback-page'),
   community: () => import('../routes/community.lazy'),
 };

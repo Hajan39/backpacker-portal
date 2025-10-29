@@ -57,8 +57,8 @@ const JobDetailPage: React.FC = () => {
   useEffect(() => {
     const run = async () => {
       try {
-        if (job?.authorId) {
-          const p = await UserService.getProfile(job.authorId);
+        if (job?.author_id) {
+          const p = await UserService.getProfile(job.author_id);
           setAuthorProfile(p ?? null);
         } else {
           setAuthorProfile(null);
@@ -68,7 +68,7 @@ const JobDetailPage: React.FC = () => {
       }
     };
     void run();
-  }, [job?.authorId]);
+  }, [job?.author_id]);
 
   // Show restriction banner for unauthenticated users
   if (!canAccess) {
@@ -152,15 +152,16 @@ const JobDetailPage: React.FC = () => {
           {/* Mobile Sticky Action Buttons */}
           <div className="fixed right-4 bottom-4 left-4 z-50 md:hidden">
             <div className="flex gap-3 rounded-lg border bg-white p-4 shadow-lg">
-              {currentUser && currentUser.uid !== job.authorId && (
+              {currentUser && currentUser.id !== job.author_id && (
                 <Button
                   className="h-12 flex-1 font-medium text-sm"
                   onClick={async () => {
                     try {
                       const data: CreateConversationData = {
                         type: 'JOB',
-                        topicRef: { type: 'JOB', id: job.id },
-                        participantIds: [job.authorId],
+                        topic_ref_type: 'JOB',
+                        topic_ref_id: job.id,
+                        participant_ids: [job.author_id],
                       };
                       const conv =
                         await MessagesService.getOrCreateConversation(
@@ -168,7 +169,7 @@ const JobDetailPage: React.FC = () => {
                           currentUser
                         );
                       await navigate({
-                        to: '/user/messages',
+                        to: '/me/messages',
                         search: { convId: conv.id },
                       });
                     } catch {
@@ -206,7 +207,7 @@ const JobDetailPage: React.FC = () => {
                   {t('jobs.badges.accommodation')}
                 </Badge>
               )}
-              {job.tags.includes('urgent') && (
+              {job.tags?.includes('urgent') && (
                 <Badge className="text-xs" variant="destructive">
                   {t('jobs.badges.urgent')}
                 </Badge>
@@ -281,9 +282,9 @@ const JobDetailPage: React.FC = () => {
                     {t('jobs.contact.author')}
                   </div>
                   <div className="text-gray-900">
-                    {authorProfile?.displayName ||
+                    {authorProfile?.display_name ||
                       authorProfile?.email ||
-                      job.authorId}
+                      job.author_id}
                   </div>
                 </div>
               </div>
@@ -292,21 +293,22 @@ const JobDetailPage: React.FC = () => {
 
           {/* Action Buttons - Desktop Only */}
           <div className="relative z-10 hidden flex-wrap gap-4 md:flex">
-            {currentUser && currentUser.uid !== job.authorId && (
+            {currentUser && currentUser.id !== job.author_id && (
               <Button
                 onClick={async () => {
                   try {
                     const data: CreateConversationData = {
                       type: 'JOB',
-                      topicRef: { type: 'JOB', id: job.id },
-                      participantIds: [job.authorId],
+                      topic_ref_type: 'JOB',
+                      topic_ref_id: job.id,
+                      participant_ids: [job.author_id],
                     };
                     const conv = await MessagesService.getOrCreateConversation(
                       data,
                       currentUser
                     );
                     await navigate({
-                      to: '/user/messages',
+                      to: '/me/messages',
                       search: { convId: conv.id },
                     });
                   } catch {

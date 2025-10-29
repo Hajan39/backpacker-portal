@@ -2,6 +2,7 @@ import { useAuth } from '@contexts/auth/auth-context';
 import { Button } from '@ui/button';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { isEmailVerified } from '@/utils/user-utils';
 
 type EmailVerificationBannerProps = {
   className?: string;
@@ -25,7 +26,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
   );
 
   // Don't show if user is not logged in or email is already verified
-  if (!currentUser || currentUser.emailVerified) {
+  if (!currentUser || isEmailVerified(currentUser)) {
     return null;
   }
 
@@ -41,7 +42,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
       const { authService } = await import(
         '../../../services/auth/auth-service'
       );
-      await authService.sendEmailVerification(currentUser);
+      await authService.resendEmailVerification(currentUser.email!);
       if (isMountedRef.current) {
         setMessage(t('auth.verificationEmailSent'));
       }
@@ -67,9 +68,10 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
     }
     setLoading(true);
     try {
-      // Reload user to check if email was verified
-      await currentUser.reload();
-      // Force re-render by updating auth context
+      // Import supabase to get fresh user data
+      const { supabase } = await import('@/settings/supabase');
+      await supabase.auth.getUser();
+      // Force re-render by reloading the page
       // Use window.location.reload() only if window is available (not in test environment)
       if (typeof window !== 'undefined') {
         window.location.reload();
@@ -115,11 +117,10 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
           {message && (
             <p
-              className={`mt-2 text-sm ${
-                message.includes('sent')
+              className={`mt-2 text-sm ${message.includes('sent')
                   ? 'text-success-600'
                   : 'text-danger-600'
-              }`}
+                }`}
             >
               {message}
             </p>

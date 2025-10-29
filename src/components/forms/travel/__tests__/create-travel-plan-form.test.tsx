@@ -85,7 +85,7 @@ vi.mock('../../form-context', () => ({
 }));
 
 const mockUser = {
-  uid: 'test-uid',
+  id: 'test-id',
   email: 'test@example.com',
 } as any;
 

@@ -24,13 +24,13 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
   const allItems = showHome
     ? [
-        {
-          name: t('ui.navigation.home', 'Home'),
-          url: '/',
-          isCurrentPage: false,
-        },
-        ...items,
-      ]
+      {
+        name: t('ui.navigation.home', 'Home'),
+        url: '/',
+        isCurrentPage: false,
+      },
+      ...items,
+    ]
     : items;
 
   return (
@@ -110,11 +110,11 @@ export const getCreateVehicleBreadcrumbs = (): BreadcrumbItem[] => [
 ];
 
 export const getProfileBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Profile', url: '/profile', isCurrentPage: true },
+  { name: 'Profile', url: '/me/profile', isCurrentPage: true },
 ];
 
 export const getSettingsBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Settings', url: '/settings', isCurrentPage: true },
+  { name: 'Settings', url: '/me/settings', isCurrentPage: true },
 ];
 
 export const getCommunityBreadcrumbs = (): BreadcrumbItem[] => [
@@ -126,7 +126,7 @@ export const getTravelBreadcrumbs = (): BreadcrumbItem[] => [
 ];
 
 export const getMessagesBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Messages', url: '/messages', isCurrentPage: true },
+  { name: 'Messages', url: '/me/messages', isCurrentPage: true },
 ];
 
 // Dynamic breadcrumbs based on current route
