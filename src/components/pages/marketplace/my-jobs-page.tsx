@@ -2,7 +2,7 @@ import { useAuth } from '@contexts/auth/auth-context';
 import { JobsService } from '@services/jobs/jobs-service';
 import { Link, useNavigate } from '@tanstack/react-router';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { Job } from '@/types/jobs';
 import { MyJobsPageSEO } from '../../seo/seo-wrapper';
@@ -11,24 +11,23 @@ const MyJobsPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const navigate = useNavigate();
-  const [jobs, setJobs] = useState<Job[]>([]);
-  const [loading, setLoading] = useState(true);
+  if (!currentUser) {
+    navigate({ to: '/' });
+  }
 
-  useEffect(() => {
-    if (!currentUser) {
-      navigate({ to: '/' });
-      return;
+  const {
+    data: jobs = [],
+    isLoading: loading,
+    isError,
+    error,
+    refetch,
+  } = useQuery<Job[], Error>(
+    {
+      queryKey: ['my-jobs', currentUser?.id],
+      queryFn: () => JobsService.getMyJobs(currentUser!),
+      enabled: !!currentUser,
     }
-    const load = async () => {
-      try {
-        const data = await JobsService.getMyJobs(currentUser);
-        setJobs(data);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, [currentUser, navigate]);
+  );
 
   if (loading) {
     return (
@@ -62,6 +61,14 @@ const MyJobsPage: React.FC = () => {
               {t('jobs.create.new', 'Create Offer')}
             </Link>
           </div>
+          {isError && (
+            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700 text-sm">
+              {(error as Error)?.message || t('common.error', 'Something went wrong')}
+              <button className="ml-3 underline" onClick={() => refetch()} type="button">
+                {t('common.retry', 'Retry')}
+              </button>
+            </div>
+          )}
           {jobs.length === 0 ? (
             <div className="rounded-lg border bg-white p-8 text-center text-gray-600">
               {t('jobs.my.empty', "You don't have any job offers yet.")}

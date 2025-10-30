@@ -52,6 +52,8 @@
         "travel_stories": "Historias",
         "myVehicles": "Mis vehículos",
         "myTravelPlans": "Mis planes de viaje",
+        "myListings": "Mis anuncios",
+        "mySection": "Mis",
         "marketplace": "Mercado",
         "listings": "Mercado",
         "feedback": "Comentarios",
@@ -69,7 +71,9 @@
         "market": "Mercado",
         "createJob": "Crear trabajo",
         "authentication": "Autenticación",
-        "language": "Idioma"
+        "language": "Idioma",
+        "welcomeGuest": "¡Bienvenido a la comunidad!",
+        "guestPrompt": "Inicia sesión para acceder a todas las funciones"
     },
     "marketplace": {
         "title": "Mercado de mochileros",
@@ -113,6 +117,81 @@
         "copyright": "Todos los derechos reservados.",
         "madeWith": "Hecho con",
         "forTravelers": "para viajeros"
+    },
+    "homepage": {
+        "seo": {
+            "title": "Backpacker Portal - Comunidad de viajeros, trabajos y compartir equipos",
+            "description": "Únete a la comunidad de viajeros. Descubre trabajos temporales en todo el mundo, compra y vende equipos entre viajeros y conéctate con personas en el camino."
+        },
+        "hero": {
+            "badge": "Backpacker Portal",
+            "title": "Backpacker Portal",
+            "subtitle": "Una comunidad de viajeros que comparten trabajo, equipo y experiencias. Descubre trabajos temporales en todo el mundo, compra y vende equipos entre viajeros y conéctate con personas en el camino.",
+            "note": "🌎 Navega todo sin registrarte. Contacta a otros después de iniciar sesión.",
+            "exploreButton": "Explorar ofertas",
+            "joinButton": "Únete a la comunidad",
+            "getStarted": "Encontrar trabajos",
+            "learnMore": "Comprar vehículos",
+            "exploreJobs": "Buscar trabajos",
+            "exploreVehicles": "Explorar vehículos",
+            "guestPrompt": "¿Quieres más opciones?",
+            "guestSignUp": "Regístrate gratis"
+        },
+        "howItWorks": {
+            "title": "Cómo funciona",
+            "step1": {
+                "title": "Navega ofertas",
+                "description": "Explora ofertas de trabajo y equipo sin registrarte"
+            },
+            "step2": {
+                "title": "Regístrate",
+                "description": "Crea una cuenta y añade tus propias ofertas"
+            },
+            "step3": {
+                "title": "Comunícate",
+                "description": "Comunícate directamente con interesados a través de mensajes"
+            },
+            "step4": {
+                "title": "Comparte artículos",
+                "description": "Transfiere artículos entre usuarios – tu mochila crece con cada viaje"
+            },
+            "example": {
+                "intro": "Backpacker Portal te conecta con personas que comparten el mismo espíritu viajero:",
+                "step1": "✈️ Encuentra un trabajo en una granja en Australia",
+                "step2": "🏕️ Vende una tienda que ya no necesitas",
+                "step3": "🚐 Pasa un auto al siguiente viajero",
+                "step4": "💬 Conéctate directamente a través de mensajes",
+                "outro": "Todo en un lugar, en una comunidad."
+            }
+        },
+        "benefits": {
+            "title": "Qué obtienes",
+            "jobs": {
+                "title": "🌍 Trabajos temporales en todo el mundo",
+                "description": "Ofertas de diferentes países, filtrables por ubicación"
+            },
+            "marketplace": {
+                "title": "🚐 Mercado entre viajeros",
+                "description": "Vende autos, equipo de camping o cualquier otra cosa"
+            },
+            "inventory": {
+                "title": "🎒 Tu inventario personal",
+                "description": "Rastrea lo que posees, vendes o has transferido"
+            },
+            "messages": {
+                "title": "💬 Mensajes directos",
+                "description": "Envía mensajes a interesados directamente desde el anuncio"
+            },
+            "reputation": {
+                "title": "⭐ Reputación y comunidad",
+                "description": "Construye tu nombre entre viajeros"
+            }
+        },
+        "finalCta": {
+            "title": "Únete a viajeros que comparten más que solo experiencias",
+            "subtitle": "🎒 Tu mochila, tus viajes, tu comunidad.",
+            "button": "Regístrate gratis"
+        }
     },
     "common": {
         "loading": "Cargando...",

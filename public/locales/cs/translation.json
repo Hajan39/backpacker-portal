@@ -53,13 +53,21 @@
     "feedback": "Zpětná vazba",
     "myVehicles": "Moje vozidla",
     "myTravelPlans": "Moje cestovatelské plány",
+    "myListings": "Moje inzeráty",
+    "mySection": "Moje",
     "home": "Domů",
     "profile": "Profil",
     "settings": "Nastavení",
     "messages": "Zprávy",
     "notifications": "Notifikace",
     "createJob": "Vytvořit práci",
-    "market": "Trh"
+    "market": "Trh",
+    "main": "Hlavní navigace",
+    "myProfile": "Můj profil",
+    "authentication": "Přihlášení",
+    "language": "Jazyk",
+    "welcomeGuest": "Vítej v komunitě!",
+    "guestPrompt": "Přihlas se a získej přístup ke všem funkcím"
   },
   "marketplace": {
     "title": "Tržiště backpackerů",
@@ -105,16 +113,78 @@
     "forTravelers": "pro cestovatele"
   },
   "homepage": {
+    "seo": {
+      "title": "Backpacker Portal - Komunita cestovatelů, sdílení práce a vybavení",
+      "description": "Připoj se ke komunitě cestovatelů. Objevuj sezónní práce po světě, kupuj a prodávej vybavení mezi cestovateli a propojuj se s lidmi na cestách."
+    },
     "hero": {
       "badge": "Backpacker Portal",
       "title": "Backpacker Portal",
-      "subtitle": "Platforma pro cestovatele - práce, nákup a prodej vozidel, komunita",
+      "subtitle": "Komunita cestovatelů, kteří sdílí práci, vybavení i zážitky. Objev sezónní práce po světě, kup a prodávej vybavení mezi cestovateli a propojuj se s lidmi na cestách.",
+      "note": "🌎 Vidíš vše i bez registrace. Oslovovat můžeš po přihlášení.",
+      "exploreButton": "Prozkoumat nabídky",
+      "joinButton": "Přidat se ke komunitě",
       "getStarted": "Najít práci",
       "learnMore": "Nakupovat vozidla",
       "exploreJobs": "Procházet práce",
       "exploreVehicles": "Prozkoumat vozidla",
       "guestPrompt": "Chcete více možností?",
       "guestSignUp": "Registrovat se zdarma"
+    },
+    "howItWorks": {
+      "title": "Jak to funguje",
+      "step1": {
+        "title": "Prohlížej nabídky",
+        "description": "Procházej nabídky práce a vybavení bez registrace"
+      },
+      "step2": {
+        "title": "Zaregistruj se",
+        "description": "Vytvoř si účet a přidej svou nabídku"
+      },
+      "step3": {
+        "title": "Komunikuj",
+        "description": "Komunikuj přímo se zájemci přes zprávy"
+      },
+      "step4": {
+        "title": "Předávej věci",
+        "description": "Přenášej věci mezi uživateli – tvůj batoh roste s každou cestou"
+      },
+      "example": {
+        "intro": "Backpacker Portal tě propojí s lidmi, kteří sdílí stejnou cestovatelskou duši:",
+        "step1": "✈️ Najdi práci na farmě v Austrálii",
+        "step2": "🏕️ Prodej stan, který už nepotřebuješ",
+        "step3": "🚐 Předej auto dalšímu cestovateli",
+        "step4": "💬 Spoj se přímo přes zprávy",
+        "outro": "Vše na jednom místě, v jedné komunitě."
+      }
+    },
+    "benefits": {
+      "title": "Co získáš",
+      "jobs": {
+        "title": "🌍 Sezónní práce po světě",
+        "description": "Nabídky z různých zemí, filtrovatelné podle lokality"
+      },
+      "marketplace": {
+        "title": "🚐 Obchod mezi cestovateli",
+        "description": "Prodej auta, kempingového vybavení nebo čehokoliv jiného"
+      },
+      "inventory": {
+        "title": "🎒 Tvůj osobní inventář",
+        "description": "Sleduj, co vlastníš, prodáváš nebo jsi předal dál"
+      },
+      "messages": {
+        "title": "💬 Přímé zprávy",
+        "description": "Napiš zájemci rovnou z inzerátu"
+      },
+      "reputation": {
+        "title": "⭐ Reputace a komunita",
+        "description": "Buduj si jméno mezi cestovateli"
+      }
+    },
+    "finalCta": {
+      "title": "Přidej se k cestovatelům, kteří sdílí víc než jen zážitky",
+      "subtitle": "🎒 Tvůj batoh, tvé cesty, tvá komunita.",
+      "button": "Zaregistruj se zdarma"
     },
     "features": {
       "title": "Co umíme",

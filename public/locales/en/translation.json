@@ -52,6 +52,8 @@
     "travel_stories": "Stories",
     "myVehicles": "My Vehicles",
     "myTravelPlans": "My Travel Plans",
+    "myListings": "My Listings",
+    "mySection": "My",
     "marketplace": "Marketplace",
     "listings": "Marketplace",
     "feedback": "Feedback",
@@ -69,7 +71,9 @@
     "market": "Market",
     "createJob": "Create Job",
     "authentication": "Authentication",
-    "language": "Language"
+    "language": "Language",
+    "welcomeGuest": "Welcome to the community!",
+    "guestPrompt": "Sign in to access all features"
   },
   "marketplace": {
     "title": "Backpacker Marketplace",
@@ -115,16 +119,78 @@
     "forTravelers": "for travelers"
   },
   "homepage": {
+    "seo": {
+      "title": "Backpacker Portal - Travel Community, Jobs & Equipment Sharing",
+      "description": "Join the traveler community. Discover seasonal jobs worldwide, buy and sell equipment between travelers, and connect with people on the road."
+    },
     "hero": {
       "badge": "Backpacker Portal",
       "title": "Backpacker Portal",
-      "subtitle": "Platform for travelers - jobs, vehicle buying and selling, community",
+      "subtitle": "A community of travelers sharing work, equipment, and experiences. Discover seasonal jobs worldwide, buy and sell equipment between travelers, and connect with people on the road.",
+      "note": "🌎 Browse everything without registration. Contact others after signing in.",
+      "exploreButton": "Explore Offers",
+      "joinButton": "Join the Community",
       "getStarted": "Find Jobs",
       "learnMore": "Buy Vehicles",
       "exploreJobs": "Browse Jobs",
       "exploreVehicles": "Explore vehicles",
       "guestPrompt": "Want more options?",
       "guestSignUp": "Sign up for free"
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "step1": {
+        "title": "Browse Offers",
+        "description": "Browse job and equipment offers without registration"
+      },
+      "step2": {
+        "title": "Sign Up",
+        "description": "Create an account and add your own offers"
+      },
+      "step3": {
+        "title": "Communicate",
+        "description": "Communicate directly with interested parties via messages"
+      },
+      "step4": {
+        "title": "Share Items",
+        "description": "Transfer items between users – your backpack grows with every journey"
+      },
+      "example": {
+        "intro": "Backpacker Portal connects you with people who share the same travel spirit:",
+        "step1": "✈️ Find a farm job in Australia",
+        "step2": "🏕️ Sell a tent you no longer need",
+        "step3": "🚐 Pass on a car to the next traveler",
+        "step4": "💬 Connect directly via messages",
+        "outro": "Everything in one place, in one community."
+      }
+    },
+    "benefits": {
+      "title": "What You Get",
+      "jobs": {
+        "title": "🌍 Seasonal Jobs Worldwide",
+        "description": "Offers from different countries, filterable by location"
+      },
+      "marketplace": {
+        "title": "🚐 Marketplace Between Travelers",
+        "description": "Sell cars, camping equipment, or anything else"
+      },
+      "inventory": {
+        "title": "🎒 Your Personal Inventory",
+        "description": "Track what you own, sell, or have passed on"
+      },
+      "messages": {
+        "title": "💬 Direct Messages",
+        "description": "Message interested parties directly from the listing"
+      },
+      "reputation": {
+        "title": "⭐ Reputation & Community",
+        "description": "Build your name among travelers"
+      }
+    },
+    "finalCta": {
+      "title": "Join Travelers Who Share More Than Just Experiences",
+      "subtitle": "🎒 Your backpack, your journeys, your community.",
+      "button": "Sign Up for Free"
     },
     "features": {
       "title": "What We Offer",

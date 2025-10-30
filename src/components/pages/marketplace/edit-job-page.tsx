@@ -4,6 +4,7 @@ import { useUser } from '@contexts/user/user-context';
 import { useNavigate } from '@tanstack/react-router';
 import type React from 'react';
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { Job } from '@/types/jobs';
 import { hasAnyRole } from '@/utils/auth-utils';
@@ -21,27 +22,20 @@ const EditJobPage: React.FC = () => {
   const { id: jobId } = Route.useParams();
 
   const [job, setJob] = useState<Job | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { data, isLoading: jobLoading, isError, error } = useQuery<Job | null, Error>({
+    queryKey: ['job', jobId],
+    queryFn: () => getJobById(jobId),
+  });
 
   // Check if user has permission to edit jobs
   const canEditJobs = hasAnyRole(profile, ['JOB_POSTER', 'ADMIN']);
 
   // Spojit loading stavy
-  const isLoading = loading || profileLoading;
+  const isLoading = jobLoading || profileLoading;
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        const data = await getJobById(jobId);
-        setJob(data);
-      } catch {
-        // Error handling is done in the form component
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, [jobId, getJobById]);
+    setJob(data ?? null);
+  }, [data]);
 
   const handleSuccess = () => {
     navigate({ to: '/me/jobs' });
@@ -62,6 +56,18 @@ const EditJobPage: React.FC = () => {
                 {t('common.loading', 'Loading...')}
               </span>
             </div>
+          </div>
+        </div>
+      </CreateJobPageSEO>
+    );
+  }
+
+  if (isError) {
+    return (
+      <CreateJobPageSEO>
+        <div className="min-h-screen bg-gray-50 py-8">
+          <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+            <ErrorMessage message={error?.message || 'Failed to load job.'} />
           </div>
         </div>
       </CreateJobPageSEO>

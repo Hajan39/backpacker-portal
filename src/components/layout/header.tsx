@@ -7,21 +7,15 @@ import RegisterForm from '@forms/auth/register-form';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import {
-  Bell,
   Briefcase,
-  Car,
   Globe,
-  Home,
-  Info,
   LogIn,
-  MapPin,
   Menu,
   MessageCircle,
-  MessageSquare,
   Settings,
+  ShoppingBag,
   User,
   UserPlus,
-  Users,
   X,
 } from 'lucide-react';
 import type React from 'react';
@@ -95,20 +89,20 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-primary-200 border-b bg-white shadow-sm">
+      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-md backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Left: Logo and Brand */}
             <div className="flex items-center">
-              <Link className="flex items-center gap-2 sm:gap-3" to="/">
+              <Link className="flex items-center gap-2 sm:gap-3 group" to="/">
                 <img
                   alt="BackpackerPortal logo"
-                  className="h-8 w-8 rounded-md shadow-soft sm:h-9 sm:w-9"
+                  className="h-8 w-8 rounded-md shadow-lg sm:h-9 sm:w-9 transition-transform group-hover:scale-110"
                   height={32}
                   src="/favicon.png"
                   width={32}
                 />
-                <span className="font-bold text-lg text-primary-800 sm:text-xl">
+                <span className="font-bold text-lg bg-gradient-to-r from-blue-600 via-teal-500 to-green-500 bg-clip-text text-transparent sm:text-xl">
                   {t('brand.name')}
                 </span>
               </Link>
@@ -119,8 +113,24 @@ const Header: React.FC = () => {
               <Navigation />
             </div>
 
-            {/* Right: Desktop Notifications, Messages, Auth and Language + Mobile Menu Button */}
-            <div className="flex items-center space-x-4">
+            {/* Right: Desktop Notifications, Messages, Auth and Language + Mobile Messages & Menu Button */}
+            <div className="flex items-center space-x-3">
+              {/* Mobile Only: Messages */}
+              {currentUser && canAccessMessenger(currentUser) && (
+                <Link
+                  className="relative inline-flex items-center md:hidden"
+                  to="/me/messages"
+                  aria-label="Messages"
+                >
+                  <MessageCircle className="h-6 w-6 text-gray-600 hover:text-blue-600 transition-colors" />
+                  {unreadCount > 0 && (
+                    <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 text-white text-xs font-bold">
+                      {unreadCount > 99 ? '99+' : unreadCount}
+                    </span>
+                  )}
+                </Link>
+              )}
+
               {/* Desktop Only: Notifications, Messages, Auth and Language */}
               <div className="hidden items-center space-x-4 md:flex">
                 {currentUser && <NotificationsBell />}
@@ -128,30 +138,12 @@ const Header: React.FC = () => {
                   <Link
                     className="relative inline-flex items-center"
                     to="/me/messages"
+                    aria-label="Messages"
                   >
-                    <svg
-                      className="h-6 w-6 text-gray-600 hover:text-gray-800"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <title>Messages</title>
-                      <path
-                        d="M8 10h8M8 14h5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                      />
-                      <path
-                        d="M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.8L3 20l.8-4A8.94 8.94 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                      />
-                    </svg>
+                    <MessageCircle className="h-6 w-6 text-gray-600 hover:text-blue-600 transition-colors" />
                     {unreadCount > 0 && (
-                      <span className="-right-2 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-600 px-1 text-white text-xs">
-                        {unreadCount}
+                      <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 text-white text-xs font-bold">
+                        {unreadCount > 99 ? '99+' : unreadCount}
                       </span>
                     )}
                   </Link>
@@ -159,7 +151,7 @@ const Header: React.FC = () => {
                 {/* Language Switcher */}
                 <button
                   onClick={() => setShowLanguageModal(true)}
-                  className="group relative flex items-center space-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm transition-all duration-200 hover:border-primary-300 hover:bg-primary-50 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  className="group relative flex items-center space-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                   aria-label="Language selector"
                 >
                   <div className="flex items-center space-x-2">
@@ -183,7 +175,7 @@ const Header: React.FC = () => {
                                   i18n.language === 'pt' ? 'PT' :
                                     i18n.language === 'pl' ? 'PL' : 'LANG'}
                     </span>
-                    <Globe className="h-3 w-3 text-gray-400 transition-colors duration-200 group-hover:text-primary-500" />
+                    <Globe className="h-3 w-3 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
                   </div>
                 </button>
 
@@ -463,146 +455,113 @@ const Header: React.FC = () => {
                 </div>
 
                 {/* Menu Content */}
-                <div className="min-h-[80vh] flex-1 overflow-y-auto bg-white px-4 py-2">
-                  {/* Main Navigation */}
-                  <div className="mb-6">
-                    <h3 className="mb-3 font-medium text-gray-500 text-sm uppercase tracking-wide">
-                      {t('navigation.main', 'Hlavní navigace')}
-                    </h3>
-                    <div className="space-y-1">
-                      <Link
-                        className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        to="/"
-                      >
-                        <Home className="mr-3 h-4 w-4" />
-                        {t('navigation.home', 'Domů')}
-                      </Link>
-                      <Link
-                        className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        to="/info/about"
-                      >
-                        <Info className="mr-3 h-4 w-4" />
-                        {t('navigation.about', 'O nás')}
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Marketplace */}
-                  <div className="mb-6">
-                    <h3 className="mb-3 font-medium text-gray-500 text-sm uppercase tracking-wide">
-                      {t('navigation.marketplace', 'Tržiště')}
-                    </h3>
-                    <div className="space-y-1">
-                      <Link
-                        className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        to="/marketplace/jobs"
-                      >
-                        <Briefcase className="mr-3 h-4 w-4" />
-                        {t('navigation.jobs', 'Práce')}
-                      </Link>
-                      <Link
-                        className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        to="/marketplace/vehicles"
-                      >
-                        <Car className="mr-3 h-4 w-4" />
-                        {t('navigation.vehicles', 'Vozidla')}
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Travel */}
-                  <div className="mb-6">
-                    <h3 className="mb-3 font-medium text-gray-500 text-sm uppercase tracking-wide">
-                      {t('navigation.travel', 'Cestování')}
-                    </h3>
-                    <div className="space-y-1">
-                      <Link
-                        className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        to="/travel/plans"
-                      >
-                        <MapPin className="mr-3 h-4 w-4" />
-                        {t('navigation.travelPlans', 'Cestovní plány')}
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Community */}
-                  <div className="mb-6">
-                    <h3 className="mb-3 font-medium text-gray-500 text-sm uppercase tracking-wide">
-                      {t('navigation.community', 'Komunita')}
-                    </h3>
-                    <div className="space-y-1">
-                      <Link
-                        className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        to="/community"
-                      >
-                        <Users className="mr-3 h-4 w-4" />
-                        {t('navigation.community', 'Komunita')}
-                      </Link>
-                      <Link
-                        className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        to="/feedback"
-                      >
-                        <MessageSquare className="mr-3 h-4 w-4" />
-                        {t('navigation.feedback', 'Feedback')}
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* User Profile Section */}
+                <div className="min-h-[80vh] flex-1 overflow-y-auto bg-white px-4 py-6">
+                  {/* User Section / Moje */}
                   {isAuthenticated ? (
                     <div className="mb-6">
-                      <h3 className="mb-3 font-medium text-gray-500 text-sm uppercase tracking-wide">
-                        {t('navigation.myProfile', 'Můj profil')}
+                      <h3 className="mb-4 font-bold text-gray-900 text-lg">
+                        {t('navigation.mySection', 'Moje')}
                       </h3>
                       <div className="space-y-1">
                         <Link
-                          className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900 transition-all"
                           onClick={() => setIsMobileMenuOpen(false)}
                           to="/me/profile"
                         >
-                          <User className="mr-3 h-4 w-4" />
-                          {t('navigation.profile', 'Profil')}
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 mr-3">
+                            <User className="h-5 w-5 text-blue-600" />
+                          </div>
+                          <span className="font-medium">{t('navigation.profile', 'Profil')}</span>
                         </Link>
                         <Link
-                          className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900 transition-all"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          to="/me/jobs"
+                        >
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 mr-3">
+                            <Briefcase className="h-5 w-5 text-purple-600" />
+                          </div>
+                          <span className="font-medium">{t('jobs.my.menu', 'Moje nabídky práce')}</span>
+                        </Link>
+                        <Link
+                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900 transition-all"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          to="/me/listings"
+                        >
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 mr-3">
+                            <ShoppingBag className="h-5 w-5 text-orange-600" />
+                          </div>
+                          <span className="font-medium">{t('navigation.myListings', 'Moje inzeráty')}</span>
+                        </Link>
+                        <Link
+                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900 transition-all"
                           onClick={() => setIsMobileMenuOpen(false)}
                           to="/me/settings"
                         >
-                          <Settings className="mr-3 h-4 w-4" />
-                          {t('navigation.settings', 'Nastavení')}
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 mr-3">
+                            <Settings className="h-5 w-5 text-gray-600" />
+                          </div>
+                          <span className="font-medium">{t('navigation.settings', 'Nastavení')}</span>
                         </Link>
-                        <Link
-                          className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          to="/me/messages"
-                        >
-                          <MessageCircle className="mr-3 h-4 w-4" />
-                          {t('navigation.messages', 'Zprávy')}
-                        </Link>
-                        <Link
-                          className="flex items-center rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          to="/me/notifications"
-                        >
-                          <Bell className="mr-3 h-4 w-4" />
-                          {t('navigation.notifications', 'Notifikace')}
-                        </Link>
+
+                        <div className="pt-4 mt-4 border-t border-gray-200">
+                          <button
+                            className="flex w-full items-center rounded-lg px-4 py-3 text-left text-red-600 hover:bg-red-50 transition-all"
+                            onClick={() => {
+                              setIsMobileMenuOpen(false);
+                              handleLogout();
+                            }}
+                            type="button"
+                          >
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 mr-3">
+                              <svg
+                                className="h-5 w-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <title>Sign out</title>
+                                <path
+                                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                />
+                              </svg>
+                            </div>
+                            <span className="font-medium">{t('auth.signOut', 'Odhlásit se')}</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ) : (
                     <div className="mb-6">
-                      <h3 className="mb-3 font-medium text-gray-500 text-sm uppercase tracking-wide">
-                        {t('navigation.authentication', 'Přihlášení')}
-                      </h3>
-                      <div className="space-y-2">
+                      <div className="mb-6 text-center">
+                        <div className="mb-4">
+                          <div className="mx-auto h-20 w-20 rounded-full bg-gradient-to-br from-blue-100 to-teal-100 flex items-center justify-center">
+                            <User className="h-10 w-10 text-blue-600" />
+                          </div>
+                        </div>
+                        <h3 className="mb-2 font-bold text-gray-900 text-lg">
+                          {t('navigation.welcomeGuest', 'Vítej v komunitě!')}
+                        </h3>
+                        <p className="text-gray-600 text-sm mb-6">
+                          {t('navigation.guestPrompt', 'Přihlas se a získej přístup ke všem funkcím')}
+                        </p>
+                      </div>
+                      <div className="space-y-3">
+                        <Button
+                          className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                          data-auth="register"
+                          onClick={() => {
+                            setIsMobileMenuOpen(false);
+                            openAuthModal('register');
+                          }}
+                          size="lg"
+                        >
+                          <UserPlus className="mr-2 h-5 w-5" />
+                          {t('auth.register', 'Registrovat se')}
+                        </Button>
                         <Button
                           className="w-full"
                           data-auth="login"
@@ -610,42 +569,27 @@ const Header: React.FC = () => {
                             setIsMobileMenuOpen(false);
                             openAuthModal('login');
                           }}
-                          size="sm"
+                          size="lg"
                           variant="outline"
                         >
-                          <LogIn className="mr-2 h-4 w-4" />
+                          <LogIn className="mr-2 h-5 w-5" />
                           {t('auth.login', 'Přihlásit se')}
-                        </Button>
-                        <Button
-                          className="w-full"
-                          data-auth="register"
-                          onClick={() => {
-                            setIsMobileMenuOpen(false);
-                            openAuthModal('register');
-                          }}
-                          size="sm"
-                        >
-                          <UserPlus className="mr-2 h-4 w-4" />
-                          {t('auth.register', 'Registrovat se')}
                         </Button>
                       </div>
                     </div>
                   )}
 
                   {/* Language Switcher */}
-                  <div className="mb-4 border-gray-200 border-t pt-4">
-                    <h3 className="mb-3 font-medium text-gray-500 text-sm uppercase tracking-wide">
-                      {t('navigation.language', 'Jazyk')}
-                    </h3>
+                  <div className="mb-4 border-t border-gray-200 pt-6">
                     <button
                       onClick={() => {
                         setShowLanguageModal(true);
                         setIsMobileMenuOpen(false);
                       }}
-                      className="group w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-left transition-all duration-200 hover:border-primary-300 hover:bg-primary-50 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                      className="group w-full rounded-lg border-2 border-gray-200 bg-white px-4 py-4 text-left transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <div className="flex items-center space-x-3">
-                        <span className="text-xl transition-transform duration-200 group-hover:scale-110">
+                        <span className="text-2xl transition-transform duration-200 group-hover:scale-110">
                           {currentLanguage === 'en' ? '🇬🇧' :
                             currentLanguage === 'cs' ? '🇨🇿' :
                               currentLanguage === 'es' ? '🇪🇸' :
@@ -656,7 +600,7 @@ const Header: React.FC = () => {
                                         currentLanguage === 'pl' ? '🇵🇱' : '🌐'}
                         </span>
                         <div className="flex-1">
-                          <div className="font-medium text-gray-900">
+                          <div className="font-semibold text-gray-900">
                             {currentLanguage === 'en' ? 'English' :
                               currentLanguage === 'cs' ? 'Čeština' :
                                 currentLanguage === 'es' ? 'Español' :
@@ -667,10 +611,10 @@ const Header: React.FC = () => {
                                           currentLanguage === 'pl' ? 'Polski' : 'Select Language'}
                           </div>
                           <div className="text-sm text-gray-500">
-                            {t('navigation.language', 'Language')}
+                            {t('navigation.language', 'Jazyk')}
                           </div>
                         </div>
-                        <Globe className="h-4 w-4 text-gray-400 transition-colors duration-200 group-hover:text-primary-500" />
+                        <Globe className="h-5 w-5 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
                       </div>
                     </button>
                   </div>

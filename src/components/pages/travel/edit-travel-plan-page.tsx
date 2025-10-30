@@ -7,6 +7,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import type React from 'react';
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '@/components/common/page-layout';
 import { Route } from '@/routes/me/travel.$id';
@@ -20,35 +21,28 @@ const EditTravelPlanPage: React.FC = () => {
 
   const [plan, setPlan] = useState<TravelPlan | null>(null);
   const [form, setForm] = useState<UpdateTravelPlanData>({});
-  const [loading, setLoading] = useState(true);
+  const { data, isLoading: loading, isError, error } = useQuery<TravelPlan | null, Error>({
+    queryKey: ['travel-plan', planId],
+    queryFn: () => TravelService.getById(planId),
+  });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        const data = await TravelService.getById(planId);
-        setPlan(data);
-        if (data) {
-          setForm({
-            title: data.title,
-            notes: data.notes || '',
-            start_date: data.start_date,
-            end_date: data.end_date,
-            destinations: data.destinations || [],
-            itinerary: data.itinerary || [],
-            participant_ids: data.participant_ids || [],
-            visibility: data.visibility,
-          });
-        }
-      } catch {
-        setError('Failed to load travel plan');
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, [planId]);
+    if (data) {
+      setPlan(data);
+      setForm({
+        title: data.title,
+        notes: data.notes || '',
+        start_date: data.start_date,
+        end_date: data.end_date,
+        destinations: data.destinations || [],
+        itinerary: data.itinerary || [],
+        participant_ids: data.participant_ids || [],
+        visibility: data.visibility,
+      });
+    }
+  }, [data]);
 
   const updateField = (key: keyof UpdateTravelPlanData, value: unknown) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -82,6 +76,14 @@ const EditTravelPlanPage: React.FC = () => {
     return (
       <PageLayout title="Edit Travel Plan">
         <div className="p-6 text-gray-600">Loading…</div>
+      </PageLayout>
+    );
+  }
+
+  if (isError) {
+    return (
+      <PageLayout title="Edit Travel Plan">
+        <div className="p-6 text-red-700">{error?.message || 'Failed to load travel plan'}</div>
       </PageLayout>
     );
   }

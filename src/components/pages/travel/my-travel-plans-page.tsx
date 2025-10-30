@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type React from 'react';
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { TravelPlan } from '@/types/travel';
 import { MyTravelPlansPageSEO } from '../../seo/seo-wrapper';
@@ -21,24 +22,22 @@ const MyTravelPlansPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const navigate = useNavigate();
-  const [plans, setPlans] = useState<TravelPlan[]>([]);
-  const [loading, setLoading] = useState(true);
+  const {
+    data: plans = [],
+    isLoading: loading,
+    isError,
+    error,
+    refetch,
+  } = useQuery<TravelPlan[], Error>({
+    queryKey: ['my-travel-plans', currentUser?.id],
+    queryFn: () => TravelService.getMyPlans(currentUser!),
+    enabled: !!currentUser,
+  });
 
   useEffect(() => {
     if (!currentUser) {
       navigate({ to: '/' });
-      return;
     }
-
-    const load = async () => {
-      try {
-        const data = await TravelService.getMyPlans(currentUser);
-        setPlans(data);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
   }, [currentUser, navigate]);
 
   const formatDate = (dateString?: string) => {
@@ -107,6 +106,14 @@ const MyTravelPlansPage: React.FC = () => {
               {t('travel.actions.create', 'Create Plan')}
             </Link>
           </div>
+          {isError && (
+            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700 text-sm">
+              {(error as Error)?.message || t('common.error', 'Something went wrong')}
+              <button className="ml-3 underline" onClick={() => refetch()} type="button">
+                {t('common.retry', 'Retry')}
+              </button>
+            </div>
+          )}
 
           {plans.length === 0 ? (
             <div className="rounded-lg border bg-white p-8 text-center text-gray-600">

@@ -1,12 +1,12 @@
 import { useAuth } from '@contexts/auth/auth-context';
 import { Link } from '@tanstack/react-router';
 import {
-  BookOpen,
   Briefcase,
   Facebook,
   Instagram,
   Linkedin,
   MessageSquare,
+  ShoppingBag,
   Users,
 } from 'lucide-react';
 import type React from 'react';
@@ -65,7 +65,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  className="flex items-center gap-2 transition-colors hover:text-white"
+                  className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
                   to="/marketplace/jobs"
                 >
                   <Briefcase className="h-4 w-4" />
@@ -74,17 +74,17 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  className="flex items-center gap-2 transition-colors hover:text-white"
-                  to="/marketplace/vehicles"
+                  className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
+                  to="/marketplace/listings"
                 >
-                  <BookOpen className="h-4 w-4" />
-                  {t('navigation.vehicles')}
+                  <ShoppingBag className="h-4 w-4" />
+                  {t('navigation.listings', 'Tržiště')}
                 </Link>
               </li>
               {canAccessCommunity(currentUser) && (
                 <li>
                   <Link
-                    className="flex items-center gap-2 transition-colors hover:text-white"
+                    className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
                     to="/community"
                   >
                     <Users className="h-4 w-4" />
@@ -95,7 +95,7 @@ const Footer: React.FC = () => {
               {canSubmitFeedback(currentUser) && (
                 <li>
                   <Link
-                    className="flex items-center gap-2 transition-colors hover:text-white"
+                    className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
                     to="/feedback"
                   >
                     <MessageSquare className="h-4 w-4" />

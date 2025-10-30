@@ -1,20 +1,14 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { useMessages } from '@contexts/messages/messages-context';
 import { Link, useLocation } from '@tanstack/react-router';
 import {
     Briefcase,
     Store,
     Users,
-    MessageCircle,
     Settings,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { canAccessMessenger } from '@/utils/auth-utils';
 
 export const MobileBottomNav: React.FC = () => {
     const { t } = useTranslation();
-    const { currentUser } = useAuth();
-    const { unreadCount } = useMessages();
     const location = useLocation();
 
     const isActive = (path: string) => {
@@ -65,17 +59,6 @@ export const MobileBottomNav: React.FC = () => {
     // },
 
     const actionItems = [
-        ...(currentUser && canAccessMessenger(currentUser)
-            ? [
-                {
-                    to: '/me/messages',
-                    label: t('navigation.messages', 'Messages'),
-                    icon: MessageCircle,
-                    exact: false,
-                    badge: unreadCount > 0 ? unreadCount : undefined,
-                },
-            ]
-            : []),
         {
             to: '/me/settings',
             label: t('navigation.settings', 'Settings'),

@@ -1,5 +1,5 @@
 import { useAuth } from '@contexts/auth/auth-context';
-import { useJobs } from '@contexts/jobs/jobs-context';
+import { JobsService } from '@services/jobs/jobs-service';
 import { useUser } from '@contexts/user/user-context';
 import { JobCard } from '@jobs/job-card';
 import { JobsFilters } from '@jobs/jobs-filters';
@@ -8,6 +8,7 @@ import { Button } from '@ui/button';
 import { Filter as FilterIcon, Plus, Search } from 'lucide-react';
 import type React from 'react';
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { canCreate, canInteract, hasAnyRole } from '@/utils/auth-utils';
 import { ErrorMessage } from '../../common/error-message';
@@ -19,17 +20,11 @@ const JobOffersPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { profile } = useUser();
-  const {
-    jobs,
-    loading: jobsLoading,
-    error,
-    getAllJobs,
-    clearError,
-  } = useJobs();
 
   console.log('[JobOffersPage] Render:', { jobs: jobs.length, loading: jobsLoading, error });
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [appliedQuery, setAppliedQuery] = useState('');
   const [filters, setFilters] = useState<JobFilters>({});
   const [showFilters, setShowFilters] = useState(false);
 
@@ -40,36 +35,35 @@ const JobOffersPage: React.FC = () => {
   // Check if user can interact with jobs
   const canInteractWithJobs = canInteract(currentUser);
 
-  // Load jobs on component mount
-  useEffect(() => {
-    console.log('[JobOffersPage] useEffect - loading jobs');
-    const load = async () => {
-      console.log('[JobOffersPage] Calling getAllJobs');
-      await getAllJobs();
-      console.log('[JobOffersPage] getAllJobs completed');
-    };
-    void load();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const {
+    data: jobs = [],
+    isLoading: jobsLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: ['jobs', filters, appliedQuery],
+    queryFn: () =>
+      JobsService.getAllJobs({
+        ...filters,
+        title: appliedQuery || undefined,
+      }),
+  });
 
   const handleSearch = () => {
-    const searchFilters: JobFilters = {
-      ...filters,
-      title: searchQuery.trim() || undefined,
-    };
-    getAllJobs(searchFilters);
+    setAppliedQuery(searchQuery.trim());
   };
 
   const clearFilter = (field: keyof JobFilters) => {
     const newFilters: JobFilters = { ...filters };
     delete (newFilters as Record<keyof JobFilters, unknown>)[field];
     setFilters(newFilters);
-    getAllJobs(newFilters);
   };
 
   const clearAllFilters = () => {
     setFilters({});
     setSearchQuery('');
-    getAllJobs({});
+    setAppliedQuery('');
   };
 
   const handleFilterChange = (field: keyof JobFilters, value: string) => {
@@ -78,7 +72,6 @@ const JobOffersPage: React.FC = () => {
       [field]: value || undefined,
     };
     setFilters(newFilters);
-    getAllJobs(newFilters);
   };
 
   const handleCreateJob = () => {
@@ -152,9 +145,14 @@ const JobOffersPage: React.FC = () => {
           </div>
 
           {/* Error Display */}
-          {error && (
+          {isError && (
             <div className="mb-6">
-              <ErrorMessage message={error} onDismiss={clearError} />
+              <ErrorMessage message={(error as Error)?.message || t('common.error', 'Something went wrong')} />
+              <div className="mt-2">
+                <button className="text-sm text-primary-600 underline" onClick={() => refetch()} type="button">
+                  {t('common.retry', 'Retry')}
+                </button>
+              </div>
             </div>
           )}
 
