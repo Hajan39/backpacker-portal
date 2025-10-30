@@ -1,3 +1,4 @@
+import { useAnalytics } from '@hooks/use-analytics';
 import { useAuth } from '@contexts/auth/auth-context';
 import { JobsService } from '@services/jobs/jobs-service';
 import { useUser } from '@contexts/user/user-context';
@@ -7,7 +8,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@ui/button';
 import { Filter as FilterIcon, Plus, Search } from 'lucide-react';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { canCreate, canInteract, hasAnyRole } from '@/utils/auth-utils';
@@ -20,8 +21,8 @@ const JobOffersPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { profile } = useUser();
+  const { trackSearch } = useAnalytics();
 
-  console.log('[JobOffersPage] Render:', { jobs: jobs.length, loading: jobsLoading, error });
 
   const [searchQuery, setSearchQuery] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
@@ -51,7 +52,13 @@ const JobOffersPage: React.FC = () => {
   });
 
   const handleSearch = () => {
-    setAppliedQuery(searchQuery.trim());
+    const trimmedQuery = searchQuery.trim();
+    setAppliedQuery(trimmedQuery);
+
+    // Track search if query is not empty
+    if (trimmedQuery) {
+      trackSearch(trimmedQuery, 'jobs');
+    }
   };
 
   const clearFilter = (field: keyof JobFilters) => {

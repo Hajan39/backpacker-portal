@@ -97,7 +97,6 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
       // Validate files
       const validationResults = validateFiles(files, effectiveConfig, t);
-      console.log('validationResults', validationResults);
       const invalidResults = validationResults.filter(
         (result) => !result.isValid
       );

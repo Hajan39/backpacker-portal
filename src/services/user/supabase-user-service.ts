@@ -77,7 +77,6 @@ export const supabaseUserService = {
     data: CreateUserProfileData,
   ): Promise<UserProfile> {
     try {
-      console.log('Creating user profile in Supabase:', user.id)
 
       const profileData: UserProfileInsert = {
         id: user.id,
@@ -121,7 +120,6 @@ export const supabaseUserService = {
    */
   async getProfile(userId: string): Promise<UserProfile | null> {
     try {
-      console.log('Getting user profile from Supabase:', userId)
 
       const { data: profile, error } = await supabase
         .from('users')
@@ -154,7 +152,6 @@ export const supabaseUserService = {
     data: UpdateUserProfileData,
   ): Promise<UserProfile> {
     try {
-      console.log('Updating user profile in Supabase:', userId, data)
 
       // Zkontrolovat zda profil existuje
       const existingProfile = await this.getProfile(userId)
@@ -191,7 +188,6 @@ export const supabaseUserService = {
    */
   async deleteProfile(userId: string): Promise<void> {
     try {
-      console.log('Deleting user profile from Supabase:', userId)
 
       const { error } = await supabase
         .from('users')
@@ -207,7 +203,6 @@ export const supabaseUserService = {
         throw new Error(`Failed to delete user profile: ${error.message}`)
       }
 
-      console.log('User profile marked as deleted')
     } catch (error) {
       console.error('Error deleting user profile:', error)
       throw error
@@ -223,7 +218,6 @@ export const supabaseUserService = {
     limit = 10,
   ): Promise<UserProfile[]> {
     try {
-      console.log('Searching user profiles in Supabase:', searchTerm)
 
       const { data: profiles, error } = await supabase.rpc('search_users', {
         search_term: searchTerm,
@@ -248,7 +242,6 @@ export const supabaseUserService = {
    */
   async getPublicProfiles(limit = 20): Promise<UserProfile[]> {
     try {
-      console.log('Getting public user profiles from Supabase')
 
       const { data: profiles, error } = await supabase.rpc(
         'get_public_profiles',
@@ -274,7 +267,6 @@ export const supabaseUserService = {
    */
   async getProfileByEmail(email: string): Promise<UserProfile | null> {
     try {
-      console.log('Getting user profile by email from Supabase:', email)
 
       const { data: profile, error } = await supabase
         .from('users')

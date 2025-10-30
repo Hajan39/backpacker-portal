@@ -11,7 +11,6 @@ export const useServiceWorker = () => {
             navigator.serviceWorker
                 .register('/sw.js')
                 .then(registration => {
-                    console.log('[SW] Service worker registered:', registration);
                     setRegistration(registration);
                     setIsRegistered(true);
 
@@ -38,7 +37,6 @@ export const useServiceWorker = () => {
                                         setUpdateAvailable(true);
                                     } else {
                                         // First time installation
-                                        console.log('[SW] Service worker installed for the first time');
                                     }
                                 }
                             });
@@ -51,7 +49,6 @@ export const useServiceWorker = () => {
 
             // Listen for controller change (when SW takes control)
             navigator.serviceWorker.addEventListener('controllerchange', () => {
-                console.log('[SW] Service worker controller changed');
                 window.location.reload();
             });
         }

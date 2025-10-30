@@ -425,7 +425,6 @@ export class GDPRService {
       // CASCADE DELETE constraints in the database schema
       // Or can be explicitly deleted/soft-deleted here if needed
 
-      console.log(`User data deletion completed for user: ${userId}`)
     } catch (error) {
       console.error('Error deleting user data:', error)
       throw error

@@ -30,9 +30,8 @@ const ContactPage: React.FC = () => {
 
   const form = useAppForm({
     defaultValues: formData,
-    onSubmit: ({ value }) => {
+    onSubmit: () => {
       // TODO: Implement form submission
-      console.log('Form submitted:', value);
       // Reset form
       setFormData({
         name: '',

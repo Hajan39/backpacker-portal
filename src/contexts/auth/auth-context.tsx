@@ -69,13 +69,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       // Import dynamically to avoid circular dependency
       const { UserService } = await import('@/services/user/user-service')
 
-      console.log('Checking if user profile exists for:', user.id)
 
       // Check if profile already exists
       const existingProfile = await UserService.getProfile(user.id)
 
       if (existingProfile) {
-        console.log('User profile already exists')
         // Update last login and avatar if changed from OAuth
         const updates: Record<string, string> = {
           last_login: new Date().toISOString(),
@@ -90,7 +88,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         return
       }
 
-      console.log('User profile does not exist, creating one...')
 
       // Create a basic profile with minimal data
       await UserService.createProfile(user, {
@@ -115,7 +112,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         role: 'USER',
       })
 
-      console.log('User profile created successfully')
     } catch (error) {
       console.error('Error ensuring user profile:', error)
       // Don't throw error - allow authentication to continue even if profile creation fails

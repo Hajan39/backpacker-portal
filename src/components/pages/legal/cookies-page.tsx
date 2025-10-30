@@ -103,7 +103,6 @@ const CookiesPage: React.FC = () => {
       cookieBanner.scrollIntoView({ behavior: 'smooth' });
     } else {
       // Fallback: zobrazíme toast nebo navigujeme na settings
-      console.log('Opening cookie management');
       // Můžeme také otevřít modal nebo navigovat na settings
       navigate({ to: '/me/settings' });
     }

@@ -48,7 +48,6 @@ const SettingsPage: React.FC = () => {
 
   const handleSaveSettings = useCallback(() => {
     // TODO: Implement actual settings save
-    console.log('Saving settings:', { notifications, privacy });
   }, [notifications, privacy]);
 
   return (

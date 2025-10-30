@@ -1,0 +1,27 @@
+# Security.txt for Backpacker Portal
+# Contact information for security researchers and responsible disclosure
+# Follows RFC 9116 standard
+
+# Contact information
+Contact: mailto:security@backpackerportal.com
+
+# Encryption key (if available)
+# Encryption: https://backpackerportal.com/.well-known/pgp-key.txt
+
+# Preferred languages
+Preferred-Languages: en, cs
+
+# Policy URL
+Policy: https://backpackerportal.com/security-policy
+
+# Acknowledgment URL
+Acknowledgments: https://backpackerportal.com/security-hall-of-fame
+
+# Hiring information
+Hiring: https://backpackerportal.com/careers
+
+# Canonical URL
+Canonical: https://backpackerportal.com/.well-known/security.txt
+
+# Expires (update every 6 months)
+Expires: 2026-01-30T23:59:59.000Z

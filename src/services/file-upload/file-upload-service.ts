@@ -415,9 +415,7 @@ export class FileUploadService {
     if (isImageFile(file)) {
       try {
         processedFile = await compressVehicleImage(file)
-        console.log(
-          `Vehicle image compressed: ${file.size} -> ${processedFile.size} bytes`,
-        )
+      
       } catch (error) {
         console.warn('Vehicle image compression failed, using original:', error)
       }

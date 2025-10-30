@@ -26,7 +26,7 @@ const EditTravelPlanPage: React.FC = () => {
     queryFn: () => TravelService.getById(planId),
   });
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
     if (data) {
@@ -56,7 +56,7 @@ const EditTravelPlanPage: React.FC = () => {
       return;
     }
     setSaving(true);
-    setError(null);
+    setFormError(null);
     try {
       const updated = await TravelService.updatePlan(
         plan.id,
@@ -66,7 +66,7 @@ const EditTravelPlanPage: React.FC = () => {
       setPlan(updated);
       navigate({ to: '/travel/my' });
     } catch {
-      setError('Failed to update travel plan');
+      setFormError('Failed to update travel plan');
     } finally {
       setSaving(false);
     }
@@ -83,7 +83,7 @@ const EditTravelPlanPage: React.FC = () => {
   if (isError) {
     return (
       <PageLayout title="Edit Travel Plan">
-        <div className="p-6 text-red-700">{error?.message || 'Failed to load travel plan'}</div>
+        <div className="p-6 text-red-700">{formError || error?.message || 'Failed to load travel plan'}</div>
       </PageLayout>
     );
   }
@@ -155,9 +155,9 @@ const EditTravelPlanPage: React.FC = () => {
           />
         </div>
 
-        {error && (
+        {formError && (
           <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
-            {error}
+            {formError}
           </div>
         )}
 

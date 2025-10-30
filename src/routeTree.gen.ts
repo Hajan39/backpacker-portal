@@ -11,6 +11,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SplatRouteImport } from './routes/$splat'
 import { Route as TravelIndexRouteImport } from './routes/travel/index'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
 import { Route as UserLayoutRouteImport } from './routes/user/_layout'
@@ -34,9 +35,6 @@ import { Route as MeJobsIdRouteImport } from './routes/me/jobs.$id'
 import { Route as MarketplaceListingsListingIdRouteImport } from './routes/marketplace/listings/$listingId'
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
 
-const UserRouteImport = createFileRoute('/user')()
-const TravelRouteImport = createFileRoute('/travel')()
-const MarketplaceRouteImport = createFileRoute('/marketplace')()
 const FeedbackLazyRouteImport = createFileRoute('/feedback')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
 const ContactLazyRouteImport = createFileRoute('/contact')()
@@ -69,21 +67,6 @@ const MeListingsCreateLazyRouteImport = createFileRoute('/me/listings/create')()
 const MeListingsIdLazyRouteImport = createFileRoute('/me/listings/$id')()
 const MeJobsCreateLazyRouteImport = createFileRoute('/me/jobs/create')()
 
-const UserRoute = UserRouteImport.update({
-  id: '/user',
-  path: '/user',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TravelRoute = TravelRouteImport.update({
-  id: '/travel',
-  path: '/travel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarketplaceRoute = MarketplaceRouteImport.update({
-  id: '/marketplace',
-  path: '/marketplace',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FeedbackLazyRoute = FeedbackLazyRouteImport.update({
   id: '/feedback',
   path: '/feedback',
@@ -104,6 +87,11 @@ const CommunityLazyRoute = CommunityLazyRouteImport.update({
   path: '/community',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/community.lazy').then((d) => d.Route))
+const SplatRoute = SplatRouteImport.update({
+  id: '/$splat',
+  path: '/$splat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexLazyRoute = IndexLazyRouteImport.update({
   id: '/',
   path: '/',
@@ -341,6 +329,7 @@ const MarketplaceJobsJobIdRoute = MarketplaceJobsJobIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
+  '/$splat': typeof SplatRoute
   '/community': typeof CommunityLazyRouteWithChildren
   '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
@@ -389,6 +378,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
+  '/$splat': typeof SplatRoute
   '/community': typeof CommunityLazyRouteWithChildren
   '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
@@ -433,13 +423,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexLazyRoute
+  '/$splat': typeof SplatRoute
   '/community': typeof CommunityLazyRouteWithChildren
   '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
   '/feedback': typeof FeedbackLazyRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/community/$uid': typeof CommunityUidRoute
-  '/marketplace': typeof MarketplaceRouteWithChildren
   '/marketplace/_layout': typeof MarketplaceLayoutRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
@@ -451,10 +441,8 @@ export interface FileRoutesById {
   '/me/travel': typeof MeTravelRouteWithChildren
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
-  '/travel': typeof TravelRouteWithChildren
   '/travel/_layout': typeof TravelLayoutRoute
   '/travel/create': typeof TravelCreateRoute
-  '/user': typeof UserRouteWithChildren
   '/user/_layout': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
@@ -486,6 +474,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$splat'
     | '/community'
     | '/contact'
     | '/faq'
@@ -534,6 +523,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$splat'
     | '/community'
     | '/contact'
     | '/faq'
@@ -577,13 +567,13 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$splat'
     | '/community'
     | '/contact'
     | '/faq'
     | '/feedback'
     | '/auth/callback'
     | '/community/$uid'
-    | '/marketplace'
     | '/marketplace/_layout'
     | '/marketplace/jobs'
     | '/marketplace/listings'
@@ -595,10 +585,8 @@ export interface FileRouteTypes {
     | '/me/travel'
     | '/travel-logs/$logId'
     | '/travel/$planId'
-    | '/travel'
     | '/travel/_layout'
     | '/travel/create'
-    | '/user'
     | '/user/_layout'
     | '/users/$uid'
     | '/info/about'
@@ -629,12 +617,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
+  SplatRoute: typeof SplatRoute
   CommunityLazyRoute: typeof CommunityLazyRouteWithChildren
   ContactLazyRoute: typeof ContactLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
   FeedbackLazyRoute: typeof FeedbackLazyRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
-  MarketplaceRoute: typeof MarketplaceRouteWithChildren
   MeJobsRoute: typeof MeJobsRouteWithChildren
   MeListingsRoute: typeof MeListingsRouteWithChildren
   MeNotificationsRoute: typeof MeNotificationsRoute
@@ -643,8 +631,6 @@ export interface RootRouteChildren {
   MeTravelRoute: typeof MeTravelRouteWithChildren
   TravelLogsLogIdRoute: typeof TravelLogsLogIdRoute
   TravelPlanIdRoute: typeof TravelPlanIdRoute
-  TravelRoute: typeof TravelRouteWithChildren
-  UserRoute: typeof UserRouteWithChildren
   UsersUidRoute: typeof UsersUidRoute
   InfoAboutLazyRoute: typeof InfoAboutLazyRoute
   InfoContactLazyRoute: typeof InfoContactLazyRoute
@@ -659,27 +645,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/user': {
-      id: '/user'
-      path: '/user'
-      fullPath: '/user'
-      preLoaderRoute: typeof UserRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/travel': {
-      id: '/travel'
-      path: '/travel'
-      fullPath: '/travel'
-      preLoaderRoute: typeof TravelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/marketplace': {
-      id: '/marketplace'
-      path: '/marketplace'
-      fullPath: '/marketplace'
-      preLoaderRoute: typeof MarketplaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/feedback': {
       id: '/feedback'
       path: '/feedback'
@@ -706,6 +671,13 @@ declare module '@tanstack/react-router' {
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof CommunityLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$splat': {
+      id: '/$splat'
+      path: '/$splat'
+      fullPath: '/$splat'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -822,7 +794,7 @@ declare module '@tanstack/react-router' {
     }
     '/user/_layout': {
       id: '/user/_layout'
-      path: '/user'
+      path: ''
       fullPath: '/user'
       preLoaderRoute: typeof UserLayoutRouteImport
       parentRoute: typeof UserRoute
@@ -836,7 +808,7 @@ declare module '@tanstack/react-router' {
     }
     '/travel/_layout': {
       id: '/travel/_layout'
-      path: '/travel'
+      path: ''
       fullPath: '/travel'
       preLoaderRoute: typeof TravelLayoutRouteImport
       parentRoute: typeof TravelRoute
@@ -913,7 +885,7 @@ declare module '@tanstack/react-router' {
     }
     '/marketplace/_layout': {
       id: '/marketplace/_layout'
-      path: '/marketplace'
+      path: ''
       fullPath: '/marketplace'
       preLoaderRoute: typeof MarketplaceLayoutRouteImport
       parentRoute: typeof MarketplaceRoute
@@ -1017,51 +989,6 @@ const CommunityLazyRouteWithChildren = CommunityLazyRoute._addFileChildren(
   CommunityLazyRouteChildren,
 )
 
-interface MarketplaceJobsRouteChildren {
-  MarketplaceJobsJobIdRoute: typeof MarketplaceJobsJobIdRoute
-  MarketplaceJobsIndexLazyRoute: typeof MarketplaceJobsIndexLazyRoute
-}
-
-const MarketplaceJobsRouteChildren: MarketplaceJobsRouteChildren = {
-  MarketplaceJobsJobIdRoute: MarketplaceJobsJobIdRoute,
-  MarketplaceJobsIndexLazyRoute: MarketplaceJobsIndexLazyRoute,
-}
-
-const MarketplaceJobsRouteWithChildren = MarketplaceJobsRoute._addFileChildren(
-  MarketplaceJobsRouteChildren,
-)
-
-interface MarketplaceListingsRouteChildren {
-  MarketplaceListingsListingIdRoute: typeof MarketplaceListingsListingIdRoute
-  MarketplaceListingsIndexLazyRoute: typeof MarketplaceListingsIndexLazyRoute
-}
-
-const MarketplaceListingsRouteChildren: MarketplaceListingsRouteChildren = {
-  MarketplaceListingsListingIdRoute: MarketplaceListingsListingIdRoute,
-  MarketplaceListingsIndexLazyRoute: MarketplaceListingsIndexLazyRoute,
-}
-
-const MarketplaceListingsRouteWithChildren =
-  MarketplaceListingsRoute._addFileChildren(MarketplaceListingsRouteChildren)
-
-interface MarketplaceRouteChildren {
-  MarketplaceLayoutRoute: typeof MarketplaceLayoutRoute
-  MarketplaceJobsRoute: typeof MarketplaceJobsRouteWithChildren
-  MarketplaceListingsRoute: typeof MarketplaceListingsRouteWithChildren
-  MarketplaceIndexLazyRoute: typeof MarketplaceIndexLazyRoute
-}
-
-const MarketplaceRouteChildren: MarketplaceRouteChildren = {
-  MarketplaceLayoutRoute: MarketplaceLayoutRoute,
-  MarketplaceJobsRoute: MarketplaceJobsRouteWithChildren,
-  MarketplaceListingsRoute: MarketplaceListingsRouteWithChildren,
-  MarketplaceIndexLazyRoute: MarketplaceIndexLazyRoute,
-}
-
-const MarketplaceRouteWithChildren = MarketplaceRoute._addFileChildren(
-  MarketplaceRouteChildren,
-)
-
 interface MeJobsRouteChildren {
   MeJobsIdRoute: typeof MeJobsIdRoute
   MeJobsCreateLazyRoute: typeof MeJobsCreateLazyRoute
@@ -1103,45 +1030,14 @@ const MeTravelRouteWithChildren = MeTravelRoute._addFileChildren(
   MeTravelRouteChildren,
 )
 
-interface TravelRouteChildren {
-  TravelLayoutRoute: typeof TravelLayoutRoute
-  TravelCreateRoute: typeof TravelCreateRoute
-  TravelMyLazyRoute: typeof TravelMyLazyRoute
-  TravelIndexRoute: typeof TravelIndexRoute
-}
-
-const TravelRouteChildren: TravelRouteChildren = {
-  TravelLayoutRoute: TravelLayoutRoute,
-  TravelCreateRoute: TravelCreateRoute,
-  TravelMyLazyRoute: TravelMyLazyRoute,
-  TravelIndexRoute: TravelIndexRoute,
-}
-
-const TravelRouteWithChildren =
-  TravelRoute._addFileChildren(TravelRouteChildren)
-
-interface UserRouteChildren {
-  UserLayoutRoute: typeof UserLayoutRoute
-  UserProfileLazyRoute: typeof UserProfileLazyRoute
-  UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
-}
-
-const UserRouteChildren: UserRouteChildren = {
-  UserLayoutRoute: UserLayoutRoute,
-  UserProfileLazyRoute: UserProfileLazyRoute,
-  UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
-}
-
-const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
+  SplatRoute: SplatRoute,
   CommunityLazyRoute: CommunityLazyRouteWithChildren,
   ContactLazyRoute: ContactLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
   FeedbackLazyRoute: FeedbackLazyRoute,
   AuthCallbackRoute: AuthCallbackRoute,
-  MarketplaceRoute: MarketplaceRouteWithChildren,
   MeJobsRoute: MeJobsRouteWithChildren,
   MeListingsRoute: MeListingsRouteWithChildren,
   MeNotificationsRoute: MeNotificationsRoute,
@@ -1150,8 +1046,6 @@ const rootRouteChildren: RootRouteChildren = {
   MeTravelRoute: MeTravelRouteWithChildren,
   TravelLogsLogIdRoute: TravelLogsLogIdRoute,
   TravelPlanIdRoute: TravelPlanIdRoute,
-  TravelRoute: TravelRouteWithChildren,
-  UserRoute: UserRouteWithChildren,
   UsersUidRoute: UsersUidRoute,
   InfoAboutLazyRoute: InfoAboutLazyRoute,
   InfoContactLazyRoute: InfoContactLazyRoute,

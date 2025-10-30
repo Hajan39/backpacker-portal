@@ -169,7 +169,6 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
       // Okamžitě aktualizovat profil v databázi
       if (profile) {
-        console.log('Updating profile picture in database:', publicUrl);
         await updateProfile({ profile_picture: publicUrl });
 
         // Refresh profilu pro zobrazení změn

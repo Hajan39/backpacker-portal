@@ -58,7 +58,6 @@ class ComponentPreloader {
     try {
       await loader();
       this.preloaded.add(key);
-      console.log(`✅ Preloaded: ${key}`);
     } catch (error) {
       console.warn(`❌ Failed to preload ${key}:`, error);
     } finally {

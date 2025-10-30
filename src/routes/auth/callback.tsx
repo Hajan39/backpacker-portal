@@ -24,7 +24,6 @@ function AuthCallback() {
                 }
 
                 if (data.session) {
-                    console.log('Successfully authenticated:', data.session.user.email)
                     // Redirect to home on success
                     navigate({ to: '/' })
                 } else {

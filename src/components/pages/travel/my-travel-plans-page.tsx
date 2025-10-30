@@ -12,7 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { TravelPlan } from '@/types/travel';
@@ -61,7 +61,8 @@ const MyTravelPlansPage: React.FC = () => {
 
     try {
       await TravelService.deletePlan(planId, currentUser);
-      setPlans((prev) => prev.filter((plan) => plan.id !== planId));
+      // Refetch data to update the list
+      refetch();
     } catch (error) {
       console.error('Failed to delete travel plan:', error);
       alert(

@@ -1,0 +1,42 @@
+# Robots.txt for Backpacker Portal
+# Generated for production environment
+# Last updated: 2025
+
+User-agent: *
+Allow: /
+Allow: /marketplace/jobs
+Allow: /marketplace/vehicles
+Allow: /about
+Allow: /contact
+Allow: /faq
+Allow: /help
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /*.xml$
+Disallow: /search?
+Disallow: /login
+Disallow: /register
+Disallow: /settings
+Disallow: /messages
+Disallow: /my-jobs
+Disallow: /my-vehicles
+Crawl-delay: 1
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Crawl-delay: 0.5
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Crawl-delay: 1
+
+# Sitemap
+Sitemap: https://backpackerportal.com/sitemap.xml

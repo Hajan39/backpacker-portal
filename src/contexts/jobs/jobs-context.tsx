@@ -113,13 +113,11 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
   // Read operations (public access)
   const getAllJobs = useCallback(
     async (filters?: JobFilters) => {
-      console.log('[JobsContext] getAllJobs called with filters:', filters);
       setLoading(true);
       setError(null);
 
       try {
         const fetchedJobs = await JobsService.getAllJobs(filters);
-        console.log('[JobsContext] Fetched jobs:', fetchedJobs.length);
         setJobs(fetchedJobs);
       } catch (err) {
         console.error('[JobsContext] Error fetching jobs:', err);

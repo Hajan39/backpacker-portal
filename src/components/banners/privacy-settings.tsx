@@ -90,7 +90,6 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
 
     setLoading(true);
     try {
-      console.log('Saving privacy settings:', settings);
       await gdprService.savePrivacySettings(settings);
       showSuccess(
         'Privacy settings saved',

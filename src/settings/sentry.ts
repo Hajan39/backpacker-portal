@@ -67,9 +67,6 @@ export function initSentry(): void {
       ],
     });
 
-    console.log('✅ Sentry initialized for production');
-  } else {
-    console.log('ℹ️ Sentry not initialized (development mode or missing DSN)');
   }
 }
 

@@ -55,7 +55,6 @@ export const JobsService = {
    */
   async getAllJobs(filters?: JobFilters): Promise<Job[]> {
     try {
-      console.log('Getting jobs with filters:', filters)
 
       let query = supabase
         .from('jobs')
@@ -101,7 +100,6 @@ export const JobsService = {
    */
   async getJobById(id: string): Promise<Job | null> {
     try {
-      console.log('Getting job by ID:', id)
 
       const { data, error } = await supabase
         .from('jobs')
@@ -128,7 +126,6 @@ export const JobsService = {
    */
     async searchJobs(queryString: string, filters?: JobFilters): Promise<Job[]> {
     try {
-      console.log('Searching jobs:', queryString, 'with filters:', filters)
 
       // Use getAllJobs with search filter
       const searchFilters: JobFilters = {
@@ -162,7 +159,6 @@ export const JobsService = {
         throw new AuthorizationError('Authentication required')
       }
 
-      console.log('Creating job:', jobData)
 
       const { data, error } = await supabase
         .from('jobs')
@@ -228,7 +224,6 @@ export const JobsService = {
         throw new AuthorizationError('You can only edit jobs you created')
       }
 
-      console.log('Updating job:', jobId, 'with data:', updateData)
 
       // Build update object with snake_case keys
       const supabaseUpdateData: Record<string, unknown> = {}
@@ -313,7 +308,6 @@ export const JobsService = {
         throw new AuthorizationError('You can only delete jobs you created')
       }
 
-      console.log('Deleting job:', jobId)
 
       const { error } = await supabase.from('jobs').delete().eq('id', jobId)
 
@@ -321,7 +315,6 @@ export const JobsService = {
         throw new Error(`Failed to delete job: ${error.message}`)
       }
 
-      console.log('Job deleted successfully')
     } catch (error) {
       console.error('Error deleting job:', error)
       throw error
@@ -364,7 +357,6 @@ export const JobsService = {
         throw new Error('You have already applied for this job')
       }
 
-      console.log('Applying for job:', jobId)
 
       const { data, error } = await supabase
         .from('applications')

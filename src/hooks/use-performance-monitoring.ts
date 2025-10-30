@@ -16,7 +16,6 @@ export const usePerformanceMonitoring = () => {
         // Report Core Web Vitals
         const reportWebVitals = (metric: any) => {
             // Send to analytics service (Google Analytics, Sentry, etc.)
-            console.log('[Performance]', metric.name, metric.value);
 
             // Example: Send to Google Analytics
             if (typeof window !== 'undefined' && window.gtag) {
@@ -52,16 +51,7 @@ export const usePerformanceMonitoring = () => {
 
         // Monitor navigation timing
         const reportNavigationTiming = () => {
-            if (typeof window !== 'undefined' && window.performance) {
-                const navigation = window.performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
-                if (navigation) {
-                    console.log('[Navigation Timing]', {
-                        domContentLoaded: navigation.domContentLoadedEventEnd - navigation.domContentLoadedEventStart,
-                        loadComplete: navigation.loadEventEnd - navigation.loadEventStart,
-                        totalTime: navigation.loadEventEnd - navigation.fetchStart,
-                    });
-                }
-            }
+           
         };
 
         // Report navigation timing when page loads
@@ -75,17 +65,16 @@ export const usePerformanceMonitoring = () => {
         const reportResourceTiming = () => {
             if (typeof window !== 'undefined' && window.performance) {
                 const resources = window.performance.getEntriesByType('resource');
+                // Filter slow resources (taking more than 1 second)
                 const slowResources = resources.filter((resource: any) => {
-                    return resource.duration > 1000; // Resources taking more than 1 second
+                    return resource.duration > 1000;
                 });
 
+                // Log slow resources for debugging (can be removed in production)
                 if (slowResources.length > 0) {
-                    console.log('[Slow Resources]', slowResources.map((resource: any) => ({
-                        name: resource.name,
-                        duration: resource.duration,
-                        size: resource.transferSize,
-                    })));
+                    console.log('[Performance] Slow resources detected:', slowResources.length);
                 }
+
             }
         };
 
@@ -103,7 +92,6 @@ export const measureRenderTime = (componentName: string) => {
         const endTime = performance.now();
         const renderTime = endTime - startTime;
 
-        console.log(`[Render Time] ${componentName}: ${renderTime.toFixed(2)}ms`);
 
         // Report slow renders (>16ms for 60fps)
         if (renderTime > 16) {
@@ -119,6 +107,7 @@ export const useComponentMountTime = (componentName: string) => {
 
         return () => {
             const mountTime = performance.now() - startTime;
+            // Log mount time for debugging (can be removed in production)
             console.log(`[Mount Time] ${componentName}: ${mountTime.toFixed(2)}ms`);
         };
     }, [componentName]);

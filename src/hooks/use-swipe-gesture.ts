@@ -95,22 +95,18 @@ export const useSwipeGesture = (config: SwipeConfig) => {
 export const useSwipeNavigation = () => {
     const swipeLeft = () => {
         // Navigate to next item/page
-        console.log('Swipe left - next');
     };
 
     const swipeRight = () => {
         // Navigate to previous item/page
-        console.log('Swipe right - previous');
     };
 
     const swipeUp = () => {
         // Close modal or go back
-        console.log('Swipe up - close/back');
     };
 
     const swipeDown = () => {
         // Refresh or pull to refresh
-        console.log('Swipe down - refresh');
     };
 
     const elementRef = useSwipeGesture({
