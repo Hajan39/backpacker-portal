@@ -1,13 +1,6 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
+import { MarketplaceLayout } from '@/components/layouts/section-layout';
 
 export const Route = createFileRoute('/marketplace/_layout')({
   component: MarketplaceLayout,
 });
-
-function MarketplaceLayout() {
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <Outlet />
-    </div>
-  );
-}

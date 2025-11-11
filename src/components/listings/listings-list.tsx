@@ -1,5 +1,7 @@
 import type { ListingWithDetails } from '../../types/listings'
 import { ListingCard } from './listing-card'
+import { ListContainer } from '../common/list-container'
+import { CardSkeleton } from '../common/list-skeletons'
 
 interface ListingsListProps {
     listings: ListingWithDetails[]
@@ -18,38 +20,17 @@ export function ListingsList({
     onEdit,
     onDelete,
 }: ListingsListProps) {
-    if (loading) {
-        return (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[...Array(6)].map((_, i) => (
-                    <div
-                        key={i}
-                        className="bg-white rounded-lg shadow overflow-hidden animate-pulse"
-                    >
-                        <div className="aspect-video bg-gray-200" />
-                        <div className="p-4 space-y-3">
-                            <div className="h-6 bg-gray-200 rounded w-3/4" />
-                            <div className="h-4 bg-gray-200 rounded w-1/2" />
-                            <div className="h-16 bg-gray-200 rounded" />
-                            <div className="h-8 bg-gray-200 rounded w-1/3" />
-                        </div>
-                    </div>
-                ))}
-            </div>
-        )
-    }
-
-    if (listings.length === 0) {
-        return (
-            <div className="bg-white rounded-lg shadow p-12 text-center">
-                <p className="text-gray-500 text-lg">{emptyMessage}</p>
-            </div>
-        )
-    }
-
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {listings.map((listing) => (
+        <ListContainer
+            items={listings}
+            loading={loading}
+            emptyMessage={emptyMessage}
+            emptyStateStyle="card"
+            layout="grid"
+            gap="gap-6"
+            skeletonCount={6}
+            renderSkeleton={() => <CardSkeleton />}
+            renderItem={(listing) => (
                 <ListingCard
                     key={listing.id}
                     listing={listing}
@@ -57,7 +38,7 @@ export function ListingsList({
                     onEdit={onEdit}
                     onDelete={onDelete}
                 />
-            ))}
-        </div>
+            )}
+        />
     )
 }

@@ -1,5 +1,7 @@
 import type { TravelLog } from "../../types/travel-logs";
 import { TravelLogCard } from "./travel-log-card";
+import { ListContainer } from "../common/list-container";
+import { ListItemSkeleton } from "../common/list-skeletons";
 
 interface TravelLogsListProps {
     logs: TravelLog[];
@@ -18,30 +20,15 @@ export function TravelLogsList({
     onEdit,
     onDelete,
 }: TravelLogsListProps) {
-    if (loading) {
-        return (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {Array.from({ length: 6 }).map((_, i) => (
-                    <div
-                        key={i}
-                        className="bg-gray-200 animate-pulse rounded-lg h-80"
-                    />
-                ))}
-            </div>
-        );
-    }
-
-    if (logs.length === 0) {
-        return (
-            <div className="text-center py-12">
-                <p className="text-gray-500 text-lg">{emptyMessage}</p>
-            </div>
-        );
-    }
-
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {logs.map((log) => (
+        <ListContainer
+            items={logs}
+            loading={loading}
+            emptyMessage={emptyMessage}
+            layout="grid"
+            skeletonCount={6}
+            renderSkeleton={() => <ListItemSkeleton height="h-80" />}
+            renderItem={(log) => (
                 <TravelLogCard
                     key={log.id}
                     log={log}
@@ -49,8 +36,8 @@ export function TravelLogsList({
                     onEdit={onEdit}
                     onDelete={onDelete}
                 />
-            ))}
-        </div>
+            )}
+        />
     );
 }
 

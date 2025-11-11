@@ -15,10 +15,12 @@ import { SentryUtils } from '@/settings/sentry'
 type AuthContextType = {
   currentUser: User | null
   loading: boolean
+  error: string | null
   signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>
   signUp: (email: string, password: string) => Promise<{ error: AuthError | null }>
   signInWithGoogle: () => Promise<{ error: AuthError | null }>
   logout: () => Promise<{ error: AuthError | null }>
+  clearError: () => void
 }
 
 type AuthProviderProps = {
@@ -41,26 +43,69 @@ export const useAuth = (): AuthContextType => {
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [currentUser, setCurrentUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const clearError = useCallback(() => setError(null), [])
 
   // Auth functions
   const signUp = async (email: string, password: string) => {
-    const result = await authService.signUp(email, password)
-    return { error: result.error }
+    clearError()
+    try {
+      const result = await authService.signUp(email, password)
+      if (result.error) {
+        setError('Failed to sign up. Please try again.')
+      }
+      return { error: result.error }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Sign up failed'
+      setError(message)
+      return { error: err as AuthError }
+    }
   }
 
   const signIn = async (email: string, password: string) => {
-    const result = await authService.signIn(email, password)
-    return { error: result.error }
+    clearError()
+    try {
+      const result = await authService.signIn(email, password)
+      if (result.error) {
+        setError('Invalid email or password.')
+      }
+      return { error: result.error }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Sign in failed'
+      setError(message)
+      return { error: err as AuthError }
+    }
   }
 
   const signInWithGoogle = async () => {
-    const result = await authService.signInWithGoogle()
-    return { error: result.error }
+    clearError()
+    try {
+      const result = await authService.signInWithGoogle()
+      if (result.error) {
+        setError('Google sign in failed. Please try again.')
+      }
+      return { error: result.error }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Google sign in failed'
+      setError(message)
+      return { error: err as AuthError }
+    }
   }
 
   const logout = async () => {
-    const result = await authService.logout()
-    return { error: result.error }
+    clearError()
+    try {
+      const result = await authService.logout()
+      if (result.error) {
+        setError('Failed to sign out. Please try again.')
+      }
+      return { error: result.error }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Sign out failed'
+      setError(message)
+      return { error: err as AuthError }
+    }
   }
 
   // Helper function to ensure user profile exists
@@ -173,10 +218,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const value: AuthContextType = {
     currentUser,
     loading,
+    error,
     signIn,
     signUp,
     signInWithGoogle,
     logout,
+    clearError,
   };
 
   return (

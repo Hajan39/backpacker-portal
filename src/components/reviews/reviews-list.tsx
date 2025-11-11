@@ -1,5 +1,7 @@
 import type { Review } from "../../types/reviews";
 import { ReviewCard } from "./review-card";
+import { ListContainer } from "../common/list-container";
+import { ListItemSkeleton } from "../common/list-skeletons";
 
 interface ReviewsListProps {
     reviews: Review[];
@@ -22,30 +24,15 @@ export function ReviewsList({
     onEdit,
     onDelete,
 }: ReviewsListProps) {
-    if (loading) {
-        return (
-            <div className="space-y-4">
-                {Array.from({ length: 3 }).map((_, i) => (
-                    <div
-                        key={i}
-                        className="bg-gray-200 animate-pulse rounded-lg h-32"
-                    />
-                ))}
-            </div>
-        );
-    }
-
-    if (reviews.length === 0) {
-        return (
-            <div className="text-center py-12">
-                <p className="text-gray-500 text-lg">{emptyMessage}</p>
-            </div>
-        );
-    }
-
     return (
-        <div className="space-y-4">
-            {reviews.map((review) => (
+        <ListContainer
+            items={reviews}
+            loading={loading}
+            emptyMessage={emptyMessage}
+            layout="list"
+            skeletonCount={3}
+            renderSkeleton={() => <ListItemSkeleton height="h-32" />}
+            renderItem={(review) => (
                 <ReviewCard
                     key={review.id}
                     review={review}
@@ -55,8 +42,8 @@ export function ReviewsList({
                     onEdit={onEdit}
                     onDelete={onDelete}
                 />
-            ))}
-        </div>
+            )}
+        />
     );
 }
 

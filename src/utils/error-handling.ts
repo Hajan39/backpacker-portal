@@ -1,0 +1,161 @@
+import { logError, type ErrorContext, type ErrorSeverity } from './error-logger';
+
+/**
+ * Standardized error handling utilities
+ */
+
+/**
+ * Extract user-friendly error message from various error types
+ */
+export function getErrorMessage(error: unknown, fallbackMessage = 'An unexpected error occurred'): string {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  if (typeof error === 'string') {
+    return error;
+  }
+
+  if (error && typeof error === 'object' && 'message' in error) {
+    return String(error.message);
+  }
+
+  return fallbackMessage;
+}
+
+/**
+ * Handle async operation with standardized error handling
+ */
+export async function handleAsyncOperation<T>(
+  operation: () => Promise<T>,
+  options: {
+    onSuccess?: (result: T) => void;
+    onError?: (error: Error, errorMessage: string) => void;
+    fallbackMessage?: string;
+    severity?: ErrorSeverity;
+    context?: ErrorContext;
+  } = {}
+): Promise<T | null> {
+  const {
+    onSuccess,
+    onError,
+    fallbackMessage = 'An unexpected error occurred',
+    severity = 'medium',
+    context = {},
+  } = options;
+
+  try {
+    const result = await operation();
+    onSuccess?.(result);
+    return result;
+  } catch (error) {
+    const errorMessage = getErrorMessage(error, fallbackMessage);
+
+    // Log error with context
+    if (error instanceof Error) {
+      logError(error, severity, context);
+    }
+
+    // Call error callback
+    onError?.(error instanceof Error ? error : new Error(errorMessage), errorMessage);
+
+    return null;
+  }
+}
+
+/**
+ * Create standardized error response
+ */
+export function createErrorResponse(
+  error: unknown,
+  options: {
+    title?: string;
+    fallbackMessage?: string;
+    severity?: ErrorSeverity;
+    context?: ErrorContext;
+  } = {}
+) {
+  const {
+    title = 'Error',
+    fallbackMessage = 'An unexpected error occurred',
+    severity = 'medium',
+    context = {},
+  } = options;
+
+  const message = getErrorMessage(error, fallbackMessage);
+
+  // Log error
+  if (error instanceof Error) {
+    logError(error, severity, context);
+  }
+
+  return {
+    success: false,
+    error: message,
+    title,
+    originalError: error instanceof Error ? error : undefined,
+  };
+}
+
+/**
+ * Create standardized success response
+ */
+export function createSuccessResponse<T>(
+  data: T,
+  options: {
+    message?: string;
+    context?: ErrorContext;
+  } = {}
+) {
+  const { message, context = {} } = options;
+
+  return {
+    success: true,
+    data,
+    message,
+  };
+}
+
+/**
+ * Validation error type
+ */
+export interface ValidationError {
+  field: string;
+  message: string;
+  code?: string;
+}
+
+/**
+ * Create validation error response
+ */
+export function createValidationErrorResponse(_errors: ValidationError[]) {
+  return {
+    success: false,
+    errors,
+    isValidationError: true,
+  };
+}
+
+/**
+ * Type guard for validation errors
+ */
+export function isValidationErrorResponse(response: any): response is { success: false; errors: ValidationError[]; isValidationError: true } {
+  return response && !response.success && response.isValidationError && Array.isArray(response.errors);
+}
+
+/**
+ * API error response type
+ */
+export interface ApiErrorResponse {
+  success: false;
+  error: string;
+  statusCode?: number;
+  details?: Record<string, any>;
+}
+
+/**
+ * Type guard for API errors
+ */
+export function isApiErrorResponse(response: any): response is ApiErrorResponse {
+  return response && !response.success && typeof response.error === 'string';
+}

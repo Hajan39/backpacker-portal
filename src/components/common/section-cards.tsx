@@ -1,0 +1,89 @@
+import { Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Plus } from 'lucide-react';
+import type * as React from 'react';
+
+/**
+ * Reusable component for section overview cards (marketplace, travel, etc.)
+ */
+
+export interface SectionCard {
+  title: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+  to: string;
+  createTo?: string;
+  color: string;
+  bgColor: string;
+  disabled?: boolean;
+}
+
+interface SectionCardsProps {
+  sections: SectionCard[];
+  title?: string;
+  subtitle?: string;
+  className?: string;
+}
+
+export const SectionCards: React.FC<SectionCardsProps> = ({
+  sections,
+  title,
+  subtitle,
+  className = '',
+}) => {
+  const { t } = useTranslation();
+
+  return (
+    <div className={`max-w-4xl mx-auto ${className}`}>
+      {(title || subtitle) && (
+        <div className="text-center mb-8">
+          {title && (
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">
+              {title}
+            </h1>
+          )}
+          {subtitle && (
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              {subtitle}
+            </p>
+          )}
+        </div>
+      )}
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {sections.map((section) => {
+          const Icon = section.icon;
+          return (
+            <Card key={section.to} className="hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <div className={`w-12 h-12 rounded-lg ${section.bgColor} flex items-center justify-center mb-4`}>
+                  <Icon className={`h-6 w-6 ${section.color}`} />
+                </div>
+                <CardTitle className="text-xl">{section.title}</CardTitle>
+                <CardDescription>{section.description}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex gap-3">
+                  <Button asChild className="flex-1" disabled={section.disabled}>
+                    <Link to={section.to}>
+                      {t('common.browse', 'Browse')} {section.title}
+                    </Link>
+                  </Button>
+                  {section.createTo && (
+                    <Button asChild variant="outline" size="icon" disabled={section.disabled}>
+                      <Link to={section.createTo} aria-label={t('common.create', 'Create')}>
+                        <Plus className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+};

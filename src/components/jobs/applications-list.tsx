@@ -1,6 +1,8 @@
 import type { ApplicationWithDetails } from "../../types/jobs";
 import { ApplicationStatus } from "../../types/jobs";
 import { ApplicationCard } from "./application-card";
+import { ListContainer } from "../common/list-container";
+import { ListItemSkeleton } from "../common/list-skeletons";
 
 interface ApplicationsListProps {
     applications: ApplicationWithDetails[];
@@ -26,30 +28,15 @@ export function ApplicationsList({
     onUpdateStatus,
     onWithdraw,
 }: ApplicationsListProps) {
-    if (loading) {
-        return (
-            <div className="space-y-4">
-                {Array.from({ length: 3 }).map((_, i) => (
-                    <div
-                        key={i}
-                        className="bg-gray-200 animate-pulse rounded-lg h-40"
-                    />
-                ))}
-            </div>
-        );
-    }
-
-    if (applications.length === 0) {
-        return (
-            <div className="text-center py-12">
-                <p className="text-gray-500 text-lg">{emptyMessage}</p>
-            </div>
-        );
-    }
-
     return (
-        <div className="space-y-4">
-            {applications.map((application) => (
+        <ListContainer
+            items={applications}
+            loading={loading}
+            emptyMessage={emptyMessage}
+            layout="list"
+            skeletonCount={3}
+            renderSkeleton={() => <ListItemSkeleton height="h-40" />}
+            renderItem={(application) => (
                 <ApplicationCard
                     key={application.id}
                     application={application}
@@ -59,8 +46,8 @@ export function ApplicationsList({
                     onUpdateStatus={onUpdateStatus}
                     onWithdraw={onWithdraw}
                 />
-            ))}
-        </div>
+            )}
+        />
     );
 }
 
