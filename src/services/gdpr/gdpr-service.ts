@@ -108,7 +108,7 @@ export class GDPRService {
         throw new Error(`Failed to check consent: ${error.message}`);
       }
 
-      return data?.granted;
+      return data?.granted ?? false;
     } catch (error) {
       console.error("Error checking consent:", error);
       throw error;

@@ -111,7 +111,7 @@ export function listingToFormData(
     forSale: listing.status === "for_sale",
     price: listing.sale?.price || 0,
     currency: listing.sale?.currency || "CZK",
-    isTop: listing.sale?.is_top,
+    isTop: listing.sale?.is_top ?? false,
     vehicleDetails: listing.vehicle_details
       ? {
           make: listing.vehicle_details.make,
