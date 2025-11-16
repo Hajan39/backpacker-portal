@@ -101,5 +101,8 @@
     "vite-plugin-preload": "^0.4.4",
     "vite-plugin-ssr": "^0.4.142",
     "vitest": "^4.0.4"
+  },
+  "overrides": {
+    "svgo": "^3.3.2"
   }
 }

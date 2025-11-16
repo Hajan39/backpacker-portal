@@ -56,12 +56,6 @@ vi.mock('firebase/firestore', () => ({
 
 // Mock environment variables
 vi.mock('import.meta.env', () => ({
-  VITE_API_KEY: 'test-api-key',
-  VITE_AUTH_DOMAIN: 'test-project.firebaseapp.com',
-  VITE_PROJECT_ID: 'test-project-id',
-  VITE_STORAGE_BUCKET: 'test-project.appspot.com',
-  VITE_MESSAGING_SENDER_ID: '123456789',
-  VITE_APP_ID: '1:123456789:web:test',
   VITE_MEASUREMENT_ID: 'G-TEST',
   VITE_SENTRY_DSN: 'https://test@sentry.io/test',
   VITE_APP_ENV: 'test',
