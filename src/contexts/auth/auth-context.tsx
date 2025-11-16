@@ -10,6 +10,7 @@ import type { User, AuthError } from '@supabase/supabase-js'
 import { supabase } from '@/settings/supabase'
 import { authService } from '@/services/auth/auth-service'
 import { SentryUtils } from '@/settings/sentry'
+import { useQueryClient } from '@tanstack/react-query'
 
 // Types
 type AuthContextType = {
@@ -41,6 +42,7 @@ export const useAuth = (): AuthContextType => {
 
 // Provider
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+  const queryClient = useQueryClient()
   const [currentUser, setCurrentUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -129,13 +131,18 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           updates.profile_picture = user.user_metadata.avatar_url
         }
 
-        await UserService.updateProfile(user.id, updates)
+        const updatedProfile = await UserService.updateProfile(user.id, updates)
+        
+        // Invalidate React Query cache for user profile
+        queryClient.setQueryData(['user-profile', user.id], updatedProfile)
+        queryClient.invalidateQueries({ queryKey: ['user-profile', user.id] })
+        
         return
       }
 
 
       // Create a basic profile with minimal data
-      await UserService.createProfile(user, {
+      const newProfile = await UserService.createProfile(user, {
         email: user.email || '',
         name: user.user_metadata?.full_name || '',
         display_name: user.user_metadata?.full_name || '',
@@ -156,6 +163,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         is_visible_in_community: true,
         role: 'USER',
       })
+
+      // Invalidate React Query cache for user profile
+      queryClient.setQueryData(['user-profile', user.id], newProfile)
+      queryClient.invalidateQueries({ queryKey: ['user-profile', user.id] })
 
     } catch (error) {
       console.error('Error ensuring user profile:', error)
@@ -198,6 +209,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       } else {
         // Clear Sentry user context on logout
         SentryUtils.setUser({ id: 'anonymous' })
+
+        // Clear React Query cache for user profile on logout
+        queryClient.removeQueries({ queryKey: ['user-profile'] })
+        queryClient.removeQueries({ queryKey: ['conversations'] })
+        queryClient.removeQueries({ queryKey: ['my-jobs'] })
 
         // Add breadcrumb pro logout
         SentryUtils.addBreadcrumb({

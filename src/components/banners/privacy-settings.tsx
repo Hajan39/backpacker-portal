@@ -1,5 +1,5 @@
 import { useAuth } from '@contexts/auth/auth-context';
-import { useToast } from '@contexts/toast/toast-context';
+import { showSuccess, showError } from '@/utils/toast';
 import { gdprService } from '@services/gdpr/gdpr-service';
 import { Button } from '@ui/button';
 import Modal from '@ui/modal';
@@ -22,7 +22,6 @@ const PrivacySettingsComponent: React.FC<PrivacySettingsProps> = ({
 }) => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { showSuccess, showError } = useToast();
   const [loading, setLoading] = useState(false);
   const [settings, setSettings] = useState<PrivacySettings | null>(null);
   const [showDataRequestModal, setShowDataRequestModal] = useState(false);

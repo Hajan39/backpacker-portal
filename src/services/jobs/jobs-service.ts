@@ -14,13 +14,12 @@ import type { UserProfile } from '@/types/user'
 import {
   AuthorizationError,
   requireAuthentication,
-  requireRole,
 } from '@/utils/auth-utils'
 
 /**
- * Jobs Service with role-based access control and Supabase integration
+ * Jobs Service with authentication-based access control and Supabase integration
  * - Read operations (getAllJobs, getJobById) - available to all users
- * - Write operations (createJob, updateJob, deleteJob) - requires JOB_POSTER role
+ * - Write operations (createJob, updateJob, deleteJob) - requires authentication
  */
 export const JobsService = {
   /**
@@ -141,7 +140,7 @@ export const JobsService = {
   },
 
   /**
-   * Create new job (REQUIRES JOB_POSTER ROLE)
+   * Create new job (REQUIRES AUTHENTICATION)
    */
   async createJob(
     jobData: CreateJobData,
@@ -151,9 +150,6 @@ export const JobsService = {
     try {
       // Check authentication
       requireAuthentication(currentUser)
-
-      // Check authorization
-      requireRole(userProfile, 'JOB_POSTER')
 
       if (!currentUser) {
         throw new AuthorizationError('Authentication required')
@@ -189,7 +185,7 @@ export const JobsService = {
   },
 
   /**
-   * Update existing job (REQUIRES JOB_POSTER ROLE + OWNERSHIP)
+   * Update existing job (REQUIRES AUTHENTICATION + OWNERSHIP)
    */
   async updateJob(
     jobId: string,
@@ -200,9 +196,6 @@ export const JobsService = {
     try {
       // Check authentication
       requireAuthentication(currentUser)
-
-      // Check authorization
-      requireRole(userProfile, 'JOB_POSTER')
 
       if (!currentUser) {
         throw new AuthorizationError('Authentication required')
@@ -274,7 +267,7 @@ export const JobsService = {
   },
 
   /**
-   * Delete job (REQUIRES JOB_POSTER ROLE + OWNERSHIP)
+   * Delete job (REQUIRES AUTHENTICATION + OWNERSHIP)
    */
   async deleteJob(
     jobId: string,
@@ -284,9 +277,6 @@ export const JobsService = {
     try {
       // Check authentication
       requireAuthentication(currentUser)
-
-      // Check authorization
-      requireRole(userProfile, 'JOB_POSTER')
 
       if (!currentUser) {
         throw new AuthorizationError('Authentication required')

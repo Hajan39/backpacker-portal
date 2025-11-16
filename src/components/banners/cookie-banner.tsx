@@ -1,5 +1,5 @@
 import { useAuth } from '@contexts/auth/auth-context';
-import { useToast } from '@contexts/toast/toast-context';
+import { showSuccess, showError } from '@/utils/toast';
 import { gdprService } from '@services/gdpr/gdpr-service';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@ui/button';
@@ -23,7 +23,6 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 }) => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { showSuccess, showError } = useToast();
   const [isVisible, setIsVisible] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [loading, setLoading] = useState(false);

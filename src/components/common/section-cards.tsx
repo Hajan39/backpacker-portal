@@ -25,6 +25,7 @@ interface SectionCardsProps {
   title?: string;
   subtitle?: string;
   className?: string;
+  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
 }
 
 export const SectionCards: React.FC<SectionCardsProps> = ({
@@ -32,11 +33,21 @@ export const SectionCards: React.FC<SectionCardsProps> = ({
   title,
   subtitle,
   className = '',
+  maxWidth = 'lg',
 }) => {
   const { t } = useTranslation();
 
+  const maxWidthClasses = {
+    sm: 'max-w-sm',
+    md: 'max-w-md',
+    lg: 'max-w-4xl',
+    xl: 'max-w-6xl',
+    '2xl': 'max-w-7xl',
+    full: 'max-w-none',
+  };
+
   return (
-    <div className={`max-w-4xl mx-auto ${className}`}>
+    <div className={`${maxWidthClasses[maxWidth]} mx-auto ${className}`}>
       {(title || subtitle) && (
         <div className="text-center mb-8">
           {title && (

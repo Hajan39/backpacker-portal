@@ -6,9 +6,17 @@ import { ListingStatus, LISTING_CATEGORIES, LISTING_STATUS } from "../../../type
 import { updateListing } from "../../../services/listings/listings-service";
 import { Input } from "../../ui/input";
 import { Textarea } from "../../ui/textarea";
-import { Select } from "../../ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../ui/select";
 import { ErrorMessage } from "../../common/error-message";
 import { useTranslation } from "react-i18next";
+import { useCountries, useCitiesByCountry } from "../../../hooks/use-location-data";
+import { getCountryByName } from "../../../assets/location-data";
 
 interface EditListingFormProps {
     listing: ListingWithDetails;
@@ -56,6 +64,18 @@ export function EditListingForm({
         locations: listing.locations || [],
     });
 
+    // Location state for country/city selection
+    const primaryLocation = listing.locations?.[0] || listing.primary_location;
+    const [locationState, setLocationState] = useState({
+        countryIso2: '',
+        cityName: '',
+        countryName: '',
+    });
+
+    // Load location data
+    const { countries, loading: countriesLoading } = useCountries();
+    const { cities, loading: citiesLoading } = useCitiesByCountry(locationState.countryIso2 || null);
+
     useEffect(() => {
         setFormData({
             title: listing.title,
@@ -74,6 +94,27 @@ export function EditListingForm({
             } : undefined,
             locations: listing.locations || [],
         });
+
+        // Update location state
+        const primaryLocation = listing.locations?.[0] || listing.primary_location;
+        if (primaryLocation) {
+            // Load country asynchronously
+            getCountryByName(primaryLocation.country || '').then((countryEntry) => {
+                const countryIso2 = countryEntry?.iso2 || '';
+                const cityName = primaryLocation.city || '';
+                setLocationState({
+                    countryIso2,
+                    cityName,
+                    countryName: primaryLocation.country || '',
+                });
+            });
+        } else {
+            setLocationState({
+                countryIso2: '',
+                cityName: '',
+                countryName: '',
+            });
+        }
     }, [listing]);
 
     const isVehicle = formData.category === LISTING_CATEGORIES.VEHICLE;
@@ -264,33 +305,119 @@ export function EditListingForm({
             )}
 
             {/* Location */}
-            <div>
+            <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                     Location *
                 </label>
-                <Input
-                    type="text"
-                    value={formData.locations?.[0]?.city || ""}
-                    onChange={(e) => {
-                        const newLocations = [...(formData.locations || [])];
-                        if (newLocations.length === 0) {
-                            newLocations.push({
-                                city: e.target.value,
-                                country: "",
-                                listing_id: listing.id,
-                                is_primary: true
-                            });
-                        } else {
-                            newLocations[0] = {
-                                ...newLocations[0],
-                                city: e.target.value,
-                                listing_id: listing.id
-                            };
-                        }
-                        setFormData({ ...formData, locations: newLocations });
-                    }}
-                    required
-                />
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <Select
+                            value={locationState.countryIso2}
+                            onValueChange={(iso2) => {
+                                const country = countries?.[iso2];
+                                const newLocationState = {
+                                    countryIso2: iso2,
+                                    countryName: country?.name || '',
+                                    cityName: '', // Reset city when country changes
+                                };
+                                setLocationState(newLocationState);
+                                
+                                // Update formData
+                                const newLocations = [...(formData.locations || [])];
+                                if (newLocations.length === 0) {
+                                    newLocations.push({
+                                        city: '',
+                                        country: country?.name || '',
+                                        listing_id: listing.id,
+                                        is_primary: true,
+                                    });
+                                } else {
+                                    newLocations[0] = {
+                                        ...newLocations[0],
+                                        city: '',
+                                        country: country?.name || '',
+                                        listing_id: listing.id,
+                                    };
+                                }
+                                setFormData({ ...formData, locations: newLocations });
+                            }}
+                            disabled={countriesLoading}
+                        >
+                            <SelectTrigger className="w-full">
+                                <SelectValue placeholder={countriesLoading ? "Loading countries..." : "Select country"} />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {countries && Object.values(countries)
+                                    .sort((a, b) => a.name.localeCompare(b.name))
+                                    .map((country) => (
+                                        <SelectItem key={country.iso2} value={country.iso2}>
+                                            {country.flag} {country.name}
+                                        </SelectItem>
+                                    ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div>
+                        <Select
+                            value={locationState.cityName}
+                            onValueChange={(cityName) => {
+                                const selectedCity = cities?.find((c) => c.city === cityName);
+                                
+                                setLocationState({
+                                    ...locationState,
+                                    cityName: cityName,
+                                });
+                                
+                                // Update formData
+                                const newLocations = [...(formData.locations || [])];
+                                if (newLocations.length === 0) {
+                                    newLocations.push({
+                                        city: cityName,
+                                        country: locationState.countryName,
+                                        listing_id: listing.id,
+                                        is_primary: true,
+                                        latitude: selectedCity?.lat,
+                                        longitude: selectedCity?.lng,
+                                    });
+                                } else {
+                                    newLocations[0] = {
+                                        ...newLocations[0],
+                                        city: cityName,
+                                        country: locationState.countryName,
+                                        listing_id: listing.id,
+                                        latitude: selectedCity?.lat,
+                                        longitude: selectedCity?.lng,
+                                    };
+                                }
+                                setFormData({ ...formData, locations: newLocations });
+                            }}
+                            disabled={!locationState.countryIso2 || citiesLoading}
+                        >
+                            <SelectTrigger className="w-full">
+                                <SelectValue 
+                                    placeholder={
+                                        citiesLoading 
+                                            ? "Loading cities..." 
+                                            : locationState.countryIso2 
+                                                ? "Select city" 
+                                                : "Select country first"
+                                    } 
+                                />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {cities && cities.length > 0
+                                    ? cities
+                                        .sort((a, b) => a.city.localeCompare(b.city))
+                                        .map((city) => (
+                                            <SelectItem key={city.city} value={city.city}>
+                                                {city.city}
+                                            </SelectItem>
+                                        ))
+                                    : null}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
             </div>
 
             {/* Price */}

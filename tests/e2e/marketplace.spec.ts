@@ -24,7 +24,7 @@ test.describe('Marketplace smoke', () => {
   });
 
   test('Create job requires authentication', async ({ page }) => {
-    await page.goto('/marketplace/jobs/create');
+    await page.goto('/me/jobs/create');
     await expect(page).toHaveURL(CREATE_JOB_URL_REGEX);
     // Should redirect to home or show loading if not authenticated
     await expect(

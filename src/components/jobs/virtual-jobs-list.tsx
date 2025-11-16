@@ -1,10 +1,10 @@
-import { useToast } from '@contexts/toast/toast-context';
 import { JobsService } from '@services/jobs/jobs-service';
 import { SkeletonCard } from '@ui/skeleton';
 import { Briefcase, Building, Clock, DollarSign, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import type { Job, JobFilters } from '@/types/jobs';
 import { useTranslation } from '@/utils/i18n-helpers';
+import { useAsyncErrorHandler } from '@/hooks/use-error-handler';
 import VirtualList from '../layout/virtual-list';
 import dayjs from 'dayjs';
 
@@ -20,7 +20,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
   className = '',
 }) => {
   const { t } = useTranslation();
-  const { showError } = useToast();
+  const { withErrorHandling } = useAsyncErrorHandler();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -34,18 +34,20 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
 
   const loadJobs = useCallback(async () => {
     setLoading(true);
-    try {
-      const result = await JobsService.getAllJobs(filters); // Load more for virtual scrolling
+    const result = await withErrorHandling(
+      () => JobsService.getAllJobs(filters),
+      {
+        errorTitle: 'Failed to load jobs',
+        fallbackMessage: 'Please try again',
+        context: { component: 'VirtualJobsList', action: 'loadJobs', filters },
+      }
+    );
+
+    if (result) {
       setJobs(result);
-    } catch (err: unknown) {
-      showError(
-        'Failed to load jobs',
-        err instanceof Error ? err.message : 'Please try again'
-      );
-    } finally {
-      setLoading(false);
     }
-  }, [filters, showError]);
+    setLoading(false);
+  }, [filters, withErrorHandling]);
 
   useEffect(() => {
     loadJobs();

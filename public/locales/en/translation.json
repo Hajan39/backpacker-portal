@@ -41,7 +41,8 @@
     "required": "Authentication required",
     "notLoggedIn": "You are not logged in",
     "login": "Login",
-    "register": "Register"
+    "register": "Register",
+    "registrationInfo": "Registration is free and takes just a few minutes"
   },
   "navigation": {
     "jobs": "Job Offers",
@@ -363,17 +364,36 @@
     },
     "remove": "Remove",
     "tryAgain": "Please try again",
-    "filters": "Filters",
+    "filters": {
+      "title": "Filters"
+    },
     "all": "All",
     "edit": "Edit",
     "delete": "Delete"
   },
   "jobs": {
+    "title": "Job offers",
     "my": {
-      "menu": "My job offers"
+      "title": "My Job Offers",
+      "menu": "My job offers",
+      "empty": "You don't have any job offers yet."
     },
+    "createNew": "Add offer",
     "searchPlaceholder": "Search in offers...",
-    "search": "Search",
+    "search": {
+      "placeholder": "Search jobs..."
+    },
+    "duration": {
+      "shortTerm": "Short Term",
+      "longTerm": "Long Term",
+      "seasonal": "Seasonal"
+    },
+    "results": "Showing {{count}} job offers",
+    "noResults": {
+      "title": "No job offers found",
+      "description": "Try adjusting your filters or check back later"
+    },
+    "createFirst": "Create the first job offer",
     "accommodation": "Accommodation",
     "tags": {
       "more": "more"
@@ -382,13 +402,8 @@
     "author": {
       "anonymous": "Anonymous"
     },
-    "noJobsFound": "No jobs found",
-    "noJobsDescription": "Try adjusting your search or filters",
     "performance": {
       "info": "Performance information"
-    },
-    "badge": {
-      "new": "New"
     },
     "seo": {
       "title": "Job Details",
@@ -478,9 +493,6 @@
       },
       "clearAll": "Clear all"
     },
-    "badge": {
-      "new": "New"
-    },
     "common": {
       "location": "Location",
       "company": "Company",
@@ -504,6 +516,7 @@
     "create": {
       "title": "Create New Job Posting",
       "description": "Fill in all the necessary information about the job position.",
+      "new": "Create Offer",
       "submit": "Create Job Posting",
       "submitting": "Creating...",
       "fields": {
@@ -659,34 +672,6 @@
           "vehicle purchases",
           "transactions"
         ]
-      }
-    },
-    "jobs": {
-      "search": {
-        "placeholder": "Search jobs..."
-      },
-      "results": "Showing {{count}} jobs",
-      "filters": {
-        "title": "Filters",
-        "clearAll": "Clear all"
-      }
-    },
-    "community": {
-      "title": "Traveler Community",
-      "description": "Connect with fellow travelers from around the world",
-      "search": {
-        "placeholder": "Search travelers..."
-      },
-      "results": "Showing {{count}} travelers",
-      "filters": {
-        "title": "Filters",
-        "clearAll": "Clear all",
-        "location": "Location",
-        "languages": "Languages"
-      },
-      "noResults": {
-        "title": "No travelers found",
-        "description": "Try adjusting your filters or search term"
       }
     },
     "travel": {
@@ -1312,6 +1297,9 @@
         "title": "Email",
         "value": "privacy@backpackerportal.com"
       },
+      "emailValue": "privacy@backpackerportal.com",
+      "address": "Address",
+      "addressValue": "Prague, Czech Republic",
       "phone": {
         "title": "Phone",
         "value": "+420 123 456 789"
@@ -1320,7 +1308,137 @@
     "introduction": {
       "title": "Introduction",
       "description": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform.",
-      "gdpr": "This policy complies with Regulation (EU) 2016/679 of the European Parliament and Council (GDPR) and other applicable data protection laws."
+      "gdpr": "This policy complies with Regulation (EU) 2016/679 of the European Parliament and Council (GDPR) and other applicable data protection laws.",
+      "commitment": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform."
+    },
+    "principles": {
+      "title": "Our Privacy Principles",
+      "transparency": {
+        "title": "Transparency",
+        "description": "We are transparent about what data we collect and how we use it."
+      },
+      "userControl": {
+        "title": "User Control",
+        "description": "You have control over your personal data and can manage your privacy settings."
+      },
+      "minimalData": {
+        "title": "Minimal Data Collection",
+        "description": "We only collect data that is necessary for providing our services."
+      },
+      "security": {
+        "title": "Data Security",
+        "description": "We implement industry-standard security measures to protect your data."
+      },
+      "dataRetention": {
+        "title": "Data Retention",
+        "description": "We retain your data only for as long as necessary for the purposes outlined in this policy."
+      },
+      "globalCompliance": {
+        "title": "Global Compliance",
+        "description": "We comply with GDPR, CCPA, and other applicable data protection laws worldwide."
+      }
+    },
+    "data": {
+      "title": "Data We Collect",
+      "examples": "Examples",
+      "purpose": "Purpose",
+      "personal": {
+        "title": "Personal Information",
+        "description": "Information that identifies you personally",
+        "examples": {
+          "name": "Name",
+          "email": "Email address",
+          "phone": "Phone number",
+          "location": "Location"
+        },
+        "purpose": "To create and manage your account, communicate with you, and provide our services"
+      },
+      "profile": {
+        "title": "Profile Information",
+        "description": "Information you provide in your profile",
+        "examples": {
+          "bio": "Biography",
+          "skills": "Skills and qualifications",
+          "preferences": "Travel preferences",
+          "photo": "Profile photo"
+        },
+        "purpose": "To help you connect with other travelers and find relevant opportunities"
+      },
+      "usage": {
+        "title": "Usage Data",
+        "description": "Information about how you use our platform",
+        "examples": {
+          "pages": "Pages visited",
+          "actions": "Actions taken",
+          "preferences": "Preferences and settings",
+          "device": "Device information"
+        },
+        "purpose": "To improve our services, personalize your experience, and analyze platform usage"
+      },
+      "communication": {
+        "title": "Communication Data",
+        "description": "Information from your communications with us and other users",
+        "examples": {
+          "messages": "Messages sent and received",
+          "feedback": "Feedback and reviews",
+          "reviews": "User reviews"
+        },
+        "purpose": "To facilitate communication between users and improve our services"
+      }
+    },
+    "sharing": {
+      "title": "Data Sharing",
+      "table": {
+        "partner": "Partner",
+        "purpose": "Purpose",
+        "data": "Data Shared",
+        "safeguards": "Safeguards"
+      },
+      "serviceProviders": {
+        "title": "Service Providers",
+        "purpose": "To provide and maintain our services",
+        "data": "Personal information, usage data",
+        "safeguards": "Contractual agreements, data processing agreements"
+      },
+      "analytics": {
+        "title": "Analytics Partners",
+        "purpose": "To analyze platform usage and improve services",
+        "data": "Anonymized usage data",
+        "safeguards": "Data anonymization, privacy policies"
+      },
+      "legal": {
+        "title": "Legal Requirements",
+        "purpose": "To comply with legal obligations",
+        "data": "Personal information as required by law",
+        "safeguards": "Legal compliance, court orders"
+      }
+    },
+    "rights": {
+      "title": "Your Rights",
+      "access": {
+        "title": "Right to Access",
+        "description": "You have the right to access your personal data and receive a copy of it."
+      },
+      "correction": {
+        "title": "Right to Correction",
+        "description": "You have the right to correct inaccurate or incomplete personal data."
+      },
+      "deletion": {
+        "title": "Right to Deletion",
+        "description": "You have the right to request deletion of your personal data under certain circumstances."
+      },
+      "portability": {
+        "title": "Right to Data Portability",
+        "description": "You have the right to receive your personal data in a structured, commonly used format."
+      },
+      "restriction": {
+        "title": "Right to Restriction",
+        "description": "You have the right to restrict the processing of your personal data in certain circumstances."
+      },
+      "objection": {
+        "title": "Right to Objection",
+        "description": "You have the right to object to the processing of your personal data for certain purposes."
+      }
     },
     "cookies": {
       "title": "Cookies and similar technologies",
@@ -1591,10 +1709,86 @@
       "breaking": "Breaking Change"
     }
   },
+  "listings": {
+    "title": "Marketplace",
+    "description": "Browse vehicles, gear, and equipment for sale",
+    "createNew": "Create Listing",
+    "create": "Create Listing",
+    "my": {
+      "title": "My Listings",
+      "description": "Manage your items and vehicles in the marketplace"
+    },
+    "filters": {
+      "category": "Category",
+      "condition": "Condition",
+      "location": "Location",
+      "minPrice": "Min Price",
+      "maxPrice": "Max Price",
+      "currency": "Currency"
+    },
+    "search": {
+      "placeholder": "Search listings..."
+    },
+    "results": "Showing {{count}} listings",
+    "noResults": {
+      "title": "No listings found",
+      "description": "Try adjusting your filters or search term"
+    }
+  },
   "community": {
     "title": "Community",
     "description": "Connect with fellow backpackers",
-    "noProfiles": "No public profiles yet."
+    "noProfiles": "No public profiles yet.",
+    "seo": {
+      "title": "Community - Backpacker Portal",
+      "description": "Connect with fellow backpackers and travelers from around the world"
+    },
+    "restriction": {
+      "title": "Access Restricted",
+      "message": "You need to be logged in to access the community"
+    },
+    "filters": {
+      "location": "Location",
+      "languages": "Languages"
+    },
+    "search": {
+      "placeholder": "Search travelers..."
+    },
+    "results": "Showing {{count}} travelers",
+    "noResults": {
+      "title": "No travelers found",
+      "description": "Try adjusting your filters or search term"
+    }
+  },
+  "travel": {
+    "title": "Travel Planning",
+    "description": "Plan your backpacking adventures and connect with fellow travelers",
+    "createNew": "Create Plan",
+    "search": {
+      "placeholder": "Search travel plans..."
+    },
+    "results": "Showing {{count}} travel plans",
+    "filters": {
+      "destinations": "Destinations",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "visibility": "Visibility"
+    },
+    "visibility": {
+      "public": "Public",
+      "private": "Private"
+    },
+    "noResults": {
+      "title": "No travel plans found",
+      "description": "Try adjusting your filters or create your first travel plan"
+    },
+    "my": {
+      "title": "My Travel Plans",
+      "description": "Manage your travel plans and itineraries"
+    },
+    "actions": {
+      "create": "Create Plan"
+    }
   },
   "user": {
     "profile": "User Profile",

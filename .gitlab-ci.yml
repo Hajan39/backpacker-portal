@@ -5,6 +5,18 @@ variables:
   NODE_VERSION: "22"
   CACHE_KEY: "$CI_COMMIT_REF_SLUG"
 
+# Required environment variables:
+# For production deployment:
+# - FTP_USERNAME: Hostinger FTP username
+# - FTP_PASSWORD: Hostinger FTP password
+# - FTP_SERVER: Hostinger FTP server (e.g., ftp.hostinger.com)
+# - FTP_PATH: Path to deploy directory (e.g., /public_html/)
+# - HOSTINGER_URL: Production URL (e.g., https://yourdomain.com)
+#
+# For Supabase migrations (optional):
+# - SUPABASE_ACCESS_TOKEN: Supabase CLI access token
+# - SUPABASE_PROJECT_ID: Supabase project reference ID
+
 # Cache pro node_modules
 cache:
   key: $CACHE_KEY
@@ -66,22 +78,22 @@ deploy_prod:
       allow_failure: true
   allow_failure: true
 
-# Deploy Firebase rules and indexes (Firestore + Storage)
-deploy_firebase_rules:
+# Deploy Supabase migrations (optional)
+deploy_supabase:
   stage: deploy
   image: node:$NODE_VERSION
   before_script:
     - npm ci
-    - npm install -g firebase-tools
+    - npm install -g supabase
   script:
-    - echo "$FIREBASE_TOKEN" | firebase login --no-localhost
-    - firebase use production
-    - firebase deploy --only firestore:rules,storage
+    - echo "$SUPABASE_ACCESS_TOKEN" | supabase login
+    - supabase link --project-ref $SUPABASE_PROJECT_ID
+    - supabase db push
   rules:
-    # Automatický deploy při commitech začínajících na [deploy]
-    - if: $CI_COMMIT_MESSAGE =~ /^\[deploy\]/
-    # Automatický deploy při commitech na main branch
-    - if: $CI_COMMIT_BRANCH == "main"
+    # Automatický deploy při commitech začínajících na [deploy] nebo [migrate]
+    - if: $CI_COMMIT_MESSAGE =~ /^\[(deploy|migrate)\]/
+    # Automatický deploy při commitech na main branch s migrations
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_COMMIT_MESSAGE =~ /(migration|schema)/i
     # Manuální deploy pro ostatní případy
     - when: manual
       allow_failure: true

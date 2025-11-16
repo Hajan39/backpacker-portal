@@ -34,7 +34,6 @@
  * ```
  */
 
-import type { ConsentType } from '@/types/gdpr';
 
 // Google Analytics 4 types
 type GAEventParams = {

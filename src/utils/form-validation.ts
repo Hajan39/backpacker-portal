@@ -175,9 +175,11 @@ export function validateForm<T extends Record<string, any>>(
   const errors: Partial<Record<keyof T, string>> = {};
 
   for (const [field, rule] of Object.entries(rules)) {
-    const error = rule(data[field as keyof T]);
-    if (error) {
-      errors[field as keyof T] = error;
+    if (rule) {
+      const error = rule(data[field as keyof T]);
+      if (error) {
+        errors[field as keyof T] = error;
+      }
     }
   }
 

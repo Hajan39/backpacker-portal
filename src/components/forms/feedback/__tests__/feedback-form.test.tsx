@@ -9,11 +9,9 @@ vi.mock('@contexts/auth/auth-context', () => ({
   }),
 }));
 
-vi.mock('@contexts/toast/toast-context', () => ({
-  useToast: () => ({
-    showSuccess: vi.fn(),
-    showError: vi.fn(),
-  }),
+vi.mock('@/utils/toast', () => ({
+  showSuccess: vi.fn(),
+  showError: vi.fn(),
 }));
 
 vi.mock('@services/feedback/feedback-service', () => ({

@@ -97,7 +97,7 @@ export const getVehiclesBreadcrumbs = (
 
 export const getCreateJobBreadcrumbs = (): BreadcrumbItem[] => [
   { name: 'Jobs', url: '/marketplace/jobs' },
-  { name: 'Create Job', url: '/marketplace/jobs/create', isCurrentPage: true },
+  { name: 'Create Job', url: '/me/jobs/create', isCurrentPage: true },
 ];
 
 export const getCreateVehicleBreadcrumbs = (): BreadcrumbItem[] => [

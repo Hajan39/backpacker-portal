@@ -8,6 +8,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import type { Conversation, CreateConversationData } from '@/types/messages';
 import { useAuth } from '../auth/auth-context';
 
@@ -28,7 +29,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { currentUser } = useAuth();
-  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const queryClient = useQueryClient();
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
   >(null);
@@ -38,19 +39,40 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const storageKey = currentUser ? `bp_lastRead_${currentUser.id}` : ''
 
+  // Use React Query to cache conversations
+  const {
+    data: conversations = [],
+  } = useQuery<Conversation[]>({
+    queryKey: ['conversations', currentUser?.id],
+    queryFn: async () => {
+      // This will be populated by subscriptions
+      return [];
+    },
+    enabled: !!currentUser,
+    staleTime: Infinity, // Subscriptions handle updates
+    gcTime: Infinity, // Keep in cache
+  });
+
+  // Set up Supabase subscription to update React Query cache
   useEffect(() => {
     if (!currentUser) {
-      setConversations([]);
+      queryClient.setQueryData(['conversations', currentUser?.id], []);
       setActiveConversationId(null);
       setLastReadAtByConversationId({});
       return;
     }
+
+    // Subscription callback that updates React Query cache
+    const updateConversations = (newConversations: Conversation[]) => {
+      queryClient.setQueryData(['conversations', currentUser.id], newConversations);
+    };
+
     const unsub = MessagesService.subscribeConversations(
       currentUser,
-      setConversations,
-    )
-    return () => unsub()
-  }, [currentUser]);
+      updateConversations,
+    );
+    return () => unsub();
+  }, [currentUser, queryClient]);
 
   // Load last-read map from localStorage on user change
   useEffect(() => {
@@ -128,16 +150,27 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     return conversations.filter((c) => isUnread(c.id)).length;
   }, [conversations, currentUser, isUnread]);
 
-  const openOrStartConversation = useCallback(
-    async (data: CreateConversationData): Promise<string> => {
+  // Mutation for creating/getting conversation
+  const openOrStartConversationMutation = useMutation({
+    mutationFn: async (data: CreateConversationData) => {
       if (!currentUser) {
         throw new Error('Not authenticated');
       }
-      const conv = await MessagesService.getOrCreateConversation(data, currentUser)
-      setActiveConversationId(conv.id)
-      return conv.id
+      return MessagesService.getOrCreateConversation(data, currentUser);
     },
-    [currentUser]
+    onSuccess: (conv) => {
+      setActiveConversationId(conv.id);
+      // Invalidate conversations to trigger refetch via subscription
+      queryClient.invalidateQueries({ queryKey: ['conversations', currentUser?.id] });
+    },
+  });
+
+  const openOrStartConversation = useCallback(
+    async (data: CreateConversationData): Promise<string> => {
+      const conv = await openOrStartConversationMutation.mutateAsync(data);
+      return conv.id;
+    },
+    [openOrStartConversationMutation]
   );
 
   const value = useMemo(

@@ -19,12 +19,10 @@ vi.mock('../../../contexts/auth/auth-context', () => ({
   }),
 }));
 
-// Mock useToast
-vi.mock('../../../contexts/toast/toast-context', () => ({
-  useToast: () => ({
-    showSuccess: vi.fn(),
-    showError: vi.fn(),
-  }),
+// Mock toast utils
+vi.mock('../../../utils/toast', () => ({
+  showSuccess: vi.fn(),
+  showError: vi.fn(),
 }));
 
 // Mock useTranslation

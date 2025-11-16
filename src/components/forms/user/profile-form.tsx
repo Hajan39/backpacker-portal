@@ -7,7 +7,7 @@ import { useAppForm } from '../form-context';
 import { Card } from '@ui/card';
 import { Button } from '@ui/button';
 import { Upload, User, MapPin, Globe, Heart, Share2, Eye, EyeOff } from 'lucide-react';
-import { useToast } from '@/contexts/toast/toast-context';
+import { showToast } from '@/utils/toast';
 
 
 type ProfileFormProps = {
@@ -19,7 +19,6 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
   const { t } = useTranslation();
   const { profile, updateProfile, createProfile, loading, refreshProfile } = useUser();
   const { currentUser } = useAuth();
-  const { showToast } = useToast();
   const [error, setError] = useState<string>('');
   const [uploadingImage, setUploadingImage] = useState(false);
   const [profileImageUrl, setProfileImageUrl] = useState(profile?.profile_picture || '');

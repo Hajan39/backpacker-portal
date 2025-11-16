@@ -79,6 +79,37 @@ export const JobsPageSEO: React.FC<{
     </SEOWrapper>
   );
 
+export const MarketplacePageSEO: React.FC<{
+  children: React.ReactNode;
+  title?: string;
+  description?: string;
+  keywords?: string[];
+}> = ({
+  children,
+  title = 'Backpacker Marketplace',
+  description = 'Browse vehicles, gear, and equipment for sale. Find everything you need for your backpacking adventures.',
+  keywords = [
+    'marketplace',
+    'travel gear',
+    'backpacking equipment',
+    'travel vehicles',
+    'buy sell',
+    'travel items',
+  ],
+}) => (
+    <SEOWrapper
+      breadcrumbs={[
+        { name: 'Marketplace', url: '/marketplace/listings', isCurrentPage: true },
+      ]}
+      description={description}
+      keywords={keywords}
+      ogType="website"
+      title={title}
+    >
+      {children}
+    </SEOWrapper>
+  );
+
 export const VehiclesPageSEO: React.FC<{
   children: React.ReactNode;
   title?: string;
@@ -368,7 +399,7 @@ export const CreateJobPageSEO: React.FC<{
         { name: 'Jobs', url: '/marketplace/jobs', isCurrentPage: false },
         {
           name: 'Create Job',
-          url: '/marketplace/jobs/create',
+          url: '/me/jobs/create',
           isCurrentPage: true,
         },
       ]}
@@ -502,7 +533,7 @@ export const MyTravelPlansPageSEO: React.FC<{
     <SEOWrapper
       breadcrumbs={[
         { name: 'Travel', url: '/travel', isCurrentPage: false },
-        { name: 'My Travel Plans', url: '/travel/my', isCurrentPage: true },
+        { name: 'My Travel Plans', url: '/me/travel', isCurrentPage: true },
       ]}
       description={description}
       keywords={keywords}
@@ -659,7 +690,7 @@ export const CreateTravelPlanPageSEO: React.FC<{
         { name: 'Travel', url: '/travel', isCurrentPage: false },
         {
           name: 'Create Plan',
-          url: '/travel/create',
+          url: '/me/travel/create',
           isCurrentPage: true,
         },
       ]}

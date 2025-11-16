@@ -17,7 +17,7 @@ import {
   validateFiles,
 } from '@/utils/file-validation';
 import { useAuth } from '../../contexts/auth/auth-context';
-import { useToast } from '../../contexts/toast/toast-context';
+import { showSuccess, showError } from '@/utils/toast';
 import { fileUploadService } from '../../services/file-upload/file-upload-service';
 import {
   DEFAULT_FILE_UPLOAD_CONFIG,
@@ -75,7 +75,6 @@ const FileUpload: React.FC<FileUploadProps> = ({
 }) => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { showSuccess, showError } = useToast();
 
   // Použijeme konfiguraci pro vozidla pokud je specifikováno
   const effectiveConfig =

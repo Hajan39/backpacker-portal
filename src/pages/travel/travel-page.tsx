@@ -1,0 +1,349 @@
+import { useAuth } from '@contexts/auth/auth-context';
+import { TravelService } from '@services/travel/travel-service';
+import { Outlet, useNavigate } from '@tanstack/react-router';
+import { MapPin } from 'lucide-react';
+import { useEffect, useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MainPageLayout } from '@/components/layouts/main-page-layout';
+import { TravelPageSEO } from '@/components/seo/seo-wrapper';
+import type { TravelPlan } from '@/types/travel';
+import { FilterInput } from '@/components/common/filter-input';
+import { FilterSelect } from '@/components/common/filter-select';
+import { EmptyState } from '@/components/common/empty-state';
+import { ResultsGrid } from '@/components/common/results-grid';
+import { TravelPlanCard } from '@/components/travel/travel-plan-card';
+import type { ActiveFilter } from '@/components/common/active-filters';
+
+type TravelFilters = {
+  destinations?: string[];
+  start_date?: string;
+  end_date?: string;
+  visibility?: 'PRIVATE' | 'PUBLIC';
+};
+
+const TravelPage: React.FC = () => {
+  const { t } = useTranslation();
+  const { currentUser } = useAuth();
+  const navigate = useNavigate();
+  const [plans, setPlans] = useState<TravelPlan[]>([]);
+  const [shared, setShared] = useState<TravelPlan[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filters, setFilters] = useState<TravelFilters>({});
+  const [showFilters, setShowFilters] = useState(false);
+
+  useEffect(() => {
+    const load = async () => {
+      setLoading(true);
+      try {
+        if (currentUser) {
+          const mine = await TravelService.getMyPlans(currentUser);
+          setPlans(mine);
+          const sharedWithMe = await TravelService.getSharedWithMe(currentUser);
+          setShared(sharedWithMe);
+        } else {
+          const pub = await TravelService.getPublicPlans();
+          setPlans(pub);
+          setShared([]);
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+    void load();
+  }, [currentUser]);
+
+  // Filter plans based on search and filters
+  const filteredPlans = useMemo(() => {
+    return plans.filter((plan) => {
+      // Search filter
+      if (searchQuery.trim()) {
+        const searchLower = searchQuery.toLowerCase();
+        const matchesSearch =
+          plan.title.toLowerCase().includes(searchLower) ||
+          plan.destinations?.some((dest) =>
+            dest.toLowerCase().includes(searchLower)
+          ) ||
+          plan.notes?.toLowerCase().includes(searchLower);
+        if (!matchesSearch) {
+          return false;
+        }
+      }
+
+      // Destinations filter
+      if (filters.destinations && filters.destinations.length > 0) {
+        const hasMatchingDestination = filters.destinations.some((filterDest) =>
+          plan.destinations?.some((planDest) =>
+            planDest.toLowerCase().includes(filterDest.toLowerCase())
+          )
+        );
+        if (!hasMatchingDestination) {
+          return false;
+        }
+      }
+
+      // Start date filter
+      if (
+        filters.start_date &&
+        plan.start_date &&
+        plan.start_date < filters.start_date
+      ) {
+        return false;
+      }
+
+      // End date filter
+      if (filters.end_date && plan.end_date && plan.end_date > filters.end_date) {
+        return false;
+      }
+
+      // Visibility filter
+      if (filters.visibility && plan.visibility !== filters.visibility) {
+        return false;
+      }
+
+      return true;
+    });
+  }, [plans, searchQuery, filters]);
+
+  const clearFilters = () => {
+    setSearchQuery('');
+    setFilters({});
+  };
+
+  const hasActiveFilters = useMemo(() => {
+    return (
+      searchQuery.trim() ||
+      Object.values(filters).some((value) => {
+        if (value === undefined || value === null || value === '') return false;
+        if (Array.isArray(value) && value.length === 0) return false;
+        return true;
+      })
+    );
+  }, [filters, searchQuery]);
+
+  // Create active filters array for display
+  const activeFilters = useMemo<ActiveFilter[]>(() => {
+    const result: ActiveFilter[] = [];
+
+    if (searchQuery.trim()) {
+      result.push({
+        label: t('common.search', 'Search'),
+        value: searchQuery,
+        onRemove: () => setSearchQuery(''),
+      });
+    }
+
+    if (filters.destinations && filters.destinations.length > 0) {
+      result.push({
+        label: t('travel.filters.destinations', 'Destinations'),
+        value: filters.destinations.join(', '),
+        onRemove: () =>
+          setFilters((prev) => {
+            const { destinations, ...rest } = prev;
+            return rest;
+          }),
+      });
+    }
+
+    if (filters.start_date) {
+      result.push({
+        label: t('travel.filters.startDate', 'Start Date'),
+        value: new Date(filters.start_date).toLocaleDateString(),
+        onRemove: () =>
+          setFilters((prev) => {
+            const { start_date, ...rest } = prev;
+            return rest;
+          }),
+      });
+    }
+
+    if (filters.end_date) {
+      result.push({
+        label: t('travel.filters.endDate', 'End Date'),
+        value: new Date(filters.end_date).toLocaleDateString(),
+        onRemove: () =>
+          setFilters((prev) => {
+            const { end_date, ...rest } = prev;
+            return rest;
+          }),
+      });
+    }
+
+    if (filters.visibility) {
+      result.push({
+        label: t('travel.filters.visibility', 'Visibility'),
+        value:
+          filters.visibility === 'PUBLIC'
+            ? t('travel.visibility.public', 'Public')
+            : t('travel.visibility.private', 'Private'),
+        onRemove: () =>
+          setFilters((prev) => {
+            const { visibility, ...rest } = prev;
+            return rest;
+          }),
+      });
+    }
+
+    return result;
+  }, [filters, searchQuery, t]);
+
+  const createButton = currentUser
+    ? {
+        label: t('travel.createNew', 'Create Plan'),
+        onClick: () => {
+          navigate({ to: '/me/travel/create' });
+        },
+      }
+    : undefined;
+
+  const filtersContent = (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <FilterInput
+        id="destinations-filter"
+        label={t('travel.filters.destinations', 'Destinations')}
+        onChange={(value) =>
+          setFilters((prev) => ({
+            ...prev,
+            destinations: value
+              .split(',')
+              .map((d) => d.trim())
+              .filter(Boolean),
+          }))
+        }
+        placeholder="e.g. Prague, Vienna"
+        value={filters.destinations?.join(', ') || ''}
+      />
+
+      <div>
+        <label
+          className="mb-2 block font-medium text-gray-700 text-sm"
+          htmlFor="start-date-filter"
+        >
+          {t('travel.filters.startDate', 'Start Date')}
+        </label>
+        <input
+          className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          id="start-date-filter"
+          onChange={(e) =>
+            setFilters((prev) => ({
+              ...prev,
+              start_date: e.target.value || undefined,
+            }))
+          }
+          type="date"
+          value={filters.start_date || ''}
+        />
+      </div>
+
+      <div>
+        <label
+          className="mb-2 block font-medium text-gray-700 text-sm"
+          htmlFor="end-date-filter"
+        >
+          {t('travel.filters.endDate', 'End Date')}
+        </label>
+        <input
+          className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          id="end-date-filter"
+          onChange={(e) =>
+            setFilters((prev) => ({
+              ...prev,
+              end_date: e.target.value || undefined,
+            }))
+          }
+          type="date"
+          value={filters.end_date || ''}
+        />
+      </div>
+
+      <FilterSelect
+        id="visibility-filter"
+        label={t('travel.filters.visibility', 'Visibility')}
+        onChange={(value) =>
+          setFilters((prev) => ({
+            ...prev,
+            visibility: (value as 'PRIVATE' | 'PUBLIC') || undefined,
+          }))
+        }
+        options={[
+          {
+            value: 'PUBLIC',
+            label: t('travel.visibility.public', 'Public'),
+          },
+          {
+            value: 'PRIVATE',
+            label: t('travel.visibility.private', 'Private'),
+          },
+        ]}
+        value={filters.visibility || ''}
+      />
+    </div>
+  );
+
+  return (
+    <TravelPageSEO>
+      <MainPageLayout
+        title={t('travel.title', 'Travel Planning')}
+        description={t(
+          'travel.description',
+          'Plan your backpacking adventures and connect with fellow travelers'
+        )}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder={t(
+          'travel.search.placeholder',
+          'Search travel plans...'
+        )}
+        showFilters={showFilters}
+        onToggleFilters={() => setShowFilters(!showFilters)}
+        filtersContent={filtersContent}
+        hasActiveFilters={Boolean(hasActiveFilters)}
+        onClearFilters={clearFilters}
+        activeFilters={activeFilters}
+        createButton={createButton}
+        resultsCount={filteredPlans.length}
+        resultsLabel={t('travel.results', 'Showing {{count}} travel plans', {
+          count: filteredPlans.length,
+        })}
+        loading={loading}
+        usePageLayout={true}
+      >
+        <ResultsGrid>
+          {filteredPlans.length > 0 ? (
+            filteredPlans.map((plan) => (
+              <TravelPlanCard key={plan.id} plan={plan} />
+            ))
+          ) : (
+            <EmptyState
+              description={t(
+                'travel.noResults.description',
+                'Try adjusting your filters or create your first travel plan'
+              )}
+              icon={MapPin}
+              title={t('travel.noResults.title', 'No travel plans found')}
+            />
+          )}
+        </ResultsGrid>
+
+        {/* Shared Plans Section */}
+        {currentUser && shared.length > 0 && (
+          <div className="mt-12">
+            <h3 className="mb-6 font-bold text-2xl text-gray-900">
+              {t('travel.shared.title', 'Shared with me')}
+            </h3>
+            <ResultsGrid>
+              {shared.map((plan) => (
+                <TravelPlanCard key={plan.id} plan={plan} variant="shared" />
+              ))}
+            </ResultsGrid>
+          </div>
+        )}
+      </MainPageLayout>
+
+      {/* Child Routes Outlet */}
+      <Outlet />
+    </TravelPageSEO>
+  );
+};
+
+export default TravelPage;

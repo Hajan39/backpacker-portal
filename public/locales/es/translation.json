@@ -41,7 +41,8 @@
         "required": "Autenticación requerida",
         "notLoggedIn": "No estás conectado",
         "login": "Iniciar sesión",
-        "register": "Registrarse"
+        "register": "Registrarse",
+        "registrationInfo": "El registro es gratuito y solo toma unos minutos"
     },
     "navigation": {
         "jobs": "Ofertas de trabajo",
@@ -213,7 +214,9 @@
         },
         "remove": "Eliminar",
         "tryAgain": "Por favor intenta de nuevo",
-        "filters": "Filtros",
+        "filters": {
+            "title": "Filtros"
+        },
         "all": "Todo",
         "edit": "Editar",
         "delete": "Eliminar"
@@ -237,6 +240,253 @@
         "notifications": {
             "ariaLabel": "Notificaciones",
             "title": "Notificaciones"
+        }
+    },
+    "jobs": {
+        "title": "Ofertas de trabajo",
+        "my": {
+            "title": "Mis ofertas de trabajo",
+            "empty": "Aún no tienes ofertas de trabajo."
+        },
+        "createNew": "Añadir oferta",
+        "create": {
+            "new": "Crear oferta"
+        },
+        "search": {
+            "placeholder": "Buscar trabajos..."
+        },
+        "duration": {
+            "shortTerm": "Corto plazo",
+            "longTerm": "Largo plazo",
+            "seasonal": "Estacional"
+        },
+        "results": "Mostrando {{count}} ofertas de trabajo",
+        "noResults": {
+            "title": "No se encontraron ofertas de trabajo",
+            "description": "Intenta ajustar tus filtros o vuelve más tarde"
+        },
+        "createFirst": "Crea la primera oferta de trabajo"
+    },
+    "listings": {
+        "title": "Mercado",
+        "description": "Explora vehículos, equipo y artículos en venta",
+        "createNew": "Crear anuncio",
+        "create": "Crear anuncio",
+        "my": {
+            "title": "Mis anuncios",
+            "description": "Administra tus artículos y vehículos en el mercado"
+        },
+        "filters": {
+            "category": "Categoría",
+            "condition": "Condición",
+            "location": "Ubicación",
+            "minPrice": "Precio mínimo",
+            "maxPrice": "Precio máximo",
+            "currency": "Moneda"
+        },
+        "search": {
+            "placeholder": "Buscar anuncios..."
+        },
+        "results": "Mostrando {{count}} anuncios",
+        "noResults": {
+            "title": "No se encontraron anuncios",
+            "description": "Intenta ajustar tus filtros o término de búsqueda"
+        }
+    },
+    "community": {
+        "title": "Comunidad",
+        "description": "Conéctate con otros mochileros",
+        "noProfiles": "Aún no hay perfiles públicos.",
+        "seo": {
+            "title": "Comunidad - Backpacker Portal",
+            "description": "Conéctate con otros mochileros y viajeros de todo el mundo"
+        },
+        "restriction": {
+            "title": "Acceso restringido",
+            "message": "Necesitas iniciar sesión para acceder a la comunidad"
+        },
+        "filters": {
+            "location": "Ubicación",
+            "languages": "Idiomas"
+        },
+        "search": {
+            "placeholder": "Buscar viajeros..."
+        },
+        "results": "Mostrando {{count}} viajeros",
+        "noResults": {
+            "title": "No se encontraron viajeros",
+            "description": "Intenta ajustar tus filtros o término de búsqueda"
+        }
+    },
+    "travel": {
+        "title": "Planificación de viajes",
+        "description": "Planifica tus aventuras de mochilero y conéctate con otros viajeros",
+        "createNew": "Crear plan",
+        "search": {
+            "placeholder": "Buscar planes de viaje..."
+        },
+        "results": "Mostrando {{count}} planes de viaje",
+        "filters": {
+            "destinations": "Destinos",
+            "startDate": "Fecha de inicio",
+            "endDate": "Fecha de fin",
+            "visibility": "Visibilidad"
+        },
+        "visibility": {
+            "public": "Público",
+            "private": "Privado"
+        },
+        "noResults": {
+            "title": "No se encontraron planes de viaje",
+            "description": "Intenta ajustar tus filtros o crea tu primer plan de viaje"
+        },
+        "my": {
+            "title": "Mis planes de viaje",
+            "description": "Administra tus planes de viaje e itinerarios",
+            "empty": "Aún no tienes planes de viaje.",
+            "createFirst": "Crea tu primer plan de viaje"
+        },
+        "actions": {
+            "create": "Crear plan"
+        }
+    },
+    "privacy": {
+        "introduction": {
+            "commitment": "BackpackerPortal (en adelante 'nosotros', 'nos', 'nuestro') se compromete a proteger su privacidad y datos personales. Esta política de privacidad explica cómo recopilamos, usamos, protegemos y compartimos su información al usar nuestra plataforma."
+        },
+        "principles": {
+            "title": "Nuestros principios de privacidad",
+            "transparency": {
+                "title": "Transparencia",
+                "description": "Somos transparentes sobre qué datos recopilamos y cómo los usamos."
+            },
+            "userControl": {
+                "title": "Control del usuario",
+                "description": "Tienes control sobre tus datos personales y puedes gestionar tu configuración de privacidad."
+            },
+            "minimalData": {
+                "title": "Recopilación mínima de datos",
+                "description": "Solo recopilamos datos que son necesarios para proporcionar nuestros servicios."
+            },
+            "security": {
+                "title": "Seguridad de datos",
+                "description": "Implementamos medidas de seguridad estándar de la industria para proteger tus datos."
+            },
+            "dataRetention": {
+                "title": "Retención de datos",
+                "description": "Retenemos tus datos solo durante el tiempo necesario para los propósitos descritos en esta política."
+            },
+            "globalCompliance": {
+                "title": "Cumplimiento global",
+                "description": "Cumplimos con GDPR, CCPA y otras leyes aplicables de protección de datos en todo el mundo."
+            }
+        },
+        "data": {
+            "title": "Datos que recopilamos",
+            "examples": "Ejemplos",
+            "purpose": "Propósito",
+            "personal": {
+                "title": "Información personal",
+                "description": "Información que te identifica personalmente",
+                "examples": {
+                    "name": "Nombre",
+                    "email": "Dirección de correo electrónico",
+                    "phone": "Número de teléfono",
+                    "location": "Ubicación"
+                },
+                "purpose": "Para crear y gestionar tu cuenta, comunicarnos contigo y proporcionar nuestros servicios"
+            },
+            "profile": {
+                "title": "Información del perfil",
+                "description": "Información que proporcionas en tu perfil",
+                "examples": {
+                    "bio": "Biografía",
+                    "skills": "Habilidades y calificaciones",
+                    "preferences": "Preferencias de viaje",
+                    "photo": "Foto de perfil"
+                },
+                "purpose": "Para ayudarte a conectarte con otros viajeros y encontrar oportunidades relevantes"
+            },
+            "usage": {
+                "title": "Datos de uso",
+                "description": "Información sobre cómo usas nuestra plataforma",
+                "examples": {
+                    "pages": "Páginas visitadas",
+                    "actions": "Acciones realizadas",
+                    "preferences": "Preferencias y configuraciones",
+                    "device": "Información del dispositivo"
+                },
+                "purpose": "Para mejorar nuestros servicios, personalizar tu experiencia y analizar el uso de la plataforma"
+            },
+            "communication": {
+                "title": "Datos de comunicación",
+                "description": "Información de tus comunicaciones con nosotros y otros usuarios",
+                "examples": {
+                    "messages": "Mensajes enviados y recibidos",
+                    "feedback": "Comentarios y reseñas",
+                    "reviews": "Reseñas de usuarios"
+                },
+                "purpose": "Para facilitar la comunicación entre usuarios y mejorar nuestros servicios"
+            }
+        },
+        "sharing": {
+            "title": "Compartir datos",
+            "table": {
+                "partner": "Socio",
+                "purpose": "Propósito",
+                "data": "Datos compartidos",
+                "safeguards": "Salvaguardas"
+            },
+            "serviceProviders": {
+                "title": "Proveedores de servicios",
+                "purpose": "Para proporcionar y mantener nuestros servicios",
+                "data": "Información personal, datos de uso",
+                "safeguards": "Acuerdos contractuales, acuerdos de procesamiento de datos"
+            },
+            "analytics": {
+                "title": "Socios de análisis",
+                "purpose": "Para analizar el uso de la plataforma y mejorar los servicios",
+                "data": "Datos de uso anonimizados",
+                "safeguards": "Anonimización de datos, políticas de privacidad"
+            },
+            "legal": {
+                "title": "Requisitos legales",
+                "purpose": "Para cumplir con las obligaciones legales",
+                "data": "Información personal según lo requerido por la ley",
+                "safeguards": "Cumplimiento legal, órdenes judiciales"
+            }
+        },
+        "rights": {
+            "title": "Tus derechos",
+            "access": {
+                "title": "Derecho de acceso",
+                "description": "Tienes derecho a acceder a tus datos personales y recibir una copia de ellos."
+            },
+            "correction": {
+                "title": "Derecho de rectificación",
+                "description": "Tienes derecho a corregir datos personales inexactos o incompletos."
+            },
+            "deletion": {
+                "title": "Derecho de eliminación",
+                "description": "Tienes derecho a solicitar la eliminación de tus datos personales en ciertas circunstancias."
+            },
+            "portability": {
+                "title": "Derecho a la portabilidad de datos",
+                "description": "Tienes derecho a recibir tus datos personales en un formato estructurado y de uso común."
+            },
+            "restriction": {
+                "title": "Derecho de restricción",
+                "description": "Tienes derecho a restringir el procesamiento de tus datos personales en ciertas circunstancias."
+            },
+            "objection": {
+                "title": "Derecho de oposición",
+                "description": "Tienes derecho a oponerte al procesamiento de tus datos personales para ciertos propósitos."
+            }
+        },
+        "contact": {
+            "emailValue": "privacy@backpackerportal.com",
+            "address": "Dirección",
+            "addressValue": "Praga, República Checa"
         }
     }
 }

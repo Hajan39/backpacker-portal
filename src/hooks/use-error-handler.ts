@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useToast } from '@/contexts/toast/toast-context';
+import { showError, showSuccess, showWarning } from '@/utils/toast';
 import { logError, type ErrorContext, type ErrorSeverity } from '@/utils/error-logger';
 
 /**
@@ -7,7 +7,6 @@ import { logError, type ErrorContext, type ErrorSeverity } from '@/utils/error-l
  * Provides consistent error handling patterns across the app
  */
 export function useErrorHandler() {
-  const { showError, showSuccess, showWarning } = useToast();
 
   const handleError = useCallback((
     error: unknown,
@@ -41,7 +40,7 @@ export function useErrorHandler() {
     }
 
     return errorMessage;
-  }, [showError]);
+  }, []);
 
   const handleSuccess = useCallback((
     message: string,
@@ -52,7 +51,7 @@ export function useErrorHandler() {
     if (showToast) {
       showSuccess(message);
     }
-  }, [showSuccess]);
+  }, []);
 
   const handleWarning = useCallback((
     message: string,
@@ -63,7 +62,7 @@ export function useErrorHandler() {
     if (showToast) {
       showWarning(message);
     }
-  }, [showWarning]);
+  }, []);
 
   return {
     handleError,
@@ -76,7 +75,6 @@ export function useErrorHandler() {
  * Hook for async operations with standardized error handling
  */
 export function useAsyncErrorHandler() {
-  const { showError, showSuccess, showWarning } = useToast();
 
   const withErrorHandling = useCallback(async <T>(
     operation: () => Promise<T>,
@@ -109,15 +107,15 @@ export function useAsyncErrorHandler() {
 
       return null;
     }
-  }, [showError, showSuccess]);
+  }, []);
 
   const handleSuccess = useCallback((message: string) => {
     showSuccess(message);
-  }, [showSuccess]);
+  }, []);
 
   const handleWarning = useCallback((message: string) => {
     showWarning(message);
-  }, [showWarning]);
+  }, []);
 
   return {
     withErrorHandling,

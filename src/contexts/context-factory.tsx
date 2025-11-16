@@ -23,7 +23,7 @@ export interface BaseContextActions<TData = any> {
   reset: () => void;
 }
 
-export interface BaseContextValue<TData = any> extends BaseContextState<TData>, BaseContextActions<TData> {}
+export interface BaseContextValue<TData = any> extends BaseContextState<TData>, BaseContextActions<TData> { }
 
 export interface ContextFactoryConfig<TData, TActions extends Record<string, any>> {
   name: string;

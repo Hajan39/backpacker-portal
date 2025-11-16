@@ -39,7 +39,10 @@
     "extendSession": "Prodloužit session",
     "logoutNow": "Odhlásit se nyní",
     "required": "Přihlášení vyžadováno",
-    "notLoggedIn": "Nejste přihlášeni"
+    "notLoggedIn": "Nejste přihlášeni",
+    "login": "Přihlášení",
+    "register": "Registrace",
+    "registrationInfo": "Registrace je zdarma a trvá jen pár minut"
   },
   "navigation": {
     "jobs": "Práce",
@@ -332,10 +335,86 @@
       "button": "Začít nyní"
     }
   },
+  "listings": {
+    "title": "Tržiště",
+    "description": "Procházejte vozidla, vybavení a zařízení na prodej",
+    "createNew": "Vytvořit inzerát",
+    "create": "Vytvořit inzerát",
+    "my": {
+      "title": "Moje inzeráty",
+      "description": "Spravujte své položky a vozidla na tržišti"
+    },
+    "filters": {
+      "category": "Kategorie",
+      "condition": "Stav",
+      "location": "Lokace",
+      "minPrice": "Min. cena",
+      "maxPrice": "Max. cena",
+      "currency": "Měna"
+    },
+    "search": {
+      "placeholder": "Hledat inzeráty..."
+    },
+    "results": "Zobrazuji {{count}} inzerátů",
+    "noResults": {
+      "title": "Nebyly nalezeny žádné inzeráty",
+      "description": "Zkuste upravit filtry nebo hledaný výraz"
+    }
+  },
   "community": {
     "title": "Komunita",
     "description": "Propojte se s dalšími backpackery",
-    "noProfiles": "Zatím žádné veřejné profily."
+    "noProfiles": "Zatím žádné veřejné profily.",
+    "seo": {
+      "title": "Komunita - Backpacker Portal",
+      "description": "Propojte se s dalšími backpackery a cestovateli z celého světa"
+    },
+    "restriction": {
+      "title": "Přístup omezen",
+      "message": "Pro přístup ke komunitě se musíte přihlásit"
+    },
+    "filters": {
+      "location": "Lokace",
+      "languages": "Jazyky"
+    },
+    "search": {
+      "placeholder": "Hledat cestovatele..."
+    },
+    "results": "Zobrazuji {{count}} cestovatelů",
+    "noResults": {
+      "title": "Nebyli nalezeni žádní cestovatelé",
+      "description": "Zkuste upravit filtry nebo hledaný výraz"
+    }
+  },
+  "travel": {
+    "title": "Plánování cest",
+    "description": "Plánujte své backpackerské dobrodružství a spojte se s dalšími cestovateli",
+    "createNew": "Vytvořit plán",
+    "search": {
+      "placeholder": "Hledat plány cest..."
+    },
+    "results": "Zobrazuji {{count}} plánů cest",
+    "filters": {
+      "destinations": "Destinace",
+      "startDate": "Datum začátku",
+      "endDate": "Datum konce",
+      "visibility": "Viditelnost"
+    },
+    "visibility": {
+      "public": "Veřejné",
+      "private": "Soukromé"
+    },
+    "noResults": {
+      "title": "Nebyly nalezeny žádné plány cest",
+      "description": "Zkuste upravit filtry nebo vytvořte svůj první plán cesty"
+    },
+    "my": {
+      "title": "Moje plány cest",
+      "description": "Spravujte své plány cest a itineráře"
+    },
+    "actions": {
+      "create": "Vytvořit plán"
+    }
   },
   "user": {
     "profile": "Uživatelský profil",
@@ -396,7 +475,9 @@
   "common": {
     "remove": "Odebrat",
     "tryAgain": "Zkuste to prosím znovu",
-    "filters": "Filtry",
+    "filters": {
+      "title": "Filtry"
+    },
     "all": "Vše",
     "cancel": "Zrušit",
     "save": "Uložit",
@@ -424,18 +505,24 @@
       "empty": "Zatím nemáte žádné nabídky práce.",
       "manage": "Spravovat nabídku"
     },
-    "title": "Pracovní příležitosti",
+    "createNew": "Přidat nabídku",
+    "title": "Pracovní nabídky",
     "pageDescription": "Objevte pracovní příležitosti perfektní pro backpackery a cestovatele po celém světě",
     "searchPlaceholder": "Hledat práce, lokace nebo společnosti...",
-    "search": "Hledat",
+    "search": {
+      "placeholder": "Hledat práce..."
+    },
+    "duration": {
+      "shortTerm": "Krátkodobé",
+      "longTerm": "Dlouhodobé",
+      "seasonal": "Sezónní"
+    },
     "results": "Zobrazuji {{count}} pracovních nabídek",
-    "noResults": "Žádné pracovní nabídky nebyly nalezeny",
-    "noResultsDescription": "Zkuste upravit filtry nebo se vraťte později",
-    "noResultsSearch": "Zkuste upravit hledání nebo se vraťte později",
-    "noResultsSearchDescription": "Zkuste upravit hledání nebo se vraťte později",
-    "noResultsSearchPlaceholder": "Hledat práce, lokace nebo společnosti...",
-    "noResultsSearchButton": "Hledat",
-    "noResultsSearchButtonDescription": "Hledat práce, lokace nebo společnosti...",
+    "noResults": {
+      "title": "Nebyly nalezeny žádné pracovní nabídky",
+      "description": "Zkuste upravit filtry nebo se vraťte později"
+    },
+    "createFirst": "Vytvořte první nabídku práce",
     "viewDetails": "Zobrazit detaily",
     "filters": {
       "title": "Filtrovat práce",
@@ -1018,34 +1105,6 @@
           },
           "results": "Zobrazuji {{count}} vozidel"
         },
-        "jobs": {
-          "search": {
-            "placeholder": "Hledat práce..."
-          },
-          "results": "Zobrazuji {{count}} pracovních nabídek",
-          "filters": {
-            "title": "Filtry",
-            "clearAll": "Vymazat vše"
-          }
-        },
-        "community": {
-          "title": "Komunita cestovatelů",
-          "description": "Spojte se s ostatními cestovateli z celého světa",
-          "search": {
-            "placeholder": "Hledat cestovatele..."
-          },
-          "results": "Zobrazuji {{count}} cestovatelů",
-          "filters": {
-            "title": "Filtry",
-            "clearAll": "Vymazat vše",
-            "location": "Lokalita",
-            "languages": "Jazyky"
-          },
-          "noResults": {
-            "title": "Žádní cestovatelé nenalezeni",
-            "description": "Zkuste upravit filtry nebo vyhledávací termín"
-          }
-        },
         "travel": {
           "title": "Plánování cest",
           "description": "Naplánujte si své dobrodružství a spojte se s ostatními cestovateli",
@@ -1361,6 +1420,9 @@
       "email": {
         "title": "Email"
       },
+      "emailValue": "privacy@backpackerportal.com",
+      "address": "Adresa",
+      "addressValue": "Praha, Česká republika",
       "phone": {
         "title": "Telefon"
       }
@@ -1368,7 +1430,137 @@
     "introduction": {
       "title": "Úvod",
       "description": "BackpackerPortal (dále jen 'my', 'nás', 'naše') se zavazuje chránit vaše soukromí a osobní údaje. Tato politika ochrany osobních údajů vysvětluje, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy.",
-      "gdpr": "Tato politika je v souladu s Nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a dalšími platnými právními předpisy o ochraně osobních údajů."
+      "gdpr": "Tato politika je v souladu s Nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a dalšími platnými právními předpisy o ochraně osobních údajů.",
+      "commitment": "BackpackerPortal (dále jen 'my', 'nás', 'naše') se zavazuje chránit vaše soukromí a osobní údaje. Tato politika ochrany osobních údajů vysvětluje, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy."
+    },
+    "principles": {
+      "title": "Naše zásady ochrany soukromí",
+      "transparency": {
+        "title": "Transparentnost",
+        "description": "Jsme transparentní ohledně toho, jaká data shromažďujeme a jak je používáme."
+      },
+      "userControl": {
+        "title": "Kontrola uživatele",
+        "description": "Máte kontrolu nad svými osobními údaji a můžete spravovat nastavení soukromí."
+      },
+      "minimalData": {
+        "title": "Minimální shromažďování dat",
+        "description": "Shromažďujeme pouze data, která jsou nezbytná pro poskytování našich služeb."
+      },
+      "security": {
+        "title": "Zabezpečení dat",
+        "description": "Implementujeme bezpečnostní opatření podle průmyslových standardů pro ochranu vašich dat."
+      },
+      "dataRetention": {
+        "title": "Uchovávání dat",
+        "description": "Uchováváme vaše data pouze tak dlouho, jak je nezbytné pro účely uvedené v této politice."
+      },
+      "globalCompliance": {
+        "title": "Globální soulad",
+        "description": "Jsme v souladu s GDPR, CCPA a dalšími platnými zákony o ochraně dat po celém světě."
+      }
+    },
+    "data": {
+      "title": "Data, která shromažďujeme",
+      "examples": "Příklady",
+      "purpose": "Účel",
+      "personal": {
+        "title": "Osobní informace",
+        "description": "Informace, které vás osobně identifikují",
+        "examples": {
+          "name": "Jméno",
+          "email": "Emailová adresa",
+          "phone": "Telefonní číslo",
+          "location": "Lokace"
+        },
+        "purpose": "Pro vytvoření a správu vašeho účtu, komunikaci s vámi a poskytování našich služeb"
+      },
+      "profile": {
+        "title": "Profilové informace",
+        "description": "Informace, které poskytujete ve svém profilu",
+        "examples": {
+          "bio": "Biografie",
+          "skills": "Dovednosti a kvalifikace",
+          "preferences": "Cestovatelské preference",
+          "photo": "Profilová fotografie"
+        },
+        "purpose": "Pro pomoc při propojení s ostatními cestovateli a nalezení relevantních příležitostí"
+      },
+      "usage": {
+        "title": "Údaje o používání",
+        "description": "Informace o tom, jak používáte naši platformu",
+        "examples": {
+          "pages": "Navštívené stránky",
+          "actions": "Provedené akce",
+          "preferences": "Preference a nastavení",
+          "device": "Informace o zařízení"
+        },
+        "purpose": "Pro zlepšení našich služeb, personalizaci vašeho zážitku a analýzu používání platformy"
+      },
+      "communication": {
+        "title": "Komunikační data",
+        "description": "Informace z vašich komunikací s námi a ostatními uživateli",
+        "examples": {
+          "messages": "Odeslané a přijaté zprávy",
+          "feedback": "Zpětná vazba a recenze",
+          "reviews": "Uživatelské recenze"
+        },
+        "purpose": "Pro usnadnění komunikace mezi uživateli a zlepšení našich služeb"
+      }
+    },
+    "sharing": {
+      "title": "Sdílení dat",
+      "table": {
+        "partner": "Partner",
+        "purpose": "Účel",
+        "data": "Sdílená data",
+        "safeguards": "Ochranná opatření"
+      },
+      "serviceProviders": {
+        "title": "Poskytovatelé služeb",
+        "purpose": "Pro poskytování a údržbu našich služeb",
+        "data": "Osobní informace, údaje o používání",
+        "safeguards": "Smluvní dohody, dohody o zpracování dat"
+      },
+      "analytics": {
+        "title": "Analytičtí partneři",
+        "purpose": "Pro analýzu používání platformy a zlepšení služeb",
+        "data": "Anonymizovaná údaje o používání",
+        "safeguards": "Anonymizace dat, zásady ochrany soukromí"
+      },
+      "legal": {
+        "title": "Právní požadavky",
+        "purpose": "Pro splnění právních povinností",
+        "data": "Osobní informace podle požadavků zákona",
+        "safeguards": "Právní soulad, soudní příkazy"
+      }
+    },
+    "rights": {
+      "title": "Vaše práva",
+      "access": {
+        "title": "Právo na přístup",
+        "description": "Máte právo přistupovat ke svým osobním údajům a obdržet jejich kopii."
+      },
+      "correction": {
+        "title": "Právo na opravu",
+        "description": "Máte právo opravit nepřesné nebo neúplné osobní údaje."
+      },
+      "deletion": {
+        "title": "Právo na smazání",
+        "description": "Máte právo požádat o smazání svých osobních údajů za určitých okolností."
+      },
+      "portability": {
+        "title": "Právo na přenositelnost dat",
+        "description": "Máte právo obdržet své osobní údaje ve strukturovaném, běžně používaném formátu."
+      },
+      "restriction": {
+        "title": "Právo na omezení",
+        "description": "Máte právo omezit zpracování svých osobních údajů za určitých okolností."
+      },
+      "objection": {
+        "title": "Právo vznést námitku",
+        "description": "Máte právo vznést námitku proti zpracování svých osobních údajů pro určité účely."
+      }
     },
     "cookies": {
       "title": "Cookies a podobné technologie",

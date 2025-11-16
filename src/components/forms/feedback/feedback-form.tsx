@@ -1,5 +1,5 @@
 import { useAuth } from '@contexts/auth/auth-context';
-import { useToast } from '@contexts/toast/toast-context';
+import { showSuccess, showError } from '@/utils/toast';
 import { feedbackService } from '@services/feedback/feedback-service';
 import { Bug, MessageSquare, Plus, Settings, Star } from 'lucide-react';
 import { useState } from 'react';
@@ -20,7 +20,6 @@ type FeedbackFormProps = {
 const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { showSuccess, showError } = useToast();
   const [loading, setLoading] = useState(false);
 
   const form = useAppForm({
@@ -59,6 +58,8 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
             'Thank you for helping improve BackpackerPortal!'
           )
         );
+        // Reset form after successful submission
+        form.reset();
         onSuccess?.();
       } catch (err: unknown) {
         showError(
@@ -169,20 +170,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
   };
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <div className="mb-6 text-center">
-        <h2 className="font-bold text-2xl text-gray-900">
-          {t('feedback.submitTitle', 'Submit Feedback')}
-        </h2>
-        <p className="mt-2 text-gray-600">
-          {t(
-            'feedback.submitDescription',
-            'Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions.'
-          )}
-        </p>
-      </div>
-
-      <form
+    <form
         className="space-y-6"
         onSubmit={(e) => {
           e.preventDefault();
@@ -347,7 +335,6 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
           </form.SubmitButton>
         </div>
       </form>
-    </div>
   );
 };
 

@@ -1,7 +1,14 @@
-import MyJobsPage from '@pages/marketplace/my-jobs-page'
-import { createFileRoute } from '@tanstack/react-router'
+import { JobsProvider } from '@contexts/jobs/jobs-context';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/me/jobs')({
-  component: MyJobsPage,
-})
+  component: RouteComponent,
+});
 
+function RouteComponent() {
+  return (
+    <JobsProvider>
+      <Outlet />
+    </JobsProvider>
+  );
+}

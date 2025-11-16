@@ -37,6 +37,17 @@ const Navigation: React.FC<NavigationProps> = ({ className = '' }) => {
         {t('navigation.listings', 'Listings')}
       </Link>
 
+      <Link
+        activeProps={{
+          className:
+            'font-semibold text-blue-700 bg-gradient-to-r from-blue-50 to-teal-50 rounded-lg shadow-md border border-blue-200',
+        }}
+        className="rounded-lg px-4 py-2 font-medium text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-blue-700 hover:shadow-sm"
+        to="/travel"
+      >
+        {t('navigation.travel', 'Travel')}
+      </Link>
+
       {canAccessCommunity(currentUser) && (
         <Link
           activeProps={{

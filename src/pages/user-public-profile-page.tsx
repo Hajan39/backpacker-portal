@@ -1,0 +1,306 @@
+import { useMessages } from '@contexts/messages/messages-context';
+import { UserService } from '@services/user/user-service';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { Button } from '@ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
+import { useEffect, useState } from 'react';
+import { MessageSquare, MapPin, Globe, Calendar, Award, Languages, Heart, Share2, Instagram, Facebook, Linkedin, User } from 'lucide-react';
+import type { UserProfile } from '@/types/user';
+import { PageLayout } from '../components/common/page-layout';
+import { LoadingSpinner } from '../components/common/loading-spinner';
+import { ErrorMessage } from '../components/common/error-message';
+
+const UserPublicProfilePage: React.FC = () => {
+  const { uid } = useParams({ from: '/users/$uid' });
+  const navigate = useNavigate();
+  const { openOrStartConversation } = useMessages();
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string>();
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        setLoading(true);
+        const p = await UserService.getPublicProfileByUserId(uid);
+        setProfile(p);
+      } catch (e: unknown) {
+        setError(e instanceof Error ? e.message : 'Failed to load profile');
+      } finally {
+        setLoading(false);
+      }
+    };
+    void load();
+  }, [uid]);
+
+  const getExperienceColor = (experience?: string) => {
+    switch (experience) {
+      case 'beginner':
+        return 'bg-green-100 text-green-800 border-green-200';
+      case 'intermediate':
+        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+      case 'expert':
+        return 'bg-blue-100 text-blue-800 border-blue-200';
+      default:
+        return 'bg-gray-100 text-gray-800 border-gray-200';
+    }
+  };
+
+  const getExperienceLabel = (experience?: string) => {
+    switch (experience) {
+      case 'beginner':
+        return 'Beginner';
+      case 'intermediate':
+        return 'Intermediate';
+      case 'expert':
+        return 'Expert';
+      default:
+        return experience || '—';
+    }
+  };
+
+  if (loading) {
+    return (
+      <PageLayout title="User Profile">
+        <div className="flex items-center justify-center py-12">
+          <LoadingSpinner size="lg" />
+        </div>
+      </PageLayout>
+    );
+  }
+
+  if (error) {
+    return (
+      <PageLayout title="User Profile">
+        <ErrorMessage message={error} />
+      </PageLayout>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <PageLayout title="User Profile">
+        <ErrorMessage message="User profile not found" />
+      </PageLayout>
+    );
+  }
+
+  return (
+    <PageLayout title={profile.display_name || 'User Profile'} maxWidth="2xl">
+      <div className="space-y-6">
+        {/* Header Card */}
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex flex-col gap-6 md:flex-row md:items-start">
+              {/* Profile Picture */}
+              <div className="flex-shrink-0">
+                {profile.profile_picture ? (
+                  <img
+                    alt={profile.display_name || ''}
+                    className="h-24 w-24 rounded-full object-cover border-4 border-primary/10"
+                    height={96}
+                    src={profile.profile_picture}
+                    width={96}
+                  />
+                ) : (
+                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-primary/10 border-4 border-primary/10">
+                    <User className="h-12 w-12 text-primary/60" />
+                  </div>
+                )}
+              </div>
+
+              {/* Profile Info */}
+              <div className="flex-1">
+                <div className="mb-4">
+                  <h1 className="mb-2 font-bold text-2xl text-gray-900">
+                    {profile.display_name || profile.email}
+                  </h1>
+                  {profile.location && (
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <MapPin className="h-4 w-4" />
+                      <span>{profile.location}</span>
+                    </div>
+                  )}
+                </div>
+
+                {profile.bio && (
+                  <p className="mb-4 text-gray-700 leading-relaxed">
+                    {profile.bio}
+                  </p>
+                )}
+
+                {/* Action Button */}
+                <Button
+                  onClick={() => {
+                    void openOrStartConversation({
+                      type: 'USER',
+                      participant_ids: [profile.id],
+                    }).then(async (convId) => {
+                      await navigate({ to: '/me/messages', search: { convId } });
+                    });
+                  }}
+                  className="flex items-center gap-2"
+                >
+                  <MessageSquare className="h-4 w-4" />
+                  Send Message
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Quick Info Cards */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* Nationality */}
+          {profile.nationality && (
+            <Card>
+              <CardHeader className="pb-3">
+                <div className="flex items-center gap-2">
+                  <Globe className="h-4 w-4 text-primary" />
+                  <CardTitle className="text-base">Nationality</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-900">{profile.nationality}</p>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Experience */}
+          {profile.travel_experience && (
+            <Card>
+              <CardHeader className="pb-3">
+                <div className="flex items-center gap-2">
+                  <Award className="h-4 w-4 text-primary" />
+                  <CardTitle className="text-base">Travel Experience</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <span
+                  className={`inline-flex rounded-full border px-3 py-1 font-medium text-sm ${getExperienceColor(profile.travel_experience)}`}
+                >
+                  {getExperienceLabel(profile.travel_experience)}
+                </span>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+
+        {/* Languages */}
+        {profile.profile_data?.languages && (profile.profile_data.languages as string[]).length > 0 && (
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <Languages className="h-5 w-5 text-primary" />
+                <CardTitle>Languages</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-wrap gap-2">
+                {(profile.profile_data.languages as string[]).map((language: string) => (
+                  <span
+                    className="inline-flex rounded-full bg-primary/10 px-3 py-1 font-medium text-primary text-sm"
+                    key={language}
+                  >
+                    {language}
+                  </span>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Interests */}
+        {profile.profile_data?.interests && (profile.profile_data.interests as string[]).length > 0 && (
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <Heart className="h-5 w-5 text-primary" />
+                <CardTitle>Interests</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-wrap gap-2">
+                {(profile.profile_data.interests as string[]).map((interest: string) => (
+                  <span
+                    className="inline-flex rounded-full bg-pink-100 px-3 py-1 font-medium text-pink-800 text-sm"
+                    key={interest}
+                  >
+                    {interest}
+                  </span>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Social Media */}
+        {profile.profile_data?.social_media && (
+          (profile.profile_data.social_media.instagram ||
+            profile.profile_data.social_media.facebook ||
+            profile.profile_data.social_media.linkedin) && (
+            <Card>
+              <CardHeader>
+                <div className="flex items-center gap-2">
+                  <Share2 className="h-5 w-5 text-primary" />
+                  <CardTitle>Social Media</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-4">
+                  {profile.profile_data.social_media.instagram && (
+                    <a
+                      className="flex items-center gap-2 text-pink-600 hover:text-pink-700 transition-colors"
+                      href={`https://instagram.com/${profile.profile_data.social_media.instagram.replace('@', '')}`}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <Instagram className="h-5 w-5" />
+                      <span className="font-medium">
+                        @{profile.profile_data.social_media.instagram.replace('@', '')}
+                      </span>
+                    </a>
+                  )}
+
+                  {profile.profile_data.social_media.facebook && (
+                    <a
+                      className="flex items-center gap-2 text-blue-600 hover:text-blue-700 transition-colors"
+                      href={
+                        profile.profile_data.social_media.facebook.startsWith('http')
+                          ? profile.profile_data.social_media.facebook
+                          : `https://facebook.com/${profile.profile_data.social_media.facebook}`
+                      }
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <Facebook className="h-5 w-5" />
+                      <span className="font-medium">Facebook</span>
+                    </a>
+                  )}
+
+                  {profile.profile_data.social_media.linkedin && (
+                    <a
+                      className="flex items-center gap-2 text-blue-700 hover:text-blue-800 transition-colors"
+                      href={
+                        profile.profile_data.social_media.linkedin.startsWith('http')
+                          ? profile.profile_data.social_media.linkedin
+                          : `https://linkedin.com/in/${profile.profile_data.social_media.linkedin}`
+                      }
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <Linkedin className="h-5 w-5" />
+                      <span className="font-medium">LinkedIn</span>
+                    </a>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          )
+        )}
+      </div>
+    </PageLayout>
+  );
+};
+
+export default UserPublicProfilePage;

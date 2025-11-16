@@ -1,5 +1,5 @@
 import { useAuth } from '@contexts/auth/auth-context';
-import { useToast } from '@contexts/toast/toast-context';
+import { showSuccess, showError } from '@/utils/toast';
 import FeedbackFiltersForm from '@forms/feedback/feedback-filters-form';
 import FeedbackSearchForm from '@forms/feedback/feedback-search-form';
 import { feedbackService } from '@services/feedback/feedback-service';
@@ -39,7 +39,6 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 }) => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { showSuccess, showError } = useToast();
   const [feedbacks, setFeedbacks] = useState<FeedbackWithDetails[]>([]);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<FeedbackFilters>({});

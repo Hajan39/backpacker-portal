@@ -306,7 +306,7 @@ const Header: React.FC = () => {
                         <Link
                           className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                           onClick={() => setShowUserMenu(false)}
-                          to="/travel/my"
+                          to="/me/travel"
                         >
                           <div className="flex items-center space-x-2">
                             <svg

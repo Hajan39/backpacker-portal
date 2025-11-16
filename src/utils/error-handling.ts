@@ -33,7 +33,7 @@ export async function handleAsyncOperation<T>(
     onError?: (error: Error, errorMessage: string) => void;
     fallbackMessage?: string;
     severity?: ErrorSeverity;
-    context?: ErrorContext;
+    context?: any;
   } = {}
 ): Promise<T | null> {
   const {
@@ -104,10 +104,9 @@ export function createSuccessResponse<T>(
   data: T,
   options: {
     message?: string;
-    context?: ErrorContext;
   } = {}
 ) {
-  const { message, context = {} } = options;
+  const { message } = options;
 
   return {
     success: true,
@@ -128,7 +127,7 @@ export interface ValidationError {
 /**
  * Create validation error response
  */
-export function createValidationErrorResponse(_errors: ValidationError[]) {
+export function createValidationErrorResponse(errors: ValidationError[]) {
   return {
     success: false,
     errors,

@@ -90,7 +90,7 @@ export const getDefaultSitemapUrls = (): SitemapUrl[] => [
 
   // Dynamic content (these would be generated from database)
   // Jobs
-  { loc: '/marketplace/jobs/create', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/me/jobs/create', changefreq: 'weekly', priority: 0.8 },
   { loc: '/marketplace/jobs/my', changefreq: 'daily', priority: 0.7 },
 
   // Vehicles

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/auth/auth-context';
-import { useToast } from '@/contexts/toast/toast-context';
+import { showError } from '@/utils/toast';
 import { getMyListingTransferNotifications, markTransferNotificationAsRead } from '@/services/listings/listings-service';
 import type { ListingTransferNotification } from '@/types/listings';
 import dayjs from 'dayjs';
@@ -13,7 +13,6 @@ type NotificationsBellProps = {
 export function NotificationsBell({ className = '' }: NotificationsBellProps) {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { showError } = useToast();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<ListingTransferNotification[]>([]);

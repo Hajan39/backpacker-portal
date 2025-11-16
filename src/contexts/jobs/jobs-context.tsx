@@ -6,8 +6,10 @@ import {
   useCallback,
   useContext,
   useState,
+  useMemo,
 } from 'react'
 import { useTranslation } from 'react-i18next';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type {
   CreateJobData,
   Job,
@@ -45,6 +47,8 @@ type JobsContextType = {
   ) => Promise<boolean>;
   // Utility
   clearError: () => void;
+  // React Query specific
+  refetchJobs: () => Promise<void>;
 };
 
 type JobsProviderProps = {
@@ -63,105 +67,205 @@ export const useJobs = (): JobsContextType => {
 
 export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
   const { t } = useTranslation();
-  const [jobs, setJobs] = useState<Job[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
-  const clearError = useCallback(() => {
-    setError(null);
-  }, []);
+  // Default query for jobs list (can be overridden by getAllJobs/searchJobs)
+  const [currentFilters, setCurrentFilters] = useState<JobFilters | undefined>(undefined);
+  const [currentSearchQuery, setCurrentSearchQuery] = useState<string | undefined>(undefined);
+
+  // Main jobs query
+  const {
+    data: jobs = [],
+    isLoading: jobsLoading,
+    error: jobsError,
+    refetch: refetchJobsQuery,
+  } = useQuery<Job[], Error>({
+    queryKey: ['jobs', currentFilters, currentSearchQuery],
+    queryFn: async () => {
+      if (currentSearchQuery) {
+        return JobsService.searchJobs(currentSearchQuery, currentFilters);
+      }
+      return JobsService.getAllJobs(currentFilters);
+    },
+    staleTime: 1000 * 60 * 5, // 5 minutes
+  });
+
+  // Individual job query (for getJobById)
+  const [jobIdToFetch, setJobIdToFetch] = useState<string | null>(null);
+  const {
+    data: singleJob,
+    isLoading: singleJobLoading,
+    error: singleJobError,
+  } = useQuery<Job | null, Error>({
+    queryKey: ['job', jobIdToFetch],
+    queryFn: async () => {
+      if (!jobIdToFetch) return null;
+      return JobsService.getJobById(jobIdToFetch);
+    },
+    enabled: !!jobIdToFetch,
+    staleTime: 1000 * 60 * 5,
+  });
+
+  // Create job mutation
+  const createJobMutation = useMutation({
+    mutationFn: async ({
+      jobData,
+      user,
+      userProfile,
+    }: {
+      jobData: CreateJobData;
+      user: User | null;
+      userProfile: UserProfile | null;
+    }) => {
+      return JobsService.createJob(jobData, user, userProfile);
+    },
+    onSuccess: () => {
+      // Invalidate and refetch jobs queries
+      queryClient.invalidateQueries({ queryKey: ['jobs'] });
+      queryClient.invalidateQueries({ queryKey: ['my-jobs'] });
+    },
+    onError: (error) => {
+      console.error('[JobsContext] Error creating job:', error);
+    },
+  });
+
+  // Update job mutation
+  const updateJobMutation = useMutation({
+    mutationFn: async ({
+      jobId,
+      updateData,
+      user,
+      userProfile,
+    }: {
+      jobId: string;
+      updateData: UpdateJobData;
+      user: User | null;
+      userProfile: UserProfile | null;
+    }) => {
+      return JobsService.updateJob(jobId, updateData, user, userProfile);
+    },
+    onSuccess: (_, variables) => {
+      // Invalidate and refetch jobs queries
+      queryClient.invalidateQueries({ queryKey: ['jobs'] });
+      queryClient.invalidateQueries({ queryKey: ['job', variables.jobId] });
+      queryClient.invalidateQueries({ queryKey: ['my-jobs'] });
+    },
+    onError: (error) => {
+      console.error('[JobsContext] Error updating job:', error);
+    },
+  });
+
+  // Delete job mutation
+  const deleteJobMutation = useMutation({
+    mutationFn: async ({
+      jobId,
+      user,
+      userProfile,
+    }: {
+      jobId: string;
+      user: User | null;
+      userProfile: UserProfile | null;
+    }) => {
+      await JobsService.deleteJob(jobId, user, userProfile);
+      return jobId;
+    },
+    onSuccess: () => {
+      // Invalidate and refetch jobs queries
+      queryClient.invalidateQueries({ queryKey: ['jobs'] });
+      queryClient.invalidateQueries({ queryKey: ['my-jobs'] });
+    },
+    onError: (error) => {
+      console.error('[JobsContext] Error deleting job:', error);
+    },
+  });
 
   const handleError = useCallback(
-    (err: unknown) => {
-      console.error('Jobs context error:', err)
+    (err: unknown): string => {
+      console.error('Jobs context error:', err);
 
       if (err instanceof AuthorizationError) {
-        setError(
-          `${t('jobs.errors.insufficientPermissions', 'Insufficient permissions:')} ${err.message}`,
-        )
+        return `${t('jobs.errors.insufficientPermissions', 'Insufficient permissions:')} ${err.message}`;
       } else if (err instanceof Error) {
-        const jobsError = err as JobsServiceError
+        const jobsError = err as JobsServiceError;
         switch (jobsError.code) {
           case 'NOT_FOUND':
-            setError(t('jobs.errors.jobNotFound', 'Job posting not found'))
-            break
+            return t('jobs.errors.jobNotFound', 'Job posting not found');
           case 'UNAUTHORIZED':
-            setError(
-              t(
-                'jobs.errors.noPermission',
-                "You don't have permission for this action",
-              ),
-            )
-            break
+            return t('jobs.errors.noPermission', "You don't have permission for this action");
           case 'VALIDATION_ERROR':
-            setError(t('jobs.errors.invalidData', 'Invalid data'))
-            break
+            return t('jobs.errors.invalidData', 'Invalid data');
           default:
-            setError(
-              t('jobs.errors.unexpectedError', 'An unexpected error occurred'),
-            )
+            return t('jobs.errors.unexpectedError', 'An unexpected error occurred');
         }
       } else {
-        setError(
-          t('jobs.errors.unexpectedError', 'An unexpected error occurred'),
-        )
+        return t('jobs.errors.unexpectedError', 'An unexpected error occurred');
       }
     },
     [t],
-  )
+  );
+
+  // Derive error from queries and mutations
+  const error = useMemo(() => {
+    if (jobsError?.message) return jobsError.message;
+    if (singleJobError?.message) return singleJobError.message;
+    if (createJobMutation.error) return handleError(createJobMutation.error);
+    if (updateJobMutation.error) return handleError(updateJobMutation.error);
+    if (deleteJobMutation.error) return handleError(deleteJobMutation.error);
+    return null;
+  }, [
+    jobsError,
+    singleJobError,
+    createJobMutation.error,
+    updateJobMutation.error,
+    deleteJobMutation.error,
+    handleError,
+  ]);
+
+  // Derive loading state
+  const loading = 
+    jobsLoading || 
+    singleJobLoading || 
+    createJobMutation.isPending || 
+    updateJobMutation.isPending || 
+    deleteJobMutation.isPending;
+
+  const clearError = useCallback(() => {
+    // Errors are managed by React Query, but we can reset mutations
+    createJobMutation.reset();
+    updateJobMutation.reset();
+    deleteJobMutation.reset();
+  }, [createJobMutation, updateJobMutation, deleteJobMutation]);
 
   // Read operations (public access)
   const getAllJobs = useCallback(
     async (filters?: JobFilters) => {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const fetchedJobs = await JobsService.getAllJobs(filters);
-        setJobs(fetchedJobs);
-      } catch (err) {
-        console.error('[JobsContext] Error fetching jobs:', err);
-        handleError(err);
-      } finally {
-        setLoading(false);
-      }
+      setCurrentFilters(filters);
+      setCurrentSearchQuery(undefined);
+      await refetchJobsQuery();
     },
-    [handleError]
+    [refetchJobsQuery]
   );
 
   const getJobById = useCallback(
     async (id: string): Promise<Job | null> => {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const job = await JobsService.getJobById(id);
-        return job;
-      } catch (err) {
-        handleError(err);
-        return null;
-      } finally {
-        setLoading(false);
-      }
+      setJobIdToFetch(id);
+      // Wait for query to complete
+      const result = await queryClient.fetchQuery({
+        queryKey: ['job', id],
+        queryFn: () => JobsService.getJobById(id),
+      });
+      return result;
     },
-    [handleError]
+    [queryClient]
   );
 
   const searchJobs = useCallback(
     async (query: string, filters?: JobFilters) => {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const searchResults = await JobsService.searchJobs(query, filters);
-        setJobs(searchResults);
-      } catch (err) {
-        handleError(err);
-      } finally {
-        setLoading(false);
-      }
+      setCurrentSearchQuery(query);
+      setCurrentFilters(filters);
+      await refetchJobsQuery();
     },
-    [handleError]
+    [refetchJobsQuery]
   );
 
   // Write operations (requires JOB_POSTER role)
@@ -171,24 +275,18 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
       user: User | null,
       userProfile: UserProfile | null
     ): Promise<Job | null> => {
-      setLoading(true);
-      setError(null);
-
       try {
-        const newJob = await JobsService.createJob(jobData, user, userProfile);
-
-        // Add to local state
-        setJobs((prevJobs) => [newJob, ...prevJobs]);
-
-        return newJob;
+        const result = await createJobMutation.mutateAsync({
+          jobData,
+          user,
+          userProfile,
+        });
+        return result;
       } catch (err) {
-        handleError(err);
         return null;
-      } finally {
-        setLoading(false);
       }
     },
-    [handleError]
+    [createJobMutation]
   );
 
   const updateJob = useCallback(
@@ -198,31 +296,19 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
       user: User | null,
       userProfile: UserProfile | null
     ): Promise<Job | null> => {
-      setLoading(true);
-      setError(null);
-
       try {
-        const updatedJob = await JobsService.updateJob(
+        const result = await updateJobMutation.mutateAsync({
           jobId,
           updateData,
           user,
-          userProfile
-        );
-
-        // Update local state
-        setJobs((prevJobs) =>
-          prevJobs.map((job) => (job.id === jobId ? updatedJob : job))
-        );
-
-        return updatedJob;
+          userProfile,
+        });
+        return result;
       } catch (err) {
-        handleError(err);
         return null;
-      } finally {
-        setLoading(false);
       }
     },
-    [handleError]
+    [updateJobMutation]
   );
 
   const deleteJob = useCallback(
@@ -231,25 +317,23 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
       user: User | null,
       userProfile: UserProfile | null
     ): Promise<boolean> => {
-      setLoading(true);
-      setError(null);
-
       try {
-        await JobsService.deleteJob(jobId, user, userProfile);
-
-        // Remove from local state
-        setJobs((prevJobs) => prevJobs.filter((job) => job.id !== jobId));
-
+        await deleteJobMutation.mutateAsync({
+          jobId,
+          user,
+          userProfile,
+        });
         return true;
       } catch (err) {
-        handleError(err);
         return false;
-      } finally {
-        setLoading(false);
       }
     },
-    [handleError]
+    [deleteJobMutation]
   );
+
+  const refetchJobs = useCallback(async () => {
+    await refetchJobsQuery();
+  }, [refetchJobsQuery]);
 
   const value: JobsContextType = {
     jobs,
@@ -262,6 +346,7 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
     updateJob,
     deleteJob,
     clearError,
+    refetchJobs,
   };
 
   return <JobsContext.Provider value={value}>{children}</JobsContext.Provider>;

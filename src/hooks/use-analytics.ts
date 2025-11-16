@@ -91,7 +91,8 @@ export const useAnalytics = (): UseAnalyticsReturn => {
           allowMarketing: false, // Keep marketing separate
           allowThirdParty: false,
           allowDataProcessing: false,
-          lastUpdated: new Date().toISOString(),
+          allowCommunications: false,
+          allowCookies: false,
         });
       } catch (error) {
         console.warn('Failed to save analytics consent:', error);
