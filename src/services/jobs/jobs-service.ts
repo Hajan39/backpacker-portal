@@ -86,6 +86,12 @@ export const JobsService = {
       return data as Job[];
     } catch (error) {
       console.error("Error fetching jobs:", error);
+      // If it's a network error, provide more context
+      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+        throw new Error(
+          "Failed to fetch jobs: Network error. Please check your internet connection and Supabase configuration."
+        );
+      }
       throw error;
     }
   },
@@ -111,6 +117,12 @@ export const JobsService = {
       return data as Job;
     } catch (error) {
       console.error("Error fetching job:", error);
+      // If it's a network error, provide more context
+      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+        throw new Error(
+          "Failed to fetch job: Network error. Please check your internet connection and Supabase configuration."
+        );
+      }
       throw error;
     }
   },

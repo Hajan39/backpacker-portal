@@ -28,18 +28,28 @@ export const TravelService = {
   },
 
   async getPublicPlans(limitCount = 20): Promise<TravelPlan[]> {
-    const { data, error } = await supabase
-      .from("travel_plans")
-      .select("*")
-      .eq("visibility", "PUBLIC")
-      .order("created_at", { ascending: false })
-      .limit(limitCount);
+    try {
+      const { data, error } = await supabase
+        .from("travel_plans")
+        .select("*")
+        .eq("visibility", "PUBLIC")
+        .order("created_at", { ascending: false })
+        .limit(limitCount);
 
-    if (error) {
-      throw new Error(`Failed to fetch public travel plans: ${error.message}`);
+      if (error) {
+        throw new Error(`Failed to fetch public travel plans: ${error.message}`);
+      }
+
+      return (data as TravelPlan[]) || [];
+    } catch (error) {
+      // If it's a network error, provide more context
+      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+        throw new Error(
+          "Failed to fetch public travel plans: Network error. Please check your internet connection and Supabase configuration."
+        );
+      }
+      throw error;
     }
-
-    return data as TravelPlan[];
   },
 
   async getSharedWithMe(currentUser: User | null): Promise<TravelPlan[]> {

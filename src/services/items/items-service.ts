@@ -14,62 +14,72 @@ export class ItemsService {
   static async getItems(
     options?: ItemQueryOptions
   ): Promise<ItemWithDetails[]> {
-    let query = supabase
-      .from("listings")
-      .select(`
+    try {
+      let query = supabase
+        .from("listings")
+        .select(`
         *,
         users!listings_owner_id_fkey(id, name, email, profile_picture)
       `)
-      .neq("category", "vehicle"); // Exclude vehicles
+        .neq("category", "vehicle"); // Exclude vehicles
 
-    if (options?.filters) {
-      const { filters } = options;
+      if (options?.filters) {
+        const { filters } = options;
 
-      if (filters.category) {
-        query = query.eq("category", filters.category);
+        if (filters.category) {
+          query = query.eq("category", filters.category);
+        }
+
+        if (filters.condition) {
+          query = query.eq("condition", filters.condition);
+        }
+
+        if (filters.min_price !== undefined) {
+          query = query.gte("price", filters.min_price);
+        }
+
+        if (filters.max_price !== undefined) {
+          query = query.lte("price", filters.max_price);
+        }
+
+        if (filters.search) {
+          query = query.or(
+            `title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
+          );
+        }
+
+        if (filters.owner_id) {
+          query = query.eq("owner_id", filters.owner_id);
+        }
       }
 
-      if (filters.condition) {
-        query = query.eq("condition", filters.condition);
+      if (options?.sort) {
+        query = query.order(options.sort.by, {
+          ascending: options.sort.order === "asc",
+        });
       }
 
-      if (filters.min_price !== undefined) {
-        query = query.gte("price", filters.min_price);
+      if (options?.pagination) {
+        const { limit, offset } = options.pagination;
+        query = query.range(offset, offset + limit - 1);
       }
 
-      if (filters.max_price !== undefined) {
-        query = query.lte("price", filters.max_price);
+      const { data, error } = await query;
+
+      if (error) {
+        throw new Error(`Failed to fetch items: ${error.message}`);
       }
 
-      if (filters.search) {
-        query = query.or(
-          `title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
+      return data || [];
+    } catch (error) {
+      // If it's a network error, provide more context
+      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+        throw new Error(
+          "Failed to fetch items: Network error. Please check your internet connection and Supabase configuration."
         );
       }
-
-      if (filters.owner_id) {
-        query = query.eq("owner_id", filters.owner_id);
-      }
+      throw error;
     }
-
-    if (options?.sort) {
-      query = query.order(options.sort.by, {
-        ascending: options.sort.order === "asc",
-      });
-    }
-
-    if (options?.pagination) {
-      const { limit, offset } = options.pagination;
-      query = query.range(offset, offset + limit - 1);
-    }
-
-    const { data, error } = await query;
-
-    if (error) {
-      throw new Error(`Failed to fetch items: ${error.message}`);
-    }
-
-    return data || [];
   }
 
   /**

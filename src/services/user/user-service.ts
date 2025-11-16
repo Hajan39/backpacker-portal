@@ -165,24 +165,40 @@ export const UserService = {
       return (profiles as UserProfile[]) ?? [];
     } catch (error) {
       console.error("Error fetching public profiles:", error);
+      // If it's a network error, provide more context
+      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+        throw new Error(
+          "Failed to fetch public profiles: Network error. Please check your internet connection and Supabase configuration."
+        );
+      }
       throw error;
     }
   },
 
   async getPublicProfileByUserId(userId: string): Promise<UserProfile | null> {
-    const { data: profile, error } = await supabase
-      .from("users")
-      .select("*")
-      .eq("id", userId)
-      .single();
+    try {
+      const { data: profile, error } = await supabase
+        .from("users")
+        .select("*")
+        .eq("id", userId)
+        .single();
 
-    if (error) {
-      console.error("Error fetching public profile by user ID:", error);
-      throw new Error(
-        `Failed to fetch public profile by user ID: ${error.message}`
-      );
+      if (error) {
+        console.error("Error fetching public profile by user ID:", error);
+        throw new Error(
+          `Failed to fetch public profile by user ID: ${error.message}`
+        );
+      }
+
+      return profile as UserProfile;
+    } catch (error) {
+      // If it's a network error, provide more context
+      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+        throw new Error(
+          "Failed to fetch public profile: Network error. Please check your internet connection and Supabase configuration."
+        );
+      }
+      throw error;
     }
-
-    return profile as UserProfile;
   },
 };

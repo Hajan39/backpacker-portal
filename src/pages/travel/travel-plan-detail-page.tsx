@@ -65,6 +65,9 @@ const TravelPlanDetailPage: React.FC = () => {
             setParticipants({});
           }
         }
+      } catch (error) {
+        console.error("Error loading travel plan:", error);
+        setPlan(null);
       } finally {
         setLoading(false);
       }

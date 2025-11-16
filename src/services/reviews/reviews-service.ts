@@ -95,7 +95,8 @@ export async function getUserReviews(
   userId: string,
   filters?: ReviewFilters
 ): Promise<Review[]> {
-  let query = supabase.from("reviews").select("*").eq("reviewed_id", userId);
+  try {
+    let query = supabase.from("reviews").select("*").eq("reviewed_id", userId);
 
   if (filters?.context_type) {
     query = query.eq("context_type", filters.context_type);
@@ -115,29 +116,48 @@ export async function getUserReviews(
 
   query = query.order("created_at", { ascending: false });
 
-  const { data: reviews, error } = await query;
+    const { data: reviews, error } = await query;
 
-  if (error) {
-    throw new Error(`Failed to fetch user reviews: ${error.message}`);
+    if (error) {
+      throw new Error(`Failed to fetch user reviews: ${error.message}`);
+    }
+
+    return reviews || [];
+  } catch (error) {
+    // If it's a network error, provide more context
+    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+      throw new Error(
+        "Failed to fetch user reviews: Network error. Please check your internet connection and Supabase configuration."
+      );
+    }
+    throw error;
   }
-
-  return reviews || [];
 }
 
 export async function getReviewsByReviewer(
   reviewerId: string
 ): Promise<Review[]> {
-  const { data: reviews, error } = await supabase
-    .from("reviews")
-    .select("*")
-    .eq("reviewer_id", reviewerId)
-    .order("created_at", { ascending: false });
+  try {
+    const { data: reviews, error } = await supabase
+      .from("reviews")
+      .select("*")
+      .eq("reviewer_id", reviewerId)
+      .order("created_at", { ascending: false });
 
-  if (error) {
-    throw new Error(`Failed to fetch reviews by reviewer: ${error.message}`);
+    if (error) {
+      throw new Error(`Failed to fetch reviews by reviewer: ${error.message}`);
+    }
+
+    return reviews || [];
+  } catch (error) {
+    // If it's a network error, provide more context
+    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+      throw new Error(
+        "Failed to fetch reviews: Network error. Please check your internet connection and Supabase configuration."
+      );
+    }
+    throw error;
   }
-
-  return reviews || [];
 }
 
 export async function getAverageRating(userId: string): Promise<number> {

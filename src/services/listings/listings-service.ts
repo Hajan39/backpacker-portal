@@ -192,54 +192,55 @@ export async function getListingWithOwner(
 export async function getActiveListings(
   options?: ListingQueryOptions
 ): Promise<ListingWithDetails[]> {
-  let query = supabase
-    .from("listings")
-    .select(
-      `
+  try {
+    let query = supabase
+      .from("listings")
+      .select(
+        `
       *
     `
-    )
-    .eq("status", "for_sale");
+      )
+      .eq("status", "for_sale");
 
-  // Apply filters
-  if (options?.filters) {
-    const { filters } = options;
+    // Apply filters
+    if (options?.filters) {
+      const { filters } = options;
 
-    if (filters.category) {
-      query = query.eq("category", filters.category);
+      if (filters.category) {
+        query = query.eq("category", filters.category);
+      }
+
+      if (filters.condition) {
+        query = query.eq("condition", filters.condition);
+      }
+
+      if (filters.search) {
+        query = query.or(
+          `title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
+        );
+      }
     }
 
-    if (filters.condition) {
-      query = query.eq("condition", filters.condition);
+    // Apply sorting
+    if (options?.sort) {
+      const { by, order } = options.sort;
+      query = query.order(by, { ascending: order === "asc" });
+    } else {
+      // Default: newest first
+      query = query.order("created_at", { ascending: false });
     }
 
-    if (filters.search) {
-      query = query.or(
-        `title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
-      );
+    // Apply pagination
+    if (options?.pagination) {
+      const { limit = 20, offset = 0 } = options.pagination;
+      query = query.range(offset, offset + limit - 1);
     }
-  }
 
-  // Apply sorting
-  if (options?.sort) {
-    const { by, order } = options.sort;
-    query = query.order(by, { ascending: order === "asc" });
-  } else {
-    // Default: newest first
-    query = query.order("created_at", { ascending: false });
-  }
+    const { data: listings, error } = await query;
 
-  // Apply pagination
-  if (options?.pagination) {
-    const { limit = 20, offset = 0 } = options.pagination;
-    query = query.range(offset, offset + limit - 1);
-  }
-
-  const { data: listings, error } = await query;
-
-  if (error) {
-    throw new Error(`Failed to fetch listings: ${error.message}`);
-  }
+    if (error) {
+      throw new Error(`Failed to fetch listings: ${error.message}`);
+    }
 
   // Fetch details for each listing
   const listingsWithDetails = await Promise.all(
@@ -381,73 +382,92 @@ export async function getActiveListings(
     });
   }
 
-  // Sort by is_top if sale exists
-  filteredListings.sort((a, b) => {
-    if (a.sale?.is_top && !b.sale?.is_top) return -1;
-    if (!a.sale?.is_top && b.sale?.is_top) return 1;
-    return 0;
-  });
+    // Sort by is_top if sale exists
+    filteredListings.sort((a, b) => {
+      if (a.sale?.is_top && !b.sale?.is_top) return -1;
+      if (!a.sale?.is_top && b.sale?.is_top) return 1;
+      return 0;
+    });
 
-  return filteredListings;
+    return filteredListings;
+  } catch (error) {
+    // If it's a network error, provide more context
+    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+      throw new Error(
+        "Failed to fetch listings: Network error. Please check your internet connection and Supabase configuration."
+      );
+    }
+    throw error;
+  }
 }
 
 export async function getMyListings(
   userId: string
 ): Promise<ListingWithDetails[]> {
-  const { data: listings, error } = await supabase
-    .from("listings")
-    .select("*")
-    .eq("owner_id", userId)
-    .neq("status", "deleted")
-    .order("created_at", { ascending: false });
+  try {
+    const { data: listings, error } = await supabase
+      .from("listings")
+      .select("*")
+      .eq("owner_id", userId)
+      .neq("status", "deleted")
+      .order("created_at", { ascending: false });
 
-  if (error) {
-    throw new Error(`Failed to fetch user listings: ${error.message}`);
-  }
+    if (error) {
+      throw new Error(`Failed to fetch user listings: ${error.message}`);
+    }
 
-  // Fetch details for each listing
-  const listingsWithDetails = await Promise.all(
-    (listings || []).map(async (listing) => {
-      const result: ListingWithDetails = { ...listing };
+    // Fetch details for each listing
+    const listingsWithDetails = await Promise.all(
+      (listings || []).map(async (listing) => {
+        const result: ListingWithDetails = { ...listing };
 
-      // Fetch vehicle details if category is vehicle
-      if (listing.category === "vehicle") {
-        const { data: vehicleDetails } = await supabase
-          .from("listing_vehicle_details")
+        // Fetch vehicle details if category is vehicle
+        if (listing.category === "vehicle") {
+          const { data: vehicleDetails } = await supabase
+            .from("listing_vehicle_details")
+            .select("*")
+            .eq("listing_id", listing.id)
+            .single();
+
+          result.vehicle_details = vehicleDetails || null;
+        }
+
+        // Fetch latest sale (active or not)
+        const { data: sale } = await supabase
+          .from("listing_sales")
           .select("*")
           .eq("listing_id", listing.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
           .single();
 
-        result.vehicle_details = vehicleDetails || null;
-      }
+        result.sale = sale || null;
 
-      // Fetch latest sale (active or not)
-      const { data: sale } = await supabase
-        .from("listing_sales")
-        .select("*")
-        .eq("listing_id", listing.id)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .single();
+        // Fetch locations
+        const { data: locations } = await supabase
+          .from("listing_locations")
+          .select("*")
+          .eq("listing_id", listing.id)
+          .order("is_primary", { ascending: false });
 
-      result.sale = sale || null;
+        result.locations = locations || [];
+        result.primary_location =
+          locations?.find((loc) => loc.is_primary) || locations?.[0] || null;
 
-      // Fetch locations
-      const { data: locations } = await supabase
-        .from("listing_locations")
-        .select("*")
-        .eq("listing_id", listing.id)
-        .order("is_primary", { ascending: false });
+        return result;
+      })
+    );
 
-      result.locations = locations || [];
-      result.primary_location =
-        locations?.find((loc) => loc.is_primary) || locations?.[0] || null;
-
-      return result;
-    })
-  );
-
-  return listingsWithDetails;
+    return listingsWithDetails;
+  } catch (error) {
+    // If it's a network error, provide more context
+    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+      throw new Error(
+        "Failed to fetch user listings: Network error. Please check your internet connection and Supabase configuration."
+      );
+    }
+    throw error;
+  }
 }
 
 // =====================================================

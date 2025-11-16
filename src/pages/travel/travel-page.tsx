@@ -46,6 +46,11 @@ const TravelPage: React.FC = () => {
           setPlans(pub);
           setShared([]);
         }
+      } catch (error) {
+        console.error("Error loading travel plans:", error);
+        // Set empty arrays on error to prevent UI crashes
+        setPlans([]);
+        setShared([]);
       } finally {
         setLoading(false);
       }

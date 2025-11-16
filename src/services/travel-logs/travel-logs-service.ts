@@ -116,48 +116,58 @@ export async function getMyTravelLogs(userId: string): Promise<TravelLog[]> {
 export async function getPublicTravelLogs(
   options?: TravelLogQueryOptions
 ): Promise<TravelLog[]> {
-  let query = supabase
-    .from("travel_logs")
-    .select("*")
-    .eq("visibility", "PUBLIC");
+  try {
+    let query = supabase
+      .from("travel_logs")
+      .select("*")
+      .eq("visibility", "PUBLIC");
 
-  // Apply filters
-  if (options?.filters) {
-    const { filters } = options;
+    // Apply filters
+    if (options?.filters) {
+      const { filters } = options;
 
-    if (filters.location) {
-      query = query.ilike("location", `%${filters.location}%`);
+      if (filters.location) {
+        query = query.ilike("location", `%${filters.location}%`);
+      }
+
+      if (filters.search) {
+        query = query.or(
+          `title.ilike.%${filters.search}%,content.ilike.%${filters.search}%,location.ilike.%${filters.search}%`
+        );
+      }
     }
 
-    if (filters.search) {
-      query = query.or(
-        `title.ilike.%${filters.search}%,content.ilike.%${filters.search}%,location.ilike.%${filters.search}%`
+    // Apply sorting
+    if (options?.sort) {
+      const { by, order } = options.sort;
+      query = query.order(by, { ascending: order === "asc" });
+    } else {
+      // Default: newest first
+      query = query.order("created_at", { ascending: false });
+    }
+
+    // Apply pagination
+    if (options?.pagination) {
+      const { limit = 20, offset = 0 } = options.pagination;
+      query = query.range(offset, offset + limit - 1);
+    }
+
+    const { data: logs, error } = await query;
+
+    if (error) {
+      throw new Error(`Failed to fetch public travel logs: ${error.message}`);
+    }
+
+    return logs || [];
+  } catch (error) {
+    // If it's a network error, provide more context
+    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+      throw new Error(
+        "Failed to fetch public travel logs: Network error. Please check your internet connection and Supabase configuration."
       );
     }
+    throw error;
   }
-
-  // Apply sorting
-  if (options?.sort) {
-    const { by, order } = options.sort;
-    query = query.order(by, { ascending: order === "asc" });
-  } else {
-    // Default: newest first
-    query = query.order("created_at", { ascending: false });
-  }
-
-  // Apply pagination
-  if (options?.pagination) {
-    const { limit = 20, offset = 0 } = options.pagination;
-    query = query.range(offset, offset + limit - 1);
-  }
-
-  const { data: logs, error } = await query;
-
-  if (error) {
-    throw new Error(`Failed to fetch public travel logs: ${error.message}`);
-  }
-
-  return logs || [];
 }
 
 export async function getTravelLogsByUser(

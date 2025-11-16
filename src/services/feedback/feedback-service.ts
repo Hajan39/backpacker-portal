@@ -75,37 +75,47 @@ export class FeedbackService {
     } = {},
     pageSize = 20
   ): Promise<Feedback[]> {
-    let query = supabase.from("feedback").select("*");
+    try {
+      let query = supabase.from("feedback").select("*");
 
-    // Apply filters
-    if (filters.type) {
-      query = query.eq("type", filters.type);
+      // Apply filters
+      if (filters.type) {
+        query = query.eq("type", filters.type);
+      }
+      if (filters.category) {
+        query = query.eq("category", filters.category);
+      }
+      if (filters.priority) {
+        query = query.eq("priority", filters.priority);
+      }
+      if (filters.status) {
+        query = query.eq("status", filters.status);
+      }
+
+      // Apply sorting
+      const sortBy = filters.sortBy || "created_at";
+      const sortOrder = filters.sortOrder || "desc";
+      query = query.order(sortBy, { ascending: sortOrder === "asc" });
+
+      // Apply pagination
+      query = query.limit(pageSize);
+
+      const { data, error } = await query;
+
+      if (error) {
+        throw new Error(`Failed to fetch feedback list: ${error.message}`);
+      }
+
+      return data as Feedback[];
+    } catch (error) {
+      // If it's a network error, provide more context
+      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+        throw new Error(
+          "Failed to fetch feedback list: Network error. Please check your internet connection and Supabase configuration."
+        );
+      }
+      throw error;
     }
-    if (filters.category) {
-      query = query.eq("category", filters.category);
-    }
-    if (filters.priority) {
-      query = query.eq("priority", filters.priority);
-    }
-    if (filters.status) {
-      query = query.eq("status", filters.status);
-    }
-
-    // Apply sorting
-    const sortBy = filters.sortBy || "created_at";
-    const sortOrder = filters.sortOrder || "desc";
-    query = query.order(sortBy, { ascending: sortOrder === "asc" });
-
-    // Apply pagination
-    query = query.limit(pageSize);
-
-    const { data, error } = await query;
-
-    if (error) {
-      throw new Error(`Failed to fetch feedback list: ${error.message}`);
-    }
-
-    return data as Feedback[];
   }
 
   /**

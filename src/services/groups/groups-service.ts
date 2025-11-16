@@ -14,52 +14,62 @@ export class GroupsService {
   static async getGroups(
     options?: GroupQueryOptions
   ): Promise<GroupWithDetails[]> {
-    let query = supabase.from("groups").select(`
+    try {
+      let query = supabase.from("groups").select(`
         *,
         group_members(count),
         group_invitations(count)
       `);
 
-    if (options?.filters) {
-      const { filters } = options;
+      if (options?.filters) {
+        const { filters } = options;
 
-      if (filters.status) {
-        query = query.eq("status", filters.status);
+        if (filters.status) {
+          query = query.eq("status", filters.status);
+        }
+
+        if (filters.is_public !== undefined) {
+          query = query.eq("is_public", filters.is_public);
+        }
+
+        if (filters.search) {
+          query = query.or(
+            `name.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
+          );
+        }
+
+        if (filters.member_id) {
+          query = query.eq("group_members.user_id", filters.member_id);
+        }
       }
 
-      if (filters.is_public !== undefined) {
-        query = query.eq("is_public", filters.is_public);
+      if (options?.sort) {
+        query = query.order(options.sort.by, {
+          ascending: options.sort.order === "asc",
+        });
       }
 
-      if (filters.search) {
-        query = query.or(
-          `name.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
+      if (options?.pagination) {
+        const { limit, offset } = options.pagination;
+        query = query.range(offset, offset + limit - 1);
+      }
+
+      const { data, error } = await query;
+
+      if (error) {
+        throw new Error(`Failed to fetch groups: ${error.message}`);
+      }
+
+      return data || [];
+    } catch (error) {
+      // If it's a network error, provide more context
+      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+        throw new Error(
+          "Failed to fetch groups: Network error. Please check your internet connection and Supabase configuration."
         );
       }
-
-      if (filters.member_id) {
-        query = query.eq("group_members.user_id", filters.member_id);
-      }
+      throw error;
     }
-
-    if (options?.sort) {
-      query = query.order(options.sort.by, {
-        ascending: options.sort.order === "asc",
-      });
-    }
-
-    if (options?.pagination) {
-      const { limit, offset } = options.pagination;
-      query = query.range(offset, offset + limit - 1);
-    }
-
-    const { data, error } = await query;
-
-    if (error) {
-      throw new Error(`Failed to fetch groups: ${error.message}`);
-    }
-
-    return data || [];
   }
 
   /**

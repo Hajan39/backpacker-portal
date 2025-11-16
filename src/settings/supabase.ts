@@ -23,7 +23,7 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: true,
-    storage: window.localStorage,
+    storage: typeof window !== "undefined" ? window.localStorage : undefined,
     storageKey: "backpacker-portal-auth",
   },
 });
