@@ -1,11 +1,11 @@
-import { Button } from '@ui/button';
-import { Lock, LogIn, UserPlus } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Button } from "@ui/button";
+import { Lock, LogIn, UserPlus } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 type GuestInteractionBannerProps = {
   title: string;
   message: string;
-  actionType?: 'login' | 'register' | 'both';
+  actionType?: "login" | "register" | "both";
   onLoginClick?: () => void;
   onRegisterClick?: () => void;
   className?: string;
@@ -14,10 +14,10 @@ type GuestInteractionBannerProps = {
 const GuestInteractionBanner: React.FC<GuestInteractionBannerProps> = ({
   title,
   message,
-  actionType = 'both',
+  actionType = "both",
   onLoginClick,
   onRegisterClick,
-  className = '',
+  className = "",
 }) => {
   const { t } = useTranslation();
 
@@ -34,7 +34,7 @@ const GuestInteractionBanner: React.FC<GuestInteractionBannerProps> = ({
           <p className="mb-3 text-blue-700 text-sm">{message}</p>
 
           <div className="flex flex-wrap gap-2">
-            {actionType === 'login' || actionType === 'both' ? (
+            {actionType === "login" || actionType === "both" ? (
               <Button
                 className="flex items-center gap-1 text-xs"
                 onClick={onLoginClick}
@@ -42,11 +42,11 @@ const GuestInteractionBanner: React.FC<GuestInteractionBannerProps> = ({
                 variant="default"
               >
                 <LogIn className="h-3 w-3" />
-                {t('auth.signIn', 'Sign In')}
+                {t("auth.signIn", "Sign In")}
               </Button>
             ) : null}
 
-            {actionType === 'register' || actionType === 'both' ? (
+            {actionType === "register" || actionType === "both" ? (
               <Button
                 className="flex items-center gap-1 text-xs"
                 onClick={onRegisterClick}
@@ -54,7 +54,7 @@ const GuestInteractionBanner: React.FC<GuestInteractionBannerProps> = ({
                 variant="outline"
               >
                 <UserPlus className="h-3 w-3" />
-                {t('auth.signUp', 'Sign Up')}
+                {t("auth.signUp", "Sign Up")}
               </Button>
             ) : null}
           </div>

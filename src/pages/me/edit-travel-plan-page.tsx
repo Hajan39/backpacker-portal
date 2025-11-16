@@ -1,18 +1,25 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { TravelService } from '@services/travel/travel-service';
-import { useNavigate } from '@tanstack/react-router';
-import { Button } from '@ui/button';
-import type React from 'react';
-import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
-import { PageLayout } from '@/components/common/page-layout';
-import { Route } from '@/routes/me/travel.$id';
-import type { TravelPlan, UpdateTravelPlanData, CreateTravelPlanData } from '@/types/travel';
-import { TravelPlanForm, travelPlanToFormData } from '@/components/forms/travel/travel-plan-form';
-import { Card, CardContent } from '@/components/ui/card';
-import { ArrowLeft } from 'lucide-react';
-import { ErrorMessage } from '@/components/common/error-message';
+import { useAuth } from "@contexts/auth/auth-context";
+import { TravelService } from "@services/travel/travel-service";
+import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { Button } from "@ui/button";
+import { ArrowLeft } from "lucide-react";
+import type React from "react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
+import { PageLayout } from "@/components/common/page-layout";
+import {
+  TravelPlanForm,
+  travelPlanToFormData,
+} from "@/components/forms/travel/travel-plan-form";
+import { Card, CardContent } from "@/components/ui/card";
+import { Route } from "@/routes/me/travel/$id";
+import type {
+  CreateTravelPlanData,
+  TravelPlan,
+  UpdateTravelPlanData,
+} from "@/types/travel";
 
 const EditTravelPlanPage: React.FC = () => {
   const { t } = useTranslation();
@@ -23,9 +30,14 @@ const EditTravelPlanPage: React.FC = () => {
   const [plan, setPlan] = useState<TravelPlan | null>(null);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  
-  const { data, isLoading: loading, isError, error } = useQuery<TravelPlan | null, Error>({
-    queryKey: ['travel-plan', planId],
+
+  const {
+    data,
+    isLoading: loading,
+    isError,
+    error,
+  } = useQuery<TravelPlan | null, Error>({
+    queryKey: ["travel-plan", planId],
     queryFn: () => TravelService.getById(planId),
   });
 
@@ -35,34 +47,49 @@ const EditTravelPlanPage: React.FC = () => {
     }
   }, [data]);
 
-  const handleSubmit = async (data: Omit<CreateTravelPlanData, 'owner_id' | 'created_at' | 'updated_at' | 'id'> | UpdateTravelPlanData) => {
-    if (!currentUser || !plan) {
-      throw new Error('You must be logged in and own this plan to edit it');
+  const handleSubmit = async (
+    data:
+      | Omit<
+          CreateTravelPlanData,
+          "owner_id" | "created_at" | "updated_at" | "id"
+        >
+      | UpdateTravelPlanData
+  ) => {
+    if (!(currentUser && plan)) {
+      throw new Error("You must be logged in and own this plan to edit it");
     }
 
     setSaving(true);
     setFormError(null);
 
     try {
-      const updated = await TravelService.updatePlan(plan.id, data as UpdateTravelPlanData, currentUser);
+      const updated = await TravelService.updatePlan(
+        plan.id,
+        data as UpdateTravelPlanData,
+        currentUser
+      );
       setPlan(updated);
-      navigate({ to: '/me/travel' });
+      navigate({ to: "/me/travel" });
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Failed to update travel plan');
+      setFormError(
+        err instanceof Error ? err.message : "Failed to update travel plan"
+      );
     } finally {
       setSaving(false);
     }
   };
 
   const handleCancel = () => {
-    navigate({ to: '/me/travel' });
+    navigate({ to: "/me/travel" });
   };
 
   if (loading) {
     return (
       <PageLayout title="Edit Travel Plan">
         <div className="flex items-center justify-center py-12">
-          <p className="text-muted-foreground">{t('common.loading', 'Loading...')}</p>
+          <p className="text-muted-foreground">
+            {t("common.loading", "Loading...")}
+          </p>
         </div>
       </PageLayout>
     );
@@ -73,7 +100,9 @@ const EditTravelPlanPage: React.FC = () => {
       <PageLayout title="Edit Travel Plan">
         <Card>
           <CardContent className="pt-6">
-            <ErrorMessage message={error?.message || 'Failed to load travel plan'} />
+            <ErrorMessage
+              message={error?.message || "Failed to load travel plan"}
+            />
           </CardContent>
         </Card>
       </PageLayout>
@@ -117,12 +146,12 @@ const EditTravelPlanPage: React.FC = () => {
   }
 
   return (
-    <PageLayout title={`Edit: ${plan.title}`} maxWidth="lg">
+    <PageLayout maxWidth="lg" title={`Edit: ${plan.title}`}>
       {/* Back Button */}
       <Button
-        variant="ghost"
-        onClick={() => navigate({ to: '/me/travel' })}
         className="mb-6 flex items-center gap-2"
+        onClick={() => navigate({ to: "/me/travel" })}
+        variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Travel Plans
@@ -137,13 +166,13 @@ const EditTravelPlanPage: React.FC = () => {
 
       {/* Form */}
       <TravelPlanForm
-        initialValues={travelPlanToFormData(plan)}
-        onSubmit={handleSubmit}
-        onCancel={handleCancel}
-        submitLabel={t('common.save', 'Save Changes')}
-        cancelLabel={t('common.cancel', 'Cancel')}
-        loading={saving}
+        cancelLabel={t("common.cancel", "Cancel")}
         error={formError}
+        initialValues={travelPlanToFormData(plan)}
+        loading={saving}
+        onCancel={handleCancel}
+        onSubmit={handleSubmit}
+        submitLabel={t("common.save", "Save Changes")}
       />
     </PageLayout>
   );

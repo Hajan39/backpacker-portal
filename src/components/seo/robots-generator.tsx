@@ -1,4 +1,4 @@
-import type React from 'react';
+import type React from "react";
 
 export type RobotsRule = {
   userAgent: string;
@@ -16,47 +16,47 @@ export type RobotsGeneratorProps = {
 export const RobotsGenerator: React.FC<RobotsGeneratorProps> = ({
   baseUrl,
   rules = [],
-  sitemapUrl = '/sitemap.xml',
+  sitemapUrl = "/sitemap.xml",
 }) => {
   const defaultRules: RobotsRule[] = [
     {
-      userAgent: '*',
+      userAgent: "*",
       allow: [
-        '/',
-        '/marketplace/jobs',
-        '/marketplace/vehicles',
-        '/about',
-        '/contact',
-        '/faq',
-        '/help',
+        "/",
+        "/marketplace/jobs",
+        "/marketplace/vehicles",
+        "/about",
+        "/contact",
+        "/faq",
+        "/help",
       ],
       disallow: [
-        '/admin/',
-        '/api/',
-        '/private/',
-        '/temp/',
-        '/*.json$',
-        '/*.xml$',
-        '/search?',
-        '/login',
-        '/register',
-        '/settings',
-        '/messages',
-        '/my-jobs',
-        '/my-vehicles',
+        "/admin/",
+        "/api/",
+        "/private/",
+        "/temp/",
+        "/*.json$",
+        "/*.xml$",
+        "/search?",
+        "/login",
+        "/register",
+        "/settings",
+        "/messages",
+        "/my-jobs",
+        "/my-vehicles",
       ],
       crawlDelay: 1,
     },
     {
-      userAgent: 'Googlebot',
-      allow: ['/'],
-      disallow: ['/admin/', '/api/', '/private/'],
+      userAgent: "Googlebot",
+      allow: ["/"],
+      disallow: ["/admin/", "/api/", "/private/"],
       crawlDelay: 0.5,
     },
     {
-      userAgent: 'Bingbot',
-      allow: ['/'],
-      disallow: ['/admin/', '/api/', '/private/'],
+      userAgent: "Bingbot",
+      allow: ["/"],
+      disallow: ["/admin/", "/api/", "/private/"],
       crawlDelay: 1,
     },
   ];
@@ -87,18 +87,18 @@ export const RobotsGenerator: React.FC<RobotsGeneratorProps> = ({
       }
 
       if (index < allRules.length - 1) {
-        robotsContent += '\n';
+        robotsContent += "\n";
       }
     });
 
     robotsContent += `\n# Sitemap\nSitemap: ${baseUrl}${sitemapUrl}\n`;
 
     // Create and download robots.txt
-    const blob = new Blob([robotsContent], { type: 'text/plain' });
+    const blob = new Blob([robotsContent], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
-    a.download = 'robots.txt';
+    a.download = "robots.txt";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -129,7 +129,7 @@ export const RobotsGenerator: React.FC<RobotsGeneratorProps> = ({
       }
 
       if (index < allRules.length - 1) {
-        robotsContent += '\n';
+        robotsContent += "\n";
       }
     });
 
@@ -181,15 +181,15 @@ export const createCustomRobotsRule = (
 // Common robots rules for different scenarios
 export const getEcommerceRobotsRules = (): RobotsRule[] => [
   {
-    userAgent: '*',
-    allow: ['/', '/products', '/categories', '/search'],
+    userAgent: "*",
+    allow: ["/", "/products", "/categories", "/search"],
     disallow: [
-      '/admin/',
-      '/api/',
-      '/cart',
-      '/checkout',
-      '/account',
-      '/private/',
+      "/admin/",
+      "/api/",
+      "/cart",
+      "/checkout",
+      "/account",
+      "/private/",
     ],
     crawlDelay: 1,
   },
@@ -197,9 +197,9 @@ export const getEcommerceRobotsRules = (): RobotsRule[] => [
 
 export const getBlogRobotsRules = (): RobotsRule[] => [
   {
-    userAgent: '*',
-    allow: ['/', '/blog', '/categories', '/tags', '/search'],
-    disallow: ['/admin/', '/api/', '/draft/', '/private/'],
+    userAgent: "*",
+    allow: ["/", "/blog", "/categories", "/tags", "/search"],
+    disallow: ["/admin/", "/api/", "/draft/", "/private/"],
     crawlDelay: 1,
   },
 ];

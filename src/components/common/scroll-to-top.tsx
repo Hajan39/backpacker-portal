@@ -1,12 +1,12 @@
-import { useLocation } from '@tanstack/react-router';
-import { useEffect, useRef } from 'react';
+import { useLocation } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 
 /**
  * Component that automatically scrolls to top when page changes
  */
 const ScrollToTop: React.FC = () => {
   const location = useLocation();
-  const prevPathRef = useRef<string>('');
+  const prevPathRef = useRef<string>("");
 
   useEffect(() => {
     // Check if path has changed
@@ -14,7 +14,7 @@ const ScrollToTop: React.FC = () => {
       // Scroll to top of page when location changes
       window.scrollTo({
         top: 0,
-        behavior: 'smooth', // Smooth scroll
+        behavior: "smooth", // Smooth scroll
       });
     }
     // Update previous path

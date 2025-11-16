@@ -1,16 +1,16 @@
-import { supabase } from '../../settings/supabase'
+import { supabase } from "../../settings/supabase";
 import type {
-  Listing,
   CreateListingData,
-  UpdateListingData,
-  ListingWithDetails,
-  ListingWithOwner,
+  Listing,
+  ListingOffer,
   ListingQueryOptions,
   ListingStats,
-  ListingOffer,
   ListingTransfer,
   ListingTransferNotification,
-} from '../../types/listings'
+  ListingWithDetails,
+  ListingWithOwner,
+  UpdateListingData,
+} from "../../types/listings";
 
 /**
  * Listings Service - Universal marketplace listings (vehicles, gear, electronics, etc.)
@@ -22,11 +22,11 @@ import type {
 
 export async function createListing(
   data: CreateListingData,
-  userId: string,
+  userId: string
 ): Promise<ListingWithDetails> {
   // Start transaction by creating the main listing
   const { data: listing, error: listingError } = await supabase
-    .from('listings')
+    .from("listings")
     .insert({
       owner_id: userId,
       title: data.title,
@@ -34,42 +34,42 @@ export async function createListing(
       category: data.category,
       condition: data.condition,
       photos: data.photos,
-      status: data.status || 'owned',
+      status: data.status || "owned",
     })
     .select()
-    .single()
+    .single();
 
   if (listingError) {
-    throw new Error(`Failed to create listing: ${listingError.message}`)
+    throw new Error(`Failed to create listing: ${listingError.message}`);
   }
 
   // Add vehicle details if category is vehicle
-  if (data.category === 'vehicle' && data.vehicle_details) {
+  if (data.category === "vehicle" && data.vehicle_details) {
     const { error: vehicleError } = await supabase
-      .from('listing_vehicle_details')
+      .from("listing_vehicle_details")
       .insert({
         listing_id: listing.id,
         ...data.vehicle_details,
-      })
+      });
 
     if (vehicleError) {
       // Rollback: delete the listing
-      await supabase.from('listings').delete().eq('id', listing.id)
-      throw new Error(`Failed to add vehicle details: ${vehicleError.message}`)
+      await supabase.from("listings").delete().eq("id", listing.id);
+      throw new Error(`Failed to add vehicle details: ${vehicleError.message}`);
     }
   }
 
   // Add sale information if provided
   if (data.sale) {
-    const { error: saleError } = await supabase.from('listing_sales').insert({
+    const { error: saleError } = await supabase.from("listing_sales").insert({
       listing_id: listing.id,
       ...data.sale,
-    })
+    });
 
     if (saleError) {
       // Rollback: delete the listing
-      await supabase.from('listings').delete().eq('id', listing.id)
-      throw new Error(`Failed to add sale information: ${saleError.message}`)
+      await supabase.from("listings").delete().eq("id", listing.id);
+      throw new Error(`Failed to add sale information: ${saleError.message}`);
     }
   }
 
@@ -78,21 +78,21 @@ export async function createListing(
     const locations = data.locations.map((loc) => ({
       listing_id: listing.id,
       ...loc,
-    }))
+    }));
 
     const { error: locationsError } = await supabase
-      .from('listing_locations')
-      .insert(locations)
+      .from("listing_locations")
+      .insert(locations);
 
     if (locationsError) {
       // Rollback: delete the listing
-      await supabase.from('listings').delete().eq('id', listing.id)
-      throw new Error(`Failed to add locations: ${locationsError.message}`)
+      await supabase.from("listings").delete().eq("id", listing.id);
+      throw new Error(`Failed to add locations: ${locationsError.message}`);
     }
   }
 
   // Fetch and return the complete listing with details
-  return getListingWithDetails(listing.id)
+  return getListingWithDetails(listing.id);
 }
 
 // =====================================================
@@ -100,216 +100,216 @@ export async function createListing(
 // =====================================================
 
 export async function getListingById(
-  listingId: string,
+  listingId: string
 ): Promise<Listing | null> {
   const { data, error } = await supabase
-    .from('listings')
-    .select('*')
-    .eq('id', listingId)
-    .single()
+    .from("listings")
+    .select("*")
+    .eq("id", listingId)
+    .single();
 
   if (error) {
-    if (error.code === 'PGRST116') return null
-    throw new Error(`Failed to fetch listing: ${error.message}`)
+    if (error.code === "PGRST116") return null;
+    throw new Error(`Failed to fetch listing: ${error.message}`);
   }
 
-  return data
+  return data;
 }
 
 export async function getListingWithDetails(
-  listingId: string,
+  listingId: string
 ): Promise<ListingWithDetails> {
   // Fetch main listing
   const { data: listing, error: listingError } = await supabase
-    .from('listings')
-    .select('*')
-    .eq('id', listingId)
-    .single()
+    .from("listings")
+    .select("*")
+    .eq("id", listingId)
+    .single();
 
   if (listingError) {
-    throw new Error(`Failed to fetch listing: ${listingError.message}`)
+    throw new Error(`Failed to fetch listing: ${listingError.message}`);
   }
 
-  const result: ListingWithDetails = { ...listing }
+  const result: ListingWithDetails = { ...listing };
 
   // Fetch vehicle details if category is vehicle
-  if (listing.category === 'vehicle') {
+  if (listing.category === "vehicle") {
     const { data: vehicleDetails } = await supabase
-      .from('listing_vehicle_details')
-      .select('*')
-      .eq('listing_id', listingId)
-      .single()
+      .from("listing_vehicle_details")
+      .select("*")
+      .eq("listing_id", listingId)
+      .single();
 
-    result.vehicle_details = vehicleDetails || null
+    result.vehicle_details = vehicleDetails || null;
   }
 
   // Fetch active sale
   const { data: sale } = await supabase
-    .from('listing_sales')
-    .select('*')
-    .eq('listing_id', listingId)
-    .eq('status', 'active')
-    .single()
+    .from("listing_sales")
+    .select("*")
+    .eq("listing_id", listingId)
+    .eq("status", "active")
+    .single();
 
-  result.sale = sale || null
+  result.sale = sale || null;
 
   // Fetch locations
   const { data: locations } = await supabase
-    .from('listing_locations')
-    .select('*')
-    .eq('listing_id', listingId)
-    .order('is_primary', { ascending: false })
+    .from("listing_locations")
+    .select("*")
+    .eq("listing_id", listingId)
+    .order("is_primary", { ascending: false });
 
-  result.locations = locations || []
+  result.locations = locations || [];
   result.primary_location =
-    locations?.find((loc) => loc.is_primary) || locations?.[0] || null
+    locations?.find((loc) => loc.is_primary) || locations?.[0] || null;
 
-  return result
+  return result;
 }
 
 export async function getListingWithOwner(
-  listingId: string,
+  listingId: string
 ): Promise<ListingWithOwner> {
-  const listing = await getListingWithDetails(listingId)
+  const listing = await getListingWithDetails(listingId);
 
   // Fetch owner info
   const { data: owner, error: ownerError } = await supabase
-    .from('users')
-    .select('id, name, email, profile_picture')
-    .eq('id', listing.owner_id)
-    .single()
+    .from("users")
+    .select("id, name, email, profile_picture")
+    .eq("id", listing.owner_id)
+    .single();
 
   if (ownerError) {
-    throw new Error(`Failed to fetch owner: ${ownerError.message}`)
+    throw new Error(`Failed to fetch owner: ${ownerError.message}`);
   }
 
   return {
     ...listing,
     owner,
-  }
+  };
 }
 
 export async function getActiveListings(
-  options?: ListingQueryOptions,
+  options?: ListingQueryOptions
 ): Promise<ListingWithDetails[]> {
   let query = supabase
-    .from('listings')
+    .from("listings")
     .select(
       `
       *
-    `,
+    `
     )
-    .eq('status', 'for_sale')
+    .eq("status", "for_sale");
 
   // Apply filters
   if (options?.filters) {
-    const { filters } = options
+    const { filters } = options;
 
     if (filters.category) {
-      query = query.eq('category', filters.category)
+      query = query.eq("category", filters.category);
     }
 
     if (filters.condition) {
-      query = query.eq('condition', filters.condition)
+      query = query.eq("condition", filters.condition);
     }
 
     if (filters.search) {
       query = query.or(
-        `title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`,
-      )
+        `title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
+      );
     }
   }
 
   // Apply sorting
   if (options?.sort) {
-    const { by, order } = options.sort
-    query = query.order(by, { ascending: order === 'asc' })
+    const { by, order } = options.sort;
+    query = query.order(by, { ascending: order === "asc" });
   } else {
     // Default: newest first
-    query = query.order('created_at', { ascending: false })
+    query = query.order("created_at", { ascending: false });
   }
 
   // Apply pagination
   if (options?.pagination) {
-    const { limit = 20, offset = 0 } = options.pagination
-    query = query.range(offset, offset + limit - 1)
+    const { limit = 20, offset = 0 } = options.pagination;
+    query = query.range(offset, offset + limit - 1);
   }
 
-  const { data: listings, error } = await query
+  const { data: listings, error } = await query;
 
   if (error) {
-    throw new Error(`Failed to fetch listings: ${error.message}`)
+    throw new Error(`Failed to fetch listings: ${error.message}`);
   }
 
   // Fetch details for each listing
   const listingsWithDetails = await Promise.all(
     (listings || []).map(async (listing) => {
-      const result: ListingWithDetails = { ...listing }
+      const result: ListingWithDetails = { ...listing };
 
       // Fetch vehicle details if category is vehicle
-      if (listing.category === 'vehicle') {
+      if (listing.category === "vehicle") {
         const { data: vehicleDetails } = await supabase
-          .from('listing_vehicle_details')
-          .select('*')
-          .eq('listing_id', listing.id)
-          .single()
+          .from("listing_vehicle_details")
+          .select("*")
+          .eq("listing_id", listing.id)
+          .single();
 
-        result.vehicle_details = vehicleDetails || null
+        result.vehicle_details = vehicleDetails || null;
       }
 
       // Fetch active sale
       const { data: sale } = await supabase
-        .from('listing_sales')
-        .select('*')
-        .eq('listing_id', listing.id)
-        .eq('status', 'active')
-        .single()
+        .from("listing_sales")
+        .select("*")
+        .eq("listing_id", listing.id)
+        .eq("status", "active")
+        .single();
 
-      result.sale = sale || null
+      result.sale = sale || null;
 
       // Fetch locations
       const { data: locations } = await supabase
-        .from('listing_locations')
-        .select('*')
-        .eq('listing_id', listing.id)
-        .order('is_primary', { ascending: false })
+        .from("listing_locations")
+        .select("*")
+        .eq("listing_id", listing.id)
+        .order("is_primary", { ascending: false });
 
-      result.locations = locations || []
+      result.locations = locations || [];
       result.primary_location =
-        locations?.find((loc) => loc.is_primary) || locations?.[0] || null
+        locations?.find((loc) => loc.is_primary) || locations?.[0] || null;
 
-      return result
-    }),
-  )
+      return result;
+    })
+  );
 
   // Apply post-fetch filters
-  let filteredListings = listingsWithDetails
+  let filteredListings = listingsWithDetails;
 
   if (options?.filters) {
-    const { filters } = options
+    const { filters } = options;
 
     if (filters.min_price !== undefined) {
       filteredListings = filteredListings.filter(
-        (l) => l.sale && l.sale.price >= filters.min_price!,
-      )
+        (l) => l.sale && l.sale.price >= filters.min_price!
+      );
     }
 
     if (filters.max_price !== undefined) {
       filteredListings = filteredListings.filter(
-        (l) => l.sale && l.sale.price <= filters.max_price!,
-      )
+        (l) => l.sale && l.sale.price <= filters.max_price!
+      );
     }
 
     if (filters.currency) {
       filteredListings = filteredListings.filter(
-        (l) => l.sale && l.sale.currency === filters.currency,
-      )
+        (l) => l.sale && l.sale.currency === filters.currency
+      );
     }
 
     if (filters.make) {
       filteredListings = filteredListings.filter(
-        (l) => l.vehicle_details && l.vehicle_details.make === filters.make,
-      )
+        (l) => l.vehicle_details && l.vehicle_details.make === filters.make
+      );
     }
 
     if (filters.model) {
@@ -318,20 +318,20 @@ export async function getActiveListings(
           l.vehicle_details &&
           l.vehicle_details.model
             .toLowerCase()
-            .includes(filters.model!.toLowerCase()),
-      )
+            .includes(filters.model!.toLowerCase())
+      );
     }
 
     if (filters.min_year) {
       filteredListings = filteredListings.filter(
-        (l) => l.vehicle_details && l.vehicle_details.year >= filters.min_year!,
-      )
+        (l) => l.vehicle_details && l.vehicle_details.year >= filters.min_year!
+      );
     }
 
     if (filters.max_year) {
       filteredListings = filteredListings.filter(
-        (l) => l.vehicle_details && l.vehicle_details.year <= filters.max_year!,
-      )
+        (l) => l.vehicle_details && l.vehicle_details.year <= filters.max_year!
+      );
     }
 
     if (filters.min_mileage) {
@@ -339,8 +339,8 @@ export async function getActiveListings(
         (l) =>
           l.vehicle_details &&
           l.vehicle_details.mileage_km &&
-          l.vehicle_details.mileage_km >= filters.min_mileage!,
-      )
+          l.vehicle_details.mileage_km >= filters.min_mileage!
+      );
     }
 
     if (filters.max_mileage) {
@@ -348,8 +348,8 @@ export async function getActiveListings(
         (l) =>
           l.vehicle_details &&
           l.vehicle_details.mileage_km &&
-          l.vehicle_details.mileage_km <= filters.max_mileage!,
-      )
+          l.vehicle_details.mileage_km <= filters.max_mileage!
+      );
     }
 
     if (filters.location) {
@@ -361,76 +361,93 @@ export async function getActiveListings(
             l.primary_location.country
               ?.toLowerCase()
               .includes(filters.location!.toLowerCase())
-          : false,
-      )
+          : false
+      );
     }
+  }
+
+  // Filter by map bounds if provided
+  if (options?.mapBounds) {
+    const { north, south, east, west } = options.mapBounds;
+    filteredListings = filteredListings.filter((l) => {
+      const loc = l.primary_location;
+      if (!loc || loc.latitude === null || loc.longitude === null) return false;
+      return (
+        loc.latitude >= south &&
+        loc.latitude <= north &&
+        loc.longitude >= west &&
+        loc.longitude <= east
+      );
+    });
   }
 
   // Sort by is_top if sale exists
   filteredListings.sort((a, b) => {
-    if (a.sale?.is_top && !b.sale?.is_top) return -1
-    if (!a.sale?.is_top && b.sale?.is_top) return 1
-    return 0
-  })
+    if (a.sale?.is_top && !b.sale?.is_top) return -1;
+    if (!a.sale?.is_top && b.sale?.is_top) return 1;
+    return 0;
+  });
 
-  return filteredListings
+  return filteredListings;
 }
 
-export async function getMyListings(userId: string): Promise<ListingWithDetails[]> {
+export async function getMyListings(
+  userId: string
+): Promise<ListingWithDetails[]> {
   const { data: listings, error } = await supabase
-    .from('listings')
-    .select('*')
-    .eq('owner_id', userId)
-    .neq('status', 'deleted')
-    .order('created_at', { ascending: false })
+    .from("listings")
+    .select("*")
+    .eq("owner_id", userId)
+    .neq("status", "deleted")
+    .order("created_at", { ascending: false });
 
   if (error) {
-    throw new Error(`Failed to fetch user listings: ${error.message}`)
+    throw new Error(`Failed to fetch user listings: ${error.message}`);
   }
 
   // Fetch details for each listing
   const listingsWithDetails = await Promise.all(
     (listings || []).map(async (listing) => {
-      const result: ListingWithDetails = { ...listing }
+      const result: ListingWithDetails = { ...listing };
 
       // Fetch vehicle details if category is vehicle
-      if (listing.category === 'vehicle') {
+      if (listing.category === "vehicle") {
         const { data: vehicleDetails } = await supabase
-          .from('listing_vehicle_details')
-          .select('*')
-          .eq('listing_id', listing.id)
-          .single()
+          .from("listing_vehicle_details")
+          .select("*")
+          .eq("listing_id", listing.id)
+          .single();
 
-        result.vehicle_details = vehicleDetails || null
+        result.vehicle_details = vehicleDetails || null;
       }
 
       // Fetch latest sale (active or not)
       const { data: sale } = await supabase
-        .from('listing_sales')
-        .select('*')
-        .eq('listing_id', listing.id)
-        .order('created_at', { ascending: false })
+        .from("listing_sales")
+        .select("*")
+        .eq("listing_id", listing.id)
+        .order("created_at", { ascending: false })
         .limit(1)
-        .single()
+        .single();
 
-      result.sale = sale || null
+      result.sale = sale || null;
 
       // Fetch locations
       const { data: locations } = await supabase
-        .from('listing_locations')
-        .select('*')
-        .eq('listing_id', listing.id)
-        .order('is_primary', { ascending: false })
+        .from("listing_locations")
+        .select("*")
+        .eq("listing_id", listing.id)
+        .order("is_primary", { ascending: false });
 
-      result.locations = locations || []
+      result.locations = locations || [];
       result.primary_location =
-        locations?.find((loc) => loc.is_primary) || locations?.[0] || null
+        locations?.find((loc) => loc.is_primary) || locations?.[0] || null;
 
-      return result
-    }),
-  )
+      return result;
+    })
+  );
 
-  return listingsWithDetails
+  return listingsWithDetails;
 }
 
 // =====================================================
@@ -439,44 +456,47 @@ export async function getMyListings(userId: string): Promise<ListingWithDetails[
 
 export async function updateListing(
   listingId: string,
-  data: UpdateListingData,
+  data: UpdateListingData
 ): Promise<ListingWithDetails> {
   // Update main listing
-  const listingData: Record<string, unknown> = {}
-  if (data.title !== undefined) listingData.title = data.title
-  if (data.description !== undefined) listingData.description = data.description
-  if (data.category !== undefined) listingData.category = data.category
-  if (data.condition !== undefined) listingData.condition = data.condition
-  if (data.photos !== undefined) listingData.photos = data.photos
-  if (data.status !== undefined) listingData.status = data.status
+  const listingData: Record<string, unknown> = {};
+  if (data.title !== undefined) listingData.title = data.title;
+  if (data.description !== undefined)
+    listingData.description = data.description;
+  if (data.category !== undefined) listingData.category = data.category;
+  if (data.condition !== undefined) listingData.condition = data.condition;
+  if (data.photos !== undefined) listingData.photos = data.photos;
+  if (data.status !== undefined) listingData.status = data.status;
 
   const { error: listingError } = await supabase
-    .from('listings')
+    .from("listings")
     .update(listingData)
-    .eq('id', listingId)
+    .eq("id", listingId);
 
   if (listingError) {
-    throw new Error(`Failed to update listing: ${listingError.message}`)
+    throw new Error(`Failed to update listing: ${listingError.message}`);
   }
 
   // Update vehicle details if provided
   if (data.vehicle_details) {
     // Check if vehicle details exist
     const { data: existing } = await supabase
-      .from('listing_vehicle_details')
-      .select('listing_id')
-      .eq('listing_id', listingId)
-      .single()
+      .from("listing_vehicle_details")
+      .select("listing_id")
+      .eq("listing_id", listingId)
+      .single();
 
     if (existing) {
       // Update existing
       const { error: vehicleError } = await supabase
-        .from('listing_vehicle_details')
+        .from("listing_vehicle_details")
         .update(data.vehicle_details)
-        .eq('listing_id', listingId)
+        .eq("listing_id", listingId);
 
       if (vehicleError) {
-        throw new Error(`Failed to update vehicle details: ${vehicleError.message}`)
+        throw new Error(
+          `Failed to update vehicle details: ${vehicleError.message}`
+        );
       }
     }
   }
@@ -485,21 +505,21 @@ export async function updateListing(
   if (data.sale) {
     // Check if sale exists
     const { data: existingSale } = await supabase
-      .from('listing_sales')
-      .select('id')
-      .eq('listing_id', listingId)
-      .eq('status', 'active')
-      .single()
+      .from("listing_sales")
+      .select("id")
+      .eq("listing_id", listingId)
+      .eq("status", "active")
+      .single();
 
     if (existingSale) {
       // Update existing
       const { error: saleError } = await supabase
-        .from('listing_sales')
+        .from("listing_sales")
         .update(data.sale)
-        .eq('id', existingSale.id)
+        .eq("id", existingSale.id);
 
       if (saleError) {
-        throw new Error(`Failed to update sale: ${saleError.message}`)
+        throw new Error(`Failed to update sale: ${saleError.message}`);
       }
     }
   }
@@ -507,60 +527,66 @@ export async function updateListing(
   // Update locations if provided
   if (data.locations) {
     // Delete existing locations
-    await supabase.from('listing_locations').delete().eq('listing_id', listingId)
+    await supabase
+      .from("listing_locations")
+      .delete()
+      .eq("listing_id", listingId);
 
     // Insert new locations
     const locations = data.locations.map((loc) => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { listing_id, ...locData } = loc as any
+      const { listing_id, ...locData } = loc as any;
       return {
         listing_id: listingId,
         ...locData,
-      }
-    })
+      };
+    });
 
     const { error: locationsError } = await supabase
-      .from('listing_locations')
-      .insert(locations)
+      .from("listing_locations")
+      .insert(locations);
 
     if (locationsError) {
-      throw new Error(`Failed to update locations: ${locationsError.message}`)
+      throw new Error(`Failed to update locations: ${locationsError.message}`);
     }
   }
 
-  return getListingWithDetails(listingId)
+  return getListingWithDetails(listingId);
 }
 
 export async function publishListing(
   listingId: string,
-  saleData: { price: number; currency?: string; is_top?: boolean },
+  saleData: { price: number; currency?: string; is_top?: boolean }
 ): Promise<void> {
   // Update listing status
   await supabase
-    .from('listings')
-    .update({ status: 'for_sale' })
-    .eq('id', listingId)
+    .from("listings")
+    .update({ status: "for_sale" })
+    .eq("id", listingId);
 
   // Create or update sale
-  await supabase.from('listing_sales').upsert({
+  await supabase.from("listing_sales").upsert({
     listing_id: listingId,
     price: saleData.price,
-    currency: saleData.currency || 'CZK',
-    is_top: saleData.is_top || false,
-    status: 'active',
-  })
+    currency: saleData.currency || "CZK",
+    is_top: saleData.is_top,
+    status: "active",
+  });
 }
 
 export async function unpublishListing(listingId: string): Promise<void> {
   // Update listing status
-  await supabase.from('listings').update({ status: 'owned' }).eq('id', listingId)
+  await supabase
+    .from("listings")
+    .update({ status: "owned" })
+    .eq("id", listingId);
 
   // Deactivate sale
   await supabase
-    .from('listing_sales')
-    .update({ status: 'cancelled' })
-    .eq('listing_id', listingId)
-    .eq('status', 'active')
+    .from("listing_sales")
+    .update({ status: "cancelled" })
+    .eq("listing_id", listingId)
+    .eq("status", "active");
 }
 
 // =====================================================
@@ -569,20 +595,25 @@ export async function unpublishListing(listingId: string): Promise<void> {
 
 export async function deleteListing(listingId: string): Promise<void> {
   const { error } = await supabase
-    .from('listings')
-    .update({ status: 'deleted' })
-    .eq('id', listingId)
+    .from("listings")
+    .update({ status: "deleted" })
+    .eq("id", listingId);
 
   if (error) {
-    throw new Error(`Failed to delete listing: ${error.message}`)
+    throw new Error(`Failed to delete listing: ${error.message}`);
   }
 }
 
-export async function permanentlyDeleteListing(listingId: string): Promise<void> {
-  const { error } = await supabase.from('listings').delete().eq('id', listingId)
+export async function permanentlyDeleteListing(
+  listingId: string
+): Promise<void> {
+  const { error } = await supabase
+    .from("listings")
+    .delete()
+    .eq("id", listingId);
 
   if (error) {
-    throw new Error(`Failed to permanently delete listing: ${error.message}`)
+    throw new Error(`Failed to permanently delete listing: ${error.message}`);
   }
 }
 
@@ -595,98 +626,103 @@ export async function createOffer(
   buyerId: string,
   offeredPrice: number,
   currency: string,
-  message?: string,
+  message?: string
 ): Promise<ListingOffer> {
   const { data: offer, error } = await supabase
-    .from('listing_offers')
+    .from("listing_offers")
     .insert({
       listing_id: listingId,
       buyer_id: buyerId,
       offered_price: offeredPrice,
       currency,
       message,
-      status: 'pending',
+      status: "pending",
     })
     .select()
-    .single()
+    .single();
 
   if (error) {
-    throw new Error(`Failed to create offer: ${error.message}`)
+    throw new Error(`Failed to create offer: ${error.message}`);
   }
 
-  return offer
+  return offer;
 }
 
-export async function getListingOffers(listingId: string): Promise<ListingOffer[]> {
+export async function getListingOffers(
+  listingId: string
+): Promise<ListingOffer[]> {
   const { data: offers, error } = await supabase
-    .from('listing_offers')
-    .select('*')
-    .eq('listing_id', listingId)
-    .order('created_at', { ascending: false })
+    .from("listing_offers")
+    .select("*")
+    .eq("listing_id", listingId)
+    .order("created_at", { ascending: false });
 
   if (error) {
-    throw new Error(`Failed to fetch offers: ${error.message}`)
+    throw new Error(`Failed to fetch offers: ${error.message}`);
   }
 
-  return offers || []
+  return offers || [];
 }
 
 export async function acceptOffer(offerId: string): Promise<ListingTransfer> {
   // Get offer details
   const { data: offer, error: offerError } = await supabase
-    .from('listing_offers')
-    .select('*, listing:listings(owner_id)')
-    .eq('id', offerId)
-    .single()
+    .from("listing_offers")
+    .select("*, listing:listings(owner_id)")
+    .eq("id", offerId)
+    .single();
 
   if (offerError || !offer) {
-    throw new Error(`Failed to fetch offer: ${offerError?.message}`)
+    throw new Error(`Failed to fetch offer: ${offerError?.message}`);
   }
 
   // Update offer status
   await supabase
-    .from('listing_offers')
-    .update({ status: 'accepted' })
-    .eq('id', offerId)
+    .from("listing_offers")
+    .update({ status: "accepted" })
+    .eq("id", offerId);
 
   // Get buyer email
   const { data: buyer } = await supabase
-    .from('users')
-    .select('email')
-    .eq('id', offer.buyer_id)
-    .single()
+    .from("users")
+    .select("email")
+    .eq("id", offer.buyer_id)
+    .single();
 
   // Create transfer
   const { data: transfer, error: transferError } = await supabase
-    .from('listing_transfers')
+    .from("listing_transfers")
     .insert({
       listing_id: offer.listing_id,
       offer_id: offerId,
       seller_id: offer.listing.owner_id,
       buyer_id: offer.buyer_id,
-      buyer_email: buyer?.email || '',
+      buyer_email: buyer?.email || "",
       final_price: offer.offered_price,
-      currency: offer.currency || 'CZK',
-      status: 'pending',
+      currency: offer.currency || "CZK",
+      status: "pending",
     })
     .select()
-    .single()
+    .single();
 
   if (transferError) {
-    throw new Error(`Failed to create transfer: ${transferError.message}`)
+    throw new Error(`Failed to create transfer: ${transferError.message}`);
   }
 
   // Update listing status
   await supabase
-    .from('listings')
-    .update({ status: 'pending_transfer' })
-    .eq('id', offer.listing_id)
+    .from("listings")
+    .update({ status: "pending_transfer" })
+    .eq("id", offer.listing_id);
 
-  return transfer
+  return transfer;
 }
 
 export async function rejectOffer(offerId: string): Promise<void> {
-  await supabase.from('listing_offers').update({ status: 'rejected' }).eq('id', offerId)
+  await supabase
+    .from("listing_offers")
+    .update({ status: "rejected" })
+    .eq("id", offerId);
 }
 
 // =====================================================
@@ -695,29 +731,29 @@ export async function rejectOffer(offerId: string): Promise<void> {
 
 export async function checkListingOwnership(
   listingId: string,
-  userId: string,
+  userId: string
 ): Promise<boolean> {
   const { data: listing, error } = await supabase
-    .from('listings')
-    .select('owner_id')
-    .eq('id', listingId)
-    .single()
+    .from("listings")
+    .select("owner_id")
+    .eq("id", listingId)
+    .single();
 
   if (error || !listing) {
-    return false
+    return false;
   }
 
-  return listing.owner_id === userId
+  return listing.owner_id === userId;
 }
 
 export async function getListingStats(userId: string): Promise<ListingStats> {
   const { data: listings, error } = await supabase
-    .from('listings')
-    .select('status')
-    .eq('owner_id', userId)
+    .from("listings")
+    .select("status")
+    .eq("owner_id", userId);
 
   if (error) {
-    throw new Error(`Failed to fetch listing stats: ${error.message}`)
+    throw new Error(`Failed to fetch listing stats: ${error.message}`);
   }
 
   const stats: ListingStats = {
@@ -726,42 +762,49 @@ export async function getListingStats(userId: string): Promise<ListingStats> {
     for_sale: 0,
     pending_transfer: 0,
     sold: 0,
-  }
+  };
 
   for (const listing of listings || []) {
     switch (listing.status) {
-      case 'owned':
-        stats.owned++
-        break
-      case 'for_sale':
-        stats.for_sale++
-        break
-      case 'pending_transfer':
-        stats.pending_transfer++
-        break
-      case 'sold':
-        stats.sold++
-        break
+      case "owned":
+        stats.owned++;
+        break;
+      case "for_sale":
+        stats.for_sale++;
+        break;
+      case "pending_transfer":
+        stats.pending_transfer++;
+        break;
+      case "sold":
+        stats.sold++;
+        break;
     }
   }
 
-  return stats
+  return stats;
 }
 
-export async function markTransferNotificationAsRead(notificationId: string): Promise<void> {
-  await supabase.from('listing_transfer_notifications').update({ read: true }).eq('id', notificationId)
+export async function markTransferNotificationAsRead(
+  notificationId: string
+): Promise<void> {
+  await supabase
+    .from("listing_transfer_notifications")
+    .update({ read: true })
+    .eq("id", notificationId);
 }
 
-export async function getMyListingTransferNotifications(userId: string): Promise<ListingTransferNotification[]> {
+export async function getMyListingTransferNotifications(
+  userId: string
+): Promise<ListingTransferNotification[]> {
   const { data: notifications, error } = await supabase
-    .from('listing_transfer_notifications')
-    .select('*')
-    .eq('user_id', userId)
-    .order('created_at', { ascending: false })
+    .from("listing_transfer_notifications")
+    .select("*")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false });
 
   if (error) {
-    throw new Error(`Failed to fetch transfer notifications: ${error.message}`)
+    throw new Error(`Failed to fetch transfer notifications: ${error.message}`);
   }
 
-  return notifications || []
+  return notifications || [];
 }

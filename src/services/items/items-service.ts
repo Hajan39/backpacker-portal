@@ -1,69 +1,75 @@
-import { supabase } from '@/settings/supabase'
-import type { 
-  Item, 
-  ItemWithDetails,
+import { supabase } from "@/settings/supabase";
+import type {
   CreateItemData,
+  Item,
+  ItemQueryOptions,
+  ItemWithDetails,
   UpdateItemData,
-  ItemQueryOptions
-} from '@/types/items'
+} from "@/types/items";
 
 export class ItemsService {
   /**
    * Get all items with optional filtering
    */
-  static async getItems(options?: ItemQueryOptions): Promise<ItemWithDetails[]> {
+  static async getItems(
+    options?: ItemQueryOptions
+  ): Promise<ItemWithDetails[]> {
     let query = supabase
-      .from('listings')
+      .from("listings")
       .select(`
         *,
         users!listings_owner_id_fkey(id, name, email, profile_picture)
       `)
-      .neq('category', 'vehicle') // Exclude vehicles
+      .neq("category", "vehicle"); // Exclude vehicles
 
     if (options?.filters) {
-      const { filters } = options
-      
+      const { filters } = options;
+
       if (filters.category) {
-        query = query.eq('category', filters.category)
+        query = query.eq("category", filters.category);
       }
-      
+
       if (filters.condition) {
-        query = query.eq('condition', filters.condition)
+        query = query.eq("condition", filters.condition);
       }
-      
+
       if (filters.min_price !== undefined) {
-        query = query.gte('price', filters.min_price)
+        query = query.gte("price", filters.min_price);
       }
-      
+
       if (filters.max_price !== undefined) {
-        query = query.lte('price', filters.max_price)
+        query = query.lte("price", filters.max_price);
       }
-      
+
       if (filters.search) {
-        query = query.or(`title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`)
+        query = query.or(
+          `title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
+        );
       }
-      
+
       if (filters.owner_id) {
-        query = query.eq('owner_id', filters.owner_id)
+        query = query.eq("owner_id", filters.owner_id);
       }
     }
 
     if (options?.sort) {
-      query = query.order(options.sort.by, { ascending: options.sort.order === 'asc' })
+      query = query.order(options.sort.by, {
+        ascending: options.sort.order === "asc",
+      });
     }
 
     if (options?.pagination) {
-      const { limit, offset } = options.pagination
-      query = query.range(offset, offset + limit - 1)
+      const { limit, offset } = options.pagination;
+      query = query.range(offset, offset + limit - 1);
     }
 
-    const { data, error } = await query
+    const { data, error } = await query;
 
     if (error) {
-      throw new Error(`Failed to fetch items: ${error.message}`)
+      throw new Error(`Failed to fetch items: ${error.message}`);
     }
 
-    return data || []
+    return data || [];
   }
 
   /**
@@ -71,46 +77,49 @@ export class ItemsService {
    */
   static async getItemById(id: string): Promise<ItemWithDetails | null> {
     const { data, error } = await supabase
-      .from('listings')
+      .from("listings")
       .select(`
         *,
         users!listings_owner_id_fkey(id, name, email, profile_picture)
       `)
-      .eq('id', id)
-      .neq('category', 'vehicle')
-      .single()
+      .eq("id", id)
+      .neq("category", "vehicle")
+      .single();
 
     if (error) {
-      if (error.code === 'PGRST116') {
-        return null
+      if (error.code === "PGRST116") {
+        return null;
       }
-      throw new Error(`Failed to fetch item: ${error.message}`)
+      throw new Error(`Failed to fetch item: ${error.message}`);
     }
 
-    return data
+    return data;
   }
 
   /**
    * Create a new item
    */
-  static async createItem(itemData: CreateItemData, ownerId: string): Promise<Item> {
+  static async createItem(
+    itemData: CreateItemData,
+    ownerId: string
+  ): Promise<Item> {
     const { data, error } = await supabase
-      .from('listings')
+      .from("listings")
       .insert({
         ...itemData,
         owner_id: ownerId,
-        status: 'active',
+        status: "active",
         created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
+        updated_at: new Date().toISOString(),
       })
       .select()
-      .single()
+      .single();
 
     if (error) {
-      throw new Error(`Failed to create item: ${error.message}`)
+      throw new Error(`Failed to create item: ${error.message}`);
     }
 
-    return data
+    return data;
   }
 
   /**
@@ -118,33 +127,30 @@ export class ItemsService {
    */
   static async updateItem(id: string, updates: UpdateItemData): Promise<Item> {
     const { data, error } = await supabase
-      .from('listings')
+      .from("listings")
       .update({
         ...updates,
-        updated_at: new Date().toISOString()
+        updated_at: new Date().toISOString(),
       })
-      .eq('id', id)
+      .eq("id", id)
       .select()
-      .single()
+      .single();
 
     if (error) {
-      throw new Error(`Failed to update item: ${error.message}`)
+      throw new Error(`Failed to update item: ${error.message}`);
     }
 
-    return data
+    return data;
   }
 
   /**
    * Delete an item
    */
   static async deleteItem(id: string): Promise<void> {
-    const { error } = await supabase
-      .from('listings')
-      .delete()
-      .eq('id', id)
+    const { error } = await supabase.from("listings").delete().eq("id", id);
 
     if (error) {
-      throw new Error(`Failed to delete item: ${error.message}`)
+      throw new Error(`Failed to delete item: ${error.message}`);
     }
   }
 
@@ -153,19 +159,19 @@ export class ItemsService {
    */
   static async getUserItems(userId: string): Promise<ItemWithDetails[]> {
     const { data, error } = await supabase
-      .from('listings')
+      .from("listings")
       .select(`
         *,
         users!listings_owner_id_fkey(id, name, email, profile_picture)
       `)
-      .eq('owner_id', userId)
-      .neq('category', 'vehicle')
+      .eq("owner_id", userId)
+      .neq("category", "vehicle");
 
     if (error) {
-      throw new Error(`Failed to fetch user items: ${error.message}`)
+      throw new Error(`Failed to fetch user items: ${error.message}`);
     }
 
-    return data || []
+    return data || [];
   }
 
   /**
@@ -173,27 +179,30 @@ export class ItemsService {
    */
   static async getItemStats(): Promise<any> {
     const { data, error } = await supabase
-      .from('listings')
-      .select('status, category, condition')
-      .neq('category', 'vehicle')
+      .from("listings")
+      .select("status, category, condition")
+      .neq("category", "vehicle");
 
     if (error) {
-      throw new Error(`Failed to fetch item stats: ${error.message}`)
+      throw new Error(`Failed to fetch item stats: ${error.message}`);
     }
 
     const stats = {
       total: data.length,
       byStatus: {} as Record<string, number>,
       byCategory: {} as Record<string, number>,
-      byCondition: {} as Record<string, number>
-    }
+      byCondition: {} as Record<string, number>,
+    };
 
-    data.forEach(item => {
-      stats.byStatus[item.status || ''] = (stats.byStatus[item.status || ''] || 0) + 1
-      stats.byCategory[item.category || ''] = (stats.byCategory[item.category || ''] || 0) + 1
-      stats.byCondition[item.condition || ''] = (stats.byCondition[item.condition || ''] || 0) + 1
-    })
+    data.forEach((item) => {
+      stats.byStatus[item.status || ""] =
+        (stats.byStatus[item.status || ""] || 0) + 1;
+      stats.byCategory[item.category || ""] =
+        (stats.byCategory[item.category || ""] || 0) + 1;
+      stats.byCondition[item.condition || ""] =
+        (stats.byCondition[item.condition || ""] || 0) + 1;
+    });
 
-    return stats
+    return stats;
   }
 }

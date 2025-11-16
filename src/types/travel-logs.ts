@@ -62,4 +62,3 @@ export type TravelLogQueryOptions = {
   sort?: TravelLogSort;
   pagination?: TravelLogPagination;
 };
-

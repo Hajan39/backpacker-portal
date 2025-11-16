@@ -35,13 +35,13 @@ const DEFAULT_OPTIONS: Required<RetryOptions> = {
     if (error instanceof Error) {
       const message = error.message.toLowerCase();
       return (
-        message.includes('network') ||
-        message.includes('timeout') ||
-        message.includes('rate limit') ||
-        message.includes('quota exceeded') ||
-        message.includes('unavailable') ||
-        message.includes('internal error') ||
-        message.includes('service unavailable')
+        message.includes("network") ||
+        message.includes("timeout") ||
+        message.includes("rate limit") ||
+        message.includes("quota exceeded") ||
+        message.includes("unavailable") ||
+        message.includes("internal error") ||
+        message.includes("service unavailable")
       );
     }
     return false;
@@ -133,14 +133,14 @@ export async function withFirebaseRetry<T>(
 
         // Retry on common Firebase errors
         return (
-          message.includes('network') ||
-          message.includes('timeout') ||
-          message.includes('unavailable') ||
-          message.includes('internal error') ||
-          code === 'unavailable' ||
-          code === 'internal' ||
-          code === 'resource-exhausted' ||
-          code === 'deadline-exceeded'
+          message.includes("network") ||
+          message.includes("timeout") ||
+          message.includes("unavailable") ||
+          message.includes("internal error") ||
+          code === "unavailable" ||
+          code === "internal" ||
+          code === "resource-exhausted" ||
+          code === "deadline-exceeded"
         );
       }
       return false;

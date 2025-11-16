@@ -1,6 +1,6 @@
-import { Button } from '@ui/button';
-import Modal from '@ui/modal';
-import { useTranslation } from 'react-i18next';
+import { Button } from "@ui/button";
+import Modal from "@ui/modal";
+import { useTranslation } from "react-i18next";
 
 type PrivacySettingsDataRequestModalProps = {
   isOpen: boolean;
@@ -31,7 +31,7 @@ const PrivacySettingsDataRequestModal: React.FC<
     <Modal
       onClose={onClose}
       open={isOpen}
-      title={t('gdpr.dataRequest.title', 'Data Request')}
+      title={t("gdpr.dataRequest.title", "Data Request")}
     >
       <div className="space-y-4">
         <div>
@@ -39,7 +39,7 @@ const PrivacySettingsDataRequestModal: React.FC<
             className="mb-2 block font-medium text-gray-700 text-sm"
             htmlFor="data-request-type"
           >
-            {t('gdpr.dataRequest.type', 'Request Type')}
+            {t("gdpr.dataRequest.type", "Request Type")}
           </label>
           <select
             className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
@@ -48,16 +48,16 @@ const PrivacySettingsDataRequestModal: React.FC<
             value={dataRequestType}
           >
             <option value="">
-              {t('gdpr.dataRequest.selectType', 'Select request type')}
+              {t("gdpr.dataRequest.selectType", "Select request type")}
             </option>
             <option value="data_correction">
-              {t('gdpr.dataRequest.correction', 'Correct My Data')}
+              {t("gdpr.dataRequest.correction", "Correct My Data")}
             </option>
             <option value="consent_withdrawal">
-              {t('gdpr.dataRequest.withdrawal', 'Withdraw Consent')}
+              {t("gdpr.dataRequest.withdrawal", "Withdraw Consent")}
             </option>
             <option value="data_portability">
-              {t('gdpr.dataRequest.portability', 'Data Portability')}
+              {t("gdpr.dataRequest.portability", "Data Portability")}
             </option>
           </select>
         </div>
@@ -67,15 +67,15 @@ const PrivacySettingsDataRequestModal: React.FC<
             className="mb-2 block font-medium text-gray-700 text-sm"
             htmlFor="data-request-description"
           >
-            {t('gdpr.dataRequest.description', 'Description')}
+            {t("gdpr.dataRequest.description", "Description")}
           </label>
           <textarea
             className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
             id="data-request-description"
             onChange={(e) => onDataRequestDescriptionChange(e.target.value)}
             placeholder={t(
-              'gdpr.dataRequest.descriptionPlaceholder',
-              'Please describe your request...'
+              "gdpr.dataRequest.descriptionPlaceholder",
+              "Please describe your request..."
             )}
             rows={4}
             value={dataRequestDescription}
@@ -84,14 +84,14 @@ const PrivacySettingsDataRequestModal: React.FC<
 
         <div className="flex justify-end gap-3 pt-4">
           <Button onClick={onClose} variant="outline">
-            {t('common.cancel', 'Cancel')}
+            {t("common.cancel", "Cancel")}
           </Button>
           <Button
             disabled={!dataRequestType}
             loading={loading}
             onClick={onSubmit}
           >
-            {t('gdpr.dataRequest.submit', 'Submit Request')}
+            {t("gdpr.dataRequest.submit", "Submit Request")}
           </Button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import type { User } from '@supabase/supabase-js'
+import type { User } from "@supabase/supabase-js";
 
 /**
  * Check if user's email is verified in Supabase
@@ -6,7 +6,7 @@ import type { User } from '@supabase/supabase-js'
  * @returns boolean indicating if email is verified
  */
 export function isEmailVerified(user: User | null): boolean {
-  return !!(user?.email_confirmed_at)
+  return !!user?.email_confirmed_at;
 }
 
 /**
@@ -15,6 +15,5 @@ export function isEmailVerified(user: User | null): boolean {
  * @returns display name or undefined
  */
 export function getUserDisplayName(user: User | null): string | undefined {
-  return user?.user_metadata?.full_name
+  return user?.user_metadata?.full_name;
 }
-

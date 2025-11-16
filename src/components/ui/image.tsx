@@ -1,6 +1,6 @@
-import { type ImgHTMLAttributes, useEffect, useRef, useState } from 'react';
+import { type ImgHTMLAttributes, useEffect, useRef, useState } from "react";
 
-interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> {
+interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> {
   src: string;
   webpSrc?: string;
   alt: string;
@@ -16,8 +16,8 @@ const Image: React.FC<ImageProps> = ({
   alt,
   fallbackSrc,
   lazy = true,
-  placeholder = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzkjY2E5Y2EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5JbWFnZTwvdGV4dD48L3N2Zz4=',
-  className = '',
+  placeholder = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzkjY2E5Y2EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5JbWFnZTwvdGV4dD48L3N2Zz4=",
+  className = "",
   ...props
 }) => {
   const [isInView, setIsInView] = useState(!lazy);
@@ -37,7 +37,7 @@ const Image: React.FC<ImageProps> = ({
         }
       },
       {
-        rootMargin: '50px', // Start loading 50px before image comes into view
+        rootMargin: "50px", // Start loading 50px before image comes into view
         threshold: 0.01,
       }
     );
@@ -55,9 +55,7 @@ const Image: React.FC<ImageProps> = ({
     };
   }, [lazy]);
 
-  const getImageSrc = () => {
-    return isInView ? src : placeholder;
-  };
+  const getImageSrc = () => (isInView ? src : placeholder);
 
   const getWebpSrc = () => {
     if (!isInView) {
@@ -76,7 +74,7 @@ const Image: React.FC<ImageProps> = ({
             alt={alt}
             className="h-full w-full object-cover transition-opacity duration-300"
             height={100}
-            loading={lazy ? 'lazy' : 'eager'}
+            loading={lazy ? "lazy" : "eager"}
             ref={imgRef}
             src={getImageSrc()}
             width={100}
@@ -91,7 +89,7 @@ const Image: React.FC<ImageProps> = ({
           alt={alt}
           className="h-full w-full object-cover transition-opacity duration-300"
           height={100}
-          loading={lazy ? 'lazy' : 'eager'}
+          loading={lazy ? "lazy" : "eager"}
           ref={imgRef}
           src={getImageSrc()}
           width={100}

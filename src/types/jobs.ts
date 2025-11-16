@@ -1,29 +1,28 @@
-import { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
+import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
-export type Job = Tables<'jobs'>;
-export type CreateJobData = TablesInsert<'jobs'>;
-export type UpdateJobData = TablesUpdate<'jobs'>;
-
+export type Job = Tables<"jobs">;
+export type CreateJobData = TablesInsert<"jobs">;
+export type UpdateJobData = TablesUpdate<"jobs">;
 
 export type JobsServiceError = Error & {
-  code: 'UNAUTHORIZED' | 'NOT_FOUND' | 'VALIDATION_ERROR' | 'UNKNOWN'
-}
+  code: "UNAUTHORIZED" | "NOT_FOUND" | "VALIDATION_ERROR" | "UNKNOWN";
+};
 
 // =====================================================
 // APPLICATION TYPES (Job Applications)
 // =====================================================
 
 // Database types
-export type Application = Tables<'applications'>;
-export type CreateApplicationData = TablesInsert<'applications'>;
-export type UpdateApplicationData = TablesUpdate<'applications'>;
+export type Application = Tables<"applications">;
+export type CreateApplicationData = TablesInsert<"applications">;
+export type UpdateApplicationData = TablesUpdate<"applications">;
 
 // Application status enum
 export enum ApplicationStatus {
-  PENDING = 'PENDING',
-  ACCEPTED = 'ACCEPTED',
-  REJECTED = 'REJECTED',
-  WITHDRAWN = 'WITHDRAWN',
+  PENDING = "PENDING",
+  ACCEPTED = "ACCEPTED",
+  REJECTED = "REJECTED",
+  WITHDRAWN = "WITHDRAWN",
 }
 
 // Extended type with job and applicant details

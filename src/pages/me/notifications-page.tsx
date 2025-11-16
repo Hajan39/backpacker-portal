@@ -1,19 +1,23 @@
-import { getMyListingTransferNotifications } from '@/services/listings/listings-service';
-import { useState, useEffect } from 'react';
-import { ListingTransferNotification } from '@/types/listings';
-import { useAuth } from '@/contexts/auth/auth-context';
-import { PageLayout } from '@/components/common/page-layout';
+import { useEffect, useState } from "react";
+import { PageLayout } from "@/components/common/page-layout";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { getMyListingTransferNotifications } from "@/services/listings/listings-service";
+import type { ListingTransferNotification } from "@/types/listings";
 
 const NotificationsPage: React.FC = () => {
   const { currentUser } = useAuth();
-  const [notifications, setNotifications] = useState<ListingTransferNotification[]>([]);
+  const [notifications, setNotifications] = useState<
+    ListingTransferNotification[]
+  >([]);
 
   useEffect(() => {
     if (!currentUser) {
       return;
     }
     const loadNotifications = async () => {
-      const notifications = await getMyListingTransferNotifications(currentUser.id);
+      const notifications = await getMyListingTransferNotifications(
+        currentUser.id
+      );
       setNotifications(notifications);
     };
     loadNotifications();
@@ -25,10 +29,13 @@ const NotificationsPage: React.FC = () => {
         {notifications.length > 0 ? (
           <div className="space-y-4">
             {notifications.map((notification) => (
-              <div key={notification.id} className="bg-white rounded-lg shadow p-4">
+              <div
+                className="rounded-lg bg-white p-4 shadow"
+                key={notification.id}
+              >
                 <h3 className="font-semibold text-lg">{notification.title}</h3>
                 {notification.message && (
-                  <p className="text-gray-600 mt-2">{notification.message}</p>
+                  <p className="mt-2 text-gray-600">{notification.message}</p>
                 )}
               </div>
             ))}
@@ -42,4 +49,3 @@ const NotificationsPage: React.FC = () => {
 };
 
 export default NotificationsPage;
-

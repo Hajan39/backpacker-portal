@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 type TravelParticipantsFormProps = {
   onSubmit: (participantId: string) => Promise<void>;
@@ -13,7 +13,7 @@ const TravelParticipantsForm: React.FC<TravelParticipantsFormProps> = ({
   const { t } = useTranslation();
 
   const form = useAppForm({
-    defaultValues: { participantId: '' },
+    defaultValues: { participantId: "" },
     onSubmit: async ({ value }) => {
       await onSubmit(value.participantId);
       // Reset form after successful submission
@@ -33,21 +33,21 @@ const TravelParticipantsForm: React.FC<TravelParticipantsFormProps> = ({
       <form.AppField name="participantId">
         {(field) => (
           <field.TextField
-            label={t('travel.participants.userId', 'User ID')}
+            label={t("travel.participants.userId", "User ID")}
             name="participantId"
             placeholder={t(
-              'travel.participants.placeholder',
-              'Enter user UID to invite'
+              "travel.participants.placeholder",
+              "Enter user UID to invite"
             )}
             required
           />
         )}
       </form.AppField>
       <form.SubmitButton
-        disabled={form.state.values.participantId.trim() === ''}
+        disabled={form.state.values.participantId.trim() === ""}
         loading={loading}
       >
-        {loading ? t('common.adding', 'Adding...') : t('common.add', 'Add')}
+        {loading ? t("common.adding", "Adding...") : t("common.add", "Add")}
       </form.SubmitButton>
     </form>
   );

@@ -1,6 +1,6 @@
-import FeedbackPage from '@/pages/feedback/feedback-page';
-import { createLazyFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from "@tanstack/react-router";
+import FeedbackPage from "@/pages/feedback/feedback-page";
 
-export const Route = createLazyFileRoute('/feedback')({
+export const Route = createLazyFileRoute("/feedback")({
   component: FeedbackPage,
 });

@@ -1,11 +1,11 @@
-import { Button } from '@ui/button';
-import { Lock, LogIn, UserPlus } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Button } from "@ui/button";
+import { Lock, LogIn, UserPlus } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 type GuestRestrictionBannerProps = {
   title: string;
   message: string;
-  actionType?: 'login' | 'register' | 'both';
+  actionType?: "login" | "register" | "both";
   onLoginClick?: () => void;
   onRegisterClick?: () => void;
   className?: string;
@@ -14,10 +14,10 @@ type GuestRestrictionBannerProps = {
 const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
   title,
   message,
-  actionType = 'both',
+  actionType = "both",
   onLoginClick,
   onRegisterClick,
-  className = '',
+  className = "",
 }) => {
   const { t } = useTranslation();
 
@@ -58,7 +58,7 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
       <p className="mb-6 text-amber-700">{message}</p>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-        {actionType === 'login' || actionType === 'both' ? (
+        {actionType === "login" || actionType === "both" ? (
           <Button
             className="flex items-center gap-2"
             onClick={handleLoginClick}
@@ -66,10 +66,10 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
             variant="default"
           >
             <LogIn className="h-4 w-4" />
-            {t('auth.signIn', 'Sign In')}
+            {t("auth.signIn", "Sign In")}
           </Button>
         ) : null}
-        {actionType === 'register' || actionType === 'both' ? (
+        {actionType === "register" || actionType === "both" ? (
           <Button
             className="flex items-center gap-2"
             onClick={handleRegisterClick}
@@ -77,15 +77,15 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
             variant="outline"
           >
             <UserPlus className="h-4 w-4" />
-            {t('auth.signUp', 'Sign Up')}
+            {t("auth.signUp", "Sign Up")}
           </Button>
         ) : null}
       </div>
 
       <p className="mt-4 text-amber-600 text-sm">
         {t(
-          'auth.registrationInfo',
-          'Registration is free and takes just a few minutes'
+          "auth.registrationInfo",
+          "Registration is free and takes just a few minutes"
         )}
       </p>
     </div>

@@ -1,17 +1,12 @@
-import { UserService } from '@services/user/user-service';
-import {
-  createContext,
-  type ReactNode,
-  useCallback,
-  useContext,
-} from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { UserService } from "@services/user/user-service";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createContext, type ReactNode, useCallback, useContext } from "react";
 import type {
   CreateUserProfileData,
   UpdateUserProfileData,
   UserProfile,
-} from '@/types/user';
-import { useAuth } from '../auth/auth-context';
+} from "@/types/user";
+import { useAuth } from "../auth/auth-context";
 
 type UserContextType = {
   profile: UserProfile | null;
@@ -31,7 +26,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 export const useUser = (): UserContextType => {
   const context = useContext(UserContext);
   if (context === undefined) {
-    throw new Error('useUser must be used within a UserProvider');
+    throw new Error("useUser must be used within a UserProvider");
   }
   return context;
 };
@@ -46,7 +41,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     isLoading: profileLoading,
     refetch: refetchProfile,
   } = useQuery<UserProfile | null, Error>({
-    queryKey: ['user-profile', currentUser?.id],
+    queryKey: ["user-profile", currentUser?.id],
     queryFn: async () => {
       if (!currentUser) {
         return null;
@@ -55,7 +50,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         return await UserService.getProfile(currentUser.id);
       } catch (error) {
         // If profile doesn't exist, return null instead of throwing
-        if (error instanceof Error && error.message.includes('not found')) {
+        if (error instanceof Error && error.message.includes("not found")) {
           return null;
         }
         throw error;
@@ -73,16 +68,14 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     }: {
       user: NonNullable<typeof currentUser>;
       data: CreateUserProfileData;
-    }) => {
-      return UserService.createProfile(user, data);
-    },
+    }) => UserService.createProfile(user, data),
     onSuccess: (newProfile) => {
       // Update cache with new profile
-      queryClient.setQueryData(['user-profile', currentUser?.id], newProfile);
-      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+      queryClient.setQueryData(["user-profile", currentUser?.id], newProfile);
+      queryClient.invalidateQueries({ queryKey: ["user-profile"] });
     },
     onError: (error) => {
-      console.error('Failed to create user profile:', error);
+      console.error("Failed to create user profile:", error);
     },
   });
 
@@ -94,16 +87,17 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     }: {
       userId: string;
       data: UpdateUserProfileData;
-    }) => {
-      return UserService.updateProfile(userId, data);
-    },
+    }) => UserService.updateProfile(userId, data),
     onSuccess: (updatedProfile) => {
       // Update cache with updated profile
-      queryClient.setQueryData(['user-profile', currentUser?.id], updatedProfile);
-      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+      queryClient.setQueryData(
+        ["user-profile", currentUser?.id],
+        updatedProfile
+      );
+      queryClient.invalidateQueries({ queryKey: ["user-profile"] });
     },
     onError: (error) => {
-      console.error('Failed to update user profile:', error);
+      console.error("Failed to update user profile:", error);
     },
   });
 
@@ -114,11 +108,11 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     },
     onSuccess: () => {
       // Remove profile from cache
-      queryClient.setQueryData(['user-profile', currentUser?.id], null);
-      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+      queryClient.setQueryData(["user-profile", currentUser?.id], null);
+      queryClient.invalidateQueries({ queryKey: ["user-profile"] });
     },
     onError: (error) => {
-      console.error('Failed to delete user profile:', error);
+      console.error("Failed to delete user profile:", error);
     },
   });
 
@@ -129,7 +123,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
   const createProfile = useCallback(
     async (data: CreateUserProfileData): Promise<void> => {
       if (!currentUser?.email) {
-        throw new Error('No authenticated user found');
+        throw new Error("No authenticated user found");
       }
       await createProfileMutation.mutateAsync({ user: currentUser, data });
     },
@@ -139,7 +133,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
   const updateProfile = useCallback(
     async (data: UpdateUserProfileData): Promise<void> => {
       if (!currentUser) {
-        throw new Error('No authenticated user found');
+        throw new Error("No authenticated user found");
       }
       await updateProfileMutation.mutateAsync({
         userId: currentUser.id,
@@ -151,7 +145,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
   const deleteProfile = useCallback(async () => {
     if (!currentUser) {
-      throw new Error('No authenticated user found');
+      throw new Error("No authenticated user found");
     }
     await deleteProfileMutation.mutateAsync(currentUser.id);
   }, [currentUser, deleteProfileMutation]);

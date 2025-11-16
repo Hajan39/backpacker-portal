@@ -1,5 +1,5 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { Link } from '@tanstack/react-router';
+import { useAuth } from "@contexts/auth/auth-context";
+import { Link } from "@tanstack/react-router";
 import {
   Briefcase,
   Facebook,
@@ -8,10 +8,10 @@ import {
   MessageSquare,
   ShoppingBag,
   Users,
-} from 'lucide-react';
-import type React from 'react';
-import { useTranslation } from 'react-i18next';
-import { canAccessCommunity, canSubmitFeedback } from '@/utils/auth-utils';
+} from "lucide-react";
+import type React from "react";
+import { useTranslation } from "react-i18next";
+import { canAccessCommunity, canSubmitFeedback } from "@/utils/auth-utils";
 
 const Footer: React.FC = () => {
   const { t } = useTranslation();
@@ -24,10 +24,10 @@ const Footer: React.FC = () => {
           {/* Company Info */}
           <div className="space-y-4">
             <h3 className="font-semibold text-lg text-white">
-              {t('footer.company.title')}
+              {t("footer.company.title")}
             </h3>
             <p className="text-gray-300 text-sm">
-              {t('footer.company.description')}
+              {t("footer.company.description")}
             </p>
             <div className="flex space-x-4">
               <a
@@ -60,7 +60,7 @@ const Footer: React.FC = () => {
           {/* Quick Links */}
           <div className="space-y-4">
             <h3 className="font-semibold text-lg text-white">
-              {t('footer.quickLinks.title')}
+              {t("footer.quickLinks.title")}
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
@@ -69,7 +69,7 @@ const Footer: React.FC = () => {
                   to="/marketplace/jobs"
                 >
                   <Briefcase className="h-4 w-4" />
-                  {t('navigation.jobs')}
+                  {t("navigation.jobs")}
                 </Link>
               </li>
               <li>
@@ -78,7 +78,7 @@ const Footer: React.FC = () => {
                   to="/marketplace/listings"
                 >
                   <ShoppingBag className="h-4 w-4" />
-                  {t('navigation.listings', 'Tržiště')}
+                  {t("navigation.listings", "Tržiště")}
                 </Link>
               </li>
               {canAccessCommunity(currentUser) && (
@@ -88,7 +88,7 @@ const Footer: React.FC = () => {
                     to="/community"
                   >
                     <Users className="h-4 w-4" />
-                    {t('navigation.community')}
+                    {t("navigation.community")}
                   </Link>
                 </li>
               )}
@@ -99,7 +99,7 @@ const Footer: React.FC = () => {
                     to="/feedback"
                   >
                     <MessageSquare className="h-4 w-4" />
-                    {t('navigation.feedback')}
+                    {t("navigation.feedback")}
                   </Link>
                 </li>
               )}
@@ -109,7 +109,7 @@ const Footer: React.FC = () => {
           {/* About & Legal */}
           <div className="space-y-4">
             <h3 className="font-semibold text-lg text-white">
-              {t('footer.about.title')}
+              {t("footer.about.title")}
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
@@ -117,7 +117,7 @@ const Footer: React.FC = () => {
                   className="text-gray-300 transition-colors hover:text-white"
                   to="/info/about"
                 >
-                  {t('footer.about.aboutUs')}
+                  {t("footer.about.aboutUs")}
                 </Link>
               </li>
               <li>
@@ -125,7 +125,7 @@ const Footer: React.FC = () => {
                   className="text-gray-300 transition-colors hover:text-white"
                   to="/info/contact"
                 >
-                  {t('footer.about.contact')}
+                  {t("footer.about.contact")}
                 </Link>
               </li>
               <li>
@@ -133,7 +133,7 @@ const Footer: React.FC = () => {
                   className="text-gray-300 transition-colors hover:text-white"
                   to="/info/help"
                 >
-                  {t('footer.about.help')}
+                  {t("footer.about.help")}
                 </Link>
               </li>
             </ul>
@@ -142,7 +142,7 @@ const Footer: React.FC = () => {
           {/* Legal */}
           <div className="space-y-4">
             <h3 className="font-semibold text-lg text-white">
-              {t('footer.legal.title')}
+              {t("footer.legal.title")}
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
@@ -150,7 +150,7 @@ const Footer: React.FC = () => {
                   className="text-gray-300 transition-colors hover:text-white"
                   to="/legal/privacy-policy"
                 >
-                  {t('footer.legal.privacy')}
+                  {t("footer.legal.privacy")}
                 </Link>
               </li>
               <li>
@@ -158,7 +158,7 @@ const Footer: React.FC = () => {
                   className="text-gray-300 transition-colors hover:text-white"
                   to="/legal/terms-of-service"
                 >
-                  {t('footer.legal.terms')}
+                  {t("footer.legal.terms")}
                 </Link>
               </li>
               <li>
@@ -166,7 +166,7 @@ const Footer: React.FC = () => {
                   className="text-gray-300 transition-colors hover:text-white"
                   to="/legal/cookies"
                 >
-                  {t('footer.legal.cookies')}
+                  {t("footer.legal.cookies")}
                 </Link>
               </li>
             </ul>
@@ -177,11 +177,11 @@ const Footer: React.FC = () => {
         <div className="mt-12 border-gray-800 border-t pt-8">
           <div className="flex flex-col items-center justify-between gap-4 text-center text-gray-400 text-sm md:flex-row">
             <p>
-              © {new Date().getFullYear()} BackpackerPortal.{' '}
-              {t('footer.copyright')}
+              © {new Date().getFullYear()} BackpackerPortal.{" "}
+              {t("footer.copyright")}
             </p>
             <p>
-              {t('footer.madeWith')} ❤️ {t('footer.forTravelers')}
+              {t("footer.madeWith")} ❤️ {t("footer.forTravelers")}
             </p>
           </div>
         </div>

@@ -9,7 +9,7 @@ import {
   setExtra,
   setTag,
   setUser,
-} from '@sentry/react';
+} from "@sentry/react";
 
 // Regex patterns for ignoreErrors (top-level for performance)
 const EXTENSION_CONTEXT_REGEX = /Extension context invalidated/;
@@ -32,8 +32,8 @@ export function initSentry(): void {
       replaysOnErrorSampleRate: 1.0,
 
       // Environment
-      environment: import.meta.env.VITE_APP_ENV || 'development',
-      release: import.meta.env.VITE_APP_VERSION || '1.0.0',
+      environment: import.meta.env.VITE_APP_ENV || "development",
+      release: import.meta.env.VITE_APP_VERSION || "1.0.0",
 
       // Debug mode
       debug: import.meta.env.DEV,
@@ -41,14 +41,14 @@ export function initSentry(): void {
       // Before send hook for error filtering
       beforeSend(event) {
         // Filter Firebase auth errors (not relevant for Sentry)
-        if (event.exception?.values?.[0]?.type === 'FirebaseError') {
+        if (event.exception?.values?.[0]?.type === "FirebaseError") {
           return null;
         }
 
         // Filter network errors (may be false positive)
         if (
-          event.exception?.values?.[0]?.type === 'TypeError' &&
-          event.exception?.values?.[0]?.value?.includes('fetch')
+          event.exception?.values?.[0]?.type === "TypeError" &&
+          event.exception?.values?.[0]?.value?.includes("fetch")
         ) {
           return null;
         }
@@ -66,7 +66,6 @@ export function initSentry(): void {
         SERVICE_WORKER_REGEX,
       ],
     });
-
   }
 }
 
@@ -84,7 +83,7 @@ export const SentryUtils = {
   // Capture message
   captureMessage: (
     message: string,
-    level: 'fatal' | 'error' | 'warning' | 'log' | 'info' | 'debug' = 'info'
+    level: "fatal" | "error" | "warning" | "log" | "info" | "debug" = "info"
   ): void => {
     if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
       captureMessage(message, level);
@@ -95,7 +94,7 @@ export const SentryUtils = {
   addBreadcrumb: (breadcrumb: {
     message: string;
     category?: string;
-    level?: 'fatal' | 'error' | 'warning' | 'log' | 'info' | 'debug';
+    level?: "fatal" | "error" | "warning" | "log" | "info" | "debug";
   }): void => {
     if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
       addBreadcrumb(breadcrumb);

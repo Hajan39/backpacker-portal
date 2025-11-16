@@ -1,6 +1,6 @@
-import ContactPage from '@/pages/info/contact-page';
-import { createLazyFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from "@tanstack/react-router";
+import ContactPage from "@/pages/info/contact-page";
 
-export const Route = createLazyFileRoute('/contact')({
+export const Route = createLazyFileRoute("/contact")({
   component: ContactPage,
 });

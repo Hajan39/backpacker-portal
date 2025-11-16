@@ -1,16 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useAuth } from '@/contexts/auth/auth-context';
-import { showError } from '@/utils/toast';
-import { getMyListingTransferNotifications, markTransferNotificationAsRead } from '@/services/listings/listings-service';
-import type { ListingTransferNotification } from '@/types/listings';
-import dayjs from 'dayjs';
+import dayjs from "dayjs";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useAuth } from "@/contexts/auth/auth-context";
+import {
+  getMyListingTransferNotifications,
+  markTransferNotificationAsRead,
+} from "@/services/listings/listings-service";
+import type { ListingTransferNotification } from "@/types/listings";
+import { showError } from "@/utils/toast";
 
 type NotificationsBellProps = {
   className?: string;
 };
 
-export function NotificationsBell({ className = '' }: NotificationsBellProps) {
+export function NotificationsBell({ className = "" }: NotificationsBellProps) {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const [open, setOpen] = useState(false);
@@ -31,8 +34,8 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
       setItems(list);
     } catch {
       showError(
-        t('common.error', 'Error'),
-        t('common.notifications.loadError', 'Failed to load notifications.')
+        t("common.error", "Error"),
+        t("common.notifications.loadError", "Failed to load notifications.")
       );
     } finally {
       setLoading(false);
@@ -52,8 +55,8 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
         setOpen(false);
       }
     };
-    document.addEventListener('mousedown', onClickOutside);
-    return () => document.removeEventListener('mousedown', onClickOutside);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
 
   const markAllAsRead = async () => {
@@ -64,17 +67,15 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
       setLoading(true);
       const unread = items.filter((n) => !n.read);
       await Promise.all(
-        unread.map((n) =>
-          markTransferNotificationAsRead(n.id)
-        )
+        unread.map((n) => markTransferNotificationAsRead(n.id))
       );
       await load();
     } catch {
       showError(
-        t('common.error', 'Error'),
+        t("common.error", "Error"),
         t(
-          'common.notifications.markAsReadError',
-          'Failed to mark notifications as read.'
+          "common.notifications.markAsReadError",
+          "Failed to mark notifications as read."
         )
       );
     } finally {
@@ -91,7 +92,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
       <button
         aria-expanded={open}
         aria-haspopup="true"
-        aria-label={t('ui.notifications.ariaLabel', 'Notifications')}
+        aria-label={t("ui.notifications.ariaLabel", "Notifications")}
         className="relative inline-flex items-center rounded p-1.5 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
         onClick={() => setOpen((v) => !v)}
         type="button"
@@ -102,7 +103,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
           stroke="currentColor"
           viewBox="0 0 24 24"
         >
-          <title>{t('ui.notifications.title', 'Notifications')}</title>
+          <title>{t("ui.notifications.title", "Notifications")}</title>
           <path
             d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V4a2 2 0 10-4 0v1.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
             strokeLinecap="round"
@@ -119,14 +120,14 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
 
       {open && (
         <div
-          aria-label={t('ui.notifications.list', 'Notifications list')}
+          aria-label={t("ui.notifications.list", "Notifications list")}
           className="absolute top-full right-0 z-50 mt-2 w-80 max-w-[90vw] rounded-md bg-white py-2 shadow-lg ring-1 ring-black ring-opacity-5"
           role="menu"
         >
           <div className="px-4 pt-1 pb-2">
             <div className="flex items-center justify-between">
               <span className="font-medium text-gray-900 text-sm">
-                {t('common.notifications.title', 'Notifications')}
+                {t("common.notifications.title", "Notifications")}
               </span>
               <button
                 className="rounded px-2 py-1 text-gray-600 text-xs hover:bg-gray-100"
@@ -134,14 +135,14 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
                 onClick={markAllAsRead}
                 type="button"
               >
-                {t('ui.notifications.markAllAsRead', 'Mark all as read')}
+                {t("ui.notifications.markAllAsRead", "Mark all as read")}
               </button>
             </div>
           </div>
           <div className="max-h-96 overflow-auto">
             {items.length === 0 && (
               <div className="px-4 py-6 text-center text-gray-500 text-sm">
-                {t('common.notifications.noNotifications', 'No notifications')}
+                {t("common.notifications.noNotifications", "No notifications")}
               </div>
             )}
             {items.map((n) => (
@@ -153,7 +154,7 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
               >
                 <span
                   aria-hidden
-                  className={`mt-1 inline-block h-2 w-2 rounded-full ${n.read ? 'bg-gray-300' : 'bg-blue-600'}`}
+                  className={`mt-1 inline-block h-2 w-2 rounded-full ${n.read ? "bg-gray-300" : "bg-blue-600"}`}
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between">
@@ -162,7 +163,9 @@ export function NotificationsBell({ className = '' }: NotificationsBellProps) {
                     </span>
                     <span className="text-gray-400 text-xs">
                       {/* Firestore Timestamp compatible */}
-                      {n.created_at ? dayjs(n.created_at).format('DD.MM.YYYY HH:mm') : ''}
+                      {n.created_at
+                        ? dayjs(n.created_at).format("DD.MM.YYYY HH:mm")
+                        : ""}
                     </span>
                   </div>
                   <p className="truncate text-gray-600 text-sm">{n.message}</p>

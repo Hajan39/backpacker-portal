@@ -1,64 +1,56 @@
-import type { ReactNode } from 'react';
-import { generateId } from '@/utils/utils';
+import type { ReactNode } from "react";
+import { generateId } from "@/utils/utils";
 
 type SkeletonProps = {
   className?: string;
   children?: ReactNode;
 };
 
-const Skeleton: React.FC<SkeletonProps> = ({ className = '', children }) => {
-  return (
-    <div className={`animate-pulse rounded bg-primary-100 ${className}`}>
-      {children}
-    </div>
-  );
-};
+const Skeleton: React.FC<SkeletonProps> = ({ className = "", children }) => (
+  <div className={`animate-pulse rounded bg-primary-100 ${className}`}>
+    {children}
+  </div>
+);
 
 export const SkeletonText: React.FC<{ lines?: number; className?: string }> = ({
   lines = 1,
-  className = '',
-}) => {
-  return (
-    <div className={`space-y-2 ${className}`}>
-      {Array.from({ length: lines }).map((_, index) => (
-        <Skeleton
-          className={`h-4 ${index === lines - 1 ? 'w-3/4' : 'w-full'}`}
-          key={`skeleton-text-${generateId()}`}
-        />
-      ))}
-    </div>
-  );
-};
+  className = "",
+}) => (
+  <div className={`space-y-2 ${className}`}>
+    {Array.from({ length: lines }).map((_, index) => (
+      <Skeleton
+        className={`h-4 ${index === lines - 1 ? "w-3/4" : "w-full"}`}
+        key={`skeleton-text-${generateId()}`}
+      />
+    ))}
+  </div>
+);
 
 export const SkeletonImage: React.FC<{ className?: string }> = ({
-  className = '',
-}) => {
-  return <Skeleton className={`aspect-video ${className}`} />;
-};
+  className = "",
+}) => <Skeleton className={`aspect-video ${className}`} />;
 
 export const SkeletonCard: React.FC<{ className?: string }> = ({
-  className = '',
-}) => {
-  return (
-    <div className={`space-y-3 p-4 ${className}`}>
-      <SkeletonImage />
-      <SkeletonText lines={2} />
-      <div className="flex space-x-2">
-        <Skeleton className="h-6 w-16" />
-        <Skeleton className="h-6 w-20" />
-      </div>
+  className = "",
+}) => (
+  <div className={`space-y-3 p-4 ${className}`}>
+    <SkeletonImage />
+    <SkeletonText lines={2} />
+    <div className="flex space-x-2">
+      <Skeleton className="h-6 w-16" />
+      <Skeleton className="h-6 w-20" />
     </div>
-  );
-};
+  </div>
+);
 
 export const SkeletonAvatar: React.FC<{
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   className?: string;
-}> = ({ size = 'md', className = '' }) => {
+}> = ({ size = "md", className = "" }) => {
   const sizeClasses = {
-    sm: 'w-8 h-8',
-    md: 'w-12 h-12',
-    lg: 'w-16 h-16',
+    sm: "w-8 h-8",
+    md: "w-12 h-12",
+    lg: "w-16 h-16",
   };
 
   return (
@@ -67,22 +59,18 @@ export const SkeletonAvatar: React.FC<{
 };
 
 export const SkeletonButton: React.FC<{ className?: string }> = ({
-  className = '',
-}) => {
-  return <Skeleton className={`h-10 w-24 ${className}`} />;
-};
+  className = "",
+}) => <Skeleton className={`h-10 w-24 ${className}`} />;
 
 export const SkeletonInput: React.FC<{ className?: string }> = ({
-  className = '',
-}) => {
-  return <Skeleton className={`h-10 w-full ${className}`} />;
-};
+  className = "",
+}) => <Skeleton className={`h-10 w-full ${className}`} />;
 
 export const SkeletonTable: React.FC<{
   rows?: number;
   columns?: number;
   className?: string;
-}> = ({ rows = 5, columns = 4, className = '' }) => {
+}> = ({ rows = 5, columns = 4, className = "" }) => {
   return (
     <div className={`space-y-2 ${className}`}>
       {/* Header */}

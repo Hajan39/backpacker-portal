@@ -1,8 +1,8 @@
-import { cn } from '@lib/utils';
-import { createFormHook, createFormHookContexts } from '@tanstack/react-form';
-import { Label } from '@ui/label';
-import type { ComponentProps } from 'react';
-import { useId } from 'react';
+import { cn } from "@lib/utils";
+import { createFormHook, createFormHookContexts } from "@tanstack/react-form";
+import { Label } from "@ui/label";
+import type { ComponentProps } from "react";
+import { useId } from "react";
 
 // Create form contexts
 export const { fieldContext, formContext, useFieldContext, useFormContext } =
@@ -22,7 +22,7 @@ function TextField({
   error?: string;
   helperText?: string;
   className?: string;
-} & Omit<ComponentProps<'input'>, 'name'>) {
+} & Omit<ComponentProps<"input">, "name">) {
   const field = useFieldContext<string>();
   const inputId = useId();
   const finalId = props.id || inputId;
@@ -41,14 +41,14 @@ function TextField({
       <input
         aria-describedby={
           displayError || helperText
-            ? `${finalId}-${displayError ? 'error' : 'description'}`
+            ? `${finalId}-${displayError ? "error" : "description"}`
             : undefined
         }
-        aria-invalid={displayError ? 'true' : 'false'}
+        aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          'flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs outline-none transition-[color,box-shadow] selection:bg-primary selection:text-primary-foreground file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30',
+          "flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs outline-none transition-[color,box-shadow] selection:bg-primary selection:text-primary-foreground file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30",
           displayError &&
-            'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50',
+            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
           className
         )}
         id={finalId}
@@ -88,7 +88,7 @@ function Textarea({
   error?: string;
   helperText?: string;
   className?: string;
-} & Omit<ComponentProps<'textarea'>, 'name'>) {
+} & Omit<ComponentProps<"textarea">, "name">) {
   const field = useFieldContext<string>();
   const textareaId = useId();
   const finalId = props.id || textareaId;
@@ -107,14 +107,14 @@ function Textarea({
       <textarea
         aria-describedby={
           displayError || helperText
-            ? `${finalId}-${displayError ? 'error' : 'description'}`
+            ? `${finalId}-${displayError ? "error" : "description"}`
             : undefined
         }
-        aria-invalid={displayError ? 'true' : 'false'}
+        aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          'w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500',
+          "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500",
           displayError &&
-            'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50',
+            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
           className
         )}
         id={finalId}
@@ -156,7 +156,7 @@ function Select({
   error?: string;
   helperText?: string;
   className?: string;
-} & Omit<ComponentProps<'select'>, 'name'>) {
+} & Omit<ComponentProps<"select">, "name">) {
   const field = useFieldContext<string>();
   const selectId = useId();
   const finalId = props.id || selectId;
@@ -175,14 +175,14 @@ function Select({
       <select
         aria-describedby={
           displayError || helperText
-            ? `${finalId}-${displayError ? 'error' : 'description'}`
+            ? `${finalId}-${displayError ? "error" : "description"}`
             : undefined
         }
-        aria-invalid={displayError ? 'true' : 'false'}
+        aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          'w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500',
+          "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500",
           displayError &&
-            'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50',
+            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
           className
         )}
         id={finalId}
@@ -228,7 +228,7 @@ function Checkbox({
   error?: string;
   helperText?: string;
   className?: string;
-} & Omit<ComponentProps<'input'>, 'name' | 'type'>) {
+} & Omit<ComponentProps<"input">, "name" | "type">) {
   const field = useFieldContext<boolean>();
   const checkboxId = useId();
   const finalId = props.id || checkboxId;
@@ -243,14 +243,14 @@ function Checkbox({
         <input
           aria-describedby={
             displayError || helperText
-              ? `${finalId}-${displayError ? 'error' : 'description'}`
+              ? `${finalId}-${displayError ? "error" : "description"}`
               : undefined
           }
-          aria-invalid={displayError ? 'true' : 'false'}
+          aria-invalid={displayError ? "true" : "false"}
           checked={field.state.value}
           className={cn(
-            'h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500',
-            displayError && 'border-red-500 focus:ring-red-500',
+            "h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500",
+            displayError && "border-red-500 focus:ring-red-500",
             className
           )}
           id={finalId}
@@ -294,7 +294,7 @@ function ImagesUpload({
   helperText,
   className,
   maxFiles = 5,
-  accept = 'image/*',
+  accept = "image/*",
   ...props
 }: {
   name: string;
@@ -304,7 +304,7 @@ function ImagesUpload({
   className?: string;
   maxFiles?: number;
   accept?: string;
-} & Omit<ComponentProps<'input'>, 'name' | 'type' | 'multiple'>) {
+} & Omit<ComponentProps<"input">, "name" | "type" | "multiple">) {
   const field = useFieldContext<File[]>();
   const inputId = useId();
   const finalId = props.id || inputId;
@@ -324,14 +324,14 @@ function ImagesUpload({
         accept={accept}
         aria-describedby={
           displayError || helperText
-            ? `${finalId}-${displayError ? 'error' : 'description'}`
+            ? `${finalId}-${displayError ? "error" : "description"}`
             : undefined
         }
-        aria-invalid={displayError ? 'true' : 'false'}
+        aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          'block w-full text-gray-600 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary-600 file:px-3 file:py-2 file:text-white hover:file:bg-primary-700',
+          "block w-full text-gray-600 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary-600 file:px-3 file:py-2 file:text-white hover:file:bg-primary-700",
           displayError &&
-            'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50',
+            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
           className
         )}
         id={finalId}
@@ -380,7 +380,7 @@ function TagsInput({
   placeholder?: string;
   onAddTag?: (tag: string) => void;
   onRemoveTag?: (tag: string) => void;
-} & Omit<ComponentProps<'input'>, 'name' | 'type'>) {
+} & Omit<ComponentProps<"input">, "name" | "type">) {
   const field = useFieldContext<string[]>();
   const inputId = useId();
   const finalId = props.id || inputId;
@@ -390,14 +390,14 @@ function TagsInput({
   const displayError = error || fieldError;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       e.preventDefault();
       const value = e.currentTarget.value.trim();
       if (value && !field.state.value?.includes(value)) {
         const newTags = [...(field.state.value ?? []), value];
         field.handleChange(newTags);
         onAddTag?.(value);
-        e.currentTarget.value = '';
+        e.currentTarget.value = "";
       }
     }
   };
@@ -419,14 +419,14 @@ function TagsInput({
       <input
         aria-describedby={
           displayError || helperText
-            ? `${finalId}-${displayError ? 'error' : 'description'}`
+            ? `${finalId}-${displayError ? "error" : "description"}`
             : undefined
         }
-        aria-invalid={displayError ? 'true' : 'false'}
+        aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          'w-full rounded-md border border-primary-300 px-3 py-2 shadow-sm hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500',
+          "w-full rounded-md border border-primary-300 px-3 py-2 shadow-sm hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500",
           displayError &&
-            'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50',
+            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
           className
         )}
         id={finalId}
@@ -477,18 +477,18 @@ function Button({
   children,
   className,
   onClick,
-  type = 'button',
+  type = "button",
   ...props
 }: {
   children?: React.ReactNode;
   className?: string;
   onClick?: () => void;
-  type?: 'button' | 'submit' | 'reset';
-} & Omit<ComponentProps<'button'>, 'type' | 'onClick'>) {
+  type?: "button" | "submit" | "reset";
+} & Omit<ComponentProps<"button">, "type" | "onClick">) {
   return (
     <button
       className={cn(
-        'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border bg-background px-4 py-2 font-medium text-sm shadow-xs outline-none transition-all hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
+        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border bg-background px-4 py-2 font-medium text-sm shadow-xs outline-none transition-all hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
         className
       )}
       onClick={onClick}
@@ -509,18 +509,18 @@ function SubmitButton({
   children?: React.ReactNode;
   className?: string;
   loading?: boolean;
-} & Omit<ComponentProps<'button'>, 'type'>) {
+} & Omit<ComponentProps<"button">, "type">) {
   return (
     <button
       className={cn(
-        'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm shadow-xs outline-none transition-all hover:bg-primary/90 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
+        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm shadow-xs outline-none transition-all hover:bg-primary/90 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
         className
       )}
       disabled={loading}
       type="submit"
       {...props}
     >
-      {loading ? 'Submitting...' : children}
+      {loading ? "Submitting..." : children}
     </button>
   );
 }
@@ -534,11 +534,11 @@ function CancelButton({
   children?: React.ReactNode;
   onClick?: () => void;
   className?: string;
-} & Omit<ComponentProps<'button'>, 'type' | 'onClick'>) {
+} & Omit<ComponentProps<"button">, "type" | "onClick">) {
   return (
     <button
       className={cn(
-        'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border bg-background px-4 py-2 font-medium text-sm shadow-xs outline-none transition-all hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
+        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border bg-background px-4 py-2 font-medium text-sm shadow-xs outline-none transition-all hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         className
       )}
       onClick={onClick}

@@ -1,12 +1,12 @@
-import type React from 'react';
-import type { BreadcrumbItem } from './breadcrumbs';
-import { Breadcrumbs } from './breadcrumbs';
-import type { SEOHeadProps } from './seo-head';
-import { SEOHead } from './seo-head';
+import type React from "react";
+import type { BreadcrumbItem } from "./breadcrumbs";
+import { Breadcrumbs } from "./breadcrumbs";
+import type { SEOHeadProps } from "./seo-head";
+import { SEOHead } from "./seo-head";
 import {
   OrganizationStructuredData,
   WebsiteStructuredData,
-} from './structured-data';
+} from "./structured-data";
 
 export type SEOWrapperProps = SEOHeadProps & {
   children: React.ReactNode;
@@ -21,7 +21,7 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
   breadcrumbs,
   showOrganizationData = true,
   showWebsiteData = true,
-  className = '',
+  className = "",
   ...seoProps
 }) => {
   return (
@@ -56,28 +56,28 @@ export const JobsPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Find Travel Jobs',
-  description = 'Discover amazing travel jobs and work opportunities around the world. Perfect for backpackers and digital nomads.',
+  title = "Find Travel Jobs",
+  description = "Discover amazing travel jobs and work opportunities around the world. Perfect for backpackers and digital nomads.",
   keywords = [
-    'travel jobs',
-    'backpacker jobs',
-    'work abroad',
-    'digital nomad',
-    'seasonal work',
+    "travel jobs",
+    "backpacker jobs",
+    "work abroad",
+    "digital nomad",
+    "seasonal work",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Jobs', url: '/marketplace/jobs', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Jobs", url: "/marketplace/jobs", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const MarketplacePageSEO: React.FC<{
   children: React.ReactNode;
@@ -86,29 +86,33 @@ export const MarketplacePageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Backpacker Marketplace',
-  description = 'Browse vehicles, gear, and equipment for sale. Find everything you need for your backpacking adventures.',
+  title = "Backpacker Marketplace",
+  description = "Browse vehicles, gear, and equipment for sale. Find everything you need for your backpacking adventures.",
   keywords = [
-    'marketplace',
-    'travel gear',
-    'backpacking equipment',
-    'travel vehicles',
-    'buy sell',
-    'travel items',
+    "marketplace",
+    "travel gear",
+    "backpacking equipment",
+    "travel vehicles",
+    "buy sell",
+    "travel items",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Marketplace', url: '/marketplace/listings', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      {
+        name: "Marketplace",
+        url: "/marketplace/listings",
+        isCurrentPage: true,
+      },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const VehiclesPageSEO: React.FC<{
   children: React.ReactNode;
@@ -117,22 +121,22 @@ export const VehiclesPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Buy & Sell Travel Vehicles',
-  description = 'Find the perfect vehicle for your travels. Buy and sell camper vans, cars, and motorcycles from fellow travelers.',
-  keywords = ['travel vehicles', 'camper van', 'motorcycle', 'car', 'buy sell'],
+  title = "Buy & Sell Travel Vehicles",
+  description = "Find the perfect vehicle for your travels. Buy and sell camper vans, cars, and motorcycles from fellow travelers.",
+  keywords = ["travel vehicles", "camper van", "motorcycle", "car", "buy sell"],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Vehicles', url: '/marketplace/vehicles', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Vehicles", url: "/marketplace/vehicles", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const CommunityPageSEO: React.FC<{
   children: React.ReactNode;
@@ -141,27 +145,27 @@ export const CommunityPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Travel Community',
-  description = 'Connect with fellow travelers, share experiences, and find travel companions in our global community.',
+  title = "Travel Community",
+  description = "Connect with fellow travelers, share experiences, and find travel companions in our global community.",
   keywords = [
-    'travel community',
-    'backpackers',
-    'travel companions',
-    'travel tips',
+    "travel community",
+    "backpackers",
+    "travel companions",
+    "travel tips",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Community', url: '/community', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Community", url: "/community", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const AboutPageSEO: React.FC<{
   children: React.ReactNode;
@@ -170,20 +174,20 @@ export const AboutPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'About Backpacker Portal',
-  description = 'Learn about our mission to connect travelers worldwide through jobs, vehicles, and community. Built by backpackers, for backpackers.',
-  keywords = ['about us', 'mission', 'travel platform', 'backpacker community'],
+  title = "About Backpacker Portal",
+  description = "Learn about our mission to connect travelers worldwide through jobs, vehicles, and community. Built by backpackers, for backpackers.",
+  keywords = ["about us", "mission", "travel platform", "backpacker community"],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[{ name: 'About', url: '/about', isCurrentPage: true }]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[{ name: "About", url: "/about", isCurrentPage: true }]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const ContactPageSEO: React.FC<{
   children: React.ReactNode;
@@ -192,20 +196,20 @@ export const ContactPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Contact Us',
+  title = "Contact Us",
   description = "Get in touch with the Backpacker Portal team. We're here to help with any questions about jobs, vehicles, or community features.",
-  keywords = ['contact', 'support', 'help', 'customer service'],
+  keywords = ["contact", "support", "help", "customer service"],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[{ name: 'Contact', url: '/contact', isCurrentPage: true }]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[{ name: "Contact", url: "/contact", isCurrentPage: true }]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const FAQPageSEO: React.FC<{
   children: React.ReactNode;
@@ -214,20 +218,20 @@ export const FAQPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Frequently Asked Questions',
-  description = 'Find answers to common questions about Backpacker Portal, including platform usage, safety, and upcoming features.',
-  keywords = ['FAQ', 'help', 'support', 'questions', 'answers'],
+  title = "Frequently Asked Questions",
+  description = "Find answers to common questions about Backpacker Portal, including platform usage, safety, and upcoming features.",
+  keywords = ["FAQ", "help", "support", "questions", "answers"],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[{ name: 'FAQ', url: '/faq', isCurrentPage: true }]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[{ name: "FAQ", url: "/faq", isCurrentPage: true }]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const HelpPageSEO: React.FC<{
   children: React.ReactNode;
@@ -236,20 +240,20 @@ export const HelpPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Help & Support',
-  description = 'Get help with using Backpacker Portal. Find guides, tutorials, and answers to common questions about jobs, vehicles, and community features.',
-  keywords = ['help', 'support', 'guides', 'tutorials', 'how to'],
+  title = "Help & Support",
+  description = "Get help with using Backpacker Portal. Find guides, tutorials, and answers to common questions about jobs, vehicles, and community features.",
+  keywords = ["help", "support", "guides", "tutorials", "how to"],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[{ name: 'Help', url: '/help', isCurrentPage: true }]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[{ name: "Help", url: "/help", isCurrentPage: true }]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const PrivacyPolicyPageSEO: React.FC<{
   children: React.ReactNode;
@@ -258,32 +262,32 @@ export const PrivacyPolicyPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Privacy Policy',
-  description = 'Learn about how Backpacker Portal collects, uses, and protects your personal data. Our commitment to privacy and data protection.',
+  title = "Privacy Policy",
+  description = "Learn about how Backpacker Portal collects, uses, and protects your personal data. Our commitment to privacy and data protection.",
   keywords = [
-    'privacy policy',
-    'data protection',
-    'GDPR',
-    'personal data',
-    'privacy',
+    "privacy policy",
+    "data protection",
+    "GDPR",
+    "personal data",
+    "privacy",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        {
-          name: 'Privacy Policy',
-          url: '/legal/privacy-policy',
-          isCurrentPage: true,
-        },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      {
+        name: "Privacy Policy",
+        url: "/legal/privacy-policy",
+        isCurrentPage: true,
+      },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const TermsOfServicePageSEO: React.FC<{
   children: React.ReactNode;
@@ -292,32 +296,32 @@ export const TermsOfServicePageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Terms of Service',
-  description = 'Read the terms and conditions for using Backpacker Portal. User obligations, prohibited activities, and platform rules.',
+  title = "Terms of Service",
+  description = "Read the terms and conditions for using Backpacker Portal. User obligations, prohibited activities, and platform rules.",
   keywords = [
-    'terms of service',
-    'terms and conditions',
-    'user agreement',
-    'platform rules',
-    'legal',
+    "terms of service",
+    "terms and conditions",
+    "user agreement",
+    "platform rules",
+    "legal",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        {
-          name: 'Terms of Service',
-          url: '/legal/terms-of-service',
-          isCurrentPage: true,
-        },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      {
+        name: "Terms of Service",
+        url: "/legal/terms-of-service",
+        isCurrentPage: true,
+      },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const CookiesPageSEO: React.FC<{
   children: React.ReactNode;
@@ -326,28 +330,28 @@ export const CookiesPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Cookie Policy',
-  description = 'Learn about how Backpacker Portal uses cookies to improve your experience. Essential, analytics, and marketing cookies explained.',
+  title = "Cookie Policy",
+  description = "Learn about how Backpacker Portal uses cookies to improve your experience. Essential, analytics, and marketing cookies explained.",
   keywords = [
-    'cookie policy',
-    'cookies',
-    'privacy',
-    'data collection',
-    'web tracking',
+    "cookie policy",
+    "cookies",
+    "privacy",
+    "data collection",
+    "web tracking",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Cookie Policy', url: '/legal/cookies', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Cookie Policy", url: "/legal/cookies", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const FeedbackPageSEO: React.FC<{
   children: React.ReactNode;
@@ -356,26 +360,26 @@ export const FeedbackPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Community Feedback',
-  description = 'Share your ideas, report bugs, and help improve Backpacker Portal. Your feedback drives our development priorities.',
+  title = "Community Feedback",
+  description = "Share your ideas, report bugs, and help improve Backpacker Portal. Your feedback drives our development priorities.",
   keywords = [
-    'feedback',
-    'community',
-    'bug report',
-    'feature request',
-    'improvement',
+    "feedback",
+    "community",
+    "bug report",
+    "feature request",
+    "improvement",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[{ name: 'Feedback', url: '/feedback', isCurrentPage: true }]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[{ name: "Feedback", url: "/feedback", isCurrentPage: true }]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const CreateJobPageSEO: React.FC<{
   children: React.ReactNode;
@@ -384,33 +388,33 @@ export const CreateJobPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Create Job Offer',
-  description = 'Post a new job offer on Backpacker Portal. Reach travelers looking for work opportunities worldwide.',
+  title = "Create Job Offer",
+  description = "Post a new job offer on Backpacker Portal. Reach travelers looking for work opportunities worldwide.",
   keywords = [
-    'create job',
-    'post job',
-    'job offer',
-    'hire travelers',
-    'work abroad',
+    "create job",
+    "post job",
+    "job offer",
+    "hire travelers",
+    "work abroad",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Jobs', url: '/marketplace/jobs', isCurrentPage: false },
-        {
-          name: 'Create Job',
-          url: '/me/jobs/create',
-          isCurrentPage: true,
-        },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Jobs", url: "/marketplace/jobs", isCurrentPage: false },
+      {
+        name: "Create Job",
+        url: "/me/jobs/create",
+        isCurrentPage: true,
+      },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const CreateVehiclePageSEO: React.FC<{
   children: React.ReactNode;
@@ -419,33 +423,33 @@ export const CreateVehiclePageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Create Vehicle Listing',
-  description = 'List your vehicle for sale on Backpacker Portal. Connect with travelers looking for transportation.',
+  title = "Create Vehicle Listing",
+  description = "List your vehicle for sale on Backpacker Portal. Connect with travelers looking for transportation.",
   keywords = [
-    'create vehicle',
-    'sell vehicle',
-    'vehicle listing',
-    'travel vehicle',
-    'camper van',
+    "create vehicle",
+    "sell vehicle",
+    "vehicle listing",
+    "travel vehicle",
+    "camper van",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Vehicles', url: '/marketplace/vehicles', isCurrentPage: false },
-        {
-          name: 'Create Vehicle',
-          url: '/marketplace/vehicles/create',
-          isCurrentPage: true,
-        },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Vehicles", url: "/marketplace/vehicles", isCurrentPage: false },
+      {
+        name: "Create Vehicle",
+        url: "/marketplace/vehicles/create",
+        isCurrentPage: true,
+      },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const MyJobsPageSEO: React.FC<{
   children: React.ReactNode;
@@ -454,29 +458,29 @@ export const MyJobsPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'My Job Offers',
-  description = 'Manage your job offers on Backpacker Portal. View, edit, and track your posted job listings.',
+  title = "My Job Offers",
+  description = "Manage your job offers on Backpacker Portal. View, edit, and track your posted job listings.",
   keywords = [
-    'my jobs',
-    'job management',
-    'posted jobs',
-    'job offers',
-    'job listings',
+    "my jobs",
+    "job management",
+    "posted jobs",
+    "job offers",
+    "job listings",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Jobs', url: '/marketplace/jobs', isCurrentPage: false },
-        { name: 'My Jobs', url: '/marketplace/jobs/my', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Jobs", url: "/marketplace/jobs", isCurrentPage: false },
+      { name: "My Jobs", url: "/marketplace/jobs/my", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const MyVehiclesPageSEO: React.FC<{
   children: React.ReactNode;
@@ -485,33 +489,33 @@ export const MyVehiclesPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'My Vehicles',
-  description = 'Manage your vehicles on Backpacker Portal. View, edit, and control visibility of your vehicle listings.',
+  title = "My Vehicles",
+  description = "Manage your vehicles on Backpacker Portal. View, edit, and control visibility of your vehicle listings.",
   keywords = [
-    'my vehicles',
-    'vehicle management',
-    'vehicle listings',
-    'vehicle visibility',
-    'vehicle control',
+    "my vehicles",
+    "vehicle management",
+    "vehicle listings",
+    "vehicle visibility",
+    "vehicle control",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Vehicles', url: '/marketplace/vehicles', isCurrentPage: false },
-        {
-          name: 'My Vehicles',
-          url: '/marketplace/vehicles/my',
-          isCurrentPage: true,
-        },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Vehicles", url: "/marketplace/vehicles", isCurrentPage: false },
+      {
+        name: "My Vehicles",
+        url: "/marketplace/vehicles/my",
+        isCurrentPage: true,
+      },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const MyTravelPlansPageSEO: React.FC<{
   children: React.ReactNode;
@@ -520,29 +524,29 @@ export const MyTravelPlansPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'My Travel Plans',
-  description = 'Manage your travel plans on Backpacker Portal. View, edit, and organize your travel itineraries.',
+  title = "My Travel Plans",
+  description = "Manage your travel plans on Backpacker Portal. View, edit, and organize your travel itineraries.",
   keywords = [
-    'my travel plans',
-    'travel management',
-    'travel itineraries',
-    'travel planning',
-    'trip organization',
+    "my travel plans",
+    "travel management",
+    "travel itineraries",
+    "travel planning",
+    "trip organization",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Travel', url: '/travel', isCurrentPage: false },
-        { name: 'My Travel Plans', url: '/me/travel', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Travel", url: "/travel", isCurrentPage: false },
+      { name: "My Travel Plans", url: "/me/travel", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const ProfilePageSEO: React.FC<{
   children: React.ReactNode;
@@ -551,28 +555,28 @@ export const ProfilePageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Profile',
-  description = 'Manage your profile on Backpacker Portal. Update your information, preferences, and account settings.',
+  title = "Profile",
+  description = "Manage your profile on Backpacker Portal. Update your information, preferences, and account settings.",
   keywords = [
-    'profile',
-    'user profile',
-    'account settings',
-    'user preferences',
-    'profile management',
+    "profile",
+    "user profile",
+    "account settings",
+    "user preferences",
+    "profile management",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Profile', url: '/user/profile', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Profile", url: "/user/profile", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const SettingsPageSEO: React.FC<{
   children: React.ReactNode;
@@ -581,30 +585,30 @@ export const SettingsPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Settings',
-  description = 'Manage your account settings and preferences on Backpacker Portal. Customize notifications, privacy, and account options.',
+  title = "Settings",
+  description = "Manage your account settings and preferences on Backpacker Portal. Customize notifications, privacy, and account options.",
   keywords = [
-    'settings',
-    'account settings',
-    'user preferences',
-    'notifications',
-    'privacy settings',
-    'account options',
+    "settings",
+    "account settings",
+    "user preferences",
+    "notifications",
+    "privacy settings",
+    "account options",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Profile', url: '/me/profile', isCurrentPage: false },
-        { name: 'Settings', url: '/me/settings', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Profile", url: "/me/profile", isCurrentPage: false },
+      { name: "Settings", url: "/me/settings", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const MessagesPageSEO: React.FC<{
   children: React.ReactNode;
@@ -613,29 +617,29 @@ export const MessagesPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Messages',
-  description = 'Communicate with other users, workers, and vehicle sellers on Backpacker Portal. Send and receive messages in real-time.',
+  title = "Messages",
+  description = "Communicate with other users, workers, and vehicle sellers on Backpacker Portal. Send and receive messages in real-time.",
   keywords = [
-    'messages',
-    'messaging',
-    'communication',
-    'chat',
-    'conversations',
-    'user communication',
+    "messages",
+    "messaging",
+    "communication",
+    "chat",
+    "conversations",
+    "user communication",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Messages', url: '/me/messages', isCurrentPage: true },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Messages", url: "/me/messages", isCurrentPage: true },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const TravelPageSEO: React.FC<{
   children: React.ReactNode;
@@ -644,28 +648,28 @@ export const TravelPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Travel Planning',
-  description = 'Plan your backpacking adventures on Backpacker Portal. Create, share, and discover travel plans with other travelers.',
+  title = "Travel Planning",
+  description = "Plan your backpacking adventures on Backpacker Portal. Create, share, and discover travel plans with other travelers.",
   keywords = [
-    'travel planning',
-    'backpacking',
-    'adventures',
-    'travel plans',
-    'destinations',
-    'trip planning',
-    'travel community',
+    "travel planning",
+    "backpacking",
+    "adventures",
+    "travel plans",
+    "destinations",
+    "trip planning",
+    "travel community",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[{ name: 'Travel', url: '/travel', isCurrentPage: true }]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[{ name: "Travel", url: "/travel", isCurrentPage: true }]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
 
 export const CreateTravelPlanPageSEO: React.FC<{
   children: React.ReactNode;
@@ -674,31 +678,31 @@ export const CreateTravelPlanPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = 'Create Travel Plan',
-  description = 'Create a new travel plan on Backpacker Portal. Plan your backpacking adventure and share it with fellow travelers.',
+  title = "Create Travel Plan",
+  description = "Create a new travel plan on Backpacker Portal. Plan your backpacking adventure and share it with fellow travelers.",
   keywords = [
-    'create travel plan',
-    'plan trip',
-    'backpacking adventure',
-    'travel planning',
-    'trip itinerary',
-    'travel destinations',
+    "create travel plan",
+    "plan trip",
+    "backpacking adventure",
+    "travel planning",
+    "trip itinerary",
+    "travel destinations",
   ],
 }) => (
-    <SEOWrapper
-      breadcrumbs={[
-        { name: 'Travel', url: '/travel', isCurrentPage: false },
-        {
-          name: 'Create Plan',
-          url: '/me/travel/create',
-          isCurrentPage: true,
-        },
-      ]}
-      description={description}
-      keywords={keywords}
-      ogType="website"
-      title={title}
-    >
-      {children}
-    </SEOWrapper>
-  );
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Travel", url: "/travel", isCurrentPage: false },
+      {
+        name: "Create Plan",
+        url: "/me/travel/create",
+        isCurrentPage: true,
+      },
+    ]}
+    description={description}
+    keywords={keywords}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);

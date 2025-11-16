@@ -6,8 +6,8 @@ export type ImageOptimizationOptions = {
   width?: number;
   height?: number;
   quality?: number;
-  format?: 'webp' | 'jpeg' | 'png';
-  fit?: 'cover' | 'contain' | 'fill' | 'inside' | 'outside';
+  format?: "webp" | "jpeg" | "png";
+  fit?: "cover" | "contain" | "fill" | "inside" | "outside";
 };
 
 /**
@@ -21,19 +21,19 @@ export const generateOptimizedImageUrl = (
 
   // Add optimization parameters
   if (options.width) {
-    url.searchParams.set('w', options.width.toString());
+    url.searchParams.set("w", options.width.toString());
   }
   if (options.height) {
-    url.searchParams.set('h', options.height.toString());
+    url.searchParams.set("h", options.height.toString());
   }
   if (options.quality) {
-    url.searchParams.set('q', options.quality.toString());
+    url.searchParams.set("q", options.quality.toString());
   }
   if (options.format) {
-    url.searchParams.set('f', options.format);
+    url.searchParams.set("f", options.format);
   }
   if (options.fit) {
-    url.searchParams.set('fit', options.fit);
+    url.searchParams.set("fit", options.fit);
   }
 
   return url.toString();
@@ -42,9 +42,8 @@ export const generateOptimizedImageUrl = (
 /**
  * Generate WebP version of image URL
  */
-export const generateWebpUrl = (originalUrl: string): string => {
-  return generateOptimizedImageUrl(originalUrl, { format: 'webp' });
-};
+export const generateWebpUrl = (originalUrl: string): string =>
+  generateOptimizedImageUrl(originalUrl, { format: "webp" });
 
 /**
  * Generate responsive image URLs for different screen sizes
@@ -52,11 +51,8 @@ export const generateWebpUrl = (originalUrl: string): string => {
 export const generateResponsiveImageUrls = (
   originalUrl: string,
   sizes: number[]
-): string[] => {
-  return sizes.map((size) =>
-    generateOptimizedImageUrl(originalUrl, { width: size })
-  );
-};
+): string[] =>
+  sizes.map((size) => generateOptimizedImageUrl(originalUrl, { width: size }));
 
 /**
  * Generate srcset string for responsive images
@@ -66,35 +62,34 @@ export const generateSrcSet = (
   sizes: number[]
 ): string => {
   const urls = generateResponsiveImageUrls(originalUrl, sizes);
-  return urls.map((url, index) => `${url} ${sizes[index]}w`).join(', ');
+  return urls.map((url, index) => `${url} ${sizes[index]}w`).join(", ");
 };
 
 /**
  * Check if WebP is supported by the browser
  */
 export const isWebPSupported = (): boolean => {
-  if (typeof window === 'undefined') {
+  if (typeof window === "undefined") {
     return false;
   }
 
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = 1;
   canvas.height = 1;
 
-  return canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+  return canvas.toDataURL("image/webp").indexOf("data:image/webp") === 0;
 };
 
 /**
  * Preload image for better performance
  */
-export const preloadImage = (src: string): Promise<void> => {
-  return new Promise((resolve, reject) => {
+export const preloadImage = (src: string): Promise<void> =>
+  new Promise((resolve, reject) => {
     const img = new window.Image();
     img.onload = () => resolve();
     img.onerror = reject;
     img.src = src;
   });
-};
 
 /**
  * Generate placeholder image URL
@@ -107,9 +102,9 @@ export const generatePlaceholderUrl = (
   const params = new URLSearchParams({
     w: width.toString(),
     h: height.toString(),
-    bg: 'f3f4f6',
-    text: text || 'Image',
-    color: '9ca9c1',
+    bg: "f3f4f6",
+    text: text || "Image",
+    color: "9ca9c1",
   });
 
   return `https://via.placeholder.com/${width}x${height}?${params.toString()}`;
@@ -142,8 +137,7 @@ export const calculateOptimalDimensions = (
  */
 export const generateImageSizes = (breakpoints: {
   [key: string]: number;
-}): string => {
-  return Object.entries(breakpoints)
+}): string =>
+  Object.entries(breakpoints)
     .map(([media, width]) => `${media} ${width}px`)
-    .join(', ');
-};
+    .join(", ");

@@ -1,9 +1,9 @@
-import type { ComponentProps } from 'react';
-import { lazy, Suspense } from 'react';
+import type { ComponentProps } from "react";
+import { lazy, Suspense } from "react";
 
 // Lazy load virtual components
-const VirtualListComponent = lazy(() => import('./virtual-list'));
-const VirtualGridComponent = lazy(() => import('./virtual-grid'));
+const VirtualListComponent = lazy(() => import("./virtual-list"));
+const VirtualGridComponent = lazy(() => import("./virtual-grid"));
 
 // Constants for magic numbers
 const SKELETON_ITEMS_COUNT = 10;
@@ -35,20 +35,16 @@ const VirtualGridSkeleton = () => (
 // Lazy wrapper components
 export const VirtualListLazy = (
   props: ComponentProps<typeof VirtualListComponent>
-) => {
-  return (
-    <Suspense fallback={<VirtualListSkeleton />}>
-      <VirtualListComponent {...props} />
-    </Suspense>
-  );
-};
+) => (
+  <Suspense fallback={<VirtualListSkeleton />}>
+    <VirtualListComponent {...props} />
+  </Suspense>
+);
 
 export const VirtualGridLazy = (
   props: ComponentProps<typeof VirtualGridComponent>
-) => {
-  return (
-    <Suspense fallback={<VirtualGridSkeleton />}>
-      <VirtualGridComponent {...props} />
-    </Suspense>
-  );
-};
+) => (
+  <Suspense fallback={<VirtualGridSkeleton />}>
+    <VirtualGridComponent {...props} />
+  </Suspense>
+);

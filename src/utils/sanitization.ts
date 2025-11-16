@@ -33,7 +33,7 @@ const EMBED_TAG_REGEX = /<embed\b[^<]*(?:(?!<\/embed>)<[^<]*)*<\/embed>/i;
  * Remove control characters from a string to avoid regex issues
  */
 function removeControlCharacters(input: string): string {
-  let result = '';
+  let result = "";
   for (let i = 0; i < input.length; i++) {
     const charCode = input.charCodeAt(i);
     // Allow printable characters (32-126) and some safe whitespace
@@ -53,21 +53,21 @@ function removeControlCharacters(input: string): string {
  * HTML entities mapping for safe text rendering
  */
 const HTML_ENTITIES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#x27;',
-  '/': '&#x2F;',
-  '`': '&#x60;',
-  '=': '&#x3D;',
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#x27;",
+  "/": "&#x2F;",
+  "`": "&#x60;",
+  "=": "&#x3D;",
 };
 
 /**
  * Escape HTML entities to prevent XSS
  */
 export function escapeHtml(text: string): string {
-  if (typeof text !== 'string') {
+  if (typeof text !== "string") {
     return String(text);
   }
 
@@ -86,8 +86,8 @@ export function sanitizeText(
     allowEmails?: boolean;
   } = {}
 ): string {
-  if (typeof input !== 'string') {
-    return '';
+  if (typeof input !== "string") {
+    return "";
   }
 
   const {
@@ -105,29 +105,29 @@ export function sanitizeText(
   // Remove script tags and dangerous patterns
   sanitized = sanitized.replace(
     /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,
-    ''
+    ""
   );
-  sanitized = sanitized.replace(/javascript:/gi, '');
-  sanitized = sanitized.replace(/on\w+\s*=/gi, '');
-  sanitized = sanitized.replace(/data:/gi, '');
-  sanitized = sanitized.replace(/vbscript:/gi, '');
-  sanitized = sanitized.replace(/expression\s*\(/gi, '');
-  sanitized = sanitized.replace(/eval\s*\(/gi, '');
+  sanitized = sanitized.replace(/javascript:/gi, "");
+  sanitized = sanitized.replace(/on\w+\s*=/gi, "");
+  sanitized = sanitized.replace(/data:/gi, "");
+  sanitized = sanitized.replace(/vbscript:/gi, "");
+  sanitized = sanitized.replace(/expression\s*\(/gi, "");
+  sanitized = sanitized.replace(/eval\s*\(/gi, "");
 
   // Remove HTML if not allowed
   if (!allowHtml) {
-    sanitized = sanitized.replace(HTML_TAG_REGEX, '');
+    sanitized = sanitized.replace(HTML_TAG_REGEX, "");
   }
 
   // Remove URLs if not allowed
   if (!allowUrls) {
-    sanitized = sanitized.replace(URL_REGEX, '');
-    sanitized = sanitized.replace(WWW_REGEX, '');
+    sanitized = sanitized.replace(URL_REGEX, "");
+    sanitized = sanitized.replace(WWW_REGEX, "");
   }
 
   // Remove emails if not allowed
   if (!allowEmails) {
-    sanitized = sanitized.replace(EMAIL_REGEX, '');
+    sanitized = sanitized.replace(EMAIL_REGEX, "");
   }
 
   // Limit length
@@ -142,18 +142,18 @@ export function sanitizeText(
  * Sanitize email input
  */
 export function sanitizeEmail(email: string): string {
-  if (typeof email !== 'string') {
-    return '';
+  if (typeof email !== "string") {
+    return "";
   }
 
   let sanitized = email.trim().toLowerCase();
 
   // Remove dangerous characters
-  sanitized = sanitized.replace(/[<>"'`]/g, '');
+  sanitized = sanitized.replace(/[<>"'`]/g, "");
 
   // Remove multiple dots and special patterns
-  sanitized = sanitized.replace(/\.{2,}/g, '.');
-  sanitized = sanitized.replace(/^\.+|\.+$/g, '');
+  sanitized = sanitized.replace(/\.{2,}/g, ".");
+  sanitized = sanitized.replace(/^\.+|\.+$/g, "");
 
   return sanitized;
 }
@@ -162,8 +162,8 @@ export function sanitizeEmail(email: string): string {
  * Sanitize URL input
  */
 export function sanitizeUrl(url: string): string {
-  if (typeof url !== 'string') {
-    return '';
+  if (typeof url !== "string") {
+    return "";
   }
 
   let sanitized = url.trim();
@@ -174,12 +174,12 @@ export function sanitizeUrl(url: string): string {
   }
 
   // Remove dangerous protocols
-  sanitized = sanitized.replace(/^(javascript|data|vbscript):/gi, '');
+  sanitized = sanitized.replace(/^(javascript|data|vbscript):/gi, "");
 
   // Remove script tags
   sanitized = sanitized.replace(
     /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,
-    ''
+    ""
   );
 
   return sanitized;
@@ -189,15 +189,15 @@ export function sanitizeUrl(url: string): string {
  * Sanitize numeric input
  */
 export function sanitizeNumber(input: string | number): number | null {
-  if (typeof input === 'number') {
+  if (typeof input === "number") {
     return Number.isFinite(input) ? input : null;
   }
 
-  if (typeof input !== 'string') {
+  if (typeof input !== "string") {
     return null;
   }
 
-  const cleaned = input.replace(/[^\d.-]/g, '');
+  const cleaned = input.replace(/[^\d.-]/g, "");
   const parsed = Number.parseFloat(cleaned);
 
   return Number.isFinite(parsed) ? parsed : null;
@@ -220,18 +220,18 @@ export function sanitizeInteger(input: string | number): number | null {
  * Sanitize phone number input
  */
 export function sanitizePhone(phone: string): string {
-  if (typeof phone !== 'string') {
-    return '';
+  if (typeof phone !== "string") {
+    return "";
   }
 
   // Keep only digits, spaces, dashes, parentheses, and plus sign
-  let sanitized = phone.replace(/[^\d\s\-()+]/g, '');
+  let sanitized = phone.replace(/[^\d\s\-()+]/g, "");
 
   // Remove multiple spaces
-  sanitized = sanitized.replace(/\s+/g, ' ');
+  sanitized = sanitized.replace(/\s+/g, " ");
 
   // Remove multiple dashes
-  sanitized = sanitized.replace(/-+/g, '-');
+  sanitized = sanitized.replace(/-+/g, "-");
 
   return sanitized.trim();
 }
@@ -240,22 +240,22 @@ export function sanitizePhone(phone: string): string {
  * Sanitize file name input
  */
 export function sanitizeFileName(fileName: string): string {
-  if (typeof fileName !== 'string') {
-    return '';
+  if (typeof fileName !== "string") {
+    return "";
   }
 
   let sanitized = fileName.trim();
 
   // Remove dangerous characters for file systems
-  sanitized = sanitized.replace(FILE_SYSTEM_CHARS_REGEX, '');
+  sanitized = sanitized.replace(FILE_SYSTEM_CHARS_REGEX, "");
   // Remove control characters
   sanitized = removeControlCharacters(sanitized);
 
   // Remove multiple dots (except file extension)
-  sanitized = sanitized.replace(/\.{2,}/g, '.');
+  sanitized = sanitized.replace(/\.{2,}/g, ".");
 
   // Remove leading/trailing dots
-  sanitized = sanitized.replace(/^\.+|\.+$/g, '');
+  sanitized = sanitized.replace(/^\.+|\.+$/g, "");
 
   return sanitized;
 }
@@ -269,7 +269,7 @@ export function sanitizeTags(tags: string[]): string[] {
   }
 
   return tags
-    .filter((tag) => typeof tag === 'string' && tag.trim().length > 0)
+    .filter((tag) => typeof tag === "string" && tag.trim().length > 0)
     .map((tag) => sanitizeText(tag.trim(), { maxLength: 50 }))
     .filter((tag) => tag.length > 0);
 }
@@ -289,7 +289,7 @@ export function sanitizeObject<T extends Record<string, unknown>>(
   const sanitized = { ...obj } as T;
 
   for (const [key, value] of Object.entries(sanitized)) {
-    if (typeof value === 'string') {
+    if (typeof value === "string") {
       (sanitized as Record<string, unknown>)[key] = sanitizeText(
         value,
         options
@@ -297,7 +297,7 @@ export function sanitizeObject<T extends Record<string, unknown>>(
     } else if (
       Array.isArray(value) &&
       value.length > 0 &&
-      typeof value[0] === 'string'
+      typeof value[0] === "string"
     ) {
       (sanitized as Record<string, unknown>)[key] = sanitizeTags(value);
     }
@@ -310,7 +310,7 @@ export function sanitizeObject<T extends Record<string, unknown>>(
  * Validate if input contains potentially dangerous content
  */
 export function containsDangerousContent(input: string): boolean {
-  if (typeof input !== 'string') {
+  if (typeof input !== "string") {
     return false;
   }
 
@@ -344,7 +344,7 @@ export function getSanitizationStats(input: string): {
 
   const dangerousPatterns: string[] = [];
   if (containsDangerousContent(original)) {
-    dangerousPatterns.push('dangerous_content_detected');
+    dangerousPatterns.push("dangerous_content_detected");
   }
 
   return {

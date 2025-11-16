@@ -4,7 +4,7 @@ import React, {
   useMemo,
   useRef,
   useState,
-} from 'react';
+} from "react";
 
 type VirtualGridOptions = {
   itemWidth: number;
@@ -115,8 +115,8 @@ export function useVirtualGrid<T>(
   useEffect(() => {
     const container = containerRef.current;
     if (container) {
-      container.addEventListener('scroll', handleScroll, { passive: true });
-      return () => container.removeEventListener('scroll', handleScroll);
+      container.addEventListener("scroll", handleScroll, { passive: true });
+      return () => container.removeEventListener("scroll", handleScroll);
     }
   }, [handleScroll]);
 
@@ -131,8 +131,8 @@ export function useVirtualGrid<T>(
       style: {
         width: containerWidth,
         height: containerHeight,
-        overflow: 'auto',
-        position: 'relative' as const,
+        overflow: "auto",
+        position: "relative" as const,
       },
     }),
     [containerWidth, containerHeight]
@@ -173,7 +173,7 @@ function VirtualGrid<T>({
   containerHeight,
   overscan = 2,
   renderItem,
-  className = '',
+  className = "",
   onScroll,
 }: VirtualGridProps<T>) {
   const { virtualItems, columnsCount, rowsCount, containerProps } =
@@ -203,14 +203,14 @@ function VirtualGrid<T>({
     <div {...containerProps} className={className} onScroll={handleScroll}>
       {/* Grid container with total size */}
       <div
-        style={{ width: totalWidth, height: totalHeight, position: 'relative' }}
+        style={{ width: totalWidth, height: totalHeight, position: "relative" }}
       >
         {/* Render only visible items */}
         {virtualItems.map(({ index, startX, startY, data, row, col }) => (
           <div
             key={index}
             style={{
-              position: 'absolute',
+              position: "absolute",
               left: startX,
               top: startY,
               width: itemWidth,

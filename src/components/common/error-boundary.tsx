@@ -1,5 +1,5 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { SentryUtils } from '@/settings/sentry';
+import { Component, type ErrorInfo, type ReactNode } from "react";
+import { SentryUtils } from "@/settings/sentry";
 
 type Props = {
   children: ReactNode;
@@ -39,7 +39,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
     // Log error to console in development
     if (import.meta.env.DEV) {
-      console.error('ErrorBoundary caught an error:', error, errorInfo);
+      console.error("ErrorBoundary caught an error:", error, errorInfo);
     }
 
     // Call custom error handler if provided
@@ -50,7 +50,7 @@ export class ErrorBoundary extends Component<Props, State> {
       SentryUtils.captureException(error, {
         errorInfo,
         componentStack: errorInfo.componentStack,
-        errorBoundary: 'GlobalErrorBoundary',
+        errorBoundary: "GlobalErrorBoundary",
       });
     }
   }
@@ -86,14 +86,14 @@ export class ErrorBoundary extends Component<Props, State> {
 
               <h1 className="mb-2 font-semibold text-gray-900 text-xl">
                 {this.getTranslation(
-                  'error.boundary.title',
-                  'Oops! Something went wrong'
+                  "error.boundary.title",
+                  "Oops! Something went wrong"
                 )}
               </h1>
 
               <p className="mb-4 text-gray-600">
                 {this.getTranslation(
-                  'error.boundary.message',
+                  "error.boundary.message",
                   "We're sorry, but something unexpected happened. Please try refreshing the page."
                 )}
               </p>
@@ -102,27 +102,27 @@ export class ErrorBoundary extends Component<Props, State> {
                 <details className="text-left">
                   <summary className="mb-2 cursor-pointer text-danger-600 text-sm hover:text-danger-800">
                     {this.getTranslation(
-                      'error.boundary.detailsTitle',
-                      'Error Details (Development)'
+                      "error.boundary.detailsTitle",
+                      "Error Details (Development)"
                     )}
                   </summary>
                   <div className="overflow-auto rounded bg-gray-100 p-3 font-mono text-gray-800 text-xs">
                     <div className="mb-2">
                       <strong>
                         {this.getTranslation(
-                          'error.boundary.errorLabel',
-                          'Error'
+                          "error.boundary.errorLabel",
+                          "Error"
                         )}
                         :
-                      </strong>{' '}
+                      </strong>{" "}
                       {this.state.error.toString()}
                     </div>
                     {this.state.errorInfo && (
                       <div>
                         <strong>
                           {this.getTranslation(
-                            'error.boundary.stackLabel',
-                            'Component Stack'
+                            "error.boundary.stackLabel",
+                            "Component Stack"
                           )}
                           :
                         </strong>
@@ -142,8 +142,8 @@ export class ErrorBoundary extends Component<Props, State> {
                   type="button"
                 >
                   {this.getTranslation(
-                    'error.boundary.refreshButton',
-                    'Refresh Page'
+                    "error.boundary.refreshButton",
+                    "Refresh Page"
                   )}
                 </button>
 
@@ -159,8 +159,8 @@ export class ErrorBoundary extends Component<Props, State> {
                   type="button"
                 >
                   {this.getTranslation(
-                    'error.boundary.tryAgainButton',
-                    'Try Again'
+                    "error.boundary.tryAgainButton",
+                    "Try Again"
                   )}
                 </button>
               </div>
@@ -179,7 +179,7 @@ export class ErrorBoundary extends Component<Props, State> {
     try {
       // Try to get translation from window object if available
       if (
-        typeof window !== 'undefined' &&
+        typeof window !== "undefined" &&
         (
           window as Window & {
             __TRANSLATIONS__?: Record<string, Record<string, string>>;
@@ -192,7 +192,7 @@ export class ErrorBoundary extends Component<Props, State> {
           __CURRENT_LANG__?: string;
         };
         const translations = windowWithTranslations.__TRANSLATIONS__;
-        const currentLang = windowWithTranslations.__CURRENT_LANG__ || 'en';
+        const currentLang = windowWithTranslations.__CURRENT_LANG__ || "en";
         return translations?.[currentLang]?.[key] || defaultValue;
       }
     } catch (_error) {

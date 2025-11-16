@@ -23,7 +23,7 @@
  * ```
  */
 
-import { supabase } from '@/settings/supabase';
+import { supabase } from "@/settings/supabase";
 
 export interface UserNotifications {
   email: boolean;
@@ -32,13 +32,13 @@ export interface UserNotifications {
 }
 
 export interface UserPrivacy {
-  profileVisibility: 'public' | 'private' | 'friends';
+  profileVisibility: "public" | "private" | "friends";
   showEmail: boolean;
   showLocation: boolean;
 }
 
 export interface UserPreferences {
-  theme?: 'light' | 'dark' | 'system';
+  theme?: "light" | "dark" | "system";
   language?: string;
   timezone?: string;
 }
@@ -60,33 +60,35 @@ export class SettingsService {
    */
   async getUserSettings(): Promise<UserSettings | null> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
 
       if (!user) {
         return null;
       }
 
       const { data, error } = await supabase
-        .from('user_settings')
-        .select('*')
-        .eq('user_id', user.id)
+        .from("user_settings")
+        .select("*")
+        .eq("user_id", user.id)
         .single();
 
       if (error) {
-        if (error.code === 'PGRST116') {
+        if (error.code === "PGRST116") {
           // No settings found, return default settings
           return this.getDefaultSettings(user.id);
         }
-        console.error('Get user settings error:', error);
-        throw new Error('Failed to load user settings.');
+        console.error("Get user settings error:", error);
+        throw new Error("Failed to load user settings.");
       }
 
       return data as UserSettings;
     } catch (error) {
-      console.error('Settings service error:', error);
+      console.error("Settings service error:", error);
       throw error instanceof Error
         ? error
-        : new Error('Failed to load user settings.');
+        : new Error("Failed to load user settings.");
     }
   }
 
@@ -94,12 +96,18 @@ export class SettingsService {
    * Save user settings
    * Creates or updates user settings in the database
    */
-  async saveUserSettings(settings: Partial<Omit<UserSettings, 'id' | 'user_id' | 'created_at' | 'updated_at'>>): Promise<void> {
+  async saveUserSettings(
+    settings: Partial<
+      Omit<UserSettings, "id" | "user_id" | "created_at" | "updated_at">
+    >
+  ): Promise<void> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
 
       if (!user) {
-        throw new Error('User must be authenticated to save settings.');
+        throw new Error("User must be authenticated to save settings.");
       }
 
       const settingsData = {
@@ -112,31 +120,31 @@ export class SettingsService {
 
       // Try to update first
       const { error: updateError } = await (supabase as any)
-        .from('user_settings')
+        .from("user_settings")
         .update(settingsData)
-        .eq('user_id', user.id);
+        .eq("user_id", user.id);
 
       if (updateError) {
-        if (updateError.code === 'PGRST116') {
+        if (updateError.code === "PGRST116") {
           // No existing settings, create new ones
           const { error: insertError } = await supabase
-            .from('user_settings')
+            .from("user_settings")
             .insert([settingsData as any]);
 
           if (insertError) {
-            console.error('Create user settings error:', insertError);
-            throw new Error('Failed to save user settings.');
+            console.error("Create user settings error:", insertError);
+            throw new Error("Failed to save user settings.");
           }
         } else {
-          console.error('Update user settings error:', updateError);
-          throw new Error('Failed to save user settings.');
+          console.error("Update user settings error:", updateError);
+          throw new Error("Failed to save user settings.");
         }
       }
     } catch (error) {
-      console.error('Settings service error:', error);
+      console.error("Settings service error:", error);
       throw error instanceof Error
         ? error
-        : new Error('Failed to save user settings.');
+        : new Error("Failed to save user settings.");
     }
   }
 
@@ -166,7 +174,7 @@ export class SettingsService {
    */
   private getDefaultSettings(userId: string): UserSettings {
     return {
-      id: '',
+      id: "",
       user_id: userId,
       notifications: {
         email: true,
@@ -174,13 +182,13 @@ export class SettingsService {
         marketing: false,
       },
       privacy: {
-        profileVisibility: 'public',
+        profileVisibility: "public",
         showEmail: false,
         showLocation: true,
       },
       preferences: {
-        theme: 'system',
-        language: 'en',
+        theme: "system",
+        language: "en",
       },
       created_at: null,
       updated_at: null,
@@ -190,35 +198,46 @@ export class SettingsService {
   /**
    * Validate settings data
    */
-  validateSettings(settings: Partial<UserSettings>): { isValid: boolean; errors: string[] } {
+  validateSettings(settings: Partial<UserSettings>): {
+    isValid: boolean;
+    errors: string[];
+  } {
     const errors: string[] = [];
 
     // Validate notifications
     if (settings.notifications) {
       const { email, push, marketing } = settings.notifications;
-      if (typeof email !== 'boolean') errors.push('Email notification must be boolean.');
-      if (typeof push !== 'boolean') errors.push('Push notification must be boolean.');
-      if (typeof marketing !== 'boolean') errors.push('Marketing notification must be boolean.');
+      if (typeof email !== "boolean")
+        errors.push("Email notification must be boolean.");
+      if (typeof push !== "boolean")
+        errors.push("Push notification must be boolean.");
+      if (typeof marketing !== "boolean")
+        errors.push("Marketing notification must be boolean.");
     }
 
     // Validate privacy
     if (settings.privacy) {
       const { profileVisibility, showEmail, showLocation } = settings.privacy;
-      if (profileVisibility && !['public', 'private', 'friends'].includes(profileVisibility)) {
-        errors.push('Profile visibility must be public, private, or friends.');
+      if (
+        profileVisibility &&
+        !["public", "private", "friends"].includes(profileVisibility)
+      ) {
+        errors.push("Profile visibility must be public, private, or friends.");
       }
-      if (typeof showEmail !== 'boolean') errors.push('Show email must be boolean.');
-      if (typeof showLocation !== 'boolean') errors.push('Show location must be boolean.');
+      if (typeof showEmail !== "boolean")
+        errors.push("Show email must be boolean.");
+      if (typeof showLocation !== "boolean")
+        errors.push("Show location must be boolean.");
     }
 
     // Validate preferences
     if (settings.preferences) {
       const { theme, language } = settings.preferences;
-      if (theme && !['light', 'dark', 'system'].includes(theme)) {
-        errors.push('Theme must be light, dark, or system.');
+      if (theme && !["light", "dark", "system"].includes(theme)) {
+        errors.push("Theme must be light, dark, or system.");
       }
-      if (language && typeof language !== 'string') {
-        errors.push('Language must be a string.');
+      if (language && typeof language !== "string") {
+        errors.push("Language must be a string.");
       }
     }
 

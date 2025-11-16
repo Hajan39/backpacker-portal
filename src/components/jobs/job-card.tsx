@@ -1,8 +1,8 @@
-import { Button } from '@ui/button'
-import type React from 'react'
-import type { Job } from '@/types/jobs'
-import { useTranslation } from '@/utils/i18n-helpers'
-import dayjs from 'dayjs'
+import { Button } from "@ui/button";
+import dayjs from "dayjs";
+import type React from "react";
+import type { Job } from "@/types/jobs";
+import { useTranslation } from "@/utils/i18n-helpers";
 
 // Constants for magic numbers
 const DAYS_IN_WEEK = 7;
@@ -21,21 +21,17 @@ export const JobCard: React.FC<JobCardProps> = ({
 }) => {
   const { t } = useTranslation();
 
-
-
   const isNewJob = (() => {
     try {
       const createdDate = job.created_at ? dayjs(job.created_at) : null;
       if (!createdDate) {
         return false;
       }
-      return (
-        dayjs().diff(createdDate, 'week') < DAYS_IN_WEEK
-      )
+      return dayjs().diff(createdDate, "week") < DAYS_IN_WEEK;
     } catch {
-      return false
+      return false;
     }
-  })()
+  })();
 
   return (
     <div className="group rounded-xl border border-primary-100 bg-white p-6 shadow-lg transition-all hover:border-primary-300 hover:shadow-primary-500/20 hover:shadow-xl">
@@ -48,7 +44,7 @@ export const JobCard: React.FC<JobCardProps> = ({
           <div className="mb-2 flex items-center justify-end">
             {isNewJob && (
               <span className="ml-3 rounded-full bg-primary-600 px-3 py-1 font-semibold text-white text-xs shadow-sm">
-                {t('jobs.badge.new', 'New')}
+                {t("jobs.badge.new", "New")}
               </span>
             )}
           </div>
@@ -61,7 +57,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>{t('jobs.common.location', 'Location')}</title>
+                <title>{t("jobs.common.location", "Location")}</title>
                 <path
                   d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
                   strokeLinecap="round"
@@ -84,7 +80,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>{t('jobs.common.duration', 'Duration')}</title>
+                <title>{t("jobs.common.duration", "Duration")}</title>
                 <path
                   d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                   strokeLinecap="round"
@@ -101,7 +97,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>{t('jobs.common.company', 'Company')}</title>
+                <title>{t("jobs.common.company", "Company")}</title>
                 <path
                   d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
                   strokeLinecap="round"
@@ -133,7 +129,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                     strokeWidth={2}
                   />
                 </svg>
-                {t('jobs.accommodationIncluded', 'Accommodation included')}
+                {t("jobs.accommodationIncluded", "Accommodation included")}
               </span>
             )}
           </div>
@@ -144,24 +140,28 @@ export const JobCard: React.FC<JobCardProps> = ({
             <span className="rounded-full bg-primary-100 px-3 py-1 font-medium text-primary-800 text-xs">
               {job.category}
             </span>
-            {job.tags && job.tags.slice(0, MAX_TAGS_TO_SHOW).map((tag) => (
-              <span
-                className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs"
-                key={tag}
-              >
-                {tag}
-              </span>
-            ))}
+            {job.tags &&
+              job.tags.slice(0, MAX_TAGS_TO_SHOW).map((tag) => (
+                <span
+                  className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs"
+                  key={tag}
+                >
+                  {tag}
+                </span>
+              ))}
             {job.tags && job.tags.length > MAX_TAGS_TO_SHOW && (
               <span className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs">
-                +{job.tags.length - MAX_TAGS_TO_SHOW}{' '}
-                {t('jobs.moreTags', 'more')}
+                +{job.tags.length - MAX_TAGS_TO_SHOW}{" "}
+                {t("jobs.moreTags", "more")}
               </span>
             )}
           </div>
 
           <div className="mt-3 text-gray-500 text-xs">
-            {t('jobs.createdAt', 'Created at')}: {job.created_at ? dayjs(job.created_at).format('DD.MM.YYYY HH:mm') : ''}
+            {t("jobs.createdAt", "Created at")}:{" "}
+            {job.created_at
+              ? dayjs(job.created_at).format("DD.MM.YYYY HH:mm")
+              : ""}
           </div>
         </div>
 
@@ -178,11 +178,11 @@ export const JobCard: React.FC<JobCardProps> = ({
               size="sm"
               variant="outline"
             >
-              {t('jobs.viewDetails', 'View details')}
+              {t("jobs.viewDetails", "View details")}
             </Button>
           ) : (
             <div className="p-2 text-center text-gray-500 text-sm">
-              {t('jobs.loginRequired', 'Login required to view details')}
+              {t("jobs.loginRequired", "Login required to view details")}
             </div>
           )}
         </div>

@@ -1,24 +1,24 @@
-import { JobsService } from '@services/jobs/jobs-service'
-import type { User } from '@supabase/supabase-js'
+import { JobsService } from "@services/jobs/jobs-service";
+import type { User } from "@supabase/supabase-js";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createContext,
   type ReactNode,
   useCallback,
   useContext,
-  useState,
   useMemo,
-} from 'react'
-import { useTranslation } from 'react-i18next';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+  useState,
+} from "react";
+import { useTranslation } from "react-i18next";
 import type {
   CreateJobData,
   Job,
   JobFilters,
   JobsServiceError,
   UpdateJobData,
-} from '@/types/jobs';
-import type { UserProfile } from '@/types/user';
-import { AuthorizationError } from '@/utils/auth-utils';
+} from "@/types/jobs";
+import type { UserProfile } from "@/types/user";
+import { AuthorizationError } from "@/utils/auth-utils";
 
 type JobsContextType = {
   jobs: Job[];
@@ -60,7 +60,7 @@ const JobsContext = createContext<JobsContextType | undefined>(undefined);
 export const useJobs = (): JobsContextType => {
   const context = useContext(JobsContext);
   if (context === undefined) {
-    throw new Error('useJobs must be used within a JobsProvider');
+    throw new Error("useJobs must be used within a JobsProvider");
   }
   return context;
 };
@@ -70,8 +70,12 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
   const queryClient = useQueryClient();
 
   // Default query for jobs list (can be overridden by getAllJobs/searchJobs)
-  const [currentFilters, setCurrentFilters] = useState<JobFilters | undefined>(undefined);
-  const [currentSearchQuery, setCurrentSearchQuery] = useState<string | undefined>(undefined);
+  const [currentFilters, setCurrentFilters] = useState<JobFilters | undefined>(
+    undefined
+  );
+  const [currentSearchQuery, setCurrentSearchQuery] = useState<
+    string | undefined
+  >(undefined);
 
   // Main jobs query
   const {
@@ -80,7 +84,7 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
     error: jobsError,
     refetch: refetchJobsQuery,
   } = useQuery<Job[], Error>({
-    queryKey: ['jobs', currentFilters, currentSearchQuery],
+    queryKey: ["jobs", currentFilters, currentSearchQuery],
     queryFn: async () => {
       if (currentSearchQuery) {
         return JobsService.searchJobs(currentSearchQuery, currentFilters);
@@ -93,11 +97,11 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
   // Individual job query (for getJobById)
   const [jobIdToFetch, setJobIdToFetch] = useState<string | null>(null);
   const {
-    data: singleJob,
+    data: _singleJob,
     isLoading: singleJobLoading,
     error: singleJobError,
   } = useQuery<Job | null, Error>({
-    queryKey: ['job', jobIdToFetch],
+    queryKey: ["job", jobIdToFetch],
     queryFn: async () => {
       if (!jobIdToFetch) return null;
       return JobsService.getJobById(jobIdToFetch);
@@ -116,16 +120,14 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
       jobData: CreateJobData;
       user: User | null;
       userProfile: UserProfile | null;
-    }) => {
-      return JobsService.createJob(jobData, user, userProfile);
-    },
+    }) => JobsService.createJob(jobData, user, userProfile),
     onSuccess: () => {
       // Invalidate and refetch jobs queries
-      queryClient.invalidateQueries({ queryKey: ['jobs'] });
-      queryClient.invalidateQueries({ queryKey: ['my-jobs'] });
+      queryClient.invalidateQueries({ queryKey: ["jobs"] });
+      queryClient.invalidateQueries({ queryKey: ["my-jobs"] });
     },
     onError: (error) => {
-      console.error('[JobsContext] Error creating job:', error);
+      console.error("[JobsContext] Error creating job:", error);
     },
   });
 
@@ -141,17 +143,15 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
       updateData: UpdateJobData;
       user: User | null;
       userProfile: UserProfile | null;
-    }) => {
-      return JobsService.updateJob(jobId, updateData, user, userProfile);
-    },
+    }) => JobsService.updateJob(jobId, updateData, user, userProfile),
     onSuccess: (_, variables) => {
       // Invalidate and refetch jobs queries
-      queryClient.invalidateQueries({ queryKey: ['jobs'] });
-      queryClient.invalidateQueries({ queryKey: ['job', variables.jobId] });
-      queryClient.invalidateQueries({ queryKey: ['my-jobs'] });
+      queryClient.invalidateQueries({ queryKey: ["jobs"] });
+      queryClient.invalidateQueries({ queryKey: ["job", variables.jobId] });
+      queryClient.invalidateQueries({ queryKey: ["my-jobs"] });
     },
     onError: (error) => {
-      console.error('[JobsContext] Error updating job:', error);
+      console.error("[JobsContext] Error updating job:", error);
     },
   });
 
@@ -171,37 +171,43 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
     },
     onSuccess: () => {
       // Invalidate and refetch jobs queries
-      queryClient.invalidateQueries({ queryKey: ['jobs'] });
-      queryClient.invalidateQueries({ queryKey: ['my-jobs'] });
+      queryClient.invalidateQueries({ queryKey: ["jobs"] });
+      queryClient.invalidateQueries({ queryKey: ["my-jobs"] });
     },
     onError: (error) => {
-      console.error('[JobsContext] Error deleting job:', error);
+      console.error("[JobsContext] Error deleting job:", error);
     },
   });
 
   const handleError = useCallback(
     (err: unknown): string => {
-      console.error('Jobs context error:', err);
+      console.error("Jobs context error:", err);
 
       if (err instanceof AuthorizationError) {
-        return `${t('jobs.errors.insufficientPermissions', 'Insufficient permissions:')} ${err.message}`;
-      } else if (err instanceof Error) {
+        return `${t("jobs.errors.insufficientPermissions", "Insufficient permissions:")} ${err.message}`;
+      }
+      if (err instanceof Error) {
         const jobsError = err as JobsServiceError;
         switch (jobsError.code) {
-          case 'NOT_FOUND':
-            return t('jobs.errors.jobNotFound', 'Job posting not found');
-          case 'UNAUTHORIZED':
-            return t('jobs.errors.noPermission', "You don't have permission for this action");
-          case 'VALIDATION_ERROR':
-            return t('jobs.errors.invalidData', 'Invalid data');
+          case "NOT_FOUND":
+            return t("jobs.errors.jobNotFound", "Job posting not found");
+          case "UNAUTHORIZED":
+            return t(
+              "jobs.errors.noPermission",
+              "You don't have permission for this action"
+            );
+          case "VALIDATION_ERROR":
+            return t("jobs.errors.invalidData", "Invalid data");
           default:
-            return t('jobs.errors.unexpectedError', 'An unexpected error occurred');
+            return t(
+              "jobs.errors.unexpectedError",
+              "An unexpected error occurred"
+            );
         }
-      } else {
-        return t('jobs.errors.unexpectedError', 'An unexpected error occurred');
       }
+      return t("jobs.errors.unexpectedError", "An unexpected error occurred");
     },
-    [t],
+    [t]
   );
 
   // Derive error from queries and mutations
@@ -222,11 +228,11 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
   ]);
 
   // Derive loading state
-  const loading = 
-    jobsLoading || 
-    singleJobLoading || 
-    createJobMutation.isPending || 
-    updateJobMutation.isPending || 
+  const loading =
+    jobsLoading ||
+    singleJobLoading ||
+    createJobMutation.isPending ||
+    updateJobMutation.isPending ||
     deleteJobMutation.isPending;
 
   const clearError = useCallback(() => {
@@ -251,7 +257,7 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
       setJobIdToFetch(id);
       // Wait for query to complete
       const result = await queryClient.fetchQuery({
-        queryKey: ['job', id],
+        queryKey: ["job", id],
         queryFn: () => JobsService.getJobById(id),
       });
       return result;

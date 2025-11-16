@@ -1,5 +1,5 @@
-import { useVirtualScrolling } from '@hooks/use-virtual-scrolling';
-import React from 'react';
+import { useVirtualScrolling } from "@hooks/use-virtual-scrolling";
+import React from "react";
 
 type VirtualListProps<T> = {
   items: T[];
@@ -18,7 +18,7 @@ function VirtualList<T>({
   containerHeight,
   overscan = 3,
   renderItem,
-  className = '',
+  className = "",
   onScroll,
   scrollToIndex,
 }: VirtualListProps<T>) {
@@ -52,16 +52,16 @@ function VirtualList<T>({
   return (
     <div {...containerProps} className={className} onScroll={handleScroll}>
       {/* Spacer to maintain scroll height */}
-      <div style={{ height: totalSize, position: 'relative' }}>
+      <div style={{ height: totalSize, position: "relative" }}>
         {/* Render only visible items */}
         {virtualItems.map(({ index, start, data }) => (
           <div
             key={index}
             style={{
-              position: 'absolute',
+              position: "absolute",
               top: start,
               height: itemHeight,
-              width: '100%',
+              width: "100%",
             }}
           >
             {renderItem(data, index)}

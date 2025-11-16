@@ -1,7 +1,7 @@
-import { Eye, Settings } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import ConsentCheckbox from '@/components/common/consent-checkbox';
-import type { PrivacySettings } from '@/types/gdpr';
+import { Eye, Settings } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import ConsentCheckbox from "@/components/common/consent-checkbox";
+import type { PrivacySettings } from "@/types/gdpr";
 
 type PrivacySettingsCheckboxProps = {
   settings: PrivacySettings;
@@ -16,43 +16,43 @@ const PrivacySettingsCheckbox: React.FC<PrivacySettingsCheckboxProps> = ({
 
   const checkboxItems = [
     {
-      key: 'allowAnalytics' as keyof PrivacySettings,
+      key: "allowAnalytics" as keyof PrivacySettings,
       icon: <Eye className="h-5 w-5" />,
-      iconColor: 'text-blue-500',
-      title: t('gdpr.privacySettings.analytics', 'Analytics Cookies'),
+      iconColor: "text-blue-500",
+      title: t("gdpr.privacySettings.analytics", "Analytics Cookies"),
       description: t(
-        'gdpr.privacySettings.analyticsDescription',
-        'Help us understand how you use our website'
+        "gdpr.privacySettings.analyticsDescription",
+        "Help us understand how you use our website"
       ),
     },
     {
-      key: 'allowMarketing' as keyof PrivacySettings,
+      key: "allowMarketing" as keyof PrivacySettings,
       icon: <Eye className="h-5 w-5" />,
-      iconColor: 'text-green-500',
-      title: t('gdpr.privacySettings.marketing', 'Marketing Cookies'),
+      iconColor: "text-green-500",
+      title: t("gdpr.privacySettings.marketing", "Marketing Cookies"),
       description: t(
-        'gdpr.privacySettings.marketingDescription',
-        'Used to deliver personalized advertisements'
+        "gdpr.privacySettings.marketingDescription",
+        "Used to deliver personalized advertisements"
       ),
     },
     {
-      key: 'allowThirdParty' as keyof PrivacySettings,
+      key: "allowThirdParty" as keyof PrivacySettings,
       icon: <Settings className="h-5 w-5" />,
-      iconColor: 'text-purple-500',
-      title: t('gdpr.privacySettings.thirdParty', 'Third-Party Services'),
+      iconColor: "text-purple-500",
+      title: t("gdpr.privacySettings.thirdParty", "Third-Party Services"),
       description: t(
-        'gdpr.privacySettings.thirdPartyDescription',
-        'Allow third-party services to function'
+        "gdpr.privacySettings.thirdPartyDescription",
+        "Allow third-party services to function"
       ),
     },
     {
-      key: 'allowCommunications' as keyof PrivacySettings,
+      key: "allowCommunications" as keyof PrivacySettings,
       icon: <Eye className="h-5 w-5" />,
-      iconColor: 'text-orange-500',
-      title: t('gdpr.privacySettings.communications', 'Communications'),
+      iconColor: "text-orange-500",
+      title: t("gdpr.privacySettings.communications", "Communications"),
       description: t(
-        'gdpr.privacySettings.communicationsDescription',
-        'Receive updates and notifications'
+        "gdpr.privacySettings.communicationsDescription",
+        "Receive updates and notifications"
       ),
     },
   ];

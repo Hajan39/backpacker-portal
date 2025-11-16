@@ -1,13 +1,16 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { useNavigate } from '@tanstack/react-router';
-import { useEffect } from 'react';
-import { CreateTravelPlanPageSEO } from '@/components/seo/seo-wrapper';
-import { TravelService } from '@/services/travel/travel-service';
-import { PageLayout } from '@/components/common/page-layout';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
-import { TravelPlanForm } from '@/components/forms/travel/travel-plan-form';
-import type { CreateTravelPlanData, UpdateTravelPlanData } from '@/types/travel';
+import { useAuth } from "@contexts/auth/auth-context";
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { useEffect } from "react";
+import { PageLayout } from "@/components/common/page-layout";
+import { TravelPlanForm } from "@/components/forms/travel/travel-plan-form";
+import { CreateTravelPlanPageSEO } from "@/components/seo/seo-wrapper";
+import { Button } from "@/components/ui/button";
+import { TravelService } from "@/services/travel/travel-service";
+import type {
+  CreateTravelPlanData,
+  UpdateTravelPlanData,
+} from "@/types/travel";
 
 const CreateTravelPlanPage: React.FC = () => {
   const navigate = useNavigate();
@@ -15,13 +18,20 @@ const CreateTravelPlanPage: React.FC = () => {
 
   useEffect(() => {
     if (!currentUser) {
-      navigate({ to: '/travel' });
+      navigate({ to: "/travel" });
     }
   }, [currentUser, navigate]);
 
-  const handleSubmit = async (data: Omit<CreateTravelPlanData, 'owner_id' | 'created_at' | 'updated_at' | 'id'> | UpdateTravelPlanData) => {
+  const handleSubmit = async (
+    data:
+      | Omit<
+          CreateTravelPlanData,
+          "owner_id" | "created_at" | "updated_at" | "id"
+        >
+      | UpdateTravelPlanData
+  ) => {
     if (!currentUser) {
-      throw new Error('You must be logged in to create a travel plan');
+      throw new Error("You must be logged in to create a travel plan");
     }
 
     // Ensure owner_id is set
@@ -42,13 +52,13 @@ const CreateTravelPlanPage: React.FC = () => {
 
     // Navigate to the created plan
     navigate({
-      to: '/travel/$planId',
+      to: "/travel/$planId",
       params: { planId: created.id },
     });
   };
 
   const handleCancel = () => {
-    navigate({ to: '/travel' });
+    navigate({ to: "/travel" });
   };
 
   if (!currentUser) {
@@ -57,15 +67,12 @@ const CreateTravelPlanPage: React.FC = () => {
 
   return (
     <CreateTravelPlanPageSEO>
-      <PageLayout
-        title="Create New Travel Plan"
-        maxWidth="lg"
-      >
+      <PageLayout maxWidth="lg" title="Create New Travel Plan">
         {/* Back Button */}
         <Button
-          variant="ghost"
-          onClick={() => navigate({ to: '/travel' })}
           className="mb-6 flex items-center gap-2"
+          onClick={() => navigate({ to: "/travel" })}
+          variant="ghost"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Travel Plans
@@ -73,10 +80,10 @@ const CreateTravelPlanPage: React.FC = () => {
 
         {/* Form */}
         <TravelPlanForm
-          onSubmit={handleSubmit}
-          onCancel={handleCancel}
-          submitLabel="Create Plan"
           cancelLabel="Cancel"
+          onCancel={handleCancel}
+          onSubmit={handleSubmit}
+          submitLabel="Create Plan"
         />
       </PageLayout>
     </CreateTravelPlanPageSEO>

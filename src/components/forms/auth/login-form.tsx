@@ -1,10 +1,10 @@
-import { useAnalytics } from '@hooks/use-analytics';
-import { useAuth } from '@contexts/auth/auth-context';
-import { useAuthThrottling } from '@hooks/use-auth-throttling';
-import { Chrome } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { useAuth } from "@contexts/auth/auth-context";
+import { useAnalytics } from "@hooks/use-analytics";
+import { useAuthThrottling } from "@hooks/use-auth-throttling";
+import { Chrome } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 type LoginFormProps = {
   onToggleMode: () => void;
@@ -21,7 +21,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
   const { signIn, signInWithGoogle } = useAuth();
   const { trackAuthEvent } = useAnalytics();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string>('');
+  const [error, setError] = useState<string>("");
 
   const {
     canAttempt,
@@ -50,25 +50,25 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
   const form = useAppForm({
     defaultValues: {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
     },
     onSubmit: async ({ value }) => {
       if (!canAttempt()) {
-        setError(t('auth.tooManyAttempts'));
+        setError(t("auth.tooManyAttempts"));
         return;
       }
 
       setLoading(true);
-      setError('');
+      setError("");
 
       try {
         await signIn(value.email, value.password);
-        trackAuthEvent('login', 'email');
+        trackAuthEvent("login", "email");
         onSuccess?.();
       } catch (err: unknown) {
         recordAttempt();
-        setError(err instanceof Error ? err.message : 'Failed to sign in');
+        setError(err instanceof Error ? err.message : "Failed to sign in");
       } finally {
         setLoading(false);
       }
@@ -77,21 +77,21 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
   const handleGoogleSignIn = async () => {
     if (!canAttempt()) {
-      setError(t('auth.tooManyAttempts'));
+      setError(t("auth.tooManyAttempts"));
       return;
     }
 
     setLoading(true);
-    setError('');
+    setError("");
 
     try {
       await signInWithGoogle();
-      trackAuthEvent('login', 'google');
+      trackAuthEvent("login", "google");
       onSuccess?.();
     } catch (err: unknown) {
       recordAttempt();
       setError(
-        err instanceof Error ? err.message : 'Failed to sign in with Google'
+        err instanceof Error ? err.message : "Failed to sign in with Google"
       );
     } finally {
       setLoading(false);
@@ -102,10 +102,10 @@ const LoginForm: React.FC<LoginFormProps> = ({
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
         <h2 className="font-bold text-2xl text-primary-800">
-          {t('auth.signIn')}
+          {t("auth.signIn")}
         </h2>
         <p className="mt-2 text-primary-700 text-sm">
-          {t('auth.signInDescription')}
+          {t("auth.signInDescription")}
         </p>
       </div>
 
@@ -119,8 +119,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
       {isBlocked && (
         <div className="rounded-md border border-warning-200 bg-warning-50 p-3">
           <p className="text-sm text-warning-800">
-            {t('auth.tooManyAttempts')}{' '}
-            {t('auth.tryAgainIn', { time: formatTimeRemaining() })}
+            {t("auth.tooManyAttempts")}{" "}
+            {t("auth.tryAgainIn", { time: formatTimeRemaining() })}
           </p>
         </div>
       )}
@@ -129,7 +129,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
       {!isBlocked && remainingAttempts < WARNING_THRESHOLD && (
         <div className="rounded-md border border-info-200 bg-info-50 p-3">
           <p className="text-info-800 text-sm">
-            {t('auth.remainingAttempts', { count: remainingAttempts })}
+            {t("auth.remainingAttempts", { count: remainingAttempts })}
           </p>
         </div>
       )}
@@ -145,9 +145,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
         <form.AppField name="email">
           {(field) => (
             <field.TextField
-              label={t('auth.email')}
+              label={t("auth.email")}
               name="email"
-              placeholder={t('auth.emailPlaceholder')}
+              placeholder={t("auth.emailPlaceholder")}
               required
               type="email"
             />
@@ -157,9 +157,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
         <form.AppField name="password">
           {(field) => (
             <field.TextField
-              label={t('auth.password')}
+              label={t("auth.password")}
               name="password"
-              placeholder={t('auth.passwordPlaceholder')}
+              placeholder={t("auth.passwordPlaceholder")}
               required
               type="password"
             />
@@ -167,7 +167,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
         </form.AppField>
 
         <form.SubmitButton className="w-full" loading={loading}>
-          {t('auth.signIn')}
+          {t("auth.signIn")}
         </form.SubmitButton>
 
         {/* Forgot Password Link */}
@@ -177,7 +177,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
             onClick={onForgotPassword}
             type="button"
           >
-            {t('auth.forgotPassword')}
+            {t("auth.forgotPassword")}
           </form.Button>
         </div>
       </form>
@@ -188,14 +188,14 @@ const LoginForm: React.FC<LoginFormProps> = ({
         </div>
         <div className="relative flex justify-center text-sm">
           <span className="bg-white px-2 text-primary-600">
-            {t('auth.orContinueWith')}
+            {t("auth.orContinueWith")}
           </span>
         </div>
       </div>
 
       <form.CancelButton className="w-full" onClick={handleGoogleSignIn}>
         <Chrome className="mr-2 h-5 w-5" />
-        {t('auth.signInWithGoogle')}
+        {t("auth.signInWithGoogle")}
       </form.CancelButton>
 
       <div className="text-center">
@@ -204,7 +204,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           onClick={onToggleMode}
           type="button"
         >
-          {t('auth.noAccount')} {t('auth.signUp')}
+          {t("auth.noAccount")} {t("auth.signUp")}
         </form.Button>
       </div>
     </div>

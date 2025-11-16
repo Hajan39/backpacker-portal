@@ -1,29 +1,29 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type PageLayoutProps = {
   children: ReactNode;
   title?: string;
   description?: string;
-  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+  maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "full";
   className?: string;
 };
 
-import type React from 'react';
+import type React from "react";
 
 export const PageLayout: React.FC<PageLayoutProps> = ({
   children,
   title,
   description,
-  maxWidth = 'lg',
-  className = '',
+  maxWidth = "lg",
+  className = "",
 }) => {
   const maxWidthClasses = {
-    sm: 'max-w-sm',
-    md: 'max-w-md',
-    lg: 'max-w-4xl',
-    xl: 'max-w-6xl',
-    '2xl': 'max-w-7xl',
-    full: 'max-w-none',
+    sm: "max-w-sm",
+    md: "max-w-md",
+    lg: "max-w-4xl",
+    xl: "max-w-6xl",
+    "2xl": "max-w-7xl",
+    full: "max-w-none",
   };
 
   return (

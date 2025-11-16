@@ -1,15 +1,15 @@
-import { supabase } from '@/settings/supabase'
 import type {
   AuthError,
   AuthResponse,
   AuthTokenResponsePassword,
   OAuthResponse,
   User,
-} from '@supabase/supabase-js'
+} from "@supabase/supabase-js";
+import { supabase } from "@/settings/supabase";
 
 export interface AuthResult {
-  user: User | null
-  error: AuthError | null
+  user: User | null;
+  error: AuthError | null;
 }
 
 export const supabaseAuthService = {
@@ -18,18 +18,18 @@ export const supabaseAuthService = {
    */
   async signIn(
     email: string,
-    password: string,
+    password: string
   ): Promise<AuthTokenResponsePassword> {
     const result = await supabase.auth.signInWithPassword({
       email,
       password,
-    })
+    });
 
     if (result.error) {
-      console.error('Sign in error:', result.error)
+      console.error("Sign in error:", result.error);
     }
 
-    return result
+    return result;
   },
 
   /**
@@ -46,13 +46,13 @@ export const supabaseAuthService = {
           email_verified: false,
         },
       },
-    })
+    });
 
     if (result.error) {
-      console.error('Sign up error:', result.error)
+      console.error("Sign up error:", result.error);
     }
 
-    return result
+    return result;
   },
 
   /**
@@ -60,21 +60,21 @@ export const supabaseAuthService = {
    */
   async signInWithGoogle(): Promise<OAuthResponse> {
     const result = await supabase.auth.signInWithOAuth({
-      provider: 'google',
+      provider: "google",
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
         queryParams: {
-          access_type: 'offline',
-          prompt: 'consent',
+          access_type: "offline",
+          prompt: "consent",
         },
       },
-    })
+    });
 
     if (result.error) {
-      console.error('Google sign in error:', result.error)
+      console.error("Google sign in error:", result.error);
     }
 
-    return result
+    return result;
   },
 
   /**
@@ -82,64 +82,64 @@ export const supabaseAuthService = {
    */
   async signInWithApple(): Promise<OAuthResponse> {
     const result = await supabase.auth.signInWithOAuth({
-      provider: 'apple',
+      provider: "apple",
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
       },
-    })
+    });
 
     if (result.error) {
-      console.error('Apple sign in error:', result.error)
+      console.error("Apple sign in error:", result.error);
     }
 
-    return result
+    return result;
   },
 
   /**
    * Sign out current user
    */
   async logout(): Promise<{ error: AuthError | null }> {
-    const result = await supabase.auth.signOut()
+    const result = await supabase.auth.signOut();
 
     if (result.error) {
-      console.error('Sign out error:', result.error)
+      console.error("Sign out error:", result.error);
     }
 
-    return result
+    return result;
   },
 
   /**
    * Send password reset email
    */
   async sendPasswordResetEmail(
-    email: string,
+    email: string
   ): Promise<{ error: AuthError | null }> {
     const result = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/auth/reset-password`,
-    })
+    });
 
     if (result.error) {
-      console.error('Password reset error:', result.error)
+      console.error("Password reset error:", result.error);
     }
 
-    return result
+    return result;
   },
 
   /**
    * Update user password (for password reset flow)
    */
   async updatePassword(
-    newPassword: string,
+    newPassword: string
   ): Promise<{ error: AuthError | null }> {
     const result = await supabase.auth.updateUser({
       password: newPassword,
-    })
+    });
 
     if (result.error) {
-      console.error('Update password error:', result.error)
+      console.error("Update password error:", result.error);
     }
 
-    return result
+    return result;
   },
 
   /**
@@ -149,14 +149,14 @@ export const supabaseAuthService = {
     const {
       data: { user },
       error,
-    } = await supabase.auth.getUser()
+    } = await supabase.auth.getUser();
 
     if (error) {
-      console.error('Get current user error:', error)
-      return null
+      console.error("Get current user error:", error);
+      return null;
     }
 
-    return user
+    return user;
   },
 
   /**
@@ -166,22 +166,22 @@ export const supabaseAuthService = {
     const {
       data: { session },
       error,
-    } = await supabase.auth.getSession()
+    } = await supabase.auth.getSession();
 
     if (error) {
-      console.error('Get session error:', error)
-      return null
+      console.error("Get session error:", error);
+      return null;
     }
 
-    return session
+    return session;
   },
 
   /**
    * Check if user's email is verified
    */
   isEmailVerified(user: User | null): boolean {
-    if (!user) return false
-    return user.email_confirmed_at !== null
+    if (!user) return false;
+    return user.email_confirmed_at !== null;
   },
 
   /**
@@ -191,35 +191,34 @@ export const supabaseAuthService = {
     const {
       data: { session },
       error,
-    } = await supabase.auth.refreshSession()
+    } = await supabase.auth.refreshSession();
 
     if (error) {
-      console.error('Refresh session error:', error)
-      return null
+      console.error("Refresh session error:", error);
+      return null;
     }
 
-    return session
+    return session;
   },
 
   /**
    * Resend email verification
    */
   async resendEmailVerification(
-    email: string,
+    email: string
   ): Promise<{ error: AuthError | null }> {
     const result = await supabase.auth.resend({
-      type: 'signup',
+      type: "signup",
       email,
       options: {
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
-    })
+    });
 
     if (result.error) {
-      console.error('Resend verification error:', result.error)
+      console.error("Resend verification error:", result.error);
     }
 
-    return result
+    return result;
   },
-}
-
+};

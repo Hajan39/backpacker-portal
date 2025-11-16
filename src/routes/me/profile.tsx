@@ -1,6 +1,6 @@
-import ProfilePage from '@/pages/me/profile-page';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute } from "@tanstack/react-router";
+import ProfilePage from "@/pages/me/profile-page";
 
-export const Route = createFileRoute('/me/profile')({
+export const Route = createFileRoute("/me/profile")({
   component: ProfilePage,
 });

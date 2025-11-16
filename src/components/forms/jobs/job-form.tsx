@@ -1,19 +1,18 @@
-import { useState } from 'react';
-import type { Job, CreateJobData, UpdateJobData } from '@/types/jobs';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
+import { Briefcase, FileText, Home, MapPin, Tag } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "@/components/forms/form-context";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Briefcase, MapPin, DollarSign, Tag, FileText, Building2, Calendar, Home } from 'lucide-react';
-import { useAppForm } from '@/components/forms/form-context';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useTranslation } from 'react-i18next';
-import { sanitizeText } from '@/utils/sanitization';
+} from "@/components/ui/select";
+import type { CreateJobData, Job, UpdateJobData } from "@/types/jobs";
+import { sanitizeText } from "@/utils/sanitization";
 
 type FormData = {
   title: string;
@@ -29,7 +28,11 @@ type FormData = {
 
 type JobFormProps = {
   initialValues?: Partial<FormData>;
-  onSubmit: (data: Omit<CreateJobData, 'author_id' | 'created_at' | 'updated_at' | 'id'> | UpdateJobData) => Promise<void>;
+  onSubmit: (
+    data:
+      | Omit<CreateJobData, "author_id" | "created_at" | "updated_at" | "id">
+      | UpdateJobData
+  ) => Promise<void>;
   onCancel?: () => void;
   submitLabel?: string;
   cancelLabel?: string;
@@ -40,13 +43,13 @@ type JobFormProps = {
 // Helper function to convert Job to FormData
 export function jobToFormData(job: Job): Partial<FormData> {
   return {
-    title: job.title ?? '',
-    company: job.company ?? '',
-    location: job.location ?? '',
-    salary: job.salary ?? '',
-    description: job.description ?? '',
-    category: job.category ?? '',
-    duration: job.duration ?? '',
+    title: job.title ?? "",
+    company: job.company ?? "",
+    location: job.location ?? "",
+    salary: job.salary ?? "",
+    description: job.description ?? "",
+    category: job.category ?? "",
+    duration: job.duration ?? "",
     accommodation: job.accommodation ?? false,
     tags: job.tags ?? [],
   };
@@ -56,21 +59,21 @@ export function JobForm({
   initialValues,
   onSubmit,
   onCancel,
-  submitLabel = 'Create Job Posting',
-  cancelLabel = 'Cancel',
+  submitLabel = "Create Job Posting",
+  cancelLabel = "Cancel",
   loading = false,
   error,
 }: JobFormProps) {
   const { t } = useTranslation();
 
   const defaultFormData: FormData = {
-    title: '',
-    company: '',
-    location: '',
-    salary: '',
-    description: '',
-    category: 'OTHER',
-    duration: 'FULL_TIME',
+    title: "",
+    company: "",
+    location: "",
+    salary: "",
+    description: "",
+    category: "OTHER",
+    duration: "FULL_TIME",
     accommodation: false,
     tags: [],
   };
@@ -90,40 +93,46 @@ export function JobForm({
         category: sanitizeText(value.category, { maxLength: 1000 }),
         duration: sanitizeText(value.duration, { maxLength: 1000 }),
         accommodation: value.accommodation,
-        tags: value.tags?.map((tag) => sanitizeText(tag, { maxLength: 50 })) || [],
-      } as Omit<CreateJobData, 'author_id' | 'created_at' | 'updated_at' | 'id'> | UpdateJobData;
+        tags:
+          value.tags?.map((tag) => sanitizeText(tag, { maxLength: 50 })) || [],
+      } as
+        | Omit<CreateJobData, "author_id" | "created_at" | "updated_at" | "id">
+        | UpdateJobData;
 
       await onSubmit(sanitizedData);
     },
   });
 
   const categoryOptions = [
-    { value: 'hospitality', label: 'Hospitality' },
-    { value: 'agriculture', label: 'Agriculture' },
-    { value: 'tourism', label: 'Tourism' },
-    { value: 'retail', label: 'Retail' },
-    { value: 'construction', label: 'Construction' },
-    { value: 'healthcare', label: 'Healthcare' },
-    { value: 'OTHER', label: t('common.other', 'Other') },
+    { value: "hospitality", label: "Hospitality" },
+    { value: "agriculture", label: "Agriculture" },
+    { value: "tourism", label: "Tourism" },
+    { value: "retail", label: "Retail" },
+    { value: "construction", label: "Construction" },
+    { value: "healthcare", label: "Healthcare" },
+    { value: "OTHER", label: t("common.other", "Other") },
   ];
 
   const durationOptions = [
-    { value: 'FULL_TIME', label: t('jobs.duration.fullTime', 'Full Time') },
-    { value: 'PART_TIME', label: t('jobs.duration.partTime', 'Part Time') },
-    { value: '1-3 months', label: '1-3 months' },
-    { value: '3-6 months', label: '3-6 months' },
-    { value: '6+ months', label: '6+ months' },
-    { value: 'permanent', label: t('jobs.duration.permanent', 'Permanent position') },
+    { value: "FULL_TIME", label: t("jobs.duration.fullTime", "Full Time") },
+    { value: "PART_TIME", label: t("jobs.duration.partTime", "Part Time") },
+    { value: "1-3 months", label: "1-3 months" },
+    { value: "3-6 months", label: "3-6 months" },
+    { value: "6+ months", label: "6+ months" },
+    {
+      value: "permanent",
+      label: t("jobs.duration.permanent", "Permanent position"),
+    },
   ];
 
   return (
     <form
+      className="space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
         void form.handleSubmit();
       }}
-      className="space-y-6"
     >
       {/* Error Display */}
       {error && (
@@ -137,7 +146,9 @@ export function JobForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Briefcase className="h-5 w-5 text-primary" />
-            <CardTitle>{t('jobs.create.fields.basicInfo', 'Basic Information')}</CardTitle>
+            <CardTitle>
+              {t("jobs.create.fields.basicInfo", "Basic Information")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -145,11 +156,11 @@ export function JobForm({
             <form.AppField name="title">
               {(field) => (
                 <field.TextField
-                  label={t('jobs.create.fields.title', 'Job title')}
+                  label={t("jobs.create.fields.title", "Job title")}
                   name="title"
                   placeholder={t(
-                    'jobs.create.placeholders.title',
-                    'e.g. Hotel Receptionist'
+                    "jobs.create.placeholders.title",
+                    "e.g. Hotel Receptionist"
                   )}
                   required
                 />
@@ -159,11 +170,11 @@ export function JobForm({
             <form.AppField name="company">
               {(field) => (
                 <field.TextField
-                  label={t('jobs.create.fields.company', 'Company name')}
+                  label={t("jobs.create.fields.company", "Company name")}
                   name="company"
                   placeholder={t(
-                    'jobs.create.placeholders.company',
-                    'e.g. Hotel Prague'
+                    "jobs.create.placeholders.company",
+                    "e.g. Hotel Prague"
                   )}
                   required
                 />
@@ -178,7 +189,9 @@ export function JobForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <MapPin className="h-5 w-5 text-primary" />
-            <CardTitle>{t('jobs.create.fields.locationSalary', 'Location & Salary')}</CardTitle>
+            <CardTitle>
+              {t("jobs.create.fields.locationSalary", "Location & Salary")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -186,11 +199,11 @@ export function JobForm({
             <form.AppField name="location">
               {(field) => (
                 <field.TextField
-                  label={t('jobs.create.fields.location', 'Location')}
+                  label={t("jobs.create.fields.location", "Location")}
                   name="location"
                   placeholder={t(
-                    'jobs.create.placeholders.location',
-                    'e.g. Prague, Czech Republic'
+                    "jobs.create.placeholders.location",
+                    "e.g. Prague, Czech Republic"
                   )}
                   required
                 />
@@ -200,11 +213,11 @@ export function JobForm({
             <form.AppField name="salary">
               {(field) => (
                 <field.TextField
-                  label={t('jobs.create.fields.salary', 'Salary')}
+                  label={t("jobs.create.fields.salary", "Salary")}
                   name="salary"
                   placeholder={t(
-                    'jobs.create.placeholders.salary',
-                    'e.g. €1,200/month'
+                    "jobs.create.placeholders.salary",
+                    "e.g. €1,200/month"
                   )}
                   required
                 />
@@ -219,7 +232,9 @@ export function JobForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Tag className="h-5 w-5 text-primary" />
-            <CardTitle>{t('jobs.create.fields.categoryDuration', 'Category & Duration')}</CardTitle>
+            <CardTitle>
+              {t("jobs.create.fields.categoryDuration", "Category & Duration")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -227,13 +242,18 @@ export function JobForm({
             <form.AppField name="category">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t('jobs.create.fields.category', 'Category')}</Label>
+                  <Label>{t("jobs.create.fields.category", "Category")}</Label>
                   <Select
-                    value={field.state.value}
                     onValueChange={(value) => field.handleChange(value)}
+                    value={field.state.value}
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder={t('jobs.create.placeholders.category', 'Select category')} />
+                      <SelectValue
+                        placeholder={t(
+                          "jobs.create.placeholders.category",
+                          "Select category"
+                        )}
+                      />
                     </SelectTrigger>
                     <SelectContent>
                       {categoryOptions.map((option) => (
@@ -250,13 +270,18 @@ export function JobForm({
             <form.AppField name="duration">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t('jobs.create.fields.duration', 'Duration')}</Label>
+                  <Label>{t("jobs.create.fields.duration", "Duration")}</Label>
                   <Select
-                    value={field.state.value}
                     onValueChange={(value) => field.handleChange(value)}
+                    value={field.state.value}
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder={t('jobs.create.placeholders.duration', 'Select duration')} />
+                      <SelectValue
+                        placeholder={t(
+                          "jobs.create.placeholders.duration",
+                          "Select duration"
+                        )}
+                      />
                     </SelectTrigger>
                     <SelectContent>
                       {durationOptions.map((option) => (
@@ -278,18 +303,20 @@ export function JobForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-primary" />
-            <CardTitle>{t('jobs.create.fields.descriptionTags', 'Description & Tags')}</CardTitle>
+            <CardTitle>
+              {t("jobs.create.fields.descriptionTags", "Description & Tags")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <form.AppField name="description">
             {(field) => (
               <field.Textarea
-                label={t('jobs.create.fields.description', 'Job description')}
+                label={t("jobs.create.fields.description", "Job description")}
                 name="description"
                 placeholder={t(
-                  'jobs.create.placeholders.description',
-                  'Detailed job description, requirements and benefits...'
+                  "jobs.create.placeholders.description",
+                  "Detailed job description, requirements and benefits..."
                 )}
                 required
                 rows={6}
@@ -300,20 +327,20 @@ export function JobForm({
           <form.AppField name="tags">
             {(field) => (
               <field.TagsInput
-                label={t('jobs.create.fields.tags', 'Tags')}
+                label={t("jobs.create.fields.tags", "Tags")}
                 name="tags"
                 placeholder={t(
-                  'jobs.create.placeholders.tags',
-                  'Enter tag and confirm with Enter'
+                  "jobs.create.placeholders.tags",
+                  "Enter tag and confirm with Enter"
                 )}
               />
             )}
           </form.AppField>
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-muted-foreground text-xs">
             {t(
-              'jobs.create.fields.tagsHelp',
-              'Add relevant tags to help others find your job offer'
+              "jobs.create.fields.tagsHelp",
+              "Add relevant tags to help others find your job offer"
             )}
           </p>
         </CardContent>
@@ -324,7 +351,9 @@ export function JobForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Home className="h-5 w-5 text-primary" />
-            <CardTitle>{t('jobs.create.fields.additionalOptions', 'Additional Options')}</CardTitle>
+            <CardTitle>
+              {t("jobs.create.fields.additionalOptions", "Additional Options")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent>
@@ -332,8 +361,8 @@ export function JobForm({
             {(field) => (
               <field.Checkbox
                 label={t(
-                  'jobs.create.fields.accommodation',
-                  'Accommodation is included'
+                  "jobs.create.fields.accommodation",
+                  "Accommodation is included"
                 )}
                 name="accommodation"
               />
@@ -350,10 +379,10 @@ export function JobForm({
           <div className="flex gap-3">
             {onCancel && (
               <Button
+                disabled={isSubmitting || loading}
+                onClick={onCancel}
                 type="button"
                 variant="outline"
-                onClick={onCancel}
-                disabled={isSubmitting || loading}
               >
                 {cancelLabel}
               </Button>
@@ -363,7 +392,7 @@ export function JobForm({
               loading={isSubmitting || loading}
             >
               {isSubmitting || loading
-                ? t('common.saving', 'Saving...')
+                ? t("common.saving", "Saving...")
                 : submitLabel}
             </form.SubmitButton>
           </div>
@@ -372,4 +401,3 @@ export function JobForm({
     </form>
   );
 }
-

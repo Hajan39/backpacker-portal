@@ -1,5 +1,5 @@
-import type React from 'react';
-import { useEffect, useState } from 'react';
+import type React from "react";
+import { useEffect, useState } from "react";
 
 // Constants for magic numbers
 const CLS_DECIMAL_PLACES = 3;
@@ -19,7 +19,7 @@ export type PerformanceMonitorProps = {
 
 export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
   showDetails = false,
-  className = '',
+  className = "",
 }) => {
   const [metrics, setMetrics] = useState<PerformanceMetrics>({
     fcp: null,
@@ -32,20 +32,20 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
   const [isMonitoring, setIsMonitoring] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && 'PerformanceObserver' in window) {
+    if (typeof window !== "undefined" && "PerformanceObserver" in window) {
       setIsMonitoring(true);
 
       // First Contentful Paint (FCP)
       const fcpObserver = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         const fcpEntry = entries.find(
-          (entry) => entry.name === 'first-contentful-paint'
+          (entry) => entry.name === "first-contentful-paint"
         );
         if (fcpEntry) {
           setMetrics((prev) => ({ ...prev, fcp: fcpEntry.startTime }));
         }
       });
-      fcpObserver.observe({ entryTypes: ['paint'] });
+      fcpObserver.observe({ entryTypes: ["paint"] });
 
       // Largest Contentful Paint (LCP)
       const lcpObserver = new PerformanceObserver((list) => {
@@ -55,7 +55,7 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
           setMetrics((prev) => ({ ...prev, lcp: lastEntry.startTime }));
         }
       });
-      lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
+      lcpObserver.observe({ entryTypes: ["largest-contentful-paint"] });
 
       // Cumulative Layout Shift (CLS)
       let clsValue = 0;
@@ -71,7 +71,7 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
         }
         setMetrics((prev) => ({ ...prev, cls: clsValue }));
       });
-      clsObserver.observe({ entryTypes: ['layout-shift'] });
+      clsObserver.observe({ entryTypes: ["layout-shift"] });
 
       // First Input Delay (FID)
       const fidObserver = new PerformanceObserver((list) => {
@@ -87,11 +87,11 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
           }));
         }
       });
-      fidObserver.observe({ entryTypes: ['first-input'] });
+      fidObserver.observe({ entryTypes: ["first-input"] });
 
       // Time to First Byte (TTFB)
       const navigationEntry = performance.getEntriesByType(
-        'navigation'
+        "navigation"
       )[0] as PerformanceNavigationTiming;
       if (navigationEntry) {
         setMetrics((prev) => ({
@@ -114,7 +114,7 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     value: number | null
   ): string => {
     if (value === null) {
-      return 'text-gray-400';
+      return "text-gray-400";
     }
 
     const thresholds: Record<
@@ -130,16 +130,16 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
 
     const threshold = thresholds[metric];
     if (!threshold) {
-      return 'text-gray-400';
+      return "text-gray-400";
     }
 
     if (value <= threshold.good) {
-      return 'text-green-600';
+      return "text-green-600";
     }
     if (value <= threshold.needsImprovement) {
-      return 'text-yellow-600';
+      return "text-yellow-600";
     }
-    return 'text-red-600';
+    return "text-red-600";
   };
 
   const getScoreLabel = (
@@ -147,7 +147,7 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     value: number | null
   ): string => {
     if (value === null) {
-      return 'N/A';
+      return "N/A";
     }
 
     const thresholds: Record<
@@ -163,16 +163,16 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
 
     const threshold = thresholds[metric];
     if (!threshold) {
-      return 'N/A';
+      return "N/A";
     }
 
     if (value <= threshold.good) {
-      return 'Good';
+      return "Good";
     }
     if (value <= threshold.needsImprovement) {
-      return 'Needs Improvement';
+      return "Needs Improvement";
     }
-    return 'Poor';
+    return "Poor";
   };
 
   const formatMetric = (
@@ -180,17 +180,17 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     value: number | null
   ): string => {
     if (value === null) {
-      return 'N/A';
+      return "N/A";
     }
 
-    if (metric === 'cls') {
+    if (metric === "cls") {
       return value.toFixed(CLS_DECIMAL_PLACES);
     }
     if (
-      metric === 'fid' ||
-      metric === 'fcp' ||
-      metric === 'lcp' ||
-      metric === 'ttfb'
+      metric === "fid" ||
+      metric === "fcp" ||
+      metric === "lcp" ||
+      metric === "ttfb"
     ) {
       return `${Math.round(value)}ms`;
     }
@@ -219,61 +219,61 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         <div className="text-center">
           <div
-            className={`font-bold text-lg ${getScoreColor('fcp', metrics.fcp)}`}
+            className={`font-bold text-lg ${getScoreColor("fcp", metrics.fcp)}`}
           >
-            {formatMetric('fcp', metrics.fcp)}
+            {formatMetric("fcp", metrics.fcp)}
           </div>
           <div className="text-gray-600 text-xs">FCP</div>
-          <div className={`text-xs ${getScoreColor('fcp', metrics.fcp)}`}>
-            {getScoreLabel('fcp', metrics.fcp)}
+          <div className={`text-xs ${getScoreColor("fcp", metrics.fcp)}`}>
+            {getScoreLabel("fcp", metrics.fcp)}
           </div>
         </div>
 
         <div className="text-center">
           <div
-            className={`font-bold text-lg ${getScoreColor('lcp', metrics.lcp)}`}
+            className={`font-bold text-lg ${getScoreColor("lcp", metrics.lcp)}`}
           >
-            {formatMetric('lcp', metrics.lcp)}
+            {formatMetric("lcp", metrics.lcp)}
           </div>
           <div className="text-gray-600 text-xs">LCP</div>
-          <div className={`text-xs ${getScoreColor('lcp', metrics.lcp)}`}>
-            {getScoreLabel('lcp', metrics.lcp)}
+          <div className={`text-xs ${getScoreColor("lcp", metrics.lcp)}`}>
+            {getScoreLabel("lcp", metrics.lcp)}
           </div>
         </div>
 
         <div className="text-center">
           <div
-            className={`font-bold text-lg ${getScoreColor('cls', metrics.cls)}`}
+            className={`font-bold text-lg ${getScoreColor("cls", metrics.cls)}`}
           >
-            {formatMetric('cls', metrics.cls)}
+            {formatMetric("cls", metrics.cls)}
           </div>
           <div className="text-gray-600 text-xs">CLS</div>
-          <div className={`text-xs ${getScoreColor('cls', metrics.cls)}`}>
-            {getScoreLabel('cls', metrics.cls)}
+          <div className={`text-xs ${getScoreColor("cls", metrics.cls)}`}>
+            {getScoreLabel("cls", metrics.cls)}
           </div>
         </div>
 
         <div className="text-center">
           <div
-            className={`font-bold text-lg ${getScoreColor('fid', metrics.fid)}`}
+            className={`font-bold text-lg ${getScoreColor("fid", metrics.fid)}`}
           >
-            {formatMetric('fid', metrics.fid)}
+            {formatMetric("fid", metrics.fid)}
           </div>
           <div className="text-gray-600 text-xs">FID</div>
-          <div className={`text-xs ${getScoreColor('fid', metrics.fid)}`}>
-            {getScoreLabel('fid', metrics.fid)}
+          <div className={`text-xs ${getScoreColor("fid", metrics.fid)}`}>
+            {getScoreLabel("fid", metrics.fid)}
           </div>
         </div>
 
         <div className="text-center">
           <div
-            className={`font-bold text-lg ${getScoreColor('ttfb', metrics.ttfb)}`}
+            className={`font-bold text-lg ${getScoreColor("ttfb", metrics.ttfb)}`}
           >
-            {formatMetric('ttfb', metrics.ttfb)}
+            {formatMetric("ttfb", metrics.ttfb)}
           </div>
           <div className="text-gray-600 text-xs">TTFB</div>
-          <div className={`text-xs ${getScoreColor('ttfb', metrics.ttfb)}`}>
-            {getScoreLabel('ttfb', metrics.ttfb)}
+          <div className={`text-xs ${getScoreColor("ttfb", metrics.ttfb)}`}>
+            {getScoreLabel("ttfb", metrics.ttfb)}
           </div>
         </div>
       </div>

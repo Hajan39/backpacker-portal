@@ -1,6 +1,6 @@
-import { useTranslation } from 'react-i18next';
-import type { TravelItineraryItem } from '@/types/travel';
-import { useAppForm } from '../form-context';
+import { useTranslation } from "react-i18next";
+import type { TravelItineraryItem } from "@/types/travel";
+import { useAppForm } from "../form-context";
 
 type TravelItineraryFormProps = {
   onSubmit: (item: TravelItineraryItem) => void;
@@ -12,7 +12,7 @@ const TravelItineraryForm: React.FC<TravelItineraryFormProps> = ({
   const { t } = useTranslation();
 
   const form = useAppForm({
-    defaultValues: { date: '', title: '' },
+    defaultValues: { date: "", title: "" },
     onSubmit: ({ value }) => {
       const item: TravelItineraryItem = {
         id: Math.random().toString(36).slice(2),
@@ -37,7 +37,7 @@ const TravelItineraryForm: React.FC<TravelItineraryFormProps> = ({
       <form.AppField name="date">
         {(field) => (
           <field.TextField
-            label={t('travel.itinerary.date', 'Date')}
+            label={t("travel.itinerary.date", "Date")}
             name="date"
             type="date"
           />
@@ -46,18 +46,18 @@ const TravelItineraryForm: React.FC<TravelItineraryFormProps> = ({
       <form.AppField name="title">
         {(field) => (
           <field.TextField
-            label={t('travel.itinerary.title', 'Activity')}
+            label={t("travel.itinerary.title", "Activity")}
             name="title"
             placeholder={t(
-              'travel.itinerary.titlePlaceholder',
-              'Activity title'
+              "travel.itinerary.titlePlaceholder",
+              "Activity title"
             )}
             required
           />
         )}
       </form.AppField>
-      <form.SubmitButton disabled={form.state.values.title.trim() === ''}>
-        {t('common.add', 'Add')}
+      <form.SubmitButton disabled={form.state.values.title.trim() === ""}>
+        {t("common.add", "Add")}
       </form.SubmitButton>
     </form>
   );

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type VirtualScrollingOptions = {
   itemHeight: number;
@@ -97,8 +97,8 @@ export function useVirtualScrolling<T>(
   useEffect(() => {
     const container = scrollContainer || containerRef.current;
     if (container) {
-      container.addEventListener('scroll', handleScroll, { passive: true });
-      return () => container.removeEventListener('scroll', handleScroll);
+      container.addEventListener("scroll", handleScroll, { passive: true });
+      return () => container.removeEventListener("scroll", handleScroll);
     }
   }, [handleScroll, scrollContainer]);
 
@@ -112,8 +112,8 @@ export function useVirtualScrolling<T>(
       },
       style: {
         height: containerHeight,
-        overflow: 'auto',
-        position: 'relative' as const,
+        overflow: "auto",
+        position: "relative" as const,
       },
     }),
     [containerHeight]

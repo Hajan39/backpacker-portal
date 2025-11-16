@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 type MessageComposerFormData = {
   text: string;
@@ -19,7 +19,7 @@ const MessageComposerForm: React.FC<MessageComposerFormProps> = ({
   const { t } = useTranslation();
 
   const form = useAppForm({
-    defaultValues: { text: '' },
+    defaultValues: { text: "" },
     onSubmit: async ({ value }) => {
       await onSubmit(value);
       // Reset form after successful submission
@@ -39,16 +39,16 @@ const MessageComposerForm: React.FC<MessageComposerFormProps> = ({
       <form.AppField name="text">
         {(field) => (
           <field.TextField
-            aria-label={t('messages.ariaLabel', 'Type a message')}
+            aria-label={t("messages.ariaLabel", "Type a message")}
             name="text"
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
+              if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
                 void form.handleSubmit();
               }
             }}
             placeholder={
-              placeholder || t('messages.placeholder', 'Type a message...')
+              placeholder || t("messages.placeholder", "Type a message...")
             }
           />
         )}
@@ -58,8 +58,8 @@ const MessageComposerForm: React.FC<MessageComposerFormProps> = ({
         loading={loading}
       >
         {loading
-          ? t('common.sending', 'Sending...')
-          : t('messages.send', 'Send')}
+          ? t("common.sending", "Sending...")
+          : t("messages.send", "Send")}
       </form.SubmitButton>
     </form>
   );

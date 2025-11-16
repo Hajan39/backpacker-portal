@@ -1,9 +1,17 @@
-import { useState, useEffect } from 'react';
-import { getCountries, getCities, getCitiesByCountry, type Country, type City } from '@/assets/location-data';
+import { useEffect, useState } from "react";
+import {
+  type City,
+  type Country,
+  getCities,
+  getCitiesByCountry,
+  getCountries,
+} from "@/assets/location-data";
 
 // Hook for countries (loads once)
 export function useCountries() {
-  const [countries, setCountries] = useState<Record<string, Country> | null>(null);
+  const [countries, setCountries] = useState<Record<string, Country> | null>(
+    null
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
@@ -48,7 +56,7 @@ export function useCitiesByCountry(iso2: string | null) {
 
     setLoading(true);
     setError(null);
-    
+
     getCitiesByCountry(iso2)
       .then(setCities)
       .catch(setError)
@@ -57,4 +65,3 @@ export function useCitiesByCountry(iso2: string | null) {
 
   return { cities, loading, error };
 }
-

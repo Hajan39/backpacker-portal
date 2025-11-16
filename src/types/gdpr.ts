@@ -12,16 +12,16 @@ export type GDPRConsent = {
 };
 
 export type ConsentType =
-  | 'essential' // Essential cookies (always required)
-  | 'functional' // Functional cookies
-  | 'analytics' // Analytics cookies
-  | 'marketing' // Marketing cookies
-  | 'third_party' // Third-party services
-  | 'data_processing' // Data processing consent
-  | 'communication' // Marketing communications
-  | 'cookies' // General cookie consent
-  | 'privacy_policy' // Privacy policy acceptance
-  | 'terms_of_service'; // Terms of service acceptance
+  | "essential" // Essential cookies (always required)
+  | "functional" // Functional cookies
+  | "analytics" // Analytics cookies
+  | "marketing" // Marketing cookies
+  | "third_party" // Third-party services
+  | "data_processing" // Data processing consent
+  | "communication" // Marketing communications
+  | "cookies" // General cookie consent
+  | "privacy_policy" // Privacy policy acceptance
+  | "terms_of_service"; // Terms of service acceptance
 
 export type PrivacySettings = {
   userId: string;
@@ -46,18 +46,18 @@ export type DataRequest = {
 };
 
 export type DataRequestType =
-  | 'data_export' // Export user data
-  | 'data_deletion' // Delete user data
-  | 'data_correction' // Correct user data
-  | 'consent_withdrawal' // Withdraw consent
-  | 'data_portability'; // Data portability
+  | "data_export" // Export user data
+  | "data_deletion" // Delete user data
+  | "data_correction" // Correct user data
+  | "consent_withdrawal" // Withdraw consent
+  | "data_portability"; // Data portability
 
 export type DataRequestStatus =
-  | 'pending' // Request received
-  | 'processing' // Request being processed
-  | 'completed' // Request completed
-  | 'rejected' // Request rejected
-  | 'cancelled'; // Request cancelled
+  | "pending" // Request received
+  | "processing" // Request being processed
+  | "completed" // Request completed
+  | "rejected" // Request rejected
+  | "cancelled"; // Request cancelled
 
 export type CookiePolicy = {
   essential: CookieCategory;
@@ -82,7 +82,7 @@ export type Cookie = {
   domain: string;
   secure: boolean;
   httpOnly: boolean;
-  sameSite: 'Strict' | 'Lax' | 'None';
+  sameSite: "Strict" | "Lax" | "None";
 };
 
 export type PrivacyPolicy = {

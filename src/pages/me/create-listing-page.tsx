@@ -1,11 +1,11 @@
-import { useNavigate } from '@tanstack/react-router';
-import { useAuth } from '@/contexts/auth/auth-context';
-import { PageLayout } from '@/components/common/page-layout';
-import { createListing } from '@/services/listings/listings-service';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
-import { ListingForm } from '@/components/forms/listings/listing-form';
-import { Card, CardContent } from '@/components/ui/card';
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { PageLayout } from "@/components/common/page-layout";
+import { ListingForm } from "@/components/forms/listings/listing-form";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { createListing } from "@/services/listings/listings-service";
 
 const CreateListingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -13,14 +13,14 @@ const CreateListingPage: React.FC = () => {
 
   const handleSubmit = async (data: Parameters<typeof createListing>[0]) => {
     if (!currentUser) {
-      throw new Error('You must be logged in to create a listing');
+      throw new Error("You must be logged in to create a listing");
     }
 
     const newListing = await createListing(data, currentUser.id);
 
     // Navigate to the new listing
     navigate({
-      to: '/me/listings/$id',
+      to: "/me/listings/$id",
       params: { id: newListing.id },
     });
   };
@@ -40,15 +40,12 @@ const CreateListingPage: React.FC = () => {
   }
 
   return (
-    <PageLayout
-      title="Create New Listing"
-      maxWidth="lg"
-    >
+    <PageLayout maxWidth="lg" title="Create New Listing">
       {/* Back Button */}
       <Button
-        variant="ghost"
-        onClick={() => navigate({ to: '/me/listings' })}
         className="mb-6 flex items-center gap-2"
+        onClick={() => navigate({ to: "/me/listings" })}
+        variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to My Listings
@@ -56,10 +53,10 @@ const CreateListingPage: React.FC = () => {
 
       {/* Form */}
       <ListingForm
-        onSubmit={handleSubmit}
-        onCancel={() => navigate({ to: '/me/listings' })}
-        submitLabel="Create Listing"
         cancelLabel="Cancel"
+        onCancel={() => navigate({ to: "/me/listings" })}
+        onSubmit={handleSubmit}
+        submitLabel="Create Listing"
       />
     </PageLayout>
   );

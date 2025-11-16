@@ -1,15 +1,15 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useAuth } from "@/contexts/auth/auth-context";
+import { Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { PageLayout } from "@/components/common/page-layout";
 import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/auth/auth-context";
 import {
-  getMyTravelLogs,
   deleteTravelLog,
+  getMyTravelLogs,
 } from "@/services/travel-logs/travel-logs-service";
 import type { TravelLog } from "@/types/travel-logs";
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
-import { PageLayout } from "@/components/common/page-layout";
 
 const MyTravelLogsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -56,9 +56,7 @@ const MyTravelLogsPage: React.FC = () => {
       setLogs((prev) => prev.filter((l) => l.id !== log.id));
     } catch (err) {
       console.error("Error deleting travel log:", err);
-      alert(
-        err instanceof Error ? err.message : "Failed to delete travel log"
-      );
+      alert(err instanceof Error ? err.message : "Failed to delete travel log");
     }
   };
 
@@ -73,14 +71,11 @@ const MyTravelLogsPage: React.FC = () => {
   }
 
   return (
-    <PageLayout
-      title="My Travel Stories"
-      maxWidth="2xl"
-    >
+    <PageLayout maxWidth="2xl" title="My Travel Stories">
       <div className="mb-6 flex justify-end">
         <Button
-          onClick={() => navigate({ to: "/travel-logs/create" })}
           className="flex items-center gap-2"
+          onClick={() => navigate({ to: "/travel-logs/create" })}
         >
           <Plus className="h-5 w-5" />
           Share Story
@@ -94,16 +89,15 @@ const MyTravelLogsPage: React.FC = () => {
       )}
 
       <TravelLogsList
-        logs={logs}
-        loading={loading}
         emptyMessage="You haven't shared any travel stories yet. Share your first adventure!"
-        showActions
-        onEdit={handleEdit}
+        loading={loading}
+        logs={logs}
         onDelete={handleDelete}
+        onEdit={handleEdit}
+        showActions
       />
     </PageLayout>
   );
 };
 
 export default MyTravelLogsPage;
-

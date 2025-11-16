@@ -1,12 +1,12 @@
-import { JobsService } from '@services/jobs/jobs-service';
-import { SkeletonCard } from '@ui/skeleton';
-import { Briefcase, Building, Clock, DollarSign, MapPin } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
-import type { Job, JobFilters } from '@/types/jobs';
-import { useTranslation } from '@/utils/i18n-helpers';
-import { useAsyncErrorHandler } from '@/hooks/use-error-handler';
-import VirtualList from '../layout/virtual-list';
-import dayjs from 'dayjs';
+import { JobsService } from "@services/jobs/jobs-service";
+import { SkeletonCard } from "@ui/skeleton";
+import dayjs from "dayjs";
+import { Briefcase, Building, Clock, DollarSign, MapPin } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { useAsyncErrorHandler } from "@/hooks/use-error-handler";
+import type { Job, JobFilters } from "@/types/jobs";
+import { useTranslation } from "@/utils/i18n-helpers";
+import VirtualList from "../layout/virtual-list";
 
 type VirtualJobsListProps = {
   filters?: JobFilters;
@@ -17,7 +17,7 @@ type VirtualJobsListProps = {
 const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
   filters = {},
   onJobClick,
-  className = '',
+  className = "",
 }) => {
   const { t } = useTranslation();
   const { withErrorHandling } = useAsyncErrorHandler();
@@ -37,9 +37,9 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
     const result = await withErrorHandling(
       () => JobsService.getAllJobs(filters),
       {
-        errorTitle: 'Failed to load jobs',
-        fallbackMessage: 'Please try again',
-        context: { component: 'VirtualJobsList', action: 'loadJobs', filters },
+        errorTitle: "Failed to load jobs",
+        fallbackMessage: "Please try again",
+        context: { component: "VirtualJobsList", action: "loadJobs", filters },
       }
     );
 
@@ -66,7 +66,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
         className="w-full cursor-pointer rounded-lg border border-primary-200 bg-white p-4 text-left transition-shadow hover:border-primary-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
         onClick={() => handleJobClick(job)}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
+          if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             handleJobClick(job);
           }
@@ -82,7 +82,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
               </h3>
               {job.accommodation && (
                 <span className="inline-flex items-center rounded-full bg-green-100 px-2 py-1 font-medium text-green-800 text-xs">
-                  {t('jobs.accommodation', 'Accommodation')}
+                  {t("jobs.accommodation", "Accommodation")}
                 </span>
               )}
             </div>
@@ -131,8 +131,8 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
                 ))}
                 {job.tags.length > MAX_TAGS_TO_SHOW && (
                   <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs">
-                    +{job.tags.length - MAX_TAGS_TO_SHOW}{' '}
-                    {t('jobs.moreTags', 'more')}
+                    +{job.tags.length - MAX_TAGS_TO_SHOW}{" "}
+                    {t("jobs.moreTags", "more")}
                   </span>
                 )}
               </div>
@@ -141,12 +141,14 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
             <div className="mt-3 flex items-center justify-between text-gray-500 text-sm">
               <div className="flex items-center gap-2">
                 <span>
-                  {t('jobs.postedBy', 'Posted by')}{' '}
-                  {job.author_id || t('jobs.author.anonymous', 'Anonymous')}
+                  {t("jobs.postedBy", "Posted by")}{" "}
+                  {job.author_id || t("jobs.author.anonymous", "Anonymous")}
                 </span>
               </div>
               <span>
-                {job.created_at ? dayjs(job.created_at).format('DD.MM.YYYY') : ''}
+                {job.created_at
+                  ? dayjs(job.created_at).format("DD.MM.YYYY")
+                  : ""}
               </span>
             </div>
           </div>
@@ -171,10 +173,10 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
       <div className="py-12 text-center">
         <Briefcase className="mx-auto h-12 w-12 text-gray-400" />
         <h3 className="mt-2 font-medium text-gray-900 text-sm">
-          {t('jobs.noJobsFound', 'No jobs found')}
+          {t("jobs.noJobsFound", "No jobs found")}
         </h3>
         <p className="mt-1 text-gray-500 text-sm">
-          {t('jobs.noJobsDescription', 'Try adjusting your search or filters')}
+          {t("jobs.noJobsDescription", "Try adjusting your search or filters")}
         </p>
       </div>
     );
@@ -185,8 +187,8 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
       {/* Performance info */}
       <div className="mb-4 text-gray-500 text-sm">
         {t(
-          'jobs.performance.info',
-          'Showing {{count}} jobs with virtual scrolling optimization',
+          "jobs.performance.info",
+          "Showing {{count}} jobs with virtual scrolling optimization",
           { count: jobs.length }
         )}
       </div>

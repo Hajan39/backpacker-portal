@@ -1,12 +1,12 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from "@playwright/test";
 
 // Regex constants for performance
 const LANGUAGE_LABEL_REGEX = /Language|Jazyk/i;
 
-test.describe('Accessibility checks', () => {
-  test('homepage has proper heading structure', async ({ page }) => {
-    await page.goto('/');
-    const headings = await page.locator('h1, h2, h3, h4, h5, h6').all();
+test.describe("Accessibility checks", () => {
+  test("homepage has proper heading structure", async ({ page }) => {
+    await page.goto("/");
+    const headings = await page.locator("h1, h2, h3, h4, h5, h6").all();
 
     // Check if we have any headings (homepage might not have h1 but other heading levels)
     if (headings.length > 0) {
@@ -14,27 +14,27 @@ test.describe('Accessibility checks', () => {
     } else {
       // If no headings, just check that page loaded successfully - use specific selector to avoid strict mode
       await expect(
-        page.getByRole('heading', { name: 'Backpacker Portal' })
+        page.getByRole("heading", { name: "Backpacker Portal" })
       ).toBeVisible();
     }
   });
 
-  test('all images have alt text', async ({ page }) => {
-    await page.goto('/');
-    const images = page.locator('img');
+  test("all images have alt text", async ({ page }) => {
+    await page.goto("/");
+    const images = page.locator("img");
     const count = await images.count();
 
     if (count > 0) {
       for (let i = 0; i < count; i++) {
-        const alt = await images.nth(i).getAttribute('alt');
+        const alt = await images.nth(i).getAttribute("alt");
         expect(alt).toBeTruthy();
-        expect(alt?.trim()).not.toBe('');
+        expect(alt?.trim()).not.toBe("");
       }
     }
   });
 
-  test('form elements have labels', async ({ page }) => {
-    await page.goto('/');
+  test("form elements have labels", async ({ page }) => {
+    await page.goto("/");
     const inputs = page.locator(
       'input[type="text"], input[type="email"], textarea, select'
     );
@@ -43,9 +43,9 @@ test.describe('Accessibility checks', () => {
     if (count > 0) {
       for (let i = 0; i < count; i++) {
         const input = inputs.nth(i);
-        const id = await input.getAttribute('id');
-        const ariaLabel = await input.getAttribute('aria-label');
-        const ariaLabelledBy = await input.getAttribute('aria-labelledby');
+        const id = await input.getAttribute("id");
+        const ariaLabel = await input.getAttribute("aria-label");
+        const ariaLabelledBy = await input.getAttribute("aria-labelledby");
 
         // Should have either id with label, or aria-label, or aria-labelledby
         const hasLabel = id || ariaLabel || ariaLabelledBy;
@@ -54,25 +54,25 @@ test.describe('Accessibility checks', () => {
     }
   });
 
-  test('language switcher has proper label', async ({ page }) => {
-    await page.goto('/');
+  test("language switcher has proper label", async ({ page }) => {
+    await page.goto("/");
     const select = page.getByLabel(LANGUAGE_LABEL_REGEX);
     await expect(select).toBeVisible();
 
     // Check that options are present
-    const options = select.locator('option');
+    const options = select.locator("option");
     await expect(options).toHaveCount(2);
   });
 
-  test('navigation links have meaningful text', async ({ page }) => {
-    await page.goto('/');
-    const navLinks = page.locator('nav a, header a');
+  test("navigation links have meaningful text", async ({ page }) => {
+    await page.goto("/");
+    const navLinks = page.locator("nav a, header a");
 
     const count = await navLinks.count();
     for (let i = 0; i < count; i++) {
       const link = navLinks.nth(i);
       const text = await link.textContent();
-      expect(text?.trim()).not.toBe('');
+      expect(text?.trim()).not.toBe("");
     }
   });
 });

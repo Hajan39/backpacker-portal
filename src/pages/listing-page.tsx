@@ -1,7 +1,7 @@
-import { useTranslation } from 'react-i18next';
-import { Filter as FilterIcon, Plus, Search } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import type * as React from 'react';
+import { Filter as FilterIcon, Plus, Search } from "lucide-react";
+import type * as React from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 
 /**
  * Generic listing page component with search, filters, and grid layout
@@ -70,23 +70,23 @@ export function ListingPage<TItem>({
   const { t } = useTranslation();
 
   const gridClasses = [
-    'grid',
+    "grid",
     `grid-cols-${gridCols.default}`,
     gridCols.sm && `sm:grid-cols-${gridCols.sm}`,
     gridCols.md && `md:grid-cols-${gridCols.md}`,
     gridCols.lg && `lg:grid-cols-${gridCols.lg}`,
     gridCols.xl && `xl:grid-cols-${gridCols.xl}`,
-    'gap-6',
-  ].filter(Boolean).join(' ');
+    "gap-6",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="mb-4 font-bold text-4xl text-gray-900">
-            {title}
-          </h1>
+          <h1 className="mb-4 font-bold text-4xl text-gray-900">{title}</h1>
           {description && (
             <p className="mx-auto max-w-2xl text-gray-600 text-lg">
               {description}
@@ -102,7 +102,9 @@ export function ListingPage<TItem>({
             <input
               className="w-full rounded-lg border border-gray-300 py-2 pr-4 pl-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder={searchPlaceholder || t('common.search.placeholder', 'Search...')}
+              placeholder={
+                searchPlaceholder || t("common.search.placeholder", "Search...")
+              }
               type="text"
               value={searchQuery}
             />
@@ -116,12 +118,12 @@ export function ListingPage<TItem>({
               type="button"
             >
               <FilterIcon className="h-4 w-4" />
-              {t('common.filters', 'Filters')}
+              {t("common.filters", "Filters")}
             </button>
             {createButton && (
               <Button
-                onClick={createButton.onClick}
                 className="flex items-center gap-2"
+                onClick={createButton.onClick}
               >
                 <Plus className="h-4 w-4" />
                 {createButton.label}
@@ -135,7 +137,7 @@ export function ListingPage<TItem>({
           <div className="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-medium text-gray-900">
-                {t('common.filters.title', 'Filters')}
+                {t("common.filters.title", "Filters")}
               </h3>
               {hasActiveFilters && (
                 <button
@@ -143,7 +145,7 @@ export function ListingPage<TItem>({
                   onClick={onClearFilters}
                   type="button"
                 >
-                  {t('common.filters.clearAll', 'Clear all')}
+                  {t("common.filters.clearAll", "Clear all")}
                 </button>
               )}
             </div>
@@ -154,7 +156,7 @@ export function ListingPage<TItem>({
         {/* Results Count */}
         <div className="mb-6 flex items-center justify-between">
           <p className="text-gray-600 text-sm">
-            {t('common.results', 'Showing {{count}} items', {
+            {t("common.results", "Showing {{count}} items", {
               count: items.length,
             })}
           </p>
@@ -172,7 +174,7 @@ export function ListingPage<TItem>({
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
-              {t('common.loading', 'Loading...')}
+              {t("common.loading", "Loading...")}
             </span>
           </div>
         )}
@@ -182,14 +184,14 @@ export function ListingPage<TItem>({
           <div className={gridClasses}>
             {items.length > 0 ? (
               items.map((item, index) => renderItem(item, index))
+            ) : renderEmpty ? (
+              renderEmpty()
             ) : (
-              renderEmpty ? renderEmpty() : (
-                <div className="col-span-full py-12 text-center">
-                  <p className="text-gray-500">
-                    {emptyMessage || t('common.noResults', 'No items found')}
-                  </p>
-                </div>
-              )
+              <div className="col-span-full py-12 text-center">
+                <p className="text-gray-500">
+                  {emptyMessage || t("common.noResults", "No items found")}
+                </p>
+              </div>
             )}
           </div>
         )}

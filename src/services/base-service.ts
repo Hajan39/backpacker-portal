@@ -1,4 +1,4 @@
-import { logError, type ErrorContext } from '@/utils/error-logger';
+import { type ErrorContext, logError } from "@/utils/error-logger";
 
 /**
  * Base service class providing common CRUD operations and error handling
@@ -25,7 +25,7 @@ export abstract class BaseService {
 
       if (error) {
         const errorMessage = `Failed to ${operation}: ${error.message}`;
-        logError(new Error(errorMessage), 'medium', {
+        logError(new Error(errorMessage), "medium", {
           service: this.serviceName,
           operation,
           table: this.tableName,
@@ -37,18 +37,22 @@ export abstract class BaseService {
       return data as T;
     } catch (error) {
       // Re-throw if already logged
-      if (error instanceof Error && error.message.includes('Failed to')) {
+      if (error instanceof Error && error.message.includes("Failed to")) {
         throw error;
       }
 
       // Log unexpected errors
       const errorMessage = `Unexpected error in ${operation}`;
-      logError(error instanceof Error ? error : new Error(errorMessage), 'high', {
-        service: this.serviceName,
-        operation,
-        table: this.tableName,
-        ...context,
-      });
+      logError(
+        error instanceof Error ? error : new Error(errorMessage),
+        "high",
+        {
+          service: this.serviceName,
+          operation,
+          table: this.tableName,
+          ...context,
+        }
+      );
 
       throw error instanceof Error ? error : new Error(errorMessage);
     }
@@ -60,7 +64,7 @@ export abstract class BaseService {
   protected async executeSingleQuery<T>(
     queryBuilder: () => Promise<{ data: T | null; error: any }>,
     operation: string,
-    notFoundMessage = 'Record not found',
+    notFoundMessage = "Record not found",
     context?: ErrorContext
   ): Promise<T> {
     const result = await this.executeQuery(queryBuilder, operation, context);
@@ -89,10 +93,10 @@ export abstract class BaseService {
    */
   protected async create<TData, TResult = TData>(
     _data: TData,
-    _operation = 'create record',
+    _operation = "create record",
     _context?: any
   ): Promise<TResult> {
-    throw new Error('create method must be implemented by concrete service');
+    throw new Error("create method must be implemented by concrete service");
   }
 
   /**
@@ -100,10 +104,10 @@ export abstract class BaseService {
    */
   protected async getById<T>(
     _id: string,
-    _operation = 'get record',
+    _operation = "get record",
     _context?: any
   ): Promise<T> {
-    throw new Error('getById method must be implemented by concrete service');
+    throw new Error("getById method must be implemented by concrete service");
   }
 
   /**
@@ -111,10 +115,10 @@ export abstract class BaseService {
    */
   protected async getMany<T>(
     _filters: Record<string, any> = {},
-    _operation = 'get records',
+    _operation = "get records",
     _context?: any
   ): Promise<T[]> {
-    throw new Error('getMany method must be implemented by concrete service');
+    throw new Error("getMany method must be implemented by concrete service");
   }
 
   /**
@@ -123,10 +127,10 @@ export abstract class BaseService {
   protected async update<TData, TResult = TData>(
     _id: string,
     _data: Partial<TData>,
-    _operation = 'update record',
+    _operation = "update record",
     _context?: any
   ): Promise<TResult> {
-    throw new Error('update method must be implemented by concrete service');
+    throw new Error("update method must be implemented by concrete service");
   }
 
   /**
@@ -134,9 +138,9 @@ export abstract class BaseService {
    */
   protected async delete(
     _id: string,
-    _operation = 'delete record',
+    _operation = "delete record",
     _context?: any
   ): Promise<void> {
-    throw new Error('delete method must be implemented by concrete service');
+    throw new Error("delete method must be implemented by concrete service");
   }
 }

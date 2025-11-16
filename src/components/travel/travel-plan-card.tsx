@@ -1,56 +1,56 @@
-import { Link } from '@tanstack/react-router';
-import type { TravelPlan } from '@/types/travel';
-import { Badge } from '../ui/badge';
-import { MapPin, Calendar, Eye, EyeOff, Users, Globe } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Link } from "@tanstack/react-router";
+import { Calendar, Eye, EyeOff, Globe, MapPin, Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import type { TravelPlan } from "@/types/travel";
+import { Badge } from "../ui/badge";
 
 interface TravelPlanCardProps {
   plan: TravelPlan;
   showActions?: boolean;
-  variant?: 'default' | 'shared';
+  variant?: "default" | "shared";
 }
 
 export function TravelPlanCard({
   plan,
-  showActions = false,
-  variant = 'default',
+  showActions: _showActions = false,
+  variant = "default",
 }: TravelPlanCardProps) {
   const { t } = useTranslation();
 
   const formatDate = (dateString?: string | null) => {
     if (!dateString) {
-      return '—';
+      return "—";
     }
     return new Date(dateString).toLocaleDateString();
   };
 
   const getDuration = (startDate?: string | null, endDate?: string | null) => {
-    if (!startDate || !endDate) {
-      return '—';
+    if (!(startDate && endDate)) {
+      return "—";
     }
     const start = new Date(startDate);
     const end = new Date(endDate);
     const diffTime = Math.abs(end.getTime() - start.getTime());
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return `${diffDays} ${t('travel.days', 'days')}`;
+    return `${diffDays} ${t("travel.days", "days")}`;
   };
 
   const cardClasses =
-    variant === 'shared'
-      ? 'group cursor-pointer rounded-xl border border-blue-200 bg-blue-50 p-4 shadow-sm transition-all hover:border-blue-300 hover:shadow-md'
-      : 'group cursor-pointer rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md';
+    variant === "shared"
+      ? "group cursor-pointer rounded-xl border border-blue-200 bg-blue-50 p-4 shadow-sm transition-all hover:border-blue-300 hover:shadow-md"
+      : "group cursor-pointer rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md";
 
   return (
     <Link
-      to="/travel/$planId"
-      params={{ planId: plan.id }}
       className={cardClasses}
+      params={{ planId: plan.id }}
+      to="/travel/$planId"
     >
-      {variant === 'shared' && (
+      {variant === "shared" && (
         <div className="mb-2 flex items-center gap-2">
           <Users className="h-4 w-4 text-blue-600" />
           <Badge className="bg-blue-100 text-blue-700 text-xs">
-            {t('travel.shared.badge', 'Shared')}
+            {t("travel.shared.badge", "Shared")}
           </Badge>
         </div>
       )}
@@ -61,7 +61,7 @@ export function TravelPlanCard({
           {plan.title}
         </h3>
         <div className="flex items-center gap-1 text-gray-400">
-          {plan.visibility === 'PUBLIC' ? (
+          {plan.visibility === "PUBLIC" ? (
             <Eye className="h-4 w-4" />
           ) : (
             <EyeOff className="h-4 w-4" />
@@ -73,9 +73,7 @@ export function TravelPlanCard({
       {plan.destinations && plan.destinations.length > 0 && (
         <div className="mb-3 flex items-center gap-2 text-gray-600 text-sm">
           <MapPin className="h-4 w-4 text-gray-400" />
-          <span className="line-clamp-1">
-            {plan.destinations.join(' • ')}
-          </span>
+          <span className="line-clamp-1">{plan.destinations.join(" • ")}</span>
         </div>
       )}
 
@@ -88,7 +86,7 @@ export function TravelPlanCard({
           </span>
         </div>
         <div className="ml-6 text-gray-500 text-xs">
-          {t('travel.duration', 'Duration')}:{' '}
+          {t("travel.duration", "Duration")}:{" "}
           {getDuration(plan.start_date, plan.end_date)}
         </div>
       </div>
@@ -103,20 +101,19 @@ export function TravelPlanCard({
         <div className="flex items-center gap-1">
           <Users className="h-3 w-3" />
           <span>
-            {plan.participant_ids ? plan.participant_ids.length + 1 : 1}{' '}
-            {t('travel.participants', 'participants')}
+            {plan.participant_ids ? plan.participant_ids.length + 1 : 1}{" "}
+            {t("travel.participants", "participants")}
           </span>
         </div>
         <div className="flex items-center gap-1">
           <Globe className="h-3 w-3" />
           <span>
-            {plan.visibility === 'PUBLIC'
-              ? t('travel.public', 'Public')
-              : t('travel.private', 'Private')}
+            {plan.visibility === "PUBLIC"
+              ? t("travel.public", "Public")
+              : t("travel.private", "Private")}
           </span>
         </div>
       </div>
     </Link>
   );
 }
-

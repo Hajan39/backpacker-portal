@@ -11,29 +11,29 @@ const INITIAL_DELAY = 1000;
 
 // Preload critical components
 const preloadComponents = {
-  fileUpload: () => import('../components/common/file-upload'),
-  feedbackList: () => import('../components/feedback/feedback-list'),
+  fileUpload: () => import("../components/common/file-upload"),
+  feedbackList: () => import("../components/feedback/feedback-list"),
   feedbackDetailModal: () =>
-    import('../components/feedback/feedback-detail-modal'),
-  privacySettings: () => import('../components/banners/privacy-settings'),
-  virtualList: () => import('../components/layout/virtual-list'),
-  virtualGrid: () => import('../components/layout/virtual-grid'),
+    import("../components/feedback/feedback-detail-modal"),
+  privacySettings: () => import("../components/banners/privacy-settings"),
+  virtualList: () => import("../components/layout/virtual-list"),
+  virtualGrid: () => import("../components/layout/virtual-grid"),
 };
 
 // Preload critical services
 const preloadServices = {
-  listingsService: () => import('../services/listings/listings-service'),
-  jobsService: () => import('../services/jobs/jobs-service'),
-  feedbackService: () => import('../services/feedback/feedback-service'),
+  listingsService: () => import("../services/listings/listings-service"),
+  jobsService: () => import("../services/jobs/jobs-service"),
+  feedbackService: () => import("../services/feedback/feedback-service"),
   fileUploadService: () =>
-    import('../services/file-upload/file-upload-service'),
+    import("../services/file-upload/file-upload-service"),
 };
 
 // Preload critical routes
 const preloadRoutes = {
-  jobs: () => import('../pages/marketplace/jobs-page'),
-  feedback: () => import('../pages/feedback/feedback-page'),
-  community: () => import('../routes/community.lazy'),
+  jobs: () => import("../pages/marketplace/jobs-page"),
+  feedback: () => import("../pages/feedback/feedback-page"),
+  community: () => import("../routes/community.lazy"),
 };
 
 type PreloaderOptions = {
@@ -81,7 +81,7 @@ class ComponentPreloader {
       await this.preload(key, loader);
     };
 
-    if (onIdle && 'requestIdleCallback' in window) {
+    if (onIdle && "requestIdleCallback" in window) {
       // Use requestIdleCallback if available
       for (const [key, loader] of Object.entries(items)) {
         requestIdleCallback(() => preloadItem(key, loader));
@@ -145,7 +145,7 @@ class ComponentPreloader {
 export const preloader = new ComponentPreloader();
 
 // Auto-start preloading on app load
-if (typeof window !== 'undefined') {
+if (typeof window !== "undefined") {
   // Wait for initial render to complete
   setTimeout(() => {
     preloader.preloadAll();

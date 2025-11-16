@@ -1,20 +1,20 @@
 import { useNavigate } from "@tanstack/react-router";
-import { CreateTravelLogForm } from "@/components/forms/travel-logs/create-travel-log-form";
 import { PageLayout } from "@/components/common/page-layout";
+import { CreateTravelLogForm } from "@/components/forms/travel-logs/create-travel-log-form";
 
 const CreateTravelLogPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
     <PageLayout
-      title="Share Your Travel Story"
       description="Tell the world about your adventures and experiences"
       maxWidth="lg"
+      title="Share Your Travel Story"
     >
-      <div className="bg-white rounded-lg shadow p-6">
+      <div className="rounded-lg bg-white p-6 shadow">
         <CreateTravelLogForm
-          onSuccess={() => navigate({ to: "/user/travel-logs" })}
           onCancel={() => navigate({ to: "/travel-logs" })}
+          onSuccess={() => navigate({ to: "/user/travel-logs" })}
         />
       </div>
     </PageLayout>
@@ -22,4 +22,3 @@ const CreateTravelLogPage: React.FC = () => {
 };
 
 export default CreateTravelLogPage;
-

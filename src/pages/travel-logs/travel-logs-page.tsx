@@ -1,12 +1,12 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useAuth } from "@/contexts/auth/auth-context";
+import { Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { PageLayout } from "@/components/common/page-layout";
 import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/auth/auth-context";
 import { getPublicTravelLogs } from "@/services/travel-logs/travel-logs-service";
 import type { TravelLog } from "@/types/travel-logs";
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
-import { PageLayout } from "@/components/common/page-layout";
 
 const TravelLogsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -35,21 +35,21 @@ const TravelLogsPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Travel Stories"
       description="Explore adventures and experiences from travelers around the world"
       maxWidth="2xl"
+      title="Travel Stories"
     >
       {currentUser && (
         <div className="mb-6 flex justify-end gap-2">
           <Button
-            variant="outline"
             onClick={() => navigate({ to: "/user/travel-logs" })}
+            variant="outline"
           >
             My Stories
           </Button>
           <Button
-            onClick={() => navigate({ to: "/travel-logs/create" })}
             className="flex items-center gap-2"
+            onClick={() => navigate({ to: "/travel-logs/create" })}
           >
             <Plus className="h-5 w-5" />
             Share Story
@@ -64,13 +64,12 @@ const TravelLogsPage: React.FC = () => {
       )}
 
       <TravelLogsList
-        logs={logs}
-        loading={loading}
         emptyMessage="No public travel stories yet. Be the first to share!"
+        loading={loading}
+        logs={logs}
       />
     </PageLayout>
   );
 };
 
 export default TravelLogsPage;
-

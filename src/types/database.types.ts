@@ -4,1340 +4,1343 @@ export type Json =
   | boolean
   | null
   | { [key: string]: Json | undefined }
-  | Json[]
+  | Json[];
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.5"
-  }
+    PostgrestVersion: "13.0.5";
+  };
   public: {
     Tables: {
       applications: {
         Row: {
-          applicant_id: string
-          cover_letter: string | null
-          created_at: string | null
-          id: string
-          job_id: string
-          resume_url: string | null
-          status: string | null
-          updated_at: string | null
-        }
+          applicant_id: string;
+          cover_letter: string | null;
+          created_at: string | null;
+          id: string;
+          job_id: string;
+          resume_url: string | null;
+          status: string | null;
+          updated_at: string | null;
+        };
         Insert: {
-          applicant_id: string
-          cover_letter?: string | null
-          created_at?: string | null
-          id?: string
-          job_id: string
-          resume_url?: string | null
-          status?: string | null
-          updated_at?: string | null
-        }
+          applicant_id: string;
+          cover_letter?: string | null;
+          created_at?: string | null;
+          id?: string;
+          job_id: string;
+          resume_url?: string | null;
+          status?: string | null;
+          updated_at?: string | null;
+        };
         Update: {
-          applicant_id?: string
-          cover_letter?: string | null
-          created_at?: string | null
-          id?: string
-          job_id?: string
-          resume_url?: string | null
-          status?: string | null
-          updated_at?: string | null
-        }
+          applicant_id?: string;
+          cover_letter?: string | null;
+          created_at?: string | null;
+          id?: string;
+          job_id?: string;
+          resume_url?: string | null;
+          status?: string | null;
+          updated_at?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "applications_applicant_id_fkey"
-            columns: ["applicant_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "applications_applicant_id_fkey";
+            columns: ["applicant_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "applications_job_id_fkey"
-            columns: ["job_id"]
-            isOneToOne: false
-            referencedRelation: "jobs"
-            referencedColumns: ["id"]
+            foreignKeyName: "applications_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       contact_submissions: {
         Row: {
-          created_at: string | null
-          email: string
-          id: string
-          message: string
-          name: string
-          status: string | null
-          subject: string
-          updated_at: string | null
-          user_id: string | null
-        }
+          created_at: string | null;
+          email: string;
+          id: string;
+          message: string;
+          name: string;
+          status: string | null;
+          subject: string;
+          updated_at: string | null;
+          user_id: string | null;
+        };
         Insert: {
-          created_at?: string | null
-          email: string
-          id?: string
-          message: string
-          name: string
-          status?: string | null
-          subject: string
-          updated_at?: string | null
-          user_id?: string | null
-        }
+          created_at?: string | null;
+          email: string;
+          id?: string;
+          message: string;
+          name: string;
+          status?: string | null;
+          subject: string;
+          updated_at?: string | null;
+          user_id?: string | null;
+        };
         Update: {
-          created_at?: string | null
-          email?: string
-          id?: string
-          message?: string
-          name?: string
-          status?: string | null
-          subject?: string
-          updated_at?: string | null
-          user_id?: string | null
-        }
+          created_at?: string | null;
+          email?: string;
+          id?: string;
+          message?: string;
+          name?: string;
+          status?: string | null;
+          subject?: string;
+          updated_at?: string | null;
+          user_id?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "contact_submissions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "contact_submissions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       conversations: {
         Row: {
-          created_at: string | null
-          id: string
-          last_message: string | null
-          last_message_at: string | null
-          last_message_sender_id: string | null
-          participant_ids: string[]
-          topic_ref_id: string | null
-          topic_ref_type: string | null
-          type: string
-          unread_by: string[] | null
-          updated_at: string | null
-        }
+          created_at: string | null;
+          id: string;
+          last_message: string | null;
+          last_message_at: string | null;
+          last_message_sender_id: string | null;
+          participant_ids: string[];
+          topic_ref_id: string | null;
+          topic_ref_type: string | null;
+          type: string;
+          unread_by: string[] | null;
+          updated_at: string | null;
+        };
         Insert: {
-          created_at?: string | null
-          id?: string
-          last_message?: string | null
-          last_message_at?: string | null
-          last_message_sender_id?: string | null
-          participant_ids: string[]
-          topic_ref_id?: string | null
-          topic_ref_type?: string | null
-          type: string
-          unread_by?: string[] | null
-          updated_at?: string | null
-        }
+          created_at?: string | null;
+          id?: string;
+          last_message?: string | null;
+          last_message_at?: string | null;
+          last_message_sender_id?: string | null;
+          participant_ids: string[];
+          topic_ref_id?: string | null;
+          topic_ref_type?: string | null;
+          type: string;
+          unread_by?: string[] | null;
+          updated_at?: string | null;
+        };
         Update: {
-          created_at?: string | null
-          id?: string
-          last_message?: string | null
-          last_message_at?: string | null
-          last_message_sender_id?: string | null
-          participant_ids?: string[]
-          topic_ref_id?: string | null
-          topic_ref_type?: string | null
-          type?: string
-          unread_by?: string[] | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
+          created_at?: string | null;
+          id?: string;
+          last_message?: string | null;
+          last_message_at?: string | null;
+          last_message_sender_id?: string | null;
+          participant_ids?: string[];
+          topic_ref_id?: string | null;
+          topic_ref_type?: string | null;
+          type?: string;
+          unread_by?: string[] | null;
+          updated_at?: string | null;
+        };
+        Relationships: [];
+      };
       cookie_policies: {
         Row: {
-          category: string
-          cookies: Json | null
-          created_at: string | null
-          description: string
-          expiry: string
-          id: string
-          name: string
-          required: boolean
-          updated_at: string | null
-        }
+          category: string;
+          cookies: Json | null;
+          created_at: string | null;
+          description: string;
+          expiry: string;
+          id: string;
+          name: string;
+          required: boolean;
+          updated_at: string | null;
+        };
         Insert: {
-          category: string
-          cookies?: Json | null
-          created_at?: string | null
-          description: string
-          expiry: string
-          id?: string
-          name: string
-          required?: boolean
-          updated_at?: string | null
-        }
+          category: string;
+          cookies?: Json | null;
+          created_at?: string | null;
+          description: string;
+          expiry: string;
+          id?: string;
+          name: string;
+          required?: boolean;
+          updated_at?: string | null;
+        };
         Update: {
-          category?: string
-          cookies?: Json | null
-          created_at?: string | null
-          description?: string
-          expiry?: string
-          id?: string
-          name?: string
-          required?: boolean
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
+          category?: string;
+          cookies?: Json | null;
+          created_at?: string | null;
+          description?: string;
+          expiry?: string;
+          id?: string;
+          name?: string;
+          required?: boolean;
+          updated_at?: string | null;
+        };
+        Relationships: [];
+      };
       data_requests: {
         Row: {
-          completed_at: string | null
-          created_at: string | null
-          description: string | null
-          id: string
-          metadata: Json | null
-          request_type: string
-          requested_at: string | null
-          status: string
-          updated_at: string | null
-          user_id: string
-        }
+          completed_at: string | null;
+          created_at: string | null;
+          description: string | null;
+          id: string;
+          metadata: Json | null;
+          request_type: string;
+          requested_at: string | null;
+          status: string;
+          updated_at: string | null;
+          user_id: string;
+        };
         Insert: {
-          completed_at?: string | null
-          created_at?: string | null
-          description?: string | null
-          id?: string
-          metadata?: Json | null
-          request_type: string
-          requested_at?: string | null
-          status?: string
-          updated_at?: string | null
-          user_id: string
-        }
+          completed_at?: string | null;
+          created_at?: string | null;
+          description?: string | null;
+          id?: string;
+          metadata?: Json | null;
+          request_type: string;
+          requested_at?: string | null;
+          status?: string;
+          updated_at?: string | null;
+          user_id: string;
+        };
         Update: {
-          completed_at?: string | null
-          created_at?: string | null
-          description?: string | null
-          id?: string
-          metadata?: Json | null
-          request_type?: string
-          requested_at?: string | null
-          status?: string
-          updated_at?: string | null
-          user_id?: string
-        }
-        Relationships: []
-      }
+          completed_at?: string | null;
+          created_at?: string | null;
+          description?: string | null;
+          id?: string;
+          metadata?: Json | null;
+          request_type?: string;
+          requested_at?: string | null;
+          status?: string;
+          updated_at?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       feedback: {
         Row: {
-          attachments: Json | null
-          category: string | null
-          created_at: string | null
-          description: string
-          id: string
-          priority: string | null
-          status: string | null
-          title: string
-          type: string
-          updated_at: string | null
-          url: string | null
-          user_agent: string | null
-          user_id: string
-        }
+          attachments: Json | null;
+          category: string | null;
+          created_at: string | null;
+          description: string;
+          id: string;
+          priority: string | null;
+          status: string | null;
+          title: string;
+          type: string;
+          updated_at: string | null;
+          url: string | null;
+          user_agent: string | null;
+          user_id: string;
+        };
         Insert: {
-          attachments?: Json | null
-          category?: string | null
-          created_at?: string | null
-          description: string
-          id?: string
-          priority?: string | null
-          status?: string | null
-          title: string
-          type: string
-          updated_at?: string | null
-          url?: string | null
-          user_agent?: string | null
-          user_id: string
-        }
+          attachments?: Json | null;
+          category?: string | null;
+          created_at?: string | null;
+          description: string;
+          id?: string;
+          priority?: string | null;
+          status?: string | null;
+          title: string;
+          type: string;
+          updated_at?: string | null;
+          url?: string | null;
+          user_agent?: string | null;
+          user_id: string;
+        };
         Update: {
-          attachments?: Json | null
-          category?: string | null
-          created_at?: string | null
-          description?: string
-          id?: string
-          priority?: string | null
-          status?: string | null
-          title?: string
-          type?: string
-          updated_at?: string | null
-          url?: string | null
-          user_agent?: string | null
-          user_id?: string
-        }
+          attachments?: Json | null;
+          category?: string | null;
+          created_at?: string | null;
+          description?: string;
+          id?: string;
+          priority?: string | null;
+          status?: string | null;
+          title?: string;
+          type?: string;
+          updated_at?: string | null;
+          url?: string | null;
+          user_agent?: string | null;
+          user_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "feedback_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "feedback_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       gdpr_config: {
         Row: {
-          contact_email: string
-          cookie_expiry_days: number
-          created_at: string | null
-          data_protection_officer: string | null
-          enable_analytics: boolean
-          enable_consent_management: boolean
-          enable_cookie_banner: boolean
-          enable_data_requests: boolean
-          enable_marketing: boolean
-          enable_privacy_settings: boolean
-          id: string
-          privacy_policy_url: string | null
-          require_explicit_consent: boolean
-          terms_of_service_url: string | null
-          updated_at: string | null
-        }
+          contact_email: string;
+          cookie_expiry_days: number;
+          created_at: string | null;
+          data_protection_officer: string | null;
+          enable_analytics: boolean;
+          enable_consent_management: boolean;
+          enable_cookie_banner: boolean;
+          enable_data_requests: boolean;
+          enable_marketing: boolean;
+          enable_privacy_settings: boolean;
+          id: string;
+          privacy_policy_url: string | null;
+          require_explicit_consent: boolean;
+          terms_of_service_url: string | null;
+          updated_at: string | null;
+        };
         Insert: {
-          contact_email: string
-          cookie_expiry_days?: number
-          created_at?: string | null
-          data_protection_officer?: string | null
-          enable_analytics?: boolean
-          enable_consent_management?: boolean
-          enable_cookie_banner?: boolean
-          enable_data_requests?: boolean
-          enable_marketing?: boolean
-          enable_privacy_settings?: boolean
-          id?: string
-          privacy_policy_url?: string | null
-          require_explicit_consent?: boolean
-          terms_of_service_url?: string | null
-          updated_at?: string | null
-        }
+          contact_email: string;
+          cookie_expiry_days?: number;
+          created_at?: string | null;
+          data_protection_officer?: string | null;
+          enable_analytics?: boolean;
+          enable_consent_management?: boolean;
+          enable_cookie_banner?: boolean;
+          enable_data_requests?: boolean;
+          enable_marketing?: boolean;
+          enable_privacy_settings?: boolean;
+          id?: string;
+          privacy_policy_url?: string | null;
+          require_explicit_consent?: boolean;
+          terms_of_service_url?: string | null;
+          updated_at?: string | null;
+        };
         Update: {
-          contact_email?: string
-          cookie_expiry_days?: number
-          created_at?: string | null
-          data_protection_officer?: string | null
-          enable_analytics?: boolean
-          enable_consent_management?: boolean
-          enable_cookie_banner?: boolean
-          enable_data_requests?: boolean
-          enable_marketing?: boolean
-          enable_privacy_settings?: boolean
-          id?: string
-          privacy_policy_url?: string | null
-          require_explicit_consent?: boolean
-          terms_of_service_url?: string | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
+          contact_email?: string;
+          cookie_expiry_days?: number;
+          created_at?: string | null;
+          data_protection_officer?: string | null;
+          enable_analytics?: boolean;
+          enable_consent_management?: boolean;
+          enable_cookie_banner?: boolean;
+          enable_data_requests?: boolean;
+          enable_marketing?: boolean;
+          enable_privacy_settings?: boolean;
+          id?: string;
+          privacy_policy_url?: string | null;
+          require_explicit_consent?: boolean;
+          terms_of_service_url?: string | null;
+          updated_at?: string | null;
+        };
+        Relationships: [];
+      };
       gdpr_consents: {
         Row: {
-          consent_type: string
-          consent_version: string
-          created_at: string | null
-          granted: boolean
-          granted_at: string | null
-          id: string
-          ip_address: unknown
-          metadata: Json | null
-          revoked_at: string | null
-          updated_at: string | null
-          user_agent: string | null
-          user_id: string
-        }
+          consent_type: string;
+          consent_version: string;
+          created_at: string | null;
+          granted: boolean;
+          granted_at: string | null;
+          id: string;
+          ip_address: unknown;
+          metadata: Json | null;
+          revoked_at: string | null;
+          updated_at: string | null;
+          user_agent: string | null;
+          user_id: string;
+        };
         Insert: {
-          consent_type: string
-          consent_version?: string
-          created_at?: string | null
-          granted?: boolean
-          granted_at?: string | null
-          id?: string
-          ip_address?: unknown
-          metadata?: Json | null
-          revoked_at?: string | null
-          updated_at?: string | null
-          user_agent?: string | null
-          user_id: string
-        }
+          consent_type: string;
+          consent_version?: string;
+          created_at?: string | null;
+          granted?: boolean;
+          granted_at?: string | null;
+          id?: string;
+          ip_address?: unknown;
+          metadata?: Json | null;
+          revoked_at?: string | null;
+          updated_at?: string | null;
+          user_agent?: string | null;
+          user_id: string;
+        };
         Update: {
-          consent_type?: string
-          consent_version?: string
-          created_at?: string | null
-          granted?: boolean
-          granted_at?: string | null
-          id?: string
-          ip_address?: unknown
-          metadata?: Json | null
-          revoked_at?: string | null
-          updated_at?: string | null
-          user_agent?: string | null
-          user_id?: string
-        }
-        Relationships: []
-      }
+          consent_type?: string;
+          consent_version?: string;
+          created_at?: string | null;
+          granted?: boolean;
+          granted_at?: string | null;
+          id?: string;
+          ip_address?: unknown;
+          metadata?: Json | null;
+          revoked_at?: string | null;
+          updated_at?: string | null;
+          user_agent?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       group_members: {
         Row: {
-          group_id: string
-          joined_at: string | null
-          role: string | null
-          user_id: string
-        }
+          group_id: string;
+          joined_at: string | null;
+          role: string | null;
+          user_id: string;
+        };
         Insert: {
-          group_id: string
-          joined_at?: string | null
-          role?: string | null
-          user_id: string
-        }
+          group_id: string;
+          joined_at?: string | null;
+          role?: string | null;
+          user_id: string;
+        };
         Update: {
-          group_id?: string
-          joined_at?: string | null
-          role?: string | null
-          user_id?: string
-        }
+          group_id?: string;
+          joined_at?: string | null;
+          role?: string | null;
+          user_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "group_members_group_id_fkey"
-            columns: ["group_id"]
-            isOneToOne: false
-            referencedRelation: "groups"
-            referencedColumns: ["id"]
+            foreignKeyName: "group_members_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "group_members_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "group_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       groups: {
         Row: {
-          created_at: string | null
-          description: string | null
-          id: string
-          is_public: boolean | null
-          name: string
-          owner_id: string
-          updated_at: string | null
-        }
+          created_at: string | null;
+          description: string | null;
+          id: string;
+          is_public: boolean | null;
+          name: string;
+          owner_id: string;
+          updated_at: string | null;
+        };
         Insert: {
-          created_at?: string | null
-          description?: string | null
-          id?: string
-          is_public?: boolean | null
-          name: string
-          owner_id: string
-          updated_at?: string | null
-        }
+          created_at?: string | null;
+          description?: string | null;
+          id?: string;
+          is_public?: boolean | null;
+          name: string;
+          owner_id: string;
+          updated_at?: string | null;
+        };
         Update: {
-          created_at?: string | null
-          description?: string | null
-          id?: string
-          is_public?: boolean | null
-          name?: string
-          owner_id?: string
-          updated_at?: string | null
-        }
+          created_at?: string | null;
+          description?: string | null;
+          id?: string;
+          is_public?: boolean | null;
+          name?: string;
+          owner_id?: string;
+          updated_at?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "groups_owner_id_fkey"
-            columns: ["owner_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "groups_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       jobs: {
         Row: {
-          accommodation: boolean | null
-          author_id: string
-          category: string
-          company: string
-          created_at: string | null
-          description: string
-          duration: string
-          id: string
-          location: string
-          salary: string
-          tags: string[] | null
-          title: string
-          updated_at: string | null
-        }
+          accommodation: boolean | null;
+          author_id: string;
+          category: string;
+          company: string;
+          created_at: string | null;
+          description: string;
+          duration: string;
+          id: string;
+          location: string;
+          salary: string;
+          tags: string[] | null;
+          title: string;
+          updated_at: string | null;
+        };
         Insert: {
-          accommodation?: boolean | null
-          author_id: string
-          category: string
-          company: string
-          created_at?: string | null
-          description: string
-          duration: string
-          id?: string
-          location: string
-          salary: string
-          tags?: string[] | null
-          title: string
-          updated_at?: string | null
-        }
+          accommodation?: boolean | null;
+          author_id: string;
+          category: string;
+          company: string;
+          created_at?: string | null;
+          description: string;
+          duration: string;
+          id?: string;
+          location: string;
+          salary: string;
+          tags?: string[] | null;
+          title: string;
+          updated_at?: string | null;
+        };
         Update: {
-          accommodation?: boolean | null
-          author_id?: string
-          category?: string
-          company?: string
-          created_at?: string | null
-          description?: string
-          duration?: string
-          id?: string
-          location?: string
-          salary?: string
-          tags?: string[] | null
-          title?: string
-          updated_at?: string | null
-        }
+          accommodation?: boolean | null;
+          author_id?: string;
+          category?: string;
+          company?: string;
+          created_at?: string | null;
+          description?: string;
+          duration?: string;
+          id?: string;
+          location?: string;
+          salary?: string;
+          tags?: string[] | null;
+          title?: string;
+          updated_at?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "jobs_author_id_fkey"
-            columns: ["author_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "jobs_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       listing_locations: {
         Row: {
-          city: string | null
-          country: string | null
-          created_at: string | null
-          id: string
-          is_primary: boolean | null
-          latitude: number | null
-          listing_id: string
-          longitude: number | null
-        }
+          city: string | null;
+          country: string | null;
+          created_at: string | null;
+          id: string;
+          is_primary: boolean | null;
+          latitude: number | null;
+          listing_id: string;
+          longitude: number | null;
+        };
         Insert: {
-          city?: string | null
-          country?: string | null
-          created_at?: string | null
-          id?: string
-          is_primary?: boolean | null
-          latitude?: number | null
-          listing_id: string
-          longitude?: number | null
-        }
+          city?: string | null;
+          country?: string | null;
+          created_at?: string | null;
+          id?: string;
+          is_primary?: boolean | null;
+          latitude?: number | null;
+          listing_id: string;
+          longitude?: number | null;
+        };
         Update: {
-          city?: string | null
-          country?: string | null
-          created_at?: string | null
-          id?: string
-          is_primary?: boolean | null
-          latitude?: number | null
-          listing_id?: string
-          longitude?: number | null
-        }
+          city?: string | null;
+          country?: string | null;
+          created_at?: string | null;
+          id?: string;
+          is_primary?: boolean | null;
+          latitude?: number | null;
+          listing_id?: string;
+          longitude?: number | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "listing_locations_listing_id_fkey"
-            columns: ["listing_id"]
-            isOneToOne: false
-            referencedRelation: "listings"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_locations_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       listing_offers: {
         Row: {
-          buyer_id: string
-          created_at: string | null
-          currency: string | null
-          id: string
-          listing_id: string
-          message: string | null
-          offered_price: number
-          status: string | null
-          updated_at: string | null
-        }
+          buyer_id: string;
+          created_at: string | null;
+          currency: string | null;
+          id: string;
+          listing_id: string;
+          message: string | null;
+          offered_price: number;
+          status: string | null;
+          updated_at: string | null;
+        };
         Insert: {
-          buyer_id: string
-          created_at?: string | null
-          currency?: string | null
-          id?: string
-          listing_id: string
-          message?: string | null
-          offered_price: number
-          status?: string | null
-          updated_at?: string | null
-        }
+          buyer_id: string;
+          created_at?: string | null;
+          currency?: string | null;
+          id?: string;
+          listing_id: string;
+          message?: string | null;
+          offered_price: number;
+          status?: string | null;
+          updated_at?: string | null;
+        };
         Update: {
-          buyer_id?: string
-          created_at?: string | null
-          currency?: string | null
-          id?: string
-          listing_id?: string
-          message?: string | null
-          offered_price?: number
-          status?: string | null
-          updated_at?: string | null
-        }
+          buyer_id?: string;
+          created_at?: string | null;
+          currency?: string | null;
+          id?: string;
+          listing_id?: string;
+          message?: string | null;
+          offered_price?: number;
+          status?: string | null;
+          updated_at?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "listing_offers_buyer_id_fkey"
-            columns: ["buyer_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_offers_buyer_id_fkey";
+            columns: ["buyer_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "listing_offers_listing_id_fkey"
-            columns: ["listing_id"]
-            isOneToOne: false
-            referencedRelation: "listings"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_offers_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       listing_sales: {
         Row: {
-          created_at: string | null
-          currency: string | null
-          id: string
-          is_top: boolean | null
-          listing_id: string
-          price: number
-          status: string | null
-          top_until: string | null
-          updated_at: string | null
-        }
+          created_at: string | null;
+          currency: string | null;
+          id: string;
+          is_top: boolean | null;
+          listing_id: string;
+          price: number;
+          status: string | null;
+          top_until: string | null;
+          updated_at: string | null;
+        };
         Insert: {
-          created_at?: string | null
-          currency?: string | null
-          id?: string
-          is_top?: boolean | null
-          listing_id: string
-          price: number
-          status?: string | null
-          top_until?: string | null
-          updated_at?: string | null
-        }
+          created_at?: string | null;
+          currency?: string | null;
+          id?: string;
+          is_top?: boolean | null;
+          listing_id: string;
+          price: number;
+          status?: string | null;
+          top_until?: string | null;
+          updated_at?: string | null;
+        };
         Update: {
-          created_at?: string | null
-          currency?: string | null
-          id?: string
-          is_top?: boolean | null
-          listing_id?: string
-          price?: number
-          status?: string | null
-          top_until?: string | null
-          updated_at?: string | null
-        }
+          created_at?: string | null;
+          currency?: string | null;
+          id?: string;
+          is_top?: boolean | null;
+          listing_id?: string;
+          price?: number;
+          status?: string | null;
+          top_until?: string | null;
+          updated_at?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "listing_sales_listing_id_fkey"
-            columns: ["listing_id"]
-            isOneToOne: false
-            referencedRelation: "listings"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_sales_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       listing_transfer_notifications: {
         Row: {
-          created_at: string | null
-          id: string
-          message: string
-          read: boolean | null
-          title: string
-          transfer_id: string
-          type: string
-          user_id: string
-        }
+          created_at: string | null;
+          id: string;
+          message: string;
+          read: boolean | null;
+          title: string;
+          transfer_id: string;
+          type: string;
+          user_id: string;
+        };
         Insert: {
-          created_at?: string | null
-          id?: string
-          message: string
-          read?: boolean | null
-          title: string
-          transfer_id: string
-          type: string
-          user_id: string
-        }
+          created_at?: string | null;
+          id?: string;
+          message: string;
+          read?: boolean | null;
+          title: string;
+          transfer_id: string;
+          type: string;
+          user_id: string;
+        };
         Update: {
-          created_at?: string | null
-          id?: string
-          message?: string
-          read?: boolean | null
-          title?: string
-          transfer_id?: string
-          type?: string
-          user_id?: string
-        }
+          created_at?: string | null;
+          id?: string;
+          message?: string;
+          read?: boolean | null;
+          title?: string;
+          transfer_id?: string;
+          type?: string;
+          user_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "listing_transfer_notifications_transfer_id_fkey"
-            columns: ["transfer_id"]
-            isOneToOne: false
-            referencedRelation: "listing_transfers"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_transfer_notifications_transfer_id_fkey";
+            columns: ["transfer_id"];
+            isOneToOne: false;
+            referencedRelation: "listing_transfers";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "listing_transfer_notifications_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_transfer_notifications_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       listing_transfers: {
         Row: {
-          buyer_confirmed: boolean | null
-          buyer_email: string
-          buyer_id: string
-          completed_at: string | null
-          created_at: string | null
-          currency: string | null
-          final_price: number
-          id: string
-          listing_id: string
-          offer_id: string | null
-          seller_confirmed: boolean | null
-          seller_id: string
-          status: string | null
-          updated_at: string | null
-        }
+          buyer_confirmed: boolean | null;
+          buyer_email: string;
+          buyer_id: string;
+          completed_at: string | null;
+          created_at: string | null;
+          currency: string | null;
+          final_price: number;
+          id: string;
+          listing_id: string;
+          offer_id: string | null;
+          seller_confirmed: boolean | null;
+          seller_id: string;
+          status: string | null;
+          updated_at: string | null;
+        };
         Insert: {
-          buyer_confirmed?: boolean | null
-          buyer_email: string
-          buyer_id: string
-          completed_at?: string | null
-          created_at?: string | null
-          currency?: string | null
-          final_price: number
-          id?: string
-          listing_id: string
-          offer_id?: string | null
-          seller_confirmed?: boolean | null
-          seller_id: string
-          status?: string | null
-          updated_at?: string | null
-        }
+          buyer_confirmed?: boolean | null;
+          buyer_email: string;
+          buyer_id: string;
+          completed_at?: string | null;
+          created_at?: string | null;
+          currency?: string | null;
+          final_price: number;
+          id?: string;
+          listing_id: string;
+          offer_id?: string | null;
+          seller_confirmed?: boolean | null;
+          seller_id: string;
+          status?: string | null;
+          updated_at?: string | null;
+        };
         Update: {
-          buyer_confirmed?: boolean | null
-          buyer_email?: string
-          buyer_id?: string
-          completed_at?: string | null
-          created_at?: string | null
-          currency?: string | null
-          final_price?: number
-          id?: string
-          listing_id?: string
-          offer_id?: string | null
-          seller_confirmed?: boolean | null
-          seller_id?: string
-          status?: string | null
-          updated_at?: string | null
-        }
+          buyer_confirmed?: boolean | null;
+          buyer_email?: string;
+          buyer_id?: string;
+          completed_at?: string | null;
+          created_at?: string | null;
+          currency?: string | null;
+          final_price?: number;
+          id?: string;
+          listing_id?: string;
+          offer_id?: string | null;
+          seller_confirmed?: boolean | null;
+          seller_id?: string;
+          status?: string | null;
+          updated_at?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "listing_transfers_buyer_id_fkey"
-            columns: ["buyer_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_transfers_buyer_id_fkey";
+            columns: ["buyer_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "listing_transfers_listing_id_fkey"
-            columns: ["listing_id"]
-            isOneToOne: false
-            referencedRelation: "listings"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_transfers_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "listing_transfers_offer_id_fkey"
-            columns: ["offer_id"]
-            isOneToOne: false
-            referencedRelation: "listing_offers"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_transfers_offer_id_fkey";
+            columns: ["offer_id"];
+            isOneToOne: false;
+            referencedRelation: "listing_offers";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "listing_transfers_seller_id_fkey"
-            columns: ["seller_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_transfers_seller_id_fkey";
+            columns: ["seller_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       listing_vehicle_details: {
         Row: {
-          created_at: string | null
-          equipment: string[] | null
-          inspection_notes: string | null
-          inspection_valid_until: string | null
-          listing_id: string
-          make: string
-          mileage_km: number | null
-          model: string
-          updated_at: string | null
-          vin: string | null
-          year: number
-        }
+          created_at: string | null;
+          equipment: string[] | null;
+          inspection_notes: string | null;
+          inspection_valid_until: string | null;
+          listing_id: string;
+          make: string;
+          mileage_km: number | null;
+          model: string;
+          updated_at: string | null;
+          vin: string | null;
+          year: number;
+        };
         Insert: {
-          created_at?: string | null
-          equipment?: string[] | null
-          inspection_notes?: string | null
-          inspection_valid_until?: string | null
-          listing_id: string
-          make: string
-          mileage_km?: number | null
-          model: string
-          updated_at?: string | null
-          vin?: string | null
-          year: number
-        }
+          created_at?: string | null;
+          equipment?: string[] | null;
+          inspection_notes?: string | null;
+          inspection_valid_until?: string | null;
+          listing_id: string;
+          make: string;
+          mileage_km?: number | null;
+          model: string;
+          updated_at?: string | null;
+          vin?: string | null;
+          year: number;
+        };
         Update: {
-          created_at?: string | null
-          equipment?: string[] | null
-          inspection_notes?: string | null
-          inspection_valid_until?: string | null
-          listing_id?: string
-          make?: string
-          mileage_km?: number | null
-          model?: string
-          updated_at?: string | null
-          vin?: string | null
-          year?: number
-        }
+          created_at?: string | null;
+          equipment?: string[] | null;
+          inspection_notes?: string | null;
+          inspection_valid_until?: string | null;
+          listing_id?: string;
+          make?: string;
+          mileage_km?: number | null;
+          model?: string;
+          updated_at?: string | null;
+          vin?: string | null;
+          year?: number;
+        };
         Relationships: [
           {
-            foreignKeyName: "listing_vehicle_details_listing_id_fkey"
-            columns: ["listing_id"]
-            isOneToOne: true
-            referencedRelation: "listings"
-            referencedColumns: ["id"]
+            foreignKeyName: "listing_vehicle_details_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: true;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       listings: {
         Row: {
-          category: string
-          condition: string | null
-          created_at: string | null
-          description: string
-          id: string
-          owner_id: string
-          photos: string[] | null
-          status: string | null
-          title: string
-          updated_at: string | null
-        }
+          category: string;
+          condition: string | null;
+          created_at: string | null;
+          description: string;
+          id: string;
+          owner_id: string;
+          photos: string[] | null;
+          status: string | null;
+          title: string;
+          updated_at: string | null;
+        };
         Insert: {
-          category: string
-          condition?: string | null
-          created_at?: string | null
-          description: string
-          id?: string
-          owner_id: string
-          photos?: string[] | null
-          status?: string | null
-          title: string
-          updated_at?: string | null
-        }
+          category: string;
+          condition?: string | null;
+          created_at?: string | null;
+          description: string;
+          id?: string;
+          owner_id: string;
+          photos?: string[] | null;
+          status?: string | null;
+          title: string;
+          updated_at?: string | null;
+        };
         Update: {
-          category?: string
-          condition?: string | null
-          created_at?: string | null
-          description?: string
-          id?: string
-          owner_id?: string
-          photos?: string[] | null
-          status?: string | null
-          title?: string
-          updated_at?: string | null
-        }
+          category?: string;
+          condition?: string | null;
+          created_at?: string | null;
+          description?: string;
+          id?: string;
+          owner_id?: string;
+          photos?: string[] | null;
+          status?: string | null;
+          title?: string;
+          updated_at?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "listings_owner_id_fkey"
-            columns: ["owner_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "listings_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       messages: {
         Row: {
-          attachments: Json | null
-          conversation_id: string
-          created_at: string | null
-          id: string
-          read_by: string[] | null
-          sender_id: string
-          text: string
-        }
+          attachments: Json | null;
+          conversation_id: string;
+          created_at: string | null;
+          id: string;
+          read_by: string[] | null;
+          sender_id: string;
+          text: string;
+        };
         Insert: {
-          attachments?: Json | null
-          conversation_id: string
-          created_at?: string | null
-          id?: string
-          read_by?: string[] | null
-          sender_id: string
-          text: string
-        }
+          attachments?: Json | null;
+          conversation_id: string;
+          created_at?: string | null;
+          id?: string;
+          read_by?: string[] | null;
+          sender_id: string;
+          text: string;
+        };
         Update: {
-          attachments?: Json | null
-          conversation_id?: string
-          created_at?: string | null
-          id?: string
-          read_by?: string[] | null
-          sender_id?: string
-          text?: string
-        }
+          attachments?: Json | null;
+          conversation_id?: string;
+          created_at?: string | null;
+          id?: string;
+          read_by?: string[] | null;
+          sender_id?: string;
+          text?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "messages_conversation_id_fkey"
-            columns: ["conversation_id"]
-            isOneToOne: false
-            referencedRelation: "conversations"
-            referencedColumns: ["id"]
+            foreignKeyName: "messages_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "conversations";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "messages_sender_id_fkey"
-            columns: ["sender_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "messages_sender_id_fkey";
+            columns: ["sender_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       privacy_policy_versions: {
         Row: {
-          created_at: string | null
-          effective_date: string
-          id: string
-          last_updated: string | null
-          sections: Json | null
-          updated_at: string | null
-          version: string
-        }
+          created_at: string | null;
+          effective_date: string;
+          id: string;
+          last_updated: string | null;
+          sections: Json | null;
+          updated_at: string | null;
+          version: string;
+        };
         Insert: {
-          created_at?: string | null
-          effective_date: string
-          id?: string
-          last_updated?: string | null
-          sections?: Json | null
-          updated_at?: string | null
-          version: string
-        }
+          created_at?: string | null;
+          effective_date: string;
+          id?: string;
+          last_updated?: string | null;
+          sections?: Json | null;
+          updated_at?: string | null;
+          version: string;
+        };
         Update: {
-          created_at?: string | null
-          effective_date?: string
-          id?: string
-          last_updated?: string | null
-          sections?: Json | null
-          updated_at?: string | null
-          version?: string
-        }
-        Relationships: []
-      }
+          created_at?: string | null;
+          effective_date?: string;
+          id?: string;
+          last_updated?: string | null;
+          sections?: Json | null;
+          updated_at?: string | null;
+          version?: string;
+        };
+        Relationships: [];
+      };
       privacy_settings: {
         Row: {
-          allow_analytics: boolean
-          allow_communications: boolean
-          allow_cookies: boolean
-          allow_data_processing: boolean
-          allow_marketing: boolean
-          allow_third_party: boolean
-          created_at: string | null
-          last_updated: string | null
-          updated_at: string | null
-          user_id: string
-        }
+          allow_analytics: boolean;
+          allow_communications: boolean;
+          allow_cookies: boolean;
+          allow_data_processing: boolean;
+          allow_marketing: boolean;
+          allow_third_party: boolean;
+          created_at: string | null;
+          last_updated: string | null;
+          updated_at: string | null;
+          user_id: string;
+        };
         Insert: {
-          allow_analytics?: boolean
-          allow_communications?: boolean
-          allow_cookies?: boolean
-          allow_data_processing?: boolean
-          allow_marketing?: boolean
-          allow_third_party?: boolean
-          created_at?: string | null
-          last_updated?: string | null
-          updated_at?: string | null
-          user_id: string
-        }
+          allow_analytics?: boolean;
+          allow_communications?: boolean;
+          allow_cookies?: boolean;
+          allow_data_processing?: boolean;
+          allow_marketing?: boolean;
+          allow_third_party?: boolean;
+          created_at?: string | null;
+          last_updated?: string | null;
+          updated_at?: string | null;
+          user_id: string;
+        };
         Update: {
-          allow_analytics?: boolean
-          allow_communications?: boolean
-          allow_cookies?: boolean
-          allow_data_processing?: boolean
-          allow_marketing?: boolean
-          allow_third_party?: boolean
-          created_at?: string | null
-          last_updated?: string | null
-          updated_at?: string | null
-          user_id?: string
-        }
-        Relationships: []
-      }
+          allow_analytics?: boolean;
+          allow_communications?: boolean;
+          allow_cookies?: boolean;
+          allow_data_processing?: boolean;
+          allow_marketing?: boolean;
+          allow_third_party?: boolean;
+          created_at?: string | null;
+          last_updated?: string | null;
+          updated_at?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       reviews: {
         Row: {
-          comment: string | null
-          context_id: string | null
-          context_type: string | null
-          created_at: string | null
-          id: string
-          rating: number
-          reviewed_id: string
-          reviewer_id: string
-          updated_at: string | null
-        }
+          comment: string | null;
+          context_id: string | null;
+          context_type: string | null;
+          created_at: string | null;
+          id: string;
+          rating: number;
+          reviewed_id: string;
+          reviewer_id: string;
+          updated_at: string | null;
+        };
         Insert: {
-          comment?: string | null
-          context_id?: string | null
-          context_type?: string | null
-          created_at?: string | null
-          id?: string
-          rating: number
-          reviewed_id: string
-          reviewer_id: string
-          updated_at?: string | null
-        }
+          comment?: string | null;
+          context_id?: string | null;
+          context_type?: string | null;
+          created_at?: string | null;
+          id?: string;
+          rating: number;
+          reviewed_id: string;
+          reviewer_id: string;
+          updated_at?: string | null;
+        };
         Update: {
-          comment?: string | null
-          context_id?: string | null
-          context_type?: string | null
-          created_at?: string | null
-          id?: string
-          rating?: number
-          reviewed_id?: string
-          reviewer_id?: string
-          updated_at?: string | null
-        }
+          comment?: string | null;
+          context_id?: string | null;
+          context_type?: string | null;
+          created_at?: string | null;
+          id?: string;
+          rating?: number;
+          reviewed_id?: string;
+          reviewer_id?: string;
+          updated_at?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "reviews_reviewed_id_fkey"
-            columns: ["reviewed_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "reviews_reviewed_id_fkey";
+            columns: ["reviewed_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "reviews_reviewer_id_fkey"
-            columns: ["reviewer_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "reviews_reviewer_id_fkey";
+            columns: ["reviewer_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       travel_logs: {
         Row: {
-          content: string | null
-          created_at: string | null
-          id: string
-          location: string | null
-          photos: string[] | null
-          title: string
-          updated_at: string | null
-          user_id: string
-          visibility: string | null
-        }
+          content: string | null;
+          created_at: string | null;
+          id: string;
+          location: string | null;
+          photos: string[] | null;
+          title: string;
+          updated_at: string | null;
+          user_id: string;
+          visibility: string | null;
+        };
         Insert: {
-          content?: string | null
-          created_at?: string | null
-          id?: string
-          location?: string | null
-          photos?: string[] | null
-          title: string
-          updated_at?: string | null
-          user_id: string
-          visibility?: string | null
-        }
+          content?: string | null;
+          created_at?: string | null;
+          id?: string;
+          location?: string | null;
+          photos?: string[] | null;
+          title: string;
+          updated_at?: string | null;
+          user_id: string;
+          visibility?: string | null;
+        };
         Update: {
-          content?: string | null
-          created_at?: string | null
-          id?: string
-          location?: string | null
-          photos?: string[] | null
-          title?: string
-          updated_at?: string | null
-          user_id?: string
-          visibility?: string | null
-        }
+          content?: string | null;
+          created_at?: string | null;
+          id?: string;
+          location?: string | null;
+          photos?: string[] | null;
+          title?: string;
+          updated_at?: string | null;
+          user_id?: string;
+          visibility?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "travel_logs_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "travel_logs_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       travel_plans: {
         Row: {
-          created_at: string | null
-          destinations: string[] | null
-          end_date: string | null
-          id: string
-          itinerary: Json | null
-          notes: string | null
-          owner_id: string
-          participant_ids: string[] | null
-          start_date: string | null
-          title: string
-          updated_at: string | null
-          visibility: string | null
-        }
+          created_at: string | null;
+          destinations: string[] | null;
+          end_date: string | null;
+          id: string;
+          itinerary: Json | null;
+          notes: string | null;
+          owner_id: string;
+          participant_ids: string[] | null;
+          start_date: string | null;
+          title: string;
+          updated_at: string | null;
+          visibility: string | null;
+        };
         Insert: {
-          created_at?: string | null
-          destinations?: string[] | null
-          end_date?: string | null
-          id?: string
-          itinerary?: Json | null
-          notes?: string | null
-          owner_id: string
-          participant_ids?: string[] | null
-          start_date?: string | null
-          title: string
-          updated_at?: string | null
-          visibility?: string | null
-        }
+          created_at?: string | null;
+          destinations?: string[] | null;
+          end_date?: string | null;
+          id?: string;
+          itinerary?: Json | null;
+          notes?: string | null;
+          owner_id: string;
+          participant_ids?: string[] | null;
+          start_date?: string | null;
+          title: string;
+          updated_at?: string | null;
+          visibility?: string | null;
+        };
         Update: {
-          created_at?: string | null
-          destinations?: string[] | null
-          end_date?: string | null
-          id?: string
-          itinerary?: Json | null
-          notes?: string | null
-          owner_id?: string
-          participant_ids?: string[] | null
-          start_date?: string | null
-          title?: string
-          updated_at?: string | null
-          visibility?: string | null
-        }
+          created_at?: string | null;
+          destinations?: string[] | null;
+          end_date?: string | null;
+          id?: string;
+          itinerary?: Json | null;
+          notes?: string | null;
+          owner_id?: string;
+          participant_ids?: string[] | null;
+          start_date?: string | null;
+          title?: string;
+          updated_at?: string | null;
+          visibility?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "travel_plans_owner_id_fkey"
-            columns: ["owner_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "travel_plans_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       user_settings: {
         Row: {
-          created_at: string | null
-          id: string
-          notifications: Json | null
-          preferences: Json | null
-          privacy: Json | null
-          updated_at: string | null
-          user_id: string | null
-        }
+          created_at: string | null;
+          id: string;
+          notifications: Json | null;
+          preferences: Json | null;
+          privacy: Json | null;
+          updated_at: string | null;
+          user_id: string | null;
+        };
         Insert: {
-          created_at?: string | null
-          id?: string
-          notifications?: Json | null
-          preferences?: Json | null
-          privacy?: Json | null
-          updated_at?: string | null
-          user_id?: string | null
-        }
+          created_at?: string | null;
+          id?: string;
+          notifications?: Json | null;
+          preferences?: Json | null;
+          privacy?: Json | null;
+          updated_at?: string | null;
+          user_id?: string | null;
+        };
         Update: {
-          created_at?: string | null
-          id?: string
-          notifications?: Json | null
-          preferences?: Json | null
-          privacy?: Json | null
-          updated_at?: string | null
-          user_id?: string | null
-        }
+          created_at?: string | null;
+          id?: string;
+          notifications?: Json | null;
+          preferences?: Json | null;
+          privacy?: Json | null;
+          updated_at?: string | null;
+          user_id?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "user_settings_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: true
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            foreignKeyName: "user_settings_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       users: {
         Row: {
-          bio: string | null
-          created_at: string | null
-          date_of_birth: string | null
-          deleted_at: string | null
-          display_name: string | null
-          email: string
-          first_name: string | null
-          id: string
-          is_visible_in_community: boolean | null
-          last_login: string | null
-          last_name: string | null
-          location: string | null
-          name: string
-          nationality: string | null
-          profile_data: Json | null
-          profile_picture: string | null
-          role: string | null
-          travel_experience: string | null
-          updated_at: string | null
-        }
+          bio: string | null;
+          created_at: string | null;
+          date_of_birth: string | null;
+          deleted_at: string | null;
+          display_name: string | null;
+          email: string;
+          first_name: string | null;
+          id: string;
+          is_visible_in_community: boolean | null;
+          last_login: string | null;
+          last_name: string | null;
+          location: string | null;
+          name: string;
+          nationality: string | null;
+          profile_data: Json | null;
+          profile_picture: string | null;
+          role: string | null;
+          travel_experience: string | null;
+          updated_at: string | null;
+        };
         Insert: {
-          bio?: string | null
-          created_at?: string | null
-          date_of_birth?: string | null
-          deleted_at?: string | null
-          display_name?: string | null
-          email: string
-          first_name?: string | null
-          id?: string
-          is_visible_in_community?: boolean | null
-          last_login?: string | null
-          last_name?: string | null
-          location?: string | null
-          name: string
-          nationality?: string | null
-          profile_data?: Json | null
-          profile_picture?: string | null
-          role?: string | null
-          travel_experience?: string | null
-          updated_at?: string | null
-        }
+          bio?: string | null;
+          created_at?: string | null;
+          date_of_birth?: string | null;
+          deleted_at?: string | null;
+          display_name?: string | null;
+          email: string;
+          first_name?: string | null;
+          id?: string;
+          is_visible_in_community?: boolean | null;
+          last_login?: string | null;
+          last_name?: string | null;
+          location?: string | null;
+          name: string;
+          nationality?: string | null;
+          profile_data?: Json | null;
+          profile_picture?: string | null;
+          role?: string | null;
+          travel_experience?: string | null;
+          updated_at?: string | null;
+        };
         Update: {
-          bio?: string | null
-          created_at?: string | null
-          date_of_birth?: string | null
-          deleted_at?: string | null
-          display_name?: string | null
-          email?: string
-          first_name?: string | null
-          id?: string
-          is_visible_in_community?: boolean | null
-          last_login?: string | null
-          last_name?: string | null
-          location?: string | null
-          name?: string
-          nationality?: string | null
-          profile_data?: Json | null
-          profile_picture?: string | null
-          role?: string | null
-          travel_experience?: string | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
-    }
+          bio?: string | null;
+          created_at?: string | null;
+          date_of_birth?: string | null;
+          deleted_at?: string | null;
+          display_name?: string | null;
+          email?: string;
+          first_name?: string | null;
+          id?: string;
+          is_visible_in_community?: boolean | null;
+          last_login?: string | null;
+          last_name?: string | null;
+          location?: string | null;
+          name?: string;
+          nationality?: string | null;
+          profile_data?: Json | null;
+          profile_picture?: string | null;
+          role?: string | null;
+          travel_experience?: string | null;
+          updated_at?: string | null;
+        };
+        Relationships: [];
+      };
+    };
     Views: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     Functions: {
       get_public_profiles: {
-        Args: { result_limit?: number }
+        Args: { result_limit?: number };
         Returns: {
-          bio: string | null
-          created_at: string | null
-          date_of_birth: string | null
-          deleted_at: string | null
-          display_name: string | null
-          email: string
-          first_name: string | null
-          id: string
-          is_visible_in_community: boolean | null
-          last_login: string | null
-          last_name: string | null
-          location: string | null
-          name: string
-          nationality: string | null
-          profile_data: Json | null
-          profile_picture: string | null
-          role: string | null
-          travel_experience: string | null
-          updated_at: string | null
-        }[]
+          bio: string | null;
+          created_at: string | null;
+          date_of_birth: string | null;
+          deleted_at: string | null;
+          display_name: string | null;
+          email: string;
+          first_name: string | null;
+          id: string;
+          is_visible_in_community: boolean | null;
+          last_login: string | null;
+          last_name: string | null;
+          location: string | null;
+          name: string;
+          nationality: string | null;
+          profile_data: Json | null;
+          profile_picture: string | null;
+          role: string | null;
+          travel_experience: string | null;
+          updated_at: string | null;
+        }[];
         SetofOptions: {
-          from: "*"
-          to: "users"
-          isOneToOne: false
-          isSetofReturn: true
-        }
-      }
+          from: "*";
+          to: "users";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       get_user_rating: {
-        Args: { user_uuid: string }
+        Args: { user_uuid: string };
         Returns: {
-          average_rating: number
-          review_count: number
-        }[]
-      }
-      is_admin: { Args: { user_id: string }; Returns: boolean }
+          average_rating: number;
+          review_count: number;
+        }[];
+      };
+      is_admin: { Args: { user_id: string }; Returns: boolean };
       search_users: {
-        Args: { result_limit?: number; search_term: string }
+        Args: { result_limit?: number; search_term: string };
         Returns: {
-          bio: string | null
-          created_at: string | null
-          date_of_birth: string | null
-          deleted_at: string | null
-          display_name: string | null
-          email: string
-          first_name: string | null
-          id: string
-          is_visible_in_community: boolean | null
-          last_login: string | null
-          last_name: string | null
-          location: string | null
-          name: string
-          nationality: string | null
-          profile_data: Json | null
-          profile_picture: string | null
-          role: string | null
-          travel_experience: string | null
-          updated_at: string | null
-        }[]
+          bio: string | null;
+          created_at: string | null;
+          date_of_birth: string | null;
+          deleted_at: string | null;
+          display_name: string | null;
+          email: string;
+          first_name: string | null;
+          id: string;
+          is_visible_in_community: boolean | null;
+          last_login: string | null;
+          last_name: string | null;
+          location: string | null;
+          name: string;
+          nationality: string | null;
+          profile_data: Json | null;
+          profile_picture: string | null;
+          role: string | null;
+          travel_experience: string | null;
+          updated_at: string | null;
+        }[];
         SetofOptions: {
-          from: "*"
-          to: "users"
-          isOneToOne: false
-          isSetofReturn: true
-        }
-      }
-    }
+          from: "*";
+          to: "users";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+    };
     Enums: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-}
+      [_ in never]: never;
+    };
+  };
+};
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+type DefaultSchema = DatabaseWithoutInternals[Extract<
+  keyof Database,
+  "public"
+>];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R
+      Row: infer R;
     }
     ? R
     : never
@@ -1345,98 +1348,98 @@ export type Tables<
         DefaultSchema["Views"])
     ? (DefaultSchema["Tables"] &
         DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R
+        Row: infer R;
       }
       ? R
       : never
-    : never
+    : never;
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I
+      Insert: infer I;
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I
+        Insert: infer I;
       }
       ? I
       : never
-    : never
+    : never;
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U
+      Update: infer U;
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U
+        Update: infer U;
       }
       ? U
       : never
-    : never
+    : never;
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
   EnumName extends DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never = never,
 > = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never
+    : never;
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never = never,
 > = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never
+    : never;
 
 export const Constants = {
   public: {
     Enums: {},
   },
-} as const
+} as const;

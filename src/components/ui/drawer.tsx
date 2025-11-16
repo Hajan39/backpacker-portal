@@ -1,6 +1,6 @@
-import { X } from 'lucide-react';
-import type React from 'react';
-import { useTranslation } from 'react-i18next';
+import { X } from "lucide-react";
+import type React from "react";
+import { useTranslation } from "react-i18next";
 
 type DrawerProps = {
   open: boolean;
@@ -15,9 +15,9 @@ const Drawer: React.FC<DrawerProps> = ({ open, onClose, children, title }) => {
     <div className="fixed inset-0 z-50 md:hidden">
       {/* Backdrop */}
       <button
-        aria-label={t('ui.drawer.close', 'Close drawer')}
+        aria-label={t("ui.drawer.close", "Close drawer")}
         className={`fixed inset-0 bg-black transition-opacity duration-300 ease-in-out ${
-          open ? 'opacity-50' : 'opacity-0'
+          open ? "opacity-50" : "opacity-0"
         }`}
         onClick={onClose}
         type="button"
@@ -26,7 +26,7 @@ const Drawer: React.FC<DrawerProps> = ({ open, onClose, children, title }) => {
       {/* Drawer Panel */}
       <div
         className={`fixed top-0 right-0 h-full w-full max-w-sm transform rounded-l-lg border-gray-200 border-l bg-white shadow-2xl transition-transform duration-300 ease-in-out ${
-          open ? 'translate-x-0' : 'translate-x-full'
+          open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Header */}
@@ -35,7 +35,7 @@ const Drawer: React.FC<DrawerProps> = ({ open, onClose, children, title }) => {
             <h2 className="font-semibold text-gray-900 text-lg">{title}</h2>
           )}
           <button
-            aria-label={t('ui.drawer.closeMenu', 'Close menu')}
+            aria-label={t("ui.drawer.closeMenu", "Close menu")}
             className="rounded-md p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
             onClick={onClose}
             type="button"

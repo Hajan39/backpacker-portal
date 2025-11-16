@@ -1,6 +1,6 @@
-import CookiesPage from '@/pages/legal/cookies-page';
-import { createLazyFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from "@tanstack/react-router";
+import CookiesPage from "@/pages/legal/cookies-page";
 
-export const Route = createLazyFileRoute('/legal/cookies')({
+export const Route = createLazyFileRoute("/legal/cookies")({
   component: CookiesPage,
 });

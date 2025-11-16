@@ -1,75 +1,75 @@
-import type { User } from '@supabase/supabase-js'
-import { supabase } from '@/settings/supabase'
+import type { User } from "@supabase/supabase-js";
+import { supabase } from "@/settings/supabase";
 import type {
   Conversation,
   CreateConversationData,
   CreateMessageData,
   Message,
-} from '@/types/messages'
-import { AuthorizationError, requireAuthentication } from '@/utils/auth-utils'
+} from "@/types/messages";
+import { AuthorizationError, requireAuthentication } from "@/utils/auth-utils";
 
 // Unsubscribe function type for compatibility
-type Unsubscribe = () => void
+type Unsubscribe = () => void;
 
 export const MessagesService = {
   async getOrCreateConversation(
     data: CreateConversationData,
-    currentUser: User | null,
+    currentUser: User | null
   ): Promise<Conversation> {
-    requireAuthentication(currentUser)
+    requireAuthentication(currentUser);
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required')
+      throw new AuthorizationError("Authentication required");
     }
 
     // Ensure current user is included as a participant
     const participants = [
       ...new Set([currentUser.id, ...data.participant_ids]),
-    ].sort()
+    ].sort();
 
     // Deterministic key to identify conversation with same participants/topic/type
     const convKey = [
       data.type,
-      data.topic_ref_type ?? '',
-      data.topic_ref_id ?? '',
-      participants.join('|'),
-    ].join('#')
+      data.topic_ref_type ?? "",
+      data.topic_ref_id ?? "",
+      participants.join("|"),
+    ].join("#");
 
     // Use deterministic document id to eliminate duplicates
-    const safeId = convKey.replace(/[^a-zA-Z0-9_-]/g, '_')
+    const safeId = convKey.replace(/[^a-zA-Z0-9_-]/g, "_");
 
     // Check if conversation exists
     const { data: existingConv, error: fetchError } = await supabase
-      .from('conversations')
-      .select('*')
-      .eq('id', safeId)
-      .single()
+      .from("conversations")
+      .select("*")
+      .eq("id", safeId)
+      .single();
 
     if (!fetchError && existingConv) {
-      return existingConv as Conversation
+      return existingConv as Conversation;
     }
 
     // Create new conversation
     const { data: newConv, error: createError } = await supabase
-      .from('conversations')
+      .from("conversations")
       .insert({
         id: safeId,
         type: data.type,
         topic_ref_type: data.topic_ref_type || null,
         topic_ref_id: data.topic_ref_id || null,
         participant_ids: participants,
-        last_message: '',
+        last_message: "",
         last_message_sender_id: null,
         last_message_at: new Date().toISOString(),
         unread_by: participants.filter((id: string) => id !== currentUser.id),
       })
       .select()
-      .single()
+      .single();
 
     if (createError) {
-      throw new Error(`Failed to create conversation: ${createError.message}`)
+      throw new Error(`Failed to create conversation: ${createError.message}`);
     }
 
-    return newConv as Conversation
+    return newConv as Conversation;
   },
 
   /**
@@ -77,54 +77,54 @@ export const MessagesService = {
    */
   subscribeConversations(
     currentUser: User | null,
-    onChange: (conversations: Conversation[]) => void,
+    onChange: (conversations: Conversation[]) => void
   ): Unsubscribe {
-    requireAuthentication(currentUser)
+    requireAuthentication(currentUser);
     if (!currentUser) {
       // Return a no-op unsubscribe function for unauthenticated users
       return () => {
         // no-op
-      }
+      };
     }
 
     // Initial fetch
     const fetchConversations = async () => {
       const { data, error } = await supabase
-        .from('conversations')
-        .select('*')
-        .contains('participant_ids', [currentUser.id])
-        .order('last_message_at', { ascending: false })
-        .limit(50)
+        .from("conversations")
+        .select("*")
+        .contains("participant_ids", [currentUser.id])
+        .order("last_message_at", { ascending: false })
+        .limit(50);
 
       if (!error && data) {
-        onChange(data as Conversation[])
+        onChange(data as Conversation[]);
       }
-    }
+    };
 
-    fetchConversations()
+    fetchConversations();
 
     // Set up realtime subscription
     const channel = supabase
       .channel(`conversations:${currentUser.id}`)
       .on(
-        'postgres_changes',
+        "postgres_changes",
         {
-          event: '*',
-          schema: 'public',
-          table: 'conversations',
+          event: "*",
+          schema: "public",
+          table: "conversations",
           filter: `participant_ids=cs.{${currentUser.id}}`,
         },
         () => {
           // Refetch conversations on any change
-          fetchConversations()
-        },
+          fetchConversations();
+        }
       )
-      .subscribe()
+      .subscribe();
 
     // Return unsubscribe function
     return () => {
-      supabase.removeChannel(channel)
-    }
+      supabase.removeChannel(channel);
+    };
   },
 
   /**
@@ -132,61 +132,61 @@ export const MessagesService = {
    */
   subscribeMessages(
     conversationId: string,
-    onChange: (messages: Message[]) => void,
+    onChange: (messages: Message[]) => void
   ): Unsubscribe {
     // Initial fetch
     const fetchMessages = async () => {
       const { data, error } = await supabase
-        .from('messages')
-        .select('*')
-        .eq('conversation_id', conversationId)
-        .order('created_at', { ascending: true })
-        .limit(100)
+        .from("messages")
+        .select("*")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true })
+        .limit(100);
 
       if (!error && data) {
-        onChange(data as Message[])
+        onChange(data as Message[]);
       }
-    }
+    };
 
-    fetchMessages()
+    fetchMessages();
 
     // Set up realtime subscription
     const channel = supabase
       .channel(`messages:${conversationId}`)
       .on(
-        'postgres_changes',
+        "postgres_changes",
         {
-          event: '*',
-          schema: 'public',
-          table: 'messages',
+          event: "*",
+          schema: "public",
+          table: "messages",
           filter: `conversation_id=eq.${conversationId}`,
         },
         () => {
           // Refetch messages on any change
-          fetchMessages()
-        },
+          fetchMessages();
+        }
       )
-      .subscribe()
+      .subscribe();
 
     // Return unsubscribe function
     return () => {
-      supabase.removeChannel(channel)
-    }
+      supabase.removeChannel(channel);
+    };
   },
 
   async sendMessage(
     conversationId: string,
     data: CreateMessageData,
-    currentUser: User | null,
+    currentUser: User | null
   ): Promise<string> {
-    requireAuthentication(currentUser)
+    requireAuthentication(currentUser);
     if (!currentUser) {
-      throw new AuthorizationError('Authentication required')
+      throw new AuthorizationError("Authentication required");
     }
 
     // Insert message
     const { data: message, error: messageError } = await supabase
-      .from('messages')
+      .from("messages")
       .insert({
         conversation_id: conversationId,
         sender_id: currentUser.id,
@@ -195,32 +195,32 @@ export const MessagesService = {
         attachments: data.attachments ?? [],
       })
       .select()
-      .single()
+      .single();
 
     if (messageError) {
-      throw new Error(`Failed to send message: ${messageError.message}`)
+      throw new Error(`Failed to send message: ${messageError.message}`);
     }
 
     // Update conversation with last message info
     const { error: updateError } = await supabase
-      .from('conversations')
+      .from("conversations")
       .update({
         last_message: data.text,
         last_message_sender_id: currentUser.id,
         last_message_at: new Date().toISOString(),
         unread_by: [], // Will be updated based on conversation participants
       })
-      .eq('id', conversationId)
+      .eq("id", conversationId);
 
     if (updateError) {
-      console.error('Failed to update conversation:', updateError)
+      console.error("Failed to update conversation:", updateError);
     }
 
-    return message.id
+    return message.id;
   },
 
   markAsRead(_conversationId: string, _currentUser: User | null): void {
     // No-op to avoid extra writes; can be handled later
-    return
+    return;
   },
-}
+};

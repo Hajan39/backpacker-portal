@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from "@playwright/test";
 
 // Regex constants for performance
 const TERMS_TITLE_REGEX = /Podmínky použití|Terms of use/i;
@@ -12,10 +12,10 @@ const PRIVACY_POLICY_REGEX = /Privacy Policy|Ochrana osobních údajů/i;
 const COOKIE_POLICY_REGEX = /Cookie Policy|Cookies|Cookie Usage/i;
 const LEGAL_NAV_REGEX = /Legal|Právní/i;
 
-test.describe('Legal pages content', () => {
-  test('Terms has hero, sections and contact info', async ({ page }) => {
-    await page.goto('/legal/terms-of-service');
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+test.describe("Legal pages content", () => {
+  test("Terms has hero, sections and contact info", async ({ page }) => {
+    await page.goto("/legal/terms-of-service");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByText(TERMS_TITLE_REGEX)).toBeVisible();
     await expect(page.getByText(CONTACT_INFO_REGEX)).toBeVisible();
 
@@ -25,27 +25,27 @@ test.describe('Legal pages content', () => {
     await expect(page.getByText(PROHIBITED_ACTIVITIES_REGEX)).toBeVisible();
   });
 
-  test('Privacy Policy has content', async ({ page }) => {
-    await page.goto('/legal/privacy-policy');
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+  test("Privacy Policy has content", async ({ page }) => {
+    await page.goto("/legal/privacy-policy");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
       PRIVACY_POLICY_REGEX
     );
   });
 
-  test('Cookies page has content', async ({ page }) => {
-    await page.goto('/legal/cookies');
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+  test("Cookies page has content", async ({ page }) => {
+    await page.goto("/legal/cookies");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
       COOKIE_POLICY_REGEX
     );
   });
 
-  test('Legal pages have breadcrumb navigation', async ({ page }) => {
-    await page.goto('/legal/terms-of-service');
+  test("Legal pages have breadcrumb navigation", async ({ page }) => {
+    await page.goto("/legal/terms-of-service");
     await expect(page.getByText(LEGAL_NAV_REGEX)).toBeVisible();
 
-    await page.goto('/legal/privacy-policy');
+    await page.goto("/legal/privacy-policy");
     await expect(page.getByText(LEGAL_NAV_REGEX)).toBeVisible();
   });
 });

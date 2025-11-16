@@ -1,6 +1,6 @@
-import MessagesPage from '@/pages/me/messages-page';
-import { createLazyFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from "@tanstack/react-router";
+import MessagesPage from "@/pages/me/messages-page";
 
-export const Route = createLazyFileRoute('/me/messages')({
+export const Route = createLazyFileRoute("/me/messages")({
   component: MessagesPage,
 });

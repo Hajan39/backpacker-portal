@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from './form-context';
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "./form-context";
 
 type ExampleFormData = {
   first_name: string;
@@ -25,12 +25,12 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
 
   const form = useAppForm({
     defaultValues: {
-      first_name: '',
-      last_name: '',
-      email: '',
-      message: '',
+      first_name: "",
+      last_name: "",
+      email: "",
+      message: "",
       newsletter: false,
-      category: '',
+      category: "",
       ...initialData,
     },
     onSubmit: async ({ value }) => {
@@ -39,10 +39,10 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
   });
 
   const categoryOptions = [
-    { value: '', label: t('common.select', 'Select...') },
-    { value: 'general', label: t('common.general', 'General') },
-    { value: 'support', label: t('common.support', 'Support') },
-    { value: 'feedback', label: t('common.feedback', 'Feedback') },
+    { value: "", label: t("common.select", "Select...") },
+    { value: "general", label: t("common.general", "General") },
+    { value: "support", label: t("common.support", "Support") },
+    { value: "feedback", label: t("common.feedback", "Feedback") },
   ];
 
   return (
@@ -58,11 +58,11 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
         <form.AppField name="first_name">
           {(field) => (
             <field.TextField
-              label={t('common.first_name', 'First Name')}
+              label={t("common.first_name", "First Name")}
               name="first_name"
               placeholder={t(
-                'common.firstNamePlaceholder',
-                'Enter your first name'
+                "common.firstNamePlaceholder",
+                "Enter your first name"
               )}
               required
             />
@@ -72,11 +72,11 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
         <form.AppField name="last_name">
           {(field) => (
             <field.TextField
-              label={t('common.last_name', 'Last Name')}
+              label={t("common.last_name", "Last Name")}
               name="last_name"
               placeholder={t(
-                'common.lastNamePlaceholder',
-                'Enter your last name'
+                "common.lastNamePlaceholder",
+                "Enter your last name"
               )}
               required
             />
@@ -87,9 +87,9 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
       <form.AppField name="email">
         {(field) => (
           <field.TextField
-            label={t('common.email', 'Email')}
+            label={t("common.email", "Email")}
             name="email"
-            placeholder={t('common.emailPlaceholder', 'Enter your email')}
+            placeholder={t("common.emailPlaceholder", "Enter your email")}
             required
             type="email"
           />
@@ -99,7 +99,7 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
       <form.AppField name="category">
         {(field) => (
           <field.Select
-            label={t('common.category', 'Category')}
+            label={t("common.category", "Category")}
             name="category"
             options={categoryOptions}
             required
@@ -110,9 +110,9 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
       <form.AppField name="message">
         {(field) => (
           <field.Textarea
-            label={t('common.message', 'Message')}
+            label={t("common.message", "Message")}
             name="message"
-            placeholder={t('common.messagePlaceholder', 'Enter your message')}
+            placeholder={t("common.messagePlaceholder", "Enter your message")}
             required
             rows={4}
           />
@@ -122,17 +122,17 @@ const ExampleForm: React.FC<ExampleFormProps> = ({
       <form.AppField name="newsletter">
         {(field) => (
           <field.Checkbox
-            label={t('common.newsletter', 'Subscribe to newsletter')}
+            label={t("common.newsletter", "Subscribe to newsletter")}
             name="newsletter"
           />
         )}
       </form.AppField>
 
       <div className="flex gap-2">
-        <form.SubmitButton>{t('common.submit', 'Submit')}</form.SubmitButton>
+        <form.SubmitButton>{t("common.submit", "Submit")}</form.SubmitButton>
         {onCancel && (
           <form.CancelButton onClick={onCancel}>
-            {t('common.cancel', 'Cancel')}
+            {t("common.cancel", "Cancel")}
           </form.CancelButton>
         )}
       </div>

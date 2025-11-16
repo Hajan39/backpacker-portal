@@ -1,13 +1,19 @@
-import { validateEmail, validatePassword, validateConfirmPassword, validateRequired } from './validation';
+import {
+  validateConfirmPassword,
+  validateEmail,
+  validatePassword,
+  validateRequired,
+} from "./validation";
 
 /**
  * Common validation rules for forms
  */
 export const validationRules = {
-  required: (value: string, fieldName: string) => validateRequired(value, fieldName),
+  required: (value: string, fieldName: string) =>
+    validateRequired(value, fieldName),
 
   email: (value: string) => {
-    if (!value) return 'Email is required';
+    if (!value) return "Email is required";
     return validateEmail(value);
   },
 
@@ -16,33 +22,33 @@ export const validationRules = {
     if (value.trim().length < minLength) {
       return `${fieldName} must be at least ${minLength} characters long`;
     }
-    return undefined;
+    return;
   },
 
   maxLength: (value: string, maxLength: number, fieldName: string) => {
     if (value && value.length > maxLength) {
       return `${fieldName} must be less than ${maxLength} characters`;
     }
-    return undefined;
+    return;
   },
 
   url: (value: string) => {
-    if (!value) return undefined; // Optional URL
+    if (!value) return; // Optional URL
     try {
       new URL(value);
-      return undefined;
+      return;
     } catch {
-      return 'Please enter a valid URL';
+      return "Please enter a valid URL";
     }
   },
 
   phone: (value: string) => {
-    if (!value) return undefined; // Optional phone
-    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
-    if (!phoneRegex.test(value.replace(/[\s\-\(\)]/g, ''))) {
-      return 'Please enter a valid phone number';
+    if (!value) return; // Optional phone
+    const phoneRegex = /^[+]?[1-9][\d]{0,15}$/;
+    if (!phoneRegex.test(value.replace(/[\s\-()]/g, ""))) {
+      return "Please enter a valid phone number";
     }
-    return undefined;
+    return;
   },
 
   numeric: (value: string, fieldName: string) => {
@@ -50,7 +56,7 @@ export const validationRules = {
     if (isNaN(Number(value))) {
       return `${fieldName} must be a number`;
     }
-    return undefined;
+    return;
   },
 
   positiveNumber: (value: string, fieldName: string) => {
@@ -60,7 +66,7 @@ export const validationRules = {
     if (Number(value) <= 0) {
       return `${fieldName} must be greater than 0`;
     }
-    return undefined;
+    return;
   },
 
   range: (value: string, min: number, max: number, fieldName: string) => {
@@ -71,7 +77,7 @@ export const validationRules = {
     if (num < min || num > max) {
       return `${fieldName} must be between ${min} and ${max}`;
     }
-    return undefined;
+    return;
   },
 };
 
@@ -87,16 +93,16 @@ export const formValidators = {
   }) => {
     const errors: string[] = [];
 
-    const nameError = validationRules.minLength(data.name, 2, 'Name');
+    const nameError = validationRules.minLength(data.name, 2, "Name");
     if (nameError) errors.push(nameError);
 
     const emailError = validationRules.email(data.email);
     if (emailError) errors.push(emailError);
 
-    const subjectError = validationRules.minLength(data.subject, 5, 'Subject');
+    const subjectError = validationRules.minLength(data.subject, 5, "Subject");
     if (subjectError) errors.push(subjectError);
 
-    const messageError = validationRules.minLength(data.message, 10, 'Message');
+    const messageError = validationRules.minLength(data.message, 10, "Message");
     if (messageError) errors.push(messageError);
 
     return {
@@ -114,10 +120,18 @@ export const formValidators = {
   }) => {
     const errors: string[] = [];
 
-    const firstNameError = validationRules.minLength(data.firstName, 2, 'First name');
+    const firstNameError = validationRules.minLength(
+      data.firstName,
+      2,
+      "First name"
+    );
     if (firstNameError) errors.push(firstNameError);
 
-    const lastNameError = validationRules.minLength(data.lastName, 2, 'Last name');
+    const lastNameError = validationRules.minLength(
+      data.lastName,
+      2,
+      "Last name"
+    );
     if (lastNameError) errors.push(lastNameError);
 
     const emailError = validationRules.email(data.email);
@@ -127,7 +141,10 @@ export const formValidators = {
     const passwordError = validatePassword(data.password);
     if (passwordError) errors.push(passwordError);
 
-    const confirmPasswordError = validateConfirmPassword(data.password, data.confirmPassword);
+    const confirmPasswordError = validateConfirmPassword(
+      data.password,
+      data.confirmPassword
+    );
     if (confirmPasswordError) errors.push(confirmPasswordError);
 
     return {
@@ -144,17 +161,25 @@ export const formValidators = {
   }) => {
     const errors: string[] = [];
 
-    const firstNameError = validationRules.minLength(data.firstName, 2, 'First name');
+    const firstNameError = validationRules.minLength(
+      data.firstName,
+      2,
+      "First name"
+    );
     if (firstNameError) errors.push(firstNameError);
 
-    const lastNameError = validationRules.minLength(data.lastName, 2, 'Last name');
+    const lastNameError = validationRules.minLength(
+      data.lastName,
+      2,
+      "Last name"
+    );
     if (lastNameError) errors.push(lastNameError);
 
     const emailError = validationRules.email(data.email);
     if (emailError) errors.push(emailError);
 
     if (data.bio) {
-      const bioError = validationRules.maxLength(data.bio, 500, 'Bio');
+      const bioError = validationRules.maxLength(data.bio, 500, "Bio");
       if (bioError) errors.push(bioError);
     }
 
@@ -200,8 +225,13 @@ export function validateField(
     const error = rule(value);
     if (error) return error;
   }
-  return undefined;
+  return;
 }
 
 // Re-export common validators for convenience
-export { validateEmail, validatePassword, validateConfirmPassword, validateRequired } from './validation';
+export {
+  validateConfirmPassword,
+  validateEmail,
+  validatePassword,
+  validateRequired,
+} from "./validation";

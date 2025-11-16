@@ -1,3 +1,5 @@
+import type { AuthError, User } from "@supabase/supabase-js";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   createContext,
   type ReactNode,
@@ -5,28 +7,32 @@ import {
   useContext,
   useEffect,
   useState,
-} from 'react'
-import type { User, AuthError } from '@supabase/supabase-js'
-import { supabase } from '@/settings/supabase'
-import { authService } from '@/services/auth/auth-service'
-import { SentryUtils } from '@/settings/sentry'
-import { useQueryClient } from '@tanstack/react-query'
+} from "react";
+import { authService } from "@/services/auth/auth-service";
+import { SentryUtils } from "@/settings/sentry";
+import { supabase } from "@/settings/supabase";
 
 // Types
 type AuthContextType = {
-  currentUser: User | null
-  loading: boolean
-  error: string | null
-  signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>
-  signUp: (email: string, password: string) => Promise<{ error: AuthError | null }>
-  signInWithGoogle: () => Promise<{ error: AuthError | null }>
-  logout: () => Promise<{ error: AuthError | null }>
-  clearError: () => void
-}
+  currentUser: User | null;
+  loading: boolean;
+  error: string | null;
+  signIn: (
+    email: string,
+    password: string
+  ) => Promise<{ error: AuthError | null }>;
+  signUp: (
+    email: string,
+    password: string
+  ) => Promise<{ error: AuthError | null }>;
+  signInWithGoogle: () => Promise<{ error: AuthError | null }>;
+  logout: () => Promise<{ error: AuthError | null }>;
+  clearError: () => void;
+};
 
 type AuthProviderProps = {
-  children: ReactNode
-}
+  children: ReactNode;
+};
 
 // Context
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -35,201 +41,205 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
 };
 
 // Provider
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const queryClient = useQueryClient()
-  const [currentUser, setCurrentUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const queryClient = useQueryClient();
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const clearError = useCallback(() => setError(null), [])
+  const clearError = useCallback(() => setError(null), []);
 
   // Auth functions
   const signUp = async (email: string, password: string) => {
-    clearError()
+    clearError();
     try {
-      const result = await authService.signUp(email, password)
+      const result = await authService.signUp(email, password);
       if (result.error) {
-        setError('Failed to sign up. Please try again.')
+        setError("Failed to sign up. Please try again.");
       }
-      return { error: result.error }
+      return { error: result.error };
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Sign up failed'
-      setError(message)
-      return { error: err as AuthError }
+      const message = err instanceof Error ? err.message : "Sign up failed";
+      setError(message);
+      return { error: err as AuthError };
     }
-  }
+  };
 
   const signIn = async (email: string, password: string) => {
-    clearError()
+    clearError();
     try {
-      const result = await authService.signIn(email, password)
+      const result = await authService.signIn(email, password);
       if (result.error) {
-        setError('Invalid email or password.')
+        setError("Invalid email or password.");
       }
-      return { error: result.error }
+      return { error: result.error };
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Sign in failed'
-      setError(message)
-      return { error: err as AuthError }
+      const message = err instanceof Error ? err.message : "Sign in failed";
+      setError(message);
+      return { error: err as AuthError };
     }
-  }
+  };
 
   const signInWithGoogle = async () => {
-    clearError()
+    clearError();
     try {
-      const result = await authService.signInWithGoogle()
+      const result = await authService.signInWithGoogle();
       if (result.error) {
-        setError('Google sign in failed. Please try again.')
+        setError("Google sign in failed. Please try again.");
       }
-      return { error: result.error }
+      return { error: result.error };
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Google sign in failed'
-      setError(message)
-      return { error: err as AuthError }
+      const message =
+        err instanceof Error ? err.message : "Google sign in failed";
+      setError(message);
+      return { error: err as AuthError };
     }
-  }
+  };
 
   const logout = async () => {
-    clearError()
+    clearError();
     try {
-      const result = await authService.logout()
+      const result = await authService.logout();
       if (result.error) {
-        setError('Failed to sign out. Please try again.')
+        setError("Failed to sign out. Please try again.");
       }
-      return { error: result.error }
+      return { error: result.error };
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Sign out failed'
-      setError(message)
-      return { error: err as AuthError }
+      const message = err instanceof Error ? err.message : "Sign out failed";
+      setError(message);
+      return { error: err as AuthError };
     }
-  }
+  };
 
   // Helper function to ensure user profile exists
   const ensureUserProfile = useCallback(async (user: User): Promise<void> => {
     try {
       // Import dynamically to avoid circular dependency
-      const { UserService } = await import('@/services/user/user-service')
-
+      const { UserService } = await import("@/services/user/user-service");
 
       // Check if profile already exists
-      const existingProfile = await UserService.getProfile(user.id)
+      const existingProfile = await UserService.getProfile(user.id);
 
       if (existingProfile) {
         // Update last login and avatar if changed from OAuth
         const updates: Record<string, string> = {
           last_login: new Date().toISOString(),
-        }
+        };
 
         // Update profile picture if we have one from OAuth and it's different
-        if (user.user_metadata?.avatar_url && user.user_metadata.avatar_url !== existingProfile.profile_picture) {
-          updates.profile_picture = user.user_metadata.avatar_url
+        if (
+          user.user_metadata?.avatar_url &&
+          user.user_metadata.avatar_url !== existingProfile.profile_picture
+        ) {
+          updates.profile_picture = user.user_metadata.avatar_url;
         }
 
-        const updatedProfile = await UserService.updateProfile(user.id, updates)
-        
-        // Invalidate React Query cache for user profile
-        queryClient.setQueryData(['user-profile', user.id], updatedProfile)
-        queryClient.invalidateQueries({ queryKey: ['user-profile', user.id] })
-        
-        return
-      }
+        const updatedProfile = await UserService.updateProfile(
+          user.id,
+          updates
+        );
 
+        // Invalidate React Query cache for user profile
+        queryClient.setQueryData(["user-profile", user.id], updatedProfile);
+        queryClient.invalidateQueries({ queryKey: ["user-profile", user.id] });
+
+        return;
+      }
 
       // Create a basic profile with minimal data
       const newProfile = await UserService.createProfile(user, {
-        email: user.email || '',
-        name: user.user_metadata?.full_name || '',
-        display_name: user.user_metadata?.full_name || '',
-        first_name: user.user_metadata?.first_name || '',
-        last_name: user.user_metadata?.last_name || '',
-        bio: user.user_metadata?.bio || '',
-        location: user.user_metadata?.location || '',
-        nationality: user.user_metadata?.nationality || '',
-        date_of_birth: user.user_metadata?.date_of_birth || '',
-        profile_picture: user.user_metadata?.avatar_url || '',
+        email: user.email || "",
+        name: user.user_metadata?.full_name || "",
+        display_name: user.user_metadata?.full_name || "",
+        first_name: user.user_metadata?.first_name || "",
+        last_name: user.user_metadata?.last_name || "",
+        bio: user.user_metadata?.bio || "",
+        location: user.user_metadata?.location || "",
+        nationality: user.user_metadata?.nationality || "",
+        date_of_birth: user.user_metadata?.date_of_birth || "",
+        profile_picture: user.user_metadata?.avatar_url || "",
         profile_data: {
           languages: [],
           interests: [],
           socialMedia: {},
           preferences: {},
         },
-        travel_experience: 'beginner',
+        travel_experience: "beginner",
         is_visible_in_community: true,
-        role: 'USER',
-      })
+        role: "USER",
+      });
 
       // Invalidate React Query cache for user profile
-      queryClient.setQueryData(['user-profile', user.id], newProfile)
-      queryClient.invalidateQueries({ queryKey: ['user-profile', user.id] })
-
+      queryClient.setQueryData(["user-profile", user.id], newProfile);
+      queryClient.invalidateQueries({ queryKey: ["user-profile", user.id] });
     } catch (error) {
-      console.error('Error ensuring user profile:', error)
+      console.error("Error ensuring user profile:", error);
       // Don't throw error - allow authentication to continue even if profile creation fails
     }
-  }, [])
+  }, []);
 
   // Listen for auth state changes
   useEffect(() => {
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
-      setCurrentUser(session?.user ?? null)
-      setLoading(false)
-    })
+      setCurrentUser(session?.user ?? null);
+      setLoading(false);
+    });
 
     // Listen for changes
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      const user = session?.user ?? null
-      setCurrentUser(user)
+      const user = session?.user ?? null;
+      setCurrentUser(user);
 
       // If user is authenticated, ensure profile exists and set Sentry user context
       if (user) {
-        await ensureUserProfile(user)
+        await ensureUserProfile(user);
 
         // Set Sentry user context pro error tracking
         SentryUtils.setUser({
           id: user.id,
           email: user.email || undefined,
           username: user.user_metadata?.full_name || undefined,
-        })
+        });
 
         // Add breadcrumb pro login
         SentryUtils.addBreadcrumb({
-          message: 'User authenticated',
-          category: 'auth',
-          level: 'info',
-        })
+          message: "User authenticated",
+          category: "auth",
+          level: "info",
+        });
       } else {
         // Clear Sentry user context on logout
-        SentryUtils.setUser({ id: 'anonymous' })
+        SentryUtils.setUser({ id: "anonymous" });
 
         // Clear React Query cache for user profile on logout
-        queryClient.removeQueries({ queryKey: ['user-profile'] })
-        queryClient.removeQueries({ queryKey: ['conversations'] })
-        queryClient.removeQueries({ queryKey: ['my-jobs'] })
+        queryClient.removeQueries({ queryKey: ["user-profile"] });
+        queryClient.removeQueries({ queryKey: ["conversations"] });
+        queryClient.removeQueries({ queryKey: ["my-jobs"] });
 
         // Add breadcrumb pro logout
         SentryUtils.addBreadcrumb({
-          message: 'User logged out',
-          category: 'auth',
-          level: 'info',
-        })
+          message: "User logged out",
+          category: "auth",
+          level: "info",
+        });
       }
 
-      setLoading(false)
-    })
+      setLoading(false);
+    });
 
     return () => {
-      subscription.unsubscribe()
-    }
-  }, [ensureUserProfile])
+      subscription.unsubscribe();
+    };
+  }, [ensureUserProfile]);
 
   const value: AuthContextType = {
     currentUser,
@@ -242,9 +252,5 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     clearError,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

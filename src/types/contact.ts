@@ -17,10 +17,10 @@ export interface ContactSubmission {
   email: string;
   subject: string;
   message: string;
-  status: 'pending' | 'read' | 'responded';
+  status: "pending" | "read" | "responded";
   user_id?: string;
   created_at: string;
   updated_at: string;
 }
 
-export type ContactStatus = ContactSubmission['status'];
+export type ContactStatus = ContactSubmission["status"];

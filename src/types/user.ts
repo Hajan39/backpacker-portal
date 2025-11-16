@@ -2,27 +2,25 @@
 // Note: Primary UserProfile type is now defined in database.types.ts as Tables<'users'>
 // This file maintains compatibility types for the old Firebase structure
 
-import { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
+import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
-export type UserProfile = Tables<'users'> & {
+export type UserProfile = Tables<"users"> & {
   profile_data?: {
-    languages?: string[]
-    interests?: string[]
+    languages?: string[];
+    interests?: string[];
     social_media?: {
-      instagram?: string
-      facebook?: string
-      linkedin?: string
-    }
+      instagram?: string;
+      facebook?: string;
+      linkedin?: string;
+    };
     preferences?: {
-      accommodation?: string[]
-      work_types?: string[]
-      destinations?: string[]
-    }
-  }
-}
-export type CreateUserProfileData = TablesInsert<'users'>;
-export type UpdateUserProfileData = TablesUpdate<'users'>;
+      accommodation?: string[];
+      work_types?: string[];
+      destinations?: string[];
+    };
+  };
+};
+export type CreateUserProfileData = TablesInsert<"users">;
+export type UpdateUserProfileData = TablesUpdate<"users">;
 
-export type UserRole = 'USER' | 'JOB_POSTER' | 'ADMIN'
-
-
+export type UserRole = "USER" | "JOB_POSTER" | "ADMIN";

@@ -1,9 +1,9 @@
-import { AlertTriangle, CheckCircle, Info, X, XCircle } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { AlertTriangle, CheckCircle, Info, X, XCircle } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export type Toast = {
   id: string;
-  type: 'success' | 'error' | 'warning' | 'info';
+  type: "success" | "error" | "warning" | "info";
   title: string;
   message?: string;
   duration?: number;
@@ -39,38 +39,38 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onRemove }) => {
   };
 
   const getToastStyles = () => {
-    const baseStyles = 'transform transition-all duration-300 ease-in-out';
+    const baseStyles = "transform transition-all duration-300 ease-in-out";
     const visibilityStyles = isVisible
-      ? 'translate-x-0 opacity-100'
-      : 'translate-x-full opacity-0';
+      ? "translate-x-0 opacity-100"
+      : "translate-x-full opacity-0";
 
     return `${baseStyles} ${visibilityStyles}`;
   };
 
   const getTypeStyles = () => {
     switch (toast.type) {
-      case 'success':
-        return 'bg-success-50 border-success-200 text-success-800';
-      case 'error':
-        return 'bg-danger-50 border-danger-200 text-danger-800';
-      case 'warning':
-        return 'bg-warning-50 border-warning-200 text-warning-800';
-      case 'info':
-        return 'bg-info-50 border-info-200 text-info-800';
+      case "success":
+        return "bg-success-50 border-success-200 text-success-800";
+      case "error":
+        return "bg-danger-50 border-danger-200 text-danger-800";
+      case "warning":
+        return "bg-warning-50 border-warning-200 text-warning-800";
+      case "info":
+        return "bg-info-50 border-info-200 text-info-800";
       default:
-        return 'bg-gray-50 border-gray-200 text-gray-800';
+        return "bg-gray-50 border-gray-200 text-gray-800";
     }
   };
 
   const getIcon = () => {
     switch (toast.type) {
-      case 'success':
+      case "success":
         return <CheckCircle className="h-5 w-5 text-success-400" />;
-      case 'error':
+      case "error":
         return <XCircle className="h-5 w-5 text-danger-400" />;
-      case 'warning':
+      case "warning":
         return <AlertTriangle className="h-5 w-5 text-warning-400" />;
-      case 'info':
+      case "info":
         return <Info className="h-5 w-5 text-info-400" />;
       default:
         return null;

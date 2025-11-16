@@ -1,5 +1,5 @@
-import { Outlet } from '@tanstack/react-router';
-import type * as React from 'react';
+import { Outlet } from "@tanstack/react-router";
+import type * as React from "react";
 
 /**
  * Shared layout component for marketplace and travel sections
@@ -12,16 +12,14 @@ interface SectionLayoutProps {
 }
 
 export const SectionLayout: React.FC<SectionLayoutProps> = ({
-  className = '',
-  children
-}) => {
-  return (
-    <div className={`min-h-screen bg-gray-50 ${className}`}>
-      {children}
-      <Outlet />
-    </div>
-  );
-};
+  className = "",
+  children,
+}) => (
+  <div className={`min-h-screen bg-gray-50 ${className}`}>
+    {children}
+    <Outlet />
+  </div>
+);
 
 // Export wrapper functions for specific sections
 export const MarketplaceLayout = () => <SectionLayout />;

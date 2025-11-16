@@ -1,11 +1,11 @@
-import { UserService } from '@services/user/user-service';
-import { useParams } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import type { UserProfile } from '@/types/user';
-import { PageLayout } from '../components/common/page-layout';
+import { UserService } from "@services/user/user-service";
+import { useParams } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import type { UserProfile } from "@/types/user";
+import { PageLayout } from "../components/common/page-layout";
 
 const CommunityProfilePage: React.FC = () => {
-  const { uid } = useParams({ from: '/community/$uid' });
+  const { uid } = useParams({ from: "/community/$uid" });
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -18,10 +18,10 @@ const CommunityProfilePage: React.FC = () => {
         if (p?.is_visible_in_community) {
           setProfile(p);
         } else {
-          setError('Profile is private or not available');
+          setError("Profile is private or not available");
         }
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : 'Failed to load profile');
+        setError(e instanceof Error ? e.message : "Failed to load profile");
       } finally {
         setLoading(false);
       }
@@ -30,7 +30,7 @@ const CommunityProfilePage: React.FC = () => {
   }, [uid]);
 
   return (
-    <PageLayout title={profile?.display_name || 'Public profile'}>
+    <PageLayout title={profile?.display_name || "Public profile"}>
       {loading && (
         <div className="flex items-center justify-center py-12">
           <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
@@ -54,7 +54,7 @@ const CommunityProfilePage: React.FC = () => {
               />
             ) : (
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary-100 font-bold text-2xl text-primary-700">
-                {(profile.display_name || profile.email || '?')
+                {(profile.display_name || profile.email || "?")
                   .charAt(0)
                   .toUpperCase()}
               </div>
@@ -73,7 +73,7 @@ const CommunityProfilePage: React.FC = () => {
                 Languages
               </div>
               <div className="text-gray-600 text-sm">
-                {(profile.profile_data?.languages || []).join(', ') || '—'}
+                {(profile.profile_data?.languages || []).join(", ") || "—"}
               </div>
             </div>
             <div className="rounded-md bg-gray-50 p-3">
@@ -81,7 +81,7 @@ const CommunityProfilePage: React.FC = () => {
                 Interests
               </div>
               <div className="text-gray-600 text-sm">
-                {(profile.profile_data?.interests || []).join(', ') || '—'}
+                {(profile.profile_data?.interests || []).join(", ") || "—"}
               </div>
             </div>
             <div className="rounded-md bg-gray-50 p-3">
@@ -89,7 +89,7 @@ const CommunityProfilePage: React.FC = () => {
                 Nationality
               </div>
               <div className="text-gray-600 text-sm">
-                {profile.nationality || '—'}
+                {profile.nationality || "—"}
               </div>
             </div>
             <div className="rounded-md bg-gray-50 p-3">
@@ -97,7 +97,7 @@ const CommunityProfilePage: React.FC = () => {
                 Experience
               </div>
               <div className="text-gray-600 text-sm">
-                {profile.travel_experience || '—'}
+                {profile.travel_experience || "—"}
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@ const CommunityProfilePage: React.FC = () => {
               {profile.profile_data?.social_media?.instagram && (
                 <a
                   className="hover:underline"
-                  href={`https://instagram.com/${profile.profile_data?.social_media?.instagram.replace('@', '')}`}
+                  href={`https://instagram.com/${profile.profile_data?.social_media?.instagram.replace("@", "")}`}
                   rel="noreferrer"
                   target="_blank"
                 >
@@ -142,4 +142,3 @@ const CommunityProfilePage: React.FC = () => {
 };
 
 export default CommunityProfilePage;
-

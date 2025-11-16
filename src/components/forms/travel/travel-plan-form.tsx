@@ -1,23 +1,28 @@
-import { useState } from 'react';
-import type { TravelPlan, CreateTravelPlanData, UpdateTravelPlanData, TravelItineraryItem } from '@/types/travel';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   Calendar,
   Eye,
   EyeOff,
+  FileText,
   Globe,
   MapPin,
   Plus,
+  Route,
   Users,
   X,
-  FileText,
-  Route,
-} from 'lucide-react';
-import { useAppForm } from '@/components/forms/form-context';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useTranslation } from 'react-i18next';
+} from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "@/components/forms/form-context";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import type {
+  CreateTravelPlanData,
+  TravelItineraryItem,
+  TravelPlan,
+  UpdateTravelPlanData,
+} from "@/types/travel";
 
 type FormData = {
   title: string;
@@ -25,14 +30,21 @@ type FormData = {
   start_date: string;
   end_date: string;
   notes: string;
-  visibility: 'PRIVATE' | 'PUBLIC';
+  visibility: "PRIVATE" | "PUBLIC";
   participant_ids: string[];
   itinerary: TravelItineraryItem[];
 };
 
 type TravelPlanFormProps = {
   initialValues?: Partial<FormData>;
-  onSubmit: (data: Omit<CreateTravelPlanData, 'owner_id' | 'created_at' | 'updated_at' | 'id'> | UpdateTravelPlanData) => Promise<void>;
+  onSubmit: (
+    data:
+      | Omit<
+          CreateTravelPlanData,
+          "owner_id" | "created_at" | "updated_at" | "id"
+        >
+      | UpdateTravelPlanData
+  ) => Promise<void>;
   onCancel?: () => void;
   submitLabel?: string;
   cancelLabel?: string;
@@ -43,12 +55,12 @@ type TravelPlanFormProps = {
 // Helper function to convert TravelPlan to FormData
 export function travelPlanToFormData(plan: TravelPlan): Partial<FormData> {
   return {
-    title: plan.title ?? '',
+    title: plan.title ?? "",
     destinations: plan.destinations ?? [],
-    start_date: plan.start_date ?? '',
-    end_date: plan.end_date ?? '',
-    notes: plan.notes ?? '',
-    visibility: (plan.visibility as 'PRIVATE' | 'PUBLIC') || 'PRIVATE',
+    start_date: plan.start_date ?? "",
+    end_date: plan.end_date ?? "",
+    notes: plan.notes ?? "",
+    visibility: (plan.visibility as "PRIVATE" | "PUBLIC") || "PRIVATE",
     participant_ids: plan.participant_ids ?? [],
     itinerary: (plan.itinerary as TravelItineraryItem[]) || [],
   };
@@ -58,23 +70,28 @@ export function TravelPlanForm({
   initialValues,
   onSubmit,
   onCancel,
-  submitLabel = 'Create Plan',
-  cancelLabel = 'Cancel',
+  submitLabel = "Create Plan",
+  cancelLabel = "Cancel",
   loading = false,
   error,
 }: TravelPlanFormProps) {
   const { t } = useTranslation();
-  const [destinationInput, setDestinationInput] = useState('');
-  const [participantEmail, setParticipantEmail] = useState('');
-  const [itineraryItem, setItineraryItem] = useState({ date: '', title: '', note: '', location: '' });
+  const [destinationInput, setDestinationInput] = useState("");
+  const [participantEmail, setParticipantEmail] = useState("");
+  const [itineraryItem, setItineraryItem] = useState({
+    date: "",
+    title: "",
+    note: "",
+    location: "",
+  });
 
   const defaultFormData: FormData = {
-    title: '',
+    title: "",
     destinations: [],
-    start_date: '',
-    end_date: '',
-    notes: '',
-    visibility: 'PRIVATE',
+    start_date: "",
+    end_date: "",
+    notes: "",
+    visibility: "PRIVATE",
     participant_ids: [],
     itinerary: [],
   };
@@ -87,14 +104,24 @@ export function TravelPlanForm({
     onSubmit: async ({ value }) => {
       const data = {
         title: value.title,
-        destinations: value.destinations.length > 0 ? value.destinations : undefined,
+        destinations:
+          value.destinations.length > 0 ? value.destinations : undefined,
         start_date: value.start_date || undefined,
         end_date: value.end_date || undefined,
         notes: value.notes || undefined,
         visibility: value.visibility,
-        participant_ids: value.participant_ids.length > 0 ? value.participant_ids : undefined,
-        itinerary: value.itinerary.length > 0 ? value.itinerary as unknown as typeof value.itinerary : undefined,
-      } as Omit<CreateTravelPlanData, 'owner_id' | 'created_at' | 'updated_at' | 'id'> | UpdateTravelPlanData;
+        participant_ids:
+          value.participant_ids.length > 0 ? value.participant_ids : undefined,
+        itinerary:
+          value.itinerary.length > 0
+            ? (value.itinerary as unknown as typeof value.itinerary)
+            : undefined,
+      } as
+        | Omit<
+            CreateTravelPlanData,
+            "owner_id" | "created_at" | "updated_at" | "id"
+          >
+        | UpdateTravelPlanData;
 
       await onSubmit(data);
     },
@@ -103,8 +130,8 @@ export function TravelPlanForm({
   const getDuration = () => {
     const startDate = form.state.values.start_date;
     const endDate = form.state.values.end_date;
-    if (!startDate || !endDate) {
-      return '';
+    if (!(startDate && endDate)) {
+      return "";
     }
 
     const start = new Date(startDate);
@@ -116,12 +143,12 @@ export function TravelPlanForm({
 
   return (
     <form
+      className="space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
         void form.handleSubmit();
       }}
-      className="space-y-6"
     >
       {/* Error Display */}
       {error && (
@@ -135,18 +162,20 @@ export function TravelPlanForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" />
-            <CardTitle>{t('travel.create.basicInfo', 'Basic Information')}</CardTitle>
+            <CardTitle>
+              {t("travel.create.basicInfo", "Basic Information")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <form.AppField name="title">
             {(field) => (
               <field.TextField
-                label={t('travel.create.tripTitle', 'Trip Title')}
+                label={t("travel.create.tripTitle", "Trip Title")}
                 name="title"
                 placeholder={t(
-                  'travel.create.titlePlaceholder',
-                  'e.g. Backpacking Europe 2024'
+                  "travel.create.titlePlaceholder",
+                  "e.g. Backpacking Europe 2024"
                 )}
                 required
               />
@@ -157,12 +186,12 @@ export function TravelPlanForm({
             <form.AppField name="start_date">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t('travel.create.startDate', 'Start Date')}</Label>
+                  <Label>{t("travel.create.startDate", "Start Date")}</Label>
                   <Input
-                    type="date"
-                    value={field.state.value}
                     onChange={(e) => field.handleChange(e.target.value)}
                     required
+                    type="date"
+                    value={field.state.value}
                   />
                 </div>
               )}
@@ -171,12 +200,12 @@ export function TravelPlanForm({
             <form.AppField name="end_date">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t('travel.create.endDate', 'End Date')}</Label>
+                  <Label>{t("travel.create.endDate", "End Date")}</Label>
                   <Input
-                    type="date"
-                    value={field.state.value}
                     onChange={(e) => field.handleChange(e.target.value)}
                     required
+                    type="date"
+                    value={field.state.value}
                   />
                 </div>
               )}
@@ -188,7 +217,7 @@ export function TravelPlanForm({
             <div className="flex items-center gap-2 text-primary text-sm">
               <Calendar className="h-4 w-4" />
               <span>
-                {t('travel.create.duration', 'Duration')}: {getDuration()}
+                {t("travel.create.duration", "Duration")}: {getDuration()}
               </span>
             </div>
           )}
@@ -200,72 +229,84 @@ export function TravelPlanForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <MapPin className="h-5 w-5 text-primary" />
-            <CardTitle>{t('travel.create.destinations', 'Destinations')}</CardTitle>
+            <CardTitle>
+              {t("travel.create.destinations", "Destinations")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex gap-2">
             <Input
-              value={destinationInput}
               onChange={(e) => setDestinationInput(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && destinationInput.trim()) {
+                if (e.key === "Enter" && destinationInput.trim()) {
                   e.preventDefault();
                   const current = form.state.values.destinations || [];
                   if (!current.includes(destinationInput.trim())) {
-                    form.setFieldValue('destinations', [...current, destinationInput.trim()]);
+                    form.setFieldValue("destinations", [
+                      ...current,
+                      destinationInput.trim(),
+                    ]);
                   }
-                  setDestinationInput('');
+                  setDestinationInput("");
                 }
               }}
               placeholder={t(
-                'travel.create.destinationPlaceholder',
-                'Add destination...'
+                "travel.create.destinationPlaceholder",
+                "Add destination..."
               )}
+              value={destinationInput}
             />
             <Button
-              type="button"
-              variant="outline"
+              className="flex items-center gap-2"
               onClick={() => {
                 if (destinationInput.trim()) {
                   const current = form.state.values.destinations || [];
                   if (!current.includes(destinationInput.trim())) {
-                    form.setFieldValue('destinations', [...current, destinationInput.trim()]);
+                    form.setFieldValue("destinations", [
+                      ...current,
+                      destinationInput.trim(),
+                    ]);
                   }
-                  setDestinationInput('');
+                  setDestinationInput("");
                 }
               }}
-              className="flex items-center gap-2"
+              type="button"
+              variant="outline"
             >
               <Plus className="h-4 w-4" />
-              {t('travel.create.add', 'Add')}
+              {t("travel.create.add", "Add")}
             </Button>
           </div>
 
           {/* Destinations List */}
-          {form.state.values.destinations && form.state.values.destinations.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {form.state.values.destinations.map((destination, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-primary text-sm"
-                >
-                  <MapPin className="h-3 w-3" />
-                  <span>{destination}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const current = form.state.values.destinations || [];
-                      form.setFieldValue('destinations', current.filter((_, i) => i !== index));
-                    }}
-                    className="text-primary hover:text-primary/80"
+          {form.state.values.destinations &&
+            form.state.values.destinations.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {form.state.values.destinations.map((destination, index) => (
+                  <div
+                    className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-primary text-sm"
+                    key={index}
                   >
-                    <X className="h-3 w-3" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
+                    <MapPin className="h-3 w-3" />
+                    <span>{destination}</span>
+                    <button
+                      className="text-primary hover:text-primary/80"
+                      onClick={() => {
+                        const current = form.state.values.destinations || [];
+                        form.setFieldValue(
+                          "destinations",
+                          current.filter((_, i) => i !== index)
+                        );
+                      }}
+                      type="button"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
         </CardContent>
       </Card>
 
@@ -274,32 +315,43 @@ export function TravelPlanForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Route className="h-5 w-5 text-primary" />
-            <CardTitle>{t('travel.create.itinerary', 'Itinerary')}</CardTitle>
+            <CardTitle>{t("travel.create.itinerary", "Itinerary")}</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
               <Input
+                onChange={(e) =>
+                  setItineraryItem({ ...itineraryItem, date: e.target.value })
+                }
+                placeholder={t("travel.itinerary.date", "Date")}
                 type="date"
                 value={itineraryItem.date}
-                onChange={(e) => setItineraryItem({ ...itineraryItem, date: e.target.value })}
-                placeholder={t('travel.itinerary.date', 'Date')}
               />
               <Input
-                value={itineraryItem.title}
-                onChange={(e) => setItineraryItem({ ...itineraryItem, title: e.target.value })}
-                placeholder={t('travel.itinerary.titlePlaceholder', 'Activity title')}
+                onChange={(e) =>
+                  setItineraryItem({ ...itineraryItem, title: e.target.value })
+                }
+                placeholder={t(
+                  "travel.itinerary.titlePlaceholder",
+                  "Activity title"
+                )}
                 required
+                value={itineraryItem.title}
               />
               <Input
+                onChange={(e) =>
+                  setItineraryItem({
+                    ...itineraryItem,
+                    location: e.target.value,
+                  })
+                }
+                placeholder={t("travel.itinerary.location", "Location")}
                 value={itineraryItem.location}
-                onChange={(e) => setItineraryItem({ ...itineraryItem, location: e.target.value })}
-                placeholder={t('travel.itinerary.location', 'Location')}
               />
               <Button
-                type="button"
-                variant="outline"
+                className="flex items-center gap-2"
                 onClick={() => {
                   if (itineraryItem.title.trim()) {
                     const current = form.state.values.itinerary || [];
@@ -310,69 +362,83 @@ export function TravelPlanForm({
                       note: itineraryItem.note || undefined,
                       location: itineraryItem.location || undefined,
                     };
-                    form.setFieldValue('itinerary', [...current, newItem]);
-                    setItineraryItem({ date: '', title: '', note: '', location: '' });
+                    form.setFieldValue("itinerary", [...current, newItem]);
+                    setItineraryItem({
+                      date: "",
+                      title: "",
+                      note: "",
+                      location: "",
+                    });
                   }
                 }}
-                className="flex items-center gap-2"
+                type="button"
+                variant="outline"
               >
                 <Plus className="h-4 w-4" />
-                {t('common.add', 'Add')}
+                {t("common.add", "Add")}
               </Button>
             </div>
             {itineraryItem.title && (
               <Input
+                onChange={(e) =>
+                  setItineraryItem({ ...itineraryItem, note: e.target.value })
+                }
+                placeholder={t("travel.itinerary.note", "Note (optional)")}
                 value={itineraryItem.note}
-                onChange={(e) => setItineraryItem({ ...itineraryItem, note: e.target.value })}
-                placeholder={t('travel.itinerary.note', 'Note (optional)')}
               />
             )}
           </div>
 
           {/* Itinerary List */}
-          {form.state.values.itinerary && form.state.values.itinerary.length > 0 && (
-            <div className="space-y-2">
-              {form.state.values.itinerary.map((item, index) => (
-                <div
-                  key={item.id || index}
-                  className="flex items-center justify-between rounded-md border bg-muted/50 p-3"
-                >
-                  <div className="flex-1">
-                    <div className="font-medium">{item.title}</div>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      {item.date && (
-                        <>
-                          <Calendar className="h-3 w-3" />
-                          <span>{item.date}</span>
-                        </>
-                      )}
-                      {item.location && (
-                        <>
-                          <MapPin className="h-3 w-3" />
-                          <span>{item.location}</span>
-                        </>
+          {form.state.values.itinerary &&
+            form.state.values.itinerary.length > 0 && (
+              <div className="space-y-2">
+                {form.state.values.itinerary.map((item, index) => (
+                  <div
+                    className="flex items-center justify-between rounded-md border bg-muted/50 p-3"
+                    key={item.id || index}
+                  >
+                    <div className="flex-1">
+                      <div className="font-medium">{item.title}</div>
+                      <div className="flex items-center gap-2 text-muted-foreground text-sm">
+                        {item.date && (
+                          <>
+                            <Calendar className="h-3 w-3" />
+                            <span>{item.date}</span>
+                          </>
+                        )}
+                        {item.location && (
+                          <>
+                            <MapPin className="h-3 w-3" />
+                            <span>{item.location}</span>
+                          </>
+                        )}
+                      </div>
+                      {item.note && (
+                        <p className="mt-1 text-muted-foreground text-sm">
+                          {item.note}
+                        </p>
                       )}
                     </div>
-                    {item.note && (
-                      <p className="mt-1 text-sm text-muted-foreground">{item.note}</p>
-                    )}
+                    <Button
+                      className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                      onClick={() => {
+                        const current = form.state.values.itinerary || [];
+                        form.setFieldValue(
+                          "itinerary",
+                          current.filter((_, i) => i !== index)
+                        );
+                      }}
+                      size="sm"
+                      type="button"
+                      variant="ghost"
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
                   </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      const current = form.state.values.itinerary || [];
-                      form.setFieldValue('itinerary', current.filter((_, i) => i !== index));
-                    }}
-                    className="h-8 w-8 p-0 text-destructive hover:text-destructive"
-                  >
-                    <X className="h-4 w-4" />
-                  </Button>
-                </div>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
         </CardContent>
       </Card>
 
@@ -381,77 +447,89 @@ export function TravelPlanForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Users className="h-5 w-5 text-primary" />
-            <CardTitle>{t('travel.create.participants', 'Participants')}</CardTitle>
+            <CardTitle>
+              {t("travel.create.participants", "Participants")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex gap-2">
             <Input
-              type="email"
-              value={participantEmail}
               onChange={(e) => setParticipantEmail(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && participantEmail.trim()) {
+                if (e.key === "Enter" && participantEmail.trim()) {
                   e.preventDefault();
                   const current = form.state.values.participant_ids || [];
                   if (!current.includes(participantEmail.trim())) {
-                    form.setFieldValue('participant_ids', [...current, participantEmail.trim()]);
+                    form.setFieldValue("participant_ids", [
+                      ...current,
+                      participantEmail.trim(),
+                    ]);
                   }
-                  setParticipantEmail('');
+                  setParticipantEmail("");
                 }
               }}
               placeholder={t(
-                'travel.create.participantPlaceholder',
-                'Add participant email...'
+                "travel.create.participantPlaceholder",
+                "Add participant email..."
               )}
+              type="email"
+              value={participantEmail}
             />
             <Button
-              type="button"
-              variant="outline"
+              className="flex items-center gap-2"
               onClick={() => {
                 if (participantEmail.trim()) {
                   const current = form.state.values.participant_ids || [];
                   if (!current.includes(participantEmail.trim())) {
-                    form.setFieldValue('participant_ids', [...current, participantEmail.trim()]);
+                    form.setFieldValue("participant_ids", [
+                      ...current,
+                      participantEmail.trim(),
+                    ]);
                   }
-                  setParticipantEmail('');
+                  setParticipantEmail("");
                 }
               }}
-              className="flex items-center gap-2"
+              type="button"
+              variant="outline"
             >
               <Plus className="h-4 w-4" />
-              {t('travel.create.add', 'Add')}
+              {t("travel.create.add", "Add")}
             </Button>
           </div>
 
           {/* Participants List */}
-          {form.state.values.participant_ids && form.state.values.participant_ids.length > 0 && (
-            <div className="space-y-2">
-              {form.state.values.participant_ids.map((participant, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2"
-                >
-                  <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">{participant}</span>
-                  </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      const current = form.state.values.participant_ids || [];
-                      form.setFieldValue('participant_ids', current.filter((_, i) => i !== index));
-                    }}
-                    className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+          {form.state.values.participant_ids &&
+            form.state.values.participant_ids.length > 0 && (
+              <div className="space-y-2">
+                {form.state.values.participant_ids.map((participant, index) => (
+                  <div
+                    className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2"
+                    key={index}
                   >
-                    <X className="h-4 w-4" />
-                  </Button>
-                </div>
-              ))}
-            </div>
-          )}
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm">{participant}</span>
+                    </div>
+                    <Button
+                      className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                      onClick={() => {
+                        const current = form.state.values.participant_ids || [];
+                        form.setFieldValue(
+                          "participant_ids",
+                          current.filter((_, i) => i !== index)
+                        );
+                      }}
+                      size="sm"
+                      type="button"
+                      variant="ghost"
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
         </CardContent>
       </Card>
 
@@ -460,18 +538,18 @@ export function TravelPlanForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-primary" />
-            <CardTitle>{t('travel.create.notes', 'Notes & Details')}</CardTitle>
+            <CardTitle>{t("travel.create.notes", "Notes & Details")}</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
           <form.AppField name="notes">
             {(field) => (
               <field.Textarea
-                label={t('travel.create.notesLabel', 'Additional Notes')}
+                label={t("travel.create.notesLabel", "Additional Notes")}
                 name="notes"
                 placeholder={t(
-                  'travel.create.notesPlaceholder',
-                  'Describe your trip, special requirements, or any other details...'
+                  "travel.create.notesPlaceholder",
+                  "Describe your trip, special requirements, or any other details..."
                 )}
                 rows={4}
               />
@@ -485,7 +563,9 @@ export function TravelPlanForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Eye className="h-5 w-5 text-primary" />
-            <CardTitle>{t('travel.create.visibility', 'Visibility & Sharing')}</CardTitle>
+            <CardTitle>
+              {t("travel.create.visibility", "Visibility & Sharing")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent>
@@ -497,23 +577,25 @@ export function TravelPlanForm({
                   htmlFor="visibility-private"
                 >
                   <input
-                    type="radio"
+                    checked={field.state.value === "PRIVATE"}
+                    className="h-4 w-4 text-primary focus:ring-primary"
                     id="visibility-private"
                     name="visibility"
+                    onChange={(e) =>
+                      field.handleChange(e.target.value as "PRIVATE" | "PUBLIC")
+                    }
+                    type="radio"
                     value="PRIVATE"
-                    checked={field.state.value === 'PRIVATE'}
-                    onChange={(e) => field.handleChange(e.target.value as 'PRIVATE' | 'PUBLIC')}
-                    className="h-4 w-4 text-primary focus:ring-primary"
                   />
                   <EyeOff className="h-4 w-4 text-muted-foreground" />
                   <div className="flex-1">
                     <div className="font-medium">
-                      {t('travel.visibility.private', 'Private')}
+                      {t("travel.visibility.private", "Private")}
                     </div>
-                    <div className="text-sm text-muted-foreground">
+                    <div className="text-muted-foreground text-sm">
                       {t(
-                        'travel.visibility.privateDesc',
-                        'Only you and invited participants can see this plan'
+                        "travel.visibility.privateDesc",
+                        "Only you and invited participants can see this plan"
                       )}
                     </div>
                   </div>
@@ -524,23 +606,25 @@ export function TravelPlanForm({
                   htmlFor="visibility-public"
                 >
                   <input
-                    type="radio"
+                    checked={field.state.value === "PUBLIC"}
+                    className="h-4 w-4 text-primary focus:ring-primary"
                     id="visibility-public"
                     name="visibility"
+                    onChange={(e) =>
+                      field.handleChange(e.target.value as "PRIVATE" | "PUBLIC")
+                    }
+                    type="radio"
                     value="PUBLIC"
-                    checked={field.state.value === 'PUBLIC'}
-                    onChange={(e) => field.handleChange(e.target.value as 'PRIVATE' | 'PUBLIC')}
-                    className="h-4 w-4 text-primary focus:ring-primary"
                   />
                   <Eye className="h-4 w-4 text-muted-foreground" />
                   <div className="flex-1">
                     <div className="font-medium">
-                      {t('travel.visibility.public', 'Public')}
+                      {t("travel.visibility.public", "Public")}
                     </div>
-                    <div className="text-sm text-muted-foreground">
+                    <div className="text-muted-foreground text-sm">
                       {t(
-                        'travel.visibility.publicDesc',
-                        'Anyone can discover and view this plan'
+                        "travel.visibility.publicDesc",
+                        "Anyone can discover and view this plan"
                       )}
                     </div>
                   </div>
@@ -559,10 +643,10 @@ export function TravelPlanForm({
           <div className="flex gap-3">
             {onCancel && (
               <Button
+                disabled={isSubmitting || loading}
+                onClick={onCancel}
                 type="button"
                 variant="outline"
-                onClick={onCancel}
-                disabled={isSubmitting || loading}
               >
                 {cancelLabel}
               </Button>
@@ -579,4 +663,3 @@ export function TravelPlanForm({
     </form>
   );
 }
-

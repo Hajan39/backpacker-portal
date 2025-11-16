@@ -1,6 +1,6 @@
-import { Search } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 type FeedbackSearchFormData = {
   searchTerm: string;
@@ -13,7 +13,7 @@ type FeedbackSearchFormProps = {
 };
 
 const FeedbackSearchForm: React.FC<FeedbackSearchFormProps> = ({
-  initialData = { searchTerm: '' },
+  initialData = { searchTerm: "" },
   onSubmit,
   loading = false,
 }) => {
@@ -41,14 +41,14 @@ const FeedbackSearchForm: React.FC<FeedbackSearchFormProps> = ({
             <field.TextField
               name="searchTerm"
               onKeyPress={(e) => {
-                if (e.key === 'Enter') {
+                if (e.key === "Enter") {
                   e.preventDefault();
                   void form.handleSubmit();
                 }
               }}
               placeholder={t(
-                'feedback.searchPlaceholder',
-                'Search feedback...'
+                "feedback.searchPlaceholder",
+                "Search feedback..."
               )}
             />
           )}

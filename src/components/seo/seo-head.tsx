@@ -1,5 +1,5 @@
-import type React from 'react';
-import { useEffect } from 'react';
+import type React from "react";
+import { useEffect } from "react";
 
 export type SEOHeadProps = {
   title: string;
@@ -8,7 +8,7 @@ export type SEOHeadProps = {
   ogImage?: string;
   canonicalUrl?: string;
   structuredData?: object;
-  ogType?: 'website' | 'article' | 'job_posting' | 'vehicle';
+  ogType?: "website" | "article" | "job_posting" | "vehicle";
   author?: string;
   publishedTime?: string;
   modifiedTime?: string;
@@ -22,10 +22,10 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   title,
   description,
   keywords = [],
-  ogImage = '/images/backpacker.webp',
+  ogImage = "/images/backpacker.webp",
   canonicalUrl,
   structuredData,
-  ogType = 'website',
+  ogType = "website",
   author,
   publishedTime,
   modifiedTime,
@@ -43,15 +43,15 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       ? `${description.substring(0, DESCRIPTION_TRUNCATE_LENGTH)}...`
       : description;
   const fullKeywords = [
-    'backpacker',
-    'travel',
-    'jobs',
-    'vehicles',
-    'community',
+    "backpacker",
+    "travel",
+    "jobs",
+    "vehicles",
+    "community",
     ...keywords,
-  ].join(',');
+  ].join(",");
 
-  const ogImageUrl = ogImage.startsWith('http')
+  const ogImageUrl = ogImage.startsWith("http")
     ? ogImage
     : `https://backpackerportal.com${ogImage}`;
 
@@ -71,75 +71,75 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       let meta = document.querySelector(selector) as HTMLMetaElement;
 
       if (!meta) {
-        meta = document.createElement('meta');
+        meta = document.createElement("meta");
         if (property) {
-          meta.setAttribute('property', property);
+          meta.setAttribute("property", property);
         } else {
-          meta.setAttribute('name', name);
+          meta.setAttribute("name", name);
         }
         document.head.appendChild(meta);
       }
 
-      meta.setAttribute('content', content);
+      meta.setAttribute("content", content);
     };
 
     // Basic Meta Tags
-    updateMetaTag('description', fullDescription);
-    updateMetaTag('keywords', fullKeywords);
-    updateMetaTag('author', author || 'Backpacker Portal');
+    updateMetaTag("description", fullDescription);
+    updateMetaTag("keywords", fullKeywords);
+    updateMetaTag("author", author || "Backpacker Portal");
     updateMetaTag(
-      'robots',
-      `${noIndex ? 'noindex' : 'index'}, ${noFollow ? 'nofollow' : 'follow'}`
+      "robots",
+      `${noIndex ? "noindex" : "index"}, ${noFollow ? "nofollow" : "follow"}`
     );
 
     // Open Graph Meta Tags
-    updateMetaTag('og:title', fullTitle, 'og:title');
-    updateMetaTag('og:description', fullDescription, 'og:description');
-    updateMetaTag('og:type', ogType, 'og:type');
-    updateMetaTag('og:image', ogImageUrl, 'og:image');
-    updateMetaTag('og:image:width', '1200', 'og:image:width');
-    updateMetaTag('og:image:height', '630', 'og:image:height');
-    updateMetaTag('og:image:alt', title, 'og:image:alt');
-    updateMetaTag('og:url', canonicalUrl || window.location.href, 'og:url');
-    updateMetaTag('og:site_name', 'Backpacker Portal', 'og:site_name');
-    updateMetaTag('og:locale', 'en_US', 'og:locale');
+    updateMetaTag("og:title", fullTitle, "og:title");
+    updateMetaTag("og:description", fullDescription, "og:description");
+    updateMetaTag("og:type", ogType, "og:type");
+    updateMetaTag("og:image", ogImageUrl, "og:image");
+    updateMetaTag("og:image:width", "1200", "og:image:width");
+    updateMetaTag("og:image:height", "630", "og:image:height");
+    updateMetaTag("og:image:alt", title, "og:image:alt");
+    updateMetaTag("og:url", canonicalUrl || window.location.href, "og:url");
+    updateMetaTag("og:site_name", "Backpacker Portal", "og:site_name");
+    updateMetaTag("og:locale", "en_US", "og:locale");
 
     // Twitter Card Meta Tags
-    updateMetaTag('twitter:card', 'summary_large_image', 'twitter:card');
-    updateMetaTag('twitter:title', fullTitle, 'twitter:title');
+    updateMetaTag("twitter:card", "summary_large_image", "twitter:card");
+    updateMetaTag("twitter:title", fullTitle, "twitter:title");
     updateMetaTag(
-      'twitter:description',
+      "twitter:description",
       fullDescription,
-      'twitter:description'
+      "twitter:description"
     );
-    updateMetaTag('twitter:image', ogImageUrl, 'twitter:image');
-    updateMetaTag('twitter:image:alt', title, 'twitter:image:alt');
-    updateMetaTag('twitter:site', '@backpackerportal', 'twitter:site');
+    updateMetaTag("twitter:image", ogImageUrl, "twitter:image");
+    updateMetaTag("twitter:image:alt", title, "twitter:image:alt");
+    updateMetaTag("twitter:site", "@backpackerportal", "twitter:site");
 
     // Article specific meta tags
-    if (ogType === 'article') {
+    if (ogType === "article") {
       if (author) {
-        updateMetaTag('article:author', author, 'article:author');
+        updateMetaTag("article:author", author, "article:author");
       }
       if (publishedTime) {
         updateMetaTag(
-          'article:published_time',
+          "article:published_time",
           publishedTime,
-          'article:published_time'
+          "article:published_time"
         );
       }
       if (modifiedTime) {
         updateMetaTag(
-          'article:modified_time',
+          "article:modified_time",
           modifiedTime,
-          'article:modified_time'
+          "article:modified_time"
         );
       }
       if (section) {
-        updateMetaTag('article:section', section, 'article:section');
+        updateMetaTag("article:section", section, "article:section");
       }
       tags.forEach((tag) => {
-        updateMetaTag('article:tag', tag, 'article:tag');
+        updateMetaTag("article:tag", tag, "article:tag");
       });
     }
 
@@ -149,11 +149,11 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         'link[rel="canonical"]'
       ) as HTMLLinkElement;
       if (!canonical) {
-        canonical = document.createElement('link');
-        canonical.setAttribute('rel', 'canonical');
+        canonical = document.createElement("link");
+        canonical.setAttribute("rel", "canonical");
         document.head.appendChild(canonical);
       }
-      canonical.setAttribute('href', canonicalUrl);
+      canonical.setAttribute("href", canonicalUrl);
     }
 
     // Structured Data
@@ -162,8 +162,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         'script[type="application/ld+json"]'
       ) as HTMLScriptElement;
       if (!script) {
-        script = document.createElement('script');
-        script.setAttribute('type', 'application/ld+json');
+        script = document.createElement("script");
+        script.setAttribute("type", "application/ld+json");
         document.head.appendChild(script);
       }
       script.textContent = JSON.stringify(structuredData);
@@ -172,7 +172,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     // Cleanup function
     return () => {
       // Reset title to default when component unmounts
-      document.title = 'Backpacker Portal';
+      document.title = "Backpacker Portal";
     };
   }, [
     fullTitle,

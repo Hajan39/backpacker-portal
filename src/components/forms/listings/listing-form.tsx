@@ -1,142 +1,63 @@
-import { useState, useEffect } from 'react';
-import type { CreateListingData, ListingWithDetails } from '@/types/listings';
-import { LISTING_CATEGORIES, LISTING_CONDITION } from '@/types/listings';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Car, DollarSign, MapPin, Package, Plus, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useAppForm } from "@/components/forms/form-context";
+import { ImageGalleryUpload } from "@/components/forms/image-gallery-upload";
+import {
+  type LocationData,
+  LocationSelect,
+} from "@/components/forms/user/location-select";
+import { LocationsMap } from "@/components/maps/locations-map";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Plus, X, Image as ImageIcon, Package, MapPin, DollarSign, Car } from 'lucide-react';
-import { Checkbox } from '@/components/ui/checkbox';
-import { useCountries, useCitiesByCountry } from '@/hooks/use-location-data';
-import { useAppForm } from '@/components/forms/form-context';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+} from "@/components/ui/select";
+import type { CreateListingData, ListingWithDetails } from "@/types/listings";
+import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 
-// Location item component to avoid hooks in loop
+// Location item component using LocationSelect
 const LocationItem: React.FC<{
-  location: {
-    countryIso2: string;
-    cityName: string;
-    countryName: string;
-    latitude: number | null;
-    longitude: number | null;
-  };
+  location: LocationData;
   index: number;
-  countries: Record<string, { name: string; iso2: string; flag: string }> | null;
-  countriesLoading: boolean;
-  onUpdate: (location: {
-    countryIso2: string;
-    cityName: string;
-    countryName: string;
-    latitude: number | null;
-    longitude: number | null;
-  }) => void;
+  onUpdate: (location: LocationData) => void;
   onRemove: () => void;
   canRemove: boolean;
-}> = ({ location, index, countries, countriesLoading, onUpdate, onRemove, canRemove }) => {
-  const { cities, loading: citiesLoading } = useCitiesByCountry(location.countryIso2 || null);
-
-  return (
-    <Card>
-      <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-base">
-            Location {index + 1} {index === 0 && <span className="text-muted-foreground font-normal">(Primary)</span>}
-          </CardTitle>
-          {canRemove && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={onRemove}
-              className="h-8 w-8 p-0 text-destructive hover:text-destructive"
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          )}
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <Label htmlFor={`country-${index}`}>Country</Label>
-            <Select
-              value={location.countryIso2}
-              onValueChange={(iso2) => {
-                const country = countries?.[iso2];
-                onUpdate({
-                  countryIso2: iso2,
-                  countryName: country?.name || '',
-                  cityName: '', // Reset city when country changes
-                  latitude: null,
-                  longitude: null,
-                });
-              }}
-              disabled={countriesLoading}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder={countriesLoading ? "Loading countries..." : "Select country"} />
-              </SelectTrigger>
-              <SelectContent>
-                {countries && Object.values(countries)
-                  .sort((a, b) => a.name.localeCompare(b.name))
-                  .map((country) => (
-                    <SelectItem key={country.iso2} value={country.iso2}>
-                      {country.flag} {country.name}
-                    </SelectItem>
-                  ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <Label htmlFor={`city-${index}`}>City</Label>
-            <Select
-              value={location.cityName}
-              onValueChange={(cityName) => {
-                const selectedCity = cities?.find((c) => c.city === cityName);
-                onUpdate({
-                  ...location,
-                  cityName: cityName,
-                  latitude: selectedCity?.lat || null,
-                  longitude: selectedCity?.lng || null,
-                });
-              }}
-              disabled={!location.countryIso2 || citiesLoading}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue 
-                  placeholder={
-                    citiesLoading 
-                      ? "Loading cities..." 
-                      : location.countryIso2 
-                        ? "Select city" 
-                        : "Select country first"
-                  } 
-                />
-              </SelectTrigger>
-              <SelectContent>
-                {cities && cities.length > 0
-                  ? cities
-                      .sort((a, b) => a.city.localeCompare(b.city))
-                      .map((city) => (
-                        <SelectItem key={city.city} value={city.city}>
-                          {city.city}
-                        </SelectItem>
-                      ))
-                  : null}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-};
+}> = ({ location, index, onUpdate, onRemove, canRemove }) => (
+  <div className="flex items-start gap-2">
+    <div className="min-w-0 flex-1">
+      <LocationSelect
+        className="w-full"
+        label={index === 0 ? "Primary Location" : `Location ${index + 1}`}
+        onChange={(value) => {
+          if (typeof value === "object" && "countryIso2" in value) {
+            onUpdate(value);
+          }
+        }}
+        placeholder="Search country or city..."
+        returnStructured={true}
+        value={location}
+      />
+    </div>
+    {canRemove && (
+      <Button
+        className="mt-7 h-7 w-7 shrink-0 p-0 text-destructive hover:text-destructive"
+        onClick={onRemove}
+        size="sm"
+        type="button"
+        variant="ghost"
+      >
+        <X className="h-3.5 w-3.5" />
+      </Button>
+    )}
+  </div>
+);
 
 type FormData = {
   title: string;
@@ -176,61 +97,71 @@ type ListingFormProps = {
 };
 
 // Helper function to convert ListingWithDetails to FormData
-export function listingToFormData(listing: ListingWithDetails): Partial<FormData> {
+export function listingToFormData(
+  listing: ListingWithDetails
+): Partial<FormData> {
   const primaryLocation = listing.primary_location || listing.locations?.[0];
-  
+
   return {
     title: listing.title,
     description: listing.description,
     category: listing.category,
     condition: listing.condition || null,
     photos: listing.photos || [],
-    forSale: listing.status === 'for_sale',
+    forSale: listing.status === "for_sale",
     price: listing.sale?.price || 0,
-    currency: listing.sale?.currency || 'CZK',
-    isTop: listing.sale?.is_top || false,
-    vehicleDetails: listing.vehicle_details ? {
-      make: listing.vehicle_details.make,
-      model: listing.vehicle_details.model,
-      year: listing.vehicle_details.year,
-      mileage_km: listing.vehicle_details.mileage_km || 0,
-      vin: listing.vehicle_details.vin || '',
-      inspection_valid_until: listing.vehicle_details.inspection_valid_until || '',
-      inspection_notes: listing.vehicle_details.inspection_notes || '',
-      equipment: listing.vehicle_details.equipment || [],
-    } : {
-      make: '',
-      model: '',
-      year: new Date().getFullYear(),
-      mileage_km: 0,
-      vin: '',
-      inspection_valid_until: '',
-      inspection_notes: '',
-      equipment: [],
-    },
-    locations: listing.locations && listing.locations.length > 0
-      ? listing.locations.map((loc) => ({
-          countryIso2: '', // Will be populated from country name
-          cityName: loc.city || '',
-          countryName: loc.country || '',
-          latitude: loc.latitude || null,
-          longitude: loc.longitude || null,
-        }))
-      : primaryLocation
-        ? [{
-            countryIso2: '', // Will be populated from country name
-            cityName: primaryLocation.city || '',
-            countryName: primaryLocation.country || '',
-            latitude: primaryLocation.latitude || null,
-            longitude: primaryLocation.longitude || null,
-          }]
-        : [{
-            countryIso2: '',
-            cityName: '',
-            countryName: '',
-            latitude: null,
-            longitude: null,
-          }],
+    currency: listing.sale?.currency || "CZK",
+    isTop: listing.sale?.is_top,
+    vehicleDetails: listing.vehicle_details
+      ? {
+          make: listing.vehicle_details.make,
+          model: listing.vehicle_details.model,
+          year: listing.vehicle_details.year,
+          mileage_km: listing.vehicle_details.mileage_km || 0,
+          vin: listing.vehicle_details.vin || "",
+          inspection_valid_until:
+            listing.vehicle_details.inspection_valid_until || "",
+          inspection_notes: listing.vehicle_details.inspection_notes || "",
+          equipment: listing.vehicle_details.equipment || [],
+        }
+      : {
+          make: "",
+          model: "",
+          year: new Date().getFullYear(),
+          mileage_km: 0,
+          vin: "",
+          inspection_valid_until: "",
+          inspection_notes: "",
+          equipment: [],
+        },
+    locations:
+      listing.locations && listing.locations.length > 0
+        ? listing.locations.map((loc) => ({
+            countryIso2: "", // Will be populated from country name
+            cityName: loc.city || "",
+            countryName: loc.country || "",
+            latitude: loc.latitude || null,
+            longitude: loc.longitude || null,
+          }))
+        : primaryLocation
+          ? [
+              {
+                countryIso2: "", // Will be populated from country name
+                cityName: primaryLocation.city || "",
+                countryName: primaryLocation.country || "",
+                latitude: primaryLocation.latitude || null,
+                longitude: primaryLocation.longitude || null,
+              },
+            ]
+          : [
+              {
+                countryIso2: "",
+                cityName: "",
+                countryName: "",
+                latitude: null,
+                longitude: null,
+              },
+            ],
   };
 }
 
@@ -238,36 +169,34 @@ export function ListingForm({
   initialValues,
   onSubmit,
   onCancel,
-  submitLabel = 'Create Listing',
-  cancelLabel = 'Cancel',
+  submitLabel = "Create Listing",
+  cancelLabel = "Cancel",
 }: ListingFormProps) {
-  const { countries, loading: countriesLoading } = useCountries();
-
   const defaultFormData: FormData = {
-    title: '',
-    description: '',
-    category: 'other',
-    condition: 'good',
+    title: "",
+    description: "",
+    category: "other",
+    condition: "good",
     photos: [],
     forSale: false,
     price: 0,
-    currency: 'CZK',
+    currency: "CZK",
     isTop: false,
     vehicleDetails: {
-      make: '',
-      model: '',
+      make: "",
+      model: "",
       year: new Date().getFullYear(),
       mileage_km: 0,
-      vin: '',
-      inspection_valid_until: '',
-      inspection_notes: '',
+      vin: "",
+      inspection_valid_until: "",
+      inspection_notes: "",
       equipment: [],
     },
     locations: [
       {
-        countryIso2: '',
-        cityName: '',
-        countryName: '',
+        countryIso2: "",
+        cityName: "",
+        countryName: "",
         latitude: null,
         longitude: null,
       },
@@ -286,20 +215,24 @@ export function ListingForm({
         category: value.category,
         condition: value.condition || null,
         photos: value.photos.length > 0 ? value.photos : null,
-        status: value.forSale ? 'for_sale' : 'owned',
+        status: value.forSale ? "for_sale" : "owned",
       };
 
       // Add vehicle details if category is vehicle
-      if (value.category === 'vehicle') {
+      if (value.category === "vehicle") {
         data.vehicle_details = {
           make: value.vehicleDetails.make,
           model: value.vehicleDetails.model,
           year: value.vehicleDetails.year,
           mileage_km: value.vehicleDetails.mileage_km || undefined,
           vin: value.vehicleDetails.vin || undefined,
-          inspection_valid_until: value.vehicleDetails.inspection_valid_until || undefined,
+          inspection_valid_until:
+            value.vehicleDetails.inspection_valid_until || undefined,
           inspection_notes: value.vehicleDetails.inspection_notes || undefined,
-          equipment: value.vehicleDetails.equipment.length > 0 ? value.vehicleDetails.equipment : undefined,
+          equipment:
+            value.vehicleDetails.equipment.length > 0
+              ? value.vehicleDetails.equipment
+              : undefined,
         };
       }
 
@@ -308,7 +241,7 @@ export function ListingForm({
         data.sale = {
           price: value.price,
           currency: value.currency,
-          status: 'active',
+          status: "active",
           is_top: value.isTop || undefined,
         };
       }
@@ -331,7 +264,7 @@ export function ListingForm({
     },
   });
 
-  const [equipmentInput, setEquipmentInput] = useState('');
+  const [equipmentInput, setEquipmentInput] = useState("");
   const [photoFiles, setPhotoFiles] = useState<File[]>([]);
 
   // Load country ISO2 for locations if we have country names but not ISO2
@@ -339,26 +272,28 @@ export function ListingForm({
   useEffect(() => {
     const loadCountryIso2 = async () => {
       const locations = form.state.values.locations;
-      const needsUpdate = locations.some((loc) => loc.countryName && !loc.countryIso2);
-      
+      const needsUpdate = locations.some(
+        (loc) => loc.countryName && !loc.countryIso2
+      );
+
       if (needsUpdate) {
-        const { getCountryByName } = await import('@/assets/location-data');
+        const { getCountryByName } = await import("@/assets/location-data");
         const updatedLocations = await Promise.all(
           locations.map(async (loc) => {
             if (loc.countryName && !loc.countryIso2) {
               const country = await getCountryByName(loc.countryName);
               return {
                 ...loc,
-                countryIso2: country?.iso2 || '',
+                countryIso2: country?.iso2 || "",
               };
             }
             return loc;
           })
         );
-        form.setFieldValue('locations', updatedLocations);
+        form.setFieldValue("locations", updatedLocations);
       }
     };
-    
+
     if (initialValues?.locations) {
       loadCountryIso2();
     }
@@ -367,12 +302,12 @@ export function ListingForm({
 
   return (
     <form
+      className="space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
         void form.handleSubmit();
       }}
-      className="space-y-6"
     >
       {/* Basic Information */}
       <Card>
@@ -400,18 +335,24 @@ export function ListingForm({
                 <div className="space-y-2">
                   <Label>Category</Label>
                   <Select
-                    value={field.state.value}
                     onValueChange={(value) => field.handleChange(value)}
+                    value={field.state.value}
                   >
                     <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {Object.entries(LISTING_CATEGORIES).map(([key, value]) => (
-                        <SelectItem key={key} value={value} className="capitalize">
-                          {value.replace('_', ' ')}
-                        </SelectItem>
-                      ))}
+                      {Object.entries(LISTING_CATEGORIES).map(
+                        ([key, value]) => (
+                          <SelectItem
+                            className="capitalize"
+                            key={key}
+                            value={value}
+                          >
+                            {value.replace("_", " ")}
+                          </SelectItem>
+                        )
+                      )}
                     </SelectContent>
                   </Select>
                 </div>
@@ -423,15 +364,19 @@ export function ListingForm({
                 <div className="space-y-2">
                   <Label>Condition</Label>
                   <Select
-                    value={field.state.value || ''}
                     onValueChange={(value) => field.handleChange(value)}
+                    value={field.state.value || ""}
                   >
                     <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
                       {Object.entries(LISTING_CONDITION).map(([key, value]) => (
-                        <SelectItem key={key} value={value} className="capitalize">
+                        <SelectItem
+                          className="capitalize"
+                          key={key}
+                          value={value}
+                        >
                           {value}
                         </SelectItem>
                       ))}
@@ -458,29 +403,18 @@ export function ListingForm({
             {(field) => (
               <div className="space-y-2">
                 <Label>Photos</Label>
-                <div className="flex items-center gap-4">
-                  <Input
-                    type="file"
-                    multiple
-                    accept="image/*"
-                    onChange={(e) => {
-                      const files = Array.from(e.target.files || []);
-                      setPhotoFiles(files);
-                      // TODO: Upload files and get URLs
-                      const fileNames = files.map((f) => f.name);
-                      field.handleChange(fileNames);
-                    }}
-                    className="cursor-pointer"
-                  />
-                  {photoFiles.length > 0 && (
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <ImageIcon className="h-4 w-4" />
-                      <span>{photoFiles.length} photo(s) selected</span>
-                    </div>
-                  )}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  You can upload multiple photos. Files will be uploaded when you submit the form.
+                <ImageGalleryUpload
+                  files={photoFiles}
+                  images={field.state.value || []}
+                  maxImages={10}
+                  onChange={(urls, newFiles) => {
+                    setPhotoFiles(newFiles);
+                    field.handleChange(urls);
+                  }}
+                />
+                <p className="text-muted-foreground text-xs">
+                  You can upload up to 10 photos. Files will be uploaded when
+                  you submit the form.
                 </p>
               </div>
             )}
@@ -490,8 +424,8 @@ export function ListingForm({
 
       {/* Vehicle Details */}
       <form.AppField name="category">
-        {(categoryField) => (
-          categoryField.state.value === 'vehicle' && (
+        {(categoryField) =>
+          categoryField.state.value === "vehicle" && (
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
@@ -530,10 +464,12 @@ export function ListingForm({
                       <div className="space-y-2">
                         <Label>Year</Label>
                         <Input
+                          onChange={(e) =>
+                            field.handleChange(Number(e.target.value))
+                          }
+                          required
                           type="number"
                           value={field.state.value}
-                          onChange={(e) => field.handleChange(Number(e.target.value))}
-                          required
                         />
                       </div>
                     )}
@@ -544,9 +480,11 @@ export function ListingForm({
                       <div className="space-y-2">
                         <Label>Mileage (km)</Label>
                         <Input
+                          onChange={(e) =>
+                            field.handleChange(Number(e.target.value))
+                          }
                           type="number"
                           value={field.state.value}
-                          onChange={(e) => field.handleChange(Number(e.target.value))}
                         />
                       </div>
                     )}
@@ -557,8 +495,8 @@ export function ListingForm({
                   {(field) => (
                     <field.TextField
                       label="VIN"
-                      name="vehicleDetails.vin"
                       maxLength={17}
+                      name="vehicleDetails.vin"
                     />
                   )}
                 </form.AppField>
@@ -568,9 +506,9 @@ export function ListingForm({
                     <div className="space-y-2">
                       <Label>Inspection Valid Until</Label>
                       <Input
+                        onChange={(e) => field.handleChange(e.target.value)}
                         type="date"
                         value={field.state.value}
-                        onChange={(e) => field.handleChange(e.target.value)}
                       />
                     </div>
                   )}
@@ -593,32 +531,38 @@ export function ListingForm({
                       <div className="space-y-2">
                         <div className="flex gap-2">
                           <Input
-                            value={equipmentInput}
                             onChange={(e) => setEquipmentInput(e.target.value)}
                             onKeyDown={(e) => {
-                              if (e.key === 'Enter' && equipmentInput.trim()) {
+                              if (e.key === "Enter" && equipmentInput.trim()) {
                                 e.preventDefault();
                                 const current = field.state.value || [];
                                 if (!current.includes(equipmentInput.trim())) {
-                                  field.handleChange([...current, equipmentInput.trim()]);
+                                  field.handleChange([
+                                    ...current,
+                                    equipmentInput.trim(),
+                                  ]);
                                 }
-                                setEquipmentInput('');
+                                setEquipmentInput("");
                               }
                             }}
                             placeholder="e.g. GPS, Roof Rack, etc. (Press Enter to add)"
+                            value={equipmentInput}
                           />
                           <Button
-                            type="button"
-                            variant="outline"
                             onClick={() => {
                               if (equipmentInput.trim()) {
                                 const current = field.state.value || [];
                                 if (!current.includes(equipmentInput.trim())) {
-                                  field.handleChange([...current, equipmentInput.trim()]);
+                                  field.handleChange([
+                                    ...current,
+                                    equipmentInput.trim(),
+                                  ]);
                                 }
-                                setEquipmentInput('');
+                                setEquipmentInput("");
                               }
                             }}
+                            type="button"
+                            variant="outline"
                           >
                             Add
                           </Button>
@@ -627,17 +571,19 @@ export function ListingForm({
                           <div className="flex flex-wrap gap-2">
                             {field.state.value.map((item, index) => (
                               <div
+                                className="flex items-center gap-1 rounded-md bg-muted px-2 py-1 text-sm"
                                 key={index}
-                                className="flex items-center gap-1 bg-muted px-2 py-1 rounded-md text-sm"
                               >
                                 <span>{item}</span>
                                 <button
-                                  type="button"
+                                  className="text-muted-foreground hover:text-foreground"
                                   onClick={() => {
                                     const current = field.state.value || [];
-                                    field.handleChange(current.filter((_, i) => i !== index));
+                                    field.handleChange(
+                                      current.filter((_, i) => i !== index)
+                                    );
                                   }}
-                                  className="text-muted-foreground hover:text-foreground"
+                                  type="button"
                                 >
                                   <X className="h-3 w-3" />
                                 </button>
@@ -652,7 +598,7 @@ export function ListingForm({
               </CardContent>
             </Card>
           )
-        )}
+        }
       </form.AppField>
 
       {/* Locations */}
@@ -666,23 +612,23 @@ export function ListingForm({
             <form.AppField name="locations">
               {(locationsField) => (
                 <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
+                  className="flex items-center gap-2"
                   onClick={() => {
                     const current = locationsField.state.value;
                     locationsField.handleChange([
                       ...current,
                       {
-                        countryIso2: '',
-                        cityName: '',
-                        countryName: '',
+                        countryIso2: "",
+                        cityName: "",
+                        countryName: "",
                         latitude: null,
                         longitude: null,
                       },
                     ]);
                   }}
-                  className="flex items-center gap-2"
+                  size="sm"
+                  type="button"
+                  variant="outline"
                 >
                   <Plus className="h-4 w-4" />
                   Add Location
@@ -691,30 +637,49 @@ export function ListingForm({
             </form.AppField>
           </div>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-2">
           <form.AppField name="locations">
             {(locationsField) => (
               <>
                 {locationsField.state.value.map((location, index) => (
                   <LocationItem
+                    canRemove={locationsField.state.value.length > 1}
+                    index={index}
                     key={index}
                     location={location}
-                    index={index}
-                    countries={countries}
-                    countriesLoading={countriesLoading}
+                    onRemove={() => {
+                      const current = locationsField.state.value;
+                      locationsField.handleChange(
+                        current.filter((_, i) => i !== index)
+                      );
+                    }}
                     onUpdate={(updatedLocation) => {
                       const current = locationsField.state.value;
                       const newLocations = [...current];
                       newLocations[index] = updatedLocation;
                       locationsField.handleChange(newLocations);
                     }}
-                    onRemove={() => {
-                      const current = locationsField.state.value;
-                      locationsField.handleChange(current.filter((_, i) => i !== index));
-                    }}
-                    canRemove={locationsField.state.value.length > 1}
                   />
                 ))}
+
+                {/* Map Preview */}
+                {locationsField.state.value.some(
+                  (loc) => loc.latitude !== null && loc.longitude !== null
+                ) && (
+                  <div className="mt-4">
+                    <Label className="mb-2 block">Map Preview</Label>
+                    <LocationsMap
+                      height="300px"
+                      locations={locationsField.state.value.map((loc, idx) => ({
+                        cityName: loc.cityName,
+                        countryName: loc.countryName,
+                        latitude: loc.latitude,
+                        longitude: loc.longitude,
+                        isPrimary: idx === 0,
+                      }))}
+                    />
+                  </div>
+                )}
               </>
             )}
           </form.AppField>
@@ -734,11 +699,13 @@ export function ListingForm({
             {(field) => (
               <div className="flex items-center space-x-2">
                 <Checkbox
-                  id="forSale"
                   checked={field.state.value}
-                  onCheckedChange={(checked) => field.handleChange(checked as boolean)}
+                  id="forSale"
+                  onCheckedChange={(checked) =>
+                    field.handleChange(checked as boolean)
+                  }
                 />
-                <Label htmlFor="forSale" className="font-normal cursor-pointer">
+                <Label className="cursor-pointer font-normal" htmlFor="forSale">
                   List this item for sale in the marketplace
                 </Label>
               </div>
@@ -746,7 +713,7 @@ export function ListingForm({
           </form.AppField>
 
           <form.AppField name="forSale">
-            {(forSaleField) => (
+            {(forSaleField) =>
               forSaleField.state.value && (
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
@@ -755,10 +722,12 @@ export function ListingForm({
                         <div className="space-y-2">
                           <Label>Price</Label>
                           <Input
+                            onChange={(e) =>
+                              field.handleChange(Number(e.target.value))
+                            }
+                            required
                             type="number"
                             value={field.state.value}
-                            onChange={(e) => field.handleChange(Number(e.target.value))}
-                            required
                           />
                         </div>
                       )}
@@ -769,8 +738,8 @@ export function ListingForm({
                         <div className="space-y-2">
                           <Label>Currency</Label>
                           <Select
-                            value={field.state.value}
                             onValueChange={(value) => field.handleChange(value)}
+                            value={field.state.value}
                           >
                             <SelectTrigger className="w-full">
                               <SelectValue />
@@ -790,11 +759,16 @@ export function ListingForm({
                     {(field) => (
                       <div className="flex items-center space-x-2">
                         <Checkbox
-                          id="isTop"
                           checked={field.state.value}
-                          onCheckedChange={(checked) => field.handleChange(checked as boolean)}
+                          id="isTop"
+                          onCheckedChange={(checked) =>
+                            field.handleChange(checked as boolean)
+                          }
                         />
-                        <Label htmlFor="isTop" className="font-normal cursor-pointer">
+                        <Label
+                          className="cursor-pointer font-normal"
+                          htmlFor="isTop"
+                        >
                           Feature as top listing (premium placement)
                         </Label>
                       </div>
@@ -802,7 +776,7 @@ export function ListingForm({
                   </form.AppField>
                 </div>
               )
-            )}
+            }
           </form.AppField>
         </CardContent>
       </Card>
@@ -815,10 +789,10 @@ export function ListingForm({
           <div className="flex gap-3">
             {onCancel && (
               <Button
+                disabled={isSubmitting}
+                onClick={onCancel}
                 type="button"
                 variant="outline"
-                onClick={onCancel}
-                disabled={isSubmitting}
               >
                 {cancelLabel}
               </Button>
@@ -827,7 +801,7 @@ export function ListingForm({
               disabled={!canSubmit || isSubmitting}
               loading={isSubmitting}
             >
-              {isSubmitting ? 'Saving...' : submitLabel}
+              {isSubmitting ? "Saving..." : submitLabel}
             </form.SubmitButton>
           </div>
         )}
@@ -835,4 +809,3 @@ export function ListingForm({
     </form>
   );
 }
-

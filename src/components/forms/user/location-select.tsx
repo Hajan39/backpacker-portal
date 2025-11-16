@@ -1,0 +1,323 @@
+import { Check, ChevronsUpDown, MapPin } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import { Label } from "@/components/ui/label";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { useCitiesByCountry, useCountries } from "@/hooks/use-location-data";
+import { cn } from "@/lib/utils";
+
+export type LocationData = {
+  countryIso2: string;
+  cityName: string;
+  countryName: string;
+  latitude: number | null;
+  longitude: number | null;
+};
+
+type LocationSelectProps = {
+  value: string | LocationData | null;
+  onChange: (value: string | LocationData) => void;
+  label?: string;
+  placeholder?: string;
+  className?: string;
+  error?: string;
+  returnStructured?: boolean; // If true, returns LocationData instead of string
+};
+
+export function LocationSelect({
+  value,
+  onChange,
+  label,
+  placeholder = "Select location...",
+  className,
+  error,
+  returnStructured = false,
+}: LocationSelectProps) {
+  const [open, setOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCountryIso2, setSelectedCountryIso2] = useState<string | null>(
+    null
+  );
+
+  const { countries, loading: countriesLoading } = useCountries();
+  const { cities, loading: citiesLoading } =
+    useCitiesByCountry(selectedCountryIso2);
+
+  // Parse current value to extract country and city
+  useEffect(() => {
+    if (value && countries) {
+      let countryIso2: string | null = null;
+
+      if (typeof value === "string") {
+        // Try to find country by name in value
+        const countryEntry = Object.values(countries).find((c) =>
+          value.toLowerCase().includes(c.name.toLowerCase())
+        );
+        if (countryEntry) {
+          countryIso2 = countryEntry.iso2;
+        }
+      } else if (value && "countryIso2" in value) {
+        // Structured data
+        countryIso2 = value.countryIso2;
+      }
+
+      setSelectedCountryIso2(countryIso2);
+    } else {
+      setSelectedCountryIso2(null);
+    }
+  }, [value, countries]);
+
+  // Combine countries and cities for search
+  const searchableItems = useMemo(() => {
+    const items: Array<{
+      type: "country" | "city";
+      value: string;
+      label: string;
+      countryIso2?: string;
+      countryName?: string;
+    }> = [];
+
+    // Add countries
+    if (countries) {
+      Object.values(countries)
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((country) => {
+          items.push({
+            type: "country",
+            value: country.name,
+            label: `${country.flag} ${country.name}`,
+            countryIso2: country.iso2,
+            countryName: country.name,
+          });
+        });
+    }
+
+    // Add cities if country is selected
+    if (selectedCountryIso2 && cities) {
+      cities.forEach((city) => {
+        const countryName = countries?.[selectedCountryIso2]?.name || "";
+        items.push({
+          type: "city",
+          value: `${city.city}, ${countryName}`,
+          label: `${city.city}, ${countryName}`,
+          countryIso2: selectedCountryIso2,
+          countryName,
+        });
+      });
+    }
+
+    return items;
+  }, [countries, cities, selectedCountryIso2]);
+
+  // Filter items based on search query
+  const filteredItems = useMemo(() => {
+    if (!searchQuery.trim()) {
+      return searchableItems;
+    }
+
+    const query = searchQuery.toLowerCase();
+    return searchableItems.filter(
+      (item) =>
+        item.label.toLowerCase().includes(query) ||
+        item.value.toLowerCase().includes(query)
+    );
+  }, [searchableItems, searchQuery]);
+
+  const handleSelect = (item: (typeof searchableItems)[0]) => {
+    if (item.type === "country") {
+      // If country is selected, set it and keep popover open for city selection
+      setSelectedCountryIso2(item.countryIso2 || null);
+      setSearchQuery("");
+    } else {
+      // City selected, close and set value
+      if (returnStructured && item.countryIso2 && item.countryName) {
+        // Extract city name from item.value (format: "City, Country")
+        const cityName = item.value.split(",")[0].trim();
+        // Find city data for coordinates
+        const cityData = cities?.find((c) => c.city === cityName);
+        const locationData: LocationData = {
+          countryIso2: item.countryIso2,
+          cityName,
+          countryName: item.countryName,
+          latitude: cityData?.lat || null,
+          longitude: cityData?.lng || null,
+        };
+        onChange(locationData);
+      } else {
+        onChange(item.value);
+      }
+      setOpen(false);
+      setSearchQuery("");
+      setSelectedCountryIso2(null); // Reset country selection after city is chosen
+    }
+  };
+
+  const displayValue = (() => {
+    if (!value) return placeholder;
+
+    if (typeof value === "string") {
+      // If it's already in "City, Country" format, return as is
+      // Otherwise try to format it
+      if (value.includes(",")) {
+        return value;
+      }
+      return value;
+    }
+
+    if (value && "cityName" in value) {
+      // Always format as "City, Country" if both are available
+      if (value.cityName && value.countryName) {
+        return `${value.cityName}, ${value.countryName}`;
+      }
+      // Fallback to city or country name
+      return value.cityName || value.countryName || "";
+    }
+
+    return placeholder;
+  })();
+  const isLoading = countriesLoading || (selectedCountryIso2 && citiesLoading);
+
+  return (
+    <div className={className}>
+      {label && (
+        <Label className="mb-1.5 block text-sm" htmlFor="location-select">
+          {label}
+        </Label>
+      )}
+      <Popover onOpenChange={setOpen} open={open}>
+        <PopoverTrigger asChild>
+          <Button
+            aria-expanded={open}
+            className={cn(
+              "h-9 w-full justify-between text-sm",
+              !value && "text-muted-foreground",
+              error && "border-destructive"
+            )}
+            role="combobox"
+            variant="outline"
+          >
+            <div className="flex items-center gap-2 truncate">
+              <MapPin className="h-3.5 w-3.5 shrink-0 opacity-60" />
+              <span className="truncate text-sm">
+                {displayValue === placeholder
+                  ? "First select country, then city"
+                  : displayValue}
+              </span>
+            </div>
+            <ChevronsUpDown className="ml-2 h-3.5 w-3.5 shrink-0 opacity-50" />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent
+          align="start"
+          className="z-[1000] w-[var(--radix-popover-trigger-width)] p-0"
+        >
+          <Command shouldFilter={false}>
+            <div className="border-b px-3 py-2">
+              <p className="text-muted-foreground text-xs">
+                {selectedCountryIso2
+                  ? "Select a city from the list below"
+                  : "First select a country, then choose a city"}
+              </p>
+            </div>
+            <CommandInput
+              onValueChange={setSearchQuery}
+              placeholder="Search country or city..."
+              value={searchQuery}
+            />
+            <CommandList>
+              {isLoading ? (
+                <div className="py-6 text-center text-muted-foreground text-sm">
+                  Loading...
+                </div>
+              ) : filteredItems.length === 0 ? (
+                <CommandEmpty>No location found.</CommandEmpty>
+              ) : (
+                <>
+                  {selectedCountryIso2 && (
+                    <CommandGroup heading="Cities">
+                      {filteredItems
+                        .filter((item) => item.type === "city")
+                        .map((item) => (
+                          <CommandItem
+                            key={item.value}
+                            onSelect={() => handleSelect(item)}
+                            value={item.value}
+                          >
+                            <Check
+                              className={cn(
+                                "mr-2 h-4 w-4",
+                                (
+                                  typeof value === "string"
+                                    ? value === item.value
+                                    : value &&
+                                      "cityName" in value &&
+                                      value.cityName ===
+                                        item.value.split(",")[0]
+                                )
+                                  ? "opacity-100"
+                                  : "opacity-0"
+                              )}
+                            />
+                            {item.label}
+                          </CommandItem>
+                        ))}
+                    </CommandGroup>
+                  )}
+                  <CommandGroup
+                    heading={
+                      selectedCountryIso2 ? "Other Countries" : "Countries"
+                    }
+                  >
+                    {filteredItems
+                      .filter((item) => item.type === "country")
+                      .map((item) => (
+                        <CommandItem
+                          key={item.value}
+                          onSelect={() => handleSelect(item)}
+                          value={item.value}
+                        >
+                          <Check
+                            className={cn(
+                              "mr-2 h-4 w-4",
+                              value === item.value ? "opacity-100" : "opacity-0"
+                            )}
+                          />
+                          {item.label}
+                        </CommandItem>
+                      ))}
+                  </CommandGroup>
+                  {selectedCountryIso2 && (
+                    <CommandGroup>
+                      <CommandItem
+                        className="text-muted-foreground"
+                        onSelect={() => {
+                          setSelectedCountryIso2(null);
+                          setSearchQuery("");
+                        }}
+                      >
+                        ← Back to countries
+                      </CommandItem>
+                    </CommandGroup>
+                  )}
+                </>
+              )}
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
+      {error && <p className="mt-1 text-destructive text-sm">{error}</p>}
+    </div>
+  );
+}

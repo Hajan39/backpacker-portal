@@ -1,8 +1,8 @@
-import Modal from '@ui/modal';
-import { lazy, Suspense } from 'react';
+import Modal from "@ui/modal";
+import { lazy, Suspense } from "react";
 
 // Lazy load the privacy settings component
-const PrivacySettingsComponent = lazy(() => import('./privacy-settings'));
+const PrivacySettingsComponent = lazy(() => import("./privacy-settings"));
 
 type PrivacySettingsProps = {
   isOpen: boolean;
@@ -56,18 +56,16 @@ const PrivacySettingsLazy: React.FC<PrivacySettingsProps> = ({
   isOpen,
   onClose,
   className,
-}) => {
-  return (
-    <Modal onClose={onClose} open={isOpen} title="Privacy Settings">
-      <Suspense fallback={<PrivacySettingsSkeleton />}>
-        <PrivacySettingsComponent
-          className={className}
-          isOpen={isOpen}
-          onClose={onClose}
-        />
-      </Suspense>
-    </Modal>
-  );
-};
+}) => (
+  <Modal onClose={onClose} open={isOpen} title="Privacy Settings">
+    <Suspense fallback={<PrivacySettingsSkeleton />}>
+      <PrivacySettingsComponent
+        className={className}
+        isOpen={isOpen}
+        onClose={onClose}
+      />
+    </Suspense>
+  </Modal>
+);
 
 export default PrivacySettingsLazy;

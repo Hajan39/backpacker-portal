@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type UseImageLazyLoadingOptions = {
   threshold?: number;
@@ -17,7 +17,7 @@ type UseImageLazyLoadingReturn = {
 export const useImageLazyLoading = (
   options: UseImageLazyLoadingOptions = {}
 ): UseImageLazyLoadingReturn => {
-  const { threshold = 0.1, rootMargin = '50px' } = options;
+  const { threshold = 0.1, rootMargin = "50px" } = options;
 
   const [isInView, setIsInView] = useState(false);
   const [isLoaded] = useState(false);
@@ -131,7 +131,7 @@ export const useResponsiveImage = (
   const updateImageForBreakpoint = useCallback(
     (width: number) => {
       const url = new URL(imageUrl);
-      url.searchParams.set('w', width.toString());
+      url.searchParams.set("w", width.toString());
       setCurrentSrc(url.toString());
     },
     [imageUrl]
@@ -152,10 +152,10 @@ export const useResponsiveImage = (
     };
 
     handleResize();
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
   }, [breakpoints, updateImageForBreakpoint]);
 

@@ -1,6 +1,6 @@
-import { useTranslation } from 'react-i18next';
-import ConsentCheckbox from '@/components/common/consent-checkbox';
-import type { ConsentType } from '@/types/gdpr';
+import { useTranslation } from "react-i18next";
+import ConsentCheckbox from "@/components/common/consent-checkbox";
+import type { ConsentType } from "@/types/gdpr";
 
 type CookieBannerConsentsProps = {
   consents: Record<ConsentType, boolean>;
@@ -21,7 +21,7 @@ const CookieBannerConsents: React.FC<CookieBannerConsentsProps> = ({
     <div className="space-y-4">
       {Object.entries(consents).map(([type, granted]) => {
         const consentType = type as ConsentType;
-        const isEssential = consentType === 'essential';
+        const isEssential = consentType === "essential";
         const hasFailed = failedConsents.includes(consentType);
 
         return (
@@ -32,8 +32,8 @@ const CookieBannerConsents: React.FC<CookieBannerConsentsProps> = ({
             errorMessage={
               hasFailed
                 ? t(
-                    'gdpr.consent.failed',
-                    'Failed to save - will retry automatically'
+                    "gdpr.consent.failed",
+                    "Failed to save - will retry automatically"
                   )
                 : undefined
             }
@@ -43,7 +43,7 @@ const CookieBannerConsents: React.FC<CookieBannerConsentsProps> = ({
             onChange={(checked) => onConsentChange(consentType, checked)}
             title={t(
               `gdpr.consent.${consentType}.title`,
-              consentType.replace(/_/g, ' ')
+              consentType.replace(/_/g, " ")
             )}
           />
         );

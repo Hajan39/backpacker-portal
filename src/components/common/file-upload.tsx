@@ -7,18 +7,18 @@ import {
   Shield,
   Upload,
   X,
-} from 'lucide-react';
-import { useCallback, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+} from "lucide-react";
+import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   formatFileSize,
   getFileCategory,
   isImageFile,
   validateFiles,
-} from '@/utils/file-validation';
-import { useAuth } from '../../contexts/auth/auth-context';
-import { showSuccess, showError } from '@/utils/toast';
-import { fileUploadService } from '../../services/file-upload/file-upload-service';
+} from "@/utils/file-validation";
+import { showError, showSuccess } from "@/utils/toast";
+import { useAuth } from "../../contexts/auth/auth-context";
+import { fileUploadService } from "../../services/file-upload/file-upload-service";
 import {
   DEFAULT_FILE_UPLOAD_CONFIG,
   type FileUploadConfig,
@@ -26,8 +26,8 @@ import {
   type UploadedFile,
   type UploadProgress,
   VEHICLE_IMAGE_UPLOAD_CONFIG,
-} from '../../types/file-upload';
-import { Button } from '../ui/button';
+} from "../../types/file-upload";
+import { Button } from "../ui/button";
 
 const MAX_RETRIES = 3;
 
@@ -36,7 +36,7 @@ const UPLOAD_DELAY = 2000;
 type FileUploadProps = {
   config?: FileUploadConfig;
   folder?: string;
-  uploadType?: 'vehicle' | 'general';
+  uploadType?: "vehicle" | "general";
   onUploadComplete?: (files: UploadedFile[]) => void;
   onUploadProgress?: (progress: UploadProgress[]) => void;
   onValidationError?: (errors: FileValidationResult[]) => void;
@@ -60,12 +60,12 @@ type FileWithValidation = {
 
 const FileUpload: React.FC<FileUploadProps> = ({
   config = DEFAULT_FILE_UPLOAD_CONFIG,
-  folder = 'uploads',
-  uploadType = 'general',
+  folder = "uploads",
+  uploadType = "general",
   onUploadComplete,
   onUploadProgress,
   onValidationError,
-  className = '',
+  className = "",
   multiple = true,
   accept,
   disabled = false,
@@ -78,7 +78,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
   // Použijeme konfiguraci pro vozidla pokud je specifikováno
   const effectiveConfig =
-    uploadType === 'vehicle' ? VEHICLE_IMAGE_UPLOAD_CONFIG : config;
+    uploadType === "vehicle" ? VEHICLE_IMAGE_UPLOAD_CONFIG : config;
 
   const [selectedFiles, setSelectedFiles] = useState<FileWithValidation[]>([]);
   const [dragOver, setDragOver] = useState(false);
@@ -115,7 +115,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               name: file.name,
               size: file.size,
               type: file.type,
-              extension: file.name.split('.').pop() || '',
+              extension: file.name.split(".").pop() || "",
               lastModified: file.lastModified,
             },
           };
@@ -125,7 +125,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             try {
               preview = URL.createObjectURL(file);
             } catch (error) {
-              console.warn('Failed to create preview:', error);
+              console.warn("Failed to create preview:", error);
             }
           }
 
@@ -181,7 +181,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
       // Reset input
       if (fileInputRef.current) {
-        fileInputRef.current.value = '';
+        fileInputRef.current.value = "";
       }
     },
     [handleFileSelect]
@@ -204,8 +204,8 @@ const FileUpload: React.FC<FileUploadProps> = ({
   const uploadFiles = useCallback(async () => {
     if (!currentUser) {
       showError(
-        t('fileUpload.authRequired', 'Authentication required'),
-        t('fileUpload.authRequiredMessage', 'Please sign in to upload files')
+        t("fileUpload.authRequired", "Authentication required"),
+        t("fileUpload.authRequiredMessage", "Please sign in to upload files")
       );
       return;
     }
@@ -213,10 +213,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
     const validFiles = selectedFiles.filter((f) => f.validation.isValid);
     if (validFiles.length === 0) {
       showError(
-        t('fileUpload.noValidFiles', 'No valid files'),
+        t("fileUpload.noValidFiles", "No valid files"),
         t(
-          'fileUpload.noValidFilesMessage',
-          'Please select valid files to upload'
+          "fileUpload.noValidFilesMessage",
+          "Please select valid files to upload"
         )
       );
       return;
@@ -229,7 +229,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
       let uploadedFiles: UploadedFile[];
 
-      if (uploadType === 'vehicle') {
+      if (uploadType === "vehicle") {
         // Použijeme specializovanou metodu pro vozidla
         uploadedFiles = await fileUploadService.uploadVehicleImages(
           files,
@@ -268,10 +268,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
       );
 
       showSuccess(
-        t('fileUpload.uploadSuccess', 'Upload successful'),
+        t("fileUpload.uploadSuccess", "Upload successful"),
         t(
-          'fileUpload.uploadSuccessMessage',
-          'Successfully uploaded {{count}} file(s)',
+          "fileUpload.uploadSuccessMessage",
+          "Successfully uploaded {{count}} file(s)",
           { count: uploadedFiles.length }
         )
       );
@@ -286,12 +286,12 @@ const FileUpload: React.FC<FileUploadProps> = ({
         setUploadProgress([]);
       }, UPLOAD_DELAY);
     } catch (error) {
-      console.error('Upload failed:', error);
+      console.error("Upload failed:", error);
       showError(
-        t('fileUpload.uploadFailed', 'Upload failed'),
+        t("fileUpload.uploadFailed", "Upload failed"),
         error instanceof Error
           ? error.message
-          : t('fileUpload.unknownError', 'Unknown error')
+          : t("fileUpload.unknownError", "Unknown error")
       );
     } finally {
       setUploading(false);
@@ -331,11 +331,12 @@ const FileUpload: React.FC<FileUploadProps> = ({
     <div className={`space-y-4 ${className}`}>
       {/* Drop Zone */}
       <button
-        className={`w-full rounded-lg border-2 border-dashed p-8 text-center transition-colors${dragOver
-            ? 'border-primary-500 bg-primary-50'
-            : 'border-gray-300 hover:border-gray-400'
-          }
-					${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
+        className={`w-full rounded-lg border-2 border-dashed p-8 text-center transition-colors${
+          dragOver
+            ? "border-primary-500 bg-primary-50"
+            : "border-gray-300 hover:border-gray-400"
+        }
+					${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}
 				`}
         disabled={disabled}
         onClick={() => {
@@ -349,7 +350,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         type="button"
       >
         <input
-          accept={accept || effectiveConfig.allowedTypes.join(',')}
+          accept={accept || effectiveConfig.allowedTypes.join(",")}
           className="hidden"
           disabled={disabled}
           id={id}
@@ -364,25 +365,25 @@ const FileUpload: React.FC<FileUploadProps> = ({
         <div className="space-y-2">
           <p className="font-medium text-gray-900 text-lg">
             {t(
-              'fileUpload.dropZoneTitle',
-              'Drop files here or click to browse'
+              "fileUpload.dropZoneTitle",
+              "Drop files here or click to browse"
             )}
           </p>
           <p className="text-gray-500 text-sm">
-            {t('fileUpload.dropZoneSubtitle', 'Supports')}:{' '}
-            {effectiveConfig.allowedExtensions.join(', ')}
+            {t("fileUpload.dropZoneSubtitle", "Supports")}:{" "}
+            {effectiveConfig.allowedExtensions.join(", ")}
           </p>
           <p className="text-gray-400 text-xs">
-            {t('fileUpload.maxSize', 'Max size')}:{' '}
+            {t("fileUpload.maxSize", "Max size")}:{" "}
             {formatFileSize(effectiveConfig.maxFileSize)} •
-            {t('fileUpload.maxFiles', 'Max files')}: {effectiveConfig.maxFiles}
+            {t("fileUpload.maxFiles", "Max files")}: {effectiveConfig.maxFiles}
           </p>
         </div>
 
         {effectiveConfig.enableMalwareScan && (
           <div className="mt-4 flex items-center justify-center text-gray-500 text-sm">
             <Shield className="mr-2 h-4 w-4" />
-            {t('fileUpload.malwareScanEnabled', 'Malware scanning enabled')}
+            {t("fileUpload.malwareScanEnabled", "Malware scanning enabled")}
           </div>
         )}
       </button>
@@ -392,7 +393,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-medium text-lg">
-              {t('fileUpload.selectedFiles', 'Selected Files')} (
+              {t("fileUpload.selectedFiles", "Selected Files")} (
               {selectedFiles.length})
             </h3>
             <Button
@@ -408,7 +409,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               size="sm"
               variant="outline"
             >
-              {t('fileUpload.clearAll', 'Clear All')}
+              {t("fileUpload.clearAll", "Clear All")}
             </Button>
           </div>
 
@@ -447,11 +448,11 @@ const FileUpload: React.FC<FileUploadProps> = ({
                     <span>{formatFileSize(fileWithValidation.file.size)}</span>
                     <span>
                       {getFileCategory(fileWithValidation.file.type) ||
-                        t('fileUpload.fileCategory.other', 'Other')}
+                        t("fileUpload.fileCategory.other", "Other")}
                     </span>
                     {fileWithValidation.uploaded && (
                       <span className="font-medium text-green-600">
-                        {t('fileUpload.uploaded', 'Uploaded')}
+                        {t("fileUpload.uploaded", "Uploaded")}
                       </span>
                     )}
                   </div>
@@ -537,15 +538,15 @@ const FileUpload: React.FC<FileUploadProps> = ({
             <div className="text-gray-500 text-sm">
               {hasValidFiles && (
                 <span className="text-green-600">
-                  {selectedFiles.filter((f) => f.validation.isValid).length}{' '}
-                  {t('fileUpload.validFiles', 'valid files')}
+                  {selectedFiles.filter((f) => f.validation.isValid).length}{" "}
+                  {t("fileUpload.validFiles", "valid files")}
                 </span>
               )}
-              {hasValidFiles && hasInvalidFiles && ' • '}
+              {hasValidFiles && hasInvalidFiles && " • "}
               {hasInvalidFiles && (
                 <span className="text-red-600">
-                  {selectedFiles.filter((f) => !f.validation.isValid).length}{' '}
-                  {t('fileUpload.invalidFiles', 'invalid files')}
+                  {selectedFiles.filter((f) => !f.validation.isValid).length}{" "}
+                  {t("fileUpload.invalidFiles", "invalid files")}
                 </span>
               )}
             </div>
@@ -558,12 +559,12 @@ const FileUpload: React.FC<FileUploadProps> = ({
               {uploading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  {t('fileUpload.uploading', 'Uploading...')}
+                  {t("fileUpload.uploading", "Uploading...")}
                 </>
               ) : (
                 <>
                   <Upload className="mr-2 h-4 w-4" />
-                  {t('fileUpload.upload', 'Upload')}
+                  {t("fileUpload.upload", "Upload")}
                 </>
               )}
             </Button>

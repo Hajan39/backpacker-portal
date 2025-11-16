@@ -1,10 +1,10 @@
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 type TravelBasicsFormData = {
   title: string;
   notes: string;
-  visibility: 'PRIVATE' | 'PUBLIC';
+  visibility: "PRIVATE" | "PUBLIC";
 };
 
 type TravelBasicsFormProps = {
@@ -15,7 +15,7 @@ type TravelBasicsFormProps = {
 };
 
 const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
-  initialData = { title: '', notes: '', visibility: 'PRIVATE' },
+  initialData = { title: "", notes: "", visibility: "PRIVATE" },
   onSubmit,
   onCancel,
   loading = false,
@@ -30,8 +30,8 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
   });
 
   const visibilityOptions = [
-    { value: 'PRIVATE', label: t('travel.visibility.private', 'Private') },
-    { value: 'PUBLIC', label: t('travel.visibility.public', 'Public') },
+    { value: "PRIVATE", label: t("travel.visibility.private", "Private") },
+    { value: "PUBLIC", label: t("travel.visibility.public", "Public") },
   ];
 
   return (
@@ -46,11 +46,11 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
       <form.AppField name="title">
         {(field) => (
           <field.TextField
-            label={t('travel.basics.title', 'Title')}
+            label={t("travel.basics.title", "Title")}
             name="title"
             placeholder={t(
-              'travel.basics.titlePlaceholder',
-              'Enter plan title'
+              "travel.basics.titlePlaceholder",
+              "Enter plan title"
             )}
             required
           />
@@ -60,11 +60,11 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
       <form.AppField name="notes">
         {(field) => (
           <field.Textarea
-            label={t('travel.basics.notes', 'Notes')}
+            label={t("travel.basics.notes", "Notes")}
             name="notes"
             placeholder={t(
-              'travel.basics.notesPlaceholder',
-              'Add notes about your travel plan'
+              "travel.basics.notesPlaceholder",
+              "Add notes about your travel plan"
             )}
             rows={3}
           />
@@ -74,7 +74,7 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
       <form.AppField name="visibility">
         {(field) => (
           <field.Select
-            label={t('travel.basics.visibility', 'Visibility')}
+            label={t("travel.basics.visibility", "Visibility")}
             name="visibility"
             options={visibilityOptions}
             required
@@ -85,11 +85,11 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
       <div className="flex justify-end gap-3">
         {onCancel && (
           <form.CancelButton onClick={onCancel}>
-            {t('common.cancel', 'Cancel')}
+            {t("common.cancel", "Cancel")}
           </form.CancelButton>
         )}
         <form.SubmitButton loading={loading}>
-          {loading ? t('common.saving', 'Saving...') : t('common.save', 'Save')}
+          {loading ? t("common.saving", "Saving...") : t("common.save", "Save")}
         </form.SubmitButton>
       </div>
     </form>

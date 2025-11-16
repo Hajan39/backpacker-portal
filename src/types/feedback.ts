@@ -1,8 +1,8 @@
-import { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
+import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
-export type Feedback = Tables<'feedback'>;
-export type CreateFeedbackData = TablesInsert<'feedback'>;
-export type UpdateFeedbackData = TablesUpdate<'feedback'>;
+export type Feedback = Tables<"feedback">;
+export type CreateFeedbackData = TablesInsert<"feedback">;
+export type UpdateFeedbackData = TablesUpdate<"feedback">;
 
 // Extended feedback type with additional properties
 export type FeedbackWithDetails = Feedback & {
@@ -15,36 +15,35 @@ export type FeedbackWithDetails = Feedback & {
   createdAt?: string;
 };
 
-
 export type FeedbackType =
-  | 'bug'
-  | 'feature'
-  | 'improvement'
-  | 'question'
-  | 'other';
+  | "bug"
+  | "feature"
+  | "improvement"
+  | "question"
+  | "other";
 
 export type FeedbackCategory =
-  | 'ui-ux'
-  | 'performance'
-  | 'functionality'
-  | 'mobile'
-  | 'accessibility'
-  | 'internationalization'
-  | 'security'
-  | 'documentation'
-  | 'other';
+  | "ui-ux"
+  | "performance"
+  | "functionality"
+  | "mobile"
+  | "accessibility"
+  | "internationalization"
+  | "security"
+  | "documentation"
+  | "other";
 
-export type FeedbackPriority = 'low' | 'medium' | 'high' | 'critical';
+export type FeedbackPriority = "low" | "medium" | "high" | "critical";
 
 export type FeedbackStatus =
-  | 'submitted'
-  | 'under-review'
-  | 'planned'
-  | 'in-progress'
-  | 'testing'
-  | 'completed'
-  | 'rejected'
-  | 'duplicate';
+  | "submitted"
+  | "under-review"
+  | "planned"
+  | "in-progress"
+  | "testing"
+  | "completed"
+  | "rejected"
+  | "duplicate";
 
 export type FeedbackComment = {
   id: string;
@@ -63,7 +62,7 @@ export type FeedbackFilters = {
   status?: FeedbackStatus;
   search?: string;
   sortBy?: keyof Feedback;
-  sortOrder?: 'asc' | 'desc';
+  sortOrder?: "asc" | "desc";
 };
 
 export type FeedbackStats = {

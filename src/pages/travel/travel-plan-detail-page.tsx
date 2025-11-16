@@ -1,27 +1,27 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { useMessages } from '@contexts/messages/messages-context';
-import TravelBasicsForm from '@forms/travel/travel-basics-form';
-import TravelItineraryForm from '@forms/travel/travel-itinerary-form';
-import TravelParticipantsForm from '@forms/travel/travel-participants-form';
-import { TravelService } from '@services/travel/travel-service';
-import { useNavigate, useParams } from '@tanstack/react-router';
-import { Button } from '@ui/button';
-import { useEffect, useMemo, useState } from 'react';
-import { PageLayout } from '@/components/common/page-layout';
-import { UserService } from '@/services/user/user-service';
-import type { TravelItineraryItem, TravelPlan } from '@/types/travel';
-import type { UserProfile } from '@/types/user';
+import { useAuth } from "@contexts/auth/auth-context";
+import { useMessages } from "@contexts/messages/messages-context";
+import TravelBasicsForm from "@forms/travel/travel-basics-form";
+import TravelItineraryForm from "@forms/travel/travel-itinerary-form";
+import TravelParticipantsForm from "@forms/travel/travel-participants-form";
+import { TravelService } from "@services/travel/travel-service";
+import { useNavigate, useParams } from "@tanstack/react-router";
+import { Button } from "@ui/button";
+import { useEffect, useMemo, useState } from "react";
+import { PageLayout } from "@/components/common/page-layout";
+import { UserService } from "@/services/user/user-service";
+import type { TravelItineraryItem, TravelPlan } from "@/types/travel";
+import type { UserProfile } from "@/types/user";
 
 const TravelPlanDetailPage: React.FC = () => {
-  const { planId } = useParams({ from: '/travel/$planId' });
+  const { planId } = useParams({ from: "/travel/$planId" });
   const { currentUser } = useAuth();
   const navigate = useNavigate();
   const [plan, setPlan] = useState<TravelPlan | null>(null);
   const [loading, setLoading] = useState(false);
-  const [title, setTitle] = useState('');
-  const [notes, setNotes] = useState('');
-  const [itinerary, setItinerary] = useState<TravelPlan['itinerary']>([]);
-  const [visibility, setVisibility] = useState<'PRIVATE' | 'PUBLIC'>('PRIVATE');
+  const [title, setTitle] = useState("");
+  const [notes, setNotes] = useState("");
+  const [itinerary, setItinerary] = useState<TravelPlan["itinerary"]>([]);
+  const [visibility, setVisibility] = useState<"PRIVATE" | "PUBLIC">("PRIVATE");
   const { openOrStartConversation } = useMessages();
   const [participants, setParticipants] = useState<
     Record<string, UserProfile | null>
@@ -40,9 +40,9 @@ const TravelPlanDetailPage: React.FC = () => {
         setPlan(p);
         if (p) {
           setTitle(p.title);
-          setNotes(p.notes || '');
+          setNotes(p.notes || "");
           setItinerary(p.itinerary || []);
-          setVisibility((p.visibility as 'PRIVATE' | 'PUBLIC') || 'PRIVATE');
+          setVisibility((p.visibility as "PRIVATE" | "PUBLIC") || "PRIVATE");
           // Load participant profiles for nicer display
           const ids = p.participant_ids || [];
           if (ids.length > 0) {
@@ -110,7 +110,7 @@ const TravelPlanDetailPage: React.FC = () => {
               />
               <div className="flex gap-2">
                 <Button
-                  onClick={() => navigate({ to: '/travel' })}
+                  onClick={() => navigate({ to: "/travel" })}
                   variant="outline"
                 >
                   Back
@@ -118,7 +118,7 @@ const TravelPlanDetailPage: React.FC = () => {
                 <Button
                   onClick={async () => {
                     await TravelService.deletePlan(plan.id, currentUser);
-                    navigate({ to: '/travel' });
+                    navigate({ to: "/travel" });
                   }}
                   variant="secondary"
                 >
@@ -128,7 +128,7 @@ const TravelPlanDetailPage: React.FC = () => {
             </div>
           ) : (
             <div className="whitespace-pre-wrap text-gray-700">
-              {plan.notes || '—'}
+              {plan.notes || "—"}
             </div>
           )}
         </div>
@@ -170,13 +170,15 @@ const TravelPlanDetailPage: React.FC = () => {
                 >
                   <div className="text-gray-800">
                     <div className="font-medium">{it.title}</div>
-                    <div className="text-gray-500 text-sm">{it.date || ''}</div>
+                    <div className="text-gray-500 text-sm">{it.date || ""}</div>
                   </div>
                   {isOwner && (
                     <Button
                       onClick={() =>
                         setItinerary((prev) =>
-                          prev?.filter((x: TravelItineraryItem) => x.id !== it.id)
+                          prev?.filter(
+                            (x: TravelItineraryItem) => x.id !== it.id
+                          )
                         )
                       }
                       variant="secondary"
@@ -227,7 +229,7 @@ const TravelPlanDetailPage: React.FC = () => {
                     <Button
                       onClick={() => {
                         void openOrStartConversation({
-                          type: 'USER',
+                          type: "USER",
                           participant_ids: [uid],
                         });
                       }}
@@ -265,4 +267,3 @@ const TravelPlanDetailPage: React.FC = () => {
 };
 
 export default TravelPlanDetailPage;
-

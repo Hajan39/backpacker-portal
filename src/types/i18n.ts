@@ -1,7 +1,7 @@
 // types/i18n.ts
 
 // Automatické generování typů z JSON souborů pomocí keyof typeof
-import enTranslationsRaw from '../../public/locales/en/translation.json';
+import enTranslationsRaw from "../../public/locales/en/translation.json";
 
 // Použijeme EN překlady jako kanonické pro type-safe generování
 export const enTranslations = enTranslationsRaw;

@@ -1,6 +1,6 @@
-import AboutPage from '@/pages/info/about-page';
-import { createLazyFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from "@tanstack/react-router";
+import AboutPage from "@/pages/info/about-page";
 
-export const Route = createLazyFileRoute('/info/about')({
+export const Route = createLazyFileRoute("/info/about")({
   component: AboutPage,
 });

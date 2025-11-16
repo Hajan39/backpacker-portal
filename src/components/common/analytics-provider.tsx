@@ -5,12 +5,14 @@
  * Handles page view tracking and integrates with router navigation.
  */
 
-import { useAnalytics } from '@hooks/use-analytics';
-import { usePerformanceMonitoring } from '@hooks/use-performance-monitoring';
-import { useEffect } from 'react';
-import { useLocation } from '@tanstack/react-router';
+import { useAnalytics } from "@hooks/use-analytics";
+import { usePerformanceMonitoring } from "@hooks/use-performance-monitoring";
+import { useLocation } from "@tanstack/react-router";
+import { useEffect } from "react";
 
-const AnalyticsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const AnalyticsProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const { trackPageView, consentGiven } = useAnalytics();
   const location = useLocation();
 

@@ -27,9 +27,9 @@
  * ```
  */
 
-import { supabase } from '@/settings/supabase';
-import { formValidators } from '@/utils/form-validation';
-import type { ContactFormData } from '@/types/contact';
+import { supabase } from "@/settings/supabase";
+import type { ContactFormData } from "@/types/contact";
+import { formValidators } from "@/utils/form-validation";
 
 export interface ContactSubmission {
   id: string;
@@ -37,7 +37,7 @@ export interface ContactSubmission {
   email: string;
   subject: string;
   message: string;
-  status: 'pending' | 'read' | 'responded' | null;
+  status: "pending" | "read" | "responded" | null;
   user_id: string | null;
   created_at: string | null;
   updated_at: string | null;
@@ -51,34 +51,36 @@ export class ContactService {
   async submitContactForm(formData: ContactFormData): Promise<string> {
     try {
       // Get current user if authenticated
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
 
       const submission = {
         name: formData.name.trim(),
         email: formData.email.trim().toLowerCase(),
         subject: formData.subject.trim(),
         message: formData.message.trim(),
-        status: 'pending' as const,
+        status: "pending" as const,
         user_id: user?.id || null,
       };
 
       const { data, error } = await supabase
-        .from('contact_submissions')
+        .from("contact_submissions")
         .insert([submission])
-        .select('id')
+        .select("id")
         .single();
 
       if (error) {
-        console.error('Contact form submission error:', error);
-        throw new Error('Failed to submit contact form. Please try again.');
+        console.error("Contact form submission error:", error);
+        throw new Error("Failed to submit contact form. Please try again.");
       }
 
       return data.id;
     } catch (error) {
-      console.error('Contact service error:', error);
+      console.error("Contact service error:", error);
       throw error instanceof Error
         ? error
-        : new Error('Failed to submit contact form. Please try again.');
+        : new Error("Failed to submit contact form. Please try again.");
     }
   }
 
@@ -88,29 +90,31 @@ export class ContactService {
    */
   async getUserSubmissions(): Promise<ContactSubmission[]> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
 
       if (!user) {
         return [];
       }
 
       const { data, error } = await supabase
-        .from('contact_submissions')
-        .select('*')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false });
+        .from("contact_submissions")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
 
       if (error) {
-        console.error('Get user submissions error:', error);
-        throw new Error('Failed to load contact submissions.');
+        console.error("Get user submissions error:", error);
+        throw new Error("Failed to load contact submissions.");
       }
 
       return (data || []) as ContactSubmission[];
     } catch (error) {
-      console.error('Contact service error:', error);
+      console.error("Contact service error:", error);
       throw error instanceof Error
         ? error
-        : new Error('Failed to load contact submissions.');
+        : new Error("Failed to load contact submissions.");
     }
   }
 
@@ -121,26 +125,26 @@ export class ContactService {
   async getSubmissionById(id: string): Promise<ContactSubmission | null> {
     try {
       const { data, error } = await supabase
-        .from('contact_submissions')
-        .select('*')
-        .eq('id', id)
+        .from("contact_submissions")
+        .select("*")
+        .eq("id", id)
         .single();
 
       if (error) {
-        if (error.code === 'PGRST116') {
+        if (error.code === "PGRST116") {
           // No rows returned
           return null;
         }
-        console.error('Get submission by ID error:', error);
-        throw new Error('Failed to load contact submission.');
+        console.error("Get submission by ID error:", error);
+        throw new Error("Failed to load contact submission.");
       }
 
       return data as ContactSubmission;
     } catch (error) {
-      console.error('Contact service error:', error);
+      console.error("Contact service error:", error);
       throw error instanceof Error
         ? error
-        : new Error('Failed to load contact submission.');
+        : new Error("Failed to load contact submission.");
     }
   }
 
@@ -150,33 +154,36 @@ export class ContactService {
    */
   async updateSubmissionStatus(
     id: string,
-    status: ContactSubmission['status']
+    status: ContactSubmission["status"]
   ): Promise<void> {
     try {
       const { error } = await supabase
-        .from('contact_submissions')
+        .from("contact_submissions")
         .update({
           status,
           updated_at: new Date().toISOString(),
         })
-        .eq('id', id);
+        .eq("id", id);
 
       if (error) {
-        console.error('Update submission status error:', error);
-        throw new Error('Failed to update submission status.');
+        console.error("Update submission status error:", error);
+        throw new Error("Failed to update submission status.");
       }
     } catch (error) {
-      console.error('Contact service error:', error);
+      console.error("Contact service error:", error);
       throw error instanceof Error
         ? error
-        : new Error('Failed to update submission status.');
+        : new Error("Failed to update submission status.");
     }
   }
 
   /**
    * Validate contact form data
    */
-  validateContactData(data: ContactFormData): { isValid: boolean; errors: string[] } {
+  validateContactData(data: ContactFormData): {
+    isValid: boolean;
+    errors: string[];
+  } {
     return formValidators.contactForm(data);
   }
 }

@@ -1,7 +1,7 @@
-import { SentryUtils } from '@/settings/sentry';
+import { SentryUtils } from "@/settings/sentry";
 
 // Error severity levels
-export type ErrorSeverity = 'low' | 'medium' | 'high' | 'critical';
+export type ErrorSeverity = "low" | "medium" | "high" | "critical";
 
 // Error context interface
 export type ErrorContext = {
@@ -17,17 +17,17 @@ export type ErrorContext = {
 // Map internal severity to Sentry level
 function mapSeverityToSentryLevel(
   severity: ErrorSeverity
-): 'fatal' | 'error' | 'warning' | 'log' | 'info' | 'debug' {
+): "fatal" | "error" | "warning" | "log" | "info" | "debug" {
   const sentryLevel: Record<
     ErrorSeverity,
-    'fatal' | 'error' | 'warning' | 'log' | 'info' | 'debug'
+    "fatal" | "error" | "warning" | "log" | "info" | "debug"
   > = {
-    critical: 'fatal',
-    high: 'error',
-    medium: 'warning',
-    low: 'info',
+    critical: "fatal",
+    high: "error",
+    medium: "warning",
+    low: "info",
   };
-  return sentryLevel[severity] ?? 'error';
+  return sentryLevel[severity] ?? "error";
 }
 
 /**
@@ -35,7 +35,7 @@ function mapSeverityToSentryLevel(
  */
 export function logError(
   error: Error,
-  severity: ErrorSeverity = 'medium',
+  severity: ErrorSeverity = "medium",
   context: ErrorContext = {}
 ): void {
   // Add timestamp if not provided
@@ -66,8 +66,8 @@ export function logError(
   // Log to console in development
   if (import.meta.env.DEV) {
     console.group(`🚨 Error (${severity.toUpperCase()})`);
-    console.error('Error:', error);
-    console.error('Context:', context);
+    console.error("Error:", error);
+    console.error("Context:", context);
     console.groupEnd();
   }
 }
@@ -76,7 +76,7 @@ export function logError(
  * Log warning message
  */
 export function logWarning(message: string, context: ErrorContext = {}): void {
-  SentryUtils.captureMessage(message, 'warning');
+  SentryUtils.captureMessage(message, "warning");
 
   if (import.meta.env.DEV) {
     console.warn(`⚠️ Warning: ${message}`, context);
@@ -89,8 +89,8 @@ export function logWarning(message: string, context: ErrorContext = {}): void {
 export function logInfo(message: string, context: ErrorContext = {}): void {
   SentryUtils.addBreadcrumb({
     message,
-    category: 'info',
-    level: 'info',
+    category: "info",
+    level: "info",
   });
 
   if (import.meta.env.DEV) {
@@ -107,8 +107,8 @@ export function logUserAction(
 ): void {
   SentryUtils.addBreadcrumb({
     message: `User action: ${action}`,
-    category: 'user-action',
-    level: 'info',
+    category: "user-action",
+    level: "info",
   });
 
   if (import.meta.env.DEV) {
@@ -126,16 +126,16 @@ export function logApiCall(
   duration: number,
   context: ErrorContext = {}
 ): void {
-  const level = status >= 400 ? 'error' : 'info';
+  const level = status >= 400 ? "error" : "info";
 
   SentryUtils.addBreadcrumb({
     message: `API ${method} ${endpoint} - ${status} (${duration}ms)`,
-    category: 'api',
+    category: "api",
     level,
   });
 
   if (import.meta.env.DEV) {
-    const emoji = status >= 400 ? '❌' : '✅';
+    const emoji = status >= 400 ? "❌" : "✅";
     console.log(
       `${emoji} API ${method} ${endpoint} - ${status} (${duration}ms)`,
       context
@@ -149,13 +149,13 @@ export function logApiCall(
 export function logPerformance(
   metric: string,
   value: number,
-  unit = 'ms',
+  unit = "ms",
   context: ErrorContext = {}
 ): void {
   SentryUtils.addBreadcrumb({
     message: `Performance: ${metric} = ${value}${unit}`,
-    category: 'performance',
-    level: 'info',
+    category: "performance",
+    level: "info",
   });
 
   if (import.meta.env.DEV) {

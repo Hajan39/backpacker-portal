@@ -1,11 +1,11 @@
 import { supabase } from "../../settings/supabase";
 import type {
-  Review,
   CreateReviewData,
-  UpdateReviewData,
-  ReviewWithUsers,
-  UserRatingSummary,
+  Review,
   ReviewFilters,
+  ReviewWithUsers,
+  UpdateReviewData,
+  UserRatingSummary,
 } from "../../types/reviews";
 
 /**
@@ -312,4 +312,3 @@ export async function canUserReview(
 
   return !existingReview;
 }
-

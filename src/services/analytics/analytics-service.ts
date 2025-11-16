@@ -34,7 +34,6 @@
  * ```
  */
 
-
 // Google Analytics 4 types
 type GAEventParams = {
   [key: string]: string | number | boolean;
@@ -84,8 +83,8 @@ class AnalyticsService {
     this.loadGAScript();
 
     // Configure GA4
-    this.gtag('js', new Date());
-    this.gtag('config', measurementId, {
+    this.gtag("js", new Date());
+    this.gtag("config", measurementId, {
       debug_mode: debug,
       send_page_view: false, // We'll handle page views manually
       allow_google_signals: false, // GDPR compliance
@@ -93,7 +92,7 @@ class AnalyticsService {
     });
 
     this.initialized = true;
-    console.log('Google Analytics initialized:', measurementId);
+    console.log("Google Analytics initialized:", measurementId);
   }
 
   /**
@@ -104,11 +103,11 @@ class AnalyticsService {
 
     if (this.initialized && this.config) {
       // Update GA consent settings
-      this.gtag('consent', 'update', {
-        analytics_storage: hasConsent ? 'granted' : 'denied',
-        ad_storage: 'denied', // Always deny ad storage for GDPR
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
+      this.gtag("consent", "update", {
+        analytics_storage: hasConsent ? "granted" : "denied",
+        ad_storage: "denied", // Always deny ad storage for GDPR
+        ad_user_data: "denied",
+        ad_personalization: "denied",
       });
     }
   }
@@ -121,7 +120,7 @@ class AnalyticsService {
       return;
     }
 
-    this.gtag('event', 'page_view', {
+    this.gtag("event", "page_view", {
       page_path: path,
       page_title: title || document.title,
       page_location: window.location.href,
@@ -136,7 +135,7 @@ class AnalyticsService {
       return;
     }
 
-    this.gtag('event', eventName, {
+    this.gtag("event", eventName, {
       ...parameters,
       timestamp: Date.now(),
     });
@@ -145,12 +144,12 @@ class AnalyticsService {
   /**
    * Track user engagement timing
    */
-  trackTiming(name: string, value: number, category = 'engagement'): void {
+  trackTiming(name: string, value: number, category = "engagement"): void {
     if (!this.shouldTrack()) {
       return;
     }
 
-    this.gtag('event', 'timing_complete', {
+    this.gtag("event", "timing_complete", {
       name,
       value,
       event_category: category,
@@ -160,10 +159,14 @@ class AnalyticsService {
   /**
    * Track job-related events
    */
-  trackJobEvent(action: string, jobId: string, additionalParams: GAEventParams = {}): void {
+  trackJobEvent(
+    action: string,
+    jobId: string,
+    additionalParams: GAEventParams = {}
+  ): void {
     this.trackEvent(`job_${action}`, {
       job_id: jobId,
-      content_type: 'job',
+      content_type: "job",
       ...additionalParams,
     });
   }
@@ -171,10 +174,14 @@ class AnalyticsService {
   /**
    * Track vehicle-related events
    */
-  trackVehicleEvent(action: string, vehicleId: string, additionalParams: GAEventParams = {}): void {
+  trackVehicleEvent(
+    action: string,
+    vehicleId: string,
+    additionalParams: GAEventParams = {}
+  ): void {
     this.trackEvent(`vehicle_${action}`, {
       vehicle_id: vehicleId,
-      content_type: 'vehicle',
+      content_type: "vehicle",
       ...additionalParams,
     });
   }
@@ -182,10 +189,13 @@ class AnalyticsService {
   /**
    * Track user authentication events
    */
-  trackAuthEvent(action: 'login' | 'register' | 'logout', method?: string): void {
-    this.trackEvent('auth_interaction', {
+  trackAuthEvent(
+    action: "login" | "register" | "logout",
+    method?: string
+  ): void {
+    this.trackEvent("auth_interaction", {
       action,
-      method: method || 'unknown',
+      method: method || "unknown",
     });
   }
 
@@ -193,7 +203,7 @@ class AnalyticsService {
    * Track search events
    */
   trackSearch(query: string, category: string, resultsCount?: number): void {
-    this.trackEvent('search', {
+    this.trackEvent("search", {
       search_term: query,
       search_category: category,
       results_count: resultsCount || 0,
@@ -204,7 +214,7 @@ class AnalyticsService {
    * Track error events
    */
   trackError(error: string, fatal = false): void {
-    this.trackEvent('exception', {
+    this.trackEvent("exception", {
       description: error,
       fatal,
     });
@@ -214,7 +224,7 @@ class AnalyticsService {
    * Track file upload events
    */
   trackFileUpload(fileType: string, success: boolean, fileSize?: number): void {
-    this.trackEvent('file_upload', {
+    this.trackEvent("file_upload", {
       file_type: fileType,
       success,
       file_size: fileSize || 0,
@@ -224,8 +234,8 @@ class AnalyticsService {
   /**
    * Track message events
    */
-  trackMessageEvent(action: 'sent' | 'received' | 'read'): void {
-    this.trackEvent('message_interaction', {
+  trackMessageEvent(action: "sent" | "received" | "read"): void {
+    this.trackEvent("message_interaction", {
       action,
     });
   }
@@ -234,7 +244,7 @@ class AnalyticsService {
    * Track feedback events
    */
   trackFeedbackEvent(type: string, rating?: number): void {
-    this.trackEvent('feedback_submitted', {
+    this.trackEvent("feedback_submitted", {
       feedback_type: type,
       rating: rating || 0,
     });
@@ -255,7 +265,7 @@ class AnalyticsService {
       return; // Already loaded
     }
 
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${this.config!.measurement_id}`;
     document.head.appendChild(script);

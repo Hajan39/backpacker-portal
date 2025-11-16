@@ -1,10 +1,13 @@
-import { useTranslation } from 'react-i18next';
-import { Filter as FilterIcon, Plus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { PageLayout } from '@/components/common/page-layout';
-import { SearchBar } from '@/components/common/search-bar';
-import { ActiveFilters, type ActiveFilter } from '@/components/common/active-filters';
-import type * as React from 'react';
+import { Filter as FilterIcon, Plus } from "lucide-react";
+import type * as React from "react";
+import { useTranslation } from "react-i18next";
+import {
+  type ActiveFilter,
+  ActiveFilters,
+} from "@/components/common/active-filters";
+import { PageLayout } from "@/components/common/page-layout";
+import { SearchBar } from "@/components/common/search-bar";
+import { Button } from "@/components/ui/button";
 
 /**
  * Unified layout component for main pages (marketplace, listings, community)
@@ -55,9 +58,9 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
   title,
   description,
   usePageLayout = true,
-  className = '',
+  className = "",
   createButton,
-  searchQuery = '',
+  searchQuery = "",
   onSearchChange,
   onSearchKeyDown,
   searchPlaceholder,
@@ -80,27 +83,27 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
   const { t } = useTranslation();
 
   const content = (
-    <div className={usePageLayout ? `py-8 ${className}` : `min-h-screen bg-gray-50 py-8 ${className}`}>
+    <div
+      className={
+        usePageLayout
+          ? `py-8 ${className}`
+          : `min-h-screen bg-gray-50 py-8 ${className}`
+      }
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header - only show if not using PageLayout wrapper */}
         {!usePageLayout && (
           <div className="mb-8 flex items-center justify-between">
             <div>
-              <h1 className="font-bold text-3xl text-gray-900 mb-2">
-                {title}
-              </h1>
-              {description && (
-                <p className="text-gray-600">
-                  {description}
-                </p>
-              )}
+              <h1 className="mb-2 font-bold text-3xl text-gray-900">{title}</h1>
+              {description && <p className="text-gray-600">{description}</p>}
             </div>
             <div className="flex items-center gap-3">
               {headerExtra}
               {createButton && (
                 <Button
-                  onClick={createButton.onClick}
                   className="flex items-center gap-2"
+                  onClick={createButton.onClick}
                 >
                   <Plus className="h-5 w-5" />
                   {createButton.label}
@@ -139,13 +142,13 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
                   type="button"
                 >
                   <FilterIcon className="h-4 w-4" />
-                  {t('common.filters.title', 'Filters')}
+                  {t("common.filters.title", "Filters")}
                 </button>
               )}
               {createButton && (
                 <Button
-                  onClick={createButton.onClick}
                   className="flex items-center gap-2"
+                  onClick={createButton.onClick}
                 >
                   <Plus className="h-4 w-4" />
                   {createButton.label}
@@ -170,7 +173,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
           <div className="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-medium text-gray-900">
-                {t('common.filters.title', 'Filters')}
+                {t("common.filters.title", "Filters")}
               </h3>
               {hasActiveFilters && onClearFilters && (
                 <button
@@ -178,7 +181,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
                   onClick={onClearFilters}
                   type="button"
                 >
-                  {t('common.filters.clearAll', 'Clear all')}
+                  {t("common.filters.clearAll", "Clear all")}
                 </button>
               )}
             </div>
@@ -190,9 +193,10 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
         {resultsCount !== undefined && (
           <div className="mb-6 flex items-center justify-between">
             <p className="text-gray-600 text-sm">
-              {resultsLabel || t('common.results', 'Showing {{count}} items', {
-                count: resultsCount,
-              })}
+              {resultsLabel ||
+                t("common.results", "Showing {{count}} items", {
+                  count: resultsCount,
+                })}
             </p>
           </div>
         )}
@@ -212,28 +216,23 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
-              {t('common.loading', 'Loading...')}
+              {t("common.loading", "Loading...")}
             </span>
           </div>
         )}
 
         {/* Main Content */}
-        {!loading && (
-          sidebar ? (
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        {!loading &&
+          (sidebar ? (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
               {/* Sidebar */}
-              <div className="lg:col-span-1">
-                {sidebar}
-              </div>
+              <div className="lg:col-span-1">{sidebar}</div>
               {/* Main Content */}
-              <div className="lg:col-span-3">
-                {children}
-              </div>
+              <div className="lg:col-span-3">{children}</div>
             </div>
           ) : (
             children
-          )
-        )}
+          ))}
 
         {/* After Content */}
         {afterContent}
@@ -243,10 +242,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
   if (usePageLayout) {
     return (
-      <PageLayout
-        title={title}
-        description={description}
-      >
+      <PageLayout description={description} title={title}>
         {content}
       </PageLayout>
     );

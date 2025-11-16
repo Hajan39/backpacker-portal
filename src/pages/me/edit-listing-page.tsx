@@ -1,25 +1,28 @@
-import { useNavigate, useParams } from '@tanstack/react-router';
-import { useState, useEffect } from 'react';
-import { useAuth } from '@/contexts/auth/auth-context';
-import { PageLayout } from '@/components/common/page-layout';
+import { useNavigate, useParams } from "@tanstack/react-router";
+import { ArrowLeft, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { PageLayout } from "@/components/common/page-layout";
 import {
+  ListingForm,
+  listingToFormData,
+} from "@/components/forms/listings/listing-form";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { useAuth } from "@/contexts/auth/auth-context";
+import {
+  deleteListing,
   getListingWithDetails,
-  updateListing,
   publishListing,
   unpublishListing,
-  deleteListing,
-} from '@/services/listings/listings-service';
-import type { ListingWithDetails, CreateListingData } from '@/types/listings';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft, Trash2 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { ListingForm, listingToFormData } from '@/components/forms/listings/listing-form';
-import { Card, CardContent } from '@/components/ui/card';
+  updateListing,
+} from "@/services/listings/listings-service";
+import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 
 const EditListingPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const { id } = useParams({ from: '/me/listings/$id' });
+  const { id } = useParams({ from: "/me/listings/$id" });
   const [listing, setListing] = useState<ListingWithDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -30,8 +33,8 @@ const EditListingPage: React.FC = () => {
         const data = await getListingWithDetails(id);
         setListing(data);
       } catch (err) {
-        console.error('Error loading listing:', err);
-        setError(err instanceof Error ? err.message : 'Failed to load listing');
+        console.error("Error loading listing:", err);
+        setError(err instanceof Error ? err.message : "Failed to load listing");
       } finally {
         setLoading(false);
       }
@@ -41,8 +44,8 @@ const EditListingPage: React.FC = () => {
   }, [id]);
 
   const handleSubmit = async (data: CreateListingData) => {
-    if (!currentUser || !listing) {
-      throw new Error('You must be logged in and own this listing to edit it');
+    if (!(currentUser && listing)) {
+      throw new Error("You must be logged in and own this listing to edit it");
     }
 
     // Convert CreateListingData to UpdateListingData by adding listing_id to locations
@@ -57,37 +60,37 @@ const EditListingPage: React.FC = () => {
     await updateListing(id, updateData);
 
     // Handle sale status change
-    const isForSale = data.status === 'for_sale';
-    if (isForSale && listing.status !== 'for_sale') {
+    const isForSale = data.status === "for_sale";
+    if (isForSale && listing.status !== "for_sale") {
       await publishListing(id, {
         price: data.sale?.price || 0,
-        currency: (data.sale?.currency || 'CZK') as 'CZK' | 'EUR' | 'USD',
+        currency: (data.sale?.currency || "CZK") as "CZK" | "EUR" | "USD",
       });
-    } else if (!isForSale && listing.status === 'for_sale') {
+    } else if (!isForSale && listing.status === "for_sale") {
       await unpublishListing(id);
     } else if (isForSale && data.sale) {
       // Update price if already for sale
       await publishListing(id, {
         price: data.sale.price,
-        currency: (data.sale.currency || 'CZK') as 'CZK' | 'EUR' | 'USD',
+        currency: (data.sale.currency || "CZK") as "CZK" | "EUR" | "USD",
       });
     }
 
     // Navigate back to my listings
-    navigate({ to: '/me/listings' });
+    navigate({ to: "/me/listings" });
   };
 
   const handleDelete = async () => {
-    if (!window.confirm('Are you sure you want to delete this listing?')) {
+    if (!window.confirm("Are you sure you want to delete this listing?")) {
       return;
     }
 
     try {
       await deleteListing(id);
-      navigate({ to: '/me/listings' });
+      navigate({ to: "/me/listings" });
     } catch (err) {
-      console.error('Error deleting listing:', err);
-      setError(err instanceof Error ? err.message : 'Failed to delete listing');
+      console.error("Error deleting listing:", err);
+      setError(err instanceof Error ? err.message : "Failed to delete listing");
     }
   };
 
@@ -113,12 +116,14 @@ const EditListingPage: React.FC = () => {
     );
   }
 
-  if (!currentUser || !listing) {
+  if (!(currentUser && listing)) {
     return (
       <PageLayout title="Edit Listing">
         <Card>
           <CardContent className="pt-6">
-            <p className="text-center text-muted-foreground">Listing not found</p>
+            <p className="text-center text-muted-foreground">
+              Listing not found
+            </p>
           </CardContent>
         </Card>
       </PageLayout>
@@ -126,15 +131,12 @@ const EditListingPage: React.FC = () => {
   }
 
   return (
-    <PageLayout
-      title="Edit Listing"
-      maxWidth="lg"
-    >
+    <PageLayout maxWidth="lg" title="Edit Listing">
       {/* Back Button */}
       <Button
-        variant="ghost"
-        onClick={() => navigate({ to: '/me/listings' })}
         className="mb-6 flex items-center gap-2"
+        onClick={() => navigate({ to: "/me/listings" })}
+        variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to My Listings
@@ -144,15 +146,15 @@ const EditListingPage: React.FC = () => {
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="font-bold text-2xl text-gray-900">Edit Listing</h1>
-          <Badge variant="secondary" className="mt-2 capitalize">
-            {listing.status?.replaceAll('_', ' ') ?? ''}
+          <Badge className="mt-2 capitalize" variant="secondary">
+            {listing.status?.replaceAll("_", " ") ?? ""}
           </Badge>
         </div>
         <Button
-          variant="destructive"
-          size="sm"
-          onClick={handleDelete}
           className="flex items-center gap-2"
+          onClick={handleDelete}
+          size="sm"
+          variant="destructive"
         >
           <Trash2 className="h-4 w-4" />
           Delete
@@ -160,16 +162,18 @@ const EditListingPage: React.FC = () => {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-800">{error}</div>
+        <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-800">
+          {error}
+        </div>
       )}
 
       {/* Form */}
       <ListingForm
-        initialValues={listingToFormData(listing)}
-        onSubmit={handleSubmit}
-        onCancel={() => navigate({ to: '/me/listings' })}
-        submitLabel="Save Changes"
         cancelLabel="Cancel"
+        initialValues={listingToFormData(listing)}
+        onCancel={() => navigate({ to: "/me/listings" })}
+        onSubmit={handleSubmit}
+        submitLabel="Save Changes"
       />
     </PageLayout>
   );

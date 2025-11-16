@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import type * as React from 'react';
+import type * as React from "react";
+import { useTranslation } from "react-i18next";
 
 export interface FilterSelectOption {
   value: string;
@@ -21,7 +21,7 @@ export const FilterSelect: React.FC<FilterSelectProps> = ({
   value,
   onChange,
   options,
-  className = '',
+  className = "",
 }) => {
   const { t } = useTranslation();
 
@@ -39,7 +39,7 @@ export const FilterSelect: React.FC<FilterSelectProps> = ({
         onChange={(e) => onChange(e.target.value)}
         value={value}
       >
-        <option value="">{t('common.all', 'All')}</option>
+        <option value="">{t("common.all", "All")}</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -49,4 +49,3 @@ export const FilterSelect: React.FC<FilterSelectProps> = ({
     </div>
   );
 };
-

@@ -1,70 +1,70 @@
-import { supabase } from '@/settings/supabase'
-import type { User } from '@supabase/supabase-js'
-import type { Tables, TablesInsert, TablesUpdate } from '@/settings/supabase'
+import type { User } from "@supabase/supabase-js";
+import type { Tables, TablesInsert, TablesUpdate } from "@/settings/supabase";
+import { supabase } from "@/settings/supabase";
 
 // Type aliases pro lepší čitelnost
-export type UserProfile = Tables<'users'>
-export type UserProfileInsert = TablesInsert<'users'>
-export type UserProfileUpdate = TablesUpdate<'users'>
+export type UserProfile = Tables<"users">;
+export type UserProfileInsert = TablesInsert<"users">;
+export type UserProfileUpdate = TablesUpdate<"users">;
 
 // Pomocný typ pro vytvoření profilu
 export interface CreateUserProfileData {
-  display_name?: string
-  first_name?: string
-  last_name?: string
-  bio?: string
-  location?: string
-  nationality?: string
-  date_of_birth?: string
-  profile_picture?: string
-  role?: 'USER' | 'ADMIN' | 'MODERATOR'
-  travel_experience?: 'beginner' | 'intermediate' | 'advanced' | 'expert'
+  display_name?: string;
+  first_name?: string;
+  last_name?: string;
+  bio?: string;
+  location?: string;
+  nationality?: string;
+  date_of_birth?: string;
+  profile_picture?: string;
+  role?: "USER" | "ADMIN" | "MODERATOR";
+  travel_experience?: "beginner" | "intermediate" | "advanced" | "expert";
   profile_data?: {
-    languages?: string[]
-    interests?: string[]
+    languages?: string[];
+    interests?: string[];
     socialMedia?: {
-      instagram?: string
-      facebook?: string
-      linkedin?: string
-    }
+      instagram?: string;
+      facebook?: string;
+      linkedin?: string;
+    };
     preferences?: {
-      accommodation?: string[]
-      workTypes?: string[]
-      destinations?: string[]
-    }
-  }
-  is_visible_in_community?: boolean
+      accommodation?: string[];
+      workTypes?: string[];
+      destinations?: string[];
+    };
+  };
+  is_visible_in_community?: boolean;
 }
 
 // Pomocný typ pro aktualizaci profilu
 export interface UpdateUserProfileData {
-  name?: string
-  display_name?: string
-  first_name?: string
-  last_name?: string
-  bio?: string
-  location?: string
-  nationality?: string
-  date_of_birth?: string
-  profile_picture?: string
-  role?: 'USER' | 'ADMIN' | 'MODERATOR'
-  travel_experience?: 'beginner' | 'intermediate' | 'advanced' | 'expert'
+  name?: string;
+  display_name?: string;
+  first_name?: string;
+  last_name?: string;
+  bio?: string;
+  location?: string;
+  nationality?: string;
+  date_of_birth?: string;
+  profile_picture?: string;
+  role?: "USER" | "ADMIN" | "MODERATOR";
+  travel_experience?: "beginner" | "intermediate" | "advanced" | "expert";
   profile_data?: {
-    languages?: string[]
-    interests?: string[]
+    languages?: string[];
+    interests?: string[];
     socialMedia?: {
-      instagram?: string
-      facebook?: string
-      linkedin?: string
-    }
+      instagram?: string;
+      facebook?: string;
+      linkedin?: string;
+    };
     preferences?: {
-      accommodation?: string[]
-      workTypes?: string[]
-      destinations?: string[]
-    }
-  }
-  is_visible_in_community?: boolean
-  last_login?: string
+      accommodation?: string[];
+      workTypes?: string[];
+      destinations?: string[];
+    };
+  };
+  is_visible_in_community?: boolean;
+  last_login?: string;
 }
 
 export const supabaseUserService = {
@@ -74,10 +74,9 @@ export const supabaseUserService = {
    */
   async createProfile(
     user: User,
-    data: CreateUserProfileData,
+    data: CreateUserProfileData
   ): Promise<UserProfile> {
     try {
-
       const profileData: UserProfileInsert = {
         id: user.id,
         email: user.email!,
@@ -90,28 +89,28 @@ export const supabaseUserService = {
         nationality: data.nationality,
         date_of_birth: data.date_of_birth,
         profile_picture: data.profile_picture || user.user_metadata?.avatar_url,
-        role: data.role || 'USER',
-        travel_experience: data.travel_experience || 'beginner',
+        role: data.role || "USER",
+        travel_experience: data.travel_experience || "beginner",
         profile_data: data.profile_data || {},
         is_visible_in_community: data.is_visible_in_community ?? true,
         last_login: new Date().toISOString(),
-      }
+      };
 
       const { data: profile, error } = await supabase
-        .from('users')
+        .from("users")
         .insert(profileData)
         .select()
-        .single()
+        .single();
 
       if (error) {
-        console.error('Error creating user profile:', error)
-        throw new Error(`Failed to create user profile: ${error.message}`)
+        console.error("Error creating user profile:", error);
+        throw new Error(`Failed to create user profile: ${error.message}`);
       }
 
-      return profile
+      return profile;
     } catch (error) {
-      console.error('Error creating user profile:', error)
-      throw error
+      console.error("Error creating user profile:", error);
+      throw error;
     }
   },
 
@@ -120,27 +119,26 @@ export const supabaseUserService = {
    */
   async getProfile(userId: string): Promise<UserProfile | null> {
     try {
-
       const { data: profile, error } = await supabase
-        .from('users')
-        .select('*')
-        .eq('id', userId)
-        .is('deleted_at', null)
-        .single()
+        .from("users")
+        .select("*")
+        .eq("id", userId)
+        .is("deleted_at", null)
+        .single();
 
       if (error) {
-        if (error.code === 'PGRST116') {
+        if (error.code === "PGRST116") {
           // Not found
-          return null
+          return null;
         }
-        console.error('Error fetching user profile:', error)
-        throw new Error(`Failed to fetch user profile: ${error.message}`)
+        console.error("Error fetching user profile:", error);
+        throw new Error(`Failed to fetch user profile: ${error.message}`);
       }
 
-      return profile
+      return profile;
     } catch (error) {
-      console.error('Error fetching user profile:', error)
-      throw error
+      console.error("Error fetching user profile:", error);
+      throw error;
     }
   },
 
@@ -149,37 +147,36 @@ export const supabaseUserService = {
    */
   async updateProfile(
     userId: string,
-    data: UpdateUserProfileData,
+    data: UpdateUserProfileData
   ): Promise<UserProfile> {
     try {
-
       // Zkontrolovat zda profil existuje
-      const existingProfile = await this.getProfile(userId)
+      const existingProfile = await this.getProfile(userId);
       if (!existingProfile) {
-        throw new Error('User profile not found')
+        throw new Error("User profile not found");
       }
 
       const updateData: UserProfileUpdate = {
         ...data,
         updated_at: new Date().toISOString(),
-      }
+      };
 
       const { data: profile, error } = await supabase
-        .from('users')
+        .from("users")
         .update(updateData)
-        .eq('id', userId)
+        .eq("id", userId)
         .select()
-        .single()
+        .single();
 
       if (error) {
-        console.error('Error updating user profile:', error)
-        throw new Error(`Failed to update user profile: ${error.message}`)
+        console.error("Error updating user profile:", error);
+        throw new Error(`Failed to update user profile: ${error.message}`);
       }
 
-      return profile
+      return profile;
     } catch (error) {
-      console.error('Error updating user profile:', error)
-      throw error
+      console.error("Error updating user profile:", error);
+      throw error;
     }
   },
 
@@ -188,24 +185,22 @@ export const supabaseUserService = {
    */
   async deleteProfile(userId: string): Promise<void> {
     try {
-
       const { error } = await supabase
-        .from('users')
+        .from("users")
         .update({
           is_visible_in_community: false,
           deleted_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         })
-        .eq('id', userId)
+        .eq("id", userId);
 
       if (error) {
-        console.error('Error deleting user profile:', error)
-        throw new Error(`Failed to delete user profile: ${error.message}`)
+        console.error("Error deleting user profile:", error);
+        throw new Error(`Failed to delete user profile: ${error.message}`);
       }
-
     } catch (error) {
-      console.error('Error deleting user profile:', error)
-      throw error
+      console.error("Error deleting user profile:", error);
+      throw error;
     }
   },
 
@@ -213,26 +208,22 @@ export const supabaseUserService = {
    * Search user profiles
    * Používá helper funkci search_users vytvořenou v SQL
    */
-  async searchProfiles(
-    searchTerm: string,
-    limit = 10,
-  ): Promise<UserProfile[]> {
+  async searchProfiles(searchTerm: string, limit = 10): Promise<UserProfile[]> {
     try {
-
-      const { data: profiles, error } = await supabase.rpc('search_users', {
+      const { data: profiles, error } = await supabase.rpc("search_users", {
         search_term: searchTerm,
         result_limit: limit,
-      })
+      });
 
       if (error) {
-        console.error('Error searching profiles:', error)
-        throw new Error(`Failed to search profiles: ${error.message}`)
+        console.error("Error searching profiles:", error);
+        throw new Error(`Failed to search profiles: ${error.message}`);
       }
 
-      return profiles || []
+      return profiles || [];
     } catch (error) {
-      console.error('Error searching profiles:', error)
-      throw error
+      console.error("Error searching profiles:", error);
+      throw error;
     }
   },
 
@@ -242,23 +233,22 @@ export const supabaseUserService = {
    */
   async getPublicProfiles(limit = 20): Promise<UserProfile[]> {
     try {
-
       const { data: profiles, error } = await supabase.rpc(
-        'get_public_profiles',
+        "get_public_profiles",
         {
           result_limit: limit,
-        },
-      )
+        }
+      );
 
       if (error) {
-        console.error('Error fetching public profiles:', error)
-        throw new Error(`Failed to fetch public profiles: ${error.message}`)
+        console.error("Error fetching public profiles:", error);
+        throw new Error(`Failed to fetch public profiles: ${error.message}`);
       }
 
-      return profiles || []
+      return profiles || [];
     } catch (error) {
-      console.error('Error fetching public profiles:', error)
-      throw error
+      console.error("Error fetching public profiles:", error);
+      throw error;
     }
   },
 
@@ -267,30 +257,28 @@ export const supabaseUserService = {
    */
   async getProfileByEmail(email: string): Promise<UserProfile | null> {
     try {
-
       const { data: profile, error } = await supabase
-        .from('users')
-        .select('*')
-        .eq('email', email)
-        .is('deleted_at', null)
-        .single()
+        .from("users")
+        .select("*")
+        .eq("email", email)
+        .is("deleted_at", null)
+        .single();
 
       if (error) {
-        if (error.code === 'PGRST116') {
+        if (error.code === "PGRST116") {
           // Not found
-          return null
+          return null;
         }
-        console.error('Error fetching user profile by email:', error)
+        console.error("Error fetching user profile by email:", error);
         throw new Error(
-          `Failed to fetch user profile by email: ${error.message}`,
-        )
+          `Failed to fetch user profile by email: ${error.message}`
+        );
       }
 
-      return profile
+      return profile;
     } catch (error) {
-      console.error('Error fetching user profile by email:', error)
-      throw error
+      console.error("Error fetching user profile by email:", error);
+      throw error;
     }
   },
-}
-
+};

@@ -1,22 +1,18 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { UserService } from '@services/user/user-service';
-import { Link } from '@tanstack/react-router';
-import {
-  Languages,
-  MapPin,
-  Users,
-} from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import type { UserProfile } from '@/types/user';
-import { canAccessCommunity } from '@/utils/auth-utils';
-import GuestRestrictionBanner from '../components/common/guest-restriction-banner';
-import { MainPageLayout } from '../components/layouts/main-page-layout';
-import { CommunityPageSEO } from '../components/seo/seo-wrapper';
-import { FilterInput } from '@/components/common/filter-input';
-import { EmptyState } from '@/components/common/empty-state';
-import { ResultsGrid } from '@/components/common/results-grid';
-import type { ActiveFilter } from '@/components/common/active-filters';
+import { useAuth } from "@contexts/auth/auth-context";
+import { UserService } from "@services/user/user-service";
+import { Link } from "@tanstack/react-router";
+import { Languages, MapPin, Users } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { ActiveFilter } from "@/components/common/active-filters";
+import { EmptyState } from "@/components/common/empty-state";
+import { FilterInput } from "@/components/common/filter-input";
+import { ResultsGrid } from "@/components/common/results-grid";
+import type { UserProfile } from "@/types/user";
+import { canAccessCommunity } from "@/utils/auth-utils";
+import GuestRestrictionBanner from "../components/common/guest-restriction-banner";
+import { MainPageLayout } from "../components/layouts/main-page-layout";
+import { CommunityPageSEO } from "../components/seo/seo-wrapper";
 
 type CommunityFilters = {
   search?: string;
@@ -32,7 +28,7 @@ const CommunityPage: React.FC = () => {
   const [filteredProfiles, setFilteredProfiles] = useState<UserProfile[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<CommunityFilters>({});
   const [showFilters, setShowFilters] = useState(false);
 
@@ -60,7 +56,7 @@ const CommunityPage: React.FC = () => {
         setFilteredProfiles(result);
       } catch (e: unknown) {
         setError(
-          e instanceof Error ? e.message : t('community.error.loadFailed')
+          e instanceof Error ? e.message : t("community.error.loadFailed")
         );
       } finally {
         setLoading(false);
@@ -108,7 +104,7 @@ const CommunityPage: React.FC = () => {
   }, [profiles, searchQuery, filters]);
 
   const clearFilters = () => {
-    setSearchQuery('');
+    setSearchQuery("");
     setFilters({});
   };
 
@@ -121,15 +117,15 @@ const CommunityPage: React.FC = () => {
 
     if (searchQuery.trim()) {
       result.push({
-        label: t('common.search', 'Search'),
+        label: t("common.search", "Search"),
         value: searchQuery,
-        onRemove: () => setSearchQuery(''),
+        onRemove: () => setSearchQuery(""),
       });
     }
 
     if (filters.location) {
       result.push({
-        label: t('community.filters.location', 'Location'),
+        label: t("community.filters.location", "Location"),
         value: filters.location,
         onRemove: () =>
           setFilters((prev) => {
@@ -141,8 +137,8 @@ const CommunityPage: React.FC = () => {
 
     if (filters.languages && filters.languages.length > 0) {
       result.push({
-        label: t('community.filters.languages', 'Languages'),
-        value: filters.languages.join(', '),
+        label: t("community.filters.languages", "Languages"),
+        value: filters.languages.join(", "),
         onRemove: () =>
           setFilters((prev) => {
             const { languages, ...rest } = prev;
@@ -159,14 +155,14 @@ const CommunityPage: React.FC = () => {
     return (
       <CommunityPageSEO>
         <MainPageLayout
-          title={t('community.seo.title')}
-          description={t('community.seo.description')}
+          description={t("community.seo.description")}
+          title={t("community.seo.title")}
           usePageLayout={true}
         >
           <GuestRestrictionBanner
             actionType="both"
-            message={t('community.restriction.message')}
-            title={t('community.restriction.title')}
+            message={t("community.restriction.message")}
+            title={t("community.restriction.title")}
           />
         </MainPageLayout>
       </CommunityPageSEO>
@@ -177,7 +173,7 @@ const CommunityPage: React.FC = () => {
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       <FilterInput
         id="location-filter"
-        label={t('community.filters.location', 'Location')}
+        label={t("community.filters.location", "Location")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
@@ -185,23 +181,23 @@ const CommunityPage: React.FC = () => {
           }))
         }
         placeholder="e.g. Prague"
-        value={filters.location || ''}
+        value={filters.location || ""}
       />
 
       <FilterInput
         id="languages-filter"
-        label={t('community.filters.languages', 'Languages')}
+        label={t("community.filters.languages", "Languages")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
             languages: value
-              .split(',')
+              .split(",")
               .map((l) => l.trim())
               .filter(Boolean),
           }))
         }
         placeholder="e.g. English, Czech"
-        value={filters.languages?.join(', ') || ''}
+        value={filters.languages?.join(", ") || ""}
       />
     </div>
   );
@@ -209,26 +205,29 @@ const CommunityPage: React.FC = () => {
   return (
     <CommunityPageSEO>
       <MainPageLayout
-        title={t('community.title', 'Traveler Community')}
+        activeFilters={activeFilters}
         description={t(
-          'community.description',
-          'Connect with fellow travelers from around the world'
+          "community.description",
+          "Connect with fellow travelers from around the world"
         )}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        searchPlaceholder={t('community.search.placeholder', 'Search travelers...')}
-        showFilters={showFilters}
-        onToggleFilters={() => setShowFilters(!showFilters)}
+        error={error}
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
+        loading={loading}
         onClearFilters={clearFilters}
-        activeFilters={activeFilters}
+        onSearchChange={setSearchQuery}
+        onToggleFilters={() => setShowFilters(!showFilters)}
         resultsCount={filteredProfiles.length}
-        resultsLabel={t('community.results', 'Showing {{count}} travelers', {
+        resultsLabel={t("community.results", "Showing {{count}} travelers", {
           count: filteredProfiles.length,
         })}
-        loading={loading}
-        error={error}
+        searchPlaceholder={t(
+          "community.search.placeholder",
+          "Search travelers..."
+        )}
+        searchQuery={searchQuery}
+        showFilters={showFilters}
+        title={t("community.title", "Traveler Community")}
         usePageLayout={true}
       >
         <ResultsGrid>
@@ -252,7 +251,7 @@ const CommunityPage: React.FC = () => {
                       />
                     ) : (
                       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
-                        {(profile.display_name || profile.email || '?')
+                        {(profile.display_name || profile.email || "?")
                           .charAt(0)
                           .toUpperCase()}
                       </div>
@@ -276,39 +275,40 @@ const CommunityPage: React.FC = () => {
                     </p>
                   )}
 
-                  {profile.profile_data?.languages && profile.profile_data?.languages.length > 0 && (
-                    <div className="mt-auto pt-3">
-                      <div className="mb-1 flex items-center gap-1 text-primary-600 text-xs">
-                        <Languages className="h-3 w-3" />
-                        <span>Languages:</span>
-                      </div>
-                      <div className="text-primary-600 text-xs">
-                        {profile.profile_data?.languages
-                          .slice(0, MAX_LANGUAGES_TO_DISPLAY)
-                          .join(' • ')}
-                        {profile.profile_data?.languages.length >
-                          MAX_LANGUAGES_TO_DISPLAY && (
+                  {profile.profile_data?.languages &&
+                    profile.profile_data?.languages.length > 0 && (
+                      <div className="mt-auto pt-3">
+                        <div className="mb-1 flex items-center gap-1 text-primary-600 text-xs">
+                          <Languages className="h-3 w-3" />
+                          <span>Languages:</span>
+                        </div>
+                        <div className="text-primary-600 text-xs">
+                          {profile.profile_data?.languages
+                            .slice(0, MAX_LANGUAGES_TO_DISPLAY)
+                            .join(" • ")}
+                          {profile.profile_data?.languages.length >
+                            MAX_LANGUAGES_TO_DISPLAY && (
                             <span className="text-primary-400">
-                              {' '}
+                              {" "}
                               +
                               {profile.profile_data?.languages.length -
                                 MAX_LANGUAGES_TO_DISPLAY}
                             </span>
                           )}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                 </div>
               </Link>
             ))
           ) : (
             <EmptyState
               description={t(
-                'community.noResults.description',
-                'Try adjusting your filters or search term'
+                "community.noResults.description",
+                "Try adjusting your filters or search term"
               )}
               icon={Users}
-              title={t('community.noResults.title', 'No travelers found')}
+              title={t("community.noResults.title", "No travelers found")}
             />
           )}
         </ResultsGrid>
@@ -318,4 +318,3 @@ const CommunityPage: React.FC = () => {
 };
 
 export default CommunityPage;
-

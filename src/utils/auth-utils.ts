@@ -1,13 +1,13 @@
-import type { User } from '@supabase/supabase-js'
-import type { UserProfile, UserRole } from '@/types/user'
+import type { User } from "@supabase/supabase-js";
+import type { UserProfile, UserRole } from "@/types/user";
 
 /**
  * Role checking utilities for authorization
  */
 export class AuthorizationError extends Error {
-  constructor(message = 'Insufficient permissions') {
+  constructor(message = "Insufficient permissions") {
     super(message);
-    this.name = 'AuthorizationError';
+    this.name = "AuthorizationError";
   }
 }
 
@@ -23,7 +23,7 @@ export const hasRole = (
   }
 
   // ADMIN has access to everything
-  if (userProfile.role === 'ADMIN') {
+  if (userProfile.role === "ADMIN") {
     return true;
   }
 
@@ -42,7 +42,7 @@ export const hasAnyRole = (
   }
 
   // ADMIN has access to everything
-  if (userProfile.role === 'ADMIN') {
+  if (userProfile.role === "ADMIN") {
     return true;
   }
 
@@ -69,23 +69,21 @@ export const requireAnyRole = (
   roles: UserRole[]
 ): void => {
   if (!hasAnyRole(userProfile, roles)) {
-    throw new AuthorizationError(`One of roles [${roles.join(', ')}] required`);
+    throw new AuthorizationError(`One of roles [${roles.join(", ")}] required`);
   }
 };
 
 /**
  * Check if user is authenticated
  */
-export const isAuthenticated = (user: User | null): boolean => {
-  return user !== null;
-};
+export const isAuthenticated = (user: User | null): boolean => user !== null;
 
 /**
  * Require user to be authenticated
  */
 export const requireAuthentication = (user: User | null): void => {
   if (!isAuthenticated(user)) {
-    throw new AuthorizationError('Authentication required');
+    throw new AuthorizationError("Authentication required");
   }
 };
 
@@ -95,14 +93,14 @@ export const requireAuthentication = (user: User | null): void => {
  */
 export const canViewContent = (
   user: User | null,
-  contentType: 'jobs' | 'vehicles' | 'community' | 'feedback' | 'travel'
+  contentType: "jobs" | "vehicles" | "community" | "feedback" | "travel"
 ): boolean => {
   // Unauthenticated users can only view jobs, vehicles, and travel
   if (!isAuthenticated(user)) {
     return (
-      contentType === 'jobs' ||
-      contentType === 'vehicles' ||
-      contentType === 'travel'
+      contentType === "jobs" ||
+      contentType === "vehicles" ||
+      contentType === "travel"
     );
   }
 
@@ -122,54 +120,45 @@ export const canAccessTravel = (): boolean => {
  * Check if user can create travel plans
  * Only authenticated users can create travel plans
  */
-export const canCreateTravel = (user: User | null): boolean => {
-  return isAuthenticated(user);
-};
+export const canCreateTravel = (user: User | null): boolean =>
+  isAuthenticated(user);
 
 /**
  * Check if user can interact with content
  * Unauthenticated users cannot interact
  */
-export const canInteract = (user: User | null): boolean => {
-  return isAuthenticated(user);
-};
+export const canInteract = (user: User | null): boolean =>
+  isAuthenticated(user);
 
 /**
  * Check if user can create content
  * Unauthenticated users cannot create anything
  */
-export const canCreate = (user: User | null): boolean => {
-  return isAuthenticated(user);
-};
+export const canCreate = (user: User | null): boolean => isAuthenticated(user);
 
 /**
  * Check if user can respond to content
  * Unauthenticated users cannot respond
  */
-export const canRespond = (user: User | null): boolean => {
-  return isAuthenticated(user);
-};
+export const canRespond = (user: User | null): boolean => isAuthenticated(user);
 
 /**
  * Check if user can access community features
  * Unauthenticated users cannot access community
  */
-export const canAccessCommunity = (user: User | null): boolean => {
-  return isAuthenticated(user);
-};
+export const canAccessCommunity = (user: User | null): boolean =>
+  isAuthenticated(user);
 
 /**
  * Check if user can submit feedback
  * Unauthenticated users cannot submit feedback
  */
-export const canSubmitFeedback = (user: User | null): boolean => {
-  return isAuthenticated(user);
-};
+export const canSubmitFeedback = (user: User | null): boolean =>
+  isAuthenticated(user);
 
 /**
  * Check if user can access messenger/messages
  * Unauthenticated users cannot access messages
  */
-export const canAccessMessenger = (user: User | null): boolean => {
-  return isAuthenticated(user);
-};
+export const canAccessMessenger = (user: User | null): boolean =>
+  isAuthenticated(user);

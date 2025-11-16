@@ -1,61 +1,65 @@
-import { supabase } from '@/settings/supabase'
-import type { 
-  Group, 
-  GroupWithDetails,
+import { supabase } from "@/settings/supabase";
+import type {
   CreateGroupData,
+  Group,
+  GroupQueryOptions,
+  GroupWithDetails,
   UpdateGroupData,
-  GroupQueryOptions
-} from '@/types/groups'
+} from "@/types/groups";
 
 export class GroupsService {
   /**
    * Get all groups with optional filtering
    */
-  static async getGroups(options?: GroupQueryOptions): Promise<GroupWithDetails[]> {
-    let query = supabase
-      .from('groups')
-      .select(`
+  static async getGroups(
+    options?: GroupQueryOptions
+  ): Promise<GroupWithDetails[]> {
+    let query = supabase.from("groups").select(`
         *,
         group_members(count),
         group_invitations(count)
-      `)
+      `);
 
     if (options?.filters) {
-      const { filters } = options
-      
+      const { filters } = options;
+
       if (filters.status) {
-        query = query.eq('status', filters.status)
+        query = query.eq("status", filters.status);
       }
-      
+
       if (filters.is_public !== undefined) {
-        query = query.eq('is_public', filters.is_public)
+        query = query.eq("is_public", filters.is_public);
       }
-      
+
       if (filters.search) {
-        query = query.or(`name.ilike.%${filters.search}%,description.ilike.%${filters.search}%`)
+        query = query.or(
+          `name.ilike.%${filters.search}%,description.ilike.%${filters.search}%`
+        );
       }
-      
+
       if (filters.member_id) {
-        query = query.eq('group_members.user_id', filters.member_id)
+        query = query.eq("group_members.user_id", filters.member_id);
       }
     }
 
     if (options?.sort) {
-      query = query.order(options.sort.by, { ascending: options.sort.order === 'asc' })
+      query = query.order(options.sort.by, {
+        ascending: options.sort.order === "asc",
+      });
     }
 
     if (options?.pagination) {
-      const { limit, offset } = options.pagination
-      query = query.range(offset, offset + limit - 1)
+      const { limit, offset } = options.pagination;
+      query = query.range(offset, offset + limit - 1);
     }
 
-    const { data, error } = await query
+    const { data, error } = await query;
 
     if (error) {
-      throw new Error(`Failed to fetch groups: ${error.message}`)
+      throw new Error(`Failed to fetch groups: ${error.message}`);
     }
 
-    return data || []
+    return data || [];
   }
 
   /**
@@ -63,101 +67,106 @@ export class GroupsService {
    */
   static async getGroupById(id: string): Promise<GroupWithDetails | null> {
     const { data, error } = await supabase
-      .from('groups')
+      .from("groups")
       .select(`
         *,
         group_members(*),
         group_invitations(*)
       `)
-      .eq('id', id)
-      .single()
+      .eq("id", id)
+      .single();
 
     if (error) {
-      if (error.code === 'PGRST116') {
-        return null
+      if (error.code === "PGRST116") {
+        return null;
       }
-      throw new Error(`Failed to fetch group: ${error.message}`)
+      throw new Error(`Failed to fetch group: ${error.message}`);
     }
 
-    return data
+    return data;
   }
 
   /**
    * Create a new group
    */
-  static async createGroup(groupData: CreateGroupData, ownerId: string): Promise<Group> {
+  static async createGroup(
+    groupData: CreateGroupData,
+    ownerId: string
+  ): Promise<Group> {
     const { data, error } = await supabase
-      .from('groups')
+      .from("groups")
       .insert({
         ...groupData,
         owner_id: ownerId,
-        status: 'active',
+        status: "active",
         created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
+        updated_at: new Date().toISOString(),
       })
       .select()
-      .single()
+      .single();
 
     if (error) {
-      throw new Error(`Failed to create group: ${error.message}`)
+      throw new Error(`Failed to create group: ${error.message}`);
     }
 
     // Add owner as admin member
-    await this.addMember(data.id, ownerId, 'admin')
+    await GroupsService.addMember(data.id, ownerId, "admin");
 
-    return data
+    return data;
   }
 
   /**
    * Update a group
    */
-  static async updateGroup(id: string, updates: UpdateGroupData): Promise<Group> {
+  static async updateGroup(
+    id: string,
+    updates: UpdateGroupData
+  ): Promise<Group> {
     const { data, error } = await supabase
-      .from('groups')
+      .from("groups")
       .update({
         ...updates,
-        updated_at: new Date().toISOString()
+        updated_at: new Date().toISOString(),
       })
-      .eq('id', id)
+      .eq("id", id)
       .select()
-      .single()
+      .single();
 
     if (error) {
-      throw new Error(`Failed to update group: ${error.message}`)
+      throw new Error(`Failed to update group: ${error.message}`);
     }
 
-    return data
+    return data;
   }
 
   /**
    * Delete a group
    */
   static async deleteGroup(id: string): Promise<void> {
-    const { error } = await supabase
-      .from('groups')
-      .delete()
-      .eq('id', id)
+    const { error } = await supabase.from("groups").delete().eq("id", id);
 
     if (error) {
-      throw new Error(`Failed to delete group: ${error.message}`)
+      throw new Error(`Failed to delete group: ${error.message}`);
     }
   }
 
   /**
    * Add a member to a group
    */
-  static async addMember(groupId: string, userId: string, role: string = 'member'): Promise<void> {
-    const { error } = await supabase
-      .from('group_members')
-      .insert({
-        group_id: groupId,
-        user_id: userId,
-        role,
-        joined_at: new Date().toISOString()
-      })
+  static async addMember(
+    groupId: string,
+    userId: string,
+    role = "member"
+  ): Promise<void> {
+    const { error } = await supabase.from("group_members").insert({
+      group_id: groupId,
+      user_id: userId,
+      role,
+      joined_at: new Date().toISOString(),
+    });
 
     if (error) {
-      throw new Error(`Failed to add member: ${error.message}`)
+      throw new Error(`Failed to add member: ${error.message}`);
     }
   }
 
@@ -166,28 +175,32 @@ export class GroupsService {
    */
   static async removeMember(groupId: string, userId: string): Promise<void> {
     const { error } = await supabase
-      .from('group_members')
+      .from("group_members")
       .delete()
-      .eq('group_id', groupId)
-      .eq('user_id', userId)
+      .eq("group_id", groupId)
+      .eq("user_id", userId);
 
     if (error) {
-      throw new Error(`Failed to remove member: ${error.message}`)
+      throw new Error(`Failed to remove member: ${error.message}`);
     }
   }
 
   /**
    * Update member role
    */
-  static async updateMemberRole(groupId: string, userId: string, role: string): Promise<void> {
+  static async updateMemberRole(
+    groupId: string,
+    userId: string,
+    role: string
+  ): Promise<void> {
     const { error } = await supabase
-      .from('group_members')
+      .from("group_members")
       .update({ role })
-      .eq('group_id', groupId)
-      .eq('user_id', userId)
+      .eq("group_id", groupId)
+      .eq("user_id", userId);
 
     if (error) {
-      throw new Error(`Failed to update member role: ${error.message}`)
+      throw new Error(`Failed to update member role: ${error.message}`);
     }
   }
 
@@ -196,20 +209,20 @@ export class GroupsService {
    */
   static async getUserGroups(userId: string): Promise<GroupWithDetails[]> {
     const { data, error } = await supabase
-      .from('group_members')
+      .from("group_members")
       .select(`
         groups(*,
           group_members(count),
           group_invitations(count)
         )
       `)
-      .eq('user_id', userId)
+      .eq("user_id", userId);
 
     if (error) {
-      throw new Error(`Failed to fetch user groups: ${error.message}`)
+      throw new Error(`Failed to fetch user groups: ${error.message}`);
     }
 
-    return data?.map(item => item.groups).filter(Boolean) || []
+    return data?.map((item) => item.groups).filter(Boolean) || [];
   }
 
   /**
@@ -217,17 +230,17 @@ export class GroupsService {
    */
   static async isMember(groupId: string, userId: string): Promise<boolean> {
     const { data, error } = await supabase
-      .from('group_members')
-      .select('id')
-      .eq('group_id', groupId)
-      .eq('user_id', userId)
-      .single()
+      .from("group_members")
+      .select("id")
+      .eq("group_id", groupId)
+      .eq("user_id", userId)
+      .single();
 
-    if (error && error.code !== 'PGRST116') {
-      throw new Error(`Failed to check membership: ${error.message}`)
+    if (error && error.code !== "PGRST116") {
+      throw new Error(`Failed to check membership: ${error.message}`);
     }
 
-    return !!data
+    return !!data;
   }
 
   /**
@@ -235,17 +248,17 @@ export class GroupsService {
    */
   static async getGroupMembers(groupId: string): Promise<any[]> {
     const { data, error } = await supabase
-      .from('group_members')
+      .from("group_members")
       .select(`
         *,
         users(id, name, email, profile_picture)
       `)
-      .eq('group_id', groupId)
+      .eq("group_id", groupId);
 
     if (error) {
-      throw new Error(`Failed to fetch group members: ${error.message}`)
+      throw new Error(`Failed to fetch group members: ${error.message}`);
     }
 
-    return data || []
+    return data || [];
   }
 }

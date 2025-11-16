@@ -1,50 +1,57 @@
-import React from 'react';
-import { cn } from '@/lib/utils';
+import React from "react";
+import { cn } from "@/lib/utils";
 
 /**
  * Surface component for consistent background and shadow styling
  * Replaces repeated "bg-white rounded-lg shadow" patterns
  */
 
-interface SurfaceProps extends React.ComponentProps<'div'> {
-  variant?: 'default' | 'elevated' | 'outlined' | 'ghost';
+interface SurfaceProps extends React.ComponentProps<"div"> {
+  variant?: "default" | "elevated" | "outlined" | "ghost";
   hover?: boolean;
-  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+  padding?: "none" | "sm" | "md" | "lg" | "xl";
 }
 
 const surfaceVariants = {
-  default: 'bg-white rounded-lg shadow',
-  elevated: 'bg-white rounded-lg shadow-md',
-  outlined: 'bg-white rounded-lg border border-gray-200',
-  ghost: 'bg-white rounded-lg',
+  default: "bg-white rounded-lg shadow",
+  elevated: "bg-white rounded-lg shadow-md",
+  outlined: "bg-white rounded-lg border border-gray-200",
+  ghost: "bg-white rounded-lg",
 };
 
 const surfacePadding = {
-  none: '',
-  sm: 'p-3',
-  md: 'p-4',
-  lg: 'p-6',
-  xl: 'p-8',
+  none: "",
+  sm: "p-3",
+  md: "p-4",
+  lg: "p-6",
+  xl: "p-8",
 };
 
 const Surface = React.forwardRef<HTMLDivElement, SurfaceProps>(
-  ({ className, variant = 'default', hover = false, padding = 'none', ...props }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          surfaceVariants[variant],
-          hover && 'hover:shadow-lg transition-shadow cursor-pointer',
-          surfacePadding[padding],
-          className
-        )}
-        {...props}
-      />
-    );
-  }
+  (
+    {
+      className,
+      variant = "default",
+      hover = false,
+      padding = "none",
+      ...props
+    },
+    ref
+  ) => (
+    <div
+      className={cn(
+        surfaceVariants[variant],
+        hover && "cursor-pointer transition-shadow hover:shadow-lg",
+        surfacePadding[padding],
+        className
+      )}
+      ref={ref}
+      {...props}
+    />
+  )
 );
 
-Surface.displayName = 'Surface';
+Surface.displayName = "Surface";
 
 export { Surface, surfaceVariants, surfacePadding };
 export type { SurfaceProps };

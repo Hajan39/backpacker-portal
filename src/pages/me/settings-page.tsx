@@ -1,10 +1,14 @@
-import { useState, useCallback, useEffect } from 'react';
-import { showSuccess, showError } from '@/utils/toast';
-import { settingsService, type UserNotifications, type UserPrivacy } from '@services/settings/settings-service';
-import { PageLayout } from '@/components/common/page-layout';
-import { useAppForm } from '@/components/forms/form-context';
-import { SettingsPageSEO } from '@/components/seo/seo-wrapper';
-import { Button } from '@/components/ui/button';
+import {
+  settingsService,
+  type UserNotifications,
+  type UserPrivacy,
+} from "@services/settings/settings-service";
+import { useCallback, useEffect, useState } from "react";
+import { PageLayout } from "@/components/common/page-layout";
+import { useAppForm } from "@/components/forms/form-context";
+import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
+import { Button } from "@/components/ui/button";
+import { showError, showSuccess } from "@/utils/toast";
 
 const SettingsPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
@@ -17,12 +21,13 @@ const SettingsPage: React.FC = () => {
   };
 
   const defaultPrivacy: UserPrivacy = {
-    profileVisibility: 'public',
+    profileVisibility: "public",
     showEmail: false,
     showLocation: true,
   };
 
-  const [notifications, setNotifications] = useState<UserNotifications>(defaultNotifications);
+  const [notifications, setNotifications] =
+    useState<UserNotifications>(defaultNotifications);
 
   const [privacy, setPrivacy] = useState<UserPrivacy>(defaultPrivacy);
 
@@ -36,8 +41,8 @@ const SettingsPage: React.FC = () => {
           setPrivacy(settings.privacy || defaultPrivacy);
         }
       } catch (error) {
-        console.error('Failed to load settings:', error);
-        showError('Failed to load settings. Using defaults.');
+        console.error("Failed to load settings:", error);
+        showError("Failed to load settings. Using defaults.");
       } finally {
         setLoading(false);
       }
@@ -86,7 +91,7 @@ const SettingsPage: React.FC = () => {
       });
 
       if (!validation.isValid) {
-        showError('Invalid settings: ' + validation.errors.join(', '));
+        showError("Invalid settings: " + validation.errors.join(", "));
         return;
       }
 
@@ -96,13 +101,13 @@ const SettingsPage: React.FC = () => {
         privacy,
       });
 
-      showSuccess('Settings saved successfully!');
+      showSuccess("Settings saved successfully!");
     } catch (error) {
-      console.error('Failed to save settings:', error);
+      console.error("Failed to save settings:", error);
       showError(
         error instanceof Error
           ? error.message
-          : 'Failed to save settings. Please try again.'
+          : "Failed to save settings. Please try again."
       );
     } finally {
       setSaving(false);
@@ -133,7 +138,7 @@ const SettingsPage: React.FC = () => {
                     <input
                       checked={notifications.email}
                       className="peer sr-only"
-                      onChange={() => handleNotificationChange('email')}
+                      onChange={() => handleNotificationChange("email")}
                       type="checkbox"
                     />
                     <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
@@ -153,7 +158,7 @@ const SettingsPage: React.FC = () => {
                     <input
                       checked={notifications.push}
                       className="peer sr-only"
-                      onChange={() => handleNotificationChange('push')}
+                      onChange={() => handleNotificationChange("push")}
                       type="checkbox"
                     />
                     <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
@@ -173,7 +178,7 @@ const SettingsPage: React.FC = () => {
                     <input
                       checked={notifications.marketing}
                       className="peer sr-only"
-                      onChange={() => handleNotificationChange('marketing')}
+                      onChange={() => handleNotificationChange("marketing")}
                       type="checkbox"
                     />
                     <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
@@ -194,9 +199,9 @@ const SettingsPage: React.FC = () => {
                       label="Profile Visibility"
                       name="profileVisibility"
                       options={[
-                        { value: 'public', label: 'Public' },
-                        { value: 'friends', label: 'Friends Only' },
-                        { value: 'private', label: 'Private' },
+                        { value: "public", label: "Public" },
+                        { value: "friends", label: "Friends Only" },
+                        { value: "private", label: "Private" },
                       ]}
                     />
                   )}
@@ -216,7 +221,7 @@ const SettingsPage: React.FC = () => {
                       checked={privacy.showEmail}
                       className="peer sr-only"
                       onChange={() =>
-                        handlePrivacyChange('showEmail', !privacy.showEmail)
+                        handlePrivacyChange("showEmail", !privacy.showEmail)
                       }
                       type="checkbox"
                     />
@@ -237,7 +242,7 @@ const SettingsPage: React.FC = () => {
                       className="peer sr-only"
                       onChange={() =>
                         handlePrivacyChange(
-                          'showLocation',
+                          "showLocation",
                           !privacy.showLocation
                         )
                       }
@@ -252,11 +257,11 @@ const SettingsPage: React.FC = () => {
             {/* Save Button */}
             <div className="flex justify-end">
               <Button
+                disabled={saving || loading}
                 onClick={handleSaveSettings}
                 size="lg"
-                disabled={saving || loading}
               >
-                {saving ? 'Saving...' : 'Save Settings'}
+                {saving ? "Saving..." : "Save Settings"}
               </Button>
             </div>
           </div>
@@ -267,4 +272,3 @@ const SettingsPage: React.FC = () => {
 };
 
 export default SettingsPage;
-

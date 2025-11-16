@@ -1,11 +1,11 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { useMessages } from '@contexts/messages/messages-context';
-import EmailVerificationBanner from '@forms/auth/email-verification-banner';
-import ForgotPasswordForm from '@forms/auth/forgot-password-form';
-import LoginForm from '@forms/auth/login-form';
-import RegisterForm from '@forms/auth/register-form';
-import { Link } from '@tanstack/react-router';
-import { Button } from '@ui/button';
+import { useAuth } from "@contexts/auth/auth-context";
+import { useMessages } from "@contexts/messages/messages-context";
+import EmailVerificationBanner from "@forms/auth/email-verification-banner";
+import ForgotPasswordForm from "@forms/auth/forgot-password-form";
+import LoginForm from "@forms/auth/login-form";
+import RegisterForm from "@forms/auth/register-form";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@ui/button";
 import {
   Briefcase,
   Globe,
@@ -17,15 +17,15 @@ import {
   User,
   UserPlus,
   X,
-} from 'lucide-react';
-import type React from 'react';
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { canAccessMessenger } from '@/utils/auth-utils';
-import { getUserDisplayName } from '@/utils/user-utils';
-import LanguageModal from './language-modal';
-import Navigation from './navigation';
-import NotificationsBell from './notifications-bell';
+} from "lucide-react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { canAccessMessenger } from "@/utils/auth-utils";
+import { getUserDisplayName } from "@/utils/user-utils";
+import LanguageModal from "./language-modal";
+import Navigation from "./navigation";
+import NotificationsBell from "./notifications-bell";
 
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -33,8 +33,8 @@ const Header: React.FC = () => {
   const { unreadCount } = useMessages();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState<
-    'login' | 'register' | 'forgot-password'
-  >('login');
+    "login" | "register" | "forgot-password"
+  >("login");
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showLanguageModal, setShowLanguageModal] = useState(false);
@@ -51,15 +51,15 @@ const Header: React.FC = () => {
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
   };
 
-  const openAuthModal = (mode: 'login' | 'register' | 'forgot-password') => {
+  const openAuthModal = (mode: "login" | "register" | "forgot-password") => {
     setAuthMode(mode);
     setShowAuthModal(true);
   };
@@ -67,11 +67,11 @@ const Header: React.FC = () => {
   const closeAuthModal = () => {
     setShowAuthModal(false);
     // Reset to login mode when closing
-    setAuthMode('login');
+    setAuthMode("login");
   };
 
   const handleBackToLogin = () => {
-    setAuthMode('login');
+    setAuthMode("login");
   };
 
   const handleLogout = async () => {
@@ -89,21 +89,24 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-md backdrop-blur-sm">
+      <header className="sticky top-0 z-50 border-gray-200 border-b bg-white shadow-md backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Left: Logo and Brand */}
             <div className="flex items-center">
-              <Link className="flex items-center gap-2 sm:gap-3 group" to="/">
+              <Link className="group flex items-center gap-2 sm:gap-3" to="/">
                 <img
                   alt="BackpackerPortal logo"
-                  className="h-8 w-8 rounded-md shadow-lg sm:h-9 sm:w-9 transition-transform group-hover:scale-110"
+                  className="h-8 w-8 rounded-md shadow-lg transition-transform group-hover:scale-110 sm:h-9 sm:w-9"
                   height={32}
                   src="/favicon.png"
                   width={32}
                 />
-                <span className="font-bold text-lg bg-gradient-to-r from-blue-600 via-teal-500 to-green-500 bg-clip-text text-transparent sm:text-xl">
-                  {t('brand.name')}
+                <span
+                  className="bg-gradient-to-r from-primary-800 via-primary-700 to-secondary-600 bg-clip-text font-bold text-lg text-transparent sm:text-xl"
+                  style={{ fontFamily: "'Dancing Script', cursive" }}
+                >
+                  {t("brand.name")}
                 </span>
               </Link>
             </div>
@@ -118,14 +121,14 @@ const Header: React.FC = () => {
               {/* Mobile Only: Messages */}
               {currentUser && canAccessMessenger(currentUser) && (
                 <Link
+                  aria-label="Messages"
                   className="relative inline-flex items-center md:hidden"
                   to="/me/messages"
-                  aria-label="Messages"
                 >
-                  <MessageCircle className="h-6 w-6 text-gray-600 hover:text-blue-600 transition-colors" />
+                  <MessageCircle className="h-6 w-6 text-gray-600 transition-colors hover:text-blue-600" />
                   {unreadCount > 0 && (
-                    <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 text-white text-xs font-bold">
-                      {unreadCount > 99 ? '99+' : unreadCount}
+                    <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                      {unreadCount > 99 ? "99+" : unreadCount}
                     </span>
                   )}
                 </Link>
@@ -136,44 +139,62 @@ const Header: React.FC = () => {
                 {currentUser && <NotificationsBell />}
                 {currentUser && canAccessMessenger(currentUser) && (
                   <Link
+                    aria-label="Messages"
                     className="relative inline-flex items-center"
                     to="/me/messages"
-                    aria-label="Messages"
                   >
-                    <MessageCircle className="h-6 w-6 text-gray-600 hover:text-blue-600 transition-colors" />
+                    <MessageCircle className="h-6 w-6 text-gray-600 transition-colors hover:text-blue-600" />
                     {unreadCount > 0 && (
-                      <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 text-white text-xs font-bold">
-                        {unreadCount > 99 ? '99+' : unreadCount}
+                      <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                        {unreadCount > 99 ? "99+" : unreadCount}
                       </span>
                     )}
                   </Link>
                 )}
                 {/* Language Switcher */}
                 <button
-                  onClick={() => setShowLanguageModal(true)}
-                  className="group relative flex items-center space-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                   aria-label="Language selector"
+                  className="group relative flex items-center space-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  onClick={() => setShowLanguageModal(true)}
                 >
                   <div className="flex items-center space-x-2">
                     <span className="text-lg transition-transform duration-200 group-hover:scale-110">
-                      {i18n.language === 'en' ? '🇬🇧' :
-                        i18n.language === 'cs' ? '🇨🇿' :
-                          i18n.language === 'es' ? '🇪🇸' :
-                            i18n.language === 'de' ? '🇩🇪' :
-                              i18n.language === 'fr' ? '🇫🇷' :
-                                i18n.language === 'it' ? '🇮🇹' :
-                                  i18n.language === 'pt' ? '🇵🇹' :
-                                    i18n.language === 'pl' ? '🇵🇱' : '🌐'}
+                      {i18n.language === "en"
+                        ? "🇬🇧"
+                        : i18n.language === "cs"
+                          ? "🇨🇿"
+                          : i18n.language === "es"
+                            ? "🇪🇸"
+                            : i18n.language === "de"
+                              ? "🇩🇪"
+                              : i18n.language === "fr"
+                                ? "🇫🇷"
+                                : i18n.language === "it"
+                                  ? "🇮🇹"
+                                  : i18n.language === "pt"
+                                    ? "🇵🇹"
+                                    : i18n.language === "pl"
+                                      ? "🇵🇱"
+                                      : "🌐"}
                     </span>
                     <span className="hidden font-medium text-gray-700 sm:inline">
-                      {i18n.language === 'en' ? 'EN' :
-                        i18n.language === 'cs' ? 'CS' :
-                          i18n.language === 'es' ? 'ES' :
-                            i18n.language === 'de' ? 'DE' :
-                              i18n.language === 'fr' ? 'FR' :
-                                i18n.language === 'it' ? 'IT' :
-                                  i18n.language === 'pt' ? 'PT' :
-                                    i18n.language === 'pl' ? 'PL' : 'LANG'}
+                      {i18n.language === "en"
+                        ? "EN"
+                        : i18n.language === "cs"
+                          ? "CS"
+                          : i18n.language === "es"
+                            ? "ES"
+                            : i18n.language === "de"
+                              ? "DE"
+                              : i18n.language === "fr"
+                                ? "FR"
+                                : i18n.language === "it"
+                                  ? "IT"
+                                  : i18n.language === "pt"
+                                    ? "PT"
+                                    : i18n.language === "pl"
+                                      ? "PL"
+                                      : "LANG"}
                     </span>
                     <Globe className="h-3 w-3 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
                   </div>
@@ -191,19 +212,21 @@ const Header: React.FC = () => {
                       {currentUser.user_metadata?.avatar_url ? (
                         <img
                           alt="User avatar"
-                          className="h-8 w-8 rounded-full ring-1 ring-primary-300 object-cover"
+                          className="h-8 w-8 rounded-full object-cover ring-1 ring-primary-300"
                           src={currentUser.user_metadata.avatar_url}
                         />
                       ) : (
                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-200 ring-1 ring-primary-300">
                           <span className="font-medium text-primary-800 text-xs">
-                            {getUserDisplayName(currentUser)?.charAt(0).toUpperCase() ||
+                            {getUserDisplayName(currentUser)
+                              ?.charAt(0)
+                              .toUpperCase() ||
                               currentUser.email?.charAt(0).toUpperCase()}
                           </span>
                         </div>
                       )}
                       <svg
-                        className={`h-4 w-4 transition-transform ${showUserMenu ? 'rotate-180' : ''}`}
+                        className={`h-4 w-4 transition-transform ${showUserMenu ? "rotate-180" : ""}`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -220,10 +243,11 @@ const Header: React.FC = () => {
 
                     {/* User Dropdown Menu */}
                     {showUserMenu && (
-                      <div className="absolute top-full right-0 z-[100] mt-2 w-56 rounded-md bg-white py-1 shadow-xl ring-1 ring-black ring-opacity-5 border border-gray-200">
+                      <div className="absolute top-full right-0 z-[100] mt-2 w-56 rounded-md border border-gray-200 bg-white py-1 shadow-xl ring-1 ring-black ring-opacity-5">
                         <div className="border-gray-100 border-b px-4 py-3">
                           <p className="font-medium text-gray-900 text-sm">
-                            {getUserDisplayName(currentUser) || t('user.profile')}
+                            {getUserDisplayName(currentUser) ||
+                              t("user.profile")}
                           </p>
                           <p className="truncate text-gray-500 text-sm">
                             {currentUser.email}
@@ -250,7 +274,7 @@ const Header: React.FC = () => {
                                 strokeWidth={2}
                               />
                             </svg>
-                            <span>{t('user.myProfile')}</span>
+                            <span>{t("user.myProfile")}</span>
                           </div>
                         </Link>
                         <Link
@@ -273,7 +297,7 @@ const Header: React.FC = () => {
                                 strokeWidth={2}
                               />
                             </svg>
-                            <span>{t('jobs.my.menu', 'My job offers')}</span>
+                            <span>{t("jobs.my.menu", "My job offers")}</span>
                           </div>
                         </Link>
 
@@ -298,7 +322,7 @@ const Header: React.FC = () => {
                               />
                             </svg>
                             <span>
-                              {t('navigation.myListings', 'My listings')}
+                              {t("navigation.myListings", "My listings")}
                             </span>
                           </div>
                         </Link>
@@ -324,7 +348,7 @@ const Header: React.FC = () => {
                               />
                             </svg>
                             <span>
-                              {t('navigation.myTravelPlans', 'My travel plans')}
+                              {t("navigation.myTravelPlans", "My travel plans")}
                             </span>
                           </div>
                         </Link>
@@ -355,7 +379,7 @@ const Header: React.FC = () => {
                                 strokeWidth={2}
                               />
                             </svg>
-                            <span>{t('user.settings')}</span>
+                            <span>{t("user.settings")}</span>
                           </div>
                         </Link>
 
@@ -379,7 +403,7 @@ const Header: React.FC = () => {
                                 strokeWidth={2}
                               />
                             </svg>
-                            <span>{t('auth.signOut')}</span>
+                            <span>{t("auth.signOut")}</span>
                           </div>
                         </button>
                       </div>
@@ -389,18 +413,18 @@ const Header: React.FC = () => {
                   <div className="flex items-center space-x-3">
                     <Button
                       data-auth="login"
-                      onClick={() => openAuthModal('login')}
+                      onClick={() => openAuthModal("login")}
                       size="sm"
                       variant="ghost"
                     >
-                      {t('auth.signIn')}
+                      {t("auth.signIn")}
                     </Button>
                     <Button
                       data-auth="register"
-                      onClick={() => openAuthModal('register')}
+                      onClick={() => openAuthModal("register")}
                       size="sm"
                     >
-                      {t('auth.signUp')}
+                      {t("auth.signUp")}
                     </Button>
                   </div>
                 )}
@@ -442,7 +466,7 @@ const Header: React.FC = () => {
                 {/* Header */}
                 <div className="flex items-center justify-between border-gray-200 border-b bg-gray-50 px-4 py-3">
                   <h2 className="font-semibold text-gray-900 text-lg">
-                    {t('navigation.menu', 'Menu')}
+                    {t("navigation.menu", "Menu")}
                   </h2>
                   <button
                     aria-label="Close menu"
@@ -460,60 +484,68 @@ const Header: React.FC = () => {
                   {isAuthenticated ? (
                     <div className="mb-6">
                       <h3 className="mb-4 font-bold text-gray-900 text-lg">
-                        {t('navigation.mySection', 'Moje')}
+                        {t("navigation.mySection", "Moje")}
                       </h3>
                       <div className="space-y-1">
                         <Link
-                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900 transition-all"
+                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
                           onClick={() => setIsMobileMenuOpen(false)}
                           to="/me/profile"
                         >
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 mr-3">
+                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-100">
                             <User className="h-5 w-5 text-blue-600" />
                           </div>
-                          <span className="font-medium">{t('navigation.profile', 'Profil')}</span>
+                          <span className="font-medium">
+                            {t("navigation.profile", "Profil")}
+                          </span>
                         </Link>
                         <Link
-                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900 transition-all"
+                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
                           onClick={() => setIsMobileMenuOpen(false)}
                           to="/me/jobs"
                         >
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 mr-3">
+                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-purple-100">
                             <Briefcase className="h-5 w-5 text-purple-600" />
                           </div>
-                          <span className="font-medium">{t('jobs.my.menu', 'Moje nabídky práce')}</span>
+                          <span className="font-medium">
+                            {t("jobs.my.menu", "Moje nabídky práce")}
+                          </span>
                         </Link>
                         <Link
-                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900 transition-all"
+                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
                           onClick={() => setIsMobileMenuOpen(false)}
                           to="/me/listings"
                         >
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 mr-3">
+                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100">
                             <ShoppingBag className="h-5 w-5 text-orange-600" />
                           </div>
-                          <span className="font-medium">{t('navigation.myListings', 'Moje inzeráty')}</span>
+                          <span className="font-medium">
+                            {t("navigation.myListings", "Moje inzeráty")}
+                          </span>
                         </Link>
                         <Link
-                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900 transition-all"
+                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
                           onClick={() => setIsMobileMenuOpen(false)}
                           to="/me/settings"
                         >
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 mr-3">
+                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100">
                             <Settings className="h-5 w-5 text-gray-600" />
                           </div>
-                          <span className="font-medium">{t('navigation.settings', 'Nastavení')}</span>
+                          <span className="font-medium">
+                            {t("navigation.settings", "Nastavení")}
+                          </span>
                         </Link>
 
-                        <div className="pt-4 mt-4 border-t border-gray-200">
+                        <div className="mt-4 border-gray-200 border-t pt-4">
                           <button
-                            className="flex w-full items-center rounded-lg px-4 py-3 text-left text-red-600 hover:bg-red-50 transition-all"
+                            className="flex w-full items-center rounded-lg px-4 py-3 text-left text-red-600 transition-all hover:bg-red-50"
                             onClick={() => {
                               setIsMobileMenuOpen(false);
                               handleLogout();
                             }}
                             type="button"
                           >
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 mr-3">
+                            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
                               <svg
                                 className="h-5 w-5"
                                 fill="none"
@@ -529,7 +561,9 @@ const Header: React.FC = () => {
                                 />
                               </svg>
                             </div>
-                            <span className="font-medium">{t('auth.signOut', 'Odhlásit se')}</span>
+                            <span className="font-medium">
+                              {t("auth.signOut", "Odhlásit se")}
+                            </span>
                           </button>
                         </div>
                       </div>
@@ -538,15 +572,18 @@ const Header: React.FC = () => {
                     <div className="mb-6">
                       <div className="mb-6 text-center">
                         <div className="mb-4">
-                          <div className="mx-auto h-20 w-20 rounded-full bg-gradient-to-br from-blue-100 to-teal-100 flex items-center justify-center">
+                          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-teal-100">
                             <User className="h-10 w-10 text-blue-600" />
                           </div>
                         </div>
                         <h3 className="mb-2 font-bold text-gray-900 text-lg">
-                          {t('navigation.welcomeGuest', 'Vítej v komunitě!')}
+                          {t("navigation.welcomeGuest", "Vítej v komunitě!")}
                         </h3>
-                        <p className="text-gray-600 text-sm mb-6">
-                          {t('navigation.guestPrompt', 'Přihlas se a získej přístup ke všem funkcím')}
+                        <p className="mb-6 text-gray-600 text-sm">
+                          {t(
+                            "navigation.guestPrompt",
+                            "Přihlas se a získej přístup ke všem funkcím"
+                          )}
                         </p>
                       </div>
                       <div className="space-y-3">
@@ -555,63 +592,81 @@ const Header: React.FC = () => {
                           data-auth="register"
                           onClick={() => {
                             setIsMobileMenuOpen(false);
-                            openAuthModal('register');
+                            openAuthModal("register");
                           }}
                           size="lg"
                         >
                           <UserPlus className="mr-2 h-5 w-5" />
-                          {t('auth.register', 'Registrovat se')}
+                          {t("auth.register", "Registrovat se")}
                         </Button>
                         <Button
                           className="w-full"
                           data-auth="login"
                           onClick={() => {
                             setIsMobileMenuOpen(false);
-                            openAuthModal('login');
+                            openAuthModal("login");
                           }}
                           size="lg"
                           variant="outline"
                         >
                           <LogIn className="mr-2 h-5 w-5" />
-                          {t('auth.login', 'Přihlásit se')}
+                          {t("auth.login", "Přihlásit se")}
                         </Button>
                       </div>
                     </div>
                   )}
 
                   {/* Language Switcher */}
-                  <div className="mb-4 border-t border-gray-200 pt-6">
+                  <div className="mb-4 border-gray-200 border-t pt-6">
                     <button
+                      className="group w-full rounded-lg border-2 border-gray-200 bg-white px-4 py-4 text-left transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                       onClick={() => {
                         setShowLanguageModal(true);
                         setIsMobileMenuOpen(false);
                       }}
-                      className="group w-full rounded-lg border-2 border-gray-200 bg-white px-4 py-4 text-left transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <div className="flex items-center space-x-3">
                         <span className="text-2xl transition-transform duration-200 group-hover:scale-110">
-                          {currentLanguage === 'en' ? '🇬🇧' :
-                            currentLanguage === 'cs' ? '🇨🇿' :
-                              currentLanguage === 'es' ? '🇪🇸' :
-                                currentLanguage === 'de' ? '🇩🇪' :
-                                  currentLanguage === 'fr' ? '🇫🇷' :
-                                    currentLanguage === 'it' ? '🇮🇹' :
-                                      currentLanguage === 'pt' ? '🇵🇹' :
-                                        currentLanguage === 'pl' ? '🇵🇱' : '🌐'}
+                          {currentLanguage === "en"
+                            ? "🇬🇧"
+                            : currentLanguage === "cs"
+                              ? "🇨🇿"
+                              : currentLanguage === "es"
+                                ? "🇪🇸"
+                                : currentLanguage === "de"
+                                  ? "🇩🇪"
+                                  : currentLanguage === "fr"
+                                    ? "🇫🇷"
+                                    : currentLanguage === "it"
+                                      ? "🇮🇹"
+                                      : currentLanguage === "pt"
+                                        ? "🇵🇹"
+                                        : currentLanguage === "pl"
+                                          ? "🇵🇱"
+                                          : "🌐"}
                         </span>
                         <div className="flex-1">
                           <div className="font-semibold text-gray-900">
-                            {currentLanguage === 'en' ? 'English' :
-                              currentLanguage === 'cs' ? 'Čeština' :
-                                currentLanguage === 'es' ? 'Español' :
-                                  currentLanguage === 'de' ? 'Deutsch' :
-                                    currentLanguage === 'fr' ? 'Français' :
-                                      currentLanguage === 'it' ? 'Italiano' :
-                                        currentLanguage === 'pt' ? 'Português' :
-                                          currentLanguage === 'pl' ? 'Polski' : 'Select Language'}
+                            {currentLanguage === "en"
+                              ? "English"
+                              : currentLanguage === "cs"
+                                ? "Čeština"
+                                : currentLanguage === "es"
+                                  ? "Español"
+                                  : currentLanguage === "de"
+                                    ? "Deutsch"
+                                    : currentLanguage === "fr"
+                                      ? "Français"
+                                      : currentLanguage === "it"
+                                        ? "Italiano"
+                                        : currentLanguage === "pt"
+                                          ? "Português"
+                                          : currentLanguage === "pl"
+                                            ? "Polski"
+                                            : "Select Language"}
                           </div>
-                          <div className="text-sm text-gray-500">
-                            {t('navigation.language', 'Jazyk')}
+                          <div className="text-gray-500 text-sm">
+                            {t("navigation.language", "Jazyk")}
                           </div>
                         </div>
                         <Globe className="h-5 w-5 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
@@ -655,20 +710,20 @@ const Header: React.FC = () => {
               </button>
             </div>
 
-            {authMode === 'login' && (
+            {authMode === "login" && (
               <LoginForm
-                onForgotPassword={() => setAuthMode('forgot-password')}
+                onForgotPassword={() => setAuthMode("forgot-password")}
                 onSuccess={closeAuthModal}
-                onToggleMode={() => setAuthMode('register')}
+                onToggleMode={() => setAuthMode("register")}
               />
             )}
-            {authMode === 'register' && (
+            {authMode === "register" && (
               <RegisterForm
                 onSuccess={closeAuthModal}
-                onToggleMode={() => setAuthMode('login')}
+                onToggleMode={() => setAuthMode("login")}
               />
             )}
-            {authMode === 'forgot-password' && (
+            {authMode === "forgot-password" && (
               <ForgotPasswordForm
                 onBackToLogin={handleBackToLogin}
                 onSuccess={closeAuthModal}
@@ -680,9 +735,9 @@ const Header: React.FC = () => {
 
       {/* Language Modal */}
       <LanguageModal
+        currentLanguage={i18n.language}
         isOpen={showLanguageModal}
         onClose={() => setShowLanguageModal(false)}
-        currentLanguage={i18n.language}
         onLanguageChange={changeLanguage}
       />
     </>

@@ -1,16 +1,16 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { useUser } from '@contexts/user/user-context';
-import { useJobs } from '@contexts/jobs/jobs-context';
-import type React from 'react';
-import { useCallback, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { CreateJobPageSEO } from '../../components/seo/seo-wrapper';
-import { useNavigate } from '@tanstack/react-router';
-import { PageLayout } from '@/components/common/page-layout';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
-import { JobForm } from '@/components/forms/jobs/job-form';
-import type { CreateJobData, UpdateJobData } from '@/types/jobs';
+import { useAuth } from "@contexts/auth/auth-context";
+import { useJobs } from "@contexts/jobs/jobs-context";
+import { useUser } from "@contexts/user/user-context";
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import type React from "react";
+import { useCallback, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { PageLayout } from "@/components/common/page-layout";
+import { JobForm } from "@/components/forms/jobs/job-form";
+import { Button } from "@/components/ui/button";
+import type { CreateJobData, UpdateJobData } from "@/types/jobs";
+import { CreateJobPageSEO } from "../../components/seo/seo-wrapper";
 
 const CreateJobPage: React.FC = () => {
   const { t } = useTranslation();
@@ -19,38 +19,45 @@ const CreateJobPage: React.FC = () => {
   const { profile } = useUser();
   const { createJob, loading, error } = useJobs();
 
-  const handleSubmit = useCallback(async (data: Omit<CreateJobData, 'author_id' | 'created_at' | 'updated_at' | 'id'> | UpdateJobData) => {
-    if (!currentUser) {
-      return;
-    }
+  const handleSubmit = useCallback(
+    async (
+      data:
+        | Omit<CreateJobData, "author_id" | "created_at" | "updated_at" | "id">
+        | UpdateJobData
+    ) => {
+      if (!currentUser) {
+        return;
+      }
 
-    // Ensure author_id is set for CreateJobData
-    // Type assertion is safe here because we know this is create, not update
-    const jobData: CreateJobData = {
-      title: data.title!,
-      company: data.company!,
-      location: data.location!,
-      salary: data.salary!,
-      description: data.description!,
-      category: data.category!,
-      duration: data.duration!,
-      accommodation: data.accommodation ?? false,
-      tags: data.tags ?? [],
-      author_id: currentUser.id,
-    };
+      // Ensure author_id is set for CreateJobData
+      // Type assertion is safe here because we know this is create, not update
+      const jobData: CreateJobData = {
+        title: data.title!,
+        company: data.company!,
+        location: data.location!,
+        salary: data.salary!,
+        description: data.description!,
+        category: data.category!,
+        duration: data.duration!,
+        accommodation: data.accommodation ?? false,
+        tags: data.tags ?? [],
+        author_id: currentUser.id,
+      };
 
-    await createJob(jobData, currentUser, profile);
-    navigate({ to: '/me/jobs' });
-  }, [currentUser, profile, createJob, navigate]);
+      await createJob(jobData, currentUser, profile);
+      navigate({ to: "/me/jobs" });
+    },
+    [currentUser, profile, createJob, navigate]
+  );
 
   const handleCancel = useCallback(() => {
-    navigate({ to: '/me/jobs' });
+    navigate({ to: "/me/jobs" });
   }, [navigate]);
 
   useEffect(() => {
     // Redirect if user is not authenticated
     if (!currentUser) {
-      navigate({ to: '/' });
+      navigate({ to: "/" });
       return;
     }
   }, [currentUser, navigate]);
@@ -62,27 +69,27 @@ const CreateJobPage: React.FC = () => {
   return (
     <CreateJobPageSEO>
       <PageLayout
-        title={t('jobs.create.title', 'Create Job Offer')}
         maxWidth="lg"
+        title={t("jobs.create.title", "Create Job Offer")}
       >
         {/* Back Button */}
         <Button
-          variant="ghost"
-          onClick={() => navigate({ to: '/me/jobs' })}
           className="mb-6 flex items-center gap-2"
+          onClick={() => navigate({ to: "/me/jobs" })}
+          variant="ghost"
         >
           <ArrowLeft className="h-4 w-4" />
-          {t('common.back', 'Back')}
+          {t("common.back", "Back")}
         </Button>
 
         {/* Form */}
         <JobForm
-          onSubmit={handleSubmit}
-          onCancel={handleCancel}
-          submitLabel={t('jobs.create.submit', 'Create Job Posting')}
-          cancelLabel={t('common.cancel', 'Cancel')}
-          loading={loading}
+          cancelLabel={t("common.cancel", "Cancel")}
           error={error}
+          loading={loading}
+          onCancel={handleCancel}
+          onSubmit={handleSubmit}
+          submitLabel={t("jobs.create.submit", "Create Job Posting")}
         />
       </PageLayout>
     </CreateJobPageSEO>

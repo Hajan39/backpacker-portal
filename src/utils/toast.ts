@@ -1,4 +1,4 @@
-import { toast } from 'sonner';
+import { toast } from "sonner";
 
 /**
  * Toast utility functions using sonner
@@ -6,7 +6,7 @@ import { toast } from 'sonner';
  */
 
 export const showToast = (toastData: {
-  type: 'success' | 'error' | 'warning' | 'info';
+  type: "success" | "error" | "warning" | "info";
   title: string;
   message?: string;
   duration?: number;
@@ -17,16 +17,16 @@ export const showToast = (toastData: {
   };
 
   switch (toastData.type) {
-    case 'success':
+    case "success":
       toast.success(toastData.title, options);
       break;
-    case 'error':
+    case "error":
       toast.error(toastData.title, options);
       break;
-    case 'warning':
+    case "warning":
       toast.warning(toastData.title, options);
       break;
-    case 'info':
+    case "info":
       toast.info(toastData.title, options);
       break;
   }
@@ -67,4 +67,3 @@ export const showInfo = (title: string, message?: string) => {
 export const removeToast = (id: string | number) => {
   toast.dismiss(id);
 };
-

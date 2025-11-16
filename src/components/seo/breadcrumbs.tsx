@@ -1,7 +1,7 @@
-import { Link } from '@tanstack/react-router';
-import { ChevronRight, Home } from 'lucide-react';
-import type React from 'react';
-import { useTranslation } from 'react-i18next';
+import { Link } from "@tanstack/react-router";
+import { ChevronRight, Home } from "lucide-react";
+import type React from "react";
+import { useTranslation } from "react-i18next";
 
 export type BreadcrumbItem = {
   name: string;
@@ -18,24 +18,24 @@ export type BreadcrumbsProps = {
 export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   items,
   showHome = true,
-  className = '',
+  className = "",
 }) => {
   const { t } = useTranslation();
 
   const allItems = showHome
     ? [
-      {
-        name: t('ui.navigation.home', 'Home'),
-        url: '/',
-        isCurrentPage: false,
-      },
-      ...items,
-    ]
+        {
+          name: t("ui.navigation.home", "Home"),
+          url: "/",
+          isCurrentPage: false,
+        },
+        ...items,
+      ]
     : items;
 
   return (
     <nav
-      aria-label={t('ui.navigation.breadcrumb', 'Breadcrumb')}
+      aria-label={t("ui.navigation.breadcrumb", "Breadcrumb")}
       className={`flex items-center space-x-2 text-sm ${className}`}
     >
       <ol className="flex items-center space-x-2">
@@ -72,10 +72,10 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
 // Predefined breadcrumbs for common pages
 export const getJobsBreadcrumbs = (jobTitle?: string): BreadcrumbItem[] => {
-  const items: BreadcrumbItem[] = [{ name: 'Jobs', url: '/marketplace/jobs' }];
+  const items: BreadcrumbItem[] = [{ name: "Jobs", url: "/marketplace/jobs" }];
 
   if (jobTitle) {
-    items.push({ name: jobTitle, url: '#', isCurrentPage: true });
+    items.push({ name: jobTitle, url: "#", isCurrentPage: true });
   }
 
   return items;
@@ -85,65 +85,65 @@ export const getVehiclesBreadcrumbs = (
   vehicleTitle?: string
 ): BreadcrumbItem[] => {
   const items: BreadcrumbItem[] = [
-    { name: 'Vehicles', url: '/marketplace/vehicles' },
+    { name: "Vehicles", url: "/marketplace/vehicles" },
   ];
 
   if (vehicleTitle) {
-    items.push({ name: vehicleTitle, url: '#', isCurrentPage: true });
+    items.push({ name: vehicleTitle, url: "#", isCurrentPage: true });
   }
 
   return items;
 };
 
 export const getCreateJobBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Jobs', url: '/marketplace/jobs' },
-  { name: 'Create Job', url: '/me/jobs/create', isCurrentPage: true },
+  { name: "Jobs", url: "/marketplace/jobs" },
+  { name: "Create Job", url: "/me/jobs/create", isCurrentPage: true },
 ];
 
 export const getCreateVehicleBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Vehicles', url: '/marketplace/vehicles' },
+  { name: "Vehicles", url: "/marketplace/vehicles" },
   {
-    name: 'Create Vehicle',
-    url: '/marketplace/vehicles/create',
+    name: "Create Vehicle",
+    url: "/marketplace/vehicles/create",
     isCurrentPage: true,
   },
 ];
 
 export const getProfileBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Profile', url: '/me/profile', isCurrentPage: true },
+  { name: "Profile", url: "/me/profile", isCurrentPage: true },
 ];
 
 export const getSettingsBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Settings', url: '/me/settings', isCurrentPage: true },
+  { name: "Settings", url: "/me/settings", isCurrentPage: true },
 ];
 
 export const getCommunityBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Community', url: '/community', isCurrentPage: true },
+  { name: "Community", url: "/community", isCurrentPage: true },
 ];
 
 export const getTravelBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Travel', url: '/travel', isCurrentPage: true },
+  { name: "Travel", url: "/travel", isCurrentPage: true },
 ];
 
 export const getMessagesBreadcrumbs = (): BreadcrumbItem[] => [
-  { name: 'Messages', url: '/me/messages', isCurrentPage: true },
+  { name: "Messages", url: "/me/messages", isCurrentPage: true },
 ];
 
 // Dynamic breadcrumbs based on current route
 export const getBreadcrumbsFromPath = (pathname: string): BreadcrumbItem[] => {
-  const segments = pathname.split('/').filter(Boolean);
+  const segments = pathname.split("/").filter(Boolean);
   const breadcrumbs: BreadcrumbItem[] = [];
 
-  let currentPath = '';
+  let currentPath = "";
 
   segments.forEach((segment, index) => {
     currentPath += `/${segment}`;
 
     // Convert segment to readable name
     const name = segment
-      .split('-')
+      .split("-")
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
+      .join(" ");
 
     breadcrumbs.push({
       name,

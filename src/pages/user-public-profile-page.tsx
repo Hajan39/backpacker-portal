@@ -1,17 +1,29 @@
-import { useMessages } from '@contexts/messages/messages-context';
-import { UserService } from '@services/user/user-service';
-import { useNavigate, useParams } from '@tanstack/react-router';
-import { Button } from '@ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
-import { useEffect, useState } from 'react';
-import { MessageSquare, MapPin, Globe, Calendar, Award, Languages, Heart, Share2, Instagram, Facebook, Linkedin, User } from 'lucide-react';
-import type { UserProfile } from '@/types/user';
-import { PageLayout } from '../components/common/page-layout';
-import { LoadingSpinner } from '../components/common/loading-spinner';
-import { ErrorMessage } from '../components/common/error-message';
+import { useMessages } from "@contexts/messages/messages-context";
+import { UserService } from "@services/user/user-service";
+import { useNavigate, useParams } from "@tanstack/react-router";
+import { Button } from "@ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
+import {
+  Award,
+  Facebook,
+  Globe,
+  Heart,
+  Instagram,
+  Languages,
+  Linkedin,
+  MapPin,
+  MessageSquare,
+  Share2,
+  User,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import type { UserProfile } from "@/types/user";
+import { ErrorMessage } from "../components/common/error-message";
+import { LoadingSpinner } from "../components/common/loading-spinner";
+import { PageLayout } from "../components/common/page-layout";
 
 const UserPublicProfilePage: React.FC = () => {
-  const { uid } = useParams({ from: '/users/$uid' });
+  const { uid } = useParams({ from: "/users/$uid" });
   const navigate = useNavigate();
   const { openOrStartConversation } = useMessages();
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -25,7 +37,7 @@ const UserPublicProfilePage: React.FC = () => {
         const p = await UserService.getPublicProfileByUserId(uid);
         setProfile(p);
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : 'Failed to load profile');
+        setError(e instanceof Error ? e.message : "Failed to load profile");
       } finally {
         setLoading(false);
       }
@@ -35,27 +47,27 @@ const UserPublicProfilePage: React.FC = () => {
 
   const getExperienceColor = (experience?: string) => {
     switch (experience) {
-      case 'beginner':
-        return 'bg-green-100 text-green-800 border-green-200';
-      case 'intermediate':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'expert':
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+      case "beginner":
+        return "bg-green-100 text-green-800 border-green-200";
+      case "intermediate":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      case "expert":
+        return "bg-blue-100 text-blue-800 border-blue-200";
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
+        return "bg-gray-100 text-gray-800 border-gray-200";
     }
   };
 
   const getExperienceLabel = (experience?: string) => {
     switch (experience) {
-      case 'beginner':
-        return 'Beginner';
-      case 'intermediate':
-        return 'Intermediate';
-      case 'expert':
-        return 'Expert';
+      case "beginner":
+        return "Beginner";
+      case "intermediate":
+        return "Intermediate";
+      case "expert":
+        return "Expert";
       default:
-        return experience || '—';
+        return experience || "—";
     }
   };
 
@@ -86,7 +98,7 @@ const UserPublicProfilePage: React.FC = () => {
   }
 
   return (
-    <PageLayout title={profile.display_name || 'User Profile'} maxWidth="2xl">
+    <PageLayout maxWidth="2xl" title={profile.display_name || "User Profile"}>
       <div className="space-y-6">
         {/* Header Card */}
         <Card>
@@ -96,14 +108,14 @@ const UserPublicProfilePage: React.FC = () => {
               <div className="flex-shrink-0">
                 {profile.profile_picture ? (
                   <img
-                    alt={profile.display_name || ''}
-                    className="h-24 w-24 rounded-full object-cover border-4 border-primary/10"
+                    alt={profile.display_name || ""}
+                    className="h-24 w-24 rounded-full border-4 border-primary/10 object-cover"
                     height={96}
                     src={profile.profile_picture}
                     width={96}
                   />
                 ) : (
-                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-primary/10 border-4 border-primary/10">
+                  <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-primary/10 bg-primary/10">
                     <User className="h-12 w-12 text-primary/60" />
                   </div>
                 )}
@@ -131,15 +143,18 @@ const UserPublicProfilePage: React.FC = () => {
 
                 {/* Action Button */}
                 <Button
+                  className="flex items-center gap-2"
                   onClick={() => {
                     void openOrStartConversation({
-                      type: 'USER',
+                      type: "USER",
                       participant_ids: [profile.id],
                     }).then(async (convId) => {
-                      await navigate({ to: '/me/messages', search: { convId } });
+                      await navigate({
+                        to: "/me/messages",
+                        search: { convId },
+                      });
                     });
                   }}
-                  className="flex items-center gap-2"
                 >
                   <MessageSquare className="h-4 w-4" />
                   Send Message
@@ -187,55 +202,61 @@ const UserPublicProfilePage: React.FC = () => {
         </div>
 
         {/* Languages */}
-        {profile.profile_data?.languages && (profile.profile_data.languages as string[]).length > 0 && (
-          <Card>
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <Languages className="h-5 w-5 text-primary" />
-                <CardTitle>Languages</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {(profile.profile_data.languages as string[]).map((language: string) => (
-                  <span
-                    className="inline-flex rounded-full bg-primary/10 px-3 py-1 font-medium text-primary text-sm"
-                    key={language}
-                  >
-                    {language}
-                  </span>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        )}
+        {profile.profile_data?.languages &&
+          (profile.profile_data.languages as string[]).length > 0 && (
+            <Card>
+              <CardHeader>
+                <div className="flex items-center gap-2">
+                  <Languages className="h-5 w-5 text-primary" />
+                  <CardTitle>Languages</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-2">
+                  {(profile.profile_data.languages as string[]).map(
+                    (language: string) => (
+                      <span
+                        className="inline-flex rounded-full bg-primary/10 px-3 py-1 font-medium text-primary text-sm"
+                        key={language}
+                      >
+                        {language}
+                      </span>
+                    )
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
         {/* Interests */}
-        {profile.profile_data?.interests && (profile.profile_data.interests as string[]).length > 0 && (
-          <Card>
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <Heart className="h-5 w-5 text-primary" />
-                <CardTitle>Interests</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {(profile.profile_data.interests as string[]).map((interest: string) => (
-                  <span
-                    className="inline-flex rounded-full bg-pink-100 px-3 py-1 font-medium text-pink-800 text-sm"
-                    key={interest}
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        )}
+        {profile.profile_data?.interests &&
+          (profile.profile_data.interests as string[]).length > 0 && (
+            <Card>
+              <CardHeader>
+                <div className="flex items-center gap-2">
+                  <Heart className="h-5 w-5 text-primary" />
+                  <CardTitle>Interests</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-2">
+                  {(profile.profile_data.interests as string[]).map(
+                    (interest: string) => (
+                      <span
+                        className="inline-flex rounded-full bg-pink-100 px-3 py-1 font-medium text-pink-800 text-sm"
+                        key={interest}
+                      >
+                        {interest}
+                      </span>
+                    )
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
         {/* Social Media */}
-        {profile.profile_data?.social_media && (
+        {profile.profile_data?.social_media &&
           (profile.profile_data.social_media.instagram ||
             profile.profile_data.social_media.facebook ||
             profile.profile_data.social_media.linkedin) && (
@@ -250,23 +271,29 @@ const UserPublicProfilePage: React.FC = () => {
                 <div className="flex flex-wrap gap-4">
                   {profile.profile_data.social_media.instagram && (
                     <a
-                      className="flex items-center gap-2 text-pink-600 hover:text-pink-700 transition-colors"
-                      href={`https://instagram.com/${profile.profile_data.social_media.instagram.replace('@', '')}`}
+                      className="flex items-center gap-2 text-pink-600 transition-colors hover:text-pink-700"
+                      href={`https://instagram.com/${profile.profile_data.social_media.instagram.replace("@", "")}`}
                       rel="noreferrer"
                       target="_blank"
                     >
                       <Instagram className="h-5 w-5" />
                       <span className="font-medium">
-                        @{profile.profile_data.social_media.instagram.replace('@', '')}
+                        @
+                        {profile.profile_data.social_media.instagram.replace(
+                          "@",
+                          ""
+                        )}
                       </span>
                     </a>
                   )}
 
                   {profile.profile_data.social_media.facebook && (
                     <a
-                      className="flex items-center gap-2 text-blue-600 hover:text-blue-700 transition-colors"
+                      className="flex items-center gap-2 text-blue-600 transition-colors hover:text-blue-700"
                       href={
-                        profile.profile_data.social_media.facebook.startsWith('http')
+                        profile.profile_data.social_media.facebook.startsWith(
+                          "http"
+                        )
                           ? profile.profile_data.social_media.facebook
                           : `https://facebook.com/${profile.profile_data.social_media.facebook}`
                       }
@@ -280,9 +307,11 @@ const UserPublicProfilePage: React.FC = () => {
 
                   {profile.profile_data.social_media.linkedin && (
                     <a
-                      className="flex items-center gap-2 text-blue-700 hover:text-blue-800 transition-colors"
+                      className="flex items-center gap-2 text-blue-700 transition-colors hover:text-blue-800"
                       href={
-                        profile.profile_data.social_media.linkedin.startsWith('http')
+                        profile.profile_data.social_media.linkedin.startsWith(
+                          "http"
+                        )
                           ? profile.profile_data.social_media.linkedin
                           : `https://linkedin.com/in/${profile.profile_data.social_media.linkedin}`
                       }
@@ -296,8 +325,7 @@ const UserPublicProfilePage: React.FC = () => {
                 </div>
               </CardContent>
             </Card>
-          )
-        )}
+          )}
       </div>
     </PageLayout>
   );

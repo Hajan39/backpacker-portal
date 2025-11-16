@@ -1,4 +1,8 @@
-import { logError, type ErrorContext, type ErrorSeverity } from './error-logger';
+import {
+  type ErrorContext,
+  type ErrorSeverity,
+  logError,
+} from "./error-logger";
 
 /**
  * Standardized error handling utilities
@@ -7,16 +11,19 @@ import { logError, type ErrorContext, type ErrorSeverity } from './error-logger'
 /**
  * Extract user-friendly error message from various error types
  */
-export function getErrorMessage(error: unknown, fallbackMessage = 'An unexpected error occurred'): string {
+export function getErrorMessage(
+  error: unknown,
+  fallbackMessage = "An unexpected error occurred"
+): string {
   if (error instanceof Error) {
     return error.message;
   }
 
-  if (typeof error === 'string') {
+  if (typeof error === "string") {
     return error;
   }
 
-  if (error && typeof error === 'object' && 'message' in error) {
+  if (error && typeof error === "object" && "message" in error) {
     return String(error.message);
   }
 
@@ -39,8 +46,8 @@ export async function handleAsyncOperation<T>(
   const {
     onSuccess,
     onError,
-    fallbackMessage = 'An unexpected error occurred',
-    severity = 'medium',
+    fallbackMessage = "An unexpected error occurred",
+    severity = "medium",
     context = {},
   } = options;
 
@@ -57,7 +64,10 @@ export async function handleAsyncOperation<T>(
     }
 
     // Call error callback
-    onError?.(error instanceof Error ? error : new Error(errorMessage), errorMessage);
+    onError?.(
+      error instanceof Error ? error : new Error(errorMessage),
+      errorMessage
+    );
 
     return null;
   }
@@ -76,9 +86,9 @@ export function createErrorResponse(
   } = {}
 ) {
   const {
-    title = 'Error',
-    fallbackMessage = 'An unexpected error occurred',
-    severity = 'medium',
+    title = "Error",
+    fallbackMessage = "An unexpected error occurred",
+    severity = "medium",
     context = {},
   } = options;
 
@@ -138,8 +148,17 @@ export function createValidationErrorResponse(errors: ValidationError[]) {
 /**
  * Type guard for validation errors
  */
-export function isValidationErrorResponse(response: any): response is { success: false; errors: ValidationError[]; isValidationError: true } {
-  return response && !response.success && response.isValidationError && Array.isArray(response.errors);
+export function isValidationErrorResponse(response: any): response is {
+  success: false;
+  errors: ValidationError[];
+  isValidationError: true;
+} {
+  return (
+    response &&
+    !response.success &&
+    response.isValidationError &&
+    Array.isArray(response.errors)
+  );
 }
 
 /**
@@ -155,6 +174,8 @@ export interface ApiErrorResponse {
 /**
  * Type guard for API errors
  */
-export function isApiErrorResponse(response: any): response is ApiErrorResponse {
-  return response && !response.success && typeof response.error === 'string';
+export function isApiErrorResponse(
+  response: any
+): response is ApiErrorResponse {
+  return response && !response.success && typeof response.error === "string";
 }

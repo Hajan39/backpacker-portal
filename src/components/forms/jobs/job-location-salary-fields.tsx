@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 const JobLocationSalaryFields: React.FC = () => {
   const { t } = useTranslation();
@@ -15,11 +15,11 @@ const JobLocationSalaryFields: React.FC = () => {
       <form.AppField name="location">
         {(field) => (
           <field.TextField
-            label={t('jobs.create.fields.location', 'Location')}
+            label={t("jobs.create.fields.location", "Location")}
             name="location"
             placeholder={t(
-              'jobs.create.placeholders.location',
-              'e.g. Prague, Czech Republic'
+              "jobs.create.placeholders.location",
+              "e.g. Prague, Czech Republic"
             )}
             required
           />
@@ -28,11 +28,11 @@ const JobLocationSalaryFields: React.FC = () => {
       <form.AppField name="salary">
         {(field) => (
           <field.TextField
-            label={t('jobs.create.fields.salary', 'Salary')}
+            label={t("jobs.create.fields.salary", "Salary")}
             name="salary"
             placeholder={t(
-              'jobs.create.placeholders.salary',
-              'e.g. €1,200/month'
+              "jobs.create.placeholders.salary",
+              "e.g. €1,200/month"
             )}
             required
           />

@@ -1,5 +1,5 @@
-import type React from 'react';
-import { useTranslation } from 'react-i18next';
+import type React from "react";
+import { useTranslation } from "react-i18next";
 
 type ErrorMessageProps = {
   message: string;
@@ -10,7 +10,7 @@ type ErrorMessageProps = {
 export const ErrorMessage: React.FC<ErrorMessageProps> = ({
   message,
   onDismiss,
-  className = '',
+  className = "",
 }) => {
   const { t } = useTranslation();
 
@@ -24,7 +24,7 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
         <span className="flex-1 text-danger-700 text-sm">{message}</span>
         {onDismiss && (
           <button
-            aria-label={t('ui.error.dismiss', 'Dismiss error')}
+            aria-label={t("ui.error.dismiss", "Dismiss error")}
             className="ml-3 text-danger-400 hover:text-danger-600"
             onClick={onDismiss}
             type="button"

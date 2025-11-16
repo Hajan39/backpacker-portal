@@ -1,5 +1,5 @@
-import { TravelService } from '@services/travel/travel-service'
-import type { User } from '@supabase/supabase-js'
+import { TravelService } from "@services/travel/travel-service";
+import type { User } from "@supabase/supabase-js";
 import {
   Calendar,
   Eye,
@@ -9,11 +9,11 @@ import {
   Plus,
   Users,
   X,
-} from 'lucide-react'
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import type { TravelPlan } from '@/types/travel';
-import { useAppForm } from '../form-context';
+} from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { TravelPlan } from "@/types/travel";
+import { useAppForm } from "../form-context";
 
 type CreateTravelPlanFormProps = {
   currentUser: User;
@@ -28,16 +28,16 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
 }) => {
   const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [participantEmail, setParticipantEmail] = useState('');
+  const [participantEmail, setParticipantEmail] = useState("");
 
   const form = useAppForm({
     defaultValues: {
-      title: '',
+      title: "",
       destinations: [] as string[],
-      start_date: '',
-      end_date: '',
-      notes: '',
-      visibility: 'PRIVATE' as 'PRIVATE' | 'PUBLIC',
+      start_date: "",
+      end_date: "",
+      notes: "",
+      visibility: "PRIVATE" as "PRIVATE" | "PUBLIC",
       participant_ids: [] as string[],
     },
     onSubmit: async ({ value }) => {
@@ -53,8 +53,8 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       ) {
         alert(
           t(
-            'travel.create.errors.invalidDates',
-            'Start date must be before end date'
+            "travel.create.errors.invalidDates",
+            "Start date must be before end date"
           )
         );
         return;
@@ -78,11 +78,11 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
 
         onPlanCreated(created);
       } catch (error) {
-        console.error('Failed to create travel plan:', error);
+        console.error("Failed to create travel plan:", error);
         alert(
           t(
-            'travel.create.errors.failed',
-            'Failed to create travel plan. Please try again.'
+            "travel.create.errors.failed",
+            "Failed to create travel plan. Please try again."
           )
         );
       } finally {
@@ -96,8 +96,8 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       destination.trim() &&
       !form.state.values.destinations?.includes(destination.trim())
     ) {
-      form.setFieldValue('destinations', [
-        ...form.state.values.destinations || [],
+      form.setFieldValue("destinations", [
+        ...(form.state.values.destinations || []),
         destination.trim(),
       ]);
     }
@@ -107,7 +107,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
     const newDestinations = form.state.values.destinations?.filter(
       (_, i) => i !== index
     );
-    form.setFieldValue('destinations', newDestinations);
+    form.setFieldValue("destinations", newDestinations);
   };
 
   const addParticipant = () => {
@@ -115,11 +115,11 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       participantEmail.trim() &&
       !form.state.values.participant_ids.includes(participantEmail.trim())
     ) {
-      form.setFieldValue('participant_ids', [
+      form.setFieldValue("participant_ids", [
         ...form.state.values.participant_ids,
         participantEmail.trim(),
       ]);
-      setParticipantEmail('');
+      setParticipantEmail("");
     }
   };
 
@@ -127,13 +127,13 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
     const newParticipants = form.state.values.participant_ids.filter(
       (_, i) => i !== index
     );
-    form.setFieldValue('participant_ids', newParticipants);
+    form.setFieldValue("participant_ids", newParticipants);
   };
 
   const getDuration = () => {
     const { start_date, end_date } = form.state.values;
-    if (!start_date || !end_date) {
-      return '';
+    if (!(start_date && end_date)) {
+      return "";
     }
 
     const start = new Date(start_date);
@@ -155,18 +155,18 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       {/* Basic Information */}
       <div className="space-y-4">
         <h4 className="font-medium text-gray-900 text-lg">
-          {t('travel.create.basicInfo', 'Basic Information')}
+          {t("travel.create.basicInfo", "Basic Information")}
         </h4>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <form.AppField name="title">
             {(field) => (
               <field.TextField
-                label={t('travel.create.tripTitle', 'Trip Title')}
+                label={t("travel.create.tripTitle", "Trip Title")}
                 name="title"
                 placeholder={t(
-                  'travel.create.titlePlaceholder',
-                  'e.g. Backpacking Europe 2024'
+                  "travel.create.titlePlaceholder",
+                  "e.g. Backpacking Europe 2024"
                 )}
                 required
               />
@@ -177,7 +177,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
             <form.AppField name="start_date">
               {(field) => (
                 <field.TextField
-                  label={t('travel.create.startDate', 'Start Date')}
+                  label={t("travel.create.startDate", "Start Date")}
                   name="start_date"
                   required
                   type="date"
@@ -188,7 +188,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
             <form.AppField name="end_date">
               {(field) => (
                 <field.TextField
-                  label={t('travel.create.endDate', 'End Date')}
+                  label={t("travel.create.endDate", "End Date")}
                   name="end_date"
                   required
                   type="date"
@@ -203,7 +203,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
           <div className="flex items-center gap-2 text-primary-600 text-sm">
             <Calendar className="h-4 w-4" />
             <span>
-              {t('travel.create.duration', 'Duration')}: {getDuration()}
+              {t("travel.create.duration", "Duration")}: {getDuration()}
             </span>
           </div>
         )}
@@ -212,7 +212,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       {/* Destinations */}
       <div className="space-y-4">
         <h4 className="font-medium text-gray-900 text-lg">
-          {t('travel.create.destinations', 'Destinations')}
+          {t("travel.create.destinations", "Destinations")}
         </h4>
 
         <div className="space-y-3">
@@ -221,15 +221,15 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
             <input
               className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
               onKeyDown={(e) => {
-                if (e.key === 'Enter') {
+                if (e.key === "Enter") {
                   e.preventDefault();
                   addDestination(e.currentTarget.value);
-                  e.currentTarget.value = '';
+                  e.currentTarget.value = "";
                 }
               }}
               placeholder={t(
-                'travel.create.destinationPlaceholder',
-                'Add destination...'
+                "travel.create.destinationPlaceholder",
+                "Add destination..."
               )}
               type="text"
             />
@@ -240,12 +240,12 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
                 const input = e.currentTarget
                   .previousElementSibling as HTMLInputElement;
                 addDestination(input.value);
-                input.value = '';
+                input.value = "";
               }}
               type="button"
             >
               <Plus className="h-4 w-4" />
-              {t('travel.create.add', 'Add')}
+              {t("travel.create.add", "Add")}
             </button>
           </div>
 
@@ -276,7 +276,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       {/* Participants */}
       <div className="space-y-4">
         <h4 className="font-medium text-gray-900 text-lg">
-          {t('travel.create.participants', 'Participants')}
+          {t("travel.create.participants", "Participants")}
         </h4>
 
         <div className="space-y-3">
@@ -286,14 +286,14 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
               className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
               onChange={(e) => setParticipantEmail(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') {
+                if (e.key === "Enter") {
                   e.preventDefault();
                   addParticipant();
                 }
               }}
               placeholder={t(
-                'travel.create.participantPlaceholder',
-                'Add participant email...'
+                "travel.create.participantPlaceholder",
+                "Add participant email..."
               )}
               type="email"
               value={participantEmail}
@@ -307,7 +307,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
               type="button"
             >
               <Plus className="h-4 w-4" />
-              {t('travel.create.add', 'Add')}
+              {t("travel.create.add", "Add")}
             </button>
           </div>
 
@@ -340,17 +340,17 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       {/* Notes */}
       <div className="space-y-4">
         <h4 className="font-medium text-gray-900 text-lg">
-          {t('travel.create.notes', 'Notes & Details')}
+          {t("travel.create.notes", "Notes & Details")}
         </h4>
 
         <form.AppField name="notes">
           {(field) => (
             <field.Textarea
-              label={t('travel.create.notesLabel', 'Additional Notes')}
+              label={t("travel.create.notesLabel", "Additional Notes")}
               name="notes"
               placeholder={t(
-                'travel.create.notesPlaceholder',
-                'Describe your trip, special requirements, or any other details...'
+                "travel.create.notesPlaceholder",
+                "Describe your trip, special requirements, or any other details..."
               )}
               rows={4}
             />
@@ -361,7 +361,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
       {/* Visibility */}
       <div className="space-y-4">
         <h4 className="font-medium text-gray-900 text-lg">
-          {t('travel.create.visibility', 'Visibility & Sharing')}
+          {t("travel.create.visibility", "Visibility & Sharing")}
         </h4>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -372,7 +372,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
                   className="mb-2 block font-medium text-gray-700 text-sm"
                   htmlFor="visibility-label"
                 >
-                  {t('travel.create.visibilityLabel', 'Who can see this plan?')}
+                  {t("travel.create.visibilityLabel", "Who can see this plan?")}
                 </label>
                 <div className="space-y-3">
                   <label
@@ -380,13 +380,13 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
                     htmlFor="visibility-private"
                   >
                     <input
-                      checked={field.state.value === 'PRIVATE'}
+                      checked={field.state.value === "PRIVATE"}
                       className="h-4 w-4 text-primary-600 focus:ring-primary-500"
                       id="visibility-private"
                       name="visibility"
                       onChange={(e) =>
                         field.handleChange(
-                          e.target.value as 'PRIVATE' | 'PUBLIC'
+                          e.target.value as "PRIVATE" | "PUBLIC"
                         )
                       }
                       type="radio"
@@ -396,12 +396,12 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
                       <EyeOff className="h-4 w-4 text-gray-500" />
                       <div>
                         <div className="font-medium text-gray-900">
-                          {t('travel.visibility.private', 'Private')}
+                          {t("travel.visibility.private", "Private")}
                         </div>
                         <div className="text-gray-500 text-sm">
                           {t(
-                            'travel.visibility.privateDesc',
-                            'Only you and invited participants can see this plan'
+                            "travel.visibility.privateDesc",
+                            "Only you and invited participants can see this plan"
                           )}
                         </div>
                       </div>
@@ -413,13 +413,13 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
                     htmlFor="visibility-public"
                   >
                     <input
-                      checked={field.state.value === 'PUBLIC'}
+                      checked={field.state.value === "PUBLIC"}
                       className="h-4 w-4 text-primary-600 focus:ring-primary-500"
                       id="visibility-public"
                       name="visibility"
                       onChange={(e) =>
                         field.handleChange(
-                          e.target.value as 'PRIVATE' | 'PUBLIC'
+                          e.target.value as "PRIVATE" | "PUBLIC"
                         )
                       }
                       type="radio"
@@ -429,12 +429,12 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
                       <Eye className="h-4 w-4 text-gray-500" />
                       <div>
                         <div className="font-medium text-gray-900">
-                          {t('travel.visibility.public', 'Public')}
+                          {t("travel.visibility.public", "Public")}
                         </div>
                         <div className="text-gray-500 text-sm">
                           {t(
-                            'travel.visibility.publicDesc',
-                            'Anyone can discover and view this plan'
+                            "travel.visibility.publicDesc",
+                            "Anyone can discover and view this plan"
                           )}
                         </div>
                       </div>
@@ -459,7 +459,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
           }}
           type="button"
         >
-          {t('travel.create.cancel', 'Cancel')}
+          {t("travel.create.cancel", "Cancel")}
         </button>
         <button
           className="flex items-center gap-2 rounded-lg bg-primary-600 px-6 py-2 font-medium text-sm text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50"
@@ -468,8 +468,8 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         >
           <Globe className="h-4 w-4" />
           {isSubmitting
-            ? t('travel.create.creating', 'Creating...')
-            : t('travel.create.create', 'Create Plan')}
+            ? t("travel.create.creating", "Creating...")
+            : t("travel.create.create", "Create Plan")}
         </button>
       </div>
     </form>

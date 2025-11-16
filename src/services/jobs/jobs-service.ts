@@ -1,20 +1,17 @@
-import type { User } from '@supabase/supabase-js'
-import { supabase } from '@/settings/supabase'
+import type { User } from "@supabase/supabase-js";
+import { supabase } from "@/settings/supabase";
 import type {
+  Application,
+  ApplicationWithDetails,
+  CreateApplicationData,
   CreateJobData,
   Job,
+  JobFilters,
   JobsServiceError,
   UpdateJobData,
-  Application,
-  CreateApplicationData,
-  ApplicationWithDetails,
-  JobFilters,
-} from '@/types/jobs'
-import type { UserProfile } from '@/types/user'
-import {
-  AuthorizationError,
-  requireAuthentication,
-} from '@/utils/auth-utils'
+} from "@/types/jobs";
+import type { UserProfile } from "@/types/user";
+import { AuthorizationError, requireAuthentication } from "@/utils/auth-utils";
 
 /**
  * Jobs Service with authentication-based access control and Supabase integration
@@ -27,25 +24,25 @@ export const JobsService = {
    */
   async getMyJobs(currentUser: User | null): Promise<Job[]> {
     try {
-      requireAuthentication(currentUser)
+      requireAuthentication(currentUser);
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required')
+        throw new AuthorizationError("Authentication required");
       }
 
       const { data, error } = await supabase
-        .from('jobs')
-        .select('*')
-        .eq('author_id', currentUser.id)
-        .order('created_at', { ascending: false })
+        .from("jobs")
+        .select("*")
+        .eq("author_id", currentUser.id)
+        .order("created_at", { ascending: false });
 
       if (error) {
-        throw new Error(`Failed to fetch jobs: ${error.message}`)
+        throw new Error(`Failed to fetch jobs: ${error.message}`);
       }
 
-      return data as Job[]
+      return data as Job[];
     } catch (error) {
-      console.error('Error fetching my jobs:', error)
-      throw error
+      console.error("Error fetching my jobs:", error);
+      throw error;
     }
   },
 
@@ -54,43 +51,42 @@ export const JobsService = {
    */
   async getAllJobs(filters?: JobFilters): Promise<Job[]> {
     try {
-
       let query = supabase
-        .from('jobs')
-        .select('*')
-        .order('created_at', { ascending: false })
+        .from("jobs")
+        .select("*")
+        .order("created_at", { ascending: false });
 
       // Apply filters
       if (filters?.category) {
-        query = query.ilike('category', `%${filters.category}%`)
+        query = query.ilike("category", `%${filters.category}%`);
       }
       if (filters?.location) {
-        query = query.ilike('location', `%${filters.location}%`)
+        query = query.ilike("location", `%${filters.location}%`);
       }
       if (filters?.accommodation !== undefined) {
-        query = query.eq('accommodation', filters.accommodation as boolean)
+        query = query.eq("accommodation", filters.accommodation as boolean);
       }
       if (filters?.duration) {
-        query = query.eq('duration', filters.duration)
+        query = query.eq("duration", filters.duration);
       }
       if (filters?.title) {
         // Full-text search across multiple fields
-        const searchTerm = filters.title.toLowerCase()
+        const searchTerm = filters.title.toLowerCase();
         query = query.or(
-          `title.ilike.%${searchTerm}%,location.ilike.%${searchTerm}%,company.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%`,
-        )
+          `title.ilike.%${searchTerm}%,location.ilike.%${searchTerm}%,company.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%`
+        );
       }
 
-      const { data, error } = await query
+      const { data, error } = await query;
 
       if (error) {
-        throw new Error(`Failed to fetch jobs: ${error.message}`)
+        throw new Error(`Failed to fetch jobs: ${error.message}`);
       }
 
-      return data as Job[]
+      return data as Job[];
     } catch (error) {
-      console.error('Error fetching jobs:', error)
-      throw error
+      console.error("Error fetching jobs:", error);
+      throw error;
     }
   },
 
@@ -99,43 +95,41 @@ export const JobsService = {
    */
   async getJobById(id: string): Promise<Job | null> {
     try {
-
       const { data, error } = await supabase
-        .from('jobs')
-        .select('*')
-        .eq('id', id)
-        .single()
+        .from("jobs")
+        .select("*")
+        .eq("id", id)
+        .single();
 
       if (error) {
-        if (error.code === 'PGRST116') {
-          return null
+        if (error.code === "PGRST116") {
+          return null;
         }
-        throw new Error(`Failed to fetch job: ${error.message}`)
+        throw new Error(`Failed to fetch job: ${error.message}`);
       }
 
-      return data as Job
+      return data as Job;
     } catch (error) {
-      console.error('Error fetching job:', error)
-      throw error
+      console.error("Error fetching job:", error);
+      throw error;
     }
   },
 
   /**
    * Search jobs by query (PUBLIC ACCESS)
    */
-    async searchJobs(queryString: string, filters?: JobFilters): Promise<Job[]> {
+  async searchJobs(queryString: string, filters?: JobFilters): Promise<Job[]> {
     try {
-
       // Use getAllJobs with search filter
       const searchFilters: JobFilters = {
         title: queryString,
         ...filters,
-      }
+      };
 
-      return await this.getAllJobs(searchFilters )
+      return await this.getAllJobs(searchFilters);
     } catch (error) {
-      console.error('Error searching jobs:', error)
-      throw error
+      console.error("Error searching jobs:", error);
+      throw error;
     }
   },
 
@@ -145,19 +139,18 @@ export const JobsService = {
   async createJob(
     jobData: CreateJobData,
     currentUser: User | null,
-    userProfile: UserProfile | null,
+    _userProfile: UserProfile | null
   ): Promise<Job> {
     try {
       // Check authentication
-      requireAuthentication(currentUser)
+      requireAuthentication(currentUser);
 
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required')
+        throw new AuthorizationError("Authentication required");
       }
 
-
       const { data, error } = await supabase
-        .from('jobs')
+        .from("jobs")
         .insert({
           title: jobData.title,
           location: jobData.location,
@@ -171,16 +164,16 @@ export const JobsService = {
           author_id: currentUser.id,
         })
         .select()
-        .single()
+        .single();
 
       if (error) {
-        throw new Error(`Failed to create job: ${error.message}`)
+        throw new Error(`Failed to create job: ${error.message}`);
       }
 
-      return data as Job
+      return data as Job;
     } catch (error) {
-      console.error('Error creating job:', error)
-      throw error
+      console.error("Error creating job:", error);
+      throw error;
     }
   },
 
@@ -191,78 +184,77 @@ export const JobsService = {
     jobId: string,
     updateData: UpdateJobData,
     currentUser: User | null,
-    userProfile: UserProfile | null,
+    userProfile: UserProfile | null
   ): Promise<Job> {
     try {
       // Check authentication
-      requireAuthentication(currentUser)
+      requireAuthentication(currentUser);
 
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required')
+        throw new AuthorizationError("Authentication required");
       }
 
       // Get existing job
-      const existingJob = await this.getJobById(jobId)
+      const existingJob = await this.getJobById(jobId);
       if (!existingJob) {
-        const error = new Error('Job not found') as JobsServiceError
-        error.code = 'NOT_FOUND'
-        throw error
+        const error = new Error("Job not found") as JobsServiceError;
+        error.code = "NOT_FOUND";
+        throw error;
       }
 
       // Check ownership (unless user is ADMIN)
       if (
-        userProfile?.role !== 'ADMIN' &&
+        userProfile?.role !== "ADMIN" &&
         existingJob.author_id !== currentUser.id
       ) {
-        throw new AuthorizationError('You can only edit jobs you created')
+        throw new AuthorizationError("You can only edit jobs you created");
       }
-
 
       // Build update object with snake_case keys
-      const supabaseUpdateData: Record<string, unknown> = {}
+      const supabaseUpdateData: Record<string, unknown> = {};
       if (updateData.title !== undefined) {
-        supabaseUpdateData.title = updateData.title
+        supabaseUpdateData.title = updateData.title;
       }
       if (updateData.location !== undefined) {
-        supabaseUpdateData.location = updateData.location
+        supabaseUpdateData.location = updateData.location;
       }
       if (updateData.company !== undefined) {
-        supabaseUpdateData.company = updateData.company
+        supabaseUpdateData.company = updateData.company;
       }
       if (updateData.salary !== undefined) {
-        supabaseUpdateData.salary = updateData.salary
+        supabaseUpdateData.salary = updateData.salary;
       }
       if (updateData.description !== undefined) {
-        supabaseUpdateData.description = updateData.description
+        supabaseUpdateData.description = updateData.description;
       }
       if (updateData.category !== undefined) {
-        supabaseUpdateData.category = updateData.category
+        supabaseUpdateData.category = updateData.category;
       }
       if (updateData.duration !== undefined) {
-        supabaseUpdateData.duration = updateData.duration
+        supabaseUpdateData.duration = updateData.duration;
       }
       if (updateData.accommodation !== undefined) {
-        supabaseUpdateData.accommodation = updateData.accommodation
+        supabaseUpdateData.accommodation = updateData.accommodation;
       }
       if (updateData.tags !== undefined) {
-        supabaseUpdateData.tags = updateData.tags
+        supabaseUpdateData.tags = updateData.tags;
       }
 
       const { data, error } = await supabase
-        .from('jobs')
+        .from("jobs")
         .update(supabaseUpdateData)
-        .eq('id', jobId)
+        .eq("id", jobId)
         .select()
-        .single()
+        .single();
 
       if (error) {
-        throw new Error(`Failed to update job: ${error.message}`)
+        throw new Error(`Failed to update job: ${error.message}`);
       }
 
-      return data as Job
+      return data as Job;
     } catch (error) {
-      console.error('Error updating job:', error)
-      throw error
+      console.error("Error updating job:", error);
+      throw error;
     }
   },
 
@@ -272,42 +264,40 @@ export const JobsService = {
   async deleteJob(
     jobId: string,
     currentUser: User | null,
-    userProfile: UserProfile | null,
+    userProfile: UserProfile | null
   ): Promise<void> {
     try {
       // Check authentication
-      requireAuthentication(currentUser)
+      requireAuthentication(currentUser);
 
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required')
+        throw new AuthorizationError("Authentication required");
       }
 
       // Get existing job
-      const existingJob = await this.getJobById(jobId)
+      const existingJob = await this.getJobById(jobId);
       if (!existingJob) {
-        const error = new Error('Job not found') as JobsServiceError
-        error.code = 'NOT_FOUND'
-        throw error
+        const error = new Error("Job not found") as JobsServiceError;
+        error.code = "NOT_FOUND";
+        throw error;
       }
 
       // Check ownership (unless user is ADMIN)
       if (
-        userProfile?.role !== 'ADMIN' &&
+        userProfile?.role !== "ADMIN" &&
         existingJob.author_id !== currentUser.id
       ) {
-        throw new AuthorizationError('You can only delete jobs you created')
+        throw new AuthorizationError("You can only delete jobs you created");
       }
 
-
-      const { error } = await supabase.from('jobs').delete().eq('id', jobId)
+      const { error } = await supabase.from("jobs").delete().eq("id", jobId);
 
       if (error) {
-        throw new Error(`Failed to delete job: ${error.message}`)
+        throw new Error(`Failed to delete job: ${error.message}`);
       }
-
     } catch (error) {
-      console.error('Error deleting job:', error)
-      throw error
+      console.error("Error deleting job:", error);
+      throw error;
     }
   },
 
@@ -321,53 +311,52 @@ export const JobsService = {
   async applyForJob(
     jobId: string,
     applicationData: CreateApplicationData,
-    currentUser: User | null,
+    currentUser: User | null
   ): Promise<Application> {
     try {
-      requireAuthentication(currentUser)
+      requireAuthentication(currentUser);
 
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required')
+        throw new AuthorizationError("Authentication required");
       }
 
       // Check if job exists
-      const job = await this.getJobById(jobId)
+      const job = await this.getJobById(jobId);
       if (!job) {
-        const error = new Error('Job not found') as JobsServiceError
-        error.code = 'NOT_FOUND'
-        throw error
+        const error = new Error("Job not found") as JobsServiceError;
+        error.code = "NOT_FOUND";
+        throw error;
       }
 
       // Check if already applied
       const existingApplication = await this.getApplicationByJobAndApplicant(
         jobId,
-        currentUser.id,
-      )
+        currentUser.id
+      );
       if (existingApplication) {
-        throw new Error('You have already applied for this job')
+        throw new Error("You have already applied for this job");
       }
 
-
       const { data, error } = await supabase
-        .from('applications')
+        .from("applications")
         .insert({
           job_id: jobId,
           applicant_id: currentUser.id,
-          status: applicationData.status || 'PENDING',
+          status: applicationData.status || "PENDING",
           cover_letter: applicationData.cover_letter,
           resume_url: applicationData.resume_url,
         })
         .select()
-        .single()
+        .single();
 
       if (error) {
-        throw new Error(`Failed to apply for job: ${error.message}`)
+        throw new Error(`Failed to apply for job: ${error.message}`);
       }
 
-      return data as Application
+      return data as Application;
     } catch (error) {
-      console.error('Error applying for job:', error)
-      throw error
+      console.error("Error applying for job:", error);
+      throw error;
     }
   },
 
@@ -376,29 +365,31 @@ export const JobsService = {
    */
   async getJobApplications(
     jobId: string,
-    currentUser: User | null,
+    currentUser: User | null
   ): Promise<ApplicationWithDetails[]> {
     try {
-      requireAuthentication(currentUser)
+      requireAuthentication(currentUser);
 
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required')
+        throw new AuthorizationError("Authentication required");
       }
 
       // Check if user owns the job
-      const job = await this.getJobById(jobId)
+      const job = await this.getJobById(jobId);
       if (!job) {
-        const error = new Error('Job not found') as JobsServiceError
-        error.code = 'NOT_FOUND'
-        throw error
+        const error = new Error("Job not found") as JobsServiceError;
+        error.code = "NOT_FOUND";
+        throw error;
       }
 
       if (job.author_id !== currentUser.id) {
-        throw new AuthorizationError('You can only view applications for your own jobs')
+        throw new AuthorizationError(
+          "You can only view applications for your own jobs"
+        );
       }
 
       const { data, error } = await supabase
-        .from('applications')
+        .from("applications")
         .select(
           `
           *,
@@ -414,35 +405,37 @@ export const JobsService = {
             profile_picture,
             email
           )
-        `,
+        `
         )
-        .eq('job_id', jobId)
-        .order('created_at', { ascending: false })
+        .eq("job_id", jobId)
+        .order("created_at", { ascending: false });
 
       if (error) {
-        throw new Error(`Failed to fetch job applications: ${error.message}`)
+        throw new Error(`Failed to fetch job applications: ${error.message}`);
       }
 
-      return (data as ApplicationWithDetails[]) || []
+      return (data as ApplicationWithDetails[]) || [];
     } catch (error) {
-      console.error('Error fetching job applications:', error)
-      throw error
+      console.error("Error fetching job applications:", error);
+      throw error;
     }
   },
 
   /**
    * Get user's own applications (REQUIRES AUTHENTICATION)
    */
-  async getMyApplications(currentUser: User | null): Promise<ApplicationWithDetails[]> {
+  async getMyApplications(
+    currentUser: User | null
+  ): Promise<ApplicationWithDetails[]> {
     try {
-      requireAuthentication(currentUser)
+      requireAuthentication(currentUser);
 
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required')
+        throw new AuthorizationError("Authentication required");
       }
 
       const { data, error } = await supabase
-        .from('applications')
+        .from("applications")
         .select(
           `
           *,
@@ -452,19 +445,19 @@ export const JobsService = {
             company,
             location
           )
-        `,
+        `
         )
-        .eq('applicant_id', currentUser.id)
-        .order('created_at', { ascending: false })
+        .eq("applicant_id", currentUser.id)
+        .order("created_at", { ascending: false });
 
       if (error) {
-        throw new Error(`Failed to fetch applications: ${error.message}`)
+        throw new Error(`Failed to fetch applications: ${error.message}`);
       }
 
-      return (data as ApplicationWithDetails[]) || []
+      return (data as ApplicationWithDetails[]) || [];
     } catch (error) {
-      console.error('Error fetching my applications:', error)
-      throw error
+      console.error("Error fetching my applications:", error);
+      throw error;
     }
   },
 
@@ -473,27 +466,27 @@ export const JobsService = {
    */
   async getApplicationByJobAndApplicant(
     jobId: string,
-    applicantId: string,
+    applicantId: string
   ): Promise<Application | null> {
     try {
       const { data, error } = await supabase
-        .from('applications')
-        .select('*')
-        .eq('job_id', jobId)
-        .eq('applicant_id', applicantId)
-        .single()
+        .from("applications")
+        .select("*")
+        .eq("job_id", jobId)
+        .eq("applicant_id", applicantId)
+        .single();
 
       if (error) {
-        if (error.code === 'PGRST116') {
-          return null
+        if (error.code === "PGRST116") {
+          return null;
         }
-        throw new Error(`Failed to fetch application: ${error.message}`)
+        throw new Error(`Failed to fetch application: ${error.message}`);
       }
 
-      return data as Application
+      return data as Application;
     } catch (error) {
-      console.error('Error fetching application:', error)
-      throw error
+      console.error("Error fetching application:", error);
+      throw error;
     }
   },
 
@@ -502,58 +495,65 @@ export const JobsService = {
    */
   async updateApplicationStatus(
     applicationId: string,
-    status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN',
-    currentUser: User | null,
+    status: "PENDING" | "ACCEPTED" | "REJECTED" | "WITHDRAWN",
+    currentUser: User | null
   ): Promise<Application> {
     try {
-      requireAuthentication(currentUser)
+      requireAuthentication(currentUser);
 
       if (!currentUser) {
-        throw new AuthorizationError('Authentication required')
+        throw new AuthorizationError("Authentication required");
       }
 
       // Get application
       const { data: application, error: appError } = await supabase
-        .from('applications')
-        .select('*, job:job_id(author_id)')
-        .eq('id', applicationId)
-        .single()
+        .from("applications")
+        .select("*, job:job_id(author_id)")
+        .eq("id", applicationId)
+        .single();
 
       if (appError || !application) {
-        const error = new Error('Application not found') as JobsServiceError
-        error.code = 'NOT_FOUND'
-        throw error
+        const error = new Error("Application not found") as JobsServiceError;
+        error.code = "NOT_FOUND";
+        throw error;
       }
 
       // Check if user owns the job (only job owner can change status to ACCEPTED/REJECTED)
-      const jobAuthorId = (application.job as { author_id: string })?.author_id
+      const jobAuthorId = (application.job as { author_id: string })?.author_id;
       if (
-        (status === 'ACCEPTED' || status === 'REJECTED') &&
+        (status === "ACCEPTED" || status === "REJECTED") &&
         jobAuthorId !== currentUser.id
       ) {
-        throw new AuthorizationError('Only job owner can accept or reject applications')
+        throw new AuthorizationError(
+          "Only job owner can accept or reject applications"
+        );
       }
 
       // Applicant can only withdraw their own application
-      if (status === 'WITHDRAWN' && application.applicant_id !== currentUser.id) {
-        throw new AuthorizationError('You can only withdraw your own application')
+      if (
+        status === "WITHDRAWN" &&
+        application.applicant_id !== currentUser.id
+      ) {
+        throw new AuthorizationError(
+          "You can only withdraw your own application"
+        );
       }
 
       const { data, error } = await supabase
-        .from('applications')
+        .from("applications")
         .update({ status })
-        .eq('id', applicationId)
+        .eq("id", applicationId)
         .select()
-        .single()
+        .single();
 
       if (error) {
-        throw new Error(`Failed to update application: ${error.message}`)
+        throw new Error(`Failed to update application: ${error.message}`);
       }
 
-      return data as Application
+      return data as Application;
     } catch (error) {
-      console.error('Error updating application status:', error)
-      throw error
+      console.error("Error updating application status:", error);
+      throw error;
     }
   },
 
@@ -562,8 +562,12 @@ export const JobsService = {
    */
   async withdrawApplication(
     applicationId: string,
-    currentUser: User | null,
+    currentUser: User | null
   ): Promise<Application> {
-    return this.updateApplicationStatus(applicationId, 'WITHDRAWN', currentUser)
+    return this.updateApplicationStatus(
+      applicationId,
+      "WITHDRAWN",
+      currentUser
+    );
   },
-}
+};

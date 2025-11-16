@@ -1,6 +1,6 @@
-import FAQPage from '@/pages/info/faq-page';
-import { createLazyFileRoute } from '@tanstack/react-router';
+import { createLazyFileRoute } from "@tanstack/react-router";
+import FAQPage from "@/pages/info/faq-page";
 
-export const Route = createLazyFileRoute('/faq')({
+export const Route = createLazyFileRoute("/faq")({
   component: FAQPage,
 });

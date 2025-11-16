@@ -1,11 +1,11 @@
-import Modal from '@ui/modal';
-import { lazy, Suspense } from 'react';
-import { useTranslation } from 'react-i18next';
-import type { Feedback } from '@/types/feedback';
+import Modal from "@ui/modal";
+import { lazy, Suspense } from "react";
+import { useTranslation } from "react-i18next";
+import type { Feedback } from "@/types/feedback";
 
 // Lazy load the feedback detail modal
 const FeedbackDetailModalComponent = lazy(
-  () => import('./feedback-detail-modal')
+  () => import("./feedback-detail-modal")
 );
 
 type FeedbackDetailModalProps = {
@@ -53,7 +53,7 @@ const FeedbackDetailModalLazy: React.FC<FeedbackDetailModalProps> = ({
     <Modal
       onClose={onClose}
       open={!!feedback}
-      title={t('common.loading', 'Loading...')}
+      title={t("common.loading", "Loading...")}
     >
       <Suspense fallback={<FeedbackDetailSkeleton />}>
         <FeedbackDetailModalComponent feedback={feedback} onClose={onClose} />

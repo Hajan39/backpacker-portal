@@ -1,14 +1,14 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { showSuccess, showError } from '@/utils/toast';
-import { gdprService } from '@services/gdpr/gdpr-service';
-import { Link } from '@tanstack/react-router';
-import { Button } from '@ui/button';
-import { Cookie, Settings, X } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { isEmailVerified } from '@/utils/user-utils';
-import type { ConsentType } from '@/types/gdpr';
-import CookieBannerConsents from './cookie-banner-consents';
+import { useAuth } from "@contexts/auth/auth-context";
+import { gdprService } from "@services/gdpr/gdpr-service";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@ui/button";
+import { Cookie, Settings, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { ConsentType } from "@/types/gdpr";
+import { showError, showSuccess } from "@/utils/toast";
+import { isEmailVerified } from "@/utils/user-utils";
+import CookieBannerConsents from "./cookie-banner-consents";
 
 const THIRTY_DAYS = 30;
 
@@ -18,7 +18,7 @@ type CookieBannerProps = {
 };
 
 const CookieBanner: React.FC<CookieBannerProps> = ({
-  className = '',
+  className = "",
   onConsentChange,
 }) => {
   const { t } = useTranslation();
@@ -47,7 +47,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
     boolean
   > | null => {
     try {
-      const storageKey = `cookie_consents_${currentUser?.id || 'anonymous'}`;
+      const storageKey = `cookie_consents_${currentUser?.id || "anonymous"}`;
       const stored = localStorage.getItem(storageKey);
       if (stored) {
         const data = JSON.parse(stored);
@@ -62,13 +62,12 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       } else {
       }
     } catch (error) {
-      console.error('Failed to load consents from localStorage:', error);
+      console.error("Failed to load consents from localStorage:", error);
     }
     return null;
   }, [currentUser]);
 
   const checkExistingConsents = useCallback(async () => {
-
     // First check localStorage for any existing consents
     const localConsents = loadConsentsLocally();
 
@@ -84,7 +83,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       try {
         const hasConsented = await gdprService.hasConsent(
           currentUser.id,
-          'cookies'
+          "cookies"
         );
         if (hasConsented) {
           // User has consented, don't show banner
@@ -93,7 +92,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
           setIsVisible(true);
         }
       } catch (error) {
-        console.error('Error checking database consents:', error);
+        console.error("Error checking database consents:", error);
         // If there's an error, show banner
         setIsVisible(true);
       }
@@ -113,17 +112,17 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
   const storeConsentsLocally = useCallback(
     (consents: Record<ConsentType, boolean>): void => {
       try {
-        const storageKey = `cookie_consents_${currentUser?.id || 'anonymous'}`;
+        const storageKey = `cookie_consents_${currentUser?.id || "anonymous"}`;
         const consentData = {
           consents,
           timestamp: new Date().toISOString(),
-          userId: currentUser?.id || 'anonymous',
+          userId: currentUser?.id || "anonymous",
         };
         localStorage.setItem(storageKey, JSON.stringify(consentData));
 
         // Verify storage - consent stored successfully
       } catch (error) {
-        console.error('Failed to store consents locally:', error);
+        console.error("Failed to store consents locally:", error);
       }
     },
     [currentUser]
@@ -150,31 +149,30 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
       // Additional authentication checks
       if (!(currentUser.id && isEmailVerified(currentUser))) {
-        console.warn('User not properly authenticated:', {
+        console.warn("User not properly authenticated:", {
           uid: currentUser.id,
           emailVerified: isEmailVerified(currentUser),
         });
         showError(
-          'Authentication required',
-          'Please ensure you are properly signed in before saving preferences.'
+          "Authentication required",
+          "Please ensure you are properly signed in before saving preferences."
         );
         return;
       }
 
       setLoading(true);
       try {
-
         // Test Firebase connection first
         try {
           // Simple test to see if we can access Firestore
-          await gdprService.hasConsent(currentUser.id, 'essential');
+          await gdprService.hasConsent(currentUser.id, "essential");
         } catch (connectionError) {
-          console.error('Firebase connection test failed:', connectionError);
+          console.error("Firebase connection test failed:", connectionError);
           // Store preferences locally as fallback
           storeConsentsLocally(consentsToSave);
           showError(
-            'Connection error',
-            'Unable to connect to the server. Preferences saved locally. Please try again later.'
+            "Connection error",
+            "Unable to connect to the server. Preferences saved locally. Please try again later."
           );
           setIsVisible(false);
           onConsentChange?.(consentsToSave);
@@ -193,9 +191,9 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
             const result = await gdprService.saveConsent({
               userId: currentUser.id,
               consentType: type as ConsentType,
-              consentVersion: '1.0',
+              consentVersion: "1.0",
               granted,
-              ipAddress: '127.0.0.1', // In production, get real IP
+              ipAddress: "127.0.0.1", // In production, get real IP
               userAgent: navigator.userAgent,
             });
             results.push({ type, success: true, result });
@@ -218,7 +216,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
         const successfulConsents = results.filter((r) => r.success);
 
         if (failedConsents.length > 0) {
-          console.warn('Some consents failed to save:', failedConsents);
+          console.warn("Some consents failed to save:", failedConsents);
 
           // Store preferences locally as fallback
           storeConsentsLocally(consentsToSave);
@@ -229,12 +227,12 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
           // If all consents failed, show a different message
           if (successfulConsents.length === 0) {
             showError(
-              'Failed to save preferences',
-              'All preferences failed to save. Preferences saved locally. Please check your connection and try again.'
+              "Failed to save preferences",
+              "All preferences failed to save. Preferences saved locally. Please check your connection and try again."
             );
           } else {
             showError(
-              'Partially saved preferences',
+              "Partially saved preferences",
               `${successfulConsents.length} of ${results.length} preferences saved. Remaining preferences saved locally. Please try again.`
             );
           }
@@ -250,18 +248,18 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
         setRetryCount(0);
 
         showSuccess(
-          'Cookie preferences saved',
-          'Your privacy settings have been updated'
+          "Cookie preferences saved",
+          "Your privacy settings have been updated"
         );
         setIsVisible(false);
         onConsentChange?.(consentsToSave);
       } catch (error) {
-        console.error('Failed to save preferences:', error);
+        console.error("Failed to save preferences:", error);
         // Store preferences locally as fallback
         storeConsentsLocally(consentsToSave);
         showError(
-          'Failed to save preferences',
-          'Preferences saved locally. Please try again later.'
+          "Failed to save preferences",
+          "Preferences saved locally. Please try again later."
         );
         setIsVisible(false);
         onConsentChange?.(consentsToSave);
@@ -303,7 +301,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
     // For authenticated users, try to save to database
     handleSaveConsents(essentialOnly).catch((error) => {
       console.warn(
-        'Failed to save essential consents to database, but allowing user to continue:',
+        "Failed to save essential consents to database, but allowing user to continue:",
         error
       );
       // Even if database save fails, allow user to continue with essential cookies
@@ -338,7 +336,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
     // For authenticated users, try to save to database
     handleSaveConsents(allAccepted).catch((error) => {
       console.warn(
-        'Failed to save all consents to database, but allowing user to continue:',
+        "Failed to save all consents to database, but allowing user to continue:",
         error
       );
       // Even if database save fails, allow user to continue with all cookies
@@ -363,7 +361,6 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
         consentsToRetry[type as ConsentType] = consents[type as ConsentType];
       });
 
-
       const results: Array<{
         type: string;
         success: boolean;
@@ -373,11 +370,11 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
       for (const [type, granted] of Object.entries(consentsToRetry)) {
         try {
           const result = await gdprService.saveConsent({
-            userId: currentUser?.id || '',
+            userId: currentUser?.id || "",
             consentType: type as ConsentType,
-            consentVersion: '1.0',
+            consentVersion: "1.0",
             granted,
-            ipAddress: '127.0.0.1',
+            ipAddress: "127.0.0.1",
             userAgent: navigator.userAgent,
           });
           results.push({ type, success: true, result });
@@ -392,20 +389,20 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
         // All retries succeeded
         setFailedConsents([]);
         showSuccess(
-          'Preferences updated',
-          'All preferences have been saved successfully'
+          "Preferences updated",
+          "All preferences have been saved successfully"
         );
       } else {
         // Some still failed
         setFailedConsents(stillFailed.map((r) => r.type));
         showError(
-          'Some preferences still failed',
+          "Some preferences still failed",
           `${results.length - stillFailed.length} of ${results.length} retries succeeded. Please try again later.`
         );
       }
     } catch (error) {
-      console.error('Retry operation failed:', error);
-      showError('Retry failed', 'Please try again later');
+      console.error("Retry operation failed:", error);
+      showError("Retry failed", "Please try again later");
     } finally {
       setLoading(false);
     }
@@ -413,67 +410,67 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
   const getConsentDescription = useCallback(
     (consentType: ConsentType): string => {
-      if (consentType === 'essential') {
+      if (consentType === "essential") {
         return t(
-          'gdpr.consent.essential.description',
-          'Required for the website to function properly'
+          "gdpr.consent.essential.description",
+          "Required for the website to function properly"
         );
       }
-      if (consentType === 'functional') {
+      if (consentType === "functional") {
         return t(
-          'gdpr.consent.functional.description',
-          'Enhances user experience and functionality'
+          "gdpr.consent.functional.description",
+          "Enhances user experience and functionality"
         );
       }
-      if (consentType === 'analytics') {
+      if (consentType === "analytics") {
         return t(
-          'gdpr.consent.analytics.description',
-          'Helps us understand how visitors use our website'
+          "gdpr.consent.analytics.description",
+          "Helps us understand how visitors use our website"
         );
       }
-      if (consentType === 'marketing') {
+      if (consentType === "marketing") {
         return t(
-          'gdpr.consent.marketing.description',
-          'Used to deliver personalized advertisements'
+          "gdpr.consent.marketing.description",
+          "Used to deliver personalized advertisements"
         );
       }
-      if (consentType === 'third_party') {
+      if (consentType === "third_party") {
         return t(
-          'gdpr.consent.third_party.description',
-          'Allows third-party services to function'
+          "gdpr.consent.third_party.description",
+          "Allows third-party services to function"
         );
       }
-      if (consentType === 'data_processing') {
+      if (consentType === "data_processing") {
         return t(
-          'gdpr.consent.data_processing.description',
-          'Required for processing your data'
+          "gdpr.consent.data_processing.description",
+          "Required for processing your data"
         );
       }
-      if (consentType === 'communication') {
+      if (consentType === "communication") {
         return t(
-          'gdpr.consent.communication.description',
-          'Allows us to send you updates and notifications'
+          "gdpr.consent.communication.description",
+          "Allows us to send you updates and notifications"
         );
       }
-      if (consentType === 'cookies') {
+      if (consentType === "cookies") {
         return t(
-          'gdpr.consent.cookies.description',
-          'General cookie consent for all non-essential cookies'
+          "gdpr.consent.cookies.description",
+          "General cookie consent for all non-essential cookies"
         );
       }
-      if (consentType === 'privacy_policy') {
+      if (consentType === "privacy_policy") {
         return t(
-          'gdpr.consent.privacy_policy.description',
-          'Acceptance of our privacy policy'
+          "gdpr.consent.privacy_policy.description",
+          "Acceptance of our privacy policy"
         );
       }
-      if (consentType === 'terms_of_service') {
+      if (consentType === "terms_of_service") {
         return t(
-          'gdpr.consent.terms_of_service.description',
-          'Acceptance of our terms of service'
+          "gdpr.consent.terms_of_service.description",
+          "Acceptance of our terms of service"
         );
       }
-      return '';
+      return "";
     },
     [t]
   );
@@ -496,13 +493,13 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
               <div className="flex-1">
                 <h3 className="mb-2 font-semibold text-gray-900 text-lg">
                   {t(
-                    'gdpr.cookieBanner.title',
-                    'We use cookies to enhance your experience'
+                    "gdpr.cookieBanner.title",
+                    "We use cookies to enhance your experience"
                   )}
                 </h3>
                 <p className="mb-4 text-gray-600">
                   {t(
-                    'gdpr.cookieBanner.description',
+                    "gdpr.cookieBanner.description",
                     'We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience. By clicking "Accept All", you consent to our use of cookies.'
                   )}
                 </p>
@@ -512,10 +509,10 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
                     size="sm"
                     variant="outline"
                   >
-                    {t('gdpr.cookieBanner.essentialOnly', 'Essential Only')}
+                    {t("gdpr.cookieBanner.essentialOnly", "Essential Only")}
                   </Button>
                   <Button onClick={handleAcceptAll} size="sm">
-                    {t('gdpr.cookieBanner.acceptAll', 'Accept All')}
+                    {t("gdpr.cookieBanner.acceptAll", "Accept All")}
                   </Button>
                   <Button
                     onClick={() => setShowDetails(true)}
@@ -523,21 +520,19 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
                     variant="outline"
                   >
                     <Settings className="mr-2 h-4 w-4" />
-                    {t('gdpr.cookieBanner.customize', 'Customize')}
+                    {t("gdpr.cookieBanner.customize", "Customize")}
                   </Button>
                   {import.meta.env.DEV && (
                     <Button
                       onClick={() => {
-
                         // Check all cookie consent keys
                         const cookieKeys = Object.keys(localStorage).filter(
-                          (key) => key.startsWith('cookie_consents_')
+                          (key) => key.startsWith("cookie_consents_")
                         );
                         // Debug: List all cookie consent keys
                         cookieKeys.forEach(() => {
                           // Debug functionality removed
                         });
-
                       }}
                       size="sm"
                       variant="outline"
@@ -563,7 +558,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-gray-900 text-lg">
-                {t('gdpr.cookieBanner.detailedSettings', 'Cookie Preferences')}
+                {t("gdpr.cookieBanner.detailedSettings", "Cookie Preferences")}
               </h3>
               <button
                 className="text-gray-400 transition-colors hover:text-gray-600"
@@ -583,25 +578,25 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
 
             <div className="flex items-center justify-between border-gray-200 border-t pt-4">
               <div className="text-gray-500 text-sm">
-                {t('gdpr.cookieBanner.learnMore', 'Learn more about our')}{' '}
+                {t("gdpr.cookieBanner.learnMore", "Learn more about our")}{" "}
                 <Link
                   className="text-primary-600 underline hover:text-primary-700"
                   to="/legal/privacy-policy"
                 >
-                  {t('gdpr.cookieBanner.privacyPolicy', 'Privacy Policy')}
-                </Link>{' '}
-                {t('gdpr.cookieBanner.and', 'and')}{' '}
+                  {t("gdpr.cookieBanner.privacyPolicy", "Privacy Policy")}
+                </Link>{" "}
+                {t("gdpr.cookieBanner.and", "and")}{" "}
                 <Link
                   className="text-primary-600 underline hover:text-primary-700"
                   to="/legal/terms-of-service"
                 >
-                  {t('gdpr.cookieBanner.termsOfService', 'Terms of Service')}
+                  {t("gdpr.cookieBanner.termsOfService", "Terms of Service")}
                 </Link>
                 {failedConsents.length > 0 && (
                   <div className="mt-2 text-danger-600">
                     {t(
-                      'gdpr.cookieBanner.failedSummary',
-                      '{{count}} preferences failed to save',
+                      "gdpr.cookieBanner.failedSummary",
+                      "{{count}} preferences failed to save",
                       { count: failedConsents.length }
                     )}
                   </div>
@@ -609,13 +604,13 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
               </div>
               <div className="flex gap-3">
                 <Button onClick={() => setShowDetails(false)} variant="outline">
-                  {t('gdpr.cookieBanner.back', 'Back')}
+                  {t("gdpr.cookieBanner.back", "Back")}
                 </Button>
                 <Button
                   loading={loading}
                   onClick={() => handleSaveConsents(consents)}
                 >
-                  {t('gdpr.cookieBanner.savePreferences', 'Save Preferences')}
+                  {t("gdpr.cookieBanner.savePreferences", "Save Preferences")}
                 </Button>
                 {failedConsents.length > 0 && retryCount > 0 && (
                   <Button
@@ -623,7 +618,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({
                     size="sm"
                     variant="outline"
                   >
-                    {t('gdpr.cookieBanner.retryFailed', 'Retry Failed')}
+                    {t("gdpr.cookieBanner.retryFailed", "Retry Failed")}
                   </Button>
                 )}
               </div>

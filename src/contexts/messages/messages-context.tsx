@@ -1,5 +1,6 @@
-import { MessagesService } from '@services/messages/messages-service'
-import type React from 'react'
+import { MessagesService } from "@services/messages/messages-service";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type React from "react";
 import {
   createContext,
   useCallback,
@@ -7,10 +8,9 @@ import {
   useEffect,
   useMemo,
   useState,
-} from 'react';
-import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
-import type { Conversation, CreateConversationData } from '@/types/messages';
-import { useAuth } from '../auth/auth-context';
+} from "react";
+import type { Conversation, CreateConversationData } from "@/types/messages";
+import { useAuth } from "../auth/auth-context";
 
 type MessagesContextType = {
   conversations: Conversation[];
@@ -37,26 +37,24 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     Record<string, number>
   >({});
 
-  const storageKey = currentUser ? `bp_lastRead_${currentUser.id}` : ''
+  const storageKey = currentUser ? `bp_lastRead_${currentUser.id}` : "";
 
   // Use React Query to cache conversations
-  const {
-    data: conversations = [],
-  } = useQuery<Conversation[]>({
-    queryKey: ['conversations', currentUser?.id],
+  const { data: conversations = [] } = useQuery<Conversation[]>({
+    queryKey: ["conversations", currentUser?.id],
     queryFn: async () => {
       // This will be populated by subscriptions
       return [];
     },
     enabled: !!currentUser,
-    staleTime: Infinity, // Subscriptions handle updates
-    gcTime: Infinity, // Keep in cache
+    staleTime: Number.POSITIVE_INFINITY, // Subscriptions handle updates
+    gcTime: Number.POSITIVE_INFINITY, // Keep in cache
   });
 
   // Set up Supabase subscription to update React Query cache
   useEffect(() => {
     if (!currentUser) {
-      queryClient.setQueryData(['conversations', currentUser?.id], []);
+      queryClient.setQueryData(["conversations"], []);
       setActiveConversationId(null);
       setLastReadAtByConversationId({});
       return;
@@ -64,12 +62,15 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
 
     // Subscription callback that updates React Query cache
     const updateConversations = (newConversations: Conversation[]) => {
-      queryClient.setQueryData(['conversations', currentUser.id], newConversations);
+      queryClient.setQueryData(
+        ["conversations", currentUser.id],
+        newConversations
+      );
     };
 
     const unsub = MessagesService.subscribeConversations(
       currentUser,
-      updateConversations,
+      updateConversations
     );
     return () => unsub();
   }, [currentUser, queryClient]);
@@ -121,19 +122,19 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
         return false;
       }
 
-      const conv = conversations.find((c) => c.id === conversationId)
+      const conv = conversations.find((c) => c.id === conversationId);
       if (!conv) {
-        return false
+        return false;
       }
       const lastMsgMs = conv.last_message_at
         ? new Date(conv.last_message_at).getTime()
-        : 0
-      const lastReadMs = lastReadAtByConversationId[conversationId] ?? 0
+        : 0;
+      const lastReadMs = lastReadAtByConversationId[conversationId] ?? 0;
       // Unread only for the recipient: if last message exists, is newer than last-read, and sender != current user
       const isRecipient =
         currentUser &&
         conv.last_message_sender_id &&
-        conv.last_message_sender_id !== currentUser.id
+        conv.last_message_sender_id !== currentUser.id;
       return (
         Boolean(conv.last_message) &&
         lastMsgMs > lastReadMs &&
@@ -154,14 +155,16 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   const openOrStartConversationMutation = useMutation({
     mutationFn: async (data: CreateConversationData) => {
       if (!currentUser) {
-        throw new Error('Not authenticated');
+        throw new Error("Not authenticated");
       }
       return MessagesService.getOrCreateConversation(data, currentUser);
     },
     onSuccess: (conv) => {
       setActiveConversationId(conv.id);
       // Invalidate conversations to trigger refetch via subscription
-      queryClient.invalidateQueries({ queryKey: ['conversations', currentUser?.id] });
+      queryClient.invalidateQueries({
+        queryKey: ["conversations", currentUser?.id],
+      });
     },
   });
 
@@ -199,7 +202,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       setActiveConversationId: () => null,
       unreadCount: 0,
       openOrStartConversation: () => {
-        throw new Error('Authentication required');
+        throw new Error("Authentication required");
       },
       isUnread: () => false,
     };
@@ -221,7 +224,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
 export const useMessages = (): MessagesContextType => {
   const ctx = useContext(MessagesContext);
   if (!ctx) {
-    throw new Error('useMessages must be used within MessagesProvider');
+    throw new Error("useMessages must be used within MessagesProvider");
   }
   return ctx;
 };

@@ -1,6 +1,6 @@
-import type React from 'react';
-import { RobotsGenerator } from './robots-generator';
-import { getDefaultSitemapUrls, SitemapGenerator } from './sitemap-generator';
+import type React from "react";
+import { RobotsGenerator } from "./robots-generator";
+import { getDefaultSitemapUrls, SitemapGenerator } from "./sitemap-generator";
 
 export type SEOAdminPanelProps = {
   baseUrl?: string;
@@ -8,8 +8,8 @@ export type SEOAdminPanelProps = {
 };
 
 export const SEOAdminPanel: React.FC<SEOAdminPanelProps> = ({
-  baseUrl = 'https://backpackerportal.com',
-  className = '',
+  baseUrl = "https://backpackerportal.com",
+  className = "",
 }) => {
   const defaultUrls = getDefaultSitemapUrls();
 
@@ -79,7 +79,7 @@ export const SEOAdminPanel: React.FC<SEOAdminPanelProps> = ({
         <button
           className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
           onClick={() =>
-            window.open('https://search.google.com/search-console', '_blank')
+            window.open("https://search.google.com/search-console", "_blank")
           }
           type="button"
         >
@@ -88,7 +88,7 @@ export const SEOAdminPanel: React.FC<SEOAdminPanelProps> = ({
 
         <button
           className="rounded bg-green-600 px-4 py-2 text-white hover:bg-green-700"
-          onClick={() => window.open('https://analytics.google.com/', '_blank')}
+          onClick={() => window.open("https://analytics.google.com/", "_blank")}
           type="button"
         >
           Google Analytics
@@ -96,7 +96,7 @@ export const SEOAdminPanel: React.FC<SEOAdminPanelProps> = ({
 
         <button
           className="rounded bg-orange-600 px-4 py-2 text-white hover:bg-orange-700"
-          onClick={() => window.open('https://pagespeed.web.dev/', '_blank')}
+          onClick={() => window.open("https://pagespeed.web.dev/", "_blank")}
           type="button"
         >
           PageSpeed Insights
@@ -104,7 +104,7 @@ export const SEOAdminPanel: React.FC<SEOAdminPanelProps> = ({
 
         <button
           className="rounded bg-red-600 px-4 py-2 text-white hover:bg-red-700"
-          onClick={() => window.open('https://validator.w3.org/', '_blank')}
+          onClick={() => window.open("https://validator.w3.org/", "_blank")}
           type="button"
         >
           W3C Validator

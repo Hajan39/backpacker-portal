@@ -1,6 +1,6 @@
-import { useNavigate } from '@tanstack/react-router';
-import { useEffect } from 'react';
-import { supabase } from '@/settings/supabase';
+import { useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { supabase } from "@/settings/supabase";
 
 const AuthCallbackPage: React.FC = () => {
   const navigate = useNavigate();
@@ -13,22 +13,22 @@ const AuthCallbackPage: React.FC = () => {
         const { data, error } = await supabase.auth.getSession();
 
         if (error) {
-          console.error('Error getting session:', error);
+          console.error("Error getting session:", error);
           // Redirect to home even on error
-          navigate({ to: '/' });
+          navigate({ to: "/" });
           return;
         }
 
         if (data.session) {
           // Redirect to home on success
-          navigate({ to: '/' });
+          navigate({ to: "/" });
         } else {
-          console.warn('No session found after OAuth callback');
-          navigate({ to: '/' });
+          console.warn("No session found after OAuth callback");
+          navigate({ to: "/" });
         }
       } catch (error) {
-        console.error('Error handling OAuth callback:', error);
-        navigate({ to: '/' });
+        console.error("Error handling OAuth callback:", error);
+        navigate({ to: "/" });
       }
     };
 
@@ -46,4 +46,3 @@ const AuthCallbackPage: React.FC = () => {
 };
 
 export default AuthCallbackPage;
-

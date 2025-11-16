@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from "react";
 
 type ThrottleOptions = {
   maxAttempts: number;
@@ -92,7 +92,7 @@ export const useAuthThrottling = (options: Partial<ThrottleOptions> = {}) => {
   const formatTimeRemaining = useCallback((): string => {
     const timeLeft = getTimeUntilReset();
     if (timeLeft === 0) {
-      return '';
+      return "";
     }
 
     const minutes = Math.floor(timeLeft / 60_000);

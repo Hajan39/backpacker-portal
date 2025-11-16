@@ -1,64 +1,115 @@
-import { useAuth } from '@/contexts/auth/auth-context';
-import { getActiveListings } from '@/services/listings/listings-service';
-import type { ListingWithDetails, ListingFilters } from '@/types/listings';
-import { LISTING_CATEGORIES, LISTING_CONDITION } from '@/types/listings';
-import { useState, useEffect, useMemo } from 'react';
-import { MainPageLayout } from '@/components/layouts/main-page-layout';
-import { ListingCard } from '@/components/listings/listing-card';
-import { useTranslation } from 'react-i18next';
-import { Package } from 'lucide-react';
-import { FilterInput } from '@/components/common/filter-input';
-import { FilterSelect } from '@/components/common/filter-select';
-import { EmptyState } from '@/components/common/empty-state';
-import { ResultsGrid } from '@/components/common/results-grid';
-import { MarketplacePageSEO } from '@/components/seo/seo-wrapper';
-import type { ActiveFilter } from '@/components/common/active-filters';
-import { useNavigate } from '@tanstack/react-router';
+import { useNavigate } from "@tanstack/react-router";
+import type L from "leaflet";
+import { Package } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { ActiveFilter } from "@/components/common/active-filters";
+import { EmptyState } from "@/components/common/empty-state";
+import { FilterInput } from "@/components/common/filter-input";
+import { FilterSelect } from "@/components/common/filter-select";
+import { ResultsGrid } from "@/components/common/results-grid";
+import { MainPageLayout } from "@/components/layouts/main-page-layout";
+import { ListingCard } from "@/components/listings/listing-card";
+import { ListingsMap } from "@/components/marketplace/listings-map";
+import {
+  type ViewMode,
+  ViewToggle,
+} from "@/components/marketplace/view-toggle";
+import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { getActiveListings } from "@/services/listings/listings-service";
+import type {
+  ListingFilters,
+  ListingWithDetails,
+  MapBounds,
+} from "@/types/listings";
+import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 
 const ListingsPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
+  const [allListings, setAllListings] = useState<ListingWithDetails[]>([]); // All listings for map view
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filters, setFilters] = useState<ListingFilters>({});
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const [mapBounds, setMapBounds] = useState<MapBounds | null>(null);
+  const [selectedListingId, setSelectedListingId] = useState<string | null>(
+    null
+  );
 
-  const loadListings = async (currentFilters: ListingFilters) => {
+  const loadListings = async (
+    currentFilters: ListingFilters,
+    bounds?: MapBounds | null,
+    mode?: ViewMode
+  ) => {
     setLoading(true);
     try {
-      const data = await getActiveListings({ filters: currentFilters });
-      setListings(data);
+      const currentMode = mode || viewMode;
+
+      // For list view, load with bounds filter if provided
+      if (currentMode === "list") {
+        const data = await getActiveListings({
+          filters: currentFilters,
+          mapBounds: bounds || undefined,
+        });
+        setListings(data);
+        setAllListings([]);
+      }
+      // For map view, load all listings without bounds
+      else if (currentMode === "map") {
+        const allData = await getActiveListings({ filters: currentFilters });
+        setAllListings(allData);
+        setListings(allData);
+      }
+      // For combined view, load all listings (filtering happens client-side)
+      else if (currentMode === "combined") {
+        const allData = await getActiveListings({ filters: currentFilters });
+        setAllListings(allData);
+        setListings(allData);
+      }
     } catch (err) {
-      console.error('Error loading listings:', err);
-      setError(err instanceof Error ? err.message : 'Failed to load listings');
+      console.error("Error loading listings:", err);
+      setError(err instanceof Error ? err.message : "Failed to load listings");
     } finally {
       setLoading(false);
     }
   };
+
+  // Reset map bounds when view mode changes
+  useEffect(() => {
+    if (viewMode !== "combined") {
+      setMapBounds(null);
+    }
+  }, [viewMode]);
 
   useEffect(() => {
     const filtersWithSearch = {
       ...filters,
       search: searchQuery.trim() || undefined,
     };
-    loadListings(filtersWithSearch);
-  }, [filters, searchQuery]);
+    loadListings(filtersWithSearch, null, viewMode);
+  }, [filters, searchQuery, viewMode]);
 
   const clearFilters = () => {
     setFilters({});
-    setSearchQuery('');
+    setSearchQuery("");
   };
 
-  const hasActiveFilters = useMemo(() => {
-    return searchQuery.trim() || Object.values(filters).some((value) => {
-      if (value === undefined || value === null || value === '') return false;
-      if (typeof value === 'number' && value === 0) return false;
-      return true;
-    });
-  }, [filters, searchQuery]);
+  const hasActiveFilters = useMemo(
+    () =>
+      searchQuery.trim() ||
+      Object.values(filters).some((value) => {
+        if (value === undefined || value === null || value === "") return false;
+        if (typeof value === "number" && value === 0) return false;
+        return true;
+      }),
+    [filters, searchQuery]
+  );
 
   // Create active filters array for display
   const activeFilters = useMemo<ActiveFilter[]>(() => {
@@ -66,19 +117,22 @@ const ListingsPage: React.FC = () => {
 
     if (searchQuery.trim()) {
       result.push({
-        label: t('common.search', 'Search'),
+        label: t("common.search", "Search"),
         value: searchQuery,
-        onRemove: () => setSearchQuery(''),
+        onRemove: () => setSearchQuery(""),
       });
     }
 
     if (filters.category) {
-      const categoryLabel = Object.entries(LISTING_CATEGORIES).find(
-        ([, value]) => value === filters.category
-      )?.[1] || filters.category;
+      const categoryLabel =
+        Object.entries(LISTING_CATEGORIES).find(
+          ([, value]) => value === filters.category
+        )?.[1] || filters.category;
       result.push({
-        label: t('listings.filters.category', 'Category'),
-        value: categoryLabel.replace('_', ' ').replace(/\b\w/g, (l) => l.toUpperCase()),
+        label: t("listings.filters.category", "Category"),
+        value: categoryLabel
+          .replace("_", " ")
+          .replace(/\b\w/g, (l) => l.toUpperCase()),
         onRemove: () =>
           setFilters((prev) => {
             const { category, ...rest } = prev;
@@ -88,11 +142,12 @@ const ListingsPage: React.FC = () => {
     }
 
     if (filters.condition) {
-      const conditionLabel = Object.entries(LISTING_CONDITION).find(
-        ([, value]) => value === filters.condition
-      )?.[1] || filters.condition;
+      const conditionLabel =
+        Object.entries(LISTING_CONDITION).find(
+          ([, value]) => value === filters.condition
+        )?.[1] || filters.condition;
       result.push({
-        label: t('listings.filters.condition', 'Condition'),
+        label: t("listings.filters.condition", "Condition"),
         value: conditionLabel.charAt(0).toUpperCase() + conditionLabel.slice(1),
         onRemove: () =>
           setFilters((prev) => {
@@ -104,7 +159,7 @@ const ListingsPage: React.FC = () => {
 
     if (filters.location) {
       result.push({
-        label: t('listings.filters.location', 'Location'),
+        label: t("listings.filters.location", "Location"),
         value: filters.location,
         onRemove: () =>
           setFilters((prev) => {
@@ -116,8 +171,8 @@ const ListingsPage: React.FC = () => {
 
     if (filters.min_price) {
       result.push({
-        label: t('listings.filters.minPrice', 'Min Price'),
-        value: `${filters.min_price.toLocaleString()} ${filters.currency || 'CZK'}`,
+        label: t("listings.filters.minPrice", "Min Price"),
+        value: `${filters.min_price.toLocaleString()} ${filters.currency || "CZK"}`,
         onRemove: () =>
           setFilters((prev) => {
             const { min_price, ...rest } = prev;
@@ -128,8 +183,8 @@ const ListingsPage: React.FC = () => {
 
     if (filters.max_price) {
       result.push({
-        label: t('listings.filters.maxPrice', 'Max Price'),
-        value: `${filters.max_price.toLocaleString()} ${filters.currency || 'CZK'}`,
+        label: t("listings.filters.maxPrice", "Max Price"),
+        value: `${filters.max_price.toLocaleString()} ${filters.currency || "CZK"}`,
         onRemove: () =>
           setFilters((prev) => {
             const { max_price, ...rest } = prev;
@@ -140,7 +195,7 @@ const ListingsPage: React.FC = () => {
 
     if (filters.currency && !filters.min_price && !filters.max_price) {
       result.push({
-        label: t('listings.filters.currency', 'Currency'),
+        label: t("listings.filters.currency", "Currency"),
         value: filters.currency,
         onRemove: () =>
           setFilters((prev) => {
@@ -153,48 +208,85 @@ const ListingsPage: React.FC = () => {
     return result;
   }, [filters, searchQuery, t]);
 
-  const createButton = currentUser ? {
-    label: t('listings.createNew', 'Create Listing'),
-    onClick: () => navigate({ to: '/me/listings/create' })
-  } : undefined;
+  const handleMapBoundsChange = useCallback(
+    (bounds: L.LatLngBounds) => {
+      if (viewMode === "combined") {
+        const mapBounds: MapBounds = {
+          north: bounds.getNorth(),
+          south: bounds.getSouth(),
+          east: bounds.getEast(),
+          west: bounds.getWest(),
+        };
+        setMapBounds(mapBounds);
+      }
+    },
+    [viewMode]
+  );
+
+  // Filter listings by map bounds for combined view
+  const visibleListings = useMemo(() => {
+    if (viewMode === "combined" && mapBounds) {
+      return listings.filter((listing) => {
+        const loc = listing.primary_location;
+        if (!loc || loc.latitude === null || loc.longitude === null)
+          return false;
+        return (
+          loc.latitude >= mapBounds.south &&
+          loc.latitude <= mapBounds.north &&
+          loc.longitude >= mapBounds.west &&
+          loc.longitude <= mapBounds.east
+        );
+      });
+    }
+    return listings;
+  }, [listings, viewMode, mapBounds]);
+
+  const createButton = currentUser
+    ? {
+        label: t("listings.createNew", "Create Listing"),
+        onClick: () => navigate({ to: "/me/listings/create" }),
+      }
+    : undefined;
 
   const filtersContent = (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       <FilterSelect
         id="category-filter"
-        label={t('listings.filters.category', 'Category')}
+        label={t("listings.filters.category", "Category")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
             category: value || undefined,
           }))
         }
-        options={Object.entries(LISTING_CATEGORIES).map(([key, value]) => ({
+        options={Object.entries(LISTING_CATEGORIES).map(([_key, value]) => ({
           value,
-          label: value.replace('_', ' ').replace(/\b\w/g, (l) => l.toUpperCase()),
+          label: value
+            .replace("_", " ")
+            .replace(/\b\w/g, (l) => l.toUpperCase()),
         }))}
-        value={filters.category || ''}
+        value={filters.category || ""}
       />
 
       <FilterSelect
         id="condition-filter"
-        label={t('listings.filters.condition', 'Condition')}
+        label={t("listings.filters.condition", "Condition")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
             condition: value || undefined,
           }))
         }
-        options={Object.entries(LISTING_CONDITION).map(([key, value]) => ({
+        options={Object.entries(LISTING_CONDITION).map(([_key, value]) => ({
           value,
           label: value.charAt(0).toUpperCase() + value.slice(1),
         }))}
-        value={filters.condition || ''}
+        value={filters.condition || ""}
       />
 
       <FilterInput
         id="location-filter"
-        label={t('listings.filters.location', 'Location')}
+        label={t("listings.filters.location", "Location")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
@@ -202,12 +294,12 @@ const ListingsPage: React.FC = () => {
           }))
         }
         placeholder="e.g. Prague"
-        value={filters.location || ''}
+        value={filters.location || ""}
       />
 
       <FilterInput
         id="min-price-filter"
-        label={t('listings.filters.minPrice', 'Min Price')}
+        label={t("listings.filters.minPrice", "Min Price")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
@@ -216,12 +308,12 @@ const ListingsPage: React.FC = () => {
         }
         placeholder="0"
         type="number"
-        value={filters.min_price?.toString() || ''}
+        value={filters.min_price?.toString() || ""}
       />
 
       <FilterInput
         id="max-price-filter"
-        label={t('listings.filters.maxPrice', 'Max Price')}
+        label={t("listings.filters.maxPrice", "Max Price")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
@@ -230,12 +322,12 @@ const ListingsPage: React.FC = () => {
         }
         placeholder="∞"
         type="number"
-        value={filters.max_price?.toString() || ''}
+        value={filters.max_price?.toString() || ""}
       />
 
       <FilterSelect
         id="currency-filter"
-        label={t('listings.filters.currency', 'Currency')}
+        label={t("listings.filters.currency", "Currency")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
@@ -243,57 +335,130 @@ const ListingsPage: React.FC = () => {
           }))
         }
         options={[
-          { value: 'CZK', label: 'CZK' },
-          { value: 'EUR', label: 'EUR' },
-          { value: 'USD', label: 'USD' },
+          { value: "CZK", label: "CZK" },
+          { value: "EUR", label: "EUR" },
+          { value: "USD", label: "USD" },
         ]}
-        value={filters.currency || ''}
+        value={filters.currency || ""}
       />
     </div>
   );
 
   return (
     <MarketplacePageSEO>
-    <MainPageLayout
-      title={t('listings.title', 'Marketplace')}
-      description={t('listings.description', 'Browse vehicles, gear, and equipment for sale')}
-      searchQuery={searchQuery}
-      onSearchChange={setSearchQuery}
-      searchPlaceholder={t('listings.search.placeholder', 'Search listings...')}
-      showFilters={showFilters}
-      onToggleFilters={() => setShowFilters(!showFilters)}
-      filtersContent={filtersContent}
-      hasActiveFilters={Boolean(hasActiveFilters)}
-      onClearFilters={clearFilters}
-      activeFilters={activeFilters}
-      createButton={createButton}
-      resultsCount={listings.length}
-      resultsLabel={t('listings.results', 'Showing {{count}} listings', { count: listings.length })}
-      loading={loading}
-      error={error}
-      usePageLayout={true}
-    >
-      <ResultsGrid>
-        {listings.length > 0 ? (
-          listings.map((listing) => (
-            <ListingCard
-              key={listing.id}
-              listing={listing}
-              showActions={false}
+      <MainPageLayout
+        activeFilters={activeFilters}
+        createButton={createButton}
+        description={t(
+          "listings.description",
+          "Browse vehicles, gear, and equipment for sale"
+        )}
+        error={error}
+        filtersContent={filtersContent}
+        hasActiveFilters={Boolean(hasActiveFilters)}
+        headerExtra={
+          <ViewToggle onViewModeChange={setViewMode} viewMode={viewMode} />
+        }
+        loading={loading}
+        onClearFilters={clearFilters}
+        onSearchChange={setSearchQuery}
+        onToggleFilters={() => setShowFilters(!showFilters)}
+        resultsCount={
+          viewMode === "combined" ? visibleListings.length : listings.length
+        }
+        resultsLabel={t("listings.results", "Showing {{count}} listings", {
+          count:
+            viewMode === "combined" ? visibleListings.length : listings.length,
+        })}
+        searchPlaceholder={t(
+          "listings.search.placeholder",
+          "Search listings..."
+        )}
+        searchQuery={searchQuery}
+        showFilters={showFilters}
+        title={t("listings.title", "Marketplace")}
+        usePageLayout={true}
+      >
+        {viewMode === "list" && (
+          <ResultsGrid>
+            {listings.length > 0 ? (
+              listings.map((listing) => (
+                <ListingCard
+                  key={listing.id}
+                  listing={listing}
+                  showActions={false}
+                />
+              ))
+            ) : (
+              <EmptyState
+                description={t(
+                  "listings.noResults.description",
+                  "Try adjusting your filters or search term"
+                )}
+                icon={Package}
+                title={t("listings.noResults.title", "No listings found")}
+              />
+            )}
+          </ResultsGrid>
+        )}
+
+        {viewMode === "map" && (
+          <div className="h-[calc(100vh-300px)] min-h-[600px]">
+            <ListingsMap
+              height="100%"
+              listings={allListings.length > 0 ? allListings : listings}
+              onBoundsChange={handleMapBoundsChange}
+              selectedListingId={selectedListingId}
             />
-          ))
-        ) : (
-          <EmptyState
-            description={t('listings.noResults.description', 'Try adjusting your filters or search term')}
-            icon={Package}
-            title={t('listings.noResults.title', 'No listings found')}
-          />
-          )}
-        </ResultsGrid>
+          </div>
+        )}
+
+        {viewMode === "combined" && (
+          <div className="flex h-[calc(100vh-300px)] min-h-[600px] gap-4">
+            {/* Left side - Cards (1/3) */}
+            <div className="w-1/3 overflow-y-auto pr-2">
+              <ResultsGrid>
+                {visibleListings.length > 0 ? (
+                  visibleListings.map((listing) => (
+                    <div
+                      className={
+                        selectedListingId === listing.id
+                          ? "rounded-lg ring-2 ring-primary"
+                          : ""
+                      }
+                      key={listing.id}
+                      onClick={() => setSelectedListingId(listing.id)}
+                    >
+                      <ListingCard listing={listing} showActions={false} />
+                    </div>
+                  ))
+                ) : (
+                  <EmptyState
+                    description={t(
+                      "listings.noResults.description",
+                      "Try adjusting your filters or search term"
+                    )}
+                    icon={Package}
+                    title={t("listings.noResults.title", "No listings found")}
+                  />
+                )}
+              </ResultsGrid>
+            </div>
+
+            {/* Right side - Map (2/3) */}
+            <div className="w-2/3">
+              <ListingsMap
+                height="100%"
+                listings={allListings.length > 0 ? allListings : listings}
+                onBoundsChange={handleMapBoundsChange}
+                selectedListingId={selectedListingId}
+              />
+            </div>
+          </div>
+        )}
       </MainPageLayout>
     </MarketplacePageSEO>
   );
 };
 
 export default ListingsPage;
-

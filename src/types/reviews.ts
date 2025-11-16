@@ -67,4 +67,3 @@ export type ReviewFilters = {
   min_rating?: Rating;
   max_rating?: Rating;
 };
-

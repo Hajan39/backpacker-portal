@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 const JobDescriptionTagsFields: React.FC = () => {
   const { t } = useTranslation();
@@ -15,11 +15,11 @@ const JobDescriptionTagsFields: React.FC = () => {
       <form.AppField name="description">
         {(field) => (
           <field.Textarea
-            label={t('jobs.create.fields.description', 'Job description')}
+            label={t("jobs.create.fields.description", "Job description")}
             name="description"
             placeholder={t(
-              'jobs.create.placeholders.description',
-              'Detailed job description, requirements and benefits...'
+              "jobs.create.placeholders.description",
+              "Detailed job description, requirements and benefits..."
             )}
             required
             rows={6}
@@ -29,19 +29,19 @@ const JobDescriptionTagsFields: React.FC = () => {
       <form.AppField name="tags">
         {(field) => (
           <field.TagsInput
-            label={t('jobs.create.fields.tags', 'Tags')}
+            label={t("jobs.create.fields.tags", "Tags")}
             name="tags"
             placeholder={t(
-              'jobs.create.placeholders.tags',
-              'Enter tag and confirm with Enter'
+              "jobs.create.placeholders.tags",
+              "Enter tag and confirm with Enter"
             )}
           />
         )}
       </form.AppField>
       <p className="mt-1 text-gray-500 text-xs">
         {t(
-          'jobs.create.fields.tagsHelp',
-          'Add relevant tags to help others find your job offer'
+          "jobs.create.fields.tagsHelp",
+          "Add relevant tags to help others find your job offer"
         )}
       </p>
     </div>

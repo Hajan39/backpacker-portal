@@ -1,9 +1,15 @@
-import { Link } from '@tanstack/react-router';
-import { useTranslation } from 'react-i18next';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Plus } from 'lucide-react';
-import type * as React from 'react';
+import { Link } from "@tanstack/react-router";
+import { Plus } from "lucide-react";
+import type * as React from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 /**
  * Reusable component for section overview cards (marketplace, travel, etc.)
@@ -25,38 +31,36 @@ interface SectionCardsProps {
   title?: string;
   subtitle?: string;
   className?: string;
-  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+  maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "full";
 }
 
 export const SectionCards: React.FC<SectionCardsProps> = ({
   sections,
   title,
   subtitle,
-  className = '',
-  maxWidth = 'lg',
+  className = "",
+  maxWidth = "lg",
 }) => {
   const { t } = useTranslation();
 
   const maxWidthClasses = {
-    sm: 'max-w-sm',
-    md: 'max-w-md',
-    lg: 'max-w-4xl',
-    xl: 'max-w-6xl',
-    '2xl': 'max-w-7xl',
-    full: 'max-w-none',
+    sm: "max-w-sm",
+    md: "max-w-md",
+    lg: "max-w-4xl",
+    xl: "max-w-6xl",
+    "2xl": "max-w-7xl",
+    full: "max-w-none",
   };
 
   return (
     <div className={`${maxWidthClasses[maxWidth]} mx-auto ${className}`}>
       {(title || subtitle) && (
-        <div className="text-center mb-8">
+        <div className="mb-8 text-center">
           {title && (
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">
-              {title}
-            </h1>
+            <h1 className="mb-4 font-bold text-3xl text-gray-900">{title}</h1>
           )}
           {subtitle && (
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="mx-auto max-w-2xl text-gray-600 text-lg">
               {subtitle}
             </p>
           )}
@@ -67,9 +71,14 @@ export const SectionCards: React.FC<SectionCardsProps> = ({
         {sections.map((section) => {
           const Icon = section.icon;
           return (
-            <Card key={section.to} className="hover:shadow-lg transition-shadow">
+            <Card
+              className="transition-shadow hover:shadow-lg"
+              key={section.to}
+            >
               <CardHeader>
-                <div className={`w-12 h-12 rounded-lg ${section.bgColor} flex items-center justify-center mb-4`}>
+                <div
+                  className={`h-12 w-12 rounded-lg ${section.bgColor} mb-4 flex items-center justify-center`}
+                >
                   <Icon className={`h-6 w-6 ${section.color}`} />
                 </div>
                 <CardTitle className="text-xl">{section.title}</CardTitle>
@@ -77,14 +86,26 @@ export const SectionCards: React.FC<SectionCardsProps> = ({
               </CardHeader>
               <CardContent>
                 <div className="flex gap-3">
-                  <Button asChild className="flex-1" disabled={section.disabled}>
+                  <Button
+                    asChild
+                    className="flex-1"
+                    disabled={section.disabled}
+                  >
                     <Link to={section.to}>
-                      {t('common.browse', 'Browse')} {section.title}
+                      {t("common.browse", "Browse")} {section.title}
                     </Link>
                   </Button>
                   {section.createTo && (
-                    <Button asChild variant="outline" size="icon" disabled={section.disabled}>
-                      <Link to={section.createTo} aria-label={t('common.create', 'Create')}>
+                    <Button
+                      asChild
+                      disabled={section.disabled}
+                      size="icon"
+                      variant="outline"
+                    >
+                      <Link
+                        aria-label={t("common.create", "Create")}
+                        to={section.createTo}
+                      >
                         <Plus className="h-4 w-4" />
                       </Link>
                     </Button>

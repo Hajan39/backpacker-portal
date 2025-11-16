@@ -1,19 +1,19 @@
-import { useNavigate, Link, useParams } from "@tanstack/react-router";
+import { Link, useNavigate, useParams } from "@tanstack/react-router";
+import dayjs from "dayjs";
+import { ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
+import { PageLayout } from "@/components/common/page-layout";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
 import type { TravelLog } from "@/types/travel-logs";
 import { TravelLogVisibility } from "@/types/travel-logs";
-import { useState, useEffect } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
-import dayjs from "dayjs";
-import { PageLayout } from "@/components/common/page-layout";
 
 const TravelLogDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const { logId } = useParams({ from: '/travel-logs/$logId' });
+  const { logId } = useParams({ from: "/travel-logs/$logId" });
   const [log, setLog] = useState<TravelLog | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -53,7 +53,7 @@ const TravelLogDetailPage: React.FC = () => {
   if (error || !log) {
     return (
       <PageLayout title="Travel Story">
-        <div className="bg-red-50 rounded-lg p-4 text-red-800">
+        <div className="rounded-lg bg-red-50 p-4 text-red-800">
           {error || "Travel log not found"}
         </div>
       </PageLayout>
@@ -63,110 +63,105 @@ const TravelLogDetailPage: React.FC = () => {
   const isOwner = currentUser?.id === log.user_id;
 
   return (
-    <PageLayout
-      title={log.title}
-      maxWidth="xl"
-    >
+    <PageLayout maxWidth="xl" title={log.title}>
       {/* Back Button */}
       <Button
-        variant="ghost"
-        onClick={() => navigate({ to: "/travel-logs" })}
         className="mb-4 flex items-center gap-2"
+        onClick={() => navigate({ to: "/travel-logs" })}
+        variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Stories
       </Button>
 
-        {/* Main Content */}
-        <div className="bg-white rounded-lg shadow overflow-hidden">
-          {/* Header Image */}
-          {log.photos && log.photos.length > 0 && (
-            <div className="aspect-video bg-gray-200">
-              <img
-                src={log.photos[0]}
-                alt={log.title}
-                className="w-full h-full object-cover"
-              />
+      {/* Main Content */}
+      <div className="overflow-hidden rounded-lg bg-white shadow">
+        {/* Header Image */}
+        {log.photos && log.photos.length > 0 && (
+          <div className="aspect-video bg-gray-200">
+            <img
+              alt={log.title}
+              className="h-full w-full object-cover"
+              src={log.photos[0]}
+            />
+          </div>
+        )}
+
+        <div className="p-6">
+          {/* Title & Meta */}
+          <div className="mb-4 flex items-start justify-between">
+            <div>
+              <h1 className="mb-2 font-bold text-3xl text-gray-900">
+                {log.title}
+              </h1>
+              <div className="flex items-center gap-3 text-gray-500 text-sm">
+                {log.location && <span>📍 {log.location}</span>}
+                <span>
+                  📅{" "}
+                  {log.created_at
+                    ? dayjs(log.created_at).format("DD.MM.YYYY HH:mm")
+                    : ""}
+                </span>
+                <Badge
+                  className={
+                    log.visibility === TravelLogVisibility.PUBLIC
+                      ? "bg-green-100 text-green-800"
+                      : "bg-gray-100 text-gray-800"
+                  }
+                >
+                  {log.visibility === TravelLogVisibility.PUBLIC
+                    ? "🌍 Public"
+                    : "🔒 Private"}
+                </Badge>
+              </div>
+            </div>
+
+            {isOwner && (
+              <Button onClick={() => navigate({ to: "/user/travel-logs" })}>
+                Edit
+              </Button>
+            )}
+          </div>
+
+          {/* Content */}
+          <div className="prose max-w-none">
+            <p className="whitespace-pre-wrap text-gray-700 leading-relaxed">
+              {log.content}
+            </p>
+          </div>
+
+          {/* Photo Gallery */}
+          {log.photos && log.photos.length > 1 && (
+            <div className="mt-6">
+              <h3 className="mb-3 font-semibold text-lg">Photos</h3>
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                {log.photos.slice(1).map((photo, index) => (
+                  <img
+                    alt={`${log.title} - ${index + 2}`}
+                    className="aspect-square rounded-lg object-cover"
+                    key={index}
+                    src={photo}
+                  />
+                ))}
+              </div>
             </div>
           )}
 
-          <div className="p-6">
-            {/* Title & Meta */}
-            <div className="flex items-start justify-between mb-4">
-              <div>
-                <h1 className="font-bold text-3xl text-gray-900 mb-2">
-                  {log.title}
-                </h1>
-                <div className="flex items-center gap-3 text-sm text-gray-500">
-                  {log.location && <span>📍 {log.location}</span>}
-                  <span>
-                    📅 {log.created_at ? dayjs(log.created_at).format('DD.MM.YYYY HH:mm') : ''}
-                  </span>
-                  <Badge
-                    className={
-                      log.visibility === TravelLogVisibility.PUBLIC
-                        ? "bg-green-100 text-green-800"
-                        : "bg-gray-100 text-gray-800"
-                    }
-                  >
-                    {log.visibility === TravelLogVisibility.PUBLIC
-                      ? "🌍 Public"
-                      : "🔒 Private"}
-                  </Badge>
-                </div>
-              </div>
-
-              {isOwner && (
-                <Button
-                  onClick={() =>
-                    navigate({ to: "/user/travel-logs" })
-                  }
-                >
-                  Edit
-                </Button>
-              )}
-            </div>
-
-            {/* Content */}
-            <div className="prose max-w-none">
-              <p className="text-gray-700 whitespace-pre-wrap leading-relaxed">
-                {log.content}
-              </p>
-            </div>
-
-            {/* Photo Gallery */}
-            {log.photos && log.photos.length > 1 && (
-              <div className="mt-6">
-                <h3 className="font-semibold text-lg mb-3">Photos</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {log.photos.slice(1).map((photo, index) => (
-                    <img
-                      key={index}
-                      src={photo}
-                      alt={`${log.title} - ${index + 2}`}
-                      className="rounded-lg object-cover aspect-square"
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Author */}
-            <div className="mt-6 pt-6 border-t">
-              <h3 className="font-semibold text-lg mb-2">Author</h3>
-              <Link
-                to="/users/$uid"
-                params={{ uid: log.user_id }}
-                className="text-blue-600 hover:underline"
-              >
-                View Author Profile
-              </Link>
-            </div>
+          {/* Author */}
+          <div className="mt-6 border-t pt-6">
+            <h3 className="mb-2 font-semibold text-lg">Author</h3>
+            <Link
+              className="text-blue-600 hover:underline"
+              params={{ uid: log.user_id }}
+              to="/users/$uid"
+            >
+              View Author Profile
+            </Link>
           </div>
         </div>
+      </div>
     </PageLayout>
   );
 };
 
 export default TravelLogDetailPage;
-

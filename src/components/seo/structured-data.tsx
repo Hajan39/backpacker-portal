@@ -1,28 +1,28 @@
-import type React from 'react';
+import type React from "react";
 
 // Organization Schema.org structured data
 export const OrganizationStructuredData: React.FC = () => {
   const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Backpacker Portal',
-    url: 'https://backpackerportal.com',
-    logo: 'https://backpackerportal.com/favicon.png',
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Backpacker Portal",
+    url: "https://backpackerportal.com",
+    logo: "https://backpackerportal.com/favicon.png",
     description:
-      'Platform for travelers - jobs, vehicle buying and selling, community',
-    foundingDate: '2024',
+      "Platform for travelers - jobs, vehicle buying and selling, community",
+    foundingDate: "2024",
     sameAs: [
-      'https://twitter.com/backpackerportal',
-      'https://facebook.com/backpackerportal',
+      "https://twitter.com/backpackerportal",
+      "https://facebook.com/backpackerportal",
     ],
     contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-      email: 'info@backpackerportal.com',
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: "info@backpackerportal.com",
     },
     address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'CZ',
+      "@type": "PostalAddress",
+      addressCountry: "CZ",
     },
   };
 
@@ -41,7 +41,7 @@ export type JobStructuredDataProps = {
   employmentType?: string;
   datePosted: string;
   validThrough?: string;
-  jobLocationType?: 'TELECOMMUTE' | 'ONSITE' | 'HYBRID';
+  jobLocationType?: "TELECOMMUTE" | "ONSITE" | "HYBRID";
   applicantLocationRequirements?: string;
 };
 
@@ -51,25 +51,25 @@ export const JobStructuredData: React.FC<JobStructuredDataProps> = ({
   companyName,
   location,
   salary,
-  employmentType = 'FULL_TIME',
+  employmentType = "FULL_TIME",
   datePosted,
   validThrough,
-  jobLocationType = 'ONSITE',
+  jobLocationType = "ONSITE",
   applicantLocationRequirements,
 }) => {
   const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'JobPosting',
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
     title,
     description,
     hiringOrganization: {
-      '@type': 'Organization',
+      "@type": "Organization",
       name: companyName,
     },
     jobLocation: {
-      '@type': 'Place',
+      "@type": "Place",
       address: {
-        '@type': 'PostalAddress',
+        "@type": "PostalAddress",
         addressLocality: location,
       },
     },
@@ -78,8 +78,8 @@ export const JobStructuredData: React.FC<JobStructuredDataProps> = ({
     jobLocationType,
     ...(salary && {
       baseSalary: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
+        "@type": "MonetaryAmount",
+        currency: "EUR",
         value: salary,
       },
     }),
@@ -106,7 +106,7 @@ export type VehicleStructuredDataProps = {
   location: string;
   description: string;
   images?: string[];
-  vehicleCondition?: 'NewCondition' | 'UsedCondition' | 'DamagedCondition';
+  vehicleCondition?: "NewCondition" | "UsedCondition" | "DamagedCondition";
 };
 
 export const VehicleStructuredData: React.FC<VehicleStructuredDataProps> = ({
@@ -115,45 +115,45 @@ export const VehicleStructuredData: React.FC<VehicleStructuredDataProps> = ({
   year,
   mileage,
   price,
-  currency = 'EUR',
+  currency = "EUR",
   sellerName,
   location,
   description,
   images = [],
-  vehicleCondition = 'UsedCondition',
+  vehicleCondition = "UsedCondition",
 }) => {
   const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Car',
+    "@context": "https://schema.org",
+    "@type": "Car",
     brand: {
-      '@type': 'Brand',
+      "@type": "Brand",
       name: brand,
     },
     model,
     vehicleModelDate: year.toString(),
     mileageFromOdometer: mileage
       ? {
-          '@type': 'QuantitativeValue',
+          "@type": "QuantitativeValue",
           value: mileage,
-          unitCode: 'SMI', // Statute mile
+          unitCode: "SMI", // Statute mile
         }
       : undefined,
     offers: {
-      '@type': 'Offer',
+      "@type": "Offer",
       price,
       priceCurrency: currency,
-      availability: 'https://schema.org/InStock',
+      availability: "https://schema.org/InStock",
       seller: {
-        '@type': 'Person',
+        "@type": "Person",
         name: sellerName,
       },
     },
     description,
     vehicleCondition: `https://schema.org/${vehicleCondition}`,
     location: {
-      '@type': 'Place',
+      "@type": "Place",
       address: {
-        '@type': 'PostalAddress',
+        "@type": "PostalAddress",
         addressLocality: location,
       },
     },
@@ -173,19 +173,19 @@ export const VehicleStructuredData: React.FC<VehicleStructuredDataProps> = ({
 // Website Schema.org structured data
 export const WebsiteStructuredData: React.FC = () => {
   const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Backpacker Portal',
-    url: 'https://backpackerportal.com',
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Backpacker Portal",
+    url: "https://backpackerportal.com",
     description:
-      'Platform for travelers - jobs, vehicle buying and selling, community',
+      "Platform for travelers - jobs, vehicle buying and selling, community",
     potentialAction: {
-      '@type': 'SearchAction',
+      "@type": "SearchAction",
       target: {
-        '@type': 'EntryPoint',
-        urlTemplate: 'https://backpackerportal.com/jobs?q={search_term_string}',
+        "@type": "EntryPoint",
+        urlTemplate: "https://backpackerportal.com/jobs?q={search_term_string}",
       },
-      'query-input': 'required name=search_term_string',
+      "query-input": "required name=search_term_string",
     },
   };
 
@@ -208,10 +208,10 @@ export const BreadcrumbStructuredData: React.FC<
   BreadcrumbStructuredDataProps
 > = ({ items }) => {
   const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
+      "@type": "ListItem",
       position: index + 1,
       name: item.name,
       item: item.url,

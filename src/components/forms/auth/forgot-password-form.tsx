@@ -1,7 +1,7 @@
-import { authService } from '@services/auth/auth-service';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { authService } from "@services/auth/auth-service";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 type ForgotPasswordFormProps = {
   onBackToLogin: () => void;
@@ -14,16 +14,16 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
 }) => {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string>('');
+  const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState(false);
 
   const form = useAppForm({
     defaultValues: {
-      email: '',
+      email: "",
     },
     onSubmit: async ({ value }) => {
       setLoading(true);
-      setError('');
+      setError("");
 
       try {
         await authService.sendPasswordResetEmail(value.email);
@@ -31,7 +31,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
         onSuccess?.();
       } catch (err: unknown) {
         setError(
-          err instanceof Error ? err.message : t('auth.passwordResetError')
+          err instanceof Error ? err.message : t("auth.passwordResetError")
         );
       } finally {
         setLoading(false);
@@ -61,17 +61,17 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
           </div>
 
           <h2 className="font-bold text-2xl text-gray-900">
-            {t('auth.passwordResetEmailSent')}
+            {t("auth.passwordResetEmailSent")}
           </h2>
 
           <p className="mt-2 text-gray-600 text-sm">
-            {t('auth.passwordResetEmailDescription')}
+            {t("auth.passwordResetEmailDescription")}
           </p>
         </div>
 
         <div className="space-y-3">
           <form.CancelButton className="w-full" onClick={onBackToLogin}>
-            {t('auth.backToLogin')}
+            {t("auth.backToLogin")}
           </form.CancelButton>
         </div>
       </div>
@@ -82,11 +82,11 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
         <h2 className="font-bold text-2xl text-gray-900">
-          {t('auth.forgotPassword')}
+          {t("auth.forgotPassword")}
         </h2>
 
         <p className="mt-2 text-gray-600 text-sm">
-          {t('auth.forgotPasswordDescription')}
+          {t("auth.forgotPasswordDescription")}
         </p>
       </div>
 
@@ -107,9 +107,9 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
         <form.AppField name="email">
           {(field) => (
             <field.TextField
-              label={t('auth.email')}
+              label={t("auth.email")}
               name="email"
-              placeholder={t('auth.emailPlaceholder')}
+              placeholder={t("auth.emailPlaceholder")}
               required
               type="email"
             />
@@ -117,7 +117,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
         </form.AppField>
 
         <form.SubmitButton className="w-full" loading={loading}>
-          {t('auth.sendResetEmail')}
+          {t("auth.sendResetEmail")}
         </form.SubmitButton>
       </form>
 
@@ -127,7 +127,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
           onClick={onBackToLogin}
           type="button"
         >
-          {t('auth.backToLogin')}
+          {t("auth.backToLogin")}
         </form.Button>
       </div>
     </div>

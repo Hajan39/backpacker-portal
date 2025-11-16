@@ -1,24 +1,24 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { TravelService } from '@services/travel/travel-service';
-import { Outlet, useNavigate } from '@tanstack/react-router';
-import { MapPin } from 'lucide-react';
-import { useEffect, useState, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { MainPageLayout } from '@/components/layouts/main-page-layout';
-import { TravelPageSEO } from '@/components/seo/seo-wrapper';
-import type { TravelPlan } from '@/types/travel';
-import { FilterInput } from '@/components/common/filter-input';
-import { FilterSelect } from '@/components/common/filter-select';
-import { EmptyState } from '@/components/common/empty-state';
-import { ResultsGrid } from '@/components/common/results-grid';
-import { TravelPlanCard } from '@/components/travel/travel-plan-card';
-import type { ActiveFilter } from '@/components/common/active-filters';
+import { useAuth } from "@contexts/auth/auth-context";
+import { TravelService } from "@services/travel/travel-service";
+import { Outlet, useNavigate } from "@tanstack/react-router";
+import { MapPin } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { ActiveFilter } from "@/components/common/active-filters";
+import { EmptyState } from "@/components/common/empty-state";
+import { FilterInput } from "@/components/common/filter-input";
+import { FilterSelect } from "@/components/common/filter-select";
+import { ResultsGrid } from "@/components/common/results-grid";
+import { MainPageLayout } from "@/components/layouts/main-page-layout";
+import { TravelPageSEO } from "@/components/seo/seo-wrapper";
+import { TravelPlanCard } from "@/components/travel/travel-plan-card";
+import type { TravelPlan } from "@/types/travel";
 
 type TravelFilters = {
   destinations?: string[];
   start_date?: string;
   end_date?: string;
-  visibility?: 'PRIVATE' | 'PUBLIC';
+  visibility?: "PRIVATE" | "PUBLIC";
 };
 
 const TravelPage: React.FC = () => {
@@ -28,7 +28,7 @@ const TravelPage: React.FC = () => {
   const [plans, setPlans] = useState<TravelPlan[]>([]);
   const [shared, setShared] = useState<TravelPlan[]>([]);
   const [loading, setLoading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<TravelFilters>({});
   const [showFilters, setShowFilters] = useState(false);
 
@@ -92,7 +92,11 @@ const TravelPage: React.FC = () => {
       }
 
       // End date filter
-      if (filters.end_date && plan.end_date && plan.end_date > filters.end_date) {
+      if (
+        filters.end_date &&
+        plan.end_date &&
+        plan.end_date > filters.end_date
+      ) {
         return false;
       }
 
@@ -106,20 +110,20 @@ const TravelPage: React.FC = () => {
   }, [plans, searchQuery, filters]);
 
   const clearFilters = () => {
-    setSearchQuery('');
+    setSearchQuery("");
     setFilters({});
   };
 
-  const hasActiveFilters = useMemo(() => {
-    return (
+  const hasActiveFilters = useMemo(
+    () =>
       searchQuery.trim() ||
       Object.values(filters).some((value) => {
-        if (value === undefined || value === null || value === '') return false;
+        if (value === undefined || value === null || value === "") return false;
         if (Array.isArray(value) && value.length === 0) return false;
         return true;
-      })
-    );
-  }, [filters, searchQuery]);
+      }),
+    [filters, searchQuery]
+  );
 
   // Create active filters array for display
   const activeFilters = useMemo<ActiveFilter[]>(() => {
@@ -127,16 +131,16 @@ const TravelPage: React.FC = () => {
 
     if (searchQuery.trim()) {
       result.push({
-        label: t('common.search', 'Search'),
+        label: t("common.search", "Search"),
         value: searchQuery,
-        onRemove: () => setSearchQuery(''),
+        onRemove: () => setSearchQuery(""),
       });
     }
 
     if (filters.destinations && filters.destinations.length > 0) {
       result.push({
-        label: t('travel.filters.destinations', 'Destinations'),
-        value: filters.destinations.join(', '),
+        label: t("travel.filters.destinations", "Destinations"),
+        value: filters.destinations.join(", "),
         onRemove: () =>
           setFilters((prev) => {
             const { destinations, ...rest } = prev;
@@ -147,7 +151,7 @@ const TravelPage: React.FC = () => {
 
     if (filters.start_date) {
       result.push({
-        label: t('travel.filters.startDate', 'Start Date'),
+        label: t("travel.filters.startDate", "Start Date"),
         value: new Date(filters.start_date).toLocaleDateString(),
         onRemove: () =>
           setFilters((prev) => {
@@ -159,7 +163,7 @@ const TravelPage: React.FC = () => {
 
     if (filters.end_date) {
       result.push({
-        label: t('travel.filters.endDate', 'End Date'),
+        label: t("travel.filters.endDate", "End Date"),
         value: new Date(filters.end_date).toLocaleDateString(),
         onRemove: () =>
           setFilters((prev) => {
@@ -171,11 +175,11 @@ const TravelPage: React.FC = () => {
 
     if (filters.visibility) {
       result.push({
-        label: t('travel.filters.visibility', 'Visibility'),
+        label: t("travel.filters.visibility", "Visibility"),
         value:
-          filters.visibility === 'PUBLIC'
-            ? t('travel.visibility.public', 'Public')
-            : t('travel.visibility.private', 'Private'),
+          filters.visibility === "PUBLIC"
+            ? t("travel.visibility.public", "Public")
+            : t("travel.visibility.private", "Private"),
         onRemove: () =>
           setFilters((prev) => {
             const { visibility, ...rest } = prev;
@@ -189,9 +193,9 @@ const TravelPage: React.FC = () => {
 
   const createButton = currentUser
     ? {
-        label: t('travel.createNew', 'Create Plan'),
+        label: t("travel.createNew", "Create Plan"),
         onClick: () => {
-          navigate({ to: '/me/travel/create' });
+          navigate({ to: "/me/travel/create" });
         },
       }
     : undefined;
@@ -200,18 +204,18 @@ const TravelPage: React.FC = () => {
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
       <FilterInput
         id="destinations-filter"
-        label={t('travel.filters.destinations', 'Destinations')}
+        label={t("travel.filters.destinations", "Destinations")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
             destinations: value
-              .split(',')
+              .split(",")
               .map((d) => d.trim())
               .filter(Boolean),
           }))
         }
         placeholder="e.g. Prague, Vienna"
-        value={filters.destinations?.join(', ') || ''}
+        value={filters.destinations?.join(", ") || ""}
       />
 
       <div>
@@ -219,7 +223,7 @@ const TravelPage: React.FC = () => {
           className="mb-2 block font-medium text-gray-700 text-sm"
           htmlFor="start-date-filter"
         >
-          {t('travel.filters.startDate', 'Start Date')}
+          {t("travel.filters.startDate", "Start Date")}
         </label>
         <input
           className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
@@ -231,7 +235,7 @@ const TravelPage: React.FC = () => {
             }))
           }
           type="date"
-          value={filters.start_date || ''}
+          value={filters.start_date || ""}
         />
       </div>
 
@@ -240,7 +244,7 @@ const TravelPage: React.FC = () => {
           className="mb-2 block font-medium text-gray-700 text-sm"
           htmlFor="end-date-filter"
         >
-          {t('travel.filters.endDate', 'End Date')}
+          {t("travel.filters.endDate", "End Date")}
         </label>
         <input
           className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
@@ -252,30 +256,30 @@ const TravelPage: React.FC = () => {
             }))
           }
           type="date"
-          value={filters.end_date || ''}
+          value={filters.end_date || ""}
         />
       </div>
 
       <FilterSelect
         id="visibility-filter"
-        label={t('travel.filters.visibility', 'Visibility')}
+        label={t("travel.filters.visibility", "Visibility")}
         onChange={(value) =>
           setFilters((prev) => ({
             ...prev,
-            visibility: (value as 'PRIVATE' | 'PUBLIC') || undefined,
+            visibility: (value as "PRIVATE" | "PUBLIC") || undefined,
           }))
         }
         options={[
           {
-            value: 'PUBLIC',
-            label: t('travel.visibility.public', 'Public'),
+            value: "PUBLIC",
+            label: t("travel.visibility.public", "Public"),
           },
           {
-            value: 'PRIVATE',
-            label: t('travel.visibility.private', 'Private'),
+            value: "PRIVATE",
+            label: t("travel.visibility.private", "Private"),
           },
         ]}
-        value={filters.visibility || ''}
+        value={filters.visibility || ""}
       />
     </div>
   );
@@ -283,29 +287,29 @@ const TravelPage: React.FC = () => {
   return (
     <TravelPageSEO>
       <MainPageLayout
-        title={t('travel.title', 'Travel Planning')}
-        description={t(
-          'travel.description',
-          'Plan your backpacking adventures and connect with fellow travelers'
-        )}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        searchPlaceholder={t(
-          'travel.search.placeholder',
-          'Search travel plans...'
-        )}
-        showFilters={showFilters}
-        onToggleFilters={() => setShowFilters(!showFilters)}
-        filtersContent={filtersContent}
-        hasActiveFilters={Boolean(hasActiveFilters)}
-        onClearFilters={clearFilters}
         activeFilters={activeFilters}
         createButton={createButton}
+        description={t(
+          "travel.description",
+          "Plan your backpacking adventures and connect with fellow travelers"
+        )}
+        filtersContent={filtersContent}
+        hasActiveFilters={Boolean(hasActiveFilters)}
+        loading={loading}
+        onClearFilters={clearFilters}
+        onSearchChange={setSearchQuery}
+        onToggleFilters={() => setShowFilters(!showFilters)}
         resultsCount={filteredPlans.length}
-        resultsLabel={t('travel.results', 'Showing {{count}} travel plans', {
+        resultsLabel={t("travel.results", "Showing {{count}} travel plans", {
           count: filteredPlans.length,
         })}
-        loading={loading}
+        searchPlaceholder={t(
+          "travel.search.placeholder",
+          "Search travel plans..."
+        )}
+        searchQuery={searchQuery}
+        showFilters={showFilters}
+        title={t("travel.title", "Travel Planning")}
         usePageLayout={true}
       >
         <ResultsGrid>
@@ -316,11 +320,11 @@ const TravelPage: React.FC = () => {
           ) : (
             <EmptyState
               description={t(
-                'travel.noResults.description',
-                'Try adjusting your filters or create your first travel plan'
+                "travel.noResults.description",
+                "Try adjusting your filters or create your first travel plan"
               )}
               icon={MapPin}
-              title={t('travel.noResults.title', 'No travel plans found')}
+              title={t("travel.noResults.title", "No travel plans found")}
             />
           )}
         </ResultsGrid>
@@ -329,7 +333,7 @@ const TravelPage: React.FC = () => {
         {currentUser && shared.length > 0 && (
           <div className="mt-12">
             <h3 className="mb-6 font-bold text-2xl text-gray-900">
-              {t('travel.shared.title', 'Shared with me')}
+              {t("travel.shared.title", "Shared with me")}
             </h3>
             <ResultsGrid>
               {shared.map((plan) => (

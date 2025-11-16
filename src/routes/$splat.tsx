@@ -1,6 +1,6 @@
-import NotFoundPage from '@/pages/not-found-page';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute } from "@tanstack/react-router";
+import NotFoundPage from "@/pages/not-found-page";
 
-export const Route = createFileRoute('/$splat')({
+export const Route = createFileRoute("/$splat")({
   component: NotFoundPage,
 });

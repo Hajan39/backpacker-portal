@@ -1,114 +1,116 @@
-import { useEffect } from 'react';
-import { onCLS, onFCP, onLCP, onTTFB } from 'web-vitals';
+import { useEffect } from "react";
+import { onCLS, onFCP, onLCP, onTTFB } from "web-vitals";
 
 // Type declarations for window extensions
 declare global {
-    interface Window {
-        gtag?: (...args: any[]) => void;
-        Sentry?: {
-            captureMessage: (message: string, options?: any) => void;
-        };
-    }
+  interface Window {
+    gtag?: (...args: any[]) => void;
+    Sentry?: {
+      captureMessage: (message: string, options?: any) => void;
+    };
+  }
 }
 
 export const usePerformanceMonitoring = () => {
-    useEffect(() => {
-        // Report Core Web Vitals
-        const reportWebVitals = (metric: any) => {
-            // Send to analytics service (Google Analytics, Sentry, etc.)
+  useEffect(() => {
+    // Report Core Web Vitals
+    const reportWebVitals = (metric: any) => {
+      // Send to analytics service (Google Analytics, Sentry, etc.)
 
-            // Example: Send to Google Analytics
-            if (typeof window !== 'undefined' && window.gtag) {
-                window.gtag('event', metric.name, {
-                    event_category: 'Web Vitals',
-                    event_label: metric.id,
-                    value: Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value),
-                    custom_map: { metric_value: metric.value },
-                    non_interaction: true,
-                });
-            }
+      // Example: Send to Google Analytics
+      if (typeof window !== "undefined" && window.gtag) {
+        window.gtag("event", metric.name, {
+          event_category: "Web Vitals",
+          event_label: metric.id,
+          value: Math.round(
+            metric.name === "CLS" ? metric.value * 1000 : metric.value
+          ),
+          custom_map: { metric_value: metric.value },
+          non_interaction: true,
+        });
+      }
 
-            // Example: Send to Sentry
-            if (typeof window !== 'undefined' && window.Sentry) {
-                window.Sentry.captureMessage(`Web Vital: ${metric.name}`, {
-                    level: 'info',
-                    tags: {
-                        metric: metric.name,
-                        value: metric.value,
-                    },
-                    extra: {
-                        metric,
-                    },
-                });
-            }
-        };
+      // Example: Send to Sentry
+      if (typeof window !== "undefined" && window.Sentry) {
+        window.Sentry.captureMessage(`Web Vital: ${metric.name}`, {
+          level: "info",
+          tags: {
+            metric: metric.name,
+            value: metric.value,
+          },
+          extra: {
+            metric,
+          },
+        });
+      }
+    };
 
-        // Monitor Core Web Vitals
-        onCLS(reportWebVitals);
-        onFCP(reportWebVitals);
-        onLCP(reportWebVitals);
-        onTTFB(reportWebVitals);
+    // Monitor Core Web Vitals
+    onCLS(reportWebVitals);
+    onFCP(reportWebVitals);
+    onLCP(reportWebVitals);
+    onTTFB(reportWebVitals);
 
-        // Monitor navigation timing
-        const reportNavigationTiming = () => {
-           
-        };
+    // Monitor navigation timing
+    const reportNavigationTiming = () => {};
 
-        // Report navigation timing when page loads
-        if (document.readyState === 'complete') {
-            reportNavigationTiming();
-        } else {
-            window.addEventListener('load', reportNavigationTiming);
+    // Report navigation timing when page loads
+    if (document.readyState === "complete") {
+      reportNavigationTiming();
+    } else {
+      window.addEventListener("load", reportNavigationTiming);
+    }
+
+    // Monitor resource loading times
+    const reportResourceTiming = () => {
+      if (typeof window !== "undefined" && window.performance) {
+        const resources = window.performance.getEntriesByType("resource");
+        // Filter slow resources (taking more than 1 second)
+        const slowResources = resources.filter(
+          (resource: any) => resource.duration > 1000
+        );
+
+        // Log slow resources for debugging (can be removed in production)
+        if (slowResources.length > 0) {
+          console.log(
+            "[Performance] Slow resources detected:",
+            slowResources.length
+          );
         }
+      }
+    };
 
-        // Monitor resource loading times
-        const reportResourceTiming = () => {
-            if (typeof window !== 'undefined' && window.performance) {
-                const resources = window.performance.getEntriesByType('resource');
-                // Filter slow resources (taking more than 1 second)
-                const slowResources = resources.filter((resource: any) => {
-                    return resource.duration > 1000;
-                });
-
-                // Log slow resources for debugging (can be removed in production)
-                if (slowResources.length > 0) {
-                    console.log('[Performance] Slow resources detected:', slowResources.length);
-                }
-
-            }
-        };
-
-        // Report resource timing after a delay to capture all resources
-        setTimeout(reportResourceTiming, 3000);
-
-    }, []);
+    // Report resource timing after a delay to capture all resources
+    setTimeout(reportResourceTiming, 3000);
+  }, []);
 };
 
 // Utility function to measure component render time
 export const measureRenderTime = (componentName: string) => {
-    const startTime = performance.now();
+  const startTime = performance.now();
 
-    return () => {
-        const endTime = performance.now();
-        const renderTime = endTime - startTime;
+  return () => {
+    const endTime = performance.now();
+    const renderTime = endTime - startTime;
 
-
-        // Report slow renders (>16ms for 60fps)
-        if (renderTime > 16) {
-            console.warn(`[Slow Render] ${componentName} took ${renderTime.toFixed(2)}ms`);
-        }
-    };
+    // Report slow renders (>16ms for 60fps)
+    if (renderTime > 16) {
+      console.warn(
+        `[Slow Render] ${componentName} took ${renderTime.toFixed(2)}ms`
+      );
+    }
+  };
 };
 
 // Hook for measuring component mount time
 export const useComponentMountTime = (componentName: string) => {
-    useEffect(() => {
-        const startTime = performance.now();
+  useEffect(() => {
+    const startTime = performance.now();
 
-        return () => {
-            const mountTime = performance.now() - startTime;
-            // Log mount time for debugging (can be removed in production)
-            console.log(`[Mount Time] ${componentName}: ${mountTime.toFixed(2)}ms`);
-        };
-    }, [componentName]);
+    return () => {
+      const mountTime = performance.now() - startTime;
+      // Log mount time for debugging (can be removed in production)
+      console.log(`[Mount Time] ${componentName}: ${mountTime.toFixed(2)}ms`);
+    };
+  }, [componentName]);
 };

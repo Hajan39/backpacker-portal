@@ -1,11 +1,11 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { useJobs } from '@contexts/jobs/jobs-context';
-import { useUser } from '@contexts/user/user-context';
-import { useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
-import type { Job, UpdateJobData } from '@/types/jobs';
-import { sanitizeText } from '@/utils/sanitization';
-import { useAppForm } from '../form-context';
+import { useAuth } from "@contexts/auth/auth-context";
+import { useJobs } from "@contexts/jobs/jobs-context";
+import { useUser } from "@contexts/user/user-context";
+import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
+import type { Job, UpdateJobData } from "@/types/jobs";
+import { sanitizeText } from "@/utils/sanitization";
+import { useAppForm } from "../form-context";
 
 type EditJobFormProps = {
   job: Job;
@@ -25,13 +25,13 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
 
   const form = useAppForm({
     defaultValues: {
-      title: job.title ?? '',
-      location: job.location ?? '',
-      company: job.company ?? '',
-      salary: job.salary ?? '',
-      description: job.description ?? '',
-      category: job.category ?? '',
-      duration: job.duration ?? '',
+      title: job.title ?? "",
+      location: job.location ?? "",
+      company: job.company ?? "",
+      salary: job.salary ?? "",
+      description: job.description ?? "",
+      category: job.category ?? "",
+      duration: job.duration ?? "",
       accommodation: job.accommodation ?? false,
       tags: job.tags ?? [],
     } as UpdateJobData,
@@ -73,7 +73,7 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
       await updateJob(job.id, sanitizedData, currentUser, profile);
       onSuccess?.();
     } catch (err) {
-      console.error('Error updating job:', err);
+      console.error("Error updating job:", err);
     }
   };
 
@@ -96,10 +96,10 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
         {/* Form Header */}
         <div className="mb-8">
           <h2 className="mb-2 font-bold text-2xl text-gray-900">
-            {t('jobs.edit.title', 'Edit Job Offer')}
+            {t("jobs.edit.title", "Edit Job Offer")}
           </h2>
           <p className="text-primary-700">
-            {t('jobs.edit.description', 'Update the job offer information.')}
+            {t("jobs.edit.description", "Update the job offer information.")}
           </p>
         </div>
 
@@ -108,11 +108,11 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
           <form.AppField name="title">
             {(field) => (
               <field.TextField
-                label={t('jobs.create.fields.title', 'Job title')}
+                label={t("jobs.create.fields.title", "Job title")}
                 name="title"
                 placeholder={t(
-                  'jobs.create.placeholders.title',
-                  'e.g. Hotel Receptionist'
+                  "jobs.create.placeholders.title",
+                  "e.g. Hotel Receptionist"
                 )}
                 required
               />
@@ -121,11 +121,11 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
           <form.AppField name="company">
             {(field) => (
               <field.TextField
-                label={t('jobs.create.fields.company', 'Company name')}
+                label={t("jobs.create.fields.company", "Company name")}
                 name="company"
                 placeholder={t(
-                  'jobs.create.placeholders.company',
-                  'e.g. Hotel Prague'
+                  "jobs.create.placeholders.company",
+                  "e.g. Hotel Prague"
                 )}
                 required
               />
@@ -138,11 +138,11 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
           <form.AppField name="location">
             {(field) => (
               <field.TextField
-                label={t('jobs.create.fields.location', 'Location')}
+                label={t("jobs.create.fields.location", "Location")}
                 name="location"
                 placeholder={t(
-                  'jobs.create.placeholders.location',
-                  'e.g. Prague, Czech Republic'
+                  "jobs.create.placeholders.location",
+                  "e.g. Prague, Czech Republic"
                 )}
                 required
               />
@@ -151,11 +151,11 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
           <form.AppField name="salary">
             {(field) => (
               <field.TextField
-                label={t('jobs.create.fields.salary', 'Salary')}
+                label={t("jobs.create.fields.salary", "Salary")}
                 name="salary"
                 placeholder={t(
-                  'jobs.create.placeholders.salary',
-                  'e.g. €1,200/month'
+                  "jobs.create.placeholders.salary",
+                  "e.g. €1,200/month"
                 )}
                 required
               />
@@ -168,11 +168,11 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
           <form.AppField name="category">
             {(field) => (
               <field.TextField
-                label={t('jobs.create.fields.category', 'Category')}
+                label={t("jobs.create.fields.category", "Category")}
                 name="category"
                 placeholder={t(
-                  'jobs.create.placeholders.category',
-                  'e.g. Hospitality'
+                  "jobs.create.placeholders.category",
+                  "e.g. Hospitality"
                 )}
                 required
               />
@@ -181,11 +181,11 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
           <form.AppField name="duration">
             {(field) => (
               <field.TextField
-                label={t('jobs.create.fields.duration', 'Duration')}
+                label={t("jobs.create.fields.duration", "Duration")}
                 name="duration"
                 placeholder={t(
-                  'jobs.create.placeholders.duration',
-                  'e.g. 6 months'
+                  "jobs.create.placeholders.duration",
+                  "e.g. 6 months"
                 )}
                 required
               />
@@ -197,11 +197,11 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
         <form.AppField name="description">
           {(field) => (
             <field.Textarea
-              label={t('jobs.create.fields.description', 'Description')}
+              label={t("jobs.create.fields.description", "Description")}
               name="description"
               placeholder={t(
-                'jobs.create.placeholders.description',
-                'Describe the job requirements, responsibilities, and benefits...'
+                "jobs.create.placeholders.description",
+                "Describe the job requirements, responsibilities, and benefits..."
               )}
               required
               rows={6}
@@ -214,8 +214,8 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
           {(field) => (
             <field.Checkbox
               label={t(
-                'jobs.create.fields.accommodation',
-                'Accommodation is included'
+                "jobs.create.fields.accommodation",
+                "Accommodation is included"
               )}
               name="accommodation"
             />
@@ -226,11 +226,11 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
         <form.AppField name="tags">
           {(field) => (
             <field.TagsInput
-              label={t('jobs.create.fields.tags', 'Tags')}
+              label={t("jobs.create.fields.tags", "Tags")}
               name="tags"
               placeholder={t(
-                'jobs.create.placeholders.tags',
-                'Add relevant tags...'
+                "jobs.create.placeholders.tags",
+                "Add relevant tags..."
               )}
             />
           )}
@@ -245,12 +245,12 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
         {/* Form Actions */}
         <div className="flex gap-3 pt-6">
           <form.CancelButton onClick={handleCancel}>
-            {t('common.cancel', 'Cancel')}
+            {t("common.cancel", "Cancel")}
           </form.CancelButton>
           <form.SubmitButton loading={loading}>
             {loading
-              ? t('common.saving', 'Saving...')
-              : t('common.save', 'Save')}
+              ? t("common.saving", "Saving...")
+              : t("common.save", "Save")}
           </form.SubmitButton>
         </div>
       </form>

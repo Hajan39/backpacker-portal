@@ -26,10 +26,9 @@ export async function getCountries(): Promise<Record<string, Country>> {
   if (countriesCache) {
     return countriesCache;
   }
-  
+
   // Vite handles JSON imports automatically - use dynamic import for code splitting
-  // @ts-expect-error - Vite handles JSON imports
-  const module = await import('./countries.json');
+  const module = await import("./countries.json");
   countriesCache = module.default as Record<string, Country>;
   return countriesCache;
 }
@@ -39,10 +38,9 @@ export async function getCities(): Promise<Record<string, City[]>> {
   if (citiesCache) {
     return citiesCache;
   }
-  
+
   // Vite handles JSON imports automatically - use dynamic import for code splitting
-  // @ts-expect-error - Vite handles JSON imports
-  const module = await import('./cities.json');
+  const module = await import("./cities.json");
   citiesCache = module.default as Record<string, City[]>;
   return citiesCache;
 }
@@ -60,7 +58,9 @@ export async function getCountry(iso2: string): Promise<Country | undefined> {
 }
 
 // Get country by name
-export async function getCountryByName(name: string): Promise<Country | undefined> {
+export async function getCountryByName(
+  name: string
+): Promise<Country | undefined> {
   const countries = await getCountries();
   return Object.values(countries).find((c) => c.name === name);
 }
@@ -89,4 +89,3 @@ export function useCities(): Record<string, City[]> {
   }
   return citiesCache;
 }
-

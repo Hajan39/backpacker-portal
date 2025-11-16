@@ -1,4 +1,4 @@
-import { usePerformanceMonitor } from '@hooks/use-performance-monitor';
+import { usePerformanceMonitor } from "@hooks/use-performance-monitor";
 import {
   Activity,
   AlertTriangle,
@@ -7,9 +7,9 @@ import {
   HardDrive,
   Monitor,
   Zap,
-} from 'lucide-react';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+} from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 type PerformanceMonitorProps = {
   className?: string;
@@ -18,7 +18,7 @@ type PerformanceMonitorProps = {
 };
 
 const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
-  className = '',
+  className = "",
   showDetails = true,
   showSuggestions = true,
 }) => {
@@ -29,34 +29,34 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
     interval: 2000,
   });
 
-  const getStatusIcon = (status: 'good' | 'warning' | 'critical') => {
-    if (status === 'good') {
+  const getStatusIcon = (status: "good" | "warning" | "critical") => {
+    if (status === "good") {
       return <CheckCircle className="h-4 w-4 text-green-500" />;
     }
-    if (status === 'warning') {
+    if (status === "warning") {
       return <AlertTriangle className="h-4 w-4 text-yellow-500" />;
     }
     return <AlertTriangle className="h-4 w-4 text-red-500" />;
   };
 
-  const getStatusColor = (status: 'good' | 'warning' | 'critical') => {
-    if (status === 'good') {
-      return 'text-green-600 bg-green-100';
+  const getStatusColor = (status: "good" | "warning" | "critical") => {
+    if (status === "good") {
+      return "text-green-600 bg-green-100";
     }
-    if (status === 'warning') {
-      return 'text-yellow-600 bg-yellow-100';
+    if (status === "warning") {
+      return "text-yellow-600 bg-yellow-100";
     }
-    return 'text-red-600 bg-red-100';
+    return "text-red-600 bg-red-100";
   };
 
-  const getStatusText = (status: 'good' | 'warning' | 'critical') => {
-    if (status === 'good') {
-      return t('performance.status.good', 'Good');
+  const getStatusText = (status: "good" | "warning" | "critical") => {
+    if (status === "good") {
+      return t("performance.status.good", "Good");
     }
-    if (status === 'warning') {
-      return t('performance.status.warning', 'Warning');
+    if (status === "warning") {
+      return t("performance.status.warning", "Warning");
     }
-    return t('performance.status.critical', 'Critical');
+    return t("performance.status.critical", "Critical");
   };
 
   return (
@@ -68,7 +68,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
         <div className="flex items-center gap-2">
           <Monitor className="h-5 w-5 text-gray-600" />
           <h3 className="font-medium text-gray-900 text-sm">
-            {t('performance.monitor.title', 'Performance Monitor')}
+            {t("performance.monitor.title", "Performance Monitor")}
           </h3>
         </div>
         <button
@@ -76,7 +76,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
           onClick={() => setIsExpanded(!isExpanded)}
           type="button"
         >
-          {isExpanded ? '−' : '+'}
+          {isExpanded ? "−" : "+"}
         </button>
       </div>
 
@@ -87,7 +87,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
           <div className="mb-1 flex items-center justify-center gap-1">
             <Activity className="h-4 w-4 text-blue-500" />
             <span className="text-gray-500 text-xs">
-              {t('performance.metrics.domNodes', 'DOM Nodes')}
+              {t("performance.metrics.domNodes", "DOM Nodes")}
             </span>
           </div>
           <div className="font-semibold text-gray-900 text-lg">
@@ -106,7 +106,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
           <div className="mb-1 flex items-center justify-center gap-1">
             <HardDrive className="h-4 w-4 text-purple-500" />
             <span className="text-gray-500 text-xs">
-              {t('performance.metrics.memory', 'Memory')}
+              {t("performance.metrics.memory", "Memory")}
             </span>
           </div>
           <div className="font-semibold text-gray-900 text-lg">
@@ -147,7 +147,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
               <div className="flex items-center gap-2">
                 <Cpu className="h-4 w-4 text-gray-500" />
                 <span className="text-gray-600 text-sm">
-                  {t('performance.metrics.renderTime', 'Render Time')}
+                  {t("performance.metrics.renderTime", "Render Time")}
                 </span>
               </div>
               <span className="font-medium text-gray-900 text-sm">
@@ -159,7 +159,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
           {/* Last Update */}
           <div className="flex items-center justify-between">
             <span className="text-gray-500 text-sm">
-              {t('performance.metrics.lastUpdate', 'Last Update')}
+              {t("performance.metrics.lastUpdate", "Last Update")}
             </span>
             <span className="text-gray-900 text-sm">
               {new Date(metrics.timestamp).toLocaleTimeString()}
@@ -170,7 +170,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
           {showSuggestions && suggestions.length > 0 && (
             <div>
               <h4 className="mb-2 font-medium text-gray-900 text-sm">
-                {t('performance.suggestions.title', 'Optimization Suggestions')}
+                {t("performance.suggestions.title", "Optimization Suggestions")}
               </h4>
               <ul className="space-y-1">
                 {suggestions.map((suggestion, index) => (

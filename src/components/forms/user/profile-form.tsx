@@ -1,14 +1,23 @@
-import { useUser } from '@contexts/user/user-context';
-import { useAuth } from '@contexts/auth/auth-context';
-import { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { sanitizeTags, sanitizeText } from '@/utils/sanitization';
-import { useAppForm } from '../form-context';
-import { Card } from '@ui/card';
-import { Button } from '@ui/button';
-import { Upload, User, MapPin, Globe, Heart, Share2, Eye, EyeOff } from 'lucide-react';
-import { showToast } from '@/utils/toast';
-
+import { useAuth } from "@contexts/auth/auth-context";
+import { useUser } from "@contexts/user/user-context";
+import { Button } from "@ui/button";
+import { Card } from "@ui/card";
+import {
+  Eye,
+  EyeOff,
+  Globe,
+  Heart,
+  MapPin,
+  Share2,
+  Upload,
+  User,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
+import { showToast } from "@/utils/toast";
+import { useAppForm } from "../form-context";
+import { LocationSelect } from "./location-select";
 
 type ProfileFormProps = {
   onSuccess?: () => void;
@@ -17,11 +26,14 @@ type ProfileFormProps = {
 
 const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
   const { t } = useTranslation();
-  const { profile, updateProfile, createProfile, loading, refreshProfile } = useUser();
+  const { profile, updateProfile, createProfile, loading, refreshProfile } =
+    useUser();
   const { currentUser } = useAuth();
-  const [error, setError] = useState<string>('');
+  const [error, setError] = useState<string>("");
   const [uploadingImage, setUploadingImage] = useState(false);
-  const [profileImageUrl, setProfileImageUrl] = useState(profile?.profile_picture || '');
+  const [profileImageUrl, setProfileImageUrl] = useState(
+    profile?.profile_picture || ""
+  );
 
   // Update profile image URL when profile changes
   useEffect(() => {
@@ -32,21 +44,21 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
   const form = useAppForm({
     defaultValues: {
-      displayName: profile?.display_name || '',
-      first_name: profile?.first_name || '',
-      last_name: profile?.last_name || '',
-      bio: profile?.bio || '',
-      location: profile?.location || '',
-      nationality: profile?.nationality || '',
-      dateOfBirth: profile?.date_of_birth || '',
+      displayName: profile?.display_name || "",
+      first_name: profile?.first_name || "",
+      last_name: profile?.last_name || "",
+      bio: profile?.bio || "",
+      location: profile?.location || "",
+      nationality: profile?.nationality || "",
+      dateOfBirth: profile?.date_of_birth || "",
       languages: profile?.profile_data?.languages || [],
       interests: profile?.profile_data?.interests || [],
-      travelExperience: profile?.travel_experience || 'beginner',
+      travelExperience: profile?.travel_experience || "beginner",
       isPublic: profile?.is_visible_in_community ?? true,
       socialMedia: profile?.profile_data?.social_media || {},
     },
     onSubmit: async ({ value }) => {
-      setError('');
+      setError("");
 
       try {
         const profileData = {
@@ -62,21 +74,21 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
           profile_picture: profileImageUrl || null,
           profile_data: {
             languages: sanitizeTags(
-              value.languages.filter((lang) => lang.trim() !== '')
+              value.languages.filter((lang) => lang.trim() !== "")
             ),
             interests: sanitizeTags(
-              value.interests.filter((interest) => interest.trim() !== '')
+              value.interests.filter((interest) => interest.trim() !== "")
             ),
             social_media: {
-              instagram: sanitizeText(value.socialMedia.instagram || '', {
+              instagram: sanitizeText(value.socialMedia.instagram || "", {
                 maxLength: 100,
                 allowUrls: true,
               }),
-              facebook: sanitizeText(value.socialMedia.facebook || '', {
+              facebook: sanitizeText(value.socialMedia.facebook || "", {
                 maxLength: 100,
                 allowUrls: true,
               }),
-              linkedin: sanitizeText(value.socialMedia.linkedin || '', {
+              linkedin: sanitizeText(value.socialMedia.linkedin || "", {
                 maxLength: 100,
                 allowUrls: true,
               }),
@@ -87,32 +99,38 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
         if (profile) {
           await updateProfile(profileData);
           showToast({
-            title: t('common.success', 'Úspěch'),
-            message: t('profile.updateSuccess', 'Profil byl úspěšně aktualizován'),
-            type: 'success',
+            title: t("common.success", "Úspěch"),
+            message: t(
+              "profile.updateSuccess",
+              "Profil byl úspěšně aktualizován"
+            ),
+            type: "success",
           });
         } else {
           await createProfile({
             ...profileData,
-            email: currentUser?.email || '',
-            name: value.displayName || currentUser?.email || '',
-            role: 'USER',
+            email: currentUser?.email || "",
+            name: value.displayName || currentUser?.email || "",
+            role: "USER",
           });
           showToast({
-            title: t('common.success', 'Úspěch'),
-            message: t('profile.createSuccess', 'Profil byl úspěšně vytvořen'),
-            type: 'success',
+            title: t("common.success", "Úspěch"),
+            message: t("profile.createSuccess", "Profil byl úspěšně vytvořen"),
+            type: "success",
           });
         }
 
         onSuccess?.();
       } catch (err: unknown) {
-        const errorMessage = err instanceof Error ? err.message : t('profile.saveFailed', 'Nepodařilo se uložit profil');
+        const errorMessage =
+          err instanceof Error
+            ? err.message
+            : t("profile.saveFailed", "Nepodařilo se uložit profil");
         setError(errorMessage);
         showToast({
-          title: t('common.error', 'Chyba'),
+          title: t("common.error", "Chyba"),
           message: errorMessage,
-          type: 'error',
+          type: "error",
         });
       }
     },
@@ -120,14 +138,14 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !currentUser) return;
+    if (!(file && currentUser)) return;
 
     // Validace typu souboru
-    if (!file.type.startsWith('image/')) {
+    if (!file.type.startsWith("image/")) {
       showToast({
-        title: t('common.error', 'Chyba'),
-        message: t('profile.invalidImageType', 'Prosím nahrajte obrázek'),
-        type: 'error',
+        title: t("common.error", "Chyba"),
+        message: t("profile.invalidImageType", "Prosím nahrajte obrázek"),
+        type: "error",
       });
       return;
     }
@@ -136,9 +154,12 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
     const maxSize = 5 * 1024 * 1024;
     if (file.size > maxSize) {
       showToast({
-        title: t('common.error', 'Chyba'),
-        message: t('profile.imageTooLarge', 'Obrázek je příliš velký (max 5MB)'),
-        type: 'error',
+        title: t("common.error", "Chyba"),
+        message: t(
+          "profile.imageTooLarge",
+          "Obrázek je příliš velký (max 5MB)"
+        ),
+        type: "error",
       });
       return;
     }
@@ -149,11 +170,11 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
       const timestamp = Date.now();
       const fileName = `${currentUser.id}/${timestamp}_${file.name}`;
 
-      const { supabase } = await import('@/settings/supabase');
+      const { supabase } = await import("@/settings/supabase");
       const { error: uploadError } = await supabase.storage
-        .from('profiles')
+        .from("profiles")
         .upload(fileName, file, {
-          cacheControl: '3600',
+          cacheControl: "3600",
           upsert: false,
         });
 
@@ -162,9 +183,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
       }
 
       // Získání public URL
-      const { data: { publicUrl } } = supabase.storage
-        .from('profiles')
-        .getPublicUrl(fileName);
+      const {
+        data: { publicUrl },
+      } = supabase.storage.from("profiles").getPublicUrl(fileName);
 
       // Okamžitě aktualizovat profil v databázi
       if (profile) {
@@ -175,25 +196,31 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
         setProfileImageUrl(publicUrl);
         showToast({
-          title: t('common.success', 'Úspěch'),
-          message: t('profile.imageUploadSuccess', 'Obrázek byl úspěšně nahrán'),
-          type: 'success',
+          title: t("common.success", "Úspěch"),
+          message: t(
+            "profile.imageUploadSuccess",
+            "Obrázek byl úspěšně nahrán"
+          ),
+          type: "success",
         });
       } else {
         // Pokud profil ještě neexistuje, jen nastavit URL pro pozdější uložení
         setProfileImageUrl(publicUrl);
         showToast({
-          title: t('common.success', 'Úspěch'),
-          message: t('profile.imageUploadSuccess', 'Obrázek byl úspěšně nahrán'),
-          type: 'success',
+          title: t("common.success", "Úspěch"),
+          message: t(
+            "profile.imageUploadSuccess",
+            "Obrázek byl úspěšně nahrán"
+          ),
+          type: "success",
         });
       }
     } catch (error) {
-      console.error('Failed to upload image:', error);
+      console.error("Failed to upload image:", error);
       showToast({
-        title: t('common.error', 'Chyba'),
-        message: t('profile.imageUploadFailed', 'Nepodařilo se nahrát obrázek'),
-        type: 'error',
+        title: t("common.error", "Chyba"),
+        message: t("profile.imageUploadFailed", "Nepodařilo se nahrát obrázek"),
+        type: "error",
       });
     } finally {
       setUploadingImage(false);
@@ -201,35 +228,35 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
   };
 
   const addLanguage = () => {
-    const currentLanguages = form.getFieldValue('languages');
-    form.setFieldValue('languages', [...currentLanguages, '']);
+    const currentLanguages = form.getFieldValue("languages");
+    form.setFieldValue("languages", [...currentLanguages, ""]);
   };
 
   const removeLanguage = (index: number) => {
-    const currentLanguages = form.getFieldValue('languages');
+    const currentLanguages = form.getFieldValue("languages");
     form.setFieldValue(
-      'languages',
+      "languages",
       currentLanguages.filter((_, i) => i !== index)
     );
   };
 
   const addInterest = () => {
-    const currentInterests = form.getFieldValue('interests');
-    form.setFieldValue('interests', [...currentInterests, '']);
+    const currentInterests = form.getFieldValue("interests");
+    form.setFieldValue("interests", [...currentInterests, ""]);
   };
 
   const removeInterest = (index: number) => {
-    const currentInterests = form.getFieldValue('interests');
+    const currentInterests = form.getFieldValue("interests");
     form.setFieldValue(
-      'interests',
+      "interests",
       currentInterests.filter((_, i) => i !== index)
     );
   };
 
   const getInitials = () => {
-    const firstName = form.getFieldValue('first_name');
-    const lastName = form.getFieldValue('last_name');
-    return `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase() || '?';
+    const firstName = form.getFieldValue("first_name");
+    const lastName = form.getFieldValue("last_name");
+    return `${firstName?.[0] || ""}${lastName?.[0] || ""}`.toUpperCase() || "?";
   };
 
   return (
@@ -237,11 +264,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
       {/* Header */}
       <div className="text-center md:text-left">
         <h1 className="font-bold text-3xl text-gray-900 md:text-4xl">
-          {profile ? t('profile.editProfile') : t('profile.createProfile')}
+          {profile ? t("profile.editProfile") : t("profile.createProfile")}
         </h1>
-        <p className="mt-2 text-gray-600">
-          {t('profile.profileDescription')}
-        </p>
+        <p className="mt-2 text-gray-600">{t("profile.profileDescription")}</p>
       </div>
 
       {error && (
@@ -276,7 +301,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                 )}
               </div>
               <label
-                className="absolute bottom-0 right-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-primary-600 shadow-lg transition-all hover:bg-primary-700"
+                className="absolute right-0 bottom-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-primary-600 shadow-lg transition-all hover:bg-primary-700"
                 htmlFor="profile-image"
               >
                 <Upload className="h-5 w-5 text-white" />
@@ -292,12 +317,15 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             </div>
             <div className="flex-1 text-center md:text-left">
               <h3 className="font-semibold text-gray-900 text-xl">
-                {form.getFieldValue('displayName') || t('profile.displayName')}
+                {form.getFieldValue("displayName") || t("profile.displayName")}
               </h3>
               <p className="mt-1 text-gray-600 text-sm">
                 {uploadingImage
-                  ? t('common.loading')
-                  : t('profile.uploadProfilePicture', 'Klikněte na ikonu pro nahrání profilového obrázku')}
+                  ? t("common.loading")
+                  : t(
+                      "profile.uploadProfilePicture",
+                      "Klikněte na ikonu pro nahrání profilového obrázku"
+                    )}
               </p>
             </div>
           </div>
@@ -308,7 +336,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
           <div className="mb-4 flex items-center space-x-2">
             <User className="h-5 w-5 text-primary-600" />
             <h3 className="font-semibold text-gray-900 text-lg">
-              {t('profile.basicInfo')}
+              {t("profile.basicInfo")}
             </h3>
           </div>
 
@@ -317,9 +345,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <form.AppField name="first_name">
                 {(field) => (
                   <field.TextField
-                    label={t('profile.firstName')}
+                    label={t("profile.firstName")}
                     name="first_name"
-                    placeholder={t('profile.firstNamePlaceholder')}
+                    placeholder={t("profile.firstNamePlaceholder")}
                   />
                 )}
               </form.AppField>
@@ -327,9 +355,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <form.AppField name="last_name">
                 {(field) => (
                   <field.TextField
-                    label={t('profile.lastName')}
+                    label={t("profile.lastName")}
                     name="last_name"
-                    placeholder={t('profile.lastNamePlaceholder')}
+                    placeholder={t("profile.lastNamePlaceholder")}
                   />
                 )}
               </form.AppField>
@@ -338,9 +366,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             <form.AppField name="displayName">
               {(field) => (
                 <field.TextField
-                  label={t('profile.displayName')}
+                  label={t("profile.displayName")}
                   name="displayName"
-                  placeholder={t('profile.displayNamePlaceholder')}
+                  placeholder={t("profile.displayNamePlaceholder")}
                 />
               )}
             </form.AppField>
@@ -348,9 +376,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             <form.AppField name="bio">
               {(field) => (
                 <field.Textarea
-                  label={t('profile.bio')}
+                  label={t("profile.bio")}
                   name="bio"
-                  placeholder={t('profile.bioPlaceholder')}
+                  placeholder={t("profile.bioPlaceholder")}
                   rows={4}
                 />
               )}
@@ -363,7 +391,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
           <div className="mb-4 flex items-center space-x-2">
             <MapPin className="h-5 w-5 text-primary-600" />
             <h3 className="font-semibold text-gray-900 text-lg">
-              {t('profile.locationInfo', 'Lokace a cestování')}
+              {t("profile.locationInfo", "Lokace a cestování")}
             </h3>
           </div>
 
@@ -371,10 +399,19 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <form.AppField name="location">
                 {(field) => (
-                  <field.TextField
-                    label={t('profile.location')}
-                    name="location"
-                    placeholder={t('profile.locationPlaceholder')}
+                  <LocationSelect
+                    error={field.state.meta.errors?.[0]}
+                    label={t("profile.location")}
+                    onChange={(value) =>
+                      field.handleChange(
+                        typeof value === "string" ? value : value.cityName
+                      )
+                    }
+                    placeholder={t(
+                      "profile.locationPlaceholder",
+                      "Select location..."
+                    )}
+                    value={field.state.value || ""}
                   />
                 )}
               </form.AppField>
@@ -382,9 +419,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <form.AppField name="nationality">
                 {(field) => (
                   <field.TextField
-                    label={t('profile.nationality')}
+                    label={t("profile.nationality")}
                     name="nationality"
-                    placeholder={t('profile.nationalityPlaceholder')}
+                    placeholder={t("profile.nationalityPlaceholder")}
                   />
                 )}
               </form.AppField>
@@ -394,7 +431,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <form.AppField name="dateOfBirth">
                 {(field) => (
                   <field.TextField
-                    label={t('profile.dateOfBirth')}
+                    label={t("profile.dateOfBirth")}
                     name="dateOfBirth"
                     type="date"
                   />
@@ -404,12 +441,18 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <form.AppField name="travelExperience">
                 {(field) => (
                   <field.Select
-                    label={t('profile.travelExperience')}
+                    label={t("profile.travelExperience")}
                     name="travelExperience"
                     options={[
-                      { value: 'beginner', label: t('profile.experienceBeginner') },
-                      { value: 'intermediate', label: t('profile.experienceIntermediate') },
-                      { value: 'expert', label: t('profile.experienceExpert') },
+                      {
+                        value: "beginner",
+                        label: t("profile.experienceBeginner"),
+                      },
+                      {
+                        value: "intermediate",
+                        label: t("profile.experienceIntermediate"),
+                      },
+                      { value: "expert", label: t("profile.experienceExpert") },
                     ]}
                   />
                 )}
@@ -424,7 +467,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             <div className="flex items-center space-x-2">
               <Globe className="h-5 w-5 text-primary-600" />
               <h3 className="font-semibold text-gray-900 text-lg">
-                {t('profile.languages')}
+                {t("profile.languages")}
               </h3>
             </div>
             <Button
@@ -433,7 +476,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               type="button"
               variant="outline"
             >
-              {t('profile.addLanguage')}
+              {t("profile.addLanguage")}
             </Button>
           </div>
 
@@ -442,22 +485,30 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="space-y-2">
                 {field.state.value.length === 0 ? (
                   <p className="text-gray-500 text-sm">
-                    {t('profile.noLanguages', 'Zatím nebyly přidány žádné jazyky')}
+                    {t(
+                      "profile.noLanguages",
+                      "Zatím nebyly přidány žádné jazyky"
+                    )}
                   </p>
                 ) : (
                   field.state.value.map((language: string, index: number) => (
-                    <div className="flex items-center space-x-2" key={`lang-${index}`}>
+                    <div
+                      className="flex items-center space-x-2"
+                      key={`lang-${index}`}
+                    >
                       <div className="flex-1">
                         <form.AppField name="languages">
                           {(fieldItem) => (
                             <fieldItem.TextField
                               name="languages"
-                              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                              onChange={(
+                                e: React.ChangeEvent<HTMLInputElement>
+                              ) => {
                                 const newLanguages = [...field.state.value];
                                 newLanguages[index] = e.target.value;
                                 field.handleChange(newLanguages);
                               }}
-                              placeholder={t('profile.languagePlaceholder')}
+                              placeholder={t("profile.languagePlaceholder")}
                               value={language}
                             />
                           )}
@@ -469,7 +520,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                         type="button"
                         variant="destructive"
                       >
-                        {t('common.remove')}
+                        {t("common.remove")}
                       </Button>
                     </div>
                   ))
@@ -485,7 +536,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             <div className="flex items-center space-x-2">
               <Heart className="h-5 w-5 text-primary-600" />
               <h3 className="font-semibold text-gray-900 text-lg">
-                {t('profile.interests')}
+                {t("profile.interests")}
               </h3>
             </div>
             <Button
@@ -494,7 +545,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               type="button"
               variant="outline"
             >
-              {t('profile.addInterest')}
+              {t("profile.addInterest")}
             </Button>
           </div>
 
@@ -503,22 +554,30 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="space-y-2">
                 {field.state.value.length === 0 ? (
                   <p className="text-gray-500 text-sm">
-                    {t('profile.noInterests', 'Zatím nebyly přidány žádné zájmy')}
+                    {t(
+                      "profile.noInterests",
+                      "Zatím nebyly přidány žádné zájmy"
+                    )}
                   </p>
                 ) : (
                   field.state.value.map((interest: string, index: number) => (
-                    <div className="flex items-center space-x-2" key={`interest-${index}`}>
+                    <div
+                      className="flex items-center space-x-2"
+                      key={`interest-${index}`}
+                    >
                       <div className="flex-1">
                         <form.AppField name="interests">
                           {(fieldItem) => (
                             <fieldItem.TextField
                               name="interests"
-                              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                              onChange={(
+                                e: React.ChangeEvent<HTMLInputElement>
+                              ) => {
                                 const newInterests = [...field.state.value];
                                 newInterests[index] = e.target.value;
                                 field.handleChange(newInterests);
                               }}
-                              placeholder={t('profile.interestPlaceholder')}
+                              placeholder={t("profile.interestPlaceholder")}
                               value={interest}
                             />
                           )}
@@ -530,7 +589,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                         type="button"
                         variant="destructive"
                       >
-                        {t('common.remove')}
+                        {t("common.remove")}
                       </Button>
                     </div>
                   ))
@@ -545,7 +604,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
           <div className="mb-4 flex items-center space-x-2">
             <Share2 className="h-5 w-5 text-primary-600" />
             <h3 className="font-semibold text-gray-900 text-lg">
-              {t('profile.socialMedia')}
+              {t("profile.socialMedia")}
             </h3>
           </div>
 
@@ -585,13 +644,13 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
         {/* Privacy */}
         <Card className="p-6">
           <div className="mb-4 flex items-center space-x-2">
-            {form.getFieldValue('isPublic') ? (
+            {form.getFieldValue("isPublic") ? (
               <Eye className="h-5 w-5 text-primary-600" />
             ) : (
               <EyeOff className="h-5 w-5 text-gray-600" />
             )}
             <h3 className="font-semibold text-gray-900 text-lg">
-              {t('profile.privacy')}
+              {t("profile.privacy")}
             </h3>
           </div>
 
@@ -599,7 +658,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             {(field) => (
               <div className="flex items-start space-x-3">
                 <field.Checkbox
-                  label={t('profile.makeProfilePublic')}
+                  label={t("profile.makeProfilePublic")}
                   name="isPublic"
                 />
               </div>
@@ -611,11 +670,15 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
         <div className="sticky bottom-0 z-10 flex justify-end space-x-3 rounded-lg border-t bg-white p-4 shadow-lg md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none">
           {onCancel && (
             <Button onClick={onCancel} type="button" variant="outline">
-              {t('common.cancel')}
+              {t("common.cancel")}
             </Button>
           )}
-          <Button disabled={loading || uploadingImage} loading={loading} type="submit">
-            {profile ? t('profile.updateProfile') : t('profile.createProfile')}
+          <Button
+            disabled={loading || uploadingImage}
+            loading={loading}
+            type="submit"
+          >
+            {profile ? t("profile.updateProfile") : t("profile.createProfile")}
           </Button>
         </div>
       </form>

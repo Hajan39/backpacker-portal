@@ -1,20 +1,20 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { Button } from '@ui/button';
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { isEmailVerified } from '@/utils/user-utils';
+import { useAuth } from "@contexts/auth/auth-context";
+import { Button } from "@ui/button";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { isEmailVerified } from "@/utils/user-utils";
 
 type EmailVerificationBannerProps = {
   className?: string;
 };
 
 const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
-  className = '',
+  className = "",
 }) => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   // Prevent state updates after unmount (avoids unhandled rejections in tests)
   const isMountedRef = useRef(true);
@@ -35,16 +35,16 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
       return;
     }
     setLoading(true);
-    setMessage('');
+    setMessage("");
 
     try {
       // Import authService here to avoid circular dependency
       const { authService } = await import(
-        '../../../services/auth/auth-service'
+        "../../../services/auth/auth-service"
       );
       await authService.resendEmailVerification(currentUser.email!);
       if (isMountedRef.current) {
-        setMessage(t('auth.verificationEmailSent'));
+        setMessage(t("auth.verificationEmailSent"));
       }
     } catch (error) {
       if (!isMountedRef.current) {
@@ -53,7 +53,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
       setMessage(
         error instanceof Error
           ? error.message
-          : t('auth.verificationEmailError')
+          : t("auth.verificationEmailError")
       );
     } finally {
       if (isMountedRef.current) {
@@ -69,15 +69,15 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
     setLoading(true);
     try {
       // Import supabase to get fresh user data
-      const { supabase } = await import('@/settings/supabase');
+      const { supabase } = await import("@/settings/supabase");
       await supabase.auth.getUser();
       // Force re-render by reloading the page
       // Use window.location.reload() only if window is available (not in test environment)
-      if (typeof window !== 'undefined') {
+      if (typeof window !== "undefined") {
         window.location.reload();
       }
     } catch (error) {
-      console.error('Failed to reload user:', error);
+      console.error("Failed to reload user:", error);
     } finally {
       if (isMountedRef.current) {
         setLoading(false);
@@ -109,18 +109,19 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
         <div className="min-w-0 flex-1">
           <h3 className="font-medium text-sm text-warning-800">
-            {t('auth.verifyEmailTitle')}
+            {t("auth.verifyEmailTitle")}
           </h3>
           <p className="mt-1 text-sm text-warning-700">
-            {t('auth.verifyEmailDescription')}
+            {t("auth.verifyEmailDescription")}
           </p>
 
           {message && (
             <p
-              className={`mt-2 text-sm ${message.includes('sent')
-                  ? 'text-success-600'
-                  : 'text-danger-600'
-                }`}
+              className={`mt-2 text-sm ${
+                message.includes("sent")
+                  ? "text-success-600"
+                  : "text-danger-600"
+              }`}
             >
               {message}
             </p>
@@ -133,7 +134,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
               onClick={handleResendVerification}
               variant="outline"
             >
-              {t('auth.resendVerificationEmail')}
+              {t("auth.resendVerificationEmail")}
             </Button>
 
             <Button
@@ -142,7 +143,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
               onClick={handleRefreshUser}
               variant="outline"
             >
-              {t('auth.refreshStatus')}
+              {t("auth.refreshStatus")}
             </Button>
           </div>
         </div>

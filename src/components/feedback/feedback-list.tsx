@@ -1,11 +1,10 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { showSuccess, showError } from '@/utils/toast';
-import FeedbackFiltersForm from '@forms/feedback/feedback-filters-form';
-import FeedbackSearchForm from '@forms/feedback/feedback-search-form';
-import { feedbackService } from '@services/feedback/feedback-service';
-import { Button } from '@ui/button';
-import { SkeletonCard } from '@ui/skeleton';
-import { formatDistanceToNow } from 'date-fns';
+import { useAuth } from "@contexts/auth/auth-context";
+import FeedbackFiltersForm from "@forms/feedback/feedback-filters-form";
+import FeedbackSearchForm from "@forms/feedback/feedback-search-form";
+import { feedbackService } from "@services/feedback/feedback-service";
+import { Button } from "@ui/button";
+import { SkeletonCard } from "@ui/skeleton";
+import { formatDistanceToNow } from "date-fns";
 import {
   Bug,
   ChevronDown,
@@ -17,16 +16,17 @@ import {
   Star,
   ThumbsDown,
   ThumbsUp,
-} from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+} from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type {
-  FeedbackWithDetails,
   FeedbackFilters,
   FeedbackPriority,
   FeedbackStatus,
   FeedbackType,
-} from '@/types/feedback';
+  FeedbackWithDetails,
+} from "@/types/feedback";
+import { showError, showSuccess } from "@/utils/toast";
 
 type FeedbackListProps = {
   onFeedbackClick?: (feedback: FeedbackWithDetails) => void;
@@ -43,7 +43,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<FeedbackFilters>({});
   const [showFilters, setShowFilters] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
 
   const loadFeedbacks = useCallback(async () => {
     setLoading(true);
@@ -52,10 +52,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
       setFeedbacks(data);
     } catch (err: unknown) {
       showError(
-        t('feedback.loadError', 'Failed to load feedback'),
+        t("feedback.loadError", "Failed to load feedback"),
         err instanceof Error
           ? err.message
-          : t('common.tryAgain', 'Please try again')
+          : t("common.tryAgain", "Please try again")
       );
     } finally {
       setLoading(false);
@@ -78,10 +78,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
       setFeedbacks(results);
     } catch (err: unknown) {
       showError(
-        t('feedback.searchError', 'Search failed'),
+        t("feedback.searchError", "Search failed"),
         err instanceof Error
           ? err.message
-          : t('common.tryAgain', 'Please try again')
+          : t("common.tryAgain", "Please try again")
       );
     } finally {
       setLoading(false);
@@ -92,8 +92,8 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     async (feedbackId: string, isUpvote: boolean) => {
       if (!currentUser) {
         showError(
-          t('auth.required', 'Authentication required'),
-          t('feedback.voteAuthRequired', 'Please sign in to vote')
+          t("auth.required", "Authentication required"),
+          t("feedback.voteAuthRequired", "Please sign in to vote")
         );
         return;
       }
@@ -111,8 +111,8 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
             if (f.id === feedbackId) {
               return {
                 ...f,
-                upvotes: isUpvote ? (f.upvotes || 0) + 1 : (f.upvotes || 0),
-                downvotes: isUpvote ? (f.downvotes || 0) : (f.downvotes || 0) + 1,
+                upvotes: isUpvote ? (f.upvotes || 0) + 1 : f.upvotes || 0,
+                downvotes: isUpvote ? f.downvotes || 0 : (f.downvotes || 0) + 1,
               };
             }
             return f;
@@ -120,15 +120,15 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
         );
 
         showSuccess(
-          t('feedback.voteSuccess', 'Vote recorded!'),
-          t('feedback.voteSuccessMessage', 'Thank you for your feedback!')
+          t("feedback.voteSuccess", "Vote recorded!"),
+          t("feedback.voteSuccessMessage", "Thank you for your feedback!")
         );
       } catch (err: unknown) {
         showError(
-          t('feedback.voteError', 'Vote failed'),
+          t("feedback.voteError", "Vote failed"),
           err instanceof Error
             ? err.message
-            : t('common.tryAgain', 'Please try again')
+            : t("common.tryAgain", "Please try again")
         );
       }
     },
@@ -136,16 +136,16 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   );
 
   const getTypeIcon = useCallback((type: FeedbackType) => {
-    if (type === 'bug') {
+    if (type === "bug") {
       return <Bug className="h-4 w-4" />;
     }
-    if (type === 'feature') {
+    if (type === "feature") {
       return <Plus className="h-4 w-4" />;
     }
-    if (type === 'improvement') {
+    if (type === "improvement") {
       return <Star className="h-4 w-4" />;
     }
-    if (type === 'question') {
+    if (type === "question") {
       return <MessageSquare className="h-4 w-4" />;
     }
     return <Settings className="h-4 w-4" />;
@@ -153,92 +153,92 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
   const getTypeLabel = useCallback(
     (type: FeedbackType) => {
-      if (type === 'bug') {
-        return t('feedback.types.bug', 'Bug Report');
+      if (type === "bug") {
+        return t("feedback.types.bug", "Bug Report");
       }
-      if (type === 'feature') {
-        return t('feedback.types.feature', 'Feature Request');
+      if (type === "feature") {
+        return t("feedback.types.feature", "Feature Request");
       }
-      if (type === 'improvement') {
-        return t('feedback.types.improvement', 'Improvement');
+      if (type === "improvement") {
+        return t("feedback.types.improvement", "Improvement");
       }
-      if (type === 'question') {
-        return t('feedback.types.question', 'Question');
+      if (type === "question") {
+        return t("feedback.types.question", "Question");
       }
-      return t('feedback.types.other', 'Other');
+      return t("feedback.types.other", "Other");
     },
     [t]
   );
 
   const getPriorityColor = useCallback((priority: FeedbackPriority) => {
-    if (priority === 'low') {
-      return 'text-green-600 bg-green-100';
+    if (priority === "low") {
+      return "text-green-600 bg-green-100";
     }
-    if (priority === 'medium') {
-      return 'text-yellow-600 bg-yellow-100';
+    if (priority === "medium") {
+      return "text-yellow-600 bg-yellow-100";
     }
-    if (priority === 'high') {
-      return 'text-orange-600 bg-orange-100';
+    if (priority === "high") {
+      return "text-orange-600 bg-orange-100";
     }
-    if (priority === 'critical') {
-      return 'text-red-600 bg-red-100';
+    if (priority === "critical") {
+      return "text-red-600 bg-red-100";
     }
-    return 'text-gray-600 bg-gray-100';
+    return "text-gray-600 bg-gray-100";
   }, []);
 
   const getStatusColor = useCallback((status: FeedbackStatus) => {
-    if (status === 'submitted') {
-      return 'text-blue-600 bg-blue-100';
+    if (status === "submitted") {
+      return "text-blue-600 bg-blue-100";
     }
-    if (status === 'under-review') {
-      return 'text-purple-600 bg-purple-100';
+    if (status === "under-review") {
+      return "text-purple-600 bg-purple-100";
     }
-    if (status === 'planned') {
-      return 'text-indigo-600 bg-indigo-100';
+    if (status === "planned") {
+      return "text-indigo-600 bg-indigo-100";
     }
-    if (status === 'in-progress') {
-      return 'text-orange-600 bg-orange-100';
+    if (status === "in-progress") {
+      return "text-orange-600 bg-orange-100";
     }
-    if (status === 'testing') {
-      return 'text-yellow-600 bg-yellow-100';
+    if (status === "testing") {
+      return "text-yellow-600 bg-yellow-100";
     }
-    if (status === 'completed') {
-      return 'text-green-600 bg-green-100';
+    if (status === "completed") {
+      return "text-green-600 bg-green-100";
     }
-    if (status === 'rejected') {
-      return 'text-red-600 bg-red-100';
+    if (status === "rejected") {
+      return "text-red-600 bg-red-100";
     }
-    if (status === 'duplicate') {
-      return 'text-gray-600 bg-gray-100';
+    if (status === "duplicate") {
+      return "text-gray-600 bg-gray-100";
     }
-    return 'text-gray-600 bg-gray-100';
+    return "text-gray-600 bg-gray-100";
   }, []);
 
   const getStatusLabel = useCallback(
     (status: FeedbackStatus) => {
-      if (status === 'submitted') {
-        return t('feedback.status.submitted', 'Submitted');
+      if (status === "submitted") {
+        return t("feedback.status.submitted", "Submitted");
       }
-      if (status === 'under-review') {
-        return t('feedback.status.under-review', 'Under Review');
+      if (status === "under-review") {
+        return t("feedback.status.under-review", "Under Review");
       }
-      if (status === 'planned') {
-        return t('feedback.status.planned', 'Planned');
+      if (status === "planned") {
+        return t("feedback.status.planned", "Planned");
       }
-      if (status === 'in-progress') {
-        return t('feedback.status.in-progress', 'In Progress');
+      if (status === "in-progress") {
+        return t("feedback.status.in-progress", "In Progress");
       }
-      if (status === 'testing') {
-        return t('feedback.status.testing', 'Testing');
+      if (status === "testing") {
+        return t("feedback.status.testing", "Testing");
       }
-      if (status === 'completed') {
-        return t('feedback.status.completed', 'Completed');
+      if (status === "completed") {
+        return t("feedback.status.completed", "Completed");
       }
-      if (status === 'rejected') {
-        return t('feedback.status.rejected', 'Rejected');
+      if (status === "rejected") {
+        return t("feedback.status.rejected", "Rejected");
       }
-      if (status === 'duplicate') {
-        return t('feedback.status.duplicate', 'Duplicate');
+      if (status === "duplicate") {
+        return t("feedback.status.duplicate", "Duplicate");
       }
       return status;
     },
@@ -261,19 +261,19 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-bold text-2xl text-gray-900">
-            {t('feedback.communityFeedback', 'Community Feedback')}
+            {t("feedback.communityFeedback", "Community Feedback")}
           </h2>
           <p className="text-gray-600">
             {t(
-              'feedback.communityDescription',
-              'Help shape the future of BackpackerPortal'
+              "feedback.communityDescription",
+              "Help shape the future of BackpackerPortal"
             )}
           </p>
         </div>
         {onNewFeedback && (
           <Button onClick={onNewFeedback} size="lg">
             <Plus className="mr-2 h-4 w-4" />
-            {t('feedback.submitNew', 'Submit New')}
+            {t("feedback.submitNew", "Submit New")}
           </Button>
         )}
       </div>
@@ -294,7 +294,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
             variant="outline"
           >
             <Filter className="mr-2 h-4 w-4" />
-            {t('common.filters', 'Filters')}
+            {t("common.filters", "Filters")}
             {showFilters ? (
               <ChevronUp className="ml-2 h-4 w-4" />
             ) : (
@@ -324,12 +324,12 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
           <div className="py-12 text-center">
             <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
             <h3 className="mt-2 font-medium text-gray-900 text-sm">
-              {t('feedback.noFeedback', 'No feedback found')}
+              {t("feedback.noFeedback", "No feedback found")}
             </h3>
             <p className="mt-1 text-gray-500 text-sm">
               {t(
-                'feedback.noFeedbackDescription',
-                'Try adjusting your search or filters'
+                "feedback.noFeedbackDescription",
+                "Try adjusting your search or filters"
               )}
             </p>
           </div>
@@ -340,7 +340,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
               key={feedback.id}
               onClick={() => onFeedbackClick?.(feedback)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   onFeedbackClick?.(feedback);
                 }
@@ -389,11 +389,21 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
                   <div className="flex items-center justify-between text-gray-500 text-sm">
                     <div className="flex items-center gap-4">
-                      <span>By {feedback.userName || feedback.userEmail || 'Anonymous'}</span>
                       <span>
-                        {formatDistanceToNow(new Date(feedback.createdAt || feedback.created_at || new Date()), {
-                          addSuffix: true,
-                        })}
+                        By{" "}
+                        {feedback.userName || feedback.userEmail || "Anonymous"}
+                      </span>
+                      <span>
+                        {formatDistanceToNow(
+                          new Date(
+                            feedback.createdAt ||
+                              feedback.created_at ||
+                              new Date()
+                          ),
+                          {
+                            addSuffix: true,
+                          }
+                        )}
                       </span>
                       {(feedback.comments?.length || 0) > 0 && (
                         <span className="flex items-center gap-1">

@@ -1,4 +1,4 @@
-import type { TFunction } from 'i18next';
+import type { TFunction } from "i18next";
 import {
   FILE_CATEGORIES,
   type FileCategory,
@@ -9,7 +9,7 @@ import {
   type FileValidationResult,
   type FileValidationWarning,
   FileValidationWarningCode,
-} from '../types/file-upload';
+} from "../types/file-upload";
 
 // Constants for magic numbers
 const LARGE_FILE_THRESHOLD = 0.8;
@@ -57,11 +57,11 @@ export function validateFile(
   if (file.size > config.maxFileSize) {
     errors.push({
       code: FileValidationErrorCode.FILE_TOO_LARGE,
-      message: t('file-validation.fileTooLarge', {
+      message: t("file-validation.fileTooLarge", {
         size: formatFileSize(file.size),
         maxSize: formatFileSize(config.maxFileSize),
       }),
-      field: 'size',
+      field: "size",
     });
   }
 
@@ -69,10 +69,10 @@ export function validateFile(
   if (file.size > config.maxFileSize * LARGE_FILE_THRESHOLD) {
     warnings.push({
       code: FileValidationWarningCode.LARGE_FILE_SIZE,
-      message: t('file-validation.fileSizeApproachingMax', {
+      message: t("file-validation.fileSizeApproachingMax", {
         size: formatFileSize(file.size),
       }),
-      field: 'size',
+      field: "size",
     });
   }
 
@@ -80,11 +80,11 @@ export function validateFile(
   if (!config.allowedTypes.includes(file.type)) {
     errors.push({
       code: FileValidationErrorCode.INVALID_FILE_TYPE,
-      message: t('file-validation.invalidFileType', {
+      message: t("file-validation.invalidFileType", {
         type: file.type,
-        allowedTypes: config.allowedTypes.join(', '),
+        allowedTypes: config.allowedTypes.join(", "),
       }),
-      field: 'type',
+      field: "type",
     });
   }
 
@@ -93,11 +93,11 @@ export function validateFile(
   if (!config.allowedExtensions.includes(extension)) {
     errors.push({
       code: FileValidationErrorCode.INVALID_FILE_EXTENSION,
-      message: t('file-validation.invalidFileExtension', {
+      message: t("file-validation.invalidFileExtension", {
         extension,
-        allowedExtensions: config.allowedExtensions.join(', '),
+        allowedExtensions: config.allowedExtensions.join(", "),
       }),
-      field: 'extension',
+      field: "extension",
     });
   }
 
@@ -105,8 +105,8 @@ export function validateFile(
   if (file.size === 0) {
     errors.push({
       code: FileValidationErrorCode.FILE_CORRUPTED,
-      message: t('file-validation.fileCorrupted'),
-      field: 'size',
+      message: t("file-validation.fileCorrupted"),
+      field: "size",
     });
   }
 
@@ -114,10 +114,10 @@ export function validateFile(
   if (!isCommonFileType(file.type)) {
     warnings.push({
       code: FileValidationWarningCode.UNCOMMON_FILE_TYPE,
-      message: t('file-validation.uncommonFileType', {
+      message: t("file-validation.uncommonFileType", {
         type: file.type,
       }),
-      field: 'type',
+      field: "type",
     });
   }
 
@@ -132,8 +132,8 @@ export function validateFile(
   if (file.lastModified < oneYearAgo) {
     warnings.push({
       code: FileValidationWarningCode.OLD_FILE,
-      message: t('file-validation.oldFile'),
-      field: 'lastModified',
+      message: t("file-validation.oldFile"),
+      field: "lastModified",
     });
   }
 
@@ -145,8 +145,8 @@ export function validateFile(
   ) {
     warnings.push({
       code: FileValidationWarningCode.COMPRESSION_RECOMMENDED,
-      message: t('file-validation.imageCompressionRecommended'),
-      field: 'compression',
+      message: t("file-validation.imageCompressionRecommended"),
+      field: "compression",
     });
   }
 
@@ -175,19 +175,19 @@ export function validateFiles(
       errors: [
         {
           code: FileValidationErrorCode.TOO_MANY_FILES,
-          message: t('file-validation.tooManyFiles', {
+          message: t("file-validation.tooManyFiles", {
             maxFiles: config.maxFiles,
             selectedFiles: files.length,
           }),
-          field: 'count',
+          field: "count",
         },
       ],
       warnings: [],
       fileInfo: {
-        name: '',
+        name: "",
         size: 0,
-        type: '',
-        extension: '',
+        type: "",
+        extension: "",
         lastModified: 0,
       },
     };
@@ -226,10 +226,10 @@ export function detectDuplicateFiles(
         errors: [
           {
             code: FileValidationErrorCode.DUPLICATE_FILE,
-            message: t('file-validation.duplicateFile', {
+            message: t("file-validation.duplicateFile", {
               name: file.name,
             }),
-            field: 'duplicate',
+            field: "duplicate",
           },
         ],
         warnings: [],
@@ -253,15 +253,15 @@ export function detectDuplicateFiles(
  * Gets file extension
  */
 export function getFileExtension(fileName: string): string {
-  const lastDotIndex = fileName.lastIndexOf('.');
-  return lastDotIndex !== -1 ? fileName.substring(lastDotIndex) : '';
+  const lastDotIndex = fileName.lastIndexOf(".");
+  return lastDotIndex !== -1 ? fileName.substring(lastDotIndex) : "";
 }
 
 /**
  * Formats file size to human-readable format
  */
 export function formatFileSize(bytes: number): string {
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+  const units = ["B", "KB", "MB", "GB", "TB"];
   let size = bytes;
   let unitIndex = 0;
 
@@ -292,14 +292,14 @@ export function isDocumentFile(file: File): boolean {
  */
 export function isCommonFileType(mimeType: string): boolean {
   const commonTypes = [
-    'image/jpeg',
-    'image/png',
-    'image/gif',
-    'image/webp',
-    'application/pdf',
-    'text/plain',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    "image/jpeg",
+    "image/png",
+    "image/gif",
+    "image/webp",
+    "application/pdf",
+    "text/plain",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ];
   return commonTypes.includes(mimeType);
 }
@@ -321,11 +321,11 @@ export function getFileCategory(mimeType: string): FileCategory | null {
  */
 export async function generateFileHash(file: File): Promise<string> {
   const arrayBuffer = await file.arrayBuffer();
-  const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", arrayBuffer);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   return hashArray
-    .map((b) => b.toString(HEX_BASE).padStart(HEX_PADDING, '0'))
-    .join('');
+    .map((b) => b.toString(HEX_BASE).padStart(HEX_PADDING, "0"))
+    .join("");
 }
 
 /**
@@ -343,8 +343,8 @@ export function compressImage(
       return;
     }
 
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
     const img = new Image();
 
     img.onload = () => {
@@ -374,7 +374,7 @@ export function compressImage(
             });
             resolve(compressedFile);
           } else {
-            reject(new Error('Failed to compress image'));
+            reject(new Error("Failed to compress image"));
           }
         },
         file.type,
@@ -382,7 +382,7 @@ export function compressImage(
       );
     };
 
-    img.onerror = () => reject(new Error('Failed to load image'));
+    img.onerror = () => reject(new Error("Failed to load image"));
     img.src = URL.createObjectURL(file);
   });
 }
@@ -408,12 +408,12 @@ export function createImageThumbnail(
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     if (!isImageFile(file)) {
-      reject(new Error('File is not an image'));
+      reject(new Error("File is not an image"));
       return;
     }
 
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
     const img = new Image();
 
     img.onload = () => {
@@ -433,10 +433,10 @@ export function createImageThumbnail(
       canvas.height = thumbnailHeight;
 
       ctx?.drawImage(img, 0, 0, thumbnailWidth, thumbnailHeight);
-      resolve(canvas.toDataURL('image/jpeg', JPEG_QUALITY));
+      resolve(canvas.toDataURL("image/jpeg", JPEG_QUALITY));
     };
 
-    img.onerror = () => reject(new Error('Failed to load image'));
+    img.onerror = () => reject(new Error("Failed to load image"));
     img.src = URL.createObjectURL(file);
   });
 }

@@ -1,8 +1,8 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { Chrome } from 'lucide-react';
-import { useState } from 'react';
-import { useTranslation } from '@/utils/i18n-helpers';
-import { useAppForm } from '../form-context';
+import { useAuth } from "@contexts/auth/auth-context";
+import { Chrome } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "@/utils/i18n-helpers";
+import { useAppForm } from "../form-context";
 
 type RegisterFormProps = {
   onToggleMode: () => void;
@@ -16,24 +16,24 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
   const { t } = useTranslation();
   const { signUp, signInWithGoogle } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string>('');
+  const [error, setError] = useState<string>("");
 
   const form = useAppForm({
     defaultValues: {
-      email: '',
-      password: '',
-      confirmPassword: '',
+      email: "",
+      password: "",
+      confirmPassword: "",
     },
     onSubmit: async ({ value }) => {
       setLoading(true);
-      setError('');
+      setError("");
 
       try {
         await signUp(value.email, value.password);
         onSuccess?.();
       } catch (err: unknown) {
         setError(
-          err instanceof Error ? err.message : 'Failed to create account'
+          err instanceof Error ? err.message : "Failed to create account"
         );
       } finally {
         setLoading(false);
@@ -43,14 +43,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
   const handleGoogleSignIn = async () => {
     setLoading(true);
-    setError('');
+    setError("");
 
     try {
       await signInWithGoogle();
       onSuccess?.();
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : 'Failed to sign in with Google'
+        err instanceof Error ? err.message : "Failed to sign in with Google"
       );
     } finally {
       setLoading(false);
@@ -60,9 +60,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
-        <h2 className="font-bold text-2xl text-gray-900">{t('auth.signUp')}</h2>
+        <h2 className="font-bold text-2xl text-gray-900">{t("auth.signUp")}</h2>
         <p className="mt-2 text-gray-600 text-sm">
-          {t('auth.signUpDescription')}
+          {t("auth.signUpDescription")}
         </p>
       </div>
 
@@ -83,9 +83,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <form.AppField name="email">
           {(field) => (
             <field.TextField
-              label={t('auth.email')}
+              label={t("auth.email")}
               name="email"
-              placeholder={t('auth.emailPlaceholder')}
+              placeholder={t("auth.emailPlaceholder")}
               required
               type="email"
             />
@@ -95,9 +95,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <form.AppField name="password">
           {(field) => (
             <field.TextField
-              label={t('auth.password')}
+              label={t("auth.password")}
               name="password"
-              placeholder={t('auth.passwordPlaceholder')}
+              placeholder={t("auth.passwordPlaceholder")}
               required
               type="password"
             />
@@ -107,9 +107,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <form.AppField name="confirmPassword">
           {(field) => (
             <field.TextField
-              label={t('auth.confirmPassword')}
+              label={t("auth.confirmPassword")}
               name="confirmPassword"
-              placeholder={t('auth.confirmPasswordPlaceholder')}
+              placeholder={t("auth.confirmPasswordPlaceholder")}
               required
               type="password"
             />
@@ -117,7 +117,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         </form.AppField>
 
         <form.SubmitButton className="w-full" loading={loading}>
-          {t('auth.signUp')}
+          {t("auth.signUp")}
         </form.SubmitButton>
       </form>
 
@@ -127,14 +127,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         </div>
         <div className="relative flex justify-center text-sm">
           <span className="bg-white px-2 text-gray-500">
-            {t('auth.orContinueWith')}
+            {t("auth.orContinueWith")}
           </span>
         </div>
       </div>
 
       <form.CancelButton className="w-full" onClick={handleGoogleSignIn}>
         <Chrome className="mr-2 h-5 w-5" />
-        {t('auth.signInWithGoogle')}
+        {t("auth.signInWithGoogle")}
       </form.CancelButton>
 
       <div className="text-center">
@@ -143,7 +143,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           onClick={onToggleMode}
           type="button"
         >
-          {t('auth.alreadyHaveAccount')} {t('auth.signIn')}
+          {t("auth.alreadyHaveAccount")} {t("auth.signIn")}
         </form.Button>
       </div>
     </div>

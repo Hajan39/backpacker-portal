@@ -1,7 +1,7 @@
-import { useNavigate } from '@tanstack/react-router';
-import { Badge } from '@ui/badge';
-import { Button } from '@ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
+import { useNavigate } from "@tanstack/react-router";
+import { Badge } from "@ui/badge";
+import { Button } from "@ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
 import {
   BarChart3,
   CheckCircle,
@@ -11,105 +11,105 @@ import {
   Info,
   Settings,
   Target,
-} from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { generateId } from '@/utils/utils';
-import { CookiesPageSEO } from '../../components/seo/seo-wrapper';
+} from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { generateId } from "@/utils/utils";
+import { CookiesPageSEO } from "../../components/seo/seo-wrapper";
 
 const CookiesPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const lastUpdated = '2024-01-15';
+  const lastUpdated = "2024-01-15";
 
   const cookieTypes = [
     {
       icon: <CheckCircle className="h-6 w-6 text-green-600" />,
-      title: t('cookies.types.essential.title'),
-      description: t('cookies.types.essential.description'),
+      title: t("cookies.types.essential.title"),
+      description: t("cookies.types.essential.description"),
       examples: [
-        t('cookies.types.essential.examples.session'),
-        t('cookies.types.essential.examples.security'),
-        t('cookies.types.essential.examples.preferences'),
+        t("cookies.types.essential.examples.session"),
+        t("cookies.types.essential.examples.security"),
+        t("cookies.types.essential.examples.preferences"),
       ],
-      duration: t('cookies.types.essential.duration'),
-      color: 'bg-green-50 border-green-200',
+      duration: t("cookies.types.essential.duration"),
+      color: "bg-green-50 border-green-200",
       required: true,
     },
     {
       icon: <BarChart3 className="h-6 w-6 text-blue-600" />,
-      title: t('cookies.types.analytics.title'),
-      description: t('cookies.types.analytics.description'),
+      title: t("cookies.types.analytics.title"),
+      description: t("cookies.types.analytics.description"),
       examples: [
-        t('cookies.types.analytics.examples.visits'),
-        t('cookies.types.analytics.examples.pages'),
-        t('cookies.types.analytics.examples.behavior'),
+        t("cookies.types.analytics.examples.visits"),
+        t("cookies.types.analytics.examples.pages"),
+        t("cookies.types.analytics.examples.behavior"),
       ],
-      duration: t('cookies.types.analytics.duration'),
-      color: 'bg-blue-50 border-blue-200',
+      duration: t("cookies.types.analytics.duration"),
+      color: "bg-blue-50 border-blue-200",
       required: false,
     },
     {
       icon: <Target className="h-6 w-6 text-purple-600" />,
-      title: t('cookies.types.marketing.title'),
-      description: t('cookies.types.marketing.description'),
+      title: t("cookies.types.marketing.title"),
+      description: t("cookies.types.marketing.description"),
       examples: [
-        t('cookies.types.marketing.examples.ads'),
-        t('cookies.types.marketing.examples.social'),
-        t('cookies.types.marketing.examples.tracking'),
+        t("cookies.types.marketing.examples.ads"),
+        t("cookies.types.marketing.examples.social"),
+        t("cookies.types.marketing.examples.tracking"),
       ],
-      duration: t('cookies.types.marketing.duration'),
-      color: 'bg-purple-50 border-purple-200',
+      duration: t("cookies.types.marketing.duration"),
+      color: "bg-purple-50 border-purple-200",
       required: false,
     },
   ];
 
   const cookieDetails = [
     {
-      name: 'session_id',
-      purpose: t('cookies.details.session_id.purpose'),
-      provider: t('cookies.details.session_id.provider'),
-      duration: t('cookies.details.session_id.duration'),
-      type: 'essential',
+      name: "session_id",
+      purpose: t("cookies.details.session_id.purpose"),
+      provider: t("cookies.details.session_id.provider"),
+      duration: t("cookies.details.session_id.duration"),
+      type: "essential",
     },
     {
-      name: 'user_preferences',
-      purpose: t('cookies.details.user_preferences.purpose'),
-      provider: t('cookies.details.user_preferences.provider'),
-      duration: t('cookies.details.user_preferences.duration'),
-      type: 'essential',
+      name: "user_preferences",
+      purpose: t("cookies.details.user_preferences.purpose"),
+      provider: t("cookies.details.user_preferences.provider"),
+      duration: t("cookies.details.user_preferences.duration"),
+      type: "essential",
     },
     {
-      name: '_ga',
-      purpose: t('cookies.details._ga.purpose'),
-      provider: t('cookies.details._ga.provider'),
-      duration: t('cookies.details._ga.duration'),
-      type: 'analytics',
+      name: "_ga",
+      purpose: t("cookies.details._ga.purpose"),
+      provider: t("cookies.details._ga.provider"),
+      duration: t("cookies.details._ga.duration"),
+      type: "analytics",
     },
     {
-      name: '_fbp',
-      purpose: t('cookies.details._fbp.purpose'),
-      provider: t('cookies.details._fbp.provider'),
-      duration: t('cookies.details._fbp.duration'),
-      type: 'marketing',
+      name: "_fbp",
+      purpose: t("cookies.details._fbp.purpose"),
+      provider: t("cookies.details._fbp.provider"),
+      duration: t("cookies.details._fbp.duration"),
+      type: "marketing",
     },
   ];
 
   const manageCookies = () => {
     // Otevřeme cookie banner pro správu cookies
-    const cookieBanner = document.querySelector('[data-cookie-banner]');
+    const cookieBanner = document.querySelector("[data-cookie-banner]");
     if (cookieBanner) {
       // Scroll na cookie banner
-      cookieBanner.scrollIntoView({ behavior: 'smooth' });
+      cookieBanner.scrollIntoView({ behavior: "smooth" });
     } else {
       // Fallback: zobrazíme toast nebo navigujeme na settings
       // Můžeme také otevřít modal nebo navigovat na settings
-      navigate({ to: '/me/settings' });
+      navigate({ to: "/me/settings" });
     }
   };
 
   const handleContactSupport = () => {
-    navigate({ to: '/info/contact' });
+    navigate({ to: "/info/contact" });
   };
 
   return (
@@ -123,16 +123,16 @@ const CookiesPage: React.FC = () => {
                 className="mb-4 bg-white text-primary-800"
                 variant="secondary"
               >
-                {t('cookies.hero.badge')}
+                {t("cookies.hero.badge")}
               </Badge>
               <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t('cookies.hero.title')}
+                {t("cookies.hero.title")}
               </h1>
               <p className="text-primary-100 text-xl md:text-2xl">
-                {t('cookies.hero.subtitle')}
+                {t("cookies.hero.subtitle")}
               </p>
               <div className="mt-6 text-primary-200">
-                {t('cookies.hero.lastUpdated')}: {lastUpdated}
+                {t("cookies.hero.lastUpdated")}: {lastUpdated}
               </div>
             </div>
           </div>
@@ -147,13 +147,13 @@ const CookiesPage: React.FC = () => {
                   <Cookie className="mt-1 h-8 w-8 text-primary-600" />
                   <div>
                     <h2 className="mb-4 font-bold text-2xl text-gray-900">
-                      {t('cookies.introduction.title')}
+                      {t("cookies.introduction.title")}
                     </h2>
                     <p className="mb-4 text-gray-600">
-                      {t('cookies.introduction.description')}
+                      {t("cookies.introduction.description")}
                     </p>
                     <p className="text-gray-600">
-                      {t('cookies.introduction.importance')}
+                      {t("cookies.introduction.importance")}
                     </p>
                   </div>
                 </div>
@@ -164,7 +164,7 @@ const CookiesPage: React.FC = () => {
           {/* Cookie Types */}
           <div className="mx-auto mb-16 max-w-6xl">
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
-              {t('cookies.types.title')}
+              {t("cookies.types.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
               {cookieTypes.map((type) => (
@@ -177,7 +177,7 @@ const CookiesPage: React.FC = () => {
                       {type.icon}
                       {type.required && (
                         <Badge className="text-xs" variant="secondary">
-                          {t('cookies.types.required')}
+                          {t("cookies.types.required")}
                         </Badge>
                       )}
                     </div>
@@ -189,7 +189,7 @@ const CookiesPage: React.FC = () => {
                     </p>
                     <div className="mb-4">
                       <h4 className="mb-2 font-semibold text-gray-900 text-sm">
-                        {t('cookies.types.examples')}:
+                        {t("cookies.types.examples")}:
                       </h4>
                       <ul className="space-y-1 text-gray-600 text-sm">
                         {type.examples.map((example) => (
@@ -205,7 +205,7 @@ const CookiesPage: React.FC = () => {
                     </div>
                     <div className="flex items-center gap-2 text-gray-500 text-sm">
                       <Clock className="h-4 w-4" />
-                      {t('cookies.types.duration')}: {type.duration}
+                      {t("cookies.types.duration")}: {type.duration}
                     </div>
                   </CardContent>
                 </Card>
@@ -219,35 +219,35 @@ const CookiesPage: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Settings className="h-6 w-6 text-primary-600" />
-                  {t('cookies.management.title')}
+                  {t("cookies.management.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <p className="text-gray-700">
-                    {t('cookies.management.description')}
+                    {t("cookies.management.description")}
                   </p>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="rounded-lg bg-blue-50 p-4">
                       <h4 className="mb-2 font-semibold text-blue-900">
-                        {t('cookies.management.browser.title')}
+                        {t("cookies.management.browser.title")}
                       </h4>
                       <p className="text-blue-700 text-sm">
-                        {t('cookies.management.browser.description')}
+                        {t("cookies.management.browser.description")}
                       </p>
                     </div>
                     <div className="rounded-lg bg-green-50 p-4">
                       <h4 className="mb-2 font-semibold text-green-900">
-                        {t('cookies.management.platform.title')}
+                        {t("cookies.management.platform.title")}
                       </h4>
                       <p className="text-green-700 text-sm">
-                        {t('cookies.management.platform.description')}
+                        {t("cookies.management.platform.description")}
                       </p>
                     </div>
                   </div>
                   <div className="pt-4 text-center">
                     <Button onClick={manageCookies} size="lg">
-                      {t('cookies.management.button')}
+                      {t("cookies.management.button")}
                     </Button>
                   </div>
                 </div>
@@ -258,7 +258,7 @@ const CookiesPage: React.FC = () => {
           {/* Detailed Cookie List */}
           <div className="mx-auto mb-16 max-w-6xl">
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
-              {t('cookies.details.title')}
+              {t("cookies.details.title")}
             </h2>
             <Card>
               <CardContent className="p-6">
@@ -267,19 +267,19 @@ const CookiesPage: React.FC = () => {
                     <thead>
                       <tr className="border-gray-200 border-b">
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.name')}
+                          {t("cookies.details.table.name")}
                         </th>
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.purpose')}
+                          {t("cookies.details.table.purpose")}
                         </th>
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.provider')}
+                          {t("cookies.details.table.provider")}
                         </th>
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.duration')}
+                          {t("cookies.details.table.duration")}
                         </th>
                         <th className="px-4 py-3 text-left font-semibold text-gray-900">
-                          {t('cookies.details.table.type')}
+                          {t("cookies.details.table.type")}
                         </th>
                       </tr>
                     </thead>
@@ -305,9 +305,9 @@ const CookiesPage: React.FC = () => {
                             <Badge
                               className="text-xs"
                               variant={
-                                cookie.type === 'essential'
-                                  ? 'default'
-                                  : 'secondary'
+                                cookie.type === "essential"
+                                  ? "default"
+                                  : "secondary"
                               }
                             >
                               {t(`cookies.types.${cookie.type}.title`)}
@@ -328,23 +328,23 @@ const CookiesPage: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Globe className="h-6 w-6 text-primary-600" />
-                  {t('cookies.thirdParty.title')}
+                  {t("cookies.thirdParty.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <p className="text-gray-700">
-                    {t('cookies.thirdParty.description')}
+                    {t("cookies.thirdParty.description")}
                   </p>
                   <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-4">
                     <div className="flex items-start gap-3">
                       <Info className="mt-0.5 h-5 w-5 text-yellow-600" />
                       <div>
                         <h4 className="mb-1 font-semibold text-yellow-900">
-                          {t('cookies.thirdParty.important')}
+                          {t("cookies.thirdParty.important")}
                         </h4>
                         <p className="text-sm text-yellow-700">
-                          {t('cookies.thirdParty.warning')}
+                          {t("cookies.thirdParty.warning")}
                         </p>
                       </div>
                     </div>
@@ -359,12 +359,12 @@ const CookiesPage: React.FC = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="text-2xl">
-                  {t('cookies.contact.title')}
+                  {t("cookies.contact.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="mb-6 text-gray-700">
-                  {t('cookies.contact.description')}
+                  {t("cookies.contact.description")}
                 </p>
                 <div className="text-center">
                   <Button
@@ -372,7 +372,7 @@ const CookiesPage: React.FC = () => {
                     size="lg"
                     variant="outline"
                   >
-                    {t('cookies.contact.button')}
+                    {t("cookies.contact.button")}
                   </Button>
                 </div>
               </CardContent>

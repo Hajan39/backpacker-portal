@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type PerformanceMetrics = {
   domNodes: number;
@@ -32,15 +32,15 @@ export function usePerformanceMonitor(
 
   // Count DOM nodes
   const countDOMNodes = useCallback(() => {
-    if (typeof document !== 'undefined') {
-      return document.querySelectorAll('*').length;
+    if (typeof document !== "undefined") {
+      return document.querySelectorAll("*").length;
     }
     return 0;
   }, []);
 
   // Get memory usage (if available)
   const getMemoryUsage = useCallback(() => {
-    if ('memory' in performance) {
+    if ("memory" in performance) {
       const memory = (
         performance as unknown as { memory: { usedJSHeapSize: number } }
       ).memory;
@@ -138,30 +138,30 @@ export function usePerformanceMonitor(
 
   const getPerformanceStatus = useCallback(() => {
     const status = {
-      domNodes: 'good' as 'good' | 'warning' | 'critical',
-      memoryUsage: 'good' as 'good' | 'warning' | 'critical',
-      fps: 'good' as 'good' | 'warning' | 'critical',
+      domNodes: "good" as "good" | "warning" | "critical",
+      memoryUsage: "good" as "good" | "warning" | "critical",
+      fps: "good" as "good" | "warning" | "critical",
     };
 
     // DOM nodes status
     if (metrics.domNodes > warnings.domNodes.high) {
-      status.domNodes = 'critical';
+      status.domNodes = "critical";
     } else if (metrics.domNodes > warnings.domNodes.medium) {
-      status.domNodes = 'warning';
+      status.domNodes = "warning";
     }
 
     // Memory usage status
     if (metrics.memoryUsage > warnings.memoryUsage.high) {
-      status.memoryUsage = 'critical';
+      status.memoryUsage = "critical";
     } else if (metrics.memoryUsage > warnings.memoryUsage.medium) {
-      status.memoryUsage = 'warning';
+      status.memoryUsage = "warning";
     }
 
     // FPS status
     if (metrics.fps < warnings.fps.low) {
-      status.fps = 'critical';
+      status.fps = "critical";
     } else if (metrics.fps < warnings.fps.medium) {
-      status.fps = 'warning';
+      status.fps = "warning";
     }
 
     return status;
@@ -171,26 +171,26 @@ export function usePerformanceMonitor(
     const suggestions: string[] = [];
     const status = getPerformanceStatus();
 
-    if (status.domNodes === 'critical') {
+    if (status.domNodes === "critical") {
       suggestions.push(
-        'Consider implementing virtual scrolling for large lists'
+        "Consider implementing virtual scrolling for large lists"
       );
-      suggestions.push('Reduce unnecessary DOM elements');
-      suggestions.push('Use React.memo for expensive components');
+      suggestions.push("Reduce unnecessary DOM elements");
+      suggestions.push("Use React.memo for expensive components");
     }
 
-    if (status.memoryUsage === 'critical') {
-      suggestions.push('Check for memory leaks in useEffect cleanup');
-      suggestions.push('Implement proper cleanup for event listeners');
-      suggestions.push('Consider lazy loading for heavy components');
+    if (status.memoryUsage === "critical") {
+      suggestions.push("Check for memory leaks in useEffect cleanup");
+      suggestions.push("Implement proper cleanup for event listeners");
+      suggestions.push("Consider lazy loading for heavy components");
     }
 
-    if (status.fps === 'critical') {
+    if (status.fps === "critical") {
       suggestions.push(
-        'Optimize expensive calculations with useMemo/useCallback'
+        "Optimize expensive calculations with useMemo/useCallback"
       );
-      suggestions.push('Reduce re-renders with React.memo');
-      suggestions.push('Consider using Web Workers for heavy computations');
+      suggestions.push("Reduce re-renders with React.memo");
+      suggestions.push("Consider using Web Workers for heavy computations");
     }
 
     return suggestions;

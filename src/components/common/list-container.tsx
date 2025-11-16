@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-export type ListLayout = 'grid' | 'list';
-export type EmptyStateStyle = 'default' | 'card';
+export type ListLayout = "grid" | "list";
+export type EmptyStateStyle = "default" | "card";
 
 export interface ListContainerProps<T> {
   items: T[];
@@ -40,16 +40,16 @@ export interface ListContainerProps<T> {
 export function ListContainer<T>({
   items,
   loading = false,
-  emptyMessage = 'No items found',
-  emptyStateStyle = 'default',
-  layout = 'list',
+  emptyMessage = "No items found",
+  emptyStateStyle = "default",
+  layout = "list",
   gridCols = {
-    default: 'grid-cols-1',
-    md: 'md:grid-cols-2',
-    lg: 'lg:grid-cols-3',
+    default: "grid-cols-1",
+    md: "md:grid-cols-2",
+    lg: "lg:grid-cols-3",
   },
-  gap = 'gap-4',
-  className = '',
+  gap = "gap-4",
+  className = "",
   skeletonCount = 6,
   renderSkeleton,
   renderItem,
@@ -59,7 +59,7 @@ export function ListContainer<T>({
   // Loading state
   if (loading) {
     const defaultSkeleton = (
-      <div className="bg-gray-200 animate-pulse rounded-lg h-32" />
+      <div className="h-32 animate-pulse rounded-lg bg-gray-200" />
     );
 
     const skeletonItems = Array.from({ length: skeletonCount }, (_, i) => (
@@ -68,16 +68,15 @@ export function ListContainer<T>({
       </div>
     ));
 
-    const containerClass = layout === 'grid'
-      ? `grid ${gridCols.default} ${gridCols.md} ${gridCols.lg} ${gridCols.xl} ${gap}`
-      : `space-y-4`;
+    const containerClass =
+      layout === "grid"
+        ? `grid ${gridCols.default} ${gridCols.md} ${gridCols.lg} ${gridCols.xl} ${gap}`
+        : "space-y-4";
 
     return (
       <div className={className}>
         {header}
-        <div className={containerClass}>
-          {skeletonItems}
-        </div>
+        <div className={containerClass}>{skeletonItems}</div>
         {footer}
       </div>
     );
@@ -85,9 +84,10 @@ export function ListContainer<T>({
 
   // Empty state
   if (items.length === 0) {
-    const emptyStateClass = emptyStateStyle === 'card'
-      ? 'bg-white rounded-lg shadow p-12 text-center'
-      : 'text-center py-12';
+    const emptyStateClass =
+      emptyStateStyle === "card"
+        ? "bg-white rounded-lg shadow p-12 text-center"
+        : "text-center py-12";
 
     return (
       <div className={className}>
@@ -101,9 +101,10 @@ export function ListContainer<T>({
   }
 
   // Items list
-  const containerClass = layout === 'grid'
-    ? `grid ${gridCols.default} ${gridCols.md} ${gridCols.lg} ${gridCols.xl} ${gap}`
-    : `space-y-4`;
+  const containerClass =
+    layout === "grid"
+      ? `grid ${gridCols.default} ${gridCols.md} ${gridCols.lg} ${gridCols.xl} ${gap}`
+      : "space-y-4";
 
   return (
     <div className={className}>

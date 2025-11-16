@@ -1,8 +1,8 @@
-import { useNavigate } from '@tanstack/react-router';
-import { Badge } from '@ui/badge';
-import { Button } from '@ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@ui/card';
-import { Input } from '@ui/input';
+import { useNavigate } from "@tanstack/react-router";
+import { Badge } from "@ui/badge";
+import { Button } from "@ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
+import { Input } from "@ui/input";
 import {
   BookOpen,
   Briefcase,
@@ -14,16 +14,16 @@ import {
   MessageSquare,
   Search,
   Users,
-} from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { generateId } from '@/utils/utils';
-import { HelpPageSEO } from '../../components/seo/seo-wrapper';
+} from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { generateId } from "@/utils/utils";
+import { HelpPageSEO } from "../../components/seo/seo-wrapper";
 
 const HelpPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [expandedSections, setExpandedSections] = useState<
     Record<string, boolean>
   >({});
@@ -31,46 +31,46 @@ const HelpPage: React.FC = () => {
   const helpCategories = useMemo(
     () => [
       {
-        id: 'getting-started',
+        id: "getting-started",
         icon: <BookOpen className="h-6 w-6 text-primary-600" />,
-        title: t('help.categories.gettingStarted.title'),
-        description: t('help.categories.gettingStarted.description'),
-        color: 'bg-blue-50 border-blue-200',
+        title: t("help.categories.gettingStarted.title"),
+        description: t("help.categories.gettingStarted.description"),
+        color: "bg-blue-50 border-blue-200",
       },
       {
-        id: 'jobs',
+        id: "jobs",
         icon: <Briefcase className="h-6 w-6 text-primary-600" />,
-        title: t('help.categories.jobs.title'),
-        description: t('help.categories.jobs.description'),
-        color: 'bg-green-50 border-green-200',
+        title: t("help.categories.jobs.title"),
+        description: t("help.categories.jobs.description"),
+        color: "bg-green-50 border-green-200",
       },
       {
-        id: 'vehicles',
+        id: "vehicles",
         icon: <Car className="h-6 w-6 text-primary-600" />,
-        title: t('help.categories.vehicles.title'),
-        description: t('help.categories.vehicles.description'),
-        color: 'bg-purple-50 border-purple-200',
+        title: t("help.categories.vehicles.title"),
+        description: t("help.categories.vehicles.description"),
+        color: "bg-purple-50 border-purple-200",
       },
       {
-        id: 'community',
+        id: "community",
         icon: <Users className="h-6 w-6 text-primary-600" />,
-        title: t('help.categories.community.title'),
-        description: t('help.categories.community.description'),
-        color: 'bg-orange-50 border-orange-200',
+        title: t("help.categories.community.title"),
+        description: t("help.categories.community.description"),
+        color: "bg-orange-50 border-orange-200",
       },
       {
-        id: 'communication',
+        id: "communication",
         icon: <MessageSquare className="h-6 w-6 text-primary-600" />,
-        title: t('help.categories.communication.title'),
-        description: t('help.categories.communication.description'),
-        color: 'bg-pink-50 border-pink-200',
+        title: t("help.categories.communication.title"),
+        description: t("help.categories.communication.description"),
+        color: "bg-pink-50 border-pink-200",
       },
       {
-        id: 'account',
+        id: "account",
         icon: <HelpCircle className="h-6 w-6 text-primary-600" />,
-        title: t('help.categories.account.title'),
-        description: t('help.categories.account.description'),
-        color: 'bg-gray-50 border-gray-200',
+        title: t("help.categories.account.title"),
+        description: t("help.categories.account.description"),
+        color: "bg-gray-50 border-gray-200",
       },
     ],
     [t]
@@ -79,54 +79,54 @@ const HelpPage: React.FC = () => {
   const faqItems = useMemo(
     () => [
       {
-        category: 'getting-started',
-        question: t('help.faq.howToStart.question'),
-        answer: t('help.faq.howToStart.answer'),
+        category: "getting-started",
+        question: t("help.faq.howToStart.question"),
+        answer: t("help.faq.howToStart.answer"),
       },
       {
-        category: 'getting-started',
-        question: t('help.faq.registration.question'),
-        answer: t('help.faq.registration.answer'),
+        category: "getting-started",
+        question: t("help.faq.registration.question"),
+        answer: t("help.faq.registration.answer"),
       },
       {
-        category: 'jobs',
-        question: t('help.faq.jobSearch.question'),
-        answer: t('help.faq.jobSearch.answer'),
+        category: "jobs",
+        question: t("help.faq.jobSearch.question"),
+        answer: t("help.faq.jobSearch.answer"),
       },
       {
-        category: 'jobs',
-        question: t('help.faq.jobApplication.question'),
-        answer: t('help.faq.jobApplication.answer'),
+        category: "jobs",
+        question: t("help.faq.jobApplication.question"),
+        answer: t("help.faq.jobApplication.answer"),
       },
       {
-        category: 'vehicles',
-        question: t('help.faq.vehicleRental.question'),
-        answer: t('help.faq.vehicleRental.answer'),
+        category: "vehicles",
+        question: t("help.faq.vehicleRental.question"),
+        answer: t("help.faq.vehicleRental.answer"),
       },
       {
-        category: 'vehicles',
-        question: t('help.faq.vehiclePurchase.question'),
-        answer: t('help.faq.vehiclePurchase.answer'),
+        category: "vehicles",
+        question: t("help.faq.vehiclePurchase.question"),
+        answer: t("help.faq.vehiclePurchase.answer"),
       },
       {
-        category: 'community',
-        question: t('help.faq.communityJoin.question'),
-        answer: t('help.faq.communityJoin.answer'),
+        category: "community",
+        question: t("help.faq.communityJoin.question"),
+        answer: t("help.faq.communityJoin.answer"),
       },
       {
-        category: 'communication',
-        question: t('help.faq.messaging.question'),
-        answer: t('help.faq.messaging.answer'),
+        category: "communication",
+        question: t("help.faq.messaging.question"),
+        answer: t("help.faq.messaging.answer"),
       },
       {
-        category: 'account',
-        question: t('help.faq.profileEdit.question'),
-        answer: t('help.faq.profileEdit.answer'),
+        category: "account",
+        question: t("help.faq.profileEdit.question"),
+        answer: t("help.faq.profileEdit.answer"),
       },
       {
-        category: 'account',
-        question: t('help.faq.passwordChange.question'),
-        answer: t('help.faq.passwordChange.answer'),
+        category: "account",
+        question: t("help.faq.passwordChange.question"),
+        answer: t("help.faq.passwordChange.answer"),
       },
     ],
     [t]
@@ -134,19 +134,19 @@ const HelpPage: React.FC = () => {
 
   const guides = [
     {
-      title: t('help.guides.profile.title'),
-      description: t('help.guides.profile.description'),
-      link: '#',
+      title: t("help.guides.profile.title"),
+      description: t("help.guides.profile.description"),
+      link: "#",
     },
     {
-      title: t('help.guides.jobSearch.title'),
-      description: t('help.guides.jobSearch.description'),
-      link: '#',
+      title: t("help.guides.jobSearch.title"),
+      description: t("help.guides.jobSearch.description"),
+      link: "#",
     },
     {
-      title: t('help.guides.safety.title'),
-      description: t('help.guides.safety.description'),
-      link: '#',
+      title: t("help.guides.safety.title"),
+      description: t("help.guides.safety.description"),
+      link: "#",
     },
   ];
 
@@ -158,7 +158,7 @@ const HelpPage: React.FC = () => {
   }, []);
 
   const handleContactSupport = useCallback(() => {
-    navigate({ to: '/info/contact' });
+    navigate({ to: "/info/contact" });
   }, [navigate]);
 
   const filteredFAQ = useMemo(
@@ -197,13 +197,13 @@ const HelpPage: React.FC = () => {
                 className="mb-4 bg-white text-primary-800"
                 variant="secondary"
               >
-                {t('help.hero.badge')}
+                {t("help.hero.badge")}
               </Badge>
               <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t('help.hero.title')}
+                {t("help.hero.title")}
               </h1>
               <p className="text-primary-100 text-xl md:text-2xl">
-                {t('help.hero.subtitle')}
+                {t("help.hero.subtitle")}
               </p>
             </div>
           </div>
@@ -217,7 +217,7 @@ const HelpPage: React.FC = () => {
               <Input
                 className="py-3 pr-4 pl-10 text-lg"
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t('help.search.placeholder')}
+                placeholder={t("help.search.placeholder")}
                 type="text"
                 value={searchQuery}
               />
@@ -299,7 +299,7 @@ const HelpPage: React.FC = () => {
           {/* Guides Section */}
           <div className="mt-16">
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
-              {t('help.guides.title')}
+              {t("help.guides.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
               {guides.map((guide) => (
@@ -314,7 +314,7 @@ const HelpPage: React.FC = () => {
                     <p className="mb-4 text-gray-600">{guide.description}</p>
                     <Button className="w-full" variant="outline">
                       <ExternalLink className="mr-2 h-4 w-4" />
-                      {t('help.guides.readMore')}
+                      {t("help.guides.readMore")}
                     </Button>
                   </CardContent>
                 </Card>
@@ -327,13 +327,13 @@ const HelpPage: React.FC = () => {
             <Card className="mx-auto max-w-2xl">
               <CardContent className="p-8">
                 <h3 className="mb-4 font-bold text-2xl text-gray-900">
-                  {t('help.contact.title')}
+                  {t("help.contact.title")}
                 </h3>
                 <p className="mb-6 text-gray-600">
-                  {t('help.contact.description')}
+                  {t("help.contact.description")}
                 </p>
                 <Button onClick={handleContactSupport} size="lg">
-                  {t('help.contact.button')}
+                  {t("help.contact.button")}
                 </Button>
               </CardContent>
             </Card>

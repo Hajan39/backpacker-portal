@@ -1,8 +1,8 @@
-import { lazy, Suspense } from 'react';
-import type { FileUploadProps } from './file-upload';
+import { lazy, Suspense } from "react";
+import type { FileUploadProps } from "./file-upload";
 
 // Lazy load the heavy FileUpload component
-const FileUploadComponent = lazy(() => import('./file-upload'));
+const FileUploadComponent = lazy(() => import("./file-upload"));
 
 // Loading skeleton for FileUpload
 const FileUploadSkeleton = () => (
@@ -14,13 +14,11 @@ const FileUploadSkeleton = () => (
 );
 
 // Lazy wrapper component
-const FileUploadLazy: React.FC<FileUploadProps> = (props) => {
-  return (
-    <Suspense fallback={<FileUploadSkeleton />}>
-      <FileUploadComponent {...props} />
-    </Suspense>
-  );
-};
+const FileUploadLazy: React.FC<FileUploadProps> = (props) => (
+  <Suspense fallback={<FileUploadSkeleton />}>
+    <FileUploadComponent {...props} />
+  </Suspense>
+);
 
 export default FileUploadLazy;
-export type { FileUploadProps } from './file-upload';
+export type { FileUploadProps } from "./file-upload";

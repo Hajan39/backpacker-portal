@@ -1,6 +1,6 @@
-import { Search } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import type * as React from 'react';
+import { Search } from "lucide-react";
+import type * as React from "react";
+import { useTranslation } from "react-i18next";
 
 export interface SearchBarProps {
   searchQuery: string;
@@ -15,7 +15,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   onSearchChange,
   onSearchKeyDown,
   placeholder,
-  className = '',
+  className = "",
 }) => {
   const { t } = useTranslation();
 
@@ -26,11 +26,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         className="w-full rounded-lg border border-gray-300 py-2 pr-4 pl-10 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
         onChange={(e) => onSearchChange(e.target.value)}
         onKeyDown={onSearchKeyDown}
-        placeholder={placeholder || t('common.search.placeholder', 'Search...')}
+        placeholder={placeholder || t("common.search.placeholder", "Search...")}
         type="text"
         value={searchQuery}
       />
     </div>
   );
 };
-

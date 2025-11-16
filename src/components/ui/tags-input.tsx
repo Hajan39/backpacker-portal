@@ -1,6 +1,6 @@
-import type React from 'react';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import type React from "react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 type TagsInputProps = {
   id?: string;
@@ -20,7 +20,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
   disabled = false,
 }) => {
   const { t } = useTranslation();
-  const [inputValue, setInputValue] = useState<string>('');
+  const [inputValue, setInputValue] = useState<string>("");
 
   const addTag = (raw: string) => {
     const tag = raw.trim();
@@ -31,7 +31,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
       return;
     }
     onChange([...value, tag]);
-    setInputValue('');
+    setInputValue("");
   };
 
   const removeTag = (tag: string) => {
@@ -39,11 +39,11 @@ const TagsInput: React.FC<TagsInputProps> = ({
   };
 
   const handleKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       e.preventDefault();
       addTag(inputValue);
     } else if (
-      e.key === 'Backspace' &&
+      e.key === "Backspace" &&
       inputValue.length === 0 &&
       value.length > 0
     ) {
@@ -65,7 +65,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
           >
             {tag}
             <button
-              aria-label={t('ui.tagsInput.removeTag', 'Remove tag')}
+              aria-label={t("ui.tagsInput.removeTag", "Remove tag")}
               className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-primary-200 text-primary-800 hover:bg-primary-300"
               onClick={() => removeTag(tag)}
               type="button"
@@ -79,7 +79,7 @@ const TagsInput: React.FC<TagsInputProps> = ({
                 strokeWidth="2"
                 viewBox="0 0 24 24"
               >
-                <title>{t('ui.tagsInput.removeTag', 'Remove tag')}</title>
+                <title>{t("ui.tagsInput.removeTag", "Remove tag")}</title>
                 <line x1="18" x2="6" y1="6" y2="18" />
                 <line x1="6" x2="18" y1="6" y2="18" />
               </svg>

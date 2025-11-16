@@ -1,4 +1,5 @@
-import { supabase } from '@/settings/supabase'
+import { supabase } from "@/settings/supabase";
+import type { Database } from "@/types/database.types";
 import type {
   ConsentType,
   DataRequest,
@@ -6,22 +7,21 @@ import type {
   GDPRComplianceConfig,
   GDPRConsent,
   PrivacySettings,
-} from '@/types/gdpr'
-import type { Database } from '@/types/database.types'
+} from "@/types/gdpr";
 
-type Tables = Database['public']['Tables']
-type GDPRConsentRow = Tables['gdpr_consents']['Row']
-type GDPRConsentInsert = Tables['gdpr_consents']['Insert']
-type PrivacySettingsInsert = Tables['privacy_settings']['Insert']
-type DataRequestRow = Tables['data_requests']['Row']
-type DataRequestInsert = Tables['data_requests']['Insert']
-type DataRequestUpdate = Tables['data_requests']['Update']
+type Tables = Database["public"]["Tables"];
+type GDPRConsentRow = Tables["gdpr_consents"]["Row"];
+type GDPRConsentInsert = Tables["gdpr_consents"]["Insert"];
+type PrivacySettingsInsert = Tables["privacy_settings"]["Insert"];
+type DataRequestRow = Tables["data_requests"]["Row"];
+type DataRequestInsert = Tables["data_requests"]["Insert"];
+type DataRequestUpdate = Tables["data_requests"]["Update"];
 export class GDPRService {
   /**
    * Save user consent
    */
   async saveConsent(
-    consent: Omit<GDPRConsent, 'id' | 'grantedAt' | 'revokedAt'>,
+    consent: Omit<GDPRConsent, "id" | "grantedAt" | "revokedAt">
   ): Promise<string> {
     try {
       const consentData: GDPRConsentInsert = {
@@ -33,22 +33,22 @@ export class GDPRService {
         ip_address: consent.ipAddress,
         user_agent: consent.userAgent,
         metadata: consent.metadata || {},
-      }
+      };
 
       const { data, error } = await supabase
-        .from('gdpr_consents')
+        .from("gdpr_consents")
         .insert(consentData)
-        .select('id')
-        .single()
+        .select("id")
+        .single();
 
       if (error) {
-        throw new Error(`Failed to save consent: ${error.message}`)
+        throw new Error(`Failed to save consent: ${error.message}`);
       }
 
-      return data.id
+      return data.id;
     } catch (error) {
-      console.error('Error saving consent:', error)
-      throw error
+      console.error("Error saving consent:", error);
+      throw error;
     }
   }
 
@@ -58,30 +58,32 @@ export class GDPRService {
   async getUserConsents(userId: string): Promise<GDPRConsent[]> {
     try {
       const { data, error } = await supabase
-        .from('gdpr_consents')
-        .select('*')
-        .eq('user_id', userId)
-        .order('created_at', { ascending: false })
+        .from("gdpr_consents")
+        .select("*")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false });
 
       if (error) {
-        throw new Error(`Failed to get user consents: ${error.message}`)
+        throw new Error(`Failed to get user consents: ${error.message}`);
       }
 
-      return data.map((row: GDPRConsentRow): GDPRConsent => ({
-        id: row.id,
-        userId: row.user_id,
-        consentType: row.consent_type as ConsentType,
-        consentVersion: row.consent_version,
-        granted: row.granted,
-        grantedAt: row.granted_at ? new Date(row.granted_at) : undefined,
-        revokedAt: row.revoked_at ? new Date(row.revoked_at) : undefined,
-        ipAddress: row.ip_address as string,
-        userAgent: row.user_agent || undefined,
-        metadata: row.metadata as Record<string, string>,
-      }))
+      return data.map(
+        (row: GDPRConsentRow): GDPRConsent => ({
+          id: row.id,
+          userId: row.user_id,
+          consentType: row.consent_type as ConsentType,
+          consentVersion: row.consent_version,
+          granted: row.granted,
+          grantedAt: row.granted_at ? new Date(row.granted_at) : undefined,
+          revokedAt: row.revoked_at ? new Date(row.revoked_at) : undefined,
+          ipAddress: row.ip_address as string,
+          userAgent: row.user_agent || undefined,
+          metadata: row.metadata as Record<string, string>,
+        })
+      );
     } catch (error) {
-      console.error('Error getting user consents:', error)
-      throw error
+      console.error("Error getting user consents:", error);
+      throw error;
     }
   }
 
@@ -91,24 +93,25 @@ export class GDPRService {
   async hasConsent(userId: string, consentType: ConsentType): Promise<boolean> {
     try {
       const { data, error } = await supabase
-        .from('gdpr_consents')
-        .select('granted')
-        .eq('user_id', userId)
-        .eq('consent_type', consentType)
-        .eq('granted', true)
-        .is('revoked_at', null)
-        .order('created_at', { ascending: false })
+        .from("gdpr_consents")
+        .select("granted")
+        .eq("user_id", userId)
+        .eq("consent_type", consentType)
+        .eq("granted", true)
+        .is("revoked_at", null)
+        .order("created_at", { ascending: false })
         .limit(1)
-        .single()
+        .single();
 
-      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows found
-        throw new Error(`Failed to check consent: ${error.message}`)
+      if (error && error.code !== "PGRST116") {
+        // PGRST116 = no rows found
+        throw new Error(`Failed to check consent: ${error.message}`);
       }
 
-      return data?.granted || false
+      return data?.granted;
     } catch (error) {
-      console.error('Error checking consent:', error)
-      throw error
+      console.error("Error checking consent:", error);
+      throw error;
     }
   }
 
@@ -118,22 +121,22 @@ export class GDPRService {
   async revokeConsent(userId: string, consentType: ConsentType): Promise<void> {
     try {
       const { error } = await supabase
-        .from('gdpr_consents')
-        .update({ 
+        .from("gdpr_consents")
+        .update({
           revoked_at: new Date().toISOString(),
-          granted: false 
+          granted: false,
         })
-        .eq('user_id', userId)
-        .eq('consent_type', consentType)
-        .eq('granted', true)
-        .is('revoked_at', null)
+        .eq("user_id", userId)
+        .eq("consent_type", consentType)
+        .eq("granted", true)
+        .is("revoked_at", null);
 
       if (error) {
-        throw new Error(`Failed to revoke consent: ${error.message}`)
+        throw new Error(`Failed to revoke consent: ${error.message}`);
       }
     } catch (error) {
-      console.error('Error revoking consent:', error)
-      throw error
+      console.error("Error revoking consent:", error);
+      throw error;
     }
   }
 
@@ -141,7 +144,7 @@ export class GDPRService {
    * Save privacy settings
    */
   async savePrivacySettings(
-    settings: Omit<PrivacySettings, 'lastUpdated'>,
+    settings: Omit<PrivacySettings, "lastUpdated">
   ): Promise<void> {
     try {
       const settingsData: PrivacySettingsInsert = {
@@ -153,18 +156,18 @@ export class GDPRService {
         allow_communications: settings.allowCommunications,
         allow_cookies: settings.allowCookies,
         last_updated: new Date().toISOString(),
-      }
+      };
 
       const { error } = await supabase
-        .from('privacy_settings')
-        .upsert(settingsData)
+        .from("privacy_settings")
+        .upsert(settingsData);
 
       if (error) {
-        throw new Error(`Failed to save privacy settings: ${error.message}`)
+        throw new Error(`Failed to save privacy settings: ${error.message}`);
       }
     } catch (error) {
-      console.error('Error saving privacy settings:', error)
-      throw error
+      console.error("Error saving privacy settings:", error);
+      throw error;
     }
   }
 
@@ -174,17 +177,18 @@ export class GDPRService {
   async getPrivacySettings(userId: string): Promise<PrivacySettings | null> {
     try {
       const { data, error } = await supabase
-        .from('privacy_settings')
-        .select('*')
-        .eq('user_id', userId)
-        .single()
+        .from("privacy_settings")
+        .select("*")
+        .eq("user_id", userId)
+        .single();
 
-      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows found
-        throw new Error(`Failed to get privacy settings: ${error.message}`)
+      if (error && error.code !== "PGRST116") {
+        // PGRST116 = no rows found
+        throw new Error(`Failed to get privacy settings: ${error.message}`);
       }
 
       if (!data) {
-        return null
+        return null;
       }
 
       return {
@@ -196,10 +200,10 @@ export class GDPRService {
         allowCommunications: data.allow_communications,
         allowCookies: data.allow_cookies,
         lastUpdated: new Date(data.last_updated!),
-      }
+      };
     } catch (error) {
-      console.error('Error getting privacy settings:', error)
-      throw error
+      console.error("Error getting privacy settings:", error);
+      throw error;
     }
   }
 
@@ -207,32 +211,32 @@ export class GDPRService {
    * Create data request
    */
   async createDataRequest(
-    request: Omit<DataRequest, 'id' | 'status' | 'requestedAt'>,
+    request: Omit<DataRequest, "id" | "status" | "requestedAt">
   ): Promise<string> {
     try {
       const requestData: DataRequestInsert = {
         user_id: request.userId,
         request_type: request.requestType,
-        status: 'pending',
+        status: "pending",
         requested_at: new Date().toISOString(),
         description: request.description,
         metadata: request.metadata || {},
-      }
+      };
 
       const { data, error } = await supabase
-        .from('data_requests')
+        .from("data_requests")
         .insert(requestData)
-        .select('id')
-        .single()
+        .select("id")
+        .single();
 
       if (error) {
-        throw new Error(`Failed to create data request: ${error.message}`)
+        throw new Error(`Failed to create data request: ${error.message}`);
       }
 
-      return data.id
+      return data.id;
     } catch (error) {
-      console.error('Error creating data request:', error)
-      throw error
+      console.error("Error creating data request:", error);
+      throw error;
     }
   }
 
@@ -242,28 +246,32 @@ export class GDPRService {
   async getUserDataRequests(userId: string): Promise<DataRequest[]> {
     try {
       const { data, error } = await supabase
-        .from('data_requests')
-        .select('*')
-        .eq('user_id', userId)
-        .order('requested_at', { ascending: false })
+        .from("data_requests")
+        .select("*")
+        .eq("user_id", userId)
+        .order("requested_at", { ascending: false });
 
       if (error) {
-        throw new Error(`Failed to get user data requests: ${error.message}`)
+        throw new Error(`Failed to get user data requests: ${error.message}`);
       }
 
-      return data.map((row: DataRequestRow): DataRequest => ({
-        id: row.id,
-        userId: row.user_id,
-        requestType: row.request_type as any,
-        status: row.status as DataRequestStatus,
-        requestedAt: new Date(row.requested_at!),
-        completedAt: row.completed_at ? new Date(row.completed_at) : undefined,
-        description: row.description || undefined,
-        metadata: row.metadata as Record<string, string>,
-      }))
+      return data.map(
+        (row: DataRequestRow): DataRequest => ({
+          id: row.id,
+          userId: row.user_id,
+          requestType: row.request_type as any,
+          status: row.status as DataRequestStatus,
+          requestedAt: new Date(row.requested_at!),
+          completedAt: row.completed_at
+            ? new Date(row.completed_at)
+            : undefined,
+          description: row.description || undefined,
+          metadata: row.metadata as Record<string, string>,
+        })
+      );
     } catch (error) {
-      console.error('Error getting user data requests:', error)
-      throw error
+      console.error("Error getting user data requests:", error);
+      throw error;
     }
   }
 
@@ -272,25 +280,27 @@ export class GDPRService {
    */
   async updateDataRequestStatus(
     requestId: string,
-    status: DataRequestStatus,
+    status: DataRequestStatus
   ): Promise<void> {
     try {
       const updateData: DataRequestUpdate = {
         status,
-        completed_at: status === 'completed' ? new Date().toISOString() : null,
-      }
+        completed_at: status === "completed" ? new Date().toISOString() : null,
+      };
 
       const { error } = await supabase
-        .from('data_requests')
+        .from("data_requests")
         .update(updateData)
-        .eq('id', requestId)
+        .eq("id", requestId);
 
       if (error) {
-        throw new Error(`Failed to update data request status: ${error.message}`)
+        throw new Error(
+          `Failed to update data request status: ${error.message}`
+        );
       }
     } catch (error) {
-      console.error('Error updating data request status:', error)
-      throw error
+      console.error("Error updating data request status:", error);
+      throw error;
     }
   }
 
@@ -300,16 +310,17 @@ export class GDPRService {
   async getGDPRConfig(): Promise<GDPRComplianceConfig | null> {
     try {
       const { data, error } = await supabase
-        .from('gdpr_config')
-        .select('*')
-        .single()
+        .from("gdpr_config")
+        .select("*")
+        .single();
 
-      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows found
-        throw new Error(`Failed to get GDPR config: ${error.message}`)
+      if (error && error.code !== "PGRST116") {
+        // PGRST116 = no rows found
+        throw new Error(`Failed to get GDPR config: ${error.message}`);
       }
 
       if (!data) {
-        return null
+        return null;
       }
 
       return {
@@ -322,13 +333,13 @@ export class GDPRService {
         enableMarketing: data.enable_marketing,
         cookieExpiryDays: data.cookie_expiry_days,
         contactEmail: data.contact_email,
-        dataProtectionOfficer: data.data_protection_officer || '',
-        privacyPolicyUrl: data.privacy_policy_url || '',
-        termsOfServiceUrl: data.terms_of_service_url || '',
-      }
+        dataProtectionOfficer: data.data_protection_officer || "",
+        privacyPolicyUrl: data.privacy_policy_url || "",
+        termsOfServiceUrl: data.terms_of_service_url || "",
+      };
     } catch (error) {
-      console.error('Error getting GDPR config:', error)
-      throw error
+      console.error("Error getting GDPR config:", error);
+      throw error;
     }
   }
 
@@ -340,51 +351,51 @@ export class GDPRService {
     try {
       // Get user profile
       const { data: userProfile } = await supabase
-        .from('users')
-        .select('*')
-        .eq('id', userId)
-        .single()
+        .from("users")
+        .select("*")
+        .eq("id", userId)
+        .single();
 
       // Get user's jobs
       const { data: jobs } = await supabase
-        .from('jobs')
-        .select('*')
-        .eq('author_id', userId)
+        .from("jobs")
+        .select("*")
+        .eq("author_id", userId);
 
       // Get user's vehicles
       const { data: vehicles } = await supabase
-        .from('listings')
-        .select('*')
-        .eq('owner_id', userId)
+        .from("listings")
+        .select("*")
+        .eq("owner_id", userId);
 
       // Get user's travel plans
       const { data: travelPlans } = await supabase
-        .from('travel_plans')
-        .select('*')
-        .eq('owner_id', userId)
+        .from("travel_plans")
+        .select("*")
+        .eq("owner_id", userId);
 
       // Get user's feedback
       const { data: feedback } = await supabase
-        .from('feedback')
-        .select('*')
-        .eq('user_id', userId)
+        .from("feedback")
+        .select("*")
+        .eq("user_id", userId);
 
       // Get user's GDPR data
       const { data: consents } = await supabase
-        .from('gdpr_consents')
-        .select('*')
-        .eq('user_id', userId)
+        .from("gdpr_consents")
+        .select("*")
+        .eq("user_id", userId);
 
       const { data: privacySettings } = await supabase
-        .from('privacy_settings')
-        .select('*')
-        .eq('user_id', userId)
-        .single()
+        .from("privacy_settings")
+        .select("*")
+        .eq("user_id", userId)
+        .single();
 
       const { data: dataRequests } = await supabase
-        .from('data_requests')
-        .select('*')
-        .eq('user_id', userId)
+        .from("data_requests")
+        .select("*")
+        .eq("user_id", userId);
 
       return {
         userId,
@@ -398,10 +409,10 @@ export class GDPRService {
         consents: consents || [],
         privacySettings: privacySettings || null,
         dataRequests: dataRequests || [],
-      }
+      };
     } catch (error) {
-      console.error('Error exporting user data:', error)
-      throw error
+      console.error("Error exporting user data:", error);
+      throw error;
     }
   }
 
@@ -413,21 +424,20 @@ export class GDPRService {
     try {
       // Soft delete user profile (using deleted_at column)
       const { error: userError } = await supabase
-        .from('users')
+        .from("users")
         .update({ deleted_at: new Date().toISOString() })
-        .eq('id', userId)
+        .eq("id", userId);
 
       if (userError) {
-        throw new Error(`Failed to delete user profile: ${userError.message}`)
+        throw new Error(`Failed to delete user profile: ${userError.message}`);
       }
 
       // Note: Related data (jobs, vehicles, etc.) will be handled by
       // CASCADE DELETE constraints in the database schema
       // Or can be explicitly deleted/soft-deleted here if needed
-
     } catch (error) {
-      console.error('Error deleting user data:', error)
-      throw error
+      console.error("Error deleting user data:", error);
+      throw error;
     }
   }
 
@@ -439,11 +449,11 @@ export class GDPRService {
   > {
     try {
       const { data, error } = await supabase
-        .from('gdpr_consents')
-        .select('consent_type, granted, revoked_at')
+        .from("gdpr_consents")
+        .select("consent_type, granted, revoked_at");
 
       if (error) {
-        throw new Error(`Failed to get consent statistics: ${error.message}`)
+        throw new Error(`Failed to get consent statistics: ${error.message}`);
       }
 
       const stats: Record<ConsentType, { granted: number; revoked: number }> = {
@@ -457,23 +467,23 @@ export class GDPRService {
         cookies: { granted: 0, revoked: 0 },
         privacy_policy: { granted: 0, revoked: 0 },
         terms_of_service: { granted: 0, revoked: 0 },
-      }
+      };
 
       data.forEach((row) => {
-        const consentType = row.consent_type as ConsentType
+        const consentType = row.consent_type as ConsentType;
         if (row.granted) {
-          stats[consentType].granted++
+          stats[consentType].granted++;
         } else if (row.revoked_at) {
-          stats[consentType].revoked++
+          stats[consentType].revoked++;
         }
-      })
+      });
 
-      return stats
+      return stats;
     } catch (error) {
-      console.error('Error getting consent statistics:', error)
-      throw error
+      console.error("Error getting consent statistics:", error);
+      throw error;
     }
   }
 }
 
-export const gdprService = new GDPRService()
+export const gdprService = new GDPRService();

@@ -1,10 +1,10 @@
 import { supabase } from "../../settings/supabase";
 import type {
-  TravelLog,
   CreateTravelLogData,
-  UpdateTravelLogData,
-  TravelLogWithUser,
+  TravelLog,
   TravelLogQueryOptions,
+  TravelLogWithUser,
+  UpdateTravelLogData,
 } from "../../types/travel-logs";
 
 /**
@@ -35,7 +35,9 @@ export async function createTravelLog(
 // READ
 // =====================================================
 
-export async function getTravelLogById(logId: string): Promise<TravelLog | null> {
+export async function getTravelLogById(
+  logId: string
+): Promise<TravelLog | null> {
   const { data, error } = await supabase
     .from("travel_logs")
     .select("*")
@@ -236,10 +238,7 @@ export async function toggleTravelLogVisibility(
 // =====================================================
 
 export async function deleteTravelLog(logId: string): Promise<void> {
-  const { error } = await supabase
-    .from("travel_logs")
-    .delete()
-    .eq("id", logId);
+  const { error } = await supabase.from("travel_logs").delete().eq("id", logId);
 
   if (error) {
     throw new Error(`Failed to delete travel log: ${error.message}`);
@@ -293,4 +292,3 @@ export async function getPublicTravelLogCount(userId: string): Promise<number> {
 
   return count || 0;
 }
-

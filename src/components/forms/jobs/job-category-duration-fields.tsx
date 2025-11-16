@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import { useAppForm } from '../form-context';
+import { useTranslation } from "react-i18next";
+import { useAppForm } from "../form-context";
 
 const JobCategoryDurationFields: React.FC = () => {
   const { t } = useTranslation();
@@ -15,22 +15,22 @@ const JobCategoryDurationFields: React.FC = () => {
       <form.AppField name="category">
         {(field) => (
           <field.Select
-            label={t('jobs.create.fields.category', 'Category')}
+            label={t("jobs.create.fields.category", "Category")}
             name="category"
             options={[
               {
-                value: '',
+                value: "",
                 label: t(
-                  'jobs.create.placeholders.category',
-                  'Select category'
+                  "jobs.create.placeholders.category",
+                  "Select category"
                 ),
               },
-              { value: 'hospitality', label: 'Hospitality' },
-              { value: 'agriculture', label: 'Agriculture' },
-              { value: 'tourism', label: 'Tourism' },
-              { value: 'retail', label: 'Retail' },
-              { value: 'construction', label: 'Construction' },
-              { value: 'healthcare', label: 'Healthcare' },
+              { value: "hospitality", label: "Hospitality" },
+              { value: "agriculture", label: "Agriculture" },
+              { value: "tourism", label: "Tourism" },
+              { value: "retail", label: "Retail" },
+              { value: "construction", label: "Construction" },
+              { value: "healthcare", label: "Healthcare" },
             ]}
             required
           />
@@ -39,20 +39,20 @@ const JobCategoryDurationFields: React.FC = () => {
       <form.AppField name="duration">
         {(field) => (
           <field.Select
-            label={t('jobs.create.fields.duration', 'Duration')}
+            label={t("jobs.create.fields.duration", "Duration")}
             name="duration"
             options={[
               {
-                value: '',
+                value: "",
                 label: t(
-                  'jobs.create.placeholders.duration',
-                  'Select duration'
+                  "jobs.create.placeholders.duration",
+                  "Select duration"
                 ),
               },
-              { value: '1-3 months', label: '1-3 months' },
-              { value: '3-6 months', label: '3-6 months' },
-              { value: '6+ months', label: '6+ months' },
-              { value: 'permanent', label: 'Permanent position' },
+              { value: "1-3 months", label: "1-3 months" },
+              { value: "3-6 months", label: "3-6 months" },
+              { value: "6+ months", label: "6+ months" },
+              { value: "permanent", label: "Permanent position" },
             ]}
             required
           />

@@ -1,5 +1,5 @@
-import { createPortal } from 'react-dom';
-import ToastItem, { type Toast } from './toast';
+import { createPortal } from "react-dom";
+import ToastItem, { type Toast } from "./toast";
 
 type ToastContainerProps = {
   toasts: Toast[];
@@ -10,7 +10,7 @@ const ToastContainer: React.FC<ToastContainerProps> = ({
   toasts,
   onRemove,
 }) => {
-  if (typeof window === 'undefined') {
+  if (typeof window === "undefined") {
     return null;
   }
 

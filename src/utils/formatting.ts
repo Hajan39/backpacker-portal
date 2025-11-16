@@ -1,10 +1,9 @@
-export const formatDate = (date: Date): string => {
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
+export const formatDate = (date: Date): string =>
+  new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
   }).format(date);
-};
 
 // Constants for time calculations
 const MILLISECONDS_IN_SECOND = 1000;
@@ -20,7 +19,7 @@ export const formatRelativeTime = (date: Date): string => {
   );
 
   if (diffInSeconds < SECONDS_IN_MINUTE) {
-    return 'just now';
+    return "just now";
   }
   if (diffInSeconds < SECONDS_IN_HOUR) {
     return `${Math.floor(diffInSeconds / SECONDS_IN_MINUTE)} minutes ago`;

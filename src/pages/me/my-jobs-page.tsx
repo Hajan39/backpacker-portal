@@ -1,16 +1,16 @@
-import { useAuth } from '@contexts/auth/auth-context';
-import { JobsService } from '@services/jobs/jobs-service';
-import { Link, useNavigate } from '@tanstack/react-router';
-import type React from 'react';
-import { useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
-import type { Job } from '@/types/jobs';
-import { MyJobsPageSEO } from '../../components/seo/seo-wrapper';
-import { PageLayout } from '@/components/common/page-layout';
-import { Button } from '@/components/ui/button';
-import { Plus, Briefcase } from 'lucide-react';
-import { EmptyState } from '@/components/common/empty-state';
+import { useAuth } from "@contexts/auth/auth-context";
+import { JobsService } from "@services/jobs/jobs-service";
+import { useQuery } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { Briefcase, Plus } from "lucide-react";
+import type React from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/common/empty-state";
+import { PageLayout } from "@/components/common/page-layout";
+import { Button } from "@/components/ui/button";
+import type { Job } from "@/types/jobs";
+import { MyJobsPageSEO } from "../../components/seo/seo-wrapper";
 
 const MyJobsPage: React.FC = () => {
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ const MyJobsPage: React.FC = () => {
 
   useEffect(() => {
     if (!currentUser) {
-      navigate({ to: '/' });
+      navigate({ to: "/" });
     }
   }, [currentUser, navigate]);
 
@@ -29,13 +29,11 @@ const MyJobsPage: React.FC = () => {
     isError,
     error,
     refetch,
-  } = useQuery<Job[], Error>(
-    {
-      queryKey: ['my-jobs', currentUser?.id],
-      queryFn: () => JobsService.getMyJobs(currentUser!),
-      enabled: !!currentUser,
-    }
-  );
+  } = useQuery<Job[], Error>({
+    queryKey: ["my-jobs", currentUser?.id],
+    queryFn: () => JobsService.getMyJobs(currentUser!),
+    enabled: !!currentUser,
+  });
 
   if (!currentUser) {
     return null;
@@ -44,27 +42,35 @@ const MyJobsPage: React.FC = () => {
   return (
     <MyJobsPageSEO>
       <PageLayout
-        title={t('jobs.my.title', 'My Job Offers')}
-        description={t('jobs.my.description', 'Manage your job offers and applications')}
+        description={t(
+          "jobs.my.description",
+          "Manage your job offers and applications"
+        )}
         maxWidth="2xl"
+        title={t("jobs.my.title", "My Job Offers")}
       >
         {/* Header with Create Button */}
         <div className="mb-6 flex items-center justify-end">
           <Button
-            onClick={() => navigate({ to: '/me/jobs/create' })}
             className="flex items-center gap-2"
+            onClick={() => navigate({ to: "/me/jobs/create" })}
           >
             <Plus className="h-5 w-5" />
-            {t('jobs.create.new', 'Create Offer')}
+            {t("jobs.create.new", "Create Offer")}
           </Button>
         </div>
 
         {/* Error State */}
         {isError && (
           <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">
-            {(error as Error)?.message || t('common.error', 'Something went wrong')}
-            <button className="ml-3 underline" onClick={() => refetch()} type="button">
-              {t('common.retry', 'Retry')}
+            {(error as Error)?.message ||
+              t("common.error", "Something went wrong")}
+            <button
+              className="ml-3 underline"
+              onClick={() => refetch()}
+              type="button"
+            >
+              {t("common.retry", "Retry")}
             </button>
           </div>
         )}
@@ -74,7 +80,7 @@ const MyJobsPage: React.FC = () => {
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
             <span className="ml-3 text-gray-600">
-              {t('common.loading', 'Loading...')}
+              {t("common.loading", "Loading...")}
             </span>
           </div>
         )}
@@ -84,13 +90,16 @@ const MyJobsPage: React.FC = () => {
           <>
             {jobs.length === 0 ? (
               <EmptyState
-                description={t('jobs.my.empty', "You don't have any job offers yet.")}
-                icon={Briefcase}
-                title={t('jobs.my.emptyTitle', 'No job offers')}
                 action={{
-                  label: t('jobs.create.new', 'Create Offer'),
-                  onClick: () => navigate({ to: '/me/jobs/create' }),
+                  label: t("jobs.create.new", "Create Offer"),
+                  onClick: () => navigate({ to: "/me/jobs/create" }),
                 }}
+                description={t(
+                  "jobs.my.empty",
+                  "You don't have any job offers yet."
+                )}
+                icon={Briefcase}
+                title={t("jobs.my.emptyTitle", "No job offers")}
               />
             ) : (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -109,7 +118,7 @@ const MyJobsPage: React.FC = () => {
                         params={{ id: job.id }}
                         to="/me/jobs/$id"
                       >
-                        {t('common.edit', 'Edit')}
+                        {t("common.edit", "Edit")}
                       </Link>
                     </div>
                   </div>
@@ -124,4 +133,3 @@ const MyJobsPage: React.FC = () => {
 };
 
 export default MyJobsPage;
-

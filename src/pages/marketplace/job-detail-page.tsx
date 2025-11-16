@@ -1,29 +1,25 @@
-import {
-  Link,
-  useNavigate,
-  useParams,
-} from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import GuestRestrictionBanner from '@/components/common/guest-restriction-banner';
-import { PageLayout } from '@/components/common/page-layout';
-import { JobsPageSEO } from '@/components/seo/seo-wrapper';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useAuth } from '@/contexts/auth/auth-context';
-import { JobsService } from '@/services/jobs/jobs-service';
-import { MessagesService } from '@/services/messages/messages-service';
-import { UserService } from '@/services/user/user-service';
-import type { Job } from '@/types/jobs';
-import { canInteract } from '@/utils/auth-utils';
-import type { CreateConversationData } from '@/types/messages';
-import type { UserProfile } from '@/types/user';
+import { Link, useNavigate, useParams } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
+import { PageLayout } from "@/components/common/page-layout";
+import { JobsPageSEO } from "@/components/seo/seo-wrapper";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { JobsService } from "@/services/jobs/jobs-service";
+import { MessagesService } from "@/services/messages/messages-service";
+import { UserService } from "@/services/user/user-service";
+import type { Job } from "@/types/jobs";
+import type { CreateConversationData } from "@/types/messages";
+import type { UserProfile } from "@/types/user";
+import { canInteract } from "@/utils/auth-utils";
 
 const JobDetailPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const { jobId } = useParams({ from: '/marketplace/jobs/$jobId' });
+  const { jobId } = useParams({ from: "/marketplace/jobs/$jobId" });
   const navigate = useNavigate();
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(false);
@@ -43,7 +39,7 @@ const JobDetailPage: React.FC = () => {
         const result = await JobsService.getJobById(jobId);
         setJob(result);
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : t('jobs.error.loadFailed'));
+        setError(e instanceof Error ? e.message : t("jobs.error.loadFailed"));
       } finally {
         setLoading(false);
       }
@@ -72,13 +68,13 @@ const JobDetailPage: React.FC = () => {
     return (
       <JobsPageSEO>
         <PageLayout
-          description={t('jobs.seo.description')}
-          title={t('jobs.seo.title')}
+          description={t("jobs.seo.description")}
+          title={t("jobs.seo.title")}
         >
           <GuestRestrictionBanner
             actionType="both"
-            message={t('jobs.restriction.message')}
-            title={t('jobs.restriction.title')}
+            message={t("jobs.restriction.message")}
+            title={t("jobs.restriction.title")}
           />
         </PageLayout>
       </JobsPageSEO>
@@ -89,8 +85,8 @@ const JobDetailPage: React.FC = () => {
     return (
       <JobsPageSEO>
         <PageLayout
-          description={t('jobs.seo.description')}
-          title={t('jobs.seo.title')}
+          description={t("jobs.seo.description")}
+          title={t("jobs.seo.title")}
         >
           <div className="flex items-center justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
@@ -104,8 +100,8 @@ const JobDetailPage: React.FC = () => {
     return (
       <JobsPageSEO>
         <PageLayout
-          description={t('jobs.seo.description')}
-          title={t('jobs.seo.title')}
+          description={t("jobs.seo.description")}
+          title={t("jobs.seo.title")}
         >
           <div className="mx-auto max-w-2xl text-center">
             <div className="mb-6 text-red-500">
@@ -125,13 +121,13 @@ const JobDetailPage: React.FC = () => {
               </svg>
             </div>
             <h2 className="mb-4 font-bold text-2xl text-gray-900">
-              {t('jobs.error.title')}
+              {t("jobs.error.title")}
             </h2>
             <p className="mb-6 text-gray-600">
-              {error || t('jobs.error.notFound')}
+              {error || t("jobs.error.notFound")}
             </p>
             <Button asChild>
-              <Link to="/marketplace/jobs">{t('jobs.error.backToList')}</Link>
+              <Link to="/marketplace/jobs">{t("jobs.error.backToList")}</Link>
             </Button>
           </div>
         </PageLayout>
@@ -142,7 +138,7 @@ const JobDetailPage: React.FC = () => {
   return (
     <JobsPageSEO>
       <PageLayout
-        description={job.description || t('jobs.seo.description')}
+        description={job.description || t("jobs.seo.description")}
         title={job.title}
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -155,8 +151,8 @@ const JobDetailPage: React.FC = () => {
                   onClick={async () => {
                     try {
                       const data: CreateConversationData = {
-                        type: 'JOB',
-                        topic_ref_type: 'JOB',
+                        type: "JOB",
+                        topic_ref_type: "JOB",
                         topic_ref_id: job.id,
                         participant_ids: [job.author_id],
                       };
@@ -166,7 +162,7 @@ const JobDetailPage: React.FC = () => {
                           currentUser
                         );
                       await navigate({
-                        to: '/me/messages',
+                        to: "/me/messages",
                         search: { convId: conv.id },
                       });
                     } catch {
@@ -177,7 +173,7 @@ const JobDetailPage: React.FC = () => {
                   type="button"
                   variant="secondary"
                 >
-                  {t('jobs.actions.messageAuthor', 'Message Author')}
+                  {t("jobs.actions.messageAuthor", "Message Author")}
                 </Button>
               )}
               <Button
@@ -187,7 +183,7 @@ const JobDetailPage: React.FC = () => {
                 variant="outline"
               >
                 <Link to="/marketplace/jobs">
-                  {t('jobs.actions.backToList')}
+                  {t("jobs.actions.backToList")}
                 </Link>
               </Button>
             </div>
@@ -201,12 +197,12 @@ const JobDetailPage: React.FC = () => {
               </Badge>
               {job.accommodation && (
                 <Badge className="text-xs" variant="outline">
-                  {t('jobs.badges.accommodation')}
+                  {t("jobs.badges.accommodation")}
                 </Badge>
               )}
-              {job.tags?.includes('urgent') && (
+              {job.tags?.includes("urgent") && (
                 <Badge className="text-xs" variant="destructive">
-                  {t('jobs.badges.urgent')}
+                  {t("jobs.badges.urgent")}
                 </Badge>
               )}
             </div>
@@ -216,27 +212,27 @@ const JobDetailPage: React.FC = () => {
             <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('jobs.details.location')}
+                  {t("jobs.details.location")}
                 </div>
                 <div className="text-gray-900">{job.location}</div>
               </div>
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('jobs.details.salary')}
+                  {t("jobs.details.salary")}
                 </div>
                 <div className="text-gray-900">
-                  {job.salary || t('jobs.details.salaryNotSpecified')}
+                  {job.salary || t("jobs.details.salaryNotSpecified")}
                 </div>
               </div>
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('jobs.details.duration')}
+                  {t("jobs.details.duration")}
                 </div>
                 <div className="text-gray-900">{job.duration}</div>
               </div>
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">
-                  {t('jobs.details.type')}
+                  {t("jobs.details.type")}
                 </div>
                 <div className="text-gray-900">{job.duration}</div>
               </div>
@@ -247,7 +243,7 @@ const JobDetailPage: React.FC = () => {
           <Card className="mb-6 sm:mb-8">
             <CardHeader className="pb-3 sm:pb-6">
               <CardTitle className="text-lg sm:text-xl">
-                {t('jobs.description.title')}
+                {t("jobs.description.title")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -263,20 +259,20 @@ const JobDetailPage: React.FC = () => {
           <Card className="mb-6 sm:mb-8">
             <CardHeader className="pb-3 sm:pb-6">
               <CardTitle className="text-lg sm:text-xl">
-                {t('jobs.contact.title')}
+                {t("jobs.contact.title")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <div>
                   <div className="mb-1 font-medium text-gray-700 text-sm">
-                    {t('jobs.contact.employer')}
+                    {t("jobs.contact.employer")}
                   </div>
                   <div className="text-gray-900">{job.company}</div>
                 </div>
                 <div>
                   <div className="mb-1 font-medium text-gray-700 text-sm">
-                    {t('jobs.contact.author')}
+                    {t("jobs.contact.author")}
                   </div>
                   <div className="text-gray-900">
                     {authorProfile?.display_name ||
@@ -295,8 +291,8 @@ const JobDetailPage: React.FC = () => {
                 onClick={async () => {
                   try {
                     const data: CreateConversationData = {
-                      type: 'JOB',
-                      topic_ref_type: 'JOB',
+                      type: "JOB",
+                      topic_ref_type: "JOB",
                       topic_ref_id: job.id,
                       participant_ids: [job.author_id],
                     };
@@ -305,7 +301,7 @@ const JobDetailPage: React.FC = () => {
                       currentUser
                     );
                     await navigate({
-                      to: '/me/messages',
+                      to: "/me/messages",
                       search: { convId: conv.id },
                     });
                   } catch {
@@ -316,11 +312,11 @@ const JobDetailPage: React.FC = () => {
                 type="button"
                 variant="secondary"
               >
-                {t('jobs.actions.messageAuthor', 'Message Author')}
+                {t("jobs.actions.messageAuthor", "Message Author")}
               </Button>
             )}
             <Button asChild size="lg" variant="outline">
-              <Link to="/marketplace/jobs">{t('jobs.actions.backToList')}</Link>
+              <Link to="/marketplace/jobs">{t("jobs.actions.backToList")}</Link>
             </Button>
           </div>
 
@@ -333,4 +329,3 @@ const JobDetailPage: React.FC = () => {
 };
 
 export default JobDetailPage;
-
