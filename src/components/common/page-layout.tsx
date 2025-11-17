@@ -14,7 +14,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   children,
   title,
   description,
-  maxWidth = "lg",
+  maxWidth = "2xl",
   className = "",
 }) => {
   const maxWidthClasses = {

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Briefcase, Settings, Store, Users } from "lucide-react";
+import { Briefcase, MapPin, Settings, Store, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export const MobileBottomNav: React.FC = () => {
@@ -20,6 +20,13 @@ export const MobileBottomNav: React.FC = () => {
       to: "/marketplace/listings",
       label: t("navigation.listings", "Listings"),
       icon: Store,
+      exact: false,
+      badge: undefined,
+    },
+    {
+      to: "/travel",
+      label: t("navigation.travelPlans", "Travel"),
+      icon: MapPin,
       exact: false,
       badge: undefined,
     },

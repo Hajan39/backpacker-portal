@@ -128,7 +128,7 @@
       "badge": "Backpacker Portal",
       "title": "Backpacker Portal",
       "subtitle": "A community of travelers sharing work, equipment, and experiences. Discover seasonal jobs worldwide, buy and sell equipment between travelers, and connect with people on the road.",
-      "note": "🌎 Browse everything without registration. Contact others after signing in.",
+      "note": "Browse everything without registration. Contact others after signing in.",
       "exploreButton": "Explore Offers",
       "joinButton": "Join the Community",
       "getStarted": "Find Jobs",
@@ -140,6 +140,7 @@
     },
     "howItWorks": {
       "title": "How It Works",
+      "subtitle": "Get started in just a few simple steps",
       "step1": {
         "title": "Browse Offers",
         "description": "Browse job and equipment offers without registration"
@@ -158,39 +159,64 @@
       },
       "example": {
         "intro": "Backpacker Portal connects you with people who share the same travel spirit:",
-        "step1": "✈️ Find a farm job in Australia",
-        "step2": "🏕️ Sell a tent you no longer need",
-        "step3": "🚐 Pass on a car to the next traveler",
-        "step4": "💬 Connect directly via messages",
+        "step1": "Find a farm job in Australia",
+        "step2": "Sell a tent you no longer need",
+        "step3": "Sell or pass on travel equipment to the next traveler",
+        "step4": "Connect directly via messages",
         "outro": "Everything in one place, in one community."
       }
     },
     "benefits": {
       "title": "What You Get",
       "jobs": {
-        "title": "🌍 Seasonal Jobs Worldwide",
+        "title": "Seasonal Jobs Worldwide",
         "description": "Offers from different countries, filterable by location"
       },
       "marketplace": {
-        "title": "🚐 Marketplace Between Travelers",
-        "description": "Sell cars, camping equipment, or anything else"
+        "title": "Marketplace Between Travelers",
+        "description": "Buy and sell vehicles, camping gear, backpacks, tents, and all travel equipment"
       },
       "inventory": {
-        "title": "🎒 Your Personal Inventory",
+        "title": "Your Personal Inventory",
         "description": "Track what you own, sell, or have passed on"
       },
       "messages": {
-        "title": "💬 Direct Messages",
+        "title": "Direct Messages",
         "description": "Message interested parties directly from the listing"
       },
       "reputation": {
-        "title": "⭐ Reputation & Community",
+        "title": "Reputation & Community",
         "description": "Build your name among travelers"
+      }
+    },
+    "quickNav": {
+      "title": "Explore",
+      "subtitle": "Discover everything we offer",
+      "jobs": {
+        "description": "Find travel jobs worldwide"
+      },
+      "listings": {
+        "description": "Buy and sell travel equipment"
+      },
+      "travel": {
+        "description": "Plan and share your journeys"
+      },
+      "community": {
+        "description": "Connect with other travelers"
+      },
+      "messages": {
+        "description": "Your conversations"
+      },
+      "profile": {
+        "description": "Manage your profile"
+      },
+      "register": {
+        "description": "Sign up for free to access all features"
       }
     },
     "finalCta": {
       "title": "Join Travelers Who Share More Than Just Experiences",
-      "subtitle": "🎒 Your backpack, your journeys, your community.",
+      "subtitle": "Your backpack, your journeys, your community.",
       "button": "Sign Up for Free"
     },
     "features": {

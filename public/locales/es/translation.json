@@ -128,7 +128,7 @@
       "badge": "Backpacker Portal",
       "title": "Backpacker Portal",
       "subtitle": "Una comunidad de viajeros que comparten trabajo, equipo y experiencias. Descubre trabajos temporales en todo el mundo, compra y vende equipos entre viajeros y conéctate con personas en el camino.",
-      "note": "🌎 Navega todo sin registrarte. Contacta a otros después de iniciar sesión.",
+      "note": "Navega todo sin registrarte. Contacta a otros después de iniciar sesión.",
       "exploreButton": "Explorar ofertas",
       "joinButton": "Únete a la comunidad",
       "getStarted": "Encontrar trabajos",
@@ -140,6 +140,7 @@
     },
     "howItWorks": {
       "title": "Cómo funciona",
+      "subtitle": "Comienza en solo unos pocos pasos simples",
       "step1": {
         "title": "Navega ofertas",
         "description": "Explora ofertas de trabajo y equipo sin registrarte"
@@ -158,39 +159,73 @@
       },
       "example": {
         "intro": "Backpacker Portal te conecta con personas que comparten el mismo espíritu viajero:",
-        "step1": "✈️ Encuentra un trabajo en una granja en Australia",
-        "step2": "🏕️ Vende una tienda que ya no necesitas",
-        "step3": "🚐 Pasa un auto al siguiente viajero",
-        "step4": "💬 Conéctate directamente a través de mensajes",
+        "step1": "Encuentra un trabajo en una granja en Australia",
+        "step2": "Vende una tienda que ya no necesitas",
+        "step3": "Vende o pasa equipo de viaje al siguiente viajero",
+        "step4": "Conéctate directamente a través de mensajes",
         "outro": "Todo en un lugar, en una comunidad."
       }
     },
     "benefits": {
       "title": "Qué obtienes",
       "jobs": {
-        "title": "🌍 Trabajos temporales en todo el mundo",
+        "title": "Trabajos temporales en todo el mundo",
         "description": "Ofertas de diferentes países, filtrables por ubicación"
       },
       "marketplace": {
-        "title": "🚐 Mercado entre viajeros",
-        "description": "Vende autos, equipo de camping o cualquier otra cosa"
+        "title": "Mercado entre viajeros",
+        "description": "Compra y vende vehículos, equipo de camping, mochilas, tiendas y todo el equipo de viaje"
       },
       "inventory": {
-        "title": "🎒 Tu inventario personal",
+        "title": "Tu inventario personal",
         "description": "Rastrea lo que posees, vendes o has transferido"
       },
       "messages": {
-        "title": "💬 Mensajes directos",
+        "title": "Mensajes directos",
         "description": "Envía mensajes a interesados directamente desde el anuncio"
       },
       "reputation": {
-        "title": "⭐ Reputación y comunidad",
+        "title": "Reputación y comunidad",
         "description": "Construye tu nombre entre viajeros"
       }
     },
+    "quickNav": {
+      "title": "Explorar",
+      "subtitle": "Descubre todo lo que ofrecemos",
+      "jobs": {
+        "description": "Encuentra trabajos de viaje en todo el mundo"
+      },
+      "listings": {
+        "description": "Compra y vende equipo de viaje"
+      },
+      "travel": {
+        "description": "Planifica y comparte tus viajes"
+      },
+      "community": {
+        "description": "Conéctate con otros viajeros"
+      },
+      "messages": {
+        "description": "Tus conversaciones"
+      },
+      "profile": {
+        "description": "Gestiona tu perfil"
+      },
+      "register": {
+        "description": "Regístrate gratis para acceder a todas las funciones"
+      }
+    },
+    "travel": {
+      "title": "Planificación de viajes",
+      "description": "Planifica tus viajes y compártelos con otros viajeros",
+      "feature": {
+        "title": "Planifica y comparte tus aventuras",
+        "description": "Crea planes de viaje, comparte tus itinerarios con la comunidad y descubre nuevos destinos de otros viajeros."
+      },
+      "cta": "Explorar planes de viaje"
+    },
     "finalCta": {
       "title": "Únete a viajeros que comparten más que solo experiencias",
-      "subtitle": "🎒 Tu mochila, tus viajes, tu comunidad.",
+      "subtitle": "Tu mochila, tus viajes, tu comunidad.",
       "button": "Regístrate gratis"
     }
   },

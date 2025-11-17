@@ -75,6 +75,7 @@ Write code that is **accessible, performant, type-safe, and maintainable**. Focu
 - Use early returns to reduce nesting
 - Prefer simple conditionals over nested ternary operators
 - Group related code together and separate concerns
+- Do not add icons into the text as text, do not use emojis
 
 ### Security
 

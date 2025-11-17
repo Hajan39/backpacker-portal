@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
  * Reusable across jobs, listings, travel plans, etc.
  */
 
-export interface ListingPageProps<TItem> {
+export type ListingPageProps<TItem> = {
   // Data
   items: TItem[];
   loading?: boolean;
@@ -45,9 +45,9 @@ export interface ListingPageProps<TItem> {
     lg?: number;
     xl?: number;
   };
-}
+};
 
-export function ListingPage<TItem>({
+export const ListingPage = <TItem,>({
   items,
   loading = false,
   error,
@@ -66,7 +66,7 @@ export function ListingPage<TItem>({
   renderItem,
   renderEmpty,
   gridCols = { default: 1, sm: 2, lg: 3, xl: 4 },
-}: ListingPageProps<TItem>) {
+}: ListingPageProps<TItem>) => {
   const { t } = useTranslation();
 
   const gridClasses = [
@@ -149,7 +149,7 @@ export function ListingPage<TItem>({
                 </button>
               )}
             </div>
-            {renderFilters && renderFilters()}
+            {renderFilters?.()}
           </div>
         )}
 
@@ -182,20 +182,18 @@ export function ListingPage<TItem>({
         {/* Items Grid */}
         {!loading && (
           <div className={gridClasses}>
-            {items.length > 0 ? (
-              items.map((item, index) => renderItem(item, index))
-            ) : renderEmpty ? (
-              renderEmpty()
-            ) : (
-              <div className="col-span-full py-12 text-center">
-                <p className="text-gray-500">
-                  {emptyMessage || t("common.noResults", "No items found")}
-                </p>
-              </div>
-            )}
+            {items.length > 0
+              ? items.map((item, index) => renderItem(item, index))
+              : (renderEmpty?.() ?? (
+                  <div className="col-span-full py-12 text-center">
+                    <p className="text-gray-500">
+                      {emptyMessage || t("common.noResults", "No items found")}
+                    </p>
+                  </div>
+                ))}
           </div>
         )}
       </div>
     </div>
   );
-}
+};

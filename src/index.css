@@ -83,8 +83,8 @@
 }
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: "Lora", "Georgia", "Times New Roman", serif;
+  line-height: 1.6;
   font-weight: 400;
   width: 100%;
 
@@ -233,7 +233,22 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+    font-family: "Lora", "Georgia", "Times New Roman", serif;
   }
+  /* Default headings use body font, but can be overridden with font-heading class */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Lora", "Georgia", "Times New Roman", serif;
+  }
+}
+
+/* Utility class for decorative headings */
+.font-heading {
+  font-family: "Dancing Script", cursive;
 }
 
 /* Mobile-specific styles */

@@ -129,6 +129,9 @@ export default {
       // Můžeme také přidat custom spacing, typography, atd.
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
+        serif: ["Lora", "Georgia", "Times New Roman", "serif"],
+        body: ["Lora", "Georgia", "Times New Roman", "serif"],
+        heading: ["Dancing Script", "cursive"],
       },
       borderRadius: {
         lg: "12px",
