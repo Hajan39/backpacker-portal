@@ -249,7 +249,10 @@ export const supabaseUserService = {
     } catch (error) {
       console.error("Error fetching public profiles:", error);
       // If it's a network error, provide more context
-      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+      if (
+        error instanceof TypeError &&
+        error.message.includes("Failed to fetch")
+      ) {
         throw new Error(
           "Failed to fetch public profiles: Network error. Please check your internet connection and Supabase configuration."
         );

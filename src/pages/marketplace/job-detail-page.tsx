@@ -1,20 +1,41 @@
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
+import { Briefcase } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import { PageLayout } from "@/components/common/page-layout";
+import { ApplyJobForm } from "@/components/forms/jobs/apply-job-form";
 import { JobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { JobsService } from "@/services/jobs/jobs-service";
 import { MessagesService } from "@/services/messages/messages-service";
 import { UserService } from "@/services/user/user-service";
-import type { Job } from "@/types/jobs";
+import type { Application, Job } from "@/types/jobs";
 import type { CreateConversationData } from "@/types/messages";
 import type { UserProfile } from "@/types/user";
 import { canInteract } from "@/utils/auth-utils";
+
+type BadgeVariant = "default" | "destructive" | "secondary";
+
+function getBadgeVariant(status: string | null): BadgeVariant {
+  if (status === "ACCEPTED") {
+    return "default";
+  }
+  if (status === "REJECTED") {
+    return "destructive";
+  }
+  return "secondary";
+}
 
 const JobDetailPage: React.FC = () => {
   const { t } = useTranslation();
@@ -25,6 +46,10 @@ const JobDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [authorProfile, setAuthorProfile] = useState<UserProfile | null>(null);
+  const [showApplyDialog, setShowApplyDialog] = useState(false);
+  const [existingApplication, setExistingApplication] =
+    useState<Application | null>(null);
+  const [checkingApplication, setCheckingApplication] = useState(false);
 
   // Check if user can access job details
   const canAccess = canInteract(currentUser);
@@ -62,6 +87,43 @@ const JobDetailPage: React.FC = () => {
     };
     void run();
   }, [job?.author_id]);
+
+  // Check if user already applied
+  useEffect(() => {
+    async function checkApplication(): Promise<void> {
+      if (!currentUser) {
+        return;
+      }
+
+      if (!jobId) {
+        return;
+      }
+
+      if (!job || job.author_id === currentUser.id) {
+        return;
+      }
+
+      try {
+        setCheckingApplication(true);
+        const application = await JobsService.getApplicationByJobAndApplicant(
+          jobId,
+          currentUser.id
+        );
+        setExistingApplication(application);
+      } catch {
+        setExistingApplication(null);
+      } finally {
+        setCheckingApplication(false);
+      }
+    }
+    void checkApplication();
+  }, [jobId, currentUser, job]);
+
+  const handleApplySuccess = () => {
+    setShowApplyDialog(false);
+    // Reload to show updated application status
+    window.location.reload();
+  };
 
   // Show restriction banner for unauthenticated users
   if (!canAccess) {
@@ -146,35 +208,62 @@ const JobDetailPage: React.FC = () => {
           <div className="fixed right-4 bottom-4 left-4 z-50 md:hidden">
             <div className="flex gap-3 rounded-lg border bg-white p-4 shadow-lg">
               {currentUser && currentUser.id !== job.author_id && (
-                <Button
-                  className="h-12 flex-1 font-medium text-sm"
-                  onClick={async () => {
-                    try {
-                      const data: CreateConversationData = {
-                        type: "JOB",
-                        topic_ref_type: "JOB",
-                        topic_ref_id: job.id,
-                        participant_ids: [job.author_id],
-                      };
-                      const conv =
-                        await MessagesService.getOrCreateConversation(
-                          data,
-                          currentUser
-                        );
-                      await navigate({
-                        to: "/me/messages",
-                        search: { convId: conv.id },
-                      });
-                    } catch {
-                      // no-op
-                    }
-                  }}
-                  size="lg"
-                  type="button"
-                  variant="secondary"
-                >
-                  {t("jobs.actions.messageAuthor", "Message Author")}
-                </Button>
+                <>
+                  {existingApplication ? (
+                    <div className="flex-1">
+                      <Badge
+                        className="h-12 w-full items-center justify-center text-sm"
+                        variant={getBadgeVariant(existingApplication.status)}
+                      >
+                        {t(
+                          `jobs.application.status.${existingApplication.status?.toLowerCase() || "pending"}`,
+                          existingApplication.status || "PENDING"
+                        )}
+                      </Badge>
+                    </div>
+                  ) : (
+                    <Button
+                      className="h-12 flex-1 font-medium text-sm"
+                      disabled={checkingApplication}
+                      onClick={() => setShowApplyDialog(true)}
+                      size="lg"
+                      type="button"
+                      variant="default"
+                    >
+                      <Briefcase className="mr-2 h-4 w-4" />
+                      {t("jobs.actions.apply", "Apply for Job")}
+                    </Button>
+                  )}
+                  <Button
+                    className="h-12 flex-1 font-medium text-sm"
+                    onClick={async () => {
+                      try {
+                        const data: CreateConversationData = {
+                          type: "JOB",
+                          topic_ref_type: "JOB",
+                          topic_ref_id: job.id,
+                          participant_ids: [job.author_id],
+                        };
+                        const conv =
+                          await MessagesService.getOrCreateConversation(
+                            data,
+                            currentUser
+                          );
+                        await navigate({
+                          to: "/me/messages",
+                          search: { convId: conv.id },
+                        });
+                      } catch {
+                        // no-op
+                      }
+                    }}
+                    size="lg"
+                    type="button"
+                    variant="secondary"
+                  >
+                    {t("jobs.actions.messageAuthor", "Message Author")}
+                  </Button>
+                </>
               )}
               <Button
                 asChild
@@ -287,33 +376,58 @@ const JobDetailPage: React.FC = () => {
           {/* Action Buttons - Desktop Only */}
           <div className="relative z-10 hidden flex-wrap gap-4 md:flex">
             {currentUser && currentUser.id !== job.author_id && (
-              <Button
-                onClick={async () => {
-                  try {
-                    const data: CreateConversationData = {
-                      type: "JOB",
-                      topic_ref_type: "JOB",
-                      topic_ref_id: job.id,
-                      participant_ids: [job.author_id],
-                    };
-                    const conv = await MessagesService.getOrCreateConversation(
-                      data,
-                      currentUser
-                    );
-                    await navigate({
-                      to: "/me/messages",
-                      search: { convId: conv.id },
-                    });
-                  } catch {
-                    // no-op
-                  }
-                }}
-                size="lg"
-                type="button"
-                variant="secondary"
-              >
-                {t("jobs.actions.messageAuthor", "Message Author")}
-              </Button>
+              <>
+                {existingApplication ? (
+                  <Badge
+                    className="h-10 px-4 text-sm"
+                    variant={getBadgeVariant(existingApplication.status)}
+                  >
+                    {t(
+                      `jobs.application.status.${existingApplication.status?.toLowerCase() || "pending"}`,
+                      existingApplication.status || "PENDING"
+                    )}
+                  </Badge>
+                ) : (
+                  <Button
+                    disabled={checkingApplication}
+                    onClick={() => setShowApplyDialog(true)}
+                    size="lg"
+                    type="button"
+                    variant="default"
+                  >
+                    <Briefcase className="mr-2 h-4 w-4" />
+                    {t("jobs.actions.apply", "Apply for Job")}
+                  </Button>
+                )}
+                <Button
+                  onClick={async () => {
+                    try {
+                      const data: CreateConversationData = {
+                        type: "JOB",
+                        topic_ref_type: "JOB",
+                        topic_ref_id: job.id,
+                        participant_ids: [job.author_id],
+                      };
+                      const conv =
+                        await MessagesService.getOrCreateConversation(
+                          data,
+                          currentUser
+                        );
+                      await navigate({
+                        to: "/me/messages",
+                        search: { convId: conv.id },
+                      });
+                    } catch {
+                      // no-op
+                    }
+                  }}
+                  size="lg"
+                  type="button"
+                  variant="secondary"
+                >
+                  {t("jobs.actions.messageAuthor", "Message Author")}
+                </Button>
+              </>
             )}
             <Button asChild size="lg" variant="outline">
               <Link to="/marketplace/jobs">{t("jobs.actions.backToList")}</Link>
@@ -323,6 +437,28 @@ const JobDetailPage: React.FC = () => {
           {/* Mobile Bottom Spacing */}
           <div className="h-20 md:hidden" />
         </div>
+
+        {/* Apply Dialog */}
+        <Dialog onOpenChange={setShowApplyDialog} open={showApplyDialog}>
+          <DialogContent className="sm:max-w-[600px]">
+            <DialogHeader>
+              <DialogTitle>
+                {t("jobs.apply.title", "Apply for Job")}
+              </DialogTitle>
+              <DialogDescription>
+                {t(
+                  "jobs.apply.description",
+                  "Submit your application for this position. Make sure to provide a detailed cover letter."
+                )}
+              </DialogDescription>
+            </DialogHeader>
+            <ApplyJobForm
+              jobId={jobId}
+              onCancel={() => setShowApplyDialog(false)}
+              onSuccess={handleApplySuccess}
+            />
+          </DialogContent>
+        </Dialog>
       </PageLayout>
     </JobsPageSEO>
   );

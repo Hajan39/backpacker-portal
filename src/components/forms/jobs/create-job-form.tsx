@@ -55,7 +55,7 @@ const CreateJobForm: React.FC<CreateJobFormProps> = ({
         title: sanitizeText(value.title, { maxLength: 1000 }),
         location: sanitizeText(value.location, { maxLength: 1000 }),
         company: sanitizeText(value.company, { maxLength: 1000 }),
-        salary: sanitizeText(value.salary, { maxLength: 1000 }),
+        salary: value.salary,
         description: sanitizeText(value.description, { maxLength: 1000 }),
         category: sanitizeText(value.category, { maxLength: 1000 }),
         duration: sanitizeText(value.duration, { maxLength: 1000 }),

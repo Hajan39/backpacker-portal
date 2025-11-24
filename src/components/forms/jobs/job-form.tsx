@@ -18,7 +18,7 @@ type FormData = {
   title: string;
   company: string;
   location: string;
-  salary: string;
+  salary: number;
   description: string;
   category: string;
   duration: string;
@@ -46,7 +46,7 @@ export function jobToFormData(job: Job): Partial<FormData> {
     title: job.title ?? "",
     company: job.company ?? "",
     location: job.location ?? "",
-    salary: job.salary ?? "",
+    salary: job.salary ?? 0,
     description: job.description ?? "",
     category: job.category ?? "",
     duration: job.duration ?? "",
@@ -70,7 +70,7 @@ export function JobForm({
     title: "",
     company: "",
     location: "",
-    salary: "",
+    salary: 0,
     description: "",
     category: "OTHER",
     duration: "FULL_TIME",
@@ -88,7 +88,7 @@ export function JobForm({
         title: sanitizeText(value.title, { maxLength: 1000 }),
         company: sanitizeText(value.company, { maxLength: 1000 }),
         location: sanitizeText(value.location, { maxLength: 1000 }),
-        salary: sanitizeText(value.salary, { maxLength: 1000 }),
+        salary: value.salary,
         description: sanitizeText(value.description, { maxLength: 1000 }),
         category: sanitizeText(value.category, { maxLength: 1000 }),
         duration: sanitizeText(value.duration, { maxLength: 1000 }),
@@ -214,12 +214,14 @@ export function JobForm({
               {(field) => (
                 <field.TextField
                   label={t("jobs.create.fields.salary", "Salary")}
+                  min={0}
                   name="salary"
                   placeholder={t(
                     "jobs.create.placeholders.salary",
-                    "e.g. €1,200/month"
+                    "e.g. 1200"
                   )}
                   required
+                  type="number"
                 />
               )}
             </form.AppField>

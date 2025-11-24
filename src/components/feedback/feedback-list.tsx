@@ -60,7 +60,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     } finally {
       setLoading(false);
     }
-  }, [filters, showError, t]);
+  }, [filters, t]);
 
   useEffect(() => {
     loadFeedbacks();
@@ -100,9 +100,9 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
       try {
         if (isUpvote) {
-          await feedbackService.upvoteFeedback(feedbackId);
+          await feedbackService.upvoteFeedback(feedbackId, currentUser.id);
         } else {
-          await feedbackService.downvoteFeedback(feedbackId);
+          await feedbackService.downvoteFeedback(feedbackId, currentUser.id);
         }
 
         // Update local state
@@ -132,7 +132,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
         );
       }
     },
-    [currentUser, showError, showSuccess, t]
+    [currentUser, t]
   );
 
   const getTypeIcon = useCallback((type: FeedbackType) => {

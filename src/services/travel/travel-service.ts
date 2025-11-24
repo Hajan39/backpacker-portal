@@ -37,13 +37,18 @@ export const TravelService = {
         .limit(limitCount);
 
       if (error) {
-        throw new Error(`Failed to fetch public travel plans: ${error.message}`);
+        throw new Error(
+          `Failed to fetch public travel plans: ${error.message}`
+        );
       }
 
       return (data as TravelPlan[]) || [];
     } catch (error) {
       // If it's a network error, provide more context
-      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+      if (
+        error instanceof TypeError &&
+        error.message.includes("Failed to fetch")
+      ) {
         throw new Error(
           "Failed to fetch public travel plans: Network error. Please check your internet connection and Supabase configuration."
         );

@@ -162,6 +162,7 @@ export type ListingFilters = {
   currency?: string;
   location?: string;
   search?: string;
+  owner_id?: string;
   // Vehicle-specific
   make?: string;
   model?: string;

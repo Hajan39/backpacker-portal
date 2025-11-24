@@ -363,11 +363,6 @@
         "location": "Netherlands",
         "text": "I connected with an amazing community of travelers. I recommend it to everyone!"
       }
-    },
-    "finalCta": {
-      "title": "Start Your Journey",
-      "subtitle": "Join BackpackerPortal and discover a world of new opportunities",
-      "button": "Start Now"
     }
   },
   "common": {
@@ -472,7 +467,6 @@
     "accommodationIncluded": "Accommodation included",
     "createdAt": "Created",
     "edit": "Edit",
-    "tags": "Tags",
     "moreTags": "More tags",
     "additionalInfo": "Additional information",
     "notFound": "Job not found",
@@ -603,7 +597,7 @@
       },
       "results": "Showing {{count}} vehicles"
     },
-    "transfer": {
+    "transferVehicle": {
       "initiate": {
         "title": "Initiate Vehicle Transfer",
         "description": "Enter the buyer's email to transfer ownership of \"{vehicleTitle}\".",
@@ -617,10 +611,9 @@
         "successMessage": "Buyer has been notified about the vehicle transfer.",
         "errorTitle": "Error",
         "errorMessage": "Failed to initiate vehicle transfer."
-      }
+      },
+      "button": "Transfer vehicle"
     },
-    "transfer": "Transfer vehicle",
-    "myVehicles": "My vehicles",
     "add": "Add vehicle",
     "mileage": "Mileage",
     "listing": "Listing",

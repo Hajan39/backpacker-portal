@@ -2,12 +2,14 @@ import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import {
   ArrowLeft,
   Calendar,
+  DollarSign,
   MapPin,
   MessageSquare,
   Package,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PageLayout } from "@/components/common/page-layout";
+import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { LocationsMap } from "@/components/maps/locations-map";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +24,7 @@ const ListingDetailPage: React.FC = () => {
   const [listing, setListing] = useState<ListingWithOwner | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showOfferDialog, setShowOfferDialog] = useState(false);
 
   useEffect(() => {
     const loadListing = async () => {
@@ -324,18 +327,38 @@ const ListingDetailPage: React.FC = () => {
                 </Link>
               </div>
               {!isOwner && currentUser && isForSale && (
-                <Button
-                  className="flex items-center gap-2"
-                  onClick={handleContactSeller}
-                >
-                  <MessageSquare className="h-4 w-4" />
-                  Contact Seller
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    className="flex items-center gap-2"
+                    onClick={() => setShowOfferDialog(true)}
+                    variant="default"
+                  >
+                    <DollarSign className="h-4 w-4" />
+                    Make Offer
+                  </Button>
+                  <Button
+                    className="flex items-center gap-2"
+                    onClick={handleContactSeller}
+                    variant="outline"
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                    Contact Seller
+                  </Button>
+                </div>
               )}
             </div>
           </div>
         </div>
       </div>
+
+      {/* Make Offer Dialog */}
+      {listing && (
+        <MakeOfferDialog
+          listing={listing}
+          onOpenChange={setShowOfferDialog}
+          open={showOfferDialog}
+        />
+      )}
     </PageLayout>
   );
 };

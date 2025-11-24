@@ -219,8 +219,45 @@ export const MessagesService = {
     return message.id;
   },
 
-  markAsRead(_conversationId: string, _currentUser: User | null): void {
-    // No-op to avoid extra writes; can be handled later
-    return;
+  async markAsRead(
+    conversationId: string,
+    currentUser: User | null
+  ): Promise<void> {
+    requireAuthentication(currentUser);
+    if (!currentUser) {
+      throw new AuthorizationError("Authentication required");
+    }
+
+    // Get all unread messages in this conversation
+    const { data: messages, error: fetchError } = await supabase
+      .from("messages")
+      .select("id, read_by")
+      .eq("conversation_id", conversationId)
+      .not("read_by", "cs", `{${currentUser.id}}`); // Messages where user is NOT in read_by array
+
+    if (fetchError) {
+      console.error("Failed to fetch unread messages:", fetchError);
+      return;
+    }
+
+    if (!messages || messages.length === 0) {
+      return; // No unread messages
+    }
+
+    // Update all unread messages to include current user in read_by array
+    const updates = messages.map(
+      (message: { id: string; read_by: string[] | null }) => {
+        const currentReadBy = message.read_by || [];
+        return supabase
+          .from("messages")
+          .update({
+            read_by: [...currentReadBy, currentUser.id],
+          })
+          .eq("id", message.id);
+      }
+    );
+
+    // Execute all updates
+    await Promise.all(updates);
   },
 };

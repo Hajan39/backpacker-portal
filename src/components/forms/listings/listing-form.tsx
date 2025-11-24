@@ -1,5 +1,6 @@
 import { Car, DollarSign, MapPin, Package, Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useAppForm } from "@/components/forms/form-context";
 import { ImageGalleryUpload } from "@/components/forms/image-gallery-upload";
 import {
@@ -7,6 +8,8 @@ import {
   LocationSelect,
 } from "@/components/forms/user/location-select";
 import { LocationsMap } from "@/components/maps/locations-map";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { FileUploadService } from "@/services/file-upload/file-upload-service";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -172,6 +175,10 @@ export function ListingForm({
   submitLabel = "Create Listing",
   cancelLabel = "Cancel",
 }: ListingFormProps) {
+  const { t } = useTranslation();
+  const { currentUser } = useAuth();
+  const fileUploadService = new FileUploadService();
+
   const defaultFormData: FormData = {
     title: "",
     description: "",
@@ -209,12 +216,31 @@ export function ListingForm({
       ...initialValues,
     } as FormData,
     onSubmit: async ({ value }) => {
+      // Upload new photo files if any
+      let uploadedPhotoUrls: string[] = [...value.photos];
+
+      if (photoFiles.length > 0 && currentUser) {
+        try {
+          const uploadedFiles = await fileUploadService.uploadFiles(
+            photoFiles,
+            currentUser.id,
+            t,
+            "listings"
+          );
+          const newUrls = uploadedFiles.map((file) => file.url);
+          uploadedPhotoUrls = [...uploadedPhotoUrls, ...newUrls];
+        } catch (error) {
+          console.error("Failed to upload photos:", error);
+          throw new Error("Failed to upload photos. Please try again.");
+        }
+      }
+
       const data: CreateListingData = {
         title: value.title,
         description: value.description,
         category: value.category,
         condition: value.condition || null,
-        photos: value.photos.length > 0 ? value.photos : null,
+        photos: uploadedPhotoUrls.length > 0 ? uploadedPhotoUrls : null,
         status: value.forSale ? "for_sale" : "owned",
       };
 

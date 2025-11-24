@@ -3,6 +3,8 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import type { FeedbackWithDetails } from "../../types/feedback";
 import Modal from "../ui/modal";
+import { FeedbackComments } from "./feedback-comments";
+import { FeedbackVotes } from "./feedback-votes";
 
 type FeedbackDetailModalProps = {
   feedback: FeedbackWithDetails | null;
@@ -50,7 +52,9 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
   };
 
   const getCategoryLabel = (category: string | null): string => {
-    if (!category) return t("feedback.categories.other", "Other");
+    if (!category) {
+      return t("feedback.categories.other", "Other");
+    }
     switch (category) {
       case "ui-ux":
         return t("feedback.categories.ui-ux", "UI/UX");
@@ -77,7 +81,9 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
   };
 
   const getPriorityLabel = (priority: string | null): string => {
-    if (!priority) return t("feedback.priorities.medium", "Medium");
+    if (!priority) {
+      return t("feedback.priorities.medium", "Medium");
+    }
     switch (priority) {
       case "low":
         return t("feedback.priorities.low", "Low");
@@ -93,7 +99,9 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
   };
 
   const getPriorityColor = (priority: string | null): string => {
-    if (!priority) return "bg-yellow-100 text-yellow-800";
+    if (!priority) {
+      return "bg-yellow-100 text-yellow-800";
+    }
     switch (priority) {
       case "low":
         return "bg-green-100 text-green-800";
@@ -109,7 +117,9 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
   };
 
   const getStatusLabel = (status: string | null): string => {
-    if (!status) return t("feedback.status.submitted", "Submitted");
+    if (!status) {
+      return t("feedback.status.submitted", "Submitted");
+    }
     switch (status) {
       case "submitted":
         return t("feedback.status.submitted", "Submitted");
@@ -127,7 +137,9 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
   };
 
   const getStatusColor = (status: string | null): string => {
-    if (!status) return "bg-blue-100 text-blue-800";
+    if (!status) {
+      return "bg-blue-100 text-blue-800";
+    }
     switch (status) {
       case "submitted":
         return "bg-blue-100 text-blue-800";
@@ -208,17 +220,18 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
           </div>
         )}
 
-        {/* Stats */}
-        <div className="flex items-center gap-6 border-gray-200 border-t pt-4 text-gray-500 text-sm">
-          <div className="flex items-center gap-1">
-            <span>👍 {feedback.upvotes || 0}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span>👎 {feedback.downvotes || 0}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span>💬 {feedback.comments?.length || 0}</span>
-          </div>
+        {/* Voting */}
+        <div className="border-gray-200 border-t pt-4">
+          <FeedbackVotes feedbackId={feedback.id} />
+        </div>
+
+        {/* Comments */}
+        <div className="border-gray-200 border-t pt-4">
+          <FeedbackComments feedbackId={feedback.id} />
+        </div>
+
+        {/* Metadata */}
+        <div className="border-gray-200 border-t pt-4 text-gray-500 text-sm">
           <div>
             {t("feedback.submittedBy", "Submitted by")}{" "}
             {feedback.userName || t("feedback.anonymous", "Anonymous")}

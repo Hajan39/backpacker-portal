@@ -42,7 +42,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   // Use React Query to cache conversations
   const { data: conversations = [] } = useQuery<Conversation[]>({
     queryKey: ["conversations", currentUser?.id],
-    queryFn: async () => {
+    queryFn: () => {
       // This will be populated by subscriptions
       return [];
     },
@@ -110,10 +110,18 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!(activeConversationId && currentUser)) {
       return;
     }
+    // Update localStorage for immediate UI feedback
     setLastReadAtByConversationId((prev) => ({
       ...prev,
       [activeConversationId]: Date.now(),
     }));
+
+    // Persist to database
+    MessagesService.markAsRead(activeConversationId, currentUser).catch(
+      (error) => {
+        console.error("Failed to mark messages as read:", error);
+      }
+    );
   }, [activeConversationId, currentUser]);
 
   const isUnread = useCallback(
@@ -153,7 +161,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Mutation for creating/getting conversation
   const openOrStartConversationMutation = useMutation({
-    mutationFn: async (data: CreateConversationData) => {
+    mutationFn: (data: CreateConversationData) => {
       if (!currentUser) {
         throw new Error("Not authenticated");
       }

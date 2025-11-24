@@ -98,23 +98,23 @@ export async function getUserReviews(
   try {
     let query = supabase.from("reviews").select("*").eq("reviewed_id", userId);
 
-  if (filters?.context_type) {
-    query = query.eq("context_type", filters.context_type);
-  }
+    if (filters?.context_type) {
+      query = query.eq("context_type", filters.context_type);
+    }
 
-  if (filters?.context_id) {
-    query = query.eq("context_id", filters.context_id);
-  }
+    if (filters?.context_id) {
+      query = query.eq("context_id", filters.context_id);
+    }
 
-  if (filters?.min_rating) {
-    query = query.gte("rating", filters.min_rating);
-  }
+    if (filters?.min_rating) {
+      query = query.gte("rating", filters.min_rating);
+    }
 
-  if (filters?.max_rating) {
-    query = query.lte("rating", filters.max_rating);
-  }
+    if (filters?.max_rating) {
+      query = query.lte("rating", filters.max_rating);
+    }
 
-  query = query.order("created_at", { ascending: false });
+    query = query.order("created_at", { ascending: false });
 
     const { data: reviews, error } = await query;
 
@@ -125,7 +125,10 @@ export async function getUserReviews(
     return reviews || [];
   } catch (error) {
     // If it's a network error, provide more context
-    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+    if (
+      error instanceof TypeError &&
+      error.message.includes("Failed to fetch")
+    ) {
       throw new Error(
         "Failed to fetch user reviews: Network error. Please check your internet connection and Supabase configuration."
       );
@@ -151,7 +154,10 @@ export async function getReviewsByReviewer(
     return reviews || [];
   } catch (error) {
     // If it's a network error, provide more context
-    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+    if (
+      error instanceof TypeError &&
+      error.message.includes("Failed to fetch")
+    ) {
       throw new Error(
         "Failed to fetch reviews: Network error. Please check your internet connection and Supabase configuration."
       );

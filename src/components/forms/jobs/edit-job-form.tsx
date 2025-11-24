@@ -53,9 +53,7 @@ const EditJobForm: React.FC<EditJobFormProps> = ({
         company: value.company
           ? sanitizeText(value.company, { maxLength: 1000 })
           : undefined,
-        salary: value.salary
-          ? sanitizeText(value.salary, { maxLength: 1000 })
-          : undefined,
+        salary: value.salary,
         description: value.description
           ? sanitizeText(value.description, { maxLength: 1000 })
           : undefined,

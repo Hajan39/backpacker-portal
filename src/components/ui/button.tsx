@@ -10,18 +10,24 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        primary: "bg-primary-600 text-white hover:bg-primary-700 shadow-md hover:shadow-lg",
-        secondary: "bg-secondary-600 text-white hover:bg-secondary-700 shadow-md hover:shadow-lg",
-        amber: "bg-amber-600 text-white hover:bg-amber-700 shadow-md hover:shadow-lg",
-        success: "bg-success-600 text-white hover:bg-success-700 shadow-md hover:shadow-lg",
-        error: "bg-error-600 text-white hover:bg-error-700 shadow-md hover:shadow-lg",
-        warning: "bg-warning-600 text-white hover:bg-warning-700 shadow-md hover:shadow-lg",
+        primary:
+          "bg-primary-600 text-white shadow-md hover:bg-primary-700 hover:shadow-lg",
+        secondary:
+          "bg-secondary-600 text-white shadow-md hover:bg-secondary-700 hover:shadow-lg",
+        amber:
+          "bg-amber-600 text-white shadow-md hover:bg-amber-700 hover:shadow-lg",
+        success:
+          "bg-success-600 text-white shadow-md hover:bg-success-700 hover:shadow-lg",
+        error:
+          "bg-error-600 text-white shadow-md hover:bg-error-700 hover:shadow-lg",
+        warning:
+          "bg-warning-600 text-white shadow-md hover:bg-warning-700 hover:shadow-lg",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
         transparent:
-          "bg-transparent text-white border border-white/30 hover:bg-white/10 hover:border-white/50 backdrop-blur-sm",
+          "border border-white/30 bg-transparent text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/10",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },

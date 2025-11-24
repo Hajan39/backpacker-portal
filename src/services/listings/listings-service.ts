@@ -242,145 +242,148 @@ export async function getActiveListings(
       throw new Error(`Failed to fetch listings: ${error.message}`);
     }
 
-  // Fetch details for each listing
-  const listingsWithDetails = await Promise.all(
-    (listings || []).map(async (listing) => {
-      const result: ListingWithDetails = { ...listing };
+    // Fetch details for each listing
+    const listingsWithDetails = await Promise.all(
+      (listings || []).map(async (listing) => {
+        const result: ListingWithDetails = { ...listing };
 
-      // Fetch vehicle details if category is vehicle
-      if (listing.category === "vehicle") {
-        const { data: vehicleDetails } = await supabase
-          .from("listing_vehicle_details")
+        // Fetch vehicle details if category is vehicle
+        if (listing.category === "vehicle") {
+          const { data: vehicleDetails } = await supabase
+            .from("listing_vehicle_details")
+            .select("*")
+            .eq("listing_id", listing.id)
+            .single();
+
+          result.vehicle_details = vehicleDetails || null;
+        }
+
+        // Fetch active sale
+        const { data: sale } = await supabase
+          .from("listing_sales")
           .select("*")
           .eq("listing_id", listing.id)
+          .eq("status", "active")
           .single();
 
-        result.vehicle_details = vehicleDetails || null;
+        result.sale = sale || null;
+
+        // Fetch locations
+        const { data: locations } = await supabase
+          .from("listing_locations")
+          .select("*")
+          .eq("listing_id", listing.id)
+          .order("is_primary", { ascending: false });
+
+        result.locations = locations || [];
+        result.primary_location =
+          locations?.find((loc) => loc.is_primary) || locations?.[0] || null;
+
+        return result;
+      })
+    );
+
+    // Apply post-fetch filters
+    let filteredListings = listingsWithDetails;
+
+    if (options?.filters) {
+      const { filters } = options;
+
+      if (filters.min_price !== undefined) {
+        filteredListings = filteredListings.filter(
+          (l) => l.sale && l.sale.price >= filters.min_price!
+        );
       }
 
-      // Fetch active sale
-      const { data: sale } = await supabase
-        .from("listing_sales")
-        .select("*")
-        .eq("listing_id", listing.id)
-        .eq("status", "active")
-        .single();
+      if (filters.max_price !== undefined) {
+        filteredListings = filteredListings.filter(
+          (l) => l.sale && l.sale.price <= filters.max_price!
+        );
+      }
 
-      result.sale = sale || null;
+      if (filters.currency) {
+        filteredListings = filteredListings.filter(
+          (l) => l.sale && l.sale.currency === filters.currency
+        );
+      }
 
-      // Fetch locations
-      const { data: locations } = await supabase
-        .from("listing_locations")
-        .select("*")
-        .eq("listing_id", listing.id)
-        .order("is_primary", { ascending: false });
+      if (filters.make) {
+        filteredListings = filteredListings.filter(
+          (l) => l.vehicle_details && l.vehicle_details.make === filters.make
+        );
+      }
 
-      result.locations = locations || [];
-      result.primary_location =
-        locations?.find((loc) => loc.is_primary) || locations?.[0] || null;
+      if (filters.model) {
+        filteredListings = filteredListings.filter(
+          (l) =>
+            l.vehicle_details &&
+            l.vehicle_details.model
+              .toLowerCase()
+              .includes(filters.model!.toLowerCase())
+        );
+      }
 
-      return result;
-    })
-  );
+      if (filters.min_year) {
+        filteredListings = filteredListings.filter(
+          (l) =>
+            l.vehicle_details && l.vehicle_details.year >= filters.min_year!
+        );
+      }
 
-  // Apply post-fetch filters
-  let filteredListings = listingsWithDetails;
+      if (filters.max_year) {
+        filteredListings = filteredListings.filter(
+          (l) =>
+            l.vehicle_details && l.vehicle_details.year <= filters.max_year!
+        );
+      }
 
-  if (options?.filters) {
-    const { filters } = options;
+      if (filters.min_mileage) {
+        filteredListings = filteredListings.filter(
+          (l) =>
+            l.vehicle_details &&
+            l.vehicle_details.mileage_km &&
+            l.vehicle_details.mileage_km >= filters.min_mileage!
+        );
+      }
 
-    if (filters.min_price !== undefined) {
-      filteredListings = filteredListings.filter(
-        (l) => l.sale && l.sale.price >= filters.min_price!
-      );
+      if (filters.max_mileage) {
+        filteredListings = filteredListings.filter(
+          (l) =>
+            l.vehicle_details &&
+            l.vehicle_details.mileage_km &&
+            l.vehicle_details.mileage_km <= filters.max_mileage!
+        );
+      }
+
+      if (filters.location) {
+        filteredListings = filteredListings.filter((l) =>
+          l.primary_location
+            ? l.primary_location.city
+                ?.toLowerCase()
+                .includes(filters.location!.toLowerCase()) ||
+              l.primary_location.country
+                ?.toLowerCase()
+                .includes(filters.location!.toLowerCase())
+            : false
+        );
+      }
     }
 
-    if (filters.max_price !== undefined) {
-      filteredListings = filteredListings.filter(
-        (l) => l.sale && l.sale.price <= filters.max_price!
-      );
+    // Filter by map bounds if provided
+    if (options?.mapBounds) {
+      const { north, south, east, west } = options.mapBounds;
+      filteredListings = filteredListings.filter((l) => {
+        const loc = l.primary_location;
+        if (!loc || loc.latitude === null || loc.longitude === null)
+          return false;
+        return (
+          loc.latitude >= south &&
+          loc.latitude <= north &&
+          loc.longitude >= west &&
+          loc.longitude <= east
+        );
+      });
     }
-
-    if (filters.currency) {
-      filteredListings = filteredListings.filter(
-        (l) => l.sale && l.sale.currency === filters.currency
-      );
-    }
-
-    if (filters.make) {
-      filteredListings = filteredListings.filter(
-        (l) => l.vehicle_details && l.vehicle_details.make === filters.make
-      );
-    }
-
-    if (filters.model) {
-      filteredListings = filteredListings.filter(
-        (l) =>
-          l.vehicle_details &&
-          l.vehicle_details.model
-            .toLowerCase()
-            .includes(filters.model!.toLowerCase())
-      );
-    }
-
-    if (filters.min_year) {
-      filteredListings = filteredListings.filter(
-        (l) => l.vehicle_details && l.vehicle_details.year >= filters.min_year!
-      );
-    }
-
-    if (filters.max_year) {
-      filteredListings = filteredListings.filter(
-        (l) => l.vehicle_details && l.vehicle_details.year <= filters.max_year!
-      );
-    }
-
-    if (filters.min_mileage) {
-      filteredListings = filteredListings.filter(
-        (l) =>
-          l.vehicle_details &&
-          l.vehicle_details.mileage_km &&
-          l.vehicle_details.mileage_km >= filters.min_mileage!
-      );
-    }
-
-    if (filters.max_mileage) {
-      filteredListings = filteredListings.filter(
-        (l) =>
-          l.vehicle_details &&
-          l.vehicle_details.mileage_km &&
-          l.vehicle_details.mileage_km <= filters.max_mileage!
-      );
-    }
-
-    if (filters.location) {
-      filteredListings = filteredListings.filter((l) =>
-        l.primary_location
-          ? l.primary_location.city
-              ?.toLowerCase()
-              .includes(filters.location!.toLowerCase()) ||
-            l.primary_location.country
-              ?.toLowerCase()
-              .includes(filters.location!.toLowerCase())
-          : false
-      );
-    }
-  }
-
-  // Filter by map bounds if provided
-  if (options?.mapBounds) {
-    const { north, south, east, west } = options.mapBounds;
-    filteredListings = filteredListings.filter((l) => {
-      const loc = l.primary_location;
-      if (!loc || loc.latitude === null || loc.longitude === null) return false;
-      return (
-        loc.latitude >= south &&
-        loc.latitude <= north &&
-        loc.longitude >= west &&
-        loc.longitude <= east
-      );
-    });
-  }
 
     // Sort by is_top if sale exists
     filteredListings.sort((a, b) => {
@@ -392,7 +395,10 @@ export async function getActiveListings(
     return filteredListings;
   } catch (error) {
     // If it's a network error, provide more context
-    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+    if (
+      error instanceof TypeError &&
+      error.message.includes("Failed to fetch")
+    ) {
       throw new Error(
         "Failed to fetch listings: Network error. Please check your internet connection and Supabase configuration."
       );
@@ -461,7 +467,10 @@ export async function getMyListings(
     return listingsWithDetails;
   } catch (error) {
     // If it's a network error, provide more context
-    if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+    if (
+      error instanceof TypeError &&
+      error.message.includes("Failed to fetch")
+    ) {
       throw new Error(
         "Failed to fetch user listings: Network error. Please check your internet connection and Supabase configuration."
       );
@@ -743,6 +752,154 @@ export async function rejectOffer(offerId: string): Promise<void> {
     .from("listing_offers")
     .update({ status: "rejected" })
     .eq("id", offerId);
+}
+
+// =====================================================
+// TRANSFERS
+// =====================================================
+
+export async function getTransfer(
+  transferId: string
+): Promise<ListingTransfer | null> {
+  const { data, error } = await supabase
+    .from("listing_transfers")
+    .select("*")
+    .eq("id", transferId)
+    .single();
+
+  if (error) {
+    if (error.code === "PGRST116") {
+      return null;
+    }
+    throw new Error(`Failed to fetch transfer: ${error.message}`);
+  }
+
+  return data;
+}
+
+export async function getListingTransfer(
+  listingId: string
+): Promise<ListingTransfer | null> {
+  const { data, error } = await supabase
+    .from("listing_transfers")
+    .select("*")
+    .eq("listing_id", listingId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .single();
+
+  if (error) {
+    if (error.code === "PGRST116") {
+      return null;
+    }
+    throw new Error(`Failed to fetch transfer: ${error.message}`);
+  }
+
+  return data;
+}
+
+export async function getMyTransfers(
+  userId: string
+): Promise<ListingTransfer[]> {
+  const { data, error } = await supabase
+    .from("listing_transfers")
+    .select("*")
+    .or(`buyer_id.eq.${userId},seller_id.eq.${userId}`)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new Error(`Failed to fetch transfers: ${error.message}`);
+  }
+
+  return data || [];
+}
+
+export async function confirmTransferAsBuyer(
+  transferId: string
+): Promise<void> {
+  const { error } = await supabase
+    .from("listing_transfers")
+    .update({ buyer_confirmed: true })
+    .eq("id", transferId);
+
+  if (error) {
+    throw new Error(`Failed to confirm transfer: ${error.message}`);
+  }
+
+  // Check if both parties confirmed
+  const transfer = await getTransfer(transferId);
+  if (transfer?.buyer_confirmed && transfer?.seller_confirmed) {
+    await completeTransfer(transferId);
+  }
+}
+
+export async function confirmTransferAsSeller(
+  transferId: string
+): Promise<void> {
+  const { error } = await supabase
+    .from("listing_transfers")
+    .update({ seller_confirmed: true })
+    .eq("id", transferId);
+
+  if (error) {
+    throw new Error(`Failed to confirm transfer: ${error.message}`);
+  }
+
+  // Check if both parties confirmed
+  const transfer = await getTransfer(transferId);
+  if (transfer?.buyer_confirmed && transfer?.seller_confirmed) {
+    await completeTransfer(transferId);
+  }
+}
+
+export async function completeTransfer(transferId: string): Promise<void> {
+  const transfer = await getTransfer(transferId);
+  if (!transfer) {
+    throw new Error("Transfer not found");
+  }
+
+  const bothConfirmed =
+    transfer.buyer_confirmed === true && transfer.seller_confirmed === true;
+  if (!bothConfirmed) {
+    throw new Error("Both parties must confirm before completing transfer");
+  }
+
+  // Update transfer status
+  await supabase
+    .from("listing_transfers")
+    .update({
+      status: "completed",
+      completed_at: new Date().toISOString(),
+    })
+    .eq("id", transferId);
+
+  // Update listing ownership and status
+  await supabase
+    .from("listings")
+    .update({
+      owner_id: transfer.buyer_id,
+      status: "sold",
+    })
+    .eq("id", transfer.listing_id);
+}
+
+export async function cancelTransfer(transferId: string): Promise<void> {
+  const transfer = await getTransfer(transferId);
+  if (!transfer) {
+    throw new Error("Transfer not found");
+  }
+
+  // Update transfer status
+  await supabase
+    .from("listing_transfers")
+    .update({ status: "cancelled" })
+    .eq("id", transferId);
+
+  // Revert listing to for_sale
+  await supabase
+    .from("listings")
+    .update({ status: "for_sale" })
+    .eq("id", transfer.listing_id);
 }
 
 // =====================================================

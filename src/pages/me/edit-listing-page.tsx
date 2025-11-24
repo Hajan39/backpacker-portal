@@ -1,14 +1,17 @@
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import {
   ListingForm,
   listingToFormData,
 } from "@/components/forms/listings/listing-form";
+import { OffersList } from "@/components/listings/offers-list";
+import { TransferStatus } from "@/components/listings/transfer-status";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   deleteListing,
@@ -20,6 +23,7 @@ import {
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 
 const EditListingPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { id } = useParams({ from: "/me/listings/$id" });
@@ -81,7 +85,13 @@ const EditListingPage: React.FC = () => {
   };
 
   const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete this listing?")) {
+    const confirmed = window.confirm(
+      t(
+        "listings.deleteConfirm",
+        "Are you sure you want to delete this listing?"
+      )
+    );
+    if (!confirmed) {
       return;
     }
 
@@ -168,13 +178,38 @@ const EditListingPage: React.FC = () => {
       )}
 
       {/* Form */}
-      <ListingForm
-        cancelLabel="Cancel"
-        initialValues={listingToFormData(listing)}
-        onCancel={() => navigate({ to: "/me/listings" })}
-        onSubmit={handleSubmit}
-        submitLabel="Save Changes"
-      />
+      <div className="space-y-8">
+        <ListingForm
+          cancelLabel={t("common.cancel", "Cancel")}
+          initialValues={listingToFormData(listing)}
+          onCancel={() => navigate({ to: "/me/listings" })}
+          onSubmit={handleSubmit}
+          submitLabel={t("common.saveChanges", "Save Changes")}
+        />
+
+        {/* Offers Section */}
+        {listing.status === "for_sale" && (
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                {t("listings.offers.title", "Offers from Buyers")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <OffersList
+                askingPrice={listing.sale?.price}
+                currency={listing.sale?.currency || undefined}
+                listingId={id}
+              />
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Transfer Status Section */}
+        {listing.status === "pending_transfer" && currentUser && (
+          <TransferStatus listingId={id} userId={currentUser.id} />
+        )}
+      </div>
     </PageLayout>
   );
 };

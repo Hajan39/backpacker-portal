@@ -109,7 +109,10 @@ export class FeedbackService {
       return data as Feedback[];
     } catch (error) {
       // If it's a network error, provide more context
-      if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
+      if (
+        error instanceof TypeError &&
+        error.message.includes("Failed to fetch")
+      ) {
         throw new Error(
           "Failed to fetch feedback list: Network error. Please check your internet connection and Supabase configuration."
         );
@@ -168,53 +171,193 @@ export class FeedbackService {
 
   /**
    * Add comment to feedback
-   * Note: Comments functionality requires additional table structure
-   * This is a placeholder for future implementation
    */
   async addComment(
-    _feedbackId: string,
-    _comment: { text: string; userId: string; userName: string }
-  ): Promise<void> {
-    console.warn(
-      "Comments functionality not yet implemented in Supabase migration"
-    );
-    return;
+    feedbackId: string,
+    comment: { text: string; userId: string }
+  ): Promise<{ id: string }> {
+    const { data, error } = await supabase
+      .from("feedback_comments")
+      .insert({
+        feedback_id: feedbackId,
+        user_id: comment.userId,
+        text: comment.text,
+      })
+      .select()
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to add comment: ${error.message}`);
+    }
+
+    return { id: data.id };
   }
 
   /**
    * Remove comment from feedback
-   * Note: Comments functionality requires additional table structure
-   * This is a placeholder for future implementation
    */
-  async removeComment(_feedbackId: string, _commentId: string): Promise<void> {
-    console.warn(
-      "Comments functionality not yet implemented in Supabase migration"
-    );
-    return;
+  async removeComment(feedbackId: string, commentId: string): Promise<void> {
+    const { error } = await supabase
+      .from("feedback_comments")
+      .delete()
+      .eq("id", commentId)
+      .eq("feedback_id", feedbackId);
+
+    if (error) {
+      throw new Error(`Failed to remove comment: ${error.message}`);
+    }
+  }
+
+  /**
+   * Get comments for feedback
+   */
+  async getComments(feedbackId: string): Promise<
+    Array<{
+      id: string;
+      feedback_id: string;
+      text: string;
+      user_id: string;
+      created_at: string | null;
+      updated_at: string | null;
+    }>
+  > {
+    const { data, error } = await supabase
+      .from("feedback_comments")
+      .select("*")
+      .eq("feedback_id", feedbackId)
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      throw new Error(`Failed to fetch comments: ${error.message}`);
+    }
+
+    return data || [];
   }
 
   /**
    * Upvote feedback
-   * Note: Upvotes functionality requires additional table structure
-   * This is a placeholder for future implementation
+   * If user already downvoted, changes vote to upvote
+   * If user already upvoted, removes the vote
    */
-  async upvoteFeedback(_id: string): Promise<void> {
-    console.warn(
-      "Upvotes functionality not yet implemented in Supabase migration"
-    );
-    return;
+  async upvoteFeedback(feedbackId: string, userId: string): Promise<void> {
+    // Check if user already voted
+    const { data: existingVote } = await supabase
+      .from("feedback_votes")
+      .select("*")
+      .eq("feedback_id", feedbackId)
+      .eq("user_id", userId)
+      .single();
+
+    if (existingVote) {
+      if (existingVote.vote_type === "upvote") {
+        // Remove upvote (toggle off)
+        await supabase
+          .from("feedback_votes")
+          .delete()
+          .eq("id", existingVote.id);
+      } else {
+        // Change downvote to upvote
+        await supabase
+          .from("feedback_votes")
+          .update({ vote_type: "upvote" })
+          .eq("id", existingVote.id);
+      }
+    } else {
+      // Add new upvote
+      const { error } = await supabase.from("feedback_votes").insert({
+        feedback_id: feedbackId,
+        user_id: userId,
+        vote_type: "upvote",
+      });
+
+      if (error) {
+        throw new Error(`Failed to upvote feedback: ${error.message}`);
+      }
+    }
   }
 
   /**
    * Downvote feedback
-   * Note: Downvotes functionality requires additional table structure
-   * This is a placeholder for future implementation
+   * If user already upvoted, changes vote to downvote
+   * If user already downvoted, removes the vote
    */
-  async downvoteFeedback(_id: string): Promise<void> {
-    console.warn(
-      "Downvotes functionality not yet implemented in Supabase migration"
-    );
-    return;
+  async downvoteFeedback(feedbackId: string, userId: string): Promise<void> {
+    // Check if user already voted
+    const { data: existingVote } = await supabase
+      .from("feedback_votes")
+      .select("*")
+      .eq("feedback_id", feedbackId)
+      .eq("user_id", userId)
+      .single();
+
+    if (existingVote) {
+      if (existingVote.vote_type === "downvote") {
+        // Remove downvote (toggle off)
+        await supabase
+          .from("feedback_votes")
+          .delete()
+          .eq("id", existingVote.id);
+      } else {
+        // Change upvote to downvote
+        await supabase
+          .from("feedback_votes")
+          .update({ vote_type: "downvote" })
+          .eq("id", existingVote.id);
+      }
+    } else {
+      // Add new downvote
+      const { error } = await supabase.from("feedback_votes").insert({
+        feedback_id: feedbackId,
+        user_id: userId,
+        vote_type: "downvote",
+      });
+
+      if (error) {
+        throw new Error(`Failed to downvote feedback: ${error.message}`);
+      }
+    }
+  }
+
+  /**
+   * Get vote counts for feedback
+   */
+  async getVoteCounts(
+    feedbackId: string
+  ): Promise<{ upvotes: number; downvotes: number }> {
+    const { data, error } = await supabase
+      .from("feedback_votes")
+      .select("vote_type")
+      .eq("feedback_id", feedbackId);
+
+    if (error) {
+      throw new Error(`Failed to fetch vote counts: ${error.message}`);
+    }
+
+    const upvotes = data.filter(
+      (v: { vote_type: string }) => v.vote_type === "upvote"
+    ).length;
+    const downvotes = data.filter(
+      (v: { vote_type: string }) => v.vote_type === "downvote"
+    ).length;
+
+    return { upvotes, downvotes };
+  }
+
+  /**
+   * Get user's vote for feedback
+   */
+  async getUserVote(
+    feedbackId: string,
+    userId: string
+  ): Promise<"upvote" | "downvote" | null> {
+    const { data } = await supabase
+      .from("feedback_votes")
+      .select("vote_type")
+      .eq("feedback_id", feedbackId)
+      .eq("user_id", userId)
+      .single();
+
+    return data ? (data.vote_type as "upvote" | "downvote") : null;
   }
 
   /**
@@ -273,25 +416,25 @@ export class FeedbackService {
 
     for (const item of data) {
       if (item.type && stats.byType[item.type as FeedbackType] !== undefined) {
-        stats.byType[item.type as FeedbackType]++;
+        stats.byType[item.type as FeedbackType] += 1;
       }
       if (
         item.category &&
         stats.byCategory[item.category as FeedbackCategory] !== undefined
       ) {
-        stats.byCategory[item.category as FeedbackCategory]++;
+        stats.byCategory[item.category as FeedbackCategory] += 1;
       }
       if (
         item.priority &&
         stats.byPriority[item.priority as FeedbackPriority] !== undefined
       ) {
-        stats.byPriority[item.priority as FeedbackPriority]++;
+        stats.byPriority[item.priority as FeedbackPriority] += 1;
       }
       if (
         item.status &&
         stats.byStatus[item.status as FeedbackStatus] !== undefined
       ) {
-        stats.byStatus[item.status as FeedbackStatus]++;
+        stats.byStatus[item.status as FeedbackStatus] += 1;
       }
     }
 
