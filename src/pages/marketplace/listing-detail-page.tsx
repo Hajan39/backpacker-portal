@@ -14,12 +14,15 @@ import { LocationsMap } from "@/components/maps/locations-map";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useMessages } from "@/contexts/messages/messages-context";
 import { getListingWithOwner } from "@/services/listings/listings-service";
 import type { ListingWithOwner } from "@/types/listings";
+import type { CreateConversationData } from "@/types/messages";
 
 const ListingDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const { openOrStartConversation } = useMessages();
   const { listingId } = useParams({ from: "/marketplace/listings/$listingId" });
   const [listing, setListing] = useState<ListingWithOwner | null>(null);
   const [loading, setLoading] = useState(true);
@@ -69,17 +72,23 @@ const ListingDetailPage: React.FC = () => {
   const isOwner = currentUser?.id === listing.owner_id;
   const isForSale = listing.status === "for_sale";
 
-  const handleContactSeller = () => {
-    // Navigate to messages with pre-filled conversation
-    navigate({
-      to: "/me/messages",
-      search: {
-        new: true,
-        recipientId: listing.owner_id,
-        topicId: listing.id,
-        topicType: "listing",
-      },
-    });
+  const handleContactSeller = async (): Promise<void> => {
+    if (!currentUser) {
+      return;
+    }
+    if (!listing) {
+      return;
+    }
+
+    const data: CreateConversationData = {
+      type: "LISTING",
+      topic_ref_type: "LISTING",
+      topic_ref_id: listing.id,
+      participant_ids: [listing.owner_id],
+    };
+
+    const convId = await openOrStartConversation(data);
+    await navigate({ to: "/me/messages", search: { convId } });
   };
 
   return (
@@ -204,23 +213,22 @@ const ListingDetailPage: React.FC = () => {
               </div>
 
               {/* Map */}
-              {listing.locations &&
-                listing.locations.some(
-                  (loc) => loc.latitude !== null && loc.longitude !== null
-                ) && (
-                  <div className="mt-4">
-                    <LocationsMap
-                      height="400px"
-                      locations={listing.locations.map((loc, idx) => ({
-                        cityName: loc.city || "",
-                        countryName: loc.country || "",
-                        latitude: loc.latitude || null,
-                        longitude: loc.longitude || null,
-                        isPrimary: loc.is_primary || idx === 0,
-                      }))}
-                    />
-                  </div>
-                )}
+              {listing.locations?.some(
+                (loc) => loc.latitude !== null && loc.longitude !== null
+              ) && (
+                <div className="mt-4">
+                  <LocationsMap
+                    height="400px"
+                    locations={listing.locations.map((loc, idx) => ({
+                      cityName: loc.city || "",
+                      countryName: loc.country || "",
+                      latitude: loc.latitude || null,
+                      longitude: loc.longitude || null,
+                      isPrimary: loc.is_primary || idx === 0,
+                    }))}
+                  />
+                </div>
+              )}
             </div>
           )}
 
@@ -275,8 +283,8 @@ const ListingDetailPage: React.FC = () => {
                   <div className="mt-4">
                     <span className="text-gray-500 text-sm">Equipment</span>
                     <div className="mt-2 flex flex-wrap gap-2">
-                      {listing.vehicle_details.equipment.map((item, idx) => (
-                        <Badge key={idx} variant="secondary">
+                      {listing.vehicle_details.equipment.map((item) => (
+                        <Badge key={item} variant="secondary">
                           {item}
                         </Badge>
                       ))}

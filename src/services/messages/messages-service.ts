@@ -201,6 +201,22 @@ export const MessagesService = {
       throw new Error(`Failed to send message: ${messageError.message}`);
     }
 
+    // Get conversation to determine participants
+    const { data: conversation, error: convError } = await supabase
+      .from("conversations")
+      .select("participant_ids")
+      .eq("id", conversationId)
+      .single();
+
+    if (convError) {
+      throw new Error(`Failed to fetch conversation: ${convError.message}`);
+    }
+
+    // Set unread_by to all participants except sender
+    const unreadBy = conversation.participant_ids.filter(
+      (id) => id !== currentUser.id
+    );
+
     // Update conversation with last message info
     const { error: updateError } = await supabase
       .from("conversations")
@@ -208,7 +224,7 @@ export const MessagesService = {
         last_message: data.text,
         last_message_sender_id: currentUser.id,
         last_message_at: new Date().toISOString(),
-        unread_by: [], // Will be updated based on conversation participants
+        unread_by: unreadBy,
       })
       .eq("id", conversationId);
 

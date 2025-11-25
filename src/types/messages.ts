@@ -1,9 +1,11 @@
 import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
-export type ConversationType = "USER" | "JOB" | "VEHICLE";
+export type ConversationType = "USER" | "JOB" | "LISTING";
+
+export type TopicRefType = "JOB" | "LISTING";
 
 export type TopicRef = {
-  type: "JOB" | "VEHICLE";
+  type: TopicRefType;
   id: string;
 };
 

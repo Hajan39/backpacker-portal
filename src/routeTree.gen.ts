@@ -23,6 +23,7 @@ import { Route as MeProfileRouteImport } from './routes/me/profile'
 import { Route as MeNotificationsRouteImport } from './routes/me/notifications'
 import { Route as MeListingsRouteImport } from './routes/me/listings'
 import { Route as MeJobsRouteImport } from './routes/me/jobs'
+import { Route as MeApplicationsRouteImport } from './routes/me/applications'
 import { Route as MarketplaceListingsRouteImport } from './routes/marketplace/listings'
 import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
 import { Route as CommunityUidRouteImport } from './routes/community.$uid'
@@ -228,6 +229,11 @@ const MeJobsRoute = MeJobsRouteImport.update({
   path: '/me/jobs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeApplicationsRoute = MeApplicationsRouteImport.update({
+  id: '/me/applications',
+  path: '/me/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketplaceListingsRoute = MarketplaceListingsRouteImport.update({
   id: '/listings',
   path: '/listings',
@@ -341,6 +347,7 @@ export interface FileRoutesByFullPath {
   '/community/$uid': typeof CommunityUidRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
+  '/me/applications': typeof MeApplicationsRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
   '/me/notifications': typeof MeNotificationsRoute
@@ -386,6 +393,7 @@ export interface FileRoutesByTo {
   '/feedback': typeof FeedbackLazyRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/community/$uid': typeof CommunityUidRoute
+  '/me/applications': typeof MeApplicationsRoute
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
@@ -433,6 +441,7 @@ export interface FileRoutesById {
   '/community/$uid': typeof CommunityUidRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
+  '/me/applications': typeof MeApplicationsRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
   '/me/notifications': typeof MeNotificationsRoute
@@ -484,6 +493,7 @@ export interface FileRouteTypes {
     | '/community/$uid'
     | '/marketplace/jobs'
     | '/marketplace/listings'
+    | '/me/applications'
     | '/me/jobs'
     | '/me/listings'
     | '/me/notifications'
@@ -529,6 +539,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/auth/callback'
     | '/community/$uid'
+    | '/me/applications'
     | '/me/notifications'
     | '/me/profile'
     | '/me/settings'
@@ -575,6 +586,7 @@ export interface FileRouteTypes {
     | '/community/$uid'
     | '/marketplace/jobs'
     | '/marketplace/listings'
+    | '/me/applications'
     | '/me/jobs'
     | '/me/listings'
     | '/me/notifications'
@@ -622,6 +634,7 @@ export interface RootRouteChildren {
   FaqLazyRoute: typeof FaqLazyRoute
   FeedbackLazyRoute: typeof FeedbackLazyRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
+  MeApplicationsRoute: typeof MeApplicationsRoute
   MeJobsRoute: typeof MeJobsRouteWithChildren
   MeListingsRoute: typeof MeListingsRouteWithChildren
   MeNotificationsRoute: typeof MeNotificationsRoute
@@ -858,6 +871,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MeJobsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/me/applications': {
+      id: '/me/applications'
+      path: '/me/applications'
+      fullPath: '/me/applications'
+      preLoaderRoute: typeof MeApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marketplace/listings': {
       id: '/marketplace/listings'
       path: '/listings'
@@ -1089,6 +1109,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqLazyRoute: FaqLazyRoute,
   FeedbackLazyRoute: FeedbackLazyRoute,
   AuthCallbackRoute: AuthCallbackRoute,
+  MeApplicationsRoute: MeApplicationsRoute,
   MeJobsRoute: MeJobsRouteWithChildren,
   MeListingsRoute: MeListingsRouteWithChildren,
   MeNotificationsRoute: MeNotificationsRoute,
