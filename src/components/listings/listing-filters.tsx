@@ -13,10 +13,10 @@ import {
   SelectValue,
 } from "../ui/select";
 
-interface ListingFiltersComponentProps {
+type ListingFiltersComponentProps = {
   filters: ListingFilters;
   onFiltersChange: (filters: ListingFilters) => void;
-}
+};
 
 export function ListingFiltersComponent({
   filters,

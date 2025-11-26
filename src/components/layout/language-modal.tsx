@@ -4,19 +4,19 @@ import type React from "react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-interface LanguageModalProps {
+type LanguageModalProps = {
   isOpen: boolean;
   onClose: () => void;
   currentLanguage: string;
   onLanguageChange: (language: string) => void;
-}
+};
 
-interface Language {
+type Language = {
   code: string;
   name: string;
   flag: string;
   nativeName: string;
-}
+};
 
 const languages: Language[] = [
   {
@@ -120,8 +120,12 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
 
   // Calculate number of columns based on number of languages
   const getColumnsCount = (languageCount: number): number => {
-    if (languageCount <= 4) return 1;
-    if (languageCount <= 8) return 2;
+    if (languageCount <= 4) {
+      return 1;
+    }
+    if (languageCount <= 8) {
+      return 2;
+    }
     return 3;
   };
 
@@ -132,7 +136,20 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
     onClose();
   };
 
-  if (!isOpen) return null;
+  if (!isOpen) {
+    return null;
+  }
+
+  // Get grid class based on columns count
+  const getGridClass = () => {
+    if (columnsCount === 1) {
+      return "grid-cols-1";
+    }
+    if (columnsCount === 2) {
+      return "grid-cols-1 sm:grid-cols-2";
+    }
+    return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
@@ -163,15 +180,7 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
         </div>
 
         {/* Language Grid */}
-        <div
-          className={`grid gap-4 ${
-            columnsCount === 1
-              ? "grid-cols-1"
-              : columnsCount === 2
-                ? "grid-cols-1 sm:grid-cols-2"
-                : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-          }`}
-        >
+        <div className={`grid gap-4 ${getGridClass()}`}>
           {languages.map((language) => (
             <button
               aria-pressed={currentLanguage === language.code}
@@ -182,6 +191,7 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
               }`}
               key={language.code}
               onClick={() => handleLanguageSelect(language.code)}
+              type="button"
             >
               <span
                 aria-label={`${language.name} flag`}

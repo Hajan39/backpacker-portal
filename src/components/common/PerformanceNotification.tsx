@@ -19,23 +19,35 @@ export const PerformanceNotification: React.FC = () => {
 
     // Monitor connection speed
     if ("connection" in navigator) {
-      const connection = (navigator as any).connection;
-      const handleConnectionChange = () => {
-        const slow =
-          connection.effectiveType === "slow-2g" ||
-          connection.effectiveType === "2g" ||
-          connection.downlink < 1;
-        setSlowConnection(slow);
-      };
+      const connection = (
+        navigator as Navigator & {
+          connection?: {
+            effectiveType?: string;
+            downlink?: number;
+            addEventListener: (event: string, handler: () => void) => void;
+            removeEventListener: (event: string, handler: () => void) => void;
+          };
+        }
+      ).connection;
 
-      connection.addEventListener("change", handleConnectionChange);
-      handleConnectionChange();
+      if (connection) {
+        const handleConnectionChange = () => {
+          const slow =
+            connection.effectiveType === "slow-2g" ||
+            connection.effectiveType === "2g" ||
+            (connection.downlink !== undefined && connection.downlink < 1);
+          setSlowConnection(slow);
+        };
 
-      return () => {
-        window.removeEventListener("online", handleOnline);
-        window.removeEventListener("offline", handleOffline);
-        connection.removeEventListener("change", handleConnectionChange);
-      };
+        connection.addEventListener("change", handleConnectionChange);
+        handleConnectionChange();
+
+        return () => {
+          window.removeEventListener("online", handleOnline);
+          window.removeEventListener("offline", handleOffline);
+          connection.removeEventListener("change", handleConnectionChange);
+        };
+      }
     }
 
     return () => {

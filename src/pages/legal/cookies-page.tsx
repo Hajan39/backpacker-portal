@@ -1,7 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Badge } from "@ui/badge";
 import { Button } from "@ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
 import {
   BarChart3,
   CheckCircle,
@@ -13,6 +12,9 @@ import {
   Target,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { ContentCard } from "@/components/common/content-card";
+import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
 import { generateId } from "@/utils/utils";
 import { CookiesPageSEO } from "../../components/seo/seo-wrapper";
 
@@ -24,7 +26,7 @@ const CookiesPage: React.FC = () => {
 
   const cookieTypes = [
     {
-      icon: <CheckCircle className="h-6 w-6 text-green-600" />,
+      icon: <CheckCircle className="h-6 w-6 text-amber-600" />,
       title: t("cookies.types.essential.title"),
       description: t("cookies.types.essential.description"),
       examples: [
@@ -33,11 +35,11 @@ const CookiesPage: React.FC = () => {
         t("cookies.types.essential.examples.preferences"),
       ],
       duration: t("cookies.types.essential.duration"),
-      color: "bg-green-50 border-green-200",
+      color: "bg-amber-50 border-amber-200",
       required: true,
     },
     {
-      icon: <BarChart3 className="h-6 w-6 text-blue-600" />,
+      icon: <BarChart3 className="h-6 w-6 text-slate-600" />,
       title: t("cookies.types.analytics.title"),
       description: t("cookies.types.analytics.description"),
       examples: [
@@ -46,11 +48,11 @@ const CookiesPage: React.FC = () => {
         t("cookies.types.analytics.examples.behavior"),
       ],
       duration: t("cookies.types.analytics.duration"),
-      color: "bg-blue-50 border-blue-200",
+      color: "bg-slate-50 border-slate-200",
       required: false,
     },
     {
-      icon: <Target className="h-6 w-6 text-purple-600" />,
+      icon: <Target className="h-6 w-6 text-slate-600" />,
       title: t("cookies.types.marketing.title"),
       description: t("cookies.types.marketing.description"),
       examples: [
@@ -59,7 +61,7 @@ const CookiesPage: React.FC = () => {
         t("cookies.types.marketing.examples.tracking"),
       ],
       duration: t("cookies.types.marketing.duration"),
-      color: "bg-purple-50 border-purple-200",
+      color: "bg-slate-50 border-slate-200",
       required: false,
     },
   ];
@@ -115,51 +117,48 @@ const CookiesPage: React.FC = () => {
   return (
     <CookiesPageSEO>
       <div className="min-h-screen bg-gray-50">
-        {/* Hero Section */}
-        <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-          <div className="container mx-auto px-4 py-16">
-            <div className="mx-auto max-w-4xl text-center">
-              <Badge
-                className="mb-4 bg-white text-primary-800"
-                variant="secondary"
-              >
-                {t("cookies.hero.badge")}
-              </Badge>
-              <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t("cookies.hero.title")}
-              </h1>
-              <p className="text-primary-100 text-xl md:text-2xl">
+        <DarkHeroSection
+          animatedIcons={[
+            {
+              Icon: Cookie,
+              position: "top-20 left-10",
+              animationClass: "animate-bounce",
+            },
+            {
+              Icon: Globe,
+              position: "top-32 right-20",
+              animationClass: "animate-pulse delay-300",
+            },
+          ]}
+          badge={t("cookies.hero.badge")}
+          description={
+            <>
+              <p className="text-slate-100 text-xl md:text-2xl">
                 {t("cookies.hero.subtitle")}
               </p>
-              <div className="mt-6 text-primary-200">
+              <div className="mt-6 text-slate-200">
                 {t("cookies.hero.lastUpdated")}: {lastUpdated}
               </div>
-            </div>
-          </div>
-        </div>
+            </>
+          }
+          title={t("cookies.hero.title")}
+        />
 
         <div className="container mx-auto px-4 py-16">
           {/* Introduction */}
-          <div className="mx-auto mb-16 max-w-4xl">
-            <Card>
-              <CardContent className="p-8">
-                <div className="mb-6 flex items-start gap-4">
-                  <Cookie className="mt-1 h-8 w-8 text-primary-600" />
-                  <div>
-                    <h2 className="mb-4 font-bold text-2xl text-gray-900">
-                      {t("cookies.introduction.title")}
-                    </h2>
-                    <p className="mb-4 text-gray-600">
-                      {t("cookies.introduction.description")}
-                    </p>
-                    <p className="text-gray-600">
-                      {t("cookies.introduction.importance")}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <ContentCard
+            className="mb-16"
+            icon={Cookie}
+            maxWidth="4xl"
+            title={t("cookies.introduction.title")}
+          >
+            <p className="mb-4 text-gray-600">
+              {t("cookies.introduction.description")}
+            </p>
+            <p className="text-gray-600">
+              {t("cookies.introduction.importance")}
+            </p>
+          </ContentCard>
 
           {/* Cookie Types */}
           <div className="mx-auto mb-16 max-w-6xl">
@@ -168,11 +167,11 @@ const CookiesPage: React.FC = () => {
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
               {cookieTypes.map((type) => (
-                <Card
+                <div
                   className={`border-2 ${type.color}`}
                   key={`cookie-type-${generateId()}`}
                 >
-                  <CardHeader>
+                  <div className="border-slate-200 border-b p-6">
                     <div className="mb-4 flex items-center justify-between">
                       {type.icon}
                       {type.required && (
@@ -181,9 +180,11 @@ const CookiesPage: React.FC = () => {
                         </Badge>
                       )}
                     </div>
-                    <CardTitle className="text-lg">{type.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
+                    <h3 className="font-bold text-slate-800 text-xl">
+                      {type.title}
+                    </h3>
+                  </div>
+                  <div className="p-6">
                     <p className="mb-4 text-gray-600 text-sm">
                       {type.description}
                     </p>
@@ -197,7 +198,7 @@ const CookiesPage: React.FC = () => {
                             className="flex items-start gap-2"
                             key={`example-${generateId()}`}
                           >
-                            <div className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gray-400" />
+                            <div className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gray-400" />
                             {example}
                           </li>
                         ))}
@@ -207,61 +208,53 @@ const CookiesPage: React.FC = () => {
                       <Clock className="h-4 w-4" />
                       {t("cookies.types.duration")}: {type.duration}
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
           {/* Cookie Management */}
-          <div className="mx-auto mb-16 max-w-4xl">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <Settings className="h-6 w-6 text-primary-600" />
-                  {t("cookies.management.title")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <p className="text-gray-700">
-                    {t("cookies.management.description")}
-                  </p>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-lg bg-blue-50 p-4">
-                      <h4 className="mb-2 font-semibold text-blue-900">
-                        {t("cookies.management.browser.title")}
-                      </h4>
-                      <p className="text-blue-700 text-sm">
-                        {t("cookies.management.browser.description")}
-                      </p>
-                    </div>
-                    <div className="rounded-lg bg-green-50 p-4">
-                      <h4 className="mb-2 font-semibold text-green-900">
-                        {t("cookies.management.platform.title")}
-                      </h4>
-                      <p className="text-green-700 text-sm">
-                        {t("cookies.management.platform.description")}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="pt-4 text-center">
-                    <Button onClick={manageCookies} size="lg">
-                      {t("cookies.management.button")}
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <ContentCard
+            className="mb-16"
+            icon={Settings}
+            maxWidth="4xl"
+            separateHeader
+            title={t("cookies.management.title")}
+          >
+            <div className="space-y-4">
+              <p className="text-gray-700">
+                {t("cookies.management.description")}
+              </p>
+              <TwoColumnInfoGrid
+                boxes={[
+                  {
+                    title: t("cookies.management.browser.title"),
+                    content: t("cookies.management.browser.description"),
+                    variant: "amber",
+                  },
+                  {
+                    title: t("cookies.management.platform.title"),
+                    content: t("cookies.management.platform.description"),
+                    variant: "slate",
+                  },
+                ]}
+              />
+              <div className="pt-4 text-center">
+                <Button onClick={manageCookies} size="lg">
+                  {t("cookies.management.button")}
+                </Button>
+              </div>
+            </div>
+          </ContentCard>
 
           {/* Detailed Cookie List */}
           <div className="mx-auto mb-16 max-w-6xl">
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
               {t("cookies.details.title")}
             </h2>
-            <Card>
-              <CardContent className="p-6">
+            <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
+              <div className="p-6">
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
@@ -318,66 +311,57 @@ const CookiesPage: React.FC = () => {
                     </tbody>
                   </table>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
 
           {/* Third-Party Cookies */}
-          <div className="mx-auto mb-16 max-w-4xl">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <Globe className="h-6 w-6 text-primary-600" />
-                  {t("cookies.thirdParty.title")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <p className="text-gray-700">
-                    {t("cookies.thirdParty.description")}
-                  </p>
-                  <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-4">
-                    <div className="flex items-start gap-3">
-                      <Info className="mt-0.5 h-5 w-5 text-yellow-600" />
-                      <div>
-                        <h4 className="mb-1 font-semibold text-yellow-900">
-                          {t("cookies.thirdParty.important")}
-                        </h4>
-                        <p className="text-sm text-yellow-700">
-                          {t("cookies.thirdParty.warning")}
-                        </p>
-                      </div>
-                    </div>
+          <ContentCard
+            className="mb-16"
+            icon={Globe}
+            maxWidth="4xl"
+            separateHeader
+            title={t("cookies.thirdParty.title")}
+          >
+            <div className="space-y-4">
+              <p className="text-gray-700">
+                {t("cookies.thirdParty.description")}
+              </p>
+              <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+                <div className="flex items-start gap-3">
+                  <Info className="mt-0.5 h-5 w-5 text-amber-600" />
+                  <div>
+                    <h4 className="mb-1 font-semibold text-amber-900">
+                      {t("cookies.thirdParty.important")}
+                    </h4>
+                    <p className="text-amber-700 text-sm">
+                      {t("cookies.thirdParty.warning")}
+                    </p>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
+              </div>
+            </div>
+          </ContentCard>
 
           {/* Contact Information */}
-          <div className="mx-auto max-w-4xl">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-2xl">
-                  {t("cookies.contact.title")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="mb-6 text-gray-700">
-                  {t("cookies.contact.description")}
-                </p>
-                <div className="text-center">
-                  <Button
-                    onClick={handleContactSupport}
-                    size="lg"
-                    variant="outline"
-                  >
-                    {t("cookies.contact.button")}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <ContentCard
+            maxWidth="4xl"
+            separateHeader
+            title={t("cookies.contact.title")}
+          >
+            <p className="mb-6 text-gray-700">
+              {t("cookies.contact.description")}
+            </p>
+            <div className="text-center">
+              <Button
+                onClick={handleContactSupport}
+                size="lg"
+                variant="outline"
+              >
+                {t("cookies.contact.button")}
+              </Button>
+            </div>
+          </ContentCard>
         </div>
       </div>
     </CookiesPageSEO>

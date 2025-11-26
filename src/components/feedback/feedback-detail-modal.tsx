@@ -3,8 +3,6 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import type { FeedbackWithDetails } from "../../types/feedback";
 import Modal from "../ui/modal";
-import { FeedbackComments } from "./feedback-comments";
-import { FeedbackVotes } from "./feedback-votes";
 
 type FeedbackDetailModalProps = {
   feedback: FeedbackWithDetails | null;
@@ -220,18 +218,17 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
           </div>
         )}
 
-        {/* Voting */}
-        <div className="border-gray-200 border-t pt-4">
-          <FeedbackVotes feedbackId={feedback.id} />
-        </div>
-
-        {/* Comments */}
-        <div className="border-gray-200 border-t pt-4">
-          <FeedbackComments feedbackId={feedback.id} />
-        </div>
-
-        {/* Metadata */}
-        <div className="border-gray-200 border-t pt-4 text-gray-500 text-sm">
+        {/* Stats */}
+        <div className="flex items-center gap-6 border-gray-200 border-t pt-4 text-gray-500 text-sm">
+          <div className="flex items-center gap-1">
+            <span>👍 {feedback.upvotes || 0}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <span>👎 {feedback.downvotes || 0}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <span>💬 {feedback.comments?.length || 0}</span>
+          </div>
           <div>
             {t("feedback.submittedBy", "Submitted by")}{" "}
             {feedback.userName || t("feedback.anonymous", "Anonymous")}

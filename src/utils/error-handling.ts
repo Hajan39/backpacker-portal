@@ -128,11 +128,11 @@ export function createSuccessResponse<T>(
 /**
  * Validation error type
  */
-export interface ValidationError {
+export type ValidationError = {
   field: string;
   message: string;
   code?: string;
-}
+};
 
 /**
  * Create validation error response
@@ -164,12 +164,12 @@ export function isValidationErrorResponse(response: any): response is {
 /**
  * API error response type
  */
-export interface ApiErrorResponse {
+export type ApiErrorResponse = {
   success: false;
   error: string;
   statusCode?: number;
   details?: Record<string, any>;
-}
+};
 
 /**
  * Type guard for API errors

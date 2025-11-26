@@ -6,10 +6,10 @@ import type * as React from "react";
  * Replaces duplicate layout files with identical content
  */
 
-interface SectionLayoutProps {
+type SectionLayoutProps = {
   className?: string;
   children?: React.ReactNode;
-}
+};
 
 export const SectionLayout: React.FC<SectionLayoutProps> = ({
   className = "",

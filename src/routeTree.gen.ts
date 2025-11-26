@@ -12,6 +12,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as SplatRouteImport } from './routes/$splat'
 import { Route as TravelIndexRouteImport } from './routes/travel/index'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
@@ -37,9 +38,7 @@ import { Route as MarketplaceListingsListingIdRouteImport } from './routes/marke
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
 
 const UserRouteImport = createFileRoute('/user')()
-const FeedbackLazyRouteImport = createFileRoute('/feedback')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
-const ContactLazyRouteImport = createFileRoute('/contact')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const IndexLazyRouteImport = createFileRoute('/')()
 const TravelLogsIndexLazyRouteImport = createFileRoute('/travel-logs/')()
@@ -73,21 +72,11 @@ const UserRoute = UserRouteImport.update({
   path: '/user',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FeedbackLazyRoute = FeedbackLazyRouteImport.update({
-  id: '/feedback',
-  path: '/feedback',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/feedback.lazy').then((d) => d.Route))
 const FaqLazyRoute = FaqLazyRouteImport.update({
   id: '/faq',
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/faq.lazy').then((d) => d.Route))
-const ContactLazyRoute = ContactLazyRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/contact.lazy').then((d) => d.Route))
 const CommunityLazyRoute = CommunityLazyRouteImport.update({
   id: '/community',
   path: '/community',
@@ -96,6 +85,11 @@ const CommunityLazyRoute = CommunityLazyRouteImport.update({
 const MarketplaceRoute = MarketplaceRouteImport.update({
   id: '/marketplace',
   path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplatRoute = SplatRouteImport.update({
@@ -338,11 +332,10 @@ const MarketplaceJobsJobIdRoute = MarketplaceJobsJobIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
   '/$splat': typeof SplatRoute
+  '/feedback': typeof FeedbackRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/community': typeof CommunityLazyRouteWithChildren
-  '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
-  '/feedback': typeof FeedbackLazyRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/community/$uid': typeof CommunityUidRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
@@ -387,10 +380,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
   '/$splat': typeof SplatRoute
+  '/feedback': typeof FeedbackRoute
   '/community': typeof CommunityLazyRouteWithChildren
-  '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
-  '/feedback': typeof FeedbackLazyRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/community/$uid': typeof CommunityUidRoute
   '/me/applications': typeof MeApplicationsRoute
@@ -432,11 +424,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexLazyRoute
   '/$splat': typeof SplatRoute
+  '/feedback': typeof FeedbackRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/community': typeof CommunityLazyRouteWithChildren
-  '/contact': typeof ContactLazyRoute
   '/faq': typeof FaqLazyRoute
-  '/feedback': typeof FeedbackLazyRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/community/$uid': typeof CommunityUidRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
@@ -484,11 +475,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$splat'
+    | '/feedback'
     | '/marketplace'
     | '/community'
-    | '/contact'
     | '/faq'
-    | '/feedback'
     | '/auth/callback'
     | '/community/$uid'
     | '/marketplace/jobs'
@@ -533,10 +523,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$splat'
-    | '/community'
-    | '/contact'
-    | '/faq'
     | '/feedback'
+    | '/community'
+    | '/faq'
     | '/auth/callback'
     | '/community/$uid'
     | '/me/applications'
@@ -577,11 +566,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$splat'
+    | '/feedback'
     | '/marketplace'
     | '/community'
-    | '/contact'
     | '/faq'
-    | '/feedback'
     | '/auth/callback'
     | '/community/$uid'
     | '/marketplace/jobs'
@@ -628,11 +616,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
   SplatRoute: typeof SplatRoute
+  FeedbackRoute: typeof FeedbackRoute
   MarketplaceRoute: typeof MarketplaceRouteWithChildren
   CommunityLazyRoute: typeof CommunityLazyRouteWithChildren
-  ContactLazyRoute: typeof ContactLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
-  FeedbackLazyRoute: typeof FeedbackLazyRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   MeApplicationsRoute: typeof MeApplicationsRoute
   MeJobsRoute: typeof MeJobsRouteWithChildren
@@ -668,25 +655,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/feedback': {
-      id: '/feedback'
-      path: '/feedback'
-      fullPath: '/feedback'
-      preLoaderRoute: typeof FeedbackLazyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/faq': {
       id: '/faq'
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqLazyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -701,6 +674,13 @@ declare module '@tanstack/react-router' {
       path: '/marketplace'
       fullPath: '/marketplace'
       preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$splat': {
@@ -1103,11 +1083,10 @@ const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
   SplatRoute: SplatRoute,
+  FeedbackRoute: FeedbackRoute,
   MarketplaceRoute: MarketplaceRouteWithChildren,
   CommunityLazyRoute: CommunityLazyRouteWithChildren,
-  ContactLazyRoute: ContactLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
-  FeedbackLazyRoute: FeedbackLazyRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   MeApplicationsRoute: MeApplicationsRoute,
   MeJobsRoute: MeJobsRouteWithChildren,

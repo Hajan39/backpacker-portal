@@ -8,6 +8,7 @@ import icon from "leaflet/dist/images/marker-icon.png";
 import iconRetina from "leaflet/dist/images/marker-icon-2x.png";
 import iconShadow from "leaflet/dist/images/marker-shadow.png";
 import { MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ListingWithDetails } from "@/types/listings";
@@ -62,13 +63,13 @@ function MapBounds({
 
     if (validListings.length === 1) {
       const listing = validListings[0];
-      const loc = listing.primary_location!;
-      map.setView([loc.latitude!, loc.longitude!], 10);
+      const loc = listing.primary_location || { latitude: 0, longitude: 0 };
+      map.setView([loc.latitude, loc.longitude], 10);
     } else {
       const bounds = L.latLngBounds(
         validListings.map((listing) => {
-          const loc = listing.primary_location!;
-          return [loc.latitude!, loc.longitude!] as [number, number];
+          const loc = listing.primary_location || { latitude: 0, longitude: 0 };
+          return [loc.latitude, loc.longitude] as [number, number];
         })
       );
       map.fitBounds(bounds, { padding: [20, 20] });
@@ -105,6 +106,7 @@ export function ListingsMap({
   selectedListingId,
 }: ListingsMapProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   // Get valid listings with primary location coordinates
   // Using only primary location to avoid map clutter
@@ -127,7 +129,7 @@ export function ListingsMap({
         style={{ height }}
       >
         <p className="text-muted-foreground text-sm">
-          No listings with location data available
+          {t("marketplace.map.noListingsWithLocation")}
         </p>
       </div>
     );
@@ -138,11 +140,11 @@ export function ListingsMap({
     validListings.length > 0
       ? [
           validListings.reduce(
-            (sum, listing) => sum + listing.primary_location!.latitude!,
+            (sum, listing) => sum + (listing.primary_location?.latitude || 0),
             0
           ) / validListings.length,
           validListings.reduce(
-            (sum, listing) => sum + listing.primary_location!.longitude!,
+            (sum, listing) => sum + (listing.primary_location?.longitude || 0),
             0
           ) / validListings.length,
         ]
@@ -165,8 +167,10 @@ export function ListingsMap({
         />
         <MapBounds listings={validListings} onBoundsChange={onBoundsChange} />
         {validListings.map((listing) => {
-          const loc = listing.primary_location!;
-          if (loc.latitude === null || loc.longitude === null) return null;
+          const loc = listing.primary_location || { latitude: 0, longitude: 0 };
+          if (loc.latitude === undefined || loc.longitude === undefined) {
+            return null;
+          }
 
           // Create custom icon - blue for featured, gray for regular
           const isFeatured = listing.sale?.is_top;
@@ -205,7 +209,7 @@ export function ListingsMap({
             <Marker
               icon={customIcon}
               key={listing.id}
-              position={[loc.latitude, loc.longitude]}
+              position={[loc.latitude || 0, loc.longitude || 0]}
             >
               <Popup>
                 <Card className="w-64 border-0 p-0 shadow-none">
@@ -243,7 +247,7 @@ export function ListingsMap({
                       }
                       size="sm"
                     >
-                      View Details
+                      {t("marketplace.map.viewDetails")}
                     </Button>
                   </CardContent>
                 </Card>

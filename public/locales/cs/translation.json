@@ -42,7 +42,12 @@
     "notLoggedIn": "Nejste přihlášeni",
     "login": "Přihlášení",
     "register": "Registrace",
-    "registrationInfo": "Registrace je zdarma a trvá jen pár minut"
+    "registrationInfo": "Registrace je zdarma a trvá jen pár minut",
+    "callback": {
+      "completing": "Dokončování přihlášení...",
+      "error": "Přihlášení selhalo",
+      "redirecting": "Přesměrování na hlavní stránku za {seconds} sekund..."
+    }
   },
   "navigation": {
     "jobs": "Práce",
@@ -219,11 +224,6 @@
       },
       "cta": "Prozkoumat plány cest"
     },
-    "finalCta": {
-      "title": "Přidej se k cestovatelům, kteří sdílí víc než jen zážitky",
-      "subtitle": "Tvůj batoh, tvé cesty, tvá komunita.",
-      "button": "Zaregistruj se zdarma"
-    },
     "features": {
       "title": "Co umíme",
       "subtitle": "Hlavní funkce platformy",
@@ -377,7 +377,61 @@
     "create": "Vytvořit inzerát",
     "my": {
       "title": "Moje inzeráty",
-      "description": "Spravujte své položky a vozidla na tržišti"
+      "description": "Spravujte své položky a vozidla na tržišti",
+      "badge": "Vaše tržiště",
+      "empty": "Zatím nemáte žádné inzeráty. Vytvořte svůj první inzerát!"
+    },
+    "form": {
+      "basicInfo": "Základní informace",
+      "title": "Název",
+      "titlePlaceholder": "např. Toyota Camry 2015",
+      "category": "Kategorie",
+      "condition": "Stav",
+      "description": "Popis",
+      "descriptionPlaceholder": "Popište svou položku podrobně...",
+      "photos": "Fotografie",
+      "photosHint": "Můžete nahrát až 10 fotografií. Soubory budou nahrány po odeslání formuláře.",
+      "vehicleDetails": "Detaily vozidla",
+      "make": "Značka",
+      "makePlaceholder": "např. Toyota",
+      "model": "Model",
+      "modelPlaceholder": "např. Camry",
+      "year": "Rok",
+      "mileage": "Najeté km",
+      "vin": "VIN",
+      "inspectionValidUntil": "Platnost STK do",
+      "inspectionNotes": "Poznámky k STK",
+      "equipment": "Výbava",
+      "equipmentPlaceholder": "např. GPS, Střešní nosiče, atd. (Stiskněte Enter pro přidání)",
+      "locations": "Lokace",
+      "addLocation": "Přidat lokaci",
+      "primaryLocation": "Hlavní lokace",
+      "locationN": "Lokace {{n}}",
+      "searchLocation": "Hledat zemi nebo město...",
+      "mapPreview": "Náhled mapy",
+      "saleSettings": "Nastavení prodeje",
+      "listForSale": "Nabídnout tuto položku k prodeji na tržišti",
+      "price": "Cena",
+      "currency": "Měna",
+      "featureAsTop": "Zvýraznit jako top inzerát (prémiové umístění)"
+    },
+    "stats": {
+      "total": "Celkem",
+      "inInventory": "V inventáři",
+      "forSale": "Na prodej",
+      "sold": "Prodáno"
+    },
+    "delete": {
+      "title": "Smazat inzerát?",
+      "description": "Opravdu chcete smazat tento inzerát? Tuto akci nelze vrátit zpět.",
+      "success": "Inzerát byl úspěšně smazán",
+      "error": "Nepodařilo se smazat inzerát"
+    },
+    "deleteConfirm": "Smazat inzerát",
+    "deleteConfirmDesc": "Opravdu chcete smazat tento inzerát? Tuto akci nelze vrátit zpět.",
+    "offers": {
+      "title": "Nabídky od kupujících",
+      "empty": "Zatím žádné nabídky"
     },
     "filters": {
       "category": "Kategorie",
@@ -514,8 +568,10 @@
       "title": "Filtry"
     },
     "all": "Vše",
+    "add": "Přidat",
     "cancel": "Zrušit",
     "save": "Uložit",
+    "saveChanges": "Uložit změny",
     "edit": "Upravit",
     "delete": "Smazat",
     "loading": "Načítání...",
@@ -525,6 +581,7 @@
     "notProvided": "Neuvedeno",
     "error": "Chyba",
     "success": "Úspěch",
+    "loginRequired": "Pro zobrazení se prosím přihlaste",
     "notifications": {
       "title": "Notifikace",
       "markAllAsRead": "Označit jako přečtené",
@@ -589,7 +646,6 @@
     },
     "accommodationIncluded": "Ubytování zahrnuto",
     "createdAt": "Vytvořeno",
-    "apply": "Odpovědět na nabídku",
     "edit": "Upravit nabídku",
     "jobDescription": "Popis pozice",
     "tags": "Klíčová slova",
@@ -670,6 +726,20 @@
     "actions": {
       "apply": "Přihlásit se",
       "backToList": "Zpět na práce"
+    },
+    "apply": {
+      "coverLetter": "Motivační dopis",
+      "coverLetterPlaceholder": "Řekněte nám, proč vás tato pozice zajímá...",
+      "coverLetterHint": "Popište své zkušenosti, dovednosti a proč byste byli skvělí pro tuto pozici.",
+      "resumeUrl": "URL životopisu (volitelné)",
+      "resumeUrlHint": "Poskytněte odkaz na váš online životopis nebo portfolio (Google Drive, Dropbox, osobní webová stránka atd.)",
+      "submit": "Odeslat přihlášku",
+      "submitting": "Odesílám...",
+      "errors": {
+        "loginRequired": "Pro přihlášení na práci musíte být přihlášeni",
+        "coverLetterRequired": "Motivační dopis je povinný",
+        "failed": "Nepodařilo se přihlásit na práci"
+      }
     }
   },
   "vehicles": {
@@ -798,10 +868,9 @@
         "successMessage": "Kupující byl notifikován o převodu vozidla.",
         "errorTitle": "Chyba",
         "errorMessage": "Nepodařilo se iniciovat převod vozidla."
-      }
+      },
+      "button": "Převést vozidlo"
     },
-    "transfer": "Převést vozidlo",
-    "myVehicles": "Moje vozidla",
     "add": "Přidat vozidlo",
     "mileage": "Najeto",
     "listing": "Inzerát",
@@ -809,14 +878,10 @@
     "listForSale": "Vystavit na prodej",
     "publish": "Zveřejnit",
     "public": "Veřejné",
-    "listModal": {
-      "title": "Vystavit na prodej",
-      "hint": "Vytvoří inzerát s cenou a spustí proces prodeje.",
-      "confirm": "Vystavit"
-    },
     "myVehicles": {
       "empty": "Zatím nemáte žádná vozidla.",
-      "refreshError": "Chyba při obnovování dat:"
+      "refreshError": "Chyba při obnovování dat:",
+      "title": "Moje vozidla"
     },
     "confirmation": {
       "title": "Detail převodu vozidla",
@@ -1452,15 +1517,12 @@
     "contact": {
       "title": "Kontakt pro otázky ohledně ochrany osobních údajů",
       "description": "Máte-li jakékoliv otázky ohledně této politiky ochrany osobních údajů nebo chcete uplatnit svá práva, neváhejte nás kontaktovat:",
-      "email": {
-        "title": "Email"
-      },
+      "email": "Email",
       "emailValue": "privacy@backpackerportal.com",
       "address": "Adresa",
       "addressValue": "Praha, Česká republika",
-      "phone": {
-        "title": "Telefon"
-      }
+      "phone": "Telefon",
+      "phoneValue": "+420 123 456 789"
     },
     "introduction": {
       "title": "Úvod",

@@ -7,14 +7,14 @@ import type { UserProfile } from "../../types/user";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
 
-interface ReviewCardProps {
+type ReviewCardProps = {
   review: Review;
   showReviewed?: boolean;
   showReviewer?: boolean;
   showActions?: boolean;
   onEdit?: (review: Review) => void;
   onDelete?: (review: Review) => void;
-}
+};
 
 export function ReviewCard({
   review,

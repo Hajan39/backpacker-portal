@@ -1,6 +1,6 @@
 import type * as React from "react";
 
-export interface FilterInputProps {
+export type FilterInputProps = {
   id: string;
   label: string;
   value: string;
@@ -8,7 +8,7 @@ export interface FilterInputProps {
   placeholder?: string;
   type?: "text" | "number";
   className?: string;
-}
+};
 
 export const FilterInput: React.FC<FilterInputProps> = ({
   id,

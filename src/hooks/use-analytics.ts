@@ -1,207 +1,144 @@
 /**
  * Analytics Hook
  *
- * Provides GDPR-compliant analytics tracking with consent management.
- * Integrates with privacy settings to ensure user consent before tracking.
+ * React hook wrapper for analytics service with GDPR consent checking
  */
 
-import { useAuth } from "@contexts/auth/auth-context";
+import { useCallback, useEffect, useState } from "react";
 import {
   analyticsService,
   type GAEventParams,
-} from "@services/analytics/analytics-service";
-import { gdprService } from "@services/gdpr/gdpr-service";
-import { useCallback, useEffect, useState } from "react";
+} from "@/services/analytics/analytics-service";
+import { gdprService } from "@/services/gdpr/gdpr-service";
 
-type UseAnalyticsReturn = {
-  // Consent management
-  consentGiven: boolean;
-  updateConsent: (hasConsent: boolean) => Promise<void>;
+export const useAnalytics = () => {
+  const [isReady, setIsReady] = useState(false);
 
-  // Tracking methods
-  trackPageView: (path?: string, title?: string) => void;
-  trackEvent: (eventName: string, parameters?: GAEventParams) => void;
-  trackTiming: (name: string, value: number, category?: string) => void;
-
-  // Business-specific tracking
-  trackJobEvent: (
-    action: string,
-    jobId: string,
-    params?: GAEventParams
-  ) => void;
-  trackVehicleEvent: (
-    action: string,
-    vehicleId: string,
-    params?: GAEventParams
-  ) => void;
-  trackAuthEvent: (
-    action: "login" | "register" | "logout",
-    method?: string
-  ) => void;
-  trackSearch: (query: string, category: string, resultsCount?: number) => void;
-  trackError: (error: string, fatal?: boolean) => void;
-  trackFileUpload: (
-    fileType: string,
-    success: boolean,
-    fileSize?: number
-  ) => void;
-  trackMessageEvent: (action: "sent" | "received" | "read") => void;
-  trackFeedbackEvent: (type: string, rating?: number) => void;
-};
-
-export const useAnalytics = (): UseAnalyticsReturn => {
-  const { currentUser } = useAuth();
-  const [consentGiven, setConsentGiven] = useState(false);
-
-  // Initialize analytics on mount
   useEffect(() => {
-    const gaTrackingId = import.meta.env.VITE_GA_TRACKING_ID;
-
-    if (gaTrackingId && import.meta.env.PROD) {
-      analyticsService.initialize(gaTrackingId, import.meta.env.DEV);
-    }
-  }, []);
-
-  // Load user consent settings
-  useEffect(() => {
-    const loadConsentSettings = async () => {
-      if (!currentUser) {
-        // For anonymous users, check localStorage consent
-        const localConsent = localStorage.getItem("cookie_consents");
-        if (localConsent) {
-          try {
-            const parsed = JSON.parse(localConsent);
-            const hasAnalyticsConsent = parsed.consents?.analytics === true;
-            setConsentGiven(hasAnalyticsConsent);
-            analyticsService.updateConsent(hasAnalyticsConsent);
-          } catch (error) {
-            console.warn("Failed to parse local consent:", error);
-          }
-        }
-        return;
-      }
-
+    // Initialize analytics with consent status
+    const initializeAnalytics = async (): Promise<void> => {
       try {
-        const settings = await gdprService.getPrivacySettings(currentUser.id);
-        if (settings) {
-          const hasConsent = settings.allowAnalytics;
-          setConsentGiven(hasConsent);
-          analyticsService.updateConsent(hasConsent);
+        // Check if already initialized
+        if (analyticsService.isInitialized()) {
+          setIsReady(true);
+          return;
         }
+
+        // Get GA measurement ID from environment
+        const measurementId =
+          import.meta.env.VITE_MEASUREMENT_ID ||
+          import.meta.env.VITE_GA_MEASUREMENT_ID;
+        if (!measurementId) {
+          console.warn("GA_MEASUREMENT_ID not configured");
+          return;
+        }
+
+        // Initialize analytics
+        analyticsService.initialize(
+          measurementId,
+          import.meta.env.DEV // Debug mode in development
+        );
+
+        // Check and set consent
+        const hasConsent = await gdprService.hasConsent("analytics");
+        analyticsService.updateConsent(hasConsent);
+
+        setIsReady(true);
       } catch (error) {
-        console.warn("Failed to load privacy settings:", error);
+        console.error("Failed to initialize analytics:", error);
       }
     };
 
-    loadConsentSettings();
-  }, [currentUser]);
-
-  const updateConsent = useCallback(
-    async (hasConsent: boolean) => {
-      setConsentGiven(hasConsent);
-      analyticsService.updateConsent(hasConsent);
-
-      // Persist to privacy settings if user is logged in
-      if (currentUser && hasConsent) {
-        try {
-          await gdprService.savePrivacySettings({
-            userId: currentUser.id,
-            allowAnalytics: true,
-            allowMarketing: false, // Keep marketing separate
-            allowThirdParty: false,
-            allowDataProcessing: false,
-            allowCommunications: false,
-            allowCookies: false,
-          });
-        } catch (error) {
-          console.warn("Failed to save analytics consent:", error);
-        }
-      }
-    },
-    [currentUser]
-  );
-
-  const trackPageView = useCallback((path?: string, title?: string) => {
-    analyticsService.trackPageView(path || window.location.pathname, title);
+    initializeAnalytics();
   }, []);
 
+  // Update consent when it changes
+  const updateConsent = useCallback(async (): Promise<void> => {
+    const hasConsent = await gdprService.hasConsent("analytics");
+    analyticsService.updateConsent(hasConsent);
+  }, []);
+
+  // Track page view
+  const trackPageView = useCallback((path: string, title?: string): void => {
+    analyticsService.trackPageView(path, title);
+  }, []);
+
+  // Track custom event
   const trackEvent = useCallback(
-    (eventName: string, parameters?: GAEventParams) => {
+    (eventName: string, parameters?: GAEventParams): void => {
       analyticsService.trackEvent(eventName, parameters);
     },
     []
   );
 
-  const trackTiming = useCallback(
-    (name: string, value: number, category?: string) => {
-      analyticsService.trackTiming(name, value, category);
-    },
-    []
-  );
-
+  // Track job events
   const trackJobEvent = useCallback(
-    (action: string, jobId: string, params?: GAEventParams) => {
-      analyticsService.trackJobEvent(action, jobId, params);
+    (action: string, jobId: string, additionalParams?: GAEventParams): void => {
+      analyticsService.trackJobEvent(action, jobId, additionalParams);
     },
     []
   );
 
-  const trackVehicleEvent = useCallback(
-    (action: string, vehicleId: string, params?: GAEventParams) => {
-      analyticsService.trackVehicleEvent(action, vehicleId, params);
+  // Track listing events
+  const trackListingEvent = useCallback(
+    (
+      action: string,
+      listingId: string,
+      additionalParams?: GAEventParams
+    ): void => {
+      analyticsService.trackListingEvent(action, listingId, additionalParams);
     },
     []
   );
 
+  // Track auth events
   const trackAuthEvent = useCallback(
-    (action: "login" | "register" | "logout", method?: string) => {
+    (action: "login" | "register" | "logout", method?: string): void => {
       analyticsService.trackAuthEvent(action, method);
     },
     []
   );
 
+  // Track search
   const trackSearch = useCallback(
-    (query: string, category: string, resultsCount?: number) => {
+    (query: string, category: string, resultsCount?: number): void => {
       analyticsService.trackSearch(query, category, resultsCount);
     },
     []
   );
 
-  const trackError = useCallback((error: string, fatal?: boolean) => {
+  // Track error
+  const trackError = useCallback((error: string, fatal?: boolean): void => {
     analyticsService.trackError(error, fatal);
   }, []);
 
-  const trackFileUpload = useCallback(
-    (fileType: string, success: boolean, fileSize?: number) => {
-      analyticsService.trackFileUpload(fileType, success, fileSize);
-    },
-    []
-  );
-
+  // Track message events
   const trackMessageEvent = useCallback(
-    (action: "sent" | "received" | "read") => {
+    (action: "sent" | "received" | "read"): void => {
       analyticsService.trackMessageEvent(action);
     },
     []
   );
 
-  const trackFeedbackEvent = useCallback((type: string, rating?: number) => {
-    analyticsService.trackFeedbackEvent(type, rating);
-  }, []);
+  // Track timing
+  const trackTiming = useCallback(
+    (name: string, value: number, category?: string): void => {
+      analyticsService.trackTiming(name, value, category);
+    },
+    []
+  );
 
   return {
-    consentGiven,
-    updateConsent,
+    isReady,
     trackPageView,
     trackEvent,
-    trackTiming,
     trackJobEvent,
-    trackVehicleEvent,
+    trackListingEvent,
     trackAuthEvent,
     trackSearch,
     trackError,
-    trackFileUpload,
     trackMessageEvent,
-    trackFeedbackEvent,
+    trackTiming,
+    updateConsent,
   };
 };

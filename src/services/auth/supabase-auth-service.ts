@@ -7,10 +7,10 @@ import type {
 } from "@supabase/supabase-js";
 import { supabase } from "@/settings/supabase";
 
-export interface AuthResult {
+export type AuthResult = {
   user: User | null;
   error: AuthError | null;
-}
+};
 
 export const supabaseAuthService = {
   /**

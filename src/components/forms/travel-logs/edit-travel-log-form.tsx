@@ -3,18 +3,18 @@ import { useEffect, useState } from "react";
 import { updateTravelLog } from "../../../services/travel-logs/travel-logs-service";
 import type {
   TravelLog,
+  TravelLogVisibility,
   UpdateTravelLogData,
 } from "../../../types/travel-logs";
-import { TravelLogVisibility } from "../../../types/travel-logs";
 import { ErrorMessage } from "../../common/error-message";
 import { Input } from "../../ui/input";
 import { Textarea } from "../../ui/textarea";
 
-interface EditTravelLogFormProps {
+type EditTravelLogFormProps = {
   log: TravelLog;
   onSuccess?: () => void;
   onCancel?: () => void;
-}
+};
 
 export function EditTravelLogForm({
   log,
@@ -22,6 +22,7 @@ export function EditTravelLogForm({
   onCancel,
 }: EditTravelLogFormProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -45,12 +46,12 @@ export function EditTravelLogForm({
     e.preventDefault();
 
     if (!formData.title?.trim()) {
-      setError("Title is required");
+      setError(t("travelLogs.errors.titleRequired", "Title is required"));
       return;
     }
 
     if (!formData.content?.trim()) {
-      setError("Content is required");
+      setError(t("travelLogs.errors.contentRequired", "Content is required"));
       return;
     }
 
@@ -65,7 +66,9 @@ export function EditTravelLogForm({
     } catch (err) {
       console.error("Error updating travel log:", err);
       setError(
-        err instanceof Error ? err.message : "Failed to update travel log"
+        err instanceof Error
+          ? err.message
+          : t("travelLogs.errors.updateFailed", "Failed to update travel log")
       );
     } finally {
       setLoading(false);
@@ -84,10 +87,14 @@ export function EditTravelLogForm({
     <form className="space-y-6" onSubmit={handleSubmit}>
       {/* Title */}
       <div>
-        <label className="mb-1 block font-medium text-gray-700 text-sm">
-          Title *
+        <label
+          className="mb-1 block font-medium text-gray-700 text-sm"
+          htmlFor="edit-travel-log-title"
+        >
+          {t("travelLogs.form.title", "Title")} *
         </label>
         <Input
+          id="edit-travel-log-title"
           onChange={(e) => setFormData({ ...formData, title: e.target.value })}
           required
           type="text"
@@ -97,10 +104,14 @@ export function EditTravelLogForm({
 
       {/* Location */}
       <div>
-        <label className="mb-1 block font-medium text-gray-700 text-sm">
-          Location
+        <label
+          className="mb-1 block font-medium text-gray-700 text-sm"
+          htmlFor="edit-travel-log-location"
+        >
+          {t("travelLogs.form.location", "Location")}
         </label>
         <Input
+          id="edit-travel-log-location"
           onChange={(e) =>
             setFormData({ ...formData, location: e.target.value })
           }
@@ -111,10 +122,14 @@ export function EditTravelLogForm({
 
       {/* Content */}
       <div>
-        <label className="mb-1 block font-medium text-gray-700 text-sm">
-          Story *
+        <label
+          className="mb-1 block font-medium text-gray-700 text-sm"
+          htmlFor="edit-travel-log-content"
+        >
+          {t("travelLogs.form.story", "Story")} *
         </label>
         <Textarea
+          id="edit-travel-log-content"
           onChange={(e) =>
             setFormData({ ...formData, content: e.target.value })
           }
@@ -126,13 +141,13 @@ export function EditTravelLogForm({
 
       {/* Visibility */}
       <div>
-        <label className="mb-2 block font-medium text-gray-700 text-sm">
-          Visibility
-        </label>
+        <div className="mb-2 block font-medium text-gray-700 text-sm">
+          {t("travelLogs.form.visibility", "Visibility")}
+        </div>
         <div className="space-y-2">
           <label className="flex cursor-pointer items-center gap-2">
             <input
-              checked={formData.visibility === TravelLogVisibility.PRIVATE}
+              checked={formData.visibility === "PRIVATE"}
               className="text-blue-600"
               name="visibility"
               onChange={(e) =>
@@ -142,13 +157,15 @@ export function EditTravelLogForm({
                 })
               }
               type="radio"
-              value={TravelLogVisibility.PRIVATE}
+              value="PRIVATE"
             />
-            <span className="text-sm">🔒 Private (Only visible to you)</span>
+            <span className="text-sm">
+              {t("travelLogs.form.private", "🔒 Private (Only visible to you)")}
+            </span>
           </label>
           <label className="flex cursor-pointer items-center gap-2">
             <input
-              checked={formData.visibility === TravelLogVisibility.PUBLIC}
+              checked={formData.visibility === "PUBLIC"}
               className="text-blue-600"
               name="visibility"
               onChange={(e) =>
@@ -158,9 +175,11 @@ export function EditTravelLogForm({
                 })
               }
               type="radio"
-              value={TravelLogVisibility.PUBLIC}
+              value="PUBLIC"
             />
-            <span className="text-sm">🌍 Public (Visible to everyone)</span>
+            <span className="text-sm">
+              {t("travelLogs.form.public", "🌍 Public (Visible to everyone)")}
+            </span>
           </label>
         </div>
       </div>
@@ -173,14 +192,16 @@ export function EditTravelLogForm({
           disabled={loading}
           type="submit"
         >
-          {loading ? "Saving..." : "Save Changes"}
+          {loading
+            ? t("common.saving", "Saving...")
+            : t("common.saveChanges", "Save Changes")}
         </button>
         <button
           className="rounded border border-gray-300 px-4 py-2 hover:bg-gray-50"
           onClick={handleCancel}
           type="button"
         >
-          Cancel
+          {t("common.cancel", "Cancel")}
         </button>
       </div>
     </form>

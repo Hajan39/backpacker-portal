@@ -16,14 +16,6 @@ const CRITICAL_CACHE = [
   "/manifest.json",
 ];
 
-// Static assets to cache when available
-const STATIC_CACHE = [
-  "/src/components/ui/",
-  "/src/components/common/",
-  "/src/components/layout/",
-  "/public/locales/",
-];
-
 // API endpoints that support offline queuing
 const API_ENDPOINTS = [
   "/api/jobs",
@@ -315,7 +307,7 @@ setInterval(
           // Check if response has date header
           return (
             request.headers.get("date") &&
-            new Date(request.headers.get('date')!).getTime() < oneDayAgo
+            new Date(request.headers.get("date") || "").getTime() < oneDayAgo
           );
         })
         .map((request) => cache.delete(request));

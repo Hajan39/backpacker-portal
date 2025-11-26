@@ -46,6 +46,25 @@ This document tracks features that are partially implemented or have stub/placeh
 
 ---
 
+## �️ Removed Features (Not Implemented)
+
+### GDPR Data Requests
+**Status:** UI and stub methods removed (2025-11-26)
+- ❌ Database table `gdpr_requests` does not exist
+- ❌ Features removed:
+  - Data export (download user data as JSON)
+  - Data deletion requests
+  - Custom data requests
+- ℹ️ **Reason:** Non-functional UI that throws errors when used
+- 📝 **Future:** If implementing, need to:
+  - [ ] Design database schema for `gdpr_requests`
+  - [ ] Implement background job for processing (30-day SLA)
+  - [ ] Add email notifications
+  - [ ] Re-add UI components
+  - [ ] Update privacy-settings.tsx
+
+---
+
 ## ✅ Completed Features
 
 ### Items/Products (Resolved as Listings)

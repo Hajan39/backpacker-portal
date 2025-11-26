@@ -1,37 +1,31 @@
 import type { Tables, TablesInsert, TablesUpdate } from "./database.types";
 
-// Database types
-export type Review = Tables<"reviews">;
-export type ReviewInsert = TablesInsert<"reviews">;
-export type ReviewUpdate = TablesUpdate<"reviews">;
-
-// Review context type enum
-export enum ReviewContextType {
-  JOB = "JOB",
-  LISTING = "LISTING",
-  OTHER = "OTHER",
-}
+// Review context type
+export type ReviewContextType = "JOB" | "LISTING" | "OTHER";
 
 // Rating values
 export type Rating = 1 | 2 | 3 | 4 | 5;
 
+// Type aliases for easier migration
+export type Review = Tables<"reviews">;
+
 // Application types for creating/updating reviews
 export type CreateReviewData = Omit<
-  ReviewInsert,
+  TablesInsert<"reviews">,
   "id" | "created_at" | "updated_at"
 > & {
   rating: Rating;
 };
 
 export type UpdateReviewData = Omit<
-  ReviewUpdate,
+  TablesUpdate<"reviews">,
   "id" | "reviewer_id" | "reviewed_id" | "created_at" | "updated_at"
 > & {
   rating?: Rating;
 };
 
 // Extended type with reviewer and reviewed user details
-export type ReviewWithUsers = Review & {
+export type ReviewWithUsers = Tables<"reviews"> & {
   reviewer?: {
     id: string;
     name: string;

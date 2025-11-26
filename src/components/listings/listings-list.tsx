@@ -3,26 +3,29 @@ import { ListContainer } from "../common/list-container";
 import { CardSkeleton } from "../common/list-skeletons";
 import { ListingCard } from "./listing-card";
 
-interface ListingsListProps {
+type ListingsListProps = {
   listings: ListingWithDetails[];
   loading: boolean;
   emptyMessage?: string;
   showActions?: boolean;
   onEdit?: (listing: ListingWithDetails) => void;
   onDelete?: (listing: ListingWithDetails) => void;
-}
+};
 
 export function ListingsList({
   listings,
   loading,
-  emptyMessage = "No listings found.",
+  emptyMessage,
   showActions = false,
   onEdit,
   onDelete,
 }: ListingsListProps) {
+  const { t } = useTranslation();
+  const defaultEmptyMessage = emptyMessage || t("common.noListingsFound");
+
   return (
     <ListContainer
-      emptyMessage={emptyMessage}
+      emptyMessage={defaultEmptyMessage}
       emptyStateStyle="card"
       gap="gap-6"
       items={listings}
@@ -38,7 +41,7 @@ export function ListingsList({
         />
       )}
       renderSkeleton={() => <CardSkeleton />}
-      skeletonCount={6}
+      skeletonCount={3}
     />
   );
 }

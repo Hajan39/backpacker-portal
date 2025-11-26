@@ -2,32 +2,33 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { JobsService } from "@services/jobs/jobs-service";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import type { CreateApplicationData } from "../../../types/jobs";
-import { ApplicationStatus } from "../../../types/jobs";
+import { useTranslation } from "react-i18next";
+import type { TablesInsert } from "@/types/database.types";
 import { ErrorMessage } from "../../common/error-message";
 import { Input } from "../../ui/input";
 import { Textarea } from "../../ui/textarea";
 
-interface ApplyJobFormProps {
+type ApplyJobFormProps = {
   jobId: string;
   onSuccess?: () => void;
   onCancel?: () => void;
-}
+};
 
 export function ApplyJobForm({
   jobId,
   onSuccess,
   onCancel,
 }: ApplyJobFormProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [formData, setFormData] = useState<CreateApplicationData>({
+  const [formData, setFormData] = useState<TablesInsert<"applications">>({
     job_id: jobId,
     applicant_id: currentUser?.id || "",
-    status: ApplicationStatus.PENDING,
+    status: "PENDING",
     cover_letter: "",
     resume_url: "",
   });
@@ -36,12 +37,12 @@ export function ApplyJobForm({
     e.preventDefault();
 
     if (!currentUser) {
-      setError("You must be logged in to apply for a job");
+      setError(t("jobs.apply.errors.loginRequired"));
       return;
     }
 
     if (!formData.cover_letter?.trim()) {
-      setError("Cover letter is required");
+      setError(t("jobs.apply.errors.coverLetterRequired"));
       return;
     }
 
@@ -56,7 +57,7 @@ export function ApplyJobForm({
           resume_url: formData.resume_url || "",
           job_id: jobId,
           applicant_id: currentUser.id,
-          status: ApplicationStatus.PENDING,
+          status: "PENDING",
         },
         currentUser
       );
@@ -65,7 +66,9 @@ export function ApplyJobForm({
       navigate({ to: "/marketplace/jobs/$jobId", params: { jobId } });
     } catch (err) {
       console.error("Error applying for job:", err);
-      setError(err instanceof Error ? err.message : "Failed to apply for job");
+      setError(
+        err instanceof Error ? err.message : t("jobs.apply.errors.failed")
+      );
     } finally {
       setLoading(false);
     }
@@ -83,29 +86,37 @@ export function ApplyJobForm({
     <form className="space-y-6" onSubmit={handleSubmit}>
       {/* Cover Letter */}
       <div>
-        <label className="mb-1 block font-medium text-gray-700 text-sm">
-          Cover Letter *
+        <label
+          className="mb-1 block font-medium text-gray-700 text-sm"
+          htmlFor="cover-letter"
+        >
+          {t("jobs.apply.coverLetter")} *
         </label>
         <Textarea
+          id="cover-letter"
           onChange={(e) =>
             setFormData({ ...formData, cover_letter: e.target.value })
           }
-          placeholder="Tell us why you're interested in this position..."
+          placeholder={t("jobs.apply.coverLetterPlaceholder")}
           required
           rows={8}
           value={formData.cover_letter || ""}
         />
         <p className="mt-1 text-gray-500 text-xs">
-          Explain your experience, skills, and why you'd be a great fit.
+          {t("jobs.apply.coverLetterHint")}
         </p>
       </div>
 
       {/* Resume URL */}
       <div>
-        <label className="mb-1 block font-medium text-gray-700 text-sm">
-          Resume URL (optional)
+        <label
+          className="mb-1 block font-medium text-gray-700 text-sm"
+          htmlFor="resume-url"
+        >
+          {t("jobs.apply.resumeUrl")}
         </label>
         <Input
+          id="resume-url"
           onChange={(e) =>
             setFormData({ ...formData, resume_url: e.target.value })
           }
@@ -114,8 +125,7 @@ export function ApplyJobForm({
           value={formData.resume_url || ""}
         />
         <p className="mt-1 text-gray-500 text-xs">
-          Provide a link to your online resume or portfolio (Google Drive,
-          Dropbox, personal website, etc.)
+          {t("jobs.apply.resumeUrlHint")}
         </p>
       </div>
 
@@ -127,14 +137,14 @@ export function ApplyJobForm({
           disabled={loading}
           type="submit"
         >
-          {loading ? "Submitting..." : "Submit Application"}
+          {loading ? t("jobs.apply.submitting") : t("jobs.apply.submit")}
         </button>
         <button
           className="rounded border border-gray-300 px-4 py-2 hover:bg-gray-50"
           onClick={handleCancel}
           type="button"
         >
-          Cancel
+          {t("common.cancel")}
         </button>
       </div>
     </form>

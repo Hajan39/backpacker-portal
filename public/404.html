@@ -194,8 +194,8 @@
     <script>
     "use strict";
     // Track 404 errors for analytics
-    if (typeof gtag !== "undefined") {
-      gtag("event", "page_not_found", {
+    if (typeof window.gtag !== "undefined") {
+      window.gtag("event", "page_not_found", {
         page_location: window.location.href,
         page_referrer: document.referrer,
       });

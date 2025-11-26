@@ -40,7 +40,7 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
     } finally {
       setLoading(false);
     }
-  }, [currentUser, showError]);
+  }, [currentUser, t]);
 
   useEffect(() => {
     if (!currentUser) {

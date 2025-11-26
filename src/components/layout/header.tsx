@@ -29,7 +29,7 @@ import NotificationsBell from "./notifications-bell";
 
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const { currentUser, logout } = useAuth();
+  const { currentUser, logout, loading } = useAuth();
   const { unreadCount } = useMessages();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState<
@@ -409,6 +409,12 @@ const Header: React.FC = () => {
                       </div>
                     )}
                   </div>
+                ) : loading ? (
+                  // Loading state - show skeleton instead of login buttons
+                  <div className="flex items-center space-x-3">
+                    <div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />
+                    <div className="h-9 w-24 animate-pulse rounded-md bg-gray-200" />
+                  </div>
                 ) : (
                   <div className="flex items-center space-x-3">
                     <Button
@@ -481,140 +487,158 @@ const Header: React.FC = () => {
                 {/* Menu Content */}
                 <div className="min-h-[80vh] flex-1 overflow-y-auto bg-white px-4 py-6">
                   {/* User Section / Moje */}
-                  {isAuthenticated ? (
-                    <div className="mb-6">
-                      <h3 className="mb-4 font-bold text-gray-900 text-lg">
-                        {t("navigation.mySection", "Moje")}
-                      </h3>
-                      <div className="space-y-1">
-                        <Link
-                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          to="/me/profile"
-                        >
-                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-100">
-                            <User className="h-5 w-5 text-blue-600" />
-                          </div>
-                          <span className="font-medium">
-                            {t("navigation.profile", "Profil")}
-                          </span>
-                        </Link>
-                        <Link
-                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          to="/me/jobs"
-                        >
-                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-purple-100">
-                            <Briefcase className="h-5 w-5 text-purple-600" />
-                          </div>
-                          <span className="font-medium">
-                            {t("jobs.my.menu", "Moje nabídky práce")}
-                          </span>
-                        </Link>
-                        <Link
-                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          to="/me/listings"
-                        >
-                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100">
-                            <ShoppingBag className="h-5 w-5 text-orange-600" />
-                          </div>
-                          <span className="font-medium">
-                            {t("navigation.myListings", "Moje inzeráty")}
-                          </span>
-                        </Link>
-                        <Link
-                          className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          to="/me/settings"
-                        >
-                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100">
-                            <Settings className="h-5 w-5 text-gray-600" />
-                          </div>
-                          <span className="font-medium">
-                            {t("navigation.settings", "Nastavení")}
-                          </span>
-                        </Link>
+                  {(() => {
+                    if (loading) {
+                      return (
+                        // Loading state for mobile menu
+                        <div className="mb-6 flex flex-col items-center justify-center py-12">
+                          <div className="mb-4 h-20 w-20 animate-pulse rounded-full bg-gray-200" />
+                          <div className="mb-3 h-6 w-48 animate-pulse rounded bg-gray-200" />
+                          <div className="h-4 w-64 animate-pulse rounded bg-gray-200" />
+                        </div>
+                      );
+                    }
 
-                        <div className="mt-4 border-gray-200 border-t pt-4">
-                          <button
-                            className="flex w-full items-center rounded-lg px-4 py-3 text-left text-red-600 transition-all hover:bg-red-50"
+                    if (isAuthenticated) {
+                      return (
+                        <div className="mb-6">
+                          <h3 className="mb-4 font-bold text-gray-900 text-lg">
+                            {t("navigation.mySection", "Moje")}
+                          </h3>
+                          <div className="space-y-1">
+                            <Link
+                              className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              to="/me/profile"
+                            >
+                              <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-100">
+                                <User className="h-5 w-5 text-blue-600" />
+                              </div>
+                              <span className="font-medium">
+                                {t("navigation.profile", "Profil")}
+                              </span>
+                            </Link>
+                            <Link
+                              className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              to="/me/jobs"
+                            >
+                              <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-purple-100">
+                                <Briefcase className="h-5 w-5 text-purple-600" />
+                              </div>
+                              <span className="font-medium">
+                                {t("jobs.my.menu", "Moje nabídky práce")}
+                              </span>
+                            </Link>
+                            <Link
+                              className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              to="/me/listings"
+                            >
+                              <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100">
+                                <ShoppingBag className="h-5 w-5 text-orange-600" />
+                              </div>
+                              <span className="font-medium">
+                                {t("navigation.myListings", "Moje inzeráty")}
+                              </span>
+                            </Link>
+                            <Link
+                              className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              to="/me/settings"
+                            >
+                              <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100">
+                                <Settings className="h-5 w-5 text-gray-600" />
+                              </div>
+                              <span className="font-medium">
+                                {t("navigation.settings", "Nastavení")}
+                              </span>
+                            </Link>
+
+                            <div className="mt-4 border-gray-200 border-t pt-4">
+                              <button
+                                className="flex w-full items-center rounded-lg px-4 py-3 text-left text-red-600 transition-all hover:bg-red-50"
+                                onClick={() => {
+                                  setIsMobileMenuOpen(false);
+                                  handleLogout();
+                                }}
+                                type="button"
+                              >
+                                <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
+                                  <svg
+                                    className="h-5 w-5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <title>Sign out</title>
+                                    <path
+                                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}
+                                    />
+                                  </svg>
+                                </div>
+                                <span className="font-medium">
+                                  {t("auth.signOut", "Odhlásit se")}
+                                </span>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    // Guest user
+                    return (
+                      <div className="mb-6">
+                        <div className="mb-6 text-center">
+                          <div className="mb-4">
+                            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-teal-100">
+                              <User className="h-10 w-10 text-blue-600" />
+                            </div>
+                          </div>
+                          <h3 className="mb-2 font-bold text-gray-900 text-lg">
+                            {t("navigation.welcomeGuest", "Vítej v komunitě!")}
+                          </h3>
+                          <p className="mb-6 text-gray-600 text-sm">
+                            {t(
+                              "navigation.guestPrompt",
+                              "Přihlas se a získej přístup ke všem funkcím"
+                            )}
+                          </p>
+                        </div>
+                        <div className="space-y-3">
+                          <Button
+                            className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                            data-auth="register"
                             onClick={() => {
                               setIsMobileMenuOpen(false);
-                              handleLogout();
+                              openAuthModal("register");
                             }}
-                            type="button"
+                            size="lg"
                           >
-                            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
-                              <svg
-                                className="h-5 w-5"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                              >
-                                <title>Sign out</title>
-                                <path
-                                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                />
-                              </svg>
-                            </div>
-                            <span className="font-medium">
-                              {t("auth.signOut", "Odhlásit se")}
-                            </span>
-                          </button>
+                            <UserPlus className="mr-2 h-5 w-5" />
+                            {t("auth.register", "Registrovat se")}
+                          </Button>
+                          <Button
+                            className="w-full"
+                            data-auth="login"
+                            onClick={() => {
+                              setIsMobileMenuOpen(false);
+                              openAuthModal("login");
+                            }}
+                            size="lg"
+                            variant="outline"
+                          >
+                            <LogIn className="mr-2 h-5 w-5" />
+                            {t("auth.login", "Přihlásit se")}
+                          </Button>
                         </div>
                       </div>
-                    </div>
-                  ) : (
-                    <div className="mb-6">
-                      <div className="mb-6 text-center">
-                        <div className="mb-4">
-                          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-teal-100">
-                            <User className="h-10 w-10 text-blue-600" />
-                          </div>
-                        </div>
-                        <h3 className="mb-2 font-bold text-gray-900 text-lg">
-                          {t("navigation.welcomeGuest", "Vítej v komunitě!")}
-                        </h3>
-                        <p className="mb-6 text-gray-600 text-sm">
-                          {t(
-                            "navigation.guestPrompt",
-                            "Přihlas se a získej přístup ke všem funkcím"
-                          )}
-                        </p>
-                      </div>
-                      <div className="space-y-3">
-                        <Button
-                          className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
-                          data-auth="register"
-                          onClick={() => {
-                            setIsMobileMenuOpen(false);
-                            openAuthModal("register");
-                          }}
-                          size="lg"
-                        >
-                          <UserPlus className="mr-2 h-5 w-5" />
-                          {t("auth.register", "Registrovat se")}
-                        </Button>
-                        <Button
-                          className="w-full"
-                          data-auth="login"
-                          onClick={() => {
-                            setIsMobileMenuOpen(false);
-                            openAuthModal("login");
-                          }}
-                          size="lg"
-                          variant="outline"
-                        >
-                          <LogIn className="mr-2 h-5 w-5" />
-                          {t("auth.login", "Přihlásit se")}
-                        </Button>
-                      </div>
-                    </div>
-                  )}
+                    );
+                  })()}
 
                   {/* Language Switcher */}
                   <div className="mb-4 border-gray-200 border-t pt-6">

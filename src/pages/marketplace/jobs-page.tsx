@@ -1,11 +1,10 @@
 import { MainPageLayout } from "@components/layouts/main-page-layout";
 import { useAuth } from "@contexts/auth/auth-context";
-import { useAnalytics } from "@hooks/use-analytics";
 import { JobCard } from "@jobs/job-card";
 import { JobsService } from "@services/jobs/jobs-service";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { Briefcase } from "lucide-react";
+import { Briefcase, DollarSign, MapPin, Users } from "lucide-react";
 import type React from "react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,7 +12,6 @@ import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
-import { ResultsGrid } from "@/components/common/results-grid";
 import { canInteract } from "@/utils/auth-utils";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
 import type { JobFilters } from "../../types/jobs";
@@ -22,7 +20,6 @@ const JobOffersPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const { trackSearch } = useAnalytics();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
@@ -50,11 +47,6 @@ const JobOffersPage: React.FC = () => {
   const handleSearch = () => {
     const trimmedQuery = searchQuery.trim();
     setAppliedQuery(trimmedQuery);
-
-    // Track search if query is not empty
-    if (trimmedQuery) {
-      trackSearch(trimmedQuery, "jobs");
-    }
   };
 
   const handleCreateJob = () => {
@@ -216,6 +208,28 @@ const JobOffersPage: React.FC = () => {
         }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
+        heroAnimatedIcons={[
+          {
+            Icon: Briefcase,
+            position: "top-10 left-10 md:left-20",
+            animationClass: "animate-float-slow",
+          },
+          {
+            Icon: DollarSign,
+            position: "bottom-10 right-10 md:right-20",
+            animationClass: "animate-float-delayed",
+          },
+          {
+            Icon: MapPin,
+            position: "top-20 right-10 md:right-32",
+            animationClass: "animate-float",
+          },
+          {
+            Icon: Users,
+            position: "bottom-20 left-10 md:left-32",
+            animationClass: "animate-float-slow",
+          },
+        ]}
         loading={jobsLoading}
         onClearFilters={clearFilters}
         onSearchChange={(value: string) => setSearchQuery(value)}
@@ -231,9 +245,10 @@ const JobOffersPage: React.FC = () => {
         searchQuery={searchQuery}
         showFilters={showFilters}
         title={t("jobs.title", "Job offers")}
-        usePageLayout={true}
+        useHeroMode={true}
+        usePageLayout={false}
       >
-        <ResultsGrid>
+        <div className="space-y-2">
           {jobs.length > 0 ? (
             jobs.map((job) => (
               <JobCard
@@ -264,7 +279,7 @@ const JobOffersPage: React.FC = () => {
               title={t("jobs.noResults.title", "No job offers found")}
             />
           )}
-        </ResultsGrid>
+        </div>
 
         {/* Refresh button for when there are results */}
         {jobs.length > 0 && (

@@ -8,7 +8,7 @@ export type UserProfileInsert = TablesInsert<"users">;
 export type UserProfileUpdate = TablesUpdate<"users">;
 
 // Pomocný typ pro vytvoření profilu
-export interface CreateUserProfileData {
+export type CreateUserProfileData = {
   display_name?: string;
   first_name?: string;
   last_name?: string;
@@ -34,10 +34,10 @@ export interface CreateUserProfileData {
     };
   };
   is_visible_in_community?: boolean;
-}
+};
 
 // Pomocný typ pro aktualizaci profilu
-export interface UpdateUserProfileData {
+export type UpdateUserProfileData = {
   name?: string;
   display_name?: string;
   first_name?: string;
@@ -65,7 +65,7 @@ export interface UpdateUserProfileData {
   };
   is_visible_in_community?: boolean;
   last_login?: string;
-}
+};
 
 export const supabaseUserService = {
   /**

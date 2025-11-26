@@ -20,7 +20,6 @@ import {
   isImageFile,
   validateFiles,
 } from "@/utils/file-validation";
-import { malwareScanner } from "../security/malware-scanner";
 
 export class FileUploadService {
   private config: FileUploadConfig;
@@ -331,24 +330,19 @@ export class FileUploadService {
   }
 
   /**
-   * Provede malware scan pomocí VirusTotal API
+   * Provede malware scan souboru (stub - malware scanning removed)
    */
-  private async performMalwareScan(
-    fileUrl: string,
-    fileName: string
-  ): Promise<MalwareScanResult> {
-    try {
-      const result = await malwareScanner.scanFile(fileUrl, fileName);
-      return result;
-    } catch (error) {
-      console.error("Malware scan failed:", error);
-      return {
-        isClean: true, // Assume clean if scan fails
-        scanEngine: "manual",
-        scanTime: new Date(),
-        scanId: `manual_${Date.now()}`,
-      };
-    }
+  private performMalwareScan(
+    _fileUrl: string,
+    _fileName: string
+  ): MalwareScanResult {
+    // Malware scanning removed - return clean result
+    return {
+      isClean: true,
+      scanEngine: "disabled",
+      scanTime: new Date(),
+      scanId: `disabled_${Date.now()}`,
+    };
   }
 
   /**
@@ -595,7 +589,7 @@ export class FileUploadService {
         // Exponential backoff
         const delay = 2 ** attempt * 1000;
         await new Promise((resolve) => setTimeout(resolve, delay));
-        attempt++;
+        attempt += 1;
       }
     }
 

@@ -3,14 +3,14 @@ import { ListContainer } from "../common/list-container";
 import { ListItemSkeleton } from "../common/list-skeletons";
 import { TravelLogCard } from "./travel-log-card";
 
-interface TravelLogsListProps {
+type TravelLogsListProps = {
   logs: TravelLog[];
   loading?: boolean;
   emptyMessage?: string;
   showActions?: boolean;
   onEdit?: (log: TravelLog) => void;
   onDelete?: (log: TravelLog) => void;
-}
+};
 
 export function TravelLogsList({
   logs,
@@ -35,8 +35,8 @@ export function TravelLogsList({
           showActions={showActions}
         />
       )}
-      renderSkeleton={() => <ListItemSkeleton height="h-80" />}
-      skeletonCount={6}
+      renderSkeleton={() => <ListItemSkeleton height="h-64" />}
+      skeletonCount={3}
     />
   );
 }

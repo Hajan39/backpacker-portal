@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export type ListLayout = "grid" | "list";
 export type EmptyStateStyle = "default" | "card";
 
-export interface ListContainerProps<T> {
+export type ListContainerProps<T> = {
   items: T[];
   loading?: boolean;
   emptyMessage?: string;
@@ -28,7 +28,7 @@ export interface ListContainerProps<T> {
   // Optional additional content
   header?: ReactNode;
   footer?: ReactNode;
-}
+};
 
 /**
  * Generic list container component that handles common list patterns:
@@ -40,7 +40,7 @@ export interface ListContainerProps<T> {
 export function ListContainer<T>({
   items,
   loading = false,
-  emptyMessage = "No items found",
+  emptyMessage,
   emptyStateStyle = "default",
   layout = "list",
   gridCols = {
@@ -56,6 +56,9 @@ export function ListContainer<T>({
   header,
   footer,
 }: ListContainerProps<T>) {
+  const { t } = useTranslation();
+  const defaultEmptyMessage = emptyMessage || t("common.noItemsFound");
+
   // Loading state
   if (loading) {
     const defaultSkeleton = (
@@ -63,7 +66,7 @@ export function ListContainer<T>({
     );
 
     const skeletonItems = Array.from({ length: skeletonCount }, (_, i) => (
-      <div key={`skeleton-${i}`}>
+      <div key={`skeleton-${i.toString()}`}>
         {renderSkeleton ? renderSkeleton() : defaultSkeleton}
       </div>
     ));
@@ -93,7 +96,7 @@ export function ListContainer<T>({
       <div className={className}>
         {header}
         <div className={emptyStateClass}>
-          <p className="text-gray-500 text-lg">{emptyMessage}</p>
+          <p className="text-gray-500 text-lg">{defaultEmptyMessage}</p>
         </div>
         {footer}
       </div>

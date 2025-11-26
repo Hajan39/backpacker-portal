@@ -113,17 +113,21 @@ const ListingDetailPage: React.FC = () => {
                 <img
                   alt={listing.title}
                   className="h-full w-full object-cover"
+                  height={600}
                   src={listing.photos[0]}
+                  width={800}
                 />
               </div>
               {listing.photos.length > 1 && (
                 <div className="hidden grid-cols-2 gap-1 md:grid">
-                  {listing.photos.slice(1, 5).map((photo, idx) => (
-                    <div className="aspect-square bg-gray-200" key={idx}>
+                  {listing.photos.slice(1, 5).map((photo) => (
+                    <div className="aspect-square bg-gray-200" key={photo}>
                       <img
-                        alt={`${listing.title} ${idx + 2}`}
+                        alt={listing.title}
                         className="h-full w-full object-cover"
+                        height={400}
                         src={photo}
+                        width={400}
                       />
                     </div>
                   ))}

@@ -1,21 +1,21 @@
 // Types
-export interface City {
+export type City = {
   city: string;
   lat: number;
   lng: number;
   country: string;
   iso2: string;
   name: string;
-}
+};
 
-export interface Country {
+export type Country = {
   name: string;
   iso2: string;
   iso3: string;
   lat: number;
   lng: number;
   flag: string;
-}
+};
 
 // Lazy loading cache
 let countriesCache: Record<string, Country> | null = null;

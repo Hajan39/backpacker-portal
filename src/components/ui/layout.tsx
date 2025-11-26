@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -35,35 +35,37 @@ const gridGaps = {
   xl: "gap-8",
 };
 
-const Grid = React.forwardRef<HTMLDivElement, GridProps>(
-  (
-    { className, cols = { default: 1 }, gap = "md", variant, ...props },
-    ref
-  ) => {
-    const responsiveCols = [
-      cols.default && gridCols[cols.default as keyof typeof gridCols],
-      cols.sm && `sm:grid-cols-${cols.sm}`,
-      cols.md && `md:grid-cols-${cols.md}`,
-      cols.lg && `lg:grid-cols-${cols.lg}`,
-      cols.xl && `xl:grid-cols-${cols.xl}`,
-    ].filter(Boolean);
+function Grid({
+  className,
+  cols = { default: 1 },
+  gap = "md",
+  variant,
+  ref,
+  ...props
+}: GridProps & { ref?: React.Ref<HTMLDivElement> }): React.ReactElement {
+  const responsiveCols = [
+    cols.default && gridCols[cols.default as keyof typeof gridCols],
+    cols.sm && `sm:grid-cols-${cols.sm}`,
+    cols.md && `md:grid-cols-${cols.md}`,
+    cols.lg && `lg:grid-cols-${cols.lg}`,
+    cols.xl && `xl:grid-cols-${cols.xl}`,
+  ].filter(Boolean);
 
-    return (
-      <div
-        className={cn(
-          "grid",
-          responsiveCols,
-          gridGaps[gap],
-          variant === "cards" && "place-items-start",
-          variant === "list" && "grid-cols-1",
-          className
-        )}
-        ref={ref}
-        {...props}
-      />
-    );
-  }
-);
+  return (
+    <div
+      className={cn(
+        "grid",
+        responsiveCols,
+        gridGaps[gap],
+        variant === "cards" && "place-items-start",
+        variant === "list" && "grid-cols-1",
+        className
+      )}
+      ref={ref}
+      {...props}
+    />
+  );
+}
 
 Grid.displayName = "Grid";
 
@@ -98,11 +100,16 @@ const justifyContent = {
   evenly: "justify-evenly",
 };
 
-const Stack = React.forwardRef<HTMLDivElement, StackProps>(
-  (
-    { className, direction = "vertical", gap = "md", align, justify, ...props },
-    ref
-  ) => (
+function Stack({
+  className,
+  direction = "vertical",
+  gap = "md",
+  align,
+  justify,
+  ref,
+  ...props
+}: StackProps & { ref?: React.Ref<HTMLDivElement> }): React.ReactElement {
+  return (
     <div
       className={cn(
         "flex",
@@ -115,8 +122,8 @@ const Stack = React.forwardRef<HTMLDivElement, StackProps>(
       ref={ref}
       {...props}
     />
-  )
-);
+  );
+}
 
 Stack.displayName = "Stack";
 
@@ -133,8 +140,14 @@ const containerSizes = {
   full: "max-w-none",
 };
 
-const Container = React.forwardRef<HTMLDivElement, ContainerProps>(
-  ({ className, size = "lg", center = true, ...props }, ref) => (
+function Container({
+  className,
+  size = "lg",
+  center = true,
+  ref,
+  ...props
+}: ContainerProps & { ref?: React.Ref<HTMLDivElement> }): React.ReactElement {
+  return (
     <div
       className={cn(
         "w-full",
@@ -146,8 +159,8 @@ const Container = React.forwardRef<HTMLDivElement, ContainerProps>(
       ref={ref}
       {...props}
     />
-  )
-);
+  );
+}
 
 Container.displayName = "Container";
 

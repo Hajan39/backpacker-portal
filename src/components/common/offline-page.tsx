@@ -2,9 +2,9 @@ import { RefreshCw, WifiOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 
-interface OfflinePageProps {
+type OfflinePageProps = {
   onRetry?: () => void;
-}
+};
 
 export const OfflinePage: React.FC<OfflinePageProps> = ({ onRetry }) => {
   const { t } = useTranslation();

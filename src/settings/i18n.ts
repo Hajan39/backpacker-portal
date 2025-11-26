@@ -7,12 +7,12 @@ import type { Translations } from "@/types/i18n";
 
 // Extend react-i18next types
 declare module "react-i18next" {
-  interface CustomTypeOptions {
+  type CustomTypeOptions = {
     defaultNS: "translation";
     resources: {
       translation: Translations;
     };
-  }
+  };
 }
 
 i18n

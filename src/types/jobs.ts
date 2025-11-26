@@ -1,32 +1,27 @@
 import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
-export type Job = Tables<"jobs">;
-export type CreateJobData = TablesInsert<"jobs">;
-export type UpdateJobData = TablesUpdate<"jobs">;
-
 export type JobsServiceError = Error & {
   code: "UNAUTHORIZED" | "NOT_FOUND" | "VALIDATION_ERROR" | "UNKNOWN";
 };
 
-// =====================================================
-// APPLICATION TYPES (Job Applications)
-// =====================================================
+// Application status type
+export type ApplicationStatus =
+  | "PENDING"
+  | "ACCEPTED"
+  | "REJECTED"
+  | "WITHDRAWN";
 
-// Database types
+// Type aliases for easier migration - prefer using Tables<> directly
+export type Job = Tables<"jobs">;
+export type CreateJobData = TablesInsert<"jobs">;
+export type UpdateJobData = TablesUpdate<"jobs">;
+
 export type Application = Tables<"applications">;
 export type CreateApplicationData = TablesInsert<"applications">;
 export type UpdateApplicationData = TablesUpdate<"applications">;
 
-// Application status enum
-export enum ApplicationStatus {
-  PENDING = "PENDING",
-  ACCEPTED = "ACCEPTED",
-  REJECTED = "REJECTED",
-  WITHDRAWN = "WITHDRAWN",
-}
-
 // Extended type with job and applicant details
-export type ApplicationWithDetails = Application & {
+export type ApplicationWithDetails = Tables<"applications"> & {
   job?: {
     id: string;
     title: string;

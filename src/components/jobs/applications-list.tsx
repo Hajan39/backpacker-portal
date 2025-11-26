@@ -6,7 +6,7 @@ import { ListContainer } from "../common/list-container";
 import { ListItemSkeleton } from "../common/list-skeletons";
 import { ApplicationCard } from "./application-card";
 
-interface ApplicationsListProps {
+type ApplicationsListProps = {
   applications: ApplicationWithDetails[];
   loading?: boolean;
   emptyMessage?: string;
@@ -15,7 +15,7 @@ interface ApplicationsListProps {
   showActions?: boolean;
   onUpdateStatus?: (applicationId: string, status: ApplicationStatus) => void;
   onWithdraw?: (applicationId: string) => void;
-}
+};
 
 export function ApplicationsList({
   applications,
@@ -44,8 +44,8 @@ export function ApplicationsList({
           showJob={showJob}
         />
       )}
-      renderSkeleton={() => <ListItemSkeleton height="h-40" />}
-      skeletonCount={3}
+      renderSkeleton={() => <ListItemSkeleton height="h-28" />}
+      skeletonCount={2}
     />
   );
 }

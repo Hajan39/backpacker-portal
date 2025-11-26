@@ -40,11 +40,14 @@ export function LocationSelect({
   value,
   onChange,
   label,
-  placeholder = "Select location...",
+  placeholder,
   className,
   error,
   returnStructured = false,
 }: LocationSelectProps) {
+  const { t } = useTranslation();
+  const defaultPlaceholder =
+    placeholder || t("location.selectPlaceholder", "Select location...");
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCountryIso2, setSelectedCountryIso2] = useState<string | null>(
@@ -165,7 +168,9 @@ export function LocationSelect({
   };
 
   const displayValue = (() => {
-    if (!value) return placeholder;
+    if (!value) {
+      return placeholder;
+    }
 
     if (typeof value === "string") {
       // If it's already in "City, Country" format, return as is
@@ -185,7 +190,7 @@ export function LocationSelect({
       return value.cityName || value.countryName || "";
     }
 
-    return placeholder;
+    return defaultPlaceholder;
   })();
   const isLoading = countriesLoading || (selectedCountryIso2 && citiesLoading);
 
@@ -211,8 +216,11 @@ export function LocationSelect({
             <div className="flex items-center gap-2 truncate">
               <MapPin className="h-3.5 w-3.5 shrink-0 opacity-60" />
               <span className="truncate text-sm">
-                {displayValue === placeholder
-                  ? "First select country, then city"
+                {displayValue === defaultPlaceholder
+                  ? t(
+                      "location.selectCountryFirst",
+                      "First select country, then city"
+                    )
                   : displayValue}
               </span>
             </div>
@@ -227,28 +235,81 @@ export function LocationSelect({
             <div className="border-b px-3 py-2">
               <p className="text-muted-foreground text-xs">
                 {selectedCountryIso2
-                  ? "Select a city from the list below"
-                  : "First select a country, then choose a city"}
+                  ? t(
+                      "location.selectCity",
+                      "Select a city from the list below"
+                    )
+                  : t(
+                      "location.selectCountryThenCity",
+                      "First select a country, then choose a city"
+                    )}
               </p>
             </div>
             <CommandInput
               onValueChange={setSearchQuery}
-              placeholder="Search country or city..."
+              placeholder={t(
+                "location.searchPlaceholder",
+                "Search country or city..."
+              )}
               value={searchQuery}
             />
             <CommandList>
-              {isLoading ? (
-                <div className="py-6 text-center text-muted-foreground text-sm">
-                  Loading...
-                </div>
-              ) : filteredItems.length === 0 ? (
-                <CommandEmpty>No location found.</CommandEmpty>
-              ) : (
-                <>
-                  {selectedCountryIso2 && (
-                    <CommandGroup heading="Cities">
+              {(() => {
+                if (isLoading) {
+                  return (
+                    <div className="py-6 text-center text-muted-foreground text-sm">
+                      {t("common.loading", "Loading...")}
+                    </div>
+                  );
+                }
+                if (filteredItems.length === 0) {
+                  return (
+                    <CommandEmpty>
+                      {t("location.noLocationFound", "No location found.")}
+                    </CommandEmpty>
+                  );
+                }
+                return (
+                  <>
+                    {selectedCountryIso2 && (
+                      <CommandGroup heading={t("location.cities", "Cities")}>
+                        {filteredItems
+                          .filter((item) => item.type === "city")
+                          .map((item) => (
+                            <CommandItem
+                              key={item.value}
+                              onSelect={() => handleSelect(item)}
+                              value={item.value}
+                            >
+                              <Check
+                                className={cn(
+                                  "mr-2 h-4 w-4",
+                                  (
+                                    typeof value === "string"
+                                      ? value === item.value
+                                      : value &&
+                                        "cityName" in value &&
+                                        value.cityName ===
+                                          item.value.split(",")[0]
+                                  )
+                                    ? "opacity-100"
+                                    : "opacity-0"
+                                )}
+                              />
+                              {item.label}
+                            </CommandItem>
+                          ))}
+                      </CommandGroup>
+                    )}
+                    <CommandGroup
+                      heading={
+                        selectedCountryIso2
+                          ? t("location.otherCountries", "Other Countries")
+                          : t("location.countries", "Countries")
+                      }
+                    >
                       {filteredItems
-                        .filter((item) => item.type === "city")
+                        .filter((item) => item.type === "country")
                         .map((item) => (
                           <CommandItem
                             key={item.value}
@@ -258,14 +319,7 @@ export function LocationSelect({
                             <Check
                               className={cn(
                                 "mr-2 h-4 w-4",
-                                (
-                                  typeof value === "string"
-                                    ? value === item.value
-                                    : value &&
-                                      "cityName" in value &&
-                                      value.cityName ===
-                                        item.value.split(",")[0]
-                                )
+                                value === item.value
                                   ? "opacity-100"
                                   : "opacity-0"
                               )}
@@ -274,45 +328,22 @@ export function LocationSelect({
                           </CommandItem>
                         ))}
                     </CommandGroup>
-                  )}
-                  <CommandGroup
-                    heading={
-                      selectedCountryIso2 ? "Other Countries" : "Countries"
-                    }
-                  >
-                    {filteredItems
-                      .filter((item) => item.type === "country")
-                      .map((item) => (
+                    {selectedCountryIso2 && (
+                      <CommandGroup>
                         <CommandItem
-                          key={item.value}
-                          onSelect={() => handleSelect(item)}
-                          value={item.value}
+                          className="text-muted-foreground"
+                          onSelect={() => {
+                            setSelectedCountryIso2(null);
+                            setSearchQuery("");
+                          }}
                         >
-                          <Check
-                            className={cn(
-                              "mr-2 h-4 w-4",
-                              value === item.value ? "opacity-100" : "opacity-0"
-                            )}
-                          />
-                          {item.label}
+                          {t("location.backToCountries", "← Back to countries")}
                         </CommandItem>
-                      ))}
-                  </CommandGroup>
-                  {selectedCountryIso2 && (
-                    <CommandGroup>
-                      <CommandItem
-                        className="text-muted-foreground"
-                        onSelect={() => {
-                          setSelectedCountryIso2(null);
-                          setSearchQuery("");
-                        }}
-                      >
-                        ← Back to countries
-                      </CommandItem>
-                    </CommandGroup>
-                  )}
-                </>
-              )}
+                      </CommandGroup>
+                    )}
+                  </>
+                );
+              })()}
             </CommandList>
           </Command>
         </PopoverContent>

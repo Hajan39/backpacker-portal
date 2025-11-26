@@ -8,7 +8,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@ui/card";
+import { ConfirmDialog } from "@ui/confirm-dialog";
 import { Check, User, X } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   acceptOffer,
@@ -30,6 +32,8 @@ export function OffersList({
 }: OffersListProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const [confirmAccept, setConfirmAccept] = useState<string | null>(null);
+  const [confirmReject, setConfirmReject] = useState<string | null>(null);
 
   const { data: offers, isLoading } = useQuery({
     queryKey: ["offers", listingId],
@@ -216,15 +220,7 @@ export function OffersList({
                       className="flex-1"
                       disabled={acceptOfferMutation.isPending}
                       onClick={() => {
-                        const confirmed = window.confirm(
-                          t(
-                            "listings.offers.confirmAccept",
-                            "Accept this offer? This will start the transfer process."
-                          )
-                        );
-                        if (confirmed) {
-                          acceptOfferMutation.mutate(offer.id);
-                        }
+                        setConfirmAccept(offer.id);
                       }}
                       variant="default"
                     >
@@ -237,15 +233,7 @@ export function OffersList({
                       className="flex-1"
                       disabled={rejectOfferMutation.isPending}
                       onClick={() => {
-                        const confirmed = window.confirm(
-                          t(
-                            "listings.offers.confirmReject",
-                            "Reject this offer?"
-                          )
-                        );
-                        if (confirmed) {
-                          rejectOfferMutation.mutate(offer.id);
-                        }
+                        setConfirmReject(offer.id);
                       }}
                       variant="outline"
                     >
@@ -276,6 +264,49 @@ export function OffersList({
           </Card>
         );
       })}
+
+      {/* Confirmation Dialogs */}
+      <ConfirmDialog
+        confirmLabel={t("listings.offers.accept", "Accept Offer")}
+        description={t(
+          "listings.offers.confirmAcceptDesc",
+          "Accept this offer? This will start the transfer process."
+        )}
+        onConfirm={() => {
+          if (confirmAccept) {
+            acceptOfferMutation.mutate(confirmAccept);
+          }
+        }}
+        onOpenChange={(open) => {
+          if (!open) {
+            setConfirmAccept(null);
+          }
+        }}
+        open={confirmAccept !== null}
+        title={t("listings.offers.confirmAccept", "Accept Offer")}
+        variant="default"
+      />
+
+      <ConfirmDialog
+        confirmLabel={t("listings.offers.reject", "Reject")}
+        description={t(
+          "listings.offers.confirmRejectDesc",
+          "Reject this offer? This action cannot be undone."
+        )}
+        onConfirm={() => {
+          if (confirmReject) {
+            rejectOfferMutation.mutate(confirmReject);
+          }
+        }}
+        onOpenChange={(open) => {
+          if (!open) {
+            setConfirmReject(null);
+          }
+        }}
+        open={confirmReject !== null}
+        title={t("listings.offers.confirmReject", "Reject Offer")}
+        variant="destructive"
+      />
     </div>
   );
 }

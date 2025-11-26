@@ -39,10 +39,8 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
     try {
       // Import authService here to avoid circular dependency
-      const { authService } = await import(
-        "../../../services/auth/auth-service"
-      );
-      await authService.resendEmailVerification(currentUser.email!);
+      const { authService } = await import("@/services/auth/auth-service");
+      await authService.resendEmailVerification(currentUser.email || "");
       if (isMountedRef.current) {
         setMessage(t("auth.verificationEmailSent"));
       }

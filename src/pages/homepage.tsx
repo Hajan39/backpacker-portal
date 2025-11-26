@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { FeatureGrid } from "@/components/common/feature-card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { SEOWrapper } from "../components/seo/seo-wrapper";
 
@@ -171,51 +173,30 @@ const HomePage: React.FC = () => {
     >
       <div className="min-h-screen">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900">
-          {/* Background image with overlay */}
-          <div className="absolute inset-0">
-            <img
-              alt="Backpacker"
-              className="h-full w-full object-cover opacity-10"
-              src="/images/backpacker.webp"
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-800/95 via-slate-700/95 to-slate-900/95" />
-          </div>
-
-          {/* Animated background elements */}
-          <div className="absolute inset-0 z-10 opacity-10">
-            <div className="absolute top-10 left-10 animate-float">
-              <Map className="h-16 w-16 text-white" />
-            </div>
-            <div className="absolute top-20 right-20 animate-float-delayed">
-              <Globe className="h-20 w-20 text-white" />
-            </div>
-            <div className="absolute bottom-20 left-1/4 animate-float">
-              <Package className="h-14 w-14 text-white" />
-            </div>
-            <div className="absolute right-1/4 bottom-10 animate-float-delayed">
-              <Users className="h-18 w-18 text-white" />
-            </div>
-          </div>
-
-          {/* Hero content */}
-          <div className="relative z-20 mx-auto max-w-6xl px-4 py-16 text-center lg:py-24">
-            {/* Main heading */}
-            <h1 className="mb-4 font-bold font-heading text-4xl text-white drop-shadow-lg lg:text-5xl">
-              {t("homepage.hero.title")}
-            </h1>
-
-            {/* Subtitle */}
-            <p className="mx-auto mb-3 max-w-3xl text-lg text-slate-100 leading-relaxed drop-shadow-md lg:text-xl">
-              {t("homepage.hero.subtitle")}
-            </p>
-
-            <p className="mx-auto mb-8 flex max-w-2xl items-center justify-center gap-2 text-base text-slate-200 drop-shadow-md lg:text-lg">
+        <DarkHeroSection
+          animatedIcons={[
+            { Icon: Map, position: "top-10 left-10" },
+            {
+              Icon: Globe,
+              position: "top-20 right-20",
+              animationClass: "animate-float-delayed",
+            },
+            { Icon: Package, position: "bottom-20 left-1/4" },
+            {
+              Icon: Users,
+              position: "bottom-10 right-1/4",
+              animationClass: "animate-float-delayed",
+            },
+          ]}
+          description={
+            <span className="flex items-center justify-center gap-2">
               <Globe className="h-4 w-4 shrink-0 lg:h-5 lg:w-5" />
               {t("homepage.hero.note")}
-            </p>
-          </div>
-
+            </span>
+          }
+          subtitle={t("homepage.hero.subtitle")}
+          title={t("homepage.hero.title")}
+        >
           {/* Wave divider */}
           <div className="absolute right-0 bottom-0 left-0">
             <svg
@@ -232,7 +213,7 @@ const HomePage: React.FC = () => {
               />
             </svg>
           </div>
-        </section>
+        </DarkHeroSection>
 
         {/* Quick Navigation Section */}
         <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 py-8">
@@ -533,55 +514,29 @@ const HomePage: React.FC = () => {
         </section>
 
         {/* Co získáš Section */}
-        <section className="bg-gradient-to-b from-slate-50 to-white py-8">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto mb-6 max-w-2xl text-center">
-              <h2 className="mb-1 font-bold font-heading text-2xl text-slate-800 lg:text-3xl">
-                {t("homepage.benefits.title")}
-              </h2>
-            </div>
-
-            {/* Benefits Grid - Unified Compact Design */}
-            <div className="mx-auto max-w-4xl">
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {benefits.map((benefit) => (
-                  <div
-                    className="group relative flex flex-col items-start gap-3 rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition-all hover:border-amber-300 hover:shadow-md md:p-4"
-                    key={benefit.title}
-                  >
-                    {/* Icon */}
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 text-white shadow-sm transition-all group-hover:scale-105">
-                      <div className="h-5 w-5 [&>svg]:h-full [&>svg]:w-full">
-                        {benefit.icon}
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex-1">
-                      <h3 className="mb-1 font-bold text-slate-800 text-sm md:text-base">
-                        {benefit.title}
-                      </h3>
-                      <p className="text-slate-600 text-xs leading-relaxed md:text-sm">
-                        {benefit.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <FeatureGrid
+          columns={3}
+          features={benefits.map((benefit) => ({
+            icon: benefit.icon,
+            title: benefit.title,
+            description: benefit.description,
+          }))}
+          title={t("homepage.benefits.title")}
+          variant="compact"
+        />
 
         {/* Final CTA Section */}
-        <section className="relative overflow-hidden bg-gradient-to-r from-slate-800 via-slate-700 to-slate-900 py-12">
+        <section className="relative overflow-hidden bg-linear-to-r from-slate-800 via-slate-700 to-slate-900 py-12">
           {/* Background image with overlay */}
           <div className="absolute inset-0">
             <img
               alt="Backpacker Community"
               className="h-full w-full object-cover opacity-10"
+              height={1080}
               src="/images/backpacker.webp"
+              width={1920}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-800/95 via-slate-700/95 to-slate-900/95" />
+            <div className="absolute inset-0 bg-linear-to-r from-slate-800/95 via-slate-700/95 to-slate-900/95" />
           </div>
 
           <div className="relative z-20 mx-auto max-w-3xl px-4 text-center">

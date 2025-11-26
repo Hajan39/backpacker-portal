@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
-import { Package } from "lucide-react";
+import { Car, DollarSign, MapPin, Package, ShoppingBag } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
@@ -42,43 +42,48 @@ const ListingsPage: React.FC = () => {
     null
   );
 
-  const loadListings = async (
-    currentFilters: ListingFilters,
-    bounds?: MapBounds | null,
-    mode?: ViewMode
-  ) => {
-    setLoading(true);
-    try {
-      const currentMode = mode || viewMode;
+  const loadListings = useCallback(
+    async (
+      currentFilters: ListingFilters,
+      bounds?: MapBounds | null,
+      mode?: ViewMode
+    ) => {
+      setLoading(true);
+      try {
+        const currentMode = mode || viewMode;
 
-      // For list view, load with bounds filter if provided
-      if (currentMode === "list") {
-        const data = await getActiveListings({
-          filters: currentFilters,
-          mapBounds: bounds || undefined,
-        });
-        setListings(data);
-        setAllListings([]);
+        // For list view, load with bounds filter if provided
+        if (currentMode === "list") {
+          const data = await getActiveListings({
+            filters: currentFilters,
+            mapBounds: bounds || undefined,
+          });
+          setListings(data);
+          setAllListings([]);
+        }
+        // For map view, load all listings without bounds
+        else if (currentMode === "map") {
+          const allData = await getActiveListings({ filters: currentFilters });
+          setAllListings(allData);
+          setListings(allData);
+        }
+        // For combined view, load all listings (filtering happens client-side)
+        else if (currentMode === "combined") {
+          const allData = await getActiveListings({ filters: currentFilters });
+          setAllListings(allData);
+          setListings(allData);
+        }
+      } catch (err) {
+        console.error("Error loading listings:", err);
+        setError(
+          err instanceof Error ? err.message : "Failed to load listings"
+        );
+      } finally {
+        setLoading(false);
       }
-      // For map view, load all listings without bounds
-      else if (currentMode === "map") {
-        const allData = await getActiveListings({ filters: currentFilters });
-        setAllListings(allData);
-        setListings(allData);
-      }
-      // For combined view, load all listings (filtering happens client-side)
-      else if (currentMode === "combined") {
-        const allData = await getActiveListings({ filters: currentFilters });
-        setAllListings(allData);
-        setListings(allData);
-      }
-    } catch (err) {
-      console.error("Error loading listings:", err);
-      setError(err instanceof Error ? err.message : "Failed to load listings");
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [viewMode]
+  );
 
   // Reset map bounds when view mode changes
   useEffect(() => {
@@ -93,7 +98,7 @@ const ListingsPage: React.FC = () => {
       search: searchQuery.trim() || undefined,
     };
     loadListings(filtersWithSearch, null, viewMode);
-  }, [filters, searchQuery, viewMode]);
+  }, [filters, searchQuery, viewMode, loadListings]);
 
   const clearFilters = () => {
     setFilters({});
@@ -104,8 +109,12 @@ const ListingsPage: React.FC = () => {
     () =>
       searchQuery.trim() ||
       Object.values(filters).some((value) => {
-        if (value === undefined || value === null || value === "") return false;
-        if (typeof value === "number" && value === 0) return false;
+        if (value === undefined || value === null || value === "") {
+          return false;
+        }
+        if (typeof value === "number" && value === 0) {
+          return false;
+        }
         return true;
       }),
     [filters, searchQuery]
@@ -228,8 +237,9 @@ const ListingsPage: React.FC = () => {
     if (viewMode === "combined" && mapBounds) {
       return listings.filter((listing) => {
         const loc = listing.primary_location;
-        if (!loc || loc.latitude === null || loc.longitude === null)
+        if (!loc || loc.latitude === null || loc.longitude === null) {
           return false;
+        }
         return (
           loc.latitude >= mapBounds.south &&
           loc.latitude <= mapBounds.north &&
@@ -359,6 +369,28 @@ const ListingsPage: React.FC = () => {
         headerExtra={
           <ViewToggle onViewModeChange={setViewMode} viewMode={viewMode} />
         }
+        heroAnimatedIcons={[
+          {
+            Icon: ShoppingBag,
+            position: "top-10 left-10 md:left-20",
+            animationClass: "animate-float-slow",
+          },
+          {
+            Icon: Car,
+            position: "bottom-10 right-10 md:right-20",
+            animationClass: "animate-float-delayed",
+          },
+          {
+            Icon: DollarSign,
+            position: "top-20 right-10 md:right-32",
+            animationClass: "animate-float",
+          },
+          {
+            Icon: MapPin,
+            position: "bottom-20 left-10 md:left-32",
+            animationClass: "animate-float-slow",
+          },
+        ]}
         loading={loading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
@@ -377,7 +409,8 @@ const ListingsPage: React.FC = () => {
         searchQuery={searchQuery}
         showFilters={showFilters}
         title={t("listings.title", "Marketplace")}
-        usePageLayout={true}
+        useHeroMode={true}
+        usePageLayout={false}
       >
         {viewMode === "list" && (
           <ResultsGrid>

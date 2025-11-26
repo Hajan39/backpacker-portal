@@ -116,13 +116,18 @@ export function ImageGalleryUpload({
           <Carousel className="w-full">
             <CarouselContent className="-ml-2 md:-ml-4">
               {allImages.map((image, index) => (
-                <CarouselItem className="basis-auto pl-2 md:pl-4" key={index}>
+                <CarouselItem
+                  className="basis-auto pl-2 md:pl-4"
+                  key={`${image.type}-${image.url}-${index}`}
+                >
                   <div className="group relative">
                     <div className="relative h-32 w-32 overflow-hidden rounded-lg border-2 border-border bg-muted">
                       <img
                         alt={`Preview ${index + 1}`}
                         className="h-full w-full object-cover"
+                        height={128}
                         src={image.url}
+                        width={128}
                       />
                       <Button
                         className="absolute top-1 right-1 h-6 w-6 p-0 opacity-0 shadow-sm transition-opacity group-hover:opacity-100"

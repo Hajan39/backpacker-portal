@@ -2,13 +2,13 @@ import { Search } from "lucide-react";
 import type * as React from "react";
 import { useTranslation } from "react-i18next";
 
-export interface SearchBarProps {
+export type SearchBarProps = {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   onSearchKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   placeholder?: string;
   className?: string;
-}
+};
 
 export const SearchBar: React.FC<SearchBarProps> = ({
   searchQuery,

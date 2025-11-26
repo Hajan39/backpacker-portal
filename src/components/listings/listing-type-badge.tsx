@@ -1,9 +1,9 @@
 import { LISTING_CATEGORIES, type ListingCategory } from "@/types/listings";
 import { Badge } from "../ui/badge";
 
-interface ListingTypeBadgeProps {
+type ListingTypeBadgeProps = {
   type: ListingCategory;
-}
+};
 
 export function ListingTypeBadge({ type }: ListingTypeBadgeProps) {
   const typeConfig = {
@@ -14,7 +14,7 @@ export function ListingTypeBadge({ type }: ListingTypeBadgeProps) {
     },
     [LISTING_CATEGORIES.CAMPING_GEAR]: {
       label: "Gear",
-      className: "bg-blue-100 text-blue-800",
+      className: "bg-emerald-100 text-emerald-800",
       icon: "🎒",
     },
     [LISTING_CATEGORIES.ELECTRONICS]: {

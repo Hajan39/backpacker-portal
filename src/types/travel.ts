@@ -1,5 +1,9 @@
 import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
+// Type aliases for easier migration
+export type CreateTravelPlanData = TablesInsert<"travel_plans">;
+export type UpdateTravelPlanData = TablesUpdate<"travel_plans">;
+
 export type TravelPlan = Tables<"travel_plans"> & {
   itinerary: TravelItineraryItem[];
 };
@@ -11,6 +15,3 @@ export type TravelItineraryItem = {
   note?: string;
   location?: string;
 };
-
-export type CreateTravelPlanData = TablesInsert<"travel_plans">;
-export type UpdateTravelPlanData = TablesUpdate<"travel_plans">;

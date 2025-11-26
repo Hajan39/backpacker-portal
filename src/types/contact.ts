@@ -4,14 +4,14 @@
  * Types for contact form functionality and contact submissions.
  */
 
-export interface ContactFormData {
+export type ContactFormData = {
   name: string;
   email: string;
   subject: string;
   message: string;
-}
+};
 
-export interface ContactSubmission {
+export type ContactSubmission = {
   id: string;
   name: string;
   email: string;
@@ -21,6 +21,6 @@ export interface ContactSubmission {
   user_id?: string;
   created_at: string;
   updated_at: string;
-}
+};
 
 export type ContactStatus = ContactSubmission["status"];

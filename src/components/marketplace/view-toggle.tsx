@@ -1,4 +1,5 @@
-import { LayoutGrid, LayoutList, Map } from "lucide-react";
+import { LayoutGrid, LayoutList, MapIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ export function ViewToggle({
   onViewModeChange,
   className,
 }: ViewToggleProps) {
+  const { t } = useTranslation();
   return (
     <div
       className={cn(
@@ -26,31 +28,37 @@ export function ViewToggle({
         className="flex items-center gap-2"
         onClick={() => onViewModeChange("list")}
         size="sm"
-        title="List View"
+        title={t("marketplace.viewToggle.listView")}
         variant={viewMode === "list" ? "default" : "ghost"}
       >
         <LayoutList className="h-4 w-4" />
-        <span className="hidden sm:inline">List</span>
+        <span className="hidden sm:inline">
+          {t("marketplace.viewToggle.list")}
+        </span>
       </Button>
       <Button
         className="flex items-center gap-2"
         onClick={() => onViewModeChange("map")}
         size="sm"
-        title="Map View"
+        title={t("marketplace.viewToggle.mapView")}
         variant={viewMode === "map" ? "default" : "ghost"}
       >
-        <Map className="h-4 w-4" />
-        <span className="hidden sm:inline">Map</span>
+        <MapIcon className="h-4 w-4" />
+        <span className="hidden sm:inline">
+          {t("marketplace.viewToggle.map")}
+        </span>
       </Button>
       <Button
         className="flex items-center gap-2"
         onClick={() => onViewModeChange("combined")}
         size="sm"
-        title="Combined View"
+        title={t("marketplace.viewToggle.combinedView")}
         variant={viewMode === "combined" ? "default" : "ghost"}
       >
         <LayoutGrid className="h-4 w-4" />
-        <span className="hidden sm:inline">Combined</span>
+        <span className="hidden sm:inline">
+          {t("marketplace.viewToggle.combined")}
+        </span>
       </Button>
     </div>
   );

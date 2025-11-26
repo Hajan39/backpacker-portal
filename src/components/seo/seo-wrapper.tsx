@@ -37,7 +37,7 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
 
       {/* Breadcrumbs navigation */}
       {breadcrumbs && breadcrumbs.length > 0 && (
-        <div className={`mb-6 px-4 py-2 ${className}`}>
+        <div className={`${className}`}>
           <Breadcrumbs items={breadcrumbs} />
         </div>
       )}

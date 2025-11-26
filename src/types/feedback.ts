@@ -1,11 +1,12 @@
 import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
 
+// Type aliases for easier migration
 export type Feedback = Tables<"feedback">;
 export type CreateFeedbackData = TablesInsert<"feedback">;
 export type UpdateFeedbackData = TablesUpdate<"feedback">;
 
 // Extended feedback type with additional properties
-export type FeedbackWithDetails = Feedback & {
+export type FeedbackWithDetails = Tables<"feedback"> & {
   tags?: string[];
   upvotes?: number;
   downvotes?: number;
@@ -61,7 +62,7 @@ export type FeedbackFilters = {
   priority?: FeedbackPriority;
   status?: FeedbackStatus;
   search?: string;
-  sortBy?: keyof Feedback;
+  sortBy?: keyof Tables<"feedback">;
   sortOrder?: "asc" | "desc";
 };
 

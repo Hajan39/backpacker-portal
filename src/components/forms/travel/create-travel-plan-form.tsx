@@ -29,6 +29,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
   const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [participantEmail, setParticipantEmail] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   const form = useAppForm({
     defaultValues: {
@@ -51,7 +52,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         value.end_date &&
         value.start_date >= value.end_date
       ) {
-        alert(
+        setError(
           t(
             "travel.create.errors.invalidDates",
             "Start date must be before end date"
@@ -60,6 +61,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         return;
       }
 
+      setError(null);
       setIsSubmitting(true);
       try {
         const created = await TravelService.createPlan(
@@ -77,9 +79,9 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         );
 
         onPlanCreated(created);
-      } catch (error) {
-        console.error("Failed to create travel plan:", error);
-        alert(
+      } catch (err) {
+        console.error("Failed to create travel plan:", err);
+        setError(
           t(
             "travel.create.errors.failed",
             "Failed to create travel plan. Please try again."
@@ -152,6 +154,7 @@ export const CreateTravelPlanForm: React.FC<CreateTravelPlanFormProps> = ({
         form.handleSubmit();
       }}
     >
+      {error && <ErrorMessage message={error} />}
       {/* Basic Information */}
       <div className="space-y-4">
         <h4 className="font-medium text-gray-900 text-lg">

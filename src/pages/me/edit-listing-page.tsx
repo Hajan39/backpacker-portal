@@ -12,6 +12,7 @@ import { TransferStatus } from "@/components/listings/transfer-status";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   deleteListing,
@@ -30,6 +31,7 @@ const EditListingPage: React.FC = () => {
   const [listing, setListing] = useState<ListingWithDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   useEffect(() => {
     const loadListing = async () => {
@@ -84,17 +86,11 @@ const EditListingPage: React.FC = () => {
     navigate({ to: "/me/listings" });
   };
 
-  const handleDelete = async () => {
-    const confirmed = window.confirm(
-      t(
-        "listings.deleteConfirm",
-        "Are you sure you want to delete this listing?"
-      )
-    );
-    if (!confirmed) {
-      return;
-    }
+  const handleDelete = (): void => {
+    setShowDeleteConfirm(true);
+  };
 
+  const confirmDelete = async () => {
     try {
       await deleteListing(id);
       navigate({ to: "/me/listings" });
@@ -210,6 +206,20 @@ const EditListingPage: React.FC = () => {
           <TransferStatus listingId={id} userId={currentUser.id} />
         )}
       </div>
+
+      {/* Delete Confirmation Dialog */}
+      <ConfirmDialog
+        confirmLabel={t("common.delete", "Delete")}
+        description={t(
+          "listings.deleteConfirmDesc",
+          "Are you sure you want to delete this listing? This action cannot be undone."
+        )}
+        onConfirm={confirmDelete}
+        onOpenChange={setShowDeleteConfirm}
+        open={showDeleteConfirm}
+        title={t("listings.deleteConfirm", "Delete Listing")}
+        variant="destructive"
+      />
     </PageLayout>
   );
 };

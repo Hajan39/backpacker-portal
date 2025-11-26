@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 
-interface SwipeConfig {
+type SwipeConfig = {
   onSwipeLeft?: () => void;
   onSwipeRight?: () => void;
   onSwipeUp?: () => void;
   onSwipeDown?: () => void;
   minDistance?: number;
   maxTime?: number;
-}
+};
 
 export const useSwipeGesture = (config: SwipeConfig) => {
   const elementRef = useRef<HTMLElement>(null);

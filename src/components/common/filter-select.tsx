@@ -1,19 +1,19 @@
 import type * as React from "react";
 import { useTranslation } from "react-i18next";
 
-export interface FilterSelectOption {
+export type FilterSelectOption = {
   value: string;
   label: string;
-}
+};
 
-export interface FilterSelectProps {
+export type FilterSelectProps = {
   id: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
   options: FilterSelectOption[];
   className?: string;
-}
+};
 
 export const FilterSelect: React.FC<FilterSelectProps> = ({
   id,

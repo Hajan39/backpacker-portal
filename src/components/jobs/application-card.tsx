@@ -1,18 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import dayjs from "dayjs";
-import type { ApplicationWithDetails } from "../../types/jobs";
-import { ApplicationStatus } from "../../types/jobs";
+import type {
+  ApplicationStatus,
+  ApplicationWithDetails,
+} from "../../types/jobs";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
 
-interface ApplicationCardProps {
+type ApplicationCardProps = {
   application: ApplicationWithDetails;
   showJob?: boolean;
   showApplicant?: boolean;
   showActions?: boolean;
   onUpdateStatus?: (applicationId: string, status: ApplicationStatus) => void;
   onWithdraw?: (applicationId: string) => void;
-}
+};
 
 export function ApplicationCard({
   application,
@@ -22,11 +24,11 @@ export function ApplicationCard({
   onUpdateStatus,
   onWithdraw,
 }: ApplicationCardProps) {
-  const statusColors = {
-    [ApplicationStatus.PENDING]: "bg-yellow-100 text-yellow-800",
-    [ApplicationStatus.ACCEPTED]: "bg-green-100 text-green-800",
-    [ApplicationStatus.REJECTED]: "bg-red-100 text-red-800",
-    [ApplicationStatus.WITHDRAWN]: "bg-gray-100 text-gray-800",
+  const statusColors: Record<ApplicationStatus, string> = {
+    PENDING: "bg-yellow-100 text-yellow-800",
+    ACCEPTED: "bg-green-100 text-green-800",
+    REJECTED: "bg-red-100 text-red-800",
+    WITHDRAWN: "bg-gray-100 text-gray-800",
   };
 
   return (
@@ -59,7 +61,9 @@ export function ApplicationCard({
                 <img
                   alt={application.applicant.name}
                   className="h-10 w-10 rounded-full object-cover"
+                  height={40}
                   src={application.applicant.profile_picture}
+                  width={40}
                 />
               ) : (
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-300">
@@ -122,31 +126,26 @@ export function ApplicationCard({
       {/* Actions */}
       {showActions && (
         <div className="flex gap-2 border-t pt-3">
-          {application.status === ApplicationStatus.PENDING &&
-            onUpdateStatus && (
-              <>
-                <button
-                  className="flex-1 rounded bg-green-600 px-3 py-2 text-sm text-white hover:bg-green-700"
-                  onClick={() =>
-                    onUpdateStatus(application.id, ApplicationStatus.ACCEPTED)
-                  }
-                  type="button"
-                >
-                  Accept
-                </button>
-                <button
-                  className="flex-1 rounded bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700"
-                  onClick={() =>
-                    onUpdateStatus(application.id, ApplicationStatus.REJECTED)
-                  }
-                  type="button"
-                >
-                  Reject
-                </button>
-              </>
-            )}
+          {application.status === "PENDING" && onUpdateStatus && (
+            <>
+              <button
+                className="flex-1 rounded bg-green-600 px-3 py-2 text-sm text-white hover:bg-green-700"
+                onClick={() => onUpdateStatus(application.id, "ACCEPTED")}
+                type="button"
+              >
+                Accept
+              </button>
+              <button
+                className="flex-1 rounded bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700"
+                onClick={() => onUpdateStatus(application.id, "REJECTED")}
+                type="button"
+              >
+                Reject
+              </button>
+            </>
+          )}
 
-          {application.status === ApplicationStatus.PENDING && onWithdraw && (
+          {application.status === "PENDING" && onWithdraw && (
             <button
               className="flex-1 rounded bg-gray-600 px-3 py-2 text-sm text-white hover:bg-gray-700"
               onClick={() => onWithdraw(application.id)}

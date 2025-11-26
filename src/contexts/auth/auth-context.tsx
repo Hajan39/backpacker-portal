@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { authService } from "@/services/auth/auth-service";
+import { gdprService } from "@/services/gdpr/gdpr-service";
 import { SentryUtils } from "@/settings/sentry";
 import { supabase } from "@/settings/supabase";
 
@@ -49,7 +50,28 @@ export const useAuth = (): AuthContextType => {
 // Provider
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const queryClient = useQueryClient();
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+  // Try to get initial user state from sessionStorage to prevent flicker
+  const getInitialUserState = (): User | null => {
+    try {
+      const stored = sessionStorage.getItem("backpacker-portal-user-state");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        // Only use cached state if it's recent (within last 5 minutes)
+        const age = Date.now() - parsed.timestamp;
+        if (age < 5 * 60 * 1000) {
+          return parsed.user;
+        }
+      }
+    } catch (error) {
+      console.error("Failed to parse stored user state:", error);
+    }
+    return null;
+  };
+
+  const [currentUser, setCurrentUser] = useState<User | null>(
+    getInitialUserState()
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -118,79 +140,110 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   // Helper function to ensure user profile exists
-  const ensureUserProfile = useCallback(async (user: User): Promise<void> => {
-    try {
-      // Import dynamically to avoid circular dependency
-      const { UserService } = await import("@/services/user/user-service");
+  const ensureUserProfile = useCallback(
+    async (user: User): Promise<void> => {
+      try {
+        // Import dynamically to avoid circular dependency
+        const { UserService } = await import("@/services/user/user-service");
 
-      // Check if profile already exists
-      const existingProfile = await UserService.getProfile(user.id);
+        // Check if profile already exists
+        const existingProfile = await UserService.getProfile(user.id);
 
-      if (existingProfile) {
-        // Update last login and avatar if changed from OAuth
-        const updates: Record<string, string> = {
-          last_login: new Date().toISOString(),
-        };
+        if (existingProfile) {
+          // Update last login and avatar if changed from OAuth
+          const updates: Record<string, string> = {
+            last_login: new Date().toISOString(),
+          };
 
-        // Update profile picture if we have one from OAuth and it's different
-        if (
-          user.user_metadata?.avatar_url &&
-          user.user_metadata.avatar_url !== existingProfile.profile_picture
-        ) {
-          updates.profile_picture = user.user_metadata.avatar_url;
+          // Update profile picture if we have one from OAuth and it's different
+          if (
+            user.user_metadata?.avatar_url &&
+            user.user_metadata.avatar_url !== existingProfile.profile_picture
+          ) {
+            updates.profile_picture = user.user_metadata.avatar_url;
+          }
+
+          const updatedProfile = await UserService.updateProfile(
+            user.id,
+            updates
+          );
+
+          // Invalidate React Query cache for user profile
+          queryClient.setQueryData(["user-profile", user.id], updatedProfile);
+          queryClient.invalidateQueries({
+            queryKey: ["user-profile", user.id],
+          });
+
+          return;
         }
 
-        const updatedProfile = await UserService.updateProfile(
-          user.id,
-          updates
-        );
+        // Create a basic profile with minimal data
+        const newProfile = await UserService.createProfile(user, {
+          email: user.email || "",
+          name: user.user_metadata?.full_name || "",
+          display_name: user.user_metadata?.full_name || "",
+          first_name: user.user_metadata?.first_name || "",
+          last_name: user.user_metadata?.last_name || "",
+          bio: user.user_metadata?.bio || "",
+          location: user.user_metadata?.location || "",
+          nationality: user.user_metadata?.nationality || "",
+          date_of_birth: user.user_metadata?.date_of_birth || "",
+          profile_picture: user.user_metadata?.avatar_url || "",
+          profile_data: {
+            languages: [],
+            interests: [],
+            socialMedia: {},
+            preferences: {},
+          },
+          travel_experience: "beginner",
+          is_visible_in_community: true,
+          role: "USER",
+        });
 
         // Invalidate React Query cache for user profile
-        queryClient.setQueryData(["user-profile", user.id], updatedProfile);
+        queryClient.setQueryData(["user-profile", user.id], newProfile);
         queryClient.invalidateQueries({ queryKey: ["user-profile", user.id] });
-
-        return;
+      } catch (error) {
+        console.error("Error ensuring user profile:", error);
+        // Don't throw error - allow authentication to continue even if profile creation fails
       }
-
-      // Create a basic profile with minimal data
-      const newProfile = await UserService.createProfile(user, {
-        email: user.email || "",
-        name: user.user_metadata?.full_name || "",
-        display_name: user.user_metadata?.full_name || "",
-        first_name: user.user_metadata?.first_name || "",
-        last_name: user.user_metadata?.last_name || "",
-        bio: user.user_metadata?.bio || "",
-        location: user.user_metadata?.location || "",
-        nationality: user.user_metadata?.nationality || "",
-        date_of_birth: user.user_metadata?.date_of_birth || "",
-        profile_picture: user.user_metadata?.avatar_url || "",
-        profile_data: {
-          languages: [],
-          interests: [],
-          socialMedia: {},
-          preferences: {},
-        },
-        travel_experience: "beginner",
-        is_visible_in_community: true,
-        role: "USER",
-      });
-
-      // Invalidate React Query cache for user profile
-      queryClient.setQueryData(["user-profile", user.id], newProfile);
-      queryClient.invalidateQueries({ queryKey: ["user-profile", user.id] });
-    } catch (error) {
-      console.error("Error ensuring user profile:", error);
-      // Don't throw error - allow authentication to continue even if profile creation fails
-    }
-  }, []);
+    },
+    [queryClient]
+  );
 
   // Listen for auth state changes
   useEffect(() => {
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setCurrentUser(session?.user ?? null);
-      setLoading(false);
-    });
+    // Get initial session synchronously from storage first (faster)
+    const getInitialSession = async () => {
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        const user = session?.user ?? null;
+        setCurrentUser(user);
+
+        // Store user state in sessionStorage for next page load
+        if (user) {
+          sessionStorage.setItem(
+            "backpacker-portal-user-state",
+            JSON.stringify({
+              user,
+              timestamp: Date.now(),
+            })
+          );
+        } else {
+          sessionStorage.removeItem("backpacker-portal-user-state");
+        }
+
+        setLoading(false);
+      } catch (error) {
+        console.error("Error getting initial session:", error);
+        sessionStorage.removeItem("backpacker-portal-user-state");
+        setLoading(false);
+      }
+    };
+
+    getInitialSession();
 
     // Listen for changes
     const {
@@ -199,9 +252,29 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const user = session?.user ?? null;
       setCurrentUser(user);
 
+      // Store user state in sessionStorage for next page load
+      if (user) {
+        sessionStorage.setItem(
+          "backpacker-portal-user-state",
+          JSON.stringify({
+            user,
+            timestamp: Date.now(),
+          })
+        );
+      } else {
+        sessionStorage.removeItem("backpacker-portal-user-state");
+      }
+
       // If user is authenticated, ensure profile exists and set Sentry user context
       if (user) {
         await ensureUserProfile(user);
+
+        // Migrate cookie consents from localStorage to database
+        try {
+          await gdprService.migrateLocalStorageToDatabase(user.id);
+        } catch (error) {
+          console.error("Failed to migrate cookie consents:", error);
+        }
 
         // Set Sentry user context pro error tracking
         SentryUtils.setUser({
@@ -239,7 +312,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     return () => {
       subscription.unsubscribe();
     };
-  }, [ensureUserProfile]);
+  }, [ensureUserProfile, queryClient]);
 
   const value: AuthContextType = {
     currentUser,

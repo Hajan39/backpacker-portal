@@ -27,7 +27,7 @@ export function CardSkeleton({
  * Simple list item skeleton for vertical lists (reviews, applications)
  */
 export function ListItemSkeleton({
-  height = "h-32",
+  height = "h-20",
   className = "",
 }: {
   height?: string;
@@ -35,7 +35,7 @@ export function ListItemSkeleton({
 }): ReactNode {
   return (
     <div
-      className={`animate-pulse rounded-lg bg-gray-200 ${height} ${className}`}
+      className={`animate-pulse rounded-lg bg-gray-100 ${height} ${className}`}
     />
   );
 }

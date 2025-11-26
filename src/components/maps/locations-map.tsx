@@ -58,16 +58,26 @@ function MapBounds({ locations }: { locations: Location[] }) {
   );
 
   useEffect(() => {
-    if (validLocations.length === 0) return;
+    if (validLocations.length === 0) {
+      return;
+    }
 
     if (validLocations.length === 1) {
       const loc = validLocations[0];
-      map.setView([loc.latitude!, loc.longitude!], 10);
+      if (loc.latitude != null && loc.longitude != null) {
+        map.setView([loc.latitude, loc.longitude], 10);
+      }
     } else {
       const bounds = L.latLngBounds(
-        validLocations.map(
-          (loc) => [loc.latitude!, loc.longitude!] as [number, number]
-        )
+        validLocations
+          .filter((loc) => loc.latitude != null && loc.longitude != null)
+          .map(
+            (loc) =>
+              [loc.latitude as number, loc.longitude as number] as [
+                number,
+                number,
+              ]
+          )
       );
       map.fitBounds(bounds, { padding: [20, 20] });
     }
@@ -106,10 +116,14 @@ export function LocationsMap({
   const center: [number, number] =
     validLocations.length > 0
       ? [
-          validLocations.reduce((sum, loc) => sum + loc.latitude!, 0) /
-            validLocations.length,
-          validLocations.reduce((sum, loc) => sum + loc.longitude!, 0) /
-            validLocations.length,
+          validLocations
+            .filter((loc) => loc.latitude != null)
+            .reduce((sum, loc) => sum + (loc.latitude as number), 0) /
+            validLocations.filter((loc) => loc.latitude != null).length,
+          validLocations
+            .filter((loc) => loc.longitude != null)
+            .reduce((sum, loc) => sum + (loc.longitude as number), 0) /
+            validLocations.filter((loc) => loc.longitude != null).length,
         ]
       : defaultCenter;
 

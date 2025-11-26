@@ -15,7 +15,7 @@ import {
  * Reusable component for section overview cards (marketplace, travel, etc.)
  */
 
-export interface SectionCard {
+export type SectionCard = {
   title: string;
   description: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -24,15 +24,15 @@ export interface SectionCard {
   color: string;
   bgColor: string;
   disabled?: boolean;
-}
+};
 
-interface SectionCardsProps {
+type SectionCardsProps = {
   sections: SectionCard[];
   title?: string;
   subtitle?: string;
   className?: string;
   maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "full";
-}
+};
 
 export const SectionCards: React.FC<SectionCardsProps> = ({
   sections,

@@ -1,16 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import type { TravelLog } from "../../types/travel-logs";
-import { TravelLogVisibility } from "../../types/travel-logs";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
 
-interface TravelLogCardProps {
+type TravelLogCardProps = {
   log: TravelLog;
   showActions?: boolean;
   onEdit?: (log: TravelLog) => void;
   onDelete?: (log: TravelLog) => void;
-}
+};
 
 export function TravelLogCard({
   log,
@@ -40,14 +39,12 @@ export function TravelLogCard({
         <div className="absolute top-2 right-2">
           <Badge
             className={
-              log.visibility === TravelLogVisibility.PUBLIC
+              log.visibility === "PUBLIC"
                 ? "bg-green-100 text-green-800"
                 : "bg-gray-100 text-gray-800"
             }
           >
-            {log.visibility === TravelLogVisibility.PUBLIC
-              ? "🌍 Public"
-              : "🔒 Private"}
+            {log.visibility === "PUBLIC" ? "🌍 Public" : "🔒 Private"}
           </Badge>
         </div>
       </div>

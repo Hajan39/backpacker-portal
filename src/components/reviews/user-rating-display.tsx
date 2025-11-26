@@ -1,9 +1,9 @@
 import type { UserRatingSummary } from "../../types/reviews";
 
-interface UserRatingDisplayProps {
+type UserRatingDisplayProps = {
   ratingSummary: UserRatingSummary;
   showDistribution?: boolean;
-}
+};
 
 export function UserRatingDisplay({
   ratingSummary,

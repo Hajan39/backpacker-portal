@@ -70,8 +70,8 @@ export function TravelPlanForm({
   initialValues,
   onSubmit,
   onCancel,
-  submitLabel = "Create Plan",
-  cancelLabel = "Cancel",
+  submitLabel,
+  cancelLabel,
   loading = false,
   error,
 }: TravelPlanFormProps) {
@@ -648,14 +648,14 @@ export function TravelPlanForm({
                 type="button"
                 variant="outline"
               >
-                {cancelLabel}
+                {cancelLabel || t("common.cancel", "Cancel")}
               </Button>
             )}
             <form.SubmitButton
               disabled={!canSubmit || isSubmitting || loading}
               loading={isSubmitting || loading}
             >
-              {submitLabel}
+              {submitLabel || t("travel.create.create", "Create Plan")}
             </form.SubmitButton>
           </div>
         )}

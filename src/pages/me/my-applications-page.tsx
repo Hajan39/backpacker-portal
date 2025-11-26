@@ -1,6 +1,6 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { useQuery } from "@tanstack/react-query";
-import { Briefcase } from "lucide-react";
+import { Briefcase, CheckCircle, Clock, FileText } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -84,7 +84,28 @@ const MyApplicationsPage: React.FC = () => {
         "applications.myApplications.description",
         "Track all your job applications in one place"
       )}
+      heroAnimatedIcons={[
+        { icon: FileText, position: "left-10 top-10", animation: "float-slow" },
+        {
+          icon: Briefcase,
+          position: "right-20 top-20",
+          animation: "float-delayed",
+        },
+        {
+          icon: CheckCircle,
+          position: "left-20 bottom-20",
+          animation: "float",
+        },
+        {
+          icon: Clock,
+          position: "right-10 bottom-10",
+          animation: "float-slow",
+        },
+      ]}
+      heroBadge={t("applications.my.badge", "Your Applications")}
+      maxWidth="2xl"
       title={t("applications.myApplications.title", "My Applications")}
+      useHeroMode={true}
     >
       <div className="mx-auto max-w-4xl">
         <ApplicationsList

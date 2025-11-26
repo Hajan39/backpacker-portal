@@ -1,41 +1,44 @@
-import { Badge } from "@ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
 import { Database, Eye, Globe, Lock, Shield, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
 import { PrivacyPolicyPageSEO } from "../../components/seo/seo-wrapper";
 
 const PrivacyPolicyPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const contactInfo = getLocalizedContactInfo(
+    i18n.language as "en" | "cs" | "es"
+  );
 
   const privacyPrinciples = [
     {
-      icon: <Shield className="h-8 w-8 text-primary-600" />,
+      icon: <Shield className="h-8 w-8" />,
       title: t("privacy.principles.transparency.title"),
       description: t("privacy.principles.transparency.description"),
     },
     {
-      icon: <Users className="h-8 w-8 text-primary-600" />,
+      icon: <Users className="h-8 w-8" />,
       title: t("privacy.principles.userControl.title"),
       description: t("privacy.principles.userControl.description"),
     },
     {
-      icon: <Eye className="h-8 w-8 text-primary-600" />,
+      icon: <Eye className="h-8 w-8" />,
       title: t("privacy.principles.minimalData.title"),
       description: t("privacy.principles.minimalData.description"),
     },
     {
-      icon: <Lock className="h-8 w-8 text-primary-600" />,
+      icon: <Lock className="h-8 w-8" />,
       title: t("privacy.principles.security.title"),
       description: t("privacy.principles.security.description"),
     },
     {
-      icon: <Database className="h-8 w-8 text-primary-600" />,
+      icon: <Database className="h-8 w-8" />,
       title: t("privacy.principles.dataRetention.title"),
       description: t("privacy.principles.dataRetention.description"),
     },
     {
-      icon: <Globe className="h-8 w-8 text-primary-600" />,
+      icon: <Globe className="h-8 w-8" />,
       title: t("privacy.principles.globalCompliance.title"),
       description: t("privacy.principles.globalCompliance.description"),
     },
@@ -137,127 +140,124 @@ const PrivacyPolicyPage: React.FC = () => {
 
   return (
     <PrivacyPolicyPageSEO>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-white">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-          <div className="container mx-auto px-4 py-16">
-            <div className="mx-auto max-w-4xl text-center">
-              <Badge
-                className="mb-4 bg-white text-primary-800"
-                variant="secondary"
-              >
-                {t("privacy.hero.badge")}
-              </Badge>
-              <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t("privacy.hero.title")}
-              </h1>
-              <p className="text-primary-100 text-xl md:text-2xl">
-                {t("privacy.hero.subtitle")}
-              </p>
-            </div>
-          </div>
-        </div>
+        <DarkHeroSection
+          animatedIcons={[
+            { Icon: Shield, position: "top-10 left-10" },
+            {
+              Icon: Lock,
+              position: "top-20 right-20",
+              animationClass: "animate-float-delayed",
+            },
+          ]}
+          badge={t("privacy.hero.badge")}
+          description={t("privacy.hero.subtitle")}
+          title={t("privacy.hero.title")}
+        />
 
         <div className="container mx-auto px-4 py-16">
           {/* Introduction */}
           <div className="mx-auto mb-16 max-w-4xl">
-            <h2 className="mb-6 font-bold text-3xl text-gray-900">
+            <h2 className="mb-6 font-bold text-3xl text-slate-800">
               {t("privacy.introduction.title")}
             </h2>
-            <p className="mb-4 text-gray-600 text-lg">
+            <p className="mb-4 text-lg text-slate-600">
               {t("privacy.introduction.description")}
             </p>
-            <p className="text-gray-600 text-lg">
+            <p className="text-lg text-slate-600">
               {t("privacy.introduction.commitment")}
             </p>
           </div>
 
           {/* Privacy Principles */}
           <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
+            <h2 className="mb-8 text-center font-bold text-3xl text-slate-800">
               {t("privacy.principles.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {privacyPrinciples.map((principle) => (
-                <Card
-                  className="border-0 bg-white shadow-lg"
+                <div
+                  className="rounded-lg border border-slate-200 bg-white shadow-sm"
                   key={`principle-${generateId()}`}
                 >
-                  <CardContent className="p-6 text-center">
-                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-50">
+                  <div className="p-6">
+                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-50">
                       {principle.icon}
                     </div>
-                    <h3 className="mb-3 font-semibold text-gray-900 text-lg">
+                    <h3 className="mb-3 font-semibold text-lg text-slate-800">
                       {principle.title}
                     </h3>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-slate-600 text-sm">
                       {principle.description}
                     </p>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
           {/* Data Collection */}
           <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
+            <h2 className="mb-8 text-center font-bold text-3xl text-slate-800">
               {t("privacy.data.title")}
             </h2>
             <div className="space-y-6">
               {dataCategories.map((category) => (
-                <Card
-                  className="border-0 bg-white shadow-lg"
+                <div
+                  className="rounded-lg border border-slate-200 bg-white shadow-sm"
                   key={`category-${generateId()}`}
                 >
-                  <CardHeader>
-                    <CardTitle className="text-primary-600">
+                  <div className="border-slate-200 border-b p-6">
+                    <h3 className="font-bold text-slate-800 text-xl">
                       {category.category}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="mb-4 text-gray-600">{category.description}</p>
+                    </h3>
+                  </div>
+                  <div className="p-6">
+                    <p className="mb-4 text-slate-600">
+                      {category.description}
+                    </p>
                     <div className="mb-4">
-                      <h4 className="mb-2 font-semibold text-gray-900">
+                      <h4 className="mb-2 font-semibold text-slate-800">
                         {t("privacy.data.examples")}:
                       </h4>
-                      <ul className="list-inside list-disc space-y-1 text-gray-600">
+                      <ul className="list-inside list-disc space-y-1 text-slate-600">
                         {category.examples.map((example) => (
                           <li key={`example-${generateId()}`}>{example}</li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h4 className="mb-2 font-semibold text-gray-900">
+                      <h4 className="mb-2 font-semibold text-slate-800">
                         {t("privacy.data.purpose")}:
                       </h4>
-                      <p className="text-gray-600">{category.purpose}</p>
+                      <p className="text-slate-600">{category.purpose}</p>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
           {/* Data Sharing */}
           <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
+            <h2 className="mb-8 text-center font-bold text-3xl text-slate-800">
               {t("privacy.sharing.title")}
             </h2>
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse border border-gray-200 bg-white">
+              <table className="w-full border-collapse border border-slate-200 bg-white">
                 <thead>
-                  <tr className="bg-gray-50">
-                    <th className="border border-gray-200 p-3 text-left font-semibold text-gray-900">
+                  <tr className="bg-slate-50">
+                    <th className="border border-slate-200 p-3 text-left font-semibold text-slate-800">
                       {t("privacy.sharing.table.partner")}
                     </th>
-                    <th className="border border-gray-200 p-3 text-left font-semibold text-gray-900">
+                    <th className="border border-slate-200 p-3 text-left font-semibold text-slate-800">
                       {t("privacy.sharing.table.purpose")}
                     </th>
-                    <th className="border border-gray-200 p-3 text-left font-semibold text-gray-900">
+                    <th className="border border-slate-200 p-3 text-left font-semibold text-slate-800">
                       {t("privacy.sharing.table.data")}
                     </th>
-                    <th className="border border-gray-200 p-3 text-left font-semibold text-gray-900">
+                    <th className="border border-slate-200 p-3 text-left font-semibold text-slate-800">
                       {t("privacy.sharing.table.safeguards")}
                     </th>
                   </tr>
@@ -265,16 +265,16 @@ const PrivacyPolicyPage: React.FC = () => {
                 <tbody>
                   {dataSharing.map((sharing) => (
                     <tr key={`sharing-${generateId()}`}>
-                      <td className="border border-gray-200 p-3 font-medium text-gray-900">
+                      <td className="border border-slate-200 p-3 font-medium text-slate-800">
                         {sharing.partner}
                       </td>
-                      <td className="border border-gray-200 p-3 text-gray-600">
+                      <td className="border border-slate-200 p-3 text-slate-600">
                         {sharing.purpose}
                       </td>
-                      <td className="border border-gray-200 p-3 text-gray-600">
+                      <td className="border border-slate-200 p-3 text-slate-600">
                         {sharing.data}
                       </td>
-                      <td className="border border-gray-200 p-3 text-gray-600">
+                      <td className="border border-slate-200 p-3 text-slate-600">
                         {sharing.safeguards}
                       </td>
                     </tr>
@@ -286,48 +286,52 @@ const PrivacyPolicyPage: React.FC = () => {
 
           {/* User Rights */}
           <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
+            <h2 className="mb-8 text-center font-bold text-3xl text-slate-800">
               {t("privacy.rights.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
               {userRights.map((right) => (
-                <Card
-                  className="border-0 bg-white shadow-lg"
+                <div
+                  className="rounded-lg border border-slate-200 bg-white shadow-sm"
                   key={`right-${generateId()}`}
                 >
-                  <CardContent className="p-6">
-                    <h3 className="mb-3 font-semibold text-lg text-primary-600">
+                  <div className="p-6">
+                    <h3 className="mb-3 font-semibold text-amber-600 text-lg">
                       {right.right}
                     </h3>
-                    <p className="text-gray-600">{right.description}</p>
-                  </CardContent>
-                </Card>
+                    <p className="text-slate-600">{right.description}</p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
           {/* Contact Information */}
           <div className="mx-auto max-w-2xl text-center">
-            <Card className="border-0 bg-primary-50">
-              <CardContent className="p-8">
-                <h3 className="mb-4 font-bold text-2xl text-gray-900">
+            <div className="rounded-lg border border-slate-200 bg-amber-50 shadow-sm">
+              <div className="p-6">
+                <h3 className="mb-4 font-bold text-2xl text-slate-800">
                   {t("privacy.contact.title")}
                 </h3>
-                <p className="mb-6 text-gray-600">
+                <p className="mb-6 text-slate-600">
                   {t("privacy.contact.description")}
                 </p>
-                <div className="space-y-2 text-gray-600">
+                <div className="space-y-2 text-slate-600">
                   <p>
                     <strong>{t("privacy.contact.email")}:</strong>{" "}
-                    {t("privacy.contact.emailValue")}
+                    {contactInfo.email.privacy}
+                  </p>
+                  <p>
+                    <strong>{t("privacy.contact.phone")}:</strong>{" "}
+                    {contactInfo.phone.main}
                   </p>
                   <p>
                     <strong>{t("privacy.contact.address")}:</strong>{" "}
-                    {t("privacy.contact.addressValue")}
+                    {contactInfo.address.cityCountry}
                   </p>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </div>

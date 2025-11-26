@@ -1,7 +1,7 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { TravelService } from "@services/travel/travel-service";
 import { Outlet, useNavigate } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { Calendar, Compass, Globe, Map as MapIcon, MapPin } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
@@ -148,7 +148,7 @@ const TravelPage: React.FC = () => {
         value: filters.destinations.join(", "),
         onRemove: () =>
           setFilters((prev) => {
-            const { destinations, ...rest } = prev;
+            const { destinations: _destinations, ...rest } = prev;
             return rest;
           }),
       });
@@ -160,7 +160,7 @@ const TravelPage: React.FC = () => {
         value: new Date(filters.start_date).toLocaleDateString(),
         onRemove: () =>
           setFilters((prev) => {
-            const { start_date, ...rest } = prev;
+            const { start_date: _start_date, ...rest } = prev;
             return rest;
           }),
       });
@@ -172,7 +172,7 @@ const TravelPage: React.FC = () => {
         value: new Date(filters.end_date).toLocaleDateString(),
         onRemove: () =>
           setFilters((prev) => {
-            const { end_date, ...rest } = prev;
+            const { end_date: _end_date, ...rest } = prev;
             return rest;
           }),
       });
@@ -187,7 +187,7 @@ const TravelPage: React.FC = () => {
             : t("travel.visibility.private", "Private"),
         onRemove: () =>
           setFilters((prev) => {
-            const { visibility, ...rest } = prev;
+            const { visibility: _visibility, ...rest } = prev;
             return rest;
           }),
       });
@@ -300,6 +300,28 @@ const TravelPage: React.FC = () => {
         )}
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
+        heroAnimatedIcons={[
+          {
+            Icon: MapIcon,
+            position: "top-10 left-10 md:left-20",
+            animationClass: "animate-float-slow",
+          },
+          {
+            Icon: Compass,
+            position: "bottom-10 right-10 md:right-20",
+            animationClass: "animate-float-delayed",
+          },
+          {
+            Icon: Globe,
+            position: "top-20 right-10 md:right-32",
+            animationClass: "animate-float",
+          },
+          {
+            Icon: Calendar,
+            position: "bottom-20 left-10 md:left-32",
+            animationClass: "animate-float-slow",
+          },
+        ]}
         loading={loading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
@@ -315,7 +337,8 @@ const TravelPage: React.FC = () => {
         searchQuery={searchQuery}
         showFilters={showFilters}
         title={t("travel.title", "Travel Planning")}
-        usePageLayout={true}
+        useHeroMode={true}
+        usePageLayout={false}
       >
         <ResultsGrid>
           {filteredPlans.length > 0 ? (

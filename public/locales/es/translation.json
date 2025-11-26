@@ -42,7 +42,12 @@
     "notLoggedIn": "No estás conectado",
     "login": "Iniciar sesión",
     "register": "Registrarse",
-    "registrationInfo": "El registro es gratuito y solo toma unos minutos"
+    "registrationInfo": "El registro es gratuito y solo toma unos minutos",
+    "callback": {
+      "completing": "Completando inicio de sesión...",
+      "error": "Autenticación fallida",
+      "redirecting": "Redirigiendo a la página principal en {seconds} segundos..."
+    }
   },
   "navigation": {
     "jobs": "Ofertas de trabajo",
@@ -236,10 +241,12 @@
     "notProvided": "No proporcionado",
     "cancel": "Cancelar",
     "save": "Guardar",
+    "saveChanges": "Guardar cambios",
     "saving": "Guardando...",
     "error": "Error",
     "success": "Éxito",
     "language": "Idioma",
+    "loginRequired": "Por favor inicia sesión para ver",
     "notifications": {
       "title": "Notificaciones",
       "markAllAsRead": "Marcar todo como leído",
@@ -253,6 +260,7 @@
       "title": "Filtros"
     },
     "all": "Todo",
+    "add": "Agregar",
     "edit": "Editar",
     "delete": "Eliminar"
   },
@@ -300,7 +308,25 @@
       "title": "No se encontraron ofertas de trabajo",
       "description": "Intenta ajustar tus filtros o vuelve más tarde"
     },
-    "createFirst": "Crea la primera oferta de trabajo"
+    "createFirst": "Crea la primera oferta de trabajo",
+    "actions": {
+      "apply": "Postular ahora",
+      "backToList": "Volver a trabajos"
+    },
+    "apply": {
+      "coverLetter": "Carta de presentación",
+      "coverLetterPlaceholder": "Cuéntanos por qué te interesa esta posición...",
+      "coverLetterHint": "Explica tu experiencia, habilidades y por qué serías perfecto para este trabajo.",
+      "resumeUrl": "URL del CV (opcional)",
+      "resumeUrlHint": "Proporciona un enlace a tu currículum o portafolio en línea (Google Drive, Dropbox, sitio web personal, etc.)",
+      "submit": "Enviar solicitud",
+      "submitting": "Enviando...",
+      "errors": {
+        "loginRequired": "Debes iniciar sesión para postular a un trabajo",
+        "coverLetterRequired": "La carta de presentación es obligatoria",
+        "failed": "Error al postular al trabajo"
+      }
+    }
   },
   "listings": {
     "title": "Mercado",
@@ -309,7 +335,61 @@
     "create": "Crear anuncio",
     "my": {
       "title": "Mis anuncios",
-      "description": "Administra tus artículos y vehículos en el mercado"
+      "description": "Administra tus artículos y vehículos en el mercado",
+      "badge": "Tu mercado",
+      "empty": "Aún no tienes anuncios. ¡Crea tu primer anuncio!"
+    },
+    "form": {
+      "basicInfo": "Información básica",
+      "title": "Título",
+      "titlePlaceholder": "ej. Toyota Camry 2015",
+      "category": "Categoría",
+      "condition": "Condición",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Describe tu artículo en detalle...",
+      "photos": "Fotos",
+      "photosHint": "Puedes subir hasta 10 fotos. Los archivos se subirán cuando envíes el formulario.",
+      "vehicleDetails": "Detalles del vehículo",
+      "make": "Marca",
+      "makePlaceholder": "ej. Toyota",
+      "model": "Modelo",
+      "modelPlaceholder": "ej. Camry",
+      "year": "Año",
+      "mileage": "Kilometraje (km)",
+      "vin": "VIN",
+      "inspectionValidUntil": "Inspección válida hasta",
+      "inspectionNotes": "Notas de inspección",
+      "equipment": "Equipamiento",
+      "equipmentPlaceholder": "ej. GPS, Portaequipajes, etc. (Presiona Enter para agregar)",
+      "locations": "Ubicaciones",
+      "addLocation": "Agregar ubicación",
+      "primaryLocation": "Ubicación principal",
+      "locationN": "Ubicación {{n}}",
+      "searchLocation": "Buscar país o ciudad...",
+      "mapPreview": "Vista previa del mapa",
+      "saleSettings": "Configuración de venta",
+      "listForSale": "Listar este artículo para venta en el mercado",
+      "price": "Precio",
+      "currency": "Moneda",
+      "featureAsTop": "Destacar como anuncio premium (ubicación destacada)"
+    },
+    "stats": {
+      "total": "Total",
+      "inInventory": "En inventario",
+      "forSale": "En venta",
+      "sold": "Vendido"
+    },
+    "delete": {
+      "title": "¿Eliminar anuncio?",
+      "description": "¿Estás seguro de que quieres eliminar este anuncio? Esta acción no se puede deshacer.",
+      "success": "Anuncio eliminado exitosamente",
+      "error": "No se pudo eliminar el anuncio"
+    },
+    "deleteConfirm": "Eliminar anuncio",
+    "deleteConfirmDesc": "¿Estás seguro de que quieres eliminar este anuncio? Esta acción no se puede deshacer.",
+    "offers": {
+      "title": "Ofertas de compradores",
+      "empty": "Aún no hay ofertas"
     },
     "filters": {
       "category": "Categoría",
@@ -519,9 +599,14 @@
       }
     },
     "contact": {
+      "title": "Contacto para preguntas de privacidad",
+      "description": "¿Tienes preguntas sobre privacidad? Contáctanos:",
+      "email": "Correo electrónico",
       "emailValue": "privacy@backpackerportal.com",
       "address": "Dirección",
-      "addressValue": "Praga, República Checa"
+      "addressValue": "Praga, República Checa",
+      "phone": "Teléfono",
+      "phoneValue": "+420 123 456 789"
     }
   }
 }

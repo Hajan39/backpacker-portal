@@ -1,5 +1,4 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { useAnalytics } from "@hooks/use-analytics";
 import { useAuthThrottling } from "@hooks/use-auth-throttling";
 import { Chrome } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -19,7 +18,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
 }) => {
   const { t } = useTranslation();
   const { signIn, signInWithGoogle } = useAuth();
-  const { trackAuthEvent } = useAnalytics();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
 
@@ -64,7 +62,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
       try {
         await signIn(value.email, value.password);
-        trackAuthEvent("login", "email");
         onSuccess?.();
       } catch (err: unknown) {
         recordAttempt();
@@ -86,7 +83,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
     try {
       await signInWithGoogle();
-      trackAuthEvent("login", "google");
       onSuccess?.();
     } catch (err: unknown) {
       recordAttempt();

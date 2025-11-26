@@ -3,12 +3,12 @@ import { Calendar, Eye, MapPin } from "lucide-react";
 import type { ListingWithDetails } from "../../types/listings";
 import { Badge } from "../ui/badge";
 
-interface ListingCardProps {
+type ListingCardProps = {
   listing: ListingWithDetails;
   showActions?: boolean;
   onEdit?: (listing: ListingWithDetails) => void;
   onDelete?: (listing: ListingWithDetails) => void;
-}
+};
 
 export function ListingCard({
   listing,
@@ -57,7 +57,7 @@ export function ListingCard({
           params={{ listingId: listing.id }}
           to="/marketplace/listings/$listingId"
         >
-          <h3 className="line-clamp-1 font-semibold text-gray-900 text-lg hover:text-blue-600">
+          <h3 className="line-clamp-1 font-semibold text-gray-900 text-lg hover:text-primary-600">
             {listing.title}
           </h3>
         </Link>
@@ -94,7 +94,7 @@ export function ListingCard({
         <div className="flex items-center justify-between border-t pt-3">
           <div>
             {sale && listing.status === "for_sale" && (
-              <div className="font-bold text-blue-600 text-xl">
+              <div className="font-bold text-primary-600 text-xl">
                 {sale.price.toLocaleString()} {sale.currency}
               </div>
             )}
@@ -130,7 +130,7 @@ export function ListingCard({
         {showActions && (
           <div className="mt-3 flex gap-2 border-t pt-3">
             <button
-              className="flex-1 rounded bg-blue-50 px-3 py-1.5 font-medium text-blue-600 text-sm transition-colors hover:bg-blue-100"
+              className="flex-1 rounded bg-primary-50 px-3 py-1.5 font-medium text-primary-600 text-sm transition-colors hover:bg-primary-100"
               onClick={() => onEdit?.(listing)}
               type="button"
             >

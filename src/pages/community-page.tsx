@@ -1,7 +1,14 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { UserService } from "@services/user/user-service";
 import { Link } from "@tanstack/react-router";
-import { Languages, MapPin, Users } from "lucide-react";
+import {
+  Globe,
+  Heart,
+  Languages,
+  MapPin,
+  MessageCircle,
+  Users,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
@@ -129,7 +136,7 @@ const CommunityPage: React.FC = () => {
         value: filters.location,
         onRemove: () =>
           setFilters((prev) => {
-            const { location, ...rest } = prev;
+            const { location: _location, ...rest } = prev;
             return rest;
           }),
       });
@@ -141,7 +148,7 @@ const CommunityPage: React.FC = () => {
         value: filters.languages.join(", "),
         onRemove: () =>
           setFilters((prev) => {
-            const { languages, ...rest } = prev;
+            const { languages: _languages, ...rest } = prev;
             return rest;
           }),
       });
@@ -213,6 +220,28 @@ const CommunityPage: React.FC = () => {
         error={error}
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
+        heroAnimatedIcons={[
+          {
+            Icon: Users,
+            position: "top-10 left-10 md:left-20",
+            animationClass: "animate-float-slow",
+          },
+          {
+            Icon: Globe,
+            position: "bottom-10 right-10 md:right-20",
+            animationClass: "animate-float-delayed",
+          },
+          {
+            Icon: Heart,
+            position: "top-20 right-10 md:right-32",
+            animationClass: "animate-float",
+          },
+          {
+            Icon: MessageCircle,
+            position: "bottom-20 left-10 md:left-32",
+            animationClass: "animate-float-slow",
+          },
+        ]}
         loading={loading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
@@ -228,7 +257,8 @@ const CommunityPage: React.FC = () => {
         searchQuery={searchQuery}
         showFilters={showFilters}
         title={t("community.title", "Traveler Community")}
-        usePageLayout={true}
+        useHeroMode={true}
+        usePageLayout={false}
       >
         <ResultsGrid>
           {filteredProfiles.length > 0 ? (

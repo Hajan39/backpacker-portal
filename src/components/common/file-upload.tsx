@@ -302,8 +302,6 @@ const FileUpload: React.FC<FileUploadProps> = ({
     folder,
     onUploadProgress,
     onUploadComplete,
-    showSuccess,
-    showError,
     t,
     uploadType,
   ]);

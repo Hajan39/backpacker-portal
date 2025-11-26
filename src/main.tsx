@@ -4,7 +4,6 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import "./settings/i18n.ts";
 import { initSentry } from "@/settings/sentry";
-import "./utils/preloader";
 import { routeTree } from "./routeTree.gen";
 
 // Initialize Sentry pro error tracking

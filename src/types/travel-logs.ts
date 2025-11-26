@@ -1,31 +1,26 @@
 import type { Tables, TablesInsert, TablesUpdate } from "./database.types";
 
-// Database types
-export type TravelLog = Tables<"travel_logs">;
-export type TravelLogInsert = TablesInsert<"travel_logs">;
-export type TravelLogUpdate = TablesUpdate<"travel_logs">;
+// Travel log visibility type
+export type TravelLogVisibility = "PRIVATE" | "PUBLIC";
 
-// Travel log visibility enum
-export enum TravelLogVisibility {
-  PRIVATE = "PRIVATE",
-  PUBLIC = "PUBLIC",
-}
+// Type aliases for easier migration
+export type TravelLog = Tables<"travel_logs">;
 
 // Application types for creating/updating travel logs
 export type CreateTravelLogData = Omit<
-  TravelLogInsert,
+  TablesInsert<"travel_logs">,
   "id" | "created_at" | "updated_at"
 > & {
   photos?: string[];
 };
 
 export type UpdateTravelLogData = Omit<
-  TravelLogUpdate,
+  TablesUpdate<"travel_logs">,
   "id" | "user_id" | "created_at" | "updated_at"
 >;
 
 // Extended type with user details
-export type TravelLogWithUser = TravelLog & {
+export type TravelLogWithUser = Tables<"travel_logs"> & {
   user?: {
     id: string;
     name: string;

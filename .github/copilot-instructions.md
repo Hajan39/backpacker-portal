@@ -58,11 +58,13 @@ A React 19 + TypeScript SPA for backpackers, built with Vite, TanStack Router, S
 **Tech Stack:**
 - **Frontend:** React 19, TypeScript, Vite
 - **Routing:** TanStack Router (file-based routing)
-- **Backend:** Supabase (PostgreSQL + Auth + Storage)
+- **Backend:** Supabase (PostgreSQL + Auth + Storage + Realtime)
 - **State:** TanStack Query + React Context
 - **Styling:** Tailwind CSS v4, shadcn/ui components
 - **i18n:** i18next (en, cs, es)
 - **Code Quality:** Ultracite (Biome preset)
+- **Testing:** Vitest (unit), Playwright (e2e)
+- **Monitoring:** Sentry (error tracking)
 
 **Key Directories:**
 - `src/services/` - Data layer (BaseService pattern with Supabase)
@@ -76,10 +78,11 @@ A React 19 + TypeScript SPA for backpackers, built with Vite, TanStack Router, S
 
 **Development:**
 ```bash
-npm run dev              # Start dev server
-npm run format           # Fix code with Ultracite
+npm run dev              # Start dev server (Vite)
+npm run format           # Fix code with Ultracite (Biome)
 npm run tsc              # Type check
 npm test                 # Run Vitest tests
+npm run e2e              # Run Playwright e2e tests
 ```
 
 **Database Types:**
@@ -91,6 +94,7 @@ Auto-generates `src/types/database.types.ts` from Supabase project. **Always reg
 **Deployment:**
 - Production uses Firebase hosting (`npm run firebase:deploy:prod`)
 - Environment-specific configs: `.env`, `.env.production`
+- Build includes automatic compression (gzip, brotli) and image optimization
 
 ## Project-Specific Patterns
 
@@ -112,50 +116,65 @@ export const Route = createFileRoute('/marketplace/jobs')({
 });
 ```
 
-Use `.lazy.tsx` for code-splitting. The router auto-generates `routeTree.gen.ts`.
+Use `.lazy.tsx` for code-splitting. The router auto-generates `routeTree.gen.ts` (never edit manually).
 
-### 2. Service Layer (BaseService Pattern)
+### 2. Service Layer Pattern
 
-All data services extend `BaseService` (`src/services/base-service.ts`):
+**Services are plain objects** (not classes) exporting async functions. Example from `JobsService`:
 ```tsx
-class JobsService extends BaseService {
-  constructor() {
-    super('jobs', 'JobsService');
-  }
+export const JobsService = {
+  async getAllJobs(filters?: JobFilters): Promise<Job[]> {
+    let query = supabase.from('jobs').select('*').order('created_at', { ascending: false });
+    
+    if (filters?.category) {
+      query = query.ilike('category', `%${filters.category}%`);
+    }
+    
+    const { data, error } = await query;
+    if (error) throw new Error(`Failed to fetch jobs: ${error.message}`);
+    return data as Job[];
+  },
   
-  async getAll() {
-    return this.executeListQuery(
-      () => supabase.from(this.tableName).select('*'),
-      'fetch all jobs'
-    );
+  async createJob(jobData: CreateJobData, currentUser: User | null): Promise<Job> {
+    requireAuthentication(currentUser); // Auth utility
+    // ... implementation
   }
-}
+};
 ```
 
-**Key Methods:**
-- `executeQuery()` - Standard error handling wrapper
-- `executeSingleQuery()` - Expects one result or throws
-- `executeListQuery()` - Returns array, never null
-
-Services use centralized error logging via `@/utils/error-logger`.
+**Key Patterns:**
+- Object exports with async methods (not classes)
+- Direct Supabase queries (no BaseService abstraction)
+- Auth checks using `requireAuthentication()` from `@/utils/auth-utils`
+- Explicit error handling with descriptive messages
+- Type-safe with generated database types
 
 ### 3. Supabase Integration
 
 **Client Setup:** Single instance in `src/settings/supabase.ts`
 ```tsx
-export const supabase = createClient<Database>(url, key);
+export const supabase = createClient<Database>(url, key, {
+  auth: {
+    autoRefreshToken: true,
+    persistSession: true,
+    storageKey: 'backpacker-portal-auth',
+  }
+});
 ```
 
 **Type Exports:**
 ```tsx
 import type { Tables, TablesInsert, TablesUpdate } from '@/settings/supabase';
 type User = Tables<'users'>;
+type CreateJob = TablesInsert<'jobs'>;
 ```
 
 **Auth:** Managed via `AuthContext` (`src/contexts/auth/auth-context.tsx`) with:
 - Auto session refresh
 - Local storage persistence (key: `backpacker-portal-auth`)
 - Auth state sync via `supabase.auth.onAuthStateChange()`
+- Automatic user profile creation on first login
+- Sentry user context integration
 
 **Real-time Subscriptions:** Used for messaging (`MessagesContext` + `MessagesService`)
 - Conversations subscribe via `supabase.channel()` filtered by `participant_ids`
@@ -177,15 +196,44 @@ const channel = supabase.channel(`messages:${conversationId}`)
 
 **React Query + Contexts:**
 - Use `@tanstack/react-query` for server state (jobs, travel plans)
-- Use React Context for global state (auth, user profile)
+- Use React Context for global state (auth, user profile, messages)
 - Context factory in `src/contexts/context-factory.tsx` standardizes context creation
 
-**Pattern:**
+**React Query Pattern:**
 ```tsx
 const { data, isLoading } = useQuery({
   queryKey: ['jobs'],
-  queryFn: () => jobsService.getAll()
+  queryFn: () => JobsService.getAllJobs()
 });
+```
+
+**Context Factory Pattern:**
+```tsx
+const { Context, Provider, useContext } = createStandardContext({
+  name: 'Jobs',
+  initialData: [],
+  useActions: (state) => ({
+    loadJobs: async () => {
+      const jobs = await JobsService.getAllJobs();
+      state.setData(jobs);
+    }
+  })
+});
+```
+
+**Root Provider Stack** (in `__root.tsx`):
+```tsx
+<QueryClientProvider>
+  <AuthProvider>
+    <UserProvider>
+      <MessagesProvider>
+        <AnalyticsProvider>
+          {/* App content */}
+        </AnalyticsProvider>
+      </MessagesProvider>
+    </UserProvider>
+  </AuthProvider>
+</QueryClientProvider>
 ```
 
 ### 5. Path Aliases
@@ -207,13 +255,28 @@ Always use aliases for cleaner imports.
 **shadcn/ui:** Custom components in `src/components/ui/` (not standard shadcn - pre-built for this project)
 - Import via `@ui/button`, `@ui/dialog`, etc.
 - No `npx shadcn-ui add` - components already integrated
+- Based on Radix UI primitives
 
 **Page Components:** In `src/pages/` organized by domain:
-- `marketplace/` (jobs, vehicles)
+- `marketplace/` (jobs, vehicles, listings)
 - `travel/` (travel plans, logs)
 - `legal/`, `info/`, `feedback/`
 
 Pages are referenced from routes using `@pages/*` alias.
+
+**Breadcrumbs Navigation:** Use the `Breadcrumbs` component from `@/components/seo/breadcrumbs`:
+```tsx
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+
+// In your page component:
+<Breadcrumbs
+  items={[
+    { name: "Marketplace", url: "/marketplace" },
+    { name: "Jobs", url: "/marketplace/jobs", isCurrentPage: true }
+  ]}
+/>
+```
+The component automatically positions itself as an overlay (`absolute top-0 left-0 right-0 z-10`) with proper spacing (`px-4 py-2`), Home icon with ARIA labels, and ChevronRight separators. Use helper functions like `getJobsBreadcrumbs()`, `getVehiclesBreadcrumbs()` for common pages.
 
 ### 7. Internationalization
 
@@ -236,9 +299,10 @@ const { t } = useTranslation();
 This project uses **Ultracite** (Biome preset) - see `.cursor/rules/ultracite.mdc` for full rules. Key points:
 - Explicit types for function params/returns
 - Arrow functions for callbacks
-- No `console.log` in production code
+- No `console.log` in production code (esbuild removes them)
 - React 19: Use `ref` as prop (not `forwardRef`)
 - Always handle async/await properly
+- Prefer early returns over nested conditionals
 
 ## Documentation & Library References
 
@@ -261,6 +325,7 @@ Example: Before implementing a new feature with TanStack Router, check Context7 
 - **Routes auto-generate** - Don't edit `routeTree.gen.ts`, modify files in `src/routes/`
 - **Env vars:** Use `import.meta.env.VITE_*` for Vite env vars
 - **Build optimization:** Vite config includes compression (gzip, brotli) and image optimization
+- **Git hooks disabled** - Lefthook configured but commented out (pre-commit formatting disabled)
 
 ## Domain Entities & Key Tables
 
@@ -292,3 +357,22 @@ Example: Before implementing a new feature with TanStack Router, check Context7 
 - `feedback` - User feedback submissions
 - `gdpr_requests` - Data export/deletion requests
 - `settings` - User app preferences
+
+## Known Incomplete Features
+
+See `INCOMPLETE_FEATURES.md` for details:
+- **Groups** - Database tables exist, but no UI implemented (low priority)
+- **Feedback Comments/Voting** - Service methods are stubs (not implemented)
+
+## Monitoring & Error Handling
+
+**Sentry Integration:**
+- Error tracking configured in `src/settings/sentry.ts`
+- User context automatically set on auth state change
+- Breadcrumbs for critical actions (login, logout, errors)
+- Use `SentryUtils.captureException()` for manual error reporting
+
+**Error Boundary:**
+- Global error boundary in `__root.tsx` via `ErrorBoundary` component
+- Catches React rendering errors and displays fallback UI
+- Integrates with Sentry for automatic error reporting

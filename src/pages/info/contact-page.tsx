@@ -1,8 +1,6 @@
-import { contactService } from "@services/contact/contact-service";
-import { useNavigate } from "@tanstack/react-router";
-import { Badge } from "@ui/badge";
 import { Button } from "@ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
+import { Input } from "@ui/input";
+import { Textarea } from "@ui/textarea";
 import {
   Building,
   Clock,
@@ -13,16 +11,16 @@ import {
   Send,
   User,
 } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { CONTACT_CONFIG, getContactEmail } from "@/settings/contact-config";
 import { showError, showSuccess } from "@/utils/toast";
-import { generateId } from "@/utils/utils";
-import { useAppForm } from "../../components/forms/form-context";
 import { ContactPageSEO } from "../../components/seo/seo-wrapper";
 
 const ContactPage: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -30,273 +28,321 @@ const ContactPage: React.FC = () => {
     message: "",
   });
 
-  const form = useAppForm({
-    defaultValues: formData,
-    onSubmit: async (value) => {
-      try {
-        // Validate form data using contact service
-        const validation = contactService.validateContactData(value.value);
-        if (!validation.isValid) {
-          showError(validation.errors.join("\n"));
-          return;
-        }
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
 
-        // Submit contact form
-        await contactService.submitContactForm(value.value);
+    if (!(formData.name && formData.email && formData.message)) {
+      showError("Please fill in all required fields");
+      return;
+    }
 
-        // Show success message
-        showSuccess(
-          t(
-            "contact.form.successMessage",
-            "Thank you for your message! We'll get back to you soon."
-          )
-        );
+    setLoading(true);
 
-        // Reset form
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-      } catch (error) {
-        console.error("Contact form submission error:", error);
-        showError(
-          error instanceof Error
-            ? error.message
-            : t(
-                "contact.form.errorMessage",
-                "Failed to send message. Please try again."
-              )
-        );
-      }
-    },
-  });
+    try {
+      // For now, just show success and open email client
+      const mailtoLink = `mailto:${getContactEmail("general")}?subject=${encodeURIComponent(formData.subject || "Contact Form")}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+
+      window.location.href = mailtoLink;
+
+      showSuccess(
+        t(
+          "contact.form.successMessage",
+          "Opening your email client. Thank you for contacting us!"
+        )
+      );
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact form error:", error);
+      showError(
+        t(
+          "contact.form.errorMessage",
+          `Failed to open email client. Please email us directly at ${getContactEmail("general")}`
+        )
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const contactInfo = [
     {
-      icon: <Mail className="h-6 w-6 text-primary-600" />,
-      title: t("contact.info.email.title"),
-      value: t("contact.info.email.value"),
-      description: t("contact.info.email.description"),
+      id: "email",
+      icon: <Mail className="h-6 w-6" />,
+      title: t("contact.info.email.title", "Email"),
+      value: getContactEmail("general"),
+      description: t(
+        "contact.info.email.description",
+        "We'll respond within 24-48 hours"
+      ),
     },
     {
-      icon: <Phone className="h-6 w-6 text-primary-600" />,
-      title: t("contact.info.phone.title"),
-      value: t("contact.info.phone.value"),
-      description: t("contact.info.phone.description"),
+      id: "phone",
+      icon: <Phone className="h-6 w-6" />,
+      title: t("contact.info.phone.title", "Phone"),
+      value: CONTACT_CONFIG.phone.main,
+      description: t(
+        "contact.info.phone.description",
+        "Mon-Fri, 9:00-17:00 CET"
+      ),
     },
     {
-      icon: <MapPin className="h-6 w-6 text-primary-600" />,
-      title: t("contact.info.address.title"),
-      value: t("contact.info.address.value"),
-      description: t("contact.info.address.description"),
+      id: "address",
+      icon: <MapPin className="h-6 w-6" />,
+      title: t("contact.info.address.title", "Address"),
+      value: `${CONTACT_CONFIG.address.city}, ${CONTACT_CONFIG.address.country}`,
+      description: t("contact.info.address.description", "Central Europe"),
     },
     {
-      icon: <Clock className="h-6 w-6 text-primary-600" />,
-      title: t("contact.info.hours.title"),
-      value: t("contact.info.hours.value"),
-      description: t("contact.info.hours.description"),
+      id: "hours",
+      icon: <Clock className="h-6 w-6" />,
+      title: t("contact.info.hours.title", "Business Hours"),
+      value: CONTACT_CONFIG.businessHours.weekdays,
+      description: t(
+        "contact.info.hours.description",
+        `Weekend: ${CONTACT_CONFIG.businessHours.weekend}`
+      ),
     },
   ];
 
   const departments = [
     {
-      icon: <User className="h-5 w-5 text-primary-600" />,
-      title: t("contact.departments.support.title"),
-      email: t("contact.departments.support.email"),
-      description: t("contact.departments.support.description"),
+      id: "support",
+      icon: <User className="h-5 w-5" />,
+      title: t("contact.departments.support.title", "Support"),
+      email: getContactEmail("support"),
+      description: t(
+        "contact.departments.support.description",
+        "Technical help and account issues"
+      ),
     },
     {
-      icon: <Building className="h-5 w-5 text-primary-600" />,
-      title: t("contact.departments.business.title"),
-      email: t("contact.departments.business.email"),
-      description: t("contact.departments.business.description"),
+      id: "business",
+      icon: <Building className="h-5 w-5" />,
+      title: t("contact.departments.business.title", "Business"),
+      email: getContactEmail("business"),
+      description: t(
+        "contact.departments.business.description",
+        "Partnerships and advertising"
+      ),
     },
     {
-      icon: <MessageSquare className="h-5 w-5 text-primary-600" />,
-      title: t("contact.departments.feedback.title"),
-      email: t("contact.departments.feedback.email"),
-      description: t("contact.departments.feedback.description"),
+      id: "feedback",
+      icon: <MessageSquare className="h-5 w-5" />,
+      title: t("contact.departments.feedback.title", "Feedback"),
+      email: getContactEmail("feedback"),
+      description: t(
+        "contact.departments.feedback.description",
+        "Suggestions and ideas"
+      ),
     },
   ];
 
-  const handleShowFAQ = useCallback(() => {
-    navigate({ to: "/faq" });
-  }, [navigate]);
-
   return (
     <ContactPageSEO>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-white">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-          <div className="container mx-auto px-4 py-16">
-            <div className="mx-auto max-w-4xl text-center">
-              <Badge
-                className="mb-4 bg-white text-primary-800"
-                variant="secondary"
-              >
-                {t("contact.hero.badge")}
-              </Badge>
-              <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t("contact.hero.title")}
-              </h1>
-              <p className="text-primary-100 text-xl md:text-2xl">
-                {t("contact.hero.subtitle")}
-              </p>
-            </div>
-          </div>
-        </div>
+        <DarkHeroSection
+          animatedIcons={[
+            { Icon: Mail, position: "top-10 left-10" },
+            {
+              Icon: MessageSquare,
+              position: "top-20 right-20",
+              animationClass: "animate-float-delayed",
+            },
+            { Icon: Phone, position: "bottom-20 left-1/4" },
+            {
+              Icon: MapPin,
+              position: "bottom-10 right-1/4",
+              animationClass: "animate-float-delayed",
+            },
+          ]}
+          badge={t("contact.hero.badge", "Contact Us")}
+          description={t(
+            "contact.hero.subtitle",
+            "We're here to help and answer any questions you might have"
+          )}
+          title={t("contact.hero.title", "Get in Touch")}
+        />
 
         <div className="container mx-auto px-4 py-16">
           <div className="grid gap-12 lg:grid-cols-2">
             {/* Contact Form */}
             <div>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-2xl">
-                    {t("contact.form.title")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <form
-                    className="space-y-4"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      form.handleSubmit();
-                    }}
-                  >
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <form.AppField name="name">
-                        {(field) => (
-                          <field.TextField
-                            label={`${t("contact.form.name")} *`}
-                            name="name"
-                            placeholder={t("contact.form.namePlaceholder")}
-                            required
-                          />
+              <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 className="mb-6 font-bold text-2xl text-slate-800">
+                  {t("contact.form.title", "Send us a message")}
+                </h2>
+                <form className="space-y-4" onSubmit={handleSubmit}>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div>
+                      <label
+                        className="mb-1 block font-medium text-slate-700 text-sm"
+                        htmlFor="contact-name"
+                      >
+                        {t("contact.form.name", "Name")} *
+                      </label>
+                      <Input
+                        id="contact-name"
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                        placeholder={t(
+                          "contact.form.namePlaceholder",
+                          "Your name"
                         )}
-                      </form.AppField>
-                      <form.AppField name="email">
-                        {(field) => (
-                          <field.TextField
-                            label={`${t("contact.form.email")} *`}
-                            name="email"
-                            placeholder={t("contact.form.emailPlaceholder")}
-                            required
-                            type="email"
-                          />
-                        )}
-                      </form.AppField>
+                        required
+                        value={formData.name}
+                      />
                     </div>
-                    <form.AppField name="subject">
-                      {(field) => (
-                        <field.TextField
-                          label={`${t("contact.form.subject")} *`}
-                          name="subject"
-                          placeholder={t("contact.form.subjectPlaceholder")}
-                          required
-                        />
+                    <div>
+                      <label
+                        className="mb-1 block font-medium text-slate-700 text-sm"
+                        htmlFor="contact-email"
+                      >
+                        {t("contact.form.email", "Email")} *
+                      </label>
+                      <Input
+                        id="contact-email"
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        placeholder={t(
+                          "contact.form.emailPlaceholder",
+                          "your@email.com"
+                        )}
+                        required
+                        type="email"
+                        value={formData.email}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label
+                      className="mb-1 block font-medium text-slate-700 text-sm"
+                      htmlFor="contact-subject"
+                    >
+                      {t("contact.form.subject", "Subject")}
+                    </label>
+                    <Input
+                      id="contact-subject"
+                      onChange={(e) =>
+                        setFormData({ ...formData, subject: e.target.value })
+                      }
+                      placeholder={t(
+                        "contact.form.subjectPlaceholder",
+                        "What is this about?"
                       )}
-                    </form.AppField>
-                    <form.AppField name="message">
-                      {(field) => (
-                        <field.Textarea
-                          label={`${t("contact.form.message")} *`}
-                          name="message"
-                          placeholder={t("contact.form.messagePlaceholder")}
-                          required
-                          rows={6}
-                        />
+                      value={formData.subject}
+                    />
+                  </div>
+                  <div>
+                    <label
+                      className="mb-1 block font-medium text-slate-700 text-sm"
+                      htmlFor="contact-message"
+                    >
+                      {t("contact.form.message", "Message")} *
+                    </label>
+                    <Textarea
+                      id="contact-message"
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                      placeholder={t(
+                        "contact.form.messagePlaceholder",
+                        "Your message..."
                       )}
-                    </form.AppField>
-                    <form.SubmitButton className="w-full">
-                      <Send className="mr-2 h-4 w-4" />
-                      {t("contact.form.send")}
-                    </form.SubmitButton>
-                  </form>
-                </CardContent>
-              </Card>
+                      required
+                      rows={6}
+                      value={formData.message}
+                    />
+                  </div>
+                  <Button
+                    className="w-full"
+                    disabled={loading}
+                    type="submit"
+                    variant="amber"
+                  >
+                    <Send className="mr-2 h-4 w-4" />
+                    {t("contact.form.send", "Send Message")}
+                  </Button>
+                </form>
+              </div>
             </div>
 
             {/* Contact Information */}
             <div className="space-y-8">
               {/* General Contact Info */}
               <div>
-                <h3 className="mb-6 font-bold text-2xl text-gray-900">
-                  {t("contact.info.title")}
+                <h3 className="mb-6 font-bold text-2xl text-slate-800">
+                  {t("contact.info.title", "Contact Information")}
                 </h3>
                 <div className="space-y-4">
                   {contactInfo.map((info) => (
-                    <Card key={`contact-${generateId()}`}>
-                      <CardContent className="p-4">
-                        <div className="flex items-start space-x-4">
-                          <div className="mt-1 flex-shrink-0">{info.icon}</div>
-                          <div>
-                            <h4 className="font-semibold text-gray-900">
-                              {info.title}
-                            </h4>
-                            <p className="font-medium text-primary-600">
-                              {info.value}
-                            </p>
-                            <p className="text-gray-600 text-sm">
-                              {info.description}
-                            </p>
-                          </div>
+                    <div
+                      className="group relative flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-amber-300 hover:shadow-md"
+                      key={info.id}
+                    >
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-500 to-amber-600 text-white shadow-sm transition-all group-hover:scale-105">
+                        <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
+                          {info.icon}
                         </div>
-                      </CardContent>
-                    </Card>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-slate-800">
+                          {info.title}
+                        </h4>
+                        <p className="font-medium text-amber-600">
+                          {info.value}
+                        </p>
+                        <p className="text-slate-600 text-sm">
+                          {info.description}
+                        </p>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
 
               {/* Departments */}
               <div>
-                <h3 className="mb-6 font-bold text-2xl text-gray-900">
-                  {t("contact.departments.title")}
+                <h3 className="mb-6 font-bold text-2xl text-slate-800">
+                  {t("contact.departments.title", "Departments")}
                 </h3>
                 <div className="space-y-4">
                   {departments.map((dept) => (
-                    <Card key={`dept-${generateId()}`}>
-                      <CardContent className="p-4">
-                        <div className="flex items-start space-x-4">
-                          <div className="mt-1 flex-shrink-0">{dept.icon}</div>
-                          <div>
-                            <h4 className="font-semibold text-gray-900">
-                              {dept.title}
-                            </h4>
-                            <p className="font-medium text-primary-600">
-                              {dept.email}
-                            </p>
-                            <p className="text-gray-600 text-sm">
-                              {dept.description}
-                            </p>
-                          </div>
+                    <div
+                      className="group relative flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-amber-300 hover:shadow-md"
+                      key={dept.id}
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-500 to-amber-600 text-white shadow-sm transition-all group-hover:scale-105">
+                        <div className="h-5 w-5 [&>svg]:h-full [&>svg]:w-full">
+                          {dept.icon}
                         </div>
-                      </CardContent>
-                    </Card>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-slate-800">
+                          {dept.title}
+                        </h4>
+                        <a
+                          className="font-medium text-amber-600 hover:underline"
+                          href={`mailto:${dept.email}`}
+                        >
+                          {dept.email}
+                        </a>
+                        <p className="text-slate-600 text-sm">
+                          {dept.description}
+                        </p>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
-
-              {/* FAQ Link */}
-              <Card>
-                <CardContent className="p-6 text-center">
-                  <h4 className="mb-2 font-semibold text-gray-900 text-lg">
-                    {t("contact.faq.title")}
-                  </h4>
-                  <p className="mb-4 text-gray-600">
-                    {t("contact.faq.description")}
-                  </p>
-                  <Button
-                    className="w-full"
-                    onClick={handleShowFAQ}
-                    variant="outline"
-                  >
-                    {t("contact.faq.button")}
-                  </Button>
-                </CardContent>
-              </Card>
             </div>
           </div>
         </div>

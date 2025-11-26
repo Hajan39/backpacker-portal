@@ -1,11 +1,14 @@
 import { Eye, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ConsentCheckbox from "@/components/common/consent-checkbox";
-import type { PrivacySettings } from "@/types/gdpr";
+import type { Tables } from "@/types/database.types";
 
 type PrivacySettingsCheckboxProps = {
-  settings: PrivacySettings;
-  onSettingChange: (key: keyof PrivacySettings, value: boolean) => void;
+  settings: Tables<"privacy_settings">;
+  onSettingChange: (
+    key: keyof Tables<"privacy_settings">,
+    value: boolean
+  ) => void;
 };
 
 const PrivacySettingsCheckbox: React.FC<PrivacySettingsCheckboxProps> = ({
@@ -16,7 +19,7 @@ const PrivacySettingsCheckbox: React.FC<PrivacySettingsCheckboxProps> = ({
 
   const checkboxItems = [
     {
-      key: "allowAnalytics" as keyof PrivacySettings,
+      key: "allow_analytics" as keyof Tables<"privacy_settings">,
       icon: <Eye className="h-5 w-5" />,
       iconColor: "text-blue-500",
       title: t("gdpr.privacySettings.analytics", "Analytics Cookies"),
@@ -26,7 +29,7 @@ const PrivacySettingsCheckbox: React.FC<PrivacySettingsCheckboxProps> = ({
       ),
     },
     {
-      key: "allowMarketing" as keyof PrivacySettings,
+      key: "allow_marketing" as keyof Tables<"privacy_settings">,
       icon: <Eye className="h-5 w-5" />,
       iconColor: "text-green-500",
       title: t("gdpr.privacySettings.marketing", "Marketing Cookies"),
@@ -36,7 +39,7 @@ const PrivacySettingsCheckbox: React.FC<PrivacySettingsCheckboxProps> = ({
       ),
     },
     {
-      key: "allowThirdParty" as keyof PrivacySettings,
+      key: "allow_third_party" as keyof Tables<"privacy_settings">,
       icon: <Settings className="h-5 w-5" />,
       iconColor: "text-purple-500",
       title: t("gdpr.privacySettings.thirdParty", "Third-Party Services"),
@@ -46,7 +49,7 @@ const PrivacySettingsCheckbox: React.FC<PrivacySettingsCheckboxProps> = ({
       ),
     },
     {
-      key: "allowCommunications" as keyof PrivacySettings,
+      key: "allow_communications" as keyof Tables<"privacy_settings">,
       icon: <Eye className="h-5 w-5" />,
       iconColor: "text-orange-500",
       title: t("gdpr.privacySettings.communications", "Communications"),

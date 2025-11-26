@@ -1,4 +1,3 @@
-import { Button } from "@ui/button";
 import dayjs from "dayjs";
 import type React from "react";
 import type { Job } from "@/types/jobs";
@@ -6,7 +5,6 @@ import { useTranslation } from "@/utils/i18n-helpers";
 
 // Constants for magic numbers
 const DAYS_IN_WEEK = 7;
-const MAX_TAGS_TO_SHOW = 3;
 
 type JobCardProps = {
   job: Job;
@@ -34,30 +32,41 @@ export const JobCard: React.FC<JobCardProps> = ({
   })();
 
   return (
-    <div className="group rounded-xl border border-primary-100 bg-white p-6 shadow-lg transition-all hover:border-primary-300 hover:shadow-primary-500/20 hover:shadow-xl">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+    <div
+      className="group cursor-pointer border-gray-200 border-b py-4 transition-colors hover:bg-gray-50"
+      onClick={() => canInteract && onViewDetails(job.id)}
+      onKeyDown={(e) => {
+        if (canInteract && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onViewDetails(job.id);
+        }
+      }}
+      role="button"
+      tabIndex={canInteract ? 0 : -1}
+    >
+      <div className="flex items-start justify-between gap-4">
+        {/* Left: Main info */}
         <div className="flex-1">
-          <div className="mb-3">
-            <h3 className="font-bold text-gray-900 text-xl">{job.title}</h3>
-            <p className="mt-1 font-medium text-primary-600">{job.company}</p>
-          </div>
-          <div className="mb-2 flex items-center justify-end">
+          <div className="mb-1 flex items-center gap-2">
+            <h3 className="font-semibold text-gray-900 text-lg">{job.title}</h3>
             {isNewJob && (
-              <span className="ml-3 rounded-full bg-primary-600 px-3 py-1 font-semibold text-white text-xs shadow-sm">
-                {t("jobs.badge.new", "New")}
+              <span className="rounded bg-primary-600 px-1.5 py-0.5 font-medium text-white text-xs">
+                {t("jobs.badge.new", "NEW")}
               </span>
             )}
           </div>
+          <p className="mb-2 text-gray-600 text-sm">{job.company}</p>
 
-          <div className="mb-3 flex flex-wrap items-center text-gray-600 text-sm">
-            <span className="mr-4 flex items-center">
+          {/* Key decision factors */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-gray-700 text-sm">
+            <span className="flex items-center gap-1">
               <svg
-                className="mr-1 h-4 w-4"
+                className="size-4 text-gray-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>{t("jobs.common.location", "Location")}</title>
+                <title>Location</title>
                 <path
                   d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
                   strokeLinecap="round"
@@ -73,14 +82,14 @@ export const JobCard: React.FC<JobCardProps> = ({
               </svg>
               {job.location}
             </span>
-            <span className="mr-4 flex items-center">
+            <span className="flex items-center gap-1">
               <svg
-                className="mr-1 h-4 w-4"
+                className="size-4 text-gray-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <title>{t("jobs.common.duration", "Duration")}</title>
+                <title>Duration</title>
                 <path
                   d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                   strokeLinecap="round"
@@ -90,101 +99,61 @@ export const JobCard: React.FC<JobCardProps> = ({
               </svg>
               {job.duration}
             </span>
-            <span className="mr-4 flex items-center">
-              <svg
-                className="mr-1 h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <title>{t("jobs.common.company", "Company")}</title>
-                <path
-                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                />
-              </svg>
-              {job.company}
-            </span>
             {job.accommodation && (
-              <span className="mr-4 flex items-center">
+              <span className="flex items-center gap-1 font-medium text-primary-600">
                 <svg
-                  className="mr-1 h-4 w-4"
+                  className="size-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
                   <title>Accommodation</title>
                   <path
-                    d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2z"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                  />
-                  <path
-                    d="M8 21v-4a2 2 0 012-2h4a2 2 0 012 2v4"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
                   />
                 </svg>
-                {t("jobs.accommodationIncluded", "Accommodation included")}
+                {t("jobs.accommodationIncluded", "Accommodation")}
               </span>
             )}
-          </div>
-
-          <p className="mb-4 line-clamp-3 text-gray-600">{job.description}</p>
-
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-primary-100 px-3 py-1 font-medium text-primary-800 text-xs">
-              {job.category}
-            </span>
-            {job.tags &&
-              job.tags.slice(0, MAX_TAGS_TO_SHOW).map((tag) => (
-                <span
-                  className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs"
-                  key={tag}
-                >
-                  {tag}
-                </span>
-              ))}
-            {job.tags && job.tags.length > MAX_TAGS_TO_SHOW && (
-              <span className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-800 text-xs">
-                +{job.tags.length - MAX_TAGS_TO_SHOW}{" "}
-                {t("jobs.moreTags", "more")}
-              </span>
-            )}
-          </div>
-
-          <div className="mt-3 text-gray-500 text-xs">
-            {t("jobs.createdAt", "Created at")}:{" "}
-            {job.created_at
-              ? dayjs(job.created_at).format("DD.MM.YYYY HH:mm")
-              : ""}
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-3 md:mt-0 md:ml-6">
-          <div className="rounded-lg bg-white p-3 text-center shadow-sm ring-1 ring-primary-200">
-            <div className="font-bold text-lg text-primary-800">
-              {job.salary}
+        {/* Right: Salary */}
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="text-right">
+            <div className="font-bold text-gray-900 text-xl">
+              {job.salary_amount || job.salary}
+              {job.salary_currency && (
+                <span className="ml-1 text-base">{job.salary_currency}</span>
+              )}
+            </div>
+            <div className="text-gray-500 text-xs">
+              {job.salary_frequency && (
+                <span>
+                  {t(`jobs.salaryFrequency.${job.salary_frequency}`)}
+                  {" • "}
+                </span>
+              )}
+              {job.category}
             </div>
           </div>
-          {canInteract ? (
-            <Button
-              className="w-full"
-              onClick={() => onViewDetails(job.id)}
-              size="sm"
-              variant="outline"
-            >
-              {t("jobs.viewDetails", "View details")}
-            </Button>
-          ) : (
-            <div className="p-2 text-center text-gray-500 text-sm">
-              {t("jobs.loginRequired", "Login required to view details")}
-            </div>
-          )}
+          <svg
+            className="size-5 text-gray-400 transition-transform group-hover:translate-x-1"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <title>{t("marketplace.map.viewDetails")}</title>
+            <path
+              d="M9 5l7 7-7 7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+            />
+          </svg>
         </div>
       </div>
     </div>

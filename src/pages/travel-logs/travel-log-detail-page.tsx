@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
 import type { TravelLog } from "@/types/travel-logs";
-import { TravelLogVisibility } from "@/types/travel-logs";
 
 const TravelLogDetailPage: React.FC = () => {
   const navigate = useNavigate();
@@ -104,14 +103,12 @@ const TravelLogDetailPage: React.FC = () => {
                 </span>
                 <Badge
                   className={
-                    log.visibility === TravelLogVisibility.PUBLIC
+                    log.visibility === "PUBLIC"
                       ? "bg-green-100 text-green-800"
                       : "bg-gray-100 text-gray-800"
                   }
                 >
-                  {log.visibility === TravelLogVisibility.PUBLIC
-                    ? "🌍 Public"
-                    : "🔒 Private"}
+                  {log.visibility === "PUBLIC" ? "🌍 Public" : "🔒 Private"}
                 </Badge>
               </div>
             </div>

@@ -1,22 +1,28 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
+import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useConfirmDialog } from "@/hooks/use-dialog";
 import {
   deleteTravelLog,
   getMyTravelLogs,
 } from "@/services/travel-logs/travel-logs-service";
 import type { TravelLog } from "@/types/travel-logs";
+import { showError, showSuccess } from "@/utils/toast";
 
 const MyTravelLogsPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const [logs, setLogs] = useState<TravelLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const confirm = useConfirmDialog();
 
   useEffect(() => {
     const loadLogs = async () => {
@@ -46,18 +52,33 @@ const MyTravelLogsPage: React.FC = () => {
     navigate({ to: "/travel-logs/$logId", params: { logId: log.id } });
   };
 
-  const handleDelete = async (log: TravelLog) => {
-    if (!window.confirm("Are you sure you want to delete this travel log?")) {
-      return;
-    }
-
-    try {
-      await deleteTravelLog(log.id);
-      setLogs((prev) => prev.filter((l) => l.id !== log.id));
-    } catch (err) {
-      console.error("Error deleting travel log:", err);
-      alert(err instanceof Error ? err.message : "Failed to delete travel log");
-    }
+  const handleDelete = (log: TravelLog) => {
+    confirm.setConfirmData({
+      title: t("travelLogs.delete.title", "Delete travel log?"),
+      description: t(
+        "travelLogs.delete.description",
+        "Are you sure you want to delete this travel log? This action cannot be undone."
+      ),
+      variant: "destructive",
+      confirmText: t("common.delete", "Delete"),
+      onConfirm: async () => {
+        try {
+          await deleteTravelLog(log.id);
+          setLogs((prev) => prev.filter((l) => l.id !== log.id));
+          showSuccess(
+            t("travelLogs.delete.success", "Travel log deleted successfully")
+          );
+        } catch (err) {
+          console.error("Error deleting travel log:", err);
+          showError(
+            err instanceof Error
+              ? err.message
+              : t("travelLogs.delete.error", "Failed to delete travel log")
+          );
+        }
+      },
+    });
+    confirm.openDialog();
   };
 
   if (!currentUser) {
@@ -96,6 +117,14 @@ const MyTravelLogsPage: React.FC = () => {
         onEdit={handleEdit}
         showActions
       />
+
+      {confirm.confirmData && (
+        <ConfirmDialog
+          onOpenChange={confirm.closeDialog}
+          open={confirm.isOpen}
+          {...confirm.confirmData}
+        />
+      )}
     </PageLayout>
   );
 };

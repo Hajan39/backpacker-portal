@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export interface EmptyStateProps {
+export type EmptyStateProps = {
   icon: LucideIcon;
   title: string;
   description: string;
@@ -10,7 +10,7 @@ export interface EmptyStateProps {
     onClick: () => void;
   };
   className?: string;
-}
+};
 
 export const EmptyState: React.FC<EmptyStateProps> = ({
   icon: Icon,

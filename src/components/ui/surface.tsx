@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,17 +27,15 @@ const surfacePadding = {
   xl: "p-8",
 };
 
-const Surface = React.forwardRef<HTMLDivElement, SurfaceProps>(
-  (
-    {
-      className,
-      variant = "default",
-      hover = false,
-      padding = "none",
-      ...props
-    },
-    ref
-  ) => (
+function Surface({
+  className,
+  variant = "default",
+  hover = false,
+  padding = "none",
+  ref,
+  ...props
+}: SurfaceProps & { ref?: React.Ref<HTMLDivElement> }): React.ReactElement {
+  return (
     <div
       className={cn(
         surfaceVariants[variant],
@@ -48,8 +46,8 @@ const Surface = React.forwardRef<HTMLDivElement, SurfaceProps>(
       ref={ref}
       {...props}
     />
-  )
-);
+  );
+}
 
 Surface.displayName = "Surface";
 

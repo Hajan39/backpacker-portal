@@ -9,19 +9,19 @@ import React, {
  * Generic context factory for creating consistent React contexts
  */
 
-export interface BaseContextState<TData = any> {
+export type BaseContextState<TData = any> = {
   data: TData;
   loading: boolean;
   error: string | null;
-}
+};
 
-export interface BaseContextActions<TData = any> {
+export type BaseContextActions<TData = any> = {
   setData: (data: TData | ((prev: TData) => TData)) => void;
   setLoading: (loading: boolean) => void;
   setError: (error: string | null) => void;
   clearError: () => void;
   reset: () => void;
-}
+};
 
 export interface BaseContextValue<TData = any>
   extends BaseContextState<TData>,

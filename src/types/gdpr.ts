@@ -1,3 +1,6 @@
+// GDPR and Privacy types
+// Use Tables<'privacy_settings'> from database.types.ts directly
+
 export type GDPRConsent = {
   id: string;
   userId: string;
@@ -22,17 +25,6 @@ export type ConsentType =
   | "cookies" // General cookie consent
   | "privacy_policy" // Privacy policy acceptance
   | "terms_of_service"; // Terms of service acceptance
-
-export type PrivacySettings = {
-  userId: string;
-  allowAnalytics: boolean;
-  allowMarketing: boolean;
-  allowThirdParty: boolean;
-  allowDataProcessing: boolean;
-  allowCommunications: boolean;
-  allowCookies: boolean;
-  lastUpdated: Date;
-};
 
 export type DataRequest = {
   id: string;

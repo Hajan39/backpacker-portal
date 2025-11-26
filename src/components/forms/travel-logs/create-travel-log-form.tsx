@@ -2,22 +2,25 @@ import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuth } from "../../../contexts/auth/auth-context";
 import { createTravelLog } from "../../../services/travel-logs/travel-logs-service";
-import type { CreateTravelLogData } from "../../../types/travel-logs";
-import { TravelLogVisibility } from "../../../types/travel-logs";
+import type {
+  CreateTravelLogData,
+  TravelLogVisibility,
+} from "../../../types/travel-logs";
 import { ErrorMessage } from "../../common/error-message";
 import { Input } from "../../ui/input";
 import { Textarea } from "../../ui/textarea";
 
-interface CreateTravelLogFormProps {
+type CreateTravelLogFormProps = {
   onSuccess?: () => void;
   onCancel?: () => void;
-}
+};
 
 export function CreateTravelLogForm({
   onSuccess,
   onCancel,
 }: CreateTravelLogFormProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { currentUser } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +30,7 @@ export function CreateTravelLogForm({
     title: "",
     content: "",
     location: "",
-    visibility: TravelLogVisibility.PRIVATE,
+    visibility: "PRIVATE",
     photos: [],
   });
 
@@ -35,17 +38,22 @@ export function CreateTravelLogForm({
     e.preventDefault();
 
     if (!currentUser) {
-      setError("You must be logged in to create a travel log");
+      setError(
+        t(
+          "travelLogs.errors.loginRequired",
+          "You must be logged in to create a travel log"
+        )
+      );
       return;
     }
 
     if (!formData.title.trim()) {
-      setError("Title is required");
+      setError(t("travelLogs.errors.titleRequired", "Title is required"));
       return;
     }
 
     if (!formData.content?.trim()) {
-      setError("Content is required");
+      setError(t("travelLogs.errors.contentRequired", "Content is required"));
       return;
     }
 
@@ -63,7 +71,9 @@ export function CreateTravelLogForm({
     } catch (err) {
       console.error("Error creating travel log:", err);
       setError(
-        err instanceof Error ? err.message : "Failed to create travel log"
+        err instanceof Error
+          ? err.message
+          : t("travelLogs.errors.createFailed", "Failed to create travel log")
       );
     } finally {
       setLoading(false);
@@ -82,12 +92,19 @@ export function CreateTravelLogForm({
     <form className="space-y-6" onSubmit={handleSubmit}>
       {/* Title */}
       <div>
-        <label className="mb-1 block font-medium text-gray-700 text-sm">
-          Title *
+        <label
+          className="mb-1 block font-medium text-gray-700 text-sm"
+          htmlFor="travel-log-title"
+        >
+          {t("travelLogs.form.title", "Title")} *
         </label>
         <Input
+          id="travel-log-title"
           onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-          placeholder="e.g., My Adventure in Iceland"
+          placeholder={t(
+            "travelLogs.form.titlePlaceholder",
+            "e.g., My Adventure in Iceland"
+          )}
           required
           type="text"
           value={formData.title}
@@ -96,14 +113,21 @@ export function CreateTravelLogForm({
 
       {/* Location */}
       <div>
-        <label className="mb-1 block font-medium text-gray-700 text-sm">
-          Location
+        <label
+          className="mb-1 block font-medium text-gray-700 text-sm"
+          htmlFor="travel-log-location"
+        >
+          {t("travelLogs.form.location", "Location")}
         </label>
         <Input
+          id="travel-log-location"
           onChange={(e) =>
             setFormData({ ...formData, location: e.target.value })
           }
-          placeholder="e.g., Reykjavik, Iceland"
+          placeholder={t(
+            "travelLogs.form.locationPlaceholder",
+            "e.g., Reykjavik, Iceland"
+          )}
           type="text"
           value={formData.location || ""}
         />
@@ -111,14 +135,21 @@ export function CreateTravelLogForm({
 
       {/* Content */}
       <div>
-        <label className="mb-1 block font-medium text-gray-700 text-sm">
-          Story *
+        <label
+          className="mb-1 block font-medium text-gray-700 text-sm"
+          htmlFor="travel-log-content"
+        >
+          {t("travelLogs.form.story", "Story")} *
         </label>
         <Textarea
+          id="travel-log-content"
           onChange={(e) =>
             setFormData({ ...formData, content: e.target.value })
           }
-          placeholder="Tell us about your experience..."
+          placeholder={t(
+            "travelLogs.form.storyPlaceholder",
+            "Tell us about your experience..."
+          )}
           required
           rows={8}
           value={formData.content || ""}
@@ -127,13 +158,13 @@ export function CreateTravelLogForm({
 
       {/* Visibility */}
       <div>
-        <label className="mb-2 block font-medium text-gray-700 text-sm">
-          Visibility
-        </label>
+        <div className="mb-2 block font-medium text-gray-700 text-sm">
+          {t("travelLogs.form.visibility", "Visibility")}
+        </div>
         <div className="space-y-2">
           <label className="flex cursor-pointer items-center gap-2">
             <input
-              checked={formData.visibility === TravelLogVisibility.PRIVATE}
+              checked={formData.visibility === "PRIVATE"}
               className="text-blue-600"
               name="visibility"
               onChange={(e) =>
@@ -143,13 +174,15 @@ export function CreateTravelLogForm({
                 })
               }
               type="radio"
-              value={TravelLogVisibility.PRIVATE}
+              value="PRIVATE"
             />
-            <span className="text-sm">🔒 Private (Only visible to you)</span>
+            <span className="text-sm">
+              {t("travelLogs.form.private", "🔒 Private (Only visible to you)")}
+            </span>
           </label>
           <label className="flex cursor-pointer items-center gap-2">
             <input
-              checked={formData.visibility === TravelLogVisibility.PUBLIC}
+              checked={formData.visibility === "PUBLIC"}
               className="text-blue-600"
               name="visibility"
               onChange={(e) =>
@@ -159,9 +192,11 @@ export function CreateTravelLogForm({
                 })
               }
               type="radio"
-              value={TravelLogVisibility.PUBLIC}
+              value="PUBLIC"
             />
-            <span className="text-sm">🌍 Public (Visible to everyone)</span>
+            <span className="text-sm">
+              {t("travelLogs.form.public", "🌍 Public (Visible to everyone)")}
+            </span>
           </label>
         </div>
       </div>
@@ -174,14 +209,16 @@ export function CreateTravelLogForm({
           disabled={loading}
           type="submit"
         >
-          {loading ? "Creating..." : "Create Travel Log"}
+          {loading
+            ? t("travelLogs.creating", "Creating...")
+            : t("travelLogs.create", "Create Travel Log")}
         </button>
         <button
           className="rounded border border-gray-300 px-4 py-2 hover:bg-gray-50"
           onClick={handleCancel}
           type="button"
         >
-          Cancel
+          {t("common.cancel", "Cancel")}
         </button>
       </div>
     </form>

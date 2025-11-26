@@ -115,9 +115,14 @@ describe('FeedbackForm', () => {
   it('renders feedback form structure', () => {
     render(<FeedbackForm />);
 
-    expect(screen.getByText('Feedback Type')).toBeInTheDocument();
-    expect(screen.getByText('Category')).toBeInTheDocument();
-    expect(screen.getByText('Priority')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Submit Feedback' })).toBeInTheDocument();
+    expect(screen.getByText('Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions.')).toBeInTheDocument();
+  });
+
+  it('renders form title', () => {
+    render(<FeedbackForm />);
+
+    expect(screen.getByRole('heading', { name: 'Submit Feedback' })).toBeInTheDocument();
   });
 
   it('renders all form field components', () => {
@@ -143,5 +148,8 @@ describe('FeedbackForm', () => {
 
     const form = container.querySelector('form');
     expect(form).toHaveClass('space-y-6');
+
+    const header = container.querySelector('h2');
+    expect(header).toHaveClass('font-bold', 'text-2xl', 'text-gray-900');
   });
 });

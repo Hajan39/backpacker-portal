@@ -1,4 +1,4 @@
-import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
+import type { Tables, TablesInsert } from "./database.types";
 
 export type ConversationType = "USER" | "JOB" | "LISTING";
 
@@ -9,10 +9,8 @@ export type TopicRef = {
   id: string;
 };
 
+// Type aliases for easier migration
 export type Conversation = Tables<"conversations">;
-export type CreateConversationData = TablesInsert<"conversations">;
-export type UpdateConversationData = TablesUpdate<"conversations">;
-
 export type Message = Tables<"messages">;
+export type CreateConversationData = TablesInsert<"conversations">;
 export type CreateMessageData = TablesInsert<"messages">;
-export type UpdateMessageData = TablesUpdate<"messages">;

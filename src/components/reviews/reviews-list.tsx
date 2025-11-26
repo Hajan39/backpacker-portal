@@ -3,7 +3,7 @@ import { ListContainer } from "../common/list-container";
 import { ListItemSkeleton } from "../common/list-skeletons";
 import { ReviewCard } from "./review-card";
 
-interface ReviewsListProps {
+type ReviewsListProps = {
   reviews: Review[];
   loading?: boolean;
   emptyMessage?: string;
@@ -12,7 +12,7 @@ interface ReviewsListProps {
   showActions?: boolean;
   onEdit?: (review: Review) => void;
   onDelete?: (review: Review) => void;
-}
+};
 
 export function ReviewsList({
   reviews,
@@ -41,8 +41,8 @@ export function ReviewsList({
           showReviewer={showReviewer}
         />
       )}
-      renderSkeleton={() => <ListItemSkeleton height="h-32" />}
-      skeletonCount={3}
+      renderSkeleton={() => <ListItemSkeleton height="h-24" />}
+      skeletonCount={2}
     />
   );
 }

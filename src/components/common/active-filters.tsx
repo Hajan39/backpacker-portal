@@ -2,39 +2,42 @@ import { X } from "lucide-react";
 import type * as React from "react";
 import { Badge } from "@/components/ui/badge";
 
-export interface ActiveFilter {
+export type ActiveFilter = {
   label: string;
   value: string;
   onRemove: () => void;
-}
+};
 
-export interface ActiveFiltersProps {
+export type ActiveFiltersProps = {
   filters: ActiveFilter[];
   onClearAll?: () => void;
   className?: string;
-}
+};
 
 export const ActiveFilters: React.FC<ActiveFiltersProps> = ({
   filters,
   onClearAll,
   className = "",
 }) => {
+  const { t } = useTranslation();
   if (filters.length === 0) {
     return null;
   }
 
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-      {filters.map((filter, index) => (
+      {filters.map((filter) => (
         <Badge
           className="flex items-center gap-1.5 px-3 py-1 text-sm"
-          key={index}
+          key={filter.value}
           variant="secondary"
         >
           <span>{filter.label}:</span>
           <span className="font-medium">{filter.value}</span>
           <button
-            aria-label={`Remove ${filter.label} filter`}
+            aria-label={t("common.filters.removeFilter", {
+              label: filter.label,
+            })}
             className="ml-1 rounded-full hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
             onClick={filter.onRemove}
             type="button"
@@ -49,7 +52,7 @@ export const ActiveFilters: React.FC<ActiveFiltersProps> = ({
           onClick={onClearAll}
           type="button"
         >
-          Clear all
+          {t("common.filters.clearAll")}
         </button>
       )}
     </div>

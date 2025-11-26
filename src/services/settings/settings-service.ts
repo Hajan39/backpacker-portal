@@ -3,47 +3,29 @@
  *
  * Handles user settings and preferences using Supabase.
  * Manages notifications, privacy settings, and user preferences.
- *
- * ## Database Schema
- * ```sql
- * CREATE TABLE user_settings (
- *   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
- *   user_id UUID REFERENCES users(id) ON DELETE CASCADE UNIQUE,
- *   notifications JSONB DEFAULT '{}',
- *   privacy JSONB DEFAULT '{}',
- *   preferences JSONB DEFAULT '{}',
- *   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
- *   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
- * );
- *
- * -- RLS Policy
- * ALTER TABLE user_settings ENABLE ROW LEVEL SECURITY;
- * CREATE POLICY "Users can manage their own settings" ON user_settings
- *   FOR ALL USING (auth.uid() = user_id);
- * ```
  */
 
 import { supabase } from "@/settings/supabase";
 
-export interface UserNotifications {
+export type UserNotifications = {
   email: boolean;
   push: boolean;
   marketing: boolean;
-}
+};
 
-export interface UserPrivacy {
+export type UserPrivacy = {
   profileVisibility: "public" | "private" | "friends";
   showEmail: boolean;
   showLocation: boolean;
-}
+};
 
-export interface UserPreferences {
+export type UserPreferences = {
   theme?: "light" | "dark" | "system";
   language?: string;
   timezone?: string;
-}
+};
 
-export interface UserSettings {
+export type UserSettings = {
   id: string;
   user_id: string | null;
   notifications: UserNotifications | null;
@@ -51,7 +33,7 @@ export interface UserSettings {
   preferences: UserPreferences | null;
   created_at: string | null;
   updated_at: string | null;
-}
+};
 
 export class SettingsService {
   /**
@@ -118,27 +100,14 @@ export class SettingsService {
         updated_at: new Date().toISOString(),
       };
 
-      // Try to update first
-      const { error: updateError } = await (supabase as any)
+      // Use upsert to handle both insert and update
+      const { error } = await supabase
         .from("user_settings")
-        .update(settingsData)
-        .eq("user_id", user.id);
+        .upsert(settingsData, { onConflict: "user_id" });
 
-      if (updateError) {
-        if (updateError.code === "PGRST116") {
-          // No existing settings, create new ones
-          const { error: insertError } = await supabase
-            .from("user_settings")
-            .insert([settingsData as any]);
-
-          if (insertError) {
-            console.error("Create user settings error:", insertError);
-            throw new Error("Failed to save user settings.");
-          }
-        } else {
-          console.error("Update user settings error:", updateError);
-          throw new Error("Failed to save user settings.");
-        }
+      if (error) {
+        console.error("Save user settings error:", error);
+        throw new Error("Failed to save user settings.");
       }
     } catch (error) {
       console.error("Settings service error:", error);
@@ -207,12 +176,15 @@ export class SettingsService {
     // Validate notifications
     if (settings.notifications) {
       const { email, push, marketing } = settings.notifications;
-      if (typeof email !== "boolean")
+      if (typeof email !== "boolean") {
         errors.push("Email notification must be boolean.");
-      if (typeof push !== "boolean")
+      }
+      if (typeof push !== "boolean") {
         errors.push("Push notification must be boolean.");
-      if (typeof marketing !== "boolean")
+      }
+      if (typeof marketing !== "boolean") {
         errors.push("Marketing notification must be boolean.");
+      }
     }
 
     // Validate privacy
@@ -224,10 +196,12 @@ export class SettingsService {
       ) {
         errors.push("Profile visibility must be public, private, or friends.");
       }
-      if (typeof showEmail !== "boolean")
+      if (typeof showEmail !== "boolean") {
         errors.push("Show email must be boolean.");
-      if (typeof showLocation !== "boolean")
+      }
+      if (typeof showLocation !== "boolean") {
         errors.push("Show location must be boolean.");
+      }
     }
 
     // Validate preferences

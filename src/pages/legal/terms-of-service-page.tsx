@@ -1,5 +1,3 @@
-import { Badge } from "@ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
 import {
   AlertTriangle,
   CheckCircle,
@@ -12,11 +10,16 @@ import {
   XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { ContentCard } from "@/components/common/content-card";
+import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
+import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
 import { TermsOfServicePageSEO } from "../../components/seo/seo-wrapper";
 
 const TermsOfServicePage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const contact = getLocalizedContactInfo(i18n.language as "en" | "cs" | "es");
 
   const lastUpdated = "2025-08-20";
 
@@ -233,12 +236,12 @@ const TermsOfServicePage: React.FC = () => {
     {
       icon: <Mail className="h-5 w-5 text-primary-600" />,
       title: t("terms.contact.email.title", "Email"),
-      value: "legal@backpackerportal.com",
+      value: contact.email.legal,
     },
     {
       icon: <Phone className="h-5 w-5 text-primary-600" />,
-      title: t("terms.contact.phone.title", "Telefon"),
-      value: "+420 123 456 789",
+      title: t("terms.contact.phone.title", "Phone"),
+      value: contact.phone.main,
     },
   ];
 
@@ -246,18 +249,18 @@ const TermsOfServicePage: React.FC = () => {
     <TermsOfServicePageSEO>
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-          <div className="container mx-auto px-4 py-16">
-            <div className="mx-auto max-w-4xl text-center">
-              <Badge
-                className="mb-4 bg-white text-primary-800"
-                variant="secondary"
-              >
-                {t("terms.hero.badge", "Terms of use")}
-              </Badge>
-              <h1 className="mb-6 font-bold text-4xl md:text-6xl">
-                {t("terms.hero.title", "Terms of use")}
-              </h1>
+        <DarkHeroSection
+          animatedIcons={[
+            { Icon: FileText, position: "top-10 left-10" },
+            {
+              Icon: Shield,
+              position: "top-20 right-20",
+              animationClass: "animate-float-delayed",
+            },
+          ]}
+          badge={t("terms.hero.badge", "Terms of use")}
+          description={
+            <>
               <p className="text-primary-100 text-xl md:text-2xl">
                 {t(
                   "terms.hero.subtitle",
@@ -267,95 +270,87 @@ const TermsOfServicePage: React.FC = () => {
               <div className="mt-6 text-primary-200">
                 {t("terms.hero.lastUpdated", "Last update")}: {lastUpdated}
               </div>
-            </div>
-          </div>
-        </div>
+            </>
+          }
+          title={t("terms.hero.title", "Terms of use")}
+        />
 
         <div className="container mx-auto px-4 py-16">
           {/* Introduction */}
-          <div className="mx-auto mb-16 max-w-4xl">
-            <Card>
-              <CardContent className="p-8">
-                <div className="mb-6 flex items-start gap-4">
-                  <FileText className="mt-1 h-8 w-8 text-primary-600" />
-                  <div>
-                    <h2 className="mb-4 font-bold text-2xl text-gray-900">
-                      {t("terms.introduction.title", "Introduction")}
-                    </h2>
-                    <p className="mb-4 text-gray-600">
-                      {t(
-                        "terms.introduction.description",
-                        "These terms of use (hereinafter referred to as 'Terms') regulate your use of the BackpackerPortal platform and all related services. By using our services, you agree to these terms."
-                      )}
-                    </p>
-                    <p className="text-gray-600">
-                      {t(
-                        "terms.introduction.important",
-                        "Important: These Terms constitute a legally binding agreement between you and BackpackerPortal. Please read them carefully before using our services."
-                      )}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <ContentCard
+            className="mb-16"
+            icon={FileText}
+            maxWidth="4xl"
+            title={t("terms.introduction.title", "Introduction")}
+          >
+            <p className="mb-4 text-gray-600">
+              {t(
+                "terms.introduction.description",
+                "These terms of use (hereinafter referred to as 'Terms') regulate your use of the BackpackerPortal platform and all related services. By using our services, you agree to these terms."
+              )}
+            </p>
+            <p className="text-gray-600">
+              {t(
+                "terms.introduction.important",
+                "Important: These Terms constitute a legally binding agreement between you and BackpackerPortal. Please read them carefully before using our services."
+              )}
+            </p>
+          </ContentCard>
 
           {/* Main Sections */}
           <div className="mx-auto max-w-6xl space-y-8">
             {sections.map((section) => (
-              <Card key={`terms-section-${generateId()}`}>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
+              <div key={`terms-section-${generateId()}`}>
+                <div className="border-slate-200 border-b p-6">
+                  <h3 className="font-bold text-slate-800 text-xl">
                     {section.icon}
                     {section.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
+                  </h3>
+                </div>
+                <div className="p-6">
                   <ul className="space-y-3">
                     {section.content.map((item) => (
                       <li
                         className="flex items-start gap-3"
                         key={`terms-item-${generateId()}`}
                       >
-                        <div className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary-600" />
+                        <div className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-600" />
                         <span className="text-gray-700">{item}</span>
                       </li>
                     ))}
                   </ul>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             ))}
           </div>
 
           {/* Intellectual Property */}
-          <div className="mx-auto mt-16 max-w-4xl">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <FileText className="h-6 w-6 text-primary-600" />
-                  {t(
-                    "terms.intellectualProperty.title",
-                    "Intellectual Property"
-                  )}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <p className="text-gray-700">
-                    {t(
-                      "terms.intellectualProperty.description",
-                      "All texts, images, logos, design and software on BackpackerPortal are protected by copyright and other intellectual property rights."
-                    )}
-                  </p>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-lg bg-blue-50 p-4">
-                      <h4 className="mb-2 font-semibold text-blue-900">
-                        {t(
-                          "terms.intellectualProperty.youKeep.title",
-                          "What you keep"
-                        )}
-                      </h4>
-                      <ul className="space-y-1 text-blue-700 text-sm">
+          <ContentCard
+            className="mt-16"
+            icon={FileText}
+            maxWidth="4xl"
+            separateHeader
+            title={t(
+              "terms.intellectualProperty.title",
+              "Intellectual Property"
+            )}
+          >
+            <div className="space-y-4">
+              <p className="text-gray-700">
+                {t(
+                  "terms.intellectualProperty.description",
+                  "All texts, images, logos, design and software on BackpackerPortal are protected by copyright and other intellectual property rights."
+                )}
+              </p>
+              <TwoColumnInfoGrid
+                boxes={[
+                  {
+                    title: t(
+                      "terms.intellectualProperty.youKeep.title",
+                      "What you keep"
+                    ),
+                    content: (
+                      <ul className="space-y-1">
                         <li>
                           •{" "}
                           {t(
@@ -378,15 +373,16 @@ const TermsOfServicePage: React.FC = () => {
                           )}
                         </li>
                       </ul>
-                    </div>
-                    <div className="rounded-lg bg-green-50 p-4">
-                      <h4 className="mb-2 font-semibold text-green-900">
-                        {t(
-                          "terms.intellectualProperty.weKeep.title",
-                          "What we keep"
-                        )}
-                      </h4>
-                      <ul className="space-y-1 text-green-700 text-sm">
+                    ),
+                    variant: "amber",
+                  },
+                  {
+                    title: t(
+                      "terms.intellectualProperty.weKeep.title",
+                      "What we keep"
+                    ),
+                    content: (
+                      <ul className="space-y-1">
                         <li>
                           •{" "}
                           {t(
@@ -409,125 +405,114 @@ const TermsOfServicePage: React.FC = () => {
                           )}
                         </li>
                       </ul>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                    ),
+                    variant: "slate",
+                  },
+                ]}
+              />
+            </div>
+          </ContentCard>
 
           {/* Limitation of Liability */}
-          <div className="mx-auto mt-16 max-w-4xl">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <AlertTriangle className="h-6 w-6 text-primary-600" />
-                  {t("terms.liability.title", "Limitation of Liability")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <p className="text-gray-700">
-                    {t(
-                      "terms.liability.description",
-                      "BackpackerPortal is not liable for damages resulting from the use of our services, including but not limited to:"
-                    )}
-                  </p>
-                  <ul className="space-y-2 text-gray-700">
-                    <li>
-                      •{" "}
-                      {t(
-                        "terms.liability.items.technical",
-                        "Technical issues or service interruptions"
-                      )}
-                    </li>
-                    <li>
-                      •{" "}
-                      {t(
-                        "terms.liability.items.userContent",
-                        "Content created by other users"
-                      )}
-                    </li>
-                    <li>
-                      •{" "}
-                      {t(
-                        "terms.liability.items.thirdParty",
-                        "Actions of third parties or partners"
-                      )}
-                    </li>
-                    <li>
-                      •{" "}
-                      {t(
-                        "terms.liability.items.dataLoss",
-                        "Loss or damage to data"
-                      )}
-                    </li>
-                    <li>
-                      •{" "}
-                      {t(
-                        "terms.liability.items.indirect",
-                        "Indirect or consequential damages"
-                      )}
-                    </li>
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <ContentCard
+            className="mt-16"
+            icon={AlertTriangle}
+            maxWidth="4xl"
+            separateHeader
+            title={t("terms.liability.title", "Limitation of Liability")}
+          >
+            <div className="space-y-4">
+              <p className="text-gray-700">
+                {t(
+                  "terms.liability.description",
+                  "BackpackerPortal is not liable for damages resulting from the use of our services, including but not limited to:"
+                )}
+              </p>
+              <ul className="space-y-2 text-gray-700">
+                <li>
+                  •{" "}
+                  {t(
+                    "terms.liability.items.technical",
+                    "Technical issues or service interruptions"
+                  )}
+                </li>
+                <li>
+                  •{" "}
+                  {t(
+                    "terms.liability.items.userContent",
+                    "Content created by other users"
+                  )}
+                </li>
+                <li>
+                  •{" "}
+                  {t(
+                    "terms.liability.items.thirdParty",
+                    "Actions of third parties or partners"
+                  )}
+                </li>
+                <li>
+                  •{" "}
+                  {t(
+                    "terms.liability.items.dataLoss",
+                    "Loss or damage to data"
+                  )}
+                </li>
+                <li>
+                  •{" "}
+                  {t(
+                    "terms.liability.items.indirect",
+                    "Indirect or consequential damages"
+                  )}
+                </li>
+              </ul>
+            </div>
+          </ContentCard>
 
           {/* Contact Information */}
-          <div className="mx-auto mt-16 max-w-4xl">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-2xl">
-                  {t("terms.contact.title", "Contact for legal questions")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="mb-6 text-gray-700">
-                  {t(
-                    "terms.contact.description",
-                    "If you have any questions regarding these terms of use or need legal advice, please do not hesitate to contact us:"
-                  )}
-                </p>
-                <div className="grid gap-6 md:grid-cols-2">
-                  {contactInfo.map((info) => (
-                    <div
-                      className="flex items-center gap-3"
-                      key={`contact-info-${generateId()}`}
-                    >
-                      {info.icon}
-                      <div>
-                        <h4 className="font-semibold text-gray-900">
-                          {info.title}
-                        </h4>
-                        <p className="text-primary-600">{info.value}</p>
-                      </div>
-                    </div>
-                  ))}
+          <ContentCard
+            className="mt-16"
+            maxWidth="4xl"
+            separateHeader
+            title={t("terms.contact.title", "Contact for legal questions")}
+          >
+            <p className="mb-6 text-gray-700">
+              {t(
+                "terms.contact.description",
+                "If you have any questions regarding these terms of use or need legal advice, please do not hesitate to contact us:"
+              )}
+            </p>
+            <div className="grid gap-6 md:grid-cols-2">
+              {contactInfo.map((info) => (
+                <div
+                  className="flex items-center gap-3"
+                  key={`contact-info-${generateId()}`}
+                >
+                  {info.icon}
+                  <div>
+                    <h4 className="font-semibold text-gray-900">
+                      {info.title}
+                    </h4>
+                    <p className="text-primary-600">{info.value}</p>
+                  </div>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
+              ))}
+            </div>
+          </ContentCard>
 
           {/* Updates Notice */}
-          <div className="mx-auto mt-16 max-w-4xl">
-            <Card>
-              <CardContent className="p-6">
-                <div className="text-center">
-                  <h3 className="mb-3 font-semibold text-gray-900 text-lg">
-                    {t("terms.updates.title", "Terms updates")}
-                  </h3>
-                  <p className="text-gray-600">
-                    {t(
-                      "terms.updates.description",
-                      "We may update these terms from time to time. We will inform you about significant changes by email or on the platform. By continuing to use the services, you agree to the updated terms."
-                    )}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <ContentCard className="mt-16" maxWidth="4xl">
+            <div className="text-center">
+              <h3 className="mb-3 font-semibold text-gray-900 text-lg">
+                {t("terms.updates.title", "Terms updates")}
+              </h3>
+              <p className="text-gray-600">
+                {t(
+                  "terms.updates.description",
+                  "We may update these terms from time to time. We will inform you about significant changes by email or on the platform. By continuing to use the services, you agree to the updated terms."
+                )}
+              </p>
+            </div>
+          </ContentCard>
         </div>
       </div>
     </TermsOfServicePageSEO>

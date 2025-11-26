@@ -109,7 +109,9 @@ export async function getListingById(
     .single();
 
   if (error) {
-    if (error.code === "PGRST116") return null;
+    if (error.code === "PGRST116") {
+      return null;
+    }
     throw new Error(`Failed to fetch listing: ${error.message}`);
   }
 
@@ -290,14 +292,16 @@ export async function getActiveListings(
       const { filters } = options;
 
       if (filters.min_price !== undefined) {
+        const minPrice = filters.min_price;
         filteredListings = filteredListings.filter(
-          (l) => l.sale && l.sale.price >= filters.min_price!
+          (l) => l.sale && l.sale.price >= minPrice
         );
       }
 
       if (filters.max_price !== undefined) {
+        const maxPrice = filters.max_price;
         filteredListings = filteredListings.filter(
-          (l) => l.sale && l.sale.price <= filters.max_price!
+          (l) => l.sale && l.sale.price <= maxPrice
         );
       }
 
@@ -314,56 +318,54 @@ export async function getActiveListings(
       }
 
       if (filters.model) {
-        filteredListings = filteredListings.filter(
-          (l) =>
-            l.vehicle_details &&
-            l.vehicle_details.model
-              .toLowerCase()
-              .includes(filters.model!.toLowerCase())
+        const model = filters.model;
+        filteredListings = filteredListings.filter((l) =>
+          l.vehicle_details?.model.toLowerCase().includes(model.toLowerCase())
         );
       }
 
       if (filters.min_year) {
+        const minYear = filters.min_year;
         filteredListings = filteredListings.filter(
-          (l) =>
-            l.vehicle_details && l.vehicle_details.year >= filters.min_year!
+          (l) => l.vehicle_details && l.vehicle_details.year >= minYear
         );
       }
 
       if (filters.max_year) {
+        const maxYear = filters.max_year;
         filteredListings = filteredListings.filter(
-          (l) =>
-            l.vehicle_details && l.vehicle_details.year <= filters.max_year!
+          (l) => l.vehicle_details && l.vehicle_details.year <= maxYear
         );
       }
 
       if (filters.min_mileage) {
+        const minMileage = filters.min_mileage;
         filteredListings = filteredListings.filter(
           (l) =>
-            l.vehicle_details &&
-            l.vehicle_details.mileage_km &&
-            l.vehicle_details.mileage_km >= filters.min_mileage!
+            l.vehicle_details?.mileage_km &&
+            l.vehicle_details.mileage_km >= minMileage
         );
       }
 
       if (filters.max_mileage) {
+        const maxMileage = filters.max_mileage;
         filteredListings = filteredListings.filter(
           (l) =>
-            l.vehicle_details &&
-            l.vehicle_details.mileage_km &&
-            l.vehicle_details.mileage_km <= filters.max_mileage!
+            l.vehicle_details?.mileage_km &&
+            l.vehicle_details.mileage_km <= maxMileage
         );
       }
 
       if (filters.location) {
+        const location = filters.location;
         filteredListings = filteredListings.filter((l) =>
           l.primary_location
             ? l.primary_location.city
                 ?.toLowerCase()
-                .includes(filters.location!.toLowerCase()) ||
+                .includes(location.toLowerCase()) ||
               l.primary_location.country
                 ?.toLowerCase()
-                .includes(filters.location!.toLowerCase())
+                .includes(location.toLowerCase())
             : false
         );
       }
@@ -374,8 +376,9 @@ export async function getActiveListings(
       const { north, south, east, west } = options.mapBounds;
       filteredListings = filteredListings.filter((l) => {
         const loc = l.primary_location;
-        if (!loc || loc.latitude === null || loc.longitude === null)
+        if (!loc || loc.latitude === null || loc.longitude === null) {
           return false;
+        }
         return (
           loc.latitude >= south &&
           loc.latitude <= north &&
@@ -387,8 +390,12 @@ export async function getActiveListings(
 
     // Sort by is_top if sale exists
     filteredListings.sort((a, b) => {
-      if (a.sale?.is_top && !b.sale?.is_top) return -1;
-      if (!a.sale?.is_top && b.sale?.is_top) return 1;
+      if (a.sale?.is_top && !b.sale?.is_top) {
+        return -1;
+      }
+      if (!a.sale?.is_top && b.sale?.is_top) {
+        return 1;
+      }
       return 0;
     });
 
@@ -489,13 +496,24 @@ export async function updateListing(
 ): Promise<ListingWithDetails> {
   // Update main listing
   const listingData: Record<string, unknown> = {};
-  if (data.title !== undefined) listingData.title = data.title;
-  if (data.description !== undefined)
+  if (data.title !== undefined) {
+    listingData.title = data.title;
+  }
+  if (data.description !== undefined) {
     listingData.description = data.description;
-  if (data.category !== undefined) listingData.category = data.category;
-  if (data.condition !== undefined) listingData.condition = data.condition;
-  if (data.photos !== undefined) listingData.photos = data.photos;
-  if (data.status !== undefined) listingData.status = data.status;
+  }
+  if (data.category !== undefined) {
+    listingData.category = data.category;
+  }
+  if (data.condition !== undefined) {
+    listingData.condition = data.condition;
+  }
+  if (data.photos !== undefined) {
+    listingData.photos = data.photos;
+  }
+  if (data.status !== undefined) {
+    listingData.status = data.status;
+  }
 
   const { error: listingError } = await supabase
     .from("listings")
@@ -563,8 +581,11 @@ export async function updateListing(
 
     // Insert new locations
     const locations = data.locations.map((loc) => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { listing_id, ...locData } = loc as any;
+      // Remove listing_id from location data if present
+      const { listing_id: _omittedListingId, ...locData } = loc as Record<
+        string,
+        unknown
+      > & { listing_id?: string };
       return {
         listing_id: listingId,
         ...locData,
@@ -630,19 +651,6 @@ export async function deleteListing(listingId: string): Promise<void> {
 
   if (error) {
     throw new Error(`Failed to delete listing: ${error.message}`);
-  }
-}
-
-export async function permanentlyDeleteListing(
-  listingId: string
-): Promise<void> {
-  const { error } = await supabase
-    .from("listings")
-    .delete()
-    .eq("id", listingId);
-
-  if (error) {
-    throw new Error(`Failed to permanently delete listing: ${error.message}`);
   }
 }
 
@@ -906,23 +914,6 @@ export async function cancelTransfer(transferId: string): Promise<void> {
 // HELPERS
 // =====================================================
 
-export async function checkListingOwnership(
-  listingId: string,
-  userId: string
-): Promise<boolean> {
-  const { data: listing, error } = await supabase
-    .from("listings")
-    .select("owner_id")
-    .eq("id", listingId)
-    .single();
-
-  if (error || !listing) {
-    return false;
-  }
-
-  return listing.owner_id === userId;
-}
-
 export async function getListingStats(userId: string): Promise<ListingStats> {
   const { data: listings, error } = await supabase
     .from("listings")
@@ -944,16 +935,19 @@ export async function getListingStats(userId: string): Promise<ListingStats> {
   for (const listing of listings || []) {
     switch (listing.status) {
       case "owned":
-        stats.owned++;
+        stats.owned += 1;
         break;
       case "for_sale":
-        stats.for_sale++;
+        stats.for_sale += 1;
         break;
       case "pending_transfer":
-        stats.pending_transfer++;
+        stats.pending_transfer += 1;
         break;
       case "sold":
-        stats.sold++;
+        stats.sold += 1;
+        break;
+      default:
+        // Unknown status - ignore
         break;
     }
   }

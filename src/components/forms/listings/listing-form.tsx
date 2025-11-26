@@ -8,8 +8,6 @@ import {
   LocationSelect,
 } from "@/components/forms/user/location-select";
 import { LocationsMap } from "@/components/maps/locations-map";
-import { useAuth } from "@/contexts/auth/auth-context";
-import { FileUploadService } from "@/services/file-upload/file-upload-service";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -22,6 +20,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { FileUploadService } from "@/services/file-upload/file-upload-service";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 
@@ -32,35 +32,46 @@ const LocationItem: React.FC<{
   onUpdate: (location: LocationData) => void;
   onRemove: () => void;
   canRemove: boolean;
-}> = ({ location, index, onUpdate, onRemove, canRemove }) => (
-  <div className="flex items-start gap-2">
-    <div className="min-w-0 flex-1">
-      <LocationSelect
-        className="w-full"
-        label={index === 0 ? "Primary Location" : `Location ${index + 1}`}
-        onChange={(value) => {
-          if (typeof value === "object" && "countryIso2" in value) {
-            onUpdate(value);
+}> = ({ location, index, onUpdate, onRemove, canRemove }) => {
+  const { t } = useTranslation();
+
+  return (
+    <div className="flex items-start gap-2">
+      <div className="min-w-0 flex-1">
+        <LocationSelect
+          className="w-full"
+          label={
+            index === 0
+              ? t("listings.form.primaryLocation", "Primary Location")
+              : t("listings.form.locationN", "Location {{n}}", { n: index + 1 })
           }
-        }}
-        placeholder="Search country or city..."
-        returnStructured={true}
-        value={location}
-      />
+          onChange={(value) => {
+            if (typeof value === "object" && "countryIso2" in value) {
+              onUpdate(value);
+            }
+          }}
+          placeholder={t(
+            "listings.form.searchLocation",
+            "Search country or city..."
+          )}
+          returnStructured={true}
+          value={location}
+        />
+      </div>
+      {canRemove && (
+        <Button
+          className="mt-7 h-7 w-7 shrink-0 p-0 text-destructive hover:text-destructive"
+          onClick={onRemove}
+          size="sm"
+          type="button"
+          variant="ghost"
+        >
+          <X className="h-3.5 w-3.5" />
+        </Button>
+      )}
     </div>
-    {canRemove && (
-      <Button
-        className="mt-7 h-7 w-7 shrink-0 p-0 text-destructive hover:text-destructive"
-        onClick={onRemove}
-        size="sm"
-        type="button"
-        variant="ghost"
-      >
-        <X className="h-3.5 w-3.5" />
-      </Button>
-    )}
-  </div>
-);
+  );
+};
 
 type FormData = {
   title: string;
@@ -137,34 +148,37 @@ export function listingToFormData(
           inspection_notes: "",
           equipment: [],
         },
-    locations:
-      listing.locations && listing.locations.length > 0
-        ? listing.locations.map((loc) => ({
+    locations: (() => {
+      if (listing.locations && listing.locations.length > 0) {
+        return listing.locations.map((loc) => ({
+          countryIso2: "", // Will be populated from country name
+          cityName: loc.city || "",
+          countryName: loc.country || "",
+          latitude: loc.latitude || null,
+          longitude: loc.longitude || null,
+        }));
+      }
+      if (primaryLocation) {
+        return [
+          {
             countryIso2: "", // Will be populated from country name
-            cityName: loc.city || "",
-            countryName: loc.country || "",
-            latitude: loc.latitude || null,
-            longitude: loc.longitude || null,
-          }))
-        : primaryLocation
-          ? [
-              {
-                countryIso2: "", // Will be populated from country name
-                cityName: primaryLocation.city || "",
-                countryName: primaryLocation.country || "",
-                latitude: primaryLocation.latitude || null,
-                longitude: primaryLocation.longitude || null,
-              },
-            ]
-          : [
-              {
-                countryIso2: "",
-                cityName: "",
-                countryName: "",
-                latitude: null,
-                longitude: null,
-              },
-            ],
+            cityName: primaryLocation.city || "",
+            countryName: primaryLocation.country || "",
+            latitude: primaryLocation.latitude || null,
+            longitude: primaryLocation.longitude || null,
+          },
+        ];
+      }
+      return [
+        {
+          countryIso2: "",
+          cityName: "",
+          countryName: "",
+          latitude: null,
+          longitude: null,
+        },
+      ];
+    })(),
   };
 }
 
@@ -172,8 +186,8 @@ export function ListingForm({
   initialValues,
   onSubmit,
   onCancel,
-  submitLabel = "Create Listing",
-  cancelLabel = "Cancel",
+  submitLabel,
+  cancelLabel,
 }: ListingFormProps) {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
@@ -231,7 +245,12 @@ export function ListingForm({
           uploadedPhotoUrls = [...uploadedPhotoUrls, ...newUrls];
         } catch (error) {
           console.error("Failed to upload photos:", error);
-          throw new Error("Failed to upload photos. Please try again.");
+          throw new Error(
+            t(
+              "listings.form.uploadError",
+              "Failed to upload photos. Please try again."
+            )
+          );
         }
       }
 
@@ -323,8 +342,11 @@ export function ListingForm({
     if (initialValues?.locations) {
       loadCountryIso2();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialValues?.locations]);
+  }, [
+    initialValues?.locations,
+    form.state.values.locations,
+    form.setFieldValue,
+  ]);
 
   return (
     <form
@@ -340,16 +362,21 @@ export function ListingForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <Package className="h-5 w-5 text-primary" />
-            <CardTitle>Basic Information</CardTitle>
+            <CardTitle>
+              {t("listings.form.basicInfo", "Basic Information")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <form.AppField name="title">
             {(field) => (
               <field.TextField
-                label="Title"
+                label={t("listings.form.title", "Title")}
                 name="title"
-                placeholder="e.g. Toyota Camry 2015"
+                placeholder={t(
+                  "listings.form.titlePlaceholder",
+                  "e.g. Toyota Camry 2015"
+                )}
                 required
               />
             )}
@@ -359,7 +386,7 @@ export function ListingForm({
             <form.AppField name="category">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>Category</Label>
+                  <Label>{t("listings.form.category", "Category")}</Label>
                   <Select
                     onValueChange={(value) => field.handleChange(value)}
                     value={field.state.value}
@@ -388,7 +415,7 @@ export function ListingForm({
             <form.AppField name="condition">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>Condition</Label>
+                  <Label>{t("listings.form.condition", "Condition")}</Label>
                   <Select
                     onValueChange={(value) => field.handleChange(value)}
                     value={field.state.value || ""}
@@ -416,9 +443,12 @@ export function ListingForm({
           <form.AppField name="description">
             {(field) => (
               <field.Textarea
-                label="Description"
+                label={t("listings.form.description", "Description")}
                 name="description"
-                placeholder="Describe your item in detail..."
+                placeholder={t(
+                  "listings.form.descriptionPlaceholder",
+                  "Describe your item in detail..."
+                )}
                 required
                 rows={5}
               />
@@ -428,7 +458,7 @@ export function ListingForm({
           <form.AppField name="photos">
             {(field) => (
               <div className="space-y-2">
-                <Label>Photos</Label>
+                <Label>{t("listings.form.photos", "Photos")}</Label>
                 <ImageGalleryUpload
                   files={photoFiles}
                   images={field.state.value || []}
@@ -439,8 +469,10 @@ export function ListingForm({
                   }}
                 />
                 <p className="text-muted-foreground text-xs">
-                  You can upload up to 10 photos. Files will be uploaded when
-                  you submit the form.
+                  {t(
+                    "listings.form.photosHint",
+                    "You can upload up to 10 photos. Files will be uploaded when you submit the form."
+                  )}
                 </p>
               </div>
             )}
@@ -456,7 +488,9 @@ export function ListingForm({
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <Car className="h-5 w-5 text-primary" />
-                  <CardTitle>Vehicle Details</CardTitle>
+                  <CardTitle>
+                    {t("listings.form.vehicleDetails", "Vehicle Details")}
+                  </CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -464,9 +498,12 @@ export function ListingForm({
                   <form.AppField name="vehicleDetails.make">
                     {(field) => (
                       <field.TextField
-                        label="Make"
+                        label={t("listings.form.make", "Make")}
                         name="vehicleDetails.make"
-                        placeholder="e.g. Toyota"
+                        placeholder={t(
+                          "listings.form.makePlaceholder",
+                          "e.g. Toyota"
+                        )}
                         required
                       />
                     )}
@@ -475,9 +512,12 @@ export function ListingForm({
                   <form.AppField name="vehicleDetails.model">
                     {(field) => (
                       <field.TextField
-                        label="Model"
+                        label={t("listings.form.model", "Model")}
                         name="vehicleDetails.model"
-                        placeholder="e.g. Camry"
+                        placeholder={t(
+                          "listings.form.modelPlaceholder",
+                          "e.g. Camry"
+                        )}
                         required
                       />
                     )}
@@ -488,7 +528,7 @@ export function ListingForm({
                   <form.AppField name="vehicleDetails.year">
                     {(field) => (
                       <div className="space-y-2">
-                        <Label>Year</Label>
+                        <Label>{t("listings.form.year", "Year")}</Label>
                         <Input
                           onChange={(e) =>
                             field.handleChange(Number(e.target.value))
@@ -504,7 +544,9 @@ export function ListingForm({
                   <form.AppField name="vehicleDetails.mileage_km">
                     {(field) => (
                       <div className="space-y-2">
-                        <Label>Mileage (km)</Label>
+                        <Label>
+                          {t("listings.form.mileage", "Mileage (km)")}
+                        </Label>
                         <Input
                           onChange={(e) =>
                             field.handleChange(Number(e.target.value))
@@ -520,7 +562,7 @@ export function ListingForm({
                 <form.AppField name="vehicleDetails.vin">
                   {(field) => (
                     <field.TextField
-                      label="VIN"
+                      label={t("listings.form.vin", "VIN")}
                       maxLength={17}
                       name="vehicleDetails.vin"
                     />
@@ -530,7 +572,12 @@ export function ListingForm({
                 <form.AppField name="vehicleDetails.inspection_valid_until">
                   {(field) => (
                     <div className="space-y-2">
-                      <Label>Inspection Valid Until</Label>
+                      <Label>
+                        {t(
+                          "listings.form.inspectionValidUntil",
+                          "Inspection Valid Until"
+                        )}
+                      </Label>
                       <Input
                         onChange={(e) => field.handleChange(e.target.value)}
                         type="date"
@@ -543,7 +590,10 @@ export function ListingForm({
                 <form.AppField name="vehicleDetails.inspection_notes">
                   {(field) => (
                     <field.Textarea
-                      label="Inspection Notes"
+                      label={t(
+                        "listings.form.inspectionNotes",
+                        "Inspection Notes"
+                      )}
                       name="vehicleDetails.inspection_notes"
                       rows={3}
                     />
@@ -553,7 +603,7 @@ export function ListingForm({
                 <form.AppField name="vehicleDetails.equipment">
                   {(field) => (
                     <div className="space-y-2">
-                      <Label>Equipment</Label>
+                      <Label>{t("listings.form.equipment", "Equipment")}</Label>
                       <div className="space-y-2">
                         <div className="flex gap-2">
                           <Input
@@ -571,7 +621,10 @@ export function ListingForm({
                                 setEquipmentInput("");
                               }
                             }}
-                            placeholder="e.g. GPS, Roof Rack, etc. (Press Enter to add)"
+                            placeholder={t(
+                              "listings.form.equipmentPlaceholder",
+                              "e.g. GPS, Roof Rack, etc. (Press Enter to add)"
+                            )}
                             value={equipmentInput}
                           />
                           <Button
@@ -590,15 +643,15 @@ export function ListingForm({
                             type="button"
                             variant="outline"
                           >
-                            Add
+                            {t("common.add", "Add")}
                           </Button>
                         </div>
                         {field.state.value && field.state.value.length > 0 && (
                           <div className="flex flex-wrap gap-2">
-                            {field.state.value.map((item, index) => (
+                            {field.state.value.map((item) => (
                               <div
                                 className="flex items-center gap-1 rounded-md bg-muted px-2 py-1 text-sm"
-                                key={index}
+                                key={item}
                               >
                                 <span>{item}</span>
                                 <button
@@ -606,7 +659,7 @@ export function ListingForm({
                                   onClick={() => {
                                     const current = field.state.value || [];
                                     field.handleChange(
-                                      current.filter((_, i) => i !== index)
+                                      current.filter((i) => i !== item)
                                     );
                                   }}
                                   type="button"
@@ -633,7 +686,7 @@ export function ListingForm({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MapPin className="h-5 w-5 text-primary" />
-              <CardTitle>Locations</CardTitle>
+              <CardTitle>{t("listings.form.locations", "Locations")}</CardTitle>
             </div>
             <form.AppField name="locations">
               {(locationsField) => (
@@ -657,7 +710,7 @@ export function ListingForm({
                   variant="outline"
                 >
                   <Plus className="h-4 w-4" />
-                  Add Location
+                  {t("listings.form.addLocation", "Add Location")}
                 </Button>
               )}
             </form.AppField>
@@ -671,7 +724,7 @@ export function ListingForm({
                   <LocationItem
                     canRemove={locationsField.state.value.length > 1}
                     index={index}
-                    key={index}
+                    key={`${location.countryName}-${location.cityName}-${index}`}
                     location={location}
                     onRemove={() => {
                       const current = locationsField.state.value;
@@ -693,7 +746,9 @@ export function ListingForm({
                   (loc) => loc.latitude !== null && loc.longitude !== null
                 ) && (
                   <div className="mt-4">
-                    <Label className="mb-2 block">Map Preview</Label>
+                    <Label className="mb-2 block">
+                      {t("listings.form.mapPreview", "Map Preview")}
+                    </Label>
                     <LocationsMap
                       height="300px"
                       locations={locationsField.state.value.map((loc, idx) => ({
@@ -717,7 +772,9 @@ export function ListingForm({
         <CardHeader>
           <div className="flex items-center gap-2">
             <DollarSign className="h-5 w-5 text-primary" />
-            <CardTitle>Sale Settings</CardTitle>
+            <CardTitle>
+              {t("listings.form.saleSettings", "Sale Settings")}
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -732,7 +789,10 @@ export function ListingForm({
                   }
                 />
                 <Label className="cursor-pointer font-normal" htmlFor="forSale">
-                  List this item for sale in the marketplace
+                  {t(
+                    "listings.form.listForSale",
+                    "List this item for sale in the marketplace"
+                  )}
                 </Label>
               </div>
             )}
@@ -746,7 +806,7 @@ export function ListingForm({
                     <form.AppField name="price">
                       {(field) => (
                         <div className="space-y-2">
-                          <Label>Price</Label>
+                          <Label>{t("listings.form.price", "Price")}</Label>
                           <Input
                             onChange={(e) =>
                               field.handleChange(Number(e.target.value))
@@ -762,7 +822,9 @@ export function ListingForm({
                     <form.AppField name="currency">
                       {(field) => (
                         <div className="space-y-2">
-                          <Label>Currency</Label>
+                          <Label>
+                            {t("listings.form.currency", "Currency")}
+                          </Label>
                           <Select
                             onValueChange={(value) => field.handleChange(value)}
                             value={field.state.value}
@@ -795,7 +857,10 @@ export function ListingForm({
                           className="cursor-pointer font-normal"
                           htmlFor="isTop"
                         >
-                          Feature as top listing (premium placement)
+                          {t(
+                            "listings.form.featureAsTop",
+                            "Feature as top listing (premium placement)"
+                          )}
                         </Label>
                       </div>
                     )}
@@ -820,14 +885,14 @@ export function ListingForm({
                 type="button"
                 variant="outline"
               >
-                {cancelLabel}
+                {cancelLabel || t("common.cancel", "Cancel")}
               </Button>
             )}
             <form.SubmitButton
               disabled={!canSubmit || isSubmitting}
               loading={isSubmitting}
             >
-              {isSubmitting ? "Saving..." : submitLabel}
+              {isSubmitting ? t("common.saving", "Saving...") : submitLabel}
             </form.SubmitButton>
           </div>
         )}

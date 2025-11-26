@@ -3,46 +3,11 @@
  *
  * Provides GDPR-compliant Google Analytics tracking with consent management.
  * Only tracks when user has given explicit consent for analytics.
- *
- * ## Setup
- * 1. Create GA4 property at https://analytics.google.com
- * 2. Add GA_TRACKING_ID to environment variables
- * 3. Ensure user consent via privacy settings
- *
- * ## Features
- * - GDPR-compliant tracking (consent required)
- * - Page view tracking
- * - Custom event tracking
- * - User engagement metrics
- * - E-commerce tracking (future)
- *
- * ## Usage
- * ```typescript
- * import { analyticsService } from '@/services/analytics/analytics-service';
- *
- * // Track page view
- * analyticsService.trackPageView('/dashboard');
- *
- * // Track custom event
- * analyticsService.trackEvent('job_applied', {
- *   job_id: '123',
- *   category: 'jobs'
- * });
- *
- * // Track user engagement
- * analyticsService.trackTiming('page_load', 1200);
- * ```
  */
 
 // Google Analytics 4 types
-type GAEventParams = {
+export type GAEventParams = {
   [key: string]: string | number | boolean;
-};
-
-type GATimingParams = {
-  name: string;
-  value: number;
-  category?: string;
 };
 
 type GAConfig = {
@@ -50,22 +15,29 @@ type GAConfig = {
   debug?: boolean;
 };
 
+// Extend Window interface for dataLayer
+interface WindowWithDataLayer extends Window {
+  dataLayer: unknown[];
+}
+
 class AnalyticsService {
   private initialized = false;
   private config: GAConfig | null = null;
   private consentGiven = false;
-  private gtag: (...args: any[]) => void;
+  private readonly gtag: (...args: unknown[]) => void;
 
   constructor() {
     // Initialize gtag function
-    this.gtag = function () {
-      // eslint-disable-next-line prefer-rest-params
-      (window as any).dataLayer.push(arguments);
+    this.gtag = (...args: unknown[]): void => {
+      const windowWithDL = window as unknown as WindowWithDataLayer;
+      windowWithDL.dataLayer = windowWithDL.dataLayer || [];
+      windowWithDL.dataLayer.push(args);
     };
 
     // Initialize dataLayer if it doesn't exist
-    if (!(window as any).dataLayer) {
-      (window as any).dataLayer = [];
+    const windowWithDL = window as unknown as WindowWithDataLayer;
+    if (!windowWithDL.dataLayer) {
+      windowWithDL.dataLayer = [];
     }
   }
 
@@ -172,16 +144,16 @@ class AnalyticsService {
   }
 
   /**
-   * Track vehicle-related events
+   * Track listing-related events
    */
-  trackVehicleEvent(
+  trackListingEvent(
     action: string,
-    vehicleId: string,
+    listingId: string,
     additionalParams: GAEventParams = {}
   ): void {
-    this.trackEvent(`vehicle_${action}`, {
-      vehicle_id: vehicleId,
-      content_type: "vehicle",
+    this.trackEvent(`listing_${action}`, {
+      listing_id: listingId,
+      content_type: "listing",
       ...additionalParams,
     });
   }
@@ -221,32 +193,11 @@ class AnalyticsService {
   }
 
   /**
-   * Track file upload events
-   */
-  trackFileUpload(fileType: string, success: boolean, fileSize?: number): void {
-    this.trackEvent("file_upload", {
-      file_type: fileType,
-      success,
-      file_size: fileSize || 0,
-    });
-  }
-
-  /**
    * Track message events
    */
   trackMessageEvent(action: "sent" | "received" | "read"): void {
     this.trackEvent("message_interaction", {
       action,
-    });
-  }
-
-  /**
-   * Track feedback events
-   */
-  trackFeedbackEvent(type: string, rating?: number): void {
-    this.trackEvent("feedback_submitted", {
-      feedback_type: type,
-      rating: rating || 0,
     });
   }
 
@@ -265,9 +216,13 @@ class AnalyticsService {
       return; // Already loaded
     }
 
+    if (!this.config) {
+      return;
+    }
+
     const script = document.createElement("script");
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${this.config!.measurement_id}`;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${this.config.measurement_id}`;
     document.head.appendChild(script);
   }
 
@@ -290,4 +245,4 @@ class AnalyticsService {
 export const analyticsService = new AnalyticsService();
 
 // Export types for easier use
-export type { GAEventParams, GATimingParams, GAConfig };
+export type { GAConfig };

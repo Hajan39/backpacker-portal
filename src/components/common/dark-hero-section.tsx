@@ -1,0 +1,95 @@
+import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+
+export type DarkHeroSectionProps = {
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  description?: string | ReactNode;
+  backgroundImage?: string;
+  animatedIcons?: Array<{
+    Icon: LucideIcon;
+    position: string; // e.g., "top-10 left-10", "bottom-20 right-20"
+    animationClass?: string; // e.g., "animate-float", "animate-pulse"
+  }>;
+  children?: ReactNode;
+  actions?: ReactNode; // CTA buttons or other actions
+};
+
+export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
+  title,
+  subtitle,
+  badge,
+  description,
+  backgroundImage = "/images/backpacker.webp",
+  animatedIcons = [],
+  children,
+  actions,
+}) => {
+  return (
+    <section className="relative overflow-hidden bg-linear-to-br from-slate-800 via-slate-700 to-slate-900">
+      {/* Background image with overlay */}
+      <div className="absolute inset-0">
+        <img
+          alt=""
+          className="h-full w-full object-cover opacity-10"
+          height={1080}
+          src={backgroundImage}
+          width={1920}
+        />
+        <div className="absolute inset-0 bg-linear-to-br from-slate-800/95 via-slate-700/95 to-slate-900/95" />
+      </div>
+
+      {/* Animated background icons */}
+      {animatedIcons.length > 0 && (
+        <div className="absolute inset-0 z-10 opacity-10">
+          {animatedIcons.map(
+            ({ Icon, position, animationClass = "animate-float" }) => (
+              <div
+                className={`absolute ${position} ${animationClass}`}
+                key={`${Icon.name}-${position}`}
+              >
+                <Icon className="h-16 w-16 text-white" />
+              </div>
+            )
+          )}
+        </div>
+      )}
+
+      {/* Content */}
+      <div className="relative z-20 px-4 py-24">
+        <div className="container mx-auto max-w-4xl text-center">
+          {badge && (
+            <div className="mb-6 inline-block rounded-full bg-amber-500/20 px-6 py-2 backdrop-blur-sm">
+              <span className="font-semibold text-amber-300 text-sm uppercase tracking-wide">
+                {badge}
+              </span>
+            </div>
+          )}
+
+          <h1 className="mb-6 font-bold text-5xl text-white md:text-7xl">
+            {title}
+          </h1>
+
+          {subtitle && (
+            <p className="mb-4 font-semibold text-2xl text-amber-300 md:text-3xl">
+              {subtitle}
+            </p>
+          )}
+
+          {description && (
+            <p className="mx-auto mb-8 max-w-2xl text-slate-200 text-xl leading-relaxed">
+              {description}
+            </p>
+          )}
+
+          {actions && (
+            <div className="flex justify-center gap-4">{actions}</div>
+          )}
+
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+};

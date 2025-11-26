@@ -34,39 +34,46 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
     : items;
 
   return (
-    <nav
-      aria-label={t("ui.navigation.breadcrumb", "Breadcrumb")}
-      className={`flex items-center space-x-2 text-sm ${className}`}
+    <div
+      className={`absolute top-16 left-0 z-10 bg-white/80 px-4 py-2 backdrop-blur-sm ${className}`}
     >
-      <ol className="flex items-center space-x-2">
-        {allItems.map((item, index) => (
-          <li className="flex items-center" key={item.url}>
-            {index > 0 && (
-              <ChevronRight className="mx-2 h-4 w-4 text-gray-400" />
-            )}
+      <nav
+        aria-label={t("ui.navigation.breadcrumb", "Breadcrumb")}
+        className="flex items-center space-x-2 text-sm"
+      >
+        <ol className="flex items-center space-x-2">
+          {allItems.map((item, index) => (
+            <li className="flex items-center" key={item.url}>
+              {index > 0 && (
+                <ChevronRight
+                  aria-hidden="true"
+                  className="mx-2 h-4 w-4 text-gray-400"
+                />
+              )}
 
-            {item.isCurrentPage ? (
-              <span aria-current="page" className="font-medium text-gray-900">
-                {index === 0 && showHome ? (
-                  <Home className="mr-1 inline h-4 w-4" />
-                ) : null}
-                {item.name}
-              </span>
-            ) : (
-              <Link
-                className="flex items-center text-gray-600 hover:text-gray-900 hover:underline"
-                to={item.url}
-              >
-                {index === 0 && showHome ? (
-                  <Home className="mr-1 h-4 w-4" />
-                ) : null}
-                {item.name}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
+              {item.isCurrentPage ? (
+                <span aria-current="page" className="font-medium text-gray-900">
+                  {index === 0 && showHome ? (
+                    <Home aria-hidden="true" className="mr-1 inline h-4 w-4" />
+                  ) : null}
+                  {item.name}
+                </span>
+              ) : (
+                <Link
+                  className="flex items-center text-gray-600 hover:text-gray-900 hover:underline"
+                  to={item.url}
+                >
+                  {index === 0 && showHome ? (
+                    <Home aria-hidden="true" className="mr-1 h-4 w-4" />
+                  ) : null}
+                  {item.name}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
   );
 };
 

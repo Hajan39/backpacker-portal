@@ -4,11 +4,11 @@ import { useTranslation } from "react-i18next";
 import type { TravelPlan } from "@/types/travel";
 import { Badge } from "../ui/badge";
 
-interface TravelPlanCardProps {
+type TravelPlanCardProps = {
   plan: TravelPlan;
   showActions?: boolean;
   variant?: "default" | "shared";
-}
+};
 
 export function TravelPlanCard({
   plan,

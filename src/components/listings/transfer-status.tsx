@@ -8,7 +8,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@ui/card";
+import { ConfirmDialog } from "@ui/confirm-dialog";
 import { Check, Loader2, Package, User, X } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   cancelTransfer,
@@ -26,6 +28,9 @@ type TransferStatusProps = {
 export function TransferStatus({ listingId, userId }: TransferStatusProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const [confirmReceipt, setConfirmReceipt] = useState(false);
+  const [confirmDelivery, setConfirmDelivery] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
 
   const { data: listing, isLoading: listingLoading } = useQuery({
     queryKey: ["listing", listingId],
@@ -111,7 +116,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
     }
     if (buyerConfirmed && sellerConfirmed) {
       return (
-        <Badge className="bg-blue-100 text-blue-800">
+        <Badge className="bg-amber-100 text-amber-800">
           {t("listings.transfer.status.processing", "Processing")}
         </Badge>
       );
@@ -250,15 +255,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
                   className="w-full"
                   disabled={confirmAsBuyerMutation.isPending}
                   onClick={() => {
-                    const confirmed = window.confirm(
-                      t(
-                        "listings.transfer.confirmReceiptPrompt",
-                        "Confirm that you have received the item?"
-                      )
-                    );
-                    if (confirmed) {
-                      confirmAsBuyerMutation.mutate(transfer.id);
-                    }
+                    setConfirmReceipt(true);
                   }}
                   size="lg"
                 >
@@ -281,15 +278,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
                   className="w-full"
                   disabled={confirmAsSellerMutation.isPending}
                   onClick={() => {
-                    const confirmed = window.confirm(
-                      t(
-                        "listings.transfer.confirmDeliveryPrompt",
-                        "Confirm that you have delivered the item?"
-                      )
-                    );
-                    if (confirmed) {
-                      confirmAsSellerMutation.mutate(transfer.id);
-                    }
+                    setConfirmDelivery(true);
                   }}
                   size="lg"
                 >
@@ -315,15 +304,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
                   className="w-full"
                   disabled={cancelTransferMutation.isPending}
                   onClick={() => {
-                    const confirmed = window.confirm(
-                      t(
-                        "listings.transfer.cancelPrompt",
-                        "Cancel this transfer? The listing will return to for sale status."
-                      )
-                    );
-                    if (confirmed) {
-                      cancelTransferMutation.mutate(transfer.id);
-                    }
+                    setConfirmCancel(true);
                   }}
                   variant="outline"
                 >
@@ -392,6 +373,62 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
           )}
         </div>
       </CardContent>
+
+      {/* Confirmation Dialogs */}
+      {transfer && (
+        <>
+          <ConfirmDialog
+            confirmLabel={t(
+              "listings.transfer.confirmReceipt",
+              "Confirm Receipt"
+            )}
+            description={t(
+              "listings.transfer.confirmReceiptPrompt",
+              "Confirm that you have received the item? This action cannot be undone."
+            )}
+            onConfirm={() => {
+              confirmAsBuyerMutation.mutate(transfer.id);
+            }}
+            onOpenChange={setConfirmReceipt}
+            open={confirmReceipt}
+            title={t("listings.transfer.confirmReceipt", "Confirm Receipt")}
+            variant="default"
+          />
+
+          <ConfirmDialog
+            confirmLabel={t(
+              "listings.transfer.confirmDelivery",
+              "Confirm Delivery"
+            )}
+            description={t(
+              "listings.transfer.confirmDeliveryPrompt",
+              "Confirm that you have delivered the item? This action cannot be undone."
+            )}
+            onConfirm={() => {
+              confirmAsSellerMutation.mutate(transfer.id);
+            }}
+            onOpenChange={setConfirmDelivery}
+            open={confirmDelivery}
+            title={t("listings.transfer.confirmDelivery", "Confirm Delivery")}
+            variant="default"
+          />
+
+          <ConfirmDialog
+            confirmLabel={t("listings.transfer.cancel", "Cancel Transfer")}
+            description={t(
+              "listings.transfer.cancelPrompt",
+              "Cancel this transfer? The listing will return to for sale status."
+            )}
+            onConfirm={() => {
+              cancelTransferMutation.mutate(transfer.id);
+            }}
+            onOpenChange={setConfirmCancel}
+            open={confirmCancel}
+            title={t("listings.transfer.cancel", "Cancel Transfer")}
+            variant="destructive"
+          />
+        </>
+      )}
     </Card>
   );
 }

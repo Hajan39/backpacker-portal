@@ -3,15 +3,15 @@ import { MessagesProvider } from "@contexts/messages/messages-context";
 import { UserProvider } from "@contexts/user/user-context";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import { TanStackRouterDevtools } from "@tanstack/router-devtools";
 import { Toaster } from "sonner";
 import CookieBanner from "../components/banners/cookie-banner";
-import AnalyticsProvider from "../components/common/analytics-provider";
 import { ErrorBoundary } from "../components/common/error-boundary";
 import ScrollToTop from "../components/common/scroll-to-top";
 import Footer from "../components/layout/footer";
 import Header from "../components/layout/header";
 import { MobileBottomNav } from "../components/layout/mobile-bottom-nav";
+import { AnalyticsProvider } from "../components/providers/analytics-provider";
 
 // Create a client
 const queryClient = new QueryClient({
@@ -38,7 +38,7 @@ export const Route = createRootRoute({
             <MessagesProvider>
               <AnalyticsProvider>
                 <ScrollToTop />
-                <div className="min-h-screen bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50">
+                <div className="min-h-screen bg-linear-to-br from-gray-50 via-primary-50 to-teal-50">
                   <Header />
                   <main className="pb-20 md:pb-0">
                     <Outlet />

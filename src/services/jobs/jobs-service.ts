@@ -578,7 +578,7 @@ export const JobsService = {
   /**
    * Withdraw application (APPLICANT ONLY)
    */
-  async withdrawApplication(
+  withdrawApplication(
     applicationId: string,
     currentUser: User | null
   ): Promise<Application> {
