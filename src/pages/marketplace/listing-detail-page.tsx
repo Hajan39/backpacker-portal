@@ -8,6 +8,7 @@ import {
   Package,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { LocationsMap } from "@/components/maps/locations-map";
@@ -20,6 +21,7 @@ import type { ListingWithOwner } from "@/types/listings";
 import type { CreateConversationData } from "@/types/messages";
 
 const ListingDetailPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { openOrStartConversation } = useMessages();
@@ -34,7 +36,7 @@ const ListingDetailPage: React.FC = () => {
       try {
         const data = await getListingWithOwner(listingId);
         if (!data) {
-          setError("Listing not found");
+          setError(t("listings.detail.notFound"));
           return;
         }
         setListing(data);
@@ -47,13 +49,13 @@ const ListingDetailPage: React.FC = () => {
     };
 
     loadListing();
-  }, [listingId]);
+  }, [listingId, t]);
 
   if (loading) {
     return (
       <PageLayout title="Listing Details">
         <div className="flex items-center justify-center py-12">
-          <p className="text-gray-500">Loading...</p>
+          <p className="text-gray-500">{t("listings.detail.loading")}</p>
         </div>
       </PageLayout>
     );
@@ -63,7 +65,7 @@ const ListingDetailPage: React.FC = () => {
     return (
       <PageLayout title="Listing Details">
         <div className="rounded-lg bg-red-50 p-4 text-red-800">
-          {error || "Listing not found"}
+          {error || t("listings.detail.notFound")}
         </div>
       </PageLayout>
     );
@@ -100,7 +102,7 @@ const ListingDetailPage: React.FC = () => {
         variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to Listings
+        {t("listings.detail.backToListings")}
       </Button>
 
       {/* Main Content */}
@@ -200,7 +202,9 @@ const ListingDetailPage: React.FC = () => {
               <div className="mb-4 flex items-start gap-2">
                 <MapPin className="mt-0.5 h-5 w-5 text-gray-400" />
                 <div className="flex-1">
-                  <h3 className="mb-1 font-semibold text-lg">Location</h3>
+                  <h3 className="mb-1 font-semibold text-lg">
+                    {t("listings.detail.location")}
+                  </h3>
                   {listing.primary_location && (
                     <p className="text-gray-700">
                       {listing.primary_location.city}
@@ -210,7 +214,9 @@ const ListingDetailPage: React.FC = () => {
                   )}
                   {listing.locations && listing.locations.length > 1 && (
                     <p className="mt-1 text-gray-500 text-sm">
-                      {listing.locations.length} locations available
+                      {t("listings.detail.locationsAvailable", {
+                        count: listing.locations.length,
+                      })}
                     </p>
                   )}
                 </div>
@@ -239,23 +245,33 @@ const ListingDetailPage: React.FC = () => {
           {/* Vehicle Details */}
           {listing.category === "vehicle" && listing.vehicle_details && (
             <div className="mb-6 rounded-lg bg-gray-50 p-4">
-              <h3 className="mb-3 font-semibold text-lg">Vehicle Details</h3>
+              <h3 className="mb-3 font-semibold text-lg">
+                {t("listings.detail.vehicleDetails")}
+              </h3>
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                 <div>
-                  <span className="text-gray-500 text-sm">Make</span>
+                  <span className="text-gray-500 text-sm">
+                    {t("listings.detail.make")}
+                  </span>
                   <p className="font-medium">{listing.vehicle_details.make}</p>
                 </div>
                 <div>
-                  <span className="text-gray-500 text-sm">Model</span>
+                  <span className="text-gray-500 text-sm">
+                    {t("listings.detail.model")}
+                  </span>
                   <p className="font-medium">{listing.vehicle_details.model}</p>
                 </div>
                 <div>
-                  <span className="text-gray-500 text-sm">Year</span>
+                  <span className="text-gray-500 text-sm">
+                    {t("listings.detail.year")}
+                  </span>
                   <p className="font-medium">{listing.vehicle_details.year}</p>
                 </div>
                 {listing.vehicle_details.mileage_km && (
                   <div>
-                    <span className="text-gray-500 text-sm">Mileage</span>
+                    <span className="text-gray-500 text-sm">
+                      {t("listings.detail.mileage")}
+                    </span>
                     <p className="font-medium">
                       {listing.vehicle_details.mileage_km.toLocaleString()} km
                     </p>
@@ -263,7 +279,9 @@ const ListingDetailPage: React.FC = () => {
                 )}
                 {listing.vehicle_details.vin && (
                   <div>
-                    <span className="text-gray-500 text-sm">VIN</span>
+                    <span className="text-gray-500 text-sm">
+                      {t("listings.detail.vin")}
+                    </span>
                     <p className="font-medium text-xs">
                       {listing.vehicle_details.vin}
                     </p>
@@ -272,7 +290,7 @@ const ListingDetailPage: React.FC = () => {
                 {listing.vehicle_details.inspection_valid_until && (
                   <div>
                     <span className="text-gray-500 text-sm">
-                      Inspection Valid
+                      {t("listings.detail.inspectionValid")}
                     </span>
                     <p className="font-medium">
                       {new Date(
@@ -285,7 +303,9 @@ const ListingDetailPage: React.FC = () => {
               {listing.vehicle_details.equipment &&
                 listing.vehicle_details.equipment.length > 0 && (
                   <div className="mt-4">
-                    <span className="text-gray-500 text-sm">Equipment</span>
+                    <span className="text-gray-500 text-sm">
+                      {t("listings.detail.equipment")}
+                    </span>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {listing.vehicle_details.equipment.map((item) => (
                         <Badge key={item} variant="secondary">
@@ -298,7 +318,7 @@ const ListingDetailPage: React.FC = () => {
               {listing.vehicle_details.inspection_notes && (
                 <div className="mt-4">
                   <span className="text-gray-500 text-sm">
-                    Inspection Notes
+                    {t("listings.detail.inspectionNotes")}
                   </span>
                   <p className="mt-1 text-gray-700">
                     {listing.vehicle_details.inspection_notes}
@@ -310,7 +330,9 @@ const ListingDetailPage: React.FC = () => {
 
           {/* Description */}
           <div className="mb-6">
-            <h3 className="mb-2 font-semibold text-lg">Description</h3>
+            <h3 className="mb-2 font-semibold text-lg">
+              {t("listings.detail.description")}
+            </h3>
             <p className="whitespace-pre-wrap text-gray-700">
               {listing.description}
             </p>
@@ -320,7 +342,7 @@ const ListingDetailPage: React.FC = () => {
           <div className="mb-6 flex items-center gap-1 text-gray-400 text-sm">
             <Calendar className="h-4 w-4" />
             <span>
-              Listed on{" "}
+              {t("listings.detail.listedOn")}{" "}
               {new Date(listing.created_at || "").toLocaleDateString("cs-CZ")}
             </span>
           </div>
@@ -329,7 +351,9 @@ const ListingDetailPage: React.FC = () => {
           <div className="border-t pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="mb-2 font-semibold text-lg">Seller</h3>
+                <h3 className="mb-2 font-semibold text-lg">
+                  {t("listings.detail.seller")}
+                </h3>
                 <Link
                   className="font-medium text-blue-600 hover:underline"
                   params={{ uid: listing.owner_id }}
@@ -346,7 +370,7 @@ const ListingDetailPage: React.FC = () => {
                     variant="default"
                   >
                     <DollarSign className="h-4 w-4" />
-                    Make Offer
+                    {t("listings.detail.makeOffer")}
                   </Button>
                   <Button
                     className="flex items-center gap-2"
@@ -354,7 +378,7 @@ const ListingDetailPage: React.FC = () => {
                     variant="outline"
                   >
                     <MessageSquare className="h-4 w-4" />
-                    Contact Seller
+                    {t("listings.detail.contactSeller")}
                   </Button>
                 </div>
               )}

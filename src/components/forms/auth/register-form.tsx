@@ -33,7 +33,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         onSuccess?.();
       } catch (err: unknown) {
         setError(
-          err instanceof Error ? err.message : "Failed to create account"
+          err instanceof Error
+            ? err.message
+            : t("auth.errors.createAccountFailed", "Failed to create account")
         );
       } finally {
         setLoading(false);
@@ -50,7 +52,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       onSuccess?.();
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : "Failed to sign in with Google"
+        err instanceof Error
+          ? err.message
+          : t("auth.errors.googleSignInFailed", "Failed to sign in with Google")
       );
     } finally {
       setLoading(false);

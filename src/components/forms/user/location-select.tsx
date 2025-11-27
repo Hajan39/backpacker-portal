@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/popover";
 import { useCitiesByCountry, useCountries } from "@/hooks/use-location-data";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 export type LocationData = {
   countryIso2: string;

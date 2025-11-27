@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type { ListingWithDetails } from "../../types/listings";
 import { Badge } from "../ui/badge";
 
@@ -16,6 +17,7 @@ export function ListingCard({
   onEdit,
   onDelete,
 }: ListingCardProps) {
+  const { t } = useTranslation();
   const primaryImage = listing.photos?.[0];
   const hasImages = listing.photos && listing.photos.length > 0;
   const location = listing.primary_location;
@@ -38,12 +40,12 @@ export function ListingCard({
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-gray-400">
-              No image
+              {t("listings.card.noImage")}
             </div>
           )}
           {sale?.is_top && (
             <Badge className="absolute top-2 right-2 bg-yellow-500">
-              Featured
+              {t("listings.card.featured")}
             </Badge>
           )}
         </div>
@@ -99,12 +101,18 @@ export function ListingCard({
               </div>
             )}
             {listing.status === "owned" && (
-              <Badge variant="secondary">In Inventory</Badge>
+              <Badge variant="secondary">
+                {t("listings.card.inInventory")}
+              </Badge>
             )}
             {listing.status === "pending_transfer" && (
-              <Badge variant="outline">Pending Transfer</Badge>
+              <Badge variant="outline">
+                {t("listings.card.pendingTransfer")}
+              </Badge>
             )}
-            {listing.status === "sold" && <Badge>Sold</Badge>}
+            {listing.status === "sold" && (
+              <Badge>{t("listings.card.sold")}</Badge>
+            )}
           </div>
 
           {location && (
@@ -134,7 +142,7 @@ export function ListingCard({
               onClick={() => onEdit?.(listing)}
               type="button"
             >
-              Edit
+              {t("listings.card.edit")}
             </button>
             <Link
               className="flex-1 rounded bg-gray-100 px-3 py-1.5 text-center font-medium text-gray-700 text-sm transition-colors hover:bg-gray-200"
@@ -142,14 +150,14 @@ export function ListingCard({
               to="/marketplace/listings/$listingId"
             >
               <Eye className="mr-1 inline h-4 w-4" />
-              View
+              {t("listings.card.view")}
             </Link>
             <button
               className="rounded bg-red-50 px-3 py-1.5 font-medium text-red-600 text-sm transition-colors hover:bg-red-100"
               onClick={() => onDelete?.(listing)}
               type="button"
             >
-              Delete
+              {t("listings.card.delete")}
             </button>
           </div>
         )}

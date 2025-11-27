@@ -138,7 +138,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!(file && currentUser)) return;
+    if (!(file && currentUser)) {
+      return;
+    }
 
     // Validace typu souboru
     if (!file.type.startsWith("image/")) {
@@ -322,10 +324,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <p className="mt-1 text-gray-600 text-sm">
                 {uploadingImage
                   ? t("common.loading")
-                  : t(
-                      "profile.uploadProfilePicture",
-                      "Klikněte na ikonu pro nahrání profilového obrázku"
-                    )}
+                  : t("profile.uploadProfilePicture")}
               </p>
             </div>
           </div>

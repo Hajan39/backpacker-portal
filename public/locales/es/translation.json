@@ -1,213 +1,213 @@
 {
-  "brand": {
-    "name": "Backpacker Portal"
-  },
   "auth": {
-    "signIn": "Iniciar sesión",
-    "signUp": "Registrarse",
-    "signOut": "Cerrar sesión",
-    "email": "Correo electrónico",
-    "password": "Contraseña",
-    "confirmPassword": "Confirmar contraseña",
-    "emailPlaceholder": "Ingresa tu correo electrónico",
-    "passwordPlaceholder": "Ingresa tu contraseña",
-    "confirmPasswordPlaceholder": "Confirma tu contraseña",
-    "signInDescription": "Inicia sesión en tu cuenta para acceder a funciones exclusivas",
-    "signUpDescription": "Crea una cuenta para comenzar tu viaje de mochilero",
-    "orContinueWith": "O continúa con",
-    "signInWithGoogle": "Continuar con Google",
-    "noAccount": "¿No tienes cuenta?",
     "alreadyHaveAccount": "¿Ya tienes cuenta?",
-    "verifyEmailTitle": "Verifica tu correo electrónico",
-    "verifyEmailDescription": "Por favor revisa tu correo electrónico y haz clic en el enlace de verificación para completar la configuración de tu cuenta.",
-    "verificationEmailSent": "¡Correo de verificación enviado exitosamente!",
-    "verificationEmailError": "No se pudo enviar el correo de verificación. Por favor intenta de nuevo.",
-    "resendVerificationEmail": "Reenviar correo",
-    "refreshStatus": "Actualizar estado",
-    "tooManyAttempts": "Demasiados intentos de inicio de sesión. Por favor intenta más tarde.",
-    "tryAgainIn": "Intenta de nuevo en {time}",
-    "remainingAttempts": "Intentos restantes: {count}",
-    "forgotPassword": "¿Olvidaste tu contraseña?",
-    "forgotPasswordDescription": "Ingresa tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
-    "sendResetEmail": "Enviar correo de restablecimiento",
-    "passwordResetEmailSent": "Correo de restablecimiento de contraseña enviado",
-    "passwordResetEmailDescription": "Revisa tu correo electrónico para un enlace para restablecer tu contraseña. Si no aparece en unos minutos, revisa tu carpeta de spam.",
-    "passwordResetError": "No se pudo enviar el correo de restablecimiento de contraseña. Por favor intenta de nuevo.",
     "backToLogin": "Volver al inicio de sesión",
-    "timeoutWarning": "Tu sesión expirará en {time}",
-    "timeoutDescription": "Haz clic en 'Extender sesión' para mantenerte conectado, o 'Cerrar sesión ahora' para salir inmediatamente.",
-    "extendSession": "Extender sesión",
-    "logoutNow": "Cerrar sesión ahora",
-    "required": "Autenticación requerida",
-    "notLoggedIn": "No estás conectado",
-    "login": "Iniciar sesión",
-    "register": "Registrarse",
-    "registrationInfo": "El registro es gratuito y solo toma unos minutos",
     "callback": {
       "completing": "Completando inicio de sesión...",
       "error": "Autenticación fallida",
       "redirecting": "Redirigiendo a la página principal en {seconds} segundos..."
-    }
-  },
-  "navigation": {
-    "jobs": "Ofertas de trabajo",
-    "vehicles": "Vehículos",
-    "travel": "Viajes",
-    "community": "Comunidad",
-    "groups": "Grupos",
-    "travel_stories": "Historias",
-    "myVehicles": "Mis vehículos",
-    "myTravelPlans": "Mis planes de viaje",
-    "myListings": "Mis anuncios",
-    "mySection": "Mis",
-    "marketplace": "Mercado",
-    "listings": "Mercado",
-    "feedback": "Comentarios",
-    "menu": "Menú",
-    "main": "Navegación principal",
-    "home": "Inicio",
-    "about": "Acerca de",
-    "travelPlans": "Planes de viaje",
-    "myProfile": "Mi perfil",
-    "profile": "Perfil",
-    "settings": "Configuración",
-    "bookmarks": "Marcadores",
-    "messages": "Mensajes",
-    "notifications": "Notificaciones",
-    "market": "Mercado",
-    "createJob": "Crear trabajo",
-    "authentication": "Autenticación",
-    "language": "Idioma",
-    "welcomeGuest": "¡Bienvenido a la comunidad!",
-    "guestPrompt": "Inicia sesión para acceder a todas las funciones"
-  },
-  "marketplace": {
-    "title": "Mercado de mochileros",
-    "subtitle": "Encuentra todo lo que necesitas para tus aventuras de mochilero",
-    "description": "Conecta con viajeros de todo el mundo para encontrar trabajos, vehículos y compañeros de viaje",
-    "browse": "Explorar",
-    "create": "Crear",
-    "jobs": {
-      "description": "Encuentra trabajos de viaje y oportunidades en todo el mundo"
     },
-    "vehicles": {
-      "description": "Compra, vende o alquila vehículos para tus viajes"
-    }
+    "confirmPassword": "Confirmar contraseña",
+    "confirmPasswordPlaceholder": "Confirma tu contraseña",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "Ingresa tu correo electrónico",
+    "extendSession": "Extender sesión",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "forgotPasswordDescription": "Ingresa tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+    "login": "Iniciar sesión",
+    "logoutNow": "Cerrar sesión ahora",
+    "noAccount": "¿No tienes cuenta?",
+    "notLoggedIn": "No estás conectado",
+    "orContinueWith": "O continúa con",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Ingresa tu contraseña",
+    "passwordResetEmailDescription": "Revisa tu correo electrónico para un enlace para restablecer tu contraseña. Si no aparece en unos minutos, revisa tu carpeta de spam.",
+    "passwordResetEmailSent": "Correo de restablecimiento de contraseña enviado",
+    "passwordResetError": "No se pudo enviar el correo de restablecimiento de contraseña. Por favor intenta de nuevo.",
+    "refreshStatus": "Actualizar estado",
+    "register": "Registrarse",
+    "registrationInfo": "El registro es gratuito y solo toma unos minutos",
+    "remainingAttempts": "Intentos restantes: {count}",
+    "required": "Autenticación requerida",
+    "resendVerificationEmail": "Reenviar correo",
+    "sendResetEmail": "Enviar correo de restablecimiento",
+    "signIn": "Iniciar sesión",
+    "signInDescription": "Inicia sesión en tu cuenta para acceder a funciones exclusivas",
+    "signInWithGoogle": "Continuar con Google",
+    "signOut": "Cerrar sesión",
+    "signUp": "Registrarse",
+    "signUpDescription": "Crea una cuenta para comenzar tu viaje de mochilero",
+    "timeoutDescription": "Haz clic en 'Extender sesión' para mantenerte conectado, o 'Cerrar sesión ahora' para salir inmediatamente.",
+    "timeoutWarning": "Tu sesión expirará en {time}",
+    "tooManyAttempts": "Demasiados intentos de inicio de sesión. Por favor intenta más tarde.",
+    "tryAgainIn": "Intenta de nuevo en {time}",
+    "verificationEmailError": "No se pudo enviar el correo de verificación. Por favor intenta de nuevo.",
+    "verificationEmailSent": "¡Correo de verificación enviado exitosamente!",
+    "verifyEmailDescription": "Por favor revisa tu correo electrónico y haz clic en el enlace de verificación para completar la configuración de tu cuenta.",
+    "verifyEmailTitle": "Verifica tu correo electrónico"
   },
-  "languages": {
-    "english": "Inglés",
-    "czech": "Checo",
-    "spanish": "Español",
-    "currentLanguage": "Idioma actual"
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Agregar",
+    "all": "Todo",
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "error": "Error",
+    "filters": {
+      "title": "Filtros"
+    },
+    "invalidDate": "Fecha inválida",
+    "language": "Idioma",
+    "loading": "Cargando...",
+    "loginRequired": "Por favor inicia sesión para ver",
+    "notifications": {
+      "loadError": "Error al cargar notificaciones.",
+      "markAllAsRead": "Marcar todo como leído",
+      "markAsReadError": "Error al marcar notificaciones como leídas.",
+      "noNotifications": "Sin notificaciones",
+      "title": "Notificaciones"
+    },
+    "notProvided": "No proporcionado",
+    "remove": "Eliminar",
+    "save": "Guardar",
+    "saveChanges": "Guardar cambios",
+    "saving": "Guardando...",
+    "success": "Éxito",
+    "tryAgain": "Por favor intenta de nuevo"
+  },
+  "community": {
+    "description": "Conéctate con otros mochileros",
+    "filters": {
+      "languages": "Idiomas",
+      "location": "Ubicación"
+    },
+    "noProfiles": "Aún no hay perfiles públicos.",
+    "noResults": {
+      "description": "Intenta ajustar tus filtros o término de búsqueda",
+      "title": "No se encontraron viajeros"
+    },
+    "restriction": {
+      "message": "Necesitas iniciar sesión para acceder a la comunidad",
+      "title": "Acceso restringido"
+    },
+    "results": "Mostrando {{count}} viajeros",
+    "search": {
+      "placeholder": "Buscar viajeros..."
+    },
+    "seo": {
+      "description": "Conéctate con otros mochileros y viajeros de todo el mundo",
+      "title": "Comunidad - Backpacker Portal"
+    },
+    "title": "Comunidad"
   },
   "footer": {
-    "company": {
-      "title": "BackpackerPortal",
-      "description": "Tu puerta de entrada a trabajos, vehículos y comunidad de viajeros alrededor del mundo."
-    },
-    "quickLinks": {
-      "title": "Enlaces rápidos"
-    },
     "about": {
-      "title": "Acerca de nosotros",
       "aboutUs": "Acerca de nosotros",
       "contact": "Contacto",
-      "help": "Ayuda"
+      "help": "Ayuda",
+      "title": "Acerca de nosotros"
     },
-    "legal": {
-      "title": "Información legal",
-      "privacy": "Política de privacidad",
-      "terms": "Términos de servicio",
-      "cookies": "Cookies"
+    "company": {
+      "description": "Tu puerta de entrada a trabajos, vehículos y comunidad de viajeros alrededor del mundo.",
+      "title": "BackpackerPortal"
     },
     "copyright": "Todos los derechos reservados.",
+    "forTravelers": "para viajeros",
+    "legal": {
+      "cookies": "Cookies",
+      "privacy": "Política de privacidad",
+      "terms": "Términos de servicio",
+      "title": "Información legal"
+    },
     "madeWith": "Hecho con",
-    "forTravelers": "para viajeros"
+    "quickLinks": {
+      "title": "Enlaces rápidos"
+    }
   },
   "homepage": {
-    "seo": {
-      "title": "Backpacker Portal - Comunidad de viajeros, trabajos y compartir equipos",
-      "description": "Únete a la comunidad de viajeros. Descubre trabajos temporales en todo el mundo, compra y vende equipos entre viajeros y conéctate con personas en el camino."
+    "benefits": {
+      "inventory": {
+        "description": "Rastrea lo que posees, vendes o has transferido",
+        "title": "Tu inventario personal"
+      },
+      "jobs": {
+        "description": "Ofertas de diferentes países, filtrables por ubicación",
+        "title": "Trabajos temporales en todo el mundo"
+      },
+      "marketplace": {
+        "description": "Compra y vende vehículos, equipo de camping, mochilas, tiendas y todo el equipo de viaje",
+        "title": "Mercado entre viajeros"
+      },
+      "messages": {
+        "description": "Envía mensajes a interesados directamente desde el anuncio",
+        "title": "Mensajes directos"
+      },
+      "reputation": {
+        "description": "Construye tu nombre entre viajeros",
+        "title": "Reputación y comunidad"
+      },
+      "title": "Qué obtienes"
+    },
+    "finalCta": {
+      "button": "Regístrate gratis",
+      "subtitle": "Tu mochila, tus viajes, tu comunidad.",
+      "title": "Únete a viajeros que comparten más que solo experiencias"
     },
     "hero": {
       "badge": "Backpacker Portal",
-      "title": "Backpacker Portal",
-      "subtitle": "Una comunidad de viajeros que comparten trabajo, equipo y experiencias. Descubre trabajos temporales en todo el mundo, compra y vende equipos entre viajeros y conéctate con personas en el camino.",
-      "note": "Navega todo sin registrarte. Contacta a otros después de iniciar sesión.",
       "exploreButton": "Explorar ofertas",
-      "joinButton": "Únete a la comunidad",
-      "getStarted": "Encontrar trabajos",
-      "learnMore": "Comprar vehículos",
       "exploreJobs": "Buscar trabajos",
       "exploreVehicles": "Explorar vehículos",
+      "getStarted": "Encontrar trabajos",
       "guestPrompt": "¿Quieres más opciones?",
-      "guestSignUp": "Regístrate gratis"
+      "guestSignUp": "Regístrate gratis",
+      "joinButton": "Únete a la comunidad",
+      "learnMore": "Comprar vehículos",
+      "note": "Navega todo sin registrarte. Contacta a otros después de iniciar sesión.",
+      "subtitle": "Una comunidad de viajeros que comparten trabajo, equipo y experiencias. Descubre trabajos temporales en todo el mundo, compra y vende equipos entre viajeros y conéctate con personas en el camino.",
+      "title": "Backpacker Portal"
     },
     "howItWorks": {
-      "title": "Cómo funciona",
-      "subtitle": "Comienza en solo unos pocos pasos simples",
-      "step1": {
-        "title": "Navega ofertas",
-        "description": "Explora ofertas de trabajo y equipo sin registrarte"
-      },
-      "step2": {
-        "title": "Regístrate",
-        "description": "Crea una cuenta y añade tus propias ofertas"
-      },
-      "step3": {
-        "title": "Comunícate",
-        "description": "Comunícate directamente con interesados a través de mensajes"
-      },
-      "step4": {
-        "title": "Comparte artículos",
-        "description": "Transfiere artículos entre usuarios – tu mochila crece con cada viaje"
-      },
       "example": {
         "intro": "Backpacker Portal te conecta con personas que comparten el mismo espíritu viajero:",
+        "outro": "Todo en un lugar, en una comunidad.",
         "step1": "Encuentra un trabajo en una granja en Australia",
         "step2": "Vende una tienda que ya no necesitas",
         "step3": "Vende o pasa equipo de viaje al siguiente viajero",
-        "step4": "Conéctate directamente a través de mensajes",
-        "outro": "Todo en un lugar, en una comunidad."
-      }
-    },
-    "benefits": {
-      "title": "Qué obtienes",
-      "jobs": {
-        "title": "Trabajos temporales en todo el mundo",
-        "description": "Ofertas de diferentes países, filtrables por ubicación"
+        "step4": "Conéctate directamente a través de mensajes"
       },
-      "marketplace": {
-        "title": "Mercado entre viajeros",
-        "description": "Compra y vende vehículos, equipo de camping, mochilas, tiendas y todo el equipo de viaje"
+      "step1": {
+        "description": "Explora ofertas de trabajo y equipo sin registrarte",
+        "title": "Navega ofertas"
       },
-      "inventory": {
-        "title": "Tu inventario personal",
-        "description": "Rastrea lo que posees, vendes o has transferido"
+      "step2": {
+        "description": "Crea una cuenta y añade tus propias ofertas",
+        "title": "Regístrate"
       },
-      "messages": {
-        "title": "Mensajes directos",
-        "description": "Envía mensajes a interesados directamente desde el anuncio"
+      "step3": {
+        "description": "Comunícate directamente con interesados a través de mensajes",
+        "title": "Comunícate"
       },
-      "reputation": {
-        "title": "Reputación y comunidad",
-        "description": "Construye tu nombre entre viajeros"
-      }
+      "step4": {
+        "description": "Transfiere artículos entre usuarios – tu mochila crece con cada viaje",
+        "title": "Comparte artículos"
+      },
+      "subtitle": "Comienza en solo unos pocos pasos simples",
+      "title": "Cómo funciona"
     },
     "quickNav": {
-      "title": "Explorar",
-      "subtitle": "Descubre todo lo que ofrecemos",
+      "community": {
+        "description": "Conéctate con otros viajeros"
+      },
       "jobs": {
         "description": "Encuentra trabajos de viaje en todo el mundo"
       },
       "listings": {
         "description": "Compra y vende equipo de viaje"
-      },
-      "travel": {
-        "description": "Planifica y comparte tus viajes"
-      },
-      "community": {
-        "description": "Conéctate con otros viajeros"
       },
       "messages": {
         "description": "Tus conversaciones"
@@ -217,396 +217,428 @@
       },
       "register": {
         "description": "Regístrate gratis para acceder a todas las funciones"
+      },
+      "subtitle": "Descubre todo lo que ofrecemos",
+      "title": "Explorar",
+      "travel": {
+        "description": "Planifica y comparte tus viajes"
       }
     },
+    "seo": {
+      "description": "Únete a la comunidad de viajeros. Descubre trabajos temporales en todo el mundo, compra y vende equipos entre viajeros y conéctate con personas en el camino.",
+      "title": "Backpacker Portal - Comunidad de viajeros, trabajos y compartir equipos"
+    },
     "travel": {
-      "title": "Planificación de viajes",
+      "cta": "Explorar planes de viaje",
       "description": "Planifica tus viajes y compártelos con otros viajeros",
       "feature": {
-        "title": "Planifica y comparte tus aventuras",
-        "description": "Crea planes de viaje, comparte tus itinerarios con la comunidad y descubre nuevos destinos de otros viajeros."
+        "description": "Crea planes de viaje, comparte tus itinerarios con la comunidad y descubre nuevos destinos de otros viajeros.",
+        "title": "Planifica y comparte tus aventuras"
       },
-      "cta": "Explorar planes de viaje"
-    },
-    "finalCta": {
-      "title": "Únete a viajeros que comparten más que solo experiencias",
-      "subtitle": "Tu mochila, tus viajes, tu comunidad.",
-      "button": "Regístrate gratis"
-    }
-  },
-  "common": {
-    "loading": "Cargando...",
-    "back": "Atrás",
-    "invalidDate": "Fecha inválida",
-    "notProvided": "No proporcionado",
-    "cancel": "Cancelar",
-    "save": "Guardar",
-    "saveChanges": "Guardar cambios",
-    "saving": "Guardando...",
-    "error": "Error",
-    "success": "Éxito",
-    "language": "Idioma",
-    "loginRequired": "Por favor inicia sesión para ver",
-    "notifications": {
-      "title": "Notificaciones",
-      "markAllAsRead": "Marcar todo como leído",
-      "noNotifications": "Sin notificaciones",
-      "loadError": "Error al cargar notificaciones.",
-      "markAsReadError": "Error al marcar notificaciones como leídas."
-    },
-    "remove": "Eliminar",
-    "tryAgain": "Por favor intenta de nuevo",
-    "filters": {
-      "title": "Filtros"
-    },
-    "all": "Todo",
-    "add": "Agregar",
-    "edit": "Editar",
-    "delete": "Eliminar"
-  },
-  "ui": {
-    "drawer": {
-      "close": "Cerrar cajón",
-      "closeMenu": "Cerrar menú"
-    },
-    "modal": {
-      "close": "Cerrar modal"
-    },
-    "error": {
-      "dismiss": "Descartar error"
-    },
-    "navigation": {
-      "breadcrumb": "Navegación",
-      "home": "Inicio"
-    },
-    "loadingSpinner": "Cargando",
-    "notifications": {
-      "ariaLabel": "Notificaciones",
-      "title": "Notificaciones"
+      "title": "Planificación de viajes"
     }
   },
   "jobs": {
-    "title": "Ofertas de trabajo",
-    "my": {
-      "title": "Mis ofertas de trabajo",
-      "empty": "Aún no tienes ofertas de trabajo."
-    },
-    "createNew": "Añadir oferta",
-    "create": {
-      "new": "Crear oferta"
-    },
-    "search": {
-      "placeholder": "Buscar trabajos..."
-    },
-    "duration": {
-      "shortTerm": "Corto plazo",
-      "longTerm": "Largo plazo",
-      "seasonal": "Estacional"
-    },
-    "results": "Mostrando {{count}} ofertas de trabajo",
-    "noResults": {
-      "title": "No se encontraron ofertas de trabajo",
-      "description": "Intenta ajustar tus filtros o vuelve más tarde"
-    },
-    "createFirst": "Crea la primera oferta de trabajo",
     "actions": {
       "apply": "Postular ahora",
       "backToList": "Volver a trabajos"
     },
     "apply": {
       "coverLetter": "Carta de presentación",
-      "coverLetterPlaceholder": "Cuéntanos por qué te interesa esta posición...",
       "coverLetterHint": "Explica tu experiencia, habilidades y por qué serías perfecto para este trabajo.",
+      "coverLetterPlaceholder": "Cuéntanos por qué te interesa esta posición...",
+      "errors": {
+        "coverLetterRequired": "La carta de presentación es obligatoria",
+        "failed": "Error al postular al trabajo",
+        "loginRequired": "Debes iniciar sesión para postular a un trabajo"
+      },
       "resumeUrl": "URL del CV (opcional)",
       "resumeUrlHint": "Proporciona un enlace a tu currículum o portafolio en línea (Google Drive, Dropbox, sitio web personal, etc.)",
       "submit": "Enviar solicitud",
-      "submitting": "Enviando...",
-      "errors": {
-        "loginRequired": "Debes iniciar sesión para postular a un trabajo",
-        "coverLetterRequired": "La carta de presentación es obligatoria",
-        "failed": "Error al postular al trabajo"
-      }
-    }
+      "submitting": "Enviando..."
+    },
+    "create": {
+      "new": "Crear oferta"
+    },
+    "createFirst": "Crea la primera oferta de trabajo",
+    "createNew": "Añadir oferta",
+    "duration": {
+      "longTerm": "Largo plazo",
+      "seasonal": "Estacional",
+      "shortTerm": "Corto plazo"
+    },
+    "my": {
+      "empty": "Aún no tienes ofertas de trabajo.",
+      "title": "Mis ofertas de trabajo"
+    },
+    "noResults": {
+      "description": "Intenta ajustar tus filtros o vuelve más tarde",
+      "title": "No se encontraron ofertas de trabajo"
+    },
+    "results": "Mostrando {{count}} ofertas de trabajo",
+    "search": {
+      "placeholder": "Buscar trabajos..."
+    },
+    "title": "Ofertas de trabajo"
+  },
+  "languages": {
+    "currentLanguage": "Idioma actual",
+    "czech": "Checo",
+    "english": "Inglés",
+    "spanish": "Español"
   },
   "listings": {
-    "title": "Mercado",
-    "description": "Explora vehículos, equipo y artículos en venta",
-    "createNew": "Crear anuncio",
-    "create": "Crear anuncio",
-    "my": {
-      "title": "Mis anuncios",
-      "description": "Administra tus artículos y vehículos en el mercado",
-      "badge": "Tu mercado",
-      "empty": "Aún no tienes anuncios. ¡Crea tu primer anuncio!"
-    },
-    "form": {
-      "basicInfo": "Información básica",
-      "title": "Título",
-      "titlePlaceholder": "ej. Toyota Camry 2015",
-      "category": "Categoría",
-      "condition": "Condición",
-      "description": "Descripción",
-      "descriptionPlaceholder": "Describe tu artículo en detalle...",
-      "photos": "Fotos",
-      "photosHint": "Puedes subir hasta 10 fotos. Los archivos se subirán cuando envíes el formulario.",
-      "vehicleDetails": "Detalles del vehículo",
-      "make": "Marca",
-      "makePlaceholder": "ej. Toyota",
-      "model": "Modelo",
-      "modelPlaceholder": "ej. Camry",
-      "year": "Año",
-      "mileage": "Kilometraje (km)",
-      "vin": "VIN",
-      "inspectionValidUntil": "Inspección válida hasta",
-      "inspectionNotes": "Notas de inspección",
-      "equipment": "Equipamiento",
-      "equipmentPlaceholder": "ej. GPS, Portaequipajes, etc. (Presiona Enter para agregar)",
-      "locations": "Ubicaciones",
-      "addLocation": "Agregar ubicación",
-      "primaryLocation": "Ubicación principal",
-      "locationN": "Ubicación {{n}}",
-      "searchLocation": "Buscar país o ciudad...",
-      "mapPreview": "Vista previa del mapa",
-      "saleSettings": "Configuración de venta",
-      "listForSale": "Listar este artículo para venta en el mercado",
-      "price": "Precio",
-      "currency": "Moneda",
-      "featureAsTop": "Destacar como anuncio premium (ubicación destacada)"
-    },
-    "stats": {
-      "total": "Total",
+    "card": {
+      "delete": "Eliminar",
+      "edit": "Editar",
+      "featured": "Destacado",
       "inInventory": "En inventario",
-      "forSale": "En venta",
-      "sold": "Vendido"
+      "noImage": "Sin imagen",
+      "pendingTransfer": "Transferencia pendiente",
+      "sold": "Vendido",
+      "view": "Ver"
     },
+    "create": "Crear anuncio",
+    "createNew": "Crear anuncio",
     "delete": {
-      "title": "¿Eliminar anuncio?",
       "description": "¿Estás seguro de que quieres eliminar este anuncio? Esta acción no se puede deshacer.",
+      "error": "No se pudo eliminar el anuncio",
       "success": "Anuncio eliminado exitosamente",
-      "error": "No se pudo eliminar el anuncio"
+      "title": "¿Eliminar anuncio?"
     },
     "deleteConfirm": "Eliminar anuncio",
     "deleteConfirmDesc": "¿Estás seguro de que quieres eliminar este anuncio? Esta acción no se puede deshacer.",
-    "offers": {
-      "title": "Ofertas de compradores",
-      "empty": "Aún no hay ofertas"
+    "description": "Explora vehículos, equipo y artículos en venta",
+    "detail": {
+      "backToListings": "Volver a anuncios",
+      "contactSeller": "Contactar vendedor",
+      "description": "Descripción",
+      "equipment": "Equipamiento",
+      "inspectionNotes": "Notas de inspección",
+      "inspectionValid": "Inspección válida",
+      "listedOn": "Publicado el",
+      "loading": "Cargando...",
+      "location": "Ubicación",
+      "locationsAvailable": "{{count}} ubicaciones disponibles",
+      "make": "Marca",
+      "makeOffer": "Hacer oferta",
+      "mileage": "Kilometraje",
+      "model": "Modelo",
+      "notFound": "Anuncio no encontrado",
+      "seller": "Vendedor",
+      "vehicleDetails": "Detalles del vehículo",
+      "vin": "VIN",
+      "year": "Año"
     },
     "filters": {
       "category": "Categoría",
       "condition": "Condición",
+      "currency": "Moneda",
       "location": "Ubicación",
-      "minPrice": "Precio mínimo",
       "maxPrice": "Precio máximo",
-      "currency": "Moneda"
+      "minPrice": "Precio mínimo"
     },
+    "form": {
+      "addLocation": "Agregar ubicación",
+      "basicInfo": "Información básica",
+      "category": "Categoría",
+      "condition": "Condición",
+      "currency": "Moneda",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Describe tu artículo en detalle...",
+      "equipment": "Equipamiento",
+      "equipmentPlaceholder": "ej. GPS, Portaequipajes, etc. (Presiona Enter para agregar)",
+      "featureAsTop": "Destacar como anuncio premium (ubicación destacada)",
+      "inspectionNotes": "Notas de inspección",
+      "inspectionValidUntil": "Inspección válida hasta",
+      "listForSale": "Listar este artículo para venta en el mercado",
+      "locationN": "Ubicación {{n}}",
+      "locations": "Ubicaciones",
+      "make": "Marca",
+      "makePlaceholder": "ej. Toyota",
+      "mapPreview": "Vista previa del mapa",
+      "mileage": "Kilometraje (km)",
+      "model": "Modelo",
+      "modelPlaceholder": "ej. Camry",
+      "photos": "Fotos",
+      "photosHint": "Puedes subir hasta 10 fotos. Los archivos se subirán cuando envíes el formulario.",
+      "price": "Precio",
+      "primaryLocation": "Ubicación principal",
+      "saleSettings": "Configuración de venta",
+      "searchLocation": "Buscar país o ciudad...",
+      "title": "Título",
+      "titlePlaceholder": "ej. Toyota Camry 2015",
+      "uploadError": "No se pudieron subir las fotos. Por favor, inténtalo de nuevo.",
+      "vehicleDetails": "Detalles del vehículo",
+      "vin": "VIN",
+      "year": "Año"
+    },
+    "my": {
+      "badge": "Tu mercado",
+      "description": "Administra tus artículos y vehículos en el mercado",
+      "empty": "Aún no tienes anuncios. ¡Crea tu primer anuncio!",
+      "title": "Mis anuncios"
+    },
+    "noResults": {
+      "description": "Intenta ajustar tus filtros o término de búsqueda",
+      "title": "No se encontraron anuncios"
+    },
+    "offers": {
+      "empty": "Aún no hay ofertas",
+      "title": "Ofertas de compradores"
+    },
+    "results": "Mostrando {{count}} anuncios",
     "search": {
       "placeholder": "Buscar anuncios..."
     },
-    "results": "Mostrando {{count}} anuncios",
-    "noResults": {
-      "title": "No se encontraron anuncios",
-      "description": "Intenta ajustar tus filtros o término de búsqueda"
+    "stats": {
+      "forSale": "En venta",
+      "inInventory": "En inventario",
+      "sold": "Vendido",
+      "total": "Total"
+    },
+    "title": "Mercado"
+  },
+  "marketplace": {
+    "browse": "Explorar",
+    "create": "Crear",
+    "description": "Conecta con viajeros de todo el mundo para encontrar trabajos, vehículos y compañeros de viaje",
+    "jobs": {
+      "description": "Encuentra trabajos de viaje y oportunidades en todo el mundo"
+    },
+    "subtitle": "Encuentra todo lo que necesitas para tus aventuras de mochilero",
+    "title": "Mercado de mochileros",
+    "vehicles": {
+      "description": "Compra, vende o alquila vehículos para tus viajes"
     }
   },
-  "community": {
-    "title": "Comunidad",
-    "description": "Conéctate con otros mochileros",
-    "noProfiles": "Aún no hay perfiles públicos.",
-    "seo": {
-      "title": "Comunidad - Backpacker Portal",
-      "description": "Conéctate con otros mochileros y viajeros de todo el mundo"
-    },
-    "restriction": {
-      "title": "Acceso restringido",
-      "message": "Necesitas iniciar sesión para acceder a la comunidad"
-    },
-    "filters": {
-      "location": "Ubicación",
-      "languages": "Idiomas"
-    },
-    "search": {
-      "placeholder": "Buscar viajeros..."
-    },
-    "results": "Mostrando {{count}} viajeros",
-    "noResults": {
-      "title": "No se encontraron viajeros",
-      "description": "Intenta ajustar tus filtros o término de búsqueda"
-    }
-  },
-  "travel": {
-    "title": "Planificación de viajes",
-    "description": "Planifica tus aventuras de mochilero y conéctate con otros viajeros",
-    "createNew": "Crear plan",
-    "search": {
-      "placeholder": "Buscar planes de viaje..."
-    },
-    "results": "Mostrando {{count}} planes de viaje",
-    "filters": {
-      "destinations": "Destinos",
-      "startDate": "Fecha de inicio",
-      "endDate": "Fecha de fin",
-      "visibility": "Visibilidad"
-    },
-    "visibility": {
-      "public": "Público",
-      "private": "Privado"
-    },
-    "noResults": {
-      "title": "No se encontraron planes de viaje",
-      "description": "Intenta ajustar tus filtros o crea tu primer plan de viaje"
-    },
-    "my": {
-      "title": "Mis planes de viaje",
-      "description": "Administra tus planes de viaje e itinerarios",
-      "empty": "Aún no tienes planes de viaje.",
-      "createFirst": "Crea tu primer plan de viaje"
-    },
-    "actions": {
-      "create": "Crear plan"
-    }
+  "navigation": {
+    "about": "Acerca de",
+    "authentication": "Autenticación",
+    "bookmarks": "Marcadores",
+    "community": "Comunidad",
+    "createJob": "Crear trabajo",
+    "feedback": "Comentarios",
+    "groups": "Grupos",
+    "guestPrompt": "Inicia sesión para acceder a todas las funciones",
+    "home": "Inicio",
+    "jobs": "Ofertas de trabajo",
+    "language": "Idioma",
+    "listings": "Mercado",
+    "main": "Navegación principal",
+    "market": "Mercado",
+    "marketplace": "Mercado",
+    "menu": "Menú",
+    "messages": "Mensajes",
+    "myListings": "Mis anuncios",
+    "myProfile": "Mi perfil",
+    "mySection": "Mis",
+    "myTravelPlans": "Mis planes de viaje",
+    "myVehicles": "Mis vehículos",
+    "notifications": "Notificaciones",
+    "profile": "Perfil",
+    "settings": "Configuración",
+    "travel": "Viajes",
+    "travel_stories": "Historias",
+    "travelPlans": "Planes de viaje",
+    "vehicles": "Vehículos",
+    "welcomeGuest": "¡Bienvenido a la comunidad!"
   },
   "privacy": {
+    "contact": {
+      "address": "Dirección",
+      "addressValue": "Praga, República Checa",
+      "description": "¿Tienes preguntas sobre privacidad? Contáctanos:",
+      "email": "Correo electrónico",
+      "emailValue": "privacy@backpackerportal.com",
+      "phone": "Teléfono",
+      "phoneValue": "+420 123 456 789",
+      "title": "Contacto para preguntas de privacidad"
+    },
+    "data": {
+      "communication": {
+        "description": "Información de tus comunicaciones con nosotros y otros usuarios",
+        "examples": {
+          "feedback": "Comentarios y reseñas",
+          "messages": "Mensajes enviados y recibidos",
+          "reviews": "Reseñas de usuarios"
+        },
+        "purpose": "Para facilitar la comunicación entre usuarios y mejorar nuestros servicios",
+        "title": "Datos de comunicación"
+      },
+      "examples": "Ejemplos",
+      "personal": {
+        "description": "Información que te identifica personalmente",
+        "examples": {
+          "email": "Dirección de correo electrónico",
+          "location": "Ubicación",
+          "name": "Nombre",
+          "phone": "Número de teléfono"
+        },
+        "purpose": "Para crear y gestionar tu cuenta, comunicarnos contigo y proporcionar nuestros servicios",
+        "title": "Información personal"
+      },
+      "profile": {
+        "description": "Información que proporcionas en tu perfil",
+        "examples": {
+          "bio": "Biografía",
+          "photo": "Foto de perfil",
+          "preferences": "Preferencias de viaje",
+          "skills": "Habilidades y calificaciones"
+        },
+        "purpose": "Para ayudarte a conectarte con otros viajeros y encontrar oportunidades relevantes",
+        "title": "Información del perfil"
+      },
+      "purpose": "Propósito",
+      "title": "Datos que recopilamos",
+      "usage": {
+        "description": "Información sobre cómo usas nuestra plataforma",
+        "examples": {
+          "actions": "Acciones realizadas",
+          "device": "Información del dispositivo",
+          "pages": "Páginas visitadas",
+          "preferences": "Preferencias y configuraciones"
+        },
+        "purpose": "Para mejorar nuestros servicios, personalizar tu experiencia y analizar el uso de la plataforma",
+        "title": "Datos de uso"
+      }
+    },
     "introduction": {
       "commitment": "BackpackerPortal (en adelante 'nosotros', 'nos', 'nuestro') se compromete a proteger su privacidad y datos personales. Esta política de privacidad explica cómo recopilamos, usamos, protegemos y compartimos su información al usar nuestra plataforma."
     },
     "principles": {
-      "title": "Nuestros principios de privacidad",
-      "transparency": {
-        "title": "Transparencia",
-        "description": "Somos transparentes sobre qué datos recopilamos y cómo los usamos."
-      },
-      "userControl": {
-        "title": "Control del usuario",
-        "description": "Tienes control sobre tus datos personales y puedes gestionar tu configuración de privacidad."
-      },
-      "minimalData": {
-        "title": "Recopilación mínima de datos",
-        "description": "Solo recopilamos datos que son necesarios para proporcionar nuestros servicios."
-      },
-      "security": {
-        "title": "Seguridad de datos",
-        "description": "Implementamos medidas de seguridad estándar de la industria para proteger tus datos."
-      },
       "dataRetention": {
-        "title": "Retención de datos",
-        "description": "Retenemos tus datos solo durante el tiempo necesario para los propósitos descritos en esta política."
+        "description": "Retenemos tus datos solo durante el tiempo necesario para los propósitos descritos en esta política.",
+        "title": "Retención de datos"
       },
       "globalCompliance": {
-        "title": "Cumplimiento global",
-        "description": "Cumplimos con GDPR, CCPA y otras leyes aplicables de protección de datos en todo el mundo."
-      }
-    },
-    "data": {
-      "title": "Datos que recopilamos",
-      "examples": "Ejemplos",
-      "purpose": "Propósito",
-      "personal": {
-        "title": "Información personal",
-        "description": "Información que te identifica personalmente",
-        "examples": {
-          "name": "Nombre",
-          "email": "Dirección de correo electrónico",
-          "phone": "Número de teléfono",
-          "location": "Ubicación"
-        },
-        "purpose": "Para crear y gestionar tu cuenta, comunicarnos contigo y proporcionar nuestros servicios"
+        "description": "Cumplimos con GDPR, CCPA y otras leyes aplicables de protección de datos en todo el mundo.",
+        "title": "Cumplimiento global"
       },
-      "profile": {
-        "title": "Información del perfil",
-        "description": "Información que proporcionas en tu perfil",
-        "examples": {
-          "bio": "Biografía",
-          "skills": "Habilidades y calificaciones",
-          "preferences": "Preferencias de viaje",
-          "photo": "Foto de perfil"
-        },
-        "purpose": "Para ayudarte a conectarte con otros viajeros y encontrar oportunidades relevantes"
+      "minimalData": {
+        "description": "Solo recopilamos datos que son necesarios para proporcionar nuestros servicios.",
+        "title": "Recopilación mínima de datos"
       },
-      "usage": {
-        "title": "Datos de uso",
-        "description": "Información sobre cómo usas nuestra plataforma",
-        "examples": {
-          "pages": "Páginas visitadas",
-          "actions": "Acciones realizadas",
-          "preferences": "Preferencias y configuraciones",
-          "device": "Información del dispositivo"
-        },
-        "purpose": "Para mejorar nuestros servicios, personalizar tu experiencia y analizar el uso de la plataforma"
+      "security": {
+        "description": "Implementamos medidas de seguridad estándar de la industria para proteger tus datos.",
+        "title": "Seguridad de datos"
       },
-      "communication": {
-        "title": "Datos de comunicación",
-        "description": "Información de tus comunicaciones con nosotros y otros usuarios",
-        "examples": {
-          "messages": "Mensajes enviados y recibidos",
-          "feedback": "Comentarios y reseñas",
-          "reviews": "Reseñas de usuarios"
-        },
-        "purpose": "Para facilitar la comunicación entre usuarios y mejorar nuestros servicios"
-      }
-    },
-    "sharing": {
-      "title": "Compartir datos",
-      "table": {
-        "partner": "Socio",
-        "purpose": "Propósito",
-        "data": "Datos compartidos",
-        "safeguards": "Salvaguardas"
+      "title": "Nuestros principios de privacidad",
+      "transparency": {
+        "description": "Somos transparentes sobre qué datos recopilamos y cómo los usamos.",
+        "title": "Transparencia"
       },
-      "serviceProviders": {
-        "title": "Proveedores de servicios",
-        "purpose": "Para proporcionar y mantener nuestros servicios",
-        "data": "Información personal, datos de uso",
-        "safeguards": "Acuerdos contractuales, acuerdos de procesamiento de datos"
-      },
-      "analytics": {
-        "title": "Socios de análisis",
-        "purpose": "Para analizar el uso de la plataforma y mejorar los servicios",
-        "data": "Datos de uso anonimizados",
-        "safeguards": "Anonimización de datos, políticas de privacidad"
-      },
-      "legal": {
-        "title": "Requisitos legales",
-        "purpose": "Para cumplir con las obligaciones legales",
-        "data": "Información personal según lo requerido por la ley",
-        "safeguards": "Cumplimiento legal, órdenes judiciales"
+      "userControl": {
+        "description": "Tienes control sobre tus datos personales y puedes gestionar tu configuración de privacidad.",
+        "title": "Control del usuario"
       }
     },
     "rights": {
-      "title": "Tus derechos",
       "access": {
-        "title": "Derecho de acceso",
-        "description": "Tienes derecho a acceder a tus datos personales y recibir una copia de ellos."
+        "description": "Tienes derecho a acceder a tus datos personales y recibir una copia de ellos.",
+        "title": "Derecho de acceso"
       },
       "correction": {
-        "title": "Derecho de rectificación",
-        "description": "Tienes derecho a corregir datos personales inexactos o incompletos."
+        "description": "Tienes derecho a corregir datos personales inexactos o incompletos.",
+        "title": "Derecho de rectificación"
       },
       "deletion": {
-        "title": "Derecho de eliminación",
-        "description": "Tienes derecho a solicitar la eliminación de tus datos personales en ciertas circunstancias."
-      },
-      "portability": {
-        "title": "Derecho a la portabilidad de datos",
-        "description": "Tienes derecho a recibir tus datos personales en un formato estructurado y de uso común."
-      },
-      "restriction": {
-        "title": "Derecho de restricción",
-        "description": "Tienes derecho a restringir el procesamiento de tus datos personales en ciertas circunstancias."
+        "description": "Tienes derecho a solicitar la eliminación de tus datos personales en ciertas circunstancias.",
+        "title": "Derecho de eliminación"
       },
       "objection": {
-        "title": "Derecho de oposición",
-        "description": "Tienes derecho a oponerte al procesamiento de tus datos personales para ciertos propósitos."
-      }
+        "description": "Tienes derecho a oponerte al procesamiento de tus datos personales para ciertos propósitos.",
+        "title": "Derecho de oposición"
+      },
+      "portability": {
+        "description": "Tienes derecho a recibir tus datos personales en un formato estructurado y de uso común.",
+        "title": "Derecho a la portabilidad de datos"
+      },
+      "restriction": {
+        "description": "Tienes derecho a restringir el procesamiento de tus datos personales en ciertas circunstancias.",
+        "title": "Derecho de restricción"
+      },
+      "title": "Tus derechos"
     },
-    "contact": {
-      "title": "Contacto para preguntas de privacidad",
-      "description": "¿Tienes preguntas sobre privacidad? Contáctanos:",
-      "email": "Correo electrónico",
-      "emailValue": "privacy@backpackerportal.com",
-      "address": "Dirección",
-      "addressValue": "Praga, República Checa",
-      "phone": "Teléfono",
-      "phoneValue": "+420 123 456 789"
+    "sharing": {
+      "analytics": {
+        "data": "Datos de uso anonimizados",
+        "purpose": "Para analizar el uso de la plataforma y mejorar los servicios",
+        "safeguards": "Anonimización de datos, políticas de privacidad",
+        "title": "Socios de análisis"
+      },
+      "legal": {
+        "data": "Información personal según lo requerido por la ley",
+        "purpose": "Para cumplir con las obligaciones legales",
+        "safeguards": "Cumplimiento legal, órdenes judiciales",
+        "title": "Requisitos legales"
+      },
+      "serviceProviders": {
+        "data": "Información personal, datos de uso",
+        "purpose": "Para proporcionar y mantener nuestros servicios",
+        "safeguards": "Acuerdos contractuales, acuerdos de procesamiento de datos",
+        "title": "Proveedores de servicios"
+      },
+      "table": {
+        "data": "Datos compartidos",
+        "partner": "Socio",
+        "purpose": "Propósito",
+        "safeguards": "Salvaguardas"
+      },
+      "title": "Compartir datos"
+    }
+  },
+  "travel": {
+    "actions": {
+      "create": "Crear plan"
+    },
+    "createNew": "Crear plan",
+    "description": "Planifica tus aventuras de mochilero y conéctate con otros viajeros",
+    "filters": {
+      "destinations": "Destinos",
+      "endDate": "Fecha de fin",
+      "startDate": "Fecha de inicio",
+      "visibility": "Visibilidad"
+    },
+    "my": {
+      "createFirst": "Crea tu primer plan de viaje",
+      "description": "Administra tus planes de viaje e itinerarios",
+      "empty": "Aún no tienes planes de viaje.",
+      "title": "Mis planes de viaje"
+    },
+    "noResults": {
+      "description": "Intenta ajustar tus filtros o crea tu primer plan de viaje",
+      "title": "No se encontraron planes de viaje"
+    },
+    "results": "Mostrando {{count}} planes de viaje",
+    "search": {
+      "placeholder": "Buscar planes de viaje..."
+    },
+    "title": "Planificación de viajes",
+    "visibility": {
+      "private": "Privado",
+      "public": "Público"
+    }
+  },
+  "ui": {
+    "drawer": {
+      "close": "Cerrar cajón",
+      "closeMenu": "Cerrar menú"
+    },
+    "error": {
+      "dismiss": "Descartar error"
+    },
+    "loadingSpinner": "Cargando",
+    "modal": {
+      "close": "Cerrar modal"
+    },
+    "navigation": {
+      "breadcrumb": "Navegación",
+      "home": "Inicio"
+    },
+    "notifications": {
+      "ariaLabel": "Notificaciones",
+      "title": "Notificaciones"
     }
   }
 }

@@ -59,8 +59,8 @@ export function JobForm({
   initialValues,
   onSubmit,
   onCancel,
-  submitLabel = "Create Job Posting",
-  cancelLabel = "Cancel",
+  submitLabel,
+  cancelLabel,
   loading = false,
   error,
 }: JobFormProps) {
@@ -386,7 +386,7 @@ export function JobForm({
                 type="button"
                 variant="outline"
               >
-                {cancelLabel}
+                {cancelLabel || t("common.cancel", "Cancel")}
               </Button>
             )}
             <form.SubmitButton
@@ -395,7 +395,7 @@ export function JobForm({
             >
               {isSubmitting || loading
                 ? t("common.saving", "Saving...")
-                : submitLabel}
+                : submitLabel || t("jobs.create.submit", "Create Job Posting")}
             </form.SubmitButton>
           </div>
         )}
