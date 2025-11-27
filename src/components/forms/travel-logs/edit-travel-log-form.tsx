@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { updateTravelLog } from "../../../services/travel-logs/travel-logs-service";
 import type {
   TravelLog,

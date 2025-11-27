@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 export type ListLayout = "grid" | "list";
 export type EmptyStateStyle = "default" | "card";

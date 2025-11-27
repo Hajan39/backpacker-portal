@@ -63,8 +63,10 @@ function MapBounds({
 
     if (validListings.length === 1) {
       const listing = validListings[0];
-      const loc = listing.primary_location || { latitude: 0, longitude: 0 };
-      map.setView([loc.latitude, loc.longitude], 10);
+      const loc = listing.primary_location;
+      if (loc && loc.latitude !== null && loc.longitude !== null) {
+        map.setView([loc.latitude, loc.longitude], 10);
+      }
     } else {
       const bounds = L.latLngBounds(
         validListings.map((listing) => {
@@ -167,8 +169,8 @@ export function ListingsMap({
         />
         <MapBounds listings={validListings} onBoundsChange={onBoundsChange} />
         {validListings.map((listing) => {
-          const loc = listing.primary_location || { latitude: 0, longitude: 0 };
-          if (loc.latitude === undefined || loc.longitude === undefined) {
+          const loc = listing.primary_location;
+          if (!loc || loc.latitude === null || loc.longitude === null) {
             return null;
           }
 
@@ -209,7 +211,7 @@ export function ListingsMap({
             <Marker
               icon={customIcon}
               key={listing.id}
-              position={[loc.latitude || 0, loc.longitude || 0]}
+              position={[loc.latitude, loc.longitude]}
             >
               <Popup>
                 <Card className="w-64 border-0 p-0 shadow-none">
@@ -230,11 +232,11 @@ export function ListingsMap({
                         {listing.sale.currency}
                       </p>
                     )}
-                    {loc.city && (
+                    {"city" in loc && loc.city && (
                       <p className="mb-3 flex items-center gap-1 text-muted-foreground text-xs">
                         <MapPin className="h-3 w-3" />
                         {loc.city}
-                        {loc.country && `, ${loc.country}`}
+                        {"country" in loc && loc.country && `, ${loc.country}`}
                       </p>
                     )}
                     <Button

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ListingWithDetails } from "../../types/listings";
 import { ListContainer } from "../common/list-container";
 import { CardSkeleton } from "../common/list-skeletons";
