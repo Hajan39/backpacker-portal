@@ -275,6 +275,7 @@
       "title": "Notifikace"
     },
     "notProvided": "Neuvedeno",
+    "optional": "volitelné",
     "remove": "Odebrat",
     "retry": "Zkusit znovu",
     "save": "Uložit",
@@ -1128,6 +1129,15 @@
       },
       "title": "Plánování cest"
     },
+    "travel": {
+      "cta": "Prozkoumat plány cest",
+      "description": "Plánuj své cesty a sdílej je s ostatními cestovateli",
+      "feature": {
+        "description": "Vytvářej plány cest, sdílej své itineráře s komunitou a objevuj nové destinace od ostatních cestovatelů.",
+        "title": "Plánuj a sdílej svá dobrodružství"
+      },
+      "title": "Plánování cest"
+    },
     "values": {
       "global": {
         "description": "Příležitosti po celém světě",
@@ -1397,11 +1407,20 @@
       "mileage": "Najeto",
       "model": "Model",
       "notFound": "Inzerát nenalezen",
+      "price": "Cena",
       "seller": "Prodávající",
       "vehicleDetails": "Detaily vozidla",
       "vin": "VIN",
       "year": "Rok"
     },
+    "makeOffer": "Nabídnout cenu",
+    "makeOfferDescription": "Odešlete svou nabídku prodávajícímu. Ten bude upozorněn a může ji přijmout nebo odmítnout.",
+    "askingPrice": "Požadovaná cena",
+    "yourOffer": "Vaše nabídka",
+    "difference": "Rozdíl",
+    "message": "Zpráva",
+    "messagePlaceholder": "Přidejte zprávu pro prodávajícího (volitelné)",
+    "submitOffer": "Odeslat nabídku",
     "filters": {
       "category": "Kategorie",
       "condition": "Stav",
@@ -1509,15 +1528,34 @@
     }
   },
   "messages": {
+    "aboutJob": "O pracovní nabídce",
+    "aboutListing": "O inzerátu",
+    "badge": "Vaše schránka",
     "comingSoon": {
       "description": "Systém zpráv je momentálně ve vývoji. Brzy budete moci posílat a přijímat zprávy s ostatními cestovateli.",
       "title": "Brzy k dispozici"
     },
     "contactSeller": "Kontaktovat prodávajícího",
+    "conversation": "Konverzace",
+    "conversations": "Konverzace",
+    "filters": {
+      "all": "Vše",
+      "direct": "Přímé",
+      "jobs": "Práce",
+      "listings": "Inzeráty"
+    },
+    "inputLabel": "Napište zprávu",
+    "inputPlaceholder": "Napište zprávu...",
+    "loading": "Načítání...",
+    "noConversations": "Zatím žádné konverzace.",
+    "noConversationsFiltered": "Žádné konverzace tohoto typu.",
+    "noMessages": "Zatím žádné zprávy.",
+    "pickConversation": "Vyberte konverzaci pro zahájení chatu.",
     "restriction": {
       "message": "Pro přístup ke zprávám se musíte přihlásit",
       "title": "Přístup omezen"
     },
+    "send": "Odeslat",
     "seo": {
       "description": "Spravujte své zprávy a komunikaci",
       "title": "Zprávy"

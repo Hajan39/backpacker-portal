@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import { PageLayout } from "@/components/common/page-layout";
+import { PriceWithFrequency } from "@/components/common/price-display";
 import { ApplyJobForm } from "@/components/forms/jobs/apply-job-form";
 import { JobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +25,7 @@ import type { Application, Job } from "@/types/jobs";
 import type { CreateConversationData } from "@/types/messages";
 import type { UserProfile } from "@/types/user";
 import { canInteract } from "@/utils/auth-utils";
+import type { CurrencyCode } from "@/utils/currency";
 
 type BadgeVariant = "default" | "destructive" | "secondary";
 
@@ -50,6 +52,7 @@ const JobDetailPage: React.FC = () => {
   const [existingApplication, setExistingApplication] =
     useState<Application | null>(null);
   const [checkingApplication, setCheckingApplication] = useState(false);
+  const [messagingLoading, setMessagingLoading] = useState(false);
 
   // Check if user can access job details
   const canAccess = canInteract(currentUser);
@@ -236,7 +239,13 @@ const JobDetailPage: React.FC = () => {
                   )}
                   <Button
                     className="h-12 flex-1 font-medium text-sm"
+                    disabled={messagingLoading}
+                    loading={messagingLoading}
                     onClick={async () => {
+                      if (messagingLoading) {
+                        return;
+                      }
+                      setMessagingLoading(true);
                       try {
                         const data: CreateConversationData = {
                           type: "JOB",
@@ -244,17 +253,29 @@ const JobDetailPage: React.FC = () => {
                           topic_ref_id: job.id,
                           participant_ids: [job.author_id],
                         };
+                        
+                        console.log("Attempting to create conversation with data:", data);
                         const conv =
                           await MessagesService.getOrCreateConversation(
                             data,
                             currentUser
                           );
+                        
+                        if (!conv || !conv.id) {
+                          throw new Error("Failed to create conversation - no ID returned");
+                        }
+                        
+                        console.log("Successfully created/found conversation with ID:", conv.id);
                         await navigate({
                           to: "/me/messages",
                           search: { convId: conv.id },
                         });
-                      } catch {
-                        // no-op
+                      } catch (err) {
+                        console.error("Error starting conversation:", err);
+                        const errorMessage = err instanceof Error ? err.message : "Failed to start conversation";
+                        alert(t("common.error") + ": " + errorMessage);
+                      } finally {
+                        setMessagingLoading(false);
                       }
                     }}
                     size="lg"
@@ -310,7 +331,16 @@ const JobDetailPage: React.FC = () => {
                   {t("jobs.details.salary")}
                 </div>
                 <div className="text-gray-900">
-                  {job.salary || t("jobs.details.salaryNotSpecified")}
+                  {job.salary_amount && job.salary_currency ? (
+                    <PriceWithFrequency
+                      amount={job.salary_amount}
+                      currency={job.salary_currency as CurrencyCode}
+                      frequency={job.salary_frequency || undefined}
+                      locale="cs-CZ"
+                    />
+                  ) : (
+                    job.salary || t("jobs.details.salaryNotSpecified")
+                  )}
                 </div>
               </div>
               <div>
@@ -400,7 +430,13 @@ const JobDetailPage: React.FC = () => {
                   </Button>
                 )}
                 <Button
+                  disabled={messagingLoading}
+                  loading={messagingLoading}
                   onClick={async () => {
+                    if (messagingLoading) {
+                      return;
+                    }
+                    setMessagingLoading(true);
                     try {
                       const data: CreateConversationData = {
                         type: "JOB",
@@ -408,17 +444,29 @@ const JobDetailPage: React.FC = () => {
                         topic_ref_id: job.id,
                         participant_ids: [job.author_id],
                       };
+                      
+                      console.log("Attempting to create conversation with data:", data);
                       const conv =
                         await MessagesService.getOrCreateConversation(
                           data,
                           currentUser
                         );
+                      
+                      if (!conv || !conv.id) {
+                        throw new Error("Failed to create conversation - no ID returned");
+                      }
+                      
+                      console.log("Successfully created/found conversation with ID:", conv.id);
                       await navigate({
                         to: "/me/messages",
                         search: { convId: conv.id },
                       });
-                    } catch {
-                      // no-op
+                    } catch (err) {
+                      console.error("Error starting conversation:", err);
+                      const errorMessage = err instanceof Error ? err.message : "Failed to start conversation";
+                      alert(t("common.error") + ": " + errorMessage);
+                    } finally {
+                      setMessagingLoading(false);
                     }
                   }}
                   size="lg"

@@ -17,6 +17,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
   const { signUp, signInWithGoogle } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
+  const [registrationSuccess, setRegistrationSuccess] = useState(false);
 
   const form = useAppForm({
     defaultValues: {
@@ -29,8 +30,13 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       setError("");
 
       try {
-        await signUp(value.email, value.password);
-        onSuccess?.();
+        const result = await signUp(value.email, value.password);
+        
+        // Check if email verification is required
+        if (!result.error) {
+          setRegistrationSuccess(true);
+          // Don't close modal immediately - show verification message
+        }
       } catch (err: unknown) {
         setError(
           err instanceof Error
@@ -60,6 +66,53 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       setLoading(false);
     }
   };
+
+  // Show success message after registration
+  if (registrationSuccess) {
+    return (
+      <div className="w-full max-w-md space-y-6">
+        <div className="text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-success-100">
+            <svg
+              className="h-6 w-6 text-success-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M5 13l4 4L19 7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+              />
+            </svg>
+          </div>
+          <h2 className="font-bold text-2xl text-gray-900">
+            {t("auth.verifyEmailTitle")}
+          </h2>
+          <p className="mt-2 text-gray-600 text-sm">
+            {t("auth.verifyEmailDescription")}
+          </p>
+        </div>
+
+        <div className="rounded-md border border-info-200 bg-info-50 p-4">
+          <p className="text-info-800 text-sm">
+            {t("auth.verificationEmailSent")}
+          </p>
+        </div>
+
+        <div className="text-center">
+          <button
+            className="text-primary-600 text-sm hover:text-primary-700"
+            onClick={onToggleMode}
+            type="button"
+          >
+            {t("auth.backToLogin")}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-md space-y-6">

@@ -142,6 +142,7 @@
       "title": "Notifications"
     },
     "notProvided": "Not provided",
+    "optional": "optional",
     "remove": "Remove",
     "retry": "Try again",
     "save": "Save",
@@ -940,6 +941,15 @@
       "subtitle": "Experiences of our users",
       "title": "What Travelers Say"
     },
+    "travel": {
+      "cta": "Explore Travel Plans",
+      "description": "Plan your trips and share them with other travelers",
+      "feature": {
+        "description": "Create travel plans, share your itineraries with the community, and discover new destinations from other travelers.",
+        "title": "Plan & Share Your Adventures"
+      },
+      "title": "Travel Planning"
+    },
     "values": {
       "global": {
         "description": "Opportunities around the world",
@@ -1181,11 +1191,20 @@
       "mileage": "Mileage",
       "model": "Model",
       "notFound": "Listing not found",
+      "price": "Price",
       "seller": "Seller",
       "vehicleDetails": "Vehicle Details",
       "vin": "VIN",
       "year": "Year"
     },
+    "makeOffer": "Make an Offer",
+    "makeOfferDescription": "Submit your offer to the seller. They will be notified and can accept or reject it.",
+    "askingPrice": "Asking Price",
+    "yourOffer": "Your Offer",
+    "difference": "Difference",
+    "message": "Message",
+    "messagePlaceholder": "Add a message to the seller (optional)",
+    "submitOffer": "Submit Offer",
     "filters": {
       "category": "Category",
       "condition": "Condition",
@@ -1293,15 +1312,34 @@
     }
   },
   "messages": {
+    "aboutJob": "About job offer",
+    "aboutListing": "About listing",
+    "badge": "Your Inbox",
     "comingSoon": {
       "description": "The messaging system is currently under development. You'll be able to send and receive messages with other travelers soon.",
       "title": "Coming Soon"
     },
     "contactSeller": "Contact seller",
+    "conversation": "Conversation",
+    "conversations": "Conversations",
+    "filters": {
+      "all": "All",
+      "direct": "Direct",
+      "jobs": "Jobs",
+      "listings": "Listings"
+    },
+    "inputLabel": "Type a message",
+    "inputPlaceholder": "Write a message...",
+    "loading": "Loading...",
+    "noConversations": "No conversations yet.",
+    "noConversationsFiltered": "No conversations of this type.",
+    "noMessages": "No messages yet.",
+    "pickConversation": "Select a conversation to start chatting.",
     "restriction": {
       "message": "You need to be logged in to access messages",
       "title": "Access Restricted"
     },
+    "send": "Send",
     "seo": {
       "description": "Manage your messages and communications",
       "title": "Messages"

@@ -6,6 +6,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useAsyncErrorHandler } from "@/hooks/use-error-handler";
 import type { Job, JobFilters } from "@/types/jobs";
 import { useTranslation } from "@/utils/i18n-helpers";
+import type { CurrencyCode } from "@/utils/currency";
+import { PriceWithFrequency } from "@/components/common/price-display";
 import VirtualList from "../layout/virtual-list";
 
 type VirtualJobsListProps = {
@@ -106,10 +108,19 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
               )}
             </div>
 
-            {job.salary && (
+            {(job.salary_amount || job.salary) && (
               <div className="mb-2 flex items-center gap-1 text-primary-700 text-sm">
                 <DollarSign className="h-4 w-4" />
-                <span>{job.salary}</span>
+                {job.salary_amount && job.salary_currency ? (
+                  <PriceWithFrequency
+                    amount={job.salary_amount}
+                    currency={job.salary_currency as CurrencyCode}
+                    frequency={job.salary_frequency || undefined}
+                    locale="cs-CZ"
+                  />
+                ) : (
+                  <span>{job.salary}</span>
+                )}
               </div>
             )}
 

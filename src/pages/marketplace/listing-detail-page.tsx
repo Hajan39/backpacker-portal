@@ -10,6 +10,7 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
+import { PriceDisplay } from "@/components/common/price-display";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { LocationsMap } from "@/components/maps/locations-map";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +20,7 @@ import { useMessages } from "@/contexts/messages/messages-context";
 import { getListingWithOwner } from "@/services/listings/listings-service";
 import type { ListingWithOwner } from "@/types/listings";
 import type { CreateConversationData } from "@/types/messages";
+import type { CurrencyCode } from "@/utils/currency";
 
 const ListingDetailPage: React.FC = () => {
   const { t } = useTranslation();
@@ -30,6 +32,7 @@ const ListingDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showOfferDialog, setShowOfferDialog] = useState(false);
+  const [contactingLoading, setContactingLoading] = useState(false);
 
   useEffect(() => {
     const loadListing = async () => {
@@ -75,22 +78,38 @@ const ListingDetailPage: React.FC = () => {
   const isForSale = listing.status === "for_sale";
 
   const handleContactSeller = async (): Promise<void> => {
-    if (!currentUser) {
-      return;
-    }
-    if (!listing) {
+    if (!currentUser || !listing || contactingLoading) {
       return;
     }
 
-    const data: CreateConversationData = {
-      type: "LISTING",
-      topic_ref_type: "LISTING",
-      topic_ref_id: listing.id,
-      participant_ids: [listing.owner_id],
-    };
+    setContactingLoading(true);
+    setError(null);
+    
+    try {
+      const data: CreateConversationData = {
+        type: "LISTING",
+        topic_ref_type: "LISTING",
+        topic_ref_id: listing.id,
+        participant_ids: [listing.owner_id],
+      };
 
-    const convId = await openOrStartConversation(data);
-    await navigate({ to: "/me/messages", search: { convId } });
+      console.log("Attempting to create conversation with data:", data);
+      const convId = await openOrStartConversation(data);
+      
+      if (!convId) {
+        throw new Error("Failed to create conversation - no ID returned");
+      }
+      
+      console.log("Successfully created/found conversation with ID:", convId);
+      await navigate({ to: "/me/messages", search: { convId } });
+    } catch (err) {
+      console.error("Error starting conversation:", err);
+      const errorMessage = err instanceof Error ? err.message : "Failed to start conversation";
+      setError(errorMessage);
+      alert(t("common.error") + ": " + errorMessage);
+    } finally {
+      setContactingLoading(false);
+    }
   };
 
   return (
@@ -189,9 +208,15 @@ const ListingDetailPage: React.FC = () => {
           {/* Price */}
           {isForSale && listing.sale && (
             <div className="mb-6 rounded-lg bg-blue-50 p-4">
-              <div className="font-bold text-4xl text-blue-600">
-                {listing.sale.price.toLocaleString()} {listing.sale.currency}
+              <div className="mb-1 text-gray-600 text-sm">
+                {t("listings.detail.price", "Price")}
               </div>
+              <PriceDisplay
+                amount={listing.sale.price}
+                className="text-4xl text-blue-600"
+                currency={listing.sale.currency as CurrencyCode}
+                variant="native"
+              />
             </div>
           )}
 
@@ -374,6 +399,8 @@ const ListingDetailPage: React.FC = () => {
                   </Button>
                   <Button
                     className="flex items-center gap-2"
+                    disabled={contactingLoading}
+                    loading={contactingLoading}
                     onClick={handleContactSeller}
                     variant="outline"
                   >

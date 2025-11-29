@@ -12,6 +12,8 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ListingWithDetails } from "@/types/listings";
+import type { CurrencyCode } from "@/utils/currency";
+import { PriceDisplay } from "@/components/common/price-display";
 
 const DefaultIcon = L.icon({
   iconUrl: icon,
@@ -227,10 +229,12 @@ export function ListingsMap({
                       {listing.title}
                     </h3>
                     {listing.sale && (
-                      <p className="mb-2 font-bold text-primary text-sm">
-                        {listing.sale.price.toLocaleString()}{" "}
-                        {listing.sale.currency}
-                      </p>
+                      <PriceDisplay
+                        amount={listing.sale.price}
+                        className="mb-2 block text-primary text-sm"
+                        currency={listing.sale.currency as CurrencyCode}
+                        variant="native"
+                      />
                     )}
                     {"city" in loc && loc.city && (
                       <p className="mb-3 flex items-center gap-1 text-muted-foreground text-xs">

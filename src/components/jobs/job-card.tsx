@@ -2,6 +2,8 @@ import dayjs from "dayjs";
 import type React from "react";
 import type { Job } from "@/types/jobs";
 import { useTranslation } from "@/utils/i18n-helpers";
+import type { CurrencyCode } from "@/utils/currency";
+import { PriceWithFrequency } from "@/components/common/price-display";
 
 // Constants for magic numbers
 const DAYS_IN_WEEK = 7;
@@ -124,21 +126,20 @@ export const JobCard: React.FC<JobCardProps> = ({
         {/* Right: Salary */}
         <div className="flex shrink-0 items-center gap-3">
           <div className="text-right">
-            <div className="font-bold text-gray-900 text-xl">
-              {job.salary_amount || job.salary}
-              {job.salary_currency && (
-                <span className="ml-1 text-base">{job.salary_currency}</span>
-              )}
-            </div>
-            <div className="text-gray-500 text-xs">
-              {job.salary_frequency && (
-                <span>
-                  {t(`jobs.salaryFrequency.${job.salary_frequency}`)}
-                  {" • "}
-                </span>
-              )}
-              {job.category}
-            </div>
+            {job.salary_amount && job.salary_currency ? (
+              <PriceWithFrequency
+                amount={job.salary_amount}
+                className="font-bold text-gray-900 text-xl"
+                currency={job.salary_currency as CurrencyCode}
+                frequency={job.salary_frequency || undefined}
+                locale="cs-CZ"
+              />
+            ) : (
+              <div className="font-bold text-gray-900 text-xl">
+                {job.salary}
+              </div>
+            )}
+            <div className="text-gray-500 text-xs">{job.category}</div>
           </div>
           <svg
             className="size-5 text-gray-400 transition-transform group-hover:translate-x-1"

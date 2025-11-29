@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ListingWithDetails } from "../../types/listings";
+import type { CurrencyCode } from "@/utils/currency";
+import { PriceDisplay } from "../common/price-display";
 import { Badge } from "../ui/badge";
 
 type ListingCardProps = {
@@ -96,9 +98,12 @@ export function ListingCard({
         <div className="flex items-center justify-between border-t pt-3">
           <div>
             {sale && listing.status === "for_sale" && (
-              <div className="font-bold text-primary-600 text-xl">
-                {sale.price.toLocaleString()} {sale.currency}
-              </div>
+              <PriceDisplay
+                amount={sale.price}
+                className="text-primary-600 text-xl"
+                currency={sale.currency as CurrencyCode}
+                variant="native"
+              />
             )}
             {listing.status === "owned" && (
               <Badge variant="secondary">

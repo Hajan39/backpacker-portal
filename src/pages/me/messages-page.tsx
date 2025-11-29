@@ -3,15 +3,16 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import { PageLayout } from "@/components/common/page-layout";
+import { ConversationView } from "@/components/messages/conversation-view";
+import { ConversationsList } from "@/components/messages/conversations-list";
 import { MessagesPageSEO } from "@/components/seo/seo-wrapper";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useMessages } from "@/contexts/messages/messages-context";
+import { useConversationTopics } from "@/hooks/use-conversation-topics";
+import { useConversationUrlParams } from "@/hooks/use-conversation-url-params";
+import { useInfiniteScrollMessages } from "@/hooks/use-infinite-scroll-messages";
+import { useMessageParticipants } from "@/hooks/use-message-participants";
 import { MessagesService } from "@/services/messages/messages-service";
-import { UserService } from "@/services/user/user-service";
-import type { Message } from "@/types/messages";
-import type { UserProfile } from "@/types/user";
 import { canAccessMessenger } from "@/utils/auth-utils";
 
 const MessagesPage: React.FC = () => {
@@ -25,12 +26,30 @@ const MessagesPage: React.FC = () => {
     isUnread,
   } = useMessages();
 
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [loadingMessages, setLoadingMessages] = useState(false);
   const [text, setText] = useState("");
-  const [participants, setParticipants] = useState<
-    Record<string, UserProfile | null>
-  >({});
+  const [conversationTopic, setConversationTopic] = useState<string | null>(
+    null
+  );
+  const [typeFilter, setTypeFilter] = useState<
+    "ALL" | "LISTING" | "JOB" | "USER"
+  >("ALL");
+
+  // Custom hooks for data loading
+  const conversationTopics = useConversationTopics(conversations);
+  const participants = useMessageParticipants(conversations, currentUser);
+  const directConversation = useConversationUrlParams(
+    conversations,
+    activeConversationId,
+    setActiveConversationId
+  );
+
+  // Infinite scroll messages hook
+  const {
+    messages,
+    loading: loadingMessages,
+    hasMore: hasMoreMessages,
+    scrollContainerRef,
+  } = useInfiniteScrollMessages(activeConversationId);
 
   // Check if user can access messages
   const canAccess = canAccessMessenger(currentUser);
@@ -70,62 +89,49 @@ const MessagesPage: React.FC = () => {
     </MessagesPageSEO>
   );
 
-  // Subscribe to messages for active conversation
+  // Load conversation topic (listing title or job title) for active conversation
   useEffect(() => {
-    if (!activeConversationId) {
-      setMessages([]);
-      return;
-    }
-    setLoadingMessages(true);
-    const unsub = MessagesService.subscribeMessages(
-      activeConversationId,
-      (list) => {
-        setMessages(list);
-        setLoadingMessages(false);
+    const loadTopic = async () => {
+      const conv = conversations.find((c) => c.id === activeConversationId);
+      if (!conv) {
+        setConversationTopic(null);
+        return;
       }
-    );
-    return () => unsub();
-  }, [activeConversationId]);
+      if (!conv.topic_ref_type) {
+        setConversationTopic(null);
+        return;
+      }
+      if (!conv.topic_ref_id) {
+        setConversationTopic(null);
+        return;
+      }
 
-  // Load participant display names/emails
-  useEffect(() => {
-    const load = async () => {
-      if (!currentUser) {
-        return;
-      }
-      const ids = new Set<string>();
-      for (const c of conversations) {
-        for (const id of c.participant_ids) {
-          ids.add(id);
+      try {
+        if (conv.topic_ref_type === "LISTING") {
+          const { getListingWithOwner } = await import(
+            "@/services/listings/listings-service"
+          );
+          const listing = await getListingWithOwner(conv.topic_ref_id);
+          setConversationTopic(listing?.title || null);
+        } else if (conv.topic_ref_type === "JOB") {
+          const { JobsService } = await import("@/services/jobs/jobs-service");
+          const job = await JobsService.getJobById(conv.topic_ref_id);
+          setConversationTopic(job?.title || null);
         }
+      } catch (err) {
+        console.error("Failed to load conversation topic:", err);
+        setConversationTopic(null);
       }
-      if (ids.size === 0) {
-        setParticipants({});
-        return;
-      }
-      const entries = await Promise.all(
-        Array.from(ids).map(async (id) => {
-          try {
-            const prof = await UserService.getProfile(id);
-            return [id, prof] as const;
-          } catch {
-            return [id, null] as const;
-          }
-        })
-      );
-      const map: Record<string, UserProfile | null> = {};
-      for (const [id, prof] of entries) {
-        map[id] = prof;
-      }
-      setParticipants(map);
     };
-    void load();
-  }, [conversations, currentUser]);
+
+    void loadTopic();
+  }, [activeConversationId, conversations]);
 
   const currentConv = useMemo(() => {
     const found = conversations.find((c) => c.id === activeConversationId);
-    return found ?? null;
-  }, [conversations, activeConversationId]);
+    // If not in conversations list (no messages yet), use directConversation
+    return found ?? directConversation ?? null;
+  }, [conversations, activeConversationId, directConversation]);
 
   const otherParticipantId = useMemo(() => {
     if (!currentUser) {
@@ -154,29 +160,43 @@ const MessagesPage: React.FC = () => {
   }, [participants, otherParticipantId, t]);
 
   const handleSend = async () => {
-    if (!(text.trim() && activeConversationId)) {
+    if (!(text.trim() && activeConversationId && currentUser)) {
+      console.log("[MessagesPage] Cannot send - missing data:", {
+        hasText: !!text.trim(),
+        hasActiveConv: !!activeConversationId,
+        hasUser: !!currentUser,
+      });
       return;
     }
-    await MessagesService.sendMessage(
-      activeConversationId,
-      {
-        text: text.trim(),
-        conversation_id: activeConversationId,
-        sender_id: currentUser?.id || "",
-      },
-      currentUser
-    );
-    setText("");
-  };
 
-  // Accept convId from URL search (?convId=...) to preselect conversation after redirect
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const convId = params.get("convId");
-    if (convId) {
-      setActiveConversationId(convId);
+    console.log("[MessagesPage] Sending message:", {
+      conversationId: activeConversationId,
+      textLength: text.trim().length,
+    });
+
+    try {
+      await MessagesService.sendMessage(
+        activeConversationId,
+        {
+          text: text.trim(),
+          conversation_id: activeConversationId,
+          sender_id: currentUser.id,
+        },
+        currentUser
+      );
+      console.log("[MessagesPage] Message sent successfully");
+      setText("");
+    } catch (err) {
+      console.error("[MessagesPage] Failed to send message:", err);
+      const errorMessage =
+        t("common.error") +
+        ": " +
+        (err instanceof Error ? err.message : "Failed to send message");
+      // TODO: Replace with proper toast notification
+      // biome-ignore lint: Temporary error handling with alert
+      alert(errorMessage);
     }
-  }, [setActiveConversationId]);
+  };
 
   if (!canAccess) {
     return restrictedView;
@@ -210,132 +230,31 @@ const MessagesPage: React.FC = () => {
       >
         <div className="mx-auto max-w-5xl p-4">
           <div className="grid gap-4 md:grid-cols-3">
-            {/* Conversations list */}
-            <aside className="rounded-lg border bg-white p-4 md:col-span-1">
-              <div className="mb-3 font-semibold text-gray-900">
-                {t("messages.conversations", "Conversations")}
-              </div>
-              {conversations.length === 0 ? (
-                <div className="text-gray-600 text-sm">
-                  {t("messages.noConversations", "No conversations yet.")}
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  {conversations.map((c) => {
-                    const otherId = currentUser
-                      ? c.participant_ids.find((id) => id !== currentUser.id) ||
-                        ""
-                      : "";
-                    const name =
-                      participants[otherId]?.display_name ||
-                      participants[otherId]?.email ||
-                      otherId ||
-                      t("messages.conversation");
-                    const active = c.id === activeConversationId;
-                    return (
-                      <button
-                        className={`w-full rounded border p-2 text-left ${
-                          active
-                            ? "border-primary-300 bg-primary-50"
-                            : "border-gray-200 hover:bg-gray-50"
-                        }`}
-                        key={c.id}
-                        onClick={() => setActiveConversationId(c.id)}
-                        type="button"
-                      >
-                        <div className="flex items-center justify-between">
-                          <div className="truncate font-medium text-gray-900 text-sm">
-                            {name}
-                          </div>
-                          {isUnread(c.id) && (
-                            <span className="inline-flex h-2 w-2 rounded-full bg-primary-600" />
-                          )}
-                        </div>
-                        <div className="truncate text-gray-500 text-xs">
-                          {c.last_message || ""}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </aside>
+            <ConversationsList
+              conversations={conversations}
+              activeConversationId={activeConversationId}
+              typeFilter={typeFilter}
+              participants={participants}
+              conversationTopics={conversationTopics}
+              currentUserId={currentUser?.id}
+              isUnread={isUnread}
+              onFilterChange={setTypeFilter}
+              onConversationSelect={setActiveConversationId}
+            />
 
-            {/* Conversation area */}
-            <section className="rounded-lg border bg-white md:col-span-2">
-              {currentConv ? (
-                <div className="flex h-[60vh] flex-col">
-                  <header className="border-b px-4 py-2">
-                    <div className="font-medium text-gray-900">
-                      {otherParticipantName}
-                    </div>
-                  </header>
-                  <div className="flex-1 space-y-2 overflow-auto px-4 py-3">
-                    {loadingMessages && (
-                      <div className="text-gray-600 text-sm">
-                        {t("messages.loading", "Loading...")}
-                      </div>
-                    )}
-                    {!loadingMessages && messages.length === 0 && (
-                      <div className="text-gray-600 text-sm">
-                        {t("messages.noMessages", "No messages yet.")}
-                      </div>
-                    )}
-                    {!loadingMessages && messages.length > 0 && (
-                      <div className="space-y-2">
-                        {messages.map((m) => {
-                          const mine = Boolean(
-                            currentUser && m.sender_id === currentUser?.id
-                          );
-                          return (
-                            <div
-                              className={`flex ${mine ? "justify-end" : "justify-start"}`}
-                              key={m.id}
-                            >
-                              <div
-                                className={`max-w-[75%] rounded px-3 py-2 text-sm ${mine ? "bg-primary-600 text-white" : "bg-gray-100 text-gray-900"}`}
-                              >
-                                <div className="whitespace-pre-wrap">
-                                  {m.text}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                  <footer className="border-t p-3">
-                    <div className="flex items-center gap-2">
-                      <Input
-                        aria-label={t("messages.inputLabel", "Type a message")}
-                        onChange={(e) => setText(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") {
-                            void handleSend();
-                          }
-                        }}
-                        placeholder={t(
-                          "messages.inputPlaceholder",
-                          "Write a message..."
-                        )}
-                        value={text}
-                      />
-                      <Button onClick={() => void handleSend()} type="button">
-                        {t("messages.send", "Send")}
-                      </Button>
-                    </div>
-                  </footer>
-                </div>
-              ) : (
-                <div className="p-6 text-gray-600 text-sm">
-                  {t(
-                    "messages.pickConversation",
-                    "Select a conversation to start chatting."
-                  )}
-                </div>
-              )}
-            </section>
+            <ConversationView
+              conversation={currentConv}
+              messages={messages}
+              loadingMessages={loadingMessages}
+              hasMoreMessages={hasMoreMessages}
+              scrollContainerRef={scrollContainerRef}
+              participantName={otherParticipantName}
+              topicTitle={conversationTopic || undefined}
+              currentUserId={currentUser?.id}
+              messageText={text}
+              onMessageTextChange={setText}
+              onSend={handleSend}
+            />
           </div>
         </div>
       </PageLayout>

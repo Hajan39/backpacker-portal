@@ -1,6 +1,7 @@
 import { Briefcase, FileText, Home, MapPin, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAppForm } from "@/components/forms/form-context";
+import { CurrencySelect } from "@/components/forms/currency-select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -13,12 +14,15 @@ import {
 } from "@/components/ui/select";
 import type { CreateJobData, Job, UpdateJobData } from "@/types/jobs";
 import { sanitizeText } from "@/utils/sanitization";
+import type { CurrencyCode } from "@/utils/currency";
 
 type FormData = {
   title: string;
   company: string;
   location: string;
-  salary: number;
+  salary_amount: number | null;
+  salary_currency: string | null;
+  salary_frequency: string | null;
   description: string;
   category: string;
   duration: string;
@@ -46,7 +50,9 @@ export function jobToFormData(job: Job): Partial<FormData> {
     title: job.title ?? "",
     company: job.company ?? "",
     location: job.location ?? "",
-    salary: job.salary ?? 0,
+    salary_amount: job.salary_amount ?? null,
+    salary_currency: job.salary_currency ?? null,
+    salary_frequency: job.salary_frequency ?? null,
     description: job.description ?? "",
     category: job.category ?? "",
     duration: job.duration ?? "",
@@ -70,7 +76,9 @@ export function JobForm({
     title: "",
     company: "",
     location: "",
-    salary: 0,
+    salary_amount: null,
+    salary_currency: "CZK",
+    salary_frequency: "monthly",
     description: "",
     category: "OTHER",
     duration: "FULL_TIME",
@@ -88,7 +96,10 @@ export function JobForm({
         title: sanitizeText(value.title, { maxLength: 1000 }),
         company: sanitizeText(value.company, { maxLength: 1000 }),
         location: sanitizeText(value.location, { maxLength: 1000 }),
-        salary: value.salary,
+        salary: value.salary_amount || 0, // Use salary_amount as salary for backward compatibility
+        salary_amount: value.salary_amount,
+        salary_currency: value.salary_currency,
+        salary_frequency: value.salary_frequency,
         description: sanitizeText(value.description, { maxLength: 1000 }),
         category: sanitizeText(value.category, { maxLength: 1000 }),
         duration: sanitizeText(value.duration, { maxLength: 1000 }),
@@ -195,34 +206,83 @@ export function JobForm({
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <form.AppField name="location">
-              {(field) => (
-                <field.TextField
-                  label={t("jobs.create.fields.location", "Location")}
-                  name="location"
-                  placeholder={t(
-                    "jobs.create.placeholders.location",
-                    "e.g. Prague, Czech Republic"
-                  )}
-                  required
-                />
-              )}
-            </form.AppField>
+          <form.AppField name="location">
+            {(field) => (
+              <field.TextField
+                label={t("jobs.create.fields.location", "Location")}
+                name="location"
+                placeholder={t(
+                  "jobs.create.placeholders.location",
+                  "e.g. Prague, Czech Republic"
+                )}
+                required
+              />
+            )}
+          </form.AppField>
 
-            <form.AppField name="salary">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <form.AppField name="salary_amount">
               {(field) => (
                 <field.TextField
-                  label={t("jobs.create.fields.salary", "Salary")}
+                  label={t("jobs.create.fields.salaryAmount", "Salary Amount")}
                   min={0}
-                  name="salary"
+                  name="salary_amount"
                   placeholder={t(
                     "jobs.create.placeholders.salary",
                     "e.g. 1200"
                   )}
-                  required
                   type="number"
                 />
+              )}
+            </form.AppField>
+
+            <form.AppField name="salary_currency">
+              {(field) => (
+                <CurrencySelect
+                  label={t("jobs.create.fields.currency", "Currency")}
+                  onChange={(value) => field.handleChange(value)}
+                  value={field.state.value as CurrencyCode}
+                />
+              )}
+            </form.AppField>
+
+            <form.AppField name="salary_frequency">
+              {(field) => (
+                <div className="space-y-2">
+                  <Label>
+                    {t("jobs.create.fields.frequency", "Frequency")}
+                  </Label>
+                  <Select
+                    onValueChange={(value) => field.handleChange(value)}
+                    value={field.state.value || ""}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue
+                        placeholder={t(
+                          "jobs.create.placeholders.frequency",
+                          "Select frequency"
+                        )}
+                      />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="hourly">
+                        {t("jobs.frequency.hourly", "Hourly")}
+                      </SelectItem>
+                      <SelectItem value="daily">
+                        {t("jobs.frequency.daily", "Daily")}
+                      </SelectItem>
+                      <SelectItem value="weekly">
+                        {t("jobs.frequency.weekly", "Weekly")}
+                      </SelectItem>
+                      <SelectItem value="monthly">
+                        {t("jobs.frequency.monthly", "Monthly")}
+                      </SelectItem>
+                      <SelectItem value="yearly">
+                        {t("jobs.frequency.yearly", "Yearly")}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
               )}
             </form.AppField>
           </div>

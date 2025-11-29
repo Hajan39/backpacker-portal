@@ -1,0 +1,137 @@
+import type React from "react";
+import { useTranslation } from "react-i18next";
+import { ConversationHeader } from "./conversation-header";
+import { MessageBubble } from "./message-bubble";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import type { Conversation, Message } from "@/types/messages";
+
+type ConversationViewProps = {
+  conversation: Conversation | null;
+  messages: Message[];
+  loadingMessages: boolean;
+  hasMoreMessages: boolean;
+  scrollContainerRef: React.RefObject<HTMLDivElement | null>;
+  participantName: string;
+  topicTitle?: string;
+  currentUserId?: string;
+  messageText: string;
+  onMessageTextChange: (text: string) => void;
+  onSend: () => void;
+};
+
+export const ConversationView: React.FC<ConversationViewProps> = ({
+  conversation,
+  messages,
+  loadingMessages,
+  hasMoreMessages,
+  scrollContainerRef,
+  participantName,
+  topicTitle,
+  currentUserId,
+  messageText,
+  onMessageTextChange,
+  onSend,
+}) => {
+  const { t } = useTranslation();
+
+  if (!conversation) {
+    return (
+      <section className="rounded-lg border bg-white md:col-span-2">
+        <div className="p-6 text-gray-600 text-sm">
+          {t(
+            "messages.pickConversation",
+            "Select a conversation to start chatting."
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="rounded-lg border bg-white md:col-span-2">
+      <div className="flex h-[60vh] flex-col">
+        <ConversationHeader
+          conversation={conversation}
+          participantName={participantName}
+          topicTitle={topicTitle}
+        />
+
+        <div
+          ref={scrollContainerRef}
+          className="flex-1 space-y-3 overflow-auto px-4 py-3"
+        >
+          {hasMoreMessages && messages.length > 0 && (
+            <div className="py-2 text-center text-gray-500 text-xs">
+              {t("messages.scrollForMore", "Scroll up for older messages...")}
+            </div>
+          )}
+
+          {loadingMessages && messages.length === 0 && (
+            <div className="text-gray-600 text-sm">
+              {t("messages.loading", "Loading...")}
+            </div>
+          )}
+
+          {!loadingMessages && messages.length === 0 && (
+            <div className="text-gray-600 text-sm">
+              {t("messages.noMessages", "No messages yet.")}
+            </div>
+          )}
+
+          {messages.length > 0 && (
+            <div className="space-y-3">
+              {messages.map((m, index) => {
+                const mine = Boolean(
+                  currentUserId && m.sender_id === currentUserId
+                );
+                const prevMessage = index > 0 ? messages[index - 1] : null;
+                const prevDate = prevMessage?.created_at
+                  ? new Date(prevMessage.created_at)
+                  : null;
+                const messageDate = m.created_at
+                  ? new Date(m.created_at)
+                  : new Date();
+                const showDate = prevDate
+                  ? messageDate.toDateString() !== prevDate.toDateString()
+                  : true;
+
+                return (
+                  <MessageBubble
+                    key={m.id}
+                    message={m}
+                    isMine={mine}
+                    showDate={showDate}
+                  />
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <footer className="border-t p-3">
+          <div className="flex items-center gap-2">
+            <Input
+              aria-label={t("messages.inputLabel", "Type a message")}
+              onChange={(e) => onMessageTextChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  onSend();
+                }
+              }}
+              placeholder={t(
+                "messages.inputPlaceholder",
+                "Write a message..."
+              )}
+              value={messageText}
+            />
+            <Button onClick={onSend} type="button">
+              {t("messages.send", "Send")}
+            </Button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  );
+};
+

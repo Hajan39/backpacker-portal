@@ -60,8 +60,11 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
 
+    console.log("[MessagesContext] Setting up subscription for user:", currentUser.id);
+
     // Subscription callback that updates React Query cache
     const updateConversations = (newConversations: Conversation[]) => {
+      console.log("[MessagesContext] Updating conversations cache:", newConversations.length, "conversations");
       queryClient.setQueryData(
         ["conversations", currentUser.id],
         newConversations
@@ -72,7 +75,10 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       currentUser,
       updateConversations
     );
-    return () => unsub();
+    return () => {
+      console.log("[MessagesContext] Cleaning up subscription for user:", currentUser.id);
+      unsub();
+    };
   }, [currentUser, queryClient]);
 
   // Load last-read map from localStorage on user change
@@ -143,11 +149,24 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
         currentUser &&
         conv.last_message_sender_id &&
         conv.last_message_sender_id !== currentUser.id;
-      return (
-        Boolean(conv.last_message) &&
+      
+      const result = Boolean(conv.last_message) &&
         lastMsgMs > lastReadMs &&
-        Boolean(isRecipient)
-      );
+        Boolean(isRecipient);
+      
+      // Debug logging for unread calculation
+      if (result) {
+        console.log(`[MessagesContext] Conversation ${conversationId} is UNREAD:`, {
+          last_message: conv.last_message,
+          lastMsgMs,
+          lastReadMs,
+          sender: conv.last_message_sender_id,
+          currentUser: currentUser.id,
+          isRecipient,
+        });
+      }
+      
+      return result;
     },
     [conversations, currentUser, lastReadAtByConversationId]
   );
@@ -156,7 +175,9 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!currentUser) {
       return 0;
     }
-    return conversations.filter((c) => isUnread(c.id)).length;
+    const count = conversations.filter((c) => isUnread(c.id)).length;
+    console.log(`[MessagesContext] Total unread count for user ${currentUser.id}:`, count);
+    return count;
   }, [conversations, currentUser, isUnread]);
 
   // Mutation for creating/getting conversation

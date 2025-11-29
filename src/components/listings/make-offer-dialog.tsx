@@ -13,7 +13,10 @@ import { Label } from "@ui/label";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@ui/select";
@@ -23,6 +26,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { createOffer } from "@/services/listings/listings-service";
 import type { ListingWithDetails } from "@/types/listings";
+import { getAllCurrencies, getPopularCurrencies } from "@/utils/currency";
 
 type MakeOfferDialogProps = {
   listing: ListingWithDetails;
@@ -133,12 +137,35 @@ export function MakeOfferDialog({
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="EUR">EUR</SelectItem>
-                  <SelectItem value="USD">USD</SelectItem>
-                  <SelectItem value="CZK">CZK</SelectItem>
-                  <SelectItem value="GBP">GBP</SelectItem>
-                  <SelectItem value="AUD">AUD</SelectItem>
+                <SelectContent className="max-h-80">
+                  <SelectGroup>
+                    <SelectLabel>Popular</SelectLabel>
+                    {getPopularCurrencies().map((code) => {
+                      const curr = getAllCurrencies().find((c) => c.code === code);
+                      return curr ? (
+                        <SelectItem key={code} value={code}>
+                          <span className="flex items-center gap-2">
+                            <span className="font-medium">{curr.symbol_native}</span>
+                            <span>{code}</span>
+                          </span>
+                        </SelectItem>
+                      ) : null;
+                    })}
+                  </SelectGroup>
+                  <SelectSeparator />
+                  <SelectGroup>
+                    <SelectLabel>All</SelectLabel>
+                    {getAllCurrencies()
+                      .filter((c) => !getPopularCurrencies().includes(c.code))
+                      .map((curr) => (
+                        <SelectItem key={curr.code} value={curr.code}>
+                          <span className="flex items-center gap-2">
+                            <span className="font-medium">{curr.symbol_native}</span>
+                            <span>{curr.code}</span>
+                          </span>
+                        </SelectItem>
+                      ))}
+                  </SelectGroup>
                 </SelectContent>
               </Select>
             </div>

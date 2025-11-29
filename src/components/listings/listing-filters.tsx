@@ -8,10 +8,14 @@ import { Label } from "../ui/label";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { getAllCurrencies, getPopularCurrencies } from "@/utils/currency";
 
 type ListingFiltersComponentProps = {
   filters: ListingFilters;
@@ -156,10 +160,35 @@ export function ListingFiltersComponent({
           <SelectTrigger className="mt-1">
             <SelectValue placeholder="Any currency" />
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="CZK">CZK</SelectItem>
-            <SelectItem value="EUR">EUR</SelectItem>
-            <SelectItem value="USD">USD</SelectItem>
+          <SelectContent className="max-h-80">
+            <SelectGroup>
+              <SelectLabel>Popular Currencies</SelectLabel>
+              {getPopularCurrencies().map((code) => {
+                const currency = getAllCurrencies().find((c) => c.code === code);
+                return currency ? (
+                  <SelectItem key={code} value={code}>
+                    <span className="flex items-center gap-2">
+                      <span className="font-medium">{currency.symbol_native}</span>
+                      <span>{code}</span>
+                    </span>
+                  </SelectItem>
+                ) : null;
+              })}
+            </SelectGroup>
+            <SelectSeparator />
+            <SelectGroup>
+              <SelectLabel>All Currencies</SelectLabel>
+              {getAllCurrencies()
+                .filter((c) => !getPopularCurrencies().includes(c.code))
+                .map((currency) => (
+                  <SelectItem key={currency.code} value={currency.code}>
+                    <span className="flex items-center gap-2">
+                      <span className="font-medium">{currency.symbol_native}</span>
+                      <span>{currency.code}</span>
+                    </span>
+                  </SelectItem>
+                ))}
+            </SelectGroup>
           </SelectContent>
         </Select>
       </div>

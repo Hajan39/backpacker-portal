@@ -2,6 +2,7 @@ import { Car, DollarSign, MapPin, Package, Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppForm } from "@/components/forms/form-context";
+import { CurrencySelect } from "@/components/forms/currency-select";
 import { ImageGalleryUpload } from "@/components/forms/image-gallery-upload";
 import {
   type LocationData,
@@ -24,6 +25,7 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import { FileUploadService } from "@/services/file-upload/file-upload-service";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
+import type { CurrencyCode } from "@/utils/currency";
 
 // Location item component using LocationSelect
 const LocationItem: React.FC<{
@@ -821,24 +823,12 @@ export function ListingForm({
 
                     <form.AppField name="currency">
                       {(field) => (
-                        <div className="space-y-2">
-                          <Label>
-                            {t("listings.form.currency", "Currency")}
-                          </Label>
-                          <Select
-                            onValueChange={(value) => field.handleChange(value)}
-                            value={field.state.value}
-                          >
-                            <SelectTrigger className="w-full">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="CZK">CZK</SelectItem>
-                              <SelectItem value="EUR">EUR</SelectItem>
-                              <SelectItem value="USD">USD</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
+                        <CurrencySelect
+                          label={t("listings.form.currency", "Currency")}
+                          onChange={(value) => field.handleChange(value)}
+                          required
+                          value={field.state.value as CurrencyCode}
+                        />
                       )}
                     </form.AppField>
                   </div>
