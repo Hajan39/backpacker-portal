@@ -1,13 +1,16 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { DollarSign, Package, Plus, ShoppingBag, Tag } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { ListingsList } from "@/components/listings/listings-list";
+import { MyOffersList } from "@/components/listings/my-offers-list";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useConfirmDialog } from "@/hooks/use-dialog";
+import { useOfferNotifications } from "@/hooks/use-offer-notifications";
 import {
   deleteListing,
   getMyListings,
@@ -19,10 +22,15 @@ const MyListingsPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const search = useSearch({ from: "/me/listings" });
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const confirm = useConfirmDialog();
+  const { totalUnread } = useOfferNotifications();
+
+  // Get active tab from URL or default to "listings"
+  const activeTab = (search as { tab?: string })?.tab || "listings";
 
   useEffect(() => {
     const loadListings = async () => {
@@ -93,6 +101,13 @@ const MyListingsPage: React.FC = () => {
     );
   }
 
+  const handleTabChange = (value: string) => {
+    void navigate({
+      to: "/me/listings",
+      search: { tab: value },
+    });
+  };
+
   return (
     <PageLayout
       description={t(
@@ -136,73 +151,101 @@ const MyListingsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Loading State */}
-      {loading && (
-        <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
-          <span className="ml-3 text-gray-600">
-            {t("common.loading", "Loading...")}
-          </span>
-        </div>
-      )}
-
-      {/* Content */}
-      {!loading && (
-        <>
-          {/* Stats */}
-          <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-4">
-            <div className="rounded-lg bg-white p-4 shadow">
-              <div className="text-gray-500 text-sm">
-                {t("listings.stats.total", "Total")}
-              </div>
-              <div className="font-bold text-2xl">{listings.length}</div>
-            </div>
-            <div className="rounded-lg bg-white p-4 shadow">
-              <div className="text-gray-500 text-sm">
-                {t("listings.stats.inInventory", "In Inventory")}
-              </div>
-              <div className="font-bold text-2xl text-gray-700">
-                {listings.filter((l) => l.status === "owned").length}
-              </div>
-            </div>
-            <div className="rounded-lg bg-white p-4 shadow">
-              <div className="text-gray-500 text-sm">
-                {t("listings.stats.forSale", "For Sale")}
-              </div>
-              <div className="font-bold text-2xl text-green-600">
-                {listings.filter((l) => l.status === "for_sale").length}
-              </div>
-            </div>
-            <div className="rounded-lg bg-white p-4 shadow">
-              <div className="text-gray-500 text-sm">
-                {t("listings.stats.sold", "Sold")}
-              </div>
-              <div className="font-bold text-2xl text-amber-600">
-                {listings.filter((l) => l.status === "sold").length}
-              </div>
-            </div>
-          </div>
-
-          <ListingsList
-            emptyMessage={t(
-              "listings.my.empty",
-              "You don't have any listings yet. Create your first listing!"
+      {/* Tabs */}
+      <Tabs value={activeTab} onValueChange={handleTabChange}>
+        <TabsList className="mb-6 grid w-full grid-cols-2">
+          <TabsTrigger value="listings">
+            <Package className="mr-2 h-4 w-4" />
+            {t("listings.tabs.myListings", "My Listings")}
+          </TabsTrigger>
+          <TabsTrigger value="offers" className="relative">
+            <Tag className="mr-2 h-4 w-4" />
+            {t("listings.tabs.myOffers", "My Offers")}
+            {totalUnread > 0 && (
+              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                {totalUnread > 99 ? "99+" : totalUnread}
+              </span>
             )}
-            listings={listings}
-            loading={false}
-            onDelete={handleDelete}
-            onEdit={handleEdit}
-            showActions
-          />
+          </TabsTrigger>
+        </TabsList>
 
-          {confirm.confirmData && (
-            <ConfirmDialog
-              onOpenChange={confirm.closeDialog}
-              open={confirm.isOpen}
-              {...confirm.confirmData}
-            />
+        {/* My Listings Tab */}
+        <TabsContent value="listings">
+          {/* Loading State */}
+          {loading && (
+            <div className="flex items-center justify-center py-12">
+              <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+              <span className="ml-3 text-gray-600">
+                {t("common.loading", "Loading...")}
+              </span>
+            </div>
           )}
-        </>
+
+          {/* Content */}
+          {!loading && (
+            <>
+              {/* Stats */}
+              <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-4">
+                <div className="rounded-lg bg-white p-4 shadow">
+                  <div className="text-gray-500 text-sm">
+                    {t("listings.stats.total", "Total")}
+                  </div>
+                  <div className="font-bold text-2xl">{listings.length}</div>
+                </div>
+                <div className="rounded-lg bg-white p-4 shadow">
+                  <div className="text-gray-500 text-sm">
+                    {t("listings.stats.inInventory", "In Inventory")}
+                  </div>
+                  <div className="font-bold text-2xl text-gray-700">
+                    {listings.filter((l) => l.status === "owned").length}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white p-4 shadow">
+                  <div className="text-gray-500 text-sm">
+                    {t("listings.stats.forSale", "For Sale")}
+                  </div>
+                  <div className="font-bold text-2xl text-green-600">
+                    {listings.filter((l) => l.status === "for_sale").length}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white p-4 shadow">
+                  <div className="text-gray-500 text-sm">
+                    {t("listings.stats.sold", "Sold")}
+                  </div>
+                  <div className="font-bold text-2xl text-amber-600">
+                    {listings.filter((l) => l.status === "sold").length}
+                  </div>
+                </div>
+              </div>
+
+              <ListingsList
+                emptyMessage={t(
+                  "listings.my.empty",
+                  "You don't have any listings yet. Create your first listing!"
+                )}
+                listings={listings}
+                loading={false}
+                onDelete={handleDelete}
+                onEdit={handleEdit}
+                showActions
+              />
+            </>
+          )}
+        </TabsContent>
+
+        {/* My Offers Tab */}
+        <TabsContent value="offers">
+          {currentUser && <MyOffersList buyerId={currentUser.id} />}
+        </TabsContent>
+      </Tabs>
+
+      {/* Delete Confirmation Dialog */}
+      {confirm.confirmData && (
+        <ConfirmDialog
+          onOpenChange={confirm.closeDialog}
+          open={confirm.isOpen}
+          {...confirm.confirmData}
+        />
       )}
     </PageLayout>
   );

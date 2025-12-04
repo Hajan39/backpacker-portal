@@ -51,10 +51,10 @@ export const useAuth = (): AuthContextType => {
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const queryClient = useQueryClient();
 
-  // Try to get initial user state from sessionStorage to prevent flicker
+  // Try to get initial user state from localStorage to prevent flicker
   const getInitialUserState = (): User | null => {
     try {
-      const stored = sessionStorage.getItem("backpacker-portal-user-state");
+      const stored = localStorage.getItem("backpacker-portal-user-state");
       if (stored) {
         const parsed = JSON.parse(stored);
         // Only use cached state if it's recent (within last 5 minutes)
@@ -99,8 +99,62 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const result = await authService.signIn(email, password);
       if (result.error) {
         setError("Invalid email or password.");
+        return { error: result.error };
       }
-      return { error: result.error };
+
+      // Počkat na Supabase, aby uložil session
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
+      // Zkontrolovat session přes getSession (to by mělo fungovat i když result.data.session není)
+      const { data: { session: currentSession }, error: sessionError } = await supabase.auth.getSession();
+      
+      if (sessionError) {
+        console.error("Error getting session after signIn:", sessionError);
+      }
+
+      // Pokud máme session (buď z result nebo z getSession), zajistit uložení
+      const session = result.data.session || currentSession;
+      
+      if (session) {
+        // Explicitně nastavit session (to by mělo triggerovat uložení)
+        const setSessionResult = await supabase.auth.setSession({
+          access_token: session.access_token,
+          refresh_token: session.refresh_token,
+        });
+
+        if (setSessionResult.error) {
+          console.error("Error setting session:", setSessionResult.error);
+        }
+
+        // Počkat na uložení
+        await new Promise((resolve) => setTimeout(resolve, 200));
+
+        // Manuálně uložit session do localStorage jako fallback
+        try {
+          const storageKey = "backpacker-portal-auth";
+          const existingData = localStorage.getItem(storageKey);
+          
+          // Pokud Supabase ještě neuložil, uložíme manuálně
+          if (!existingData || !existingData.includes(session.access_token)) {
+            const sessionData = {
+              access_token: session.access_token,
+              refresh_token: session.refresh_token,
+              expires_at: session.expires_at,
+              expires_in: session.expires_in,
+              token_type: session.token_type,
+              user: session.user,
+            };
+            localStorage.setItem(storageKey, JSON.stringify(sessionData));
+            console.log("Manually saved session to localStorage");
+          }
+        } catch (error) {
+          console.error("Error manually saving session:", error);
+        }
+      } else {
+        console.warn("No session available after signIn!");
+      }
+
+      return { error: null };
     } catch (err) {
       const message = err instanceof Error ? err.message : "Sign in failed";
       setError(message);
@@ -222,9 +276,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         const user = session?.user ?? null;
         setCurrentUser(user);
 
-        // Store user state in sessionStorage for next page load
+        // Store user state in localStorage for next page load
         if (user) {
-          sessionStorage.setItem(
+          localStorage.setItem(
             "backpacker-portal-user-state",
             JSON.stringify({
               user,
@@ -232,13 +286,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             })
           );
         } else {
-          sessionStorage.removeItem("backpacker-portal-user-state");
+          localStorage.removeItem("backpacker-portal-user-state");
         }
 
         setLoading(false);
       } catch (error) {
         console.error("Error getting initial session:", error);
-        sessionStorage.removeItem("backpacker-portal-user-state");
+        localStorage.removeItem("backpacker-portal-user-state");
         setLoading(false);
       }
     };
@@ -248,13 +302,48 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Listen for changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
       const user = session?.user ?? null;
       setCurrentUser(user);
 
-      // Store user state in sessionStorage for next page load
+      // Explicitně uložit session do localStorage při každé změně
+      if (session) {
+        try {
+          const storageKey = "backpacker-portal-auth";
+          const sessionData = {
+            access_token: session.access_token,
+            refresh_token: session.refresh_token,
+            expires_at: session.expires_at,
+            expires_in: session.expires_in,
+            token_type: session.token_type,
+            user: session.user,
+          };
+          const sessionJson = JSON.stringify(sessionData);
+          localStorage.setItem(storageKey, sessionJson);
+          
+          // Double-check: zkontrolovat, jestli se skutečně uložilo
+          const verify = localStorage.getItem(storageKey);
+          if (verify !== sessionJson) {
+            console.error("[Auth Context] Session save verification FAILED!");
+          } else {
+            console.log("[Auth Context] Session saved and verified on", event);
+          }
+        } catch (error) {
+          console.error("[Auth Context] Error saving session:", error);
+        }
+      } else {
+        // Při odhlášení smazat session
+        try {
+          localStorage.removeItem("backpacker-portal-auth");
+          console.log("[Auth Context] Session removed on", event);
+        } catch (error) {
+          console.error("[Auth Context] Error removing session:", error);
+        }
+      }
+
+      // Store user state in localStorage for next page load
       if (user) {
-        sessionStorage.setItem(
+        localStorage.setItem(
           "backpacker-portal-user-state",
           JSON.stringify({
             user,
@@ -262,7 +351,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           })
         );
       } else {
-        sessionStorage.removeItem("backpacker-portal-user-state");
+        localStorage.removeItem("backpacker-portal-user-state");
       }
 
       // If user is authenticated, ensure profile exists and set Sentry user context

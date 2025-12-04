@@ -47,9 +47,11 @@ export const JobsService = {
   },
 
   /**
-   * Get all jobs with optional filters (PUBLIC ACCESS)
+   * Get all jobs with optional filters and pagination (PUBLIC ACCESS)
    */
-  async getAllJobs(filters?: JobFilters): Promise<Job[]> {
+  async getAllJobs(
+    filters?: JobFilters & { offset?: number; limit?: number }
+  ): Promise<Job[]> {
     try {
       let query = supabase
         .from("jobs")
@@ -75,6 +77,13 @@ export const JobsService = {
         query = query.or(
           `title.ilike.%${searchTerm}%,location.ilike.%${searchTerm}%,company.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%`
         );
+      }
+
+      // Apply pagination
+      if (filters?.limit !== undefined) {
+        const offset = filters.offset || 0;
+        const limit = filters.limit;
+        query = query.range(offset, offset + limit - 1);
       }
 
       const { data, error } = await query;

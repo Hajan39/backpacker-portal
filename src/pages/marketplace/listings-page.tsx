@@ -1,12 +1,16 @@
 import { useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
 import { Car, DollarSign, MapPin, Package, ShoppingBag } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
+import {
+  InfiniteScrollContainer,
+  InfiniteScrollGrid,
+} from "@/components/common/infinite-scroll-container";
 import { ResultsGrid } from "@/components/common/results-grid";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { ListingCard } from "@/components/listings/listing-card";
@@ -18,6 +22,7 @@ import {
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getActiveListings } from "@/services/listings/listings-service";
+import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import type {
   ListingFilters,
   ListingWithDetails,
@@ -29,10 +34,6 @@ const ListingsPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const [listings, setListings] = useState<ListingWithDetails[]>([]);
-  const [allListings, setAllListings] = useState<ListingWithDetails[]>([]); // All listings for map view
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [filters, setFilters] = useState<ListingFilters>({});
   const [searchQuery, setSearchQuery] = useState("");
   const [showFilters, setShowFilters] = useState(false);
@@ -42,63 +43,35 @@ const ListingsPage: React.FC = () => {
     null
   );
 
-  const loadListings = useCallback(
-    async (
-      currentFilters: ListingFilters,
-      bounds?: MapBounds | null,
-      mode?: ViewMode
-    ) => {
-      setLoading(true);
-      try {
-        const currentMode = mode || viewMode;
-
-        // For list view, load with bounds filter if provided
-        if (currentMode === "list") {
-          const data = await getActiveListings({
-            filters: currentFilters,
-            mapBounds: bounds || undefined,
-          });
-          setListings(data);
-          setAllListings([]);
-        }
-        // For map view, load all listings without bounds
-        else if (currentMode === "map") {
-          const allData = await getActiveListings({ filters: currentFilters });
-          setAllListings(allData);
-          setListings(allData);
-        }
-        // For combined view, load all listings (filtering happens client-side)
-        else if (currentMode === "combined") {
-          const allData = await getActiveListings({ filters: currentFilters });
-          setAllListings(allData);
-          setListings(allData);
-        }
-      } catch (err) {
-        console.error("Error loading listings:", err);
-        setError(
-          err instanceof Error ? err.message : "Failed to load listings"
-        );
-      } finally {
-        setLoading(false);
-      }
-    },
-    [viewMode]
-  );
-
-  // Reset map bounds when view mode changes
-  useEffect(() => {
-    if (viewMode !== "combined") {
-      setMapBounds(null);
-    }
-  }, [viewMode]);
-
-  useEffect(() => {
-    const filtersWithSearch = {
+  // Prepare filters for query
+  const filtersWithSearch = useMemo(
+    () => ({
       ...filters,
       search: searchQuery.trim() || undefined,
-    };
-    loadListings(filtersWithSearch, null, viewMode);
-  }, [filters, searchQuery, viewMode, loadListings]);
+    }),
+    [filters, searchQuery]
+  );
+
+  // Use infinite query for listings (only for list view)
+  const {
+    data: listings,
+    isLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    loadMore,
+    isError,
+    error: queryError,
+  } = useInfiniteQueryPagination({
+    queryKey: ["listings"],
+    queryFn: ({ offset, limit }) =>
+      getActiveListings({
+        filters: filtersWithSearch,
+        pagination: { limit, offset },
+      }),
+    pageSize: 20,
+    filters: filtersWithSearch,
+    enabled: viewMode === "list", // Only load when in list view
+  });
 
   const clearFilters = () => {
     setFilters({});
@@ -144,7 +117,7 @@ const ListingsPage: React.FC = () => {
           .replace(/\b\w/g, (l) => l.toUpperCase()),
         onRemove: () =>
           setFilters((prev) => {
-            const { category, ...rest } = prev;
+            const { category: _omittedCategory, ...rest } = prev;
             return rest;
           }),
       });
@@ -160,7 +133,7 @@ const ListingsPage: React.FC = () => {
         value: conditionLabel.charAt(0).toUpperCase() + conditionLabel.slice(1),
         onRemove: () =>
           setFilters((prev) => {
-            const { condition, ...rest } = prev;
+            const { condition: _omittedCondition, ...rest } = prev;
             return rest;
           }),
       });
@@ -172,7 +145,7 @@ const ListingsPage: React.FC = () => {
         value: filters.location,
         onRemove: () =>
           setFilters((prev) => {
-            const { location, ...rest } = prev;
+            const { location: _omittedLocation, ...rest } = prev;
             return rest;
           }),
       });
@@ -184,7 +157,7 @@ const ListingsPage: React.FC = () => {
         value: `${filters.min_price.toLocaleString()} ${filters.currency || "CZK"}`,
         onRemove: () =>
           setFilters((prev) => {
-            const { min_price, ...rest } = prev;
+            const { min_price: _omittedMinPrice, ...rest } = prev;
             return rest;
           }),
       });
@@ -196,7 +169,7 @@ const ListingsPage: React.FC = () => {
         value: `${filters.max_price.toLocaleString()} ${filters.currency || "CZK"}`,
         onRemove: () =>
           setFilters((prev) => {
-            const { max_price, ...rest } = prev;
+            const { max_price: _omittedMaxPrice, ...rest } = prev;
             return rest;
           }),
       });
@@ -208,7 +181,7 @@ const ListingsPage: React.FC = () => {
         value: filters.currency,
         onRemove: () =>
           setFilters((prev) => {
-            const { currency, ...rest } = prev;
+            const { currency: _omittedCurrency, ...rest } = prev;
             return rest;
           }),
       });
@@ -232,10 +205,37 @@ const ListingsPage: React.FC = () => {
     [viewMode]
   );
 
+  // For map view, we need to load all listings at once (without pagination)
+  // This is necessary because we need all markers on the map
+  const [allListingsForMap, setAllListingsForMap] = useState<ListingWithDetails[]>([]);
+  const [mapLoading, setMapLoading] = useState(false);
+
+  // Load all listings when switching to map or combined view
+  const loadAllListingsForMap = useCallback(async () => {
+    if (viewMode === "map" || viewMode === "combined") {
+      setMapLoading(true);
+      try {
+        const data = await getActiveListings({ filters: filtersWithSearch });
+        setAllListingsForMap(data);
+      } catch (err) {
+        console.error("Error loading listings for map:", err);
+      } finally {
+        setMapLoading(false);
+      }
+    }
+  }, [viewMode, filtersWithSearch]);
+
+  // Trigger loading when view mode changes to map/combined
+  useMemo(() => {
+    if (viewMode === "map" || viewMode === "combined") {
+      void loadAllListingsForMap();
+    }
+  }, [viewMode, loadAllListingsForMap]);
+
   // Filter listings by map bounds for combined view
   const visibleListings = useMemo(() => {
     if (viewMode === "combined" && mapBounds) {
-      return listings.filter((listing) => {
+      return allListingsForMap.filter((listing) => {
         const loc = listing.primary_location;
         if (!loc || loc.latitude === null || loc.longitude === null) {
           return false;
@@ -248,8 +248,11 @@ const ListingsPage: React.FC = () => {
         );
       });
     }
-    return listings;
-  }, [listings, viewMode, mapBounds]);
+    if (viewMode === "list") {
+      return listings;
+    }
+    return allListingsForMap;
+  }, [listings, allListingsForMap, viewMode, mapBounds]);
 
   const createButton = currentUser
     ? {
@@ -363,7 +366,12 @@ const ListingsPage: React.FC = () => {
           "listings.description",
           "Browse vehicles, gear, and equipment for sale"
         )}
-        error={error}
+        error={
+          isError
+            ? (queryError as Error)?.message ||
+              t("common.error", "Something went wrong")
+            : undefined
+        }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
         headerExtra={
@@ -391,16 +399,13 @@ const ListingsPage: React.FC = () => {
             animationClass: "animate-float-slow",
           },
         ]}
-        loading={loading}
+        loading={viewMode === "list" ? isLoading : mapLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
         onToggleFilters={() => setShowFilters(!showFilters)}
-        resultsCount={
-          viewMode === "combined" ? visibleListings.length : listings.length
-        }
+        resultsCount={visibleListings.length}
         resultsLabel={t("listings.results", "Showing {{count}} listings", {
-          count:
-            viewMode === "combined" ? visibleListings.length : listings.length,
+          count: visibleListings.length,
         })}
         searchPlaceholder={t(
           "listings.search.placeholder",
@@ -413,15 +418,27 @@ const ListingsPage: React.FC = () => {
         usePageLayout={false}
       >
         {viewMode === "list" && (
-          <ResultsGrid>
+          <InfiniteScrollContainer
+            hasMore={hasNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            isLoading={isLoading}
+            onLoadMore={loadMore}
+            endMessage={
+              <div className="text-center text-gray-500 text-sm">
+                {t("listings.endOfList", "You've seen all available listings")}
+              </div>
+            }
+          >
             {listings.length > 0 ? (
-              listings.map((listing) => (
-                <ListingCard
-                  key={listing.id}
-                  listing={listing}
-                  showActions={false}
-                />
-              ))
+              <InfiniteScrollGrid>
+                {listings.map((listing) => (
+                  <ListingCard
+                    key={listing.id}
+                    listing={listing}
+                    showActions={false}
+                  />
+                ))}
+              </InfiniteScrollGrid>
             ) : (
               <EmptyState
                 description={t(
@@ -432,14 +449,14 @@ const ListingsPage: React.FC = () => {
                 title={t("listings.noResults.title", "No listings found")}
               />
             )}
-          </ResultsGrid>
+          </InfiniteScrollContainer>
         )}
 
         {viewMode === "map" && (
           <div className="h-[calc(100vh-300px)] min-h-[600px]">
             <ListingsMap
               height="100%"
-              listings={allListings.length > 0 ? allListings : listings}
+              listings={allListingsForMap}
               onBoundsChange={handleMapBoundsChange}
               selectedListingId={selectedListingId}
             />
@@ -482,7 +499,7 @@ const ListingsPage: React.FC = () => {
             <div className="w-2/3">
               <ListingsMap
                 height="100%"
-                listings={allListings.length > 0 ? allListings : listings}
+                listings={allListingsForMap}
                 onBoundsChange={handleMapBoundsChange}
                 selectedListingId={selectedListingId}
               />

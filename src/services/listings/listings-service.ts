@@ -701,6 +701,38 @@ export async function getListingOffers(
   return offers || [];
 }
 
+export async function getMyOffers(buyerId: string): Promise<ListingOffer[]> {
+  const { data: offers, error } = await supabase
+    .from("listing_offers")
+    .select(
+      `
+      *,
+      listing:listings (
+        id,
+        title,
+        status,
+        sale,
+        category,
+        images,
+        owner:owner_id (
+          id,
+          full_name,
+          username,
+          avatar_url
+        )
+      )
+    `
+    )
+    .eq("buyer_id", buyerId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new Error(`Failed to fetch my offers: ${error.message}`);
+  }
+
+  return offers || [];
+}
+
 export async function acceptOffer(offerId: string): Promise<ListingTransfer> {
   // Get offer details
   const { data: offer, error: offerError } = await supabase
@@ -978,4 +1010,75 @@ export async function getMyListingTransferNotifications(
   }
 
   return notifications || [];
+}
+
+// =====================================================
+// OFFER NOTIFICATIONS
+// =====================================================
+
+export async function getUnreadOffersCountAsBuyer(
+  buyerId: string
+): Promise<number> {
+  const { count, error } = await supabase
+    .from("listing_offers")
+    .select("*", { count: "exact", head: true })
+    .eq("buyer_id", buyerId)
+    .eq("read_by_buyer", false)
+    .in("status", ["accepted", "rejected"]);
+
+  if (error) {
+    console.error("Failed to fetch unread offers count:", error);
+    return 0;
+  }
+
+  return count || 0;
+}
+
+export async function getUnreadOffersCountAsSeller(
+  sellerId: string
+): Promise<number> {
+  const { count, error } = await supabase
+    .from("listing_offers")
+    .select("listing_id", { count: "exact", head: true })
+    .eq("read_by_seller", false)
+    .eq("status", "pending")
+    .in(
+      "listing_id",
+      supabase.from("listings").select("id").eq("owner_id", sellerId)
+    );
+
+  if (error) {
+    console.error("Failed to fetch unread seller offers count:", error);
+    return 0;
+  }
+
+  return count || 0;
+}
+
+export async function markOfferAsReadBySeller(
+  offerId: string,
+  sellerId: string
+): Promise<void> {
+  const { error } = await supabase.rpc("mark_offer_read_by_seller", {
+    p_offer_id: offerId,
+    p_seller_id: sellerId,
+  });
+
+  if (error) {
+    console.error("Failed to mark offer as read by seller:", error);
+  }
+}
+
+export async function markOfferAsReadByBuyer(
+  offerId: string,
+  buyerId: string
+): Promise<void> {
+  const { error } = await supabase.rpc("mark_offer_read_by_buyer", {
+    p_offer_id: offerId,
+    p_buyer_id: buyerId,
+  });
+
+  if (error) {
+    console.error("Failed to mark offer as read by buyer:", error);
+  }
 }

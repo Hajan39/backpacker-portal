@@ -20,7 +20,7 @@ export function TravelLogCard({
   const firstPhoto = log.photos?.[0];
 
   return (
-    <Card className="overflow-hidden transition-shadow hover:shadow-lg">
+    <Card className="overflow-hidden transition-shadow hover:shadow-lg" data-testid="travel-log-card">
       {/* Image */}
       <div className="relative aspect-video bg-gray-200">
         {firstPhoto ? (

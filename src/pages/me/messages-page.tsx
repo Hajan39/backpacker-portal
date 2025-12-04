@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router";
 import { Mail, MessageCircle, Send, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,6 +18,7 @@ import { canAccessMessenger } from "@/utils/auth-utils";
 
 const MessagesPage: React.FC = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { currentUser } = useAuth();
   const {
     conversations,
@@ -159,6 +161,22 @@ const MessagesPage: React.FC = () => {
     );
   }, [participants, otherParticipantId, t]);
 
+  // Handle conversation selection with URL update
+  const handleConversationSelect = (conversationId: string) => {
+    console.log(
+      "[MessagesPage] Selecting conversation and updating URL:",
+      conversationId
+    );
+    setActiveConversationId(conversationId);
+
+    // Update URL with convId parameter
+    navigate({
+      to: "/me/messages",
+      search: { convId: conversationId },
+      replace: true,
+    });
+  };
+
   const handleSend = async () => {
     if (!(text.trim() && activeConversationId && currentUser)) {
       console.log("[MessagesPage] Cannot send - missing data:", {
@@ -239,7 +257,7 @@ const MessagesPage: React.FC = () => {
               currentUserId={currentUser?.id}
               isUnread={isUnread}
               onFilterChange={setTypeFilter}
-              onConversationSelect={setActiveConversationId}
+              onConversationSelect={handleConversationSelect}
             />
 
             <ConversationView

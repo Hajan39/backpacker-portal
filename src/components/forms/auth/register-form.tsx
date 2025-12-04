@@ -30,13 +30,22 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       setError("");
 
       try {
-        const result = await signUp(value.email, value.password);
-        
+        const { error: signUpError } = await signUp(
+          value.email,
+          value.password
+        );
+
         // Check if email verification is required
-        if (!result.error) {
-          setRegistrationSuccess(true);
-          // Don't close modal immediately - show verification message
+        if (signUpError) {
+          setError(
+            signUpError.message ||
+              t("auth.errors.createAccountFailed", "Failed to create account")
+          );
+          return; // Don't show success if there's an error
         }
+
+        setRegistrationSuccess(true);
+        // Don't close modal immediately - show verification message
       } catch (err: unknown) {
         setError(
           err instanceof Error
@@ -54,7 +63,17 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
     setError("");
 
     try {
-      await signInWithGoogle();
+      const { error: signInError } = await signInWithGoogle();
+
+      if (signInError) {
+        setError(
+          signInError.message ||
+            t("auth.errors.googleSignInFailed", "Failed to sign in with Google")
+        );
+        return; // Don't call onSuccess if there's an error
+      }
+
+      // Only call onSuccess if sign in was successful
       onSuccess?.();
     } catch (err: unknown) {
       setError(
@@ -79,6 +98,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
               stroke="currentColor"
               viewBox="0 0 24 24"
             >
+              <title>Success</title>
               <path
                 d="M5 13l4 4L19 7"
                 strokeLinecap="round"
@@ -131,6 +151,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
       <form
         className="space-y-4"
+        data-testid="register-form"
         onSubmit={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -173,7 +194,11 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           )}
         </form.AppField>
 
-        <form.SubmitButton className="w-full" loading={loading}>
+        <form.SubmitButton
+          className="w-full"
+          loading={loading}
+          data-testid="register-submit"
+        >
           {t("auth.signUp")}
         </form.SubmitButton>
       </form>

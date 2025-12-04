@@ -119,6 +119,7 @@
     "adding": "Adding...",
     "all": "All",
     "back": "Back",
+    "backOnline": "Back online",
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",
@@ -142,7 +143,9 @@
       "title": "Notifications"
     },
     "notProvided": "Not provided",
+    "offline": "No internet connection",
     "optional": "optional",
+    "submitting": "Submitting...",
     "remove": "Remove",
     "retry": "Try again",
     "save": "Save",
@@ -156,6 +159,7 @@
   },
   "community": {
     "description": "Connect with fellow backpackers",
+    "endOfList": "You've seen all travelers in the community",
     "filters": {
       "languages": "Languages",
       "location": "Location"
@@ -354,6 +358,8 @@
     }
   },
   "error": {
+    "404Message": "Looks like this trail doesn't exist. Don't worry - every great adventure has a few detours! Let's get you back on track.",
+    "404Title": "Oops! You've wandered off the beaten path",
     "boundary": {
       "detailsTitle": "Error Details (Development)",
       "errorLabel": "Error",
@@ -363,6 +369,12 @@
       "title": "Oops! Something went wrong",
       "tryAgainButton": "Try Again"
     },
+    "contactSupport": "Contact Support",
+    "goBack": "Go Back",
+    "goHome": "Go Home",
+    "needHelp": "Need help?",
+    "pageNotFound": "Page Not Found",
+    "popularPages": "Continue Your Journey",
     "somethingWentWrong": "Something went wrong"
   },
   "faq": {
@@ -992,6 +1004,9 @@
     "author": {
       "anonymous": "Anonymous"
     },
+    "badge": {
+      "new": "NEW"
+    },
     "badges": {
       "accommodation": "Accommodation",
       "urgent": "Urgent"
@@ -1038,6 +1053,7 @@
       "shortTerm": "Short Term"
     },
     "edit": "Edit",
+    "endOfList": "You've seen all available jobs",
     "error": {
       "backToList": "Back to Jobs",
       "loadFailed": "Failed to load job details",
@@ -1175,6 +1191,7 @@
     "deleteConfirm": "Delete Listing",
     "deleteConfirmDesc": "Are you sure you want to delete this listing? This action cannot be undone.",
     "description": "Browse vehicles, gear, and equipment for sale",
+    "endOfList": "You've seen all available listings",
     "detail": {
       "backToListings": "Back to Listings",
       "contactSeller": "Contact Seller",
@@ -1195,7 +1212,13 @@
       "seller": "Seller",
       "vehicleDetails": "Vehicle Details",
       "vin": "VIN",
-      "year": "Year"
+      "year": "Year",
+      "yourOffer": "Your Offer",
+      "offeredOn": "Offered on",
+      "updateOffer": "Update Offer",
+      "offerRejected": "Your offer was rejected",
+      "rejectedOffer": "Offered",
+      "makeNewOffer": "Make New Offer"
     },
     "makeOffer": "Make an Offer",
     "makeOfferDescription": "Submit your offer to the seller. They will be notified and can accept or reject it.",
@@ -1203,6 +1226,10 @@
     "yourOffer": "Your Offer",
     "difference": "Difference",
     "message": "Message",
+    "offerSuccess": "Offer submitted successfully!",
+    "offerSuccessDescription": "The seller will be notified about your offer.",
+    "offerError": "Failed to create offer",
+    "submitOffer": "Submit Offer",
     "messagePlaceholder": "Add a message to the seller (optional)",
     "submitOffer": "Submit Offer",
     "filters": {
@@ -1260,7 +1287,23 @@
     },
     "offers": {
       "empty": "No offers yet",
-      "title": "Offers from Buyers"
+      "title": "Offers from Buyers",
+      "myEmpty": "You haven't made any offers yet",
+      "unknownListing": "Unknown Listing",
+      "sellerLabel": "Seller",
+      "offeredOn": "Offered on",
+      "yourMessage": "Your message",
+      "viewListing": "View Listing",
+      "status": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "withdrawn": "Withdrawn"
+      }
+    },
+    "tabs": {
+      "myListings": "My Listings",
+      "myOffers": "My Offers"
     },
     "results": "Showing {{count}} listings",
     "search": {
@@ -1285,6 +1328,12 @@
     "selectCountryFirst": "First select country, then city",
     "selectCountryThenCity": "First select a country, then choose a city",
     "selectPlaceholder": "Select location..."
+  },
+  "notifications": {
+    "offers": {
+      "title": "New offer activity",
+      "message": "You have {{count}} unread offer(s)"
+    }
   },
   "marketplace": {
     "browse": "Browse",
@@ -1332,6 +1381,7 @@
     "inputPlaceholder": "Write a message...",
     "loading": "Loading...",
     "noConversations": "No conversations yet.",
+    "noMessages": "No messages yet.",
     "noConversationsFiltered": "No conversations of this type.",
     "noMessages": "No messages yet.",
     "pickConversation": "Select a conversation to start chatting.",
@@ -1346,6 +1396,15 @@
     },
     "subtitle": "Stay connected with other travelers",
     "title": "Messages"
+  },
+  "nav": {
+    "community": "Community",
+    "communityDesc": "Connect with travelers",
+    "faq": "FAQ",
+    "jobs": "Job Offers",
+    "jobsDesc": "Find travel jobs worldwide",
+    "vehicles": "Vehicles",
+    "vehiclesDesc": "Buy and sell vehicles"
   },
   "navigation": {
     "about": "About",
@@ -1732,6 +1791,7 @@
     },
     "createNew": "Create Plan",
     "description": "Plan your backpacking adventures and connect with fellow travelers",
+    "endOfList": "You've seen all travel plans",
     "filters": {
       "destinations": "Destinations",
       "endDate": "End Date",

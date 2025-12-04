@@ -9,38 +9,34 @@ import {
   MessageCircle,
   Users,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
-import { ResultsGrid } from "@/components/common/results-grid";
-import type { UserProfile } from "@/types/user";
+import {
+  InfiniteScrollContainer,
+  InfiniteScrollGrid,
+} from "@/components/common/infinite-scroll-container";
+import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canAccessCommunity } from "@/utils/auth-utils";
 import GuestRestrictionBanner from "../components/common/guest-restriction-banner";
 import { MainPageLayout } from "../components/layouts/main-page-layout";
 import { CommunityPageSEO } from "../components/seo/seo-wrapper";
 
 type CommunityFilters = {
-  search?: string;
   location?: string;
   languages?: string[];
-  interests?: string[];
 };
 
 const CommunityPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const [profiles, setProfiles] = useState<UserProfile[]>([]);
-  const [filteredProfiles, setFilteredProfiles] = useState<UserProfile[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<CommunityFilters>({});
   const [showFilters, setShowFilters] = useState(false);
 
   // Constants
-  const MAX_PROFILES_TO_LOAD = 48;
   const MAX_LANGUAGES_TO_DISPLAY = 3;
 
   // Check if user can access community - memoized to prevent unnecessary recalculations
@@ -49,32 +45,26 @@ const CommunityPage: React.FC = () => {
     [currentUser]
   );
 
-  useEffect(() => {
-    if (!canAccess) {
-      return;
-    }
+  // Use infinite query pagination
+  const {
+    data: allProfiles,
+    isLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    loadMore,
+    isError,
+    error,
+  } = useInfiniteQueryPagination({
+    queryKey: ["community-profiles"],
+    queryFn: ({ offset, limit }) =>
+      UserService.getPublicProfiles({ offset, limit }),
+    pageSize: 24,
+    enabled: canAccess,
+  });
 
-    const load = async () => {
-      try {
-        setLoading(true);
-        const result =
-          await UserService.getPublicProfiles(MAX_PROFILES_TO_LOAD);
-        setProfiles(result);
-        setFilteredProfiles(result);
-      } catch (e: unknown) {
-        setError(
-          e instanceof Error ? e.message : t("community.error.loadFailed")
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, [canAccess, t]);
-
-  // Filter profiles based on search and filters
-  useEffect(() => {
-    let filtered = [...profiles];
+  // Client-side filtering
+  const filteredProfiles = useMemo(() => {
+    let filtered = [...allProfiles];
 
     // Search filter
     if (searchQuery.trim()) {
@@ -107,16 +97,24 @@ const CommunityPage: React.FC = () => {
       );
     }
 
-    setFilteredProfiles(filtered);
-  }, [profiles, searchQuery, filters]);
+    return filtered;
+  }, [allProfiles, searchQuery, filters]);
 
   const clearFilters = () => {
     setSearchQuery("");
     setFilters({});
   };
 
-  const hasActiveFilters =
-    searchQuery.trim() || Object.values(filters).some(Boolean);
+  const hasActiveFilters = useMemo(
+    () =>
+      searchQuery.trim() ||
+      Object.values(filters).some((value) => {
+        if (value === undefined || value === null || value === "") return false;
+        if (Array.isArray(value) && value.length === 0) return false;
+        return true;
+      }),
+    [filters, searchQuery]
+  );
 
   // Create active filters array for display
   const activeFilters = useMemo<ActiveFilter[]>(() => {
@@ -136,7 +134,7 @@ const CommunityPage: React.FC = () => {
         value: filters.location,
         onRemove: () =>
           setFilters((prev) => {
-            const { location: _location, ...rest } = prev;
+            const { location: _omittedLocation, ...rest } = prev;
             return rest;
           }),
       });
@@ -148,7 +146,7 @@ const CommunityPage: React.FC = () => {
         value: filters.languages.join(", "),
         onRemove: () =>
           setFilters((prev) => {
-            const { languages: _languages, ...rest } = prev;
+            const { languages: _omittedLanguages, ...rest } = prev;
             return rest;
           }),
       });
@@ -217,7 +215,11 @@ const CommunityPage: React.FC = () => {
           "community.description",
           "Connect with fellow travelers from around the world"
         )}
-        error={error}
+        error={
+          isError
+            ? (error as Error)?.message || t("community.error.loadFailed")
+            : undefined
+        }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
         heroAnimatedIcons={[
@@ -242,7 +244,7 @@ const CommunityPage: React.FC = () => {
             animationClass: "animate-float-slow",
           },
         ]}
-        loading={loading}
+        loading={isLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
         onToggleFilters={() => setShowFilters(!showFilters)}
@@ -260,77 +262,92 @@ const CommunityPage: React.FC = () => {
         useHeroMode={true}
         usePageLayout={false}
       >
-        <ResultsGrid>
+        <InfiniteScrollContainer
+          endMessage={
+            <div className="text-center text-gray-500 text-sm">
+              {t(
+                "community.endOfList",
+                "You've seen all travelers in the community"
+              )}
+            </div>
+          }
+          hasMore={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          isLoading={isLoading}
+          onLoadMore={loadMore}
+        >
           {filteredProfiles.length > 0 ? (
-            filteredProfiles.map((profile) => (
-              <Link
-                className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500"
-                key={profile.id || profile.id}
-                params={{ id: profile.id || profile.id }}
-                to="/users/$id"
-              >
-                <div className="flex h-full cursor-pointer flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md">
-                  <div className="mb-3 flex items-center gap-3">
-                    {profile.profile_picture ? (
-                      <img
-                        alt={profile.display_name || profile.email}
-                        className="h-12 w-12 rounded-full object-cover"
-                        height={48}
-                        src={profile.profile_picture}
-                        width={48}
-                      />
-                    ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
-                        {(profile.display_name || profile.email || "?")
-                          .charAt(0)
-                          .toUpperCase()}
-                      </div>
-                    )}
-                    <div>
-                      <div className="font-semibold text-primary-800">
-                        {profile.display_name || profile.email}
-                      </div>
-                      {profile.location && (
-                        <div className="flex items-center gap-1 text-primary-700 text-sm">
-                          <MapPin className="h-3 w-3" />
-                          <span>{profile.location}</span>
+            <InfiniteScrollGrid>
+              {filteredProfiles.map((profile) => (
+                <Link
+                  className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  key={profile.id}
+                  params={{ id: profile.id }}
+                  to="/users/$id"
+                >
+                  <div className="flex h-full cursor-pointer flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md">
+                    <div className="mb-3 flex items-center gap-3">
+                      {profile.profile_picture ? (
+                        <img
+                          alt={profile.display_name || profile.email}
+                          className="h-12 w-12 rounded-full object-cover"
+                          height={48}
+                          src={profile.profile_picture}
+                          width={48}
+                        />
+                      ) : (
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
+                          {(profile.display_name || profile.email || "?")
+                            .charAt(0)
+                            .toUpperCase()}
                         </div>
                       )}
-                    </div>
-                  </div>
-
-                  {profile.bio && (
-                    <p className="mb-3 line-clamp-3 text-primary-700 text-sm">
-                      {profile.bio}
-                    </p>
-                  )}
-
-                  {profile.profile_data?.languages &&
-                    profile.profile_data?.languages.length > 0 && (
-                      <div className="mt-auto pt-3">
-                        <div className="mb-1 flex items-center gap-1 text-primary-600 text-xs">
-                          <Languages className="h-3 w-3" />
-                          <span>Languages:</span>
+                      <div>
+                        <div className="font-semibold text-primary-800">
+                          {profile.display_name || profile.email}
                         </div>
-                        <div className="text-primary-600 text-xs">
-                          {profile.profile_data?.languages
-                            .slice(0, MAX_LANGUAGES_TO_DISPLAY)
-                            .join(" • ")}
-                          {profile.profile_data?.languages.length >
-                            MAX_LANGUAGES_TO_DISPLAY && (
-                            <span className="text-primary-400">
-                              {" "}
-                              +
-                              {profile.profile_data?.languages.length -
-                                MAX_LANGUAGES_TO_DISPLAY}
-                            </span>
-                          )}
-                        </div>
+                        {profile.location && (
+                          <div className="flex items-center gap-1 text-primary-700 text-sm">
+                            <MapPin className="h-3 w-3" />
+                            <span>{profile.location}</span>
+                          </div>
+                        )}
                       </div>
+                    </div>
+
+                    {profile.bio && (
+                      <p className="mb-3 line-clamp-3 text-primary-700 text-sm">
+                        {profile.bio}
+                      </p>
                     )}
-                </div>
-              </Link>
-            ))
+
+                    {profile.profile_data?.languages &&
+                      profile.profile_data?.languages.length > 0 && (
+                        <div className="mt-auto pt-3">
+                          <div className="mb-1 flex items-center gap-1 text-primary-600 text-xs">
+                            <Languages className="h-3 w-3" />
+                            <span>Languages:</span>
+                          </div>
+                          <div className="text-primary-600 text-xs">
+                            {profile.profile_data?.languages
+                              .slice(0, MAX_LANGUAGES_TO_DISPLAY)
+                              .join(" • ")}
+                            {profile.profile_data?.languages.length >
+                              MAX_LANGUAGES_TO_DISPLAY && (
+                              <span className="text-primary-400">
+                                {" "}
+                                +
+                                {profile.profile_data?.languages.length -
+                                  MAX_LANGUAGES_TO_DISPLAY}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                  </div>
+                </Link>
+              ))}
+            </InfiniteScrollGrid>
           ) : (
             <EmptyState
               description={t(
@@ -341,7 +358,7 @@ const CommunityPage: React.FC = () => {
               title={t("community.noResults.title", "No travelers found")}
             />
           )}
-        </ResultsGrid>
+        </InfiniteScrollContainer>
       </MainPageLayout>
     </CommunityPageSEO>
   );

@@ -31,14 +31,40 @@ export function OffersList({
   currency = "EUR",
 }: OffersListProps) {
   const { t } = useTranslation();
+  const { currentUser } = useAuth();
   const queryClient = useQueryClient();
   const [confirmAccept, setConfirmAccept] = useState<string | null>(null);
   const [confirmReject, setConfirmReject] = useState<string | null>(null);
 
-  const { data: offers, isLoading } = useQuery({
+  const { data: offers, isLoading, refetch } = useQuery({
     queryKey: ["offers", listingId],
     queryFn: () => getListingOffers(listingId),
   });
+
+  // Mark all pending offers as read when seller views them
+  useEffect(() => {
+    if (!offers || !currentUser || offers.length === 0) {
+      return;
+    }
+
+    const markOffersAsRead = async () => {
+      const unreadOffers = offers.filter(
+        (offer) => offer.read_by_seller === false && offer.status === "pending"
+      );
+
+      if (unreadOffers.length > 0) {
+        await Promise.all(
+          unreadOffers.map((offer) =>
+            markOfferAsReadBySeller(offer.id, currentUser.id)
+          )
+        );
+        // Refetch to update the UI
+        void refetch();
+      }
+    };
+
+    void markOffersAsRead();
+  }, [offers, currentUser, refetch]);
 
   const acceptOfferMutation = useMutation({
     mutationFn: (offerId: string) => acceptOffer(offerId),

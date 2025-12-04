@@ -12,6 +12,9 @@ import { AuthorizationError, requireAuthentication } from "@/utils/auth-utils";
 type Unsubscribe = () => void;
 
 export const MessagesService = {
+  // Internal flag to track if fallback warning was logged
+  _fallbackLogged: false as boolean,
+
   async getOrCreateConversation(
     data: CreateConversationData,
     currentUser: User | null
@@ -160,6 +163,16 @@ export const MessagesService = {
       )
       .subscribe((status, err) => {
         console.log("[MessagesService] Subscription status:", status, err);
+        
+        // Handle subscription errors and disconnects
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          console.error("[MessagesService] Subscription error, will retry:", err);
+        }
+        
+        if (status === "CLOSED") {
+          console.warn("[MessagesService] Subscription closed, will reconnect");
+          // Supabase client handles automatic reconnection
+        }
       });
 
     // Return unsubscribe function
@@ -247,7 +260,22 @@ export const MessagesService = {
           fetchMessages();
         }
       )
-      .subscribe();
+      .subscribe((status, err) => {
+        console.log(
+          `[MessagesService] Messages subscription status (${conversationId}):`,
+          status,
+          err
+        );
+        
+        // Handle subscription errors and disconnects
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          console.error("[MessagesService] Messages subscription error:", err);
+        }
+        
+        if (status === "CLOSED") {
+          console.warn("[MessagesService] Messages subscription closed");
+        }
+      });
 
     // Return unsubscribe function
     return () => {
@@ -343,17 +371,22 @@ export const MessagesService = {
       throw new AuthorizationError("Authentication required");
     }
 
-    // Use a PostgreSQL function to efficiently mark all messages as read
-    // This does a bulk update in a single query instead of N individual updates
-    const { error } = await supabase.rpc("mark_messages_read", {
+    // Try to use PostgreSQL function for efficient bulk update
+    const { error: rpcError } = await supabase.rpc("mark_messages_read", {
       p_conversation_id: conversationId,
       p_user_id: currentUser.id,
     });
 
-    if (error) {
-      // If RPC function doesn't exist, fall back to individual updates
-      console.warn("[MessagesService] RPC mark_messages_read not found, using fallback");
-      
+    // If RPC function doesn't exist (404) or fails, fall back to individual updates
+    if (rpcError) {
+      // Only log once per session to avoid console spam
+      if (!MessagesService._fallbackLogged) {
+        console.info(
+          "[MessagesService] Using fallback for mark_messages_read (RPC not available)"
+        );
+        MessagesService._fallbackLogged = true;
+      }
+
       // Get unread messages
       const { data: messages, error: fetchError } = await supabase
         .from("messages")
@@ -361,7 +394,13 @@ export const MessagesService = {
         .eq("conversation_id", conversationId)
         .not("read_by", "cs", `{${currentUser.id}}`);
 
-      if (fetchError || !messages || messages.length === 0) {
+      if (fetchError) {
+        console.error("[MessagesService] Failed to fetch unread messages:", fetchError);
+        return;
+      }
+
+      if (!messages || messages.length === 0) {
+        console.log("[MessagesService] No unread messages to mark");
         return;
       }
 
@@ -376,6 +415,8 @@ export const MessagesService = {
             .eq("id", message.id)
         )
       );
+    } else {
+      console.log("[MessagesService] Messages marked as read via RPC");
     }
   },
 };

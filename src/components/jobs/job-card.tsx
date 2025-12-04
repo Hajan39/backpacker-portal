@@ -36,6 +36,7 @@ export const JobCard: React.FC<JobCardProps> = ({
   return (
     <div
       className="group cursor-pointer border-gray-200 border-b py-4 transition-colors hover:bg-gray-50"
+      data-testid="job-card"
       onClick={() => canInteract && onViewDetails(job.id)}
       onKeyDown={(e) => {
         if (canInteract && (e.key === "Enter" || e.key === " ")) {

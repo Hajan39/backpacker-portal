@@ -61,7 +61,18 @@ const LoginForm: React.FC<LoginFormProps> = ({
       setError("");
 
       try {
-        await signIn(value.email, value.password);
+        const { error: signInError } = await signIn(
+          value.email,
+          value.password
+        );
+
+        if (signInError) {
+          recordAttempt();
+          setError(signInError.message || "Failed to sign in");
+          return; // Don't call onSuccess if there's an error
+        }
+
+        // Only call onSuccess if sign in was successful
         onSuccess?.();
       } catch (err: unknown) {
         recordAttempt();
@@ -82,7 +93,15 @@ const LoginForm: React.FC<LoginFormProps> = ({
     setError("");
 
     try {
-      await signInWithGoogle();
+      const { error: signInError } = await signInWithGoogle();
+
+      if (signInError) {
+        recordAttempt();
+        setError(signInError.message || "Failed to sign in with Google");
+        return; // Don't call onSuccess if there's an error
+      }
+
+      // Only call onSuccess if sign in was successful
       onSuccess?.();
     } catch (err: unknown) {
       recordAttempt();
@@ -132,6 +151,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
       <form
         className="space-y-4"
+        data-testid="login-form"
         onSubmit={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -162,7 +182,11 @@ const LoginForm: React.FC<LoginFormProps> = ({
           )}
         </form.AppField>
 
-        <form.SubmitButton className="w-full" loading={loading}>
+        <form.SubmitButton
+          className="w-full"
+          loading={loading}
+          data-testid="login-submit"
+        >
           {t("auth.signIn")}
         </form.SubmitButton>
 
@@ -189,7 +213,11 @@ const LoginForm: React.FC<LoginFormProps> = ({
         </div>
       </div>
 
-      <form.CancelButton className="w-full" onClick={handleGoogleSignIn}>
+      <form.CancelButton
+        className="w-full"
+        onClick={handleGoogleSignIn}
+        data-testid="google-signin"
+      >
         <Chrome className="mr-2 h-5 w-5" />
         {t("auth.signInWithGoogle")}
       </form.CancelButton>

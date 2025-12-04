@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { Button } from "@ui/button";
 import {
   Dialog,
@@ -62,6 +63,14 @@ export function MakeOfferDialog({
         throw new Error("Please enter a valid price");
       }
 
+      console.log("[MakeOfferDialog] Creating offer:", {
+        listingId: listing.id,
+        buyerId: currentUser.id,
+        price,
+        currency,
+        message: message.trim() || undefined,
+      });
+
       return createOffer(
         listing.id,
         currentUser.id,
@@ -70,14 +79,39 @@ export function MakeOfferDialog({
         message.trim() || undefined
       );
     },
-    onSuccess: () => {
+    onSuccess: (offer) => {
+      console.log("[MakeOfferDialog] Offer created successfully:", offer);
+      
+      // Show success notification
+      toast.success(
+        t("listings.offerSuccess", "Offer submitted successfully!"),
+        {
+          description: t(
+            "listings.offerSuccessDescription",
+            "The seller will be notified about your offer."
+          ),
+        }
+      );
+      
       queryClient.invalidateQueries({ queryKey: ["listing", listing.id] });
       queryClient.invalidateQueries({ queryKey: ["offers", listing.id] });
       onOpenChange(false);
+      
       // Reset form
       setOfferedPrice(listing.sale?.price.toString() || "");
       setCurrency(listing.sale?.currency || "EUR");
       setMessage("");
+    },
+    onError: (error) => {
+      console.error("[MakeOfferDialog] Failed to create offer:", error);
+      
+      // Show error notification
+      toast.error(
+        t("listings.offerError", "Failed to create offer"),
+        {
+          description: error instanceof Error ? error.message : "Please try again",
+        }
+      );
     },
   });
 

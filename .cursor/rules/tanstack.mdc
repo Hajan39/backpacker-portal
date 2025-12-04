@@ -1,0 +1,374 @@
+---
+description: TanStack Ecosystem - Router, Query, Table, Form
+globs: "**/*.{ts,tsx,js,jsx}"
+alwaysApply: true
+---
+
+# TanStack Ecosystem Standards
+
+This project uses the **TanStack ecosystem** for routing, data fetching, tables, and forms. Always prefer these libraries over alternatives.
+
+## Required Libraries
+
+- **@tanstack/react-router** - File-based routing with type safety
+- **@tanstack/react-query** - Server state management and caching
+- **@tanstack/react-table** - Headless table library
+- **@tanstack/react-form** - Type-safe form library
+
+---
+
+## TanStack Router
+
+### Navigation & Links
+
+```tsx
+import { Link, useNavigate } from "@tanstack/react-router";
+
+// Use Link component for navigation
+<Link to="/users/$userId" params={{ userId: "123" }}>
+  View User
+</Link>;
+
+// Use useNavigate hook for programmatic navigation
+const navigate = useNavigate();
+navigate({ to: "/users/$userId", params: { userId: "123" } });
+```
+
+### Route Parameters
+
+```tsx
+import { useParams, useSearch } from "@tanstack/react-router";
+
+// Access route params
+const { userId } = useParams({ from: "/users/$userId" });
+
+// Access search params
+const search = useSearch({ from: "/users" });
+```
+
+### Type Safety
+
+- Always use typed route definitions
+- Leverage auto-generated route types from `routeTree.gen.ts`
+- Use `params` and `search` with proper types
+
+---
+
+## TanStack Query (React Query)
+
+### Basic Usage
+
+```tsx
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+
+// Fetching data
+const { data, isLoading, error, refetch } = useQuery({
+  queryKey: ["users", userId],
+  queryFn: () => UserService.getUser(userId),
+});
+
+// Mutations
+const mutation = useMutation({
+  mutationFn: (newUser) => UserService.createUser(newUser),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ["users"] });
+  },
+});
+```
+
+### Infinite Queries (Pagination)
+
+```tsx
+import { useInfiniteQuery } from "@tanstack/react-query";
+
+const {
+  data,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage,
+  isLoading,
+  error,
+} = useInfiniteQuery({
+  queryKey: ["items", filters],
+  queryFn: ({ pageParam = 0 }) =>
+    ItemService.getItems({ offset: pageParam, limit: 20, filters }),
+  getNextPageParam: (lastPage, allPages) => {
+    // Return next offset or undefined if no more pages
+    return lastPage.length === 20 ? allPages.length * 20 : undefined;
+  },
+  initialPageParam: 0,
+});
+
+// Access all pages flattened
+const items = data?.pages.flatMap((page) => page) ?? [];
+```
+
+### Query Keys
+
+- Use array format: `["entity", id, filters]`
+- Be consistent with key structure
+- Include all dependencies in the key
+- Use objects for complex filters: `["users", { status: "active", role: "admin" }]`
+
+### Invalidation & Refetching
+
+```tsx
+const queryClient = useQueryClient();
+
+// Invalidate specific query
+queryClient.invalidateQueries({ queryKey: ["users", userId] });
+
+// Invalidate all queries starting with "users"
+queryClient.invalidateQueries({ queryKey: ["users"] });
+
+// Refetch specific query
+queryClient.refetchQueries({ queryKey: ["users"] });
+```
+
+---
+
+## TanStack Table
+
+### Basic Setup
+
+```tsx
+import {
+  useReactTable,
+  getCoreRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  getFilteredRowModel,
+  flexRender,
+} from "@tanstack/react-table";
+
+const table = useReactTable({
+  data,
+  columns,
+  getCoreRowModel: getCoreRowModel(),
+  getPaginationRowModel: getPaginationRowModel(),
+  getSortedRowModel: getSortedRowModel(),
+  getFilteredRowModel: getFilteredRowModel(),
+});
+```
+
+### Column Definitions
+
+```tsx
+const columns = [
+  {
+    accessorKey: "name",
+    header: "Name",
+    cell: (info) => info.getValue(),
+  },
+  {
+    accessorKey: "email",
+    header: "Email",
+    cell: (info) => info.getValue(),
+  },
+];
+```
+
+### Rendering
+
+```tsx
+<table>
+  <thead>
+    {table.getHeaderGroups().map((headerGroup) => (
+      <tr key={headerGroup.id}>
+        {headerGroup.headers.map((header) => (
+          <th key={header.id}>
+            {flexRender(header.column.columnDef.header, header.getContext())}
+          </th>
+        ))}
+      </tr>
+    ))}
+  </thead>
+  <tbody>
+    {table.getRowModel().rows.map((row) => (
+      <tr key={row.id}>
+        {row.getVisibleCells().map((cell) => (
+          <td key={cell.id}>
+            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+```
+
+---
+
+## TanStack Form
+
+### Basic Usage
+
+```tsx
+import { useForm } from "@tanstack/react-form";
+import { zodValidator } from "@tanstack/zod-form-adapter";
+import { z } from "zod";
+
+const formSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8),
+});
+
+const form = useForm({
+  defaultValues: {
+    email: "",
+    password: "",
+  },
+  onSubmit: async ({ value }) => {
+    await handleSubmit(value);
+  },
+  validatorAdapter: zodValidator(),
+});
+```
+
+### Field Definition
+
+```tsx
+<form.Field
+  name="email"
+  validators={{
+    onChange: formSchema.shape.email,
+  }}
+>
+  {(field) => (
+    <div>
+      <label htmlFor={field.name}>Email</label>
+      <input
+        id={field.name}
+        name={field.name}
+        value={field.state.value}
+        onBlur={field.handleBlur}
+        onChange={(e) => field.handleChange(e.target.value)}
+      />
+      {field.state.meta.errors && (
+        <span className="error">{field.state.meta.errors[0]}</span>
+      )}
+    </div>
+  )}
+</form.Field>
+```
+
+---
+
+## Best Practices
+
+### Query Organization
+
+1. **Create service files** for API calls (don't put fetch logic in components)
+2. **Use query keys consistently** across the application
+3. **Leverage query invalidation** instead of manual refetches when possible
+4. **Use optimistic updates** for better UX in mutations
+
+### Performance
+
+1. **Use `select` option** in useQuery to transform data
+2. **Enable `staleTime`** for data that doesn't change often
+3. **Use `placeholderData`** for instant loading states
+4. **Implement pagination/infinite scroll** for large datasets
+
+### Error Handling
+
+1. **Always handle error states** in queries and mutations
+2. **Use error boundaries** for critical queries
+3. **Provide meaningful error messages** to users
+4. **Implement retry logic** where appropriate
+
+### Type Safety
+
+1. **Define proper TypeScript types** for all data
+2. **Use Zod schemas** for validation and type inference
+3. **Leverage auto-generated route types**
+4. **Type query functions properly**
+
+---
+
+## Migration from Other Libraries
+
+### From React Router → TanStack Router
+
+- Replace `<Route>` with file-based routing
+- Replace `useParams()` with typed `useParams({ from: "..." })`
+- Replace `useLocation()` with `useSearch()` for query params
+- Use `<Link to="..." params={{}}/>` instead of string paths
+
+### From SWR/Apollo → TanStack Query
+
+- Replace `useSWR` with `useQuery`
+- Replace `mutate` with `useMutation`
+- Use `queryClient.invalidateQueries` instead of manual cache updates
+- Use query keys instead of URLs as cache keys
+
+### From Formik/React Hook Form → TanStack Form
+
+- Replace form libraries with `useForm` from TanStack Form
+- Use field-level validation with Zod
+- Leverage type inference from Zod schemas
+
+---
+
+## Common Patterns
+
+### Protected Routes
+
+```tsx
+// In route definition
+export const Route = createFileRoute("/protected")({
+  beforeLoad: ({ context }) => {
+    if (!context.auth.isAuthenticated) {
+      throw redirect({ to: "/login" });
+    }
+  },
+});
+```
+
+### Optimistic Updates
+
+```tsx
+const mutation = useMutation({
+  mutationFn: updateUser,
+  onMutate: async (newUser) => {
+    await queryClient.cancelQueries({ queryKey: ["users", newUser.id] });
+    const previousUser = queryClient.getQueryData(["users", newUser.id]);
+    queryClient.setQueryData(["users", newUser.id], newUser);
+    return { previousUser };
+  },
+  onError: (err, newUser, context) => {
+    queryClient.setQueryData(["users", newUser.id], context.previousUser);
+  },
+  onSettled: (newUser) => {
+    queryClient.invalidateQueries({ queryKey: ["users", newUser.id] });
+  },
+});
+```
+
+### Dependent Queries
+
+```tsx
+const { data: user } = useQuery({
+  queryKey: ["user", userId],
+  queryFn: () => UserService.getUser(userId),
+});
+
+const { data: posts } = useQuery({
+  queryKey: ["posts", user?.id],
+  queryFn: () => PostService.getPosts(user.id),
+  enabled: !!user?.id, // Only run when user is loaded
+});
+```
+
+---
+
+## Debugging
+
+- Use **React Query Devtools**: `import { ReactQueryDevtools } from "@tanstack/react-query-devtools"`
+- Use **TanStack Router Devtools**: `import { TanStackRouterDevtools } from "@tanstack/react-router-devtools"`
+- Check query state in devtools (stale, fresh, fetching, etc.)
+- Monitor network requests and cache updates
+
+---
+
+**Remember**: Always prefer TanStack libraries for routing, data fetching, tables, and forms. They provide better type safety, performance, and developer experience.

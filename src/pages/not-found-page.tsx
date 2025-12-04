@@ -2,7 +2,16 @@ import { Link } from "@tanstack/react-router";
 import { Badge } from "@ui/badge";
 import { Button } from "@ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
-import { ArrowLeft, Home, MapPin, Search } from "lucide-react";
+import {
+  ArrowLeft,
+  Backpack,
+  Briefcase,
+  Compass,
+  Home,
+  MessageCircle,
+  Truck,
+  Users,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const NotFoundPage: React.FC = () => {
@@ -12,64 +21,84 @@ const NotFoundPage: React.FC = () => {
     {
       title: t("nav.jobs", "Job Offers"),
       path: "/marketplace/jobs",
-      icon: <Search className="h-5 w-5" />,
+      icon: <Briefcase className="h-5 w-5" />,
       description: t("nav.jobsDesc", "Find travel jobs worldwide"),
     },
     {
       title: t("nav.vehicles", "Vehicles"),
       path: "/marketplace/vehicles",
-      icon: <MapPin className="h-5 w-5" />,
+      icon: <Truck className="h-5 w-5" />,
       description: t("nav.vehiclesDesc", "Buy and sell vehicles"),
     },
     {
       title: t("nav.community", "Community"),
       path: "/community",
-      icon: <Home className="h-5 w-5" />,
+      icon: <Users className="h-5 w-5" />,
       description: t("nav.communityDesc", "Connect with travelers"),
     },
   ];
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 px-4">
-      <div className="mx-auto max-w-2xl text-center">
-        {/* 404 Illustration */}
-        <div className="mb-8">
-          <div className="mb-4 font-bold text-9xl text-primary-600">404</div>
-          <div className="mb-4 text-6xl">🗺️</div>
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 px-4 py-12">
+      <div className="mx-auto max-w-3xl text-center">
+        {/* 404 Illustration with Animation */}
+        <div className="mb-8 animate-in fade-in zoom-in duration-500">
+          <div className="relative mb-6 inline-block">
+            {/* Backpacker Icon with Float Animation */}
+            <div className="relative mb-4">
+              <Backpack className="mx-auto h-24 w-24 animate-pulse text-primary-600" />
+              <Compass className="absolute -right-2 -top-2 h-12 w-12 animate-spin text-primary-400 [animation-duration:8s]" />
+            </div>
+            {/* 404 Number */}
+            <div className="mb-2 bg-gradient-to-r from-primary-600 to-teal-600 bg-clip-text font-bold text-8xl text-transparent md:text-9xl">
+              404
+            </div>
+          </div>
           <Badge className="text-sm" variant="secondary">
+            <Compass className="mr-1 inline h-3 w-3" />
             {t("error.pageNotFound", "Page Not Found")}
           </Badge>
         </div>
 
         {/* Error Message */}
-        <Card className="mb-8">
+        <Card className="mb-8 animate-in slide-in-from-bottom-4 border-2 duration-700 [animation-delay:200ms]">
           <CardHeader>
-            <CardTitle className="text-2xl">
+            <CardTitle className="text-2xl md:text-3xl">
               {t(
                 "error.404Title",
-                "Oops! This page seems to have wandered off"
+                "Oops! You've wandered off the beaten path"
               )}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-6 text-gray-600">
+            <p className="mb-6 text-base text-gray-600 md:text-lg">
               {t(
                 "error.404Message",
-                "The page you're looking for doesn't exist or has been moved. Don't worry, let's get you back on track!"
+                "Looks like this trail doesn't exist. Don't worry - every great adventure has a few detours! Let's get you back on track."
               )}
             </p>
 
             {/* Action Buttons */}
-            <div className="mb-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <Button asChild variant="default">
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
+              <Button
+                asChild
+                className="group shadow-md transition-all hover:shadow-lg"
+                size="lg"
+                variant="default"
+              >
                 <Link to="/">
-                  <Home className="mr-2 h-4 w-4" />
+                  <Home className="mr-2 h-4 w-4 transition-transform group-hover:scale-110" />
                   {t("error.goHome", "Go Home")}
                 </Link>
               </Button>
 
-              <Button onClick={() => window.history.back()} variant="outline">
-                <ArrowLeft className="mr-2 h-4 w-4" />
+              <Button
+                className="group shadow-md transition-all hover:shadow-lg"
+                onClick={() => window.history.back()}
+                size="lg"
+                variant="outline"
+              >
+                <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
                 {t("error.goBack", "Go Back")}
               </Button>
             </div>
@@ -77,31 +106,39 @@ const NotFoundPage: React.FC = () => {
         </Card>
 
         {/* Popular Pages */}
-        <Card>
+        <Card className="animate-in slide-in-from-bottom-4 border-2 duration-700 [animation-delay:400ms]">
           <CardHeader>
-            <CardTitle className="text-xl">
-              {t("error.popularPages", "Explore Popular Pages")}
+            <CardTitle className="flex items-center justify-center gap-2 text-xl">
+              <Compass className="h-5 w-5 text-primary-600" />
+              {t("error.popularPages", "Continue Your Journey")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {popularPages.map((page) => (
+              {popularPages.map((page, index) => (
                 <Link
-                  className="group block rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary-300 hover:bg-primary-50"
+                  className="group relative block overflow-hidden rounded-lg border-2 border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-primary-400 hover:bg-gradient-to-br hover:from-primary-50 hover:to-teal-50 hover:shadow-md"
                   key={page.path}
-                  to={page.path}
+                  style={{
+                    animationDelay: `${(index + 1) * 100}ms`,
+                  }}
                 >
-                  <div className="mb-2 flex items-center">
-                    <div className="mr-3 text-primary-600 transition-transform group-hover:scale-110">
-                      {page.icon}
-                    </div>
-                    <h3 className="font-semibold text-gray-900 group-hover:text-primary-700">
-                      {page.title}
-                    </h3>
+                  {/* Icon Circle */}
+                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 text-primary-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-600 group-hover:text-white">
+                    {page.icon}
                   </div>
-                  <p className="text-gray-600 text-sm group-hover:text-gray-700">
+                  {/* Title */}
+                  <h3 className="mb-2 font-bold text-gray-900 text-lg group-hover:text-primary-700">
+                    {page.title}
+                  </h3>
+                  {/* Description */}
+                  <p className="text-gray-600 text-sm leading-relaxed group-hover:text-gray-700">
                     {page.description}
                   </p>
+                  {/* Arrow indicator */}
+                  <div className="absolute bottom-4 right-4 translate-x-2 text-primary-400 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                    →
+                  </div>
                 </Link>
               ))}
             </div>
@@ -109,17 +146,26 @@ const NotFoundPage: React.FC = () => {
         </Card>
 
         {/* Help Section */}
-        <div className="mt-8 text-gray-500 text-sm">
-          <p>
-            {t("error.needHelp", "Need help?")}{" "}
-            <Link className="text-primary-600 hover:underline" to="/contact">
-              {t("error.contactSupport", "Contact Support")}
-            </Link>{" "}
-            |{" "}
-            <Link className="text-primary-600 hover:underline" to="/faq">
-              {t("nav.faq", "FAQ")}
-            </Link>
-          </p>
+        <div className="mt-8 animate-in fade-in duration-1000 [animation-delay:600ms]">
+          <div className="flex items-center justify-center gap-2 text-gray-500 text-sm">
+            <MessageCircle className="h-4 w-4" />
+            <p>
+              {t("error.needHelp", "Need help?")}{" "}
+              <Link
+                className="font-medium text-primary-600 transition-colors hover:text-primary-700 hover:underline"
+                to="/contact"
+              >
+                {t("error.contactSupport", "Contact Support")}
+              </Link>{" "}
+              <span className="text-gray-400">|</span>{" "}
+              <Link
+                className="font-medium text-primary-600 transition-colors hover:text-primary-700 hover:underline"
+                to="/faq"
+              >
+                {t("nav.faq", "FAQ")}
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

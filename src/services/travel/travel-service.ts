@@ -27,14 +27,19 @@ export const TravelService = {
     return data as TravelPlan[];
   },
 
-  async getPublicPlans(limitCount = 20): Promise<TravelPlan[]> {
+  async getPublicPlans(options?: {
+    limit?: number;
+    offset?: number;
+  }): Promise<TravelPlan[]> {
     try {
+      const { limit = 20, offset = 0 } = options || {};
+
       const { data, error } = await supabase
         .from("travel_plans")
         .select("*")
         .eq("visibility", "PUBLIC")
         .order("created_at", { ascending: false })
-        .limit(limitCount);
+        .range(offset, offset + limit - 1);
 
       if (error) {
         throw new Error(

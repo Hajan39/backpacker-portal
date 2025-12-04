@@ -234,6 +234,11 @@ const TravelPlanDetailPage: React.FC = () => {
                         void openOrStartConversation({
                           type: "USER",
                           participant_ids: [uid],
+                        }).then(async (convId) => {
+                          await navigate({
+                            to: "/me/messages",
+                            search: { convId },
+                          });
                         });
                       }}
                       variant="outline"

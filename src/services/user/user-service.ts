@@ -145,24 +145,55 @@ export const UserService = {
   },
 
   /**
-   * Get public user profiles
+   * Get public user profiles with pagination support
    * Používá helper funkci get_public_profiles vytvořenou v SQL
    */
-  async getPublicProfiles(limit = 20): Promise<UserProfile[]> {
+  async getPublicProfiles(options?: {
+    limit?: number;
+    offset?: number;
+  }): Promise<UserProfile[]> {
     try {
-      const { data: profiles, error } = await supabase.rpc(
-        "get_public_profiles",
-        {
-          result_limit: limit,
+      const { limit = 20, offset = 0 } = options || {};
+
+      // Try using RPC function first, fallback to direct query
+      try {
+        const { data: profiles, error } = await supabase.rpc(
+          "get_public_profiles",
+          {
+            result_limit: limit,
+          }
+        );
+
+        if (error) {
+          throw error;
         }
-      );
 
-      if (error) {
-        console.error("Error fetching public profiles:", error);
-        throw new Error(`Failed to fetch public profiles: ${error.message}`);
+        // Manual offset handling since RPC doesn't support it
+        return ((profiles as UserProfile[]) ?? []).slice(
+          offset,
+          offset + limit
+        );
+      } catch (rpcError) {
+        console.warn(
+          "RPC function not available, using direct query",
+          rpcError
+        );
+
+        // Fallback to direct query
+        const { data: profiles, error } = await supabase
+          .from("users")
+          .select("*")
+          .eq("is_visible_in_community", true)
+          .is("deleted_at", null)
+          .order("created_at", { ascending: false })
+          .range(offset, offset + limit - 1);
+
+        if (error) {
+          throw new Error(`Failed to fetch public profiles: ${error.message}`);
+        }
+
+        return (profiles as UserProfile[]) ?? [];
       }
-
-      return (profiles as UserProfile[]) ?? [];
     } catch (error) {
       console.error("Error fetching public profiles:", error);
       // If it's a network error, provide more context

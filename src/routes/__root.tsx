@@ -6,6 +6,7 @@ import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/router-devtools";
 import { Toaster } from "sonner";
 import CookieBanner from "../components/banners/cookie-banner";
+import { ConnectionStatusBanner } from "../components/common/connection-status-banner";
 import { ErrorBoundary } from "../components/common/error-boundary";
 import ScrollToTop from "../components/common/scroll-to-top";
 import Footer from "../components/layout/footer";
@@ -18,12 +19,36 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60 * 5, // 5 minutes
+      gcTime: 1000 * 60 * 10, // 10 minutes
       retry: (failureCount, error) => {
-        // Don't retry on 4xx errors
-        if (error instanceof Error && error.message.includes("4")) {
-          return false;
+        // Don't retry on 4xx client errors (bad request, auth, etc)
+        if (error instanceof Error) {
+          const message = error.message.toLowerCase();
+          if (
+            message.includes("400") ||
+            message.includes("401") ||
+            message.includes("403") ||
+            message.includes("404")
+          ) {
+            return false;
+          }
         }
+        // Retry up to 3 times with exponential backoff for network/server errors
         return failureCount < 3;
+      },
+      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 10_000),
+    },
+    mutations: {
+      retry: (failureCount, error) => {
+        // Don't retry mutations on client errors
+        if (error instanceof Error) {
+          const message = error.message.toLowerCase();
+          if (message.includes("4")) {
+            return false;
+          }
+        }
+        // Retry network errors only once for mutations
+        return failureCount < 1;
       },
     },
   },
@@ -38,6 +63,7 @@ export const Route = createRootRoute({
             <MessagesProvider>
               <AnalyticsProvider>
                 <ScrollToTop />
+                <ConnectionStatusBanner />
                 <div className="min-h-screen bg-linear-to-br from-gray-50 via-primary-50 to-teal-50">
                   <Header />
                   <main className="pb-20 md:pb-0">

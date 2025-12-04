@@ -26,7 +26,7 @@ export function ListingCard({
   const sale = listing.sale;
 
   return (
-    <div className="overflow-hidden rounded-lg bg-white shadow transition-shadow hover:shadow-lg">
+    <div className="overflow-hidden rounded-lg bg-white shadow transition-shadow hover:shadow-lg" data-testid="vehicle-card">
       {/* Image */}
       <Link
         className="block"

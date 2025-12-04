@@ -18,8 +18,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useMessages } from "@/contexts/messages/messages-context";
 import { JobsService } from "@/services/jobs/jobs-service";
-import { MessagesService } from "@/services/messages/messages-service";
 import { UserService } from "@/services/user/user-service";
 import type { Application, Job } from "@/types/jobs";
 import type { CreateConversationData } from "@/types/messages";
@@ -42,6 +42,7 @@ function getBadgeVariant(status: string | null): BadgeVariant {
 const JobDetailPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
+  const { openOrStartConversation } = useMessages();
   const { jobId } = useParams({ from: "/marketplace/jobs/$jobId" });
   const navigate = useNavigate();
   const [job, setJob] = useState<Job | null>(null);
@@ -255,20 +256,16 @@ const JobDetailPage: React.FC = () => {
                         };
                         
                         console.log("Attempting to create conversation with data:", data);
-                        const conv =
-                          await MessagesService.getOrCreateConversation(
-                            data,
-                            currentUser
-                          );
+                        const convId = await openOrStartConversation(data);
                         
-                        if (!conv || !conv.id) {
+                        if (!convId) {
                           throw new Error("Failed to create conversation - no ID returned");
                         }
                         
-                        console.log("Successfully created/found conversation with ID:", conv.id);
+                        console.log("Successfully created/found conversation with ID:", convId);
                         await navigate({
                           to: "/me/messages",
-                          search: { convId: conv.id },
+                          search: { convId },
                         });
                       } catch (err) {
                         console.error("Error starting conversation:", err);

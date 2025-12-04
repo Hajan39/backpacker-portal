@@ -22,6 +22,7 @@ import { Route as TravelLogsLogIdRouteImport } from './routes/travel-logs/$logId
 import { Route as MeSettingsRouteImport } from './routes/me/settings'
 import { Route as MeProfileRouteImport } from './routes/me/profile'
 import { Route as MeNotificationsRouteImport } from './routes/me/notifications'
+import { Route as MeMessagesRouteImport } from './routes/me/messages'
 import { Route as MeListingsRouteImport } from './routes/me/listings'
 import { Route as MeJobsRouteImport } from './routes/me/jobs'
 import { Route as MeApplicationsRouteImport } from './routes/me/applications'
@@ -30,14 +31,17 @@ import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
 import { Route as CommunityUidRouteImport } from './routes/community.$uid'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as MeTravelIndexRouteImport } from './routes/me/travel/index'
+import { Route as MeListingsIndexRouteImport } from './routes/me/listings/index'
 import { Route as MeJobsIndexRouteImport } from './routes/me/jobs/index'
 import { Route as MeTravelCreateRouteImport } from './routes/me/travel/create'
 import { Route as MeTravelIdRouteImport } from './routes/me/travel/$id'
+import { Route as MeListingsCreateRouteImport } from './routes/me/listings/create'
+import { Route as MeListingsIdRouteImport } from './routes/me/listings/$id'
+import { Route as MeJobsCreateRouteImport } from './routes/me/jobs/create'
 import { Route as MeJobsIdRouteImport } from './routes/me/jobs/$id'
 import { Route as MarketplaceListingsListingIdRouteImport } from './routes/marketplace/listings/$listingId'
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
 
-const UserRouteImport = createFileRoute('/user')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const IndexLazyRouteImport = createFileRoute('/')()
@@ -46,7 +50,6 @@ const MarketplaceIndexLazyRouteImport = createFileRoute('/marketplace/')()
 const UserTravelLogsLazyRouteImport = createFileRoute('/user/travel-logs')()
 const UserProfileLazyRouteImport = createFileRoute('/user/profile')()
 const TravelLogsCreateLazyRouteImport = createFileRoute('/travel-logs/create')()
-const MeMessagesLazyRouteImport = createFileRoute('/me/messages')()
 const LegalTermsOfServiceLazyRouteImport = createFileRoute(
   '/legal/terms-of-service',
 )()
@@ -57,21 +60,12 @@ const LegalCookiesLazyRouteImport = createFileRoute('/legal/cookies')()
 const InfoHelpLazyRouteImport = createFileRoute('/info/help')()
 const InfoContactLazyRouteImport = createFileRoute('/info/contact')()
 const InfoAboutLazyRouteImport = createFileRoute('/info/about')()
-const MeListingsIndexLazyRouteImport = createFileRoute('/me/listings/')()
 const MarketplaceListingsIndexLazyRouteImport = createFileRoute(
   '/marketplace/listings/',
 )()
 const MarketplaceJobsIndexLazyRouteImport =
   createFileRoute('/marketplace/jobs/')()
-const MeListingsCreateLazyRouteImport = createFileRoute('/me/listings/create')()
-const MeListingsIdLazyRouteImport = createFileRoute('/me/listings/$id')()
-const MeJobsCreateLazyRouteImport = createFileRoute('/me/jobs/create')()
 
-const UserRoute = UserRouteImport.update({
-  id: '/user',
-  path: '/user',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FaqLazyRoute = FaqLazyRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -140,11 +134,6 @@ const TravelLogsCreateLazyRoute = TravelLogsCreateLazyRouteImport.update({
 } as any).lazy(() =>
   import('./routes/travel-logs/create.lazy').then((d) => d.Route),
 )
-const MeMessagesLazyRoute = MeMessagesLazyRouteImport.update({
-  id: '/me/messages',
-  path: '/me/messages',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/me/messages.lazy').then((d) => d.Route))
 const LegalTermsOfServiceLazyRoute = LegalTermsOfServiceLazyRouteImport.update({
   id: '/legal/terms-of-service',
   path: '/legal/terms-of-service',
@@ -213,6 +202,11 @@ const MeNotificationsRoute = MeNotificationsRouteImport.update({
   path: '/me/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeMessagesRoute = MeMessagesRouteImport.update({
+  id: '/me/messages',
+  path: '/me/messages',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/me/messages.lazy').then((d) => d.Route))
 const MeListingsRoute = MeListingsRouteImport.update({
   id: '/me/listings',
   path: '/me/listings',
@@ -248,13 +242,6 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MeListingsIndexLazyRoute = MeListingsIndexLazyRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => MeListingsRoute,
-} as any).lazy(() =>
-  import('./routes/me/listings/index.lazy').then((d) => d.Route),
-)
 const MarketplaceListingsIndexLazyRoute =
   MarketplaceListingsIndexLazyRouteImport.update({
     id: '/',
@@ -276,32 +263,18 @@ const MeTravelIndexRoute = MeTravelIndexRouteImport.update({
   path: '/me/travel/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeListingsIndexRoute = MeListingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MeListingsRoute,
+} as any).lazy(() =>
+  import('./routes/me/listings/index.lazy').then((d) => d.Route),
+)
 const MeJobsIndexRoute = MeJobsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => MeJobsRoute,
 } as any)
-const MeListingsCreateLazyRoute = MeListingsCreateLazyRouteImport.update({
-  id: '/create',
-  path: '/create',
-  getParentRoute: () => MeListingsRoute,
-} as any).lazy(() =>
-  import('./routes/me/listings/create.lazy').then((d) => d.Route),
-)
-const MeListingsIdLazyRoute = MeListingsIdLazyRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => MeListingsRoute,
-} as any).lazy(() =>
-  import('./routes/me/listings/$id.lazy').then((d) => d.Route),
-)
-const MeJobsCreateLazyRoute = MeJobsCreateLazyRouteImport.update({
-  id: '/create',
-  path: '/create',
-  getParentRoute: () => MeJobsRoute,
-} as any).lazy(() =>
-  import('./routes/me/jobs/create.lazy').then((d) => d.Route),
-)
 const MeTravelCreateRoute = MeTravelCreateRouteImport.update({
   id: '/me/travel/create',
   path: '/me/travel/create',
@@ -312,6 +285,27 @@ const MeTravelIdRoute = MeTravelIdRouteImport.update({
   path: '/me/travel/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeListingsCreateRoute = MeListingsCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => MeListingsRoute,
+} as any).lazy(() =>
+  import('./routes/me/listings/create.lazy').then((d) => d.Route),
+)
+const MeListingsIdRoute = MeListingsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => MeListingsRoute,
+} as any).lazy(() =>
+  import('./routes/me/listings/$id.lazy').then((d) => d.Route),
+)
+const MeJobsCreateRoute = MeJobsCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => MeJobsRoute,
+} as any).lazy(() =>
+  import('./routes/me/jobs/create.lazy').then((d) => d.Route),
+)
 const MeJobsIdRoute = MeJobsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -343,6 +337,7 @@ export interface FileRoutesByFullPath {
   '/me/applications': typeof MeApplicationsRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
+  '/me/messages': typeof MeMessagesRoute
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
@@ -356,7 +351,6 @@ export interface FileRoutesByFullPath {
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
-  '/me/messages': typeof MeMessagesLazyRoute
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
@@ -366,16 +360,16 @@ export interface FileRoutesByFullPath {
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/jobs/$id': typeof MeJobsIdRoute
+  '/me/jobs/create': typeof MeJobsCreateRoute
+  '/me/listings/$id': typeof MeListingsIdRoute
+  '/me/listings/create': typeof MeListingsCreateRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
-  '/me/jobs/create': typeof MeJobsCreateLazyRoute
-  '/me/listings/$id': typeof MeListingsIdLazyRoute
-  '/me/listings/create': typeof MeListingsCreateLazyRoute
   '/me/jobs/': typeof MeJobsIndexRoute
+  '/me/listings/': typeof MeListingsIndexRoute
   '/me/travel': typeof MeTravelIndexRoute
   '/marketplace/jobs/': typeof MarketplaceJobsIndexLazyRoute
   '/marketplace/listings/': typeof MarketplaceListingsIndexLazyRoute
-  '/me/listings/': typeof MeListingsIndexLazyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
@@ -386,6 +380,7 @@ export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/community/$uid': typeof CommunityUidRoute
   '/me/applications': typeof MeApplicationsRoute
+  '/me/messages': typeof MeMessagesRoute
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
@@ -399,7 +394,6 @@ export interface FileRoutesByTo {
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
-  '/me/messages': typeof MeMessagesLazyRoute
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
@@ -409,16 +403,16 @@ export interface FileRoutesByTo {
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/jobs/$id': typeof MeJobsIdRoute
+  '/me/jobs/create': typeof MeJobsCreateRoute
+  '/me/listings/$id': typeof MeListingsIdRoute
+  '/me/listings/create': typeof MeListingsCreateRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
-  '/me/jobs/create': typeof MeJobsCreateLazyRoute
-  '/me/listings/$id': typeof MeListingsIdLazyRoute
-  '/me/listings/create': typeof MeListingsCreateLazyRoute
   '/me/jobs': typeof MeJobsIndexRoute
+  '/me/listings': typeof MeListingsIndexRoute
   '/me/travel': typeof MeTravelIndexRoute
   '/marketplace/jobs': typeof MarketplaceJobsIndexLazyRoute
   '/marketplace/listings': typeof MarketplaceListingsIndexLazyRoute
-  '/me/listings': typeof MeListingsIndexLazyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -435,12 +429,12 @@ export interface FileRoutesById {
   '/me/applications': typeof MeApplicationsRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
+  '/me/messages': typeof MeMessagesRoute
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
-  '/user': typeof UserRouteWithChildren
   '/user/_layout': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
@@ -449,7 +443,6 @@ export interface FileRoutesById {
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
-  '/me/messages': typeof MeMessagesLazyRoute
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
@@ -459,16 +452,16 @@ export interface FileRoutesById {
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/jobs/$id': typeof MeJobsIdRoute
+  '/me/jobs/create': typeof MeJobsCreateRoute
+  '/me/listings/$id': typeof MeListingsIdRoute
+  '/me/listings/create': typeof MeListingsCreateRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
-  '/me/jobs/create': typeof MeJobsCreateLazyRoute
-  '/me/listings/$id': typeof MeListingsIdLazyRoute
-  '/me/listings/create': typeof MeListingsCreateLazyRoute
   '/me/jobs/': typeof MeJobsIndexRoute
+  '/me/listings/': typeof MeListingsIndexRoute
   '/me/travel/': typeof MeTravelIndexRoute
   '/marketplace/jobs/': typeof MarketplaceJobsIndexLazyRoute
   '/marketplace/listings/': typeof MarketplaceListingsIndexLazyRoute
-  '/me/listings/': typeof MeListingsIndexLazyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -486,6 +479,7 @@ export interface FileRouteTypes {
     | '/me/applications'
     | '/me/jobs'
     | '/me/listings'
+    | '/me/messages'
     | '/me/notifications'
     | '/me/profile'
     | '/me/settings'
@@ -499,7 +493,6 @@ export interface FileRouteTypes {
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
-    | '/me/messages'
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
@@ -509,16 +502,16 @@ export interface FileRouteTypes {
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/jobs/$id'
-    | '/me/travel/$id'
-    | '/me/travel/create'
     | '/me/jobs/create'
     | '/me/listings/$id'
     | '/me/listings/create'
+    | '/me/travel/$id'
+    | '/me/travel/create'
     | '/me/jobs/'
+    | '/me/listings/'
     | '/me/travel'
     | '/marketplace/jobs/'
     | '/marketplace/listings/'
-    | '/me/listings/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -529,6 +522,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/community/$uid'
     | '/me/applications'
+    | '/me/messages'
     | '/me/notifications'
     | '/me/profile'
     | '/me/settings'
@@ -542,7 +536,6 @@ export interface FileRouteTypes {
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
-    | '/me/messages'
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
@@ -552,16 +545,16 @@ export interface FileRouteTypes {
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/jobs/$id'
-    | '/me/travel/$id'
-    | '/me/travel/create'
     | '/me/jobs/create'
     | '/me/listings/$id'
     | '/me/listings/create'
+    | '/me/travel/$id'
+    | '/me/travel/create'
     | '/me/jobs'
+    | '/me/listings'
     | '/me/travel'
     | '/marketplace/jobs'
     | '/marketplace/listings'
-    | '/me/listings'
   id:
     | '__root__'
     | '/'
@@ -577,12 +570,12 @@ export interface FileRouteTypes {
     | '/me/applications'
     | '/me/jobs'
     | '/me/listings'
+    | '/me/messages'
     | '/me/notifications'
     | '/me/profile'
     | '/me/settings'
     | '/travel-logs/$logId'
     | '/travel/$planId'
-    | '/user'
     | '/user/_layout'
     | '/users/$uid'
     | '/info/about'
@@ -591,7 +584,6 @@ export interface FileRouteTypes {
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
-    | '/me/messages'
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
@@ -601,16 +593,16 @@ export interface FileRouteTypes {
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/jobs/$id'
-    | '/me/travel/$id'
-    | '/me/travel/create'
     | '/me/jobs/create'
     | '/me/listings/$id'
     | '/me/listings/create'
+    | '/me/travel/$id'
+    | '/me/travel/create'
     | '/me/jobs/'
+    | '/me/listings/'
     | '/me/travel/'
     | '/marketplace/jobs/'
     | '/marketplace/listings/'
-    | '/me/listings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -624,12 +616,12 @@ export interface RootRouteChildren {
   MeApplicationsRoute: typeof MeApplicationsRoute
   MeJobsRoute: typeof MeJobsRouteWithChildren
   MeListingsRoute: typeof MeListingsRouteWithChildren
+  MeMessagesRoute: typeof MeMessagesRoute
   MeNotificationsRoute: typeof MeNotificationsRoute
   MeProfileRoute: typeof MeProfileRoute
   MeSettingsRoute: typeof MeSettingsRoute
   TravelLogsLogIdRoute: typeof TravelLogsLogIdRoute
   TravelPlanIdRoute: typeof TravelPlanIdRoute
-  UserRoute: typeof UserRouteWithChildren
   UsersUidRoute: typeof UsersUidRoute
   InfoAboutLazyRoute: typeof InfoAboutLazyRoute
   InfoContactLazyRoute: typeof InfoContactLazyRoute
@@ -637,7 +629,6 @@ export interface RootRouteChildren {
   LegalCookiesLazyRoute: typeof LegalCookiesLazyRoute
   LegalPrivacyPolicyLazyRoute: typeof LegalPrivacyPolicyLazyRoute
   LegalTermsOfServiceLazyRoute: typeof LegalTermsOfServiceLazyRoute
-  MeMessagesLazyRoute: typeof MeMessagesLazyRoute
   TravelLogsCreateLazyRoute: typeof TravelLogsCreateLazyRoute
   TravelIndexRoute: typeof TravelIndexRoute
   TravelLogsIndexLazyRoute: typeof TravelLogsIndexLazyRoute
@@ -648,13 +639,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/user': {
-      id: '/user'
-      path: '/user'
-      fullPath: '/user'
-      preLoaderRoute: typeof UserRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -739,13 +723,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelLogsCreateLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/me/messages': {
-      id: '/me/messages'
-      path: '/me/messages'
-      fullPath: '/me/messages'
-      preLoaderRoute: typeof MeMessagesLazyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/legal/terms-of-service': {
       id: '/legal/terms-of-service'
       path: '/legal/terms-of-service'
@@ -797,7 +774,7 @@ declare module '@tanstack/react-router' {
     }
     '/user/_layout': {
       id: '/user/_layout'
-      path: '/user'
+      path: ''
       fullPath: '/user'
       preLoaderRoute: typeof UserLayoutRouteImport
       parentRoute: typeof UserRoute
@@ -835,6 +812,13 @@ declare module '@tanstack/react-router' {
       path: '/me/notifications'
       fullPath: '/me/notifications'
       preLoaderRoute: typeof MeNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me/messages': {
+      id: '/me/messages'
+      path: '/me/messages'
+      fullPath: '/me/messages'
+      preLoaderRoute: typeof MeMessagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/me/listings': {
@@ -886,13 +870,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/me/listings/': {
-      id: '/me/listings/'
-      path: '/'
-      fullPath: '/me/listings/'
-      preLoaderRoute: typeof MeListingsIndexLazyRouteImport
-      parentRoute: typeof MeListingsRoute
-    }
     '/marketplace/listings/': {
       id: '/marketplace/listings/'
       path: '/'
@@ -914,32 +891,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MeTravelIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/me/listings/': {
+      id: '/me/listings/'
+      path: '/'
+      fullPath: '/me/listings/'
+      preLoaderRoute: typeof MeListingsIndexRouteImport
+      parentRoute: typeof MeListingsRoute
+    }
     '/me/jobs/': {
       id: '/me/jobs/'
       path: '/'
       fullPath: '/me/jobs/'
       preLoaderRoute: typeof MeJobsIndexRouteImport
-      parentRoute: typeof MeJobsRoute
-    }
-    '/me/listings/create': {
-      id: '/me/listings/create'
-      path: '/create'
-      fullPath: '/me/listings/create'
-      preLoaderRoute: typeof MeListingsCreateLazyRouteImport
-      parentRoute: typeof MeListingsRoute
-    }
-    '/me/listings/$id': {
-      id: '/me/listings/$id'
-      path: '/$id'
-      fullPath: '/me/listings/$id'
-      preLoaderRoute: typeof MeListingsIdLazyRouteImport
-      parentRoute: typeof MeListingsRoute
-    }
-    '/me/jobs/create': {
-      id: '/me/jobs/create'
-      path: '/create'
-      fullPath: '/me/jobs/create'
-      preLoaderRoute: typeof MeJobsCreateLazyRouteImport
       parentRoute: typeof MeJobsRoute
     }
     '/me/travel/create': {
@@ -955,6 +918,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/me/travel/$id'
       preLoaderRoute: typeof MeTravelIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/me/listings/create': {
+      id: '/me/listings/create'
+      path: '/create'
+      fullPath: '/me/listings/create'
+      preLoaderRoute: typeof MeListingsCreateRouteImport
+      parentRoute: typeof MeListingsRoute
+    }
+    '/me/listings/$id': {
+      id: '/me/listings/$id'
+      path: '/$id'
+      fullPath: '/me/listings/$id'
+      preLoaderRoute: typeof MeListingsIdRouteImport
+      parentRoute: typeof MeListingsRoute
+    }
+    '/me/jobs/create': {
+      id: '/me/jobs/create'
+      path: '/create'
+      fullPath: '/me/jobs/create'
+      preLoaderRoute: typeof MeJobsCreateRouteImport
+      parentRoute: typeof MeJobsRoute
     }
     '/me/jobs/$id': {
       id: '/me/jobs/$id'
@@ -1037,13 +1021,13 @@ const CommunityLazyRouteWithChildren = CommunityLazyRoute._addFileChildren(
 
 interface MeJobsRouteChildren {
   MeJobsIdRoute: typeof MeJobsIdRoute
-  MeJobsCreateLazyRoute: typeof MeJobsCreateLazyRoute
+  MeJobsCreateRoute: typeof MeJobsCreateRoute
   MeJobsIndexRoute: typeof MeJobsIndexRoute
 }
 
 const MeJobsRouteChildren: MeJobsRouteChildren = {
   MeJobsIdRoute: MeJobsIdRoute,
-  MeJobsCreateLazyRoute: MeJobsCreateLazyRoute,
+  MeJobsCreateRoute: MeJobsCreateRoute,
   MeJobsIndexRoute: MeJobsIndexRoute,
 }
 
@@ -1051,34 +1035,20 @@ const MeJobsRouteWithChildren =
   MeJobsRoute._addFileChildren(MeJobsRouteChildren)
 
 interface MeListingsRouteChildren {
-  MeListingsIdLazyRoute: typeof MeListingsIdLazyRoute
-  MeListingsCreateLazyRoute: typeof MeListingsCreateLazyRoute
-  MeListingsIndexLazyRoute: typeof MeListingsIndexLazyRoute
+  MeListingsIdRoute: typeof MeListingsIdRoute
+  MeListingsCreateRoute: typeof MeListingsCreateRoute
+  MeListingsIndexRoute: typeof MeListingsIndexRoute
 }
 
 const MeListingsRouteChildren: MeListingsRouteChildren = {
-  MeListingsIdLazyRoute: MeListingsIdLazyRoute,
-  MeListingsCreateLazyRoute: MeListingsCreateLazyRoute,
-  MeListingsIndexLazyRoute: MeListingsIndexLazyRoute,
+  MeListingsIdRoute: MeListingsIdRoute,
+  MeListingsCreateRoute: MeListingsCreateRoute,
+  MeListingsIndexRoute: MeListingsIndexRoute,
 }
 
 const MeListingsRouteWithChildren = MeListingsRoute._addFileChildren(
   MeListingsRouteChildren,
 )
-
-interface UserRouteChildren {
-  UserLayoutRoute: typeof UserLayoutRoute
-  UserProfileLazyRoute: typeof UserProfileLazyRoute
-  UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
-}
-
-const UserRouteChildren: UserRouteChildren = {
-  UserLayoutRoute: UserLayoutRoute,
-  UserProfileLazyRoute: UserProfileLazyRoute,
-  UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
-}
-
-const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
@@ -1091,12 +1061,12 @@ const rootRouteChildren: RootRouteChildren = {
   MeApplicationsRoute: MeApplicationsRoute,
   MeJobsRoute: MeJobsRouteWithChildren,
   MeListingsRoute: MeListingsRouteWithChildren,
+  MeMessagesRoute: MeMessagesRoute,
   MeNotificationsRoute: MeNotificationsRoute,
   MeProfileRoute: MeProfileRoute,
   MeSettingsRoute: MeSettingsRoute,
   TravelLogsLogIdRoute: TravelLogsLogIdRoute,
   TravelPlanIdRoute: TravelPlanIdRoute,
-  UserRoute: UserRouteWithChildren,
   UsersUidRoute: UsersUidRoute,
   InfoAboutLazyRoute: InfoAboutLazyRoute,
   InfoContactLazyRoute: InfoContactLazyRoute,
@@ -1104,7 +1074,6 @@ const rootRouteChildren: RootRouteChildren = {
   LegalCookiesLazyRoute: LegalCookiesLazyRoute,
   LegalPrivacyPolicyLazyRoute: LegalPrivacyPolicyLazyRoute,
   LegalTermsOfServiceLazyRoute: LegalTermsOfServiceLazyRoute,
-  MeMessagesLazyRoute: MeMessagesLazyRoute,
   TravelLogsCreateLazyRoute: TravelLogsCreateLazyRoute,
   TravelIndexRoute: TravelIndexRoute,
   TravelLogsIndexLazyRoute: TravelLogsIndexLazyRoute,

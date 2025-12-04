@@ -8,10 +8,15 @@ import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
+import {
+  InfiniteScrollContainer,
+  InfiniteScrollGrid,
+} from "@/components/common/infinite-scroll-container";
 import { ResultsGrid } from "@/components/common/results-grid";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelPageSEO } from "@/components/seo/seo-wrapper";
 import { TravelPlanCard } from "@/components/travel/travel-plan-card";
+import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import type { TravelPlan } from "@/types/travel";
 
 type TravelFilters = {
@@ -25,42 +30,54 @@ const TravelPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const navigate = useNavigate();
-  const [plans, setPlans] = useState<TravelPlan[]>([]);
   const [shared, setShared] = useState<TravelPlan[]>([]);
-  const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<TravelFilters>({});
   const [showFilters, setShowFilters] = useState(false);
 
+  // Use infinite query for public plans or user's plans
+  const {
+    data: allPlans,
+    isLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    loadMore,
+    isError,
+  } = useInfiniteQueryPagination({
+    queryKey: currentUser ? ["travel-plans", "my"] : ["travel-plans", "public"],
+    queryFn: async ({ offset, limit }) => {
+      if (currentUser) {
+        // For authenticated users, get their plans (no pagination on getMyPlans yet)
+        const plans = await TravelService.getMyPlans(currentUser);
+        return plans.slice(offset, offset + limit);
+      }
+      // For guests, use paginated public plans
+      return TravelService.getPublicPlans({ offset, limit });
+    },
+    pageSize: 12,
+  });
+
+  // Load shared plans separately (for authenticated users only)
   useEffect(() => {
-    const load = async () => {
-      setLoading(true);
-      try {
-        if (currentUser) {
-          const mine = await TravelService.getMyPlans(currentUser);
-          setPlans(mine);
+    const loadShared = async () => {
+      if (currentUser) {
+        try {
           const sharedWithMe = await TravelService.getSharedWithMe(currentUser);
           setShared(sharedWithMe);
-        } else {
-          const pub = await TravelService.getPublicPlans();
-          setPlans(pub);
+        } catch (error) {
+          console.error("Error loading shared plans:", error);
           setShared([]);
         }
-      } catch (error) {
-        console.error("Error loading travel plans:", error);
-        // Set empty arrays on error to prevent UI crashes
-        setPlans([]);
+      } else {
         setShared([]);
-      } finally {
-        setLoading(false);
       }
     };
-    void load();
+    void loadShared();
   }, [currentUser]);
 
   // Filter plans based on search and filters
   const filteredPlans = useMemo(() => {
-    return plans.filter((plan) => {
+    return allPlans.filter((plan) => {
       // Search filter
       if (searchQuery.trim()) {
         const searchLower = searchQuery.toLowerCase();
@@ -112,7 +129,7 @@ const TravelPage: React.FC = () => {
 
       return true;
     });
-  }, [plans, searchQuery, filters]);
+  }, [allPlans, searchQuery, filters]);
 
   const clearFilters = () => {
     setSearchQuery("");
@@ -148,7 +165,7 @@ const TravelPage: React.FC = () => {
         value: filters.destinations.join(", "),
         onRemove: () =>
           setFilters((prev) => {
-            const { destinations: _destinations, ...rest } = prev;
+            const { destinations: _omittedDestinations, ...rest } = prev;
             return rest;
           }),
       });
@@ -160,7 +177,7 @@ const TravelPage: React.FC = () => {
         value: new Date(filters.start_date).toLocaleDateString(),
         onRemove: () =>
           setFilters((prev) => {
-            const { start_date: _start_date, ...rest } = prev;
+            const { start_date: _omittedStartDate, ...rest } = prev;
             return rest;
           }),
       });
@@ -172,7 +189,7 @@ const TravelPage: React.FC = () => {
         value: new Date(filters.end_date).toLocaleDateString(),
         onRemove: () =>
           setFilters((prev) => {
-            const { end_date: _end_date, ...rest } = prev;
+            const { end_date: _omittedEndDate, ...rest } = prev;
             return rest;
           }),
       });
@@ -187,7 +204,7 @@ const TravelPage: React.FC = () => {
             : t("travel.visibility.private", "Private"),
         onRemove: () =>
           setFilters((prev) => {
-            const { visibility: _visibility, ...rest } = prev;
+            const { visibility: _omittedVisibility, ...rest } = prev;
             return rest;
           }),
       });
@@ -322,7 +339,7 @@ const TravelPage: React.FC = () => {
             animationClass: "animate-float-slow",
           },
         ]}
-        loading={loading}
+        loading={isLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
         onToggleFilters={() => setShowFilters(!showFilters)}
@@ -339,12 +356,25 @@ const TravelPage: React.FC = () => {
         title={t("travel.title", "Travel Planning")}
         useHeroMode={true}
         usePageLayout={false}
+        error={isError ? t("common.error", "Something went wrong") : undefined}
       >
-        <ResultsGrid>
+        <InfiniteScrollContainer
+          hasMore={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          isLoading={isLoading}
+          onLoadMore={loadMore}
+          endMessage={
+            <div className="text-center text-gray-500 text-sm">
+              {t("travel.endOfList", "You've seen all travel plans")}
+            </div>
+          }
+        >
           {filteredPlans.length > 0 ? (
-            filteredPlans.map((plan) => (
-              <TravelPlanCard key={plan.id} plan={plan} />
-            ))
+            <InfiniteScrollGrid>
+              {filteredPlans.map((plan) => (
+                <TravelPlanCard key={plan.id} plan={plan} />
+              ))}
+            </InfiniteScrollGrid>
           ) : (
             <EmptyState
               description={t(
@@ -355,7 +385,7 @@ const TravelPage: React.FC = () => {
               title={t("travel.noResults.title", "No travel plans found")}
             />
           )}
-        </ResultsGrid>
+        </InfiniteScrollContainer>
 
         {/* Shared Plans Section */}
         {currentUser && shared.length > 0 && (

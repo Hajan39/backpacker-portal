@@ -32,6 +32,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
             className={`rounded px-3 py-2 text-sm ${
               isMine ? "bg-primary-600 text-white" : "bg-gray-100 text-gray-900"
             }`}
+            data-testid="message"
           >
             <div className="wrap-break-word whitespace-pre-wrap">
               {message.text}

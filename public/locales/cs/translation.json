@@ -252,6 +252,7 @@
     "adding": "Přidávání...",
     "all": "Vše",
     "back": "Zpět",
+    "backOnline": "Připojení obnoveno",
     "cancel": "Zrušit",
     "delete": "Smazat",
     "edit": "Upravit",
@@ -275,7 +276,9 @@
       "title": "Notifikace"
     },
     "notProvided": "Neuvedeno",
+    "offline": "Žádné připojení k internetu",
     "optional": "volitelné",
+    "submitting": "Odesílání...",
     "remove": "Odebrat",
     "retry": "Zkusit znovu",
     "save": "Uložit",
@@ -289,6 +292,7 @@
   },
   "community": {
     "description": "Propojte se s dalšími backpackery",
+    "endOfList": "Viděl jsi všechny cestovatele v komunitě",
     "filters": {
       "languages": "Jazyky",
       "location": "Lokace"
@@ -489,6 +493,8 @@
     }
   },
   "error": {
+    "404Message": "Vypadá to, že tato cesta neexistuje. Nevadí - každé dobrodružství má pár zajížděk! Vrátíme tě zpět na správnou cestu.",
+    "404Title": "Ups! Zabloudil jsi mimo vyšlapané stezky",
     "boundary": {
       "detailsTitle": "Detaily chyby (vývoj)",
       "errorLabel": "Chyba",
@@ -498,6 +504,12 @@
       "title": "Jejda! Něco se pokazilo",
       "tryAgainButton": "Zkusit znovu"
     },
+    "contactSupport": "Kontaktovat podporu",
+    "goBack": "Zpět",
+    "goHome": "Domů",
+    "needHelp": "Potřebuješ pomoc?",
+    "pageNotFound": "Stránka nenalezena",
+    "popularPages": "Pokračuj v cestě",
     "somethingWentWrong": "Něco se pokazilo"
   },
   "faq": {
@@ -1230,6 +1242,7 @@
       "shortTerm": "Krátkodobé"
     },
     "edit": "Upravit nabídku",
+    "endOfList": "Viděl jsi všechny dostupné práce",
     "error": {
       "backToList": "Zpět na práce",
       "loadFailed": "Nepodařilo se načíst detaily práce",
@@ -1391,6 +1404,7 @@
     "deleteConfirm": "Smazat inzerát",
     "deleteConfirmDesc": "Opravdu chcete smazat tento inzerát? Tuto akci nelze vrátit zpět.",
     "description": "Procházejte vozidla, vybavení a zařízení na prodej",
+    "endOfList": "Viděl jsi všechny dostupné inzeráty",
     "detail": {
       "backToListings": "Zpět na inzeráty",
       "contactSeller": "Kontaktovat prodávajícího",
@@ -1411,7 +1425,13 @@
       "seller": "Prodávající",
       "vehicleDetails": "Detaily vozidla",
       "vin": "VIN",
-      "year": "Rok"
+      "year": "Rok",
+      "yourOffer": "Vaše nabídka",
+      "offeredOn": "Nabídnuto dne",
+      "updateOffer": "Upravit nabídku",
+      "offerRejected": "Vaše nabídka byla odmítnuta",
+      "rejectedOffer": "Nabídnuto",
+      "makeNewOffer": "Podat novou nabídku"
     },
     "makeOffer": "Nabídnout cenu",
     "makeOfferDescription": "Odešlete svou nabídku prodávajícímu. Ten bude upozorněn a může ji přijmout nebo odmítnout.",
@@ -1419,6 +1439,10 @@
     "yourOffer": "Vaše nabídka",
     "difference": "Rozdíl",
     "message": "Zpráva",
+    "offerSuccess": "Nabídka byla úspěšně odeslána!",
+    "offerSuccessDescription": "Prodávající byl upozorněn na vaši nabídku.",
+    "offerError": "Nepodařilo se odeslat nabídku",
+    "submitOffer": "Odeslat nabídku",
     "messagePlaceholder": "Přidejte zprávu pro prodávajícího (volitelné)",
     "submitOffer": "Odeslat nabídku",
     "filters": {
@@ -1476,7 +1500,23 @@
     },
     "offers": {
       "empty": "Zatím žádné nabídky",
-      "title": "Nabídky od kupujících"
+      "title": "Nabídky od kupujících",
+      "myEmpty": "Zatím jste neudělali žádné nabídky",
+      "unknownListing": "Neznámý inzerát",
+      "sellerLabel": "Prodávající",
+      "offeredOn": "Nabídnuto dne",
+      "yourMessage": "Vaše zpráva",
+      "viewListing": "Zobrazit inzerát",
+      "status": {
+        "pending": "Čeká",
+        "accepted": "Přijato",
+        "rejected": "Odmítnuto",
+        "withdrawn": "Staženo"
+      }
+    },
+    "tabs": {
+      "myListings": "Moje inzeráty",
+      "myOffers": "Moje nabídky"
     },
     "results": "Zobrazuji {{count}} inzerátů",
     "search": {
@@ -1501,6 +1541,12 @@
     "selectCountryFirst": "Nejprve vyberte zemi",
     "selectCountryThenCity": "Vyberte zemi, poté město",
     "selectPlaceholder": "Vyberte lokaci"
+  },
+  "notifications": {
+    "offers": {
+      "title": "Nová aktivita nabídek",
+      "message": "Máte {{count}} nepřečtených nabídek"
+    }
   },
   "marketplace": {
     "browse": "Procházet",
@@ -1548,6 +1594,7 @@
     "inputPlaceholder": "Napište zprávu...",
     "loading": "Načítání...",
     "noConversations": "Zatím žádné konverzace.",
+    "noMessages": "Zatím žádné zprávy.",
     "noConversationsFiltered": "Žádné konverzace tohoto typu.",
     "noMessages": "Zatím žádné zprávy.",
     "pickConversation": "Vyberte konverzaci pro zahájení chatu.",
@@ -1562,6 +1609,15 @@
     },
     "subtitle": "Zůstaňte v kontaktu s ostatními cestovateli",
     "title": "Zprávy"
+  },
+  "nav": {
+    "community": "Komunita",
+    "communityDesc": "Spoj se s cestovateli",
+    "faq": "FAQ",
+    "jobs": "Pracovní nabídky",
+    "jobsDesc": "Najdi práci po celém světě",
+    "vehicles": "Vozidla",
+    "vehiclesDesc": "Kup a prodej vozidla"
   },
   "navigation": {
     "about": "O nás",
@@ -1948,6 +2004,7 @@
     },
     "createNew": "Vytvořit plán",
     "description": "Plánujte své backpackerské dobrodružství a spojte se s dalšími cestovateli",
+    "endOfList": "Viděl jsi všechny cestovní plány",
     "filters": {
       "destinations": "Destinace",
       "endDate": "Datum konce",

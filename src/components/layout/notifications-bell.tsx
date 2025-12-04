@@ -7,6 +7,7 @@ import {
   markTransferNotificationAsRead,
 } from "@/services/listings/listings-service";
 import type { ListingTransferNotification } from "@/types/listings";
+import { useOfferNotifications } from "@/hooks/use-offer-notifications";
 import { showError } from "@/utils/toast";
 
 type NotificationsBellProps = {
@@ -20,8 +21,10 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<ListingTransferNotification[]>([]);
   const bellRef = useRef<HTMLDivElement>(null);
+  const { totalUnread: offerUnreadCount } = useOfferNotifications();
 
-  const unreadCount = items.filter((n) => !n.read).length;
+  const transferUnreadCount = items.filter((n) => !n.read).length;
+  const unreadCount = transferUnreadCount + offerUnreadCount;
 
   const load = useCallback(async () => {
     if (!currentUser) {
@@ -140,7 +143,48 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
             </div>
           </div>
           <div className="max-h-96 overflow-auto">
-            {items.length === 0 && (
+            {/* Offer Notifications Section */}
+            {offerUnreadCount > 0 && (
+              <div className="border-b border-gray-200 px-4 py-3">
+                <a
+                  className="group flex w-full items-center justify-between text-left transition-colors hover:bg-gray-50"
+                  href="/me/listings?tab=offers"
+                  onClick={() => setOpen(false)}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="inline-block h-2 w-2 rounded-full bg-orange-500" />
+                    <div>
+                      <span className="font-medium text-gray-900 text-sm">
+                        {t("notifications.offers.title", "New offer activity")}
+                      </span>
+                      <p className="text-gray-600 text-xs">
+                        {t(
+                          "notifications.offers.message",
+                          "You have {{count}} unread offer(s)",
+                          { count: offerUnreadCount }
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                  <svg
+                    className="h-4 w-4 text-gray-400 transition-transform group-hover:translate-x-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M9 5l7 7-7 7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                    />
+                  </svg>
+                </a>
+              </div>
+            )}
+
+            {/* Transfer Notifications */}
+            {items.length === 0 && offerUnreadCount === 0 && (
               <div className="px-4 py-6 text-center text-gray-500 text-sm">
                 {t("common.notifications.noNotifications", "No notifications")}
               </div>

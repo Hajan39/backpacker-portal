@@ -2,7 +2,6 @@ import { MainPageLayout } from "@components/layouts/main-page-layout";
 import { useAuth } from "@contexts/auth/auth-context";
 import { JobCard } from "@jobs/job-card";
 import { JobsService } from "@services/jobs/jobs-service";
-import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Briefcase, DollarSign, MapPin, Users } from "lucide-react";
 import type React from "react";
@@ -12,11 +11,24 @@ import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
+import {
+  InfiniteScrollContainer,
+  InfiniteScrollList,
+} from "@/components/common/infinite-scroll-container";
+import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canInteract } from "@/utils/auth-utils";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
 import type { JobFilters } from "../../types/jobs";
 
-const JobOffersPage: React.FC = () => {
+/**
+ * Jobs Page with Infinite Scroll using TanStack Query
+ * 
+ * This is an example implementation showing how to use:
+ * - useInfiniteQueryPagination hook
+ * - InfiniteScrollContainer component
+ * - TanStack Query for server state management
+ */
+const JobOffersPageInfinite: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
@@ -29,19 +41,26 @@ const JobOffersPage: React.FC = () => {
   // Check if user can interact with jobs
   const canInteractWithJobs = canInteract(currentUser);
 
+  // Use infinite query pagination hook
   const {
-    data: jobs = [],
-    isLoading: jobsLoading,
+    data: jobs,
+    isLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    loadMore,
     isError,
     error,
-    refetch,
-  } = useQuery({
-    queryKey: ["jobs", filters, appliedQuery],
-    queryFn: () =>
+  } = useInfiniteQueryPagination({
+    queryKey: ["jobs-infinite"],
+    queryFn: ({ offset, limit }) =>
       JobsService.getAllJobs({
         ...filters,
         title: appliedQuery || undefined,
+        offset,
+        limit,
       }),
+    pageSize: 20,
+    filters: { ...filters, title: appliedQuery },
   });
 
   const handleSearch = () => {
@@ -51,7 +70,6 @@ const JobOffersPage: React.FC = () => {
 
   const handleCreateJob = () => {
     if (!canInteractWithJobs) {
-      // Show login prompt for unauthenticated users
       navigate({ to: "/" });
       return;
     }
@@ -92,7 +110,7 @@ const JobOffersPage: React.FC = () => {
         value: filters.location,
         onRemove: () =>
           setFilters((prev) => {
-            const { location, ...rest } = prev;
+            const { location: _location, ...rest } = prev;
             return rest;
           }),
       });
@@ -104,7 +122,7 @@ const JobOffersPage: React.FC = () => {
         value: filters.category,
         onRemove: () =>
           setFilters((prev) => {
-            const { category, ...rest } = prev;
+            const { category: _category, ...rest } = prev;
             return rest;
           }),
       });
@@ -121,7 +139,7 @@ const JobOffersPage: React.FC = () => {
         value: durationLabels[filters.duration] || filters.duration,
         onRemove: () =>
           setFilters((prev) => {
-            const { duration, ...rest } = prev;
+            const { duration: _duration, ...rest } = prev;
             return rest;
           }),
       });
@@ -230,7 +248,7 @@ const JobOffersPage: React.FC = () => {
             animationClass: "animate-float-slow",
           },
         ]}
-        loading={jobsLoading}
+        loading={isLoading}
         onClearFilters={clearFilters}
         onSearchChange={(value: string) => setSearchQuery(value)}
         onSearchKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) =>
@@ -248,16 +266,28 @@ const JobOffersPage: React.FC = () => {
         useHeroMode={true}
         usePageLayout={false}
       >
-        <div className="space-y-2">
+        <InfiniteScrollContainer
+          hasMore={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          isLoading={isLoading}
+          onLoadMore={loadMore}
+          endMessage={
+            <div className="text-center text-gray-500 text-sm">
+              {t("jobs.endOfList", "You've seen all available jobs")}
+            </div>
+          }
+        >
           {jobs.length > 0 ? (
-            jobs.map((job) => (
-              <JobCard
-                canInteract={canInteractWithJobs}
-                job={job}
-                key={job.id}
-                onViewDetails={handleJobDetails}
-              />
-            ))
+            <InfiniteScrollList>
+              {jobs.map((job) => (
+                <JobCard
+                  canInteract={canInteractWithJobs}
+                  job={job}
+                  key={job.id}
+                  onViewDetails={handleJobDetails}
+                />
+              ))}
+            </InfiniteScrollList>
           ) : (
             <EmptyState
               action={
@@ -279,23 +309,11 @@ const JobOffersPage: React.FC = () => {
               title={t("jobs.noResults.title", "No job offers found")}
             />
           )}
-        </div>
-
-        {/* Refresh button for when there are results */}
-        {jobs.length > 0 && (
-          <div className="mt-8 text-center">
-            <button
-              className="text-primary-600 text-sm underline"
-              onClick={() => refetch()}
-              type="button"
-            >
-              {t("common.refresh", "Refresh")}
-            </button>
-          </div>
-        )}
+        </InfiniteScrollContainer>
       </MainPageLayout>
     </JobsPageSEO>
   );
 };
 
-export default JobOffersPage;
+export default JobOffersPageInfinite;
+

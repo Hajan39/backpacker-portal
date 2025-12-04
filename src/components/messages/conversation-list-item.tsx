@@ -24,6 +24,7 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
         ? "border-primary-300 bg-primary-50"
         : "border-gray-200 hover:bg-gray-50"
     }`}
+    data-testid="conversation"
     onClick={onClick}
     type="button"
   >
