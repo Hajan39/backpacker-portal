@@ -267,15 +267,15 @@ const JobOffersPageInfinite: React.FC = () => {
         usePageLayout={false}
       >
         <InfiniteScrollContainer
-          hasMore={hasNextPage}
-          isFetchingNextPage={isFetchingNextPage}
-          isLoading={isLoading}
-          onLoadMore={loadMore}
           endMessage={
             <div className="text-center text-gray-500 text-sm">
               {t("jobs.endOfList", "You've seen all available jobs")}
             </div>
           }
+          hasMore={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          isLoading={isLoading}
+          onLoadMore={loadMore}
         >
           {jobs.length > 0 ? (
             <InfiniteScrollList>

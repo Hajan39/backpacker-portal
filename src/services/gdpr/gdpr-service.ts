@@ -130,9 +130,6 @@ export class GDPRService {
         allow_cookies: consents.essential,
         last_updated: null,
       });
-
-      // Keep localStorage as backup
-      console.log("Migrated cookie consents to database for user:", userId);
     } catch (error) {
       console.error("Failed to migrate consents:", error);
     }

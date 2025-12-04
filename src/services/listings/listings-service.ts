@@ -1037,15 +1037,24 @@ export async function getUnreadOffersCountAsBuyer(
 export async function getUnreadOffersCountAsSeller(
   sellerId: string
 ): Promise<number> {
+  // First, get the seller's listing IDs
+  const { data: listingsData, error: listingsError } = await supabase
+    .from("listings")
+    .select("id")
+    .eq("owner_id", sellerId);
+
+  if (listingsError || !listingsData || listingsData.length === 0) {
+    return 0;
+  }
+
+  const listingIds = listingsData.map((l) => l.id);
+
   const { count, error } = await supabase
     .from("listing_offers")
     .select("listing_id", { count: "exact", head: true })
     .eq("read_by_seller", false)
     .eq("status", "pending")
-    .in(
-      "listing_id",
-      supabase.from("listings").select("id").eq("owner_id", sellerId)
-    );
+    .in("listing_id", listingIds);
 
   if (error) {
     console.error("Failed to fetch unread seller offers count:", error);

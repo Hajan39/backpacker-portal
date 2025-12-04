@@ -20,6 +20,7 @@ import {
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useMessages } from "@/contexts/messages/messages-context";
 import { JobsService } from "@/services/jobs/jobs-service";
+import { MessagesService } from "@/services/messages/messages-service";
 import { UserService } from "@/services/user/user-service";
 import type { Application, Job } from "@/types/jobs";
 import type { CreateConversationData } from "@/types/messages";
@@ -254,22 +255,33 @@ const JobDetailPage: React.FC = () => {
                           topic_ref_id: job.id,
                           participant_ids: [job.author_id],
                         };
-                        
-                        console.log("Attempting to create conversation with data:", data);
+
+                        console.log(
+                          "Attempting to create conversation with data:",
+                          data
+                        );
                         const convId = await openOrStartConversation(data);
-                        
+
                         if (!convId) {
-                          throw new Error("Failed to create conversation - no ID returned");
+                          throw new Error(
+                            "Failed to create conversation - no ID returned"
+                          );
                         }
-                        
-                        console.log("Successfully created/found conversation with ID:", convId);
+
+                        console.log(
+                          "Successfully created/found conversation with ID:",
+                          convId
+                        );
                         await navigate({
                           to: "/me/messages",
                           search: { convId },
                         });
                       } catch (err) {
                         console.error("Error starting conversation:", err);
-                        const errorMessage = err instanceof Error ? err.message : "Failed to start conversation";
+                        const errorMessage =
+                          err instanceof Error
+                            ? err.message
+                            : "Failed to start conversation";
                         alert(t("common.error") + ": " + errorMessage);
                       } finally {
                         setMessagingLoading(false);
@@ -441,26 +453,37 @@ const JobDetailPage: React.FC = () => {
                         topic_ref_id: job.id,
                         participant_ids: [job.author_id],
                       };
-                      
-                      console.log("Attempting to create conversation with data:", data);
+
+                      console.log(
+                        "Attempting to create conversation with data:",
+                        data
+                      );
                       const conv =
                         await MessagesService.getOrCreateConversation(
                           data,
                           currentUser
                         );
-                      
-                      if (!conv || !conv.id) {
-                        throw new Error("Failed to create conversation - no ID returned");
+
+                      if (!(conv && conv.id)) {
+                        throw new Error(
+                          "Failed to create conversation - no ID returned"
+                        );
                       }
-                      
-                      console.log("Successfully created/found conversation with ID:", conv.id);
+
+                      console.log(
+                        "Successfully created/found conversation with ID:",
+                        conv.id
+                      );
                       await navigate({
                         to: "/me/messages",
                         search: { convId: conv.id },
                       });
                     } catch (err) {
                       console.error("Error starting conversation:", err);
-                      const errorMessage = err instanceof Error ? err.message : "Failed to start conversation";
+                      const errorMessage =
+                        err instanceof Error
+                          ? err.message
+                          : "Failed to start conversation";
                       alert(t("common.error") + ": " + errorMessage);
                     } finally {
                       setMessagingLoading(false);

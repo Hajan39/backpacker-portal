@@ -493,7 +493,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                   field.state.value.map((language: string, index: number) => (
                     <div
                       className="flex items-center space-x-2"
-                      key={`lang-${index}`}
+                      key={language || `lang-empty-${index}`}
                     >
                       <div className="flex-1">
                         <form.AppField name="languages">
@@ -562,7 +562,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                   field.state.value.map((interest: string, index: number) => (
                     <div
                       className="flex items-center space-x-2"
-                      key={`interest-${index}`}
+                      key={interest || `interest-empty-${index}`}
                     >
                       <div className="flex-1">
                         <form.AppField name="interests">

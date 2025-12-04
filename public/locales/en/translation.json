@@ -1231,7 +1231,6 @@
     "offerError": "Failed to create offer",
     "submitOffer": "Submit Offer",
     "messagePlaceholder": "Add a message to the seller (optional)",
-    "submitOffer": "Submit Offer",
     "filters": {
       "category": "Category",
       "condition": "Condition",
@@ -1383,7 +1382,6 @@
     "noConversations": "No conversations yet.",
     "noMessages": "No messages yet.",
     "noConversationsFiltered": "No conversations of this type.",
-    "noMessages": "No messages yet.",
     "pickConversation": "Select a conversation to start chatting.",
     "restriction": {
       "message": "You need to be logged in to access messages",

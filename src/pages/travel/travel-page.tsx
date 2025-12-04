@@ -315,6 +315,7 @@ const TravelPage: React.FC = () => {
           "travel.description",
           "Plan your backpacking adventures and connect with fellow travelers"
         )}
+        error={isError ? t("common.error", "Something went wrong") : undefined}
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
         heroAnimatedIcons={[
@@ -356,18 +357,17 @@ const TravelPage: React.FC = () => {
         title={t("travel.title", "Travel Planning")}
         useHeroMode={true}
         usePageLayout={false}
-        error={isError ? t("common.error", "Something went wrong") : undefined}
       >
         <InfiniteScrollContainer
-          hasMore={hasNextPage}
-          isFetchingNextPage={isFetchingNextPage}
-          isLoading={isLoading}
-          onLoadMore={loadMore}
           endMessage={
             <div className="text-center text-gray-500 text-sm">
               {t("travel.endOfList", "You've seen all travel plans")}
             </div>
           }
+          hasMore={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          isLoading={isLoading}
+          onLoadMore={loadMore}
         >
           {filteredPlans.length > 0 ? (
             <InfiniteScrollGrid>

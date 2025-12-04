@@ -10,11 +10,13 @@ import {
 } from "@ui/card";
 import { ConfirmDialog } from "@ui/confirm-dialog";
 import { Check, User, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "@/contexts/auth/auth-context";
 import {
   acceptOffer,
   getListingOffers,
+  markOfferAsReadBySeller,
   rejectOffer,
 } from "@/services/listings/listings-service";
 import type { ListingOffer } from "@/types/listings";
@@ -36,14 +38,18 @@ export function OffersList({
   const [confirmAccept, setConfirmAccept] = useState<string | null>(null);
   const [confirmReject, setConfirmReject] = useState<string | null>(null);
 
-  const { data: offers, isLoading, refetch } = useQuery({
+  const {
+    data: offers,
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["offers", listingId],
     queryFn: () => getListingOffers(listingId),
   });
 
   // Mark all pending offers as read when seller views them
   useEffect(() => {
-    if (!offers || !currentUser || offers.length === 0) {
+    if (!(offers && currentUser) || offers.length === 0) {
       return;
     }
 

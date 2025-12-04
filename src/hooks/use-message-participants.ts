@@ -60,4 +60,3 @@ export function useMessageParticipants(
 
   return participants;
 }
-

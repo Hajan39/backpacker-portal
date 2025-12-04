@@ -184,8 +184,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
         <form.SubmitButton
           className="w-full"
-          loading={loading}
           data-testid="login-submit"
+          loading={loading}
         >
           {t("auth.signIn")}
         </form.SubmitButton>
@@ -215,8 +215,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
       <form.CancelButton
         className="w-full"
-        onClick={handleGoogleSignIn}
         data-testid="google-signin"
+        onClick={handleGoogleSignIn}
       >
         <Chrome className="mr-2 h-5 w-5" />
         {t("auth.signInWithGoogle")}

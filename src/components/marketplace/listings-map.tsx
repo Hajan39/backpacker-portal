@@ -9,11 +9,11 @@ import iconRetina from "leaflet/dist/images/marker-icon-2x.png";
 import iconShadow from "leaflet/dist/images/marker-shadow.png";
 import { MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { PriceDisplay } from "@/components/common/price-display";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ListingWithDetails } from "@/types/listings";
 import type { CurrencyCode } from "@/utils/currency";
-import { PriceDisplay } from "@/components/common/price-display";
 
 const DefaultIcon = L.icon({
   iconUrl: icon,

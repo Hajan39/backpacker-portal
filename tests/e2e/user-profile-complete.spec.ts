@@ -40,7 +40,9 @@ test.describe("User Profile - Vlastní profil", () => {
     await page.waitForTimeout(2000);
 
     // Hledat avatar nebo profile photo
-    const avatar = page.locator('[data-testid="avatar"], [data-testid="profile-photo"], img[alt*="profile"]');
+    const avatar = page.locator(
+      '[data-testid="avatar"], [data-testid="profile-photo"], img[alt*="profile"]'
+    );
 
     if ((await avatar.count()) > 0) {
       await expect(avatar.first()).toBeVisible();
@@ -52,7 +54,9 @@ test.describe("User Profile - Vlastní profil", () => {
     await page.waitForTimeout(2000);
 
     // Display name by mělo být v heading nebo prominentním místě
-    const displayName = page.locator('[data-testid="display-name"], h1, h2').first();
+    const displayName = page
+      .locator('[data-testid="display-name"], h1, h2')
+      .first();
     await expect(displayName).toBeVisible({ timeout: 10_000 });
 
     const nameText = await displayName.textContent();
@@ -65,7 +69,9 @@ test.describe("User Profile - Vlastní profil", () => {
     await page.waitForTimeout(2000);
 
     // Hledat bio text
-    const bio = page.locator('[data-testid="bio"], [data-testid="description"], p').first();
+    const bio = page
+      .locator('[data-testid="bio"], [data-testid="description"], p')
+      .first();
 
     if (await bio.isVisible()) {
       const bioText = await bio.textContent();
@@ -78,7 +84,9 @@ test.describe("User Profile - Vlastní profil", () => {
     await page.waitForTimeout(2000);
 
     // Hledat location info
-    const location = page.locator('[data-testid="location"], text=/country|city|země|město/i');
+    const location = page.locator(
+      '[data-testid="location"], text=/country|city|země|město/i'
+    );
 
     if ((await location.count()) > 0) {
       await expect(location.first()).toBeVisible();
@@ -172,7 +180,9 @@ test.describe("User Profile - Editace", () => {
       const bioInput = page.getByLabel(/bio|about|o mně|description/i);
 
       if (await bioInput.isVisible()) {
-        await bioInput.fill("Updated bio from E2E test - Backpacker enthusiast!");
+        await bioInput.fill(
+          "Updated bio from E2E test - Backpacker enthusiast!"
+        );
 
         const saveButton = page.getByRole("button", {
           name: /save|uložit/i,
@@ -247,7 +257,9 @@ test.describe("User Profile - Cizí profil", () => {
     await page.goto("/community");
     await page.waitForTimeout(2000);
 
-    const profileLink = page.getByRole("link", { name: /view profile|profil/i }).first();
+    const profileLink = page
+      .getByRole("link", { name: /view profile|profil/i })
+      .first();
 
     if (await profileLink.isVisible()) {
       await profileLink.click();
@@ -265,7 +277,9 @@ test.describe("User Profile - Cizí profil", () => {
     await page.goto("/community");
     await page.waitForTimeout(2000);
 
-    const profileLink = page.getByRole("link", { name: /view profile|profil/i }).first();
+    const profileLink = page
+      .getByRole("link", { name: /view profile|profil/i })
+      .first();
 
     if (await profileLink.isVisible()) {
       await profileLink.click();
@@ -294,14 +308,18 @@ test.describe("User Profile - Cizí profil", () => {
     await page.goto("/community");
     await page.waitForTimeout(2000);
 
-    const profileLink = page.getByRole("link", { name: /view profile|profil/i }).first();
+    const profileLink = page
+      .getByRole("link", { name: /view profile|profil/i })
+      .first();
 
     if (await profileLink.isVisible()) {
       await profileLink.click();
       await page.waitForTimeout(2000);
 
       // Hledar sekci s jobs nebo vehicles
-      const listings = page.locator('[data-testid="user-jobs"], [data-testid="user-vehicles"]');
+      const listings = page.locator(
+        '[data-testid="user-jobs"], [data-testid="user-vehicles"]'
+      );
 
       if ((await listings.count()) > 0) {
         await expect(listings.first()).toBeVisible();
@@ -313,7 +331,9 @@ test.describe("User Profile - Cizí profil", () => {
     await page.goto("/community");
     await page.waitForTimeout(2000);
 
-    const profileLink = page.getByRole("link", { name: /view profile|profil/i }).first();
+    const profileLink = page
+      .getByRole("link", { name: /view profile|profil/i })
+      .first();
 
     if (await profileLink.isVisible()) {
       await profileLink.click();
@@ -351,7 +371,9 @@ test.describe("Settings - Základní nastavení", () => {
     await page.waitForTimeout(2000);
 
     // Hledat tabs nebo sekce
-    const sections = page.locator('[role="tab"], [data-testid="settings-section"]');
+    const sections = page.locator(
+      '[role="tab"], [data-testid="settings-section"]'
+    );
 
     if ((await sections.count()) > 0) {
       await expect(sections.first()).toBeVisible();
@@ -363,7 +385,9 @@ test.describe("Settings - Základní nastavení", () => {
     await page.waitForTimeout(2000);
 
     // Najít language selector
-    const languageSelect = page.locator('select[name="language"], [data-testid="language-select"]');
+    const languageSelect = page.locator(
+      'select[name="language"], [data-testid="language-select"]'
+    );
 
     if (await languageSelect.isVisible()) {
       // Změnit na češtinu
@@ -373,7 +397,8 @@ test.describe("Settings - Základní nastavení", () => {
       // Ověřit, že se UI přeložilo
       // Heading by měl být v češtině
       const pageContent = await page.content();
-      const hasCzechText = pageContent.includes("Nastavení") || pageContent.includes("Profil");
+      const hasCzechText =
+        pageContent.includes("Nastavení") || pageContent.includes("Profil");
 
       expect(hasCzechText).toBeTruthy();
 
@@ -401,8 +426,10 @@ test.describe("Settings - Privacy", () => {
       await page.waitForTimeout(1000);
 
       // Ověřit zobrazení privacy options
-      const privacyOptions = page.locator('[data-testid="privacy-option"], input[type="checkbox"]');
-      expect((await privacyOptions.count())).toBeGreaterThan(0);
+      const privacyOptions = page.locator(
+        '[data-testid="privacy-option"], input[type="checkbox"]'
+      );
+      expect(await privacyOptions.count()).toBeGreaterThan(0);
     }
   });
 
@@ -417,7 +444,9 @@ test.describe("Settings - Privacy", () => {
       await page.waitForTimeout(1000);
 
       // Najít profile visibility option
-      const visibilitySelect = page.locator('select[name="profileVisibility"], [name="visibility"]');
+      const visibilitySelect = page.locator(
+        'select[name="profileVisibility"], [name="visibility"]'
+      );
 
       if (await visibilitySelect.isVisible()) {
         await visibilitySelect.selectOption({ index: 0 });
@@ -474,7 +503,9 @@ test.describe("Settings - Notifications", () => {
     await page.goto("/me/settings");
     await page.waitForTimeout(2000);
 
-    const notificationsTab = page.getByRole("tab", { name: /notifications|notifikace|upozornění/i });
+    const notificationsTab = page.getByRole("tab", {
+      name: /notifications|notifikace|upozornění/i,
+    });
 
     if (await notificationsTab.isVisible()) {
       await notificationsTab.click();
@@ -482,7 +513,7 @@ test.describe("Settings - Notifications", () => {
 
       // Ověřit zobrazení notification options
       const notificationOptions = page.locator('input[type="checkbox"]');
-      expect((await notificationOptions.count())).toBeGreaterThan(0);
+      expect(await notificationOptions.count()).toBeGreaterThan(0);
     }
   });
 
@@ -490,7 +521,9 @@ test.describe("Settings - Notifications", () => {
     await page.goto("/me/settings");
     await page.waitForTimeout(2000);
 
-    const notificationsTab = page.getByRole("tab", { name: /notifications|notifikace/i });
+    const notificationsTab = page.getByRole("tab", {
+      name: /notifications|notifikace/i,
+    });
 
     if (await notificationsTab.isVisible()) {
       await notificationsTab.click();
@@ -514,7 +547,9 @@ test.describe("Settings - Notifications", () => {
     await page.goto("/me/settings");
     await page.waitForTimeout(2000);
 
-    const notificationsTab = page.getByRole("tab", { name: /notifications|notifikace/i });
+    const notificationsTab = page.getByRole("tab", {
+      name: /notifications|notifikace/i,
+    });
 
     if (await notificationsTab.isVisible()) {
       await notificationsTab.click();
@@ -541,7 +576,9 @@ test.describe("GDPR - Data Export & Deletion", () => {
     await page.waitForTimeout(2000);
 
     // Najít GDPR nebo Privacy tab
-    const privacyTab = page.getByRole("tab", { name: /privacy|data|gdpr|soukromí/i });
+    const privacyTab = page.getByRole("tab", {
+      name: /privacy|data|gdpr|soukromí/i,
+    });
 
     if (await privacyTab.isVisible()) {
       await privacyTab.click();
@@ -557,7 +594,9 @@ test.describe("GDPR - Data Export & Deletion", () => {
         await page.waitForTimeout(1000);
 
         // Ověřit zobrazení confirmation nebo processing message
-        const confirmation = page.locator("text=/processing|generating|zpracov|generu/i");
+        const confirmation = page.locator(
+          "text=/processing|generating|zpracov|generu/i"
+        );
         if ((await confirmation.count()) > 0) {
           await expect(confirmation.first()).toBeVisible();
         }
@@ -565,7 +604,9 @@ test.describe("GDPR - Data Export & Deletion", () => {
     }
   });
 
-  test.skip("7.2 - Account deletion (NEBEZPEČNÉ - smaže účet!)", async ({ page }) => {
+  test.skip("7.2 - Account deletion (NEBEZPEČNÉ - smaže účet!)", async ({
+    page,
+  }) => {
     // VAROVÁNÍ: Tento test skutečně smaže účet!
     // Skip by default
     await page.goto("/me/settings");
@@ -627,7 +668,9 @@ test.describe("User Profile - Navigation", () => {
     await userMenuButton.click();
     await page.waitForTimeout(500);
 
-    const settingsLink = page.getByRole("link", { name: /settings|nastavení/i });
+    const settingsLink = page.getByRole("link", {
+      name: /settings|nastavení/i,
+    });
     if (await settingsLink.isVisible()) {
       await settingsLink.click();
       await page.waitForTimeout(2000);
@@ -636,4 +679,3 @@ test.describe("User Profile - Navigation", () => {
     }
   });
 });
-

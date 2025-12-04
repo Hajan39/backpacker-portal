@@ -196,8 +196,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
         <form.SubmitButton
           className="w-full"
-          loading={loading}
           data-testid="register-submit"
+          loading={loading}
         >
           {t("auth.signUp")}
         </form.SubmitButton>

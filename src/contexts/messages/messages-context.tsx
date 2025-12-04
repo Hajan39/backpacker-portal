@@ -60,11 +60,18 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
 
-    console.log("[MessagesContext] Setting up subscription for user:", currentUser.id);
+    console.log(
+      "[MessagesContext] Setting up subscription for user:",
+      currentUser.id
+    );
 
     // Subscription callback that updates React Query cache
     const updateConversations = (newConversations: Conversation[]) => {
-      console.log("[MessagesContext] Updating conversations cache:", newConversations.length, "conversations");
+      console.log(
+        "[MessagesContext] Updating conversations cache:",
+        newConversations.length,
+        "conversations"
+      );
       queryClient.setQueryData(
         ["conversations", currentUser.id],
         newConversations
@@ -76,7 +83,10 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       updateConversations
     );
     return () => {
-      console.log("[MessagesContext] Cleaning up subscription for user:", currentUser.id);
+      console.log(
+        "[MessagesContext] Cleaning up subscription for user:",
+        currentUser.id
+      );
       unsub();
     };
   }, [currentUser, queryClient]);
@@ -149,23 +159,27 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
         currentUser &&
         conv.last_message_sender_id &&
         conv.last_message_sender_id !== currentUser.id;
-      
-      const result = Boolean(conv.last_message) &&
+
+      const result =
+        Boolean(conv.last_message) &&
         lastMsgMs > lastReadMs &&
         Boolean(isRecipient);
-      
+
       // Debug logging for unread calculation
       if (result) {
-        console.log(`[MessagesContext] Conversation ${conversationId} is UNREAD:`, {
-          last_message: conv.last_message,
-          lastMsgMs,
-          lastReadMs,
-          sender: conv.last_message_sender_id,
-          currentUser: currentUser.id,
-          isRecipient,
-        });
+        console.log(
+          `[MessagesContext] Conversation ${conversationId} is UNREAD:`,
+          {
+            last_message: conv.last_message,
+            lastMsgMs,
+            lastReadMs,
+            sender: conv.last_message_sender_id,
+            currentUser: currentUser.id,
+            isRecipient,
+          }
+        );
       }
-      
+
       return result;
     },
     [conversations, currentUser, lastReadAtByConversationId]
@@ -176,7 +190,10 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       return 0;
     }
     const count = conversations.filter((c) => isUnread(c.id)).length;
-    console.log(`[MessagesContext] Total unread count for user ${currentUser.id}:`, count);
+    console.log(
+      `[MessagesContext] Total unread count for user ${currentUser.id}:`,
+      count
+    );
     return count;
   }, [conversations, currentUser, isUnread]);
 

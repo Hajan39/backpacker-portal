@@ -384,8 +384,8 @@ const Header: React.FC = () => {
                         </Link>
 
                         <button
-                          data-testid="logout-button"
                           className="block w-full px-4 py-2 text-left text-gray-700 text-sm hover:bg-gray-100"
+                          data-testid="logout-button"
                           onClick={handleLogout}
                           type="button"
                         >
@@ -558,8 +558,8 @@ const Header: React.FC = () => {
 
                             <div className="mt-4 border-gray-200 border-t pt-4">
                               <button
-                                data-testid="logout-button-mobile"
                                 className="flex w-full items-center rounded-lg px-4 py-3 text-left text-red-600 transition-all hover:bg-red-50"
+                                data-testid="logout-button-mobile"
                                 onClick={() => {
                                   setIsMobileMenuOpen(false);
                                   handleLogout();

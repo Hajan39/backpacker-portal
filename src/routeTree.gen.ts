@@ -42,6 +42,7 @@ import { Route as MeJobsIdRouteImport } from './routes/me/jobs/$id'
 import { Route as MarketplaceListingsListingIdRouteImport } from './routes/marketplace/listings/$listingId'
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
 
+const UserRouteImport = createFileRoute('/user')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const IndexLazyRouteImport = createFileRoute('/')()
@@ -66,6 +67,11 @@ const MarketplaceListingsIndexLazyRouteImport = createFileRoute(
 const MarketplaceJobsIndexLazyRouteImport =
   createFileRoute('/marketplace/jobs/')()
 
+const UserRoute = UserRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqLazyRoute = FaqLazyRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -435,6 +441,7 @@ export interface FileRoutesById {
   '/me/settings': typeof MeSettingsRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
+  '/user': typeof UserRouteWithChildren
   '/user/_layout': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
@@ -576,6 +583,7 @@ export interface FileRouteTypes {
     | '/me/settings'
     | '/travel-logs/$logId'
     | '/travel/$planId'
+    | '/user'
     | '/user/_layout'
     | '/users/$uid'
     | '/info/about'
@@ -622,6 +630,7 @@ export interface RootRouteChildren {
   MeSettingsRoute: typeof MeSettingsRoute
   TravelLogsLogIdRoute: typeof TravelLogsLogIdRoute
   TravelPlanIdRoute: typeof TravelPlanIdRoute
+  UserRoute: typeof UserRouteWithChildren
   UsersUidRoute: typeof UsersUidRoute
   InfoAboutLazyRoute: typeof InfoAboutLazyRoute
   InfoContactLazyRoute: typeof InfoContactLazyRoute
@@ -639,6 +648,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/user': {
+      id: '/user'
+      path: '/user'
+      fullPath: '/user'
+      preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -774,7 +790,7 @@ declare module '@tanstack/react-router' {
     }
     '/user/_layout': {
       id: '/user/_layout'
-      path: ''
+      path: '/user'
       fullPath: '/user'
       preLoaderRoute: typeof UserLayoutRouteImport
       parentRoute: typeof UserRoute
@@ -1050,6 +1066,20 @@ const MeListingsRouteWithChildren = MeListingsRoute._addFileChildren(
   MeListingsRouteChildren,
 )
 
+interface UserRouteChildren {
+  UserLayoutRoute: typeof UserLayoutRoute
+  UserProfileLazyRoute: typeof UserProfileLazyRoute
+  UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
+}
+
+const UserRouteChildren: UserRouteChildren = {
+  UserLayoutRoute: UserLayoutRoute,
+  UserProfileLazyRoute: UserProfileLazyRoute,
+  UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
+}
+
+const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
   SplatRoute: SplatRoute,
@@ -1067,6 +1097,7 @@ const rootRouteChildren: RootRouteChildren = {
   MeSettingsRoute: MeSettingsRoute,
   TravelLogsLogIdRoute: TravelLogsLogIdRoute,
   TravelPlanIdRoute: TravelPlanIdRoute,
+  UserRoute: UserRouteWithChildren,
   UsersUidRoute: UsersUidRoute,
   InfoAboutLazyRoute: InfoAboutLazyRoute,
   InfoContactLazyRoute: InfoContactLazyRoute,

@@ -1,9 +1,9 @@
 import dayjs from "dayjs";
 import type React from "react";
-import type { Job } from "@/types/jobs";
-import { useTranslation } from "@/utils/i18n-helpers";
-import type { CurrencyCode } from "@/utils/currency";
 import { PriceWithFrequency } from "@/components/common/price-display";
+import type { Job } from "@/types/jobs";
+import type { CurrencyCode } from "@/utils/currency";
+import { useTranslation } from "@/utils/i18n-helpers";
 
 // Constants for magic numbers
 const DAYS_IN_WEEK = 7;

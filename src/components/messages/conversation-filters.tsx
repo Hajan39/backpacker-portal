@@ -33,12 +33,12 @@ export const ConversationFilters: React.FC<ConversationFiltersProps> = ({
     <div className="mb-3 flex flex-wrap gap-2">
       {filters.map((filter) => (
         <button
-          key={filter.type}
           className={`rounded-full border px-3 py-1 text-xs transition-colors ${
             activeFilter === filter.type
               ? "border-primary-600 bg-primary-600 text-white"
               : "border-gray-300 text-gray-700 hover:border-primary-400 hover:bg-primary-50"
           }`}
+          key={filter.type}
           onClick={() => onFilterChange(filter.type)}
           type="button"
         >

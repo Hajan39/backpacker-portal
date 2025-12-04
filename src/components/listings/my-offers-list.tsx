@@ -1,13 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import {
-  ExternalLink,
-  Clock,
-  CheckCircle,
-  XCircle,
-  AlertCircle,
-} from "lucide-react";
-import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Badge } from "@ui/badge";
 import { Button } from "@ui/button";
@@ -18,6 +9,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@ui/card";
+import {
+  AlertCircle,
+  CheckCircle,
+  Clock,
+  ExternalLink,
+  XCircle,
+} from "lucide-react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import {
   getMyOffers,
   markOfferAsReadByBuyer,
@@ -85,6 +85,7 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
       pending: {
         label: t("listings.offers.status.pending", "Pending"),
         variant: "default" as const,
+        className: "",
       },
       accepted: {
         label: t("listings.offers.status.accepted", "Accepted"),
@@ -94,10 +95,12 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
       rejected: {
         label: t("listings.offers.status.rejected", "Rejected"),
         variant: "destructive" as const,
+        className: "",
       },
       withdrawn: {
         label: t("listings.offers.status.withdrawn", "Withdrawn"),
         variant: "secondary" as const,
+        className: "",
       },
     };
 
@@ -105,7 +108,7 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
       statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
 
     return (
-      <Badge variant={config.variant} className={config.className}>
+      <Badge className={config.className || undefined} variant={config.variant}>
         <span className="mr-1">{getStatusIcon(status)}</span>
         {config.label}
       </Badge>
@@ -239,10 +242,10 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
 
                 {/* Actions */}
                 <div className="flex justify-end gap-2 pt-2">
-                  <Button asChild variant="outline" size="sm">
+                  <Button asChild size="sm" variant="outline">
                     <Link
-                      to="/marketplace/listings/$id"
                       params={{ id: listing?.id }}
+                      to="/marketplace/listings/$id"
                     >
                       <ExternalLink className="mr-2 h-4 w-4" />
                       {t("listings.offers.viewListing", "View Listing")}

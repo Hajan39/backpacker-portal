@@ -106,15 +106,18 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       await new Promise((resolve) => setTimeout(resolve, 500));
 
       // Zkontrolovat session přes getSession (to by mělo fungovat i když result.data.session není)
-      const { data: { session: currentSession }, error: sessionError } = await supabase.auth.getSession();
-      
+      const {
+        data: { session: currentSession },
+        error: sessionError,
+      } = await supabase.auth.getSession();
+
       if (sessionError) {
         console.error("Error getting session after signIn:", sessionError);
       }
 
       // Pokud máme session (buď z result nebo z getSession), zajistit uložení
       const session = result.data.session || currentSession;
-      
+
       if (session) {
         // Explicitně nastavit session (to by mělo triggerovat uložení)
         const setSessionResult = await supabase.auth.setSession({
@@ -133,9 +136,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         try {
           const storageKey = "backpacker-portal-auth";
           const existingData = localStorage.getItem(storageKey);
-          
+
           // Pokud Supabase ještě neuložil, uložíme manuálně
-          if (!existingData || !existingData.includes(session.access_token)) {
+          if (!(existingData && existingData.includes(session.access_token))) {
             const sessionData = {
               access_token: session.access_token,
               refresh_token: session.refresh_token,
@@ -232,7 +235,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         // Create a basic profile with minimal data
-        const newProfile = await UserService.createProfile(user, {
+        const newProfile = await UserService.createProfile({
           email: user.email || "",
           name: user.user_metadata?.full_name || "",
           display_name: user.user_metadata?.full_name || "",
@@ -320,7 +323,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           };
           const sessionJson = JSON.stringify(sessionData);
           localStorage.setItem(storageKey, sessionJson);
-          
+
           // Double-check: zkontrolovat, jestli se skutečně uložilo
           const verify = localStorage.getItem(storageKey);
           if (verify !== sessionJson) {

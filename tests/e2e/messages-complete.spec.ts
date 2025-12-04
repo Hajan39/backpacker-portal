@@ -41,7 +41,11 @@ test.describe("Messages - Zobrazení konverzací", () => {
 
     // Ověřit zobrazení konverzací nebo empty state
     const hasConversations =
-      (await page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]').count()) > 0 ||
+      (await page
+        .locator(
+          '[data-testid="conversation"], [role="list"] [role="listitem"]'
+        )
+        .count()) > 0 ||
       (await page.locator("text=/no messages|žádné|empty/i").count()) > 0;
 
     expect(hasConversations).toBeTruthy();
@@ -52,7 +56,9 @@ test.describe("Messages - Zobrazení konverzací", () => {
     await page.waitForTimeout(2000);
 
     // Najít první konverzaci
-    const firstConversation = page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"], [role="list"] [role="listitem"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       // Ověřit, že obsahuje nějaký text (preview zprávy)
@@ -62,13 +68,17 @@ test.describe("Messages - Zobrazení konverzací", () => {
     }
   });
 
-  test("1.4 - Unread badge na konverzaci (pokud existuje)", async ({ page }) => {
+  test("1.4 - Unread badge na konverzaci (pokud existuje)", async ({
+    page,
+  }) => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
     // Hledat unread indicator (může být badge, bold text, dot, atd.)
-    const unreadIndicator = page.locator('[data-testid="unread"], .unread, [aria-label*="unread"]');
-    
+    const unreadIndicator = page.locator(
+      '[data-testid="unread"], .unread, [aria-label*="unread"]'
+    );
+
     // Test projde, ať už existuje unread nebo ne
     const unreadCount = await unreadIndicator.count();
     expect(unreadCount).toBeGreaterThanOrEqual(0);
@@ -95,7 +105,9 @@ test.describe("Messages - Zobrazení konverzací", () => {
       await userMenu.click();
       await page.waitForTimeout(500);
 
-      const messagesMenuItem = page.getByRole("link", { name: /messages|zprávy/i });
+      const messagesMenuItem = page.getByRole("link", {
+        name: /messages|zprávy/i,
+      });
       if (await messagesMenuItem.isVisible()) {
         await messagesMenuItem.click();
         await page.waitForTimeout(2000);
@@ -115,7 +127,9 @@ test.describe("Messages - Konverzace", () => {
     await page.waitForTimeout(2000);
 
     // Kliknout na první konverzaci
-    const firstConversation = page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"], [role="list"] [role="listitem"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
@@ -124,7 +138,9 @@ test.describe("Messages - Konverzace", () => {
       // Ověřit, že se zobrazuje detail konverzace
       // Může být ve stejné stránce (split view) nebo samostatná stránka
       const messageInput = page.getByPlaceholder(/type|napište|write|message/i);
-      const messagesContainer = page.locator('[data-testid="messages"], [data-testid="message-list"]');
+      const messagesContainer = page.locator(
+        '[data-testid="messages"], [data-testid="message-list"]'
+      );
 
       const conversationOpened =
         (await messageInput.count()) > 0 ||
@@ -138,15 +154,19 @@ test.describe("Messages - Konverzace", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const firstConversation = page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"], [role="list"] [role="listitem"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
       await page.waitForTimeout(2000);
 
       // Ověřit zobrazení zpráv
-      const messages = page.locator('[data-testid="message"], [role="article"]');
-      
+      const messages = page.locator(
+        '[data-testid="message"], [role="article"]'
+      );
+
       // Může být prázdná konverzace nebo s historií
       const messageCount = await messages.count();
       expect(messageCount).toBeGreaterThanOrEqual(0);
@@ -157,7 +177,9 @@ test.describe("Messages - Konverzace", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const firstConversation = page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"], [role="list"] [role="listitem"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
@@ -195,15 +217,19 @@ test.describe("Messages - Konverzace", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const firstConversation = page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"], [role="list"] [role="listitem"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
       await page.waitForTimeout(2000);
 
       // Hledat timestamp (může být různé formáty: "2 hours ago", "14:35", atd.)
-      const timestamps = page.locator('[data-testid="message-time"], time, .timestamp');
-      
+      const timestamps = page.locator(
+        '[data-testid="message-time"], time, .timestamp'
+      );
+
       if ((await timestamps.count()) > 0) {
         const firstTimestamp = timestamps.first();
         await expect(firstTimestamp).toBeVisible();
@@ -216,7 +242,11 @@ test.describe("Messages - Konverzace", () => {
     await page.waitForTimeout(2000);
 
     // Pokud existuje unread konverzace, otevřít ji
-    const unreadConversation = page.locator('[data-testid="conversation"][data-unread="true"], [data-testid="conversation"] [data-testid="unread"]').first();
+    const unreadConversation = page
+      .locator(
+        '[data-testid="conversation"][data-unread="true"], [data-testid="conversation"] [data-testid="unread"]'
+      )
+      .first();
 
     if (await unreadConversation.isVisible()) {
       // Před otevřením zaznamenat počet unread
@@ -252,7 +282,9 @@ test.describe("Messages - Vytváření konverzací", () => {
     await page.waitForTimeout(2000);
 
     // Najít odkaz na nějaký user profil
-    const userLink = page.getByRole("link", { name: /view profile|profil/i }).first();
+    const userLink = page
+      .getByRole("link", { name: /view profile|profil/i })
+      .first();
 
     if (await userLink.isVisible()) {
       await userLink.click();
@@ -281,7 +313,9 @@ test.describe("Messages - Vytváření konverzací", () => {
     await page.goto("/marketplace/jobs");
     await page.waitForTimeout(2000);
 
-    const jobCard = page.locator('[data-testid="job-card"], article, a').first();
+    const jobCard = page
+      .locator('[data-testid="job-card"], article, a')
+      .first();
 
     if (await jobCard.isVisible()) {
       await jobCard.click();
@@ -311,7 +345,9 @@ test.describe("Messages - Vytváření konverzací", () => {
     await page.goto("/marketplace/vehicles");
     await page.waitForTimeout(2000);
 
-    const vehicleCard = page.locator('[data-testid="vehicle-card"], article, a').first();
+    const vehicleCard = page
+      .locator('[data-testid="vehicle-card"], article, a')
+      .first();
 
     if (await vehicleCard.isVisible()) {
       await vehicleCard.click();
@@ -341,15 +377,19 @@ test.describe("Messages - Vytváření konverzací", () => {
     await page.waitForTimeout(2000);
 
     // Hledat conversation s topic_ref (může mít speciální indikátor)
-    const contextConversation = page.locator('[data-testid="conversation"][data-topic], [data-context]').first();
+    const contextConversation = page
+      .locator('[data-testid="conversation"][data-topic], [data-context]')
+      .first();
 
     if (await contextConversation.isVisible()) {
       await contextConversation.click();
       await page.waitForTimeout(2000);
 
       // Ověřit zobrazení kontextu (odkaz na job/vehicle)
-      const contextLink = page.getByRole("link", { name: /job|vehicle|listing/i });
-      
+      const contextLink = page.getByRole("link", {
+        name: /job|vehicle|listing/i,
+      });
+
       if ((await contextLink.count()) > 0) {
         await expect(contextLink.first()).toBeVisible();
       }
@@ -366,15 +406,19 @@ test.describe("Messages - Participanti", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const firstConversation = page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"], [role="list"] [role="listitem"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
       await page.waitForTimeout(2000);
 
       // Hledat avatar nebo jméno druhého účastníka
-      const participantInfo = page.locator('[data-testid="participant"], [data-testid="conversation-header"]');
-      
+      const participantInfo = page.locator(
+        '[data-testid="participant"], [data-testid="conversation-header"]'
+      );
+
       if ((await participantInfo.count()) > 0) {
         await expect(participantInfo.first()).toBeVisible();
       }
@@ -385,21 +429,25 @@ test.describe("Messages - Participanti", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const firstConversation = page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"], [role="list"] [role="listitem"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
       await page.waitForTimeout(2000);
 
       // Hledat odkaz na profil (může být na avataru nebo jménu)
-      const profileLink = page.getByRole("link", { name: /profile|view|@/i }).first();
+      const profileLink = page
+        .getByRole("link", { name: /profile|view|@/i })
+        .first();
 
       if (await profileLink.isVisible()) {
         await profileLink.click();
         await page.waitForTimeout(2000);
 
         // Ověřit, že jsme na profilu
-        expect(page.url()).toMatch(/\/users\/[^\/]+|\/community\/[^\/]+/);
+        expect(page.url()).toMatch(/\/users\/[^/]+|\/community\/[^/]+/);
       }
     }
   });
@@ -417,8 +465,11 @@ test.describe("Messages - UX Features", () => {
     await page.waitForTimeout(2000);
 
     // Pokud jsou prázdné, zobrazí se empty state
-    const emptyState = page.locator("text=/no messages|žádné|start conversation/i");
-    const hasConversations = (await page.locator('[data-testid="conversation"]').count()) > 0;
+    const emptyState = page.locator(
+      "text=/no messages|žádné|start conversation/i"
+    );
+    const hasConversations =
+      (await page.locator('[data-testid="conversation"]').count()) > 0;
 
     // Test projde v obou případech
     expect(hasConversations || (await emptyState.count()) > 0).toBeTruthy();
@@ -428,8 +479,10 @@ test.describe("Messages - UX Features", () => {
     await page.goto("/me/messages");
 
     // Okamžitě hledat loading indicator
-    const loadingIndicator = page.locator('[data-testid="loading"], .loading, [aria-busy="true"]');
-    
+    const loadingIndicator = page.locator(
+      '[data-testid="loading"], .loading, [aria-busy="true"]'
+    );
+
     // Může být rychlé, takže nemusí být vidět
     // Test projde, ať už loading viděl nebo ne
     const loadingCount = await loadingIndicator.count();
@@ -447,7 +500,9 @@ test.describe("Messages - UX Features", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const conversations = page.locator('[data-testid="conversation"], [role="list"] [role="listitem"]');
+    const conversations = page.locator(
+      '[data-testid="conversation"], [role="list"] [role="listitem"]'
+    );
     const count = await conversations.count();
 
     if (count >= 2) {
@@ -468,14 +523,18 @@ test.describe("Messages - UX Features", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const firstConversation = page.locator('[data-testid="conversation"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
       await page.waitForTimeout(2000);
 
       // Pokud existuje více zpráv, zkusit scrollovat
-      const messagesContainer = page.locator('[data-testid="messages"], [data-testid="message-list"]').first();
+      const messagesContainer = page
+        .locator('[data-testid="messages"], [data-testid="message-list"]')
+        .first();
 
       if (await messagesContainer.isVisible()) {
         // Scroll nahoru (načíst starší zprávy)
@@ -502,7 +561,9 @@ test.describe("Messages - Error Handling", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const firstConversation = page.locator('[data-testid="conversation"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
@@ -511,7 +572,7 @@ test.describe("Messages - Error Handling", () => {
       const messageInput = page.getByPlaceholder(/type|napište/i);
       const sendButton = page.getByRole("button", { name: /send|odeslat/i });
 
-      if (await messageInput.isVisible() && await sendButton.isVisible()) {
+      if ((await messageInput.isVisible()) && (await sendButton.isVisible())) {
         // Zkusit poslat prázdnou zprávu
         await messageInput.fill("");
         await sendButton.click();
@@ -530,7 +591,9 @@ test.describe("Messages - Error Handling", () => {
     await page.goto("/me/messages");
     await page.waitForTimeout(2000);
 
-    const firstConversation = page.locator('[data-testid="conversation"]').first();
+    const firstConversation = page
+      .locator('[data-testid="conversation"]')
+      .first();
 
     if (await firstConversation.isVisible()) {
       await firstConversation.click();
@@ -540,7 +603,7 @@ test.describe("Messages - Error Handling", () => {
 
       if (await messageInput.isVisible()) {
         // Zkusit napsat velmi dlouhou zprávu (pokud je limit)
-        const longMessage = "A".repeat(10000);
+        const longMessage = "A".repeat(10_000);
         await messageInput.fill(longMessage);
 
         // Ověřit, že input má nějakou hodnotu
@@ -548,7 +611,9 @@ test.describe("Messages - Error Handling", () => {
         expect(inputValue.length).toBeGreaterThan(0);
 
         // Pokud existuje char counter nebo error, měl by se zobrazit
-        const charCounter = page.locator('[data-testid="char-count"], .char-count');
+        const charCounter = page.locator(
+          '[data-testid="char-count"], .char-count'
+        );
         // Test projde ať už counter existuje nebo ne
         const counterCount = await charCounter.count();
         expect(counterCount).toBeGreaterThanOrEqual(0);
@@ -556,4 +621,3 @@ test.describe("Messages - Error Handling", () => {
     }
   });
 });
-

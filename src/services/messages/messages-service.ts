@@ -30,13 +30,6 @@ export const MessagesService = {
     ].sort();
 
     // Try to find existing conversation with same participants and topic
-    console.log("Searching for existing conversation with:", {
-      type: data.type,
-      topic_ref_type: data.topic_ref_type,
-      topic_ref_id: data.topic_ref_id,
-      participants,
-    });
-
     let query = supabase
       .from("conversations")
       .select("*")
@@ -53,8 +46,6 @@ export const MessagesService = {
 
     const { data: conversations, error: fetchError } = await query;
 
-    console.log("Search results:", { conversations, fetchError });
-
     // Find exact match (same participants, not superset)
     if (!fetchError && conversations && conversations.length > 0) {
       const exactMatch = conversations.find((conv) => {
@@ -66,21 +57,20 @@ export const MessagesService = {
       });
 
       if (exactMatch) {
-        console.log("Found existing conversation:", exactMatch);
         return exactMatch as Conversation;
       }
     }
 
     // Create new conversation (let Supabase generate UUID)
     const conversationData = {
-        type: data.type,
-        topic_ref_type: data.topic_ref_type || null,
-        topic_ref_id: data.topic_ref_id || null,
-        participant_ids: participants,
-        last_message: "",
-        last_message_sender_id: null,
-        last_message_at: new Date().toISOString(),
-        unread_by: participants.filter((id: string) => id !== currentUser.id),
+      type: data.type,
+      topic_ref_type: data.topic_ref_type || null,
+      topic_ref_id: data.topic_ref_id || null,
+      participant_ids: participants,
+      last_message: "",
+      last_message_sender_id: null,
+      last_message_at: new Date().toISOString(),
+      unread_by: participants.filter((id: string) => id !== currentUser.id),
     };
 
     console.log("Creating conversation with data:", conversationData);
@@ -120,11 +110,17 @@ export const MessagesService = {
       };
     }
 
-    console.log("[MessagesService] Setting up conversations subscription for user:", currentUser.id);
+    console.log(
+      "[MessagesService] Setting up conversations subscription for user:",
+      currentUser.id
+    );
 
     // Initial fetch
     const fetchConversations = async () => {
-      console.log("[MessagesService] Fetching conversations for user:", currentUser.id);
+      console.log(
+        "[MessagesService] Fetching conversations for user:",
+        currentUser.id
+      );
       const { data, error } = await supabase
         .from("conversations")
         .select("*")
@@ -137,7 +133,11 @@ export const MessagesService = {
       if (error) {
         console.error("[MessagesService] Error fetching conversations:", error);
       } else if (data) {
-        console.log("[MessagesService] Fetched conversations:", data.length, "conversations (with messages only)");
+        console.log(
+          "[MessagesService] Fetched conversations:",
+          data.length,
+          "conversations (with messages only)"
+        );
         onChange(data as Conversation[]);
       }
     };
@@ -163,12 +163,15 @@ export const MessagesService = {
       )
       .subscribe((status, err) => {
         console.log("[MessagesService] Subscription status:", status, err);
-        
+
         // Handle subscription errors and disconnects
         if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-          console.error("[MessagesService] Subscription error, will retry:", err);
+          console.error(
+            "[MessagesService] Subscription error, will retry:",
+            err
+          );
         }
-        
+
         if (status === "CLOSED") {
           console.warn("[MessagesService] Subscription closed, will reconnect");
           // Supabase client handles automatic reconnection
@@ -188,10 +191,7 @@ export const MessagesService = {
   /**
    * Load initial messages (most recent) for a conversation
    */
-  async loadMessages(
-    conversationId: string,
-    limit = 20
-  ): Promise<Message[]> {
+  async loadMessages(conversationId: string, limit = 20): Promise<Message[]> {
     const { data, error } = await supabase
       .from("messages")
       .select("*")
@@ -266,12 +266,12 @@ export const MessagesService = {
           status,
           err
         );
-        
+
         // Handle subscription errors and disconnects
         if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
           console.error("[MessagesService] Messages subscription error:", err);
         }
-        
+
         if (status === "CLOSED") {
           console.warn("[MessagesService] Messages subscription closed");
         }
@@ -313,7 +313,10 @@ export const MessagesService = {
       .single();
 
     if (messageError) {
-      console.error("[MessagesService] Failed to insert message:", messageError);
+      console.error(
+        "[MessagesService] Failed to insert message:",
+        messageError
+      );
       throw new Error(`Failed to send message: ${messageError.message}`);
     }
 
@@ -327,7 +330,10 @@ export const MessagesService = {
       .single();
 
     if (convError) {
-      console.error("[MessagesService] Failed to fetch conversation:", convError);
+      console.error(
+        "[MessagesService] Failed to fetch conversation:",
+        convError
+      );
       throw new Error(`Failed to fetch conversation: ${convError.message}`);
     }
 
@@ -354,7 +360,10 @@ export const MessagesService = {
       .eq("id", conversationId);
 
     if (updateError) {
-      console.error("[MessagesService] Failed to update conversation:", updateError);
+      console.error(
+        "[MessagesService] Failed to update conversation:",
+        updateError
+      );
     } else {
       console.log("[MessagesService] Conversation updated successfully");
     }
@@ -395,7 +404,10 @@ export const MessagesService = {
         .not("read_by", "cs", `{${currentUser.id}}`);
 
       if (fetchError) {
-        console.error("[MessagesService] Failed to fetch unread messages:", fetchError);
+        console.error(
+          "[MessagesService] Failed to fetch unread messages:",
+          fetchError
+        );
         return;
       }
 

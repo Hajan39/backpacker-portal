@@ -18,42 +18,33 @@ if (!supabaseAnonKey) {
 }
 
 // Custom storage adapter pro explicitní localStorage management
-const STORAGE_KEY = "backpacker-portal-auth";
-
-const customStorage = typeof window !== "undefined" ? {
-  getItem: (key: string): string | null => {
-    try {
-      const value = window.localStorage.getItem(key);
-      if (key === STORAGE_KEY && value) {
-        console.log("[Supabase Storage] getItem:", key, "EXISTS");
+const customStorage =
+  typeof window !== "undefined"
+    ? {
+        getItem: (key: string): string | null => {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (error) {
+            console.error("Error reading from localStorage:", error);
+            return null;
+          }
+        },
+        setItem: (key: string, value: string): void => {
+          try {
+            window.localStorage.setItem(key, value);
+          } catch (error) {
+            console.error("Error writing to localStorage:", error);
+          }
+        },
+        removeItem: (key: string): void => {
+          try {
+            window.localStorage.removeItem(key);
+          } catch (error) {
+            console.error("Error removing from localStorage:", error);
+          }
+        },
       }
-      return value;
-    } catch (error) {
-      console.error("Error reading from localStorage:", error);
-      return null;
-    }
-  },
-  setItem: (key: string, value: string): void => {
-    try {
-      window.localStorage.setItem(key, value);
-      if (key === STORAGE_KEY) {
-        console.log("[Supabase Storage] setItem:", key, "SUCCESS", value.substring(0, 50) + "...");
-      }
-    } catch (error) {
-      console.error("Error writing to localStorage:", error);
-    }
-  },
-  removeItem: (key: string): void => {
-    try {
-      window.localStorage.removeItem(key);
-      if (key === STORAGE_KEY) {
-        console.log("[Supabase Storage] removeItem:", key);
-      }
-    } catch (error) {
-      console.error("Error removing from localStorage:", error);
-    }
-  },
-} : undefined;
+    : undefined;
 
 // Create a single supabase client for interacting with your database
 export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
@@ -73,7 +64,7 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
     fetch: (url, options = {}) => {
       // Add timeout to all requests (15 seconds)
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
+      const timeoutId = setTimeout(() => controller.abort(), 15_000);
 
       return fetch(url, {
         ...options,

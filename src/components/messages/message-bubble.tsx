@@ -12,7 +12,9 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
   isMine,
   showDate = false,
 }) => {
-  const messageDate = new Date(message.created_at);
+  const messageDate = message.created_at
+    ? new Date(message.created_at)
+    : new Date();
 
   return (
     <div>

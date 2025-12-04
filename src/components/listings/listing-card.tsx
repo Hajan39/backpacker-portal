@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { ListingWithDetails } from "../../types/listings";
 import type { CurrencyCode } from "@/utils/currency";
+import type { ListingWithDetails } from "../../types/listings";
 import { PriceDisplay } from "../common/price-display";
 import { Badge } from "../ui/badge";
 
@@ -26,7 +26,10 @@ export function ListingCard({
   const sale = listing.sale;
 
   return (
-    <div className="overflow-hidden rounded-lg bg-white shadow transition-shadow hover:shadow-lg" data-testid="vehicle-card">
+    <div
+      className="overflow-hidden rounded-lg bg-white shadow transition-shadow hover:shadow-lg"
+      data-testid="vehicle-card"
+    >
       {/* Image */}
       <Link
         className="block"

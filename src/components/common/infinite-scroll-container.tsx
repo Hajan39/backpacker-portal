@@ -1,44 +1,43 @@
 import { Loader2 } from "lucide-react";
-import type React from "react";
 import type { ReactNode } from "react";
 import { useInfiniteScrollTrigger } from "@/hooks/use-infinite-query";
 import { Button } from "../ui/button";
 
-interface InfiniteScrollContainerProps {
+type InfiniteScrollContainerProps = {
   /** Child content to render */
   children: ReactNode;
-  
+
   /** Function to load more items */
   onLoadMore: () => void;
-  
+
   /** Whether there are more items to load */
   hasMore: boolean;
-  
+
   /** Whether initial data is loading */
   isLoading?: boolean;
-  
+
   /** Whether next page is loading */
   isFetchingNextPage?: boolean;
-  
+
   /** Loading component for initial load */
   loadingComponent?: ReactNode;
-  
+
   /** Component to show when no more items */
   endMessage?: ReactNode;
-  
+
   /** Distance from bottom to trigger auto-load (in pixels) */
   threshold?: number;
-  
+
   /** Show "Load More" button instead of auto-loading */
   useButton?: boolean;
-  
+
   /** Custom className for container */
   className?: string;
-}
+};
 
 /**
  * Container component for infinite scroll functionality
- * 
+ *
  * @example
  * ```tsx
  * <InfiniteScrollContainer
@@ -96,21 +95,21 @@ export function InfiniteScrollContainer({
         <div className="mt-6 flex justify-center">
           {useButton ? (
             <Button
+              disabled={isFetchingNextPage}
               onClick={onLoadMore}
               type="button"
               variant="outline"
-              disabled={isFetchingNextPage}
             >
               Load More
             </Button>
           ) : (
-            <div ref={sentinelRef} className="h-4 w-full" />
+            <div className="h-4 w-full" ref={sentinelRef} />
           )}
         </div>
       )}
 
       {/* End message */}
-      {!hasMore && !isLoading && (
+      {!(hasMore || isLoading) && (
         <div className="mt-6 text-center text-gray-500">
           {endMessage || <DefaultEndMessage />}
         </div>
@@ -177,4 +176,3 @@ export function InfiniteScrollList({
 }) {
   return <div className={`space-y-4 ${className}`}>{children}</div>;
 }
-

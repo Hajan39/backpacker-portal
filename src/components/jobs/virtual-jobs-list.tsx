@@ -3,11 +3,11 @@ import { SkeletonCard } from "@ui/skeleton";
 import dayjs from "dayjs";
 import { Briefcase, Building, Clock, DollarSign, MapPin } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { PriceWithFrequency } from "@/components/common/price-display";
 import { useAsyncErrorHandler } from "@/hooks/use-error-handler";
 import type { Job, JobFilters } from "@/types/jobs";
-import { useTranslation } from "@/utils/i18n-helpers";
 import type { CurrencyCode } from "@/utils/currency";
-import { PriceWithFrequency } from "@/components/common/price-display";
+import { useTranslation } from "@/utils/i18n-helpers";
 import VirtualList from "../layout/virtual-list";
 
 type VirtualJobsListProps = {

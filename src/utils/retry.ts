@@ -17,12 +17,7 @@ export async function withRetry<T>(
   fn: () => Promise<T>,
   options: RetryOptions = {}
 ): Promise<T> {
-  const {
-    maxRetries = 3,
-    delayMs = 1000,
-    backoff = true,
-    onRetry,
-  } = options;
+  const { maxRetries = 3, delayMs = 1000, backoff = true, onRetry } = options;
 
   let lastError: Error | null = null;
 

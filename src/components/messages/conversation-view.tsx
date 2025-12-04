@@ -1,10 +1,10 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { ConversationHeader } from "./conversation-header";
-import { MessageBubble } from "./message-bubble";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Conversation, Message } from "@/types/messages";
+import { ConversationHeader } from "./conversation-header";
+import { MessageBubble } from "./message-bubble";
 
 type ConversationViewProps = {
   conversation: Conversation | null;
@@ -58,8 +58,8 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
         />
 
         <div
-          ref={scrollContainerRef}
           className="flex-1 space-y-3 overflow-auto px-4 py-3"
+          ref={scrollContainerRef}
         >
           {hasMoreMessages && messages.length > 0 && (
             <div className="py-2 text-center text-gray-500 text-xs">
@@ -98,9 +98,9 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
 
                 return (
                   <MessageBubble
+                    isMine={mine}
                     key={m.id}
                     message={m}
-                    isMine={mine}
                     showDate={showDate}
                   />
                 );
@@ -119,10 +119,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
                   onSend();
                 }
               }}
-              placeholder={t(
-                "messages.inputPlaceholder",
-                "Write a message..."
-              )}
+              placeholder={t("messages.inputPlaceholder", "Write a message...")}
               value={messageText}
             />
             <Button onClick={onSend} type="button">
@@ -134,4 +131,3 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
     </section>
   );
 };
-

@@ -6,7 +6,7 @@ import {
   getCurrencySymbolPosition,
 } from "@/utils/currency";
 
-interface PriceDisplayProps {
+type PriceDisplayProps = {
   amount: number;
   currency: CurrencyCode;
   locale?: string;
@@ -23,7 +23,7 @@ interface PriceDisplayProps {
    * Show currency symbol/name in muted color
    */
   mutedCurrency?: boolean;
-}
+};
 
 /**
  * Component for displaying formatted prices with currency
@@ -78,7 +78,8 @@ export function PriceDisplay({
           minimumFractionDigits: currencyInfo.decimal_digits,
           maximumFractionDigits: currencyInfo.decimal_digits,
         }).format(amount);
-        const currencyName = amount === 1 ? currencyInfo.name : currencyInfo.name_plural;
+        const currencyName =
+          amount === 1 ? currencyInfo.name : currencyInfo.name_plural;
 
         return (
           <>
@@ -170,4 +171,3 @@ export function PriceWithFrequency({
     </span>
   );
 }
-

@@ -1,5 +1,6 @@
 import { Check, ChevronsUpDown, MapPin } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -17,7 +18,6 @@ import {
 } from "@/components/ui/popover";
 import { useCitiesByCountry, useCountries } from "@/hooks/use-location-data";
 import { cn } from "@/lib/utils";
-import { useTranslation } from "react-i18next";
 
 export type LocationData = {
   countryIso2: string;

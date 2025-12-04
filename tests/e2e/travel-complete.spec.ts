@@ -32,7 +32,9 @@ test.describe("Travel Logs - Procházení", () => {
 
     // Ověřit zobrazení obsahu (logs nebo empty state)
     const hasContent =
-      (await page.locator('[data-testid="travel-log-card"], article, .travel-log').count()) > 0 ||
+      (await page
+        .locator('[data-testid="travel-log-card"], article, .travel-log')
+        .count()) > 0 ||
       (await page.locator("text=/no travel logs|žádné|empty/i").count()) > 0;
 
     expect(hasContent).toBeTruthy();
@@ -43,14 +45,16 @@ test.describe("Travel Logs - Procházení", () => {
     await page.waitForTimeout(2000);
 
     // Kliknout na první travel log
-    const firstLog = page.locator('[data-testid="travel-log-card"], article, a').first();
+    const firstLog = page
+      .locator('[data-testid="travel-log-card"], article, a')
+      .first();
 
     if (await firstLog.isVisible()) {
       await firstLog.click();
       await page.waitForTimeout(2000);
 
       // Ověřit detail page
-      expect(page.url()).toMatch(/\/travel-logs\/[^\/]+/);
+      expect(page.url()).toMatch(/\/travel-logs\/[^/]+/);
 
       // Ověřit zobrazení detailů
       const detailHeading = page.getByRole("heading", { level: 1 });
@@ -62,17 +66,19 @@ test.describe("Travel Logs - Procházení", () => {
     await page.goto("/travel-logs");
     await page.waitForTimeout(2000);
 
-    const firstLog = page.locator('[data-testid="travel-log-card"], article').first();
+    const firstLog = page
+      .locator('[data-testid="travel-log-card"], article')
+      .first();
 
     if (await firstLog.isVisible()) {
       // Hledat cover image
-      const coverImage = firstLog.locator('img').first();
-      
+      const coverImage = firstLog.locator("img").first();
+
       if (await coverImage.isVisible()) {
         await expect(coverImage).toBeVisible();
-        
+
         // Ověřit, že má src
-        const src = await coverImage.getAttribute('src');
+        const src = await coverImage.getAttribute("src");
         expect(src).toBeTruthy();
       }
     }
@@ -82,15 +88,19 @@ test.describe("Travel Logs - Procházení", () => {
     await page.goto("/travel-logs");
     await page.waitForTimeout(2000);
 
-    const firstLog = page.locator('[data-testid="travel-log-card"], article').first();
+    const firstLog = page
+      .locator('[data-testid="travel-log-card"], article')
+      .first();
 
     if (await firstLog.isVisible()) {
       await firstLog.click();
       await page.waitForTimeout(2000);
 
       // Hledat author info (jméno, avatar)
-      const authorInfo = page.locator('[data-testid="author"], [data-testid="user-info"]');
-      
+      const authorInfo = page.locator(
+        '[data-testid="author"], [data-testid="user-info"]'
+      );
+
       if ((await authorInfo.count()) > 0) {
         await expect(authorInfo.first()).toBeVisible();
       }
@@ -108,7 +118,9 @@ test.describe("Travel Logs - Procházení", () => {
       await page.waitForTimeout(2000);
 
       // Najít odkaz na profil autora
-      const profileLink = page.getByRole("link", { name: /author|profile|view profile/i });
+      const profileLink = page.getByRole("link", {
+        name: /author|profile|view profile/i,
+      });
 
       if (await profileLink.isVisible()) {
         await profileLink.click();
@@ -131,8 +143,10 @@ test.describe("Travel Logs - Procházení", () => {
       await page.waitForTimeout(2000);
 
       // Hledat countries (může být jako tags, list, nebo mapa)
-      const countries = page.locator('[data-testid="countries"], [data-testid="locations"]');
-      
+      const countries = page.locator(
+        '[data-testid="countries"], [data-testid="locations"]'
+      );
+
       if ((await countries.count()) > 0) {
         await expect(countries.first()).toBeVisible();
       }
@@ -150,8 +164,10 @@ test.describe("Travel Logs - Procházení", () => {
       await page.waitForTimeout(2000);
 
       // Hledat dates
-      const dates = page.locator('[data-testid="duration"], time, [data-testid="dates"]');
-      
+      const dates = page.locator(
+        '[data-testid="duration"], time, [data-testid="dates"]'
+      );
+
       if ((await dates.count()) > 0) {
         await expect(dates.first()).toBeVisible();
       }
@@ -169,8 +185,10 @@ test.describe("Travel Logs - Procházení", () => {
       await page.waitForTimeout(2000);
 
       // Hledat gallery nebo photos
-      const gallery = page.locator('[data-testid="gallery"], [data-testid="photos"], img');
-      
+      const gallery = page.locator(
+        '[data-testid="gallery"], [data-testid="photos"], img'
+      );
+
       // Ověřit, že existují nějaké fotky
       const photoCount = await gallery.count();
       expect(photoCount).toBeGreaterThanOrEqual(0);
@@ -211,7 +229,7 @@ test.describe("Travel Logs - Filtry a vyhledávání", () => {
 
       if (await locationFilter.isVisible()) {
         await locationFilter.fill("Thailand");
-        
+
         // Apply filters
         const applyButton = page.getByRole("button", { name: /apply|použít/i });
         if (await applyButton.isVisible()) {
@@ -227,7 +245,9 @@ test.describe("Travel Logs - Filtry a vyhledávání", () => {
     await page.waitForTimeout(2000);
 
     // Hledat sort dropdown
-    const sortSelect = page.locator('select[name="sort"], [data-testid="sort"]');
+    const sortSelect = page.locator(
+      'select[name="sort"], [data-testid="sort"]'
+    );
 
     if (await sortSelect.isVisible()) {
       await sortSelect.selectOption({ index: 1 }); // Druhá option
@@ -263,7 +283,9 @@ test.describe("Travel Logs - CRUD (authenticated)", () => {
       // Description
       const descInput = page.getByLabel(/description|popis|story/i);
       if (await descInput.isVisible()) {
-        await descInput.fill("This is a test travel log created by E2E automation.");
+        await descInput.fill(
+          "This is a test travel log created by E2E automation."
+        );
       }
 
       // Countries
@@ -339,14 +361,16 @@ test.describe("Travel Logs - CRUD (authenticated)", () => {
     await page.waitForTimeout(2000);
 
     // Najít Edit button
-    const editButton = page.getByRole("button", { name: /edit|upravit/i }).first();
+    const editButton = page
+      .getByRole("button", { name: /edit|upravit/i })
+      .first();
 
     if (await editButton.isVisible()) {
       await editButton.click();
       await page.waitForTimeout(2000);
 
       // Ověřit, že jsme na edit page
-      expect(page.url()).toMatch(/\/travel-logs\/[^\/]+\/edit/);
+      expect(page.url()).toMatch(/\/travel-logs\/[^/]+\/edit/);
 
       // Změnit description
       const descInput = page.getByLabel(/description|popis/i);
@@ -377,11 +401,15 @@ test.describe("Travel Logs - CRUD (authenticated)", () => {
     await page.goto("/me/travel-logs");
     await page.waitForTimeout(2000);
 
-    const initialCount = await page.locator('[data-testid="travel-log-card"]').count();
+    const initialCount = await page
+      .locator('[data-testid="travel-log-card"]')
+      .count();
 
     if (initialCount > 0) {
       // Najít Delete button
-      const deleteButton = page.getByRole("button", { name: /delete|smazat/i }).first();
+      const deleteButton = page
+        .getByRole("button", { name: /delete|smazat/i })
+        .first();
 
       if (await deleteButton.isVisible()) {
         await deleteButton.click();
@@ -397,10 +425,13 @@ test.describe("Travel Logs - CRUD (authenticated)", () => {
           await page.waitForTimeout(2000);
 
           // Ověřit, že počet se změnil nebo zobrazí se success
-          const newCount = await page.locator('[data-testid="travel-log-card"]').count();
+          const newCount = await page
+            .locator('[data-testid="travel-log-card"]')
+            .count();
           const deleted = newCount < initialCount;
 
-          const hasSuccessMessage = (await page.locator("text=/success|deleted|úspěš/i").count()) > 0;
+          const hasSuccessMessage =
+            (await page.locator("text=/success|deleted|úspěš/i").count()) > 0;
 
           expect(deleted || hasSuccessMessage).toBeTruthy();
         }
@@ -428,8 +459,10 @@ test.describe("Travel Plans - Budoucí cesty", () => {
 
     // Ověřit zobrazení obsahu (plans nebo empty)
     const hasContent =
-      (await page.locator('[data-testid="travel-plan"], article').count()) > 0 ||
-      (await page.locator("text=/no plans|žádné|create your first/i").count()) > 0;
+      (await page.locator('[data-testid="travel-plan"], article').count()) >
+        0 ||
+      (await page.locator("text=/no plans|žádné|create your first/i").count()) >
+        0;
 
     expect(hasContent).toBeTruthy();
   });
@@ -438,14 +471,16 @@ test.describe("Travel Plans - Budoucí cesty", () => {
     await page.goto("/travel");
     await page.waitForTimeout(2000);
 
-    const firstPlan = page.locator('[data-testid="travel-plan"], article, a').first();
+    const firstPlan = page
+      .locator('[data-testid="travel-plan"], article, a')
+      .first();
 
     if (await firstPlan.isVisible()) {
       await firstPlan.click();
       await page.waitForTimeout(2000);
 
       // Ověřit detail page
-      expect(page.url()).toMatch(/\/travel\/[^\/]+/);
+      expect(page.url()).toMatch(/\/travel\/[^/]+/);
 
       const detailHeading = page.getByRole("heading", { level: 1 });
       await expect(detailHeading).toBeVisible({ timeout: 10_000 });
@@ -533,14 +568,16 @@ test.describe("Travel Plans - CRUD (authenticated)", () => {
     await page.goto("/me/travel");
     await page.waitForTimeout(2000);
 
-    const editButton = page.getByRole("button", { name: /edit|upravit/i }).first();
+    const editButton = page
+      .getByRole("button", { name: /edit|upravit/i })
+      .first();
 
     if (await editButton.isVisible()) {
       await editButton.click();
       await page.waitForTimeout(2000);
 
       // Ověřit edit page
-      expect(page.url()).toMatch(/\/me\/travel\/[^\/]+\/edit/);
+      expect(page.url()).toMatch(/\/me\/travel\/[^/]+\/edit/);
 
       // Změnit notes
       const notesInput = page.getByLabel(/notes|poznámky/i);
@@ -563,10 +600,14 @@ test.describe("Travel Plans - CRUD (authenticated)", () => {
     await page.goto("/me/travel");
     await page.waitForTimeout(2000);
 
-    const initialCount = await page.locator('[data-testid="travel-plan"]').count();
+    const initialCount = await page
+      .locator('[data-testid="travel-plan"]')
+      .count();
 
     if (initialCount > 0) {
-      const deleteButton = page.getByRole("button", { name: /delete|smazat/i }).first();
+      const deleteButton = page
+        .getByRole("button", { name: /delete|smazat/i })
+        .first();
 
       if (await deleteButton.isVisible()) {
         await deleteButton.click();
@@ -582,7 +623,9 @@ test.describe("Travel Plans - CRUD (authenticated)", () => {
           await page.waitForTimeout(2000);
 
           // Ověřit úspěch
-          const newCount = await page.locator('[data-testid="travel-plan"]').count();
+          const newCount = await page
+            .locator('[data-testid="travel-plan"]')
+            .count();
           expect(newCount).toBeLessThanOrEqual(initialCount);
         }
       }
@@ -623,4 +666,3 @@ test.describe("Travel - Navigace", () => {
     }
   });
 });
-

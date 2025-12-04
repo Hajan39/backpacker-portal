@@ -33,7 +33,7 @@ export function useInfiniteScrollMessages(conversationId: string | null) {
 
   // Load older messages
   const loadMore = useCallback(async () => {
-    if (!conversationId || !hasMore || isLoadingRef.current) {
+    if (!(conversationId && hasMore) || isLoadingRef.current) {
       return;
     }
 
@@ -46,6 +46,10 @@ export function useInfiniteScrollMessages(conversationId: string | null) {
 
     try {
       const oldestMessage = messages[0];
+      if (!oldestMessage.created_at) {
+        setHasMore(false);
+        return;
+      }
       const olderMessages = await MessagesService.loadOlderMessages(
         conversationId,
         oldestMessage.created_at,
@@ -121,4 +125,3 @@ export function useInfiniteScrollMessages(conversationId: string | null) {
     loadMore,
   };
 }
-

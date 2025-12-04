@@ -12,7 +12,7 @@ export const ConnectionStatusBanner: React.FC = () => {
 
   if (!isOnline) {
     return (
-      <div className="fixed top-0 left-0 right-0 z-50 bg-red-600 px-4 py-2 text-center text-white text-sm">
+      <div className="fixed top-0 right-0 left-0 z-50 bg-red-600 px-4 py-2 text-center text-sm text-white">
         ⚠️ {t("common.offline", "No internet connection")}
       </div>
     );
@@ -20,7 +20,7 @@ export const ConnectionStatusBanner: React.FC = () => {
 
   if (wasOffline) {
     return (
-      <div className="fixed top-0 left-0 right-0 z-50 bg-green-600 px-4 py-2 text-center text-white text-sm">
+      <div className="fixed top-0 right-0 left-0 z-50 bg-green-600 px-4 py-2 text-center text-sm text-white">
         ✓ {t("common.backOnline", "Back online")}
       </div>
     );
@@ -28,4 +28,3 @@ export const ConnectionStatusBanner: React.FC = () => {
 
   return null;
 };
-

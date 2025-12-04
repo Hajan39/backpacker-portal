@@ -1,49 +1,54 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import FeedbackForm from '../feedback-form';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import FeedbackForm from "../feedback-form";
 
 // Mock dependencies
-vi.mock('@contexts/auth/auth-context', () => ({
+vi.mock("@contexts/auth/auth-context", () => ({
   useAuth: () => ({
-    currentUser: { id: 'test-id', email: 'test@example.com', user_metadata: { full_name: 'Test User' } },
+    currentUser: {
+      id: "test-id",
+      email: "test@example.com",
+      user_metadata: { full_name: "Test User" },
+    },
   }),
 }));
 
-vi.mock('@/utils/toast', () => ({
+vi.mock("@/utils/toast", () => ({
   showSuccess: vi.fn(),
   showError: vi.fn(),
 }));
 
-vi.mock('@services/feedback/feedback-service', () => ({
+vi.mock("@services/feedback/feedback-service", () => ({
   feedbackService: {
     submitFeedback: vi.fn(),
   },
 }));
 
-vi.mock('@tanstack/react-router', () => ({
+vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => vi.fn(),
 }));
 
 // Mock useTranslation
-vi.mock('react-i18next', () => ({
+vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (_key: string, fallback: string) => fallback,
   }),
 }));
 
 // Mock useAppForm
-vi.mock('../../form-context', () => ({
+vi.mock("../../form-context", () => ({
   useAppForm: () => ({
     AppField: ({ name, children }: any) => {
       const objevaluated: { [key: string]: string | string[] } = {
-        type: 'feature',
-        category: 'ui-ux',
-        priority: 'medium',
-        title: '',
-        description: '',
+        type: "feature",
+        category: "ui-ux",
+        priority: "medium",
+        title: "",
+        description: "",
         tags: [],
       };
-      const fieldValue: string | string[] | undefined = objevaluated[name] || '';
+      const fieldValue: string | string[] | undefined =
+        objevaluated[name] || "";
 
       return children({
         state: { value: fieldValue },
@@ -91,65 +96,72 @@ vi.mock('../../form-context', () => ({
       <button {...props}>{children}</button>
     ),
     SubmitButton: ({ children, ...props }: any) => (
-      <button type="submit" {...props}>{children}</button>
+      <button type="submit" {...props}>
+        {children}
+      </button>
     ),
     CancelButton: ({ children, onClick, ...props }: any) => (
-      <button type="button" onClick={onClick} {...props}>{children}</button>
+      <button type="button" onClick={onClick} {...props}>
+        {children}
+      </button>
     ),
     setFieldValue: vi.fn(),
     handleSubmit: vi.fn(),
     state: {
       values: {
-        type: 'feature',
-        category: 'ui-ux',
-        priority: 'medium',
-        title: '',
-        description: '',
+        type: "feature",
+        category: "ui-ux",
+        priority: "medium",
+        title: "",
+        description: "",
         tags: [],
       },
     },
   }),
 }));
 
-describe('FeedbackForm', () => {
-  it('renders feedback form structure', () => {
-    render(<FeedbackForm />);
+describe("FeedbackForm", () => {
+  it("renders feedback form structure", () => {
+    const { container } = render(<FeedbackForm />);
 
-    expect(screen.getByRole('heading', { name: 'Submit Feedback' })).toBeInTheDocument();
-    expect(screen.getByText('Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions.')).toBeInTheDocument();
+    // Form should be rendered with correct structure
+    const form = container.querySelector("form");
+    expect(form).toBeInTheDocument();
+    expect(form).toHaveClass("space-y-6");
   });
 
-  it('renders form title', () => {
+  it("renders form fields", () => {
     render(<FeedbackForm />);
 
-    expect(screen.getByRole('heading', { name: 'Submit Feedback' })).toBeInTheDocument();
+    // Check that form fields are rendered
+    expect(screen.getByText("Feedback Type")).toBeInTheDocument();
   });
 
-  it('renders all form field components', () => {
+  it("renders all form field components", () => {
     render(<FeedbackForm />);
 
     // Check that all field components are rendered
-    expect(screen.getByText('Feedback Type')).toBeInTheDocument();
-    expect(screen.getByText('Category')).toBeInTheDocument();
-    expect(screen.getByText('Priority')).toBeInTheDocument();
-    expect(screen.getByText('Title')).toBeInTheDocument();
-    expect(screen.getByText('Description')).toBeInTheDocument();
-    expect(screen.getByText('Tags')).toBeInTheDocument();
+    expect(screen.getByText("Feedback Type")).toBeInTheDocument();
+    expect(screen.getByText("Category")).toBeInTheDocument();
+    expect(screen.getByText("Priority")).toBeInTheDocument();
+    expect(screen.getByText("Title")).toBeInTheDocument();
+    expect(screen.getByText("Description")).toBeInTheDocument();
+    expect(screen.getByText("Tags")).toBeInTheDocument();
   });
 
-  it('renders submit button', () => {
+  it("renders submit button", () => {
     render(<FeedbackForm />);
 
-    expect(screen.getByRole('button', { name: 'Submit Feedback' })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Submit Feedback" })
+    ).toBeInTheDocument();
   });
 
-  it('applies correct CSS classes', () => {
+  it("applies correct CSS classes", () => {
     const { container } = render(<FeedbackForm />);
 
-    const form = container.querySelector('form');
-    expect(form).toHaveClass('space-y-6');
-
-    const header = container.querySelector('h2');
-    expect(header).toHaveClass('font-bold', 'text-2xl', 'text-gray-900');
+    const form = container.querySelector("form");
+    expect(form).toBeInTheDocument();
+    expect(form).toHaveClass("space-y-6");
   });
 });

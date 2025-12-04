@@ -46,14 +46,16 @@ test.describe("Marketplace - Jobs", () => {
     await page.waitForTimeout(2000);
 
     // Najít první job card a kliknout
-    const jobCards = page.locator('[data-testid="job-card"], article, a').first();
-    
+    const jobCards = page
+      .locator('[data-testid="job-card"], article, a')
+      .first();
+
     if (await jobCards.isVisible()) {
       await jobCards.click();
       await page.waitForTimeout(2000);
 
       // Ověřit, že jsme na detail stránce
-      expect(page.url()).toMatch(/\/marketplace\/jobs\/[^\/]+/);
+      expect(page.url()).toMatch(/\/marketplace\/jobs\/[^/]+/);
 
       // Ověřit zobrazení detailů
       const detailHeading = page.getByRole("heading", { level: 1 });
@@ -67,7 +69,7 @@ test.describe("Marketplace - Jobs", () => {
 
     // Najít search input
     const searchInput = page.getByPlaceholder(/search|hledat/i);
-    
+
     if (await searchInput.isVisible()) {
       await searchInput.fill("developer");
       await page.keyboard.press("Enter");
@@ -85,13 +87,15 @@ test.describe("Marketplace - Jobs", () => {
 
     // Pokusit se najít filter controls
     const filterButton = page.getByRole("button", { name: /filter|filtr/i });
-    
+
     if (await filterButton.isVisible()) {
       await filterButton.click();
       await page.waitForTimeout(500);
 
       // Ověřit zobrazení filter options
-      const filterPanel = page.locator('[role="dialog"], [data-testid="filters"]');
+      const filterPanel = page.locator(
+        '[role="dialog"], [data-testid="filters"]'
+      );
       await expect(filterPanel).toBeVisible();
     }
   });
@@ -124,7 +128,9 @@ test.describe("Marketplace - Jobs CRUD (authenticated)", () => {
       }
 
       // Job type (pokud je select)
-      const jobTypeSelect = page.locator('select[name="jobType"], select[name="type"]');
+      const jobTypeSelect = page.locator(
+        'select[name="jobType"], select[name="type"]'
+      );
       if (await jobTypeSelect.isVisible()) {
         await jobTypeSelect.selectOption("full-time");
       }
@@ -151,7 +157,7 @@ test.describe("Marketplace - Jobs CRUD (authenticated)", () => {
       const submitButton = page.getByRole("button", {
         name: /create|vytvo|submit|publish/i,
       });
-      
+
       if (await submitButton.isVisible()) {
         await submitButton.click();
         await page.waitForTimeout(3000);
@@ -181,7 +187,8 @@ test.describe("Marketplace - Jobs CRUD (authenticated)", () => {
     // Ověřit zobrazení nějakého obsahu (jobs nebo empty state)
     const hasContent =
       (await page.locator('[data-testid="job-card"]').count()) > 0 ||
-      (await page.locator("text=/no jobs|žádné|create your first/i").count()) > 0;
+      (await page.locator("text=/no jobs|žádné|create your first/i").count()) >
+        0;
 
     expect(hasContent).toBeTruthy();
   });
@@ -191,14 +198,16 @@ test.describe("Marketplace - Jobs CRUD (authenticated)", () => {
     await page.waitForTimeout(2000);
 
     // Najít Edit button
-    const editButton = page.getByRole("button", { name: /edit|upravit/i }).first();
-    
+    const editButton = page
+      .getByRole("button", { name: /edit|upravit/i })
+      .first();
+
     if (await editButton.isVisible()) {
       await editButton.click();
       await page.waitForTimeout(2000);
 
       // Ověřit, že jsme na edit stránce
-      expect(page.url()).toMatch(/\/me\/jobs\/[^\/]+\/edit/);
+      expect(page.url()).toMatch(/\/me\/jobs\/[^/]+\/edit/);
 
       // Změnit description
       const descInput = page.getByLabel(/description|popis/i);
@@ -226,7 +235,9 @@ test.describe("Marketplace - Jobs CRUD (authenticated)", () => {
     await page.goto("/marketplace/jobs");
     await page.waitForTimeout(2000);
 
-    const jobCard = page.locator('[data-testid="job-card"], article, a').first();
+    const jobCard = page
+      .locator('[data-testid="job-card"], article, a')
+      .first();
     if (await jobCard.isVisible()) {
       await jobCard.click();
       await page.waitForTimeout(2000);
@@ -279,14 +290,16 @@ test.describe("Marketplace - Vehicles", () => {
     await page.waitForTimeout(2000);
 
     // Kliknout na první vehicle
-    const vehicleCard = page.locator('[data-testid="vehicle-card"], article, a').first();
-    
+    const vehicleCard = page
+      .locator('[data-testid="vehicle-card"], article, a')
+      .first();
+
     if (await vehicleCard.isVisible()) {
       await vehicleCard.click();
       await page.waitForTimeout(2000);
 
       // Ověřit detail page
-      expect(page.url()).toMatch(/\/marketplace\/vehicles\/[^\/]+/);
+      expect(page.url()).toMatch(/\/marketplace\/vehicles\/[^/]+/);
 
       const detailHeading = page.getByRole("heading", { level: 1 });
       await expect(detailHeading).toBeVisible({ timeout: 10_000 });
@@ -299,12 +312,14 @@ test.describe("Marketplace - Vehicles", () => {
 
     // Zkusit najít filter controls
     const filterButton = page.getByRole("button", { name: /filter|filtr/i });
-    
+
     if (await filterButton.isVisible()) {
       await filterButton.click();
       await page.waitForTimeout(500);
 
-      const filterPanel = page.locator('[role="dialog"], [data-testid="filters"]');
+      const filterPanel = page.locator(
+        '[role="dialog"], [data-testid="filters"]'
+      );
       await expect(filterPanel).toBeVisible();
     }
   });
@@ -337,7 +352,9 @@ test.describe("Marketplace - Vehicles CRUD (authenticated)", () => {
       }
 
       // Vehicle type
-      const typeSelect = page.locator('select[name="vehicleType"], select[name="type"]');
+      const typeSelect = page.locator(
+        'select[name="vehicleType"], select[name="type"]'
+      );
       if (await typeSelect.isVisible()) {
         await typeSelect.selectOption({ index: 1 }); // První option (Camper Van, RV, atd.)
       }
@@ -404,7 +421,8 @@ test.describe("Marketplace - Vehicles CRUD (authenticated)", () => {
 
     // Ověřit URL (může být /me/listings nebo /me/vehicles)
     const urlOk =
-      page.url().includes("/me/vehicles") || page.url().includes("/me/listings");
+      page.url().includes("/me/vehicles") ||
+      page.url().includes("/me/listings");
     expect(urlOk).toBeTruthy();
 
     // Ověřit zobrazení nadpisu
@@ -416,7 +434,9 @@ test.describe("Marketplace - Vehicles CRUD (authenticated)", () => {
     await page.goto("/marketplace/vehicles");
     await page.waitForTimeout(2000);
 
-    const vehicleCard = page.locator('[data-testid="vehicle-card"], article, a').first();
+    const vehicleCard = page
+      .locator('[data-testid="vehicle-card"], article, a')
+      .first();
     if (await vehicleCard.isVisible()) {
       await vehicleCard.click();
       await page.waitForTimeout(2000);
@@ -481,4 +501,3 @@ test.describe("Marketplace - Navigation", () => {
     }
   });
 });
-

@@ -286,7 +286,7 @@ export function TravelPlanForm({
                 {form.state.values.destinations.map((destination, index) => (
                   <div
                     className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-primary text-sm"
-                    key={index}
+                    key={destination}
                   >
                     <MapPin className="h-3 w-3" />
                     <span>{destination}</span>
@@ -505,7 +505,7 @@ export function TravelPlanForm({
                 {form.state.values.participant_ids.map((participant, index) => (
                   <div
                     className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2"
-                    key={index}
+                    key={participant}
                   >
                     <div className="flex items-center gap-2">
                       <Users className="h-4 w-4 text-muted-foreground" />

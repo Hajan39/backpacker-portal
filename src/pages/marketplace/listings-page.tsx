@@ -21,8 +21,8 @@ import {
 } from "@/components/marketplace/view-toggle";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
 import { useAuth } from "@/contexts/auth/auth-context";
-import { getActiveListings } from "@/services/listings/listings-service";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
+import { getActiveListings } from "@/services/listings/listings-service";
 import type {
   ListingFilters,
   ListingWithDetails,
@@ -207,7 +207,9 @@ const ListingsPage: React.FC = () => {
 
   // For map view, we need to load all listings at once (without pagination)
   // This is necessary because we need all markers on the map
-  const [allListingsForMap, setAllListingsForMap] = useState<ListingWithDetails[]>([]);
+  const [allListingsForMap, setAllListingsForMap] = useState<
+    ListingWithDetails[]
+  >([]);
   const [mapLoading, setMapLoading] = useState(false);
 
   // Load all listings when switching to map or combined view
@@ -419,15 +421,15 @@ const ListingsPage: React.FC = () => {
       >
         {viewMode === "list" && (
           <InfiniteScrollContainer
-            hasMore={hasNextPage}
-            isFetchingNextPage={isFetchingNextPage}
-            isLoading={isLoading}
-            onLoadMore={loadMore}
             endMessage={
               <div className="text-center text-gray-500 text-sm">
                 {t("listings.endOfList", "You've seen all available listings")}
               </div>
             }
+            hasMore={hasNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            isLoading={isLoading}
+            onLoadMore={loadMore}
           >
             {listings.length > 0 ? (
               <InfiniteScrollGrid>

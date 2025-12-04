@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { Button } from "@ui/button";
 import {
   Dialog,
@@ -24,6 +23,7 @@ import {
 import { Textarea } from "@ui/textarea";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { createOffer } from "@/services/listings/listings-service";
 import type { ListingWithDetails } from "@/types/listings";
@@ -63,14 +63,6 @@ export function MakeOfferDialog({
         throw new Error("Please enter a valid price");
       }
 
-      console.log("[MakeOfferDialog] Creating offer:", {
-        listingId: listing.id,
-        buyerId: currentUser.id,
-        price,
-        currency,
-        message: message.trim() || undefined,
-      });
-
       return createOffer(
         listing.id,
         currentUser.id,
@@ -79,9 +71,7 @@ export function MakeOfferDialog({
         message.trim() || undefined
       );
     },
-    onSuccess: (offer) => {
-      console.log("[MakeOfferDialog] Offer created successfully:", offer);
-      
+    onSuccess: () => {
       // Show success notification
       toast.success(
         t("listings.offerSuccess", "Offer submitted successfully!"),
@@ -92,11 +82,11 @@ export function MakeOfferDialog({
           ),
         }
       );
-      
+
       queryClient.invalidateQueries({ queryKey: ["listing", listing.id] });
       queryClient.invalidateQueries({ queryKey: ["offers", listing.id] });
       onOpenChange(false);
-      
+
       // Reset form
       setOfferedPrice(listing.sale?.price.toString() || "");
       setCurrency(listing.sale?.currency || "EUR");
@@ -104,14 +94,12 @@ export function MakeOfferDialog({
     },
     onError: (error) => {
       console.error("[MakeOfferDialog] Failed to create offer:", error);
-      
+
       // Show error notification
-      toast.error(
-        t("listings.offerError", "Failed to create offer"),
-        {
-          description: error instanceof Error ? error.message : "Please try again",
-        }
-      );
+      toast.error(t("listings.offerError", "Failed to create offer"), {
+        description:
+          error instanceof Error ? error.message : "Please try again",
+      });
     },
   });
 
@@ -175,11 +163,15 @@ export function MakeOfferDialog({
                   <SelectGroup>
                     <SelectLabel>Popular</SelectLabel>
                     {getPopularCurrencies().map((code) => {
-                      const curr = getAllCurrencies().find((c) => c.code === code);
+                      const curr = getAllCurrencies().find(
+                        (c) => c.code === code
+                      );
                       return curr ? (
                         <SelectItem key={code} value={code}>
                           <span className="flex items-center gap-2">
-                            <span className="font-medium">{curr.symbol_native}</span>
+                            <span className="font-medium">
+                              {curr.symbol_native}
+                            </span>
                             <span>{code}</span>
                           </span>
                         </SelectItem>
@@ -194,7 +186,9 @@ export function MakeOfferDialog({
                       .map((curr) => (
                         <SelectItem key={curr.code} value={curr.code}>
                           <span className="flex items-center gap-2">
-                            <span className="font-medium">{curr.symbol_native}</span>
+                            <span className="font-medium">
+                              {curr.symbol_native}
+                            </span>
                             <span>{curr.code}</span>
                           </span>
                         </SelectItem>

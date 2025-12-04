@@ -15,7 +15,7 @@ export function useConnectionStatus() {
       console.log("[ConnectionStatus] Back online");
       setIsOnline(true);
       setWasOffline(true);
-      
+
       // Clear the "was offline" flag after 3 seconds
       setTimeout(() => setWasOffline(false), 3000);
     };
@@ -36,4 +36,3 @@ export function useConnectionStatus() {
 
   return { isOnline, wasOffline };
 }
-

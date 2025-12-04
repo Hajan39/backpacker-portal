@@ -249,29 +249,29 @@ const MessagesPage: React.FC = () => {
         <div className="mx-auto max-w-5xl p-4">
           <div className="grid gap-4 md:grid-cols-3">
             <ConversationsList
-              conversations={conversations}
               activeConversationId={activeConversationId}
-              typeFilter={typeFilter}
-              participants={participants}
+              conversations={conversations}
               conversationTopics={conversationTopics}
               currentUserId={currentUser?.id}
               isUnread={isUnread}
-              onFilterChange={setTypeFilter}
               onConversationSelect={handleConversationSelect}
+              onFilterChange={setTypeFilter}
+              participants={participants}
+              typeFilter={typeFilter}
             />
 
             <ConversationView
               conversation={currentConv}
-              messages={messages}
-              loadingMessages={loadingMessages}
-              hasMoreMessages={hasMoreMessages}
-              scrollContainerRef={scrollContainerRef}
-              participantName={otherParticipantName}
-              topicTitle={conversationTopic || undefined}
               currentUserId={currentUser?.id}
+              hasMoreMessages={hasMoreMessages}
+              loadingMessages={loadingMessages}
+              messages={messages}
               messageText={text}
               onMessageTextChange={setText}
               onSend={handleSend}
+              participantName={otherParticipantName}
+              scrollContainerRef={scrollContainerRef}
+              topicTitle={conversationTopic || undefined}
             />
           </div>
         </div>

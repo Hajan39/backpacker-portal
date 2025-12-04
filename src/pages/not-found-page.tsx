@@ -42,12 +42,12 @@ const NotFoundPage: React.FC = () => {
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-50 via-primary-50 to-teal-50 px-4 py-12">
       <div className="mx-auto max-w-3xl text-center">
         {/* 404 Illustration with Animation */}
-        <div className="mb-8 animate-in fade-in zoom-in duration-500">
+        <div className="fade-in zoom-in mb-8 animate-in duration-500">
           <div className="relative mb-6 inline-block">
             {/* Backpacker Icon with Float Animation */}
             <div className="relative mb-4">
               <Backpack className="mx-auto h-24 w-24 animate-pulse text-primary-600" />
-              <Compass className="absolute -right-2 -top-2 h-12 w-12 animate-spin text-primary-400 [animation-duration:8s]" />
+              <Compass className="-right-2 -top-2 absolute h-12 w-12 animate-spin text-primary-400 [animation-duration:8s]" />
             </div>
             {/* 404 Number */}
             <div className="mb-2 bg-gradient-to-r from-primary-600 to-teal-600 bg-clip-text font-bold text-8xl text-transparent md:text-9xl">
@@ -61,13 +61,10 @@ const NotFoundPage: React.FC = () => {
         </div>
 
         {/* Error Message */}
-        <Card className="mb-8 animate-in slide-in-from-bottom-4 border-2 duration-700 [animation-delay:200ms]">
+        <Card className="slide-in-from-bottom-4 mb-8 animate-in border-2 duration-700 [animation-delay:200ms]">
           <CardHeader>
             <CardTitle className="text-2xl md:text-3xl">
-              {t(
-                "error.404Title",
-                "Oops! You've wandered off the beaten path"
-              )}
+              {t("error.404Title", "Oops! You've wandered off the beaten path")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -98,7 +95,7 @@ const NotFoundPage: React.FC = () => {
                 size="lg"
                 variant="outline"
               >
-                <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
+                <ArrowLeft className="group-hover:-translate-x-1 mr-2 h-4 w-4 transition-transform" />
                 {t("error.goBack", "Go Back")}
               </Button>
             </div>
@@ -106,7 +103,7 @@ const NotFoundPage: React.FC = () => {
         </Card>
 
         {/* Popular Pages */}
-        <Card className="animate-in slide-in-from-bottom-4 border-2 duration-700 [animation-delay:400ms]">
+        <Card className="slide-in-from-bottom-4 animate-in border-2 duration-700 [animation-delay:400ms]">
           <CardHeader>
             <CardTitle className="flex items-center justify-center gap-2 text-xl">
               <Compass className="h-5 w-5 text-primary-600" />
@@ -122,6 +119,7 @@ const NotFoundPage: React.FC = () => {
                   style={{
                     animationDelay: `${(index + 1) * 100}ms`,
                   }}
+                  to={page.path}
                 >
                   {/* Icon Circle */}
                   <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 text-primary-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-600 group-hover:text-white">
@@ -136,7 +134,7 @@ const NotFoundPage: React.FC = () => {
                     {page.description}
                   </p>
                   {/* Arrow indicator */}
-                  <div className="absolute bottom-4 right-4 translate-x-2 text-primary-400 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                  <div className="absolute right-4 bottom-4 translate-x-2 text-primary-400 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
                     →
                   </div>
                 </Link>
@@ -146,7 +144,7 @@ const NotFoundPage: React.FC = () => {
         </Card>
 
         {/* Help Section */}
-        <div className="mt-8 animate-in fade-in duration-1000 [animation-delay:600ms]">
+        <div className="fade-in mt-8 animate-in duration-1000 [animation-delay:600ms]">
           <div className="flex items-center justify-center gap-2 text-gray-500 text-sm">
             <MessageCircle className="h-4 w-4" />
             <p>

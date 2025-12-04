@@ -11,27 +11,25 @@ export function useOfferNotifications() {
   const { currentUser } = useAuth();
 
   // Count unread offers as buyer (seller accepted/rejected your offer)
-  const {
-    data: unreadAsBuyer = 0,
-    refetch: refetchBuyerCount,
-  } = useQuery({
+  const { data: unreadAsBuyer = 0, refetch: refetchBuyerCount } = useQuery({
     queryKey: ["unreadOffersAsBuyer", currentUser?.id],
     queryFn: () =>
-      currentUser ? getUnreadOffersCountAsBuyer(currentUser.id) : Promise.resolve(0),
+      currentUser
+        ? getUnreadOffersCountAsBuyer(currentUser.id)
+        : Promise.resolve(0),
     enabled: !!currentUser,
-    refetchInterval: 30000, // Refetch every 30 seconds
+    refetchInterval: 30_000, // Refetch every 30 seconds
   });
 
   // Count unread offers as seller (new offers on your listings)
-  const {
-    data: unreadAsSeller = 0,
-    refetch: refetchSellerCount,
-  } = useQuery({
+  const { data: unreadAsSeller = 0, refetch: refetchSellerCount } = useQuery({
     queryKey: ["unreadOffersAsSeller", currentUser?.id],
     queryFn: () =>
-      currentUser ? getUnreadOffersCountAsSeller(currentUser.id) : Promise.resolve(0),
+      currentUser
+        ? getUnreadOffersCountAsSeller(currentUser.id)
+        : Promise.resolve(0),
     enabled: !!currentUser,
-    refetchInterval: 30000, // Refetch every 30 seconds
+    refetchInterval: 30_000, // Refetch every 30 seconds
   });
 
   // Subscribe to real-time changes
@@ -92,4 +90,3 @@ export function useOfferNotifications() {
     },
   };
 }
-

@@ -144,8 +144,9 @@ export function LocationsMap({
         />
         <MapBounds locations={validLocations} />
         {validLocations.map((location, index) => {
-          if (location.latitude === null || location.longitude === null)
+          if (location.latitude === null || location.longitude === null) {
             return null;
+          }
 
           // Create custom icon for all locations with numbers
           // Primary location gets blue color, others get gray
@@ -182,7 +183,7 @@ export function LocationsMap({
           return (
             <Marker
               icon={customIcon}
-              key={index}
+              key={`${location.latitude}-${location.longitude}-${index}`}
               position={[location.latitude, location.longitude]}
             >
               <Popup>

@@ -2,12 +2,12 @@ import dayjs from "dayjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useOfferNotifications } from "@/hooks/use-offer-notifications";
 import {
   getMyListingTransferNotifications,
   markTransferNotificationAsRead,
 } from "@/services/listings/listings-service";
 import type { ListingTransferNotification } from "@/types/listings";
-import { useOfferNotifications } from "@/hooks/use-offer-notifications";
 import { showError } from "@/utils/toast";
 
 type NotificationsBellProps = {
@@ -145,7 +145,7 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
           <div className="max-h-96 overflow-auto">
             {/* Offer Notifications Section */}
             {offerUnreadCount > 0 && (
-              <div className="border-b border-gray-200 px-4 py-3">
+              <div className="border-gray-200 border-b px-4 py-3">
                 <a
                   className="group flex w-full items-center justify-between text-left transition-colors hover:bg-gray-50"
                   href="/me/listings?tab=offers"

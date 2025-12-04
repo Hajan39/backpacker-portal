@@ -63,12 +63,11 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
   // Create profile mutation
   const createProfileMutation = useMutation({
     mutationFn: async ({
-      user,
       data,
     }: {
       user: NonNullable<typeof currentUser>;
       data: CreateUserProfileData;
-    }) => UserService.createProfile(user, data),
+    }) => UserService.createProfile(data),
     onSuccess: (newProfile) => {
       // Update cache with new profile
       queryClient.setQueryData(["user-profile", currentUser?.id], newProfile);

@@ -1141,15 +1141,6 @@
       },
       "title": "Plánování cest"
     },
-    "travel": {
-      "cta": "Prozkoumat plány cest",
-      "description": "Plánuj své cesty a sdílej je s ostatními cestovateli",
-      "feature": {
-        "description": "Vytvářej plány cest, sdílej své itineráře s komunitou a objevuj nové destinace od ostatních cestovatelů.",
-        "title": "Plánuj a sdílej svá dobrodružství"
-      },
-      "title": "Plánování cest"
-    },
     "values": {
       "global": {
         "description": "Příležitosti po celém světě",
@@ -1444,7 +1435,6 @@
     "offerError": "Nepodařilo se odeslat nabídku",
     "submitOffer": "Odeslat nabídku",
     "messagePlaceholder": "Přidejte zprávu pro prodávajícího (volitelné)",
-    "submitOffer": "Odeslat nabídku",
     "filters": {
       "category": "Kategorie",
       "condition": "Stav",
@@ -1596,7 +1586,6 @@
     "noConversations": "Zatím žádné konverzace.",
     "noMessages": "Zatím žádné zprávy.",
     "noConversationsFiltered": "Žádné konverzace tohoto typu.",
-    "noMessages": "Zatím žádné zprávy.",
     "pickConversation": "Vyberte konverzaci pro zahájení chatu.",
     "restriction": {
       "message": "Pro přístup ke zprávám se musíte přihlásit",

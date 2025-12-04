@@ -191,20 +191,20 @@ test.describe("Autentizace - Kompletní flow", () => {
   }) => {
     // Přihlásit se - STEJNĚ jako test 1.3
     await page.locator('header [data-auth="login"]').click();
-    
+
     // Vyplnit credentials
     const emailInput = page.getByLabel(/email/i);
     const passwordInput = page.getByLabel(/password|heslo/i);
     await emailInput.fill(TEST_EMAIL);
     await passwordInput.fill(TEST_PASSWORD);
-    
+
     // Odeslat formulář
     const submitButton = page.locator('[data-testid="login-submit"]');
     await submitButton.click();
-    
+
     // Počkat na přihlášení
     await page.waitForTimeout(2000);
-    
+
     // Ověřit, že login modal zmizel
     const modal = page.getByRole("dialog");
     await expect(modal).not.toBeVisible({ timeout: 10_000 });
@@ -227,52 +227,64 @@ test.describe("Autentizace - Kompletní flow", () => {
     page.on("console", (msg) => {
       const text = msg.text();
       consoleMessages.push(text);
-      if (text.includes("session") || text.includes("localStorage") || text.includes("SignIn")) {
+      if (
+        text.includes("session") ||
+        text.includes("localStorage") ||
+        text.includes("SignIn")
+      ) {
         console.log("Browser console:", text);
       }
     });
 
     // Přihlásit se - STEJNĚ jako test 1.3
     await page.locator('header [data-auth="login"]').click();
-    
+
     // Vyplnit credentials
     const emailInput = page.getByLabel(/email/i);
     const passwordInput = page.getByLabel(/password|heslo/i);
     await emailInput.fill(TEST_EMAIL);
     await passwordInput.fill(TEST_PASSWORD);
-    
+
     // Odeslat formulář
     const submitButton = page.locator('[data-testid="login-submit"]');
     await submitButton.click();
-    
+
     // Počkat na přihlášení
     await page.waitForTimeout(2000);
-    
+
     // Ověřit, že login modal zmizel
     const modal = page.getByRole("dialog");
     await expect(modal).not.toBeVisible({ timeout: 10_000 });
-    
+
     // Počkat na načtení session a zkusit ji manuálně uložit
     await page.waitForTimeout(2000);
-    
+
     // Zkusit získat session z Supabase a manuálně uložit
     const sessionSaved = await page.evaluate(async () => {
       try {
         // Zkusit získat session přes window objekt (pokud je Supabase client dostupný)
         const windowAny = window as any;
-        
+
         // Zkusit najít Supabase client v React contextu nebo window
         let supabaseClient = null;
         if (windowAny.__SUPABASE_CLIENT__) {
           supabaseClient = windowAny.__SUPABASE_CLIENT__;
           console.log("Found Supabase client on window");
         } else {
-          console.log("Supabase client NOT found on window, available keys:", Object.keys(windowAny).filter(k => k.includes("supabase") || k.includes("SUPABASE")));
+          console.log(
+            "Supabase client NOT found on window, available keys:",
+            Object.keys(windowAny).filter(
+              (k) => k.includes("supabase") || k.includes("SUPABASE")
+            )
+          );
         }
-        
+
         // Pokud máme Supabase client, zkusit získat session
         if (supabaseClient) {
-          const { data: { session }, error } = await supabaseClient.auth.getSession();
+          const {
+            data: { session },
+            error,
+          } = await supabaseClient.auth.getSession();
           if (session && !error) {
             const storageKey = "backpacker-portal-auth";
             const sessionData = {
@@ -287,32 +299,34 @@ test.describe("Autentizace - Kompletní flow", () => {
             return { saved: true, method: "supabase-client" };
           }
         }
-        
+
         // Fallback: zkontrolovat, jestli už není uložená
         const storageKey = "backpacker-portal-auth";
         const existing = localStorage.getItem(storageKey);
         if (existing) {
           return { saved: true, method: "already-exists" };
         }
-        
+
         return { saved: false, reason: "no-supabase-client" };
       } catch (error) {
         return { saved: false, error: String(error) };
       }
     });
     console.log("Session save attempt:", sessionSaved);
-    
+
     // Zkusit získat session z aplikace a manuálně uložit
     const sessionCheck = await page.evaluate(async () => {
       // Zkusit získat session přes Supabase client (pokud je dostupný)
       const windowAny = window as any;
       const supabaseKey = "backpacker-portal-auth";
-      
+
       // Zkusit získat session z Supabase modulu
       try {
         // Pokud máme přístup k supabase clientu přes window
         if (windowAny.__SUPABASE_CLIENT__) {
-          const { data: { session } } = await windowAny.__SUPABASE_CLIENT__.auth.getSession();
+          const {
+            data: { session },
+          } = await windowAny.__SUPABASE_CLIENT__.auth.getSession();
           if (session) {
             const sessionData = {
               access_token: session.access_token,
@@ -329,15 +343,17 @@ test.describe("Autentizace - Kompletní flow", () => {
       } catch (error) {
         console.error("Error getting session from Supabase:", error);
       }
-      
+
       const existing = localStorage.getItem(supabaseKey);
-      return { 
+      return {
         existing: existing ? "EXISTS" : "NULL",
-        localStorageKeys: Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)),
+        localStorageKeys: Array.from({ length: localStorage.length }, (_, i) =>
+          localStorage.key(i)
+        ),
       };
     });
     console.log("Session check after login:", sessionCheck);
-    
+
     // Debug: Všechny klíče a hodnoty v localStorage
     const allStorage = await page.evaluate(() => {
       const data: Record<string, string> = {};
@@ -351,7 +367,7 @@ test.describe("Autentizace - Kompletní flow", () => {
       return data;
     });
     console.log("All localStorage:", JSON.stringify(allStorage, null, 2));
-    
+
     // Zkontrolovat Supabase storage key přímo a všechny možné klíče
     const storageCheck = await page.evaluate(() => {
       const keys: string[] = [];
@@ -362,7 +378,9 @@ test.describe("Autentizace - Kompletní flow", () => {
       return {
         allKeys: keys,
         supabaseKey: localStorage.getItem("backpacker-portal-auth"),
-        supabaseKeyAlt: localStorage.getItem("sb-ywxpegrotohnswhlhjyg-auth-token"), // Možný alternativní klíč
+        supabaseKeyAlt: localStorage.getItem(
+          "sb-ywxpegrotohnswhlhjyg-auth-token"
+        ), // Možný alternativní klíč
       };
     });
     console.log("Storage check:", {
@@ -370,10 +388,10 @@ test.describe("Autentizace - Kompletní flow", () => {
       supabaseKey: storageCheck.supabaseKey ? "EXISTS" : "NULL",
       supabaseKeyAlt: storageCheck.supabaseKeyAlt ? "EXISTS" : "NULL",
     });
-    
+
     // Počkat trochu a znovu zkontrolovat
     await page.waitForTimeout(3000);
-    
+
     const allStorage2 = await page.evaluate(() => {
       const data: Record<string, string> = {};
       for (let i = 0; i < localStorage.length; i++) {
@@ -386,7 +404,7 @@ test.describe("Autentizace - Kompletní flow", () => {
 
     // Reload stránky (localStorage by měl perzistovat v rámci stejného context)
     await page.reload();
-    
+
     // Počkat na načtení aplikace a session
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(3000); // Dát víc času na načtení session
@@ -413,7 +431,10 @@ test.describe("Register flow (varování: vytvoří nové účty!)", () => {
 
     // Vyplnit registrační formulář
     await page.getByLabel(/email/i).fill(newEmail);
-    await page.getByLabel(/password|heslo/i).first().fill(newPassword);
+    await page
+      .getByLabel(/password|heslo/i)
+      .first()
+      .fill(newPassword);
 
     // Pokud je confirm password
     const confirmPasswordInput = page.getByLabel(/confirm|znovu|opakovat/i);
@@ -475,4 +496,3 @@ test.describe("Password reset flow", () => {
     }
   });
 });
-

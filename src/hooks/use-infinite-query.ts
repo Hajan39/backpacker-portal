@@ -4,36 +4,39 @@ import { useCallback, useEffect, useRef } from "react";
 /**
  * Configuration for infinite query pagination
  */
-export interface UseInfiniteQueryConfig<TData, TFilters = Record<string, unknown>> {
+export interface UseInfiniteQueryConfig<
+  TData,
+  TFilters = Record<string, unknown>,
+> {
   /** Unique query key (will be combined with filters) */
   queryKey: string[];
-  
+
   /** Function to fetch data for a page */
   queryFn: (params: {
     offset: number;
     limit: number;
     filters?: TFilters;
   }) => Promise<TData[]>;
-  
+
   /** Number of items per page */
   pageSize?: number;
-  
+
   /** Optional filters to apply */
   filters?: TFilters;
-  
+
   /** Enable/disable the query */
   enabled?: boolean;
-  
+
   /** Time in ms to consider data fresh */
   staleTime?: number;
-  
+
   /** Time in ms to keep unused data in cache */
   cacheTime?: number;
 }
 
 /**
  * Universal hook for infinite scroll pagination with TanStack Query
- * 
+ *
  * @example
  * ```tsx
  * const { data, loadMore, hasNextPage, isLoading } = useInfiniteQueryPagination({
@@ -46,7 +49,7 @@ export interface UseInfiniteQueryConfig<TData, TFilters = Record<string, unknown
  */
 export function useInfiniteQueryPagination<
   TData,
-  TFilters extends Record<string, unknown> = Record<string, unknown>
+  TFilters extends Record<string, unknown> = Record<string, unknown>,
 >(config: UseInfiniteQueryConfig<TData, TFilters>) {
   const {
     queryKey,
@@ -77,7 +80,7 @@ export function useInfiniteQueryPagination<
     getNextPageParam: (lastPage, allPages) => {
       // If the last page has fewer items than pageSize, we've reached the end
       if (!lastPage || lastPage.length < pageSize) {
-        return undefined;
+        return;
       }
       // Calculate next offset
       return allPages.length * pageSize;
@@ -148,7 +151,7 @@ export function useInfiniteScrollTrigger(
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!enabled || !hasMore || isLoading) {
+    if (!(enabled && hasMore) || isLoading) {
       return;
     }
 
@@ -181,4 +184,3 @@ export function useInfiniteScrollTrigger(
 
   return sentinelRef;
 }
-

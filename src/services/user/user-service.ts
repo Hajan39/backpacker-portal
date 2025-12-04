@@ -1,4 +1,3 @@
-import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/settings/supabase";
 import type {
   CreateUserProfileData,
@@ -11,14 +10,8 @@ export const UserService = {
    * Create user profile
    * Volá se po registraci uživatele
    */
-  async createProfile(
-    user: User,
-    data: CreateUserProfileData
-  ): Promise<UserProfile> {
+  async createProfile(data: CreateUserProfileData): Promise<UserProfile> {
     try {
-      // Log profile creation activity
-      console.log("Creating user profile in Supabase:", user.id);
-
       const { data: profile, error } = await supabase
         .from("users")
         .insert(data)

@@ -22,7 +22,7 @@ import type { JobFilters } from "../../types/jobs";
 
 /**
  * Jobs Page with Infinite Scroll using TanStack Query
- * 
+ *
  * This is an example implementation showing how to use:
  * - useInfiniteQueryPagination hook
  * - InfiniteScrollContainer component
@@ -267,15 +267,15 @@ const JobOffersPageInfinite: React.FC = () => {
         usePageLayout={false}
       >
         <InfiniteScrollContainer
-          hasMore={hasNextPage}
-          isFetchingNextPage={isFetchingNextPage}
-          isLoading={isLoading}
-          onLoadMore={loadMore}
           endMessage={
             <div className="text-center text-gray-500 text-sm">
               {t("jobs.endOfList", "You've seen all available jobs")}
             </div>
           }
+          hasMore={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          isLoading={isLoading}
+          onLoadMore={loadMore}
         >
           {jobs.length > 0 ? (
             <InfiniteScrollList>
@@ -316,4 +316,3 @@ const JobOffersPageInfinite: React.FC = () => {
 };
 
 export default JobOffersPageInfinite;
-

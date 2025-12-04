@@ -1,7 +1,7 @@
 import { Briefcase, FileText, Home, MapPin, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useAppForm } from "@/components/forms/form-context";
 import { CurrencySelect } from "@/components/forms/currency-select";
+import { useAppForm } from "@/components/forms/form-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -13,8 +13,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { CreateJobData, Job, UpdateJobData } from "@/types/jobs";
-import { sanitizeText } from "@/utils/sanitization";
 import type { CurrencyCode } from "@/utils/currency";
+import { sanitizeText } from "@/utils/sanitization";
 
 type FormData = {
   title: string;

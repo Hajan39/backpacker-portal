@@ -1,5 +1,5 @@
-import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import {
   ArrowLeft,
   Calendar,
@@ -446,7 +446,7 @@ const ListingDetailPage: React.FC = () => {
                                   {myOffer.currency}
                                 </span>
                                 {myOffer.status === "pending" && (
-                                  <Badge variant="outline" className="ml-2">
+                                  <Badge className="ml-2" variant="outline">
                                     {t(
                                       "listings.offers.status.pending",
                                       "Pending"

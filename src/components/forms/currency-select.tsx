@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -15,7 +16,6 @@ import {
   getCurrency,
   getPopularCurrencies,
 } from "@/utils/currency";
-import { useMemo, useState } from "react";
 
 export type CurrencySelectProps = {
   value?: CurrencyCode;

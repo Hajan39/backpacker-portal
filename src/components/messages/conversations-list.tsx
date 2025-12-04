@@ -1,9 +1,9 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { ConversationFilters } from "./conversation-filters";
-import { ConversationListItem } from "./conversation-list-item";
 import type { Conversation } from "@/types/messages";
 import type { UserProfile } from "@/types/user";
+import { ConversationFilters } from "./conversation-filters";
+import { ConversationListItem } from "./conversation-list-item";
 
 type ConversationsListProps = {
   conversations: Conversation[];
@@ -70,13 +70,13 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
 
             return (
               <ConversationListItem
-                key={c.id}
                 conversation={c}
                 isActive={c.id === activeConversationId}
                 isUnread={isUnread(c.id)}
+                key={c.id}
+                onClick={() => onConversationSelect(c.id)}
                 participantName={name}
                 topicTitle={conversationTopics[c.id]}
-                onClick={() => onConversationSelect(c.id)}
               />
             );
           })}
@@ -85,4 +85,3 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
     </aside>
   );
 };
-

@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { useState } from "react";
+import { getAllCurrencies, getPopularCurrencies } from "@/utils/currency";
 import type { ListingFilters } from "../../types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "../../types/listings";
 import { Button } from "../ui/button";
@@ -15,7 +16,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
-import { getAllCurrencies, getPopularCurrencies } from "@/utils/currency";
 
 type ListingFiltersComponentProps = {
   filters: ListingFilters;
@@ -164,11 +164,15 @@ export function ListingFiltersComponent({
             <SelectGroup>
               <SelectLabel>Popular Currencies</SelectLabel>
               {getPopularCurrencies().map((code) => {
-                const currency = getAllCurrencies().find((c) => c.code === code);
+                const currency = getAllCurrencies().find(
+                  (c) => c.code === code
+                );
                 return currency ? (
                   <SelectItem key={code} value={code}>
                     <span className="flex items-center gap-2">
-                      <span className="font-medium">{currency.symbol_native}</span>
+                      <span className="font-medium">
+                        {currency.symbol_native}
+                      </span>
                       <span>{code}</span>
                     </span>
                   </SelectItem>
@@ -183,7 +187,9 @@ export function ListingFiltersComponent({
                 .map((currency) => (
                   <SelectItem key={currency.code} value={currency.code}>
                     <span className="flex items-center gap-2">
-                      <span className="font-medium">{currency.symbol_native}</span>
+                      <span className="font-medium">
+                        {currency.symbol_native}
+                      </span>
                       <span>{currency.code}</span>
                     </span>
                   </SelectItem>

@@ -152,13 +152,13 @@ const MyListingsPage: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <Tabs value={activeTab} onValueChange={handleTabChange}>
+      <Tabs onValueChange={handleTabChange} value={activeTab}>
         <TabsList className="mb-6 grid w-full grid-cols-2">
           <TabsTrigger value="listings">
             <Package className="mr-2 h-4 w-4" />
             {t("listings.tabs.myListings", "My Listings")}
           </TabsTrigger>
-          <TabsTrigger value="offers" className="relative">
+          <TabsTrigger className="relative" value="offers">
             <Tag className="mr-2 h-4 w-4" />
             {t("listings.tabs.myOffers", "My Offers")}
             {totalUnread > 0 && (
