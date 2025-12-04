@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  testIgnore: ["**/integration/**"], // Ignore integration tests (require real auth)
   timeout: 30_000,
   expect: { timeout: 5000 },
   fullyParallel: true,

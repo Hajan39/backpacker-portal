@@ -25,30 +25,27 @@ test.describe("Performance checks", () => {
   });
 
   test("images are optimized and load quickly", async ({ page }) => {
+    // Collect network requests
+    const imageRequests: { url: string; contentLength?: string }[] = [];
+
+    page.on("response", (response) => {
+      const request = response.request();
+      if (request.resourceType() === "image") {
+        const contentLength = response.headers()["content-length"];
+        imageRequests.push({ url: request.url(), contentLength });
+      }
+    });
+
     await page.goto("/");
 
-    const images = page.locator("img");
-    const count = await images.count();
+    // Wait a bit for images to load
+    await page.waitForTimeout(1000);
 
-    if (count > 0) {
-      // Check that images have reasonable file sizes (rough estimate via network requests)
-      const imageRequests = page
-        .requests()
-        .filter(
-          (req) =>
-            (req.resourceType() === "image" && req.url().includes(".jpg")) ||
-            req.url().includes(".png") ||
-            req.url().includes(".webp")
-        );
-
-      for (const request of imageRequests) {
-        if (request.response()) {
-          const contentLength = request.response()?.headers()["content-length"];
-          if (contentLength) {
-            // Images should be under 500KB
-            expect(Number.parseInt(contentLength, 10)).toBeLessThan(500_000);
-          }
-        }
+    // Check that images have reasonable file sizes
+    for (const req of imageRequests) {
+      if (req.contentLength) {
+        // Images should be under 500KB
+        expect(Number.parseInt(req.contentLength, 10)).toBeLessThan(500_000);
       }
     }
   });

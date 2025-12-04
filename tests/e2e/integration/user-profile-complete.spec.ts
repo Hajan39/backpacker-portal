@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 /**
@@ -8,12 +9,28 @@ import { expect, test } from "@playwright/test";
 const TEST_EMAIL = "fyebyrtijdfnslrctv@nesopf.com";
 const TEST_PASSWORD = "Test123";
 
+// Regex constants for performance
+const EMAIL_REGEX = /email/i;
+const PASSWORD_REGEX = /password|heslo/i;
+const LOCATION_REGEX = /country|city|země|město/i;
+const EDIT_REGEX = /edit|upravit/i;
+const DISPLAY_NAME_REGEX = /display name|jméno/i;
+const NAME_REGEX = /display name|jméno|name/i;
+const SAVE_REGEX = /save|uložit|update/i;
+const BIO_REGEX = /bio|about|o mně|description/i;
+const COUNTRY_REGEX = /country|země/i;
+const CITY_REGEX = /city|město/i;
+const VIEW_PROFILE_REGEX = /view profile|profil/i;
+const PROFILE_URL_REGEX = /\/users\/|\/community\//;
+const SEND_MESSAGE_REGEX = /send message|napsat|contact/i;
+const TYPE_REGEX = /type|napište/i;
+
 // Helper function pro přihlášení
-async function login(page) {
+async function login(page: Page): Promise<void> {
   await page.goto("/");
   await page.locator('header [data-auth="login"]').click();
-  await page.getByLabel(/email/i).fill(TEST_EMAIL);
-  await page.getByLabel(/password|heslo/i).fill(TEST_PASSWORD);
+  await page.getByLabel(EMAIL_REGEX).fill(TEST_EMAIL);
+  await page.getByLabel(PASSWORD_REGEX).fill(TEST_PASSWORD);
   await page.locator('[data-testid="login-submit"]').click();
   await page.waitForTimeout(2000);
 }
@@ -83,14 +100,19 @@ test.describe("User Profile - Vlastní profil", () => {
     await page.goto("/me/profile");
     await page.waitForTimeout(2000);
 
-    // Hledat location info
-    const location = page.locator(
-      '[data-testid="location"], text=/country|city|země|město/i'
-    );
+    // Hledat location info - use separate locators
+    const locationByTestId = page.locator('[data-testid="location"]');
+    const locationByText = page.getByText(/country|city|země|město/i);
 
-    if ((await location.count()) > 0) {
-      await expect(location.first()).toBeVisible();
+    const hasLocationTestId = (await locationByTestId.count()) > 0;
+    const hasLocationText = (await locationByText.count()) > 0;
+
+    if (hasLocationTestId) {
+      await expect(locationByTestId.first()).toBeVisible();
+    } else if (hasLocationText) {
+      await expect(locationByText.first()).toBeVisible();
     }
+    // If no location info, test passes (user may not have location set)
   });
 
   test("1.6 - Počty (jobs, vehicles, travel logs)", async ({ page }) => {

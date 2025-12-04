@@ -1,38 +1,98 @@
 import { expect, test } from "@playwright/test";
 
+/**
+ * BASIC AUTH UI TESTS
+ * These tests verify auth UI without requiring actual authentication
+ */
+
 // Regex constants for performance
 const CLOSE_BUTTON_REGEX = /close|×|zavřít/i;
+const EMAIL_REGEX = /email/i;
+const PASSWORD_REGEX = /password|heslo/i;
 
-test.describe("Auth modals", () => {
-  test("open login and register modals from header", async ({ page }) => {
+test.describe("Auth UI", () => {
+  test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    // Use data attributes instead of text to avoid translation issues
-    await page.locator("header").locator('[data-auth="login"]').click();
-    await expect(
-      page.getByRole("button", { name: CLOSE_BUTTON_REGEX })
-    ).toBeVisible();
-    await page.getByRole("button", { name: CLOSE_BUTTON_REGEX }).click();
-
-    await page.locator("header").locator('[data-auth="register"]').click();
-    await expect(
-      page.getByRole("button", { name: CLOSE_BUTTON_REGEX })
-    ).toBeVisible();
   });
 
-  test("modal navigation between login and register", async ({ page }) => {
-    await page.goto("/");
-    await page.locator("header").locator('[data-auth="login"]').click();
+  test("login modal opens and closes", async ({ page }) => {
+    // Open login modal
+    const loginButton = page.locator('header [data-auth="login"]');
+    await expect(loginButton).toBeVisible();
+    await loginButton.click();
 
-    // Switch to register from login modal - use data attribute to avoid ambiguity
-    await page.locator('[data-auth="register"]').click({ force: true });
+    // Verify modal is open
+    const closeButton = page.getByRole("button", { name: CLOSE_BUTTON_REGEX });
+    await expect(closeButton).toBeVisible();
 
-    // Just check that register button becomes active/highlighted or that modal still exists
-    await expect(page.locator('[data-auth="register"]')).toBeVisible();
+    // Close modal
+    await closeButton.click();
 
-    // Switch back to login from register modal
-    await page.locator('[data-auth="login"]').click({ force: true });
+    // Verify modal is closed
+    await expect(closeButton).not.toBeVisible();
+  });
 
-    // Check that login button becomes active/highlighted
-    await expect(page.locator('[data-auth="login"]')).toBeVisible();
+  test("register modal opens", async ({ page }) => {
+    // Open register modal
+    const registerButton = page.locator('header [data-auth="register"]');
+    await expect(registerButton).toBeVisible();
+    await registerButton.click();
+
+    // Verify modal is open
+    const closeButton = page.getByRole("button", { name: CLOSE_BUTTON_REGEX });
+    await expect(closeButton).toBeVisible();
+  });
+
+  test("login form has required fields", async ({ page }) => {
+    // Open login modal
+    await page.locator('header [data-auth="login"]').click();
+
+    // Check for email and password fields
+    const emailInput = page.getByLabel(EMAIL_REGEX);
+    const passwordInput = page.getByLabel(PASSWORD_REGEX);
+
+    await expect(emailInput).toBeVisible();
+    await expect(passwordInput).toBeVisible();
+
+    // Check for submit button
+    const submitButton = page.locator('[data-testid="login-submit"]');
+    await expect(submitButton).toBeVisible();
+  });
+
+  test("form validates empty email", async ({ page }) => {
+    await page.locator('header [data-auth="login"]').click();
+
+    // Fill only password
+    await page.getByLabel(PASSWORD_REGEX).fill("TestPassword123");
+
+    // Try to submit
+    const submitButton = page.locator('[data-testid="login-submit"]');
+    await submitButton.click();
+
+    // Email field should have validation error (HTML5)
+    const emailInput = page.getByLabel(EMAIL_REGEX);
+    const isValid = await emailInput.evaluate(
+      (el: HTMLInputElement) => el.validity.valid
+    );
+    expect(isValid).toBe(false);
+  });
+
+  test("form validates invalid email format", async ({ page }) => {
+    await page.locator('header [data-auth="login"]').click();
+
+    // Fill invalid email
+    const emailInput = page.getByLabel(EMAIL_REGEX);
+    await emailInput.fill("not-an-email");
+    await page.getByLabel(PASSWORD_REGEX).fill("TestPassword123");
+
+    // Try to submit
+    const submitButton = page.locator('[data-testid="login-submit"]');
+    await submitButton.click();
+
+    // Email field should have validation error
+    const isValid = await emailInput.evaluate(
+      (el: HTMLInputElement) => el.validity.valid
+    );
+    expect(isValid).toBe(false);
   });
 });

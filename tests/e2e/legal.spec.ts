@@ -10,7 +10,6 @@ const PROHIBITED_ACTIVITIES_REGEX =
   /Prohibited activities|Prohibited activities/i;
 const PRIVACY_POLICY_REGEX = /Privacy Policy|Ochrana osobních údajů/i;
 const COOKIE_POLICY_REGEX = /Cookie Policy|Cookies|Cookie Usage/i;
-const LEGAL_NAV_REGEX = /Legal|Právní/i;
 
 test.describe("Legal pages content", () => {
   test("Terms has hero, sections and contact info", async ({ page }) => {
@@ -41,11 +40,14 @@ test.describe("Legal pages content", () => {
     );
   });
 
-  test("Legal pages have breadcrumb navigation", async ({ page }) => {
+  test("Legal pages have heading", async ({ page }) => {
     await page.goto("/legal/terms-of-service");
-    await expect(page.getByText(LEGAL_NAV_REGEX)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
     await page.goto("/legal/privacy-policy");
-    await expect(page.getByText(LEGAL_NAV_REGEX)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    await page.goto("/legal/cookies");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 });

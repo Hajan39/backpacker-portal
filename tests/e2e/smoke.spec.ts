@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Regex constants for performance
-const VEHICLES_URL_REGEX = /\/marketplace\/vehicles/;
+const LISTINGS_URL_REGEX = /\/marketplace\/listings/;
 
 test.describe("Smoke navigation & legal", () => {
   test("home renders and header brand is visible", async ({ page }) => {
@@ -11,9 +11,9 @@ test.describe("Smoke navigation & legal", () => {
     ).toBeVisible();
   });
 
-  test("navigate to vehicles and check page loads", async ({ page }) => {
-    await page.goto("/marketplace/vehicles");
-    await expect(page).toHaveURL(VEHICLES_URL_REGEX);
+  test("navigate to listings and check page loads", async ({ page }) => {
+    await page.goto("/marketplace/listings");
+    await expect(page).toHaveURL(LISTINGS_URL_REGEX);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible({
       timeout: 10_000,
     });

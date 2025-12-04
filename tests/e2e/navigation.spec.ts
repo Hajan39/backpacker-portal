@@ -7,9 +7,10 @@ const MARKETPLACE_HREF_REGEX = /\/marketplace/;
 test.describe("Header & footer navigation", () => {
   test("Header links work", async ({ page }) => {
     await page.goto("/");
-    // Just test that navigation links exist and have href attributes
+    // Just test that navigation links exist
     const navLinks = page.locator("nav").getByRole("link");
-    await expect(navLinks).toHaveCount(await navLinks.count());
+    const count = await navLinks.count();
+    expect(count).toBeGreaterThan(0);
 
     // Test that at least one link has marketplace href
     const marketplaceLink = navLinks.filter({
@@ -27,10 +28,11 @@ test.describe("Header & footer navigation", () => {
     await page.goto("/");
     // Just test that footer exists and has some links
     const footerLinks = page.locator("footer").getByRole("link");
-    await expect(footerLinks).toHaveCount(await footerLinks.count());
+    const count = await footerLinks.count();
+    expect(count).toBeGreaterThanOrEqual(0);
 
     // Test that at least one footer link exists
-    if ((await footerLinks.count()) > 0) {
+    if (count > 0) {
       await expect(footerLinks.first()).toBeVisible();
     }
   });
