@@ -196,24 +196,7 @@ const HomePage: React.FC = () => {
           }
           subtitle={t("homepage.hero.subtitle")}
           title={t("homepage.hero.title")}
-        >
-          {/* Wave divider */}
-          <div className="absolute right-0 bottom-0 left-0">
-            <svg
-              className="h-16 w-full text-white"
-              fill="none"
-              preserveAspectRatio="none"
-              viewBox="0 0 1440 74"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>Wave divider</title>
-              <path
-                d="M0 74V0C240 49.3333 480 74 720 74C960 74 1200 49.3333 1440 0V74H0Z"
-                fill="currentColor"
-              />
-            </svg>
-          </div>
-        </DarkHeroSection>
+        />
 
         {/* Quick Navigation Section */}
         <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 py-8">

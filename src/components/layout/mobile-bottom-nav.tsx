@@ -103,7 +103,9 @@ export const MobileBottomNav: React.FC = () => {
                   </span>
                 )}
               </div>
-              <span className="font-medium text-xs">{item.label}</span>
+              <span className="text-center font-medium text-xs leading-tight">
+                {item.label}
+              </span>
             </Link>
           );
         })}
