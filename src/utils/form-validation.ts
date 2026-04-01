@@ -5,6 +5,8 @@ import {
   validateRequired,
 } from "./validation";
 
+const PHONE_REGEX = /^[+]?[1-9][\d]{0,15}$/;
+
 /**
  * Common validation rules for forms
  */
@@ -13,12 +15,16 @@ export const validationRules = {
     validateRequired(value, fieldName),
 
   email: (value: string) => {
-    if (!value) return "Email is required";
+    if (!value) {
+      return "Email is required";
+    }
     return validateEmail(value);
   },
 
   minLength: (value: string, minLength: number, fieldName: string) => {
-    if (!value?.trim()) return `${fieldName} is required`;
+    if (!value?.trim()) {
+      return `${fieldName} is required`;
+    }
     if (value.trim().length < minLength) {
       return `${fieldName} must be at least ${minLength} characters long`;
     }
@@ -33,7 +39,9 @@ export const validationRules = {
   },
 
   url: (value: string) => {
-    if (!value) return; // Optional URL
+    if (!value) {
+      return; // Optional URL
+    }
     try {
       new URL(value);
       return;
@@ -43,17 +51,20 @@ export const validationRules = {
   },
 
   phone: (value: string) => {
-    if (!value) return; // Optional phone
-    const phoneRegex = /^[+]?[1-9][\d]{0,15}$/;
-    if (!phoneRegex.test(value.replace(/[\s\-()]/g, ""))) {
+    if (!value) {
+      return; // Optional phone
+    }
+    if (!PHONE_REGEX.test(value.replace(/[\s\-()]/g, ""))) {
       return "Please enter a valid phone number";
     }
     return;
   },
 
   numeric: (value: string, fieldName: string) => {
-    if (!value) return `${fieldName} is required`;
-    if (isNaN(Number(value))) {
+    if (!value) {
+      return `${fieldName} is required`;
+    }
+    if (Number.isNaN(Number(value))) {
       return `${fieldName} must be a number`;
     }
     return;
@@ -61,7 +72,9 @@ export const validationRules = {
 
   positiveNumber: (value: string, fieldName: string) => {
     const numericError = validationRules.numeric(value, fieldName);
-    if (numericError) return numericError;
+    if (numericError) {
+      return numericError;
+    }
 
     if (Number(value) <= 0) {
       return `${fieldName} must be greater than 0`;
@@ -71,7 +84,9 @@ export const validationRules = {
 
   range: (value: string, min: number, max: number, fieldName: string) => {
     const numericError = validationRules.numeric(value, fieldName);
-    if (numericError) return numericError;
+    if (numericError) {
+      return numericError;
+    }
 
     const num = Number(value);
     if (num < min || num > max) {
@@ -94,16 +109,24 @@ export const formValidators = {
     const errors: string[] = [];
 
     const nameError = validationRules.minLength(data.name, 2, "Name");
-    if (nameError) errors.push(nameError);
+    if (nameError) {
+      errors.push(nameError);
+    }
 
     const emailError = validationRules.email(data.email);
-    if (emailError) errors.push(emailError);
+    if (emailError) {
+      errors.push(emailError);
+    }
 
     const subjectError = validationRules.minLength(data.subject, 5, "Subject");
-    if (subjectError) errors.push(subjectError);
+    if (subjectError) {
+      errors.push(subjectError);
+    }
 
     const messageError = validationRules.minLength(data.message, 10, "Message");
-    if (messageError) errors.push(messageError);
+    if (messageError) {
+      errors.push(messageError);
+    }
 
     return {
       isValid: errors.length === 0,
@@ -125,27 +148,37 @@ export const formValidators = {
       2,
       "First name"
     );
-    if (firstNameError) errors.push(firstNameError);
+    if (firstNameError) {
+      errors.push(firstNameError);
+    }
 
     const lastNameError = validationRules.minLength(
       data.lastName,
       2,
       "Last name"
     );
-    if (lastNameError) errors.push(lastNameError);
+    if (lastNameError) {
+      errors.push(lastNameError);
+    }
 
     const emailError = validationRules.email(data.email);
-    if (emailError) errors.push(emailError);
+    if (emailError) {
+      errors.push(emailError);
+    }
 
     // Password validation - using existing password validator
     const passwordError = validatePassword(data.password);
-    if (passwordError) errors.push(passwordError);
+    if (passwordError) {
+      errors.push(passwordError);
+    }
 
     const confirmPasswordError = validateConfirmPassword(
       data.password,
       data.confirmPassword
     );
-    if (confirmPasswordError) errors.push(confirmPasswordError);
+    if (confirmPasswordError) {
+      errors.push(confirmPasswordError);
+    }
 
     return {
       isValid: errors.length === 0,
@@ -166,21 +199,29 @@ export const formValidators = {
       2,
       "First name"
     );
-    if (firstNameError) errors.push(firstNameError);
+    if (firstNameError) {
+      errors.push(firstNameError);
+    }
 
     const lastNameError = validationRules.minLength(
       data.lastName,
       2,
       "Last name"
     );
-    if (lastNameError) errors.push(lastNameError);
+    if (lastNameError) {
+      errors.push(lastNameError);
+    }
 
     const emailError = validationRules.email(data.email);
-    if (emailError) errors.push(emailError);
+    if (emailError) {
+      errors.push(emailError);
+    }
 
     if (data.bio) {
       const bioError = validationRules.maxLength(data.bio, 500, "Bio");
-      if (bioError) errors.push(bioError);
+      if (bioError) {
+        errors.push(bioError);
+      }
     }
 
     return {
@@ -193,8 +234,10 @@ export const formValidators = {
 /**
  * Generic form validation utility
  */
+// biome-ignore lint/suspicious/noExplicitAny: generic form validation requires any for dynamic field types
 export function validateForm<T extends Record<string, any>>(
   data: T,
+  // biome-ignore lint/suspicious/noExplicitAny: validation rules accept any field value
   rules: Partial<Record<keyof T, (value: any) => string | undefined>>
 ): { isValid: boolean; errors: Partial<Record<keyof T, string>> } {
   const errors: Partial<Record<keyof T, string>> = {};
@@ -218,17 +261,21 @@ export function validateForm<T extends Record<string, any>>(
  * Field-level validation helper
  */
 export function validateField(
+  // biome-ignore lint/suspicious/noExplicitAny: generic field validation
   value: any,
+  // biome-ignore lint/suspicious/noExplicitAny: generic validation rules
   rules: Array<(value: any) => string | undefined>
 ): string | undefined {
   for (const rule of rules) {
     const error = rule(value);
-    if (error) return error;
+    if (error) {
+      return error;
+    }
   }
   return;
 }
 
-// Re-export common validators for convenience
+// biome-ignore lint/performance/noBarrelFile: intentional re-exports for convenience
 export {
   validateConfirmPassword,
   validateEmail,

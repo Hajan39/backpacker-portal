@@ -27,10 +27,10 @@ export interface BaseContextValue<TData = any>
   extends BaseContextState<TData>,
     BaseContextActions<TData> {}
 
-export interface ContextFactoryConfig<
+export type ContextFactoryConfig<
   TData,
   TActions extends Record<string, any>,
-> {
+> = {
   name: string;
   initialData: TData;
   useActions?: (
@@ -39,7 +39,7 @@ export interface ContextFactoryConfig<
   useEffects?: (
     state: BaseContextState<TData> & BaseContextActions<TData>
   ) => void;
-}
+};
 
 /**
  * Creates a standardized React context with consistent patterns

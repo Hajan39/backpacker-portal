@@ -34,6 +34,7 @@ export const JobCard: React.FC<JobCardProps> = ({
   })();
 
   return (
+    // biome-ignore lint/a11y/useSemanticElements: card with click handler needs role="button"
     <div
       className="group cursor-pointer border-gray-200 border-b py-4 transition-colors hover:bg-gray-50"
       data-testid="job-card"

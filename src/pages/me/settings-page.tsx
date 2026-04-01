@@ -227,7 +227,7 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <label className="relative inline-flex cursor-pointer items-center">
+                  <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                     <input
                       checked={cookies.essential}
                       className="peer sr-only"
@@ -251,7 +251,7 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <label className="relative inline-flex cursor-pointer items-center">
+                  <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                     <input
                       checked={cookies.functional}
                       className="peer sr-only"
@@ -274,7 +274,7 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <label className="relative inline-flex cursor-pointer items-center">
+                  <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                     <input
                       checked={cookies.analytics}
                       className="peer sr-only"
@@ -297,7 +297,7 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <label className="relative inline-flex cursor-pointer items-center">
+                  <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                     <input
                       checked={cookies.marketing}
                       className="peer sr-only"
@@ -334,7 +334,7 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer items-center">
+                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                       <input
                         checked={notifications.email}
                         className="peer sr-only"
@@ -357,7 +357,7 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer items-center">
+                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                       <input
                         checked={notifications.push}
                         className="peer sr-only"
@@ -383,7 +383,7 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer items-center">
+                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                       <input
                         checked={notifications.marketing}
                         className="peer sr-only"
@@ -451,7 +451,7 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer items-center">
+                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                       <input
                         checked={privacy.showEmail}
                         className="peer sr-only"
@@ -476,7 +476,7 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer items-center">
+                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
                       <input
                         checked={privacy.showLocation}
                         className="peer sr-only"

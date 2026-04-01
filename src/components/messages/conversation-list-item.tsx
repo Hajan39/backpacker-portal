@@ -19,7 +19,7 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
   onClick,
 }) => (
   <button
-    className={`w-full rounded border p-2 text-left ${
+    className={`w-full touch-manipulation rounded-lg border p-3 text-left transition-colors ${
       isActive
         ? "border-primary-300 bg-primary-50"
         : "border-gray-200 hover:bg-gray-50"

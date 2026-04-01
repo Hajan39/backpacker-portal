@@ -73,11 +73,15 @@ export const isWebPSupported = (): boolean => {
     return false;
   }
 
-  const canvas = document.createElement("canvas");
-  canvas.width = 1;
-  canvas.height = 1;
-
-  return canvas.toDataURL("image/webp").indexOf("data:image/webp") === 0;
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    const dataUrl = canvas.toDataURL("image/webp");
+    return dataUrl ? dataUrl.indexOf("data:image/webp") === 0 : false;
+  } catch {
+    return false;
+  }
 };
 
 /**

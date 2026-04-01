@@ -14,14 +14,14 @@ import { MyJobsPageSEO } from "../../components/seo/seo-wrapper";
 
 const MyJobsPage: React.FC = () => {
   const { t } = useTranslation();
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!currentUser) {
+    if (isSessionReady && !currentUser) {
       navigate({ to: "/" });
     }
-  }, [currentUser, navigate]);
+  }, [currentUser, isSessionReady, navigate]);
 
   const {
     data: jobs = [],
@@ -32,7 +32,7 @@ const MyJobsPage: React.FC = () => {
   } = useQuery<Job[], Error>({
     queryKey: ["my-jobs", currentUser?.id],
     queryFn: () => JobsService.getMyJobs(currentUser!),
-    enabled: !!currentUser,
+    enabled: isSessionReady && !!currentUser,
   });
 
   if (!currentUser) {

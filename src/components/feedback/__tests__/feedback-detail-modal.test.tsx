@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FeedbackWithDetails } from '../../../types/feedback';
 import FeedbackDetailModal from '../feedback-detail-modal';
@@ -13,7 +12,7 @@ vi.mock('react-i18next', () => ({
 
 // Test wrapper component
 const TestWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <BrowserRouter>{children}</BrowserRouter>
+  <>{children}</>
 );
 
 describe('FeedbackDetailModal', () => {

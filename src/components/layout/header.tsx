@@ -1,10 +1,11 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { useMessages } from "@contexts/messages/messages-context";
+import { useUser } from "@contexts/user/user-context";
 import EmailVerificationBanner from "@forms/auth/email-verification-banner";
 import ForgotPasswordForm from "@forms/auth/forgot-password-form";
 import LoginForm from "@forms/auth/login-form";
 import RegisterForm from "@forms/auth/register-form";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import {
   Briefcase,
@@ -27,10 +28,45 @@ import LanguageModal from "./language-modal";
 import Navigation from "./navigation";
 import NotificationsBell from "./notifications-bell";
 
+const LANG_FLAGS: Record<string, string> = {
+  en: "🇬🇧",
+  cs: "🇨🇿",
+  es: "🇪🇸",
+  de: "🇩🇪",
+  fr: "🇫🇷",
+  it: "🇮🇹",
+  pt: "🇵🇹",
+  pl: "🇵🇱",
+};
+
+const LANG_CODES: Record<string, string> = {
+  en: "EN",
+  cs: "CS",
+  es: "ES",
+  de: "DE",
+  fr: "FR",
+  it: "IT",
+  pt: "PT",
+  pl: "PL",
+};
+
+const LANG_NAMES: Record<string, string> = {
+  en: "English",
+  cs: "Čeština",
+  es: "Español",
+  de: "Deutsch",
+  fr: "Français",
+  it: "Italiano",
+  pt: "Português",
+  pl: "Polski",
+};
+
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { currentUser, logout, loading } = useAuth();
+  const { profile } = useUser();
   const { unreadCount } = useMessages();
+  const navigate = useNavigate();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState<
     "login" | "register" | "forgot-password"
@@ -120,10 +156,17 @@ const Header: React.FC = () => {
             <div className="flex items-center space-x-3">
               {/* Mobile Only: Messages */}
               {currentUser && canAccessMessenger(currentUser) && (
-                <Link
+                <button
                   aria-label="Messages"
-                  className="relative inline-flex items-center md:hidden"
-                  to="/me/messages"
+                  className="relative inline-flex items-center rounded-md p-2 hover:bg-gray-100 md:hidden"
+                  onClick={() => {
+                    navigate({
+                      to: "/me/messages",
+                      resetScroll: true,
+                      replace: false,
+                    });
+                  }}
+                  type="button"
                 >
                   <MessageCircle className="h-6 w-6 text-gray-600 transition-colors hover:text-blue-600" />
                   {unreadCount > 0 && (
@@ -131,17 +174,24 @@ const Header: React.FC = () => {
                       {unreadCount > 99 ? "99+" : unreadCount}
                     </span>
                   )}
-                </Link>
+                </button>
               )}
 
               {/* Desktop Only: Notifications, Messages, Auth and Language */}
               <div className="hidden items-center space-x-4 md:flex">
                 {currentUser && <NotificationsBell />}
                 {currentUser && canAccessMessenger(currentUser) && (
-                  <Link
+                  <button
                     aria-label="Messages"
                     className="relative inline-flex items-center"
-                    to="/me/messages"
+                    onClick={() => {
+                      navigate({
+                        to: "/me/messages",
+                        resetScroll: true,
+                        replace: false,
+                      });
+                    }}
+                    type="button"
                   >
                     <MessageCircle className="h-6 w-6 text-gray-600 transition-colors hover:text-blue-600" />
                     {unreadCount > 0 && (
@@ -149,52 +199,21 @@ const Header: React.FC = () => {
                         {unreadCount > 99 ? "99+" : unreadCount}
                       </span>
                     )}
-                  </Link>
+                  </button>
                 )}
                 {/* Language Switcher */}
                 <button
                   aria-label="Language selector"
                   className="group relative flex items-center space-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                   onClick={() => setShowLanguageModal(true)}
+                  type="button"
                 >
                   <div className="flex items-center space-x-2">
                     <span className="text-lg transition-transform duration-200 group-hover:scale-110">
-                      {i18n.language === "en"
-                        ? "🇬🇧"
-                        : i18n.language === "cs"
-                          ? "🇨🇿"
-                          : i18n.language === "es"
-                            ? "🇪🇸"
-                            : i18n.language === "de"
-                              ? "🇩🇪"
-                              : i18n.language === "fr"
-                                ? "🇫🇷"
-                                : i18n.language === "it"
-                                  ? "🇮🇹"
-                                  : i18n.language === "pt"
-                                    ? "🇵🇹"
-                                    : i18n.language === "pl"
-                                      ? "🇵🇱"
-                                      : "🌐"}
+                      {LANG_FLAGS[i18n.language] ?? "🌐"}
                     </span>
                     <span className="hidden font-medium text-gray-700 sm:inline">
-                      {i18n.language === "en"
-                        ? "EN"
-                        : i18n.language === "cs"
-                          ? "CS"
-                          : i18n.language === "es"
-                            ? "ES"
-                            : i18n.language === "de"
-                              ? "DE"
-                              : i18n.language === "fr"
-                                ? "FR"
-                                : i18n.language === "it"
-                                  ? "IT"
-                                  : i18n.language === "pt"
-                                    ? "PT"
-                                    : i18n.language === "pl"
-                                      ? "PL"
-                                      : "LANG"}
+                      {LANG_CODES[i18n.language] ?? "LANG"}
                     </span>
                     <Globe className="h-3 w-3 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
                   </div>
@@ -208,12 +227,18 @@ const Header: React.FC = () => {
                       onClick={() => setShowUserMenu(!showUserMenu)}
                       type="button"
                     >
-                      {/* Avatar - Google picture or initials */}
-                      {currentUser.user_metadata?.avatar_url ? (
+                      {/* Avatar - profile picture > Google picture > initials */}
+                      {profile?.profile_picture ||
+                      currentUser.user_metadata?.avatar_url ? (
                         <img
                           alt="User avatar"
                           className="h-8 w-8 rounded-full object-cover ring-1 ring-primary-300"
-                          src={currentUser.user_metadata.avatar_url}
+                          height={32}
+                          src={
+                            profile?.profile_picture ||
+                            currentUser.user_metadata?.avatar_url
+                          }
+                          width={32}
                         />
                       ) : (
                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-200 ring-1 ring-primary-300">
@@ -410,7 +435,8 @@ const Header: React.FC = () => {
                       </div>
                     )}
                   </div>
-                ) : loading ? (
+                ) : // biome-ignore lint/style/noNestedTernary: standard authenticated/loading/guest pattern
+                loading ? (
                   // Loading state - show skeleton instead of login buttons
                   <div className="flex items-center space-x-3">
                     <div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />
@@ -441,7 +467,7 @@ const Header: React.FC = () => {
               <div className="md:hidden">
                 <button
                   aria-label="Toggle menu"
-                  className="relative z-10 rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="relative z-10 rounded-md p-3 text-gray-600 hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                   type="button"
                 >
@@ -468,16 +494,16 @@ const Header: React.FC = () => {
             />
 
             {/* Menu Panel */}
-            <div className="fixed top-0 right-0 h-full w-80 max-w-[85vw] transform bg-white shadow-2xl transition-transform duration-300 ease-in-out">
+            <div className="safe-area-top fixed top-0 right-0 h-full w-80 max-w-[85vw] transform bg-white shadow-2xl transition-transform duration-300 ease-in-out">
               <div className="flex h-full flex-col">
                 {/* Header */}
-                <div className="flex items-center justify-between border-gray-200 border-b bg-gray-50 px-4 py-3">
+                <div className="safe-area-top flex items-center justify-between border-gray-200 border-b bg-gray-50 px-4 py-3">
                   <h2 className="font-semibold text-gray-900 text-lg">
                     {t("navigation.menu", "Menu")}
                   </h2>
                   <button
                     aria-label="Close menu"
-                    className="rounded-md p-1 text-gray-500 hover:bg-gray-200 hover:text-gray-700"
+                    className="rounded-md p-2 text-gray-500 hover:bg-gray-200 hover:text-gray-700"
                     onClick={() => setIsMobileMenuOpen(false)}
                     type="button"
                   >
@@ -486,7 +512,7 @@ const Header: React.FC = () => {
                 </div>
 
                 {/* Menu Content */}
-                <div className="min-h-[80vh] flex-1 overflow-y-auto bg-white px-4 py-6">
+                <div className="safe-area-bottom min-h-[80vh] flex-1 overflow-y-auto bg-white px-4 py-6">
                   {/* User Section / Moje */}
                   {(() => {
                     if (loading) {
@@ -650,46 +676,15 @@ const Header: React.FC = () => {
                         setShowLanguageModal(true);
                         setIsMobileMenuOpen(false);
                       }}
+                      type="button"
                     >
                       <div className="flex items-center space-x-3">
                         <span className="text-2xl transition-transform duration-200 group-hover:scale-110">
-                          {currentLanguage === "en"
-                            ? "🇬🇧"
-                            : currentLanguage === "cs"
-                              ? "🇨🇿"
-                              : currentLanguage === "es"
-                                ? "🇪🇸"
-                                : currentLanguage === "de"
-                                  ? "🇩🇪"
-                                  : currentLanguage === "fr"
-                                    ? "🇫🇷"
-                                    : currentLanguage === "it"
-                                      ? "🇮🇹"
-                                      : currentLanguage === "pt"
-                                        ? "🇵🇹"
-                                        : currentLanguage === "pl"
-                                          ? "🇵🇱"
-                                          : "🌐"}
+                          {LANG_FLAGS[currentLanguage] ?? "🌐"}
                         </span>
                         <div className="flex-1">
                           <div className="font-semibold text-gray-900">
-                            {currentLanguage === "en"
-                              ? "English"
-                              : currentLanguage === "cs"
-                                ? "Čeština"
-                                : currentLanguage === "es"
-                                  ? "Español"
-                                  : currentLanguage === "de"
-                                    ? "Deutsch"
-                                    : currentLanguage === "fr"
-                                      ? "Français"
-                                      : currentLanguage === "it"
-                                        ? "Italiano"
-                                        : currentLanguage === "pt"
-                                          ? "Português"
-                                          : currentLanguage === "pl"
-                                            ? "Polski"
-                                            : "Select Language"}
+                            {LANG_NAMES[currentLanguage] ?? "Select Language"}
                           </div>
                           <div className="text-gray-500 text-sm">
                             {t("navigation.language", "Jazyk")}

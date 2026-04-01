@@ -32,10 +32,10 @@ export const useUser = (): UserContextType => {
 };
 
 export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
   const queryClient = useQueryClient();
 
-  // Query for user profile
+  // Query for user profile - only runs after session is validated with Supabase
   const {
     data: profile = null,
     isLoading: profileLoading,
@@ -56,7 +56,8 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         throw error;
       }
     },
-    enabled: !!currentUser,
+    // Only run query when session is ready AND user is authenticated
+    enabled: isSessionReady && !!currentUser,
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 

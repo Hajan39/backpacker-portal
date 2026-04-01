@@ -84,6 +84,7 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
 
 // Expose Supabase client on window for debugging and testing
 if (typeof window !== "undefined") {
+  // biome-ignore lint/suspicious/noExplicitAny: debug utility for dev tools
   (window as any).__SUPABASE_CLIENT__ = supabase;
 }
 

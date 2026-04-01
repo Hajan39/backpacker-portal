@@ -29,7 +29,16 @@ export const useOnlineStatus = () => {
 
       // Check using Network Information API if available
       if ("connection" in navigator) {
-        const connection = (navigator as any).connection;
+        const connection = (
+          navigator as {
+            connection?: {
+              effectiveType?: string;
+              downlink?: number;
+              addEventListener: (type: string, listener: () => void) => void;
+              removeEventListener: (type: string, listener: () => void) => void;
+            };
+          }
+        ).connection;
         if (connection) {
           const effectiveType = connection.effectiveType;
           const downlink = connection.downlink;
@@ -37,7 +46,7 @@ export const useOnlineStatus = () => {
           if (
             effectiveType === "slow-2g" ||
             effectiveType === "2g" ||
-            downlink < 1
+            (downlink !== undefined && downlink < 1)
           ) {
             setConnectionQuality("slow");
           } else {

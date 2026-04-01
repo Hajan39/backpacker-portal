@@ -29,6 +29,22 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       setLoading(true);
       setError("");
 
+      // Validate password length
+      if (value.password.length < 6) {
+        setError(
+          t("auth.passwordTooShort", "Password must be at least 6 characters")
+        );
+        setLoading(false);
+        return;
+      }
+
+      // Validate passwords match
+      if (value.password !== value.confirmPassword) {
+        setError(t("auth.passwordsDoNotMatch", "Passwords do not match"));
+        setLoading(false);
+        return;
+      }
+
       try {
         const { error: signUpError } = await signUp(
           value.email,

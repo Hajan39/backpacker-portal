@@ -40,6 +40,7 @@ export async function handleAsyncOperation<T>(
     onError?: (error: Error, errorMessage: string) => void;
     fallbackMessage?: string;
     severity?: ErrorSeverity;
+    // biome-ignore lint/suspicious/noExplicitAny: generic error context can be any shape
     context?: any;
   } = {}
 ): Promise<T | null> {
@@ -148,6 +149,7 @@ export function createValidationErrorResponse(errors: ValidationError[]) {
 /**
  * Type guard for validation errors
  */
+// biome-ignore lint/suspicious/noExplicitAny: type guard requires any input
 export function isValidationErrorResponse(response: any): response is {
   success: false;
   errors: ValidationError[];
@@ -168,6 +170,7 @@ export type ApiErrorResponse = {
   success: false;
   error: string;
   statusCode?: number;
+  // biome-ignore lint/suspicious/noExplicitAny: error details can be any shape
   details?: Record<string, any>;
 };
 
@@ -175,6 +178,7 @@ export type ApiErrorResponse = {
  * Type guard for API errors
  */
 export function isApiErrorResponse(
+  // biome-ignore lint/suspicious/noExplicitAny: type guard requires any input
   response: any
 ): response is ApiErrorResponse {
   return response && !response.success && typeof response.error === "string";

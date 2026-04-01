@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
 import type { TravelLog } from "@/types/travel-logs";
 
 const TravelLogDetailPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { logId } = useParams({ from: "/travel-logs/$logId" });
@@ -22,14 +24,16 @@ const TravelLogDetailPage: React.FC = () => {
       try {
         const data = await getTravelLogById(logId);
         if (!data) {
-          setError("Travel log not found");
+          setError(t("travelLogs.errors.notFound", "Travel log not found"));
           return;
         }
         setLog(data);
       } catch (err) {
         console.error("Error loading travel log:", err);
         setError(
-          err instanceof Error ? err.message : "Failed to load travel log"
+          err instanceof Error
+            ? err.message
+            : t("travelLogs.errors.loadFailed", "Failed to load travel log")
         );
       } finally {
         setLoading(false);
@@ -37,13 +41,13 @@ const TravelLogDetailPage: React.FC = () => {
     };
 
     loadLog();
-  }, [logId]);
+  }, [logId, t]);
 
   if (loading) {
     return (
-      <PageLayout title="Travel Story">
+      <PageLayout title={t("travelLogs.detail.title", "Travel Story")}>
         <div className="flex items-center justify-center py-12">
-          <p className="text-gray-500">Loading...</p>
+          <p className="text-gray-500">{t("common.loading", "Loading...")}</p>
         </div>
       </PageLayout>
     );
@@ -51,9 +55,9 @@ const TravelLogDetailPage: React.FC = () => {
 
   if (error || !log) {
     return (
-      <PageLayout title="Travel Story">
+      <PageLayout title={t("travelLogs.detail.title", "Travel Story")}>
         <div className="rounded-lg bg-red-50 p-4 text-red-800">
-          {error || "Travel log not found"}
+          {error || t("travelLogs.errors.notFound", "Travel log not found")}
         </div>
       </PageLayout>
     );
@@ -70,7 +74,7 @@ const TravelLogDetailPage: React.FC = () => {
         variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to Stories
+        {t("travelLogs.backToStories", "Back to Stories")}
       </Button>
 
       {/* Main Content */}
@@ -78,6 +82,7 @@ const TravelLogDetailPage: React.FC = () => {
         {/* Header Image */}
         {log.photos && log.photos.length > 0 && (
           <div className="aspect-video bg-gray-200">
+            {/* biome-ignore lint/correctness/useImageSize: dynamic user photo */}
             <img
               alt={log.title}
               className="h-full w-full object-cover"
@@ -108,14 +113,23 @@ const TravelLogDetailPage: React.FC = () => {
                       : "bg-gray-100 text-gray-800"
                   }
                 >
-                  {log.visibility === "PUBLIC" ? "🌍 Public" : "🔒 Private"}
+                  {log.visibility === "PUBLIC"
+                    ? t("travelLogs.visibility.public", "🌍 Public")
+                    : t("travelLogs.visibility.private", "🔒 Private")}
                 </Badge>
               </div>
             </div>
 
             {isOwner && (
-              <Button onClick={() => navigate({ to: "/user/travel-logs" })}>
-                Edit
+              <Button
+                onClick={() =>
+                  navigate({
+                    to: "/travel-logs/$logId/edit",
+                    params: { logId },
+                  })
+                }
+              >
+                {t("common.edit", "Edit")}
               </Button>
             )}
           </div>
@@ -130,13 +144,16 @@ const TravelLogDetailPage: React.FC = () => {
           {/* Photo Gallery */}
           {log.photos && log.photos.length > 1 && (
             <div className="mt-6">
-              <h3 className="mb-3 font-semibold text-lg">Photos</h3>
+              <h3 className="mb-3 font-semibold text-lg">
+                {t("travelLogs.detail.photos", "Photos")}
+              </h3>
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                 {log.photos.slice(1).map((photo, index) => (
+                  // biome-ignore lint/correctness/useImageSize: dynamic user photos with unknown dimensions
                   <img
                     alt={`${log.title} - ${index + 2}`}
                     className="aspect-square rounded-lg object-cover"
-                    key={index}
+                    key={photo}
                     src={photo}
                   />
                 ))}
@@ -146,13 +163,15 @@ const TravelLogDetailPage: React.FC = () => {
 
           {/* Author */}
           <div className="mt-6 border-t pt-6">
-            <h3 className="mb-2 font-semibold text-lg">Author</h3>
+            <h3 className="mb-2 font-semibold text-lg">
+              {t("travelLogs.detail.author", "Author")}
+            </h3>
             <Link
               className="text-blue-600 hover:underline"
               params={{ uid: log.user_id }}
               to="/users/$uid"
             >
-              View Author Profile
+              {t("travelLogs.detail.viewProfile", "View Author Profile")}
             </Link>
           </div>
         </div>

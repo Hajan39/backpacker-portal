@@ -136,6 +136,24 @@ const EditListingPage: React.FC = () => {
     );
   }
 
+  // Only the owner can edit their listing
+  if (currentUser.id !== listing.owner_id) {
+    return (
+      <PageLayout title="Edit Listing">
+        <Card>
+          <CardContent className="pt-6">
+            <p className="text-center text-muted-foreground">
+              {t(
+                "listings.edit.notOwner",
+                "You don't have permission to edit this listing."
+              )}
+            </p>
+          </CardContent>
+        </Card>
+      </PageLayout>
+    );
+  }
+
   return (
     <PageLayout maxWidth="lg" title="Edit Listing">
       {/* Back Button */}

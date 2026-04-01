@@ -33,7 +33,7 @@ import type { CurrencyCode } from "@/utils/currency";
 const ListingDetailPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
   const { openOrStartConversation } = useMessages();
   const { listingId } = useParams({ from: "/marketplace/listings/$listingId" });
   const [listing, setListing] = useState<ListingWithOwner | null>(null);
@@ -42,11 +42,11 @@ const ListingDetailPage: React.FC = () => {
   const [showOfferDialog, setShowOfferDialog] = useState(false);
   const [contactingLoading, setContactingLoading] = useState(false);
 
-  // Load offers for this listing
+  // Load offers for this listing - only after session is validated
   const { data: offers = [] } = useQuery({
     queryKey: ["offers", listingId],
     queryFn: () => getListingOffers(listingId),
-    enabled: !!currentUser && !!listing,
+    enabled: isSessionReady && !!currentUser && !!listing,
   });
 
   // Find current user's offer
@@ -95,6 +95,20 @@ const ListingDetailPage: React.FC = () => {
   const isOwner = currentUser?.id === listing.owner_id;
   const isForSale = listing.status === "for_sale";
 
+  // Non-owners should only see for_sale listings
+  if (!(isOwner || isForSale)) {
+    return (
+      <PageLayout title="Listing Details">
+        <div className="rounded-lg bg-yellow-50 p-4 text-yellow-800">
+          {t(
+            "listings.detail.notAvailable",
+            "This listing is not currently available."
+          )}
+        </div>
+      </PageLayout>
+    );
+  }
+
   const handleContactSeller = async (): Promise<void> => {
     if (!currentUser) {
       return;
@@ -117,14 +131,12 @@ const ListingDetailPage: React.FC = () => {
         participant_ids: [listing.owner_id],
       };
 
-      console.log("Attempting to create conversation with data:", data);
       const convId = await openOrStartConversation(data);
 
       if (!convId) {
         throw new Error("Failed to create conversation - no ID returned");
       }
 
-      console.log("Successfully created/found conversation with ID:", convId);
       await navigate({ to: "/me/messages", search: { convId } });
     } catch (err) {
       console.error("Error starting conversation:", err);

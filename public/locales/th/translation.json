@@ -1,0 +1,117 @@
+{
+  "auth": {
+    "email": "อีเมล",
+    "login": "เข้าสู่ระบบ",
+    "password": "รหัสผ่าน",
+    "register": "ลงทะเบียน",
+    "signIn": "เข้าสู่ระบบ",
+    "signInWithGoogle": "ดำเนินการต่อด้วย Google",
+    "signOut": "ออกจากระบบ",
+    "signUp": "สมัครสมาชิก"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "เพิ่ม",
+    "back": "กลับ",
+    "cancel": "ยกเลิก",
+    "delete": "ลบ",
+    "edit": "แก้ไข",
+    "error": "ข้อผิดพลาด",
+    "language": "ภาษา",
+    "loading": "กำลังโหลด...",
+    "offline": "ไม่มีการเชื่อมต่ออินเทอร์เน็ต",
+    "remove": "ลบ",
+    "retry": "ลองอีกครั้ง",
+    "save": "บันทึก",
+    "saveChanges": "บันทึกการเปลี่ยนแปลง",
+    "saving": "กำลังบันทึก...",
+    "search": {
+      "placeholder": "ค้นหา..."
+    },
+    "success": "สำเร็จ"
+  },
+  "community": {
+    "title": "ชุมชน"
+  },
+  "error": {
+    "goBack": "กลับ",
+    "goHome": "หน้าหลัก",
+    "pageNotFound": "ไม่พบหน้า"
+  },
+  "footer": {
+    "copyright": "สงวนลิขสิทธิ์ทั้งหมด",
+    "forTravelers": "สำหรับนักเดินทาง"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "ยอมรับทั้งหมด",
+      "title": "เราใช้คุกกี้"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "ชุมชน"
+      },
+      "jobs": {
+        "title": "งาน"
+      },
+      "title": "สิ่งที่เราเสนอ",
+      "vehicles": {
+        "title": "ยานพาหนะ"
+      }
+    },
+    "finalCta": {
+      "button": "สมัครฟรี"
+    },
+    "hero": {
+      "getStarted": "ค้นหางาน",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "title": "ตำแหน่งงาน"
+  },
+  "listings": {
+    "title": "ตลาด"
+  },
+  "messages": {
+    "send": "ส่ง",
+    "title": "ข้อความ"
+  },
+  "navigation": {
+    "home": "หน้าหลัก",
+    "language": "ภาษา",
+    "menu": "เมนู",
+    "profile": "โปรไฟล์",
+    "settings": "ตั้งค่า",
+    "travel": "ท่องเที่ยว"
+  },
+  "offline": {
+    "title": "คุณออฟไลน์อยู่"
+  },
+  "profile": {
+    "editProfile": "แก้ไขโปรไฟล์"
+  },
+  "travel": {
+    "title": "วางแผนการเดินทาง"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "อ่านเพิ่มเติม"
+    },
+    "title": "เรื่องราวการเดินทาง"
+  },
+  "ui": {
+    "modal": {
+      "close": "ปิด"
+    }
+  },
+  "vehicles": {
+    "market": {
+      "title": "ตลาดยานพาหนะ"
+    }
+  }
+}

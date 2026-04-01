@@ -1,0 +1,116 @@
+import { useNavigate, useParams } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { PageLayout } from "@/components/common/page-layout";
+import { EditTravelLogForm } from "@/components/forms/travel-logs/edit-travel-log-form";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
+import type { TravelLog } from "@/types/travel-logs";
+
+const EditTravelLogPage: React.FC = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { currentUser } = useAuth();
+  const { logId } = useParams({ from: "/travel-logs/$logId/edit" });
+  const [log, setLog] = useState<TravelLog | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!currentUser) {
+      navigate({ to: "/" });
+      return;
+    }
+
+    const loadLog = async () => {
+      try {
+        const data = await getTravelLogById(logId);
+        if (!data) {
+          setError(t("travelLogs.errors.notFound", "Travel log not found"));
+          return;
+        }
+        if (data.user_id !== currentUser.id) {
+          setError(
+            t(
+              "travelLogs.errors.notOwner",
+              "You can only edit your own travel logs"
+            )
+          );
+          return;
+        }
+        setLog(data);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : t("travelLogs.errors.loadFailed", "Failed to load travel log")
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadLog();
+  }, [logId, currentUser, navigate, t]);
+
+  if (loading) {
+    return (
+      <PageLayout
+        maxWidth="lg"
+        title={t("travelLogs.edit.title", "Edit Travel Log")}
+      >
+        <div className="flex items-center justify-center py-12">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
+        </div>
+      </PageLayout>
+    );
+  }
+
+  if (error || !log) {
+    return (
+      <PageLayout
+        maxWidth="lg"
+        title={t("travelLogs.edit.title", "Edit Travel Log")}
+      >
+        <div className="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
+          <p className="text-red-800">
+            {error || t("travelLogs.errors.notFound", "Travel log not found")}
+          </p>
+          <Button
+            className="mt-4"
+            onClick={() => navigate({ to: "/user/travel-logs" })}
+            variant="outline"
+          >
+            {t("travelLogs.backToMyLogs", "Back to My Travel Logs")}
+          </Button>
+        </div>
+      </PageLayout>
+    );
+  }
+
+  return (
+    <PageLayout
+      maxWidth="lg"
+      title={t("travelLogs.edit.title", "Edit Travel Log")}
+    >
+      <Button
+        className="mb-6 flex items-center gap-2"
+        onClick={() => navigate({ to: "/user/travel-logs" })}
+        variant="ghost"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        {t("travelLogs.backToMyLogs", "Back to My Travel Logs")}
+      </Button>
+
+      <EditTravelLogForm
+        log={log}
+        onCancel={() => navigate({ to: "/user/travel-logs" })}
+        onSuccess={() => navigate({ to: "/user/travel-logs" })}
+      />
+    </PageLayout>
+  );
+};
+
+export default EditTravelLogPage;

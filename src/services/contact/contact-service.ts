@@ -1,0 +1,42 @@
+import { supabase } from "@/settings/supabase";
+import type { TablesInsert } from "@/types/database.types";
+
+type CreateContactSubmission = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
+export const ContactService = {
+  /**
+   * Submit a contact form to the database
+   */
+  async submitContactForm(data: CreateContactSubmission): Promise<string> {
+    // Get current user if authenticated (optional)
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    const submission: TablesInsert<"contact_submissions"> = {
+      name: data.name,
+      email: data.email,
+      subject: data.subject,
+      message: data.message,
+      user_id: user?.id ?? null,
+      status: "new",
+    };
+
+    const { data: result, error } = await supabase
+      .from("contact_submissions")
+      .insert(submission)
+      .select("id")
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to submit contact form: ${error.message}`);
+    }
+
+    return result.id;
+  },
+};

@@ -26,7 +26,7 @@ import { MyTravelPlansPageSEO } from "../../components/seo/seo-wrapper";
 
 const MyTravelPlansPage: React.FC = () => {
   const { t } = useTranslation();
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
   const navigate = useNavigate();
   const {
     data: plans = [],
@@ -37,7 +37,7 @@ const MyTravelPlansPage: React.FC = () => {
   } = useQuery<TravelPlan[], Error>({
     queryKey: ["my-travel-plans", currentUser?.id],
     queryFn: () => TravelService.getMyPlans(currentUser!),
-    enabled: !!currentUser,
+    enabled: isSessionReady && !!currentUser,
   });
 
   useEffect(() => {
@@ -55,6 +55,7 @@ const MyTravelPlansPage: React.FC = () => {
 
   const handleDeletePlan = async (planId: string) => {
     if (
+      // biome-ignore lint/suspicious/noAlert: simple user confirmation
       !confirm(
         t(
           "travel.delete.confirm",
@@ -71,6 +72,7 @@ const MyTravelPlansPage: React.FC = () => {
       refetch();
     } catch (error) {
       console.error("Failed to delete travel plan:", error);
+      // biome-ignore lint/suspicious/noAlert: simple error feedback
       alert(
         t(
           "travel.delete.error",

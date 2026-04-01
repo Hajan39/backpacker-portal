@@ -1,0 +1,158 @@
+{
+  "auth": {
+    "alreadyHaveAccount": "Masz już konto?",
+    "email": "E-mail",
+    "forgotPassword": "Zapomniałeś hasła?",
+    "login": "Zaloguj się",
+    "noAccount": "Nie masz konta?",
+    "password": "Hasło",
+    "register": "Zarejestruj się",
+    "signIn": "Zaloguj się",
+    "signInWithGoogle": "Kontynuuj z Google",
+    "signOut": "Wyloguj się",
+    "signUp": "Zarejestruj się"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Dodaj",
+    "back": "Wróć",
+    "backOnline": "Znowu online",
+    "cancel": "Anuluj",
+    "delete": "Usuń",
+    "edit": "Edytuj",
+    "error": "Błąd",
+    "filters": {
+      "clearAll": "Wyczyść wszystko",
+      "title": "Filtry"
+    },
+    "language": "Język",
+    "loading": "Ładowanie...",
+    "offline": "Brak połączenia z internetem",
+    "remove": "Usuń",
+    "retry": "Spróbuj ponownie",
+    "save": "Zapisz",
+    "saveChanges": "Zapisz zmiany",
+    "saving": "Zapisywanie...",
+    "search": {
+      "placeholder": "Szukaj..."
+    },
+    "success": "Sukces"
+  },
+  "community": {
+    "description": "Połącz się z innymi backpackerami",
+    "title": "Społeczność"
+  },
+  "error": {
+    "goBack": "Wróć",
+    "goHome": "Strona główna",
+    "pageNotFound": "Strona nie znaleziona"
+  },
+  "footer": {
+    "copyright": "Wszelkie prawa zastrzeżone.",
+    "forTravelers": "dla podróżników"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "Zaakceptuj wszystkie",
+      "title": "Używamy plików cookie"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "Społeczność"
+      },
+      "jobs": {
+        "title": "Praca"
+      },
+      "title": "Co oferujemy",
+      "vehicles": {
+        "title": "Pojazdy"
+      }
+    },
+    "finalCta": {
+      "button": "Zarejestruj się za darmo",
+      "title": "Dołącz do podróżników, którzy dzielą się czymś więcej niż doświadczeniami"
+    },
+    "hero": {
+      "getStarted": "Znajdź pracę",
+      "learnMore": "Kup pojazd",
+      "subtitle": "Społeczność podróżników dzielących się pracą, sprzętem i doświadczeniami.",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "search": {
+      "placeholder": "Szukaj pracy..."
+    },
+    "title": "Oferty pracy"
+  },
+  "listings": {
+    "title": "Rynek"
+  },
+  "messages": {
+    "send": "Wyślij",
+    "title": "Wiadomości"
+  },
+  "nav": {
+    "community": "Społeczność",
+    "jobs": "Oferty pracy",
+    "vehicles": "Pojazdy"
+  },
+  "navigation": {
+    "about": "O nas",
+    "community": "Społeczność",
+    "home": "Strona główna",
+    "jobs": "Praca",
+    "language": "Język",
+    "listings": "Rynek",
+    "menu": "Menu",
+    "messages": "Wiadomości",
+    "profile": "Profil",
+    "settings": "Ustawienia",
+    "travel": "Podróże",
+    "travel_stories": "Historie"
+  },
+  "offline": {
+    "retry": "Spróbuj ponownie",
+    "title": "Jesteś offline"
+  },
+  "profile": {
+    "editProfile": "Edytuj profil"
+  },
+  "travel": {
+    "title": "Planowanie podróży"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "Czytaj więcej"
+    },
+    "create": "Utwórz dziennik podróży",
+    "creating": "Tworzenie...",
+    "description": "Odkryj przygody i doświadczenia podróżników z całego świata",
+    "form": {
+      "location": "Lokalizacja",
+      "story": "Historia",
+      "title": "Tytuł",
+      "visibility": "Widoczność"
+    },
+    "myStories": "Moje historie",
+    "noStories": "Brak publicznych historii. Bądź pierwszy!",
+    "saving": "Zapisywanie...",
+    "shareStory": "Udostępnij historię",
+    "title": "Historie podróży"
+  },
+  "ui": {
+    "modal": {
+      "close": "Zamknij"
+    }
+  },
+  "vehicles": {
+    "add": "Dodaj pojazd",
+    "market": {
+      "title": "Rynek pojazdów"
+    }
+  }
+}

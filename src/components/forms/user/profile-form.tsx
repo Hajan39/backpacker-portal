@@ -291,6 +291,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             <div className="relative">
               <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-gray-200 bg-gradient-to-br from-primary-400 to-primary-600 shadow-lg">
                 {profileImageUrl ? (
+                  // biome-ignore lint/correctness/useImageSize: dynamic user profile photo
                   <img
                     alt="Profile"
                     className="h-full w-full object-cover"

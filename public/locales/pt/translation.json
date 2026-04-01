@@ -1,0 +1,158 @@
+{
+  "auth": {
+    "alreadyHaveAccount": "Já tem uma conta?",
+    "email": "E-mail",
+    "forgotPassword": "Esqueceu a senha?",
+    "login": "Entrar",
+    "noAccount": "Não tem uma conta?",
+    "password": "Senha",
+    "register": "Registrar",
+    "signIn": "Entrar",
+    "signInWithGoogle": "Continuar com o Google",
+    "signOut": "Sair",
+    "signUp": "Registrar-se"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Adicionar",
+    "back": "Voltar",
+    "backOnline": "De volta online",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "error": "Erro",
+    "filters": {
+      "clearAll": "Limpar tudo",
+      "title": "Filtros"
+    },
+    "language": "Idioma",
+    "loading": "Carregando...",
+    "offline": "Sem conexão com a internet",
+    "remove": "Remover",
+    "retry": "Tentar novamente",
+    "save": "Salvar",
+    "saveChanges": "Salvar alterações",
+    "saving": "Salvando...",
+    "search": {
+      "placeholder": "Pesquisar..."
+    },
+    "success": "Sucesso"
+  },
+  "community": {
+    "description": "Conecte-se com outros mochileiros",
+    "title": "Comunidade"
+  },
+  "error": {
+    "goBack": "Voltar",
+    "goHome": "Início",
+    "pageNotFound": "Página não encontrada"
+  },
+  "footer": {
+    "copyright": "Todos os direitos reservados.",
+    "forTravelers": "para viajantes"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "Aceitar todos",
+      "title": "Usamos cookies"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "Comunidade"
+      },
+      "jobs": {
+        "title": "Empregos"
+      },
+      "title": "O que oferecemos",
+      "vehicles": {
+        "title": "Veículos"
+      }
+    },
+    "finalCta": {
+      "button": "Registrar-se gratuitamente",
+      "title": "Junte-se a viajantes que compartilham mais do que experiências"
+    },
+    "hero": {
+      "getStarted": "Encontrar empregos",
+      "learnMore": "Comprar veículos",
+      "subtitle": "Uma comunidade de viajantes compartilhando trabalho, equipamento e experiências.",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "search": {
+      "placeholder": "Pesquisar empregos..."
+    },
+    "title": "Ofertas de emprego"
+  },
+  "listings": {
+    "title": "Mercado"
+  },
+  "messages": {
+    "send": "Enviar",
+    "title": "Mensagens"
+  },
+  "nav": {
+    "community": "Comunidade",
+    "jobs": "Empregos",
+    "vehicles": "Veículos"
+  },
+  "navigation": {
+    "about": "Sobre",
+    "community": "Comunidade",
+    "home": "Início",
+    "jobs": "Empregos",
+    "language": "Idioma",
+    "listings": "Mercado",
+    "menu": "Menu",
+    "messages": "Mensagens",
+    "profile": "Perfil",
+    "settings": "Configurações",
+    "travel": "Viagens",
+    "travel_stories": "Histórias"
+  },
+  "offline": {
+    "retry": "Tentar novamente",
+    "title": "Você está offline"
+  },
+  "profile": {
+    "editProfile": "Editar perfil"
+  },
+  "travel": {
+    "title": "Planejamento de viagem"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "Ler mais"
+    },
+    "create": "Criar diário de viagem",
+    "creating": "Criando...",
+    "description": "Explore aventuras e experiências de viajantes de todo o mundo",
+    "form": {
+      "location": "Localização",
+      "story": "História",
+      "title": "Título",
+      "visibility": "Visibilidade"
+    },
+    "myStories": "Minhas histórias",
+    "noStories": "Ainda sem histórias públicas. Seja o primeiro a compartilhar!",
+    "saving": "Salvando...",
+    "shareStory": "Compartilhar história",
+    "title": "Histórias de viagem"
+  },
+  "ui": {
+    "modal": {
+      "close": "Fechar"
+    }
+  },
+  "vehicles": {
+    "add": "Adicionar veículo",
+    "market": {
+      "title": "Mercado de veículos"
+    }
+  }
+}

@@ -12,18 +12,18 @@ const TEST_PASSWORD = "Test123";
 // Regex constants for performance
 const EMAIL_REGEX = /email/i;
 const PASSWORD_REGEX = /password|heslo/i;
-const LOCATION_REGEX = /country|city|země|město/i;
-const EDIT_REGEX = /edit|upravit/i;
-const DISPLAY_NAME_REGEX = /display name|jméno/i;
-const NAME_REGEX = /display name|jméno|name/i;
-const SAVE_REGEX = /save|uložit|update/i;
-const BIO_REGEX = /bio|about|o mně|description/i;
-const COUNTRY_REGEX = /country|země/i;
-const CITY_REGEX = /city|město/i;
-const VIEW_PROFILE_REGEX = /view profile|profil/i;
-const PROFILE_URL_REGEX = /\/users\/|\/community\//;
-const SEND_MESSAGE_REGEX = /send message|napsat|contact/i;
-const TYPE_REGEX = /type|napište/i;
+const _LOCATION_REGEX = /country|city|země|město/i;
+const _EDIT_REGEX = /edit|upravit/i;
+const _DISPLAY_NAME_REGEX = /display name|jméno/i;
+const _NAME_REGEX = /display name|jméno|name/i;
+const _SAVE_REGEX = /save|uložit|update/i;
+const _BIO_REGEX = /bio|about|o mně|description/i;
+const _COUNTRY_REGEX = /country|země/i;
+const _CITY_REGEX = /city|město/i;
+const _VIEW_PROFILE_REGEX = /view profile|profil/i;
+const _PROFILE_URL_REGEX = /\/users\/|\/community\//;
+const _SEND_MESSAGE_REGEX = /send message|napsat|contact/i;
+const _TYPE_REGEX = /type|napište/i;
 
 // Helper function pro přihlášení
 async function login(page: Page): Promise<void> {
@@ -78,7 +78,7 @@ test.describe("User Profile - Vlastní profil", () => {
 
     const nameText = await displayName.textContent();
     expect(nameText).toBeTruthy();
-    expect(nameText!.length).toBeGreaterThan(0);
+    expect(nameText?.length).toBeGreaterThan(0);
   });
 
   test("1.4 - Zobrazení bio", async ({ page }) => {
@@ -626,7 +626,7 @@ test.describe("GDPR - Data Export & Deletion", () => {
     }
   });
 
-  test.skip("7.2 - Account deletion (NEBEZPEČNÉ - smaže účet!)", async ({
+  test("7.2 - Account deletion (NEBEZPEČNÉ - smaže účet!)", async ({
     page,
   }) => {
     // VAROVÁNÍ: Tento test skutečně smaže účet!

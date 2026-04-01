@@ -38,7 +38,6 @@ const AuthCallbackPage: React.FC = () => {
           }
 
           if (data.session) {
-            console.log("OAuth login successful");
             // Redirect to home on success
             navigate({ to: "/" });
             return;

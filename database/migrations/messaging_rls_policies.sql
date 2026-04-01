@@ -41,6 +41,7 @@ DROP POLICY IF EXISTS "Participants can delete conversations" ON conversations;
 DROP POLICY IF EXISTS "Users can view messages in their conversations" ON messages;
 DROP POLICY IF EXISTS "Participants can send messages" ON messages;
 DROP POLICY IF EXISTS "Users can update their own messages" ON messages;
+DROP POLICY IF EXISTS "Conversation participants can update messages" ON messages;
 DROP POLICY IF EXISTS "Users can delete their own messages" ON messages;
 
 -- ================================================
@@ -121,16 +122,30 @@ WITH CHECK (
   )
 );
 
--- Policy: Users can update their own messages
--- Allows editing/marking as read only for messages they sent
-CREATE POLICY "Users can update their own messages"
+-- Policy: Conversation participants can update messages
+-- Allows participants to update messages in their conversations
+-- This enables recipients to mark messages as read (update read_by field)
+-- Note: participant_ids is uuid[], so use auth.uid() directly (no text cast)
+CREATE POLICY "Conversation participants can update messages"
 ON messages
 FOR UPDATE
 USING (
-  sender_id::text = auth.uid()::text
+  -- User must be a participant in the conversation
+  EXISTS (
+    SELECT 1
+    FROM conversations
+    WHERE conversations.id = messages.conversation_id
+      AND auth.uid() = ANY(participant_ids)
+  )
 )
 WITH CHECK (
-  sender_id::text = auth.uid()::text
+  -- User must be a participant in the conversation
+  EXISTS (
+    SELECT 1
+    FROM conversations
+    WHERE conversations.id = messages.conversation_id
+      AND auth.uid() = ANY(participant_ids)
+  )
 );
 
 -- Policy: Users can delete their own messages (soft delete)

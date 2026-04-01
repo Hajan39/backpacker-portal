@@ -1,3 +1,4 @@
+import { useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/settings/supabase";
 import type { Conversation } from "@/types/messages";
@@ -13,42 +14,27 @@ export function useConversationUrlParams(
 ) {
   const [directConversation, setDirectConversation] =
     useState<Conversation | null>(null);
+  const search: { convId?: string } = useSearch({
+    from: "/me/messages" as string,
+  });
+  const convId = search?.convId;
 
   // Initial URL param check
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const convId = params.get("convId");
-    console.log("[useConversationUrlParams] URL convId param:", convId);
     if (convId) {
-      console.log(
-        "[useConversationUrlParams] Setting active conversation to:",
-        convId
-      );
       setActiveConversationId(convId);
     }
-  }, [setActiveConversationId]);
+  }, [convId, setActiveConversationId]);
 
   // Check when conversations load and load direct conversation if needed
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const convId = params.get("convId");
-
     if (convId && !activeConversationId && conversations.length > 0) {
-      console.log(
-        "[useConversationUrlParams] Conversations loaded, setting active conversation to:",
-        convId
-      );
       setActiveConversationId(convId);
     }
 
     // If convId is set but not in conversations list, load it directly
     // (happens for new conversations without messages yet)
     if (convId && !conversations.find((c) => c.id === convId)) {
-      console.log(
-        "[useConversationUrlParams] Conversation not in list, loading directly:",
-        convId
-      );
-
       const loadDirectConversation = async () => {
         try {
           const { data: conv, error } = await supabase
@@ -58,10 +44,6 @@ export function useConversationUrlParams(
             .single();
 
           if (!error && conv) {
-            console.log(
-              "[useConversationUrlParams] Loaded direct conversation:",
-              conv
-            );
             setDirectConversation(conv as Conversation);
             setActiveConversationId(convId);
           }
@@ -75,7 +57,7 @@ export function useConversationUrlParams(
 
       void loadDirectConversation();
     }
-  }, [conversations, activeConversationId, setActiveConversationId]);
+  }, [conversations, activeConversationId, setActiveConversationId, convId]);
 
   return directConversation;
 }

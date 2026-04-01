@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FileUploadConfig } from '../../../types/file-upload';
 import FileUpload from '../../common/file-upload';
@@ -34,7 +33,7 @@ vi.mock('react-i18next', () => ({
 
 // Test wrapper component
 const TestWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <BrowserRouter>{children}</BrowserRouter>
+  <>{children}</>
 );
 
 // Mock file

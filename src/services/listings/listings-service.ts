@@ -3,6 +3,7 @@ import type {
   CreateListingData,
   Listing,
   ListingOffer,
+  ListingOfferWithListing,
   ListingQueryOptions,
   ListingStats,
   ListingTransfer,
@@ -701,7 +702,9 @@ export async function getListingOffers(
   return offers || [];
 }
 
-export async function getMyOffers(buyerId: string): Promise<ListingOffer[]> {
+export async function getMyOffers(
+  buyerId: string
+): Promise<ListingOfferWithListing[]> {
   const { data: offers, error } = await supabase
     .from("listing_offers")
     .select(
@@ -711,14 +714,17 @@ export async function getMyOffers(buyerId: string): Promise<ListingOffer[]> {
         id,
         title,
         status,
-        sale,
         category,
-        images,
+        photos,
         owner:owner_id (
           id,
-          full_name,
-          username,
-          avatar_url
+          name,
+          display_name,
+          profile_picture
+        ),
+        sale:listing_sales (
+          price,
+          currency
         )
       )
     `
@@ -730,7 +736,7 @@ export async function getMyOffers(buyerId: string): Promise<ListingOffer[]> {
     throw new Error(`Failed to fetch my offers: ${error.message}`);
   }
 
-  return offers || [];
+  return (offers as ListingOfferWithListing[]) || [];
 }
 
 export async function acceptOffer(offerId: string): Promise<ListingTransfer> {

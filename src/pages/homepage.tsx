@@ -4,7 +4,7 @@ import {
   ArrowRight,
   Car,
   Globe,
-  Map,
+  Map as MapIcon,
   MapPin,
   MessageCircle,
   Package,
@@ -31,8 +31,11 @@ const HomePage: React.FC = () => {
   }, [navigate]);
 
   const handleRegister = useCallback(() => {
-    navigate({ to: "/auth/register" });
-  }, [navigate]);
+    const registerButton = document.querySelector('[data-auth="register"]');
+    if (registerButton instanceof HTMLElement) {
+      registerButton.click();
+    }
+  }, []);
 
   const handleExploreTravel = useCallback(() => {
     navigate({ to: "/travel" });
@@ -175,7 +178,7 @@ const HomePage: React.FC = () => {
         {/* Hero Section */}
         <DarkHeroSection
           animatedIcons={[
-            { Icon: Map, position: "top-10 left-10" },
+            { Icon: MapIcon, position: "top-10 left-10" },
             {
               Icon: Globe,
               position: "top-20 right-20",
@@ -315,136 +318,102 @@ const HomePage: React.FC = () => {
               </p>
             </div>
 
-            {/* Steps Timeline */}
-            <div className="mx-auto max-w-4xl">
-              <div className="relative">
+            {/* Steps - Single Row */}
+            <div className="mx-auto max-w-6xl">
+              <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {/* Connecting line for desktop */}
-                <div className="lg:-translate-x-0.5 absolute top-0 left-6 hidden h-full w-0.5 bg-gradient-to-b from-slate-200 via-slate-300 to-slate-200 md:block lg:left-1/2" />
+                <div className="absolute top-16 right-1/4 left-1/4 hidden h-0.5 bg-gradient-to-r from-transparent via-amber-200 to-transparent lg:block" />
 
-                <div className="space-y-4 md:space-y-5">
-                  {/* Step 1 - Left */}
-                  <div className="group relative flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-4 lg:flex-row">
-                    {/* Step number and icon */}
-                    <div className="relative shrink-0 md:w-20 lg:w-24">
-                      {/* Step number badge */}
-                      <div className="-left-1 -top-1 absolute z-20 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-md ring-2 ring-white transition-all group-hover:scale-105 md:left-0 lg:h-10 lg:w-10 lg:text-base">
-                        1
-                      </div>
-
-                      {/* Icon container */}
-                      <div className="ml-5 flex h-12 w-12 items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-slate-100 transition-all group-hover:scale-105 group-hover:ring-amber-200 md:ml-6 lg:h-14 lg:w-14">
-                        <div className="h-5 w-5 text-slate-700 transition-colors group-hover:text-amber-600 lg:h-6 lg:w-6 [&>svg]:h-full [&>svg]:w-full">
-                          <Search />
-                        </div>
-                      </div>
+                {/* Step 1 */}
+                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
+                  <div className="relative mb-4">
+                    {/* Step number badge */}
+                    <div className="-top-2 -right-2 absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-lg ring-4 ring-white transition-transform group-hover:scale-110">
+                      1
                     </div>
-
-                    {/* Content */}
-                    <div className="flex-1 rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition-all group-hover:border-amber-300 group-hover:shadow-md md:p-4">
-                      <h3 className="mb-1 font-bold text-base text-slate-800 md:text-lg">
-                        {t("homepage.howItWorks.step1.title", "Browse Offers")}
-                      </h3>
-                      <p className="text-slate-600 text-xs leading-relaxed md:text-sm">
-                        {t(
-                          "homepage.howItWorks.step1.description",
-                          "Browse job and equipment offers without registration"
-                        )}
-                      </p>
+                    {/* Icon container with gradient background */}
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 shadow-md transition-all duration-300 group-hover:from-amber-200 group-hover:to-amber-300 group-hover:shadow-lg">
+                      <Search className="h-7 w-7 text-amber-700 transition-transform group-hover:scale-110" />
                     </div>
                   </div>
+                  <h3 className="mb-2 font-bold text-base text-slate-800">
+                    {t("homepage.howItWorks.step1.title", "Browse Offers")}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {t(
+                      "homepage.howItWorks.step1.description",
+                      "Browse job and equipment offers without registration"
+                    )}
+                  </p>
+                </div>
 
-                  {/* Step 2 - Right */}
-                  <div className="group relative flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-4 lg:flex-row-reverse">
-                    {/* Step number and icon */}
-                    <div className="relative shrink-0 md:w-20 lg:w-24">
-                      {/* Step number badge */}
-                      <div className="-left-1 -top-1 absolute z-20 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-md ring-2 ring-white transition-all group-hover:scale-105 md:left-0 lg:h-10 lg:w-10 lg:text-base">
-                        2
-                      </div>
-
-                      {/* Icon container */}
-                      <div className="ml-5 flex h-12 w-12 items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-slate-100 transition-all group-hover:scale-105 group-hover:ring-amber-200 md:ml-6 lg:h-14 lg:w-14">
-                        <div className="h-5 w-5 text-slate-700 transition-colors group-hover:text-amber-600 lg:h-6 lg:w-6 [&>svg]:h-full [&>svg]:w-full">
-                          <UserPlus />
-                        </div>
-                      </div>
+                {/* Step 2 */}
+                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
+                  <div className="relative mb-4">
+                    {/* Step number badge */}
+                    <div className="-top-2 -right-2 absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-lg ring-4 ring-white transition-transform group-hover:scale-110">
+                      2
                     </div>
-
-                    {/* Content */}
-                    <div className="flex-1 rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition-all group-hover:border-amber-300 group-hover:shadow-md md:p-4">
-                      <h3 className="mb-1 font-bold text-base text-slate-800 md:text-lg">
-                        {t("homepage.howItWorks.step2.title", "Sign Up")}
-                      </h3>
-                      <p className="text-slate-600 text-xs leading-relaxed md:text-sm">
-                        {t(
-                          "homepage.howItWorks.step2.description",
-                          "Create an account and add your own offers"
-                        )}
-                      </p>
+                    {/* Icon container with gradient background */}
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 shadow-md transition-all duration-300 group-hover:from-amber-200 group-hover:to-amber-300 group-hover:shadow-lg">
+                      <UserPlus className="h-7 w-7 text-amber-700 transition-transform group-hover:scale-110" />
                     </div>
                   </div>
+                  <h3 className="mb-2 font-bold text-base text-slate-800">
+                    {t("homepage.howItWorks.step2.title", "Sign Up")}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {t(
+                      "homepage.howItWorks.step2.description",
+                      "Create an account and add your own offers"
+                    )}
+                  </p>
+                </div>
 
-                  {/* Step 3 - Left */}
-                  <div className="group relative flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-4 lg:flex-row">
-                    {/* Step number and icon */}
-                    <div className="relative shrink-0 md:w-20 lg:w-24">
-                      {/* Step number badge */}
-                      <div className="-left-1 -top-1 absolute z-20 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-md ring-2 ring-white transition-all group-hover:scale-105 md:left-0 lg:h-10 lg:w-10 lg:text-base">
-                        3
-                      </div>
-
-                      {/* Icon container */}
-                      <div className="ml-5 flex h-12 w-12 items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-slate-100 transition-all group-hover:scale-105 group-hover:ring-amber-200 md:ml-6 lg:h-14 lg:w-14">
-                        <div className="h-5 w-5 text-slate-700 transition-colors group-hover:text-amber-600 lg:h-6 lg:w-6 [&>svg]:h-full [&>svg]:w-full">
-                          <MessageCircle />
-                        </div>
-                      </div>
+                {/* Step 3 */}
+                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
+                  <div className="relative mb-4">
+                    {/* Step number badge */}
+                    <div className="-top-2 -right-2 absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-lg ring-4 ring-white transition-transform group-hover:scale-110">
+                      3
                     </div>
-
-                    {/* Content */}
-                    <div className="flex-1 rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition-all group-hover:border-amber-300 group-hover:shadow-md md:p-4">
-                      <h3 className="mb-1 font-bold text-base text-slate-800 md:text-lg">
-                        {t("homepage.howItWorks.step3.title", "Communicate")}
-                      </h3>
-                      <p className="text-slate-600 text-xs leading-relaxed md:text-sm">
-                        {t(
-                          "homepage.howItWorks.step3.description",
-                          "Communicate directly with interested parties via messages"
-                        )}
-                      </p>
+                    {/* Icon container with gradient background */}
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 shadow-md transition-all duration-300 group-hover:from-amber-200 group-hover:to-amber-300 group-hover:shadow-lg">
+                      <MessageCircle className="h-7 w-7 text-amber-700 transition-transform group-hover:scale-110" />
                     </div>
                   </div>
+                  <h3 className="mb-2 font-bold text-base text-slate-800">
+                    {t("homepage.howItWorks.step3.title", "Communicate")}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {t(
+                      "homepage.howItWorks.step3.description",
+                      "Communicate directly with interested parties via messages"
+                    )}
+                  </p>
+                </div>
 
-                  {/* Step 4 - Right */}
-                  <div className="group relative flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-4 lg:flex-row-reverse">
-                    {/* Step number and icon */}
-                    <div className="relative shrink-0 md:w-20 lg:w-24">
-                      {/* Step number badge */}
-                      <div className="-left-1 -top-1 absolute z-20 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-md ring-2 ring-white transition-all group-hover:scale-105 md:left-0 lg:h-10 lg:w-10 lg:text-base">
-                        4
-                      </div>
-
-                      {/* Icon container */}
-                      <div className="ml-5 flex h-12 w-12 items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-slate-100 transition-all group-hover:scale-105 group-hover:ring-amber-200 md:ml-6 lg:h-14 lg:w-14">
-                        <div className="h-5 w-5 text-slate-700 transition-colors group-hover:text-amber-600 lg:h-6 lg:w-6 [&>svg]:h-full [&>svg]:w-full">
-                          <Package />
-                        </div>
-                      </div>
+                {/* Step 4 */}
+                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
+                  <div className="relative mb-4">
+                    {/* Step number badge */}
+                    <div className="-top-2 -right-2 absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-lg ring-4 ring-white transition-transform group-hover:scale-110">
+                      4
                     </div>
-
-                    {/* Content */}
-                    <div className="flex-1 rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition-all group-hover:border-amber-300 group-hover:shadow-md md:p-4">
-                      <h3 className="mb-1 font-bold text-base text-slate-800 md:text-lg">
-                        {t("homepage.howItWorks.step4.title", "Share Items")}
-                      </h3>
-                      <p className="text-slate-600 text-xs leading-relaxed md:text-sm">
-                        {t(
-                          "homepage.howItWorks.step4.description",
-                          "Transfer items between users – your backpack grows with every journey"
-                        )}
-                      </p>
+                    {/* Icon container with gradient background */}
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 shadow-md transition-all duration-300 group-hover:from-amber-200 group-hover:to-amber-300 group-hover:shadow-lg">
+                      <Package className="h-7 w-7 text-amber-700 transition-transform group-hover:scale-110" />
                     </div>
                   </div>
+                  <h3 className="mb-2 font-bold text-base text-slate-800">
+                    {t("homepage.howItWorks.step4.title", "Share Items")}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {t(
+                      "homepage.howItWorks.step4.description",
+                      "Transfer items between users – your backpack grows with every journey"
+                    )}
+                  </p>
                 </div>
               </div>
             </div>

@@ -302,10 +302,10 @@ export class FileUploadService {
    * Validuje soubory před nahráním
    */
   validateFiles(
-    files: File[],
-    t: TFunction<string, string>
+    _files: File[],
+    _t: TFunction<string, string>
   ): FileValidationResult[] {
-    return validateFiles(files, this.config, t);
+    return validateFiles(_files, this.config, _t);
   }
 
   /**

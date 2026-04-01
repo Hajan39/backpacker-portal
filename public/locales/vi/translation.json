@@ -1,0 +1,117 @@
+{
+  "auth": {
+    "email": "Email",
+    "login": "Đăng nhập",
+    "password": "Mật khẩu",
+    "register": "Đăng ký",
+    "signIn": "Đăng nhập",
+    "signInWithGoogle": "Tiếp tục với Google",
+    "signOut": "Đăng xuất",
+    "signUp": "Đăng ký"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Thêm",
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Chỉnh sửa",
+    "error": "Lỗi",
+    "language": "Ngôn ngữ",
+    "loading": "Đang tải...",
+    "offline": "Không có kết nối internet",
+    "remove": "Xóa",
+    "retry": "Thử lại",
+    "save": "Lưu",
+    "saveChanges": "Lưu thay đổi",
+    "saving": "Đang lưu...",
+    "search": {
+      "placeholder": "Tìm kiếm..."
+    },
+    "success": "Thành công"
+  },
+  "community": {
+    "title": "Cộng đồng"
+  },
+  "error": {
+    "goBack": "Quay lại",
+    "goHome": "Trang chủ",
+    "pageNotFound": "Không tìm thấy trang"
+  },
+  "footer": {
+    "copyright": "Mọi quyền được bảo lưu.",
+    "forTravelers": "dành cho người du lịch"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "Chấp nhận tất cả",
+      "title": "Chúng tôi sử dụng cookie"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "Cộng đồng"
+      },
+      "jobs": {
+        "title": "Việc làm"
+      },
+      "title": "Chúng tôi cung cấp",
+      "vehicles": {
+        "title": "Phương tiện"
+      }
+    },
+    "finalCta": {
+      "button": "Đăng ký miễn phí"
+    },
+    "hero": {
+      "getStarted": "Tìm việc",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "title": "Việc làm"
+  },
+  "listings": {
+    "title": "Chợ"
+  },
+  "messages": {
+    "send": "Gửi",
+    "title": "Tin nhắn"
+  },
+  "navigation": {
+    "home": "Trang chủ",
+    "language": "Ngôn ngữ",
+    "menu": "Menu",
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "travel": "Du lịch"
+  },
+  "offline": {
+    "title": "Bạn đang ngoại tuyến"
+  },
+  "profile": {
+    "editProfile": "Chỉnh sửa hồ sơ"
+  },
+  "travel": {
+    "title": "Lập kế hoạch du lịch"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "Đọc thêm"
+    },
+    "title": "Câu chuyện du lịch"
+  },
+  "ui": {
+    "modal": {
+      "close": "Đóng"
+    }
+  },
+  "vehicles": {
+    "market": {
+      "title": "Chợ phương tiện"
+    }
+  }
+}

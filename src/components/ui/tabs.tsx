@@ -1,3 +1,4 @@
+// biome-ignore lint/performance/noNamespaceImport: required by shadcn/ui pattern
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import type { ComponentPropsWithoutRef, ElementRef } from "react";
 

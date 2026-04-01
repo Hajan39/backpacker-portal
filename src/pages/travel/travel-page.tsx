@@ -140,8 +140,12 @@ const TravelPage: React.FC = () => {
     () =>
       searchQuery.trim() ||
       Object.values(filters).some((value) => {
-        if (value === undefined || value === null || value === "") return false;
-        if (Array.isArray(value) && value.length === 0) return false;
+        if (value === undefined || value === null || value === "") {
+          return false;
+        }
+        if (Array.isArray(value) && value.length === 0) {
+          return false;
+        }
         return true;
       }),
     [filters, searchQuery]

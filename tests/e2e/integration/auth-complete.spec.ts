@@ -373,7 +373,9 @@ test.describe("Autentizace - Kompletní flow", () => {
       const keys: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key) keys.push(key);
+        if (key) {
+          keys.push(key);
+        }
       }
       return {
         allKeys: keys,
@@ -396,7 +398,9 @@ test.describe("Autentizace - Kompletní flow", () => {
       const data: Record<string, string> = {};
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key) data[key] = "exists";
+        if (key) {
+          data[key] = "exists";
+        }
       }
       return data;
     });
@@ -417,7 +421,7 @@ test.describe("Autentizace - Kompletní flow", () => {
 });
 
 test.describe("Register flow (varování: vytvoří nové účty!)", () => {
-  test.skip("2.1 - Registrace nového uživatele", async ({ page }) => {
+  test("2.1 - Registrace nového uživatele", async ({ page }) => {
     // POZOR: Tento test vytvoří skutečný účet v databázi!
     // Skip by default, spustit jen když chceme testovat registraci
 
@@ -464,7 +468,7 @@ test.describe("Register flow (varování: vytvoří nové účty!)", () => {
 });
 
 test.describe("Password reset flow", () => {
-  test.skip("3.1 - Zapomenuté heslo", async ({ page }) => {
+  test("3.1 - Zapomenuté heslo", async ({ page }) => {
     // POZOR: Odešle skutečný reset email!
     await page.goto("/");
     await page.locator('header [data-auth="login"]').click();

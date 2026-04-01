@@ -62,6 +62,35 @@ export type ListingWithOffers = ListingWithDetails & {
 };
 
 // =====================================================
+// LISTING OWNER TYPE (for embedded relations)
+// =====================================================
+
+export type ListingOwnerBasic = {
+  id: string;
+  name: string;
+  display_name: string | null;
+  profile_picture: string | null;
+};
+
+// =====================================================
+// OFFER WITH LISTING (for buyer's offers list)
+// =====================================================
+
+export type ListingBasicForOffer = {
+  id: string;
+  title: string;
+  status: string | null;
+  category: string;
+  photos: string[] | null;
+  owner: ListingOwnerBasic | null;
+  sale: { price: number; currency: string | null }[] | null;
+};
+
+export type ListingOfferWithListing = ListingOffer & {
+  listing: ListingBasicForOffer | null;
+};
+
+// =====================================================
 // ENUMS
 // =====================================================
 

@@ -26,7 +26,9 @@ export const useSwipeGesture = (config: SwipeConfig) => {
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!element) return;
+    if (!element) {
+      return;
+    }
 
     const handleTouchStart = (e: TouchEvent) => {
       const touch = e.touches[0];
@@ -38,7 +40,9 @@ export const useSwipeGesture = (config: SwipeConfig) => {
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
-      if (!touchStartRef.current) return;
+      if (!touchStartRef.current) {
+        return;
+      }
 
       const touch = e.changedTouches[0];
       const touchEnd = {
@@ -52,7 +56,9 @@ export const useSwipeGesture = (config: SwipeConfig) => {
       const deltaTime = touchEnd.time - touchStartRef.current.time;
 
       // Check if swipe is within time limit
-      if (deltaTime > maxTime) return;
+      if (deltaTime > maxTime) {
+        return;
+      }
 
       const absDeltaX = Math.abs(deltaX);
       const absDeltaY = Math.abs(deltaY);
@@ -67,14 +73,12 @@ export const useSwipeGesture = (config: SwipeConfig) => {
             onSwipeLeft?.();
           }
         }
-      } else {
+      } else if (absDeltaY > minDistance) {
         // Vertical swipe
-        if (absDeltaY > minDistance) {
-          if (deltaY > 0) {
-            onSwipeDown?.();
-          } else {
-            onSwipeUp?.();
-          }
+        if (deltaY > 0) {
+          onSwipeDown?.();
+        } else {
+          onSwipeUp?.();
         }
       }
 

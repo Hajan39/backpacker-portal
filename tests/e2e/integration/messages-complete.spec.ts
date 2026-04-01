@@ -64,7 +64,7 @@ test.describe("Messages - Zobrazení konverzací", () => {
       // Ověřit, že obsahuje nějaký text (preview zprávy)
       const text = await firstConversation.textContent();
       expect(text).toBeTruthy();
-      expect(text!.length).toBeGreaterThan(0);
+      expect(text?.length).toBeGreaterThan(0);
     }
   });
 
@@ -263,7 +263,7 @@ test.describe("Messages - Konverzace", () => {
       if (hadUnread) {
         // Badge by měl zmizet (nebo se může stát, že přišly nové zprávy)
         // Test projde v obou případech
-        const stillUnread = await unreadBadge.isVisible();
+        const _stillUnread = await unreadBadge.isVisible();
         // Prostě ověřit, že stránka se načetla
         expect(page.url()).toContain("/me/messages");
       }
