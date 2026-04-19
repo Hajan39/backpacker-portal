@@ -57,7 +57,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
       )}
 
       {/* Content */}
-      <div className="relative z-20 px-4 py-24">
+      <div className="relative z-20 px-4 py-16 md:py-24">
         <div className="container mx-auto max-w-4xl text-center">
           {badge && (
             <div className="mb-6 inline-block rounded-full bg-amber-500/20 px-6 py-2 backdrop-blur-sm">
@@ -67,18 +67,18 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
             </div>
           )}
 
-          <h1 className="mb-6 font-bold text-5xl text-white md:text-7xl">
+          <h1 className="mb-6 font-bold text-3xl text-white sm:text-4xl md:text-5xl lg:text-7xl">
             {title}
           </h1>
 
           {subtitle && (
-            <p className="mb-4 font-semibold text-2xl text-amber-300 md:text-3xl">
+            <p className="mb-4 font-semibold text-amber-300 text-lg sm:text-xl md:text-2xl lg:text-3xl">
               {subtitle}
             </p>
           )}
 
           {description && (
-            <p className="mx-auto mb-8 max-w-2xl text-slate-200 text-xl leading-relaxed">
+            <p className="mx-auto mb-8 max-w-2xl text-slate-200 text-base leading-relaxed sm:text-lg md:text-xl">
               {description}
             </p>
           )}

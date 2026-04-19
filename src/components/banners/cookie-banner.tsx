@@ -88,7 +88,7 @@ const CookieBanner: React.FC = () => {
 
   return (
     <div
-      className="fixed right-0 bottom-0 left-0 z-50 border-primary-200 border-t bg-white shadow-lg"
+      className="fixed right-0 bottom-20 left-0 z-50 border-primary-200 border-t bg-white shadow-lg lg:bottom-0"
       data-cookie-banner
     >
       <div className="mx-auto max-w-7xl px-4 py-6">
