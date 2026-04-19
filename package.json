@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "npx ultracite check",
     "preview": "vite preview",
     "tsc": "tsc --noEmit -p tsconfig.app.json",
     "format": "npx ultracite fix",
@@ -22,7 +22,7 @@
     "hostinger:deploy": "npm run build && lftp -c \"set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER; mirror -Rev ./dist/ $FTP_PATH --ignore-time --parallel=10; quit\"",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "test:run": "vitest run",
+    "test:run": "vitest run --pool=threads --maxWorkers=1",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest --watch",
     "e2e": "playwright test",

@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex,nofollow">
-    <title>Server Error - Backpacker Portal</title>
-    <meta
-      name="description"
-      content="We're experiencing technical difficulties. Please try again later."
-    >
 
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#0f766e">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Server Error - Backpacker Portal</title>
+  <meta name="description" content="We're experiencing technical difficulties. Please try again later.">
 
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico">
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#0f766e">
 
-    <!-- Basic styles for error page -->
-    <style>
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico">
+
+  <!-- Basic styles for error page -->
+  <style>
     * {
       margin: 0;
       padding: 0;
@@ -108,71 +106,81 @@
     .status-info strong {
       color: #334155;
     }
-    </style>
-  </head>
+  </style>
+</head>
 
-  <body>
-    <div class="error-container">
-      <div class="error-code">500</div>
-      <div class="error-icon">🔧</div>
+<body>
+  <div class="error-container">
+    <div class="error-code">500</div>
+    <div class="error-icon">🔧</div>
 
-      <h1 class="error-title">Server Error</h1>
+    <h1 class="error-title">Server Error</h1>
 
-      <p class="error-description">
-        We're experiencing technical difficulties on our end. Our team has been
-        notified and is working to fix the issue. Please try again in a few
-        minutes.
+    <p class="error-description">
+      We're experiencing technical difficulties on our end. Our team has been
+      notified and is working to fix the issue. Please try again in a few
+      minutes.
+    </p>
+
+    <div>
+      <button class="retry-button" onclick="window.location.reload()">
+        Try Again
+      </button>
+
+      <button class="retry-button home-button" onclick="window.location.href='/'">
+        Go Home
+      </button>
+    </div>
+
+    <div class="status-info">
+      <p>
+        <strong>Status:</strong>Investigating
       </p>
-
-      <div>
-        <button class="retry-button" onclick="window.location.reload()">
-          Try Again
-        </button>
-
-        <button
-          class="retry-button home-button"
-          onclick="window.location.href='/'"
-        >
-          Go Home
-        </button>
-      </div>
-
-      <div class="status-info">
-        <p>
-          <strong>Status:</strong>Investigating
-        </p>
-        <p>
-          <strong>Incident ID:</strong>
-          <span id="incident-id">BP-500-</span>
-          <script>
+      <p>
+        <strong>Incident ID:</strong>
+        <span id="incident-id">BP-500-</span>
+        <script>
           "use strict";
           document.getElementById("incident-id").textContent += Date.now();
-          </script>
-        </p>
-        <p>
-          <strong>Last Updated:</strong>
-          <span id="timestamp"></span>
-        </p>
-        <script>
+        </script>
+      </p>
+      <p>
+        <strong>Last Updated:</strong>
+        <span id="timestamp"></span>
+      </p>
+      <script>
         "use strict";
         document.getElementById("timestamp").textContent =
           new Date().toLocaleString();
-        </script>
-      </div>
+      </script>
     </div>
+  </div>
 
-    <script>
+  <script>
     "use strict";
-    // Auto-retry after 30 seconds
+    // Show non-blocking retry hint after 30 seconds
     setTimeout(() => {
-      if (
-        confirm(
-          "Still experiencing issues. Would you like to try refreshing the page?"
-        )
-      ) {
-        window.location.reload();
+      const container = document.querySelector(".error-container");
+      if (!container) {
+        return;
       }
+
+      const hint = document.createElement("p");
+      hint.style.marginTop = "1rem";
+      hint.style.color = "#475569";
+      hint.textContent = "Still having issues? You can try refreshing now.";
+
+      const retryNowButton = document.createElement("button");
+      retryNowButton.type = "button";
+      retryNowButton.className = "retry-button";
+      retryNowButton.textContent = "Refresh Now";
+      retryNowButton.onclick = () => {
+        window.location.reload();
+      };
+
+      container.append(hint, retryNowButton);
     }, 30_000);
-    </script>
-  </body>
+  </script>
+</body>
+
 </html>

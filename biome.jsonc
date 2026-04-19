@@ -13,6 +13,11 @@
       "!**/*.spec.tsx",
       "!**/test",
       "!node_modules",
+      "!dist",
+      "!coverage",
+      "!playwright-report",
+      "!test-results",
+      "!**/.last-run.json",
       "!src/routeTree.gen.ts",
       "!**/__tests__",
       "!public/countries-sm.json",
@@ -56,9 +61,15 @@
       "includes": ["src/contexts/context-factory.tsx"],
       "linter": {
         "rules": {
-          "suspicious": { "noExplicitAny": "off" },
-          "complexity": { "noBannedTypes": "off" },
-          "correctness": { "useHookAtTopLevel": "off" }
+          "suspicious": {
+            "noExplicitAny": "off"
+          },
+          "complexity": {
+            "noBannedTypes": "off"
+          },
+          "correctness": {
+            "useHookAtTopLevel": "off"
+          }
         }
       }
     }
