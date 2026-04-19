@@ -30,7 +30,6 @@ const CreateJobPage: React.FC = () => {
       }
 
       // Ensure author_id is set for CreateJobData
-      // Type assertion is safe here because we know this is create, not update
       const jobData: CreateJobData = {
         title: data.title!,
         company: data.company!,

@@ -472,6 +472,7 @@ const ListingsPage: React.FC = () => {
               <ResultsGrid>
                 {visibleListings.length > 0 ? (
                   visibleListings.map((listing) => (
+                    // biome-ignore lint/a11y/useSemanticElements: interactive card selection requires role="button"
                     <div
                       className={
                         selectedListingId === listing.id
@@ -480,6 +481,13 @@ const ListingsPage: React.FC = () => {
                       }
                       key={listing.id}
                       onClick={() => setSelectedListingId(listing.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          setSelectedListingId(listing.id);
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
                     >
                       <ListingCard listing={listing} showActions={false} />
                     </div>

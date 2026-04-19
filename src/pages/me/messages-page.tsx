@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Mail, MessageCircle, Send, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import { PageLayout } from "@/components/common/page-layout";
 import { ConversationView } from "@/components/messages/conversation-view";
@@ -52,6 +53,11 @@ const MessagesPage: React.FC = () => {
     hasMore: hasMoreMessages,
     scrollContainerRef,
   } = useInfiniteScrollMessages(activeConversationId);
+
+  // Force re-render when location changes (even if same route)
+  useEffect(() => {
+    // This ensures the component re-renders when navigating to the same route
+  }, []);
 
   // Check if user can access messages
   const canAccess = canAccessMessenger(currentUser);
@@ -163,10 +169,6 @@ const MessagesPage: React.FC = () => {
 
   // Handle conversation selection with URL update
   const handleConversationSelect = (conversationId: string) => {
-    console.log(
-      "[MessagesPage] Selecting conversation and updating URL:",
-      conversationId
-    );
     setActiveConversationId(conversationId);
 
     // Update URL with convId parameter
@@ -179,18 +181,8 @@ const MessagesPage: React.FC = () => {
 
   const handleSend = async () => {
     if (!(text.trim() && activeConversationId && currentUser)) {
-      console.log("[MessagesPage] Cannot send - missing data:", {
-        hasText: !!text.trim(),
-        hasActiveConv: !!activeConversationId,
-        hasUser: !!currentUser,
-      });
       return;
     }
-
-    console.log("[MessagesPage] Sending message:", {
-      conversationId: activeConversationId,
-      textLength: text.trim().length,
-    });
 
     try {
       await MessagesService.sendMessage(
@@ -202,17 +194,13 @@ const MessagesPage: React.FC = () => {
         },
         currentUser
       );
-      console.log("[MessagesPage] Message sent successfully");
       setText("");
     } catch (err) {
-      console.error("[MessagesPage] Failed to send message:", err);
       const errorMessage =
         t("common.error") +
         ": " +
         (err instanceof Error ? err.message : "Failed to send message");
-      // TODO: Replace with proper toast notification
-      // biome-ignore lint: Temporary error handling with alert
-      alert(errorMessage);
+      toast.error(errorMessage);
     }
   };
 

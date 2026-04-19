@@ -129,6 +129,7 @@ function Carousel({
         canScrollNext,
       }}
     >
+      {/* biome-ignore lint/a11y/useSemanticElements: carousel pattern requires role="region" */}
       <div
         aria-roledescription="carousel"
         className={cn("relative", className)}
@@ -168,6 +169,7 @@ function CarouselItem({ className, ...props }: ComponentProps<"div">) {
   const { orientation } = useCarousel();
 
   return (
+    // biome-ignore lint/a11y/useSemanticElements: carousel slide pattern requires role="group"
     <div
       aria-roledescription="slide"
       className={cn(

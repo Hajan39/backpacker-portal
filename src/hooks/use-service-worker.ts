@@ -59,7 +59,7 @@ export const useServiceWorker = () => {
   }, []);
 
   const updateServiceWorker = () => {
-    if (registration && registration.waiting) {
+    if (registration?.waiting) {
       registration.waiting.postMessage({ type: "SKIP_WAITING" });
       setUpdateAvailable(false);
     }

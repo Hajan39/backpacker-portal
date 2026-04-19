@@ -57,28 +57,28 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
       )}
 
       {/* Content */}
-      <div className="relative z-20 px-4 py-16 md:py-24">
+      <div className="relative z-20 px-4 py-12 sm:py-16 md:py-24">
         <div className="container mx-auto max-w-4xl text-center">
           {badge && (
-            <div className="mb-6 inline-block rounded-full bg-amber-500/20 px-6 py-2 backdrop-blur-sm">
-              <span className="font-semibold text-amber-300 text-sm uppercase tracking-wide">
+            <div className="mb-4 inline-block rounded-full bg-amber-500/20 px-4 py-1.5 backdrop-blur-sm sm:mb-6 sm:px-6 sm:py-2">
+              <span className="font-semibold text-amber-300 text-xs uppercase tracking-wide sm:text-sm">
                 {badge}
               </span>
             </div>
           )}
 
-          <h1 className="mb-6 font-bold text-3xl text-white sm:text-4xl md:text-5xl lg:text-7xl">
+          <h1 className="mb-4 font-bold text-3xl text-white sm:mb-6 sm:text-4xl md:text-5xl lg:text-7xl">
             {title}
           </h1>
 
           {subtitle && (
-            <p className="mb-4 font-semibold text-amber-300 text-lg sm:text-xl md:text-2xl lg:text-3xl">
+            <p className="mb-3 font-semibold text-amber-300 text-lg sm:mb-4 sm:text-xl md:text-2xl lg:text-3xl">
               {subtitle}
             </p>
           )}
 
           {description && (
-            <p className="mx-auto mb-8 max-w-2xl text-slate-200 text-base leading-relaxed sm:text-lg md:text-xl">
+            <p className="mx-auto mb-6 max-w-2xl text-slate-200 text-sm leading-relaxed sm:mb-8 sm:text-lg md:text-xl">
               {description}
             </p>
           )}

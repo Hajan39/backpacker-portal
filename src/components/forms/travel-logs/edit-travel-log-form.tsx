@@ -63,7 +63,6 @@ export function EditTravelLogForm({
       await updateTravelLog(log.id, formData);
 
       onSuccess?.();
-      navigate({ to: "/user/travel-logs" });
     } catch (err) {
       console.error("Error updating travel log:", err);
       setError(

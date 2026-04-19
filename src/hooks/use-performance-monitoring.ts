@@ -3,10 +3,14 @@ import { onCLS, onFCP, onLCP, onTTFB } from "web-vitals";
 
 // Type declarations for window extensions
 declare global {
+  // biome-ignore lint/style/useConsistentTypeDefinitions: must be interface for declaration merging
   interface Window {
-    gtag?: (...args: any[]) => void;
+    gtag?: (...args: unknown[]) => void;
     Sentry?: {
-      captureMessage: (message: string, options?: any) => void;
+      captureMessage: (
+        message: string,
+        options?: Record<string, unknown>
+      ) => void;
     };
   }
 }
@@ -14,7 +18,11 @@ declare global {
 export const usePerformanceMonitoring = () => {
   useEffect(() => {
     // Report Core Web Vitals
-    const reportWebVitals = (metric: any) => {
+    const reportWebVitals = (metric: {
+      name: string;
+      id: string;
+      value: number;
+    }) => {
       // Send to analytics service (Google Analytics, Sentry, etc.)
 
       // Example: Send to Google Analytics
@@ -52,7 +60,9 @@ export const usePerformanceMonitoring = () => {
     onTTFB(reportWebVitals);
 
     // Monitor navigation timing
-    const reportNavigationTiming = () => {};
+    const reportNavigationTiming = () => {
+      // Placeholder for future navigation timing metrics
+    };
 
     // Report navigation timing when page loads
     if (document.readyState === "complete") {
@@ -67,11 +77,11 @@ export const usePerformanceMonitoring = () => {
         const resources = window.performance.getEntriesByType("resource");
         // Filter slow resources (taking more than 1 second)
         const slowResources = resources.filter(
-          (resource: any) => resource.duration > 1000
+          (resource) => (resource as PerformanceResourceTiming).duration > 1000
         );
 
         // Log slow resources for debugging (can be removed in production)
-        if (slowResources.length > 0) {
+        if (slowResources.length > 0 && import.meta.env.DEV) {
           console.log(
             "[Performance] Slow resources detected:",
             slowResources.length
@@ -109,8 +119,9 @@ export const useComponentMountTime = (componentName: string) => {
 
     return () => {
       const mountTime = performance.now() - startTime;
-      // Log mount time for debugging (can be removed in production)
-      console.log(`[Mount Time] ${componentName}: ${mountTime.toFixed(2)}ms`);
+      if (import.meta.env.DEV) {
+        console.log(`[Mount Time] ${componentName}: ${mountTime.toFixed(2)}ms`);
+      }
     };
   }, [componentName]);
 };

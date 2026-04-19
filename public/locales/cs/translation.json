@@ -1591,6 +1591,7 @@
       "message": "Pro přístup ke zprávám se musíte přihlásit",
       "title": "Přístup omezen"
     },
+    "scrollForMore": "Posuňte nahoru pro starší zprávy...",
     "send": "Odeslat",
     "seo": {
       "description": "Spravujte své zprávy a komunikaci",
@@ -2019,13 +2020,39 @@
     }
   },
   "travelLogs": {
+    "backToMyLogs": "Zpět na mé příběhy",
+    "backToStories": "Zpět na příběhy",
+    "card": {
+      "noPhoto": "📝 Bez fotky",
+      "readMore": "Číst více"
+    },
     "create": "Vytvořit",
     "creating": "Vytvářím...",
-    "edit": "Upravit",
+    "delete": {
+      "description": "Opravdu chcete smazat tento cestovatelský příběh? Tuto akci nelze vrátit zpět.",
+      "error": "Nepodařilo se smazat cestovatelský příběh",
+      "success": "Cestovatelský příběh byl úspěšně smazán",
+      "title": "Smazat cestovatelský příběh?"
+    },
+    "description": "Prozkoumejte dobrodružství a zážitky cestovatelů z celého světa",
+    "detail": {
+      "author": "Autor",
+      "photos": "Fotografie",
+      "title": "Cestovatelský příběh",
+      "viewProfile": "Zobrazit profil autora"
+    },
+    "edit": {
+      "title": "Upravit cestovatelský příběh"
+    },
+    "emptyMyLogs": "Zatím jste nesdíleli žádné cestovatelské příběhy. Sdílejte své první dobrodružství!",
     "errors": {
       "contentRequired": "Obsah je povinný",
       "createFailed": "Nepodařilo se vytvořit travel log",
+      "loadFailed": "Nepodařilo se načíst cestovatelský příběh",
+      "loadListFailed": "Nepodařilo se načíst cestovatelské příběhy",
       "loginRequired": "Pro vytvoření travel logu se přihlaste",
+      "notFound": "Cestovatelský příběh nebyl nalezen",
+      "notOwner": "Můžete upravovat pouze své vlastní příběhy",
       "titleRequired": "Název je povinný",
       "updateFailed": "Nepodařilo se aktualizovat travel log"
     },
@@ -2040,7 +2067,19 @@
       "titlePlaceholder": "např. Můj týden v Praze",
       "visibility": "Viditelnost"
     },
-    "saving": "Ukládám..."
+    "loginToView": "Pro zobrazení vašich příběhů se přihlaste",
+    "myStories": "Mé příběhy",
+    "myTravelStories": "Mé cestovatelské příběhy",
+    "noStories": "Zatím žádné veřejné příběhy. Buďte první, kdo se podělí!",
+    "saving": "Ukládám...",
+    "shareDescription": "Podělte se se světem o svá dobrodružství a zážitky",
+    "shareStory": "Sdílet příběh",
+    "shareYourStory": "Sdílejte svůj cestovatelský příběh",
+    "title": "Cestovatelské příběhy",
+    "visibility": {
+      "private": "🔒 Soukromé",
+      "public": "🌍 Veřejné"
+    }
   },
   "ui": {
     "drawer": {

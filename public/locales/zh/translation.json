@@ -1,0 +1,150 @@
+{
+  "auth": {
+    "alreadyHaveAccount": "已有账号？",
+    "email": "邮箱",
+    "forgotPassword": "忘记密码？",
+    "login": "登录",
+    "noAccount": "还没有账号？",
+    "password": "密码",
+    "register": "注册",
+    "signIn": "登录",
+    "signInWithGoogle": "使用 Google 登录",
+    "signOut": "退出",
+    "signUp": "注册"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "添加",
+    "back": "返回",
+    "backOnline": "已恢复在线",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "error": "错误",
+    "filters": {
+      "clearAll": "清除全部",
+      "title": "筛选"
+    },
+    "language": "语言",
+    "loading": "加载中...",
+    "offline": "无网络连接",
+    "remove": "移除",
+    "retry": "重试",
+    "save": "保存",
+    "saveChanges": "保存更改",
+    "saving": "保存中...",
+    "search": {
+      "placeholder": "搜索..."
+    },
+    "success": "成功"
+  },
+  "community": {
+    "description": "与背包客同行者交流",
+    "title": "社区"
+  },
+  "error": {
+    "goBack": "返回",
+    "goHome": "回到首页",
+    "pageNotFound": "页面未找到"
+  },
+  "footer": {
+    "copyright": "版权所有。",
+    "forTravelers": "为旅行者而生"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "全部接受",
+      "title": "我们使用 Cookie"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "社区"
+      },
+      "jobs": {
+        "title": "工作"
+      },
+      "title": "我们提供什么",
+      "vehicles": {
+        "title": "车辆"
+      }
+    },
+    "finalCta": {
+      "button": "免费注册",
+      "title": "加入分享更多体验的旅行者"
+    },
+    "hero": {
+      "getStarted": "找工作",
+      "learnMore": "买车辆",
+      "subtitle": "一个旅行者分享工作、装备和经验的社区。发现全球季节性工作，在旅行者之间买卖装备，与路上的人连接。",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "search": {
+      "placeholder": "搜索工作..."
+    },
+    "title": "工作机会"
+  },
+  "listings": {
+    "title": "市场"
+  },
+  "messages": {
+    "send": "发送",
+    "title": "消息"
+  },
+  "nav": {
+    "community": "社区",
+    "jobs": "工作",
+    "vehicles": "车辆"
+  },
+  "navigation": {
+    "about": "关于",
+    "community": "社区",
+    "home": "首页",
+    "jobs": "工作",
+    "language": "语言",
+    "listings": "市场",
+    "menu": "菜单",
+    "messages": "消息",
+    "profile": "个人资料",
+    "settings": "设置",
+    "travel": "旅行",
+    "travel_stories": "旅行故事"
+  },
+  "offline": {
+    "retry": "重试",
+    "title": "您已离线"
+  },
+  "profile": {
+    "editProfile": "编辑个人资料"
+  },
+  "travel": {
+    "title": "旅行计划"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "阅读更多"
+    },
+    "create": "创建旅行日记",
+    "description": "探索来自世界各地旅行者的冒险和经历",
+    "myStories": "我的故事",
+    "noStories": "还没有公开的旅行故事。成为第一个分享的人！",
+    "shareStory": "分享故事",
+    "title": "旅行故事"
+  },
+  "ui": {
+    "modal": {
+      "close": "关闭"
+    }
+  },
+  "vehicles": {
+    "add": "添加车辆",
+    "market": {
+      "title": "车辆市场"
+    }
+  }
+}

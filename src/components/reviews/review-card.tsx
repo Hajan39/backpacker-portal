@@ -62,6 +62,7 @@ export function ReviewCard({
               to="/users/$uid"
             >
               {reviewer?.profile_picture ? (
+                // biome-ignore lint/correctness/useImageSize: dynamic user avatar
                 <img
                   alt={reviewer?.name}
                   className="h-10 w-10 rounded-full object-cover"
@@ -83,6 +84,7 @@ export function ReviewCard({
               to="/users/$uid"
             >
               {reviewed.profile_picture ? (
+                // biome-ignore lint/correctness/useImageSize: dynamic user avatar
                 <img
                   alt={reviewed.name}
                   className="h-10 w-10 rounded-full object-cover"

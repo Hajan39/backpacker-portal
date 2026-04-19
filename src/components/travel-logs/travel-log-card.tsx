@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
 import type { TravelLog } from "../../types/travel-logs";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
@@ -17,6 +18,7 @@ export function TravelLogCard({
   onEdit,
   onDelete,
 }: TravelLogCardProps) {
+  const { t } = useTranslation();
   const firstPhoto = log.photos?.[0];
 
   return (
@@ -27,6 +29,7 @@ export function TravelLogCard({
       {/* Image */}
       <div className="relative aspect-video bg-gray-200">
         {firstPhoto ? (
+          // biome-ignore lint/correctness/useImageSize: dynamic user photo
           <img
             alt={log.title}
             className="h-full w-full object-cover"
@@ -34,7 +37,7 @@ export function TravelLogCard({
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-gray-400">
-            📝 No photo
+            {t("travelLogs.card.noPhoto", "📝 No photo")}
           </div>
         )}
 
@@ -47,7 +50,9 @@ export function TravelLogCard({
                 : "bg-gray-100 text-gray-800"
             }
           >
-            {log.visibility === "PUBLIC" ? "🌍 Public" : "🔒 Private"}
+            {log.visibility === "PUBLIC"
+              ? t("travelLogs.visibility.public", "🌍 Public")
+              : t("travelLogs.visibility.private", "🔒 Private")}
           </Badge>
         </div>
       </div>
@@ -83,7 +88,7 @@ export function TravelLogCard({
                 onClick={() => onEdit(log)}
                 type="button"
               >
-                Edit
+                {t("common.edit", "Edit")}
               </button>
             )}
             {onDelete && (
@@ -92,7 +97,7 @@ export function TravelLogCard({
                 onClick={() => onDelete(log)}
                 type="button"
               >
-                Delete
+                {t("common.delete", "Delete")}
               </button>
             )}
           </div>
@@ -102,7 +107,7 @@ export function TravelLogCard({
             params={{ logId: log.id }}
             to="/travel-logs/$logId"
           >
-            Read More
+            {t("travelLogs.card.readMore", "Read More")}
           </Link>
         )}
       </div>

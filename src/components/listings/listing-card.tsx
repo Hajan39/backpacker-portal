@@ -38,6 +38,7 @@ export function ListingCard({
       >
         <div className="relative aspect-video bg-gray-200">
           {hasImages ? (
+            // biome-ignore lint/correctness/useImageSize: dynamic user listing photo
             <img
               alt={listing.title}
               className="h-full w-full object-cover"

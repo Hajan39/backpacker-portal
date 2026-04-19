@@ -1,90 +1,71 @@
 # Incomplete & Not Implemented Features
 
-This document tracks features that are partially implemented or have stub/placeholder code but are not fully functional.
+This document tracks features that are partially implemented or not yet built.
 
-## 🚧 Groups Feature (Not Functional - Low Priority)
+## 🚧 Groups Feature (Not Implemented - Low Priority)
 
 **Current State:**
-- ✅ `GroupsService` exists in `src/services/groups/groups-service.ts`
-- ✅ Type definitions exist in `src/types/groups.ts`
-- ❌ No routes defined in `src/routes/`
-- ❌ No UI components implemented
-- ❌ Database table `group_invitations` **does not exist** in schema
 
-**Issues:**
-- Service queries non-existent `group_invitations` table → will cause errors
-- Missing all frontend implementation (pages, components, routes)
+- ✅ Database table `groups` exists in schema
+- ❌ `group_invitations` table does **not** exist
+- ❌ No service, routes, pages, or UI components
+- ❌ Dead code cleaned up (service & types files removed)
 
-**To Complete:**
+**To Implement:**
+
 - [ ] Create `group_invitations` table in Supabase
 - [ ] Regenerate database types (`npm run regenerate:database`)
+- [ ] Create `GroupsService` in `src/services/groups/`
 - [ ] Create routes: `/groups`, `/groups/$id`, `/me/groups`
-- [ ] Create page components for group management
-- [ ] Create UI components for group lists, details, invitations
+- [ ] Create page components and UI
 
 ---
 
-##  Feedback Comments & Voting (Stub Methods)
-
-**Current State:**
-- ❌ `FeedbackService` has placeholder methods (all no-ops):
-  - `addComment()` - logs console.warn
-  - `removeComment()` - logs console.warn
-  - `upvoteFeedback()` - logs console.warn
-  - `downvoteFeedback()` - logs console.warn
-- ❌ Missing database tables for:
-  - `feedback_comments`
-  - `feedback_votes`
-
-**To Complete:**
-- [ ] Design database schema for comments and votes
-- [ ] Create tables in Supabase
-- [ ] Regenerate database types
-- [ ] Implement actual functionality in `FeedbackService`
-- [ ] Create UI components for comments and voting
-- [ ] Add to feedback detail pages
-
----
-
-## �️ Removed Features (Not Implemented)
+## 🗑️ Removed Features
 
 ### GDPR Data Requests
+
 **Status:** UI and stub methods removed (2025-11-26)
+
 - ❌ Database table `gdpr_requests` does not exist
-- ❌ Features removed:
-  - Data export (download user data as JSON)
-  - Data deletion requests
-  - Custom data requests
-- ℹ️ **Reason:** Non-functional UI that throws errors when used
-- 📝 **Future:** If implementing, need to:
-  - [ ] Design database schema for `gdpr_requests`
-  - [ ] Implement background job for processing (30-day SLA)
-  - [ ] Add email notifications
-  - [ ] Re-add UI components
-  - [ ] Update privacy-settings.tsx
+- ❌ Features removed: data export, data deletion requests, custom requests
+- ℹ️ **Reason:** Non-functional UI that threw errors
+- 📝 **Future:** Needs DB schema, background job processing, email notifications
 
 ---
 
 ## ✅ Completed Features
 
-### Items/Products (Resolved as Listings)
-- ✅ **Status:** Items are implemented as "Listings" in `/marketplace/listings`
-- ✅ `ListingsPage` handles all products (vehicles, gear, electronics, etc.)
-- ✅ Separate `ItemsService` exists but is redundant - everything uses `ListingsService`
-- **Note:** `ItemsService` and item-specific forms can be safely removed if not needed
+### Feedback Comments & Voting
 
-### Authentication Pages
-- ✅ **Status:** Login/Register work via modals (intentional UX design)
-- ✅ Forms: `@forms/auth/login-form`, `@forms/auth/register-form`
-- ✅ Google OAuth works via `/auth/callback`
-- ✅ No standalone pages needed - modal approach is by design
+- ✅ `FeedbackService` methods fully implemented (addComment, removeComment, upvote, downvote, getComments, getVoteCounts, getUserVote)
+- ✅ Database tables `feedback_comments` and `feedback_votes` exist
+- ✅ Voting UI integrated in feedback list
+
+### Reviews System
+
+- ✅ `ReviewsService` in `src/services/reviews/reviews-service.ts`
+- ✅ Full CRUD + getUserRating + hasReviewed
+
+### Items/Products (Resolved as Listings)
+
+- ✅ Implemented as "Listings" in `/marketplace/listings`
+- ✅ `ItemsService` removed — everything uses `ListingsService`
+
+### Authentication
+
+- ✅ Login/Register via modal (intentional UX design)
+- ✅ Google OAuth via `/auth/callback`
+- ✅ Password reset via `/auth/reset-password`
 
 ### Messages Read Tracking
-- ✅ **Status:** Fully implemented and working
-- ✅ `MessagesService.markAsRead()` updates `read_by` field in database
-- ✅ `MessagesContext` calls database update when conversation opened
-- ✅ localStorage used for immediate UI feedback, database for persistence
-- ✅ Cross-device sync works via database
+
+- ✅ Fully implemented with database persistence + cross-device sync
+
+### Travel Log Editing
+
+- ✅ Edit page and route at `/travel-logs/$logId/edit`
+- ✅ `EditTravelLogForm` component wired up
 
 ---
 
@@ -92,15 +73,10 @@ This document tracks features that are partially implemented or have stub/placeh
 
 - **Before implementing any feature:**
   1. Check if database tables exist
-  2. Regenerate types if schema changes
-  3. Follow existing patterns (BaseService, TanStack Router, etc.)
+  2. Regenerate types if schema changes (`npm run regenerate:database`)
+  3. Follow existing patterns (plain object services, TanStack Router, etc.)
   4. Update this file when features are completed
-
-- **Database Type Regeneration:**
-  ```bash
-  npm run regenerate:database
-  ```
 
 - **Related Files:**
   - Architecture docs: `.github/copilot-instructions.md`
-  - Production TODOs: `PRODUCTION_TODO.md` (if exists)
+  - Production TODOs: `PRODUCTION_TODO.md`

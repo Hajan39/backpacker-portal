@@ -18,7 +18,7 @@ const CreateTravelPlanPage: React.FC = () => {
 
   useEffect(() => {
     if (!currentUser) {
-      navigate({ to: "/travel" });
+      navigate({ to: "/me/travel" });
     }
   }, [currentUser, navigate]);
 
@@ -35,7 +35,6 @@ const CreateTravelPlanPage: React.FC = () => {
     }
 
     // Ensure owner_id is set
-    // Type assertion is safe here because we know this is create, not update
     const planData: CreateTravelPlanData = {
       title: data.title!,
       destinations: data.destinations,
@@ -58,7 +57,7 @@ const CreateTravelPlanPage: React.FC = () => {
   };
 
   const handleCancel = () => {
-    navigate({ to: "/travel" });
+    navigate({ to: "/me/travel" });
   };
 
   if (!currentUser) {
@@ -71,7 +70,7 @@ const CreateTravelPlanPage: React.FC = () => {
         {/* Back Button */}
         <Button
           className="mb-6 flex items-center gap-2"
-          onClick={() => navigate({ to: "/travel" })}
+          onClick={() => navigate({ to: "/me/travel" })}
           variant="ghost"
         >
           <ArrowLeft className="h-4 w-4" />

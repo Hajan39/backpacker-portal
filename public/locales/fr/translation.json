@@ -1,0 +1,252 @@
+{
+  "about": {
+    "hero": {
+      "badge": "À propos",
+      "description": "Nous connectons les voyageurs avec des opportunités qui changent des vies et ouvrent de nouveaux horizons.",
+      "subtitle": "Votre porte d'entrée vers les emplois, véhicules et la communauté de voyageurs du monde entier",
+      "title": "BackpackerPortal"
+    },
+    "mission": {
+      "description": "Nous voulons permettre à chaque voyageur de trouver du travail, des transports et une communauté partout dans le monde. Nous croyons que le voyage doit être accessible, sûr et enrichissant pour tous.",
+      "title": "Notre mission"
+    },
+    "stats": {
+      "countries": "Pays",
+      "jobs": "Offres d'emploi",
+      "title": "Nos chiffres",
+      "users": "Utilisateurs",
+      "vehicles": "Véhicules"
+    },
+    "story": {
+      "title": "Notre histoire"
+    },
+    "values": {
+      "title": "Nos valeurs"
+    }
+  },
+  "auth": {
+    "alreadyHaveAccount": "Déjà un compte ?",
+    "email": "E-mail",
+    "forgotPassword": "Mot de passe oublié ?",
+    "login": "Connexion",
+    "noAccount": "Pas encore de compte ?",
+    "orContinueWith": "Ou continuer avec",
+    "password": "Mot de passe",
+    "register": "S'inscrire",
+    "signIn": "Se connecter",
+    "signInDescription": "Connectez-vous pour accéder aux fonctionnalités exclusives",
+    "signInWithGoogle": "Continuer avec Google",
+    "signOut": "Se déconnecter",
+    "signUp": "S'inscrire",
+    "signUpDescription": "Créez un compte pour commencer votre voyage de backpacker"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Ajouter",
+    "adding": "Ajout en cours...",
+    "all": "Tout",
+    "back": "Retour",
+    "backOnline": "De retour en ligne",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "error": "Erreur",
+    "filters": {
+      "clearAll": "Tout effacer",
+      "title": "Filtres"
+    },
+    "language": "Langue",
+    "loading": "Chargement...",
+    "loginRequired": "Veuillez vous connecter pour voir vos annonces",
+    "noItemsFound": "Aucun élément trouvé",
+    "noListingsFound": "Aucune annonce trouvée",
+    "notProvided": "Non fourni",
+    "offline": "Pas de connexion internet",
+    "optional": "optionnel",
+    "remove": "Supprimer",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "saveChanges": "Enregistrer les modifications",
+    "saving": "Enregistrement...",
+    "search": {
+      "placeholder": "Rechercher..."
+    },
+    "submitting": "Envoi en cours...",
+    "success": "Succès",
+    "tryAgain": "Veuillez réessayer"
+  },
+  "community": {
+    "description": "Connectez-vous avec d'autres backpackers",
+    "title": "Communauté"
+  },
+  "contact": {
+    "hero": {
+      "subtitle": "Des questions ? Nous sommes là pour vous aider !",
+      "title": "Contactez-nous"
+    }
+  },
+  "error": {
+    "404Title": "Oups ! Vous vous êtes égaré",
+    "goBack": "Retour",
+    "goHome": "Accueil",
+    "pageNotFound": "Page non trouvée"
+  },
+  "footer": {
+    "copyright": "Tous droits réservés.",
+    "forTravelers": "pour les voyageurs",
+    "madeWith": "Fait avec"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "Tout accepter",
+      "essentialOnly": "Essentiels uniquement",
+      "title": "Nous utilisons des cookies"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "description": "Connectez-vous avec d'autres voyageurs",
+        "title": "Communauté"
+      },
+      "jobs": {
+        "description": "Trouvez du travail en voyageant à travers le monde",
+        "title": "Emplois"
+      },
+      "title": "Ce que nous offrons",
+      "travel": {
+        "description": "Planifiez vos voyages et partagez-les avec d'autres",
+        "title": "Planification de voyage"
+      },
+      "vehicles": {
+        "description": "Achetez et vendez des véhicules pour voyager",
+        "title": "Véhicules"
+      }
+    },
+    "finalCta": {
+      "button": "S'inscrire gratuitement",
+      "subtitle": "Votre sac à dos, vos voyages, votre communauté.",
+      "title": "Rejoignez des voyageurs qui partagent plus que des expériences"
+    },
+    "hero": {
+      "getStarted": "Trouver des emplois",
+      "learnMore": "Acheter des véhicules",
+      "subtitle": "Une communauté de voyageurs partageant travail, équipement et expériences. Découvrez des emplois saisonniers dans le monde entier, achetez et vendez de l'équipement entre voyageurs, et connectez-vous avec des gens en route.",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "noResults": {
+      "title": "Aucune offre d'emploi trouvée"
+    },
+    "search": {
+      "placeholder": "Rechercher des emplois..."
+    },
+    "title": "Offres d'emploi",
+    "viewDetails": "Voir les détails"
+  },
+  "listings": {
+    "description": "Parcourir véhicules, équipement et matériel à vendre",
+    "search": {
+      "placeholder": "Rechercher des annonces..."
+    },
+    "title": "Marché"
+  },
+  "messages": {
+    "inputPlaceholder": "Écrire un message...",
+    "noConversations": "Pas encore de conversations.",
+    "send": "Envoyer",
+    "subtitle": "Restez connecté avec d'autres voyageurs",
+    "title": "Messages"
+  },
+  "nav": {
+    "community": "Communauté",
+    "jobs": "Offres d'emploi",
+    "vehicles": "Véhicules"
+  },
+  "navigation": {
+    "about": "À propos",
+    "community": "Communauté",
+    "home": "Accueil",
+    "jobs": "Offres d'emploi",
+    "language": "Langue",
+    "listings": "Marché",
+    "marketplace": "Marché",
+    "menu": "Menu",
+    "messages": "Messages",
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "travel": "Voyages",
+    "travelPlans": "Plans de voyage",
+    "travel_stories": "Récits"
+  },
+  "offline": {
+    "message": "Veuillez vérifier votre connexion internet et réessayer.",
+    "retry": "Réessayer",
+    "title": "Vous êtes hors ligne"
+  },
+  "profile": {
+    "editProfile": "Modifier le profil",
+    "updateProfile": "Mettre à jour le profil"
+  },
+  "travel": {
+    "description": "Planifiez vos aventures de backpacker et connectez-vous avec d'autres voyageurs",
+    "title": "Planification de voyage"
+  },
+  "travelLogs": {
+    "backToMyLogs": "Retour à mes journaux",
+    "backToStories": "Retour aux récits",
+    "card": {
+      "noPhoto": "📝 Pas de photo",
+      "readMore": "Lire la suite"
+    },
+    "create": "Créer un journal de voyage",
+    "creating": "Création...",
+    "description": "Explorez les aventures et expériences de voyageurs du monde entier",
+    "detail": {
+      "author": "Auteur",
+      "photos": "Photos",
+      "title": "Récit de voyage",
+      "viewProfile": "Voir le profil de l'auteur"
+    },
+    "edit": {
+      "title": "Modifier le journal de voyage"
+    },
+    "emptyMyLogs": "Vous n'avez pas encore partagé de récits. Partagez votre première aventure !",
+    "form": {
+      "location": "Lieu",
+      "private": "🔒 Privé (Visible uniquement par vous)",
+      "public": "🌍 Public (Visible par tous)",
+      "story": "Récit",
+      "title": "Titre",
+      "visibility": "Visibilité"
+    },
+    "loginToView": "Veuillez vous connecter pour voir vos récits de voyage",
+    "myStories": "Mes récits",
+    "myTravelStories": "Mes récits de voyage",
+    "noStories": "Pas encore de récits publics. Soyez le premier à partager !",
+    "saving": "Enregistrement...",
+    "shareDescription": "Racontez au monde vos aventures et expériences",
+    "shareStory": "Partager un récit",
+    "shareYourStory": "Partagez votre récit de voyage",
+    "title": "Récits de voyage"
+  },
+  "ui": {
+    "modal": {
+      "close": "Fermer"
+    }
+  },
+  "vehicles": {
+    "actions": {
+      "backToList": "Retour aux véhicules",
+      "contact": "Contacter le propriétaire"
+    },
+    "add": "Ajouter un véhicule",
+    "market": {
+      "subtitle": "Découvrez le véhicule parfait pour vos voyages",
+      "title": "Marché aux véhicules"
+    }
+  }
+}

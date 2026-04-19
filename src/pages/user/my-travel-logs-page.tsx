@@ -37,7 +37,12 @@ const MyTravelLogsPage: React.FC = () => {
       } catch (err) {
         console.error("Error loading travel logs:", err);
         setError(
-          err instanceof Error ? err.message : "Failed to load travel logs"
+          err instanceof Error
+            ? err.message
+            : t(
+                "travelLogs.errors.loadListFailed",
+                "Failed to load travel logs"
+              )
         );
       } finally {
         setLoading(false);
@@ -45,11 +50,10 @@ const MyTravelLogsPage: React.FC = () => {
     };
 
     loadLogs();
-  }, [currentUser]);
+  }, [currentUser, t]);
 
   const handleEdit = (log: TravelLog) => {
-    // Navigate to edit page (we'll create this route next)
-    navigate({ to: "/travel-logs/$logId", params: { logId: log.id } });
+    navigate({ to: "/travel-logs/$logId/edit", params: { logId: log.id } });
   };
 
   const handleDelete = (log: TravelLog) => {
@@ -83,23 +87,29 @@ const MyTravelLogsPage: React.FC = () => {
 
   if (!currentUser) {
     return (
-      <PageLayout title="My Travel Stories">
+      <PageLayout title={t("travelLogs.myTravelStories", "My Travel Stories")}>
         <p className="text-center text-gray-500">
-          Please log in to view your travel stories
+          {t(
+            "travelLogs.loginToView",
+            "Please log in to view your travel stories"
+          )}
         </p>
       </PageLayout>
     );
   }
 
   return (
-    <PageLayout maxWidth="2xl" title="My Travel Stories">
+    <PageLayout
+      maxWidth="2xl"
+      title={t("travelLogs.myTravelStories", "My Travel Stories")}
+    >
       <div className="mb-6 flex justify-end">
         <Button
           className="flex items-center gap-2"
           onClick={() => navigate({ to: "/travel-logs/create" })}
         >
           <Plus className="h-5 w-5" />
-          Share Story
+          {t("travelLogs.shareStory", "Share Story")}
         </Button>
       </div>
 
@@ -110,7 +120,10 @@ const MyTravelLogsPage: React.FC = () => {
       )}
 
       <TravelLogsList
-        emptyMessage="You haven't shared any travel stories yet. Share your first adventure!"
+        emptyMessage={t(
+          "travelLogs.emptyMyLogs",
+          "You haven't shared any travel stories yet. Share your first adventure!"
+        )}
         loading={loading}
         logs={logs}
         onDelete={handleDelete}

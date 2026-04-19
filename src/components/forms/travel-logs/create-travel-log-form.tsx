@@ -68,7 +68,6 @@ export function CreateTravelLogForm({
       });
 
       onSuccess?.();
-      navigate({ to: "/user/travel-logs" });
     } catch (err) {
       console.error("Error creating travel log:", err);
       setError(

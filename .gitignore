@@ -25,4 +25,4 @@ dist-ssr
 
 .tanstack
 playwright-report
-test-results
+test-resultsscripts/backpackerboard-scraper/.env

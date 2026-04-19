@@ -1,0 +1,459 @@
+{
+  "about": {
+    "features": {
+      "community": {
+        "description": "Vernetze dich mit anderen Reisenden und teile Erfahrungen.",
+        "title": "Reisecommunity"
+      },
+      "jobs": {
+        "description": "Finde Arbeit im Ausland, die dir ermöglicht zu reisen und Geld zu verdienen.",
+        "title": "Jobs weltweit"
+      },
+      "safety": {
+        "description": "Verifizierte Profile und Sicherheitsmaßnahmen für alle Nutzer.",
+        "title": "Sicherheit und Vertrauen"
+      },
+      "vehicles": {
+        "description": "Miete oder kaufe ein Fahrzeug für dein Abenteuer.",
+        "title": "Fahrzeuge für Reisende"
+      }
+    },
+    "hero": {
+      "badge": "Über uns",
+      "description": "Wir verbinden Reisende mit Möglichkeiten, die Leben verändern und neue Horizonte eröffnen.",
+      "subtitle": "Dein Tor zu Jobs, Fahrzeugen und der Reisecommunity weltweit",
+      "title": "BackpackerPortal"
+    },
+    "mission": {
+      "description": "Wir möchten jedem Reisenden ermöglichen, Arbeit, Transport und Gemeinschaft überall auf der Welt zu finden. Wir glauben, dass Reisen für jeden zugänglich, sicher und bereichernd sein sollte.",
+      "title": "Unsere Mission"
+    },
+    "stats": {
+      "countries": "Länder",
+      "jobs": "Stellenangebote",
+      "title": "Unsere Zahlen",
+      "users": "Nutzer",
+      "vehicles": "Fahrzeuge"
+    },
+    "story": {
+      "description": "BackpackerPortal entstand aus dem Wunsch, das Reisen zugänglicher und einfacher zu machen. Als ehemalige Reisende haben wir Probleme erlebt, Arbeit, Transport zu finden und lokale Gemeinschaften kennenzulernen.",
+      "title": "Unsere Geschichte",
+      "vision": "Heute bauen wir eine Plattform, die diese Probleme löst und jedem Reisenden ermöglicht, seinen Traum von Abenteuer und Entdeckung zu leben."
+    },
+    "values": {
+      "innovation": {
+        "description": "Wir verbessern unsere Plattform ständig basierend auf Nutzerbedürfnissen.",
+        "title": "Innovation"
+      },
+      "passion": {
+        "description": "Wir verstehen das Verlangen nach Abenteuer und neuen Erfahrungen.",
+        "title": "Leidenschaft für Reisen"
+      },
+      "quality": {
+        "description": "Wir bieten nur verifizierte und qualitativ hochwertige Angebote.",
+        "title": "Servicequalität"
+      },
+      "title": "Unsere Werte",
+      "transparency": {
+        "description": "Alle Informationen sind klar und verständlich.",
+        "title": "Transparenz"
+      }
+    }
+  },
+  "auth": {
+    "alreadyHaveAccount": "Bereits ein Konto?",
+    "backToLogin": "Zurück zur Anmeldung",
+    "confirmPassword": "Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Passwort bestätigen",
+    "email": "E-Mail",
+    "emailPlaceholder": "E-Mail eingeben",
+    "forgotPassword": "Passwort vergessen?",
+    "forgotPasswordDescription": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen deines Passworts.",
+    "login": "Anmelden",
+    "noAccount": "Noch kein Konto?",
+    "orContinueWith": "Oder fortfahren mit",
+    "password": "Passwort",
+    "passwordPlaceholder": "Passwort eingeben",
+    "register": "Registrieren",
+    "registrationInfo": "Die Registrierung ist kostenlos und dauert nur wenige Minuten",
+    "sendResetEmail": "Reset-E-Mail senden",
+    "signIn": "Anmelden",
+    "signInDescription": "Melde dich an, um auf exklusive Funktionen zuzugreifen",
+    "signInWithGoogle": "Mit Google fortfahren",
+    "signOut": "Abmelden",
+    "signUp": "Registrieren",
+    "signUpDescription": "Erstelle ein Konto, um deine Backpacking-Reise zu beginnen",
+    "tooManyAttempts": "Zu viele Anmeldeversuche. Bitte versuche es später erneut.",
+    "verifyEmailDescription": "Bitte überprüfe deine E-Mail und klicke auf den Bestätigungslink.",
+    "verifyEmailTitle": "E-Mail bestätigen"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Hinzufügen",
+    "adding": "Wird hinzugefügt...",
+    "all": "Alle",
+    "back": "Zurück",
+    "backOnline": "Wieder online",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "error": "Fehler",
+    "filters": {
+      "clearAll": "Alle löschen",
+      "title": "Filter"
+    },
+    "invalidDate": "Ungültiges Datum",
+    "language": "Sprache",
+    "loading": "Laden...",
+    "loginRequired": "Bitte melde dich an, um deine Angebote zu sehen",
+    "noItemsFound": "Keine Einträge gefunden",
+    "noListingsFound": "Keine Angebote gefunden",
+    "notProvided": "Nicht angegeben",
+    "notifications": {
+      "markAllAsRead": "Alle als gelesen markieren",
+      "noNotifications": "Keine Benachrichtigungen",
+      "title": "Benachrichtigungen"
+    },
+    "offline": "Keine Internetverbindung",
+    "optional": "optional",
+    "remove": "Entfernen",
+    "retry": "Erneut versuchen",
+    "save": "Speichern",
+    "saveChanges": "Änderungen speichern",
+    "saving": "Speichern...",
+    "search": {
+      "placeholder": "Suchen..."
+    },
+    "submitting": "Wird gesendet...",
+    "success": "Erfolgreich",
+    "tryAgain": "Bitte versuche es erneut"
+  },
+  "community": {
+    "description": "Vernetze dich mit anderen Backpackern",
+    "noProfiles": "Noch keine öffentlichen Profile.",
+    "noResults": {
+      "description": "Versuche, deine Filter oder Suchbegriffe anzupassen",
+      "title": "Keine Reisenden gefunden"
+    },
+    "restriction": {
+      "message": "Du musst angemeldet sein, um auf die Community zuzugreifen",
+      "title": "Zugang eingeschränkt"
+    },
+    "title": "Community"
+  },
+  "contact": {
+    "hero": {
+      "badge": "Kontakt",
+      "subtitle": "Hast du Fragen? Wir helfen gerne!",
+      "title": "Kontakt"
+    }
+  },
+  "cookies": {
+    "hero": {
+      "subtitle": "Wie wir Cookies auf BackpackerPortal verwenden",
+      "title": "Cookie-Nutzung"
+    }
+  },
+  "error": {
+    "404Message": "Dieser Weg existiert nicht. Keine Sorge – jedes große Abenteuer hat ein paar Umwege!",
+    "404Title": "Ups! Du hast dich verlaufen",
+    "goBack": "Zurück",
+    "goHome": "Zur Startseite",
+    "pageNotFound": "Seite nicht gefunden",
+    "somethingWentWrong": "Etwas ist schiefgelaufen"
+  },
+  "feedback": {
+    "description": "Beschreibung",
+    "pageTitle": "Community Feedback",
+    "submit": "Feedback senden",
+    "title": "Titel"
+  },
+  "footer": {
+    "about": {
+      "aboutUs": "Über uns",
+      "contact": "Kontakt",
+      "help": "Hilfe",
+      "title": "Über uns"
+    },
+    "company": {
+      "description": "Dein Tor zu Jobs, Fahrzeugen und der Community weltweit.",
+      "title": "BackpackerPortal"
+    },
+    "copyright": "Alle Rechte vorbehalten.",
+    "forTravelers": "für Reisende",
+    "legal": {
+      "cookies": "Cookies",
+      "privacy": "Datenschutz",
+      "terms": "Nutzungsbedingungen",
+      "title": "Rechtliches"
+    },
+    "madeWith": "Gemacht mit"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "Alle akzeptieren",
+      "customize": "Anpassen",
+      "description": "Wir verwenden Cookies, um deine Erfahrung zu verbessern und den Verkehr zu analysieren.",
+      "essentialOnly": "Nur notwendige",
+      "savePreferences": "Einstellungen speichern",
+      "title": "Wir verwenden Cookies"
+    }
+  },
+  "help": {
+    "hero": {
+      "badge": "Hilfe",
+      "subtitle": "Finde Antworten auf deine Fragen und erfahre, wie du BackpackerPortal nutzen kannst",
+      "title": "Wie können wir helfen?"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "cta": "Beitreten",
+        "description": "Vernetze dich mit anderen Reisenden",
+        "title": "Community"
+      },
+      "feedback": {
+        "cta": "Hinzufügen",
+        "description": "Teile deine Erfahrungen",
+        "title": "Feedback"
+      },
+      "jobs": {
+        "cta": "Angebote durchsuchen",
+        "description": "Finde Arbeit auf Reisen um die Welt",
+        "title": "Jobs"
+      },
+      "subtitle": "Hauptfunktionen der Plattform",
+      "title": "Was wir bieten",
+      "travel": {
+        "cta": "Planen",
+        "description": "Plane deine Reisen und teile sie mit anderen",
+        "title": "Reiseplanung"
+      },
+      "vehicles": {
+        "cta": "Fahrzeuge durchsuchen",
+        "description": "Kaufe und verkaufe Fahrzeuge für Reisen",
+        "title": "Fahrzeuge"
+      }
+    },
+    "finalCta": {
+      "button": "Kostenlos registrieren",
+      "subtitle": "Dein Rucksack, deine Reisen, deine Community.",
+      "title": "Schließe dich Reisenden an, die mehr als nur Erfahrungen teilen"
+    },
+    "hero": {
+      "badge": "Backpacker Portal",
+      "exploreButton": "Angebote erkunden",
+      "exploreJobs": "Jobs durchsuchen",
+      "exploreVehicles": "Fahrzeuge erkunden",
+      "getStarted": "Jobs finden",
+      "joinButton": "Community beitreten",
+      "learnMore": "Fahrzeuge kaufen",
+      "note": "Alles ohne Registrierung durchsuchen. Nach der Anmeldung andere kontaktieren.",
+      "subtitle": "Eine Community von Reisenden, die Arbeit, Ausrüstung und Erfahrungen teilen. Entdecke Saisonjobs weltweit, kaufe und verkaufe Ausrüstung unter Reisenden und vernetze dich mit Menschen unterwegs.",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "actions": {
+      "apply": "Jetzt bewerben",
+      "backToList": "Zurück zu Jobs"
+    },
+    "create": {
+      "new": "Angebot erstellen",
+      "title": "Neues Stellenangebot erstellen"
+    },
+    "noResults": {
+      "description": "Versuche, deine Filter anzupassen oder schau später wieder vorbei",
+      "title": "Keine Stellenangebote gefunden"
+    },
+    "search": {
+      "placeholder": "Jobs suchen..."
+    },
+    "title": "Stellenangebote",
+    "viewDetails": "Details anzeigen"
+  },
+  "listings": {
+    "askingPrice": "Angebotspreis",
+    "create": "Angebot erstellen",
+    "description": "Fahrzeuge, Ausrüstung und Equipment kaufen und verkaufen",
+    "makeOffer": "Angebot machen",
+    "noResults": {
+      "description": "Versuche, deine Filter oder Suchbegriffe anzupassen",
+      "title": "Keine Angebote gefunden"
+    },
+    "search": {
+      "placeholder": "Angebote suchen..."
+    },
+    "submitOffer": "Angebot senden",
+    "title": "Marktplatz",
+    "yourOffer": "Dein Angebot"
+  },
+  "messages": {
+    "conversations": "Konversationen",
+    "filters": {
+      "all": "Alle",
+      "direct": "Direkt",
+      "jobs": "Jobs",
+      "listings": "Angebote"
+    },
+    "inputPlaceholder": "Nachricht schreiben...",
+    "noConversations": "Noch keine Konversationen.",
+    "noMessages": "Noch keine Nachrichten.",
+    "pickConversation": "Wähle eine Konversation, um zu chatten.",
+    "send": "Senden",
+    "subtitle": "Bleib mit anderen Reisenden in Kontakt",
+    "title": "Nachrichten"
+  },
+  "nav": {
+    "community": "Community",
+    "jobs": "Stellenangebote",
+    "vehicles": "Fahrzeuge"
+  },
+  "navigation": {
+    "about": "Über uns",
+    "community": "Community",
+    "feedback": "Feedback",
+    "home": "Startseite",
+    "jobs": "Stellenangebote",
+    "language": "Sprache",
+    "listings": "Marktplatz",
+    "marketplace": "Marktplatz",
+    "menu": "Menü",
+    "messages": "Nachrichten",
+    "myProfile": "Mein Profil",
+    "myTravelPlans": "Meine Reisepläne",
+    "notifications": "Benachrichtigungen",
+    "profile": "Profil",
+    "settings": "Einstellungen",
+    "travel": "Reisen",
+    "travelPlans": "Reisepläne",
+    "travel_stories": "Geschichten",
+    "vehicles": "Fahrzeuge"
+  },
+  "offline": {
+    "message": "Bitte überprüfe deine Internetverbindung und versuche es erneut.",
+    "retry": "Erneut versuchen",
+    "title": "Du bist offline"
+  },
+  "privacy": {
+    "hero": {
+      "subtitle": "Wie wir deine persönlichen Daten schützen",
+      "title": "Datenschutzrichtlinie"
+    }
+  },
+  "profile": {
+    "basicInfo": "Grundinformationen",
+    "bio": "Über mich",
+    "editProfile": "Profil bearbeiten",
+    "firstName": "Vorname",
+    "interests": "Interessen",
+    "languages": "Sprachen",
+    "lastName": "Nachname",
+    "location": "Standort",
+    "memberSince": "Mitglied seit",
+    "updateProfile": "Profil aktualisieren",
+    "updateSuccess": "Profil erfolgreich aktualisiert"
+  },
+  "terms": {
+    "hero": {
+      "subtitle": "Regeln und Bedingungen für die Nutzung von BackpackerPortal",
+      "title": "Nutzungsbedingungen"
+    }
+  },
+  "travel": {
+    "createNew": "Plan erstellen",
+    "description": "Plane deine Backpacking-Abenteuer und vernetze dich mit anderen Reisenden",
+    "title": "Reiseplanung"
+  },
+  "travelLogs": {
+    "backToMyLogs": "Zurück zu meinen Reisetagebüchern",
+    "backToStories": "Zurück zu Geschichten",
+    "card": {
+      "noPhoto": "📝 Kein Foto",
+      "readMore": "Weiterlesen"
+    },
+    "create": "Reisetagebuch erstellen",
+    "creating": "Erstellen...",
+    "delete": {
+      "description": "Bist du sicher, dass du dieses Reisetagebuch löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "error": "Fehler beim Löschen des Reisetagebuchs",
+      "success": "Reisetagebuch erfolgreich gelöscht",
+      "title": "Reisetagebuch löschen?"
+    },
+    "description": "Entdecke Abenteuer und Erfahrungen von Reisenden aus aller Welt",
+    "detail": {
+      "author": "Autor",
+      "photos": "Fotos",
+      "title": "Reisegeschichte",
+      "viewProfile": "Autorenprofil anzeigen"
+    },
+    "edit": {
+      "title": "Reisetagebuch bearbeiten"
+    },
+    "emptyMyLogs": "Du hast noch keine Reisegeschichten geteilt. Teile dein erstes Abenteuer!",
+    "errors": {
+      "contentRequired": "Inhalt ist erforderlich",
+      "createFailed": "Fehler beim Erstellen des Reisetagebuchs",
+      "loadFailed": "Fehler beim Laden des Reisetagebuchs",
+      "loadListFailed": "Fehler beim Laden der Reisetagebücher",
+      "loginRequired": "Du musst angemeldet sein, um ein Reisetagebuch zu erstellen",
+      "notFound": "Reisetagebuch nicht gefunden",
+      "notOwner": "Du kannst nur deine eigenen Reisetagebücher bearbeiten",
+      "titleRequired": "Titel ist erforderlich",
+      "updateFailed": "Fehler beim Aktualisieren des Reisetagebuchs"
+    },
+    "form": {
+      "location": "Standort",
+      "locationPlaceholder": "z.B. Reykjavik, Island",
+      "private": "🔒 Privat (Nur für dich sichtbar)",
+      "public": "🌍 Öffentlich (Für alle sichtbar)",
+      "story": "Geschichte",
+      "storyPlaceholder": "Erzähle uns von deiner Erfahrung...",
+      "title": "Titel",
+      "titlePlaceholder": "z.B. Mein Abenteuer in Island",
+      "visibility": "Sichtbarkeit"
+    },
+    "loginToView": "Bitte melde dich an, um deine Reisegeschichten zu sehen",
+    "myStories": "Meine Geschichten",
+    "myTravelStories": "Meine Reisegeschichten",
+    "noStories": "Noch keine öffentlichen Reisegeschichten. Sei der Erste!",
+    "saving": "Speichern...",
+    "shareDescription": "Erzähle der Welt von deinen Abenteuern und Erfahrungen",
+    "shareStory": "Geschichte teilen",
+    "shareYourStory": "Teile deine Reisegeschichte",
+    "title": "Reisegeschichten",
+    "visibility": {
+      "private": "🔒 Privat",
+      "public": "🌍 Öffentlich"
+    }
+  },
+  "ui": {
+    "drawer": {
+      "close": "Drawer schließen",
+      "closeMenu": "Menü schließen"
+    },
+    "modal": {
+      "close": "Modal schließen"
+    }
+  },
+  "vehicles": {
+    "actions": {
+      "backToList": "Zurück zu Fahrzeugen",
+      "contact": "Besitzer kontaktieren"
+    },
+    "add": "Fahrzeug hinzufügen",
+    "market": {
+      "noResults": {
+        "title": "Keine Fahrzeuge gefunden"
+      },
+      "search": {
+        "placeholder": "Fahrzeuge suchen..."
+      },
+      "subtitle": "Entdecke das perfekte Fahrzeug für deine Reisen",
+      "title": "Fahrzeugmarkt"
+    }
+  }
+}

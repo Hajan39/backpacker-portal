@@ -91,19 +91,19 @@ export const MobileBottomNav: React.FC = () => {
               key={item.to}
               to={item.to}
             >
-              <div className="relative">
+              <div className="relative flex flex-col items-center justify-center gap-0.5">
                 <Icon
-                  className={`mb-1 h-6 w-6 ${
+                  className={`h-6 w-6 ${
                     active ? "stroke-[2.5px]" : "stroke-[1.5px]"
                   }`}
                 />
                 {item.badge && (
-                  <span className="-top-2 -right-2 absolute flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1 text-white text-xs">
+                  <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
                     {item.badge > 99 ? "99+" : item.badge}
                   </span>
                 )}
               </div>
-              <span className="text-center font-medium text-xs leading-tight">
+              <span className="line-clamp-2 text-center font-medium text-xs leading-tight">
                 {item.label}
               </span>
             </Link>

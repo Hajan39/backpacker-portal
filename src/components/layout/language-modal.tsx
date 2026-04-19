@@ -67,6 +67,54 @@ const languages: Language[] = [
     flag: "🇵🇱",
     nativeName: "Polski",
   },
+  {
+    code: "nl",
+    name: "Dutch",
+    flag: "🇳🇱",
+    nativeName: "Nederlands",
+  },
+  {
+    code: "ru",
+    name: "Russian",
+    flag: "🇷🇺",
+    nativeName: "Русский",
+  },
+  {
+    code: "tr",
+    name: "Turkish",
+    flag: "🇹🇷",
+    nativeName: "Türkçe",
+  },
+  {
+    code: "zh",
+    name: "Chinese",
+    flag: "🇨🇳",
+    nativeName: "中文",
+  },
+  {
+    code: "ja",
+    name: "Japanese",
+    flag: "🇯🇵",
+    nativeName: "日本語",
+  },
+  {
+    code: "ko",
+    name: "Korean",
+    flag: "🇰🇷",
+    nativeName: "한국어",
+  },
+  {
+    code: "th",
+    name: "Thai",
+    flag: "🇹🇭",
+    nativeName: "ไทย",
+  },
+  {
+    code: "vi",
+    name: "Vietnamese",
+    flag: "🇻🇳",
+    nativeName: "Tiếng Việt",
+  },
 ];
 
 const LanguageModal: React.FC<LanguageModalProps> = ({

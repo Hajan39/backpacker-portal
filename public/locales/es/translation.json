@@ -412,6 +412,43 @@
       "description": "Compra, vende o alquila vehículos para tus viajes"
     }
   },
+  "messages": {
+    "aboutJob": "Acerca de la oferta de trabajo",
+    "aboutListing": "Acerca del anuncio",
+    "badge": "Tu bandeja de entrada",
+    "comingSoon": {
+      "description": "El sistema de mensajería está actualmente en desarrollo. Pronto podrás enviar y recibir mensajes con otros viajeros.",
+      "title": "Próximamente"
+    },
+    "contactSeller": "Contactar vendedor",
+    "conversation": "Conversación",
+    "conversations": "Conversaciones",
+    "filters": {
+      "all": "Todos",
+      "direct": "Directos",
+      "jobs": "Trabajos",
+      "listings": "Anuncios"
+    },
+    "inputLabel": "Escribe un mensaje",
+    "inputPlaceholder": "Escribe un mensaje...",
+    "loading": "Cargando...",
+    "noConversations": "Aún no hay conversaciones.",
+    "noMessages": "Aún no hay mensajes.",
+    "noConversationsFiltered": "No hay conversaciones de este tipo.",
+    "pickConversation": "Selecciona una conversación para comenzar a chatear.",
+    "restriction": {
+      "message": "Necesitas iniciar sesión para acceder a los mensajes",
+      "title": "Acceso restringido"
+    },
+    "scrollForMore": "Desplázate hacia arriba para ver mensajes más antiguos...",
+    "send": "Enviar",
+    "seo": {
+      "description": "Gestiona tus mensajes y comunicaciones",
+      "title": "Mensajes"
+    },
+    "subtitle": "Mantente conectado con otros viajeros",
+    "title": "Mensajes"
+  },
   "navigation": {
     "about": "Acerca de",
     "authentication": "Autenticación",
@@ -618,6 +655,68 @@
     "visibility": {
       "private": "Privado",
       "public": "Público"
+    }
+  },
+  "travelLogs": {
+    "backToMyLogs": "Volver a mis historias",
+    "backToStories": "Volver a historias",
+    "card": {
+      "noPhoto": "📝 Sin foto",
+      "readMore": "Leer más"
+    },
+    "create": "Crear diario de viaje",
+    "creating": "Creando...",
+    "delete": {
+      "description": "¿Estás seguro de que quieres eliminar este diario de viaje? Esta acción no se puede deshacer.",
+      "error": "No se pudo eliminar el diario de viaje",
+      "success": "Diario de viaje eliminado correctamente",
+      "title": "¿Eliminar diario de viaje?"
+    },
+    "description": "Explora aventuras y experiencias de viajeros de todo el mundo",
+    "detail": {
+      "author": "Autor",
+      "photos": "Fotos",
+      "title": "Historia de viaje",
+      "viewProfile": "Ver perfil del autor"
+    },
+    "edit": {
+      "title": "Editar diario de viaje"
+    },
+    "emptyMyLogs": "Aún no has compartido ninguna historia de viaje. ¡Comparte tu primera aventura!",
+    "errors": {
+      "contentRequired": "El contenido es obligatorio",
+      "createFailed": "No se pudo crear el diario de viaje",
+      "loadFailed": "No se pudo cargar el diario de viaje",
+      "loadListFailed": "No se pudieron cargar los diarios de viaje",
+      "loginRequired": "Debes iniciar sesión para crear un diario de viaje",
+      "notFound": "Diario de viaje no encontrado",
+      "notOwner": "Solo puedes editar tus propios diarios de viaje",
+      "titleRequired": "El título es obligatorio",
+      "updateFailed": "No se pudo actualizar el diario de viaje"
+    },
+    "form": {
+      "location": "Ubicación",
+      "locationPlaceholder": "ej., Barcelona, España",
+      "private": "🔒 Privado (Solo visible para ti)",
+      "public": "🌍 Público (Visible para todos)",
+      "story": "Historia",
+      "storyPlaceholder": "Cuéntanos sobre tu experiencia...",
+      "title": "Título",
+      "titlePlaceholder": "ej., Mi aventura en Barcelona",
+      "visibility": "Visibilidad"
+    },
+    "loginToView": "Inicia sesión para ver tus historias de viaje",
+    "myStories": "Mis historias",
+    "myTravelStories": "Mis historias de viaje",
+    "noStories": "Aún no hay historias de viaje públicas. ¡Sé el primero en compartir!",
+    "saving": "Guardando...",
+    "shareDescription": "Comparte tus aventuras y experiencias con el mundo",
+    "shareStory": "Compartir historia",
+    "shareYourStory": "Comparte tu historia de viaje",
+    "title": "Historias de viaje",
+    "visibility": {
+      "private": "🔒 Privado",
+      "public": "🌍 Público"
     }
   },
   "ui": {

@@ -1164,10 +1164,23 @@
     "viewDetails": "View details"
   },
   "languages": {
+    "chinese": "Chinese",
     "currentLanguage": "Current language",
     "czech": "Czech",
+    "dutch": "Dutch",
     "english": "English",
-    "spanish": "Spanish"
+    "french": "French",
+    "german": "German",
+    "italian": "Italian",
+    "japanese": "Japanese",
+    "korean": "Korean",
+    "polish": "Polish",
+    "portuguese": "Portuguese",
+    "russian": "Russian",
+    "spanish": "Spanish",
+    "thai": "Thai",
+    "turkish": "Turkish",
+    "vietnamese": "Vietnamese"
   },
   "listings": {
     "card": {
@@ -1387,6 +1400,7 @@
       "message": "You need to be logged in to access messages",
       "title": "Access Restricted"
     },
+    "scrollForMore": "Scroll up for older messages...",
     "send": "Send",
     "seo": {
       "description": "Manage your messages and communications",
@@ -1815,13 +1829,39 @@
     }
   },
   "travelLogs": {
+    "backToMyLogs": "Back to My Travel Logs",
+    "backToStories": "Back to Stories",
+    "card": {
+      "noPhoto": "📝 No photo",
+      "readMore": "Read More"
+    },
     "create": "Create Travel Log",
     "creating": "Creating...",
-    "edit": "Edit Travel Log",
+    "delete": {
+      "description": "Are you sure you want to delete this travel log? This action cannot be undone.",
+      "error": "Failed to delete travel log",
+      "success": "Travel log deleted successfully",
+      "title": "Delete travel log?"
+    },
+    "description": "Explore adventures and experiences from travelers around the world",
+    "detail": {
+      "author": "Author",
+      "photos": "Photos",
+      "title": "Travel Story",
+      "viewProfile": "View Author Profile"
+    },
+    "edit": {
+      "title": "Edit Travel Log"
+    },
+    "emptyMyLogs": "You haven't shared any travel stories yet. Share your first adventure!",
     "errors": {
       "contentRequired": "Content is required",
       "createFailed": "Failed to create travel log",
+      "loadFailed": "Failed to load travel log",
+      "loadListFailed": "Failed to load travel logs",
       "loginRequired": "You must be logged in to create a travel log",
+      "notFound": "Travel log not found",
+      "notOwner": "You can only edit your own travel logs",
       "titleRequired": "Title is required",
       "updateFailed": "Failed to update travel log"
     },
@@ -1836,7 +1876,19 @@
       "titlePlaceholder": "e.g., My Adventure in Iceland",
       "visibility": "Visibility"
     },
-    "saving": "Saving..."
+    "loginToView": "Please log in to view your travel stories",
+    "myStories": "My Stories",
+    "myTravelStories": "My Travel Stories",
+    "noStories": "No public travel stories yet. Be the first to share!",
+    "saving": "Saving...",
+    "shareDescription": "Tell the world about your adventures and experiences",
+    "shareStory": "Share Story",
+    "shareYourStory": "Share Your Travel Story",
+    "title": "Travel Stories",
+    "visibility": {
+      "private": "🔒 Private",
+      "public": "🌍 Public"
+    }
   },
   "ui": {
     "drawer": {

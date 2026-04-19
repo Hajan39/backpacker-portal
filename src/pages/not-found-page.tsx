@@ -151,7 +151,7 @@ const NotFoundPage: React.FC = () => {
               {t("error.needHelp", "Need help?")}{" "}
               <Link
                 className="font-medium text-primary-600 transition-colors hover:text-primary-700 hover:underline"
-                to="/contact"
+                to="/info/contact"
               >
                 {t("error.contactSupport", "Contact Support")}
               </Link>{" "}

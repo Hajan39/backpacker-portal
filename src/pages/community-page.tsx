@@ -109,8 +109,12 @@ const CommunityPage: React.FC = () => {
     () =>
       searchQuery.trim() ||
       Object.values(filters).some((value) => {
-        if (value === undefined || value === null || value === "") return false;
-        if (Array.isArray(value) && value.length === 0) return false;
+        if (value === undefined || value === null || value === "") {
+          return false;
+        }
+        if (Array.isArray(value) && value.length === 0) {
+          return false;
+        }
         return true;
       }),
     [filters, searchQuery]
@@ -282,8 +286,8 @@ const CommunityPage: React.FC = () => {
                 <Link
                   className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500"
                   key={profile.id}
-                  params={{ id: profile.id }}
-                  to="/users/$id"
+                  params={{ uid: profile.id }}
+                  to="/users/$uid"
                 >
                   <div className="flex h-full cursor-pointer flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md">
                     <div className="mb-3 flex items-center gap-3">

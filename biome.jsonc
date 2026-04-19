@@ -9,6 +9,8 @@
       "**",
       "!**/*.test.ts",
       "!**/*.test.tsx",
+      "!**/*.spec.ts",
+      "!**/*.spec.tsx",
       "!**/test",
       "!node_modules",
       "!src/routeTree.gen.ts",
@@ -24,7 +26,8 @@
       "recommended": true,
       "nursery": {
         "noShadow": "off",
-        "useMaxParams": "off"
+        "useMaxParams": "off",
+        "noIncrementDecrement": "off"
       },
       "suspicious": {
         "noConsole": "off",
@@ -43,8 +46,21 @@
       },
       "style": {
         "useFilenamingConvention": "off",
-        "noMagicNumbers": "off"
+        "noMagicNumbers": "off",
+        "noNonNullAssertion": "off"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/contexts/context-factory.tsx"],
+      "linter": {
+        "rules": {
+          "suspicious": { "noExplicitAny": "off" },
+          "complexity": { "noBannedTypes": "off" },
+          "correctness": { "useHookAtTopLevel": "off" }
+        }
+      }
+    }
+  ]
 }

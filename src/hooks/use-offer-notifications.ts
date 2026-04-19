@@ -8,7 +8,7 @@ import {
 import { supabase } from "@/settings/supabase";
 
 export function useOfferNotifications() {
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
 
   // Count unread offers as buyer (seller accepted/rejected your offer)
   const { data: unreadAsBuyer = 0, refetch: refetchBuyerCount } = useQuery({
@@ -17,7 +17,7 @@ export function useOfferNotifications() {
       currentUser
         ? getUnreadOffersCountAsBuyer(currentUser.id)
         : Promise.resolve(0),
-    enabled: !!currentUser,
+    enabled: isSessionReady && !!currentUser,
     refetchInterval: 30_000, // Refetch every 30 seconds
   });
 
@@ -28,17 +28,15 @@ export function useOfferNotifications() {
       currentUser
         ? getUnreadOffersCountAsSeller(currentUser.id)
         : Promise.resolve(0),
-    enabled: !!currentUser,
+    enabled: isSessionReady && !!currentUser,
     refetchInterval: 30_000, // Refetch every 30 seconds
   });
 
   // Subscribe to real-time changes
   useEffect(() => {
-    if (!currentUser) {
+    if (!(isSessionReady && currentUser)) {
       return;
     }
-
-    console.log("[useOfferNotifications] Setting up realtime subscription");
 
     // Subscribe to changes in listing_offers table
     const channel = supabase
@@ -51,8 +49,7 @@ export function useOfferNotifications() {
           table: "listing_offers",
           filter: `buyer_id=eq.${currentUser.id}`,
         },
-        (payload) => {
-          console.log("[useOfferNotifications] Buyer offer update:", payload);
+        () => {
           void refetchBuyerCount();
         }
       )
@@ -63,8 +60,7 @@ export function useOfferNotifications() {
           schema: "public",
           table: "listing_offers",
         },
-        (payload) => {
-          console.log("[useOfferNotifications] Offer update:", payload);
+        () => {
           // Refetch seller count for all offer changes
           // (we'll check if it's for seller's listings on backend)
           void refetchSellerCount();
@@ -73,10 +69,9 @@ export function useOfferNotifications() {
       .subscribe();
 
     return () => {
-      console.log("[useOfferNotifications] Cleaning up realtime subscription");
       void supabase.removeChannel(channel);
     };
-  }, [currentUser, refetchBuyerCount, refetchSellerCount]);
+  }, [currentUser, isSessionReady, refetchBuyerCount, refetchSellerCount]);
 
   const totalUnread = unreadAsBuyer + unreadAsSeller;
 

@@ -42,7 +42,7 @@ const Modal: React.FC<ModalProps> = ({
           <h2 className="font-semibold text-gray-900 text-lg">{title}</h2>
           <button
             aria-label={t("ui.modal.close", "Close modal")}
-            className="rounded-full p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            className="touch-manipulation rounded-full p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
             onClick={onClose}
             title={t("ui.modal.close", "Close")}
             type="button"

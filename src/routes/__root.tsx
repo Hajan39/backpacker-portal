@@ -69,7 +69,9 @@ export const Route = createRootRoute({
                   <main className="pb-20 md:pb-0">
                     <Outlet />
                   </main>
-                  <Footer />
+                  <div className="hidden md:block">
+                    <Footer />
+                  </div>
                   <CookieBanner />
                   <MobileBottomNav />
                   {import.meta.env.DEV && <TanStackRouterDevtools />}

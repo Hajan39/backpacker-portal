@@ -12,7 +12,6 @@ export function useConnectionStatus() {
 
   useEffect(() => {
     const handleOnline = () => {
-      console.log("[ConnectionStatus] Back online");
       setIsOnline(true);
       setWasOffline(true);
 
@@ -21,7 +20,6 @@ export function useConnectionStatus() {
     };
 
     const handleOffline = () => {
-      console.log("[ConnectionStatus] Went offline");
       setIsOnline(false);
     };
 

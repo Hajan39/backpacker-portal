@@ -4,25 +4,10 @@ const CACHE_VERSION = "v1.0.0";
 const CACHE_NAME = `backpacker-portal-${CACHE_VERSION}`;
 
 // Critical assets to cache immediately
-const CRITICAL_CACHE = [
-  "/",
-  "/src/index.css",
-  "/src/main.tsx",
-  "/favicon.ico",
-  "/favicon.png",
-  "/images/backpacker.webp",
-  "/images/jobs.webp",
-  "/images/camper.webp",
-  "/manifest.json",
-];
+const CRITICAL_CACHE = ["/", "/index.html", "/manifest.json", "/offline.html"];
 
-// API endpoints that support offline queuing
-const API_ENDPOINTS = [
-  "/api/jobs",
-  "/api/vehicles",
-  "/api/messages",
-  "/api/feedback",
-];
+// Supabase API requests are handled with network-first strategy
+const SUPABASE_HOSTS = ["supabase.co", "supabase.in"];
 
 // Install event - cache critical assets
 self.addEventListener("install", (event) => {
@@ -158,11 +143,7 @@ self.addEventListener("notificationclick", (event) => {
 // Helper functions
 
 function isApiRequest(url) {
-  return (
-    API_ENDPOINTS.some((endpoint) => url.pathname.startsWith(endpoint)) ||
-    url.hostname.includes("supabase.co") ||
-    url.hostname.includes("firestore.googleapis.com")
-  );
+  return SUPABASE_HOSTS.some((host) => url.hostname.includes(host));
 }
 
 function isStaticAsset(url) {

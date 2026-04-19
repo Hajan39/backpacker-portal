@@ -29,6 +29,9 @@ export const showToast = (toastData: {
     case "info":
       toast.info(toastData.title, options);
       break;
+    default:
+      toast(toastData.title, options);
+      break;
   }
 };
 

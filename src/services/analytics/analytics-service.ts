@@ -64,7 +64,6 @@ class AnalyticsService {
     });
 
     this.initialized = true;
-    console.log("Google Analytics initialized:", measurementId);
   }
 
   /**

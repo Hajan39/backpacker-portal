@@ -22,7 +22,7 @@ import {
   getMyOffers,
   markOfferAsReadByBuyer,
 } from "@/services/listings/listings-service";
-import type { ListingOffer } from "@/types/listings";
+import type { ListingOfferWithListing } from "@/types/listings";
 
 type MyOffersListProps = {
   buyerId: string;
@@ -140,26 +140,11 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
 
   return (
     <div className="space-y-4">
-      {offers.map((offer: ListingOffer & { listing?: unknown }) => {
-        const listing = offer.listing as
-          | {
-              id?: string;
-              title?: string;
-              status?: string;
-              sale?: { price?: number; currency?: string };
-              category?: string;
-              images?: string[];
-              owner?: {
-                id?: string;
-                full_name?: string;
-                username?: string;
-                avatar_url?: string;
-              };
-            }
-          | undefined;
-        const listingImage = listing?.images?.[0];
+      {offers.map((offer: ListingOfferWithListing) => {
+        const { listing } = offer;
+        const listingImage = listing?.photos?.[0];
         const sellerName =
-          listing?.owner?.full_name || listing?.owner?.username || "Unknown";
+          listing?.owner?.display_name || listing?.owner?.name || "Unknown";
 
         return (
           <Card key={offer.id}>
@@ -216,8 +201,8 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                       {t("listings.offers.askingPrice", "Asking Price")}
                     </div>
                     <div className="font-semibold text-lg">
-                      {listing?.sale?.price?.toLocaleString()}{" "}
-                      {listing?.sale?.currency || "EUR"}
+                      {listing?.sale?.[0]?.price?.toLocaleString()}{" "}
+                      {listing?.sale?.[0]?.currency || "EUR"}
                     </div>
                   </div>
                   <div>
@@ -244,8 +229,8 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                 <div className="flex justify-end gap-2 pt-2">
                   <Button asChild size="sm" variant="outline">
                     <Link
-                      params={{ id: listing?.id }}
-                      to="/marketplace/listings/$id"
+                      params={{ listingId: listing?.id }}
+                      to="/marketplace/listings/$listingId"
                     >
                       <ExternalLink className="mr-2 h-4 w-4" />
                       {t("listings.offers.viewListing", "View Listing")}

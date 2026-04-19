@@ -73,8 +73,6 @@ export const MessagesService = {
       unread_by: participants.filter((id: string) => id !== currentUser.id),
     };
 
-    console.log("Creating conversation with data:", conversationData);
-
     const { data: newConv, error: createError } = await supabase
       .from("conversations")
       .insert(conversationData)
@@ -82,8 +80,6 @@ export const MessagesService = {
       .single();
 
     if (createError) {
-      console.error("Failed to create conversation:", createError);
-      console.error("Conversation data:", conversationData);
       throw new Error(`Failed to create conversation: ${createError.message}`);
     }
 
@@ -91,7 +87,6 @@ export const MessagesService = {
       throw new Error("Failed to create conversation: No data returned");
     }
 
-    console.log("Successfully created conversation:", newConv);
     return newConv as Conversation;
   },
 
@@ -110,17 +105,8 @@ export const MessagesService = {
       };
     }
 
-    console.log(
-      "[MessagesService] Setting up conversations subscription for user:",
-      currentUser.id
-    );
-
     // Initial fetch
     const fetchConversations = async () => {
-      console.log(
-        "[MessagesService] Fetching conversations for user:",
-        currentUser.id
-      );
       const { data, error } = await supabase
         .from("conversations")
         .select("*")
@@ -133,11 +119,6 @@ export const MessagesService = {
       if (error) {
         console.error("[MessagesService] Error fetching conversations:", error);
       } else if (data) {
-        console.log(
-          "[MessagesService] Fetched conversations:",
-          data.length,
-          "conversations (with messages only)"
-        );
         onChange(data as Conversation[]);
       }
     };
@@ -155,32 +136,15 @@ export const MessagesService = {
           table: "conversations",
           filter: `participant_ids=cs.{${currentUser.id}}`,
         },
-        (payload) => {
-          console.log("[MessagesService] Realtime update received:", payload);
+        () => {
           // Refetch conversations on any change
           fetchConversations();
         }
       )
-      .subscribe((status, err) => {
-        console.log("[MessagesService] Subscription status:", status, err);
-
-        // Handle subscription errors and disconnects
-        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-          console.error(
-            "[MessagesService] Subscription error, will retry:",
-            err
-          );
-        }
-
-        if (status === "CLOSED") {
-          console.warn("[MessagesService] Subscription closed, will reconnect");
-          // Supabase client handles automatic reconnection
-        }
-      });
+      .subscribe();
 
     // Return unsubscribe function
     return () => {
-      console.log("[MessagesService] Unsubscribing from conversations");
       supabase.removeChannel(channel);
     };
   },
@@ -260,22 +224,7 @@ export const MessagesService = {
           fetchMessages();
         }
       )
-      .subscribe((status, err) => {
-        console.log(
-          `[MessagesService] Messages subscription status (${conversationId}):`,
-          status,
-          err
-        );
-
-        // Handle subscription errors and disconnects
-        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-          console.error("[MessagesService] Messages subscription error:", err);
-        }
-
-        if (status === "CLOSED") {
-          console.warn("[MessagesService] Messages subscription closed");
-        }
-      });
+      .subscribe();
 
     // Return unsubscribe function
     return () => {
@@ -293,12 +242,6 @@ export const MessagesService = {
       throw new AuthorizationError("Authentication required");
     }
 
-    console.log("[MessagesService] Sending message:", {
-      conversationId,
-      sender: currentUser.id,
-      text: data.text.substring(0, 50),
-    });
-
     // Insert message
     const { data: message, error: messageError } = await supabase
       .from("messages")
@@ -313,14 +256,8 @@ export const MessagesService = {
       .single();
 
     if (messageError) {
-      console.error(
-        "[MessagesService] Failed to insert message:",
-        messageError
-      );
       throw new Error(`Failed to send message: ${messageError.message}`);
     }
-
-    console.log("[MessagesService] Message inserted:", message.id);
 
     // Get conversation to determine participants
     const { data: conversation, error: convError } = await supabase
@@ -330,10 +267,6 @@ export const MessagesService = {
       .single();
 
     if (convError) {
-      console.error(
-        "[MessagesService] Failed to fetch conversation:",
-        convError
-      );
       throw new Error(`Failed to fetch conversation: ${convError.message}`);
     }
 
@@ -341,12 +274,6 @@ export const MessagesService = {
     const unreadBy = conversation.participant_ids.filter(
       (id) => id !== currentUser.id
     );
-
-    console.log("[MessagesService] Updating conversation:", {
-      conversationId,
-      participants: conversation.participant_ids,
-      unreadBy,
-    });
 
     // Update conversation with last message info
     const { error: updateError } = await supabase
@@ -364,8 +291,6 @@ export const MessagesService = {
         "[MessagesService] Failed to update conversation:",
         updateError
       );
-    } else {
-      console.log("[MessagesService] Conversation updated successfully");
     }
 
     return message.id;
@@ -412,23 +337,71 @@ export const MessagesService = {
       }
 
       if (!messages || messages.length === 0) {
-        console.log("[MessagesService] No unread messages to mark");
-        return;
-      }
+        // Still update conversation unread_by even if no messages to mark
+      } else {
+        // Batch update - do all updates in parallel and track errors
+        const updateResults = await Promise.all(
+          messages.map(
+            async (message: { id: string; read_by: string[] | null }) => {
+              const { error } = await supabase
+                .from("messages")
+                .update({
+                  read_by: [...(message.read_by || []), currentUser.id],
+                })
+                .eq("id", message.id);
 
-      // Batch update - do all updates in parallel
-      await Promise.all(
-        messages.map((message: { id: string; read_by: string[] | null }) =>
-          supabase
-            .from("messages")
-            .update({
-              read_by: [...(message.read_by || []), currentUser.id],
-            })
-            .eq("id", message.id)
-        )
+              if (error) {
+                console.error(
+                  `[MessagesService] Failed to update message ${message.id}:`,
+                  error
+                );
+                return { success: false, id: message.id, error };
+              }
+              return { success: true, id: message.id };
+            }
+          )
+        );
+
+        const failures = updateResults.filter((r) => !r.success);
+        if (failures.length > 0) {
+          console.error(
+            `[MessagesService] ${failures.length}/${messages.length} message updates failed`
+          );
+        }
+      }
+    }
+
+    // Update conversation unread_by - remove current user from unread_by array
+    const { data: conversation, error: convFetchError } = await supabase
+      .from("conversations")
+      .select("unread_by")
+      .eq("id", conversationId)
+      .single();
+
+    if (convFetchError) {
+      console.error(
+        "[MessagesService] Failed to fetch conversation:",
+        convFetchError
       );
-    } else {
-      console.log("[MessagesService] Messages marked as read via RPC");
+      return;
+    }
+
+    if (conversation?.unread_by) {
+      const updatedUnreadBy = (conversation.unread_by as string[]).filter(
+        (id) => id !== currentUser.id
+      );
+
+      const { error: updateError } = await supabase
+        .from("conversations")
+        .update({ unread_by: updatedUnreadBy })
+        .eq("id", conversationId);
+
+      if (updateError) {
+        console.error(
+          "[MessagesService] Failed to update conversation unread_by:",
+          updateError
+        );
+      }
     }
   },
 };

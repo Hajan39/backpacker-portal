@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { ChevronRight, Home } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
@@ -21,6 +21,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   className = "",
 }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const allItems = showHome
     ? [
@@ -35,7 +36,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
   return (
     <div
-      className={`absolute top-16 left-0 z-10 bg-white/80 px-4 py-2 backdrop-blur-sm ${className}`}
+      className={`absolute top-16 left-0 z-50 bg-white/80 px-4 py-2 backdrop-blur-sm ${className}`}
     >
       <nav
         aria-label={t("ui.navigation.breadcrumb", "Breadcrumb")}
@@ -43,11 +44,11 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
       >
         <ol className="flex items-center space-x-2">
           {allItems.map((item, index) => (
-            <li className="flex items-center" key={item.url}>
+            <li className="flex items-center" key={`${item.url}-${index}`}>
               {index > 0 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="mx-2 h-4 w-4 text-gray-400"
+                  className="mx-2 h-4 w-4 shrink-0 text-gray-400"
                 />
               )}
 
@@ -59,15 +60,22 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                   {item.name}
                 </span>
               ) : (
-                <Link
-                  className="flex items-center text-gray-600 hover:text-gray-900 hover:underline"
-                  to={item.url}
+                <button
+                  className="flex items-center text-gray-600 transition-colors hover:text-gray-900 hover:underline"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate({ to: item.url as string });
+                  }}
+                  type="button"
                 >
                   {index === 0 && showHome ? (
-                    <Home aria-hidden="true" className="mr-1 h-4 w-4" />
+                    <Home
+                      aria-hidden="true"
+                      className="mr-1 h-4 w-4 shrink-0"
+                    />
                   ) : null}
-                  {item.name}
-                </Link>
+                  <span>{item.name}</span>
+                </button>
               )}
             </li>
           ))}

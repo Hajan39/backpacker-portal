@@ -25,7 +25,12 @@ const TravelLogsPage: React.FC = () => {
       } catch (err) {
         console.error("Error loading travel logs:", err);
         setError(
-          err instanceof Error ? err.message : "Failed to load travel logs"
+          err instanceof Error
+            ? err.message
+            : t(
+                "travelLogs.errors.loadListFailed",
+                "Failed to load travel logs"
+              )
         );
       } finally {
         setLoading(false);
@@ -33,7 +38,7 @@ const TravelLogsPage: React.FC = () => {
     };
 
     loadLogs();
-  }, []);
+  }, [t]);
 
   return (
     <MainPageLayout

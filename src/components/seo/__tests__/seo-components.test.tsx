@@ -4,8 +4,8 @@ import { Breadcrumbs } from '../breadcrumbs';
 import { SEOHead } from '../seo-head';
 import { SEOWrapper } from '../seo-wrapper';
 import {
-  JobStructuredData,
-  OrganizationStructuredData,
+    JobStructuredData,
+    OrganizationStructuredData,
 } from '../structured-data';
 
 // Mock @tanstack/react-router
@@ -15,6 +15,7 @@ vi.mock('@tanstack/react-router', () => ({
       {children}
     </a>
   ),
+  useNavigate: () => vi.fn(),
 }));
 
 describe('SEO Components', () => {

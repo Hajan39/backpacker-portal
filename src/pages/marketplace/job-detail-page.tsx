@@ -256,10 +256,6 @@ const JobDetailPage: React.FC = () => {
                           participant_ids: [job.author_id],
                         };
 
-                        console.log(
-                          "Attempting to create conversation with data:",
-                          data
-                        );
                         const convId = await openOrStartConversation(data);
 
                         if (!convId) {
@@ -268,10 +264,6 @@ const JobDetailPage: React.FC = () => {
                           );
                         }
 
-                        console.log(
-                          "Successfully created/found conversation with ID:",
-                          convId
-                        );
                         await navigate({
                           to: "/me/messages",
                           search: { convId },
@@ -282,7 +274,8 @@ const JobDetailPage: React.FC = () => {
                           err instanceof Error
                             ? err.message
                             : "Failed to start conversation";
-                        alert(t("common.error") + ": " + errorMessage);
+                        // biome-ignore lint/suspicious/noAlert: simple error feedback
+                        alert(`${t("common.error")}: ${errorMessage}`);
                       } finally {
                         setMessagingLoading(false);
                       }
@@ -454,26 +447,18 @@ const JobDetailPage: React.FC = () => {
                         participant_ids: [job.author_id],
                       };
 
-                      console.log(
-                        "Attempting to create conversation with data:",
-                        data
-                      );
                       const conv =
                         await MessagesService.getOrCreateConversation(
                           data,
                           currentUser
                         );
 
-                      if (!(conv && conv.id)) {
+                      if (!conv?.id) {
                         throw new Error(
                           "Failed to create conversation - no ID returned"
                         );
                       }
 
-                      console.log(
-                        "Successfully created/found conversation with ID:",
-                        conv.id
-                      );
                       await navigate({
                         to: "/me/messages",
                         search: { convId: conv.id },
@@ -484,7 +469,8 @@ const JobDetailPage: React.FC = () => {
                         err instanceof Error
                           ? err.message
                           : "Failed to start conversation";
-                      alert(t("common.error") + ": " + errorMessage);
+                      // biome-ignore lint/suspicious/noAlert: simple error feedback
+                      alert(`${t("common.error")}: ${errorMessage}`);
                     } finally {
                       setMessagingLoading(false);
                     }

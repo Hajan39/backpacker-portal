@@ -32,9 +32,23 @@ CREATE POLICY "Users can send messages to their conversations" ON public.message
     AND auth.uid() = sender_id
   );
 
-CREATE POLICY "Users can update their own messages" ON public.messages
-  FOR UPDATE USING (auth.uid() = sender_id)
-  WITH CHECK (auth.uid() = sender_id);
+-- Allow conversation participants to update messages (e.g., marking as read)
+-- Note: participant_ids is uuid[], so use auth.uid() directly (no text cast)
+CREATE POLICY "Conversation participants can update messages" ON public.messages
+  FOR UPDATE USING (
+    EXISTS (
+      SELECT 1 FROM public.conversations
+      WHERE conversations.id = messages.conversation_id
+      AND auth.uid() = ANY(participant_ids)
+    )
+  )
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM public.conversations
+      WHERE conversations.id = messages.conversation_id
+      AND auth.uid() = ANY(participant_ids)
+    )
+  );
 
 -- Users can delete their own messages (soft delete by marking as deleted)
 CREATE POLICY "Users can delete their own messages" ON public.messages

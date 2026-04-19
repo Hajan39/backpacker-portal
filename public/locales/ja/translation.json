@@ -1,0 +1,131 @@
+{
+  "auth": {
+    "email": "メール",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "login": "ログイン",
+    "password": "パスワード",
+    "register": "登録",
+    "signIn": "サインイン",
+    "signInWithGoogle": "Googleで続ける",
+    "signOut": "サインアウト",
+    "signUp": "サインアップ"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "追加",
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "error": "エラー",
+    "language": "言語",
+    "loading": "読み込み中...",
+    "offline": "インターネット接続がありません",
+    "remove": "削除",
+    "retry": "再試行",
+    "save": "保存",
+    "saveChanges": "変更を保存",
+    "saving": "保存中...",
+    "search": {
+      "placeholder": "検索..."
+    },
+    "success": "成功"
+  },
+  "community": {
+    "title": "コミュニティ"
+  },
+  "error": {
+    "goBack": "戻る",
+    "goHome": "ホーム",
+    "pageNotFound": "ページが見つかりません"
+  },
+  "footer": {
+    "copyright": "全著作権所有。",
+    "forTravelers": "旅行者のために"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "すべて受け入れる",
+      "title": "Cookieを使用しています"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "コミュニティ"
+      },
+      "jobs": {
+        "title": "仕事"
+      },
+      "title": "私たちが提供するもの",
+      "vehicles": {
+        "title": "車両"
+      }
+    },
+    "finalCta": {
+      "button": "無料で登録"
+    },
+    "hero": {
+      "getStarted": "仕事を探す",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "title": "求人情報"
+  },
+  "listings": {
+    "title": "マーケット"
+  },
+  "messages": {
+    "send": "送信",
+    "title": "メッセージ"
+  },
+  "nav": {
+    "community": "コミュニティ",
+    "jobs": "求人",
+    "vehicles": "車両"
+  },
+  "navigation": {
+    "about": "概要",
+    "community": "コミュニティ",
+    "home": "ホーム",
+    "jobs": "求人",
+    "language": "言語",
+    "listings": "マーケット",
+    "menu": "メニュー",
+    "messages": "メッセージ",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "travel": "旅行",
+    "travel_stories": "旅の物語"
+  },
+  "offline": {
+    "title": "オフラインです"
+  },
+  "profile": {
+    "editProfile": "プロフィール編集"
+  },
+  "travel": {
+    "title": "旅行プラン"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "もっと読む"
+    },
+    "myStories": "マイストーリー",
+    "shareStory": "ストーリーを共有",
+    "title": "旅の物語"
+  },
+  "ui": {
+    "modal": {
+      "close": "閉じる"
+    }
+  },
+  "vehicles": {
+    "market": {
+      "title": "車両マーケット"
+    }
+  }
+}

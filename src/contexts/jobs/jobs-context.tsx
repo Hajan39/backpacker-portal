@@ -85,7 +85,7 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
     refetch: refetchJobsQuery,
   } = useQuery<Job[], Error>({
     queryKey: ["jobs", currentFilters, currentSearchQuery],
-    queryFn: async () => {
+    queryFn: () => {
       if (currentSearchQuery) {
         return JobsService.searchJobs(currentSearchQuery, currentFilters);
       }
@@ -102,8 +102,10 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
     error: singleJobError,
   } = useQuery<Job | null, Error>({
     queryKey: ["job", jobIdToFetch],
-    queryFn: async () => {
-      if (!jobIdToFetch) return null;
+    queryFn: () => {
+      if (!jobIdToFetch) {
+        return null;
+      }
       return JobsService.getJobById(jobIdToFetch);
     },
     enabled: !!jobIdToFetch,
@@ -212,11 +214,21 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
 
   // Derive error from queries and mutations
   const error = useMemo(() => {
-    if (jobsError?.message) return jobsError.message;
-    if (singleJobError?.message) return singleJobError.message;
-    if (createJobMutation.error) return handleError(createJobMutation.error);
-    if (updateJobMutation.error) return handleError(updateJobMutation.error);
-    if (deleteJobMutation.error) return handleError(deleteJobMutation.error);
+    if (jobsError?.message) {
+      return jobsError.message;
+    }
+    if (singleJobError?.message) {
+      return singleJobError.message;
+    }
+    if (createJobMutation.error) {
+      return handleError(createJobMutation.error);
+    }
+    if (updateJobMutation.error) {
+      return handleError(updateJobMutation.error);
+    }
+    if (deleteJobMutation.error) {
+      return handleError(deleteJobMutation.error);
+    }
     return null;
   }, [
     jobsError,
@@ -288,7 +300,7 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
           userProfile,
         });
         return result;
-      } catch (err) {
+      } catch (_err) {
         return null;
       }
     },
@@ -310,7 +322,7 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
           userProfile,
         });
         return result;
-      } catch (err) {
+      } catch (_err) {
         return null;
       }
     },
@@ -330,7 +342,7 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
           userProfile,
         });
         return true;
-      } catch (err) {
+      } catch (_err) {
         return false;
       }
     },

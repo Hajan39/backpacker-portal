@@ -27,7 +27,9 @@ const MyListingsPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const confirm = useConfirmDialog();
-  const { totalUnread } = useOfferNotifications();
+  // unreadAsBuyer = offers I made that were accepted/rejected
+  // unreadAsSeller = offers others made on my listings
+  const { unreadAsBuyer, unreadAsSeller } = useOfferNotifications();
 
   // Get active tab from URL or default to "listings"
   const activeTab = (search as { tab?: string })?.tab || "listings";
@@ -154,16 +156,23 @@ const MyListingsPage: React.FC = () => {
       {/* Tabs */}
       <Tabs onValueChange={handleTabChange} value={activeTab}>
         <TabsList className="mb-6 grid w-full grid-cols-2">
-          <TabsTrigger value="listings">
+          <TabsTrigger className="relative" value="listings">
             <Package className="mr-2 h-4 w-4" />
             {t("listings.tabs.myListings", "My Listings")}
+            {/* Badge for offers received on my listings */}
+            {unreadAsSeller > 0 && (
+              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                {unreadAsSeller > 99 ? "99+" : unreadAsSeller}
+              </span>
+            )}
           </TabsTrigger>
           <TabsTrigger className="relative" value="offers">
             <Tag className="mr-2 h-4 w-4" />
             {t("listings.tabs.myOffers", "My Offers")}
-            {totalUnread > 0 && (
+            {/* Badge for my offers that were answered */}
+            {unreadAsBuyer > 0 && (
               <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
-                {totalUnread > 99 ? "99+" : totalUnread}
+                {unreadAsBuyer > 99 ? "99+" : unreadAsBuyer}
               </span>
             )}
           </TabsTrigger>

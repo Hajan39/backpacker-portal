@@ -219,6 +219,7 @@ export function ListingsMap({
                 <Card className="w-64 border-0 p-0 shadow-none">
                   <CardContent className="p-3">
                     {listing.photos && listing.photos.length > 0 && (
+                      // biome-ignore lint/correctness/useImageSize: dynamic user listing photo
                       <img
                         alt={listing.title}
                         className="mb-2 h-32 w-full rounded-lg object-cover"

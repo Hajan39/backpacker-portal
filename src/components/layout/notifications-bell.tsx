@@ -115,8 +115,8 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
           />
         </svg>
         {unreadCount > 0 && (
-          <span className="-right-1.5 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-600 px-1 text-white text-xs">
-            {unreadCount}
+          <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+            {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
       </button>
@@ -172,6 +172,7 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
                     stroke="currentColor"
                     viewBox="0 0 24 24"
                   >
+                    <title>Arrow</title>
                     <path
                       d="M9 5l7 7-7 7"
                       strokeLinecap="round"

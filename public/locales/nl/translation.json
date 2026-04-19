@@ -1,0 +1,130 @@
+{
+  "auth": {
+    "email": "E-mail",
+    "login": "Inloggen",
+    "password": "Wachtwoord",
+    "register": "Registreren",
+    "signIn": "Inloggen",
+    "signInWithGoogle": "Doorgaan met Google",
+    "signOut": "Uitloggen",
+    "signUp": "Registreren"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Toevoegen",
+    "back": "Terug",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "error": "Fout",
+    "language": "Taal",
+    "loading": "Laden...",
+    "offline": "Geen internetverbinding",
+    "remove": "Verwijderen",
+    "retry": "Opnieuw proberen",
+    "save": "Opslaan",
+    "saveChanges": "Wijzigingen opslaan",
+    "saving": "Opslaan...",
+    "search": {
+      "placeholder": "Zoeken..."
+    },
+    "success": "Geslaagd"
+  },
+  "community": {
+    "title": "Community"
+  },
+  "error": {
+    "goBack": "Terug",
+    "goHome": "Home",
+    "pageNotFound": "Pagina niet gevonden"
+  },
+  "footer": {
+    "copyright": "Alle rechten voorbehouden.",
+    "forTravelers": "voor reizigers"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "Alles accepteren",
+      "title": "We gebruiken cookies"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "Community"
+      },
+      "jobs": {
+        "title": "Banen"
+      },
+      "title": "Wat we bieden",
+      "vehicles": {
+        "title": "Voertuigen"
+      }
+    },
+    "finalCta": {
+      "button": "Gratis registreren"
+    },
+    "hero": {
+      "getStarted": "Werk vinden",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "title": "Vacatures"
+  },
+  "listings": {
+    "title": "Marktplaats"
+  },
+  "messages": {
+    "send": "Versturen",
+    "title": "Berichten"
+  },
+  "nav": {
+    "community": "Community",
+    "jobs": "Vacatures",
+    "vehicles": "Voertuigen"
+  },
+  "navigation": {
+    "about": "Over ons",
+    "community": "Community",
+    "home": "Home",
+    "jobs": "Vacatures",
+    "language": "Taal",
+    "listings": "Marktplaats",
+    "menu": "Menu",
+    "messages": "Berichten",
+    "profile": "Profiel",
+    "settings": "Instellingen",
+    "travel": "Reizen",
+    "travel_stories": "Verhalen"
+  },
+  "offline": {
+    "title": "Je bent offline"
+  },
+  "profile": {
+    "editProfile": "Profiel bewerken"
+  },
+  "travel": {
+    "title": "Reisplanning"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "Lees meer"
+    },
+    "myStories": "Mijn verhalen",
+    "shareStory": "Verhaal delen",
+    "title": "Reisverhalen"
+  },
+  "ui": {
+    "modal": {
+      "close": "Sluiten"
+    }
+  },
+  "vehicles": {
+    "market": {
+      "title": "Voertuigenmarkt"
+    }
+  }
+}

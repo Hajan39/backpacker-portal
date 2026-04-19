@@ -1,0 +1,130 @@
+{
+  "auth": {
+    "email": "E-posta",
+    "login": "Giriş yap",
+    "password": "Şifre",
+    "register": "Kayıt ol",
+    "signIn": "Giriş yap",
+    "signInWithGoogle": "Google ile devam et",
+    "signOut": "Çıkış yap",
+    "signUp": "Kayıt ol"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Ekle",
+    "back": "Geri",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "error": "Hata",
+    "language": "Dil",
+    "loading": "Yükleniyor...",
+    "offline": "İnternet bağlantısı yok",
+    "remove": "Kaldır",
+    "retry": "Tekrar dene",
+    "save": "Kaydet",
+    "saveChanges": "Değişiklikleri kaydet",
+    "saving": "Kaydediliyor...",
+    "search": {
+      "placeholder": "Ara..."
+    },
+    "success": "Başarılı"
+  },
+  "community": {
+    "title": "Topluluk"
+  },
+  "error": {
+    "goBack": "Geri",
+    "goHome": "Ana sayfa",
+    "pageNotFound": "Sayfa bulunamadı"
+  },
+  "footer": {
+    "copyright": "Tüm hakları saklıdır.",
+    "forTravelers": "gezginler için"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "Tümünü kabul et",
+      "title": "Çerez kullanıyoruz"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "Topluluk"
+      },
+      "jobs": {
+        "title": "İş İlanları"
+      },
+      "title": "Neler sunuyoruz",
+      "vehicles": {
+        "title": "Araçlar"
+      }
+    },
+    "finalCta": {
+      "button": "Ücretsiz kaydol"
+    },
+    "hero": {
+      "getStarted": "İş bul",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "title": "İş İlanları"
+  },
+  "listings": {
+    "title": "Pazar Yeri"
+  },
+  "messages": {
+    "send": "Gönder",
+    "title": "Mesajlar"
+  },
+  "nav": {
+    "community": "Topluluk",
+    "jobs": "İş İlanları",
+    "vehicles": "Araçlar"
+  },
+  "navigation": {
+    "about": "Hakkında",
+    "community": "Topluluk",
+    "home": "Ana Sayfa",
+    "jobs": "İş İlanları",
+    "language": "Dil",
+    "listings": "Pazar Yeri",
+    "menu": "Menü",
+    "messages": "Mesajlar",
+    "profile": "Profil",
+    "settings": "Ayarlar",
+    "travel": "Seyahat",
+    "travel_stories": "Hikayeler"
+  },
+  "offline": {
+    "title": "Çevrimdışısınız"
+  },
+  "profile": {
+    "editProfile": "Profili düzenle"
+  },
+  "travel": {
+    "title": "Seyahat Planlama"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "Devamını oku"
+    },
+    "myStories": "Hikayelerim",
+    "shareStory": "Hikaye paylaş",
+    "title": "Seyahat Hikayeleri"
+  },
+  "ui": {
+    "modal": {
+      "close": "Kapat"
+    }
+  },
+  "vehicles": {
+    "market": {
+      "title": "Araç Pazarı"
+    }
+  }
+}

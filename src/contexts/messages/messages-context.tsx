@@ -28,7 +28,7 @@ const MessagesContext = createContext<MessagesContextType | undefined>(
 export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
   const queryClient = useQueryClient();
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
@@ -39,39 +39,29 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const storageKey = currentUser ? `bp_lastRead_${currentUser.id}` : "";
 
-  // Use React Query to cache conversations
+  // Use React Query to cache conversations - only when session is validated
   const { data: conversations = [] } = useQuery<Conversation[]>({
     queryKey: ["conversations", currentUser?.id],
     queryFn: () => {
       // This will be populated by subscriptions
       return [];
     },
-    enabled: !!currentUser,
+    enabled: isSessionReady && !!currentUser,
     staleTime: Number.POSITIVE_INFINITY, // Subscriptions handle updates
     gcTime: Number.POSITIVE_INFINITY, // Keep in cache
   });
 
-  // Set up Supabase subscription to update React Query cache
+  // Set up Supabase subscription to update React Query cache - only when session is validated
   useEffect(() => {
-    if (!currentUser) {
+    if (!(isSessionReady && currentUser)) {
       queryClient.setQueryData(["conversations"], []);
       setActiveConversationId(null);
       setLastReadAtByConversationId({});
       return;
     }
 
-    console.log(
-      "[MessagesContext] Setting up subscription for user:",
-      currentUser.id
-    );
-
     // Subscription callback that updates React Query cache
     const updateConversations = (newConversations: Conversation[]) => {
-      console.log(
-        "[MessagesContext] Updating conversations cache:",
-        newConversations.length,
-        "conversations"
-      );
       queryClient.setQueryData(
         ["conversations", currentUser.id],
         newConversations
@@ -83,13 +73,9 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       updateConversations
     );
     return () => {
-      console.log(
-        "[MessagesContext] Cleaning up subscription for user:",
-        currentUser.id
-      );
       unsub();
     };
-  }, [currentUser, queryClient]);
+  }, [currentUser, isSessionReady, queryClient]);
 
   // Load last-read map from localStorage on user change
   useEffect(() => {
@@ -150,6 +136,20 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       if (!conv) {
         return false;
       }
+
+      // Primary check: use unread_by from database if available
+      // This is the most reliable source as it's updated by the server
+      if (conv.unread_by && Array.isArray(conv.unread_by)) {
+        const isInUnreadBy = conv.unread_by.includes(currentUser.id);
+        if (isInUnreadBy) {
+          return true;
+        }
+        // If user is not in unread_by, they've read all messages
+        // But we still check localStorage as a fallback for edge cases
+      }
+
+      // Fallback: use localStorage timestamp comparison
+      // This handles cases where unread_by might not be set yet or for backwards compatibility
       const lastMsgMs = conv.last_message_at
         ? new Date(conv.last_message_at).getTime()
         : 0;
@@ -166,20 +166,6 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
         Boolean(isRecipient);
 
       // Debug logging for unread calculation
-      if (result) {
-        console.log(
-          `[MessagesContext] Conversation ${conversationId} is UNREAD:`,
-          {
-            last_message: conv.last_message,
-            lastMsgMs,
-            lastReadMs,
-            sender: conv.last_message_sender_id,
-            currentUser: currentUser.id,
-            isRecipient,
-          }
-        );
-      }
-
       return result;
     },
     [conversations, currentUser, lastReadAtByConversationId]
@@ -190,10 +176,6 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       return 0;
     }
     const count = conversations.filter((c) => isUnread(c.id)).length;
-    console.log(
-      `[MessagesContext] Total unread count for user ${currentUser.id}:`,
-      count
-    );
     return count;
   }, [conversations, currentUser, isUnread]);
 

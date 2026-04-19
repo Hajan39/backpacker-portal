@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef } from "react";
 /**
  * Configuration for infinite query pagination
  */
-export interface UseInfiniteQueryConfig<
+export type UseInfiniteQueryConfig<
   TData,
   TFilters = Record<string, unknown>,
-> {
+> = {
   /** Unique query key (will be combined with filters) */
   queryKey: string[];
 
@@ -32,7 +32,7 @@ export interface UseInfiniteQueryConfig<
 
   /** Time in ms to keep unused data in cache */
   cacheTime?: number;
-}
+};
 
 /**
  * Universal hook for infinite scroll pagination with TanStack Query
@@ -92,7 +92,7 @@ export function useInfiniteQueryPagination<
   });
 
   // Flatten all pages into a single array
-  const items = data?.pages.flatMap((page) => page) ?? [];
+  const items = data?.pages.flat() ?? [];
 
   // Load more function
   const loadMore = useCallback(() => {

@@ -3,15 +3,18 @@ import { Button } from "@ui/button";
 import { Cookie, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "@/contexts/auth/auth-context";
 import { analyticsService } from "@/services/analytics/analytics-service";
 import { gdprService } from "@/services/gdpr/gdpr-service";
 
 const CookieBanner: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { currentUser: _currentUser } = useAuth();
   const [isVisible, setIsVisible] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  // Re-check consent whenever auth state changes
   useEffect(() => {
     const checkConsent = async (): Promise<void> => {
       try {
@@ -88,21 +91,21 @@ const CookieBanner: React.FC = () => {
 
   return (
     <div
-      className="fixed right-0 bottom-20 left-0 z-50 border-primary-200 border-t bg-white shadow-lg lg:bottom-0"
+    className="fixed right-0 bottom-20 left-0 z-50 border-primary-200 border-t bg-white shadow-lg sm:right-6 sm:bottom-6 sm:left-auto sm:w-full sm:max-w-md sm:rounded-lg sm:border sm:border-gray-200 sm:shadow-xl lg:bottom-6"
       data-cookie-banner
     >
-      <div className="mx-auto max-w-7xl px-4 py-6">
-        <div className="flex items-start justify-between">
+      <div className="p-4 sm:p-5">
+        <div className="mb-3 flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <Cookie className="mt-1 h-6 w-6 shrink-0 text-primary-600" />
+            <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-primary-600" />
             <div className="flex-1">
-              <h3 className="mb-2 font-semibold text-gray-900 text-lg">
+              <h3 className="mb-1.5 font-semibold text-base text-gray-900">
                 {t(
                   "gdpr.cookieBanner.title",
                   "We use cookies to enhance your experience"
                 )}
               </h3>
-              <p className="mb-4 text-gray-600">
+              <p className="mb-3 text-gray-600 text-sm leading-relaxed">
                 {t(
                   "gdpr.cookieBanner.description",
                   'We use cookies to help personalize content and provide a better experience. By clicking "Accept All", you consent to our use of cookies.'
@@ -114,32 +117,38 @@ const CookieBanner: React.FC = () => {
                   {t("gdpr.cookieBanner.privacyPolicy", "Privacy Policy")}
                 </Link>
               </p>
-              <div className="flex flex-wrap gap-3">
-                <Button onClick={handleAcceptAll} size="sm">
-                  {t("gdpr.cookieBanner.acceptAll", "Accept All")}
-                </Button>
-                <Button
-                  onClick={handleAcceptEssential}
-                  size="sm"
-                  variant="outline"
-                >
-                  {t("gdpr.cookieBanner.acceptEssential", "Essential Only")}
-                </Button>
-                <Button onClick={handleCustomize} size="sm" variant="ghost">
-                  {t("gdpr.cookieBanner.customize", "Customize")}
-                </Button>
-              </div>
             </div>
           </div>
           <button
             aria-label="Dismiss cookie banner"
-            className="text-gray-400 transition-colors hover:text-gray-600"
+            className="shrink-0 touch-manipulation rounded-md p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
             onClick={handleDismiss}
             type="button"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Button className="flex-1" onClick={handleAcceptAll} size="sm">
+            {t("gdpr.cookieBanner.acceptAll", "Accept All")}
+          </Button>
+          <Button
+            className="flex-1"
+            onClick={handleAcceptEssential}
+            size="sm"
+            variant="outline"
+          >
+            {t("gdpr.cookieBanner.acceptEssential", "Essential Only")}
+          </Button>
+        </div>
+        <Button
+          className="mt-2 w-full"
+          onClick={handleCustomize}
+          size="sm"
+          variant="ghost"
+        >
+          {t("gdpr.cookieBanner.customize", "Customize")}
+        </Button>
       </div>
     </div>
   );

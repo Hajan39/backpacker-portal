@@ -14,6 +14,7 @@ import {
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { ContactService } from "@/services/contact/contact-service";
 import { CONTACT_CONFIG, getContactEmail } from "@/settings/contact-config";
 import { showError, showSuccess } from "@/utils/toast";
 import { ContactPageSEO } from "../../components/seo/seo-wrapper";
@@ -28,7 +29,7 @@ const ContactPage: React.FC = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!(formData.name && formData.email && formData.message)) {
@@ -39,15 +40,17 @@ const ContactPage: React.FC = () => {
     setLoading(true);
 
     try {
-      // For now, just show success and open email client
-      const mailtoLink = `mailto:${getContactEmail("general")}?subject=${encodeURIComponent(formData.subject || "Contact Form")}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
-
-      window.location.href = mailtoLink;
+      await ContactService.submitContactForm({
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject || "Contact Form",
+        message: formData.message,
+      });
 
       showSuccess(
         t(
           "contact.form.successMessage",
-          "Opening your email client. Thank you for contacting us!"
+          "Thank you for contacting us! We'll respond within 24-48 hours."
         )
       );
 
@@ -62,7 +65,7 @@ const ContactPage: React.FC = () => {
       showError(
         t(
           "contact.form.errorMessage",
-          `Failed to open email client. Please email us directly at ${getContactEmail("general")}`
+          `Failed to send message. Please email us directly at ${getContactEmail("general")}`
         )
       );
     } finally {

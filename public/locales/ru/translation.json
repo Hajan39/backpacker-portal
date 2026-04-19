@@ -1,0 +1,156 @@
+{
+  "auth": {
+    "alreadyHaveAccount": "Уже есть аккаунт?",
+    "email": "Электронная почта",
+    "forgotPassword": "Забыли пароль?",
+    "login": "Войти",
+    "noAccount": "Нет аккаунта?",
+    "password": "Пароль",
+    "register": "Регистрация",
+    "signIn": "Войти",
+    "signInWithGoogle": "Войти через Google",
+    "signOut": "Выйти",
+    "signUp": "Зарегистрироваться"
+  },
+  "brand": {
+    "name": "Backpacker Portal"
+  },
+  "common": {
+    "add": "Добавить",
+    "back": "Назад",
+    "backOnline": "Снова онлайн",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "error": "Ошибка",
+    "filters": {
+      "clearAll": "Очистить все",
+      "title": "Фильтры"
+    },
+    "language": "Язык",
+    "loading": "Загрузка...",
+    "offline": "Нет подключения к интернету",
+    "remove": "Удалить",
+    "retry": "Повторить",
+    "save": "Сохранить",
+    "saveChanges": "Сохранить изменения",
+    "saving": "Сохранение...",
+    "search": {
+      "placeholder": "Поиск..."
+    },
+    "success": "Успешно"
+  },
+  "community": {
+    "description": "Общайтесь с другими путешественниками",
+    "title": "Сообщество"
+  },
+  "error": {
+    "goBack": "Назад",
+    "goHome": "На главную",
+    "pageNotFound": "Страница не найдена"
+  },
+  "footer": {
+    "copyright": "Все права защищены.",
+    "forTravelers": "для путешественников"
+  },
+  "gdpr": {
+    "cookieBanner": {
+      "acceptAll": "Принять все",
+      "title": "Мы используем cookies"
+    }
+  },
+  "homepage": {
+    "features": {
+      "community": {
+        "title": "Сообщество"
+      },
+      "jobs": {
+        "title": "Работа"
+      },
+      "title": "Что мы предлагаем",
+      "vehicles": {
+        "title": "Транспорт"
+      }
+    },
+    "finalCta": {
+      "button": "Зарегистрироваться бесплатно",
+      "title": "Присоединяйтесь к путешественникам, которые делятся большим, чем просто опыт"
+    },
+    "hero": {
+      "getStarted": "Найти работу",
+      "learnMore": "Купить транспорт",
+      "subtitle": "Сообщество путешественников, делящихся работой, снаряжением и опытом.",
+      "title": "Backpacker Portal"
+    }
+  },
+  "jobs": {
+    "search": {
+      "placeholder": "Поиск работы..."
+    },
+    "title": "Вакансии"
+  },
+  "listings": {
+    "title": "Маркетплейс"
+  },
+  "messages": {
+    "send": "Отправить",
+    "title": "Сообщения"
+  },
+  "nav": {
+    "community": "Сообщество",
+    "jobs": "Вакансии",
+    "vehicles": "Транспорт"
+  },
+  "navigation": {
+    "about": "О нас",
+    "community": "Сообщество",
+    "home": "Главная",
+    "jobs": "Вакансии",
+    "language": "Язык",
+    "listings": "Маркетплейс",
+    "menu": "Меню",
+    "messages": "Сообщения",
+    "profile": "Профиль",
+    "settings": "Настройки",
+    "travel": "Путешествия",
+    "travel_stories": "Истории"
+  },
+  "offline": {
+    "retry": "Повторить",
+    "title": "Вы офлайн"
+  },
+  "profile": {
+    "editProfile": "Редактировать профиль"
+  },
+  "travel": {
+    "title": "Планирование путешествий"
+  },
+  "travelLogs": {
+    "card": {
+      "readMore": "Читать далее"
+    },
+    "create": "Создать дневник путешествия",
+    "description": "Откройте для себя приключения и опыт путешественников со всего мира",
+    "form": {
+      "location": "Местоположение",
+      "story": "История",
+      "title": "Заголовок",
+      "visibility": "Видимость"
+    },
+    "myStories": "Мои истории",
+    "noStories": "Пока нет публичных историй. Будьте первым!",
+    "shareStory": "Поделиться историей",
+    "title": "Истории путешествий"
+  },
+  "ui": {
+    "modal": {
+      "close": "Закрыть"
+    }
+  },
+  "vehicles": {
+    "add": "Добавить транспорт",
+    "market": {
+      "title": "Рынок транспорта"
+    }
+  }
+}
