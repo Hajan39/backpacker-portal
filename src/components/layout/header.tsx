@@ -10,6 +10,7 @@ import { Button } from "@ui/button";
 import {
   Briefcase,
   Globe,
+  Heart,
   LogIn,
   Menu,
   MessageCircle,
@@ -385,6 +386,17 @@ const Header: React.FC = () => {
                         <Link
                           className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
                           onClick={() => setShowUserMenu(false)}
+                          to="/me/favorites"
+                        >
+                          <div className="flex items-center space-x-2">
+                            <Heart className="h-4 w-4" />
+                            <span>{t("navigation.favorites", "Oblíbené")}</span>
+                          </div>
+                        </Link>
+
+                        <Link
+                          className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                          onClick={() => setShowUserMenu(false)}
                           to="/me/settings"
                         >
                           <div className="flex items-center space-x-2">
@@ -571,6 +583,18 @@ const Header: React.FC = () => {
                             </div>
                             <span className="font-medium">
                               {t("navigation.myListings", "Moje inzeráty")}
+                            </span>
+                          </Link>
+                          <Link
+                            className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-linear-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            to="/me/favorites"
+                          >
+                            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
+                              <Heart className="h-5 w-5 text-red-500" />
+                            </div>
+                            <span className="font-medium">
+                              {t("navigation.favorites", "Oblíbené")}
                             </span>
                           </Link>
                           <Link

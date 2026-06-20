@@ -3,6 +3,7 @@ import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { CurrencyCode } from "@/utils/currency";
 import type { ListingWithDetails } from "../../types/listings";
+import { FavoriteButton } from "../common/favorite-button";
 import { PriceDisplay } from "../common/price-display";
 import { Badge } from "../ui/badge";
 
@@ -77,6 +78,11 @@ export function ListingCard({
               {t("listings.card.featured")}
             </Badge>
           )}
+          <FavoriteButton
+            className="absolute right-2 bottom-2"
+            itemId={listing.id}
+            itemType="listing"
+          />
         </div>
       </Link>
 

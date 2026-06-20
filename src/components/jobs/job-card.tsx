@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import type React from "react";
+import { FavoriteButton } from "@/components/common/favorite-button";
 import { PriceWithFrequency } from "@/components/common/price-display";
 import type { Job } from "@/types/jobs";
 import type { CurrencyCode } from "@/utils/currency";
@@ -151,6 +152,7 @@ export const JobCard: React.FC<JobCardProps> = ({
               {t(`jobs.filters.categories.${job.category}`, job.category)}
             </div>
           </div>
+          <FavoriteButton itemId={job.id} itemType="job" />
           <svg
             className="size-5 text-gray-400 transition-transform group-hover:translate-x-1"
             fill="none"

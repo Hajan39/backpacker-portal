@@ -22,6 +22,7 @@ import { Route as TravelLogsLogIdRouteImport } from './routes/travel-logs/$logId
 import { Route as MeSettingsRouteImport } from './routes/me/settings'
 import { Route as MeProfileRouteImport } from './routes/me/profile'
 import { Route as MeNotificationsRouteImport } from './routes/me/notifications'
+import { Route as MeFavoritesRouteImport } from './routes/me/favorites'
 import { Route as MeMessagesRouteImport } from './routes/me/messages'
 import { Route as MeListingsRouteImport } from './routes/me/listings'
 import { Route as MeJobsRouteImport } from './routes/me/jobs'
@@ -211,6 +212,11 @@ const MeNotificationsRoute = MeNotificationsRouteImport.update({
   path: '/me/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeFavoritesRoute = MeFavoritesRouteImport.update({
+  id: '/me/favorites',
+  path: '/me/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MeMessagesRoute = MeMessagesRouteImport.update({
   id: '/me/messages',
   path: '/me/messages',
@@ -361,6 +367,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
   '/me/applications': typeof MeApplicationsRoute
+  '/me/favorites': typeof MeFavoritesRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
   '/me/messages': typeof MeMessagesRoute
@@ -409,6 +416,7 @@ export interface FileRoutesByTo {
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community/$uid': typeof CommunityUidRoute
   '/me/applications': typeof MeApplicationsRoute
+  '/me/favorites': typeof MeFavoritesRoute
   '/me/messages': typeof MeMessagesRoute
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
@@ -459,6 +467,7 @@ export interface FileRoutesById {
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
   '/me/applications': typeof MeApplicationsRoute
+  '/me/favorites': typeof MeFavoritesRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
   '/me/messages': typeof MeMessagesRoute
@@ -513,6 +522,7 @@ export interface FileRouteTypes {
     | '/marketplace/jobs'
     | '/marketplace/listings'
     | '/me/applications'
+    | '/me/favorites'
     | '/me/jobs'
     | '/me/listings'
     | '/me/messages'
@@ -561,6 +571,7 @@ export interface FileRouteTypes {
     | '/auth/reset-password'
     | '/community/$uid'
     | '/me/applications'
+    | '/me/favorites'
     | '/me/messages'
     | '/me/notifications'
     | '/me/profile'
@@ -610,6 +621,7 @@ export interface FileRouteTypes {
     | '/marketplace/jobs'
     | '/marketplace/listings'
     | '/me/applications'
+    | '/me/favorites'
     | '/me/jobs'
     | '/me/listings'
     | '/me/messages'
@@ -660,6 +672,7 @@ export interface RootRouteChildren {
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   MeApplicationsRoute: typeof MeApplicationsRoute
+  MeFavoritesRoute: typeof MeFavoritesRoute
   MeJobsRoute: typeof MeJobsRouteWithChildren
   MeListingsRoute: typeof MeListingsRouteWithChildren
   MeMessagesRoute: typeof MeMessagesRoute
@@ -866,6 +879,13 @@ declare module '@tanstack/react-router' {
       path: '/me/notifications'
       fullPath: '/me/notifications'
       preLoaderRoute: typeof MeNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me/favorites': {
+      id: '/me/favorites'
+      path: '/me/favorites'
+      fullPath: '/me/favorites'
+      preLoaderRoute: typeof MeFavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/me/messages': {
@@ -1162,6 +1182,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthCallbackRoute: AuthCallbackRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   MeApplicationsRoute: MeApplicationsRoute,
+  MeFavoritesRoute: MeFavoritesRoute,
   MeJobsRoute: MeJobsRouteWithChildren,
   MeListingsRoute: MeListingsRouteWithChildren,
   MeMessagesRoute: MeMessagesRoute,
