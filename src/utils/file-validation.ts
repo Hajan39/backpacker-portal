@@ -321,7 +321,10 @@ export function getFileCategory(mimeType: string): FileCategory | null {
  */
 export async function generateFileHash(file: File): Promise<string> {
   const arrayBuffer = await file.arrayBuffer();
-  const hashBuffer = await crypto.subtle.digest("SHA-256", arrayBuffer);
+  const hashBuffer = await crypto.subtle.digest(
+    "SHA-256",
+    new Uint8Array(arrayBuffer)
+  );
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   return hashArray
     .map((b) => b.toString(HEX_BASE).padStart(HEX_PADDING, "0"))

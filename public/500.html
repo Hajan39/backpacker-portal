@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Server Error - Backpacker Portal</title>
+    <meta
+      name="description"
+      content="We're experiencing technical difficulties. Please try again later."
+    >
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Server Error - Backpacker Portal</title>
-  <meta name="description" content="We're experiencing technical difficulties. Please try again later.">
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0f766e">
 
-  <!-- Theme Color -->
-  <meta name="theme-color" content="#0f766e">
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico">
 
-  <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico">
-
-  <!-- Basic styles for error page -->
-  <style>
+    <!-- Basic styles for error page -->
+    <style>
     * {
       margin: 0;
       padding: 0;
@@ -106,57 +108,60 @@
     .status-info strong {
       color: #334155;
     }
-  </style>
-</head>
+    </style>
+  </head>
 
-<body>
-  <div class="error-container">
-    <div class="error-code">500</div>
-    <div class="error-icon">🔧</div>
+  <body>
+    <div class="error-container">
+      <div class="error-code">500</div>
+      <div class="error-icon">🔧</div>
 
-    <h1 class="error-title">Server Error</h1>
+      <h1 class="error-title">Server Error</h1>
 
-    <p class="error-description">
-      We're experiencing technical difficulties on our end. Our team has been
-      notified and is working to fix the issue. Please try again in a few
-      minutes.
-    </p>
-
-    <div>
-      <button class="retry-button" onclick="window.location.reload()">
-        Try Again
-      </button>
-
-      <button class="retry-button home-button" onclick="window.location.href='/'">
-        Go Home
-      </button>
-    </div>
-
-    <div class="status-info">
-      <p>
-        <strong>Status:</strong>Investigating
+      <p class="error-description">
+        We're experiencing technical difficulties on our end. Our team has been
+        notified and is working to fix the issue. Please try again in a few
+        minutes.
       </p>
-      <p>
-        <strong>Incident ID:</strong>
-        <span id="incident-id">BP-500-</span>
-        <script>
+
+      <div>
+        <button class="retry-button" onclick="window.location.reload()">
+          Try Again
+        </button>
+
+        <button
+          class="retry-button home-button"
+          onclick="window.location.href='/'"
+        >
+          Go Home
+        </button>
+      </div>
+
+      <div class="status-info">
+        <p>
+          <strong>Status:</strong>Investigating
+        </p>
+        <p>
+          <strong>Incident ID:</strong>
+          <span id="incident-id">BP-500-</span>
+          <script>
           "use strict";
           document.getElementById("incident-id").textContent += Date.now();
-        </script>
-      </p>
-      <p>
-        <strong>Last Updated:</strong>
-        <span id="timestamp"></span>
-      </p>
-      <script>
+          </script>
+        </p>
+        <p>
+          <strong>Last Updated:</strong>
+          <span id="timestamp"></span>
+        </p>
+        <script>
         "use strict";
         document.getElementById("timestamp").textContent =
           new Date().toLocaleString();
-      </script>
+        </script>
+      </div>
     </div>
-  </div>
 
-  <script>
+    <script>
     "use strict";
     // Show non-blocking retry hint after 30 seconds
     setTimeout(() => {
@@ -180,7 +185,6 @@
 
       container.append(hint, retryNowButton);
     }, 30_000);
-  </script>
-</body>
-
+    </script>
+  </body>
 </html>
