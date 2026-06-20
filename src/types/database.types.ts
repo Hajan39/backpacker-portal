@@ -1189,6 +1189,45 @@ export type Database = {
           },
         ];
       };
+      travel_log_reactions: {
+        Row: {
+          created_at: string;
+          emoji: string;
+          id: string;
+          log_id: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          emoji: string;
+          id?: string;
+          log_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          emoji?: string;
+          id?: string;
+          log_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "travel_log_reactions_log_id_fkey";
+            columns: ["log_id"];
+            isOneToOne: false;
+            referencedRelation: "travel_logs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "travel_log_reactions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       travel_logs: {
         Row: {
           content: string | null;

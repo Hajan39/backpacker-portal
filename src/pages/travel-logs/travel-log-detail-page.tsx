@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { ShareButton } from "@/components/common/share-button";
 import { TravelLogDetailSEO } from "@/components/seo/seo-wrapper";
+import { TravelLogReactions } from "@/components/travel-logs/travel-log-reactions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -149,6 +150,9 @@ const TravelLogDetailPage: React.FC = () => {
                 {log.content}
               </p>
             </div>
+
+            {/* Reactions */}
+            <TravelLogReactions className="mt-4" logId={log.id} />
 
             {/* Photo Gallery */}
             {log.photos && log.photos.length > 1 && (
