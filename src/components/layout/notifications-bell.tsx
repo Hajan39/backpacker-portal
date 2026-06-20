@@ -7,6 +7,7 @@ import {
   getMyListingTransferNotifications,
   markTransferNotificationAsRead,
 } from "@/services/listings/listings-service";
+import { supabase } from "@/settings/supabase";
 import type { ListingTransferNotification } from "@/types/listings";
 import { showError } from "@/utils/toast";
 
@@ -50,6 +51,27 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
       return;
     }
     load();
+
+    // Realtime: refresh when a transfer notification is inserted/updated
+    const channel = supabase
+      .channel(`transfer_notifications:${currentUser.id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "listing_transfer_notifications",
+          filter: `user_id=eq.${currentUser.id}`,
+        },
+        () => {
+          void load();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      void supabase.removeChannel(channel);
+    };
   }, [currentUser, load]);
 
   useEffect(() => {

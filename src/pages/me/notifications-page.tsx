@@ -1,32 +1,62 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getMyListingTransferNotifications } from "@/services/listings/listings-service";
 import type { ListingTransferNotification } from "@/types/listings";
 
 const NotificationsPage: React.FC = () => {
+  const { t } = useTranslation();
   const { currentUser } = useAuth();
   const [notifications, setNotifications] = useState<
     ListingTransferNotification[]
   >([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!currentUser) {
       return;
     }
     const loadNotifications = async () => {
-      const notifications = await getMyListingTransferNotifications(
-        currentUser.id
-      );
-      setNotifications(notifications);
+      try {
+        setLoading(true);
+        setError(null);
+        const result = await getMyListingTransferNotifications(currentUser.id);
+        setNotifications(result);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : t(
+                "common.notifications.loadError",
+                "Failed to load notifications"
+              )
+        );
+        setNotifications([]);
+      } finally {
+        setLoading(false);
+      }
     };
-    loadNotifications();
-  }, [currentUser]);
+    void loadNotifications();
+  }, [currentUser, t]);
 
   return (
-    <PageLayout title="Notifications">
+    <PageLayout title={t("common.notifications.title", "Notifications")}>
       <div>
-        {notifications.length > 0 ? (
+        {loading && (
+          <div className="flex items-center justify-center py-12">
+            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+          </div>
+        )}
+
+        {!loading && error && (
+          <div className="rounded-md border border-error-200 bg-error-50 p-3 text-error-800">
+            {error}
+          </div>
+        )}
+
+        {!(loading || error) && notifications.length > 0 && (
           <div className="space-y-4">
             {notifications.map((notification) => (
               <div
@@ -40,8 +70,12 @@ const NotificationsPage: React.FC = () => {
               </div>
             ))}
           </div>
-        ) : (
-          <p className="text-center text-gray-500">No notifications</p>
+        )}
+
+        {!(loading || error) && notifications.length === 0 && (
+          <p className="text-center text-gray-500">
+            {t("common.notifications.noNotifications", "No notifications")}
+          </p>
         )}
       </div>
     </PageLayout>

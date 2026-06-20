@@ -259,6 +259,10 @@ export const MessagesService = {
       throw new Error(`Failed to send message: ${messageError.message}`);
     }
 
+    if (!message) {
+      throw new Error("Failed to send message: no data returned");
+    }
+
     // Get conversation to determine participants
     const { data: conversation, error: convError } = await supabase
       .from("conversations")
@@ -268,6 +272,10 @@ export const MessagesService = {
 
     if (convError) {
       throw new Error(`Failed to fetch conversation: ${convError.message}`);
+    }
+
+    if (!conversation) {
+      throw new Error("Failed to fetch conversation: no data returned");
     }
 
     // Set unread_by to all participants except sender

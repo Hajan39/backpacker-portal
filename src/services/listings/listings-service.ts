@@ -992,10 +992,14 @@ export async function getListingStats(userId: string): Promise<ListingStats> {
 export async function markTransferNotificationAsRead(
   notificationId: string
 ): Promise<void> {
-  await supabase
+  const { error } = await supabase
     .from("listing_transfer_notifications")
     .update({ read: true })
     .eq("id", notificationId);
+
+  if (error) {
+    throw new Error(`Failed to mark notification as read: ${error.message}`);
+  }
 }
 
 export async function getMyListingTransferNotifications(
