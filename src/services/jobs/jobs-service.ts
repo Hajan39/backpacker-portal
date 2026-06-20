@@ -380,6 +380,24 @@ export const JobsService = {
         throw new Error(`Failed to apply for job: ${error.message}`);
       }
 
+      // Fire-and-forget email notification to job author (non-fatal)
+      void fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "job_application",
+          jobId: job.id,
+          jobTitle: job.title,
+          company: job.company,
+          authorId: job.author_id,
+          applicantName: currentUser.email ?? "Applicant",
+          applicantEmail: currentUser.email ?? "",
+          coverLetter: applicationData.cover_letter ?? undefined,
+        }),
+      }).catch((err: unknown) => {
+        console.warn("Job application email notification failed:", err);
+      });
+
       return data as Application;
     } catch (error) {
       console.error("Error applying for job:", error);

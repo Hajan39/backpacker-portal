@@ -22,6 +22,7 @@ import type { UserProfile } from "@/types/user";
 import { ErrorMessage } from "../components/common/error-message";
 import { LoadingSpinner } from "../components/common/loading-spinner";
 import { PageLayout } from "../components/common/page-layout";
+import { PublicProfileSEO } from "../components/seo/seo-wrapper";
 
 const UserPublicProfilePage: React.FC = () => {
   const { uid } = useParams({ from: "/users/$uid" });
@@ -100,243 +101,248 @@ const UserPublicProfilePage: React.FC = () => {
   }
 
   return (
-    <PageLayout
-      maxWidth="2xl"
-      title={profile.display_name || t("profile.profileInfo", "User Profile")}
+    <PublicProfileSEO
+      description={profile.bio?.substring(0, 160) ?? undefined}
+      name={profile.display_name ?? "Traveler Profile"}
     >
-      <div className="space-y-6">
-        {/* Header Card */}
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex flex-col gap-6 md:flex-row md:items-start">
-              {/* Profile Picture */}
-              <div className="flex-shrink-0">
-                {profile.profile_picture ? (
-                  <img
-                    alt={profile.display_name || ""}
-                    className="h-24 w-24 rounded-full border-4 border-primary/10 object-cover"
-                    height={96}
-                    src={profile.profile_picture}
-                    width={96}
-                  />
-                ) : (
-                  <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-primary/10 bg-primary/10">
-                    <User className="h-12 w-12 text-primary/60" />
-                  </div>
-                )}
-              </div>
-
-              {/* Profile Info */}
-              <div className="flex-1">
-                <div className="mb-4">
-                  <h1 className="mb-2 font-bold text-2xl text-gray-900">
-                    {profile.display_name || profile.email}
-                  </h1>
-                  {profile.location && (
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <MapPin className="h-4 w-4" />
-                      <span>{profile.location}</span>
+      <PageLayout
+        maxWidth="2xl"
+        title={profile.display_name || t("profile.profileInfo", "User Profile")}
+      >
+        <div className="space-y-6">
+          {/* Header Card */}
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex flex-col gap-6 md:flex-row md:items-start">
+                {/* Profile Picture */}
+                <div className="flex-shrink-0">
+                  {profile.profile_picture ? (
+                    <img
+                      alt={profile.display_name || ""}
+                      className="h-24 w-24 rounded-full border-4 border-primary/10 object-cover"
+                      height={96}
+                      src={profile.profile_picture}
+                      width={96}
+                    />
+                  ) : (
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-primary/10 bg-primary/10">
+                      <User className="h-12 w-12 text-primary/60" />
                     </div>
                   )}
                 </div>
 
-                {profile.bio && (
-                  <p className="mb-4 text-gray-700 leading-relaxed">
-                    {profile.bio}
-                  </p>
-                )}
+                {/* Profile Info */}
+                <div className="flex-1">
+                  <div className="mb-4">
+                    <h1 className="mb-2 font-bold text-2xl text-gray-900">
+                      {profile.display_name || profile.email}
+                    </h1>
+                    {profile.location && (
+                      <div className="flex items-center gap-2 text-muted-foreground">
+                        <MapPin className="h-4 w-4" />
+                        <span>{profile.location}</span>
+                      </div>
+                    )}
+                  </div>
 
-                {/* Action Button */}
-                <Button
-                  className="flex items-center gap-2"
-                  onClick={() => {
-                    void openOrStartConversation({
-                      type: "USER",
-                      participant_ids: [profile.id],
-                    }).then(async (convId) => {
-                      await navigate({
-                        to: "/me/messages",
-                        search: { convId },
+                  {profile.bio && (
+                    <p className="mb-4 text-gray-700 leading-relaxed">
+                      {profile.bio}
+                    </p>
+                  )}
+
+                  {/* Action Button */}
+                  <Button
+                    className="flex items-center gap-2"
+                    onClick={() => {
+                      void openOrStartConversation({
+                        type: "USER",
+                        participant_ids: [profile.id],
+                      }).then(async (convId) => {
+                        await navigate({
+                          to: "/me/messages",
+                          search: { convId },
+                        });
                       });
-                    });
-                  }}
-                >
-                  <MessageSquare className="h-4 w-4" />
-                  Send Message
-                </Button>
+                    }}
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                    Send Message
+                  </Button>
+                </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        {/* Quick Info Cards */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {/* Nationality */}
-          {profile.nationality && (
-            <Card>
-              <CardHeader className="pb-3">
-                <div className="flex items-center gap-2">
-                  <Globe className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-base">
-                    {t("profile.nationality")}
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-900">{profile.nationality}</p>
-              </CardContent>
-            </Card>
-          )}
+          {/* Quick Info Cards */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {/* Nationality */}
+            {profile.nationality && (
+              <Card>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center gap-2">
+                    <Globe className="h-4 w-4 text-primary" />
+                    <CardTitle className="text-base">
+                      {t("profile.nationality")}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-900">{profile.nationality}</p>
+                </CardContent>
+              </Card>
+            )}
 
-          {/* Experience */}
-          {profile.travel_experience && (
-            <Card>
-              <CardHeader className="pb-3">
-                <div className="flex items-center gap-2">
-                  <Award className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-base">
-                    {t("profile.travelExperience")}
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <span
-                  className={`inline-flex rounded-full border px-3 py-1 font-medium text-sm ${getExperienceColor(profile.travel_experience)}`}
-                >
-                  {getExperienceLabel(profile.travel_experience)}
-                </span>
-              </CardContent>
-            </Card>
-          )}
+            {/* Experience */}
+            {profile.travel_experience && (
+              <Card>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center gap-2">
+                    <Award className="h-4 w-4 text-primary" />
+                    <CardTitle className="text-base">
+                      {t("profile.travelExperience")}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <span
+                    className={`inline-flex rounded-full border px-3 py-1 font-medium text-sm ${getExperienceColor(profile.travel_experience)}`}
+                  >
+                    {getExperienceLabel(profile.travel_experience)}
+                  </span>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+
+          {/* Languages */}
+          {profile.profile_data?.languages &&
+            (profile.profile_data.languages as string[]).length > 0 && (
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <Languages className="h-5 w-5 text-primary" />
+                    <CardTitle>{t("profile.languages")}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2">
+                    {(profile.profile_data.languages as string[]).map(
+                      (language: string) => (
+                        <span
+                          className="inline-flex rounded-full bg-primary/10 px-3 py-1 font-medium text-primary text-sm"
+                          key={language}
+                        >
+                          {language}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+          {/* Interests */}
+          {profile.profile_data?.interests &&
+            (profile.profile_data.interests as string[]).length > 0 && (
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <Heart className="h-5 w-5 text-primary" />
+                    <CardTitle>{t("profile.interests")}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2">
+                    {(profile.profile_data.interests as string[]).map(
+                      (interest: string) => (
+                        <span
+                          className="inline-flex rounded-full bg-pink-100 px-3 py-1 font-medium text-pink-800 text-sm"
+                          key={interest}
+                        >
+                          {interest}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+          {/* Social Media */}
+          {profile.profile_data?.social_media &&
+            (profile.profile_data.social_media.instagram ||
+              profile.profile_data.social_media.facebook ||
+              profile.profile_data.social_media.linkedin) && (
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <Share2 className="h-5 w-5 text-primary" />
+                    <CardTitle>{t("profile.socialMedia")}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-4">
+                    {profile.profile_data.social_media.instagram && (
+                      <a
+                        className="flex items-center gap-2 text-pink-600 transition-colors hover:text-pink-700"
+                        href={`https://instagram.com/${profile.profile_data.social_media.instagram.replace("@", "")}`}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <Instagram className="h-5 w-5" />
+                        <span className="font-medium">
+                          @
+                          {profile.profile_data.social_media.instagram.replace(
+                            "@",
+                            ""
+                          )}
+                        </span>
+                      </a>
+                    )}
+
+                    {profile.profile_data.social_media.facebook && (
+                      <a
+                        className="flex items-center gap-2 text-blue-600 transition-colors hover:text-blue-700"
+                        href={
+                          profile.profile_data.social_media.facebook.startsWith(
+                            "http"
+                          )
+                            ? profile.profile_data.social_media.facebook
+                            : `https://facebook.com/${profile.profile_data.social_media.facebook}`
+                        }
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <Facebook className="h-5 w-5" />
+                        <span className="font-medium">Facebook</span>
+                      </a>
+                    )}
+
+                    {profile.profile_data.social_media.linkedin && (
+                      <a
+                        className="flex items-center gap-2 text-blue-700 transition-colors hover:text-blue-800"
+                        href={
+                          profile.profile_data.social_media.linkedin.startsWith(
+                            "http"
+                          )
+                            ? profile.profile_data.social_media.linkedin
+                            : `https://linkedin.com/in/${profile.profile_data.social_media.linkedin}`
+                        }
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <Linkedin className="h-5 w-5" />
+                        <span className="font-medium">LinkedIn</span>
+                      </a>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
         </div>
-
-        {/* Languages */}
-        {profile.profile_data?.languages &&
-          (profile.profile_data.languages as string[]).length > 0 && (
-            <Card>
-              <CardHeader>
-                <div className="flex items-center gap-2">
-                  <Languages className="h-5 w-5 text-primary" />
-                  <CardTitle>{t("profile.languages")}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {(profile.profile_data.languages as string[]).map(
-                    (language: string) => (
-                      <span
-                        className="inline-flex rounded-full bg-primary/10 px-3 py-1 font-medium text-primary text-sm"
-                        key={language}
-                      >
-                        {language}
-                      </span>
-                    )
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-        {/* Interests */}
-        {profile.profile_data?.interests &&
-          (profile.profile_data.interests as string[]).length > 0 && (
-            <Card>
-              <CardHeader>
-                <div className="flex items-center gap-2">
-                  <Heart className="h-5 w-5 text-primary" />
-                  <CardTitle>{t("profile.interests")}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {(profile.profile_data.interests as string[]).map(
-                    (interest: string) => (
-                      <span
-                        className="inline-flex rounded-full bg-pink-100 px-3 py-1 font-medium text-pink-800 text-sm"
-                        key={interest}
-                      >
-                        {interest}
-                      </span>
-                    )
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-        {/* Social Media */}
-        {profile.profile_data?.social_media &&
-          (profile.profile_data.social_media.instagram ||
-            profile.profile_data.social_media.facebook ||
-            profile.profile_data.social_media.linkedin) && (
-            <Card>
-              <CardHeader>
-                <div className="flex items-center gap-2">
-                  <Share2 className="h-5 w-5 text-primary" />
-                  <CardTitle>{t("profile.socialMedia")}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-4">
-                  {profile.profile_data.social_media.instagram && (
-                    <a
-                      className="flex items-center gap-2 text-pink-600 transition-colors hover:text-pink-700"
-                      href={`https://instagram.com/${profile.profile_data.social_media.instagram.replace("@", "")}`}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <Instagram className="h-5 w-5" />
-                      <span className="font-medium">
-                        @
-                        {profile.profile_data.social_media.instagram.replace(
-                          "@",
-                          ""
-                        )}
-                      </span>
-                    </a>
-                  )}
-
-                  {profile.profile_data.social_media.facebook && (
-                    <a
-                      className="flex items-center gap-2 text-blue-600 transition-colors hover:text-blue-700"
-                      href={
-                        profile.profile_data.social_media.facebook.startsWith(
-                          "http"
-                        )
-                          ? profile.profile_data.social_media.facebook
-                          : `https://facebook.com/${profile.profile_data.social_media.facebook}`
-                      }
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <Facebook className="h-5 w-5" />
-                      <span className="font-medium">Facebook</span>
-                    </a>
-                  )}
-
-                  {profile.profile_data.social_media.linkedin && (
-                    <a
-                      className="flex items-center gap-2 text-blue-700 transition-colors hover:text-blue-800"
-                      href={
-                        profile.profile_data.social_media.linkedin.startsWith(
-                          "http"
-                        )
-                          ? profile.profile_data.social_media.linkedin
-                          : `https://linkedin.com/in/${profile.profile_data.social_media.linkedin}`
-                      }
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <Linkedin className="h-5 w-5" />
-                      <span className="font-medium">LinkedIn</span>
-                    </a>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          )}
-      </div>
-    </PageLayout>
+      </PageLayout>
+    </PublicProfileSEO>
   );
 };
 

@@ -17,6 +17,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { LocationsMap } from "@/components/maps/locations-map";
+import { ListingDetailSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -149,434 +150,452 @@ const ListingDetailPage: React.FC = () => {
   };
 
   return (
-    <PageLayout maxWidth="xl" title={listing.title}>
-      {/* Back Button */}
-      <Button
-        className="mb-4 flex items-center gap-2"
-        onClick={() => navigate({ to: "/marketplace/listings" })}
-        variant="ghost"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        {t("listings.detail.backToListings")}
-      </Button>
+    <ListingDetailSEO
+      description={listing.description?.substring(0, 160)}
+      image={listing.photos?.[0] ?? undefined}
+      title={listing.title}
+    >
+      <PageLayout maxWidth="xl" title={listing.title}>
+        {/* Back Button */}
+        <Button
+          className="mb-4 flex items-center gap-2"
+          onClick={() => navigate({ to: "/marketplace/listings" })}
+          variant="ghost"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {t("listings.detail.backToListings")}
+        </Button>
 
-      {/* Main Content */}
-      <div className="overflow-hidden rounded-lg bg-white shadow">
-        {/* Images Gallery */}
-        <div className="relative">
-          {listing.photos && listing.photos.length > 0 ? (
-            <div className="grid grid-cols-1 gap-1 md:grid-cols-2">
-              <div className="aspect-video bg-gray-200 md:aspect-square">
-                <img
-                  alt={listing.title}
-                  className="h-full w-full object-cover"
-                  height={600}
-                  src={listing.photos[0]}
-                  width={800}
-                />
-              </div>
-              {listing.photos.length > 1 && (
-                <div className="hidden grid-cols-2 gap-1 md:grid">
-                  {listing.photos.slice(1, 5).map((photo) => (
-                    <div className="aspect-square bg-gray-200" key={photo}>
-                      <img
-                        alt={listing.title}
-                        className="h-full w-full object-cover"
-                        height={400}
-                        src={photo}
-                        width={400}
-                      />
-                    </div>
-                  ))}
+        {/* Main Content */}
+        <div className="overflow-hidden rounded-lg bg-white shadow">
+          {/* Images Gallery */}
+          <div className="relative">
+            {listing.photos && listing.photos.length > 0 ? (
+              <div className="grid grid-cols-1 gap-1 md:grid-cols-2">
+                <div className="aspect-video bg-gray-200 md:aspect-square">
+                  <img
+                    alt={listing.title}
+                    className="h-full w-full object-cover"
+                    height={600}
+                    src={listing.photos[0]}
+                    width={800}
+                  />
                 </div>
-              )}
-            </div>
-          ) : (
-            <div className="flex aspect-video items-center justify-center bg-gray-200">
-              <Package className="h-16 w-16 text-gray-400" />
-            </div>
-          )}
-          {listing.sale?.is_top && (
-            <Badge className="absolute top-4 right-4 bg-yellow-500">
-              Featured
-            </Badge>
-          )}
-        </div>
-
-        <div className="p-6">
-          {/* Header */}
-          <div className="mb-6 flex items-start justify-between">
-            <div className="flex-1">
-              <h1 className="mb-3 font-bold text-3xl text-gray-900">
-                {listing.title}
-              </h1>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge className="capitalize" variant="outline">
-                  {listing.category.replace("_", " ")}
-                </Badge>
-                {listing.condition && (
-                  <Badge className="capitalize" variant="secondary">
-                    {listing.condition}
-                  </Badge>
+                {listing.photos.length > 1 && (
+                  <div className="hidden grid-cols-2 gap-1 md:grid">
+                    {listing.photos.slice(1, 5).map((photo) => (
+                      <div className="aspect-square bg-gray-200" key={photo}>
+                        <img
+                          alt={listing.title}
+                          className="h-full w-full object-cover"
+                          height={400}
+                          src={photo}
+                          width={400}
+                        />
+                      </div>
+                    ))}
+                  </div>
                 )}
-                <Badge
-                  className="capitalize"
-                  variant={isForSale ? "default" : "secondary"}
-                >
-                  {listing.status?.replaceAll("_", " ") ?? ""}
-                </Badge>
               </div>
-            </div>
-            {isOwner && (
-              <Button
-                onClick={() =>
-                  navigate({
-                    to: "/me/listings/$id",
-                    params: { id: listing.id },
-                  })
-                }
-              >
-                Edit
-              </Button>
+            ) : (
+              <div className="flex aspect-video items-center justify-center bg-gray-200">
+                <Package className="h-16 w-16 text-gray-400" />
+              </div>
+            )}
+            {listing.sale?.is_top && (
+              <Badge className="absolute top-4 right-4 bg-yellow-500">
+                Featured
+              </Badge>
             )}
           </div>
 
-          {/* Price */}
-          {isForSale && listing.sale && (
-            <div className="mb-6 rounded-lg bg-blue-50 p-4">
-              <div className="mb-1 text-gray-600 text-sm">
-                {t("listings.detail.price", "Price")}
-              </div>
-              <PriceDisplay
-                amount={listing.sale.price}
-                className="text-4xl text-blue-600"
-                currency={listing.sale.currency as CurrencyCode}
-                variant="native"
-              />
-            </div>
-          )}
-
-          {/* Location */}
-          {(listing.primary_location ||
-            (listing.locations && listing.locations.length > 0)) && (
-            <div className="mb-6">
-              <div className="mb-4 flex items-start gap-2">
-                <MapPin className="mt-0.5 h-5 w-5 text-gray-400" />
-                <div className="flex-1">
-                  <h3 className="mb-1 font-semibold text-lg">
-                    {t("listings.detail.location")}
-                  </h3>
-                  {listing.primary_location && (
-                    <p className="text-gray-700">
-                      {listing.primary_location.city}
-                      {listing.primary_location.country &&
-                        `, ${listing.primary_location.country}`}
-                    </p>
+          <div className="p-6">
+            {/* Header */}
+            <div className="mb-6 flex items-start justify-between">
+              <div className="flex-1">
+                <h1 className="mb-3 font-bold text-3xl text-gray-900">
+                  {listing.title}
+                </h1>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge className="capitalize" variant="outline">
+                    {listing.category.replace("_", " ")}
+                  </Badge>
+                  {listing.condition && (
+                    <Badge className="capitalize" variant="secondary">
+                      {listing.condition}
+                    </Badge>
                   )}
-                  {listing.locations && listing.locations.length > 1 && (
-                    <p className="mt-1 text-gray-500 text-sm">
-                      {t("listings.detail.locationsAvailable", {
-                        count: listing.locations.length,
-                      })}
-                    </p>
-                  )}
+                  <Badge
+                    className="capitalize"
+                    variant={isForSale ? "default" : "secondary"}
+                  >
+                    {listing.status?.replaceAll("_", " ") ?? ""}
+                  </Badge>
                 </div>
               </div>
-
-              {/* Map */}
-              {listing.locations?.some(
-                (loc) => loc.latitude !== null && loc.longitude !== null
-              ) && (
-                <div className="mt-4">
-                  <LocationsMap
-                    height="400px"
-                    locations={listing.locations.map((loc, idx) => ({
-                      cityName: loc.city || "",
-                      countryName: loc.country || "",
-                      latitude: loc.latitude || null,
-                      longitude: loc.longitude || null,
-                      isPrimary: loc.is_primary || idx === 0,
-                    }))}
-                  />
-                </div>
+              {isOwner && (
+                <Button
+                  onClick={() =>
+                    navigate({
+                      to: "/me/listings/$id",
+                      params: { id: listing.id },
+                    })
+                  }
+                >
+                  Edit
+                </Button>
               )}
             </div>
-          )}
 
-          {/* Vehicle Details */}
-          {listing.category === "vehicle" && listing.vehicle_details && (
-            <div className="mb-6 rounded-lg bg-gray-50 p-4">
-              <h3 className="mb-3 font-semibold text-lg">
-                {t("listings.detail.vehicleDetails")}
-              </h3>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-                <div>
-                  <span className="text-gray-500 text-sm">
-                    {t("listings.detail.make")}
-                  </span>
-                  <p className="font-medium">{listing.vehicle_details.make}</p>
+            {/* Price */}
+            {isForSale && listing.sale && (
+              <div className="mb-6 rounded-lg bg-blue-50 p-4">
+                <div className="mb-1 text-gray-600 text-sm">
+                  {t("listings.detail.price", "Price")}
                 </div>
-                <div>
-                  <span className="text-gray-500 text-sm">
-                    {t("listings.detail.model")}
-                  </span>
-                  <p className="font-medium">{listing.vehicle_details.model}</p>
-                </div>
-                <div>
-                  <span className="text-gray-500 text-sm">
-                    {t("listings.detail.year")}
-                  </span>
-                  <p className="font-medium">{listing.vehicle_details.year}</p>
-                </div>
-                {listing.vehicle_details.mileage_km && (
-                  <div>
-                    <span className="text-gray-500 text-sm">
-                      {t("listings.detail.mileage")}
-                    </span>
-                    <p className="font-medium">
-                      {listing.vehicle_details.mileage_km.toLocaleString()} km
-                    </p>
+                <PriceDisplay
+                  amount={listing.sale.price}
+                  className="text-4xl text-blue-600"
+                  currency={listing.sale.currency as CurrencyCode}
+                  variant="native"
+                />
+              </div>
+            )}
+
+            {/* Location */}
+            {(listing.primary_location ||
+              (listing.locations && listing.locations.length > 0)) && (
+              <div className="mb-6">
+                <div className="mb-4 flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-5 w-5 text-gray-400" />
+                  <div className="flex-1">
+                    <h3 className="mb-1 font-semibold text-lg">
+                      {t("listings.detail.location")}
+                    </h3>
+                    {listing.primary_location && (
+                      <p className="text-gray-700">
+                        {listing.primary_location.city}
+                        {listing.primary_location.country &&
+                          `, ${listing.primary_location.country}`}
+                      </p>
+                    )}
+                    {listing.locations && listing.locations.length > 1 && (
+                      <p className="mt-1 text-gray-500 text-sm">
+                        {t("listings.detail.locationsAvailable", {
+                          count: listing.locations.length,
+                        })}
+                      </p>
+                    )}
                   </div>
-                )}
-                {listing.vehicle_details.vin && (
-                  <div>
-                    <span className="text-gray-500 text-sm">
-                      {t("listings.detail.vin")}
-                    </span>
-                    <p className="font-medium text-xs">
-                      {listing.vehicle_details.vin}
-                    </p>
-                  </div>
-                )}
-                {listing.vehicle_details.inspection_valid_until && (
-                  <div>
-                    <span className="text-gray-500 text-sm">
-                      {t("listings.detail.inspectionValid")}
-                    </span>
-                    <p className="font-medium">
-                      {new Date(
-                        listing.vehicle_details.inspection_valid_until
-                      ).toLocaleDateString("cs-CZ")}
-                    </p>
+                </div>
+
+                {/* Map */}
+                {listing.locations?.some(
+                  (loc) => loc.latitude !== null && loc.longitude !== null
+                ) && (
+                  <div className="mt-4">
+                    <LocationsMap
+                      height="400px"
+                      locations={listing.locations.map((loc, idx) => ({
+                        cityName: loc.city || "",
+                        countryName: loc.country || "",
+                        latitude: loc.latitude || null,
+                        longitude: loc.longitude || null,
+                        isPrimary: loc.is_primary || idx === 0,
+                      }))}
+                    />
                   </div>
                 )}
               </div>
-              {listing.vehicle_details.equipment &&
-                listing.vehicle_details.equipment.length > 0 && (
+            )}
+
+            {/* Vehicle Details */}
+            {listing.category === "vehicle" && listing.vehicle_details && (
+              <div className="mb-6 rounded-lg bg-gray-50 p-4">
+                <h3 className="mb-3 font-semibold text-lg">
+                  {t("listings.detail.vehicleDetails")}
+                </h3>
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                  <div>
+                    <span className="text-gray-500 text-sm">
+                      {t("listings.detail.make")}
+                    </span>
+                    <p className="font-medium">
+                      {listing.vehicle_details.make}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-gray-500 text-sm">
+                      {t("listings.detail.model")}
+                    </span>
+                    <p className="font-medium">
+                      {listing.vehicle_details.model}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-gray-500 text-sm">
+                      {t("listings.detail.year")}
+                    </span>
+                    <p className="font-medium">
+                      {listing.vehicle_details.year}
+                    </p>
+                  </div>
+                  {listing.vehicle_details.mileage_km && (
+                    <div>
+                      <span className="text-gray-500 text-sm">
+                        {t("listings.detail.mileage")}
+                      </span>
+                      <p className="font-medium">
+                        {listing.vehicle_details.mileage_km.toLocaleString()} km
+                      </p>
+                    </div>
+                  )}
+                  {listing.vehicle_details.vin && (
+                    <div>
+                      <span className="text-gray-500 text-sm">
+                        {t("listings.detail.vin")}
+                      </span>
+                      <p className="font-medium text-xs">
+                        {listing.vehicle_details.vin}
+                      </p>
+                    </div>
+                  )}
+                  {listing.vehicle_details.inspection_valid_until && (
+                    <div>
+                      <span className="text-gray-500 text-sm">
+                        {t("listings.detail.inspectionValid")}
+                      </span>
+                      <p className="font-medium">
+                        {new Date(
+                          listing.vehicle_details.inspection_valid_until
+                        ).toLocaleDateString("cs-CZ")}
+                      </p>
+                    </div>
+                  )}
+                </div>
+                {listing.vehicle_details.equipment &&
+                  listing.vehicle_details.equipment.length > 0 && (
+                    <div className="mt-4">
+                      <span className="text-gray-500 text-sm">
+                        {t("listings.detail.equipment")}
+                      </span>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {listing.vehicle_details.equipment.map((item) => (
+                          <Badge key={item} variant="secondary">
+                            {item}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                {listing.vehicle_details.inspection_notes && (
                   <div className="mt-4">
                     <span className="text-gray-500 text-sm">
-                      {t("listings.detail.equipment")}
+                      {t("listings.detail.inspectionNotes")}
                     </span>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {listing.vehicle_details.equipment.map((item) => (
-                        <Badge key={item} variant="secondary">
-                          {item}
-                        </Badge>
-                      ))}
-                    </div>
+                    <p className="mt-1 text-gray-700">
+                      {listing.vehicle_details.inspection_notes}
+                    </p>
                   </div>
                 )}
-              {listing.vehicle_details.inspection_notes && (
-                <div className="mt-4">
-                  <span className="text-gray-500 text-sm">
-                    {t("listings.detail.inspectionNotes")}
-                  </span>
-                  <p className="mt-1 text-gray-700">
-                    {listing.vehicle_details.inspection_notes}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Description */}
-          <div className="mb-6">
-            <h3 className="mb-2 font-semibold text-lg">
-              {t("listings.detail.description")}
-            </h3>
-            <p className="whitespace-pre-wrap text-gray-700">
-              {listing.description}
-            </p>
-          </div>
-
-          {/* Created date */}
-          <div className="mb-6 flex items-center gap-1 text-gray-400 text-sm">
-            <Calendar className="h-4 w-4" />
-            <span>
-              {t("listings.detail.listedOn")}{" "}
-              {new Date(listing.created_at || "").toLocaleDateString("cs-CZ")}
-            </span>
-          </div>
-
-          {/* Seller Info & Actions */}
-          <div className="border-t pt-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="mb-2 font-semibold text-lg">
-                  {t("listings.detail.seller")}
-                </h3>
-                <Link
-                  className="font-medium text-blue-600 hover:underline"
-                  params={{ uid: listing.owner_id }}
-                  to="/users/$uid"
-                >
-                  {listing.owner.name}
-                </Link>
               </div>
-              {!isOwner && currentUser && isForSale && (
-                <div className="space-y-3">
-                  {/* Show existing offer if any */}
-                  {myOffer &&
-                    (myOffer.status === "pending" ||
-                      myOffer.status === "accepted") && (
-                      <Card
-                        className={
-                          myOffer.status === "accepted"
-                            ? "border-green-200 bg-green-50"
-                            : "border-primary-200 bg-primary-50"
-                        }
-                      >
-                        <CardContent className="pt-4">
-                          <div className="flex items-start justify-between gap-4">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2">
-                                {myOffer.status === "pending" && (
-                                  <Clock className="h-5 w-5 text-orange-500" />
-                                )}
-                                {myOffer.status === "accepted" && (
-                                  <CheckCircle className="h-5 w-5 text-green-500" />
-                                )}
-                                <span className="font-semibold text-gray-900">
-                                  {t("listings.detail.yourOffer", "Your Offer")}
-                                </span>
-                              </div>
-                              <div className="mt-2 flex items-baseline gap-2">
-                                <span className="font-bold text-2xl text-primary">
-                                  {myOffer.offered_price.toLocaleString()}
-                                </span>
-                                <span className="text-gray-600">
-                                  {myOffer.currency}
-                                </span>
-                                {myOffer.status === "pending" && (
-                                  <Badge className="ml-2" variant="outline">
+            )}
+
+            {/* Description */}
+            <div className="mb-6">
+              <h3 className="mb-2 font-semibold text-lg">
+                {t("listings.detail.description")}
+              </h3>
+              <p className="whitespace-pre-wrap text-gray-700">
+                {listing.description}
+              </p>
+            </div>
+
+            {/* Created date */}
+            <div className="mb-6 flex items-center gap-1 text-gray-400 text-sm">
+              <Calendar className="h-4 w-4" />
+              <span>
+                {t("listings.detail.listedOn")}{" "}
+                {new Date(listing.created_at || "").toLocaleDateString("cs-CZ")}
+              </span>
+            </div>
+
+            {/* Seller Info & Actions */}
+            <div className="border-t pt-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="mb-2 font-semibold text-lg">
+                    {t("listings.detail.seller")}
+                  </h3>
+                  <Link
+                    className="font-medium text-blue-600 hover:underline"
+                    params={{ uid: listing.owner_id }}
+                    to="/users/$uid"
+                  >
+                    {listing.owner.name}
+                  </Link>
+                </div>
+                {!isOwner && currentUser && isForSale && (
+                  <div className="space-y-3">
+                    {/* Show existing offer if any */}
+                    {myOffer &&
+                      (myOffer.status === "pending" ||
+                        myOffer.status === "accepted") && (
+                        <Card
+                          className={
+                            myOffer.status === "accepted"
+                              ? "border-green-200 bg-green-50"
+                              : "border-primary-200 bg-primary-50"
+                          }
+                        >
+                          <CardContent className="pt-4">
+                            <div className="flex items-start justify-between gap-4">
+                              <div className="flex-1">
+                                <div className="flex items-center gap-2">
+                                  {myOffer.status === "pending" && (
+                                    <Clock className="h-5 w-5 text-orange-500" />
+                                  )}
+                                  {myOffer.status === "accepted" && (
+                                    <CheckCircle className="h-5 w-5 text-green-500" />
+                                  )}
+                                  <span className="font-semibold text-gray-900">
                                     {t(
-                                      "listings.offers.status.pending",
-                                      "Pending"
+                                      "listings.detail.yourOffer",
+                                      "Your Offer"
                                     )}
-                                  </Badge>
+                                  </span>
+                                </div>
+                                <div className="mt-2 flex items-baseline gap-2">
+                                  <span className="font-bold text-2xl text-primary">
+                                    {myOffer.offered_price.toLocaleString()}
+                                  </span>
+                                  <span className="text-gray-600">
+                                    {myOffer.currency}
+                                  </span>
+                                  {myOffer.status === "pending" && (
+                                    <Badge className="ml-2" variant="outline">
+                                      {t(
+                                        "listings.offers.status.pending",
+                                        "Pending"
+                                      )}
+                                    </Badge>
+                                  )}
+                                  {myOffer.status === "accepted" && (
+                                    <Badge className="ml-2 bg-green-100 text-green-800">
+                                      {t(
+                                        "listings.offers.status.accepted",
+                                        "Accepted"
+                                      )}
+                                    </Badge>
+                                  )}
+                                </div>
+                                {myOffer.message && (
+                                  <p className="mt-2 text-gray-600 text-sm">
+                                    {myOffer.message}
+                                  </p>
                                 )}
-                                {myOffer.status === "accepted" && (
-                                  <Badge className="ml-2 bg-green-100 text-green-800">
-                                    {t(
-                                      "listings.offers.status.accepted",
-                                      "Accepted"
-                                    )}
-                                  </Badge>
-                                )}
-                              </div>
-                              {myOffer.message && (
-                                <p className="mt-2 text-gray-600 text-sm">
-                                  {myOffer.message}
+                                <p className="mt-2 text-gray-500 text-xs">
+                                  {t("listings.detail.offeredOn", "Offered on")}{" "}
+                                  {new Date(
+                                    myOffer.created_at || ""
+                                  ).toLocaleDateString()}
                                 </p>
-                              )}
-                              <p className="mt-2 text-gray-500 text-xs">
-                                {t("listings.detail.offeredOn", "Offered on")}{" "}
-                                {new Date(
-                                  myOffer.created_at || ""
-                                ).toLocaleDateString()}
-                              </p>
-                            </div>
-                            {myOffer.status === "pending" && (
-                              <Button
-                                onClick={() => setShowOfferDialog(true)}
-                                size="sm"
-                                variant="outline"
-                              >
-                                {t(
-                                  "listings.detail.updateOffer",
-                                  "Update Offer"
-                                )}
-                              </Button>
-                            )}
-                          </div>
-                        </CardContent>
-                      </Card>
-                    )}
-                  {myOffer && myOffer.status === "rejected" && (
-                    <>
-                      {/* Show rejected offer with option to make new one */}
-                      <Card className="border-red-200 bg-red-50">
-                        <CardContent className="pt-4">
-                          <div className="flex items-start gap-3">
-                            <XCircle className="h-5 w-5 shrink-0 text-red-500" />
-                            <div className="flex-1">
-                              <div className="font-semibold text-gray-900">
-                                {t(
-                                  "listings.detail.offerRejected",
-                                  "Your offer was rejected"
-                                )}
                               </div>
-                              <p className="mt-1 text-gray-600 text-sm">
-                                {t("listings.detail.rejectedOffer", "Offered")}:{" "}
-                                {myOffer.offered_price.toLocaleString()}{" "}
-                                {myOffer.currency}
-                              </p>
-                              <p className="mt-1 text-gray-500 text-xs">
-                                {new Date(
-                                  myOffer.created_at || ""
-                                ).toLocaleDateString()}
-                              </p>
+                              {myOffer.status === "pending" && (
+                                <Button
+                                  onClick={() => setShowOfferDialog(true)}
+                                  size="sm"
+                                  variant="outline"
+                                >
+                                  {t(
+                                    "listings.detail.updateOffer",
+                                    "Update Offer"
+                                  )}
+                                </Button>
+                              )}
                             </div>
-                          </div>
-                        </CardContent>
-                      </Card>
+                          </CardContent>
+                        </Card>
+                      )}
+                    {myOffer && myOffer.status === "rejected" && (
+                      <>
+                        {/* Show rejected offer with option to make new one */}
+                        <Card className="border-red-200 bg-red-50">
+                          <CardContent className="pt-4">
+                            <div className="flex items-start gap-3">
+                              <XCircle className="h-5 w-5 shrink-0 text-red-500" />
+                              <div className="flex-1">
+                                <div className="font-semibold text-gray-900">
+                                  {t(
+                                    "listings.detail.offerRejected",
+                                    "Your offer was rejected"
+                                  )}
+                                </div>
+                                <p className="mt-1 text-gray-600 text-sm">
+                                  {t(
+                                    "listings.detail.rejectedOffer",
+                                    "Offered"
+                                  )}
+                                  : {myOffer.offered_price.toLocaleString()}{" "}
+                                  {myOffer.currency}
+                                </p>
+                                <p className="mt-1 text-gray-500 text-xs">
+                                  {new Date(
+                                    myOffer.created_at || ""
+                                  ).toLocaleDateString()}
+                                </p>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                        <Button
+                          className="flex w-full items-center gap-2"
+                          onClick={() => setShowOfferDialog(true)}
+                          variant="default"
+                        >
+                          <DollarSign className="h-4 w-4" />
+                          {t("listings.detail.makeNewOffer", "Make New Offer")}
+                        </Button>
+                      </>
+                    )}
+                    {!myOffer && (
                       <Button
-                        className="flex w-full items-center gap-2"
+                        className="flex items-center gap-2"
                         onClick={() => setShowOfferDialog(true)}
                         variant="default"
                       >
                         <DollarSign className="h-4 w-4" />
-                        {t("listings.detail.makeNewOffer", "Make New Offer")}
+                        {t("listings.detail.makeOffer")}
                       </Button>
-                    </>
-                  )}
-                  {!myOffer && (
+                    )}
+
                     <Button
                       className="flex items-center gap-2"
-                      onClick={() => setShowOfferDialog(true)}
-                      variant="default"
+                      disabled={contactingLoading}
+                      loading={contactingLoading}
+                      onClick={handleContactSeller}
+                      variant="outline"
                     >
-                      <DollarSign className="h-4 w-4" />
-                      {t("listings.detail.makeOffer")}
+                      <MessageSquare className="h-4 w-4" />
+                      {t("listings.detail.contactSeller")}
                     </Button>
-                  )}
-
-                  <Button
-                    className="flex items-center gap-2"
-                    disabled={contactingLoading}
-                    loading={contactingLoading}
-                    onClick={handleContactSeller}
-                    variant="outline"
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    {t("listings.detail.contactSeller")}
-                  </Button>
-                </div>
-              )}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Make Offer Dialog */}
-      {listing && (
-        <MakeOfferDialog
-          listing={listing}
-          onOpenChange={setShowOfferDialog}
-          open={showOfferDialog}
-        />
-      )}
-    </PageLayout>
+        {/* Make Offer Dialog */}
+        {listing && (
+          <MakeOfferDialog
+            listing={listing}
+            onOpenChange={setShowOfferDialog}
+            open={showOfferDialog}
+          />
+        )}
+      </PageLayout>
+    </ListingDetailSEO>
   );
 };
 

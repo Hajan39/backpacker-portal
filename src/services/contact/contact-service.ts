@@ -37,6 +37,21 @@ export const ContactService = {
       throw new Error(`Failed to submit contact form: ${error.message}`);
     }
 
+    // Fire-and-forget email notification (non-fatal)
+    void fetch("/api/send-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "contact",
+        name: data.name,
+        email: data.email,
+        subject: data.subject,
+        message: data.message,
+      }),
+    }).catch((err: unknown) => {
+      console.warn("Contact email notification failed:", err);
+    });
+
     return result.id;
   },
 };

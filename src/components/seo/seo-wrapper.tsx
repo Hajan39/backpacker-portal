@@ -647,3 +647,90 @@ export const CreateTravelPlanPageSEO: React.FC<{
     {children}
   </SEOWrapper>
 );
+
+export const ListingDetailSEO: React.FC<{
+  children: React.ReactNode;
+  title?: string;
+  description?: string;
+  image?: string;
+}> = ({
+  children,
+  title = "Listing Details",
+  description = "View details of this item for sale on BackpackerPortal Marketplace.",
+  image,
+}) => (
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Marketplace", url: "/marketplace/listings" },
+      { name: title, url: "#", isCurrentPage: true },
+    ]}
+    description={description}
+    ogImage={image}
+    ogType="website"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
+
+export const TravelLogsPageSEO: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Travel Logs", url: "/travel-logs", isCurrentPage: true },
+    ]}
+    description="Explore travel stories and adventures shared by backpackers from around the world."
+    keywords={[
+      "travel logs",
+      "travel stories",
+      "backpacker adventures",
+      "travel diary",
+    ]}
+    ogType="website"
+    title="Travel Logs"
+  >
+    {children}
+  </SEOWrapper>
+);
+
+export const TravelLogDetailSEO: React.FC<{
+  children: React.ReactNode;
+  title?: string;
+  description?: string;
+}> = ({
+  children,
+  title = "Travel Story",
+  description = "Read this travel story from BackpackerPortal.",
+}) => (
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Travel Logs", url: "/travel-logs" },
+      { name: title, url: "#", isCurrentPage: true },
+    ]}
+    description={description}
+    ogType="article"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
+
+export const PublicProfileSEO: React.FC<{
+  children: React.ReactNode;
+  name?: string;
+  description?: string;
+}> = ({
+  children,
+  name = "Traveler Profile",
+  description = "View this traveler's profile on BackpackerPortal.",
+}) => (
+  <SEOWrapper
+    description={description}
+    ogType="website"
+    showWebsiteData={false}
+    title={name}
+  >
+    {children}
+  </SEOWrapper>
+);
