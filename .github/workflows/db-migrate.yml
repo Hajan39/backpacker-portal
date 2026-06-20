@@ -10,6 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Resolve DB host to IPv4
+        run: |
+          DB_HOST=$(echo "${{ secrets.SUPABASE_DB_URL }}" | sed -E 's|.*@([^:/]+).*|\1|')
+          IPV4=$(dig +short A "$DB_HOST" | grep -Eo '([0-9]{1,3}\.){3}[0-9]{1,3}' | head -1)
+          echo "PGHOSTADDR=$IPV4" >> $GITHUB_ENV
+
       - name: Apply user_favorites migration
         run: psql "${{ secrets.SUPABASE_DB_URL }}" -f supabase/migrations/20260620000000_user_favorites.sql
         env:
