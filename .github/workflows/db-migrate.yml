@@ -1,28 +1,52 @@
-name: Run DB Migrations
+name: DB Migrations
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - supabase/migrations/**
 
 jobs:
   migrate:
-    name: Apply Supabase migrations
+    name: Apply pending migrations
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Force IPv4 for Supabase host
+      - name: Apply pending migrations
         run: |
-          DB_HOST=$(echo "${{ secrets.SUPABASE_DB_URL }}" | sed -E 's|.*@([^:/]+).*|\1|')
-          IPV4=$(getent ahostsv4 "$DB_HOST" | head -1 | awk '{print $1}')
-          echo "Resolved $DB_HOST -> $IPV4"
-          echo "$IPV4 $DB_HOST" | sudo tee -a /etc/hosts
+          # GitHub Actions runners can't reach Supabase over IPv6.
+          # Substitute the hostname with its IPv4 address in the URL so psql
+          # connects directly to the IP (PGSSLMODE=require skips cert hostname check).
+          DB_HOST=$(echo "$DB_URL" | sed -E 's|.*@([^:/]+).*|\1|')
+          IPV4=$(getent ahostsv4 "$DB_HOST" 2>/dev/null | awk 'NR==1{print $1}')
+          if [ -z "$IPV4" ]; then
+            IPV4=$(host -t A "$DB_HOST" 2>/dev/null | awk '/has address/{print $NF; exit}')
+          fi
+          echo "Resolved $DB_HOST → $IPV4"
+          CONN="${DB_URL/@$DB_HOST/@$IPV4}"
 
-      - name: Apply user_favorites migration
-        run: psql "${{ secrets.SUPABASE_DB_URL }}" -f supabase/migrations/20260620000000_user_favorites.sql
-        env:
-          PGSSLMODE: require
+          # Create a lightweight migration-tracking table on first run.
+          psql "$CONN" <<'SQL'
+            CREATE SCHEMA IF NOT EXISTS _migrations;
+            CREATE TABLE IF NOT EXISTS _migrations.applied (
+              filename  text        PRIMARY KEY,
+              applied_at timestamptz DEFAULT now()
+            );
+SQL
 
-      - name: Apply travel_log_reactions migration
-        run: psql "${{ secrets.SUPABASE_DB_URL }}" -f supabase/migrations/20260620000001_travel_log_reactions.sql
+          # Walk migrations in filename order; skip already-applied ones.
+          for f in $(ls supabase/migrations/*.sql | sort); do
+            name=$(basename "$f")
+            if psql "$CONN" -tAc "SELECT 1 FROM _migrations.applied WHERE filename='$name'" | grep -q 1; then
+              echo "skip  $name"
+            else
+              echo "apply $name ..."
+              psql "$CONN" -v ON_ERROR_STOP=1 -f "$f"
+              psql "$CONN" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name')"
+              echo "done  $name"
+            fi
+          done
         env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           PGSSLMODE: require
