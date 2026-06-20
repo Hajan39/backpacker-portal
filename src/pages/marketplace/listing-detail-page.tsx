@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
+import { ShareButton } from "@/components/common/share-button";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { LocationsMap } from "@/components/maps/locations-map";
 import { ListingDetailSEO } from "@/components/seo/seo-wrapper";
@@ -233,18 +234,21 @@ const ListingDetailPage: React.FC = () => {
                   </Badge>
                 </div>
               </div>
-              {isOwner && (
-                <Button
-                  onClick={() =>
-                    navigate({
-                      to: "/me/listings/$id",
-                      params: { id: listing.id },
-                    })
-                  }
-                >
-                  Edit
-                </Button>
-              )}
+              <div className="flex items-center gap-2">
+                <ShareButton title={listing.title} />
+                {isOwner && (
+                  <Button
+                    onClick={() =>
+                      navigate({
+                        to: "/me/listings/$id",
+                        params: { id: listing.id },
+                      })
+                    }
+                  >
+                    Edit
+                  </Button>
+                )}
+              </div>
             </div>
 
             {/* Price */}

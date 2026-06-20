@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceWithFrequency } from "@/components/common/price-display";
+import { ShareButton } from "@/components/common/share-button";
 import { ApplyJobForm } from "@/components/forms/jobs/apply-job-form";
 import { JobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
@@ -318,9 +319,12 @@ const JobDetailPage: React.FC = () => {
                 </Badge>
               )}
             </div>
-            <h1 className="mb-3 font-bold text-2xl text-gray-900 leading-tight sm:mb-4 sm:text-3xl">
-              {job.title}
-            </h1>
+            <div className="mb-3 flex items-start justify-between sm:mb-4">
+              <h1 className="font-bold text-2xl text-gray-900 leading-tight sm:text-3xl">
+                {job.title}
+              </h1>
+              <ShareButton className="ml-4 shrink-0" title={job.title} />
+            </div>
             <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
               <div>
                 <div className="mb-1 font-medium text-gray-700 text-sm">

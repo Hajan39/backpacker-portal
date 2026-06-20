@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
+import { ShareButton } from "@/components/common/share-button";
 import { TravelLogDetailSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -125,18 +126,21 @@ const TravelLogDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              {isOwner && (
-                <Button
-                  onClick={() =>
-                    navigate({
-                      to: "/travel-logs/$logId/edit",
-                      params: { logId },
-                    })
-                  }
-                >
-                  {t("common.edit", "Edit")}
-                </Button>
-              )}
+              <div className="flex items-center gap-2">
+                <ShareButton title={log.title} />
+                {isOwner && (
+                  <Button
+                    onClick={() =>
+                      navigate({
+                        to: "/travel-logs/$logId/edit",
+                        params: { logId },
+                      })
+                    }
+                  >
+                    {t("common.edit", "Edit")}
+                  </Button>
+                )}
+              </div>
             </div>
 
             {/* Content */}
