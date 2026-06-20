@@ -17,6 +17,7 @@ import {
   User,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { UserProfile } from "@/types/user";
 import { ErrorMessage } from "../components/common/error-message";
 import { LoadingSpinner } from "../components/common/loading-spinner";
@@ -26,6 +27,7 @@ const UserPublicProfilePage: React.FC = () => {
   const { uid } = useParams({ from: "/users/$uid" });
   const navigate = useNavigate();
   const { openOrStartConversation } = useMessages();
+  const { t } = useTranslation();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>();
@@ -61,11 +63,11 @@ const UserPublicProfilePage: React.FC = () => {
   const getExperienceLabel = (experience?: string) => {
     switch (experience) {
       case "beginner":
-        return "Beginner";
+        return t("profile.experienceBeginner", "Beginner");
       case "intermediate":
-        return "Intermediate";
+        return t("profile.experienceIntermediate", "Intermediate");
       case "expert":
-        return "Expert";
+        return t("profile.experienceExpert", "Expert");
       default:
         return experience || "—";
     }
@@ -73,7 +75,7 @@ const UserPublicProfilePage: React.FC = () => {
 
   if (loading) {
     return (
-      <PageLayout title="User Profile">
+      <PageLayout title={t("profile.profileInfo", "User Profile")}>
         <div className="flex items-center justify-center py-12">
           <LoadingSpinner size="lg" />
         </div>
@@ -83,7 +85,7 @@ const UserPublicProfilePage: React.FC = () => {
 
   if (error) {
     return (
-      <PageLayout title="User Profile">
+      <PageLayout title={t("profile.profileInfo", "User Profile")}>
         <ErrorMessage message={error} />
       </PageLayout>
     );
@@ -91,14 +93,17 @@ const UserPublicProfilePage: React.FC = () => {
 
   if (!profile) {
     return (
-      <PageLayout title="User Profile">
+      <PageLayout title={t("profile.profileInfo", "User Profile")}>
         <ErrorMessage message="User profile not found" />
       </PageLayout>
     );
   }
 
   return (
-    <PageLayout maxWidth="2xl" title={profile.display_name || "User Profile"}>
+    <PageLayout
+      maxWidth="2xl"
+      title={profile.display_name || t("profile.profileInfo", "User Profile")}
+    >
       <div className="space-y-6">
         {/* Header Card */}
         <Card>
@@ -172,7 +177,9 @@ const UserPublicProfilePage: React.FC = () => {
               <CardHeader className="pb-3">
                 <div className="flex items-center gap-2">
                   <Globe className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-base">Nationality</CardTitle>
+                  <CardTitle className="text-base">
+                    {t("profile.nationality")}
+                  </CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
@@ -187,7 +194,9 @@ const UserPublicProfilePage: React.FC = () => {
               <CardHeader className="pb-3">
                 <div className="flex items-center gap-2">
                   <Award className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-base">Travel Experience</CardTitle>
+                  <CardTitle className="text-base">
+                    {t("profile.travelExperience")}
+                  </CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
@@ -208,7 +217,7 @@ const UserPublicProfilePage: React.FC = () => {
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <Languages className="h-5 w-5 text-primary" />
-                  <CardTitle>Languages</CardTitle>
+                  <CardTitle>{t("profile.languages")}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
@@ -235,7 +244,7 @@ const UserPublicProfilePage: React.FC = () => {
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <Heart className="h-5 w-5 text-primary" />
-                  <CardTitle>Interests</CardTitle>
+                  <CardTitle>{t("profile.interests")}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
@@ -264,7 +273,7 @@ const UserPublicProfilePage: React.FC = () => {
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <Share2 className="h-5 w-5 text-primary" />
-                  <CardTitle>Social Media</CardTitle>
+                  <CardTitle>{t("profile.socialMedia")}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>

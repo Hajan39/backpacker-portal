@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, Eye, MapPin } from "lucide-react";
+import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { CurrencyCode } from "@/utils/currency";
 import type { ListingWithDetails } from "../../types/listings";
@@ -11,6 +11,11 @@ type ListingCardProps = {
   showActions?: boolean;
   onEdit?: (listing: ListingWithDetails) => void;
   onDelete?: (listing: ListingWithDetails) => void;
+  owner?: {
+    name: string;
+    display_name?: string | null;
+    profile_picture?: string | null;
+  } | null;
 };
 
 export function ListingCard({
@@ -18,8 +23,23 @@ export function ListingCard({
   showActions = false,
   onEdit,
   onDelete,
+  owner,
 }: ListingCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const categoryLabels: Record<string, string> = {
+    vehicle: t("marketplace.vehicles", "Vehicles"),
+    camping_gear: "Camping gear",
+    electronics: "Electronics",
+    clothing: "Clothing",
+    tools: "Tools",
+    sports: "Sports",
+    books: "Books",
+    other: t("listings.filters.category", "Other"),
+  };
+  const categoryLabel =
+    categoryLabels[listing.category] ?? listing.category.replace(/_/g, " ");
+
   const primaryImage = listing.photos?.[0];
   const hasImages = listing.photos && listing.photos.length > 0;
   const location = listing.primary_location;
@@ -45,8 +65,11 @@ export function ListingCard({
               src={primaryImage}
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-gray-400">
-              {t("listings.card.noImage")}
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-gray-300">
+              <ImageOff className="h-10 w-10" />
+              <span className="text-gray-400 text-xs">
+                {t("listings.card.noImage")}
+              </span>
             </div>
           )}
           {sale?.is_top && (
@@ -73,7 +96,7 @@ export function ListingCard({
         {/* Category & Condition */}
         <div className="mb-2 flex items-center gap-2">
           <Badge className="capitalize" variant="outline">
-            {listing.category.replace("_", " ")}
+            {categoryLabel}
           </Badge>
           {listing.condition && (
             <Badge className="capitalize" variant="secondary">
@@ -139,9 +162,21 @@ export function ListingCard({
         <div className="mt-2 flex items-center gap-1 text-gray-400 text-xs">
           <Calendar className="h-3 w-3" />
           <span>
-            {new Date(listing.created_at || "").toLocaleDateString("cs-CZ")}
+            {new Date(listing.created_at || "").toLocaleDateString(
+              i18n.language
+            )}
           </span>
         </div>
+
+        {owner && (
+          <div className="mt-2 flex items-center gap-1.5 text-gray-500 text-xs">
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 text-xs">
+              {(owner.display_name || owner.name)?.charAt(0)?.toUpperCase() ||
+                "?"}
+            </div>
+            <span>{owner.display_name || owner.name}</span>
+          </div>
+        )}
 
         {/* Actions */}
         {showActions && (

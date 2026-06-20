@@ -19,7 +19,7 @@ export const JobCard: React.FC<JobCardProps> = ({
   onViewDetails,
   canInteract = true,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const isNewJob = (() => {
     try {
@@ -27,7 +27,7 @@ export const JobCard: React.FC<JobCardProps> = ({
       if (!createdDate) {
         return false;
       }
-      return dayjs().diff(createdDate, "week") < DAYS_IN_WEEK;
+      return dayjs().diff(createdDate, "day") < DAYS_IN_WEEK;
     } catch {
       return false;
     }
@@ -51,6 +51,13 @@ export const JobCard: React.FC<JobCardProps> = ({
       <div className="flex items-start justify-between gap-4">
         {/* Left: Main info */}
         <div className="flex-1">
+          {/* Company avatar */}
+          <div className="mb-2 flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 text-sm">
+              {job.company?.charAt(0)?.toUpperCase() || "?"}
+            </div>
+            <p className="font-medium text-gray-600 text-sm">{job.company}</p>
+          </div>
           <div className="mb-1 flex items-center gap-2">
             <h3 className="font-semibold text-gray-900 text-lg">{job.title}</h3>
             {isNewJob && (
@@ -59,7 +66,6 @@ export const JobCard: React.FC<JobCardProps> = ({
               </span>
             )}
           </div>
-          <p className="mb-2 text-gray-600 text-sm">{job.company}</p>
 
           {/* Key decision factors */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-gray-700 text-sm">
@@ -134,14 +140,16 @@ export const JobCard: React.FC<JobCardProps> = ({
                 className="font-bold text-gray-900 text-xl"
                 currency={job.salary_currency as CurrencyCode}
                 frequency={job.salary_frequency || undefined}
-                locale="cs-CZ"
+                locale={i18n.language}
               />
             ) : (
               <div className="font-bold text-gray-900 text-xl">
                 {job.salary}
               </div>
             )}
-            <div className="text-gray-500 text-xs">{job.category}</div>
+            <div className="text-gray-500 text-xs">
+              {t(`jobs.filters.categories.${job.category}`, job.category)}
+            </div>
           </div>
           <svg
             className="size-5 text-gray-400 transition-transform group-hover:translate-x-1"
