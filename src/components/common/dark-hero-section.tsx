@@ -32,12 +32,12 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
       <div className="absolute inset-0">
         <img
           alt=""
-          className="h-full w-full object-cover opacity-10"
+          className="h-full w-full object-cover opacity-30"
           height={1080}
           src={backgroundImage}
           width={1920}
         />
-        <div className="absolute inset-0 bg-slate-800/95" />
+        <div className="absolute inset-0 bg-slate-800/75" />
       </div>
 
       {/* Animated background icons */}

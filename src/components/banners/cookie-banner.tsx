@@ -128,7 +128,7 @@ const CookieBanner: React.FC = () => {
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-row items-center gap-2">
           <Button className="flex-1" onClick={handleAcceptAll} size="sm">
             {t("gdpr.cookieBanner.acceptAll", "Accept All")}
           </Button>
@@ -140,15 +140,14 @@ const CookieBanner: React.FC = () => {
           >
             {t("gdpr.cookieBanner.acceptEssential", "Essential Only")}
           </Button>
+          <button
+            className="shrink-0 text-primary-600 text-xs hover:text-primary-700 hover:underline"
+            onClick={handleCustomize}
+            type="button"
+          >
+            {t("gdpr.cookieBanner.customize", "Customize")}
+          </button>
         </div>
-        <Button
-          className="mt-2 w-full"
-          onClick={handleCustomize}
-          size="sm"
-          variant="ghost"
-        >
-          {t("gdpr.cookieBanner.customize", "Customize")}
-        </Button>
       </div>
     </div>
   );

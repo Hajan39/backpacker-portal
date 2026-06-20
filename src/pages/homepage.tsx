@@ -177,6 +177,30 @@ const HomePage: React.FC = () => {
       <div className="min-h-screen">
         {/* Hero Section */}
         <DarkHeroSection
+          actions={
+            <div className="flex flex-col gap-3 sm:flex-row">
+              {!currentUser && (
+                <Button
+                  className="transition-all hover:scale-105"
+                  onClick={handleRegister}
+                  size="lg"
+                  variant="amber"
+                >
+                  <UserPlus className="mr-2 h-5 w-5" />
+                  {t("homepage.hero.joinButton")}
+                </Button>
+              )}
+              <Button
+                className="border-white/60 text-white transition-all hover:scale-105 hover:bg-white/20"
+                onClick={handleExploreListings}
+                size="lg"
+                variant="outline"
+              >
+                <Search className="mr-2 h-5 w-5" />
+                {t("homepage.hero.exploreJobs")}
+              </Button>
+            </div>
+          }
           animatedIcons={[
             { Icon: MapIcon, position: "top-10 left-10" },
             {
@@ -200,6 +224,46 @@ const HomePage: React.FC = () => {
           subtitle={t("homepage.hero.subtitle")}
           title={t("homepage.hero.title")}
         />
+
+        {/* Social Proof Stats */}
+        <section className="border-slate-100 border-b bg-white py-6">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto grid max-w-3xl grid-cols-2 gap-6 text-center sm:grid-cols-4">
+              <div>
+                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
+                  500+
+                </div>
+                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
+                  {t("homepage.stats.jobs.label")}
+                </div>
+              </div>
+              <div>
+                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
+                  200+
+                </div>
+                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
+                  {t("homepage.stats.vehicles.label")}
+                </div>
+              </div>
+              <div>
+                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
+                  1k+
+                </div>
+                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
+                  {t("homepage.stats.users.label")}
+                </div>
+              </div>
+              <div>
+                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
+                  50+
+                </div>
+                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
+                  {t("homepage.stats.countries.label")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Quick Navigation Section */}
         <section className="relative overflow-hidden bg-slate-50 py-8">
