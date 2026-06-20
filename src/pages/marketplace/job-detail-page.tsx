@@ -8,7 +8,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { PriceWithFrequency } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
 import { ApplyJobForm } from "@/components/forms/jobs/apply-job-form";
-import { JobsPageSEO } from "@/components/seo/seo-wrapper";
+import { JobDetailSEO, JobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -161,7 +161,11 @@ const JobDetailPage: React.FC = () => {
   }
 
   return (
-    <JobsPageSEO>
+    <JobDetailSEO
+      company={job.company || undefined}
+      description={job.description?.substring(0, 160) || undefined}
+      title={job.title}
+    >
       <PageLayout
         description={job.description || t("jobs.seo.description")}
         title={job.title}
@@ -475,7 +479,7 @@ const JobDetailPage: React.FC = () => {
           </DialogContent>
         </Dialog>
       </PageLayout>
-    </JobsPageSEO>
+    </JobDetailSEO>
   );
 };
 

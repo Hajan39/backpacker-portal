@@ -648,6 +648,30 @@ export const CreateTravelPlanPageSEO: React.FC<{
   </SEOWrapper>
 );
 
+export const JobDetailSEO: React.FC<{
+  children: React.ReactNode;
+  title?: string;
+  description?: string;
+  company?: string;
+}> = ({
+  children,
+  title = "Job Offer",
+  description = "View details of this job opportunity on BackpackerPortal.",
+  company,
+}) => (
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Jobs", url: "/marketplace/jobs" },
+      { name: title, url: "#", isCurrentPage: true },
+    ]}
+    description={description}
+    ogType="job_posting"
+    title={company ? `${title} @ ${company}` : title}
+  >
+    {children}
+  </SEOWrapper>
+);
+
 export const ListingDetailSEO: React.FC<{
   children: React.ReactNode;
   title?: string;
