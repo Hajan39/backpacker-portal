@@ -75,7 +75,16 @@
     "title": "Việc làm"
   },
   "listings": {
-    "title": "Chợ"
+    "title": "Chợ",
+    "categories": {
+      "campingGear": "Đồ cắm trại",
+      "electronics": "Điện tử",
+      "clothing": "Quần áo",
+      "tools": "Công cụ",
+      "sports": "Thể thao",
+      "books": "Sách",
+      "other": "Khác"
+    }
   },
   "messages": {
     "send": "Gửi",

@@ -1327,7 +1327,16 @@
       "sold": "Sold",
       "total": "Total"
     },
-    "title": "Marketplace"
+    "title": "Marketplace",
+    "categories": {
+      "campingGear": "Camping Gear",
+      "electronics": "Electronics",
+      "clothing": "Clothing",
+      "tools": "Tools",
+      "sports": "Sports",
+      "books": "Books",
+      "other": "Other"
+    }
   },
   "location": {
     "backToCountries": "← Back to countries",

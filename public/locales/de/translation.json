@@ -289,7 +289,16 @@
     },
     "submitOffer": "Angebot senden",
     "title": "Marktplatz",
-    "yourOffer": "Dein Angebot"
+    "yourOffer": "Dein Angebot",
+    "categories": {
+      "campingGear": "Campingausrüstung",
+      "electronics": "Elektronik",
+      "clothing": "Kleidung",
+      "tools": "Werkzeug",
+      "sports": "Sport",
+      "books": "Bücher",
+      "other": "Sonstiges"
+    }
   },
   "messages": {
     "conversations": "Konversationen",

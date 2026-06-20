@@ -152,7 +152,16 @@
     "search": {
       "placeholder": "Rechercher des annonces..."
     },
-    "title": "Marché"
+    "title": "Marché",
+    "categories": {
+      "campingGear": "Matériel de camping",
+      "electronics": "Électronique",
+      "clothing": "Vêtements",
+      "tools": "Outils",
+      "sports": "Sports",
+      "books": "Livres",
+      "other": "Autre"
+    }
   },
   "messages": {
     "inputPlaceholder": "Écrire un message...",

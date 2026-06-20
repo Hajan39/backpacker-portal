@@ -397,7 +397,16 @@
       "sold": "Vendido",
       "total": "Total"
     },
-    "title": "Mercado"
+    "title": "Mercado",
+    "categories": {
+      "campingGear": "Equipo de camping",
+      "electronics": "Electrónica",
+      "clothing": "Ropa",
+      "tools": "Herramientas",
+      "sports": "Deportes",
+      "books": "Libros",
+      "other": "Otro"
+    }
   },
   "marketplace": {
     "browse": "Explorar",

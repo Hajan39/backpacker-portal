@@ -75,7 +75,16 @@
     "title": "ตำแหน่งงาน"
   },
   "listings": {
-    "title": "ตลาด"
+    "title": "ตลาด",
+    "categories": {
+      "campingGear": "อุปกรณ์แคมปิ้ง",
+      "electronics": "อิเล็กทรอนิกส์",
+      "clothing": "เสื้อผ้า",
+      "tools": "เครื่องมือ",
+      "sports": "กีฬา",
+      "books": "หนังสือ",
+      "other": "อื่นๆ"
+    }
   },
   "messages": {
     "send": "ส่ง",

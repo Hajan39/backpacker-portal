@@ -90,7 +90,16 @@
     "title": "工作机会"
   },
   "listings": {
-    "title": "市场"
+    "title": "市场",
+    "categories": {
+      "campingGear": "野营装备",
+      "electronics": "电子产品",
+      "clothing": "服装",
+      "tools": "工具",
+      "sports": "运动",
+      "books": "图书",
+      "other": "其他"
+    }
   },
   "messages": {
     "send": "发送",

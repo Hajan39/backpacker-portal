@@ -90,7 +90,16 @@
     "title": "Oferty pracy"
   },
   "listings": {
-    "title": "Rynek"
+    "title": "Rynek",
+    "categories": {
+      "campingGear": "Sprzęt kempingowy",
+      "electronics": "Elektronika",
+      "clothing": "Odzież",
+      "tools": "Narzędzia",
+      "sports": "Sport",
+      "books": "Książki",
+      "other": "Inne"
+    }
   },
   "messages": {
     "send": "Wyślij",

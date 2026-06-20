@@ -76,7 +76,16 @@
     "title": "求人情報"
   },
   "listings": {
-    "title": "マーケット"
+    "title": "マーケット",
+    "categories": {
+      "campingGear": "キャンプ用品",
+      "electronics": "電子機器",
+      "clothing": "衣類",
+      "tools": "工具",
+      "sports": "スポーツ",
+      "books": "本",
+      "other": "その他"
+    }
   },
   "messages": {
     "send": "送信",

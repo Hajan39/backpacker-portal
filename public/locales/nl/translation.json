@@ -75,7 +75,16 @@
     "title": "Vacatures"
   },
   "listings": {
-    "title": "Marktplaats"
+    "title": "Marktplaats",
+    "categories": {
+      "campingGear": "Kampeeruitrusting",
+      "electronics": "Elektronica",
+      "clothing": "Kleding",
+      "tools": "Gereedschap",
+      "sports": "Sport",
+      "books": "Boeken",
+      "other": "Overig"
+    }
   },
   "messages": {
     "send": "Versturen",

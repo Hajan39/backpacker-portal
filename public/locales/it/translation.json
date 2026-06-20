@@ -90,7 +90,16 @@
     "title": "Offerte di lavoro"
   },
   "listings": {
-    "title": "Mercato"
+    "title": "Mercato",
+    "categories": {
+      "campingGear": "Attrezzatura da campeggio",
+      "electronics": "Elettronica",
+      "clothing": "Abbigliamento",
+      "tools": "Attrezzi",
+      "sports": "Sport",
+      "books": "Libri",
+      "other": "Altro"
+    }
   },
   "messages": {
     "send": "Invia",

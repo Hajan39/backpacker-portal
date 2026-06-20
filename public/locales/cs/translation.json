@@ -1518,7 +1518,16 @@
       "sold": "Prodáno",
       "total": "Celkem"
     },
-    "title": "Tržiště"
+    "title": "Tržiště",
+    "categories": {
+      "campingGear": "Kempingové vybavení",
+      "electronics": "Elektronika",
+      "clothing": "Oblečení",
+      "tools": "Nástroje",
+      "sports": "Sport",
+      "books": "Knihy",
+      "other": "Ostatní"
+    }
   },
   "location": {
     "backToCountries": "Zpět na země",

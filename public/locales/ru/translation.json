@@ -90,7 +90,16 @@
     "title": "Вакансии"
   },
   "listings": {
-    "title": "Маркетплейс"
+    "title": "Маркетплейс",
+    "categories": {
+      "campingGear": "Туристическое снаряжение",
+      "electronics": "Электроника",
+      "clothing": "Одежда",
+      "tools": "Инструменты",
+      "sports": "Спорт",
+      "books": "Книги",
+      "other": "Другое"
+    }
   },
   "messages": {
     "send": "Отправить",

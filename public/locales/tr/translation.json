@@ -75,7 +75,16 @@
     "title": "İş İlanları"
   },
   "listings": {
-    "title": "Pazar Yeri"
+    "title": "Pazar Yeri",
+    "categories": {
+      "campingGear": "Kamp Malzemeleri",
+      "electronics": "Elektronik",
+      "clothing": "Giyim",
+      "tools": "Aletler",
+      "sports": "Spor",
+      "books": "Kitaplar",
+      "other": "Diğer"
+    }
   },
   "messages": {
     "send": "Gönder",

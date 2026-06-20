@@ -74,7 +74,16 @@
     "title": "채용 정보"
   },
   "listings": {
-    "title": "마켓"
+    "title": "마켓",
+    "categories": {
+      "campingGear": "캠핑 장비",
+      "electronics": "전자기기",
+      "clothing": "의류",
+      "tools": "도구",
+      "sports": "스포츠",
+      "books": "도서",
+      "other": "기타"
+    }
   },
   "messages": {
     "send": "보내기",
