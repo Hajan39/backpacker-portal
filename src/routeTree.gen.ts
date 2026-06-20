@@ -22,10 +22,10 @@ import { Route as TravelLogsLogIdRouteImport } from './routes/travel-logs/$logId
 import { Route as MeSettingsRouteImport } from './routes/me/settings'
 import { Route as MeProfileRouteImport } from './routes/me/profile'
 import { Route as MeNotificationsRouteImport } from './routes/me/notifications'
-import { Route as MeFavoritesRouteImport } from './routes/me/favorites'
 import { Route as MeMessagesRouteImport } from './routes/me/messages'
 import { Route as MeListingsRouteImport } from './routes/me/listings'
 import { Route as MeJobsRouteImport } from './routes/me/jobs'
+import { Route as MeFavoritesRouteImport } from './routes/me/favorites'
 import { Route as MeApplicationsRouteImport } from './routes/me/applications'
 import { Route as MarketplaceListingsRouteImport } from './routes/marketplace/listings'
 import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
@@ -212,11 +212,6 @@ const MeNotificationsRoute = MeNotificationsRouteImport.update({
   path: '/me/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MeFavoritesRoute = MeFavoritesRouteImport.update({
-  id: '/me/favorites',
-  path: '/me/favorites',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MeMessagesRoute = MeMessagesRouteImport.update({
   id: '/me/messages',
   path: '/me/messages',
@@ -230,6 +225,11 @@ const MeListingsRoute = MeListingsRouteImport.update({
 const MeJobsRoute = MeJobsRouteImport.update({
   id: '/me/jobs',
   path: '/me/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeFavoritesRoute = MeFavoritesRouteImport.update({
+  id: '/me/favorites',
+  path: '/me/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MeApplicationsRoute = MeApplicationsRouteImport.update({
@@ -881,13 +881,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MeNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/me/favorites': {
-      id: '/me/favorites'
-      path: '/me/favorites'
-      fullPath: '/me/favorites'
-      preLoaderRoute: typeof MeFavoritesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/me/messages': {
       id: '/me/messages'
       path: '/me/messages'
@@ -907,6 +900,13 @@ declare module '@tanstack/react-router' {
       path: '/me/jobs'
       fullPath: '/me/jobs'
       preLoaderRoute: typeof MeJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me/favorites': {
+      id: '/me/favorites'
+      path: '/me/favorites'
+      fullPath: '/me/favorites'
+      preLoaderRoute: typeof MeFavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/me/applications': {
