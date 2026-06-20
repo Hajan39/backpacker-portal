@@ -1,6 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { Briefcase } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import { PageLayout } from "@/components/common/page-layout";
@@ -23,9 +24,7 @@ import { useMessages } from "@/contexts/messages/messages-context";
 import { JobsService } from "@/services/jobs/jobs-service";
 import { MessagesService } from "@/services/messages/messages-service";
 import { UserService } from "@/services/user/user-service";
-import type { Application, Job } from "@/types/jobs";
 import type { CreateConversationData } from "@/types/messages";
-import type { UserProfile } from "@/types/user";
 import { canInteract } from "@/utils/auth-utils";
 import type { CurrencyCode } from "@/utils/currency";
 
@@ -47,83 +46,41 @@ const JobDetailPage: React.FC = () => {
   const { openOrStartConversation } = useMessages();
   const { jobId } = useParams({ from: "/marketplace/jobs/$jobId" });
   const navigate = useNavigate();
-  const [job, setJob] = useState<Job | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [authorProfile, setAuthorProfile] = useState<UserProfile | null>(null);
   const [showApplyDialog, setShowApplyDialog] = useState(false);
-  const [existingApplication, setExistingApplication] =
-    useState<Application | null>(null);
-  const [checkingApplication, setCheckingApplication] = useState(false);
   const [messagingLoading, setMessagingLoading] = useState(false);
 
   // Check if user can access job details
   const canAccess = canInteract(currentUser);
 
-  useEffect(() => {
-    const load = async () => {
-      if (!jobId) {
-        return;
-      }
-      try {
-        setLoading(true);
-        const result = await JobsService.getJobById(jobId);
-        setJob(result);
-      } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : t("jobs.error.loadFailed"));
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, [jobId, t]);
+  const {
+    data: job,
+    isLoading: loading,
+    error: jobQueryError,
+  } = useQuery({
+    queryKey: ["job", jobId],
+    queryFn: () => JobsService.getJobById(jobId),
+  });
+  let error: string | null = null;
+  if (jobQueryError) {
+    error =
+      jobQueryError instanceof Error
+        ? jobQueryError.message
+        : t("jobs.error.loadFailed");
+  }
 
-  useEffect(() => {
-    const run = async () => {
-      try {
-        if (job?.author_id) {
-          const p = await UserService.getProfile(job.author_id);
-          setAuthorProfile(p ?? null);
-        } else {
-          setAuthorProfile(null);
-        }
-      } catch {
-        setAuthorProfile(null);
-      }
-    };
-    void run();
-  }, [job?.author_id]);
+  const { data: authorProfile = null } = useQuery({
+    queryKey: ["profile", job?.author_id],
+    queryFn: () => UserService.getProfile(job!.author_id),
+    enabled: !!job?.author_id,
+  });
 
-  // Check if user already applied
-  useEffect(() => {
-    async function checkApplication(): Promise<void> {
-      if (!currentUser) {
-        return;
-      }
-
-      if (!jobId) {
-        return;
-      }
-
-      if (!job || job.author_id === currentUser.id) {
-        return;
-      }
-
-      try {
-        setCheckingApplication(true);
-        const application = await JobsService.getApplicationByJobAndApplicant(
-          jobId,
-          currentUser.id
-        );
-        setExistingApplication(application);
-      } catch {
-        setExistingApplication(null);
-      } finally {
-        setCheckingApplication(false);
-      }
-    }
-    void checkApplication();
-  }, [jobId, currentUser, job]);
+  const { data: existingApplication = null, isLoading: checkingApplication } =
+    useQuery({
+      queryKey: ["job-application", jobId, currentUser?.id],
+      queryFn: () =>
+        JobsService.getApplicationByJobAndApplicant(jobId, currentUser!.id),
+      enabled: !!currentUser && !!job && job.author_id !== currentUser.id,
+    });
 
   const handleApplySuccess = () => {
     setShowApplyDialog(false);

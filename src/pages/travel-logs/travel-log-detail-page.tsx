@@ -1,7 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import { ArrowLeft } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { ShareButton } from "@/components/common/share-button";
@@ -11,40 +11,28 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
-import type { TravelLog } from "@/types/travel-logs";
 
 const TravelLogDetailPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { logId } = useParams({ from: "/travel-logs/$logId" });
-  const [log, setLog] = useState<TravelLog | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const loadLog = async () => {
-      try {
-        const data = await getTravelLogById(logId);
-        if (!data) {
-          setError(t("travelLogs.errors.notFound", "Travel log not found"));
-          return;
-        }
-        setLog(data);
-      } catch (err) {
-        console.error("Error loading travel log:", err);
-        setError(
-          err instanceof Error
-            ? err.message
-            : t("travelLogs.errors.loadFailed", "Failed to load travel log")
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadLog();
-  }, [logId, t]);
+  const {
+    data: log,
+    isLoading: loading,
+    error: queryError,
+  } = useQuery({
+    queryKey: ["travel-log", logId],
+    queryFn: () => getTravelLogById(logId),
+  });
+  let error: string | null = null;
+  if (queryError) {
+    error =
+      queryError instanceof Error
+        ? queryError.message
+        : t("travelLogs.errors.loadFailed", "Failed to load travel log");
+  }
 
   if (loading) {
     return (

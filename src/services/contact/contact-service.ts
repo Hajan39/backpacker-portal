@@ -37,7 +37,10 @@ export const ContactService = {
       throw new Error(`Failed to submit contact form: ${error.message}`);
     }
 
-    // Fire-and-forget email notification (non-fatal)
+    // Fire-and-forget email notification (non-fatal).
+    // A 429 response from the server-side rate limiter is handled silently here —
+    // the contact form submission already succeeded in Supabase, so the email
+    // notification failure is non-fatal from the user's perspective.
     void fetch("/api/send-email", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

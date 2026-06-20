@@ -2,6 +2,8 @@ export const config = {
   runtime: "edge",
 };
 
+import { checkRateLimit, cleanupStore } from "./_rate-limit";
+
 type ContactPayload = {
   type: "contact";
   name: string;
@@ -102,6 +104,27 @@ export default async function handler(req: Request): Promise<Response> {
       status: 400,
       headers: { "Content-Type": "application/json" },
     });
+  }
+
+  // Rate limiting — checked after body parse so we can key on payload.type
+  const ip =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    req.headers.get("x-real-ip") ??
+    "unknown";
+
+  cleanupStore();
+  const { allowed, retryAfter } = checkRateLimit(ip, payload.type ?? "default");
+  if (!allowed) {
+    return new Response(
+      JSON.stringify({ error: "Too many requests. Please try again later." }),
+      {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": String(retryAfter),
+        },
+      }
+    );
   }
 
   try {

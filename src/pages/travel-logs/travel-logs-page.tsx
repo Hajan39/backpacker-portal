@@ -1,6 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { BookOpen, Camera, Heart, Plane, Plus } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelLogsPageSEO } from "@/components/seo/seo-wrapper";
@@ -8,38 +8,27 @@ import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getPublicTravelLogs } from "@/services/travel-logs/travel-logs-service";
-import type { TravelLog } from "@/types/travel-logs";
 
 const TravelLogsPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const [logs, setLogs] = useState<TravelLog[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const loadLogs = async () => {
-      try {
-        const data = await getPublicTravelLogs();
-        setLogs(data);
-      } catch (err) {
-        console.error("Error loading travel logs:", err);
-        setError(
-          err instanceof Error
-            ? err.message
-            : t(
-                "travelLogs.errors.loadListFailed",
-                "Failed to load travel logs"
-              )
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadLogs();
-  }, [t]);
+  const {
+    data: logs = [],
+    isLoading: loading,
+    error: queryError,
+  } = useQuery({
+    queryKey: ["travel-logs-public"],
+    queryFn: () => getPublicTravelLogs(),
+  });
+  let error: string | null = null;
+  if (queryError) {
+    error =
+      queryError instanceof Error
+        ? queryError.message
+        : t("travelLogs.errors.loadListFailed", "Failed to load travel logs");
+  }
 
   return (
     <TravelLogsPageSEO>
