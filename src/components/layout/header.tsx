@@ -24,6 +24,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
+import { GlobalSearch } from "./global-search";
 import LanguageModal from "./language-modal";
 import Navigation from "./navigation";
 import NotificationsBell from "./notifications-bell";
@@ -151,6 +152,9 @@ const Header: React.FC = () => {
             <div className="hidden justify-center md:flex">
               <Navigation />
             </div>
+
+            {/* Global Search - Desktop */}
+            <GlobalSearch className="hidden w-64 md:flex" />
 
             {/* Right: Desktop Notifications, Messages, Auth and Language + Mobile Messages & Menu Button */}
             <div className="flex items-center space-x-3">
