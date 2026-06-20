@@ -5,18 +5,18 @@
 
 /* Tailwind v4 theming: definition of design tokens via @theme */
 @theme {
-  /* Primary (Elegant Slate) */
-  --color-primary-50: #f8fafc;
-  --color-primary-100: #f1f5f9;
-  --color-primary-200: #e2e8f0;
-  --color-primary-300: #cbd5e1;
-  --color-primary-400: #94a3b8;
-  --color-primary-500: #64748b;
-  --color-primary-600: #475569;
-  --color-primary-700: #334155;
-  --color-primary-800: #1e293b;
-  --color-primary-900: #0f172a;
-  --color-primary-950: #020617;
+  /* Primary (Blue) */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
 
   /* Secondary (Amber accent) */
   --color-secondary-50: #fffbeb;
@@ -103,7 +103,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.35 0.02 250); /* slate-800 */
+  --primary: oklch(0.546 0.246 264.376); /* blue-600 = #2563eb */
   --primary-foreground: oklch(0.985 0 0); /* white */
   --secondary: oklch(0.65 0.15 70); /* amber-600 */
   --secondary-foreground: oklch(0.985 0 0); /* white */
@@ -122,7 +122,7 @@
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.35 0.02 250); /* slate-800 */
+  --sidebar-primary: oklch(0.546 0.246 264.376); /* blue-600 */
   --sidebar-primary-foreground: oklch(0.985 0 0); /* white */
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.35 0.02 250); /* slate-800 */

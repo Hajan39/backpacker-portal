@@ -139,7 +139,7 @@ const Header: React.FC = () => {
                   width={32}
                 />
                 <span
-                  className="bg-gradient-to-r from-primary-800 via-primary-700 to-secondary-600 bg-clip-text font-bold text-lg text-transparent sm:text-xl"
+                  className="bg-gradient-to-r from-primary-600 via-primary-700 to-primary-900 bg-clip-text font-bold text-lg text-transparent sm:text-xl"
                   style={{ fontFamily: "'Dancing Script', cursive" }}
                 >
                   {t("brand.name")}

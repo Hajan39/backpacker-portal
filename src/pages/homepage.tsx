@@ -202,7 +202,7 @@ const HomePage: React.FC = () => {
         />
 
         {/* Quick Navigation Section */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 py-8">
+        <section className="relative overflow-hidden bg-slate-50 py-8">
           {/* Decorative background elements */}
           <div className="absolute inset-0 opacity-5">
             <div className="absolute top-0 left-0 h-48 w-48 rounded-full bg-amber-400 blur-3xl" />
@@ -325,7 +325,7 @@ const HomePage: React.FC = () => {
                 <div className="absolute top-16 right-1/4 left-1/4 hidden h-0.5 bg-gradient-to-r from-transparent via-amber-200 to-transparent lg:block" />
 
                 {/* Step 1 */}
-                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
+                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
                   <div className="relative mb-4">
                     {/* Step number badge */}
                     <div className="-top-2 -right-2 absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-lg ring-4 ring-white transition-transform group-hover:scale-110">
@@ -348,7 +348,7 @@ const HomePage: React.FC = () => {
                 </div>
 
                 {/* Step 2 */}
-                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
+                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
                   <div className="relative mb-4">
                     {/* Step number badge */}
                     <div className="-top-2 -right-2 absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-lg ring-4 ring-white transition-transform group-hover:scale-110">
@@ -371,7 +371,7 @@ const HomePage: React.FC = () => {
                 </div>
 
                 {/* Step 3 */}
-                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
+                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
                   <div className="relative mb-4">
                     {/* Step number badge */}
                     <div className="-top-2 -right-2 absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-lg ring-4 ring-white transition-transform group-hover:scale-110">
@@ -394,7 +394,7 @@ const HomePage: React.FC = () => {
                 </div>
 
                 {/* Step 4 */}
-                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
+                <div className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-100 hover:shadow-lg">
                   <div className="relative mb-4">
                     {/* Step number badge */}
                     <div className="-top-2 -right-2 absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 font-bold text-sm text-white shadow-lg ring-4 ring-white transition-transform group-hover:scale-110">
@@ -478,7 +478,7 @@ const HomePage: React.FC = () => {
         />
 
         {/* Final CTA Section */}
-        <section className="relative overflow-hidden bg-linear-to-r from-slate-800 via-slate-700 to-slate-900 py-12">
+        <section className="relative overflow-hidden bg-slate-800 py-12">
           {/* Background image with overlay */}
           <div className="absolute inset-0">
             <img
@@ -488,7 +488,7 @@ const HomePage: React.FC = () => {
               src="/images/backpacker.webp"
               width={1920}
             />
-            <div className="absolute inset-0 bg-linear-to-r from-slate-800/95 via-slate-700/95 to-slate-900/95" />
+            <div className="absolute inset-0 bg-slate-800/95" />
           </div>
 
           <div className="relative z-20 mx-auto max-w-3xl px-4 text-center">

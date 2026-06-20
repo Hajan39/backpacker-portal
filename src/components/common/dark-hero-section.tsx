@@ -27,7 +27,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
   actions,
 }) => {
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-slate-800 via-slate-700 to-slate-900">
+    <section className="relative overflow-hidden bg-slate-800">
       {/* Background image with overlay */}
       <div className="absolute inset-0">
         <img
@@ -37,7 +37,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
           src={backgroundImage}
           width={1920}
         />
-        <div className="absolute inset-0 bg-linear-to-br from-slate-800/95 via-slate-700/95 to-slate-900/95" />
+        <div className="absolute inset-0 bg-slate-800/95" />
       </div>
 
       {/* Animated background icons */}
