@@ -25,4 +25,9 @@ dist-ssr
 
 .tanstack
 playwright-report
-test-resultsscripts/backpackerboard-scraper/.env
+test-results
+
+# Environment files
+.env
+.env.*
+api/.env
