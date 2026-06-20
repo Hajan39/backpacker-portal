@@ -114,30 +114,6 @@ export const MarketplacePageSEO: React.FC<{
   </SEOWrapper>
 );
 
-export const VehiclesPageSEO: React.FC<{
-  children: React.ReactNode;
-  title?: string;
-  description?: string;
-  keywords?: string[];
-}> = ({
-  children,
-  title = "Buy & Sell Travel Vehicles",
-  description = "Find the perfect vehicle for your travels. Buy and sell camper vans, cars, and motorcycles from fellow travelers.",
-  keywords = ["travel vehicles", "camper van", "motorcycle", "car", "buy sell"],
-}) => (
-  <SEOWrapper
-    breadcrumbs={[
-      { name: "Vehicles", url: "/marketplace/vehicles", isCurrentPage: true },
-    ]}
-    description={description}
-    keywords={keywords}
-    ogType="website"
-    title={title}
-  >
-    {children}
-  </SEOWrapper>
-);
-
 export const CommunityPageSEO: React.FC<{
   children: React.ReactNode;
   title?: string;
@@ -472,41 +448,6 @@ export const MyJobsPageSEO: React.FC<{
     breadcrumbs={[
       { name: "Jobs", url: "/marketplace/jobs", isCurrentPage: false },
       { name: "My Jobs", url: "/marketplace/jobs/my", isCurrentPage: true },
-    ]}
-    description={description}
-    keywords={keywords}
-    ogType="website"
-    title={title}
-  >
-    {children}
-  </SEOWrapper>
-);
-
-export const MyVehiclesPageSEO: React.FC<{
-  children: React.ReactNode;
-  title?: string;
-  description?: string;
-  keywords?: string[];
-}> = ({
-  children,
-  title = "My Vehicles",
-  description = "Manage your vehicles on Backpacker Portal. View, edit, and control visibility of your vehicle listings.",
-  keywords = [
-    "my vehicles",
-    "vehicle management",
-    "vehicle listings",
-    "vehicle visibility",
-    "vehicle control",
-  ],
-}) => (
-  <SEOWrapper
-    breadcrumbs={[
-      { name: "Vehicles", url: "/marketplace/vehicles", isCurrentPage: false },
-      {
-        name: "My Vehicles",
-        url: "/marketplace/vehicles/my",
-        isCurrentPage: true,
-      },
     ]}
     description={description}
     keywords={keywords}
