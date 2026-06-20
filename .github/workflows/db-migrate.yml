@@ -10,11 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Resolve DB host to IPv4
+      - name: Force IPv4 for Supabase host
         run: |
           DB_HOST=$(echo "${{ secrets.SUPABASE_DB_URL }}" | sed -E 's|.*@([^:/]+).*|\1|')
-          IPV4=$(dig +short A "$DB_HOST" | grep -Eo '([0-9]{1,3}\.){3}[0-9]{1,3}' | head -1)
-          echo "PGHOSTADDR=$IPV4" >> $GITHUB_ENV
+          IPV4=$(getent ahostsv4 "$DB_HOST" | head -1 | awk '{print $1}')
+          echo "Resolved $DB_HOST -> $IPV4"
+          echo "$IPV4 $DB_HOST" | sudo tee -a /etc/hosts
 
       - name: Apply user_favorites migration
         run: psql "${{ secrets.SUPABASE_DB_URL }}" -f supabase/migrations/20260620000000_user_favorites.sql
