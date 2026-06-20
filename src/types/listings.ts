@@ -53,7 +53,7 @@ export type ListingWithOwner = ListingWithDetails & {
     name: string;
     email: string;
     profile_picture: string | null;
-  };
+  } | null;
 };
 
 export type ListingWithOffers = ListingWithDetails & {

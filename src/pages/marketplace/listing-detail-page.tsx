@@ -432,7 +432,7 @@ const ListingDetailPage: React.FC = () => {
                     params={{ uid: listing.owner_id }}
                     to="/users/$uid"
                   >
-                    {listing.owner.name}
+                    {listing.owner?.name ?? listing.owner_id}
                   </Link>
                 </div>
                 {!isOwner && currentUser && isForSale && (

@@ -175,20 +175,16 @@ export async function getListingWithOwner(
 ): Promise<ListingWithOwner> {
   const listing = await getListingWithDetails(listingId);
 
-  // Fetch owner info
-  const { data: owner, error: ownerError } = await supabase
+  // Fetch owner info (maybeSingle: returns null instead of error when not found)
+  const { data: owner } = await supabase
     .from("users")
     .select("id, name, email, profile_picture")
     .eq("id", listing.owner_id)
-    .single();
-
-  if (ownerError) {
-    throw new Error(`Failed to fetch owner: ${ownerError.message}`);
-  }
+    .maybeSingle();
 
   return {
     ...listing,
-    owner,
+    owner: owner ?? null,
   };
 }
 
