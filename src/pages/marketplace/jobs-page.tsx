@@ -3,7 +3,14 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { JobCard } from "@jobs/job-card";
 import { JobsService } from "@services/jobs/jobs-service";
 import { useNavigate } from "@tanstack/react-router";
-import { Briefcase, DollarSign, MapPin, Users } from "lucide-react";
+import {
+  Briefcase,
+  DollarSign,
+  List,
+  Map as MapIcon,
+  MapPin,
+  Users,
+} from "lucide-react";
 import type React from "react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,6 +22,7 @@ import {
   InfiniteScrollContainer,
   InfiniteScrollList,
 } from "@/components/common/infinite-scroll-container";
+import { JobsMap } from "@/components/jobs/jobs-map";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canInteract } from "@/utils/auth-utils";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
@@ -37,6 +45,7 @@ const JobOffersPageInfinite: React.FC = () => {
   const [appliedQuery, setAppliedQuery] = useState("");
   const [filters, setFilters] = useState<JobFilters>({});
   const [showFilters, setShowFilters] = useState(false);
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
   // Check if user can interact with jobs
   const canInteractWithJobs = canInteract(currentUser);
@@ -266,50 +275,84 @@ const JobOffersPageInfinite: React.FC = () => {
         useHeroMode={true}
         usePageLayout={false}
       >
-        <InfiniteScrollContainer
-          endMessage={
-            <div className="text-center text-gray-500 text-sm">
-              {t("jobs.endOfList", "You've seen all available jobs")}
-            </div>
-          }
-          hasMore={hasNextPage}
-          isFetchingNextPage={isFetchingNextPage}
-          isLoading={isLoading}
-          onLoadMore={loadMore}
-        >
-          {jobs.length > 0 ? (
-            <InfiniteScrollList>
-              {jobs.map((job) => (
-                <JobCard
-                  canInteract={canInteractWithJobs}
-                  job={job}
-                  key={job.id}
-                  onViewDetails={handleJobDetails}
-                />
-              ))}
-            </InfiniteScrollList>
-          ) : (
-            <EmptyState
-              action={
-                currentUser
-                  ? {
-                      label: t(
-                        "jobs.createFirst",
-                        "Create the first job offer"
-                      ),
-                      onClick: handleCreateJob,
-                    }
-                  : undefined
-              }
-              description={t(
-                "jobs.noResults.description",
-                "Try adjusting your filters or check back later"
-              )}
-              icon={Briefcase}
-              title={t("jobs.noResults.title", "No job offers found")}
-            />
-          )}
-        </InfiniteScrollContainer>
+        {/* List / Map toggle */}
+        <div className="mb-4 flex justify-end">
+          <div className="inline-flex overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+            <button
+              className={`flex items-center gap-1.5 px-3 py-1.5 font-medium text-sm transition-colors ${
+                viewMode === "list"
+                  ? "bg-primary-600 text-white"
+                  : "text-gray-600 hover:bg-gray-50"
+              }`}
+              onClick={() => setViewMode("list")}
+              type="button"
+            >
+              <List className="h-4 w-4" />
+              {t("jobs.viewList", "List")}
+            </button>
+            <button
+              className={`flex items-center gap-1.5 border-gray-200 border-l px-3 py-1.5 font-medium text-sm transition-colors ${
+                viewMode === "map"
+                  ? "bg-primary-600 text-white"
+                  : "text-gray-600 hover:bg-gray-50"
+              }`}
+              onClick={() => setViewMode("map")}
+              type="button"
+            >
+              <MapIcon className="h-4 w-4" />
+              {t("jobs.viewMap", "Map")}
+            </button>
+          </div>
+        </div>
+
+        {viewMode === "map" ? (
+          <JobsMap className="mb-8" />
+        ) : (
+          <InfiniteScrollContainer
+            endMessage={
+              <div className="text-center text-gray-500 text-sm">
+                {t("jobs.endOfList", "You've seen all available jobs")}
+              </div>
+            }
+            hasMore={hasNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            isLoading={isLoading}
+            onLoadMore={loadMore}
+          >
+            {jobs.length > 0 ? (
+              <InfiniteScrollList>
+                {jobs.map((job) => (
+                  <JobCard
+                    canInteract={canInteractWithJobs}
+                    job={job}
+                    key={job.id}
+                    onViewDetails={handleJobDetails}
+                  />
+                ))}
+              </InfiniteScrollList>
+            ) : (
+              <EmptyState
+                action={
+                  currentUser
+                    ? {
+                        label: t(
+                          "jobs.createFirst",
+                          "Create the first job offer"
+                        ),
+                        onClick: handleCreateJob,
+                      }
+                    : undefined
+                }
+                description={t(
+                  "jobs.noResults.description",
+                  "Try adjusting your filters or check back later"
+                )}
+                icon={Briefcase}
+                title={t("jobs.noResults.title", "No job offers found")}
+              />
+            )}
+          </InfiniteScrollContainer>
+        )}
       </MainPageLayout>
     </JobsPageSEO>
   );

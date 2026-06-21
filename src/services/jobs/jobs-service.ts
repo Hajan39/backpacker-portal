@@ -1,4 +1,5 @@
 import type { User } from "@supabase/supabase-js";
+import { geocodeLocation } from "@/services/geocoding/geocoding-service";
 import { supabase } from "@/settings/supabase";
 import type {
   Application,
@@ -197,6 +198,17 @@ export const JobsService = {
         throw new Error(`Failed to create job: ${error.message}`);
       }
 
+      // Geocode location in background — failure is non-fatal
+      const coords = await geocodeLocation(jobData.location).catch(() => null);
+      if (coords) {
+        await supabase
+          .from("jobs")
+          .update({ latitude: coords.lat, longitude: coords.lng })
+          .eq("id", data.id);
+        data.latitude = coords.lat;
+        data.longitude = coords.lng;
+      }
+
       return data as Job;
     } catch (error) {
       console.error("Error creating job:", error);
@@ -244,6 +256,11 @@ export const JobsService = {
       }
       if (updateData.location !== undefined) {
         supabaseUpdateData.location = updateData.location;
+        const coords = await geocodeLocation(updateData.location).catch(
+          () => null
+        );
+        supabaseUpdateData.latitude = coords?.lat ?? null;
+        supabaseUpdateData.longitude = coords?.lng ?? null;
       }
       if (updateData.company !== undefined) {
         supabaseUpdateData.company = updateData.company;
@@ -326,6 +343,19 @@ export const JobsService = {
       console.error("Error deleting job:", error);
       throw error;
     }
+  },
+
+  async getJobsForMap(): Promise<Job[]> {
+    const { data, error } = await supabase
+      .from("jobs")
+      .select("*")
+      .not("latitude", "is", null)
+      .not("longitude", "is", null)
+      .order("created_at", { ascending: false });
+    if (error) {
+      throw new Error(`Failed to fetch jobs for map: ${error.message}`);
+    }
+    return data as Job[];
   },
 
   // =====================================================

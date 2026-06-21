@@ -602,7 +602,9 @@ export type Database = {
           description: string;
           duration: string;
           id: string;
+          latitude: number | null;
           location: string;
+          longitude: number | null;
           salary: number;
           salary_amount: number | null;
           salary_currency: string | null;
@@ -620,7 +622,9 @@ export type Database = {
           description: string;
           duration: string;
           id?: string;
+          latitude?: number | null;
           location: string;
+          longitude?: number | null;
           salary: number;
           salary_amount?: number | null;
           salary_currency?: string | null;
@@ -638,7 +642,9 @@ export type Database = {
           description?: string;
           duration?: string;
           id?: string;
+          latitude?: number | null;
           location?: string;
+          longitude?: number | null;
           salary?: number;
           salary_amount?: number | null;
           salary_currency?: string | null;
