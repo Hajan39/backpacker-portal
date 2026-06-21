@@ -612,6 +612,7 @@ export type Database = {
           tags: string[] | null;
           title: string;
           updated_at: string | null;
+          valid_until: string | null;
         };
         Insert: {
           accommodation?: boolean | null;
@@ -632,6 +633,7 @@ export type Database = {
           tags?: string[] | null;
           title: string;
           updated_at?: string | null;
+          valid_until?: string | null;
         };
         Update: {
           accommodation?: boolean | null;
@@ -652,6 +654,7 @@ export type Database = {
           tags?: string[] | null;
           title?: string;
           updated_at?: string | null;
+          valid_until?: string | null;
         };
         Relationships: [
           {
