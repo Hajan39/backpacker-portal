@@ -21,6 +21,20 @@ jobs:
           psql "$DB_URL" -c "CREATE SCHEMA IF NOT EXISTS _migrations;"
           psql "$DB_URL" -c "CREATE TABLE IF NOT EXISTS _migrations.applied (filename text PRIMARY KEY, applied_at timestamptz DEFAULT now());"
 
+          # First run: pre-mark migrations that already exist in the DB
+          # (anything not from this month — the new migrations start with 202606)
+          if [ "$(psql "$DB_URL" -tAc "SELECT COUNT(*) FROM _migrations.applied")" = "0" ]; then
+            echo "Bootstrap: marking pre-existing migrations..."
+            for f in $(ls supabase/migrations/*.sql | sort); do
+              name=$(basename "$f")
+              if [[ ! "$name" =~ ^202606 ]]; then
+                psql "$DB_URL" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name') ON CONFLICT DO NOTHING;"
+                echo "bootstrapped $name"
+              fi
+            done
+          fi
+
+          # Apply any migration not yet recorded
           for f in $(ls supabase/migrations/*.sql | sort); do
             name=$(basename "$f")
             if psql "$DB_URL" -tAc "SELECT 1 FROM _migrations.applied WHERE filename='$name'" | grep -q 1; then
@@ -28,7 +42,7 @@ jobs:
             else
               echo "apply $name"
               psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$f"
-              psql "$DB_URL" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name')"
+              psql "$DB_URL" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name');"
               echo "done  $name"
             fi
           done
