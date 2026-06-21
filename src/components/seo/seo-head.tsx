@@ -1,6 +1,26 @@
 import type React from "react";
 import { useEffect } from "react";
 
+// All languages served by this site
+const SUPPORTED_LANGUAGES = [
+  "cs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pl",
+  "pt",
+  "ru",
+  "th",
+  "tr",
+  "vi",
+  "zh",
+] as const;
+
 export type SEOHeadProps = {
   title: string;
   description: string;
@@ -169,10 +189,37 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       script.textContent = JSON.stringify(structuredData);
     }
 
+    // Hreflang — tell crawlers this page is available in all supported languages.
+    // Since i18n is client-side (no URL prefixes), all variants point to the same URL.
+    const pageUrl = canonicalUrl || window.location.href;
+    const existingHreflangs = document.querySelectorAll(
+      'link[rel="alternate"][hreflang]'
+    );
+    for (const el of existingHreflangs) {
+      el.remove();
+    }
+    for (const lang of SUPPORTED_LANGUAGES) {
+      const link = document.createElement("link");
+      link.setAttribute("rel", "alternate");
+      link.setAttribute("hreflang", lang);
+      link.setAttribute("href", pageUrl);
+      document.head.appendChild(link);
+    }
+    const xDefault = document.createElement("link");
+    xDefault.setAttribute("rel", "alternate");
+    xDefault.setAttribute("hreflang", "x-default");
+    xDefault.setAttribute("href", pageUrl);
+    document.head.appendChild(xDefault);
+
     // Cleanup function
     return () => {
-      // Reset title to default when component unmounts
       document.title = "Backpacker Portal";
+      const hreflangLinks = document.querySelectorAll(
+        'link[rel="alternate"][hreflang]'
+      );
+      for (const el of hreflangLinks) {
+        el.remove();
+      }
     };
   }, [
     fullTitle,

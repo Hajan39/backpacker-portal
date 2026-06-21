@@ -31,13 +31,40 @@ export const OrganizationStructuredData: React.FC = () => {
   );
 };
 
+// Maps our internal duration/employment type values to Google's accepted values.
+// See: https://developers.google.com/search/docs/appearance/structured-data/job-posting
+const EMPLOYMENT_TYPE_MAP: Record<string, string> = {
+  FULL_TIME: "FULL_TIME",
+  PART_TIME: "PART_TIME",
+  permanent: "FULL_TIME",
+  seasonal: "TEMPORARY",
+  contract: "CONTRACTOR",
+  volunteer: "VOLUNTEER",
+  CONTRACTOR: "CONTRACTOR",
+  TEMPORARY: "TEMPORARY",
+  VOLUNTEER: "VOLUNTEER",
+  INTERN: "INTERN",
+};
+
+// Maps salary frequency to Google's QuantitativeValue unitText.
+const SALARY_UNIT_MAP: Record<string, string> = {
+  hourly: "HOUR",
+  daily: "DAY",
+  weekly: "WEEK",
+  monthly: "MONTH",
+  yearly: "YEAR",
+  annual: "YEAR",
+};
+
 // Job Posting Schema.org structured data
 export type JobStructuredDataProps = {
   title: string;
   description: string;
   companyName: string;
   location: string;
-  salary?: string;
+  salaryAmount?: number;
+  salaryCurrency?: string;
+  salaryFrequency?: string;
   employmentType?: string;
   datePosted: string;
   validThrough?: string;
@@ -50,13 +77,18 @@ export const JobStructuredData: React.FC<JobStructuredDataProps> = ({
   description,
   companyName,
   location,
-  salary,
+  salaryAmount,
+  salaryCurrency = "USD",
+  salaryFrequency = "yearly",
   employmentType = "FULL_TIME",
   datePosted,
   validThrough,
   jobLocationType = "ONSITE",
   applicantLocationRequirements,
 }) => {
+  const mappedEmploymentType =
+    EMPLOYMENT_TYPE_MAP[employmentType] ?? "FULL_TIME";
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
@@ -73,14 +105,18 @@ export const JobStructuredData: React.FC<JobStructuredDataProps> = ({
         addressLocality: location,
       },
     },
-    employmentType,
+    employmentType: mappedEmploymentType,
     datePosted,
     jobLocationType,
-    ...(salary && {
+    ...(salaryAmount != null && {
       baseSalary: {
         "@type": "MonetaryAmount",
-        currency: "EUR",
-        value: salary,
+        currency: salaryCurrency,
+        value: {
+          "@type": "QuantitativeValue",
+          value: salaryAmount,
+          unitText: SALARY_UNIT_MAP[salaryFrequency] ?? "YEAR",
+        },
       },
     }),
     ...(validThrough && { validThrough }),

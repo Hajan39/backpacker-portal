@@ -163,8 +163,15 @@ const JobDetailPage: React.FC = () => {
   return (
     <JobDetailSEO
       company={job.company || undefined}
+      datePosted={job.created_at?.split("T")[0] || undefined}
       description={job.description?.substring(0, 160) || undefined}
+      employmentType={job.duration || undefined}
+      location={job.location || undefined}
+      salaryAmount={job.salary_amount ?? undefined}
+      salaryCurrency={job.salary_currency || undefined}
+      salaryFrequency={job.salary_frequency || undefined}
       title={job.title}
+      validThrough={job.valid_until || undefined}
     >
       <PageLayout
         description={job.description || t("jobs.seo.description")}
