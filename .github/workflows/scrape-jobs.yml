@@ -61,6 +61,6 @@ jobs:
           fi
           npx tsx import-jobs.ts $ARGS
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           IMPORT_AUTHOR_ID: ${{ secrets.IMPORT_AUTHOR_ID }}
