@@ -16,25 +16,17 @@ jobs:
 
       - name: Apply pending migrations
         run: |
-          DB_HOST=$(echo "$DB_URL" | sed -E 's|.*@([^:/]+).*|\1|')
-          IPV4=$(getent ahostsv4 "$DB_HOST" 2>/dev/null | awk 'NR==1{print $1}')
-          if [ -z "$IPV4" ]; then
-            IPV4=$(host -t A "$DB_HOST" 2>/dev/null | awk '/has address/{print $NF; exit}')
-          fi
-          echo "Resolved $DB_HOST -> $IPV4"
-          CONN="${DB_URL/@$DB_HOST/@$IPV4}"
-
-          psql "$CONN" -c "CREATE SCHEMA IF NOT EXISTS _migrations;"
-          psql "$CONN" -c "CREATE TABLE IF NOT EXISTS _migrations.applied (filename text PRIMARY KEY, applied_at timestamptz DEFAULT now());"
+          psql "$DB_URL" -c "CREATE SCHEMA IF NOT EXISTS _migrations;"
+          psql "$DB_URL" -c "CREATE TABLE IF NOT EXISTS _migrations.applied (filename text PRIMARY KEY, applied_at timestamptz DEFAULT now());"
 
           for f in $(ls supabase/migrations/*.sql | sort); do
             name=$(basename "$f")
-            if psql "$CONN" -tAc "SELECT 1 FROM _migrations.applied WHERE filename='$name'" | grep -q 1; then
+            if psql "$DB_URL" -tAc "SELECT 1 FROM _migrations.applied WHERE filename='$name'" | grep -q 1; then
               echo "skip  $name"
             else
               echo "apply $name"
-              psql "$CONN" -v ON_ERROR_STOP=1 -f "$f"
-              psql "$CONN" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name')"
+              psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$f"
+              psql "$DB_URL" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name')"
               echo "done  $name"
             fi
           done
