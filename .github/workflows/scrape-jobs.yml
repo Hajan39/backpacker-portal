@@ -103,3 +103,6 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
           npx tsx import-all.ts $ARGS
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}

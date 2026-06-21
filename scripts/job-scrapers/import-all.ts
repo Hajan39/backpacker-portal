@@ -1,3 +1,5 @@
+import { fetchAdzunaJobs } from "./api/adzuna.ts";
+import { fetchRemoteOKJobs } from "./api/remoteok.ts";
 import { importJobs, validateEnv } from "./importer.ts";
 import { GenericJobScraper } from "./scraper.ts";
 import { SITES } from "./sites.ts";
@@ -121,6 +123,24 @@ async function main() {
   for (const site of sitesToRun) {
     const result = await runSite(site.source, maxJobs, dryRun);
     results.push(result);
+  }
+
+  // API sources (no browser needed)
+  const skipSites = sites.length > 0;
+  if (!skipSites || sites.includes("adzuna")) {
+    console.log(`\n${"═".repeat(50)}`);
+    console.log("🌐 Adzuna API");
+    console.log("═".repeat(50));
+    const adzunaJobs = await fetchAdzunaJobs(maxJobs);
+    results.push(await importJobs(adzunaJobs, "adzuna", dryRun));
+  }
+
+  if (!skipSites || sites.includes("remoteok")) {
+    console.log(`\n${"═".repeat(50)}`);
+    console.log("💻 RemoteOK API");
+    console.log("═".repeat(50));
+    const remoteOKJobs = await fetchRemoteOKJobs();
+    results.push(await importJobs(remoteOKJobs, "remoteok", dryRun));
   }
 
   // Summary
