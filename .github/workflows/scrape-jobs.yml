@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       max_jobs:
-        description: "Max jobs to import (default: 50)"
+        description: "Max jobs to import per site (default: 50)"
         required: false
         default: "50"
       dry_run:
@@ -15,9 +15,15 @@ on:
         required: false
         default: false
 
+# Shared env for all jobs
+env:
+  SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
+  IMPORT_AUTHOR_ID: ${{ secrets.IMPORT_AUTHOR_ID }}
+  SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
 jobs:
-  scrape:
-    name: Import jobs from BackpackerBoard
+  scrape-backpackerboard:
+    name: BackpackerBoard (NZ)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -53,14 +59,47 @@ jobs:
       - name: Run import
         run: |
           ARGS=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            ARGS="$ARGS --dry-run"
-          fi
-          if [ -n "${{ inputs.max_jobs }}" ]; then
-            ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"
-          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
           npx tsx import-jobs.ts $ARGS
-        env:
-          SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          IMPORT_AUTHOR_ID: ${{ secrets.IMPORT_AUTHOR_ID }}
+
+  scrape-worldwide:
+    name: CoolWorks + SeasonWorkers
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/job-scrapers
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: scripts/job-scrapers/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ hashFiles('scripts/job-scrapers/package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium --with-deps
+
+      - name: Install Playwright system deps (cached run)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Run import
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
+          npx tsx import-all.ts $ARGS

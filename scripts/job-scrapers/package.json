@@ -1,0 +1,22 @@
+{
+  "name": "job-scrapers",
+  "version": "1.0.0",
+  "description": "Multi-site job scraper for traveler job boards",
+  "type": "module",
+  "scripts": {
+    "import": "npx tsx import-all.ts",
+    "import:dry": "npx tsx import-all.ts --dry-run",
+    "import:test": "npx tsx import-all.ts --dry-run --max-jobs=5",
+    "import:coolworks": "npx tsx import-all.ts --sites=coolworks",
+    "import:seasonworkers": "npx tsx import-all.ts --sites=seasonworkers"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.76.1",
+    "playwright": "^1.56.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.9.3"
+  }
+}
