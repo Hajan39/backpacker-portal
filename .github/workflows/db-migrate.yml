@@ -16,6 +16,8 @@ jobs:
 
       - name: Apply pending migrations
         run: |
+          DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
+
           psql "$DB_URL" -c "CREATE SCHEMA IF NOT EXISTS _migrations;"
           psql "$DB_URL" -c "CREATE TABLE IF NOT EXISTS _migrations.applied (filename text PRIMARY KEY, applied_at timestamptz DEFAULT now());"
 
