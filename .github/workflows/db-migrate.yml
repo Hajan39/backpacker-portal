@@ -16,33 +16,23 @@ jobs:
 
       - name: Apply pending migrations
         run: |
-          # GitHub Actions runners can't reach Supabase over IPv6.
-          # Substitute the hostname with its IPv4 address in the URL so psql
-          # connects directly to the IP (PGSSLMODE=require skips cert hostname check).
           DB_HOST=$(echo "$DB_URL" | sed -E 's|.*@([^:/]+).*|\1|')
           IPV4=$(getent ahostsv4 "$DB_HOST" 2>/dev/null | awk 'NR==1{print $1}')
           if [ -z "$IPV4" ]; then
             IPV4=$(host -t A "$DB_HOST" 2>/dev/null | awk '/has address/{print $NF; exit}')
           fi
-          echo "Resolved $DB_HOST → $IPV4"
+          echo "Resolved $DB_HOST -> $IPV4"
           CONN="${DB_URL/@$DB_HOST/@$IPV4}"
 
-          # Create a lightweight migration-tracking table on first run.
-          psql "$CONN" <<'SQL'
-            CREATE SCHEMA IF NOT EXISTS _migrations;
-            CREATE TABLE IF NOT EXISTS _migrations.applied (
-              filename  text        PRIMARY KEY,
-              applied_at timestamptz DEFAULT now()
-            );
-SQL
+          psql "$CONN" -c "CREATE SCHEMA IF NOT EXISTS _migrations;"
+          psql "$CONN" -c "CREATE TABLE IF NOT EXISTS _migrations.applied (filename text PRIMARY KEY, applied_at timestamptz DEFAULT now());"
 
-          # Walk migrations in filename order; skip already-applied ones.
           for f in $(ls supabase/migrations/*.sql | sort); do
             name=$(basename "$f")
             if psql "$CONN" -tAc "SELECT 1 FROM _migrations.applied WHERE filename='$name'" | grep -q 1; then
               echo "skip  $name"
             else
-              echo "apply $name ..."
+              echo "apply $name"
               psql "$CONN" -v ON_ERROR_STOP=1 -f "$f"
               psql "$CONN" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name')"
               echo "done  $name"
