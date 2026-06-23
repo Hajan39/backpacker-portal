@@ -15,7 +15,6 @@ on:
         required: false
         default: false
 
-# Shared env for all jobs
 env:
   SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
   IMPORT_AUTHOR_ID: ${{ secrets.IMPORT_AUTHOR_ID }}
@@ -46,7 +45,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ hashFiles('scripts/backpackerboard-scraper/package-lock.json') }}
+          key: playwright-chromium-backpackerboard-${{ hashFiles('scripts/backpackerboard-scraper/package-lock.json') }}
 
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
@@ -63,8 +62,8 @@ jobs:
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
           npx tsx import-jobs.ts $ARGS
 
-  scrape-worldwide:
-    name: CoolWorks + SeasonWorkers
+  scrape-coolworks:
+    name: CoolWorks
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -87,7 +86,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ hashFiles('scripts/job-scrapers/package-lock.json') }}
+          key: playwright-chromium-job-scrapers-${{ hashFiles('scripts/job-scrapers/package-lock.json') }}
 
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
@@ -99,10 +98,226 @@ jobs:
 
       - name: Run import
         run: |
-          ARGS=""
+          ARGS="--sites=coolworks"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
+          npx tsx import-all.ts $ARGS
+
+  scrape-seasonworkers:
+    name: SeasonWorkers
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/job-scrapers
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: scripts/job-scrapers/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-job-scrapers-${{ hashFiles('scripts/job-scrapers/package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium --with-deps
+
+      - name: Install Playwright system deps (cached run)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Run import
+        run: |
+          ARGS="--sites=seasonworkers"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
+          npx tsx import-all.ts $ARGS
+
+  scrape-anyworkanywhere:
+    name: Anywork Anywhere
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/job-scrapers
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: scripts/job-scrapers/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-job-scrapers-${{ hashFiles('scripts/job-scrapers/package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium --with-deps
+
+      - name: Install Playwright system deps (cached run)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Run import
+        run: |
+          ARGS="--sites=anyworkanywhere"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
+          npx tsx import-all.ts $ARGS
+
+  scrape-eslcafe:
+    name: "Dave's ESL Cafe"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/job-scrapers
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: scripts/job-scrapers/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-job-scrapers-${{ hashFiles('scripts/job-scrapers/package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium --with-deps
+
+      - name: Install Playwright system deps (cached run)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Run import
+        run: |
+          ARGS="--sites=eslcafe"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
+          npx tsx import-all.ts $ARGS
+
+  scrape-backdoorjobs:
+    name: Backdoor Jobs
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/job-scrapers
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: scripts/job-scrapers/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-job-scrapers-${{ hashFiles('scripts/job-scrapers/package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium --with-deps
+
+      - name: Install Playwright system deps (cached run)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Run import
+        run: |
+          ARGS="--sites=backdoorjobs"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
+          npx tsx import-all.ts $ARGS
+
+  scrape-adzuna:
+    name: Adzuna API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/job-scrapers
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: scripts/job-scrapers/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run import
+        run: |
+          ARGS="--sites=adzuna"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
           npx tsx import-all.ts $ARGS
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+
+  scrape-remoteok:
+    name: RemoteOK API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/job-scrapers
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: scripts/job-scrapers/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run import
+        run: |
+          ARGS="--sites=remoteok"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
+          npx tsx import-all.ts $ARGS
