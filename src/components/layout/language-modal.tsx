@@ -204,12 +204,12 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
       <div
         aria-labelledby="language-modal-title"
         aria-modal="true"
-        className="w-full max-w-2xl rounded-lg bg-white p-6 shadow-xl"
+        className="flex w-full max-w-2xl flex-col rounded-lg bg-white shadow-xl"
         ref={modalRef}
         role="dialog"
       >
         {/* Header */}
-        <div className="mb-6 flex items-center justify-between">
+        <div className="flex shrink-0 items-center justify-between p-6 pb-4">
           <h2
             className="font-semibold text-gray-900 text-xl"
             id="language-modal-title"
@@ -227,42 +227,44 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
           </Button>
         </div>
 
-        {/* Language Grid */}
-        <div className={`grid gap-4 ${getGridClass()}`}>
-          {languages.map((language) => (
-            <button
-              aria-pressed={currentLanguage === language.code}
-              className={`group flex items-center space-x-3 rounded-lg border p-4 text-left transition-all hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                currentLanguage === language.code
-                  ? "border-primary-500 bg-primary-50"
-                  : "border-gray-200 bg-white"
-              }`}
-              key={language.code}
-              onClick={() => handleLanguageSelect(language.code)}
-              type="button"
-            >
-              <span
-                aria-label={`${language.name} flag`}
-                className="text-2xl"
-                role="img"
+        {/* Language Grid — scrollable */}
+        <div className="max-h-[60vh] overflow-y-auto px-6">
+          <div className={`grid gap-4 pb-2 ${getGridClass()}`}>
+            {languages.map((language) => (
+              <button
+                aria-pressed={currentLanguage === language.code}
+                className={`group flex items-center space-x-3 rounded-lg border p-4 text-left transition-all hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                  currentLanguage === language.code
+                    ? "border-primary-500 bg-primary-50"
+                    : "border-gray-200 bg-white"
+                }`}
+                key={language.code}
+                onClick={() => handleLanguageSelect(language.code)}
+                type="button"
               >
-                {language.flag}
-              </span>
-              <div className="flex-1">
-                <div className="font-medium text-gray-900">
-                  {language.nativeName}
+                <span
+                  aria-label={`${language.name} flag`}
+                  className="text-2xl"
+                  role="img"
+                >
+                  {language.flag}
+                </span>
+                <div className="flex-1">
+                  <div className="font-medium text-gray-900">
+                    {language.nativeName}
+                  </div>
+                  <div className="text-gray-500 text-sm">{language.name}</div>
                 </div>
-                <div className="text-gray-500 text-sm">{language.name}</div>
-              </div>
-              {currentLanguage === language.code && (
-                <div className="h-2 w-2 rounded-full bg-primary-500" />
-              )}
-            </button>
-          ))}
+                {currentLanguage === language.code && (
+                  <div className="h-2 w-2 rounded-full bg-primary-500" />
+                )}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Footer */}
-        <div className="mt-6 flex justify-end">
+        <div className="flex shrink-0 justify-end p-6 pt-4">
           <Button onClick={onClose} variant="outline">
             {t("common.cancel", "Cancel")}
           </Button>
