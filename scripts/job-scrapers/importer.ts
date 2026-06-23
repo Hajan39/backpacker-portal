@@ -1,5 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
+import ws from "ws";
 import type { ImportResult, ScrapedJob } from "./types.ts";
+
+// Polyfill WebSocket for Node < 22 (required by @supabase/realtime-js)
+if (!globalThis.WebSocket) {
+  // @ts-expect-error — ws satisfies the WebSocket interface at runtime
+  globalThis.WebSocket = ws;
+}
 
 const SUPABASE_URL = process.env.SUPABASE_URL ?? "";
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";

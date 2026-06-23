@@ -31,7 +31,8 @@
       "recommended": true,
       "nursery": {
         "useMaxParams": "off",
-        "noIncrementDecrement": "off"
+        "noIncrementDecrement": "off",
+        "noShadow": "off"
       },
       "suspicious": {
         "noConsole": "off",
