@@ -211,6 +211,10 @@ export const UserService = {
         .single();
 
       if (error) {
+        // PGRST116 = no rows found — profile doesn't exist, not a real error
+        if (error.code === "PGRST116") {
+          return null;
+        }
         console.error("Error fetching public profile by user ID:", error);
         throw new Error(
           `Failed to fetch public profile by user ID: ${error.message}`
@@ -219,7 +223,6 @@ export const UserService = {
 
       return profile as UserProfile;
     } catch (error) {
-      // If it's a network error, provide more context
       if (
         error instanceof TypeError &&
         error.message.includes("Failed to fetch")
