@@ -4,6 +4,7 @@ import { Breadcrumbs } from "./breadcrumbs";
 import type { SEOHeadProps } from "./seo-head";
 import { SEOHead } from "./seo-head";
 import {
+  JobStructuredData,
   OrganizationStructuredData,
   WebsiteStructuredData,
 } from "./structured-data";
@@ -653,11 +654,25 @@ export const JobDetailSEO: React.FC<{
   title?: string;
   description?: string;
   company?: string;
+  location?: string;
+  salaryAmount?: number;
+  salaryCurrency?: string;
+  salaryFrequency?: string;
+  employmentType?: string;
+  datePosted?: string;
+  validThrough?: string;
 }> = ({
   children,
   title = "Job Offer",
   description = "View details of this job opportunity on BackpackerPortal.",
   company,
+  location,
+  salaryAmount,
+  salaryCurrency,
+  salaryFrequency,
+  employmentType,
+  datePosted,
+  validThrough,
 }) => (
   <SEOWrapper
     breadcrumbs={[
@@ -668,6 +683,18 @@ export const JobDetailSEO: React.FC<{
     ogType="job_posting"
     title={company ? `${title} @ ${company}` : title}
   >
+    <JobStructuredData
+      companyName={company ?? "Unknown"}
+      datePosted={datePosted ?? new Date().toISOString().split("T")[0]}
+      description={description}
+      employmentType={employmentType}
+      location={location ?? "Worldwide"}
+      salaryAmount={salaryAmount}
+      salaryCurrency={salaryCurrency}
+      salaryFrequency={salaryFrequency}
+      title={title}
+      validThrough={validThrough}
+    />
     {children}
   </SEOWrapper>
 );

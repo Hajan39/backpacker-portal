@@ -30,9 +30,9 @@
     "rules": {
       "recommended": true,
       "nursery": {
-        "noShadow": "off",
         "useMaxParams": "off",
-        "noIncrementDecrement": "off"
+        "noIncrementDecrement": "off",
+        "noShadow": "off"
       },
       "suspicious": {
         "noConsole": "off",
