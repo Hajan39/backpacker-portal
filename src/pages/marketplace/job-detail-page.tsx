@@ -180,7 +180,7 @@ const JobDetailPage: React.FC = () => {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {/* Mobile Sticky Action Buttons */}
           <div className="fixed right-4 bottom-4 left-4 z-50 md:hidden">
-            <div className="flex gap-3 rounded-lg border bg-white p-4 shadow-lg">
+            <div className="flex flex-wrap gap-3 rounded-lg border bg-white p-4 shadow-lg">
               {currentUser && currentUser.id !== job.author_id && (
                 <>
                   {existingApplication ? (
@@ -288,7 +288,7 @@ const JobDetailPage: React.FC = () => {
               )}
             </div>
             <div className="mb-3 flex items-start justify-between sm:mb-4">
-              <h1 className="font-bold text-2xl text-gray-900 leading-tight sm:text-3xl">
+              <h1 className="min-w-0 flex-1 font-bold text-2xl text-gray-900 leading-tight sm:text-3xl">
                 {job.title}
               </h1>
               <ShareButton className="ml-4 shrink-0" title={job.title} />

@@ -134,13 +134,15 @@ const UserPublicProfilePage: React.FC = () => {
                 {/* Profile Info */}
                 <div className="flex-1">
                   <div className="mb-4">
-                    <h1 className="mb-2 font-bold text-2xl text-gray-900">
+                    <h1 className="mb-2 break-all font-bold text-2xl text-gray-900">
                       {profile.display_name || profile.email}
                     </h1>
                     {profile.location && (
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <MapPin className="h-4 w-4" />
-                        <span>{profile.location}</span>
+                        <MapPin className="h-4 w-4 shrink-0" />
+                        <span className="min-w-0 truncate">
+                          {profile.location}
+                        </span>
                       </div>
                     )}
                   </div>
@@ -153,7 +155,7 @@ const UserPublicProfilePage: React.FC = () => {
 
                   {/* Action Button */}
                   <Button
-                    className="flex items-center gap-2"
+                    className="flex w-full items-center gap-2 sm:w-auto"
                     onClick={() => {
                       void openOrStartConversation({
                         type: "USER",
@@ -291,7 +293,7 @@ const UserPublicProfilePage: React.FC = () => {
                         target="_blank"
                       >
                         <Instagram className="h-5 w-5" />
-                        <span className="font-medium">
+                        <span className="max-w-[180px] truncate font-medium">
                           @
                           {profile.profile_data.social_media.instagram.replace(
                             "@",

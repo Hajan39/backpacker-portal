@@ -210,10 +210,10 @@ const ListingDetailPage: React.FC = () => {
             )}
           </div>
 
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             {/* Header */}
             <div className="mb-6 flex items-start justify-between">
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <h1 className="mb-3 font-bold text-3xl text-gray-900">
                   {listing.title}
                 </h1>
@@ -319,7 +319,7 @@ const ListingDetailPage: React.FC = () => {
                 <h3 className="mb-3 font-semibold text-lg">
                   {t("listings.detail.vehicleDetails")}
                 </h3>
-                <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                   <div>
                     <span className="text-gray-500 text-sm">
                       {t("listings.detail.make")}
@@ -426,7 +426,7 @@ const ListingDetailPage: React.FC = () => {
 
             {/* Seller Info & Actions */}
             <div className="border-t pt-6">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="mb-2 font-semibold text-lg">
                     {t("listings.detail.seller")}
@@ -564,7 +564,7 @@ const ListingDetailPage: React.FC = () => {
                     )}
                     {!myOffer && (
                       <Button
-                        className="flex items-center gap-2"
+                        className="flex w-full items-center gap-2 sm:w-auto"
                         onClick={() => setShowOfferDialog(true)}
                         variant="default"
                       >
@@ -574,7 +574,7 @@ const ListingDetailPage: React.FC = () => {
                     )}
 
                     <Button
-                      className="flex items-center gap-2"
+                      className="flex w-full items-center gap-2 sm:w-auto"
                       disabled={contactingLoading}
                       loading={contactingLoading}
                       onClick={handleContactSeller}
