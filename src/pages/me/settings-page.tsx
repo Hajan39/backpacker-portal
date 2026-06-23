@@ -12,6 +12,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Toggle } from "@/components/ui/toggle";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { showError, showSuccess } from "@/utils/toast";
 
@@ -227,16 +228,11 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                    <input
-                      checked={cookies.essential}
-                      className="peer sr-only"
-                      disabled
-                      onChange={() => handleCookieChange("essential")}
-                      type="checkbox"
-                    />
-                    <div className="peer h-6 w-11 rounded-full bg-gray-400 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                  </label>
+                  <Toggle
+                    checked={cookies.essential}
+                    disabled
+                    onChange={() => handleCookieChange("essential")}
+                  />
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -251,15 +247,10 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                    <input
-                      checked={cookies.functional}
-                      className="peer sr-only"
-                      onChange={() => handleCookieChange("functional")}
-                      type="checkbox"
-                    />
-                    <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                  </label>
+                  <Toggle
+                    checked={cookies.functional}
+                    onChange={() => handleCookieChange("functional")}
+                  />
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -274,15 +265,10 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                    <input
-                      checked={cookies.analytics}
-                      className="peer sr-only"
-                      onChange={() => handleCookieChange("analytics")}
-                      type="checkbox"
-                    />
-                    <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                  </label>
+                  <Toggle
+                    checked={cookies.analytics}
+                    onChange={() => handleCookieChange("analytics")}
+                  />
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -297,15 +283,10 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                    <input
-                      checked={cookies.marketing}
-                      className="peer sr-only"
-                      onChange={() => handleCookieChange("marketing")}
-                      type="checkbox"
-                    />
-                    <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                  </label>
+                  <Toggle
+                    checked={cookies.marketing}
+                    onChange={() => handleCookieChange("marketing")}
+                  />
                 </div>
               </CardContent>
             </Card>
@@ -334,15 +315,10 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                      <input
-                        checked={notifications.email}
-                        className="peer sr-only"
-                        onChange={() => handleNotificationChange("email")}
-                        type="checkbox"
-                      />
-                      <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                    </label>
+                    <Toggle
+                      checked={notifications.email}
+                      onChange={() => handleNotificationChange("email")}
+                    />
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -357,15 +333,10 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                      <input
-                        checked={notifications.push}
-                        className="peer sr-only"
-                        onChange={() => handleNotificationChange("push")}
-                        type="checkbox"
-                      />
-                      <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                    </label>
+                    <Toggle
+                      checked={notifications.push}
+                      onChange={() => handleNotificationChange("push")}
+                    />
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -383,15 +354,10 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                      <input
-                        checked={notifications.marketing}
-                        className="peer sr-only"
-                        onChange={() => handleNotificationChange("marketing")}
-                        type="checkbox"
-                      />
-                      <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                    </label>
+                    <Toggle
+                      checked={notifications.marketing}
+                      onChange={() => handleNotificationChange("marketing")}
+                    />
                   </div>
                 </CardContent>
               </Card>
@@ -451,17 +417,12 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                      <input
-                        checked={privacy.showEmail}
-                        className="peer sr-only"
-                        onChange={() =>
-                          handlePrivacyChange("showEmail", !privacy.showEmail)
-                        }
-                        type="checkbox"
-                      />
-                      <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                    </label>
+                    <Toggle
+                      checked={privacy.showEmail}
+                      onChange={() =>
+                        handlePrivacyChange("showEmail", !privacy.showEmail)
+                      }
+                    />
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -476,20 +437,15 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <label className="relative inline-flex cursor-pointer touch-manipulation items-center p-2">
-                      <input
-                        checked={privacy.showLocation}
-                        className="peer sr-only"
-                        onChange={() =>
-                          handlePrivacyChange(
-                            "showLocation",
-                            !privacy.showLocation
-                          )
-                        }
-                        type="checkbox"
-                      />
-                      <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300" />
-                    </label>
+                    <Toggle
+                      checked={privacy.showLocation}
+                      onChange={() =>
+                        handlePrivacyChange(
+                          "showLocation",
+                          !privacy.showLocation
+                        )
+                      }
+                    />
                   </div>
                 </CardContent>
               </Card>
