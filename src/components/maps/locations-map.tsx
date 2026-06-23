@@ -130,7 +130,7 @@ export function LocationsMap({
   return (
     <div
       className={`overflow-hidden rounded-lg border ${className}`}
-      style={{ height }}
+      style={{ height, isolation: "isolate" }}
     >
       <MapContainer
         center={center}
