@@ -51,16 +51,20 @@ export const JobCard: React.FC<JobCardProps> = ({
     >
       <div className="flex items-start justify-between gap-4">
         {/* Left: Main info */}
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           {/* Company avatar */}
           <div className="mb-2 flex items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 text-sm">
               {job.company?.charAt(0)?.toUpperCase() || "?"}
             </div>
-            <p className="font-medium text-gray-600 text-sm">{job.company}</p>
+            <p className="truncate font-medium text-gray-600 text-sm">
+              {job.company}
+            </p>
           </div>
           <div className="mb-1 flex items-center gap-2">
-            <h3 className="font-semibold text-gray-900 text-lg">{job.title}</h3>
+            <h3 className="line-clamp-2 font-semibold text-gray-900 text-lg">
+              {job.title}
+            </h3>
             {isNewJob && (
               <span className="rounded bg-primary-600 px-1.5 py-0.5 font-medium text-white text-xs">
                 {t("jobs.badge.new", "NEW")}
