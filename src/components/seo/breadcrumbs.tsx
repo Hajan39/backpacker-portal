@@ -36,7 +36,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
   return (
     <div
-      className={`absolute top-16 left-0 z-50 bg-white/80 px-4 py-2 backdrop-blur-sm ${className}`}
+      className={`absolute top-16 left-0 z-50 hidden bg-white/80 px-4 py-2 backdrop-blur-sm sm:block ${className}`}
     >
       <nav
         aria-label={t("ui.navigation.breadcrumb", "Breadcrumb")}
