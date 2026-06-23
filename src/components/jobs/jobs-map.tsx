@@ -159,7 +159,7 @@ export const JobsMap: React.FC<JobsMapProps> = ({ className = "" }) => {
   return (
     <div
       className={`overflow-hidden rounded-xl border border-gray-200 shadow-sm ${className}`}
-      style={{ minHeight: 480 }}
+      style={{ minHeight: 480, isolation: "isolate" }}
     >
       <div ref={containerRef} style={{ height: 480, width: "100%" }} />
     </div>
