@@ -73,7 +73,7 @@ export const MobileBottomNav: React.FC = () => {
 
   return (
     <nav className="mobile-bottom-nav fixed right-0 bottom-0 left-0 z-50 border-gray-200 border-t bg-white shadow-lg lg:hidden">
-      <div className="flex items-center justify-around px-2 py-2">
+      <div className="flex items-center justify-around px-2 py-1">
         {/* All Navigation Items */}
         {allNavItems.map((item) => {
           const Icon = item.icon;
@@ -83,7 +83,7 @@ export const MobileBottomNav: React.FC = () => {
 
           return (
             <Link
-              className={`relative flex min-h-[56px] min-w-[56px] touch-manipulation flex-col items-center justify-center rounded-lg p-2 transition-colors ${
+              className={`relative flex min-h-[48px] min-w-[48px] touch-manipulation flex-col items-center justify-center rounded-lg p-1.5 transition-colors ${
                 active
                   ? "bg-primary-100 text-primary-700"
                   : "text-gray-600 hover:bg-gray-50 hover:text-primary-600"
