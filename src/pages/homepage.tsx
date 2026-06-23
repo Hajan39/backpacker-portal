@@ -191,10 +191,10 @@ const HomePage: React.FC = () => {
                 </Button>
               )}
               <Button
-                className="border-white/60 text-white transition-all hover:scale-105 hover:bg-white/20"
+                className="transition-all hover:scale-105"
                 onClick={handleExploreListings}
                 size="lg"
-                variant="outline"
+                variant="transparent"
               >
                 <Search className="mr-2 h-5 w-5" />
                 {t("homepage.hero.exploreJobs")}
