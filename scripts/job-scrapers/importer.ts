@@ -62,7 +62,9 @@ async function createJob(job: ScrapedJob): Promise<string | null> {
       category: job.category,
       duration: job.duration,
       accommodation: job.accommodation,
-      salary: job.salaryAmount ?? 0,
+      salary: Number.isFinite(job.salaryAmount)
+        ? (job.salaryAmount as number)
+        : 0,
       salary_amount: job.salaryAmount,
       salary_currency: job.salaryCurrency,
       salary_frequency: job.salaryFrequency,

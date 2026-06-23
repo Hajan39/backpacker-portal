@@ -40,14 +40,23 @@ export const SITES: SiteConfig[] = [
   {
     source: "eslcafe",
     name: "Dave's ESL Cafe",
-    listingUrl: "https://www.eslcafe.com/jobs/",
-    jobLinkPatterns: ["/jobs/", "/job-listings/"],
+    // listingUrl is one category page; seedUrls covers the other main regions
+    listingUrl: "https://www.eslcafe.com/jobs/korea/",
+    seedUrls: [
+      "https://www.eslcafe.com/jobs/international/",
+      "https://www.eslcafe.com/jobs/china/",
+      "https://www.eslcafe.com/jobs/japan/",
+      "https://www.eslcafe.com/jobs/se-asia/",
+    ],
+    jobLinkPatterns: ["/jobs/"],
     idPrefix: "esl-",
-    idRegex: /\/(?:jobs|job-listings)\/([^/]+)\/?$/,
+    idRegex: /\/jobs\/[^/]+\/([^/]+)\/?$/,
     defaultLocation: "Asia",
     defaultCurrency: "USD",
     locale: "en-US",
     timezoneId: "Asia/Seoul",
+    // Require /jobs/[region]/[job-slug] depth; filters out bare category pages
+    minPathSegments: 3,
   },
   {
     source: "backdoorjobs",
