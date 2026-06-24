@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { PageLayout } from "@/components/common/page-layout";
 import { ListingForm } from "@/components/forms/listings/listing-form";
+import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -41,6 +42,11 @@ const CreateListingPage: React.FC = () => {
 
   return (
     <PageLayout maxWidth="lg" title="Create New Listing">
+      <SEOHead
+        description="Create a new marketplace listing."
+        noIndex={true}
+        title="Create Listing"
+      />
       {/* Back Button */}
       <Button
         className="mb-6 flex items-center gap-2"

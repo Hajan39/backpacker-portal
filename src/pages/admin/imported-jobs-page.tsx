@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { SEOHead } from "@/components/seo/seo-head";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -357,6 +358,11 @@ export default function ImportedJobsPage() {
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-8">
+      <SEOHead
+        description="Manage imported job listings."
+        noIndex={true}
+        title="Admin: Imported Jobs"
+      />
       <div className="mb-8">
         <h1 className="font-bold text-3xl">Job Imports</h1>
         <p className="mt-2 text-muted-foreground">

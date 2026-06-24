@@ -13,6 +13,7 @@ import {
   TravelPlanForm,
   travelPlanToFormData,
 } from "@/components/forms/travel/travel-plan-form";
+import { SEOHead } from "@/components/seo/seo-head";
 import { Card, CardContent } from "@/components/ui/card";
 import { Route } from "@/routes/me/travel/$id";
 import type {
@@ -147,6 +148,11 @@ const EditTravelPlanPage: React.FC = () => {
 
   return (
     <PageLayout maxWidth="lg" title={`Edit: ${plan.title}`}>
+      <SEOHead
+        description="Edit your travel plan."
+        noIndex={true}
+        title="Edit Travel Plan"
+      />
       {/* Back Button */}
       <Button
         className="mb-6 flex items-center gap-2"

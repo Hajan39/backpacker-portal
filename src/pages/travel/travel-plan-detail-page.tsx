@@ -8,6 +8,7 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import { useEffect, useMemo, useState } from "react";
 import { PageLayout } from "@/components/common/page-layout";
+import { TravelPlanDetailSEO } from "@/components/seo/seo-wrapper";
 import { UserService } from "@/services/user/user-service";
 import type { TravelItineraryItem, TravelPlan } from "@/types/travel";
 import type { UserProfile } from "@/types/user";
@@ -91,186 +92,194 @@ const TravelPlanDetailPage: React.FC = () => {
   }
 
   return (
-    <PageLayout description="Trip details and itinerary" title={plan.title}>
-      <div className="mx-auto max-w-3xl space-y-6 p-4">
-        <div className="rounded-lg border bg-white p-4">
-          <div className="mb-2 font-semibold text-gray-900">Basics</div>
-          {isOwner ? (
-            <div className="space-y-4">
-              <TravelBasicsForm
-                initialData={{ title, notes, visibility }}
-                onSubmit={async (data) => {
-                  const updated = await TravelService.updatePlan(
-                    plan.id,
-                    { ...data, itinerary },
-                    currentUser
-                  );
-                  setPlan(updated);
-                  setTitle(data.title);
-                  setNotes(data.notes);
-                  setVisibility(data.visibility);
-                }}
-              />
-              <div className="flex gap-2">
-                <Button
-                  onClick={() => navigate({ to: "/travel" })}
-                  variant="outline"
-                >
-                  Back
-                </Button>
-                <Button
-                  onClick={async () => {
-                    await TravelService.deletePlan(plan.id, currentUser);
-                    navigate({ to: "/travel" });
-                  }}
-                  variant="secondary"
-                >
-                  Delete
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <div className="whitespace-pre-wrap text-gray-700">
-              {plan.notes || "—"}
-            </div>
-          )}
-        </div>
-
-        <div className="rounded-lg border bg-white p-4">
-          <div className="mb-2 font-semibold text-gray-900">Itinerary</div>
-          {isOwner && (
-            <div className="mb-3">
-              <TravelItineraryForm
-                onSubmit={(item) => {
-                  setItinerary((prev) => [...(prev || []), item]);
-                }}
-              />
-              <div className="mt-2">
-                <Button
-                  onClick={async () => {
+    <TravelPlanDetailSEO
+      description={plan.notes || "Travel plan details and itinerary."}
+      destinations={plan.destinations ?? []}
+      title={plan.title}
+    >
+      <PageLayout description="Trip details and itinerary" title={plan.title}>
+        <div className="mx-auto max-w-3xl space-y-6 p-4">
+          <div className="rounded-lg border bg-white p-4">
+            <div className="mb-2 font-semibold text-gray-900">Basics</div>
+            {isOwner ? (
+              <div className="space-y-4">
+                <TravelBasicsForm
+                  initialData={{ title, notes, visibility }}
+                  onSubmit={async (data) => {
                     const updated = await TravelService.updatePlan(
                       plan.id,
-                      { itinerary },
+                      { ...data, itinerary },
                       currentUser
                     );
                     setPlan(updated);
+                    setTitle(data.title);
+                    setNotes(data.notes);
+                    setVisibility(data.visibility);
                   }}
-                  variant="outline"
-                >
-                  Save itinerary
-                </Button>
-              </div>
-            </div>
-          )}
-          {itinerary && itinerary.length === 0 ? (
-            <div className="text-gray-600">No items.</div>
-          ) : (
-            <div className="space-y-2">
-              {itinerary.map((it) => (
-                <div
-                  className="flex items-center justify-between rounded border p-2"
-                  key={it.id}
-                >
-                  <div className="text-gray-800">
-                    <div className="font-medium">{it.title}</div>
-                    <div className="text-gray-500 text-sm">{it.date || ""}</div>
-                  </div>
-                  {isOwner && (
-                    <Button
-                      onClick={() =>
-                        setItinerary((prev) =>
-                          prev?.filter(
-                            (x: TravelItineraryItem) => x.id !== it.id
-                          )
-                        )
-                      }
-                      variant="secondary"
-                    >
-                      Remove
-                    </Button>
-                  )}
+                />
+                <div className="flex gap-2">
+                  <Button
+                    onClick={() => navigate({ to: "/travel" })}
+                    variant="outline"
+                  >
+                    Back
+                  </Button>
+                  <Button
+                    onClick={async () => {
+                      await TravelService.deletePlan(plan.id, currentUser);
+                      navigate({ to: "/travel" });
+                    }}
+                    variant="secondary"
+                  >
+                    Delete
+                  </Button>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="rounded-lg border bg-white p-4">
-          <div className="mb-2 font-semibold text-gray-900">Participants</div>
-          {isOwner && (
-            <div className="mb-3">
-              <TravelParticipantsForm
-                onSubmit={async (participantId) => {
-                  const list = Array.from(
-                    new Set([...(plan.participant_ids || []), participantId])
-                  );
-                  const updated = await TravelService.updatePlan(
-                    plan.id,
-                    { participant_ids: list },
-                    currentUser
-                  );
-                  setPlan(updated);
-                }}
-              />
-            </div>
-          )}
-          <div className="space-y-2">
-            {(plan.participant_ids || []).length === 0 ? (
-              <div className="text-gray-600">No participants.</div>
+              </div>
             ) : (
-              (plan.participant_ids || []).map((uid) => (
-                <div
-                  className="flex items-center justify-between rounded border p-2 text-sm"
-                  key={uid}
-                >
-                  <span className="text-gray-800">
-                    {participants[uid]?.display_name ||
-                      participants[uid]?.email ||
-                      uid}
-                  </span>
-                  <div className="flex gap-2">
-                    <Button
-                      onClick={() => {
-                        void openOrStartConversation({
-                          type: "USER",
-                          participant_ids: [uid],
-                        }).then(async (convId) => {
-                          await navigate({
-                            to: "/me/messages",
-                            search: { convId },
-                          });
-                        });
-                      }}
-                      variant="outline"
-                    >
-                      Message
-                    </Button>
+              <div className="whitespace-pre-wrap text-gray-700">
+                {plan.notes || "—"}
+              </div>
+            )}
+          </div>
+
+          <div className="rounded-lg border bg-white p-4">
+            <div className="mb-2 font-semibold text-gray-900">Itinerary</div>
+            {isOwner && (
+              <div className="mb-3">
+                <TravelItineraryForm
+                  onSubmit={(item) => {
+                    setItinerary((prev) => [...(prev || []), item]);
+                  }}
+                />
+                <div className="mt-2">
+                  <Button
+                    onClick={async () => {
+                      const updated = await TravelService.updatePlan(
+                        plan.id,
+                        { itinerary },
+                        currentUser
+                      );
+                      setPlan(updated);
+                    }}
+                    variant="outline"
+                  >
+                    Save itinerary
+                  </Button>
+                </div>
+              </div>
+            )}
+            {itinerary && itinerary.length === 0 ? (
+              <div className="text-gray-600">No items.</div>
+            ) : (
+              <div className="space-y-2">
+                {itinerary.map((it) => (
+                  <div
+                    className="flex items-center justify-between rounded border p-2"
+                    key={it.id}
+                  >
+                    <div className="text-gray-800">
+                      <div className="font-medium">{it.title}</div>
+                      <div className="text-gray-500 text-sm">
+                        {it.date || ""}
+                      </div>
+                    </div>
                     {isOwner && (
                       <Button
-                        onClick={async () => {
-                          const list = (plan.participant_ids || []).filter(
-                            (x) => x !== uid
-                          );
-                          const updated = await TravelService.updatePlan(
-                            plan.id,
-                            { participant_ids: list },
-                            currentUser
-                          );
-                          setPlan(updated);
-                        }}
+                        onClick={() =>
+                          setItinerary((prev) =>
+                            prev?.filter(
+                              (x: TravelItineraryItem) => x.id !== it.id
+                            )
+                          )
+                        }
                         variant="secondary"
                       >
                         Remove
                       </Button>
                     )}
                   </div>
-                </div>
-              ))
+                ))}
+              </div>
             )}
           </div>
+
+          <div className="rounded-lg border bg-white p-4">
+            <div className="mb-2 font-semibold text-gray-900">Participants</div>
+            {isOwner && (
+              <div className="mb-3">
+                <TravelParticipantsForm
+                  onSubmit={async (participantId) => {
+                    const list = Array.from(
+                      new Set([...(plan.participant_ids || []), participantId])
+                    );
+                    const updated = await TravelService.updatePlan(
+                      plan.id,
+                      { participant_ids: list },
+                      currentUser
+                    );
+                    setPlan(updated);
+                  }}
+                />
+              </div>
+            )}
+            <div className="space-y-2">
+              {(plan.participant_ids || []).length === 0 ? (
+                <div className="text-gray-600">No participants.</div>
+              ) : (
+                (plan.participant_ids || []).map((uid) => (
+                  <div
+                    className="flex items-center justify-between rounded border p-2 text-sm"
+                    key={uid}
+                  >
+                    <span className="text-gray-800">
+                      {participants[uid]?.display_name ||
+                        participants[uid]?.email ||
+                        uid}
+                    </span>
+                    <div className="flex gap-2">
+                      <Button
+                        onClick={() => {
+                          void openOrStartConversation({
+                            type: "USER",
+                            participant_ids: [uid],
+                          }).then(async (convId) => {
+                            await navigate({
+                              to: "/me/messages",
+                              search: { convId },
+                            });
+                          });
+                        }}
+                        variant="outline"
+                      >
+                        Message
+                      </Button>
+                      {isOwner && (
+                        <Button
+                          onClick={async () => {
+                            const list = (plan.participant_ids || []).filter(
+                              (x) => x !== uid
+                            );
+                            const updated = await TravelService.updatePlan(
+                              plan.id,
+                              { participant_ids: list },
+                              currentUser
+                            );
+                            setPlan(updated);
+                          }}
+                          variant="secondary"
+                        >
+                          Remove
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
         </div>
-      </div>
-    </PageLayout>
+      </PageLayout>
+    </TravelPlanDetailSEO>
   );
 };
 

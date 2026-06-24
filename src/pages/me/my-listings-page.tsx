@@ -6,6 +6,7 @@ import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { ListingsList } from "@/components/listings/listings-list";
 import { MyOffersList } from "@/components/listings/my-offers-list";
+import { SEOHead } from "@/components/seo/seo-head";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -138,6 +139,11 @@ const MyListingsPage: React.FC = () => {
       onCreateClick={() => navigate({ to: "/me/listings/create" })}
       title={t("listings.my.title", "My Listings")}
     >
+      <SEOHead
+        description="Manage your marketplace listings."
+        noIndex={true}
+        title="My Listings"
+      />
       {/* Tabs */}
       <Tabs onValueChange={handleTabChange} value={activeTab}>
         <TabsList className="mb-6 grid w-full grid-cols-2">

@@ -4,6 +4,7 @@ import { Button } from "@ui/button";
 import { CheckCircle, Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { SEOHead } from "@/components/seo/seo-head";
 import { supabase } from "@/settings/supabase";
 
 const ResetPasswordPage: React.FC = () => {
@@ -109,6 +110,11 @@ const ResetPasswordPage: React.FC = () => {
 
   return (
     <div className="flex min-h-[60vh] items-center justify-center px-4">
+      <SEOHead
+        description="Set a new password for your account."
+        noIndex={true}
+        title="Reset Password"
+      />
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100">

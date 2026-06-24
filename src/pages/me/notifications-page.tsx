@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
+import { SEOHead } from "@/components/seo/seo-head";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getMyListingTransferNotifications } from "@/services/listings/listings-service";
 import type { ListingTransferNotification } from "@/types/listings";
@@ -44,6 +45,11 @@ const NotificationsPage: React.FC = () => {
 
   return (
     <PageLayout title={t("common.notifications.title", "Notifications")}>
+      <SEOHead
+        description="Your notifications."
+        noIndex={true}
+        title="Notifications"
+      />
       <div>
         {loading && (
           <div className="flex items-center justify-center py-12">
