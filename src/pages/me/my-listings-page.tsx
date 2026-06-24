@@ -1,13 +1,12 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { DollarSign, Package, Plus, ShoppingBag, Tag } from "lucide-react";
+import { DollarSign, Package, ShoppingBag, Tag } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
-import { PageLayout } from "@/components/common/page-layout";
+import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { ListingsList } from "@/components/listings/listings-list";
 import { MyOffersList } from "@/components/listings/my-offers-list";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useConfirmDialog } from "@/hooks/use-dialog";
@@ -95,13 +94,7 @@ const MyListingsPage: React.FC = () => {
   };
 
   if (!currentUser) {
-    return (
-      <PageLayout title={t("listings.my.title", "My Listings")}>
-        <p className="text-center text-gray-500">
-          {t("common.loginRequired", "Please log in to view your listings")}
-        </p>
-      </PageLayout>
-    );
+    return null;
   }
 
   const handleTabChange = (value: string) => {
@@ -112,11 +105,19 @@ const MyListingsPage: React.FC = () => {
   };
 
   return (
-    <PageLayout
+    <MyItemsPageLayout
+      createLabel={t("listings.create", "Create Listing")}
       description={t(
         "listings.my.description",
         "Manage your items and vehicles in the marketplace"
       )}
+      emptyDescription={t(
+        "listings.my.empty",
+        "You don't have any listings yet. Create your first listing!"
+      )}
+      emptyIcon={Package}
+      emptyTitle={t("listings.my.emptyTitle", "No listings")}
+      error={error}
       heroAnimatedIcons={[
         {
           icon: ShoppingBag,
@@ -132,28 +133,11 @@ const MyListingsPage: React.FC = () => {
         },
       ]}
       heroBadge={t("listings.my.badge", "Your Marketplace")}
-      maxWidth="2xl"
+      isEmpty={false}
+      isLoading={false}
+      onCreateClick={() => navigate({ to: "/me/listings/create" })}
       title={t("listings.my.title", "My Listings")}
-      useHeroMode={true}
     >
-      {/* Header with Create Button */}
-      <div className="mb-6 flex items-center justify-end">
-        <Button
-          className="flex items-center gap-2"
-          onClick={() => navigate({ to: "/me/listings/create" })}
-        >
-          <Plus className="h-5 w-5" />
-          {t("listings.create", "Create Listing")}
-        </Button>
-      </div>
-
-      {/* Error State */}
-      {error && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">
-          {error}
-        </div>
-      )}
-
       {/* Tabs */}
       <Tabs onValueChange={handleTabChange} value={activeTab}>
         <TabsList className="mb-6 grid w-full grid-cols-2">
@@ -257,7 +241,7 @@ const MyListingsPage: React.FC = () => {
           {...confirm.confirmData}
         />
       )}
-    </PageLayout>
+    </MyItemsPageLayout>
   );
 };
 
