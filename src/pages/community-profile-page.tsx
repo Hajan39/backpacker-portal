@@ -2,6 +2,7 @@ import { UserService } from "@services/user/user-service";
 import { useParams } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { UserProfile } from "@/types/user";
+import { LoadingSpinner } from "../components/common/loading-spinner";
 import { PageLayout } from "../components/common/page-layout";
 import { PublicProfileSEO } from "../components/seo/seo-wrapper";
 
@@ -38,7 +39,7 @@ const CommunityProfilePage: React.FC = () => {
       <PageLayout title={profile?.display_name || "Public profile"}>
         {loading && (
           <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+            <LoadingSpinner />
           </div>
         )}
         {error && (

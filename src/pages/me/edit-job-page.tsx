@@ -7,6 +7,7 @@ import { ArrowLeft, Users } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { JobForm, jobToFormData } from "@/components/forms/jobs/job-form";
 import { ApplicationsList } from "@/components/jobs/applications-list";
@@ -125,7 +126,7 @@ const EditJobPage: React.FC = () => {
       <CreateJobPageSEO>
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+            <LoadingSpinner />
             <span className="ml-3 text-muted-foreground">
               {t("common.loading", "Loading...")}
             </span>

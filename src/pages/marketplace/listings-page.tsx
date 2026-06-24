@@ -3,7 +3,6 @@ import type L from "leaflet";
 import { Car, DollarSign, MapPin, Package, ShoppingBag } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
@@ -21,6 +20,7 @@ import {
 } from "@/components/marketplace/view-toggle";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useActiveFilters } from "@/hooks/use-active-filters";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { getActiveListings } from "@/services/listings/listings-service";
 import type {
@@ -93,102 +93,102 @@ const ListingsPage: React.FC = () => {
     [filters, searchQuery]
   );
 
+  const categoryValue = useMemo(() => {
+    if (!filters.category) {
+      return;
+    }
+    const label =
+      Object.entries(LISTING_CATEGORIES).find(
+        ([, value]) => value === filters.category
+      )?.[1] ?? filters.category;
+    return label.replace("_", " ").replace(/\b\w/g, (l) => l.toUpperCase());
+  }, [filters.category]);
+
+  const conditionValue = useMemo(() => {
+    if (!filters.condition) {
+      return;
+    }
+    const label =
+      Object.entries(LISTING_CONDITION).find(
+        ([, value]) => value === filters.condition
+      )?.[1] ?? filters.condition;
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }, [filters.condition]);
+
   // Create active filters array for display
-  const activeFilters = useMemo<ActiveFilter[]>(() => {
-    const result: ActiveFilter[] = [];
-
-    if (searchQuery.trim()) {
-      result.push({
-        label: t("common.search", "Search"),
-        value: searchQuery,
-        onRemove: () => setSearchQuery(""),
-      });
-    }
-
-    if (filters.category) {
-      const categoryLabel =
-        Object.entries(LISTING_CATEGORIES).find(
-          ([, value]) => value === filters.category
-        )?.[1] || filters.category;
-      result.push({
-        label: t("listings.filters.category", "Category"),
-        value: categoryLabel
-          .replace("_", " ")
-          .replace(/\b\w/g, (l) => l.toUpperCase()),
-        onRemove: () =>
-          setFilters((prev) => {
-            const { category: _omittedCategory, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    if (filters.condition) {
-      const conditionLabel =
-        Object.entries(LISTING_CONDITION).find(
-          ([, value]) => value === filters.condition
-        )?.[1] || filters.condition;
-      result.push({
-        label: t("listings.filters.condition", "Condition"),
-        value: conditionLabel.charAt(0).toUpperCase() + conditionLabel.slice(1),
-        onRemove: () =>
-          setFilters((prev) => {
-            const { condition: _omittedCondition, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    if (filters.location) {
-      result.push({
-        label: t("listings.filters.location", "Location"),
-        value: filters.location,
-        onRemove: () =>
-          setFilters((prev) => {
-            const { location: _omittedLocation, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    if (filters.min_price) {
-      result.push({
-        label: t("listings.filters.minPrice", "Min Price"),
-        value: `${filters.min_price.toLocaleString()} ${filters.currency || "CZK"}`,
-        onRemove: () =>
-          setFilters((prev) => {
-            const { min_price: _omittedMinPrice, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    if (filters.max_price) {
-      result.push({
-        label: t("listings.filters.maxPrice", "Max Price"),
-        value: `${filters.max_price.toLocaleString()} ${filters.currency || "CZK"}`,
-        onRemove: () =>
-          setFilters((prev) => {
-            const { max_price: _omittedMaxPrice, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    if (filters.currency && !filters.min_price && !filters.max_price) {
-      result.push({
-        label: t("listings.filters.currency", "Currency"),
-        value: filters.currency,
-        onRemove: () =>
-          setFilters((prev) => {
-            const { currency: _omittedCurrency, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    return result;
-  }, [filters, searchQuery, t]);
+  const activeFilters = useActiveFilters(
+    useMemo(
+      () => [
+        {
+          label: t("common.search", "Search"),
+          value: searchQuery,
+          onRemove: () => setSearchQuery(""),
+        },
+        {
+          label: t("listings.filters.category", "Category"),
+          value: categoryValue,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { category: _omittedCategory, ...rest } = prev;
+              return rest;
+            }),
+        },
+        {
+          label: t("listings.filters.condition", "Condition"),
+          value: conditionValue,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { condition: _omittedCondition, ...rest } = prev;
+              return rest;
+            }),
+        },
+        {
+          label: t("listings.filters.location", "Location"),
+          value: filters.location,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { location: _omittedLocation, ...rest } = prev;
+              return rest;
+            }),
+        },
+        {
+          label: t("listings.filters.minPrice", "Min Price"),
+          value: filters.min_price
+            ? `${filters.min_price.toLocaleString()} ${filters.currency ?? "CZK"}`
+            : undefined,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { min_price: _omittedMinPrice, ...rest } = prev;
+              return rest;
+            }),
+        },
+        {
+          label: t("listings.filters.maxPrice", "Max Price"),
+          value: filters.max_price
+            ? `${filters.max_price.toLocaleString()} ${filters.currency ?? "CZK"}`
+            : undefined,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { max_price: _omittedMaxPrice, ...rest } = prev;
+              return rest;
+            }),
+        },
+        {
+          label: t("listings.filters.currency", "Currency"),
+          value:
+            filters.currency && !filters.min_price && !filters.max_price
+              ? filters.currency
+              : undefined,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { currency: _omittedCurrency, ...rest } = prev;
+              return rest;
+            }),
+        },
+      ],
+      [filters, searchQuery, t, categoryValue, conditionValue]
+    )
+  );
 
   const handleMapBoundsChange = useCallback(
     (bounds: L.LatLngBounds) => {

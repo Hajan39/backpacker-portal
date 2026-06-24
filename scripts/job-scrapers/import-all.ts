@@ -1,6 +1,6 @@
+import { importJobs, validateEnv } from "../shared/job-importer.ts";
 import { fetchAdzunaJobs } from "./api/adzuna.ts";
 import { fetchRemoteOKJobs } from "./api/remoteok.ts";
-import { importJobs, validateEnv } from "./importer.ts";
 import { GenericJobScraper } from "./scraper.ts";
 import { SITES } from "./sites.ts";
 import type { ImportResult } from "./types.ts";
@@ -99,14 +99,12 @@ async function runSite(
 async function main() {
   const { maxJobs, dryRun, sites } = parseArgs();
 
-  const API_SOURCES = new Set(["adzuna", "remoteok"]);
   const sitesToRun =
     sites.length > 0 ? SITES.filter((s) => sites.includes(s.source)) : SITES;
-  const hasApiSite = sites.some((s) => API_SOURCES.has(s));
 
-  if (sitesToRun.length === 0 && !hasApiSite) {
+  if (sitesToRun.length === 0) {
     console.error(
-      `❌ No matching sites. Available: ${SITES.map((s) => s.source).join(", ")}, adzuna, remoteok`
+      `❌ No matching sites. Available: ${SITES.map((s) => s.source).join(", ")}`
     );
     process.exit(1);
   }
@@ -115,13 +113,9 @@ async function main() {
     validateEnv();
   }
 
-  const allSiteNames = [
-    ...sitesToRun.map((s) => s.name),
-    ...(hasApiSite ? [...sites].filter((s) => API_SOURCES.has(s)) : []),
-  ];
   console.log("\n🚀 Multi-site Job Import");
   console.log(`Mode:     ${dryRun ? "DRY RUN" : "LIVE"}`);
-  console.log(`Sites:    ${allSiteNames.join(", ")}`);
+  console.log(`Sites:    ${sitesToRun.map((s) => s.name).join(", ")}`);
   console.log(`Max/site: ${maxJobs}`);
 
   const results: ImportResult[] = [];

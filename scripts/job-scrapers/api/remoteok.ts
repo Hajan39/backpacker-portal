@@ -1,4 +1,4 @@
-import { CATEGORY_MAPPING, type ScrapedJob } from "../types.ts";
+import { CATEGORY_MAPPING, type ScrapedJob } from "../../shared/types.ts";
 
 const API_URL = "https://remoteok.com/api";
 

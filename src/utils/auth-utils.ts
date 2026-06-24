@@ -109,6 +109,26 @@ export const canViewContent = (
 };
 
 /**
+ * Assert that the current user owns the entity or is an admin.
+ * Throws AuthorizationError if neither condition holds.
+ */
+export function assertOwnership(
+  authorId: string,
+  currentUserId: string | undefined,
+  userRole: string | undefined,
+  entityType: string
+): void {
+  if (userRole === "ADMIN") {
+    return;
+  }
+  if (currentUserId !== authorId) {
+    throw new AuthorizationError(
+      `You do not have permission to modify this ${entityType}`
+    );
+  }
+}
+
+/**
  * Check if user can access travel planning features
  * Unauthenticated users can view travel plans but cannot create them
  */

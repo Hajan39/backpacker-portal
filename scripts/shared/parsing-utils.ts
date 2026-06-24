@@ -1,0 +1,250 @@
+/**
+ * Shared parsing utilities for all job scrapers.
+ */
+
+import { CATEGORY_MAPPING, DURATION_MAPPING } from "./types.ts";
+
+// Top-level regex constants for performance
+const MONTH_REGEX = /(\d+)\s*month/;
+const URL_STRIP_HASH = /[?#].*$/;
+const URL_STRIP_TRAILING_SLASH = /\/$/;
+
+const SALARY_REGEXES = [
+  { regex: /(?:nzd?|\$nz)\s*([\d,]+(?:\.\d{2})?)/i, currency: "NZD" },
+  { regex: /(?:aud?|\$au)\s*([\d,]+(?:\.\d{2})?)/i, currency: "AUD" },
+  { regex: /(?:usd?)\s*([\d,]+(?:\.\d{2})?)/i, currency: "USD" },
+  { regex: /(?:gbp|£)\s*([\d,]+(?:\.\d{2})?)/i, currency: "GBP" },
+  { regex: /(?:eur|€)\s*([\d,]+(?:\.\d{2})?)/i, currency: "EUR" },
+  { regex: /\$\s*([\d,]+(?:\.\d{2})?)/i, currency: "" },
+  { regex: /([\d,]+(?:\.\d{2})?)\s*(?:per|p)\/?(?:hr|hour)/i, currency: "" },
+  { regex: /([\d,]+(?:\.\d{2})?)\s*(?:per|p)\/?(?:wk|week)/i, currency: "" },
+] as const;
+
+/**
+ * Utility to wait for a random time to avoid detection.
+ */
+export const randomDelay = (min = 500, max = 1500): Promise<void> => {
+  const delay = Math.floor(Math.random() * (max - min + 1)) + min;
+  return new Promise((resolve) => setTimeout(resolve, delay));
+};
+
+/**
+ * Detect category from text content.
+ */
+export function detectCategory(text: string): string {
+  const lower = text.toLowerCase();
+  for (const [keyword, category] of Object.entries(CATEGORY_MAPPING)) {
+    if (lower.includes(keyword)) {
+      return category;
+    }
+  }
+  return "OTHER";
+}
+
+/**
+ * Detect duration from text content.
+ */
+export function detectDuration(text: string): string {
+  const lower = text.toLowerCase();
+  for (const [keyword, duration] of Object.entries(DURATION_MAPPING)) {
+    if (lower.includes(keyword)) {
+      return duration;
+    }
+  }
+  if (lower.includes("month")) {
+    const match = lower.match(MONTH_REGEX);
+    if (match) {
+      const months = Number.parseInt(match[1], 10);
+      if (months <= 3) {
+        return "1-3 months";
+      }
+      if (months <= 6) {
+        return "3-6 months";
+      }
+      return "6+ months";
+    }
+  }
+  return "FULL_TIME";
+}
+
+/**
+ * Parse salary information from text.
+ * Uses 8 regex patterns covering NZD, AUD, USD, GBP, EUR, generic $, per-hour, per-week.
+ * @param defaultCurrency - Currency to assume when none is explicitly found in the text.
+ */
+export function parseSalary(
+  text: string,
+  defaultCurrency = "NZD"
+): {
+  amount: number | null;
+  currency: string | null;
+  frequency: string | null;
+  rawText: string | null;
+} {
+  if (!text) {
+    return { amount: null, currency: null, frequency: null, rawText: null };
+  }
+
+  const lower = text.toLowerCase();
+
+  let amount: number | null = null;
+  let currency: string | null = null;
+
+  for (const { regex, currency: cur } of SALARY_REGEXES) {
+    const match = text.match(regex);
+    if (match) {
+      const parsed = Number.parseFloat(match[1].replace(/,/g, ""));
+      if (!Number.isFinite(parsed)) {
+        continue;
+      }
+      amount = parsed;
+      currency = cur || defaultCurrency;
+      break;
+    }
+  }
+
+  let frequency: string | null = null;
+  if (amount) {
+    if (
+      lower.includes("/hr") ||
+      lower.includes("per hour") ||
+      lower.includes("hourly")
+    ) {
+      frequency = "hourly";
+    } else if (
+      lower.includes("/day") ||
+      lower.includes("per day") ||
+      lower.includes("daily")
+    ) {
+      frequency = "daily";
+    } else if (
+      lower.includes("/week") ||
+      lower.includes("per week") ||
+      lower.includes("weekly")
+    ) {
+      frequency = "weekly";
+    } else if (
+      lower.includes("/month") ||
+      lower.includes("per month") ||
+      lower.includes("monthly")
+    ) {
+      frequency = "monthly";
+    } else if (
+      lower.includes("/year") ||
+      lower.includes("per annum") ||
+      lower.includes("annually")
+    ) {
+      frequency = "yearly";
+    } else {
+      frequency = "hourly";
+    }
+  }
+
+  return { amount, currency, frequency, rawText: text };
+}
+
+/**
+ * Check if accommodation is included based on text content.
+ */
+export function hasAccommodation(text: string): boolean {
+  const lower = text.toLowerCase();
+  return [
+    "accommodation provided",
+    "accommodation included",
+    "accom provided",
+    "accom included",
+    "free accommodation",
+    "staff accommodation",
+    "live-in",
+    "live in",
+    "room included",
+    "housing provided",
+    "housing included",
+    "on-site accommodation",
+  ].some((kw) => lower.includes(kw));
+}
+
+/**
+ * Extract tags from job title and description.
+ */
+export function extractTags(title: string, description: string): string[] {
+  const tags: Set<string> = new Set();
+  const combined = `${title} ${description}`.toLowerCase();
+  for (const kw of [
+    "backpacker",
+    "working holiday",
+    "visa",
+    "accommodation",
+    "seasonal",
+    "fruit picking",
+    "farm",
+    "hostel",
+    "hotel",
+    "restaurant",
+    "cafe",
+    "bar",
+    "kitchen",
+    "outdoor",
+    "adventure",
+    "ski",
+    "snowboard",
+    "beach",
+    "island",
+    "remote",
+    "vineyard",
+    "winery",
+    "no experience",
+    "training provided",
+    "immediate start",
+    "flexible",
+    "part-time",
+    "full-time",
+    "national park",
+    "ranch",
+    "camp",
+    "summer",
+    "winter",
+  ]) {
+    if (combined.includes(kw)) {
+      tags.add(kw.replace(/\s+/g, "-"));
+    }
+  }
+  return Array.from(tags).slice(0, 10);
+}
+
+/**
+ * Generate a unique external ID from a job URL and optional title.
+ *
+ * Resolution order:
+ * 1. If `idRegex` is given and matches `url`, use `prefix + captureGroup1`.
+ * 2. Otherwise slug from the last meaningful URL path segment.
+ * 3. Last resort: base64 hash of the full URL.
+ *
+ * The `title` parameter is accepted for API compatibility but is not used
+ * in the current implementation (the URL always contains enough entropy).
+ */
+export function makeExternalId(
+  url: string,
+  _title: string,
+  idRegex?: RegExp,
+  prefix = ""
+): string {
+  if (idRegex) {
+    const match = url.match(idRegex);
+    if (match) {
+      return `${prefix}${match[1]}`;
+    }
+  }
+  // Fallback: slug from last meaningful URL segment
+  const slug =
+    url
+      .replace(URL_STRIP_HASH, "")
+      .replace(URL_STRIP_TRAILING_SLASH, "")
+      .split("/")
+      .at(-1) ?? "";
+  if (slug.length > 2) {
+    return `${prefix}${slug}`;
+  }
+  // Last resort: base64 hash of URL
+  return `${prefix}${Buffer.from(url).toString("base64").slice(0, 12)}`;
+}

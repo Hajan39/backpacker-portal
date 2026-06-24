@@ -4,8 +4,9 @@ import type {
   TravelLog,
   TravelLogQueryOptions,
   TravelLogWithUser,
-  UpdateTravelLogData,
+  UpdateTravelLogData
 } from "../../types/travel-logs";
+import { fetchOne, handleNetworkError } from "../../utils/supabase-helpers";
 
 /**
  * Travel Logs Service - Manages travel journals and diaries
@@ -38,20 +39,7 @@ export async function createTravelLog(
 export async function getTravelLogById(
   logId: string
 ): Promise<TravelLog | null> {
-  const { data, error } = await supabase
-    .from("travel_logs")
-    .select("*")
-    .eq("id", logId)
-    .single();
-
-  if (error) {
-    if (error.code === "PGRST116") {
-      return null;
-    }
-    throw new Error(`Failed to fetch travel log: ${error.message}`);
-  }
-
-  return data;
+  return fetchOne<TravelLog>("travel_logs", logId);
 }
 
 export async function getTravelLog(logId: string): Promise<TravelLog> {
@@ -162,16 +150,7 @@ export async function getPublicTravelLogs(
 
     return logs || [];
   } catch (error) {
-    // If it's a network error, provide more context
-    if (
-      error instanceof TypeError &&
-      error.message.includes("Failed to fetch")
-    ) {
-      throw new Error(
-        "Failed to fetch public travel logs: Network error. Please check your internet connection and Supabase configuration."
-      );
-    }
-    throw error;
+    handleNetworkError("Failed to fetch public travel logs", error);
   }
 }
 

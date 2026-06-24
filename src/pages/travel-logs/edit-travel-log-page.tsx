@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { EditTravelLogForm } from "@/components/forms/travel-logs/edit-travel-log-form";
 import { Button } from "@/components/ui/button";
@@ -62,7 +63,7 @@ const EditTravelLogPage: React.FC = () => {
         title={t("travelLogs.edit.title", "Edit Travel Log")}
       >
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
+          <LoadingSpinner />
         </div>
       </PageLayout>
     );

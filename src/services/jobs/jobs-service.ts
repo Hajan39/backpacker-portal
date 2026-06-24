@@ -9,10 +9,19 @@ import type {
   Job,
   JobFilters,
   JobsServiceError,
-  UpdateJobData,
+  UpdateJobData
 } from "@/types/jobs";
 import type { UserProfile } from "@/types/user";
-import { AuthorizationError, requireAuthentication } from "@/utils/auth-utils";
+import {
+  AuthorizationError,
+  assertOwnership,
+  requireAuthentication
+} from "@/utils/auth-utils";
+import {
+  fetchOne,
+  handleNetworkError,
+  pickDefined
+} from "@/utils/supabase-helpers";
 
 /**
  * Jobs Service with authentication-based access control and Supabase integration
@@ -96,16 +105,7 @@ export const JobsService = {
       return data as Job[];
     } catch (error) {
       console.error("Error fetching jobs:", error);
-      // If it's a network error, provide more context
-      if (
-        error instanceof TypeError &&
-        error.message.includes("Failed to fetch")
-      ) {
-        throw new Error(
-          "Failed to fetch jobs: Network error. Please check your internet connection and Supabase configuration."
-        );
-      }
-      throw error;
+      handleNetworkError("Failed to fetch jobs", error);
     }
   },
 
@@ -114,32 +114,10 @@ export const JobsService = {
    */
   async getJobById(id: string): Promise<Job | null> {
     try {
-      const { data, error } = await supabase
-        .from("jobs")
-        .select("*")
-        .eq("id", id)
-        .single();
-
-      if (error) {
-        if (error.code === "PGRST116") {
-          return null;
-        }
-        throw new Error(`Failed to fetch job: ${error.message}`);
-      }
-
-      return data as Job;
+      return await fetchOne<Job>("jobs", id);
     } catch (error) {
       console.error("Error fetching job:", error);
-      // If it's a network error, provide more context
-      if (
-        error instanceof TypeError &&
-        error.message.includes("Failed to fetch")
-      ) {
-        throw new Error(
-          "Failed to fetch job: Network error. Please check your internet connection and Supabase configuration."
-        );
-      }
-      throw error;
+      handleNetworkError("Failed to fetch job", error);
     }
   },
 
@@ -151,7 +129,7 @@ export const JobsService = {
       // Use getAllJobs with search filter
       const searchFilters: JobFilters = {
         title: queryString,
-        ...filters,
+        ...filters
       };
 
       return await this.getAllJobs(searchFilters);
@@ -189,7 +167,7 @@ export const JobsService = {
           duration: jobData.duration,
           accommodation: jobData.accommodation,
           tags: jobData.tags || [],
-          author_id: currentUser.id,
+          author_id: currentUser.id
         })
         .select()
         .single();
@@ -242,46 +220,23 @@ export const JobsService = {
       }
 
       // Check ownership (unless user is ADMIN)
-      if (
-        userProfile?.role !== "ADMIN" &&
-        existingJob.author_id !== currentUser.id
-      ) {
-        throw new AuthorizationError("You can only edit jobs you created");
-      }
+      assertOwnership(
+        existingJob.author_id,
+        currentUser.id,
+        userProfile?.role ?? undefined,
+        "job"
+      );
 
-      // Build update object with snake_case keys
-      const supabaseUpdateData: Record<string, unknown> = {};
-      if (updateData.title !== undefined) {
-        supabaseUpdateData.title = updateData.title;
-      }
+      // Build update object - geocode location separately, then merge with other fields
+      const supabaseUpdateData: Record<string, unknown> = pickDefined(
+        updateData as Record<string, unknown>
+      );
       if (updateData.location !== undefined) {
-        supabaseUpdateData.location = updateData.location;
         const coords = await geocodeLocation(updateData.location).catch(
           () => null
         );
         supabaseUpdateData.latitude = coords?.lat ?? null;
         supabaseUpdateData.longitude = coords?.lng ?? null;
-      }
-      if (updateData.company !== undefined) {
-        supabaseUpdateData.company = updateData.company;
-      }
-      if (updateData.salary !== undefined) {
-        supabaseUpdateData.salary = updateData.salary;
-      }
-      if (updateData.description !== undefined) {
-        supabaseUpdateData.description = updateData.description;
-      }
-      if (updateData.category !== undefined) {
-        supabaseUpdateData.category = updateData.category;
-      }
-      if (updateData.duration !== undefined) {
-        supabaseUpdateData.duration = updateData.duration;
-      }
-      if (updateData.accommodation !== undefined) {
-        supabaseUpdateData.accommodation = updateData.accommodation;
-      }
-      if (updateData.tags !== undefined) {
-        supabaseUpdateData.tags = updateData.tags;
       }
 
       const { data, error } = await supabase
@@ -327,12 +282,12 @@ export const JobsService = {
       }
 
       // Check ownership (unless user is ADMIN)
-      if (
-        userProfile?.role !== "ADMIN" &&
-        existingJob.author_id !== currentUser.id
-      ) {
-        throw new AuthorizationError("You can only delete jobs you created");
-      }
+      assertOwnership(
+        existingJob.author_id,
+        currentUser.id,
+        userProfile?.role ?? undefined,
+        "job"
+      );
 
       const { error } = await supabase.from("jobs").delete().eq("id", jobId);
 
@@ -401,7 +356,7 @@ export const JobsService = {
           applicant_id: currentUser.id,
           status: applicationData.status || "PENDING",
           cover_letter: applicationData.cover_letter,
-          resume_url: applicationData.resume_url,
+          resume_url: applicationData.resume_url
         })
         .select()
         .single();
@@ -425,8 +380,8 @@ export const JobsService = {
           authorId: job.author_id,
           applicantName: currentUser.email ?? "Applicant",
           applicantEmail: currentUser.email ?? "",
-          coverLetter: applicationData.cover_letter ?? undefined,
-        }),
+          coverLetter: applicationData.cover_letter ?? undefined
+        })
       }).catch((err: unknown) => {
         console.warn("Job application email notification failed:", err);
       });
@@ -460,11 +415,7 @@ export const JobsService = {
         throw error;
       }
 
-      if (job.author_id !== currentUser.id) {
-        throw new AuthorizationError(
-          "You can only view applications for your own jobs"
-        );
-      }
+      assertOwnership(job.author_id, currentUser.id, undefined, "job");
 
       const { data, error } = await supabase
         .from("applications")
@@ -647,5 +598,5 @@ export const JobsService = {
       "WITHDRAWN",
       currentUser
     );
-  },
+  }
 };

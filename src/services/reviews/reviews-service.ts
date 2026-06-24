@@ -5,9 +5,10 @@ import type {
   Review,
   ReviewFilters,
   UpdateReviewData,
-  UserRatingSummary,
+  UserRatingSummary
 } from "@/types/reviews";
 import { requireAuthentication } from "@/utils/auth-utils";
+import { fetchOne, pickDefined } from "@/utils/supabase-helpers";
 
 export const ReviewsService = {
   /**
@@ -31,7 +32,7 @@ export const ReviewsService = {
         rating: data.rating,
         comment: data.comment ?? null,
         context_type: data.context_type ?? null,
-        context_id: data.context_id ?? null,
+        context_id: data.context_id ?? null
       })
       .select()
       .single();
@@ -47,20 +48,7 @@ export const ReviewsService = {
    * Get a review by ID
    */
   async getReviewById(id: string): Promise<Review | null> {
-    const { data, error } = await supabase
-      .from("reviews")
-      .select("*")
-      .eq("id", id)
-      .single();
-
-    if (error) {
-      if (error.code === "PGRST116") {
-        return null;
-      }
-      throw new Error(`Failed to fetch review: ${error.message}`);
-    }
-
-    return data as Review;
+    return fetchOne<Review>("reviews", id);
   },
 
   /**
@@ -139,19 +127,7 @@ export const ReviewsService = {
       throw new Error("You can only edit your own reviews");
     }
 
-    const updateData: Record<string, unknown> = {};
-    if (data.rating !== undefined) {
-      updateData.rating = data.rating;
-    }
-    if (data.comment !== undefined) {
-      updateData.comment = data.comment;
-    }
-    if (data.context_type !== undefined) {
-      updateData.context_type = data.context_type;
-    }
-    if (data.context_id !== undefined) {
-      updateData.context_id = data.context_id;
-    }
+    const updateData = pickDefined(data as Record<string, unknown>);
 
     const { data: review, error } = await supabase
       .from("reviews")
@@ -193,7 +169,7 @@ export const ReviewsService = {
    */
   async getUserRating(userId: string): Promise<UserRatingSummary> {
     const { data, error } = await supabase.rpc("get_user_rating", {
-      user_uuid: userId,
+      user_uuid: userId
     });
 
     if (error) {
@@ -207,7 +183,7 @@ export const ReviewsService = {
         user_id: userId,
         average_rating: 0,
         review_count: 0,
-        rating_distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+        rating_distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
       };
     }
 
@@ -218,7 +194,7 @@ export const ReviewsService = {
       user_id: userId,
       average_rating: result.average_rating ?? 0,
       review_count: result.review_count ?? 0,
-      rating_distribution: distribution,
+      rating_distribution: distribution
     };
   },
 
@@ -277,5 +253,5 @@ export const ReviewsService = {
     }
 
     return (count ?? 0) > 0;
-  },
+  }
 };

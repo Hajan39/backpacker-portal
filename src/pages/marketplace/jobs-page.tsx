@@ -14,7 +14,6 @@ import {
 import type React from "react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
@@ -23,6 +22,7 @@ import {
   InfiniteScrollList,
 } from "@/components/common/infinite-scroll-container";
 import { JobsMap } from "@/components/jobs/jobs-map";
+import { useActiveFilters } from "@/hooks/use-active-filters";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canInteract } from "@/utils/auth-utils";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
@@ -85,10 +85,6 @@ const JobOffersPageInfinite: React.FC = () => {
     navigate({ to: "/me/jobs/create" });
   };
 
-  const handleJobDetails = (jobId: string) => {
-    navigate({ to: "/marketplace/jobs/$jobId", params: { jobId } });
-  };
-
   const hasActiveFilters =
     Object.values(filters).some(Boolean) || searchQuery.trim();
 
@@ -98,64 +94,60 @@ const JobOffersPageInfinite: React.FC = () => {
     setAppliedQuery("");
   };
 
+  const durationLabels: Record<string, string> = useMemo(
+    () => ({
+      SHORT_TERM: t("jobs.duration.shortTerm", "Short Term"),
+      LONG_TERM: t("jobs.duration.longTerm", "Long Term"),
+      SEASONAL: t("jobs.duration.seasonal", "Seasonal"),
+    }),
+    [t]
+  );
+
   // Create active filters array for display
-  const activeFilters = useMemo<ActiveFilter[]>(() => {
-    const result: ActiveFilter[] = [];
-
-    if (appliedQuery.trim()) {
-      result.push({
-        label: t("common.search", "Search"),
-        value: appliedQuery,
-        onRemove: () => {
-          setSearchQuery("");
-          setAppliedQuery("");
+  const activeFilters = useActiveFilters(
+    useMemo(
+      () => [
+        {
+          label: t("common.search", "Search"),
+          value: appliedQuery,
+          onRemove: () => {
+            setSearchQuery("");
+            setAppliedQuery("");
+          },
         },
-      });
-    }
-
-    if (filters.location) {
-      result.push({
-        label: t("jobs.filters.location", "Location"),
-        value: filters.location,
-        onRemove: () =>
-          setFilters((prev) => {
-            const { location: _location, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    if (filters.category) {
-      result.push({
-        label: t("jobs.filters.category", "Category"),
-        value: filters.category,
-        onRemove: () =>
-          setFilters((prev) => {
-            const { category: _category, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    if (filters.duration) {
-      const durationLabels: Record<string, string> = {
-        SHORT_TERM: t("jobs.duration.shortTerm", "Short Term"),
-        LONG_TERM: t("jobs.duration.longTerm", "Long Term"),
-        SEASONAL: t("jobs.duration.seasonal", "Seasonal"),
-      };
-      result.push({
-        label: t("jobs.filters.duration", "Duration"),
-        value: durationLabels[filters.duration] || filters.duration,
-        onRemove: () =>
-          setFilters((prev) => {
-            const { duration: _duration, ...rest } = prev;
-            return rest;
-          }),
-      });
-    }
-
-    return result;
-  }, [filters, appliedQuery, t]);
+        {
+          label: t("jobs.filters.location", "Location"),
+          value: filters.location,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { location: _location, ...rest } = prev;
+              return rest;
+            }),
+        },
+        {
+          label: t("jobs.filters.category", "Category"),
+          value: filters.category,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { category: _category, ...rest } = prev;
+              return rest;
+            }),
+        },
+        {
+          label: t("jobs.filters.duration", "Duration"),
+          value: filters.duration
+            ? (durationLabels[filters.duration] ?? filters.duration)
+            : undefined,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { duration: _duration, ...rest } = prev;
+              return rest;
+            }),
+        },
+      ],
+      [filters, appliedQuery, t, durationLabels]
+    )
+  );
 
   // Filter content for MainPageLayout
   const filtersContent = (
@@ -322,12 +314,7 @@ const JobOffersPageInfinite: React.FC = () => {
             {jobs.length > 0 ? (
               <InfiniteScrollList>
                 {jobs.map((job) => (
-                  <JobCard
-                    canInteract={canInteractWithJobs}
-                    job={job}
-                    key={job.id}
-                    onViewDetails={handleJobDetails}
-                  />
+                  <JobCard job={job} key={job.id} />
                 ))}
               </InfiniteScrollList>
             ) : (

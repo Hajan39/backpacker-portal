@@ -7,9 +7,9 @@
     "strict": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "outDir": "./dist",
-    "declaration": true
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   },
-  "include": ["*.ts"],
+  "include": ["*.ts", "../shared/*.ts"],
   "exclude": ["node_modules", "dist"]
 }
