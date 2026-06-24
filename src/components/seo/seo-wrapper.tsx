@@ -785,3 +785,46 @@ export const PublicProfileSEO: React.FC<{
     {children}
   </SEOWrapper>
 );
+
+export const TravelPlanDetailSEO: React.FC<{
+  children: React.ReactNode;
+  title?: string;
+  description?: string;
+  destinations?: string[];
+}> = ({
+  children,
+  title = "Travel Plan",
+  description = "View this travel plan on BackpackerPortal.",
+  destinations,
+}) => (
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "Travel", url: "/travel" },
+      { name: title, url: "#", isCurrentPage: true },
+    ]}
+    description={
+      destinations?.length
+        ? `${description} Destinations: ${destinations.join(", ")}.`
+        : description
+    }
+    ogType="article"
+    title={title}
+  >
+    {children}
+  </SEOWrapper>
+);
+
+export const MyListingsSEO: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <SEOWrapper
+    breadcrumbs={[
+      { name: "My Listings", url: "/me/listings", isCurrentPage: true },
+    ]}
+    description="Manage your marketplace listings and offers."
+    noIndex
+    title="My Listings"
+  >
+    {children}
+  </SEOWrapper>
+);

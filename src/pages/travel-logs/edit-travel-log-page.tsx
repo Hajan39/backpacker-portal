@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { EditTravelLogForm } from "@/components/forms/travel-logs/edit-travel-log-form";
+import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
@@ -96,6 +97,11 @@ const EditTravelLogPage: React.FC = () => {
       maxWidth="lg"
       title={t("travelLogs.edit.title", "Edit Travel Log")}
     >
+      <SEOHead
+        description="Edit your travel story."
+        noIndex={true}
+        title="Edit Travel Log"
+      />
       <Button
         className="mb-6 flex items-center gap-2"
         onClick={() => navigate({ to: "/user/travel-logs" })}

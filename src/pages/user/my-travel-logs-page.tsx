@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
+import { SEOHead } from "@/components/seo/seo-head";
 import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
@@ -103,6 +104,11 @@ const MyTravelLogsPage: React.FC = () => {
       maxWidth="2xl"
       title={t("travelLogs.myTravelStories", "My Travel Stories")}
     >
+      <SEOHead
+        description="Manage your travel stories."
+        noIndex={true}
+        title="My Travel Logs"
+      />
       <div className="mb-6 flex justify-end">
         <Button
           className="flex items-center gap-2"

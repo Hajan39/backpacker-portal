@@ -1,6 +1,7 @@
 import { Globe, Mail, MapPin, User } from "lucide-react";
 import { PageLayout } from "@/components/common/page-layout";
 import ProfileForm from "@/components/forms/user/profile-form";
+import { SEOHead } from "@/components/seo/seo-head";
 
 const ProfilePage: React.FC = () => (
   <PageLayout
@@ -15,6 +16,11 @@ const ProfilePage: React.FC = () => (
     title="Profile"
     useHeroMode={true}
   >
+    <SEOHead
+      description="Manage your profile."
+      noIndex={true}
+      title="Edit Profile"
+    />
     <ProfileForm />
   </PageLayout>
 );

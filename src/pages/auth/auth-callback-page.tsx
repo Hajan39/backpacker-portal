@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { SEOHead } from "@/components/seo/seo-head";
 import { supabase } from "@/settings/supabase";
 
 const AuthCallbackPage: React.FC = () => {
@@ -75,6 +76,11 @@ const AuthCallbackPage: React.FC = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <SEOHead
+        description="Authentication in progress."
+        noIndex={true}
+        title="Signing in..."
+      />
       <div className="text-center">
         {error ? (
           <>

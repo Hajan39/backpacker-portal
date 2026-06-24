@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { PageLayout } from "@/components/common/page-layout";
 import { ApplicationsList } from "@/components/jobs/applications-list";
+import { SEOHead } from "@/components/seo/seo-head";
 import { JobsService } from "@/services/jobs/jobs-service";
 import type { ApplicationWithDetails } from "@/types/jobs";
 
@@ -107,6 +108,11 @@ const MyApplicationsPage: React.FC = () => {
       title={t("applications.myApplications.title", "My Applications")}
       useHeroMode={true}
     >
+      <SEOHead
+        description="Track your job applications."
+        noIndex={true}
+        title="My Applications"
+      />
       <div className="mx-auto max-w-4xl">
         <ApplicationsList
           applications={applications}

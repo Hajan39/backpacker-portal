@@ -5,6 +5,7 @@ import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { JobCard } from "@/components/jobs/job-card";
 import { ListingCard } from "@/components/listings/listing-card";
+import { SEOHead } from "@/components/seo/seo-head";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   type FavoriteItem,
@@ -111,6 +112,11 @@ const FavoritesPage: React.FC = () => {
       title={t("favorites.title", "Oblíbené")}
       useHeroMode={true}
     >
+      <SEOHead
+        description="Your saved jobs and listings."
+        noIndex={true}
+        title="Favorites"
+      />
       {/* Loading */}
       {loading && (
         <div className="flex items-center justify-center py-12">

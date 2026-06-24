@@ -9,6 +9,7 @@ import {
 } from "@/components/forms/listings/listing-form";
 import { OffersList } from "@/components/listings/offers-list";
 import { TransferStatus } from "@/components/listings/transfer-status";
+import { SEOHead } from "@/components/seo/seo-head";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -156,6 +157,11 @@ const EditListingPage: React.FC = () => {
 
   return (
     <PageLayout maxWidth="lg" title="Edit Listing">
+      <SEOHead
+        description="Edit your marketplace listing."
+        noIndex={true}
+        title="Edit Listing"
+      />
       {/* Back Button */}
       <Button
         className="mb-6 flex items-center gap-2"
