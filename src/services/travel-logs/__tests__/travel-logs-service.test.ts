@@ -53,8 +53,13 @@ import {
   createTravelLog,
   deleteTravelLog,
   getMyTravelLogs,
+  getPublicTravelLogs,
   getTravelLog,
   getTravelLogById,
+  getTravelLogsByLocation,
+  getTravelLogsByUser,
+  getUserTravelLogCount,
+  toggleTravelLogVisibility,
   updateTravelLog,
 } from "../travel-logs-service";
 
@@ -232,5 +237,160 @@ describe("checkTravelLogOwnership", () => {
     });
     const result = await checkTravelLogOwnership("log-1", "user-1");
     expect(result).toBe(false);
+  });
+});
+
+// =====================================================
+// getPublicTravelLogs
+// =====================================================
+
+describe("getPublicTravelLogs", () => {
+  it("returns public logs", async () => {
+    mockOrder.mockResolvedValueOnce({ data: [mockLog], error: null });
+
+    const result = await getPublicTravelLogs();
+
+    expect(mockFrom).toHaveBeenCalledWith("travel_logs");
+    expect(result).toEqual([mockLog]);
+  });
+
+  it("throws on DB error", async () => {
+    mockOrder.mockResolvedValueOnce({
+      data: null,
+      error: { message: "Fetch failed" },
+    });
+
+    await expect(getPublicTravelLogs()).rejects.toThrow(
+      "Failed to fetch public travel logs: Fetch failed"
+    );
+  });
+});
+
+// =====================================================
+// getTravelLogsByUser
+// =====================================================
+
+describe("getTravelLogsByUser", () => {
+  it("returns public logs for a user by default", async () => {
+    mockOrder.mockResolvedValueOnce({ data: [mockLog], error: null });
+
+    const result = await getTravelLogsByUser("user-1");
+
+    expect(result).toEqual([mockLog]);
+  });
+
+  it("returns all logs when includePrivate is true", async () => {
+    mockOrder.mockResolvedValueOnce({ data: [mockLog], error: null });
+
+    const result = await getTravelLogsByUser("user-1", true);
+
+    expect(result).toEqual([mockLog]);
+  });
+
+  it("throws on DB error", async () => {
+    mockOrder.mockResolvedValueOnce({
+      data: null,
+      error: { message: "Fetch failed" },
+    });
+
+    await expect(getTravelLogsByUser("user-1")).rejects.toThrow(
+      "Failed to fetch user travel logs"
+    );
+  });
+});
+
+// =====================================================
+// getTravelLogsByLocation
+// =====================================================
+
+describe("getTravelLogsByLocation", () => {
+  it("returns logs matching the location", async () => {
+    mockOrder.mockResolvedValueOnce({ data: [mockLog], error: null });
+
+    const result = await getTravelLogsByLocation("Prague");
+
+    expect(mockFrom).toHaveBeenCalledWith("travel_logs");
+    expect(result).toEqual([mockLog]);
+  });
+
+  it("throws on DB error", async () => {
+    mockOrder.mockResolvedValueOnce({
+      data: null,
+      error: { message: "Fetch failed" },
+    });
+
+    await expect(getTravelLogsByLocation("Prague")).rejects.toThrow(
+      "Failed to fetch travel logs by location"
+    );
+  });
+});
+
+// =====================================================
+// getUserTravelLogCount
+// =====================================================
+
+describe("getUserTravelLogCount", () => {
+  it("returns the count for a user", async () => {
+    mockSelect.mockReturnValueOnce({
+      eq: vi.fn(() => ({ count: 7, error: null })),
+    });
+
+    const result = await getUserTravelLogCount("user-1");
+
+    expect(result).toBe(7);
+  });
+
+  it("returns 0 when count is null", async () => {
+    mockSelect.mockReturnValueOnce({
+      eq: vi.fn(() => ({ count: null, error: null })),
+    });
+
+    const result = await getUserTravelLogCount("user-1");
+
+    expect(result).toBe(0);
+  });
+
+  it("throws on DB error", async () => {
+    mockSelect.mockReturnValueOnce({
+      eq: vi.fn(() => ({ count: null, error: { message: "Count failed" } })),
+    });
+
+    await expect(getUserTravelLogCount("user-1")).rejects.toThrow(
+      "Failed to count travel logs: Count failed"
+    );
+  });
+});
+
+// =====================================================
+// toggleTravelLogVisibility
+// =====================================================
+
+describe("toggleTravelLogVisibility", () => {
+  it("toggles from PUBLIC to PRIVATE", async () => {
+    // getTravelLog call
+    mockSingle.mockResolvedValueOnce({
+      data: { ...mockLog, visibility: "PUBLIC" },
+      error: null,
+    });
+    // updateTravelLog call
+    const toggled = { ...mockLog, visibility: "PRIVATE" };
+    mockSingle.mockResolvedValueOnce({ data: toggled, error: null });
+
+    const result = await toggleTravelLogVisibility("log-1");
+
+    expect(result.visibility).toBe("PRIVATE");
+  });
+
+  it("toggles from PRIVATE to PUBLIC", async () => {
+    mockSingle.mockResolvedValueOnce({
+      data: { ...mockLog, visibility: "PRIVATE" },
+      error: null,
+    });
+    const toggled = { ...mockLog, visibility: "PUBLIC" };
+    mockSingle.mockResolvedValueOnce({ data: toggled, error: null });
+
+    const result = await toggleTravelLogVisibility("log-1");
+
+    expect(result.visibility).toBe("PUBLIC");
   });
 });
