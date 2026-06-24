@@ -1,20 +1,24 @@
 /**
  * BackpackerBoard Job Scraper Types
  *
- * Shared types (ScrapedJob, ImportResult, CATEGORY_MAPPING, DURATION_MAPPING)
- * live in ../shared/types.ts — import from there directly.
+ * Re-exports shared types and defines scraper-specific types.
  */
 
-import type { ScrapedJob } from "../shared/types.ts";
+// biome-ignore lint/performance/noBarrelFile: re-exports shared types for backwards compatibility; scraper.ts imports from here
+export {
+  CATEGORY_MAPPING,
+  DURATION_MAPPING,
+  type ImportResult,
+  type ScrapedJob,
+} from "../shared/types.ts";
 
-// ImportedJobRecord is specific to the backpackerboard importer
 export type ImportedJobRecord = {
   id: string;
   external_id: string;
   source: string;
   job_id: string | null;
   title: string;
-  raw_data: ScrapedJob;
+  raw_data: import("../shared/types.ts").ScrapedJob;
   imported_at: string;
   status: "pending" | "imported" | "failed" | "skipped";
   error_message: string | null;

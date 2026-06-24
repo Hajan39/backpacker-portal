@@ -1,6 +1,17 @@
-// SiteConfig is specific to the generic multi-site scraper.
-// Shared types (ScrapedJob, ImportResult, CATEGORY_MAPPING, DURATION_MAPPING)
-// live in ../shared/types.ts — import from there directly.
+/**
+ * Job Scrapers Types
+ *
+ * Re-exports shared types and defines scraper-specific types.
+ */
+
+// biome-ignore lint/performance/noBarrelFile: re-exports shared types for backwards compatibility; scraper.ts and sites.ts import from here
+export {
+  CATEGORY_MAPPING,
+  DURATION_MAPPING,
+  type ImportResult,
+  type ScrapedJob,
+} from "../shared/types.ts";
+
 export type SiteConfig = {
   /** Key used in imported_jobs.source (dedup) */
   source: string;
@@ -22,8 +33,4 @@ export type SiteConfig = {
   locale?: string;
   /** Playwright timezone for the browser context */
   timezoneId?: string;
-  /** Extra pages to visit for collecting job links (in addition to listingUrl) */
-  seedUrls?: string[];
-  /** Minimum path segments required in job URLs (filters out category/landing pages) */
-  minPathSegments?: number;
 };
