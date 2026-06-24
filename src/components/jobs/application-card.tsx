@@ -62,6 +62,7 @@ export function ApplicationCard({
                   alt={application.applicant.name}
                   className="h-10 w-10 rounded-full object-cover"
                   height={40}
+                  loading="lazy"
                   src={application.applicant.profile_picture}
                   width={40}
                 />

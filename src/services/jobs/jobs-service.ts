@@ -9,18 +9,18 @@ import type {
   Job,
   JobFilters,
   JobsServiceError,
-  UpdateJobData
+  UpdateJobData,
 } from "@/types/jobs";
 import type { UserProfile } from "@/types/user";
 import {
   AuthorizationError,
   assertOwnership,
-  requireAuthentication
+  requireAuthentication,
 } from "@/utils/auth-utils";
 import {
   fetchOne,
   handleNetworkError,
-  pickDefined
+  pickDefined,
 } from "@/utils/supabase-helpers";
 
 /**
@@ -129,7 +129,7 @@ export const JobsService = {
       // Use getAllJobs with search filter
       const searchFilters: JobFilters = {
         title: queryString,
-        ...filters
+        ...filters,
       };
 
       return await this.getAllJobs(searchFilters);
@@ -167,7 +167,7 @@ export const JobsService = {
           duration: jobData.duration,
           accommodation: jobData.accommodation,
           tags: jobData.tags || [],
-          author_id: currentUser.id
+          author_id: currentUser.id,
         })
         .select()
         .single();
@@ -356,7 +356,7 @@ export const JobsService = {
           applicant_id: currentUser.id,
           status: applicationData.status || "PENDING",
           cover_letter: applicationData.cover_letter,
-          resume_url: applicationData.resume_url
+          resume_url: applicationData.resume_url,
         })
         .select()
         .single();
@@ -380,8 +380,8 @@ export const JobsService = {
           authorId: job.author_id,
           applicantName: currentUser.email ?? "Applicant",
           applicantEmail: currentUser.email ?? "",
-          coverLetter: applicationData.cover_letter ?? undefined
-        })
+          coverLetter: applicationData.cover_letter ?? undefined,
+        }),
       }).catch((err: unknown) => {
         console.warn("Job application email notification failed:", err);
       });
@@ -598,5 +598,5 @@ export const JobsService = {
       "WITHDRAWN",
       currentUser
     );
-  }
+  },
 };

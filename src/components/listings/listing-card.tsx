@@ -63,6 +63,7 @@ export function ListingCard({
             <img
               alt={listing.title}
               className="h-full w-full object-cover"
+              loading="lazy"
               src={primaryImage}
             />
           ) : (

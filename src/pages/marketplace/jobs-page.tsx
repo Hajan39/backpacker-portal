@@ -12,7 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import type React from "react";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
@@ -21,12 +21,15 @@ import {
   InfiniteScrollContainer,
   InfiniteScrollList,
 } from "@/components/common/infinite-scroll-container";
-import { JobsMap } from "@/components/jobs/jobs-map";
 import { useActiveFilters } from "@/hooks/use-active-filters";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canInteract } from "@/utils/auth-utils";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
 import type { JobFilters } from "../../types/jobs";
+
+const JobsMap = lazy(() =>
+  import("@/components/jobs/jobs-map").then((m) => ({ default: m.JobsMap }))
+);
 
 /**
  * Jobs Page with Infinite Scroll using TanStack Query
@@ -271,7 +274,7 @@ const JobOffersPageInfinite: React.FC = () => {
         <div className="mb-4 flex justify-end">
           <div className="inline-flex overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
             <button
-              className={`flex items-center gap-1.5 px-3 py-1.5 font-medium text-sm transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-2.5 font-medium text-sm transition-colors ${
                 viewMode === "list"
                   ? "bg-primary-600 text-white"
                   : "text-gray-600 hover:bg-gray-50"
@@ -298,7 +301,18 @@ const JobOffersPageInfinite: React.FC = () => {
         </div>
 
         {viewMode === "map" ? (
-          <JobsMap className="mb-8" />
+          <Suspense
+            fallback={
+              <div
+                className="flex items-center justify-center rounded-xl bg-gray-100"
+                style={{ minHeight: 480 }}
+              >
+                <p className="text-gray-500">Loading map…</p>
+              </div>
+            }
+          >
+            <JobsMap className="mb-8" />
+          </Suspense>
         ) : (
           <InfiniteScrollContainer
             endMessage={

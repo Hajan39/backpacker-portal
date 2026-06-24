@@ -11,13 +11,12 @@ import {
   Package,
   XCircle,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
-import { LocationsMap } from "@/components/maps/locations-map";
 import { ListingDetailSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,6 +30,12 @@ import {
 import type { ListingWithOwner } from "@/types/listings";
 import type { CreateConversationData } from "@/types/messages";
 import type { CurrencyCode } from "@/utils/currency";
+
+const LocationsMap = lazy(() =>
+  import("@/components/maps/locations-map").then((m) => ({
+    default: m.LocationsMap,
+  }))
+);
 
 const ListingDetailPage: React.FC = () => {
   const { t } = useTranslation();
@@ -190,6 +195,7 @@ const ListingDetailPage: React.FC = () => {
                           alt={listing.title}
                           className="h-full w-full object-cover"
                           height={400}
+                          loading="lazy"
                           src={photo}
                           width={400}
                         />
@@ -298,16 +304,26 @@ const ListingDetailPage: React.FC = () => {
                   (loc) => loc.latitude !== null && loc.longitude !== null
                 ) && (
                   <div className="mt-4">
-                    <LocationsMap
-                      height="400px"
-                      locations={listing.locations.map((loc, idx) => ({
-                        cityName: loc.city || "",
-                        countryName: loc.country || "",
-                        latitude: loc.latitude || null,
-                        longitude: loc.longitude || null,
-                        isPrimary: loc.is_primary || idx === 0,
-                      }))}
-                    />
+                    <Suspense
+                      fallback={
+                        <div className="flex h-[400px] items-center justify-center rounded-lg border bg-muted/50">
+                          <p className="text-muted-foreground text-sm">
+                            Loading map…
+                          </p>
+                        </div>
+                      }
+                    >
+                      <LocationsMap
+                        height="400px"
+                        locations={listing.locations.map((loc, idx) => ({
+                          cityName: loc.city || "",
+                          countryName: loc.country || "",
+                          latitude: loc.latitude || null,
+                          longitude: loc.longitude || null,
+                          isPrimary: loc.is_primary || idx === 0,
+                        }))}
+                      />
+                    </Suspense>
                   </div>
                 )}
               </div>

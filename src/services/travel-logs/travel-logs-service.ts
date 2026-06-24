@@ -4,7 +4,7 @@ import type {
   TravelLog,
   TravelLogQueryOptions,
   TravelLogWithUser,
-  UpdateTravelLogData
+  UpdateTravelLogData,
 } from "../../types/travel-logs";
 import { fetchOne, handleNetworkError } from "../../utils/supabase-helpers";
 
@@ -36,9 +36,7 @@ export async function createTravelLog(
 // READ
 // =====================================================
 
-export async function getTravelLogById(
-  logId: string
-): Promise<TravelLog | null> {
+export function getTravelLogById(logId: string): Promise<TravelLog | null> {
   return fetchOne<TravelLog>("travel_logs", logId);
 }
 

@@ -163,7 +163,7 @@ describe("ReviewsService.getReviewById", () => {
     });
 
     await expect(ReviewsService.getReviewById("review-1")).rejects.toThrow(
-      "Failed to fetch review: DB error"
+      "Failed to fetch reviews: DB error"
     );
   });
 });

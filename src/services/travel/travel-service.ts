@@ -3,13 +3,13 @@ import { supabase } from "@/settings/supabase";
 import type {
   CreateTravelPlanData,
   TravelPlan,
-  UpdateTravelPlanData
+  UpdateTravelPlanData,
 } from "@/types/travel";
 import { AuthorizationError, requireAuthentication } from "@/utils/auth-utils";
 import {
   fetchOne,
   handleNetworkError,
-  pickDefined
+  pickDefined,
 } from "@/utils/supabase-helpers";
 
 export const TravelService = {
@@ -77,7 +77,7 @@ export const TravelService = {
     return data as TravelPlan[];
   },
 
-  async getById(id: string): Promise<TravelPlan | null> {
+  getById(id: string): Promise<TravelPlan | null> {
     return fetchOne<TravelPlan>("travel_plans", id);
   },
 
@@ -101,7 +101,7 @@ export const TravelService = {
         notes: data.notes || null,
         participant_ids: data.participant_ids || [],
         itinerary: data.itinerary || [],
-        visibility: data.visibility || "PRIVATE"
+        visibility: data.visibility || "PRIVATE",
       })
       .select()
       .single();
@@ -180,5 +180,5 @@ export const TravelService = {
     if (error) {
       throw new Error(`Failed to delete travel plan: ${error.message}`);
     }
-  }
+  },
 };

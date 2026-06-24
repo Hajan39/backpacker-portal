@@ -10,12 +10,12 @@ import type {
   ListingTransferNotification,
   ListingWithDetails,
   ListingWithOwner,
-  UpdateListingData
+  UpdateListingData,
 } from "../../types/listings";
 import {
   fetchOne,
   handleNetworkError,
-  pickDefined
+  pickDefined,
 } from "../../utils/supabase-helpers";
 
 /**
@@ -102,7 +102,7 @@ export async function createListing(
       category: data.category,
       condition: data.condition,
       photos: data.photos,
-      status: data.status || "owned"
+      status: data.status || "owned",
     })
     .select()
     .single();
@@ -117,7 +117,7 @@ export async function createListing(
       .from("listing_vehicle_details")
       .insert({
         listing_id: listing.id,
-        ...data.vehicle_details
+        ...data.vehicle_details,
       });
 
     if (vehicleError) {
@@ -131,7 +131,7 @@ export async function createListing(
   if (data.sale) {
     const { error: saleError } = await supabase.from("listing_sales").insert({
       listing_id: listing.id,
-      ...data.sale
+      ...data.sale,
     });
 
     if (saleError) {
@@ -145,7 +145,7 @@ export async function createListing(
   if (data.locations && data.locations.length > 0) {
     const locations = data.locations.map((loc) => ({
       listing_id: listing.id,
-      ...loc
+      ...loc,
     }));
 
     const { error: locationsError } = await supabase
@@ -167,9 +167,7 @@ export async function createListing(
 // READ
 // =====================================================
 
-export async function getListingById(
-  listingId: string
-): Promise<Listing | null> {
+export function getListingById(listingId: string): Promise<Listing | null> {
   return fetchOne<Listing>("listings", listingId);
 }
 
@@ -203,7 +201,7 @@ export async function getListingWithOwner(
 
   return {
     ...listing,
-    owner: owner ?? null
+    owner: owner ?? null,
   };
 }
 
@@ -505,7 +503,7 @@ export async function updateListing(
       > & { listing_id?: string };
       return {
         listing_id: listingId,
-        ...locData
+        ...locData,
       };
     });
 
@@ -537,7 +535,7 @@ export async function publishListing(
     price: saleData.price,
     currency: saleData.currency || "CZK",
     is_top: saleData.is_top,
-    status: "active"
+    status: "active",
   });
 }
 
@@ -590,7 +588,7 @@ export async function createOffer(
       offered_price: offeredPrice,
       currency,
       message,
-      status: "pending"
+      status: "pending",
     })
     .select()
     .single();
@@ -691,7 +689,7 @@ export async function acceptOffer(offerId: string): Promise<ListingTransfer> {
       buyer_email: buyer?.email || "",
       final_price: offer.offered_price,
       currency: offer.currency || "CZK",
-      status: "pending"
+      status: "pending",
     })
     .select()
     .single();
@@ -720,7 +718,7 @@ export async function rejectOffer(offerId: string): Promise<void> {
 // TRANSFERS
 // =====================================================
 
-export async function getTransfer(
+export function getTransfer(
   transferId: string
 ): Promise<ListingTransfer | null> {
   return fetchOne<ListingTransfer>("listing_transfers", transferId);
@@ -818,7 +816,7 @@ export async function completeTransfer(transferId: string): Promise<void> {
     .from("listing_transfers")
     .update({
       status: "completed",
-      completed_at: new Date().toISOString()
+      completed_at: new Date().toISOString(),
     })
     .eq("id", transferId);
 
@@ -827,7 +825,7 @@ export async function completeTransfer(transferId: string): Promise<void> {
     .from("listings")
     .update({
       owner_id: transfer.buyer_id,
-      status: "sold"
+      status: "sold",
     })
     .eq("id", transfer.listing_id);
 }
@@ -870,7 +868,7 @@ export async function getListingStats(userId: string): Promise<ListingStats> {
     owned: 0,
     for_sale: 0,
     pending_transfer: 0,
-    sold: 0
+    sold: 0,
   };
 
   for (const listing of listings || []) {
@@ -983,7 +981,7 @@ export async function markOfferAsReadBySeller(
 ): Promise<void> {
   const { error } = await supabase.rpc("mark_offer_read_by_seller", {
     p_offer_id: offerId,
-    p_seller_id: sellerId
+    p_seller_id: sellerId,
   });
 
   if (error) {
@@ -997,7 +995,7 @@ export async function markOfferAsReadByBuyer(
 ): Promise<void> {
   const { error } = await supabase.rpc("mark_offer_read_by_buyer", {
     p_offer_id: offerId,
-    p_buyer_id: buyerId
+    p_buyer_id: buyerId,
   });
 
   if (error) {

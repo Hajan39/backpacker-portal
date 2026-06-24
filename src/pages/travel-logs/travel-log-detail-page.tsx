@@ -148,13 +148,14 @@ const TravelLogDetailPage: React.FC = () => {
                 <h3 className="mb-3 font-semibold text-lg">
                   {t("travelLogs.detail.photos", "Photos")}
                 </h3>
-                <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                   {log.photos.slice(1).map((photo, index) => (
                     // biome-ignore lint/correctness/useImageSize: dynamic user photos with unknown dimensions
                     <img
                       alt={`${log.title} - ${index + 2}`}
                       className="aspect-square rounded-lg object-cover"
                       key={photo}
+                      loading="lazy"
                       src={photo}
                     />
                   ))}

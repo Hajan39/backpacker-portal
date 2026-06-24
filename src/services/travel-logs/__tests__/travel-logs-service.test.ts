@@ -122,7 +122,7 @@ describe("getTravelLogById", () => {
       error: { code: "ERR", message: "DB error" },
     });
     await expect(getTravelLogById("x")).rejects.toThrow(
-      "Failed to fetch travel log"
+      "Failed to fetch travel_logs: DB error"
     );
   });
 });
