@@ -2,8 +2,9 @@ import { supabase } from "@/settings/supabase";
 import type {
   CreateUserProfileData,
   UpdateUserProfileData,
-  UserProfile,
+  UserProfile
 } from "@/types/user";
+import { fetchOne, handleNetworkError } from "@/utils/supabase-helpers";
 
 export const UserService = {
   /**
@@ -100,7 +101,7 @@ export const UserService = {
         .from("users")
         .update({
           is_visible_in_community: false,
-          deleted_at: new Date().toISOString(),
+          deleted_at: new Date().toISOString()
         })
         .eq("id", userId);
 
@@ -122,7 +123,7 @@ export const UserService = {
     try {
       const { data: profiles, error } = await supabase.rpc("search_users", {
         search_term: searchTerm,
-        result_limit: limit,
+        result_limit: limit
       });
 
       if (error) {
@@ -153,7 +154,7 @@ export const UserService = {
         const { data: profiles, error } = await supabase.rpc(
           "get_public_profiles",
           {
-            result_limit: limit,
+            result_limit: limit
           }
         );
 
@@ -189,49 +190,15 @@ export const UserService = {
       }
     } catch (error) {
       console.error("Error fetching public profiles:", error);
-      // If it's a network error, provide more context
-      if (
-        error instanceof TypeError &&
-        error.message.includes("Failed to fetch")
-      ) {
-        throw new Error(
-          "Failed to fetch public profiles: Network error. Please check your internet connection and Supabase configuration."
-        );
-      }
-      throw error;
+      handleNetworkError("Failed to fetch public profiles", error);
     }
   },
 
   async getPublicProfileByUserId(userId: string): Promise<UserProfile | null> {
     try {
-      const { data: profile, error } = await supabase
-        .from("users")
-        .select("*")
-        .eq("id", userId)
-        .single();
-
-      if (error) {
-        // PGRST116 = no rows found — profile doesn't exist, not a real error
-        if (error.code === "PGRST116") {
-          return null;
-        }
-        console.error("Error fetching public profile by user ID:", error);
-        throw new Error(
-          `Failed to fetch public profile by user ID: ${error.message}`
-        );
-      }
-
-      return profile as UserProfile;
+      return await fetchOne<UserProfile>("users", userId);
     } catch (error) {
-      if (
-        error instanceof TypeError &&
-        error.message.includes("Failed to fetch")
-      ) {
-        throw new Error(
-          "Failed to fetch public profile: Network error. Please check your internet connection and Supabase configuration."
-        );
-      }
-      throw error;
+      handleNetworkError("Failed to fetch public profile", error);
     }
-  },
+  }
 };

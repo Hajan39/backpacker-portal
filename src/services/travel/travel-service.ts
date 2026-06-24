@@ -3,9 +3,14 @@ import { supabase } from "@/settings/supabase";
 import type {
   CreateTravelPlanData,
   TravelPlan,
-  UpdateTravelPlanData,
+  UpdateTravelPlanData
 } from "@/types/travel";
 import { AuthorizationError, requireAuthentication } from "@/utils/auth-utils";
+import {
+  fetchOne,
+  handleNetworkError,
+  pickDefined
+} from "@/utils/supabase-helpers";
 
 export const TravelService = {
   async getMyPlans(currentUser: User | null): Promise<TravelPlan[]> {
@@ -49,16 +54,7 @@ export const TravelService = {
 
       return (data as TravelPlan[]) || [];
     } catch (error) {
-      // If it's a network error, provide more context
-      if (
-        error instanceof TypeError &&
-        error.message.includes("Failed to fetch")
-      ) {
-        throw new Error(
-          "Failed to fetch public travel plans: Network error. Please check your internet connection and Supabase configuration."
-        );
-      }
-      throw error;
+      handleNetworkError("Failed to fetch public travel plans", error);
     }
   },
 
@@ -82,20 +78,7 @@ export const TravelService = {
   },
 
   async getById(id: string): Promise<TravelPlan | null> {
-    const { data, error } = await supabase
-      .from("travel_plans")
-      .select("*")
-      .eq("id", id)
-      .single();
-
-    if (error) {
-      if (error.code === "PGRST116") {
-        return null;
-      }
-      throw new Error(`Failed to fetch travel plan: ${error.message}`);
-    }
-
-    return data as TravelPlan;
+    return fetchOne<TravelPlan>("travel_plans", id);
   },
 
   async createPlan(
@@ -118,7 +101,7 @@ export const TravelService = {
         notes: data.notes || null,
         participant_ids: data.participant_ids || [],
         itinerary: data.itinerary || [],
-        visibility: data.visibility || "PRIVATE",
+        visibility: data.visibility || "PRIVATE"
       })
       .select()
       .single();
@@ -141,49 +124,21 @@ export const TravelService = {
     }
 
     // Check ownership
-    const { data: existing, error: fetchError } = await supabase
-      .from("travel_plans")
-      .select("owner_id")
-      .eq("id", id)
-      .single();
+    const existing = await fetchOne<{ owner_id: string }>(
+      "travel_plans",
+      id,
+      "owner_id"
+    );
 
-    if (fetchError) {
-      if (fetchError.code === "PGRST116") {
-        throw new Error("Travel plan not found");
-      }
-      throw new Error(`Failed to fetch travel plan: ${fetchError.message}`);
+    if (!existing) {
+      throw new Error("Travel plan not found");
     }
 
     if (existing.owner_id !== currentUser.id) {
       throw new AuthorizationError("Only owner can update plan");
     }
 
-    // Build update object with snake_case keys
-    const updateData: Record<string, unknown> = {};
-    if (data.title !== undefined) {
-      updateData.title = data.title;
-    }
-    if (data.start_date !== undefined) {
-      updateData.start_date = data.start_date;
-    }
-    if (data.end_date !== undefined) {
-      updateData.end_date = data.end_date;
-    }
-    if (data.destinations !== undefined) {
-      updateData.destinations = data.destinations;
-    }
-    if (data.notes !== undefined) {
-      updateData.notes = data.notes;
-    }
-    if (data.participant_ids !== undefined) {
-      updateData.participant_ids = data.participant_ids;
-    }
-    if (data.itinerary !== undefined) {
-      updateData.itinerary = data.itinerary;
-    }
-    if (data.visibility !== undefined) {
-      updateData.visibility = data.visibility;
-    }
+    const updateData = pickDefined(data as Record<string, unknown>);
 
     const { data: updated, error } = await supabase
       .from("travel_plans")
@@ -206,17 +161,14 @@ export const TravelService = {
     }
 
     // Check ownership
-    const { data: existing, error: fetchError } = await supabase
-      .from("travel_plans")
-      .select("owner_id")
-      .eq("id", id)
-      .single();
+    const existing = await fetchOne<{ owner_id: string }>(
+      "travel_plans",
+      id,
+      "owner_id"
+    );
 
-    if (fetchError) {
-      if (fetchError.code === "PGRST116") {
-        return; // Already deleted or doesn't exist
-      }
-      throw new Error(`Failed to fetch travel plan: ${fetchError.message}`);
+    if (!existing) {
+      return; // Already deleted or doesn't exist
     }
 
     if (existing.owner_id !== currentUser.id) {
@@ -228,5 +180,5 @@ export const TravelService = {
     if (error) {
       throw new Error(`Failed to delete travel plan: ${error.message}`);
     }
-  },
+  }
 };
