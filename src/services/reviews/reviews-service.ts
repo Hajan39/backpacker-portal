@@ -5,7 +5,7 @@ import type {
   Review,
   ReviewFilters,
   UpdateReviewData,
-  UserRatingSummary
+  UserRatingSummary,
 } from "@/types/reviews";
 import { requireAuthentication } from "@/utils/auth-utils";
 import { fetchOne, pickDefined } from "@/utils/supabase-helpers";
@@ -32,7 +32,7 @@ export const ReviewsService = {
         rating: data.rating,
         comment: data.comment ?? null,
         context_type: data.context_type ?? null,
-        context_id: data.context_id ?? null
+        context_id: data.context_id ?? null,
       })
       .select()
       .single();
@@ -47,7 +47,7 @@ export const ReviewsService = {
   /**
    * Get a review by ID
    */
-  async getReviewById(id: string): Promise<Review | null> {
+  getReviewById(id: string): Promise<Review | null> {
     return fetchOne<Review>("reviews", id);
   },
 
@@ -169,7 +169,7 @@ export const ReviewsService = {
    */
   async getUserRating(userId: string): Promise<UserRatingSummary> {
     const { data, error } = await supabase.rpc("get_user_rating", {
-      user_uuid: userId
+      user_uuid: userId,
     });
 
     if (error) {
@@ -183,7 +183,7 @@ export const ReviewsService = {
         user_id: userId,
         average_rating: 0,
         review_count: 0,
-        rating_distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
+        rating_distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
       };
     }
 
@@ -194,7 +194,7 @@ export const ReviewsService = {
       user_id: userId,
       average_rating: result.average_rating ?? 0,
       review_count: result.review_count ?? 0,
-      rating_distribution: distribution
+      rating_distribution: distribution,
     };
   },
 
@@ -253,5 +253,5 @@ export const ReviewsService = {
     }
 
     return (count ?? 0) > 0;
-  }
+  },
 };

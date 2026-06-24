@@ -158,6 +158,7 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                         alt={listing?.title || "Listing"}
                         className="h-full w-full object-cover"
                         height="80"
+                        loading="lazy"
                         src={listingImage}
                         width="80"
                       />

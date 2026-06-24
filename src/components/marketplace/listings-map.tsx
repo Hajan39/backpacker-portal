@@ -223,6 +223,7 @@ export function ListingsMap({
                       <img
                         alt={listing.title}
                         className="mb-2 h-32 w-full rounded-lg object-cover"
+                        loading="lazy"
                         src={listing.photos[0]}
                       />
                     )}

@@ -84,7 +84,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
           )}
 
           {actions && (
-            <div className="flex justify-center gap-4">{actions}</div>
+            <div className="flex flex-wrap justify-center gap-4">{actions}</div>
           )}
 
           {children}

@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
 import { Car, DollarSign, MapPin, Package, ShoppingBag } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
@@ -13,7 +13,6 @@ import {
 import { ResultsGrid } from "@/components/common/results-grid";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { ListingCard } from "@/components/listings/listing-card";
-import { ListingsMap } from "@/components/marketplace/listings-map";
 import {
   type ViewMode,
   ViewToggle,
@@ -29,6 +28,12 @@ import type {
   MapBounds,
 } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
+
+const ListingsMap = lazy(() =>
+  import("@/components/marketplace/listings-map").then((m) => ({
+    default: m.ListingsMap,
+  }))
+);
 
 const ListingsPage: React.FC = () => {
   const { t } = useTranslation();
@@ -456,12 +461,20 @@ const ListingsPage: React.FC = () => {
 
         {viewMode === "map" && (
           <div className="h-[calc(100vh-300px)] min-h-[600px]">
-            <ListingsMap
-              height="100%"
-              listings={allListingsForMap}
-              onBoundsChange={handleMapBoundsChange}
-              selectedListingId={selectedListingId}
-            />
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center rounded-lg border bg-muted/50">
+                  <p className="text-muted-foreground text-sm">Loading map…</p>
+                </div>
+              }
+            >
+              <ListingsMap
+                height="100%"
+                listings={allListingsForMap}
+                onBoundsChange={handleMapBoundsChange}
+                selectedListingId={selectedListingId}
+              />
+            </Suspense>
           </div>
         )}
 
@@ -507,12 +520,22 @@ const ListingsPage: React.FC = () => {
 
             {/* Right side - Map (2/3) */}
             <div className="w-2/3">
-              <ListingsMap
-                height="100%"
-                listings={allListingsForMap}
-                onBoundsChange={handleMapBoundsChange}
-                selectedListingId={selectedListingId}
-              />
+              <Suspense
+                fallback={
+                  <div className="flex h-full items-center justify-center rounded-lg border bg-muted/50">
+                    <p className="text-muted-foreground text-sm">
+                      Loading map…
+                    </p>
+                  </div>
+                }
+              >
+                <ListingsMap
+                  height="100%"
+                  listings={allListingsForMap}
+                  onBoundsChange={handleMapBoundsChange}
+                  selectedListingId={selectedListingId}
+                />
+              </Suspense>
             </div>
           </div>
         )}

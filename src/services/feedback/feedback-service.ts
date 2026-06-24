@@ -4,12 +4,12 @@ import type {
   FeedbackCategory,
   FeedbackPriority,
   FeedbackStatus,
-  FeedbackType
+  FeedbackType,
 } from "@/types/feedback";
 import {
   fetchOne,
   handleNetworkError,
-  pickDefined
+  pickDefined,
 } from "@/utils/supabase-helpers";
 
 export class FeedbackService {
@@ -34,7 +34,7 @@ export class FeedbackService {
         status: feedback.status || "OPEN",
         attachments: feedback.attachments || [],
         user_agent: feedback.user_agent,
-        url: feedback.url
+        url: feedback.url,
       })
       .select()
       .single();
@@ -49,7 +49,7 @@ export class FeedbackService {
   /**
    * Get feedback by ID
    */
-  async getFeedback(id: string): Promise<Feedback | null> {
+  getFeedback(id: string): Promise<Feedback | null> {
     return fetchOne<Feedback>("feedback", id);
   }
 
@@ -143,7 +143,7 @@ export class FeedbackService {
       .insert({
         feedback_id: feedbackId,
         user_id: comment.userId,
-        text: comment.text
+        text: comment.text,
       })
       .select()
       .single();
@@ -229,7 +229,7 @@ export class FeedbackService {
       const { error } = await supabase.from("feedback_votes").insert({
         feedback_id: feedbackId,
         user_id: userId,
-        vote_type: "upvote"
+        vote_type: "upvote",
       });
 
       if (error) {
@@ -271,7 +271,7 @@ export class FeedbackService {
       const { error } = await supabase.from("feedback_votes").insert({
         feedback_id: feedbackId,
         user_id: userId,
-        vote_type: "downvote"
+        vote_type: "downvote",
       });
 
       if (error) {
@@ -345,7 +345,7 @@ export class FeedbackService {
         feature: 0,
         improvement: 0,
         question: 0,
-        other: 0
+        other: 0,
       } as Record<FeedbackType, number>,
       byCategory: {
         "ui-ux": 0,
@@ -356,13 +356,13 @@ export class FeedbackService {
         internationalization: 0,
         security: 0,
         documentation: 0,
-        other: 0
+        other: 0,
       } as Record<FeedbackCategory, number>,
       byPriority: {
         low: 0,
         medium: 0,
         high: 0,
-        critical: 0
+        critical: 0,
       } as Record<FeedbackPriority, number>,
       byStatus: {
         submitted: 0,
@@ -372,8 +372,8 @@ export class FeedbackService {
         testing: 0,
         completed: 0,
         rejected: 0,
-        duplicate: 0
-      } as Record<FeedbackStatus, number>
+        duplicate: 0,
+      } as Record<FeedbackStatus, number>,
     };
 
     for (const item of data) {

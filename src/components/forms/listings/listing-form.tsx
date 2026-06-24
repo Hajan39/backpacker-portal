@@ -1,14 +1,12 @@
 import { Car, DollarSign, MapPin, Package, Plus, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CurrencySelect } from "@/components/forms/currency-select";
 import { useAppForm } from "@/components/forms/form-context";
-import { ImageGalleryUpload } from "@/components/forms/image-gallery-upload";
 import {
   type LocationData,
   LocationSelect,
 } from "@/components/forms/user/location-select";
-import { LocationsMap } from "@/components/maps/locations-map";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -26,6 +24,18 @@ import { FileUploadService } from "@/services/file-upload/file-upload-service";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 import type { CurrencyCode } from "@/utils/currency";
+
+const ImageGalleryUpload = lazy(() =>
+  import("@/components/forms/image-gallery-upload").then((m) => ({
+    default: m.ImageGalleryUpload,
+  }))
+);
+
+const LocationsMap = lazy(() =>
+  import("@/components/maps/locations-map").then((m) => ({
+    default: m.LocationsMap,
+  }))
+);
 
 // Location item component using LocationSelect
 const LocationItem: React.FC<{
@@ -384,7 +394,7 @@ export function ListingForm({
             )}
           </form.AppField>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <form.AppField name="category">
               {(field) => (
                 <div className="space-y-2">
@@ -461,15 +471,25 @@ export function ListingForm({
             {(field) => (
               <div className="space-y-2">
                 <Label>{t("listings.form.photos", "Photos")}</Label>
-                <ImageGalleryUpload
-                  files={photoFiles}
-                  images={field.state.value || []}
-                  maxImages={10}
-                  onChange={(urls, newFiles) => {
-                    setPhotoFiles(newFiles);
-                    field.handleChange(urls);
-                  }}
-                />
+                <Suspense
+                  fallback={
+                    <div className="flex h-32 items-center justify-center rounded-lg border-2 border-border border-dashed bg-muted">
+                      <p className="text-muted-foreground text-sm">
+                        Loading gallery…
+                      </p>
+                    </div>
+                  }
+                >
+                  <ImageGalleryUpload
+                    files={photoFiles}
+                    images={field.state.value || []}
+                    maxImages={10}
+                    onChange={(urls, newFiles) => {
+                      setPhotoFiles(newFiles);
+                      field.handleChange(urls);
+                    }}
+                  />
+                </Suspense>
                 <p className="text-muted-foreground text-xs">
                   {t(
                     "listings.form.photosHint",
@@ -496,7 +516,7 @@ export function ListingForm({
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <form.AppField name="vehicleDetails.make">
                     {(field) => (
                       <field.TextField
@@ -526,7 +546,7 @@ export function ListingForm({
                   </form.AppField>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <form.AppField name="vehicleDetails.year">
                     {(field) => (
                       <div className="space-y-2">
@@ -751,16 +771,28 @@ export function ListingForm({
                     <Label className="mb-2 block">
                       {t("listings.form.mapPreview", "Map Preview")}
                     </Label>
-                    <LocationsMap
-                      height="300px"
-                      locations={locationsField.state.value.map((loc, idx) => ({
-                        cityName: loc.cityName,
-                        countryName: loc.countryName,
-                        latitude: loc.latitude,
-                        longitude: loc.longitude,
-                        isPrimary: idx === 0,
-                      }))}
-                    />
+                    <Suspense
+                      fallback={
+                        <div className="flex h-[300px] items-center justify-center rounded-lg border bg-muted/50">
+                          <p className="text-muted-foreground text-sm">
+                            Loading map…
+                          </p>
+                        </div>
+                      }
+                    >
+                      <LocationsMap
+                        height="300px"
+                        locations={locationsField.state.value.map(
+                          (loc, idx) => ({
+                            cityName: loc.cityName,
+                            countryName: loc.countryName,
+                            latitude: loc.latitude,
+                            longitude: loc.longitude,
+                            isPrimary: idx === 0,
+                          })
+                        )}
+                      />
+                    </Suspense>
                   </div>
                 )}
               </>
@@ -804,7 +836,7 @@ export function ListingForm({
             {(forSaleField) =>
               forSaleField.state.value && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <form.AppField name="price">
                       {(field) => (
                         <div className="space-y-2">

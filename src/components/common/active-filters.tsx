@@ -39,7 +39,7 @@ export const ActiveFilters: React.FC<ActiveFiltersProps> = ({
             aria-label={t("common.filters.removeFilter", {
               label: filter.label,
             })}
-            className="ml-1 rounded-full hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="ml-1 inline-flex min-h-[20px] min-w-[20px] items-center justify-center rounded-full hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
             onClick={filter.onRemove}
             type="button"
           >

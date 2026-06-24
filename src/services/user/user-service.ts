@@ -2,7 +2,7 @@ import { supabase } from "@/settings/supabase";
 import type {
   CreateUserProfileData,
   UpdateUserProfileData,
-  UserProfile
+  UserProfile,
 } from "@/types/user";
 import { fetchOne, handleNetworkError } from "@/utils/supabase-helpers";
 
@@ -101,7 +101,7 @@ export const UserService = {
         .from("users")
         .update({
           is_visible_in_community: false,
-          deleted_at: new Date().toISOString()
+          deleted_at: new Date().toISOString(),
         })
         .eq("id", userId);
 
@@ -123,7 +123,7 @@ export const UserService = {
     try {
       const { data: profiles, error } = await supabase.rpc("search_users", {
         search_term: searchTerm,
-        result_limit: limit
+        result_limit: limit,
       });
 
       if (error) {
@@ -154,7 +154,7 @@ export const UserService = {
         const { data: profiles, error } = await supabase.rpc(
           "get_public_profiles",
           {
-            result_limit: limit
+            result_limit: limit,
           }
         );
 
@@ -200,5 +200,5 @@ export const UserService = {
     } catch (error) {
       handleNetworkError("Failed to fetch public profile", error);
     }
-  }
+  },
 };

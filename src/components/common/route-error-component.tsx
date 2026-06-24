@@ -1,0 +1,74 @@
+import { useRouter } from "@tanstack/react-router";
+
+type RouteErrorComponentProps = {
+  error: Error;
+  reset: () => void;
+};
+
+export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
+  const router = useRouter();
+
+  return (
+    <div className="flex min-h-[400px] items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
+        <div className="text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-danger-100">
+            <svg
+              className="h-8 w-8 text-danger-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <title>Error Icon</title>
+              <path
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+              />
+            </svg>
+          </div>
+
+          <h1 className="mb-2 font-semibold text-gray-900 text-xl">
+            Nastala chyba
+          </h1>
+
+          <p className="mb-4 text-gray-600">
+            Omlouváme se, ale na této stránce nastala neočekávaná chyba.
+          </p>
+
+          {import.meta.env.DEV && (
+            <details className="mb-4 text-left">
+              <summary className="mb-2 cursor-pointer text-danger-600 text-sm hover:text-danger-800">
+                Detaily chyby (vývoj)
+              </summary>
+              <div className="overflow-auto rounded bg-gray-100 p-3 font-mono text-gray-800 text-xs">
+                {error.toString()}
+              </div>
+            </details>
+          )}
+
+          <div className="flex justify-center gap-3">
+            <button
+              className="rounded-md bg-primary-600 px-4 py-2 text-white transition-colors hover:bg-primary-700"
+              onClick={() => window.location.reload()}
+              type="button"
+            >
+              Zkusit znovu
+            </button>
+
+            <button
+              className="rounded-md bg-gray-200 px-4 py-2 text-gray-800 transition-colors hover:bg-gray-300"
+              onClick={() => router.navigate({ to: "/" })}
+              type="button"
+            >
+              Zpět na hlavní stránku
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default RouteErrorComponent;

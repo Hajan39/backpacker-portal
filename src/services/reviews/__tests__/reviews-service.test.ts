@@ -163,7 +163,7 @@ describe("ReviewsService.getReviewById", () => {
     });
 
     await expect(ReviewsService.getReviewById("review-1")).rejects.toThrow(
-      "Failed to fetch review: DB error"
+      "Failed to fetch reviews: DB error"
     );
   });
 });
@@ -253,5 +253,107 @@ describe("ReviewsService.hasReviewed", () => {
 
     const result = await ReviewsService.hasReviewed("a", "b");
     expect(typeof result).toBe("boolean");
+  });
+});
+
+// =====================================================
+// updateReview
+// =====================================================
+
+describe("ReviewsService.updateReview", () => {
+  it("throws when user is not authenticated", async () => {
+    await expect(
+      ReviewsService.updateReview("review-1", { rating: 4 }, null)
+    ).rejects.toThrow();
+  });
+
+  it("throws when review is not found", async () => {
+    mockSingle.mockResolvedValue({
+      data: null,
+      error: { code: "PGRST116", message: "Not found" },
+    });
+
+    await expect(
+      ReviewsService.updateReview("nonexistent", { rating: 4 }, mockUser)
+    ).rejects.toThrow("Review not found");
+  });
+
+  it("throws when user does not own the review", async () => {
+    mockSingle.mockResolvedValue({
+      data: { ...mockReview, reviewer_id: "other-user" },
+      error: null,
+    });
+
+    await expect(
+      ReviewsService.updateReview("review-1", { rating: 4 }, mockUser)
+    ).rejects.toThrow("You can only edit your own reviews");
+  });
+
+  it("updates and returns the review", async () => {
+    // first call: getReviewById (via fetchOne)
+    mockSingle.mockResolvedValueOnce({ data: mockReview, error: null });
+    // second call: update().eq().select().single()
+    const updated = { ...mockReview, rating: 4 };
+    mockSingle.mockResolvedValueOnce({ data: updated, error: null });
+
+    const result = await ReviewsService.updateReview(
+      "review-1",
+      { rating: 4 },
+      mockUser
+    );
+
+    expect(result).toEqual(updated);
+  });
+});
+
+// =====================================================
+// getReviewsForUser / getReviewsByUser
+// =====================================================
+
+describe("ReviewsService.getReviewsForUser", () => {
+  it("returns reviews for the target user", async () => {
+    mockRange.mockResolvedValueOnce({ data: [mockReview], error: null });
+
+    const result = await ReviewsService.getReviewsForUser("reviewed-456");
+
+    expect(result).toEqual([mockReview]);
+  });
+});
+
+describe("ReviewsService.getReviewsByUser", () => {
+  it("returns reviews written by the user", async () => {
+    mockRange.mockResolvedValueOnce({ data: [mockReview], error: null });
+
+    const result = await ReviewsService.getReviewsByUser("reviewer-123");
+
+    expect(result).toEqual([mockReview]);
+  });
+});
+
+// =====================================================
+// getRatingDistribution
+// =====================================================
+
+describe("ReviewsService.getRatingDistribution", () => {
+  it("counts ratings correctly", async () => {
+    mockEq.mockReturnValueOnce({
+      data: [{ rating: 5 }, { rating: 5 }, { rating: 3 }],
+      error: null,
+    });
+
+    const result = await ReviewsService.getRatingDistribution("reviewed-456");
+
+    expect(result).toEqual({ 1: 0, 2: 0, 3: 1, 4: 0, 5: 2 });
+  });
+
+  it("returns zeroed distribution on DB error", async () => {
+    mockEq.mockReturnValueOnce({
+      data: null,
+      error: { message: "DB error" },
+    });
+
+    const result = await ReviewsService.getRatingDistribution("reviewed-456");
+
+    expect(result).toEqual({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 });
   });
 });

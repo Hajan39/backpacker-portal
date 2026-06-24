@@ -296,6 +296,7 @@ const CommunityPage: React.FC = () => {
                           alt={profile.display_name || profile.email}
                           className="h-12 w-12 rounded-full object-cover"
                           height={48}
+                          loading="lazy"
                           src={profile.profile_picture}
                           width={48}
                         />

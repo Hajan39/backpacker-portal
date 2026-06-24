@@ -155,7 +155,7 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
                 {t("common.notifications.title", "Notifications")}
               </span>
               <button
-                className="rounded px-2 py-1 text-gray-600 text-xs hover:bg-gray-100"
+                className="rounded px-3 py-2 text-gray-600 text-xs hover:bg-gray-100"
                 disabled={loading || unreadCount === 0}
                 onClick={markAllAsRead}
                 type="button"

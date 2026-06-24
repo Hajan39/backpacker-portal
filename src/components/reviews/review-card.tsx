@@ -66,6 +66,7 @@ export function ReviewCard({
                 <img
                   alt={reviewer?.name}
                   className="h-10 w-10 rounded-full object-cover"
+                  loading="lazy"
                   src={reviewer?.profile_picture}
                 />
               ) : (
@@ -88,6 +89,7 @@ export function ReviewCard({
                 <img
                   alt={reviewed.name}
                   className="h-10 w-10 rounded-full object-cover"
+                  loading="lazy"
                   src={reviewed.profile_picture}
                 />
               ) : (
