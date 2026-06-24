@@ -425,7 +425,7 @@ export class BackpackerBoardScraper {
           }
 
           // Description
-          var descSelectors = [".job-description", ".description", ".content", ".job-content", "article", ".main-content"];
+          var descSelectors = [".job-description", ".description", ".content", ".job-content", "article", ".main-content", "#jobtext", ".jobtext", "#job_description", ".job_description", ".post-content", ".entry-content"];
           for (var d = 0; d < descSelectors.length; d++) {
             var descText = getText(descSelectors[d]);
             if (descText && descText.length > 50) {
@@ -434,10 +434,49 @@ export class BackpackerBoardScraper {
             }
           }
 
-          // Fallback description
+          // Fallback: try main/section without body (to avoid cookie banners/nav)
           if (!description) {
-            var mainContent = document.querySelector("main, #content, .content, body");
-            description = mainContent && mainContent.textContent ? mainContent.textContent.trim().slice(0, 5000) : "";
+            var mainEl = document.querySelector("main, #content, #main, section.content");
+            if (mainEl) {
+              // Remove boilerplate child elements before extracting text
+              var boilerplateTags = ["nav", "header", "footer", "aside", "script", "style", "noscript"];
+              var boilerplateClasses = ["cookie", "consent", "gdpr", "banner", "navigation", "breadcrumb", "sidebar", "widget"];
+              var allEls = mainEl.querySelectorAll("*");
+              for (var be = 0; be < allEls.length; be++) {
+                var el = allEls[be];
+                var tagName = el.tagName.toLowerCase();
+                var className = (el.className || "").toLowerCase();
+                var elId = (el.id || "").toLowerCase();
+                var isBoilerplate = boilerplateTags.indexOf(tagName) >= 0;
+                if (!isBoilerplate) {
+                  for (var bc = 0; bc < boilerplateClasses.length; bc++) {
+                    if (className.indexOf(boilerplateClasses[bc]) >= 0 || elId.indexOf(boilerplateClasses[bc]) >= 0) {
+                      isBoilerplate = true;
+                      break;
+                    }
+                  }
+                }
+                if (isBoilerplate && el.parentNode) {
+                  el.parentNode.removeChild(el);
+                }
+              }
+              var mainText = mainEl.textContent ? mainEl.textContent.trim() : "";
+              if (mainText.length > 50) {
+                description = mainText.slice(0, 5000);
+              }
+            }
+          }
+
+          // Strip leading cookie/consent banner text if present
+          var cookiePattern = /^(got it[!.]?|we use cookies|cookie (notice|policy|consent|banner)|this (site|website) uses cookies)[^.]*./i;
+          while (cookiePattern.test(description)) {
+            description = description.replace(cookiePattern, "").trim();
+          }
+          // If description is still mostly boilerplate (>30% cookie/nav keywords in first 200 chars), discard it
+          var preview = description.slice(0, 200).toLowerCase();
+          var boilerplateHits = (preview.match(/\b(cookie|consent|gdpr|privacy policy|terms of (use|service)|accept|decline|close|menu|navigation|home|about|contact|login|sign in|register)\b/g) || []).length;
+          if (boilerplateHits > 5) {
+            description = "";
           }
 
           // Clean description

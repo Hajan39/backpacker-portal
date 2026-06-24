@@ -8,7 +8,7 @@ import {
 import { Bell, Cookie, Settings, Shield } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PageLayout } from "@/components/common/page-layout";
+import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -148,63 +148,73 @@ const SettingsPage: React.FC = () => {
   if (loading) {
     return (
       <SettingsPageSEO>
-        <PageLayout
+        <MainPageLayout
           description={t("settings.description", "Manage your preferences")}
           heroAnimatedIcons={[
             {
-              icon: Settings,
+              Icon: Settings,
               position: "left-10 top-10",
-              animation: "float-slow",
+              animationClass: "animate-float-slow",
             },
             {
-              icon: Bell,
+              Icon: Bell,
               position: "right-20 top-20",
-              animation: "float-delayed",
+              animationClass: "animate-float-delayed",
             },
-            { icon: Shield, position: "left-20 bottom-20", animation: "float" },
             {
-              icon: Cookie,
+              Icon: Shield,
+              position: "left-20 bottom-20",
+              animationClass: "animate-float",
+            },
+            {
+              Icon: Cookie,
               position: "right-10 bottom-10",
-              animation: "float-slow",
+              animationClass: "animate-float-slow",
             },
           ]}
           heroBadge={t("settings.badge", "Preferences")}
           title={t("settings.title", "Settings")}
           useHeroMode={true}
+          usePageLayout={false}
         >
           <div className="flex min-h-[400px] items-center justify-center">
             <p className="text-gray-500">{t("common.loading", "Loading...")}</p>
           </div>
-        </PageLayout>
+        </MainPageLayout>
       </SettingsPageSEO>
     );
   }
 
   return (
     <SettingsPageSEO>
-      <PageLayout
+      <MainPageLayout
         description={t("settings.description", "Manage your preferences")}
         heroAnimatedIcons={[
           {
-            icon: Settings,
+            Icon: Settings,
             position: "left-10 top-10",
-            animation: "float-slow",
+            animationClass: "animate-float-slow",
           },
           {
-            icon: Bell,
+            Icon: Bell,
             position: "right-20 top-20",
-            animation: "float-delayed",
+            animationClass: "animate-float-delayed",
           },
-          { icon: Shield, position: "left-20 bottom-20", animation: "float" },
           {
-            icon: Cookie,
+            Icon: Shield,
+            position: "left-20 bottom-20",
+            animationClass: "animate-float",
+          },
+          {
+            Icon: Cookie,
             position: "right-10 bottom-10",
-            animation: "float-slow",
+            animationClass: "animate-float-slow",
           },
         ]}
         heroBadge={t("settings.badge", "Preferences")}
         title={t("settings.title", "Settings")}
         useHeroMode={true}
+        usePageLayout={false}
       >
         <div className="mx-auto max-w-4xl py-8">
           <div className="space-y-8">
@@ -465,7 +475,7 @@ const SettingsPage: React.FC = () => {
             </div>
           </div>
         </div>
-      </PageLayout>
+      </MainPageLayout>
     </SettingsPageSEO>
   );
 };
