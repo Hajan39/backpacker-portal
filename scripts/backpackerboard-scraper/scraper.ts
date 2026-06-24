@@ -5,231 +5,23 @@
  * and converts them to our job format.
  */
 
-import { type Browser, chromium, type Page } from "playwright";
-import { CATEGORY_MAPPING, DURATION_MAPPING, type ScrapedJob } from "./types";
+import type { Browser, Page } from "playwright";
+import { createBrowser } from "../shared/browser-utils.ts";
+import {
+  detectCategory,
+  detectDuration,
+  extractTags,
+  hasAccommodation,
+  makeExternalId,
+  parseSalary,
+  randomDelay,
+} from "../shared/parsing-utils.ts";
+import type { ScrapedJob } from "../shared/types.ts";
 
-// Top-level regex constants for performance
-const MONTH_REGEX = /(\d+)\s*month/;
-const NZD_PATTERNS = [
-  /\$\s*([\d,]+(?:\.\d{2})?)\s*(?:nzd?)?/i,
-  /nz\$?\s*([\d,]+(?:\.\d{2})?)/i,
-  /([\d,]+(?:\.\d{2})?)\s*(?:nzd|nz\$)/i,
-];
 const JOB_ID_REGEX = /job_id=(\d+)/;
 
 const BASE_URL = "https://www.backpackerboard.co.nz";
 const JOB_LISTINGS_URL = `${BASE_URL}/work_jobs/job_listings.php`;
-
-// Utility to wait for random time to avoid detection
-const randomDelay = (min = 500, max = 1500): Promise<void> => {
-  const delay = Math.floor(Math.random() * (max - min + 1)) + min;
-  return new Promise((resolve) => setTimeout(resolve, delay));
-};
-
-/**
- * Detect category from text content
- */
-function detectCategory(text: string): string {
-  const lowerText = text.toLowerCase();
-
-  for (const [keyword, category] of Object.entries(CATEGORY_MAPPING)) {
-    if (lowerText.includes(keyword)) {
-      return category;
-    }
-  }
-
-  return "OTHER";
-}
-
-/**
- * Detect duration from text content
- */
-function detectDuration(text: string): string {
-  const lowerText = text.toLowerCase();
-
-  for (const [keyword, duration] of Object.entries(DURATION_MAPPING)) {
-    if (lowerText.includes(keyword)) {
-      return duration;
-    }
-  }
-
-  // Default based on months mentioned
-  if (lowerText.includes("month")) {
-    const match = lowerText.match(MONTH_REGEX);
-    if (match) {
-      const months = Number.parseInt(match[1], 10);
-      if (months <= 3) {
-        return "1-3 months";
-      }
-      if (months <= 6) {
-        return "3-6 months";
-      }
-      return "6+ months";
-    }
-  }
-
-  return "FULL_TIME";
-}
-
-/**
- * Parse salary information from text
- */
-function parseSalary(text: string): {
-  amount: number | null;
-  currency: string | null;
-  frequency: string | null;
-  rawText: string | null;
-} {
-  if (!text) {
-    return { amount: null, currency: null, frequency: null, rawText: null };
-  }
-
-  const lowerText = text.toLowerCase();
-
-  // NZD patterns
-  const nzdPatterns = NZD_PATTERNS;
-
-  let amount: number | null = null;
-  const currency: string | null = "NZD";
-
-  for (const pattern of nzdPatterns) {
-    const match = text.match(pattern);
-    if (match) {
-      amount = Number.parseFloat(match[1].replace(/,/g, ""));
-      break;
-    }
-  }
-
-  // Detect frequency
-  let frequency: string | null = "hourly";
-  if (
-    lowerText.includes("/hr") ||
-    lowerText.includes("per hour") ||
-    lowerText.includes("hourly")
-  ) {
-    frequency = "hourly";
-  } else if (
-    lowerText.includes("/day") ||
-    lowerText.includes("per day") ||
-    lowerText.includes("daily")
-  ) {
-    frequency = "daily";
-  } else if (
-    lowerText.includes("/week") ||
-    lowerText.includes("per week") ||
-    lowerText.includes("weekly")
-  ) {
-    frequency = "weekly";
-  } else if (
-    lowerText.includes("/month") ||
-    lowerText.includes("per month") ||
-    lowerText.includes("monthly")
-  ) {
-    frequency = "monthly";
-  } else if (
-    lowerText.includes("/year") ||
-    lowerText.includes("per annum") ||
-    lowerText.includes("annually")
-  ) {
-    frequency = "yearly";
-  }
-
-  return {
-    amount,
-    currency: amount ? currency : null,
-    frequency: amount ? frequency : null,
-    rawText: text,
-  };
-}
-
-/**
- * Check if accommodation is included
- */
-function hasAccommodation(text: string): boolean {
-  const lowerText = text.toLowerCase();
-  const accommodationKeywords = [
-    "accommodation provided",
-    "accommodation included",
-    "accom provided",
-    "accom included",
-    "free accommodation",
-    "staff accommodation",
-    "live-in",
-    "live in",
-    "room included",
-    "housing provided",
-    "housing included",
-  ];
-
-  return accommodationKeywords.some((keyword) => lowerText.includes(keyword));
-}
-
-/**
- * Extract tags from job content
- */
-function extractTags(title: string, description: string): string[] {
-  const tags: Set<string> = new Set();
-  const combinedText = `${title} ${description}`.toLowerCase();
-
-  // Common job-related tags
-  const tagKeywords = [
-    "backpacker",
-    "working holiday",
-    "visa",
-    "accommodation",
-    "seasonal",
-    "fruit picking",
-    "farm",
-    "hostel",
-    "hotel",
-    "restaurant",
-    "cafe",
-    "bar",
-    "kitchen",
-    "outdoor",
-    "adventure",
-    "ski",
-    "snowboard",
-    "beach",
-    "island",
-    "remote",
-    "city",
-    "countryside",
-    "vineyard",
-    "winery",
-    "experience required",
-    "no experience",
-    "training provided",
-    "immediate start",
-    "asap",
-    "flexible",
-    "part-time",
-    "full-time",
-  ];
-
-  for (const keyword of tagKeywords) {
-    if (combinedText.includes(keyword)) {
-      tags.add(keyword.replace(/\s+/g, "-"));
-    }
-  }
-
-  return Array.from(tags).slice(0, 10); // Max 10 tags
-}
-
-/**
- * Generate unique external ID from job URL or content
- */
-function generateExternalId(url: string, title: string): string {
-  // Try to extract ID from URL
-  const urlMatch = url.match(JOB_ID_REGEX);
-  if (urlMatch) {
-    return `bb-${urlMatch[1]}`;
-  }
-
-  // Fallback: hash from title and URL
-  const hash = Buffer.from(`${title}-${url}`).toString("base64").slice(0, 12);
-  return `bb-${hash}`;
-}
 
 /**
  * Main scraper class
@@ -240,31 +32,12 @@ export class BackpackerBoardScraper {
 
   async init(): Promise<void> {
     console.log("🚀 Initializing browser...");
-    this.browser = await chromium.launch({
-      headless: true,
-      args: [
-        "--disable-blink-features=AutomationControlled",
-        "--no-sandbox",
-        "--disable-setuid-sandbox",
-      ],
-    });
-
-    const context = await this.browser.newContext({
-      userAgent:
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      viewport: { width: 1920, height: 1080 },
+    const instance = await createBrowser({
       locale: "en-NZ",
-      timezoneId: "Pacific/Auckland",
+      timezone: "Pacific/Auckland",
     });
-
-    this.page = await context.newPage();
-
-    // Block unnecessary resources to speed up
-    await this.page.route("**/*.{png,jpg,jpeg,gif,svg,woff,woff2}", (route) =>
-      route.abort()
-    );
-    await this.page.route("**/analytics**", (route) => route.abort());
-    await this.page.route("**/tracking**", (route) => route.abort());
+    this.browser = instance.browser;
+    this.page = instance.page;
   }
 
   async close(): Promise<void> {
@@ -508,7 +281,7 @@ export class BackpackerBoardScraper {
       }
 
       // Process extracted data
-      const salary = parseSalary(jobData.salaryText || jobData.pageText);
+      const salary = parseSalary(jobData.salaryText || jobData.pageText, "NZD");
       const category = detectCategory(
         `${jobData.title} ${jobData.description}`
       );
@@ -521,7 +294,7 @@ export class BackpackerBoardScraper {
       const tags = extractTags(jobData.title, jobData.description);
 
       const scrapedJob: ScrapedJob = {
-        externalId: generateExternalId(url, jobData.title),
+        externalId: makeExternalId(url, jobData.title, JOB_ID_REGEX, "bb-"),
         title: jobData.title,
         company: jobData.company || "Unknown Company",
         location: jobData.location || "New Zealand",

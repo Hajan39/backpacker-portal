@@ -14,8 +14,8 @@
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
+import type { ImportResult, ScrapedJob } from "../shared/types.ts";
 import { BackpackerBoardScraper } from "./scraper";
-import type { ImportResult, ScrapedJob } from "./types";
 
 // Configuration
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
@@ -175,6 +175,7 @@ async function importJobs(options: {
   console.log("═══════════════════════════════════════════\n");
 
   const result: ImportResult = {
+    source: "backpackerboard",
     success: true,
     totalScraped: 0,
     newJobs: 0,

@@ -2,7 +2,7 @@ import {
   CATEGORY_MAPPING,
   DURATION_MAPPING,
   type ScrapedJob,
-} from "../types.ts";
+} from "../../shared/types.ts";
 
 const APP_ID = process.env.ADZUNA_APP_ID ?? "";
 const APP_KEY = process.env.ADZUNA_APP_KEY ?? "";

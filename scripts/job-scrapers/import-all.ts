@@ -1,9 +1,9 @@
+import type { ImportResult } from "../shared/types.ts";
 import { fetchAdzunaJobs } from "./api/adzuna.ts";
 import { fetchRemoteOKJobs } from "./api/remoteok.ts";
 import { importJobs, validateEnv } from "./importer.ts";
 import { GenericJobScraper } from "./scraper.ts";
 import { SITES } from "./sites.ts";
-import type { ImportResult } from "./types.ts";
 
 function parseArgs(): { maxJobs: number; dryRun: boolean; sites: string[] } {
   const args = process.argv.slice(2);

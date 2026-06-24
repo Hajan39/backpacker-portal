@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import ws from "ws";
-import type { ImportResult, ScrapedJob } from "./types.ts";
+import type { ImportResult, ScrapedJob } from "../shared/types.ts";
 
 // Polyfill WebSocket for Node < 22 (required by @supabase/realtime-js)
 if (!globalThis.WebSocket) {
