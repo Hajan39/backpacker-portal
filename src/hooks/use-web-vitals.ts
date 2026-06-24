@@ -1,3 +1,4 @@
+/** Use this hook at the app root to report Core Web Vitals (CLS, FCP, LCP, TTFB) to analytics and monitoring services. */
 import { useEffect } from "react";
 import { onCLS, onFCP, onLCP, onTTFB } from "web-vitals";
 
@@ -15,7 +16,7 @@ declare global {
   }
 }
 
-export const usePerformanceMonitoring = () => {
+export const useWebVitals = () => {
   useEffect(() => {
     // Report Core Web Vitals
     const reportWebVitals = (metric: {

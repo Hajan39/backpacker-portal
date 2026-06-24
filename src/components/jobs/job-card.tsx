@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import type React from "react";
 import { FavoriteButton } from "@/components/common/favorite-button";
@@ -11,15 +12,9 @@ const DAYS_IN_WEEK = 7;
 
 type JobCardProps = {
   job: Job;
-  onViewDetails: (jobId: string) => void;
-  canInteract?: boolean;
 };
 
-export const JobCard: React.FC<JobCardProps> = ({
-  job,
-  onViewDetails,
-  canInteract = true,
-}) => {
+export const JobCard: React.FC<JobCardProps> = ({ job }) => {
   const { t, i18n } = useTranslation();
 
   const isNewJob = (() => {
@@ -35,19 +30,11 @@ export const JobCard: React.FC<JobCardProps> = ({
   })();
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: card with click handler needs role="button"
-    <div
-      className="group cursor-pointer border-gray-200 border-b py-4 transition-colors hover:bg-gray-50"
+    <Link
+      className="group block cursor-pointer border-gray-200 border-b py-4 transition-colors hover:bg-gray-50"
       data-testid="job-card"
-      onClick={() => canInteract && onViewDetails(job.id)}
-      onKeyDown={(e) => {
-        if (canInteract && (e.key === "Enter" || e.key === " ")) {
-          e.preventDefault();
-          onViewDetails(job.id);
-        }
-      }}
-      role="button"
-      tabIndex={canInteract ? 0 : -1}
+      params={{ jobId: job.id }}
+      to="/marketplace/jobs/$jobId"
     >
       <div className="flex items-start justify-between gap-4">
         {/* Left: Main info */}
@@ -173,6 +160,6 @@ export const JobCard: React.FC<JobCardProps> = ({
           </svg>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };

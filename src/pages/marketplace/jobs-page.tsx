@@ -85,10 +85,6 @@ const JobOffersPageInfinite: React.FC = () => {
     navigate({ to: "/me/jobs/create" });
   };
 
-  const handleJobDetails = (jobId: string) => {
-    navigate({ to: "/marketplace/jobs/$jobId", params: { jobId } });
-  };
-
   const hasActiveFilters =
     Object.values(filters).some(Boolean) || searchQuery.trim();
 
@@ -322,12 +318,7 @@ const JobOffersPageInfinite: React.FC = () => {
             {jobs.length > 0 ? (
               <InfiniteScrollList>
                 {jobs.map((job) => (
-                  <JobCard
-                    canInteract={canInteractWithJobs}
-                    job={job}
-                    key={job.id}
-                    onViewDetails={handleJobDetails}
-                  />
+                  <JobCard job={job} key={job.id} />
                 ))}
               </InfiniteScrollList>
             ) : (

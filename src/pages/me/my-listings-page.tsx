@@ -2,6 +2,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router";
 import { DollarSign, Package, Plus, ShoppingBag, Tag } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { ListingsList } from "@/components/listings/listings-list";
 import { MyOffersList } from "@/components/listings/my-offers-list";
@@ -183,7 +184,7 @@ const MyListingsPage: React.FC = () => {
           {/* Loading State */}
           {loading && (
             <div className="flex items-center justify-center py-12">
-              <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+              <LoadingSpinner />
               <span className="ml-3 text-gray-600">
                 {t("common.loading", "Loading...")}
               </span>

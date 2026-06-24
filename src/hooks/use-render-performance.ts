@@ -1,3 +1,4 @@
+/** Use this hook to track real-time render metrics (DOM nodes, FPS, memory) in a component during development. */
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type PerformanceMetrics = {
@@ -14,7 +15,7 @@ type UsePerformanceMonitorOptions = {
   onMetricsUpdate?: (metrics: PerformanceMetrics) => void;
 };
 
-export function usePerformanceMonitor(
+export function useRenderPerformance(
   options: UsePerformanceMonitorOptions = {}
 ) {
   const { enabled = true, interval = 1000, onMetricsUpdate } = options;

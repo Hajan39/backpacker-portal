@@ -19,6 +19,7 @@ import type React from "react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { Button } from "@/components/ui/button";
 import type { TravelPlan } from "@/types/travel";
@@ -145,7 +146,7 @@ const MyTravelPlansPage: React.FC = () => {
         {/* Loading State */}
         {loading && (
           <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+            <LoadingSpinner />
             <span className="ml-3 text-gray-600">
               {t("common.loading", "Loading...")}
             </span>

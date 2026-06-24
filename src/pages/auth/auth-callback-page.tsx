@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { supabase } from "@/settings/supabase";
 
 const AuthCallbackPage: React.FC = () => {
@@ -103,7 +104,7 @@ const AuthCallbackPage: React.FC = () => {
           </>
         ) : (
           <>
-            <div className="mb-4 inline-block h-8 w-8 animate-spin rounded-full border-4 border-primary-600 border-t-transparent" />
+            <LoadingSpinner className="mx-auto mb-4" />
             <p className="text-gray-600">
               {t("auth.callback.completing", "Completing sign in...")}
             </p>

@@ -1,4 +1,4 @@
-import { usePerformanceMonitor } from "@hooks/use-performance-monitor";
+import { useRenderPerformance } from "@hooks/use-render-performance";
 import {
   Activity,
   AlertTriangle,
@@ -24,7 +24,7 @@ const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
 }) => {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
-  const { metrics, status, suggestions } = usePerformanceMonitor({
+  const { metrics, status, suggestions } = useRenderPerformance({
     enabled: true,
     interval: 2000,
   });

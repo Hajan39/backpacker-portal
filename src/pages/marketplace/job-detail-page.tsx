@@ -4,6 +4,7 @@ import { Briefcase } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceWithFrequency } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
@@ -114,7 +115,7 @@ const JobDetailPage: React.FC = () => {
           title={t("jobs.seo.title")}
         >
           <div className="flex items-center justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+            <LoadingSpinner />
           </div>
         </PageLayout>
       </JobsPageSEO>

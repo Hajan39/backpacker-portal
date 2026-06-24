@@ -1,7 +1,7 @@
-import { useNavigate } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { JobCard } from "@/components/jobs/job-card";
 import { ListingCard } from "@/components/listings/listing-card";
@@ -18,7 +18,6 @@ import type { ListingWithDetails } from "@/types/listings";
 const FavoritesPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -115,7 +114,7 @@ const FavoritesPage: React.FC = () => {
       {/* Loading */}
       {loading && (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
+          <LoadingSpinner />
           <span className="ml-3 text-gray-600">
             {t("common.loading", "Loading...")}
           </span>
@@ -170,16 +169,7 @@ const FavoritesPage: React.FC = () => {
                 </h2>
                 <div className="rounded-lg bg-white shadow">
                   {favoriteJobs.map((job) => (
-                    <JobCard
-                      job={job}
-                      key={job.id}
-                      onViewDetails={(jobId) =>
-                        void navigate({
-                          to: "/marketplace/jobs/$jobId",
-                          params: { jobId },
-                        })
-                      }
-                    />
+                    <JobCard job={job} key={job.id} />
                   ))}
                 </div>
               </section>
