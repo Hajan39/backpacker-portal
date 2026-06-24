@@ -29,6 +29,42 @@ const KEYWORDS = [
   "ski resort",
 ];
 
+// Jobs must contain at least one of these in title+description to be imported
+const BACKPACKER_KEYWORDS = [
+  "seasonal",
+  "backpacker",
+  "working holiday",
+  "farm work",
+  "farm job",
+  "fruit picking",
+  "harvest",
+  "orchard",
+  "vineyard",
+  "winery",
+  "ski resort",
+  "ski season",
+  "snowboard",
+  "hostel",
+  "lodge",
+  "outdoor",
+  "adventure",
+  "national park",
+  "conservation",
+  "camp counselor",
+  "summer camp",
+  "working visa",
+  "work and travel",
+  "travel job",
+  "nomad",
+  "agriculture",
+  "fruit picker",
+];
+
+function isRelevantToBackpackers(title: string, description: string): boolean {
+  const combined = `${title} ${description}`.toLowerCase();
+  return BACKPACKER_KEYWORDS.some((kw) => combined.includes(kw));
+}
+
 type AdzunaJob = {
   id: string;
   title: string;
@@ -218,6 +254,10 @@ export async function fetchAdzunaJobs(
           continue;
         }
         seen.add(externalId);
+
+        if (!isRelevantToBackpackers(r.title, r.description)) {
+          continue;
+        }
 
         const combinedText = `${r.title} ${r.description}`;
         jobs.push({

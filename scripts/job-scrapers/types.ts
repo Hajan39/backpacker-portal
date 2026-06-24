@@ -46,6 +46,10 @@ export type SiteConfig = {
   locale?: string;
   /** Playwright timezone for the browser context */
   timezoneId?: string;
+  /** Extra pages to visit for collecting job links (in addition to listingUrl) */
+  seedUrls?: string[];
+  /** Minimum path segments required in job URLs (filters out category/landing pages) */
+  minPathSegments?: number;
 };
 
 export const CATEGORY_MAPPING: Record<string, string> = {

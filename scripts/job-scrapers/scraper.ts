@@ -79,7 +79,11 @@ function parseSalary(
   for (const { regex, currency: cur } of SALARY_REGEXES) {
     const match = text.match(regex);
     if (match) {
-      amount = Number.parseFloat(match[1].replace(/,/g, ""));
+      const parsed = Number.parseFloat(match[1].replace(/,/g, ""));
+      if (!Number.isFinite(parsed)) {
+        continue;
+      }
+      amount = parsed;
       currency = cur || defaultCurrency;
       break;
     }
@@ -255,35 +259,14 @@ export class GenericJobScraper {
     }
   }
 
-  async getJobUrls(): Promise<string[]> {
+  private async collectUrlsFromPage(): Promise<string[]> {
     if (!this.page) {
       throw new Error("Browser not initialized");
     }
-
-    console.log(
-      `📍 [${this.config.name}] Navigating to ${this.config.listingUrl}`
-    );
-    await this.page.goto(this.config.listingUrl, {
-      waitUntil: "domcontentloaded",
-      timeout: 60_000,
-    });
-
-    // Wait for Cloudflare if needed
-    try {
-      await this.page.waitForSelector('body:not(:has-text("Just a moment"))', {
-        timeout: 30_000,
-      });
-    } catch {
-      console.log(`⏳ [${this.config.name}] Waiting for challenge...`);
-      await this.page.waitForTimeout(10_000);
-    }
-    await randomDelay(2000, 4000);
-
-    // Build selector list from job link patterns
     const patterns = this.config.jobLinkPatterns;
     const patternStr = JSON.stringify(patterns);
 
-    const urls = (await this.page.evaluate(`
+    const found = (await this.page.evaluate(`
       (function(patterns) {
         var seen = {};
         var links = [];
@@ -303,13 +286,86 @@ export class GenericJobScraper {
       })(${patternStr})
     `)) as string[];
 
-    // Filter out the listing page itself
-    const filtered = urls.filter(
-      (u) =>
-        u !== this.config.listingUrl &&
-        !u.endsWith("/jobs/") &&
-        !u.endsWith("/jobs")
-    );
+    if (found.length === 0) {
+      const totalLinks = (await this.page.evaluate(
+        `document.querySelectorAll('a[href]').length`
+      )) as number;
+      const pageTitle = await this.page.title();
+      console.log(
+        `  ⚠️  [${this.config.name}] 0 matching URLs on "${pageTitle}" (${totalLinks} total links)`
+      );
+    }
+
+    return found;
+  }
+
+  async getJobUrls(): Promise<string[]> {
+    if (!this.page) {
+      throw new Error("Browser not initialized");
+    }
+
+    const pagesToVisit = [
+      this.config.listingUrl,
+      ...(this.config.seedUrls ?? []),
+    ];
+    const allUrls: string[] = [];
+
+    for (const pageUrl of pagesToVisit) {
+      console.log(`📍 [${this.config.name}] Navigating to ${pageUrl}`);
+      await this.page.goto(pageUrl, {
+        waitUntil: "domcontentloaded",
+        timeout: 60_000,
+      });
+
+      // Wait for Cloudflare if needed
+      try {
+        await this.page.waitForSelector(
+          'body:not(:has-text("Just a moment"))',
+          { timeout: 30_000 }
+        );
+      } catch {
+        console.log(`⏳ [${this.config.name}] Waiting for challenge...`);
+        await this.page.waitForTimeout(10_000);
+      }
+      await randomDelay(2000, 4000);
+
+      const urls = await this.collectUrlsFromPage();
+      allUrls.push(...urls);
+    }
+
+    // Deduplicate, filter out seed/listing pages, apply minPathSegments
+    const listingUrls = new Set(pagesToVisit);
+    const seen = new Set<string>();
+    const filtered = allUrls.filter((u) => {
+      if (seen.has(u)) {
+        return false;
+      }
+      seen.add(u);
+
+      // Remove the listing/seed pages themselves
+      if (listingUrls.has(u) || listingUrls.has(`${u}/`)) {
+        return false;
+      }
+      if (u.endsWith("/jobs/") || u.endsWith("/jobs")) {
+        return false;
+      }
+
+      // Apply minimum path depth (to filter category/navigation pages)
+      if (this.config.minPathSegments) {
+        try {
+          const { pathname } = new URL(u);
+          const depth = pathname.split("/").filter(Boolean).length;
+          if (depth < this.config.minPathSegments) {
+            return false;
+          }
+        } catch {
+          return false;
+        }
+      }
+
+      return true;
+    });
+
     console.log(`📋 [${this.config.name}] Found ${filtered.length} job URLs`);
     return filtered;
   }
