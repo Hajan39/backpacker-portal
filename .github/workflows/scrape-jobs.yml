@@ -60,7 +60,7 @@ jobs:
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          npx tsx import-jobs.ts $ARGS
+          NODE_PATH=$(pwd)/node_modules npx tsx import-jobs.ts $ARGS
 
   scrape-coolworks:
     name: CoolWorks
@@ -101,7 +101,7 @@ jobs:
           ARGS="--sites=coolworks"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          npx tsx import-all.ts $ARGS
+          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
 
   scrape-seasonworkers:
     name: SeasonWorkers
@@ -142,7 +142,7 @@ jobs:
           ARGS="--sites=seasonworkers"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          npx tsx import-all.ts $ARGS
+          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
 
   scrape-anyworkanywhere:
     name: Anywork Anywhere
@@ -183,7 +183,7 @@ jobs:
           ARGS="--sites=anyworkanywhere"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          npx tsx import-all.ts $ARGS
+          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
 
   scrape-eslcafe:
     name: "Dave's ESL Cafe"
@@ -224,7 +224,7 @@ jobs:
           ARGS="--sites=eslcafe"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          npx tsx import-all.ts $ARGS
+          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
 
   scrape-backdoorjobs:
     name: Backdoor Jobs
@@ -265,7 +265,7 @@ jobs:
           ARGS="--sites=backdoorjobs"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          npx tsx import-all.ts $ARGS
+          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
 
   scrape-adzuna:
     name: Adzuna API
@@ -291,7 +291,7 @@ jobs:
           ARGS="--sites=adzuna"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          npx tsx import-all.ts $ARGS
+          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
@@ -320,4 +320,4 @@ jobs:
           ARGS="--sites=remoteok"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          npx tsx import-all.ts $ARGS
+          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
