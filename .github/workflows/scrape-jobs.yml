@@ -38,7 +38,9 @@ jobs:
           cache-dependency-path: scripts/backpackerboard-scraper/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci
+          ln -sf $(pwd)/node_modules ../shared/node_modules
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -60,7 +62,7 @@ jobs:
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          NODE_PATH=$(pwd)/node_modules npx tsx import-jobs.ts $ARGS
+          npx tsx import-jobs.ts $ARGS
 
   scrape-coolworks:
     name: CoolWorks
@@ -79,7 +81,9 @@ jobs:
           cache-dependency-path: scripts/job-scrapers/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          ln -sf $(pwd)/node_modules ../shared/node_modules
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -101,7 +105,7 @@ jobs:
           ARGS="--sites=coolworks"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
+          npx tsx import-all.ts $ARGS
 
   scrape-seasonworkers:
     name: SeasonWorkers
@@ -120,7 +124,9 @@ jobs:
           cache-dependency-path: scripts/job-scrapers/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          ln -sf $(pwd)/node_modules ../shared/node_modules
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -142,7 +148,7 @@ jobs:
           ARGS="--sites=seasonworkers"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
+          npx tsx import-all.ts $ARGS
 
   scrape-anyworkanywhere:
     name: Anywork Anywhere
@@ -161,7 +167,9 @@ jobs:
           cache-dependency-path: scripts/job-scrapers/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          ln -sf $(pwd)/node_modules ../shared/node_modules
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -183,7 +191,7 @@ jobs:
           ARGS="--sites=anyworkanywhere"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
+          npx tsx import-all.ts $ARGS
 
   scrape-eslcafe:
     name: "Dave's ESL Cafe"
@@ -202,7 +210,9 @@ jobs:
           cache-dependency-path: scripts/job-scrapers/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          ln -sf $(pwd)/node_modules ../shared/node_modules
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -224,7 +234,7 @@ jobs:
           ARGS="--sites=eslcafe"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
+          npx tsx import-all.ts $ARGS
 
   scrape-backdoorjobs:
     name: Backdoor Jobs
@@ -243,7 +253,9 @@ jobs:
           cache-dependency-path: scripts/job-scrapers/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          ln -sf $(pwd)/node_modules ../shared/node_modules
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -265,7 +277,7 @@ jobs:
           ARGS="--sites=backdoorjobs"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
+          npx tsx import-all.ts $ARGS
 
   scrape-adzuna:
     name: Adzuna API
@@ -284,14 +296,16 @@ jobs:
           cache-dependency-path: scripts/job-scrapers/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          ln -sf $(pwd)/node_modules ../shared/node_modules
 
       - name: Run import
         run: |
           ARGS="--sites=adzuna"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
+          npx tsx import-all.ts $ARGS
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
@@ -313,11 +327,13 @@ jobs:
           cache-dependency-path: scripts/job-scrapers/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          ln -sf $(pwd)/node_modules ../shared/node_modules
 
       - name: Run import
         run: |
           ARGS="--sites=remoteok"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.max_jobs }}" ]; then ARGS="$ARGS --max-jobs=${{ inputs.max_jobs }}"; fi
-          NODE_PATH=$(pwd)/node_modules npx tsx import-all.ts $ARGS
+          npx tsx import-all.ts $ARGS
