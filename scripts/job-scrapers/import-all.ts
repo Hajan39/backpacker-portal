@@ -99,12 +99,14 @@ async function runSite(
 async function main() {
   const { maxJobs, dryRun, sites } = parseArgs();
 
+  const API_SOURCES = ["adzuna", "remoteok"];
+
   const sitesToRun =
     sites.length > 0 ? SITES.filter((s) => sites.includes(s.source)) : SITES;
 
-  if (sitesToRun.length === 0) {
+  if (sitesToRun.length === 0 && !sites.some((s) => API_SOURCES.includes(s))) {
     console.error(
-      `❌ No matching sites. Available: ${SITES.map((s) => s.source).join(", ")}`
+      `❌ No matching sites. Available: ${[...SITES.map((s) => s.source), ...API_SOURCES].join(", ")}`
     );
     process.exit(1);
   }
