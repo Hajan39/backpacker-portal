@@ -24,6 +24,11 @@ import {
 import { useActiveFilters } from "@/hooks/use-active-filters";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canInteract } from "@/utils/auth-utils";
+import {
+  EMPLOYMENT_TYPES,
+  JOB_CATEGORIES,
+  JOB_DURATIONS,
+} from "@/utils/constants";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
 import type { JobFilters } from "../../types/jobs";
 
@@ -98,11 +103,24 @@ const JobOffersPageInfinite: React.FC = () => {
   };
 
   const durationLabels: Record<string, string> = useMemo(
-    () => ({
-      SHORT_TERM: t("jobs.duration.shortTerm", "Short Term"),
-      LONG_TERM: t("jobs.duration.longTerm", "Long Term"),
-      SEASONAL: t("jobs.duration.seasonal", "Seasonal"),
-    }),
+    () =>
+      Object.fromEntries(
+        JOB_DURATIONS.map((d) => [
+          d.value,
+          t(`jobs.durations.${d.value}`, d.label),
+        ])
+      ),
+    [t]
+  );
+
+  const employmentTypeLabels: Record<string, string> = useMemo(
+    () =>
+      Object.fromEntries(
+        EMPLOYMENT_TYPES.map((e) => [
+          e.value,
+          t(`jobs.employmentTypes.${e.value}`, e.label),
+        ])
+      ),
     [t]
   );
 
@@ -147,8 +165,20 @@ const JobOffersPageInfinite: React.FC = () => {
               return rest;
             }),
         },
+        {
+          label: t("jobs.filters.employmentType", "Employment type"),
+          value: filters.employment_type
+            ? (employmentTypeLabels[filters.employment_type] ??
+              filters.employment_type)
+            : undefined,
+          onRemove: () =>
+            setFilters((prev) => {
+              const { employment_type: _employmentType, ...rest } = prev;
+              return rest;
+            }),
+        },
       ],
-      [filters, appliedQuery, t, durationLabels]
+      [filters, appliedQuery, t, durationLabels, employmentTypeLabels]
     )
   );
 
@@ -168,7 +198,7 @@ const JobOffersPageInfinite: React.FC = () => {
         value={filters.location || ""}
       />
 
-      <FilterInput
+      <FilterSelect
         id="category-filter"
         label={t("jobs.filters.category", "Category")}
         onChange={(value) =>
@@ -177,7 +207,10 @@ const JobOffersPageInfinite: React.FC = () => {
             category: value,
           }))
         }
-        placeholder="e.g. Hospitality"
+        options={JOB_CATEGORIES.map((c) => ({
+          value: c.value,
+          label: t(`jobs.categories.${c.value}`, c.label),
+        }))}
         value={filters.category || ""}
       />
 
@@ -190,18 +223,27 @@ const JobOffersPageInfinite: React.FC = () => {
             duration: value,
           }))
         }
-        options={[
-          {
-            value: "SHORT_TERM",
-            label: t("jobs.duration.shortTerm", "Short Term"),
-          },
-          {
-            value: "LONG_TERM",
-            label: t("jobs.duration.longTerm", "Long Term"),
-          },
-          { value: "SEASONAL", label: t("jobs.duration.seasonal", "Seasonal") },
-        ]}
+        options={JOB_DURATIONS.map((d) => ({
+          value: d.value,
+          label: t(`jobs.durations.${d.value}`, d.label),
+        }))}
         value={filters.duration || ""}
+      />
+
+      <FilterSelect
+        id="employment-type-filter"
+        label={t("jobs.filters.employmentType", "Employment type")}
+        onChange={(value) =>
+          setFilters((prev) => ({
+            ...prev,
+            employment_type: value,
+          }))
+        }
+        options={EMPLOYMENT_TYPES.map((e) => ({
+          value: e.value,
+          label: t(`jobs.employmentTypes.${e.value}`, e.label),
+        }))}
+        value={filters.employment_type || ""}
       />
     </div>
   );

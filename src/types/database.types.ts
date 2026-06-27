@@ -601,6 +601,7 @@ export type Database = {
           created_at: string | null;
           description: string;
           duration: string;
+          employment_type: string | null;
           id: string;
           latitude: number | null;
           location: string;
@@ -622,6 +623,7 @@ export type Database = {
           created_at?: string | null;
           description: string;
           duration: string;
+          employment_type?: string | null;
           id?: string;
           latitude?: number | null;
           location: string;
@@ -643,6 +645,7 @@ export type Database = {
           created_at?: string | null;
           description?: string;
           duration?: string;
+          employment_type?: string | null;
           id?: string;
           latitude?: number | null;
           location?: string;

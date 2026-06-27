@@ -42,5 +42,6 @@ export type JobFilters = {
   location?: string;
   accommodation?: boolean;
   duration?: string;
+  employment_type?: string;
   title?: string;
 };

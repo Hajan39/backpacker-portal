@@ -65,6 +65,7 @@ export async function createJob(
       description: job.description.slice(0, 10_000),
       category: job.category,
       duration: job.duration,
+      employment_type: job.employmentType,
       accommodation: job.accommodation,
       salary: job.salaryAmount ?? 0,
       salary_amount: job.salaryAmount,

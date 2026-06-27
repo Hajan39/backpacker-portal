@@ -81,6 +81,9 @@ export const JobsService = {
       if (filters?.duration) {
         query = query.eq("duration", filters.duration);
       }
+      if (filters?.employment_type) {
+        query = query.eq("employment_type", filters.employment_type);
+      }
       if (filters?.title) {
         // Full-text search across multiple fields
         const searchTerm = filters.title.toLowerCase();
@@ -165,6 +168,7 @@ export const JobsService = {
           description: jobData.description,
           category: jobData.category,
           duration: jobData.duration,
+          employment_type: jobData.employment_type ?? null,
           accommodation: jobData.accommodation,
           tags: jobData.tags || [],
           author_id: currentUser.id,

@@ -244,12 +244,31 @@ export async function reimportJob(
       description?: string;
       category?: string;
       duration?: string;
+      employmentType?: string;
       accommodation?: boolean;
       salaryAmount?: number;
       salaryCurrency?: string;
       salaryFrequency?: string;
       tags?: string[];
     };
+
+    // Normalize legacy values that predate the employment_type column:
+    // FULL_TIME/PART_TIME used to be stored in duration, and "OTHER" was the
+    // old (now invalid) category fallback.
+    const legacyEmploymentTypes = ["FULL_TIME", "PART_TIME"];
+    const category =
+      rawData.category && rawData.category !== "OTHER"
+        ? rawData.category
+        : "other";
+    const duration =
+      rawData.duration && !legacyEmploymentTypes.includes(rawData.duration)
+        ? rawData.duration
+        : "permanent";
+    const employmentType =
+      rawData.employmentType ??
+      (legacyEmploymentTypes.includes(rawData.duration ?? "")
+        ? rawData.duration
+        : null);
 
     // Create the job
     const { data: job, error: jobError } = await supabase
@@ -263,8 +282,9 @@ export async function reimportJob(
           rawData.description ||
           importedJob.description ||
           `Imported from ${importedJob.source}`,
-        category: rawData.category || "OTHER",
-        duration: rawData.duration || "FULL_TIME",
+        category,
+        duration,
+        employment_type: employmentType,
         accommodation: rawData.accommodation,
         salary: rawData.salaryAmount || 0,
         salary_amount: rawData.salaryAmount || null,

@@ -10,6 +10,7 @@ import { createBrowser } from "../shared/browser-utils.ts";
 import {
   detectCategory,
   detectDuration,
+  detectEmploymentType,
   extractTags,
   hasAccommodation,
   makeExternalId,
@@ -288,6 +289,9 @@ export class BackpackerBoardScraper {
       const duration = detectDuration(
         `${jobData.title} ${jobData.description}`
       );
+      const employmentType = detectEmploymentType(
+        `${jobData.title} ${jobData.description}`
+      );
       const accommodation = hasAccommodation(
         jobData.description || jobData.pageText
       );
@@ -307,6 +311,7 @@ export class BackpackerBoardScraper {
         salaryFrequency: salary.frequency,
         category,
         duration,
+        employmentType,
         accommodation,
         sourceUrl: url,
         postedDate: jobData.postedDate || null,

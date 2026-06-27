@@ -2,7 +2,11 @@
  * Shared parsing utilities for all job scrapers.
  */
 
-import { CATEGORY_MAPPING, DURATION_MAPPING } from "./types.ts";
+import {
+  CATEGORY_MAPPING,
+  DURATION_MAPPING,
+  EMPLOYMENT_MAPPING,
+} from "./types.ts";
 
 // Top-level regex constants for performance
 const MONTH_REGEX = /(\d+)\s*month/;
@@ -59,11 +63,12 @@ export function detectCategory(text: string): string {
       return category;
     }
   }
-  return "OTHER";
+  return "other";
 }
 
 /**
- * Detect duration from text content.
+ * Detect contract length from text content. Returns one of the app's duration
+ * buckets; defaults to "permanent" when no length signal is present.
  */
 export function detectDuration(text: string): string {
   const lower = text.toLowerCase();
@@ -85,7 +90,21 @@ export function detectDuration(text: string): string {
       return "6+ months";
     }
   }
-  return "FULL_TIME";
+  return "permanent";
+}
+
+/**
+ * Detect work-hours type (FULL_TIME / PART_TIME) from text content.
+ * Returns null when no signal is present (caller decides the default).
+ */
+export function detectEmploymentType(text: string): string | null {
+  const lower = text.toLowerCase();
+  for (const [keyword, type] of Object.entries(EMPLOYMENT_MAPPING)) {
+    if (lower.includes(keyword)) {
+      return type;
+    }
+  }
+  return null;
 }
 
 /**

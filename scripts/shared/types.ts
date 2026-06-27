@@ -21,6 +21,7 @@ export type ScrapedJob = {
   // Categorization
   category: string;
   duration: string;
+  employmentType: string | null;
   accommodation: boolean;
 
   // Source info
@@ -121,13 +122,9 @@ export const CATEGORY_MAPPING: Record<string, string> = {
   freelance: "remote",
 };
 
-// Merged DURATION_MAPPING — union of all keys from both scrapers
+// DURATION_MAPPING — contract *length* only. Must match the app's duration
+// buckets: "1-3 months" | "3-6 months" | "6+ months" | "permanent".
 export const DURATION_MAPPING: Record<string, string> = {
-  casual: "PART_TIME",
-  "part time": "PART_TIME",
-  "part-time": "PART_TIME",
-  "full time": "FULL_TIME",
-  "full-time": "FULL_TIME",
   permanent: "permanent",
   contract: "3-6 months",
   seasonal: "1-3 months",
@@ -136,4 +133,14 @@ export const DURATION_MAPPING: Record<string, string> = {
   ongoing: "permanent",
   summer: "1-3 months",
   winter: "1-3 months",
+};
+
+// EMPLOYMENT_MAPPING — work-hours type, stored separately in employment_type.
+// Values must match the app's EMPLOYMENT_TYPES: "FULL_TIME" | "PART_TIME".
+export const EMPLOYMENT_MAPPING: Record<string, string> = {
+  casual: "PART_TIME",
+  "part time": "PART_TIME",
+  "part-time": "PART_TIME",
+  "full time": "FULL_TIME",
+  "full-time": "FULL_TIME",
 };

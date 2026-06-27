@@ -166,7 +166,7 @@ const JobDetailPage: React.FC = () => {
       company={job.company || undefined}
       datePosted={job.created_at?.split("T")[0] || undefined}
       description={job.description?.substring(0, 160) || undefined}
-      employmentType={job.duration || undefined}
+      employmentType={job.employment_type || undefined}
       location={job.location || undefined}
       salaryAmount={job.salary_amount ?? undefined}
       salaryCurrency={job.salary_currency || undefined}
@@ -328,7 +328,14 @@ const JobDetailPage: React.FC = () => {
                 <div className="mb-1 font-medium text-gray-700 text-sm">
                   {t("jobs.details.type")}
                 </div>
-                <div className="text-gray-900">{job.duration}</div>
+                <div className="text-gray-900">
+                  {job.employment_type
+                    ? t(
+                        `jobs.employmentTypes.${job.employment_type}`,
+                        job.employment_type
+                      )
+                    : "—"}
+                </div>
               </div>
             </div>
           </div>

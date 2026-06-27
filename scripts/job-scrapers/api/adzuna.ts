@@ -127,21 +127,11 @@ function detectCategory(
       return category;
     }
   }
-  return "OTHER";
+  return "other";
 }
 
-function detectDuration(
-  contractTime?: string,
-  contractType?: string,
-  text?: string
-): string {
-  if (contractTime === "part_time") {
-    return "PART_TIME";
-  }
+function detectDuration(contractType?: string, text?: string): string {
   if (contractType === "permanent") {
-    return "permanent";
-  }
-  if (contractTime === "full_time" && contractType === "permanent") {
     return "permanent";
   }
   if (text) {
@@ -152,7 +142,17 @@ function detectDuration(
       }
     }
   }
-  return contractTime === "full_time" ? "FULL_TIME" : "FULL_TIME";
+  return "permanent";
+}
+
+function detectEmploymentType(contractTime?: string): string | null {
+  if (contractTime === "part_time") {
+    return "PART_TIME";
+  }
+  if (contractTime === "full_time") {
+    return "FULL_TIME";
+  }
+  return null;
 }
 
 function hasAccommodation(text: string): boolean {
@@ -275,11 +275,8 @@ export async function fetchAdzunaJobs(
             r.currency ?? (r.salary_min != null ? currency : null),
           salaryFrequency: r.salary_min != null ? "yearly" : null,
           category: detectCategory(r.category?.label, combinedText),
-          duration: detectDuration(
-            r.contract_time,
-            r.contract_type,
-            r.description
-          ),
+          duration: detectDuration(r.contract_type, r.description),
+          employmentType: detectEmploymentType(r.contract_time),
           accommodation: hasAccommodation(r.description),
           sourceUrl: r.redirect_url,
           postedDate: r.created ? r.created.split("T")[0] : null,

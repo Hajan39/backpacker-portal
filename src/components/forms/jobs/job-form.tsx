@@ -13,6 +13,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { CreateJobData, Job, UpdateJobData } from "@/types/jobs";
+import {
+  EMPLOYMENT_TYPES,
+  JOB_CATEGORIES,
+  JOB_DURATIONS,
+} from "@/utils/constants";
 import type { CurrencyCode } from "@/utils/currency";
 import { sanitizeText } from "@/utils/sanitization";
 
@@ -26,6 +31,7 @@ type FormData = {
   description: string;
   category: string;
   duration: string;
+  employment_type: string | null;
   accommodation: boolean;
   tags: string[];
 };
@@ -56,6 +62,7 @@ export function jobToFormData(job: Job): Partial<FormData> {
     description: job.description ?? "",
     category: job.category ?? "",
     duration: job.duration ?? "",
+    employment_type: job.employment_type ?? null,
     accommodation: job.accommodation ?? false,
     tags: job.tags ?? [],
   };
@@ -80,8 +87,9 @@ export function JobForm({
     salary_currency: "CZK",
     salary_frequency: "monthly",
     description: "",
-    category: "OTHER",
-    duration: "FULL_TIME",
+    category: "",
+    duration: "",
+    employment_type: "FULL_TIME",
     accommodation: false,
     tags: [],
   };
@@ -103,6 +111,9 @@ export function JobForm({
         description: sanitizeText(value.description, { maxLength: 1000 }),
         category: sanitizeText(value.category, { maxLength: 1000 }),
         duration: sanitizeText(value.duration, { maxLength: 1000 }),
+        employment_type: value.employment_type
+          ? sanitizeText(value.employment_type, { maxLength: 50 })
+          : null,
         accommodation: value.accommodation,
         tags:
           value.tags?.map((tag) => sanitizeText(tag, { maxLength: 50 })) || [],
@@ -114,27 +125,20 @@ export function JobForm({
     },
   });
 
-  const categoryOptions = [
-    { value: "hospitality", label: "Hospitality" },
-    { value: "agriculture", label: "Agriculture" },
-    { value: "tourism", label: "Tourism" },
-    { value: "retail", label: "Retail" },
-    { value: "construction", label: "Construction" },
-    { value: "healthcare", label: "Healthcare" },
-    { value: "OTHER", label: t("common.other", "Other") },
-  ];
+  const categoryOptions = JOB_CATEGORIES.map((c) => ({
+    value: c.value,
+    label: t(`jobs.categories.${c.value}`, c.label),
+  }));
 
-  const durationOptions = [
-    { value: "FULL_TIME", label: t("jobs.duration.fullTime", "Full Time") },
-    { value: "PART_TIME", label: t("jobs.duration.partTime", "Part Time") },
-    { value: "1-3 months", label: "1-3 months" },
-    { value: "3-6 months", label: "3-6 months" },
-    { value: "6+ months", label: "6+ months" },
-    {
-      value: "permanent",
-      label: t("jobs.duration.permanent", "Permanent position"),
-    },
-  ];
+  const durationOptions = JOB_DURATIONS.map((d) => ({
+    value: d.value,
+    label: t(`jobs.durations.${d.value}`, d.label),
+  }));
+
+  const employmentTypeOptions = EMPLOYMENT_TYPES.map((e) => ({
+    value: e.value,
+    label: t(`jobs.employmentTypes.${e.value}`, e.label),
+  }));
 
   return (
     <form
@@ -347,6 +351,36 @@ export function JobForm({
                     </SelectTrigger>
                     <SelectContent>
                       {durationOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+            </form.AppField>
+
+            <form.AppField name="employment_type">
+              {(field) => (
+                <div className="space-y-2">
+                  <Label>
+                    {t("jobs.create.fields.employmentType", "Employment type")}
+                  </Label>
+                  <Select
+                    onValueChange={(value) => field.handleChange(value)}
+                    value={field.state.value ?? ""}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue
+                        placeholder={t(
+                          "jobs.create.placeholders.employmentType",
+                          "Select employment type"
+                        )}
+                      />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {employmentTypeOptions.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
                           {option.label}
                         </SelectItem>
