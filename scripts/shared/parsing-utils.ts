@@ -9,6 +9,27 @@ const MONTH_REGEX = /(\d+)\s*month/;
 const URL_STRIP_HASH = /[?#].*$/;
 const URL_STRIP_TRAILING_SLASH = /\/$/;
 
+// Boilerplate cleanup — see cleanJobText below.
+const HTML_TAG_REGEX = /<[^>]+>/g;
+const SKIP_LINK_REGEX = /\bSkip to content\b/gi;
+const MULTISPACE_REGEX = /[^\S\n]{2,}/g;
+const EXCESS_NEWLINES_REGEX = /\n{3,}/g;
+
+// Standardized cookie-consent sentences emitted verbatim by common consent
+// plugins (Complianz / IAB TCF). They are long and unique, so removing them
+// anywhere is safe and generalizes to any site using these plugins.
+const CONSENT_SENTENCE_REGEXES = [
+  /To provide the best experiences, we use technologies like cookies[\s\S]*?adversely affect certain features and functions\.?/gi,
+  /The technical storage or access is strictly necessary[\s\S]*?electronic communications network\.?/gi,
+  /The technical storage or access is necessary for the legitimate purpose of storing preferences[\s\S]*?subscriber or user\.?/gi,
+  /The technical storage or access that is used exclusively for (?:anonymous )?statistical purposes\.?/gi,
+  /Without a subpoena, voluntary compliance[\s\S]*?used to identify you\.?/gi,
+  /The technical storage or access is required to create user profiles[\s\S]*?marketing purposes\.?/gi,
+  /\bManage Consent\b/gi,
+  /\bManage (?:options|services|\{?vendor_count\}? vendors)\b/gi,
+  /\bRead more about these purposes\b/gi,
+] as const;
+
 const SALARY_REGEXES = [
   { regex: /(?:nzd?|\$nz)\s*([\d,]+(?:\.\d{2})?)/i, currency: "NZD" },
   { regex: /(?:aud?|\$au)\s*([\d,]+(?:\.\d{2})?)/i, currency: "AUD" },
@@ -210,6 +231,44 @@ export function extractTags(title: string, description: string): string[] {
     }
   }
   return Array.from(tags).slice(0, 10);
+}
+
+/**
+ * Strip boilerplate that leaks into a scraped job description when extraction
+ * falls back to a large container (e.g. `main` / `body`): cookie-consent
+ * banners, navigation bars, and language switchers.
+ *
+ * Strategy:
+ * 1. Remove any residual HTML tags (e.g. tracking `<iframe>`s).
+ * 2. If the job `title` is known, drop everything before its first occurrence —
+ *    real job content always starts at or after the title, so this removes the
+ *    leading cookie banner + nav + language switcher in one shot.
+ * 3. Remove standardized cookie-consent sentences anywhere they appear.
+ * 4. Collapse excess whitespace.
+ */
+export function cleanJobText(raw: string, title = ""): string {
+  if (!raw) {
+    return "";
+  }
+
+  let text = raw.replace(HTML_TAG_REGEX, " ");
+
+  if (title && title.length > 5) {
+    const idx = text.toLowerCase().indexOf(title.toLowerCase());
+    if (idx > 0) {
+      text = text.slice(idx);
+    }
+  }
+
+  for (const pattern of CONSENT_SENTENCE_REGEXES) {
+    text = text.replace(pattern, " ");
+  }
+
+  return text
+    .replace(SKIP_LINK_REGEX, " ")
+    .replace(MULTISPACE_REGEX, " ")
+    .replace(EXCESS_NEWLINES_REGEX, "\n\n")
+    .trim();
 }
 
 /**

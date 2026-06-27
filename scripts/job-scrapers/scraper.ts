@@ -1,6 +1,7 @@
 import type { Browser, Page } from "playwright";
 import { createBrowser } from "../shared/browser-utils.ts";
 import {
+  cleanJobText,
   detectCategory,
   detectDuration,
   extractTags,
@@ -165,6 +166,24 @@ export class GenericJobScraper {
 
       const jobData = (await this.page.evaluate(`
         (function() {
+          // Remove non-content nodes so text extraction never captures cookie
+          // banners, navigation, language switchers or tracking scripts.
+          var junkSelectors = [
+            "script", "style", "noscript", "iframe", "svg",
+            "nav", "header", "footer", "aside",
+            "[role='navigation']", "[role='banner']", "[role='contentinfo']",
+            "[class*='cookie']", "[id*='cookie']",
+            "[class*='consent']", "[id*='consent']",
+            "[class*='cmplz']", "[id*='cmplz']",
+            "[class*='gdpr']", "[class*='language-switch']", "[class*='lang-switch']"
+          ];
+          for (var s = 0; s < junkSelectors.length; s++) {
+            var nodes = document.querySelectorAll(junkSelectors[s]);
+            for (var n = 0; n < nodes.length; n++) {
+              if (nodes[n] && nodes[n].parentNode) nodes[n].parentNode.removeChild(nodes[n]);
+            }
+          }
+
           function getText(selector) {
             var el = document.querySelector(selector);
             return el && el.textContent ? el.textContent.trim() : "";
@@ -257,9 +276,10 @@ export class GenericJobScraper {
         return null;
       }
 
+      const description = cleanJobText(jobData.description, jobData.title);
       const salarySource = jobData.salaryText || jobData.pageText;
       const salary = parseSalary(salarySource, this.config.defaultCurrency);
-      const combinedText = `${jobData.title} ${jobData.description}`;
+      const combinedText = `${jobData.title} ${description}`;
 
       return {
         externalId: makeExternalId(
@@ -272,19 +292,17 @@ export class GenericJobScraper {
         company: jobData.company || "Unknown",
         location: jobData.location || this.config.defaultLocation,
         description:
-          jobData.description || `Job at ${jobData.company}: ${jobData.title}`,
+          description || `Job at ${jobData.company}: ${jobData.title}`,
         salaryText: salary.rawText,
         salaryAmount: salary.amount,
         salaryCurrency: salary.currency,
         salaryFrequency: salary.frequency,
         category: detectCategory(combinedText),
         duration: detectDuration(combinedText),
-        accommodation: hasAccommodation(
-          jobData.description || jobData.pageText
-        ),
+        accommodation: hasAccommodation(description || jobData.pageText),
         sourceUrl: url,
         postedDate: jobData.postedDate || null,
-        tags: extractTags(jobData.title, jobData.description),
+        tags: extractTags(jobData.title, description),
       };
     } catch (err) {
       console.error(`  ❌ Error scraping ${url}:`, err);
