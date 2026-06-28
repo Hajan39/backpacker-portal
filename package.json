@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "prerender": "node scripts/prerender/prerender.mjs",
+    "vercel-build": "npm run build && (npm run prerender || echo '⚠️ prerender skipped — deploying SPA only')",
     "lint": "npx ultracite check",
     "preview": "vite preview",
     "tsc": "tsc --noEmit -p tsconfig.app.json",
