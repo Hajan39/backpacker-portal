@@ -4,10 +4,13 @@ import { Breadcrumbs } from "./breadcrumbs";
 import type { SEOHeadProps } from "./seo-head";
 import { SEOHead } from "./seo-head";
 import {
+  BreadcrumbStructuredData,
   JobStructuredData,
   OrganizationStructuredData,
   WebsiteStructuredData,
 } from "./structured-data";
+
+const SITE_ORIGIN = "https://backpackerportal.com";
 
 export type SEOWrapperProps = SEOHeadProps & {
   children: React.ReactNode;
@@ -36,9 +39,19 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
       {/* Website structured data */}
       {showWebsiteData && <WebsiteStructuredData />}
 
-      {/* Breadcrumbs navigation */}
+      {/* Breadcrumbs navigation + structured data */}
       {breadcrumbs && breadcrumbs.length > 0 && (
         <div className={`${className}`}>
+          <BreadcrumbStructuredData
+            items={breadcrumbs
+              .filter((b) => b.url && b.url !== "#")
+              .map((b) => ({
+                name: b.name,
+                url: b.url.startsWith("http")
+                  ? b.url
+                  : `${SITE_ORIGIN}${b.url}`,
+              }))}
+          />
           <Breadcrumbs items={breadcrumbs} />
         </div>
       )}

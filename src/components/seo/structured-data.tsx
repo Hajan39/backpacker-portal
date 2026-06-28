@@ -219,7 +219,8 @@ export const WebsiteStructuredData: React.FC = () => {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: "https://backpackerportal.com/jobs?q={search_term_string}",
+        urlTemplate:
+          "https://backpackerportal.com/marketplace/jobs?q={search_term_string}",
       },
       "query-input": "required name=search_term_string",
     },

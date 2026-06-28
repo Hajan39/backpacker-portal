@@ -1,5 +1,26 @@
 import type React from "react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+
+// Maps i18n language codes to Open Graph locale identifiers.
+const OG_LOCALE_MAP: Record<string, string> = {
+  cs: "cs_CZ",
+  de: "de_DE",
+  en: "en_US",
+  es: "es_ES",
+  fr: "fr_FR",
+  it: "it_IT",
+  ja: "ja_JP",
+  ko: "ko_KR",
+  nl: "nl_NL",
+  pl: "pl_PL",
+  pt: "pt_PT",
+  ru: "ru_RU",
+  th: "th_TH",
+  tr: "tr_TR",
+  vi: "vi_VN",
+  zh: "zh_CN",
+};
 
 // All languages served by this site
 const SUPPORTED_LANGUAGES = [
@@ -54,6 +75,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   noIndex = false,
   noFollow = false,
 }) => {
+  const { i18n } = useTranslation();
+  const currentLang = (i18n.language || "en").split("-")[0];
+
   const MAX_DESCRIPTION_LENGTH = 160;
   const DESCRIPTION_TRUNCATE_LENGTH = 157;
 
@@ -78,6 +102,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   useEffect(() => {
     // Update document title
     document.title = fullTitle;
+
+    // Reflect the active language on <html lang> for accessibility + crawlers.
+    document.documentElement.lang = currentLang;
 
     // Update or create meta tags
     const updateMetaTag = (
@@ -122,7 +149,11 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     updateMetaTag("og:image:alt", title, "og:image:alt");
     updateMetaTag("og:url", canonicalUrl || window.location.href, "og:url");
     updateMetaTag("og:site_name", "Backpacker Portal", "og:site_name");
-    updateMetaTag("og:locale", "en_US", "og:locale");
+    updateMetaTag(
+      "og:locale",
+      OG_LOCALE_MAP[currentLang] ?? "en_US",
+      "og:locale"
+    );
 
     // Twitter Card Meta Tags
     updateMetaTag("twitter:card", "summary_large_image", "twitter:card");
@@ -237,6 +268,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     noIndex,
     noFollow,
     title,
+    currentLang,
   ]);
 
   // This component doesn't render anything visible
