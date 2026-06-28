@@ -1,7 +1,25 @@
 {
   "buildCommand": "npx playwright install chromium; npm run vercel-build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [
+    {
+      "source": "/marketplace/jobs/:id",
+      "destination": "/api/render?type=job&id=:id"
+    },
+    {
+      "source": "/marketplace/listings/:id",
+      "destination": "/api/render?type=listing&id=:id"
+    },
+    {
+      "source": "/travel-logs/:id",
+      "destination": "/api/render?type=travel_log&id=:id"
+    },
+    {
+      "source": "/travel/:id",
+      "destination": "/api/render?type=travel_plan&id=:id"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

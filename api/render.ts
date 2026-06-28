@@ -1,0 +1,90 @@
+/**
+ * Edge function that serves detail pages (jobs/listings/travel) with
+ * entity-specific meta tags injected into the SPA shell, so crawlers and
+ * social-share bots get correct titles/descriptions/previews. Humans still
+ * receive the same shell and the app hydrates normally.
+ *
+ * Wired via vercel.json rewrites: /marketplace/jobs/:id → /api/render?type=job&id=:id
+ *
+ * Fail-safe: any error (bad type, missing entity, fetch failure) falls back to
+ * the unmodified shell, so a detail page never breaks because of this function.
+ */
+import { buildMeta, type DetailType, injectMeta, TYPE_CONFIG } from "./_seo";
+
+export const config = {
+  runtime: "edge",
+};
+
+const CACHE_HEADER = "public, s-maxage=3600, stale-while-revalidate=86400";
+
+async function getShell(req: Request): Promise<string> {
+  const res = await fetch(new URL("/index.html", req.url), {
+    headers: { "x-prerender-shell": "1" },
+  });
+  return res.text();
+}
+
+function htmlResponse(html: string): Response {
+  return new Response(html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": CACHE_HEADER,
+    },
+  });
+}
+
+export default async function handler(req: Request): Promise<Response> {
+  const url = new URL(req.url);
+  const type = url.searchParams.get("type") as DetailType | null;
+  const id = url.searchParams.get("id");
+
+  // Always have the shell ready as the fallback.
+  let shell: string;
+  try {
+    shell = await getShell(req);
+  } catch {
+    // Last resort: let the platform serve the static file.
+    return Response.redirect(new URL("/index.html", req.url), 302);
+  }
+
+  if (!(type && id && TYPE_CONFIG[type])) {
+    return htmlResponse(shell);
+  }
+
+  const supabaseUrl = process.env.VITE_SUPABASE_URL;
+  const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY;
+  if (!(supabaseUrl && supabaseKey)) {
+    return htmlResponse(shell);
+  }
+
+  try {
+    const { table, select, filter } = TYPE_CONFIG[type];
+    const endpoint = `${supabaseUrl}/rest/v1/${table}?id=eq.${encodeURIComponent(
+      id
+    )}&select=${encodeURIComponent(select)}${
+      filter ? `&${filter}` : ""
+    }&limit=1`;
+    const res = await fetch(endpoint, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+    });
+    if (!res.ok) {
+      return htmlResponse(shell);
+    }
+    const rows = (await res.json()) as Record<string, unknown>[];
+    const entity = rows?.[0];
+    if (!entity) {
+      return htmlResponse(shell);
+    }
+    const meta = buildMeta(type, entity, id);
+    if (!meta) {
+      return htmlResponse(shell);
+    }
+    return htmlResponse(injectMeta(shell, meta));
+  } catch {
+    return htmlResponse(shell);
+  }
+}

@@ -1,0 +1,216 @@
+/**
+ * Pure helpers for dynamic per-page meta injection (see api/render.ts).
+ *
+ * Detail pages are client-rendered, so crawlers and social-share bots receive
+ * generic site meta. These helpers fetch the entity and rewrite the HTML shell's
+ * <head> with entity-specific title/description/Open Graph/Twitter tags plus
+ * JobPosting JSON-LD, so a shared job/listing link shows a correct preview.
+ */
+
+const SITE = "https://backpackerportal.com";
+const DEFAULT_IMAGE = `${SITE}/images/backpacker.webp`;
+const MAX_DESC = 160;
+
+const TITLE_REGEX = /<title>[\s\S]*?<\/title>/i;
+const HEAD_CLOSE_REGEX = /<\/head>/i;
+
+export type DetailType = "job" | "listing" | "travel_log" | "travel_plan";
+
+export type PageMeta = {
+  title: string;
+  description: string;
+  image: string;
+  canonical: string;
+  ogType: string;
+  jsonLd?: Record<string, unknown>;
+};
+
+// PostgREST table + columns + canonical path per detail type. `filter` is an
+// extra PostgREST predicate (defense-in-depth: never expose private content meta
+// even if RLS is misconfigured).
+export const TYPE_CONFIG: Record<
+  DetailType,
+  { table: string; select: string; path: string; filter?: string }
+> = {
+  job: {
+    table: "jobs",
+    select:
+      "title,company,location,description,category,employment_type,salary_amount,salary_currency,salary_frequency,created_at,valid_until",
+    path: "/marketplace/jobs",
+  },
+  listing: {
+    table: "listings",
+    select: "title,description,category,condition,photos",
+    path: "/marketplace/listings",
+    filter: "status=neq.deleted",
+  },
+  travel_log: {
+    table: "travel_logs",
+    select: "title,content,location,photos",
+    path: "/travel-logs",
+    filter: "visibility=eq.PUBLIC",
+  },
+  travel_plan: {
+    table: "travel_plans",
+    select: "title,notes,destinations",
+    path: "/travel",
+    filter: "visibility=eq.PUBLIC",
+  },
+};
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function truncate(value: string, max = MAX_DESC): string {
+  const clean = (value || "").replace(/\s+/g, " ").trim();
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+}
+
+const EMPLOYMENT_TYPE_MAP: Record<string, string> = {
+  FULL_TIME: "FULL_TIME",
+  PART_TIME: "PART_TIME",
+};
+
+const SALARY_UNIT_MAP: Record<string, string> = {
+  hourly: "HOUR",
+  daily: "DAY",
+  weekly: "WEEK",
+  monthly: "MONTH",
+  yearly: "YEAR",
+};
+
+function jobJsonLd(
+  e: Record<string, unknown>,
+  description: string
+): Record<string, unknown> {
+  const salaryAmount = e.salary_amount as number | null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: e.title,
+    description,
+    hiringOrganization: {
+      "@type": "Organization",
+      name: e.company || "Unknown",
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: e.location || "Worldwide",
+      },
+    },
+    employmentType:
+      EMPLOYMENT_TYPE_MAP[(e.employment_type as string) ?? ""] ?? "FULL_TIME",
+    datePosted: ((e.created_at as string) ?? "").split("T")[0],
+    ...(e.valid_until ? { validThrough: e.valid_until } : {}),
+    ...(salaryAmount != null
+      ? {
+          baseSalary: {
+            "@type": "MonetaryAmount",
+            currency: (e.salary_currency as string) ?? "USD",
+            value: {
+              "@type": "QuantitativeValue",
+              value: salaryAmount,
+              unitText:
+                SALARY_UNIT_MAP[(e.salary_frequency as string) ?? ""] ?? "YEAR",
+            },
+          },
+        }
+      : {}),
+  };
+}
+
+/** Build entity-specific meta. Returns null when the entity is unusable. */
+export function buildMeta(
+  type: DetailType,
+  entity: Record<string, unknown>,
+  id: string
+): PageMeta | null {
+  const title = (entity.title as string) ?? "";
+  if (!title) {
+    return null;
+  }
+  const canonical = `${SITE}${TYPE_CONFIG[type].path}/${id}`;
+  const photos = entity.photos as string[] | undefined;
+  const image = photos?.[0] ?? DEFAULT_IMAGE;
+
+  if (type === "job") {
+    const description = truncate(
+      (entity.description as string) ?? `${title} at ${entity.company}`
+    );
+    return {
+      title: `${title}${entity.company ? ` @ ${entity.company}` : ""}`,
+      description,
+      image: DEFAULT_IMAGE,
+      canonical,
+      ogType: "website",
+      jsonLd: jobJsonLd(entity, description),
+    };
+  }
+
+  const raw =
+    (entity.description as string) ||
+    (entity.content as string) ||
+    (entity.notes as string) ||
+    (Array.isArray(entity.destinations)
+      ? (entity.destinations as string[]).join(", ")
+      : "") ||
+    title;
+  return {
+    title,
+    description: truncate(raw),
+    image,
+    canonical,
+    ogType:
+      type === "travel_log" || type === "travel_plan" ? "article" : "website",
+  };
+}
+
+function metaTag(attr: "name" | "property", key: string, content: string) {
+  return `<meta ${attr}="${key}" content="${escapeHtml(content)}">`;
+}
+
+/** Rewrite the shell <head> with entity-specific tags. */
+export function injectMeta(html: string, meta: PageMeta): string {
+  const fullTitle = `${meta.title} | Backpacker Portal`;
+  const tags = [
+    metaTag("name", "description", meta.description),
+    metaTag("property", "og:title", fullTitle),
+    metaTag("property", "og:description", meta.description),
+    metaTag("property", "og:type", meta.ogType),
+    metaTag("property", "og:url", meta.canonical),
+    metaTag("property", "og:image", meta.image),
+    metaTag("name", "twitter:card", "summary_large_image"),
+    metaTag("name", "twitter:title", fullTitle),
+    metaTag("name", "twitter:description", meta.description),
+    metaTag("name", "twitter:image", meta.image),
+    `<link rel="canonical" href="${escapeHtml(meta.canonical)}">`,
+    ...(meta.jsonLd
+      ? [
+          // Escape "<" so a "</script>" inside scraped text cannot break out.
+          `<script type="application/ld+json">${JSON.stringify(
+            meta.jsonLd
+          ).replace(/</g, "\\u003c")}</script>`,
+        ]
+      : []),
+  ].join("\n    ");
+
+  // Replace the static <title>, then drop the static OG/description/canonical
+  // tags we are overriding, and inject the fresh set before </head>.
+  let out = html.replace(
+    TITLE_REGEX,
+    `<title>${escapeHtml(fullTitle)}</title>`
+  );
+  out = out.replace(
+    /<meta\s+(?:name="description"|property="og:(?:title|description|type|url|image)"|name="twitter:(?:card|title|description|image)")[^>]*>/gi,
+    ""
+  );
+  out = out.replace(/<link\s+rel="canonical"[^>]*>/gi, "");
+  return out.replace(HEAD_CLOSE_REGEX, `    ${tags}\n  </head>`);
+}
