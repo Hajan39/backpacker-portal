@@ -14,6 +14,7 @@ import {
   LogIn,
   Menu,
   MessageCircle,
+  Search,
   Settings,
   ShoppingBag,
   User,
@@ -25,6 +26,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
+import { OPEN_COMMAND_PALETTE_EVENT } from "../common/command-palette";
 import { GlobalSearch } from "./global-search";
 import LanguageModal from "./language-modal";
 import Navigation from "./navigation";
@@ -159,6 +161,18 @@ const Header: React.FC = () => {
 
             {/* Right: Desktop Notifications, Messages, Auth and Language + Mobile Messages & Menu Button */}
             <div className="flex items-center space-x-3">
+              {/* Mobile Only: open command palette (search + quick nav) */}
+              <button
+                aria-label={t("commandPalette.open", "Search")}
+                className="inline-flex items-center rounded-md p-2 hover:bg-gray-100 md:hidden"
+                onClick={() =>
+                  window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))
+                }
+                type="button"
+              >
+                <Search className="h-6 w-6 text-gray-600 transition-colors hover:text-blue-600" />
+              </button>
+
               {/* Mobile Only: Messages */}
               {currentUser && canAccessMessenger(currentUser) && (
                 <button

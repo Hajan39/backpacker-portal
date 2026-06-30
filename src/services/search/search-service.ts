@@ -32,7 +32,7 @@ export async function globalSearch(query: string): Promise<SearchResult[]> {
     supabase
       .from("travel_logs")
       .select("id, title, location, visibility")
-      .eq("visibility", "public")
+      .eq("visibility", "PUBLIC")
       .or(`title.ilike.%${q}%,location.ilike.%${q}%`)
       .limit(3),
   ]);

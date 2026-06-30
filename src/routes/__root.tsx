@@ -6,6 +6,7 @@ import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/router-devtools";
 import { Toaster } from "sonner";
 import CookieBanner from "../components/banners/cookie-banner";
+import { CommandPalette } from "../components/common/command-palette";
 import { ConnectionStatusBanner } from "../components/common/connection-status-banner";
 import { ErrorBoundary } from "../components/common/error-boundary";
 import ScrollToTop from "../components/common/scroll-to-top";
@@ -74,6 +75,7 @@ export const Route = createRootRoute({
                   </div>
                   <CookieBanner />
                   <MobileBottomNav />
+                  <CommandPalette />
                   {import.meta.env.DEV && <TanStackRouterDevtools />}
                 </div>
                 <Toaster position="top-right" richColors />
