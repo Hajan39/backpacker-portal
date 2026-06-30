@@ -12,6 +12,7 @@ import type {
   ListingWithOwner,
   UpdateListingData,
 } from "../../types/listings";
+import { AuthorizationError } from "../../utils/auth-utils";
 import {
   fetchOne,
   handleNetworkError,
@@ -25,6 +26,37 @@ import {
 // =====================================================
 // PRIVATE HELPERS
 // =====================================================
+
+/**
+ * Resolve the currently authenticated user's id from the Supabase session.
+ * Throws AuthorizationError when there is no active session.
+ *
+ * Offers and transfers are sensitive (they move ownership and money), so every
+ * mutation derives the actor from the session here rather than trusting an id
+ * passed by the caller. This is defense-in-depth on top of RLS, and is required
+ * for column-level rules RLS cannot express (e.g. only the buyer may set
+ * `buyer_confirmed`).
+ */
+async function requireSessionUserId(): Promise<string> {
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) {
+    throw new AuthorizationError("Authentication required");
+  }
+  return data.user.id;
+}
+
+/** Assert the session user is one of the allowed participants. */
+function assertParticipant(
+  sessionUserId: string,
+  allowedIds: Array<string | null | undefined>,
+  entity: string
+): void {
+  if (!allowedIds.includes(sessionUserId)) {
+    throw new AuthorizationError(
+      `You do not have permission to access this ${entity}`
+    );
+  }
+}
 
 /**
  * Enrich a base listing row with vehicle details, sale info, and locations.
@@ -387,6 +419,11 @@ export async function getMyListings(
   userId: string
 ): Promise<ListingWithDetails[]> {
   try {
+    const sessionUserId = await requireSessionUserId();
+    if (userId !== sessionUserId) {
+      throw new AuthorizationError("You can only view your own listings");
+    }
+
     const { data: listings, error } = await supabase
       .from("listings")
       .select("*")
@@ -580,11 +617,29 @@ export async function createOffer(
   currency: string,
   message?: string
 ): Promise<ListingOffer> {
+  const sessionUserId = await requireSessionUserId();
+  // The buyer is always the authenticated user — never a caller-supplied id.
+  if (buyerId !== sessionUserId) {
+    throw new AuthorizationError("You can only make offers as yourself");
+  }
+
+  // You cannot make an offer on your own listing.
+  const { data: listing } = await supabase
+    .from("listings")
+    .select("owner_id")
+    .eq("id", listingId)
+    .single();
+  if (listing?.owner_id === sessionUserId) {
+    throw new AuthorizationError(
+      "You cannot make an offer on your own listing"
+    );
+  }
+
   const { data: offer, error } = await supabase
     .from("listing_offers")
     .insert({
       listing_id: listingId,
-      buyer_id: buyerId,
+      buyer_id: sessionUserId,
       offered_price: offeredPrice,
       currency,
       message,
@@ -603,6 +658,15 @@ export async function createOffer(
 export async function getListingOffers(
   listingId: string
 ): Promise<ListingOffer[]> {
+  const sessionUserId = await requireSessionUserId();
+  // Only the listing owner may read the offers made on their listing.
+  const { data: listing } = await supabase
+    .from("listings")
+    .select("owner_id")
+    .eq("id", listingId)
+    .single();
+  assertParticipant(sessionUserId, [listing?.owner_id], "listing's offers");
+
   const { data: offers, error } = await supabase
     .from("listing_offers")
     .select("*")
@@ -619,6 +683,11 @@ export async function getListingOffers(
 export async function getMyOffers(
   buyerId: string
 ): Promise<ListingOfferWithListing[]> {
+  const sessionUserId = await requireSessionUserId();
+  if (buyerId !== sessionUserId) {
+    throw new AuthorizationError("You can only view your own offers");
+  }
+
   const { data: offers, error } = await supabase
     .from("listing_offers")
     .select(
@@ -665,6 +734,10 @@ export async function acceptOffer(offerId: string): Promise<ListingTransfer> {
     throw new Error(`Failed to fetch offer: ${offerError?.message}`);
   }
 
+  // Only the listing's owner (the seller) may accept an offer.
+  const sessionUserId = await requireSessionUserId();
+  assertParticipant(sessionUserId, [offer.listing?.owner_id], "offer");
+
   // Update offer status
   await supabase
     .from("listing_offers")
@@ -708,6 +781,19 @@ export async function acceptOffer(offerId: string): Promise<ListingTransfer> {
 }
 
 export async function rejectOffer(offerId: string): Promise<void> {
+  const sessionUserId = await requireSessionUserId();
+  // Only the listing's owner (the seller) may reject an offer.
+  const { data: offer } = await supabase
+    .from("listing_offers")
+    .select("listing:listings(owner_id)")
+    .eq("id", offerId)
+    .single();
+  assertParticipant(
+    sessionUserId,
+    [(offer?.listing as { owner_id?: string } | null)?.owner_id],
+    "offer"
+  );
+
   await supabase
     .from("listing_offers")
     .update({ status: "rejected" })
@@ -718,10 +804,22 @@ export async function rejectOffer(offerId: string): Promise<void> {
 // TRANSFERS
 // =====================================================
 
-export function getTransfer(
+export async function getTransfer(
   transferId: string
 ): Promise<ListingTransfer | null> {
-  return fetchOne<ListingTransfer>("listing_transfers", transferId);
+  const transfer = await fetchOne<ListingTransfer>(
+    "listing_transfers",
+    transferId
+  );
+  if (transfer) {
+    const sessionUserId = await requireSessionUserId();
+    assertParticipant(
+      sessionUserId,
+      [transfer.buyer_id, transfer.seller_id],
+      "transfer"
+    );
+  }
+  return transfer;
 }
 
 export async function getListingTransfer(
@@ -742,12 +840,25 @@ export async function getListingTransfer(
     throw new Error(`Failed to fetch transfer: ${error.message}`);
   }
 
+  // Only the buyer or seller may view a transfer.
+  const sessionUserId = await requireSessionUserId();
+  assertParticipant(
+    sessionUserId,
+    [data?.buyer_id, data?.seller_id],
+    "transfer"
+  );
+
   return data;
 }
 
 export async function getMyTransfers(
   userId: string
 ): Promise<ListingTransfer[]> {
+  const sessionUserId = await requireSessionUserId();
+  if (userId !== sessionUserId) {
+    throw new AuthorizationError("You can only view your own transfers");
+  }
+
   const { data, error } = await supabase
     .from("listing_transfers")
     .select("*")
@@ -764,6 +875,17 @@ export async function getMyTransfers(
 export async function confirmTransferAsBuyer(
   transferId: string
 ): Promise<void> {
+  const sessionUserId = await requireSessionUserId();
+  // getTransfer enforces participant access; then require the BUYER role so a
+  // seller can never fake the buyer's confirmation (and vice versa).
+  const transfer = await getTransfer(transferId);
+  if (!transfer) {
+    throw new Error("Transfer not found");
+  }
+  if (transfer.buyer_id !== sessionUserId) {
+    throw new AuthorizationError("Only the buyer can confirm as the buyer");
+  }
+
   const { error } = await supabase
     .from("listing_transfers")
     .update({ buyer_confirmed: true })
@@ -773,9 +895,8 @@ export async function confirmTransferAsBuyer(
     throw new Error(`Failed to confirm transfer: ${error.message}`);
   }
 
-  // Check if both parties confirmed
-  const transfer = await getTransfer(transferId);
-  if (transfer?.buyer_confirmed && transfer?.seller_confirmed) {
+  // Buyer just confirmed — complete only if the seller already had.
+  if (transfer.seller_confirmed) {
     await completeTransfer(transferId);
   }
 }
@@ -783,6 +904,15 @@ export async function confirmTransferAsBuyer(
 export async function confirmTransferAsSeller(
   transferId: string
 ): Promise<void> {
+  const sessionUserId = await requireSessionUserId();
+  const transfer = await getTransfer(transferId);
+  if (!transfer) {
+    throw new Error("Transfer not found");
+  }
+  if (transfer.seller_id !== sessionUserId) {
+    throw new AuthorizationError("Only the seller can confirm as the seller");
+  }
+
   const { error } = await supabase
     .from("listing_transfers")
     .update({ seller_confirmed: true })
@@ -792,9 +922,8 @@ export async function confirmTransferAsSeller(
     throw new Error(`Failed to confirm transfer: ${error.message}`);
   }
 
-  // Check if both parties confirmed
-  const transfer = await getTransfer(transferId);
-  if (transfer?.buyer_confirmed && transfer?.seller_confirmed) {
+  // Seller just confirmed — complete only if the buyer already had.
+  if (transfer.buyer_confirmed) {
     await completeTransfer(transferId);
   }
 }
@@ -854,6 +983,11 @@ export async function cancelTransfer(transferId: string): Promise<void> {
 // =====================================================
 
 export async function getListingStats(userId: string): Promise<ListingStats> {
+  const sessionUserId = await requireSessionUserId();
+  if (userId !== sessionUserId) {
+    throw new AuthorizationError("You can only view your own listing stats");
+  }
+
   const { data: listings, error } = await supabase
     .from("listings")
     .select("status")
@@ -910,6 +1044,11 @@ export async function markTransferNotificationAsRead(
 export async function getMyListingTransferNotifications(
   userId: string
 ): Promise<ListingTransferNotification[]> {
+  const sessionUserId = await requireSessionUserId();
+  if (userId !== sessionUserId) {
+    throw new AuthorizationError("You can only view your own notifications");
+  }
+
   const { data: notifications, error } = await supabase
     .from("listing_transfer_notifications")
     .select("*")
@@ -930,6 +1069,11 @@ export async function getMyListingTransferNotifications(
 export async function getUnreadOffersCountAsBuyer(
   buyerId: string
 ): Promise<number> {
+  const sessionUserId = await requireSessionUserId();
+  if (buyerId !== sessionUserId) {
+    return 0;
+  }
+
   const { count, error } = await supabase
     .from("listing_offers")
     .select("*", { count: "exact", head: true })
@@ -948,6 +1092,11 @@ export async function getUnreadOffersCountAsBuyer(
 export async function getUnreadOffersCountAsSeller(
   sellerId: string
 ): Promise<number> {
+  const sessionUserId = await requireSessionUserId();
+  if (sellerId !== sessionUserId) {
+    return 0;
+  }
+
   // First, get the seller's listing IDs
   const { data: listingsData, error: listingsError } = await supabase
     .from("listings")
@@ -979,6 +1128,11 @@ export async function markOfferAsReadBySeller(
   offerId: string,
   sellerId: string
 ): Promise<void> {
+  const sessionUserId = await requireSessionUserId();
+  if (sellerId !== sessionUserId) {
+    throw new AuthorizationError("You can only update your own offers");
+  }
+
   const { error } = await supabase.rpc("mark_offer_read_by_seller", {
     p_offer_id: offerId,
     p_seller_id: sellerId,
@@ -993,6 +1147,11 @@ export async function markOfferAsReadByBuyer(
   offerId: string,
   buyerId: string
 ): Promise<void> {
+  const sessionUserId = await requireSessionUserId();
+  if (buyerId !== sessionUserId) {
+    throw new AuthorizationError("You can only update your own offers");
+  }
+
   const { error } = await supabase.rpc("mark_offer_read_by_buyer", {
     p_offer_id: offerId,
     p_buyer_id: buyerId,
