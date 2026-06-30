@@ -52,6 +52,7 @@ const mockDelete = vi.fn(() => ({
 }));
 const mockUpsert = vi.fn(() => ({ data: null, error: null }));
 const mockRpc = vi.fn();
+const mockGetUser = vi.fn();
 
 mockFrom = vi.fn(() => ({
   select: mockSelect,
@@ -65,18 +66,31 @@ vi.mock("@/settings/supabase", () => ({
   supabase: {
     from: (...args: unknown[]) => mockFrom(...(args as [])),
     rpc: (...args: unknown[]) => mockRpc(...(args as [])),
+    auth: {
+      getUser: (...args: unknown[]) => mockGetUser(...(args as [])),
+    },
   },
 }));
 
 import {
+  acceptOffer,
+  cancelTransfer,
+  completeTransfer,
+  confirmTransferAsBuyer,
+  confirmTransferAsSeller,
   createListing,
+  createOffer,
   deleteListing,
   getActiveListings,
   getListingById,
+  getListingOffers,
   getListingStats,
   getMyListings,
   getMyOffers,
+  getMyTransfers,
+  getTransfer,
   publishListing,
+  rejectOffer,
 } from "../listings-service";
 
 const mockListing = {
@@ -94,6 +108,12 @@ const mockListing = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // Default session: the owner of mockListing. Tests that exercise the
+  // authorization guards override this per-case.
+  mockGetUser.mockResolvedValue({
+    data: { user: { id: "user-123" } },
+    error: null,
+  });
   // Re-wire the shared mocks after clearAllMocks so they return fresh chains
   mockFrom.mockImplementation(() => ({
     select: mockSelect,
@@ -432,6 +452,261 @@ describe("getMyOffers", () => {
 
     await expect(getMyOffers("user-123")).rejects.toThrow(
       "Failed to fetch my offers: Fetch error"
+    );
+  });
+});
+
+// Helper: set the authenticated session user for a test.
+function setSession(id: string) {
+  mockGetUser.mockResolvedValue({ data: { user: { id } }, error: null });
+}
+
+const mockTransfer = {
+  id: "transfer-1",
+  listing_id: "listing-1",
+  offer_id: "offer-1",
+  buyer_id: "buyer-1",
+  seller_id: "seller-1",
+  buyer_confirmed: false,
+  seller_confirmed: false,
+  status: "pending",
+};
+
+// =====================================================
+// IDOR guards on user-scoped reads
+// =====================================================
+
+describe("authorization: user-scoped reads", () => {
+  it("getMyOffers rejects reading another user's offers", async () => {
+    setSession("user-123");
+    await expect(getMyOffers("someone-else")).rejects.toThrow(
+      "You can only view your own offers"
+    );
+  });
+
+  it("getMyListings rejects reading another user's listings", async () => {
+    setSession("user-123");
+    await expect(getMyListings("someone-else")).rejects.toThrow(
+      "You can only view your own listings"
+    );
+  });
+
+  it("getListingStats rejects reading another user's stats", async () => {
+    setSession("user-123");
+    await expect(getListingStats("someone-else")).rejects.toThrow(
+      "You can only view your own listing stats"
+    );
+  });
+
+  it("getMyTransfers rejects reading another user's transfers", async () => {
+    setSession("user-123");
+    await expect(getMyTransfers("someone-else")).rejects.toThrow(
+      "You can only view your own transfers"
+    );
+  });
+});
+
+// =====================================================
+// createOffer
+// =====================================================
+
+describe("createOffer", () => {
+  it("rejects making an offer as another user", async () => {
+    setSession("buyer-1");
+    await expect(
+      createOffer("listing-1", "someone-else", 100, "CZK")
+    ).rejects.toThrow("You can only make offers as yourself");
+  });
+
+  it("rejects making an offer on your own listing", async () => {
+    setSession("buyer-1");
+    // listing owner === session
+    mockSingle.mockResolvedValueOnce({
+      data: { owner_id: "buyer-1" },
+      error: null,
+    });
+    await expect(
+      createOffer("listing-1", "buyer-1", 100, "CZK")
+    ).rejects.toThrow("You cannot make an offer on your own listing");
+  });
+
+  it("creates the offer with buyer_id taken from the session", async () => {
+    setSession("buyer-1");
+    mockSingle
+      .mockResolvedValueOnce({ data: { owner_id: "seller-1" }, error: null }) // listing owner
+      .mockResolvedValueOnce({ data: { id: "offer-1" }, error: null }); // inserted offer
+
+    await createOffer("listing-1", "buyer-1", 100, "CZK");
+
+    expect(mockInsert).toHaveBeenCalledWith(
+      expect.objectContaining({ buyer_id: "buyer-1", listing_id: "listing-1" })
+    );
+  });
+});
+
+// =====================================================
+// acceptOffer / rejectOffer (seller-only)
+// =====================================================
+
+describe("acceptOffer", () => {
+  it("rejects when the caller is not the listing owner", async () => {
+    setSession("not-the-seller");
+    mockSingle.mockResolvedValueOnce({
+      data: {
+        id: "offer-1",
+        buyer_id: "buyer-1",
+        listing_id: "listing-1",
+        offered_price: 100,
+        currency: "CZK",
+        listing: { owner_id: "seller-1" },
+      },
+      error: null,
+    });
+
+    await expect(acceptOffer("offer-1")).rejects.toThrow(
+      "You do not have permission to access this offer"
+    );
+  });
+});
+
+describe("rejectOffer", () => {
+  it("rejects when the caller is not the listing owner", async () => {
+    setSession("not-the-seller");
+    mockSingle.mockResolvedValueOnce({
+      data: { listing: { owner_id: "seller-1" } },
+      error: null,
+    });
+
+    await expect(rejectOffer("offer-1")).rejects.toThrow(
+      "You do not have permission to access this offer"
+    );
+  });
+});
+
+// =====================================================
+// getTransfer (participant-only read)
+// =====================================================
+
+describe("getTransfer", () => {
+  it("rejects a non-participant reading a transfer", async () => {
+    setSession("stranger");
+    mockSingle.mockResolvedValueOnce({ data: mockTransfer, error: null });
+
+    await expect(getTransfer("transfer-1")).rejects.toThrow(
+      "You do not have permission to access this transfer"
+    );
+  });
+
+  it("allows a participant to read a transfer", async () => {
+    setSession("buyer-1");
+    mockSingle.mockResolvedValueOnce({ data: mockTransfer, error: null });
+
+    const transfer = await getTransfer("transfer-1");
+    expect(transfer?.id).toBe("transfer-1");
+  });
+});
+
+// =====================================================
+// confirmTransfer — the core ownership-hijack guard
+// =====================================================
+
+describe("confirmTransferAsBuyer", () => {
+  it("rejects a seller trying to fake the buyer's confirmation", async () => {
+    setSession("seller-1"); // the seller, not the buyer
+    mockSingle.mockResolvedValueOnce({ data: mockTransfer, error: null });
+
+    await expect(confirmTransferAsBuyer("transfer-1")).rejects.toThrow(
+      "Only the buyer can confirm as the buyer"
+    );
+  });
+
+  it("completes the transfer when the buyer confirms and the seller already did", async () => {
+    setSession("buyer-1");
+    // confirmTransferAsBuyer -> getTransfer
+    mockSingle.mockResolvedValueOnce({
+      data: { ...mockTransfer, seller_confirmed: true },
+      error: null,
+    });
+    // completeTransfer -> getTransfer (both now confirmed)
+    mockSingle.mockResolvedValueOnce({
+      data: { ...mockTransfer, buyer_confirmed: true, seller_confirmed: true },
+      error: null,
+    });
+
+    await confirmTransferAsBuyer("transfer-1");
+
+    // Ownership flips to the buyer and the listing is marked sold.
+    expect(mockUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ owner_id: "buyer-1", status: "sold" })
+    );
+  });
+});
+
+describe("confirmTransferAsSeller", () => {
+  it("rejects a buyer trying to fake the seller's confirmation", async () => {
+    setSession("buyer-1"); // the buyer, not the seller
+    mockSingle.mockResolvedValueOnce({ data: mockTransfer, error: null });
+
+    await expect(confirmTransferAsSeller("transfer-1")).rejects.toThrow(
+      "Only the seller can confirm as the seller"
+    );
+  });
+});
+
+// =====================================================
+// completeTransfer / cancelTransfer
+// =====================================================
+
+describe("completeTransfer", () => {
+  it("refuses to complete unless both parties confirmed", async () => {
+    setSession("buyer-1");
+    mockSingle.mockResolvedValueOnce({
+      data: { ...mockTransfer, buyer_confirmed: true, seller_confirmed: false },
+      error: null,
+    });
+
+    await expect(completeTransfer("transfer-1")).rejects.toThrow(
+      "Both parties must confirm before completing transfer"
+    );
+  });
+});
+
+describe("cancelTransfer", () => {
+  it("reverts the listing to for_sale", async () => {
+    setSession("seller-1");
+    mockSingle.mockResolvedValueOnce({ data: mockTransfer, error: null });
+
+    await cancelTransfer("transfer-1");
+
+    expect(mockUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "for_sale" })
+    );
+  });
+
+  it("rejects a non-participant", async () => {
+    setSession("stranger");
+    mockSingle.mockResolvedValueOnce({ data: mockTransfer, error: null });
+
+    await expect(cancelTransfer("transfer-1")).rejects.toThrow(
+      "You do not have permission to access this transfer"
+    );
+  });
+});
+
+// =====================================================
+// getListingOffers (owner-only read)
+// =====================================================
+
+describe("getListingOffers", () => {
+  it("rejects when the caller is not the listing owner", async () => {
+    setSession("not-the-owner");
+    mockSingle.mockResolvedValueOnce({
+      data: { owner_id: "seller-1" },
+      error: null,
+    });
+
+    await expect(getListingOffers("listing-1")).rejects.toThrow(
+      "You do not have permission to access this listing's offers"
     );
   });
 });
