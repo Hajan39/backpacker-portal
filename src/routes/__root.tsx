@@ -8,6 +8,7 @@ import { Toaster } from "sonner";
 import CookieBanner from "../components/banners/cookie-banner";
 import { CommandPalette } from "../components/common/command-palette";
 import { ConnectionStatusBanner } from "../components/common/connection-status-banner";
+import { InstallPrompt } from "../components/common/install-prompt";
 import { ReferralCapture } from "../components/common/referral-capture";
 import { ErrorBoundary } from "../components/common/error-boundary";
 import ScrollToTop from "../components/common/scroll-to-top";
@@ -78,6 +79,7 @@ export const Route = createRootRoute({
                   <MobileBottomNav />
                   <CommandPalette />
                   <ReferralCapture />
+                  <InstallPrompt />
                   {import.meta.env.DEV && <TanStackRouterDevtools />}
                 </div>
                 <Toaster position="top-right" richColors />
