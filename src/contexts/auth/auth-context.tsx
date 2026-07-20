@@ -208,6 +208,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         // Invalidate React Query cache for user profile
         queryClient.setQueryData(["user-profile", user.id], newProfile);
         queryClient.invalidateQueries({ queryKey: ["user-profile", user.id] });
+
+        // Record referral attribution for this new user (best-effort,
+        // must never block or fail signup).
+        try {
+          const { recordReferralForNewUser } = await import(
+            "@/services/referrals/referrals-service"
+          );
+          await recordReferralForNewUser(user.id);
+        } catch {
+          // ignore — attribution is best-effort
+        }
       } catch (error) {
         console.error("Error ensuring user profile:", error);
         // Don't throw error - allow authentication to continue even if profile creation fails

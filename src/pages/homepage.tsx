@@ -18,6 +18,7 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { FeatureGrid } from "@/components/common/feature-card";
+import { InviteCard } from "@/components/common/invite-card";
 import { LandingStats } from "@/components/common/landing-stats";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { SEOWrapper } from "../components/seo/seo-wrapper";
@@ -228,6 +229,9 @@ const HomePage: React.FC = () => {
 
         {/* Social Proof Stats — live counts */}
         <LandingStats />
+
+        {/* Invite / referral (logged-in only) */}
+        <InviteCard />
 
         {/* Quick Navigation Section */}
         <section className="relative overflow-hidden bg-slate-50 py-8">
