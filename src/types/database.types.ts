@@ -1344,6 +1344,8 @@ export type Database = {
           source: string | null;
           user_id: string | null;
           created_at: string;
+          unsubscribe_token: string;
+          unsubscribed_at: string | null;
         };
         Insert: {
           id?: string;
@@ -1351,6 +1353,8 @@ export type Database = {
           source?: string | null;
           user_id?: string | null;
           created_at?: string;
+          unsubscribe_token?: string;
+          unsubscribed_at?: string | null;
         };
         Update: {
           id?: string;
@@ -1358,6 +1362,8 @@ export type Database = {
           source?: string | null;
           user_id?: string | null;
           created_at?: string;
+          unsubscribe_token?: string;
+          unsubscribed_at?: string | null;
         };
         Relationships: [
           {
