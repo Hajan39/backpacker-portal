@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { NewsletterSignup } from "@/components/common/newsletter-signup";
 import { canAccessCommunity, canSubmitFeedback } from "@/utils/auth-utils";
 
 const Footer: React.FC = () => {
@@ -172,6 +173,9 @@ const Footer: React.FC = () => {
             </ul>
           </div>
         </div>
+
+        {/* Newsletter / job alerts email capture */}
+        <NewsletterSignup />
 
         {/* Bottom Bar */}
         <div className="mt-12 border-gray-800 border-t pt-8">
