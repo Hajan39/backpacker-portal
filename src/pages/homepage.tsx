@@ -18,6 +18,7 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { FeatureGrid } from "@/components/common/feature-card";
+import { LandingStats } from "@/components/common/landing-stats";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { SEOWrapper } from "../components/seo/seo-wrapper";
 
@@ -225,45 +226,8 @@ const HomePage: React.FC = () => {
           title={t("homepage.hero.title")}
         />
 
-        {/* Social Proof Stats */}
-        <section className="border-slate-100 border-b bg-white py-6">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto grid max-w-3xl grid-cols-2 gap-6 text-center sm:grid-cols-4">
-              <div>
-                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
-                  500+
-                </div>
-                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
-                  {t("homepage.stats.jobs.label")}
-                </div>
-              </div>
-              <div>
-                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
-                  200+
-                </div>
-                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
-                  {t("homepage.stats.vehicles.label")}
-                </div>
-              </div>
-              <div>
-                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
-                  1k+
-                </div>
-                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
-                  {t("homepage.stats.users.label")}
-                </div>
-              </div>
-              <div>
-                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
-                  50+
-                </div>
-                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
-                  {t("homepage.stats.countries.label")}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Social Proof Stats — live counts */}
+        <LandingStats />
 
         {/* Quick Navigation Section */}
         <section className="relative overflow-hidden bg-slate-50 py-8">
