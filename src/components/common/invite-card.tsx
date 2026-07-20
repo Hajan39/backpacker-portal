@@ -7,7 +7,15 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import {
   buildInviteUrl,
   getMyReferralCount,
+  referralProgress,
+  type ReferralTier,
 } from "@/services/referrals/referrals-service";
+
+const TIER_FALLBACK: Record<string, string> = {
+  scout: "Scout",
+  ambassador: "Ambassador",
+  legend: "Legend",
+};
 
 /**
  * Logged-in invite widget: gives the user their referral link and a share
@@ -78,16 +86,46 @@ export function InviteCard() {
             />
           </div>
 
-          {typeof count === "number" && count > 0 && (
-            <p className="mt-4 font-medium text-primary-700 text-sm">
-              {t("invite.count", "You've brought {{count}} traveler(s) so far", {
-                count,
-              })}{" "}
-              🎉
-            </p>
+          {typeof count === "number" && (
+            <ReferralProgress count={count} />
           )}
         </div>
       </div>
     </section>
+  );
+}
+
+function ReferralProgress({ count }: { count: number }) {
+  const { t } = useTranslation();
+  const { current, next, remaining } = referralProgress(count);
+
+  const tierLabel = (tier: ReferralTier) =>
+    t(`invite.tier.${tier.key}`, TIER_FALLBACK[tier.key] ?? tier.key);
+
+  return (
+    <div className="mt-4 space-y-1">
+      {current ? (
+        <p className="font-semibold text-primary-700 text-sm">
+          {current.emoji} {tierLabel(current)} ·{" "}
+          {t("invite.invited", "{{count}} invited", { count })}
+        </p>
+      ) : (
+        <p className="text-slate-600 text-sm">
+          {t(
+            "invite.startPrompt",
+            "Invite your first traveler to earn a badge."
+          )}
+        </p>
+      )}
+      {next && (
+        <p className="text-slate-500 text-xs">
+          {t("invite.toNext", "{{remaining}} more to {{tier}} {{emoji}}", {
+            remaining,
+            tier: tierLabel(next),
+            emoji: next.emoji,
+          })}
+        </p>
+      )}
+    </div>
   );
 }

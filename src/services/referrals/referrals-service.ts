@@ -102,6 +102,36 @@ export function buildInviteUrl(userId: string): string {
   return u.toString();
 }
 
+/** Status tiers earned by inviting travelers (presentation-only gamification). */
+export const REFERRAL_TIERS = [
+  { key: "scout", emoji: "🧭", min: 1 },
+  { key: "ambassador", emoji: "🎖️", min: 3 },
+  { key: "legend", emoji: "🏆", min: 10 },
+] as const;
+
+export type ReferralTier = (typeof REFERRAL_TIERS)[number];
+
+export type ReferralProgressInfo = {
+  current: ReferralTier | null;
+  next: ReferralTier | null;
+  remaining: number;
+};
+
+/** Given a referral count, return the earned tier and progress to the next. */
+export function referralProgress(count: number): ReferralProgressInfo {
+  let current: ReferralTier | null = null;
+  let next: ReferralTier | null = null;
+  for (const tier of REFERRAL_TIERS) {
+    if (count >= tier.min) {
+      current = tier;
+    } else {
+      next = tier;
+      break;
+    }
+  }
+  return { current, next, remaining: next ? next.min - count : 0 };
+}
+
 /** How many people this user has successfully invited. */
 export async function getMyReferralCount(userId: string): Promise<number> {
   const { count, error } = await supabase
