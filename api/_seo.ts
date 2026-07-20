@@ -8,7 +8,7 @@
  */
 
 const SITE = "https://backpackerportal.com";
-const DEFAULT_IMAGE = `${SITE}/images/backpacker.webp`;
+const DEFAULT_IMAGE = `${SITE}/images/og-card.png`;
 const MAX_DESC = 160;
 
 const TITLE_REGEX = /<title>[\s\S]*?<\/title>/i;

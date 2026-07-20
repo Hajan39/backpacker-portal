@@ -116,7 +116,11 @@ const TravelLogDetailPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2">
-                <ShareButton title={log.title} />
+                <ShareButton
+                  contentType="travel_log"
+                  id={log.id}
+                  title={log.title}
+                />
                 {isOwner && (
                   <Button
                     onClick={() =>

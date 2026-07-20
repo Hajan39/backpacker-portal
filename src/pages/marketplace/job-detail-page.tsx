@@ -292,7 +292,12 @@ const JobDetailPage: React.FC = () => {
               <h1 className="min-w-0 flex-1 font-bold text-2xl text-gray-900 leading-tight sm:text-3xl">
                 {job.title}
               </h1>
-              <ShareButton className="ml-4 shrink-0" title={job.title} />
+              <ShareButton
+                className="ml-4 shrink-0"
+                contentType="job"
+                id={job.id}
+                title={job.title}
+              />
             </div>
             <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
               <div>

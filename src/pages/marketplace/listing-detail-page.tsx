@@ -241,7 +241,11 @@ const ListingDetailPage: React.FC = () => {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <ShareButton title={listing.title} />
+                <ShareButton
+                  contentType="listing"
+                  id={listing.id}
+                  title={listing.title}
+                />
                 {isOwner && (
                   <Button
                     onClick={() =>
