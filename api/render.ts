@@ -9,7 +9,7 @@
  * Fail-safe: any error (bad type, missing entity, fetch failure) falls back to
  * the unmodified shell, so a detail page never breaks because of this function.
  */
-import { buildMeta, type DetailType, injectMeta, TYPE_CONFIG } from "./_seo";
+import { buildMeta, type DetailType, injectMeta, TYPE_CONFIG } from "./_seo.js";
 
 export const config = {
   runtime: "edge",

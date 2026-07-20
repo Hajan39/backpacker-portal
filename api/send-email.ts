@@ -2,7 +2,7 @@ export const config = {
   runtime: "edge",
 };
 
-import { checkRateLimit, cleanupStore } from "./_rate-limit";
+import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
 type ContactPayload = {
   type: "contact";
