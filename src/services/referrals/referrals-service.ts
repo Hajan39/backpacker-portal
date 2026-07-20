@@ -132,6 +132,17 @@ export function referralProgress(count: number): ReferralProgressInfo {
   return { current, next, remaining: next ? next.min - count : 0 };
 }
 
+/**
+ * Public referral count for ANY user via a SECURITY DEFINER function, so a
+ * profile can show a referral badge without exposing the underlying rows.
+ */
+export async function getReferralCountRpc(userId: string): Promise<number> {
+  const { data, error } = await supabase.rpc("get_referral_count", {
+    uid: userId,
+  });
+  return error || typeof data !== "number" ? 0 : data;
+}
+
 /** How many people this user has successfully invited. */
 export async function getMyReferralCount(userId: string): Promise<number> {
   const { count, error } = await supabase

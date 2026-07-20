@@ -1549,6 +1549,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      get_referral_count: {
+        Args: { uid: string };
+        Returns: number;
+      };
       get_public_profiles: {
         Args: { result_limit?: number };
         Returns: {

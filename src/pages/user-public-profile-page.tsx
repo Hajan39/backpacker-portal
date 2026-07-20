@@ -18,11 +18,21 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  getReferralCountRpc,
+  referralProgress,
+} from "@/services/referrals/referrals-service";
 import type { UserProfile } from "@/types/user";
 import { ErrorMessage } from "../components/common/error-message";
 import { LoadingSpinner } from "../components/common/loading-spinner";
 import { PageLayout } from "../components/common/page-layout";
 import { PublicProfileSEO } from "../components/seo/seo-wrapper";
+
+const REFERRAL_TIER_LABELS: Record<string, string> = {
+  scout: "Scout",
+  ambassador: "Ambassador",
+  legend: "Legend",
+};
 
 const UserPublicProfilePage: React.FC = () => {
   const { uid } = useParams({ from: "/users/$uid" });
@@ -32,6 +42,13 @@ const UserPublicProfilePage: React.FC = () => {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>();
+  const [referralCount, setReferralCount] = useState(0);
+
+  useEffect(() => {
+    getReferralCountRpc(uid)
+      .then(setReferralCount)
+      .catch(() => setReferralCount(0));
+  }, [uid]);
 
   useEffect(() => {
     const load = async () => {
@@ -100,6 +117,8 @@ const UserPublicProfilePage: React.FC = () => {
     );
   }
 
+  const referralTier = referralProgress(referralCount).current;
+
   return (
     <PublicProfileSEO
       description={profile.bio?.substring(0, 160) ?? undefined}
@@ -142,6 +161,23 @@ const UserPublicProfilePage: React.FC = () => {
                         <MapPin className="h-4 w-4 shrink-0" />
                         <span className="min-w-0 truncate">
                           {profile.location}
+                        </span>
+                      </div>
+                    )}
+                    {referralTier && (
+                      <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-primary-200 bg-primary-50 px-3 py-1 font-medium text-primary-700 text-xs">
+                        <span>{referralTier.emoji}</span>
+                        <span>
+                          {t(
+                            `invite.tier.${referralTier.key}`,
+                            REFERRAL_TIER_LABELS[referralTier.key]
+                          )}
+                        </span>
+                        <span className="text-primary-400">
+                          ·{" "}
+                          {t("invite.invited", "{{count}} invited", {
+                            count: referralCount,
+                          })}
                         </span>
                       </div>
                     )}
