@@ -44,12 +44,12 @@ export function LandingStats() {
     return null;
   }
 
-  const cols =
-    visible.length >= 4
-      ? "sm:grid-cols-4"
-      : visible.length === 3
-        ? "sm:grid-cols-3"
-        : "sm:grid-cols-2";
+  let cols = "sm:grid-cols-2";
+  if (visible.length >= 4) {
+    cols = "sm:grid-cols-4";
+  } else if (visible.length === 3) {
+    cols = "sm:grid-cols-3";
+  }
 
   return (
     <section className="border-slate-100 border-b bg-white py-6">

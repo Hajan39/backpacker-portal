@@ -134,7 +134,7 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       map.remove();
       mapRef.current = null;
     };
-  }, [isLoading]);
+  }, []);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -222,23 +222,10 @@ export const JobsMap: React.FC<JobsMapProps> = ({
         icon: makeUserIcon(),
         zIndexOffset: 1000,
       }).addTo(map);
-      marker.bindPopup(
-        `<b>${t("jobs.map.youAreHere", "You are here")}</b>`
-      );
+      marker.bindPopup(`<b>${t("jobs.map.youAreHere", "You are here")}</b>`);
       userMarkerRef.current = marker;
     }
   }, [userPos, t]);
-
-  if (isLoading) {
-    return (
-      <div
-        className={`flex items-center justify-center rounded-xl bg-gray-100 ${className}`}
-        style={{ minHeight: 480 }}
-      >
-        <p className="text-gray-500">{t("common.loading", "Loading...")}</p>
-      </div>
-    );
-  }
 
   return (
     <div
@@ -246,6 +233,11 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       style={{ minHeight: 480, isolation: "isolate" }}
     >
       <div ref={containerRef} style={{ height: 480, width: "100%" }} />
+      {isLoading && (
+        <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-gray-100">
+          <p className="text-gray-500">{t("common.loading", "Loading...")}</p>
+        </div>
+      )}
       <button
         aria-label={t("jobs.map.nearMe", "Jobs near me")}
         className="absolute top-3 right-3 z-[1000] flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 font-medium text-gray-700 text-sm shadow-md transition-colors hover:bg-gray-50 disabled:opacity-60"
@@ -263,7 +255,7 @@ export const JobsMap: React.FC<JobsMapProps> = ({
           {locateError}
         </div>
       )}
-      {jobs.length === 0 && (
+      {!isLoading && jobs.length === 0 && (
         <div className="absolute inset-0 z-[1000] flex flex-col items-center justify-center gap-3 bg-gray-50/90">
           <MapPin className="h-12 w-12 text-gray-300" />
           <p className="text-gray-500">

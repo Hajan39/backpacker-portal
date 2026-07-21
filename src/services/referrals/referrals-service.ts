@@ -21,7 +21,7 @@ export function captureRefFromUrl(): void {
   }
   try {
     const code = new URLSearchParams(window.location.search).get("ref");
-    if (!code || !UUID_RE.test(code)) {
+    if (!(code && UUID_RE.test(code))) {
       return;
     }
     // Don't overwrite an earlier, still-valid referral.

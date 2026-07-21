@@ -32,7 +32,12 @@ async function sendBrevoEmail(
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": apiKey, "Content-Type": "application/json" },
-    body: JSON.stringify({ sender, to: [{ email: toEmail }], subject, htmlContent }),
+    body: JSON.stringify({
+      sender,
+      to: [{ email: toEmail }],
+      subject,
+      htmlContent,
+    }),
   });
   return res.ok;
 }
@@ -111,10 +116,10 @@ export default async function handler(req: Request): Promise<Response> {
     serviceRoleKey
   );
   if (!subs?.length) {
-    return new Response(
-      JSON.stringify({ sent: 0, reason: "no subscribers" }),
-      { status: 200, headers: { "Content-Type": "application/json" } }
-    );
+    return new Response(JSON.stringify({ sent: 0, reason: "no subscribers" }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 
   const subject = `🎒 ${jobs.length} new travel job${jobs.length === 1 ? "" : "s"} this week`;

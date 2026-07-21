@@ -31,11 +31,7 @@ export default async function handler(req: Request): Promise<Response> {
     return page("Invalid link", "This unsubscribe link is not valid.", 400);
   }
   if (!(supabaseUrl && serviceRoleKey)) {
-    return page(
-      "Temporarily unavailable",
-      "Please try again later.",
-      503
-    );
+    return page("Temporarily unavailable", "Please try again later.", 503);
   }
 
   try {

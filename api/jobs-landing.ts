@@ -29,7 +29,10 @@ const CATEGORY_LABELS: Record<string, { title: string; blurb: string }> = {
     title: "Tourism jobs",
     blurb: "Tours, activities and travel-industry roles around the world.",
   },
-  retail: { title: "Retail jobs", blurb: "Shop and retail work for travelers." },
+  retail: {
+    title: "Retail jobs",
+    blurb: "Shop and retail work for travelers.",
+  },
   construction: {
     title: "Construction jobs",
     blurb: "Hands-on construction and trades work abroad.",
@@ -257,7 +260,10 @@ export default async function handler(req: Request): Promise<Response> {
     // Link back up to the category page and the country page.
     related = [
       { href: `${SITE}/jobs/category/${value}`, label: cat.title },
-      { href: `${SITE}/jobs/in/${country}`, label: `Travel jobs in ${ctry.name}` },
+      {
+        href: `${SITE}/jobs/in/${country}`,
+        label: `Travel jobs in ${ctry.name}`,
+      },
     ];
   } else {
     return redirectToJobs();

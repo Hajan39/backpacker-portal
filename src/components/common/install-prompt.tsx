@@ -108,12 +108,7 @@ export function InstallPrompt() {
             <Button onClick={install} size="sm" type="button">
               {t("install.action", "Install")}
             </Button>
-            <Button
-              onClick={dismiss}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
+            <Button onClick={dismiss} size="sm" type="button" variant="ghost">
               {t("install.dismiss", "Not now")}
             </Button>
           </div>

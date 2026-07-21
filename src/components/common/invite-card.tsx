@@ -7,8 +7,8 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import {
   buildInviteUrl,
   getMyReferralCount,
-  referralProgress,
   type ReferralTier,
+  referralProgress,
 } from "@/services/referrals/referrals-service";
 
 const TIER_FALLBACK: Record<string, string> = {
@@ -86,9 +86,7 @@ export function InviteCard() {
             />
           </div>
 
-          {typeof count === "number" && (
-            <ReferralProgress count={count} />
-          )}
+          {typeof count === "number" && <ReferralProgress count={count} />}
         </div>
       </div>
     </section>

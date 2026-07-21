@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { analyticsService } from "@/services/analytics/analytics-service";
 import {
-  subscribeToNewsletter,
   type SubscribeResult,
+  subscribeToNewsletter,
 } from "@/services/newsletter/newsletter-service";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -92,10 +92,7 @@ export function NewsletterSignup() {
       </div>
       {status === "error" && (
         <p className="mt-2 text-red-400 text-xs">
-          {t(
-            "newsletter.error",
-            "Please enter a valid email and try again."
-          )}
+          {t("newsletter.error", "Please enter a valid email and try again.")}
         </p>
       )}
     </section>
