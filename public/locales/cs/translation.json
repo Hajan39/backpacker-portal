@@ -6,6 +6,15 @@
         "title": "Komunita cestovatelů"
       },
       "jobs": {
+        "map": {
+          "nearMe": "Práce v okolí",
+          "locating": "Zjišťuji polohu…",
+          "youAreHere": "Jste zde",
+          "viewJob": "Zobrazit nabídku",
+          "noJobs": "Žádné nabídky neodpovídají těmto filtrům.",
+          "geoUnsupported": "Zjištění polohy není na tomto zařízení dostupné.",
+          "geoDenied": "Polohu se nepodařilo zjistit. Zkontrolujte oprávnění prohlížeče."
+        },
         "description": "Najděte práci v zahraničí, která vám umožní cestovat a vydělat si peníze.",
         "title": "Práce po celém světě"
       },

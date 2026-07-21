@@ -6,6 +6,15 @@
         "title": "Traveler Community"
       },
       "jobs": {
+        "map": {
+          "nearMe": "Jobs near me",
+          "locating": "Locating…",
+          "youAreHere": "You are here",
+          "viewJob": "View job",
+          "noJobs": "No jobs match these filters.",
+          "geoUnsupported": "Location isn't available on this device.",
+          "geoDenied": "Couldn't get your location. Check your browser permissions."
+        },
         "description": "Find work abroad that allows you to travel and earn money.",
         "title": "Jobs Around the World"
       },

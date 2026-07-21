@@ -2,11 +2,40 @@ import "leaflet/dist/leaflet.css";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import L from "leaflet";
-import { MapPin } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { LocateFixed, MapPin } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { JobsService } from "@/services/jobs/jobs-service";
 import type { JobFilters } from "@/types/jobs";
+
+// Great-circle distance in km between two [lat, lng] points.
+function haversineKm(a: [number, number], b: [number, number]): number {
+  const R = 6371;
+  const dLat = ((b[0] - a[0]) * Math.PI) / 180;
+  const dLng = ((b[1] - a[1]) * Math.PI) / 180;
+  const lat1 = (a[0] * Math.PI) / 180;
+  const lat2 = (b[0] * Math.PI) / 180;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+// Pulsing "you are here" marker.
+function makeUserIcon() {
+  return L.divIcon({
+    className: "",
+    html: `<div style="
+      width:18px;height:18px;
+      background:#16a34a;
+      border:3px solid white;
+      border-radius:50%;
+      box-shadow:0 0 0 4px rgba(22,163,74,0.35);
+    "></div>`,
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
+  });
+}
 
 // Custom marker icon — avoids Vite asset path issues with default Leaflet PNGs
 function makeMarkerIcon(highlighted = false) {
@@ -42,6 +71,10 @@ export const JobsMap: React.FC<JobsMapProps> = ({
   const navigate = useNavigate();
   const mapRef = useRef<L.Map | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const userMarkerRef = useRef<L.Marker | null>(null);
+  const [userPos, setUserPos] = useState<[number, number] | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [locateError, setLocateError] = useState<string | null>(null);
 
   const { data: jobs = [], isLoading } = useQuery({
     queryKey: ["jobs-map", filters],
@@ -50,6 +83,33 @@ export const JobsMap: React.FC<JobsMapProps> = ({
     // so the map isn't torn down and rebuilt on every filter tweak.
     placeholderData: keepPreviousData,
   });
+
+  const handleLocate = useCallback(() => {
+    if (!("geolocation" in navigator)) {
+      setLocateError(
+        t("jobs.map.geoUnsupported", "Location isn't available on this device.")
+      );
+      return;
+    }
+    setLocating(true);
+    setLocateError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setUserPos([pos.coords.latitude, pos.coords.longitude]);
+        setLocating(false);
+      },
+      () => {
+        setLocateError(
+          t(
+            "jobs.map.geoDenied",
+            "Couldn't get your location. Check your browser permissions."
+          )
+        );
+        setLocating(false);
+      },
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 }
+    );
+  }, [t]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) {
@@ -82,9 +142,9 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       return;
     }
 
-    // Clear existing markers
+    // Clear existing job markers, but keep the user "you are here" marker.
     map.eachLayer((layer) => {
-      if (layer instanceof L.Marker) {
+      if (layer instanceof L.Marker && layer !== userMarkerRef.current) {
         map.removeLayer(layer);
       }
     });
@@ -134,10 +194,40 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       });
     }
 
-    if (bounds.length > 0) {
+    if (userPos) {
+      // Center on the user and zoom in around the nearest jobs.
+      const nearest = bounds
+        .map((p) => ({ p, d: haversineKm(userPos, p) }))
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 8)
+        .map((x) => x.p);
+      map.fitBounds([userPos, ...nearest], { padding: [40, 40], maxZoom: 11 });
+    } else if (bounds.length > 0) {
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 10 });
     }
-  }, [jobs, navigate, t]);
+  }, [jobs, navigate, t, userPos]);
+
+  // Render / update the user "you are here" marker.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) {
+      return;
+    }
+    if (userMarkerRef.current) {
+      map.removeLayer(userMarkerRef.current);
+      userMarkerRef.current = null;
+    }
+    if (userPos) {
+      const marker = L.marker(userPos, {
+        icon: makeUserIcon(),
+        zIndexOffset: 1000,
+      }).addTo(map);
+      marker.bindPopup(
+        `<b>${t("jobs.map.youAreHere", "You are here")}</b>`
+      );
+      userMarkerRef.current = marker;
+    }
+  }, [userPos, t]);
 
   if (isLoading) {
     return (
@@ -156,6 +246,23 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       style={{ minHeight: 480, isolation: "isolate" }}
     >
       <div ref={containerRef} style={{ height: 480, width: "100%" }} />
+      <button
+        aria-label={t("jobs.map.nearMe", "Jobs near me")}
+        className="absolute top-3 right-3 z-[1000] flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 font-medium text-gray-700 text-sm shadow-md transition-colors hover:bg-gray-50 disabled:opacity-60"
+        disabled={locating}
+        onClick={handleLocate}
+        type="button"
+      >
+        <LocateFixed className="h-4 w-4 text-primary-600" />
+        {locating
+          ? t("jobs.map.locating", "Locating…")
+          : t("jobs.map.nearMe", "Jobs near me")}
+      </button>
+      {locateError && (
+        <div className="absolute top-14 right-3 z-[1000] max-w-[240px] rounded-lg bg-red-50 px-3 py-2 text-red-700 text-xs shadow-md">
+          {locateError}
+        </div>
+      )}
       {jobs.length === 0 && (
         <div className="absolute inset-0 z-[1000] flex flex-col items-center justify-center gap-3 bg-gray-50/90">
           <MapPin className="h-12 w-12 text-gray-300" />
