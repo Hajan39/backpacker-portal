@@ -304,13 +304,36 @@ export const JobsService = {
     }
   },
 
-  async getJobsForMap(): Promise<Job[]> {
-    const { data, error } = await supabase
+  async getJobsForMap(filters?: JobFilters): Promise<Job[]> {
+    let query = supabase
       .from("jobs")
       .select("*")
       .not("latitude", "is", null)
       .not("longitude", "is", null)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(1000);
+
+    // Mirror the list view's filters so the map reflects the same results.
+    if (filters?.category) {
+      query = query.ilike("category", `%${filters.category}%`);
+    }
+    if (filters?.location) {
+      query = query.ilike("location", `%${filters.location}%`);
+    }
+    if (filters?.duration) {
+      query = query.eq("duration", filters.duration);
+    }
+    if (filters?.employment_type) {
+      query = query.eq("employment_type", filters.employment_type);
+    }
+    if (filters?.title) {
+      const searchTerm = filters.title.toLowerCase();
+      query = query.or(
+        `title.ilike.%${searchTerm}%,location.ilike.%${searchTerm}%,company.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%`
+      );
+    }
+
+    const { data, error } = await query;
     if (error) {
       throw new Error(`Failed to fetch jobs for map: ${error.message}`);
     }

@@ -1,11 +1,12 @@
 import "leaflet/dist/leaflet.css";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import L from "leaflet";
 import { MapPin } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { JobsService } from "@/services/jobs/jobs-service";
+import type { JobFilters } from "@/types/jobs";
 
 // Custom marker icon — avoids Vite asset path issues with default Leaflet PNGs
 function makeMarkerIcon(highlighted = false) {
@@ -30,17 +31,24 @@ const DEFAULT_ZOOM = 2;
 
 type JobsMapProps = {
   className?: string;
+  filters?: JobFilters;
 };
 
-export const JobsMap: React.FC<JobsMapProps> = ({ className = "" }) => {
+export const JobsMap: React.FC<JobsMapProps> = ({
+  className = "",
+  filters,
+}) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const mapRef = useRef<L.Map | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { data: jobs = [], isLoading } = useQuery({
-    queryKey: ["jobs-map"],
-    queryFn: () => JobsService.getJobsForMap(),
+    queryKey: ["jobs-map", filters],
+    queryFn: () => JobsService.getJobsForMap(filters),
+    // Keep the previous markers on screen while a filter change refetches,
+    // so the map isn't torn down and rebuilt on every filter tweak.
+    placeholderData: keepPreviousData,
   });
 
   useEffect(() => {
@@ -66,11 +74,11 @@ export const JobsMap: React.FC<JobsMapProps> = ({ className = "" }) => {
       map.remove();
       mapRef.current = null;
     };
-  }, []);
+  }, [isLoading]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || jobs.length === 0) {
+    if (!map) {
       return;
     }
 
@@ -142,26 +150,20 @@ export const JobsMap: React.FC<JobsMapProps> = ({ className = "" }) => {
     );
   }
 
-  if (jobs.length === 0) {
-    return (
-      <div
-        className={`flex flex-col items-center justify-center gap-3 rounded-xl bg-gray-50 ${className}`}
-        style={{ minHeight: 480 }}
-      >
-        <MapPin className="h-12 w-12 text-gray-300" />
-        <p className="text-gray-500">
-          {t("jobs.map.noJobs", "No jobs with location data yet.")}
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-gray-200 shadow-sm ${className}`}
+      className={`relative overflow-hidden rounded-xl border border-gray-200 shadow-sm ${className}`}
       style={{ minHeight: 480, isolation: "isolate" }}
     >
       <div ref={containerRef} style={{ height: 480, width: "100%" }} />
+      {jobs.length === 0 && (
+        <div className="absolute inset-0 z-[1000] flex flex-col items-center justify-center gap-3 bg-gray-50/90">
+          <MapPin className="h-12 w-12 text-gray-300" />
+          <p className="text-gray-500">
+            {t("jobs.map.noJobs", "No jobs match these filters.")}
+          </p>
+        </div>
+      )}
     </div>
   );
 };

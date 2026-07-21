@@ -353,7 +353,10 @@ const JobOffersPageInfinite: React.FC = () => {
               </div>
             }
           >
-            <JobsMap className="mb-8" />
+            <JobsMap
+              className="mb-8"
+              filters={{ ...filters, title: appliedQuery || undefined }}
+            />
           </Suspense>
         ) : (
           <InfiniteScrollContainer
