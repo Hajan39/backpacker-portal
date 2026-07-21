@@ -1,3 +1,4 @@
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
 import { Car, DollarSign, MapPin, Package, ShoppingBag } from "lucide-react";
@@ -22,11 +23,7 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import { useActiveFilters } from "@/hooks/use-active-filters";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { getActiveListings } from "@/services/listings/listings-service";
-import type {
-  ListingFilters,
-  ListingWithDetails,
-  MapBounds,
-} from "@/types/listings";
+import type { ListingFilters, MapBounds } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 
 const ListingsMap = lazy(() =>
@@ -210,34 +207,16 @@ const ListingsPage: React.FC = () => {
     [viewMode]
   );
 
-  // For map view, we need to load all listings at once (without pagination)
-  // This is necessary because we need all markers on the map
-  const [allListingsForMap, setAllListingsForMap] = useState<
-    ListingWithDetails[]
-  >([]);
-  const [mapLoading, setMapLoading] = useState(false);
-
-  // Load all listings when switching to map or combined view
-  const loadAllListingsForMap = useCallback(async () => {
-    if (viewMode === "map" || viewMode === "combined") {
-      setMapLoading(true);
-      try {
-        const data = await getActiveListings({ filters: filtersWithSearch });
-        setAllListingsForMap(data);
-      } catch (err) {
-        console.error("Error loading listings for map:", err);
-      } finally {
-        setMapLoading(false);
-      }
-    }
-  }, [viewMode, filtersWithSearch]);
-
-  // Trigger loading when view mode changes to map/combined
-  useMemo(() => {
-    if (viewMode === "map" || viewMode === "combined") {
-      void loadAllListingsForMap();
-    }
-  }, [viewMode, loadAllListingsForMap]);
+  // For map/combined view we need every matching listing at once (no
+  // pagination) so all markers are on the map. Filters are applied
+  // server-side; keepPreviousData keeps the markers on screen while a filter
+  // change refetches instead of flashing an empty map.
+  const { data: allListingsForMap = [], isLoading: mapLoading } = useQuery({
+    queryKey: ["listings-map", filtersWithSearch],
+    queryFn: () => getActiveListings({ filters: filtersWithSearch }),
+    enabled: viewMode === "map" || viewMode === "combined",
+    placeholderData: keepPreviousData,
+  });
 
   // Filter listings by map bounds for combined view
   const visibleListings = useMemo(() => {
