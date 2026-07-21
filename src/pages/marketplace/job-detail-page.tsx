@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { Briefcase } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
@@ -40,6 +40,12 @@ function getBadgeVariant(status: string | null): BadgeVariant {
   }
   return "secondary";
 }
+
+const LocationsMap = lazy(() =>
+  import("@/components/maps/locations-map").then((m) => ({
+    default: m.LocationsMap,
+  }))
+);
 
 const JobDetailPage: React.FC = () => {
   const { t } = useTranslation();
@@ -344,6 +350,41 @@ const JobDetailPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Location map */}
+          {job.latitude != null && job.longitude != null && (
+            <Card className="mb-6 sm:mb-8">
+              <CardHeader className="pb-3 sm:pb-6">
+                <CardTitle className="text-lg sm:text-xl">
+                  {t("jobs.details.location", "Location")}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Suspense
+                  fallback={
+                    <div className="flex h-[360px] items-center justify-center rounded-lg border bg-muted/50">
+                      <p className="text-muted-foreground text-sm">
+                        {t("common.loading", "Loading…")}
+                      </p>
+                    </div>
+                  }
+                >
+                  <LocationsMap
+                    height="360px"
+                    locations={[
+                      {
+                        cityName: job.location || "",
+                        countryName: "",
+                        latitude: job.latitude,
+                        longitude: job.longitude,
+                        isPrimary: true,
+                      },
+                    ]}
+                  />
+                </Suspense>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Job Description */}
           <Card className="mb-6 sm:mb-8">
