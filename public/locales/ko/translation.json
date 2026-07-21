@@ -68,6 +68,11 @@
     "hero": {
       "getStarted": "일자리 찾기",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "여행 일지"
+      }
     }
   },
   "jobs": {
@@ -134,5 +139,67 @@
     "market": {
       "title": "차량 마켓"
     }
+  },
+  "commandPalette": {
+    "navigate": "이동",
+    "home": "홈",
+    "jobs": "일자리",
+    "marketplace": "마켓",
+    "travel": "여행 계획",
+    "travelLogs": "여행 일지",
+    "community": "커뮤니티",
+    "account": "계정",
+    "postJob": "일자리 등록",
+    "myJobs": "내 일자리",
+    "myListings": "내 등록",
+    "myTravel": "내 여행 계획",
+    "favorites": "즐겨찾기",
+    "messages": "메시지",
+    "notifications": "알림",
+    "settings": "설정",
+    "logout": "로그아웃",
+    "signIn": "로그인",
+    "signUp": "회원가입",
+    "help": "도움말",
+    "about": "소개",
+    "faq": "자주 묻는 질문",
+    "helpCenter": "고객센터",
+    "feedback": "피드백 보내기",
+    "placeholder": "검색 또는 이동…",
+    "empty": "결과 없음.",
+    "results": "결과",
+    "open": "검색"
+  },
+  "invite": {
+    "title": "친구를 초대하고 팀을 키우세요",
+    "subtitle": "링크를 공유하세요 — 합류하는 모든 여행자가 커뮤니티에 도움이 됩니다.",
+    "linkLabel": "내 초대 링크",
+    "shareText": "Backpacker Portal에서 함께해요 — 여행 일자리, 장비, 글로벌 커뮤니티.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "스카우트",
+      "ambassador": "앰배서더",
+      "legend": "레전드"
+    },
+    "invited": "{{count}}명 초대함",
+    "startPrompt": "첫 여행자를 초대하고 배지를 받으세요.",
+    "toNext": "{{tier}}까지 {{remaining}}명 남음 {{emoji}}"
+  },
+  "newsletter": {
+    "title": "채용 알림 받기",
+    "subtitle": "새로운 시즌·원격 일자리와 여행 팁을 이메일로. 스팸 없음.",
+    "placeholder": "you@email.com",
+    "action": "구독",
+    "loading": "…",
+    "success": "완료! 메일함을 확인하세요. 🎉",
+    "already": "이미 구독 중입니다.",
+    "error": "올바른 이메일을 입력하고 다시 시도하세요."
+  },
+  "install": {
+    "title": "Backpacker Portal 설치",
+    "subtitle": "홈 화면에 추가하여 이동 중에도 빠르게 접속하세요.",
+    "action": "설치",
+    "dismiss": "나중에",
+    "close": "닫기"
   }
 }

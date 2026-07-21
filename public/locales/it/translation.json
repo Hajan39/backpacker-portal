@@ -81,6 +81,11 @@
       "learnMore": "Acquista veicoli",
       "subtitle": "Una comunità di viaggiatori che condivide lavoro, attrezzatura ed esperienze.",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "Diari di viaggio"
+      }
     }
   },
   "jobs": {
@@ -163,5 +168,67 @@
     "market": {
       "title": "Mercato veicoli"
     }
+  },
+  "commandPalette": {
+    "navigate": "Naviga",
+    "home": "Home",
+    "jobs": "Lavori",
+    "marketplace": "Marketplace",
+    "travel": "Piani di viaggio",
+    "travelLogs": "Diari di viaggio",
+    "community": "Community",
+    "account": "Account",
+    "postJob": "Pubblica lavoro",
+    "myJobs": "I miei lavori",
+    "myListings": "I miei annunci",
+    "myTravel": "I miei piani di viaggio",
+    "favorites": "Preferiti",
+    "messages": "Messaggi",
+    "notifications": "Notifiche",
+    "settings": "Impostazioni",
+    "logout": "Esci",
+    "signIn": "Accedi",
+    "signUp": "Registrati",
+    "help": "Aiuto",
+    "about": "Chi siamo",
+    "faq": "FAQ",
+    "helpCenter": "Centro assistenza",
+    "feedback": "Invia feedback",
+    "placeholder": "Cerca o vai a…",
+    "empty": "Nessun risultato.",
+    "results": "Risultati",
+    "open": "Cerca"
+  },
+  "invite": {
+    "title": "Invita amici, allarga il gruppo",
+    "subtitle": "Condividi il tuo link: ogni viaggiatore che si unisce aiuta tutta la community.",
+    "linkLabel": "Il tuo link d'invito",
+    "shareText": "Unisciti a me su Backpacker Portal: lavori di viaggio, attrezzatura e una community globale.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Esploratore",
+      "ambassador": "Ambasciatore",
+      "legend": "Leggenda"
+    },
+    "invited": "{{count}} invitati",
+    "startPrompt": "Invita il tuo primo viaggiatore per ottenere un badge.",
+    "toNext": "ancora {{remaining}} per {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Ricevi avvisi di lavoro",
+    "subtitle": "Nuovi lavori stagionali e da remoto e consigli di viaggio, direttamente nella tua casella. Niente spam.",
+    "placeholder": "tu@email.com",
+    "action": "Iscriviti",
+    "loading": "…",
+    "success": "Fatto! Controlla la casella. 🎉",
+    "already": "Sei già iscritto.",
+    "error": "Inserisci un'email valida e riprova."
+  },
+  "install": {
+    "title": "Installa Backpacker Portal",
+    "subtitle": "Aggiungilo alla schermata home per un accesso rapido in viaggio.",
+    "action": "Installa",
+    "dismiss": "Non ora",
+    "close": "Chiudi"
   }
 }

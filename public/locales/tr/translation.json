@@ -69,6 +69,11 @@
     "hero": {
       "getStarted": "İş bul",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "Seyahat günlükleri"
+      }
     }
   },
   "jobs": {
@@ -135,5 +140,67 @@
     "market": {
       "title": "Araç Pazarı"
     }
+  },
+  "commandPalette": {
+    "navigate": "Gezin",
+    "home": "Ana sayfa",
+    "jobs": "İşler",
+    "marketplace": "Pazar",
+    "travel": "Seyahat planları",
+    "travelLogs": "Seyahat günlükleri",
+    "community": "Topluluk",
+    "account": "Hesap",
+    "postJob": "İş ilanı ver",
+    "myJobs": "İşlerim",
+    "myListings": "İlanlarım",
+    "myTravel": "Seyahat planlarım",
+    "favorites": "Favoriler",
+    "messages": "Mesajlar",
+    "notifications": "Bildirimler",
+    "settings": "Ayarlar",
+    "logout": "Çıkış yap",
+    "signIn": "Giriş yap",
+    "signUp": "Kaydol",
+    "help": "Yardım",
+    "about": "Hakkımızda",
+    "faq": "SSS",
+    "helpCenter": "Yardım merkezi",
+    "feedback": "Geri bildirim gönder",
+    "placeholder": "Ara veya git…",
+    "empty": "Sonuç yok.",
+    "results": "Sonuçlar",
+    "open": "Ara"
+  },
+  "invite": {
+    "title": "Arkadaşlarını davet et, ekibini büyüt",
+    "subtitle": "Bağlantını paylaş — katılan her gezgin tüm topluluğa yardım eder.",
+    "linkLabel": "Davet bağlantın",
+    "shareText": "Backpacker Portal'da bana katıl — seyahat işleri, ekipman ve küresel bir topluluk.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "İzci",
+      "ambassador": "Elçi",
+      "legend": "Efsane"
+    },
+    "invited": "{{count}} davet edildi",
+    "startPrompt": "Rozet kazanmak için ilk gezginini davet et.",
+    "toNext": "{{tier}} için {{remaining}} kaldı {{emoji}}"
+  },
+  "newsletter": {
+    "title": "İş uyarıları al",
+    "subtitle": "Yeni sezonluk ve uzaktan işler ve seyahat ipuçları doğrudan e-postana. Spam yok.",
+    "placeholder": "sen@email.com",
+    "action": "Abone ol",
+    "loading": "…",
+    "success": "Tamam! Gelen kutunu kontrol et. 🎉",
+    "already": "Zaten abonesin.",
+    "error": "Geçerli bir e-posta gir ve tekrar dene."
+  },
+  "install": {
+    "title": "Backpacker Portal'ı yükle",
+    "subtitle": "Yolda hızlı erişim için ana ekranına ekle.",
+    "action": "Yükle",
+    "dismiss": "Şimdi değil",
+    "close": "Kapat"
   }
 }

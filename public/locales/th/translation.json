@@ -69,6 +69,11 @@
     "hero": {
       "getStarted": "ค้นหางาน",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "บันทึกการเดินทาง"
+      }
     }
   },
   "jobs": {
@@ -122,5 +127,67 @@
     "market": {
       "title": "ตลาดยานพาหนะ"
     }
+  },
+  "commandPalette": {
+    "navigate": "ไปยัง",
+    "home": "หน้าแรก",
+    "jobs": "งาน",
+    "marketplace": "ตลาด",
+    "travel": "แผนเที่ยว",
+    "travelLogs": "บันทึกการเดินทาง",
+    "community": "ชุมชน",
+    "account": "บัญชี",
+    "postJob": "ลงประกาศงาน",
+    "myJobs": "งานของฉัน",
+    "myListings": "ประกาศของฉัน",
+    "myTravel": "แผนเที่ยวของฉัน",
+    "favorites": "รายการโปรด",
+    "messages": "ข้อความ",
+    "notifications": "การแจ้งเตือน",
+    "settings": "ตั้งค่า",
+    "logout": "ออกจากระบบ",
+    "signIn": "เข้าสู่ระบบ",
+    "signUp": "สมัคร",
+    "help": "ช่วยเหลือ",
+    "about": "เกี่ยวกับ",
+    "faq": "คำถามที่พบบ่อย",
+    "helpCenter": "ศูนย์ช่วยเหลือ",
+    "feedback": "ส่งความคิดเห็น",
+    "placeholder": "ค้นหาหรือไปที่…",
+    "empty": "ไม่พบผลลัพธ์",
+    "results": "ผลลัพธ์",
+    "open": "ค้นหา"
+  },
+  "invite": {
+    "title": "ชวนเพื่อน ขยายทีมของคุณ",
+    "subtitle": "แชร์ลิงก์ของคุณ — นักเดินทางทุกคนที่เข้าร่วมช่วยทั้งชุมชน",
+    "linkLabel": "ลิงก์เชิญของคุณ",
+    "shareText": "มาร่วมกับฉันบน Backpacker Portal — งานสายเที่ยว อุปกรณ์ และชุมชนทั่วโลก",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "นักสำรวจ",
+      "ambassador": "แอมบาสเดอร์",
+      "legend": "ตำนาน"
+    },
+    "invited": "เชิญแล้ว {{count}} คน",
+    "startPrompt": "เชิญนักเดินทางคนแรกเพื่อรับตรา",
+    "toNext": "อีก {{remaining}} ถึง {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "รับแจ้งเตือนงาน",
+    "subtitle": "งานตามฤดูกาลและงานรีโมตใหม่ๆ พร้อมเคล็ดลับเที่ยว ส่งตรงถึงอีเมล ไม่มีสแปม",
+    "placeholder": "you@email.com",
+    "action": "สมัครรับข่าว",
+    "loading": "…",
+    "success": "เรียบร้อย! ตรวจอีเมลของคุณ 🎉",
+    "already": "คุณสมัครไว้แล้ว",
+    "error": "กรอกอีเมลที่ถูกต้องแล้วลองใหม่"
+  },
+  "install": {
+    "title": "ติดตั้ง Backpacker Portal",
+    "subtitle": "เพิ่มไปยังหน้าจอหลักเพื่อเข้าถึงเร็วระหว่างเดินทาง",
+    "action": "ติดตั้ง",
+    "dismiss": "ไว้ทีหลัง",
+    "close": "ปิด"
   }
 }

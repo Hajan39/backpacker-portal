@@ -2,6 +2,7 @@ import { CheckCircle2, Mail } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { analyticsService } from "@/services/analytics/analytics-service";
 import {
   subscribeToNewsletter,
   type SubscribeResult,
@@ -28,6 +29,9 @@ export function NewsletterSignup() {
     }
     setStatus("loading");
     const result = await subscribeToNewsletter(email, "footer");
+    if (result === "subscribed") {
+      analyticsService.trackEvent("newsletter_signup", { source: "footer" });
+    }
     setStatus(result);
   };
 

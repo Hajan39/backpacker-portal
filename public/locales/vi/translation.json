@@ -69,6 +69,11 @@
     "hero": {
       "getStarted": "Tìm việc",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "Nhật ký du lịch"
+      }
     }
   },
   "jobs": {
@@ -122,5 +127,67 @@
     "market": {
       "title": "Chợ phương tiện"
     }
+  },
+  "commandPalette": {
+    "navigate": "Điều hướng",
+    "home": "Trang chủ",
+    "jobs": "Việc làm",
+    "marketplace": "Chợ",
+    "travel": "Kế hoạch du lịch",
+    "travelLogs": "Nhật ký du lịch",
+    "community": "Cộng đồng",
+    "account": "Tài khoản",
+    "postJob": "Đăng việc làm",
+    "myJobs": "Việc của tôi",
+    "myListings": "Tin của tôi",
+    "myTravel": "Kế hoạch du lịch của tôi",
+    "favorites": "Yêu thích",
+    "messages": "Tin nhắn",
+    "notifications": "Thông báo",
+    "settings": "Cài đặt",
+    "logout": "Đăng xuất",
+    "signIn": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "help": "Trợ giúp",
+    "about": "Giới thiệu",
+    "faq": "Câu hỏi thường gặp",
+    "helpCenter": "Trung tâm trợ giúp",
+    "feedback": "Gửi phản hồi",
+    "placeholder": "Tìm kiếm hoặc chuyển đến…",
+    "empty": "Không có kết quả.",
+    "results": "Kết quả",
+    "open": "Tìm kiếm"
+  },
+  "invite": {
+    "title": "Mời bạn bè, mở rộng nhóm",
+    "subtitle": "Chia sẻ liên kết của bạn — mỗi lữ khách tham gia đều giúp cả cộng đồng.",
+    "linkLabel": "Liên kết mời của bạn",
+    "shareText": "Tham gia cùng tôi trên Backpacker Portal — việc làm du lịch, thiết bị và cộng đồng toàn cầu.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Trinh sát",
+      "ambassador": "Đại sứ",
+      "legend": "Huyền thoại"
+    },
+    "invited": "đã mời {{count}}",
+    "startPrompt": "Mời lữ khách đầu tiên để nhận huy hiệu.",
+    "toNext": "còn {{remaining}} để đạt {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Nhận thông báo việc làm",
+    "subtitle": "Việc làm thời vụ và từ xa mới cùng mẹo du lịch, gửi thẳng đến email. Không spam.",
+    "placeholder": "ban@email.com",
+    "action": "Đăng ký",
+    "loading": "…",
+    "success": "Xong! Kiểm tra email của bạn. 🎉",
+    "already": "Bạn đã đăng ký rồi.",
+    "error": "Nhập email hợp lệ và thử lại."
+  },
+  "install": {
+    "title": "Cài đặt Backpacker Portal",
+    "subtitle": "Thêm vào màn hình chính để truy cập nhanh khi đi đường.",
+    "action": "Cài đặt",
+    "dismiss": "Để sau",
+    "close": "Đóng"
   }
 }

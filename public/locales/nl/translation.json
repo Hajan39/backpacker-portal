@@ -69,6 +69,11 @@
     "hero": {
       "getStarted": "Werk vinden",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "Reisverslagen"
+      }
     }
   },
   "jobs": {
@@ -135,5 +140,67 @@
     "market": {
       "title": "Voertuigenmarkt"
     }
+  },
+  "commandPalette": {
+    "navigate": "Navigeren",
+    "home": "Home",
+    "jobs": "Banen",
+    "marketplace": "Marktplaats",
+    "travel": "Reisplannen",
+    "travelLogs": "Reisverslagen",
+    "community": "Community",
+    "account": "Account",
+    "postJob": "Baan plaatsen",
+    "myJobs": "Mijn banen",
+    "myListings": "Mijn advertenties",
+    "myTravel": "Mijn reisplannen",
+    "favorites": "Favorieten",
+    "messages": "Berichten",
+    "notifications": "Meldingen",
+    "settings": "Instellingen",
+    "logout": "Uitloggen",
+    "signIn": "Inloggen",
+    "signUp": "Registreren",
+    "help": "Help",
+    "about": "Over ons",
+    "faq": "FAQ",
+    "helpCenter": "Helpcentrum",
+    "feedback": "Feedback sturen",
+    "placeholder": "Zoek of ga naar…",
+    "empty": "Geen resultaten.",
+    "results": "Resultaten",
+    "open": "Zoeken"
+  },
+  "invite": {
+    "title": "Nodig vrienden uit, vergroot je crew",
+    "subtitle": "Deel je link — elke reiziger die zich aansluit helpt de hele community.",
+    "linkLabel": "Jouw uitnodigingslink",
+    "shareText": "Doe met me mee op Backpacker Portal — reisbanen, uitrusting en een wereldwijde community.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Verkenner",
+      "ambassador": "Ambassadeur",
+      "legend": "Legende"
+    },
+    "invited": "{{count}} uitgenodigd",
+    "startPrompt": "Nodig je eerste reiziger uit om een badge te verdienen.",
+    "toNext": "nog {{remaining}} tot {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Ontvang vacaturemeldingen",
+    "subtitle": "Nieuwe seizoens- en remote banen en reistips, direct in je inbox. Geen spam.",
+    "placeholder": "jij@email.com",
+    "action": "Aanmelden",
+    "loading": "…",
+    "success": "Gelukt! Check je inbox. 🎉",
+    "already": "Je bent al aangemeld.",
+    "error": "Voer een geldig e-mailadres in en probeer opnieuw."
+  },
+  "install": {
+    "title": "Installeer Backpacker Portal",
+    "subtitle": "Voeg het toe aan je startscherm voor snelle toegang onderweg.",
+    "action": "Installeren",
+    "dismiss": "Niet nu",
+    "close": "Sluiten"
   }
 }

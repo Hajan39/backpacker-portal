@@ -70,6 +70,11 @@
     "hero": {
       "getStarted": "仕事を探す",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "旅行記"
+      }
     }
   },
   "jobs": {
@@ -136,5 +141,67 @@
     "market": {
       "title": "車両マーケット"
     }
+  },
+  "commandPalette": {
+    "navigate": "移動",
+    "home": "ホーム",
+    "jobs": "求人",
+    "marketplace": "マーケット",
+    "travel": "旅行プラン",
+    "travelLogs": "旅行記",
+    "community": "コミュニティ",
+    "account": "アカウント",
+    "postJob": "求人を投稿",
+    "myJobs": "自分の求人",
+    "myListings": "自分の出品",
+    "myTravel": "自分の旅行プラン",
+    "favorites": "お気に入り",
+    "messages": "メッセージ",
+    "notifications": "通知",
+    "settings": "設定",
+    "logout": "ログアウト",
+    "signIn": "ログイン",
+    "signUp": "登録",
+    "help": "ヘルプ",
+    "about": "概要",
+    "faq": "よくある質問",
+    "helpCenter": "ヘルプセンター",
+    "feedback": "フィードバックを送る",
+    "placeholder": "検索または移動…",
+    "empty": "結果がありません。",
+    "results": "結果",
+    "open": "検索"
+  },
+  "invite": {
+    "title": "友達を招待して仲間を増やそう",
+    "subtitle": "リンクを共有しよう — 参加する旅行者みんながコミュニティを支えます。",
+    "linkLabel": "あなたの招待リンク",
+    "shareText": "Backpacker Portal に参加しよう — 旅の仕事、装備、そして世界中のコミュニティ。",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "スカウト",
+      "ambassador": "アンバサダー",
+      "legend": "レジェンド"
+    },
+    "invited": "{{count}}人を招待",
+    "startPrompt": "最初の旅行者を招待してバッジを獲得しよう。",
+    "toNext": "{{tier}}まであと{{remaining}}人 {{emoji}}"
+  },
+  "newsletter": {
+    "title": "求人アラートを受け取る",
+    "subtitle": "新しい季節・リモートの求人と旅のヒントをメールで。スパムなし。",
+    "placeholder": "you@email.com",
+    "action": "登録",
+    "loading": "…",
+    "success": "完了！メールを確認してください。🎉",
+    "already": "すでに登録済みです。",
+    "error": "有効なメールアドレスを入力して、もう一度お試しください。"
+  },
+  "install": {
+    "title": "Backpacker Portal をインストール",
+    "subtitle": "ホーム画面に追加して、移動中もすぐアクセス。",
+    "action": "インストール",
+    "dismiss": "後で",
+    "close": "閉じる"
   }
 }

@@ -81,6 +81,11 @@
       "learnMore": "Comprar veículos",
       "subtitle": "Uma comunidade de viajantes compartilhando trabalho, equipamento e experiências.",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "Diários de viagem"
+      }
     }
   },
   "jobs": {
@@ -163,5 +168,67 @@
     "market": {
       "title": "Mercado de veículos"
     }
+  },
+  "commandPalette": {
+    "navigate": "Navegar",
+    "home": "Início",
+    "jobs": "Empregos",
+    "marketplace": "Mercado",
+    "travel": "Planos de viagem",
+    "travelLogs": "Diários de viagem",
+    "community": "Comunidade",
+    "account": "Conta",
+    "postJob": "Publicar vaga",
+    "myJobs": "Minhas vagas",
+    "myListings": "Meus anúncios",
+    "myTravel": "Meus planos de viagem",
+    "favorites": "Favoritos",
+    "messages": "Mensagens",
+    "notifications": "Notificações",
+    "settings": "Configurações",
+    "logout": "Sair",
+    "signIn": "Entrar",
+    "signUp": "Cadastrar",
+    "help": "Ajuda",
+    "about": "Sobre",
+    "faq": "FAQ",
+    "helpCenter": "Central de ajuda",
+    "feedback": "Enviar feedback",
+    "placeholder": "Pesquise ou vá para…",
+    "empty": "Sem resultados.",
+    "results": "Resultados",
+    "open": "Pesquisar"
+  },
+  "invite": {
+    "title": "Convide amigos, aumente seu grupo",
+    "subtitle": "Compartilhe seu link — cada viajante que entra ajuda toda a comunidade.",
+    "linkLabel": "Seu link de convite",
+    "shareText": "Junte-se a mim no Backpacker Portal — empregos de viagem, equipamentos e uma comunidade global.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Explorador",
+      "ambassador": "Embaixador",
+      "legend": "Lenda"
+    },
+    "invited": "{{count}} convidados",
+    "startPrompt": "Convide seu primeiro viajante para ganhar um selo.",
+    "toNext": "mais {{remaining}} para {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Receber alertas de vagas",
+    "subtitle": "Novas vagas sazonais e remotas e dicas de viagem, direto no seu e-mail. Sem spam.",
+    "placeholder": "voce@email.com",
+    "action": "Inscrever-se",
+    "loading": "…",
+    "success": "Pronto! Verifique seu e-mail. 🎉",
+    "already": "Você já está inscrito.",
+    "error": "Digite um e-mail válido e tente novamente."
+  },
+  "install": {
+    "title": "Instale o Backpacker Portal",
+    "subtitle": "Adicione à tela inicial para acesso rápido na estrada.",
+    "action": "Instalar",
+    "dismiss": "Agora não",
+    "close": "Fechar"
   }
 }

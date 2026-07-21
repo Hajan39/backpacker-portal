@@ -81,6 +81,11 @@
       "learnMore": "买车辆",
       "subtitle": "一个旅行者分享工作、装备和经验的社区。发现全球季节性工作，在旅行者之间买卖装备，与路上的人连接。",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "旅行日志"
+      }
     }
   },
   "jobs": {
@@ -155,5 +160,67 @@
     "market": {
       "title": "车辆市场"
     }
+  },
+  "commandPalette": {
+    "navigate": "导航",
+    "home": "首页",
+    "jobs": "工作",
+    "marketplace": "市场",
+    "travel": "旅行计划",
+    "travelLogs": "旅行日志",
+    "community": "社区",
+    "account": "账户",
+    "postJob": "发布工作",
+    "myJobs": "我的工作",
+    "myListings": "我的发布",
+    "myTravel": "我的旅行计划",
+    "favorites": "收藏",
+    "messages": "消息",
+    "notifications": "通知",
+    "settings": "设置",
+    "logout": "退出登录",
+    "signIn": "登录",
+    "signUp": "注册",
+    "help": "帮助",
+    "about": "关于",
+    "faq": "常见问题",
+    "helpCenter": "帮助中心",
+    "feedback": "发送反馈",
+    "placeholder": "搜索或前往…",
+    "empty": "没有结果。",
+    "results": "结果",
+    "open": "搜索"
+  },
+  "invite": {
+    "title": "邀请朋友，壮大你的团队",
+    "subtitle": "分享你的链接——每位加入的旅行者都在帮助整个社区。",
+    "linkLabel": "你的邀请链接",
+    "shareText": "来 Backpacker Portal 和我一起——旅行工作、装备和全球社区。",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "侦察员",
+      "ambassador": "大使",
+      "legend": "传奇"
+    },
+    "invited": "已邀请 {{count}} 人",
+    "startPrompt": "邀请你的第一位旅行者以获得徽章。",
+    "toNext": "再邀请 {{remaining}} 位即可达成{{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "获取工作提醒",
+    "subtitle": "新的季节性和远程工作以及旅行贴士，直接发到你的邮箱。无垃圾邮件。",
+    "placeholder": "you@email.com",
+    "action": "订阅",
+    "loading": "…",
+    "success": "完成！请查看邮箱。🎉",
+    "already": "你已订阅。",
+    "error": "请输入有效的邮箱并重试。"
+  },
+  "install": {
+    "title": "安装 Backpacker Portal",
+    "subtitle": "添加到主屏幕，旅途中快速访问。",
+    "action": "安装",
+    "dismiss": "暂不",
+    "close": "关闭"
   }
 }
