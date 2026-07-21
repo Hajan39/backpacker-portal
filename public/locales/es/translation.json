@@ -236,6 +236,11 @@
         "title": "Planifica y comparte tus aventuras"
       },
       "title": "Planificación de viajes"
+    },
+    "stats": {
+      "stories": {
+        "label": "Diarios de viaje"
+      }
     }
   },
   "jobs": {
@@ -748,5 +753,67 @@
       "ariaLabel": "Notificaciones",
       "title": "Notificaciones"
     }
+  },
+  "commandPalette": {
+    "navigate": "Navegar",
+    "home": "Inicio",
+    "jobs": "Trabajos",
+    "marketplace": "Mercado",
+    "travel": "Planes de viaje",
+    "travelLogs": "Diarios de viaje",
+    "community": "Comunidad",
+    "account": "Cuenta",
+    "postJob": "Publicar trabajo",
+    "myJobs": "Mis trabajos",
+    "myListings": "Mis anuncios",
+    "myTravel": "Mis planes de viaje",
+    "favorites": "Favoritos",
+    "messages": "Mensajes",
+    "notifications": "Notificaciones",
+    "settings": "Ajustes",
+    "logout": "Cerrar sesión",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "help": "Ayuda",
+    "about": "Acerca de",
+    "faq": "Preguntas frecuentes",
+    "helpCenter": "Centro de ayuda",
+    "feedback": "Enviar comentarios",
+    "placeholder": "Busca o salta a…",
+    "empty": "Sin resultados.",
+    "results": "Resultados",
+    "open": "Buscar"
+  },
+  "invite": {
+    "title": "Invita a amigos, amplía tu grupo",
+    "subtitle": "Comparte tu enlace: cada viajero que se une ayuda a toda la comunidad.",
+    "linkLabel": "Tu enlace de invitación",
+    "shareText": "Únete a mí en Backpacker Portal: trabajos de viaje, equipo y una comunidad global.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Explorador",
+      "ambassador": "Embajador",
+      "legend": "Leyenda"
+    },
+    "invited": "{{count}} invitados",
+    "startPrompt": "Invita a tu primer viajero para ganar una insignia.",
+    "toNext": "{{remaining}} más para {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Recibe alertas de trabajo",
+    "subtitle": "Nuevos trabajos de temporada y remotos y consejos de viaje, directo a tu correo. Sin spam.",
+    "placeholder": "tu@email.com",
+    "action": "Suscribirse",
+    "loading": "…",
+    "success": "¡Listo! Revisa tu correo. 🎉",
+    "already": "Ya estás suscrito.",
+    "error": "Introduce un correo válido e inténtalo de nuevo."
+  },
+  "install": {
+    "title": "Instala Backpacker Portal",
+    "subtitle": "Añádelo a tu pantalla de inicio para acceso rápido en la ruta.",
+    "action": "Instalar",
+    "dismiss": "Ahora no",
+    "close": "Descartar"
   }
 }

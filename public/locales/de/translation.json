@@ -254,6 +254,11 @@
       "note": "Alles ohne Registrierung durchsuchen. Nach der Anmeldung andere kontaktieren.",
       "subtitle": "Eine Community von Reisenden, die Arbeit, Ausrüstung und Erfahrungen teilen. Entdecke Saisonjobs weltweit, kaufe und verkaufe Ausrüstung unter Reisenden und vernetze dich mit Menschen unterwegs.",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "Reisetagebücher"
+      }
     }
   },
   "jobs": {
@@ -464,5 +469,67 @@
       "subtitle": "Entdecke das perfekte Fahrzeug für deine Reisen",
       "title": "Fahrzeugmarkt"
     }
+  },
+  "commandPalette": {
+    "navigate": "Navigieren",
+    "home": "Startseite",
+    "jobs": "Jobs",
+    "marketplace": "Marktplatz",
+    "travel": "Reisepläne",
+    "travelLogs": "Reisetagebücher",
+    "community": "Community",
+    "account": "Konto",
+    "postJob": "Job aufgeben",
+    "myJobs": "Meine Jobs",
+    "myListings": "Meine Anzeigen",
+    "myTravel": "Meine Reisepläne",
+    "favorites": "Favoriten",
+    "messages": "Nachrichten",
+    "notifications": "Benachrichtigungen",
+    "settings": "Einstellungen",
+    "logout": "Abmelden",
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "help": "Hilfe",
+    "about": "Über uns",
+    "faq": "FAQ",
+    "helpCenter": "Hilfe-Center",
+    "feedback": "Feedback senden",
+    "placeholder": "Suchen oder springen zu…",
+    "empty": "Keine Ergebnisse.",
+    "results": "Ergebnisse",
+    "open": "Suchen"
+  },
+  "invite": {
+    "title": "Lade Freunde ein, vergrößere deine Crew",
+    "subtitle": "Teile deinen Link – jeder Reisende, der beitritt, hilft der ganzen Community.",
+    "linkLabel": "Dein Einladungslink",
+    "shareText": "Komm zu mir auf Backpacker Portal – Reisejobs, Ausrüstung & eine globale Community.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Scout",
+      "ambassador": "Botschafter",
+      "legend": "Legende"
+    },
+    "invited": "{{count}} eingeladen",
+    "startPrompt": "Lade deinen ersten Reisenden ein und verdiene ein Abzeichen.",
+    "toNext": "noch {{remaining}} bis {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Job-Benachrichtigungen erhalten",
+    "subtitle": "Neue Saison- und Remote-Jobs und Reisetipps direkt in dein Postfach. Kein Spam.",
+    "placeholder": "du@email.com",
+    "action": "Abonnieren",
+    "loading": "…",
+    "success": "Geschafft! Schau in dein Postfach. 🎉",
+    "already": "Du bist bereits abonniert.",
+    "error": "Bitte gib eine gültige E-Mail ein und versuche es erneut."
+  },
+  "install": {
+    "title": "Backpacker Portal installieren",
+    "subtitle": "Füge es zum Startbildschirm hinzu für schnellen Zugriff unterwegs.",
+    "action": "Installieren",
+    "dismiss": "Nicht jetzt",
+    "close": "Schließen"
   }
 }

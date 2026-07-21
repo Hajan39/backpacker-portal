@@ -135,6 +135,11 @@
       "learnMore": "Acheter des véhicules",
       "subtitle": "Une communauté de voyageurs partageant travail, équipement et expériences. Découvrez des emplois saisonniers dans le monde entier, achetez et vendez de l'équipement entre voyageurs, et connectez-vous avec des gens en route.",
       "title": "Backpacker Portal"
+    },
+    "stats": {
+      "stories": {
+        "label": "Carnets de voyage"
+      }
     }
   },
   "jobs": {
@@ -257,5 +262,67 @@
       "subtitle": "Découvrez le véhicule parfait pour vos voyages",
       "title": "Marché aux véhicules"
     }
+  },
+  "commandPalette": {
+    "navigate": "Naviguer",
+    "home": "Accueil",
+    "jobs": "Emplois",
+    "marketplace": "Marketplace",
+    "travel": "Plans de voyage",
+    "travelLogs": "Carnets de voyage",
+    "community": "Communauté",
+    "account": "Compte",
+    "postJob": "Publier une offre",
+    "myJobs": "Mes offres",
+    "myListings": "Mes annonces",
+    "myTravel": "Mes plans de voyage",
+    "favorites": "Favoris",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "settings": "Paramètres",
+    "logout": "Se déconnecter",
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "help": "Aide",
+    "about": "À propos",
+    "faq": "FAQ",
+    "helpCenter": "Centre d'aide",
+    "feedback": "Envoyer un retour",
+    "placeholder": "Rechercher ou aller à…",
+    "empty": "Aucun résultat.",
+    "results": "Résultats",
+    "open": "Rechercher"
+  },
+  "invite": {
+    "title": "Invite tes amis, agrandis ton équipe",
+    "subtitle": "Partage ton lien — chaque voyageur qui rejoint aide toute la communauté.",
+    "linkLabel": "Ton lien d'invitation",
+    "shareText": "Rejoins-moi sur Backpacker Portal — emplois de voyage, équipement et une communauté mondiale.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Éclaireur",
+      "ambassador": "Ambassadeur",
+      "legend": "Légende"
+    },
+    "invited": "{{count}} invités",
+    "startPrompt": "Invite ton premier voyageur pour gagner un badge.",
+    "toNext": "encore {{remaining}} pour {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Recevoir les alertes emploi",
+    "subtitle": "Nouveaux emplois saisonniers et à distance et conseils de voyage, directement dans ta boîte mail. Pas de spam.",
+    "placeholder": "toi@email.com",
+    "action": "S'abonner",
+    "loading": "…",
+    "success": "C'est fait ! Vérifie ta boîte mail. 🎉",
+    "already": "Tu es déjà abonné.",
+    "error": "Saisis un e-mail valide et réessaie."
+  },
+  "install": {
+    "title": "Installer Backpacker Portal",
+    "subtitle": "Ajoute-le à ton écran d'accueil pour un accès rapide sur la route.",
+    "action": "Installer",
+    "dismiss": "Pas maintenant",
+    "close": "Fermer"
   }
 }
