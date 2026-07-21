@@ -49,8 +49,15 @@ const JobOffersPageInfinite: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [appliedQuery, setAppliedQuery] = useState("");
+  // Honour a ?q= query param on load so shared search links and the
+  // Schema.org SearchAction (sitelinks search box) land on real results.
+  const initialQuery =
+    typeof window === "undefined"
+      ? ""
+      : (new URLSearchParams(window.location.search).get("q")?.trim() ?? "");
+
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [appliedQuery, setAppliedQuery] = useState(initialQuery);
   const [filters, setFilters] = useState<JobFilters>({});
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
