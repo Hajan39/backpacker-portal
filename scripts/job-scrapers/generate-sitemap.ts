@@ -178,6 +178,23 @@ const LANDING_COUNTRIES = [
   "united-kingdom",
   "portugal",
   "indonesia",
+  "japan",
+  "vietnam",
+  "mexico",
+  "greece",
+  "france",
+  "germany",
+  "italy",
+  "ireland",
+  "costa-rica",
+  "south-africa",
+  "argentina",
+  "croatia",
+  "netherlands",
+  "norway",
+  "philippines",
+  "colombia",
+  "peru",
 ];
 const LANDING_ENTRIES: SitemapEntry[] = [
   ...LANDING_JOB_CATEGORIES.map((c) => ({

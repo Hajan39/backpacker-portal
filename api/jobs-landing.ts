@@ -58,6 +58,23 @@ const COUNTRIES: Record<string, { name: string; term: string }> = {
   "united-kingdom": { name: "the United Kingdom", term: "united kingdom" },
   portugal: { name: "Portugal", term: "portugal" },
   indonesia: { name: "Indonesia", term: "indonesia" },
+  japan: { name: "Japan", term: "japan" },
+  vietnam: { name: "Vietnam", term: "vietnam" },
+  mexico: { name: "Mexico", term: "mexico" },
+  greece: { name: "Greece", term: "greece" },
+  france: { name: "France", term: "france" },
+  germany: { name: "Germany", term: "germany" },
+  italy: { name: "Italy", term: "italy" },
+  ireland: { name: "Ireland", term: "ireland" },
+  "costa-rica": { name: "Costa Rica", term: "costa rica" },
+  "south-africa": { name: "South Africa", term: "south africa" },
+  argentina: { name: "Argentina", term: "argentina" },
+  croatia: { name: "Croatia", term: "croatia" },
+  netherlands: { name: "the Netherlands", term: "netherlands" },
+  norway: { name: "Norway", term: "norway" },
+  philippines: { name: "the Philippines", term: "philippines" },
+  colombia: { name: "Colombia", term: "colombia" },
+  peru: { name: "Peru", term: "peru" },
 };
 
 type JobRow = {
