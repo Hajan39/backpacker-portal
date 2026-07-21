@@ -35,7 +35,7 @@ export const TYPE_CONFIG: Record<
   job: {
     table: "jobs",
     select:
-      "title,company,location,description,category,employment_type,salary_amount,salary_currency,salary_frequency,created_at,valid_until",
+      "title,company,location,description,category,employment_type,duration,salary_amount,salary_currency,salary_frequency,created_at,valid_until",
     path: "/marketplace/jobs",
   },
   listing: {
@@ -84,29 +84,48 @@ const SALARY_UNIT_MAP: Record<string, string> = {
   yearly: "YEAR",
 };
 
+// Fixed short-term contracts are temporary engagements in Google's taxonomy —
+// classic backpacker/seasonal work. Emitted alongside the hours type.
+const TEMPORARY_DURATIONS = new Set(["1-3 months", "3-6 months"]);
+
+/**
+ * Google accepts an array of employmentType values. We always emit the hours
+ * type (full/part) and add TEMPORARY for fixed short-term contracts.
+ */
+function employmentTypes(e: Record<string, unknown>): string[] {
+  const base =
+    EMPLOYMENT_TYPE_MAP[(e.employment_type as string) ?? ""] ?? "FULL_TIME";
+  const types = [base];
+  if (TEMPORARY_DURATIONS.has((e.duration as string) ?? "")) {
+    types.push("TEMPORARY");
+  }
+  return types;
+}
+
 function jobJsonLd(
   e: Record<string, unknown>,
-  description: string
+  description: string,
+  id: string
 ): Record<string, unknown> {
   const salaryAmount = e.salary_amount as number | null;
-  return {
+  const isRemote = (e.category as string) === "remote";
+  const location = (e.location as string) || "";
+
+  const base: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: e.title,
     description,
+    identifier: {
+      "@type": "PropertyValue",
+      name: "Backpacker Portal",
+      value: id,
+    },
     hiringOrganization: {
       "@type": "Organization",
       name: e.company || "Unknown",
     },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: e.location || "Worldwide",
-      },
-    },
-    employmentType:
-      EMPLOYMENT_TYPE_MAP[(e.employment_type as string) ?? ""] ?? "FULL_TIME",
+    employmentType: employmentTypes(e),
     datePosted: ((e.created_at as string) ?? "").split("T")[0],
     ...(e.valid_until ? { validThrough: e.valid_until } : {}),
     ...(salaryAmount != null
@@ -124,6 +143,28 @@ function jobJsonLd(
         }
       : {}),
   };
+
+  // Remote roles are flagged TELECOMMUTE; a physical jobLocation is added only
+  // when we actually have a place. Non-remote roles always carry a location.
+  if (isRemote) {
+    base.jobLocationType = "TELECOMMUTE";
+    if (location) {
+      base.applicantLocationRequirements = {
+        "@type": "Country",
+        name: location,
+      };
+    }
+  } else {
+    base.jobLocation = {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: location || "Worldwide",
+      },
+    };
+  }
+
+  return base;
 }
 
 /** Build entity-specific meta. Returns null when the entity is unusable. */
@@ -141,16 +182,18 @@ export function buildMeta(
   const image = photos?.[0] ?? DEFAULT_IMAGE;
 
   if (type === "job") {
-    const description = truncate(
-      (entity.description as string) ?? `${title} at ${entity.company}`
-    );
+    const rawDescription =
+      (entity.description as string) || `${title} at ${entity.company}`;
+    // Meta tags get a short snippet; Google for Jobs wants the full text.
+    const metaDescription = truncate(rawDescription);
+    const fullDescription = rawDescription.replace(/\s+/g, " ").trim();
     return {
       title: `${title}${entity.company ? ` @ ${entity.company}` : ""}`,
-      description,
+      description: metaDescription,
       image: DEFAULT_IMAGE,
       canonical,
       ogType: "website",
-      jsonLd: jobJsonLd(entity, description),
+      jsonLd: jobJsonLd(entity, fullDescription, id),
     };
   }
 
