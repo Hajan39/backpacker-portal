@@ -134,8 +134,19 @@ function renderPage(opts: {
   intro: string;
   canonical: string;
   jobs: JobRow[];
+  related?: { href: string; label: string }[];
 }): Response {
-  const { h1, intro, canonical, jobs } = opts;
+  const { h1, intro, canonical, jobs, related } = opts;
+  const relatedHtml =
+    related && related.length > 0
+      ? `<div style="margin-top:32px"><h2 style="font-size:18px;margin:0 0 10px">Related searches</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px">${related
+          .map(
+            (r) =>
+              `<a href="${r.href}" style="display:inline-block;background:#f1f5f9;color:#0e7490;padding:6px 12px;border-radius:999px;font-size:14px;text-decoration:none">${esc(r.label)}</a>`
+          )
+          .join("")}</div></div>`
+      : "";
   const rows = jobs
     .map((j) => {
       const meta = [j.company, j.location].filter(Boolean).map(esc).join(" · ");
@@ -167,6 +178,7 @@ ${meta ? `<div style="color:#6b7280;font-size:14px;margin-top:2px">${meta}</div>
 <h1>${esc(h1)}</h1>
 <p class="intro">${esc(intro)}</p>
 <ul>${rows}</ul>
+${relatedHtml}
 <a class="cta" href="${SITE}/marketplace/jobs">Browse all travel jobs →</a>
 </div></body></html>`;
 
@@ -194,6 +206,19 @@ export default async function handler(req: Request): Promise<Response> {
   let h1: string;
   let intro: string;
   let canonical: string;
+  let related: { href: string; label: string }[] = [];
+
+  // Flagship working-holiday destinations used for combo cross-links.
+  const COMBO_COUNTRIES = [
+    "new-zealand",
+    "australia",
+    "thailand",
+    "spain",
+    "canada",
+    "united-kingdom",
+  ];
+
+  const country = url.searchParams.get("country");
 
   if (type === "category" && CATEGORY_LABELS[value]) {
     const c = CATEGORY_LABELS[value];
@@ -201,12 +226,39 @@ export default async function handler(req: Request): Promise<Response> {
     h1 = c.title;
     intro = c.blurb;
     canonical = `${SITE}/jobs/category/${value}`;
+    // Link this category in each flagship country.
+    related = COMBO_COUNTRIES.filter((k) => COUNTRIES[k]).map((k) => ({
+      href: `${SITE}/jobs/category/${value}/in/${k}`,
+      label: `${c.title} in ${COUNTRIES[k].name}`,
+    }));
   } else if (type === "country" && COUNTRIES[value]) {
     const c = COUNTRIES[value];
     filter = `location=ilike.*${encodeURIComponent(c.term)}*`;
     h1 = `Travel jobs in ${c.name}`;
     intro = `Seasonal and remote jobs for backpackers and travelers in ${c.name}.`;
     canonical = `${SITE}/jobs/in/${value}`;
+    // Link each category within this country.
+    related = Object.keys(CATEGORY_LABELS).map((k) => ({
+      href: `${SITE}/jobs/category/${k}/in/${value}`,
+      label: `${CATEGORY_LABELS[k].title} in ${c.name}`,
+    }));
+  } else if (
+    type === "combo" &&
+    CATEGORY_LABELS[value] &&
+    country &&
+    COUNTRIES[country]
+  ) {
+    const cat = CATEGORY_LABELS[value];
+    const ctry = COUNTRIES[country];
+    filter = `category=eq.${encodeURIComponent(value)}&location=ilike.*${encodeURIComponent(ctry.term)}*`;
+    h1 = `${cat.title} in ${ctry.name}`;
+    intro = `${cat.blurb} Roles in ${ctry.name} for backpackers and travelers.`;
+    canonical = `${SITE}/jobs/category/${value}/in/${country}`;
+    // Link back up to the category page and the country page.
+    related = [
+      { href: `${SITE}/jobs/category/${value}`, label: cat.title },
+      { href: `${SITE}/jobs/in/${country}`, label: `Travel jobs in ${ctry.name}` },
+    ];
   } else {
     return redirectToJobs();
   }
@@ -224,7 +276,7 @@ export default async function handler(req: Request): Promise<Response> {
     if (!jobs?.length) {
       return redirectToJobs();
     }
-    return renderPage({ h1, intro, canonical, jobs });
+    return renderPage({ h1, intro, canonical, jobs, related });
   } catch {
     return redirectToJobs();
   }

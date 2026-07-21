@@ -19,6 +19,10 @@
       "destination": "/api/render?type=travel_plan&id=:id"
     },
     {
+      "source": "/jobs/category/:cat/in/:country",
+      "destination": "/api/jobs-landing?type=combo&value=:cat&country=:country"
+    },
+    {
       "source": "/jobs/category/:cat",
       "destination": "/api/jobs-landing?type=category&value=:cat"
     },

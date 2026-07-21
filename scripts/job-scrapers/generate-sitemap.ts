@@ -196,6 +196,17 @@ const LANDING_COUNTRIES = [
   "colombia",
   "peru",
 ];
+// Category×country combos, bounded to the flagship working-holiday
+// destinations so we don't emit hundreds of thin pages. Combos with no
+// matching jobs 302-redirect at the edge, so they are never indexed.
+const LANDING_COMBO_COUNTRIES = [
+  "new-zealand",
+  "australia",
+  "thailand",
+  "spain",
+  "canada",
+  "united-kingdom",
+];
 const LANDING_ENTRIES: SitemapEntry[] = [
   ...LANDING_JOB_CATEGORIES.map((c) => ({
     loc: `/jobs/category/${c}`,
@@ -207,6 +218,13 @@ const LANDING_ENTRIES: SitemapEntry[] = [
     changefreq: "daily" as ChangeFreq,
     priority: 0.6,
   })),
+  ...LANDING_COMBO_COUNTRIES.flatMap((country) =>
+    LANDING_JOB_CATEGORIES.map((cat) => ({
+      loc: `/jobs/category/${cat}/in/${country}`,
+      changefreq: "daily" as ChangeFreq,
+      priority: 0.5,
+    }))
+  ),
 ];
 
 async function main() {
