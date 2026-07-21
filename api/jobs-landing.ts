@@ -1,0 +1,214 @@
+export const config = {
+  runtime: "edge",
+};
+
+/**
+ * Programmatic-SEO landing pages, server-rendered by the edge (no SPA route
+ * needed). Wired via vercel.json rewrites:
+ *   /jobs/category/:cat  -> /api/jobs-landing?type=category&value=:cat
+ *   /jobs/in/:country    -> /api/jobs-landing?type=country&value=:country
+ *
+ * Renders a full crawlable HTML page (title/description/canonical, an H1, a
+ * real list of matching jobs linking into the app, and JobPosting/ItemList
+ * JSON-LD). Empty results redirect to the jobs board so we never publish thin
+ * pages. Cached at the CDN.
+ */
+
+const SITE = "https://backpackerportal.com";
+
+const CATEGORY_LABELS: Record<string, { title: string; blurb: string }> = {
+  hospitality: {
+    title: "Hospitality jobs",
+    blurb: "Bar, hostel, restaurant and resort work for travelers.",
+  },
+  agriculture: {
+    title: "Farm & agriculture jobs",
+    blurb: "Fruit picking, harvest and farm work — classic backpacker jobs.",
+  },
+  tourism: {
+    title: "Tourism jobs",
+    blurb: "Tours, activities and travel-industry roles around the world.",
+  },
+  retail: { title: "Retail jobs", blurb: "Shop and retail work for travelers." },
+  construction: {
+    title: "Construction jobs",
+    blurb: "Hands-on construction and trades work abroad.",
+  },
+  healthcare: {
+    title: "Healthcare jobs",
+    blurb: "Care and healthcare roles for traveling professionals.",
+  },
+  education: {
+    title: "Teaching & education jobs",
+    blurb: "Teach English and education roles abroad.",
+  },
+  remote: {
+    title: "Remote jobs for travelers",
+    blurb: "Work-from-anywhere roles for digital nomads.",
+  },
+  other: { title: "Travel jobs", blurb: "Seasonal and travel work worldwide." },
+};
+
+const COUNTRIES: Record<string, { name: string; term: string }> = {
+  "new-zealand": { name: "New Zealand", term: "new zealand" },
+  australia: { name: "Australia", term: "australia" },
+  thailand: { name: "Thailand", term: "thailand" },
+  spain: { name: "Spain", term: "spain" },
+  canada: { name: "Canada", term: "canada" },
+  "united-kingdom": { name: "the United Kingdom", term: "united kingdom" },
+  portugal: { name: "Portugal", term: "portugal" },
+  indonesia: { name: "Indonesia", term: "indonesia" },
+};
+
+type JobRow = {
+  id: string;
+  title: string;
+  company: string | null;
+  location: string | null;
+  created_at: string | null;
+};
+
+function esc(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function redirectToJobs(): Response {
+  return Response.redirect(`${SITE}/marketplace/jobs`, 302);
+}
+
+function jsonLd(jobs: JobRow[]): string {
+  const items = jobs.slice(0, 20).map((j, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "JobPosting",
+      title: j.title,
+      url: `${SITE}/marketplace/jobs/${j.id}`,
+      ...(j.company
+        ? { hiringOrganization: { "@type": "Organization", name: j.company } }
+        : {}),
+      ...(j.location
+        ? {
+            jobLocation: {
+              "@type": "Place",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: j.location,
+              },
+            },
+          }
+        : {}),
+      ...(j.created_at ? { datePosted: j.created_at.split("T")[0] } : {}),
+    },
+  }));
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items,
+  }).replace(/</g, "\\u003c");
+}
+
+function renderPage(opts: {
+  h1: string;
+  intro: string;
+  canonical: string;
+  jobs: JobRow[];
+}): Response {
+  const { h1, intro, canonical, jobs } = opts;
+  const rows = jobs
+    .map((j) => {
+      const meta = [j.company, j.location].filter(Boolean).map(esc).join(" · ");
+      return `<li style="padding:14px 0;border-bottom:1px solid #e5e7eb">
+<a href="${SITE}/marketplace/jobs/${j.id}" style="color:#0e7490;font-weight:600;font-size:17px;text-decoration:none">${esc(j.title)}</a>
+${meta ? `<div style="color:#6b7280;font-size:14px;margin-top:2px">${meta}</div>` : ""}</li>`;
+    })
+    .join("");
+
+  const html = `<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(h1)} | Backpacker Portal</title>
+<meta name="description" content="${esc(intro)}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:title" content="${esc(h1)} | Backpacker Portal">
+<meta property="og:description" content="${esc(intro)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${SITE}/images/og-card.png">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">${jsonLd(jobs)}</script>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#111;margin:0;background:#fff}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px}h1{font-size:30px;margin:0 0 8px}
+.intro{color:#4b5563;font-size:17px;margin:0 0 24px}ul{list-style:none;padding:0;margin:0}
+.cta{display:inline-block;margin-top:28px;background:#0e7490;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:24px}.top a{color:#0e7490;text-decoration:none;font-weight:700}</style>
+</head><body><div class="wrap">
+<div class="top"><a href="${SITE}/">🎒 Backpacker Portal</a></div>
+<h1>${esc(h1)}</h1>
+<p class="intro">${esc(intro)}</p>
+<ul>${rows}</ul>
+<a class="cta" href="${SITE}/marketplace/jobs">Browse all travel jobs →</a>
+</div></body></html>`;
+
+  return new Response(html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+    },
+  });
+}
+
+export default async function handler(req: Request): Promise<Response> {
+  const url = new URL(req.url);
+  const type = url.searchParams.get("type");
+  const value = url.searchParams.get("value");
+  const supabaseUrl = process.env.VITE_SUPABASE_URL;
+  const anonKey = process.env.VITE_SUPABASE_ANON_KEY;
+
+  if (!(type && value && supabaseUrl && anonKey)) {
+    return redirectToJobs();
+  }
+
+  let filter: string;
+  let h1: string;
+  let intro: string;
+  let canonical: string;
+
+  if (type === "category" && CATEGORY_LABELS[value]) {
+    const c = CATEGORY_LABELS[value];
+    filter = `category=eq.${encodeURIComponent(value)}`;
+    h1 = c.title;
+    intro = c.blurb;
+    canonical = `${SITE}/jobs/category/${value}`;
+  } else if (type === "country" && COUNTRIES[value]) {
+    const c = COUNTRIES[value];
+    filter = `location=ilike.*${encodeURIComponent(c.term)}*`;
+    h1 = `Travel jobs in ${c.name}`;
+    intro = `Seasonal and remote jobs for backpackers and travelers in ${c.name}.`;
+    canonical = `${SITE}/jobs/in/${value}`;
+  } else {
+    return redirectToJobs();
+  }
+
+  try {
+    const res = await fetch(
+      `${supabaseUrl}/rest/v1/jobs?select=id,title,company,location,created_at&${filter}&order=created_at.desc&limit=50`,
+      { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
+    );
+    if (!res.ok) {
+      return redirectToJobs();
+    }
+    const jobs = (await res.json()) as JobRow[];
+    // Never publish a thin/empty page.
+    if (!jobs?.length) {
+      return redirectToJobs();
+    }
+    return renderPage({ h1, intro, canonical, jobs });
+  } catch {
+    return redirectToJobs();
+  }
+}

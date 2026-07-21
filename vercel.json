@@ -18,6 +18,14 @@
       "source": "/travel/:id",
       "destination": "/api/render?type=travel_plan&id=:id"
     },
+    {
+      "source": "/jobs/category/:cat",
+      "destination": "/api/jobs-landing?type=category&value=:cat"
+    },
+    {
+      "source": "/jobs/in/:country",
+      "destination": "/api/jobs-landing?type=country&value=:country"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

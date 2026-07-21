@@ -156,6 +156,42 @@ function entriesFor(
   }));
 }
 
+// Programmatic-SEO landing pages (served by api/jobs-landing). Empty ones
+// 302-redirect at the edge, so they are simply not indexed.
+const LANDING_JOB_CATEGORIES = [
+  "hospitality",
+  "agriculture",
+  "tourism",
+  "retail",
+  "construction",
+  "healthcare",
+  "education",
+  "remote",
+  "other",
+];
+const LANDING_COUNTRIES = [
+  "new-zealand",
+  "australia",
+  "thailand",
+  "spain",
+  "canada",
+  "united-kingdom",
+  "portugal",
+  "indonesia",
+];
+const LANDING_ENTRIES: SitemapEntry[] = [
+  ...LANDING_JOB_CATEGORIES.map((c) => ({
+    loc: `/jobs/category/${c}`,
+    changefreq: "daily" as ChangeFreq,
+    priority: 0.6,
+  })),
+  ...LANDING_COUNTRIES.map((c) => ({
+    loc: `/jobs/in/${c}`,
+    changefreq: "daily" as ChangeFreq,
+    priority: 0.6,
+  })),
+];
+
 async function main() {
   const today = new Date().toISOString().split("T")[0];
 
@@ -164,6 +200,7 @@ async function main() {
 
   const files: Array<{ name: string; entries: SitemapEntry[] }> = [
     { name: "sitemap-static.xml", entries: STATIC_ENTRIES },
+    { name: "sitemap-landing.xml", entries: LANDING_ENTRIES },
   ];
 
   if (url && key) {
