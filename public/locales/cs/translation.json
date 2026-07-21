@@ -1114,6 +1114,9 @@
       },
       "vehicles": {
         "label": "Vozidel"
+      },
+      "stories": {
+        "label": "Cestovní deníky"
       }
     },
     "testimonials": {
@@ -2469,5 +2472,67 @@
       "backToList": "Zpět na vozidla",
       "contact": "Kontaktovat majitele"
     }
+  },
+  "commandPalette": {
+    "navigate": "Přejít",
+    "home": "Domů",
+    "jobs": "Práce",
+    "marketplace": "Tržiště",
+    "travel": "Cestovní plány",
+    "travelLogs": "Cestovní deníky",
+    "community": "Komunita",
+    "account": "Účet",
+    "postJob": "Přidat práci",
+    "myJobs": "Moje práce",
+    "myListings": "Moje inzeráty",
+    "myTravel": "Mé cestovní plány",
+    "favorites": "Oblíbené",
+    "messages": "Zprávy",
+    "notifications": "Oznámení",
+    "settings": "Nastavení",
+    "logout": "Odhlásit se",
+    "signIn": "Přihlásit se",
+    "signUp": "Registrovat",
+    "help": "Nápověda",
+    "about": "O nás",
+    "faq": "Časté dotazy",
+    "helpCenter": "Centrum nápovědy",
+    "feedback": "Poslat zpětnou vazbu",
+    "placeholder": "Hledej nebo přejdi…",
+    "empty": "Nic nenalezeno.",
+    "results": "Výsledky",
+    "open": "Hledat"
+  },
+  "invite": {
+    "title": "Pozvi přátele, rozšiř partu",
+    "subtitle": "Sdílej svůj odkaz — každý nový cestovatel pomůže celé komunitě.",
+    "linkLabel": "Tvůj zvací odkaz",
+    "shareText": "Přidej se ke mně na Backpacker Portal — práce na cestách, vybavení a globální komunita.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Průzkumník",
+      "ambassador": "Ambasador",
+      "legend": "Legenda"
+    },
+    "invited": "{{count}} pozváno",
+    "startPrompt": "Pozvi prvního cestovatele a získej odznak.",
+    "toNext": "ještě {{remaining}} do {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Odběr nabídek práce",
+    "subtitle": "Nové sezónní a remote práce a tipy na cesty přímo do e-mailu. Žádný spam.",
+    "placeholder": "ty@email.cz",
+    "action": "Odebírat",
+    "loading": "…",
+    "success": "Hotovo! Zkontroluj schránku. 🎉",
+    "already": "Už jsi přihlášen k odběru.",
+    "error": "Zadej platný e-mail a zkus to znovu."
+  },
+  "install": {
+    "title": "Nainstaluj Backpacker Portal",
+    "subtitle": "Přidej si appku na plochu pro rychlý přístup na cestách.",
+    "action": "Instalovat",
+    "dismiss": "Teď ne",
+    "close": "Zavřít"
   }
 }

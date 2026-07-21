@@ -935,6 +935,9 @@
       },
       "vehicles": {
         "label": "Vehicles"
+      },
+      "stories": {
+        "label": "Travel stories"
       }
     },
     "testimonials": {
@@ -2234,5 +2237,67 @@
         "publicDesc": "Anyone can discover and view this plan"
       }
     }
+  },
+  "commandPalette": {
+    "navigate": "Navigate",
+    "home": "Home",
+    "jobs": "Jobs",
+    "marketplace": "Marketplace",
+    "travel": "Travel plans",
+    "travelLogs": "Travel logs",
+    "community": "Community",
+    "account": "Account",
+    "postJob": "Post a job",
+    "myJobs": "My jobs",
+    "myListings": "My listings",
+    "myTravel": "My travel plans",
+    "favorites": "Favorites",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "logout": "Log out",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "help": "Help",
+    "about": "About",
+    "faq": "FAQ",
+    "helpCenter": "Help center",
+    "feedback": "Send feedback",
+    "placeholder": "Search or jump to…",
+    "empty": "No results found.",
+    "results": "Results",
+    "open": "Search"
+  },
+  "invite": {
+    "title": "Invite friends, grow your crew",
+    "subtitle": "Share your link — every traveler who joins helps the whole community.",
+    "linkLabel": "Your invite link",
+    "shareText": "Join me on Backpacker Portal — travel jobs, gear & a global community.",
+    "shareTitle": "Backpacker Portal",
+    "tier": {
+      "scout": "Scout",
+      "ambassador": "Ambassador",
+      "legend": "Legend"
+    },
+    "invited": "{{count}} invited",
+    "startPrompt": "Invite your first traveler to earn a badge.",
+    "toNext": "{{remaining}} more to {{tier}} {{emoji}}"
+  },
+  "newsletter": {
+    "title": "Get travel job alerts",
+    "subtitle": "New seasonal & remote jobs and travel tips, straight to your inbox. No spam.",
+    "placeholder": "you@email.com",
+    "action": "Subscribe",
+    "loading": "…",
+    "success": "You're in! Check your inbox. 🎉",
+    "already": "You're already subscribed.",
+    "error": "Please enter a valid email and try again."
+  },
+  "install": {
+    "title": "Install Backpacker Portal",
+    "subtitle": "Add it to your home screen for quick access on the road.",
+    "action": "Install",
+    "dismiss": "Not now",
+    "close": "Dismiss"
   }
 }
