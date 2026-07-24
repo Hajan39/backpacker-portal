@@ -11,6 +11,12 @@ import {
 } from "@/services/analytics/analytics-service";
 import { gdprService } from "@/services/gdpr/gdpr-service";
 
+// Production GA4 property. Env vars (VITE_MEASUREMENT_ID /
+// VITE_GA_MEASUREMENT_ID) take precedence so a different property can be used
+// per environment; this default keeps analytics working when none is set.
+// The measurement ID is not a secret — it's sent to the client in the gtag URL.
+const DEFAULT_MEASUREMENT_ID = "G-Q0VRH72SLS";
+
 export const useAnalytics = () => {
   const [isReady, setIsReady] = useState(false);
 
@@ -24,10 +30,11 @@ export const useAnalytics = () => {
           return;
         }
 
-        // Get GA measurement ID from environment
+        // Env var wins per-environment; fall back to the production property.
         const measurementId =
           import.meta.env.VITE_MEASUREMENT_ID ||
-          import.meta.env.VITE_GA_MEASUREMENT_ID;
+          import.meta.env.VITE_GA_MEASUREMENT_ID ||
+          DEFAULT_MEASUREMENT_ID;
         if (!measurementId) {
           console.warn("GA_MEASUREMENT_ID not configured");
           return;
