@@ -15,13 +15,45 @@ declare module "react-i18next" {
   };
 }
 
+// Languages we ship translations for (public/locales/*). Guards the detector
+// so an unsupported browser locale (e.g. "hu") falls back to English instead
+// of 404-ing on a missing translation file.
+const SUPPORTED_LANGUAGES = [
+  "en",
+  "cs",
+  "de",
+  "es",
+  "fr",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pl",
+  "pt",
+  "ru",
+  "th",
+  "tr",
+  "vi",
+  "zh",
+];
+
 i18n
   .use(Backend) // load translations using http (default public/assets/locals/en/translations)
   .use(LanguageDetector) // detect user language
   .use(initReactI18next) // pass the i18n instance to react-i18next.
   .init({
+    // No hard-coded `lng`: let the detector pick the visitor's language.
+    // Real users see their own language automatically; crawlers (no
+    // localStorage, no matching Accept-Language) fall back to English, so the
+    // indexed content stays single-language and no hreflang is required.
     fallbackLng: "en",
-    lng: "en", // Set English as default language
+    supportedLngs: SUPPORTED_LANGUAGES,
+    load: "languageOnly", // map "cs-CZ" -> "cs"
+    detection: {
+      // Remember an explicit switch first; otherwise use the browser language.
+      order: ["localStorage", "navigator"],
+      caches: ["localStorage"],
+    },
     debug: import.meta.env.DEV,
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default
