@@ -4,10 +4,14 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import "./settings/i18n.ts";
 import { initSentry } from "@/settings/sentry";
+import { installChunkReload } from "@/utils/chunk-reload";
 import { routeTree } from "./routeTree.gen";
 
 // Initialize Sentry pro error tracking
 initSentry();
+
+// Auto-recover from stale-deploy chunk import failures.
+installChunkReload();
 
 // Create a new router instance
 const router = createRouter({ routeTree });

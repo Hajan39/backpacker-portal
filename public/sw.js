@@ -1,6 +1,8 @@
 // Service Worker for Backpacker Portal
-// Cache version - increment to force update
-const CACHE_VERSION = "v1.0.0";
+// Cache version - increment on every deploy that changes cached assets so the
+// activate step drops the previous cache (old hashed JS/CSS chunks) instead of
+// serving them forever.
+const CACHE_VERSION = "v1.1.0";
 const CACHE_NAME = `backpacker-portal-${CACHE_VERSION}`;
 
 // Critical assets to cache immediately
@@ -76,6 +78,14 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Translations live at stable paths but their content changes between
+  // deploys, so they must not be served cache-first (that pins stale/omitted
+  // languages). Network-first keeps them fresh, cache is the offline fallback.
+  if (isLocale(url)) {
+    event.respondWith(networkFirstStrategy(request));
+    return;
+  }
+
   // Handle static assets with cache-first strategy
   if (isStaticAsset(url)) {
     event.respondWith(cacheFirstStrategy(request));
@@ -146,6 +156,10 @@ function isApiRequest(url) {
   return SUPABASE_HOSTS.some((host) => url.hostname.includes(host));
 }
 
+function isLocale(url) {
+  return url.pathname.startsWith("/locales/");
+}
+
 function isStaticAsset(url) {
   const staticExtensions = [
     ".js",
@@ -163,8 +177,7 @@ function isStaticAsset(url) {
   ];
   return (
     staticExtensions.some((ext) => url.pathname.endsWith(ext)) ||
-    url.pathname.includes("/images/") ||
-    url.pathname.includes("/locales/")
+    url.pathname.includes("/images/")
   );
 }
 
