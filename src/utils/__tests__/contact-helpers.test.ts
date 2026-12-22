@@ -13,20 +13,20 @@ describe("getLocalizedContactInfo", () => {
     expect(info.email.support).toContain("@");
     expect(info.phone.main).toBeTruthy();
     expect(info.address.street).toBeTruthy();
-    expect(info.address.city).toBe("Prague");
-    expect(info.address.full).toContain("Prague");
+    expect(info.address.city).toBe("Povrly");
+    expect(info.address.full).toContain("Povrly");
     expect(info.company.name).toBe("BackpackerPortal");
   });
 
   it("returns Czech contact info", () => {
     const info = getLocalizedContactInfo("cs");
-    expect(info.address.city).toBe("Praha");
+    expect(info.address.city).toBe("Povrly");
     expect(info.address.country).toBe("Česká republika");
   });
 
   it("returns Spanish contact info", () => {
     const info = getLocalizedContactInfo("es");
-    expect(info.address.city).toBe("Praga");
+    expect(info.address.city).toBe("Povrly");
     expect(info.address.country).toBe("República Checa");
   });
 
