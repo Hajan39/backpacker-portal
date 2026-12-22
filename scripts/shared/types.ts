@@ -32,12 +32,25 @@ export type ScrapedJob = {
   tags: string[];
 };
 
-export type ImportResult = {
+/** What one source returned, before anything is written to the database. */
+export type SourceBatch = {
   source: string;
-  success: boolean;
-  totalScraped: number;
-  newJobs: number;
-  skippedJobs: number;
+  jobs: ScrapedJob[];
+  /** Items the feed or listing page offered, before any filtering. */
+  fetched: number;
+  /** Items dropped by the source adapter (irrelevant, unusable, duplicate). */
+  skipped: number;
+  errors: string[];
+};
+
+export type SourceResult = {
+  source: string;
+  fetched: number;
+  imported: number;
+  /** Already imported and still in the feed: expiry pushed forward. */
+  refreshed: number;
+  skipped: number;
+  failed: number;
   errors: string[];
 };
 
@@ -52,6 +65,11 @@ export const CATEGORY_MAPPING: Record<string, string> = {
   kitchen: "hospitality",
   chef: "hospitality",
   cook: "hospitality",
+  bartender: "hospitality",
+  "bar staff": "hospitality",
+  housekeeper: "hospitality",
+  housekeeping: "hospitality",
+  dishwasher: "hospitality",
   waitress: "hospitality",
   waiter: "hospitality",
   barista: "hospitality",
@@ -61,6 +79,7 @@ export const CATEGORY_MAPPING: Record<string, string> = {
 
   // Agriculture
   farm: "agriculture",
+  farmhand: "agriculture",
   "fruit picking": "agriculture",
   vineyard: "agriculture",
   harvest: "agriculture",
@@ -92,7 +111,7 @@ export const CATEGORY_MAPPING: Record<string, string> = {
 
   // Construction
   construction: "construction",
-  building: "construction",
+  builder: "construction",
   carpentry: "construction",
   plumber: "construction",
   electrician: "construction",
@@ -102,7 +121,10 @@ export const CATEGORY_MAPPING: Record<string, string> = {
   // Healthcare
   healthcare: "healthcare",
   nursing: "healthcare",
-  care: "healthcare",
+  carer: "healthcare",
+  caregiver: "healthcare",
+  "care assistant": "healthcare",
+  nurse: "healthcare",
   "aged care": "healthcare",
   "support worker": "healthcare",
 
@@ -114,11 +136,11 @@ export const CATEGORY_MAPPING: Record<string, string> = {
   nanny: "education",
   "au pair": "education",
   esl: "education",
-  english: "education",
+  "english teacher": "education",
+  teacher: "education",
 
   // Remote
   remote: "remote",
-  online: "remote",
   freelance: "remote",
 };
 

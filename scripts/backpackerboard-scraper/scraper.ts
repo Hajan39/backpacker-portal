@@ -7,22 +7,26 @@
 
 import type { Browser, Page } from "playwright";
 import { createBrowser } from "../shared/browser-utils.ts";
+import { isBlocked } from "../shared/http.ts";
 import {
-  detectCategory,
   detectDuration,
   detectEmploymentType,
   extractTags,
   hasAccommodation,
   makeExternalId,
   parseSalary,
+  pickFullTitle,
   randomDelay,
 } from "../shared/parsing-utils.ts";
-import type { ScrapedJob } from "../shared/types.ts";
+import { detectCategory } from "../shared/relevance.ts";
+import type { ScrapedJob, SourceBatch } from "../shared/types.ts";
 
 const JOB_ID_REGEX = /job_id=(\d+)/;
 
 const BASE_URL = "https://www.backpackerboard.co.nz";
 const JOB_LISTINGS_URL = `${BASE_URL}/work_jobs/job_listings.php`;
+
+class BlockedError extends Error {}
 
 /**
  * Main scraper class
@@ -49,31 +53,29 @@ export class BackpackerBoardScraper {
     }
   }
 
-  /**
-   * Navigate to job listings and handle Cloudflare
-   */
-  async navigateToListings(): Promise<void> {
+  /** Open a page; a refusal or bot challenge ends the whole source. */
+  private async open(url: string, timeout: number): Promise<void> {
     if (!this.page) {
       throw new Error("Browser not initialized");
     }
-
-    console.log("📍 Navigating to job listings...");
-    await this.page.goto(JOB_LISTINGS_URL, {
+    const response = await this.page.goto(url, {
       waitUntil: "domcontentloaded",
-      timeout: 60_000,
+      timeout,
     });
-
-    // Wait for Cloudflare challenge if present
-    try {
-      await this.page.waitForSelector('body:not(:has-text("Just a moment"))', {
-        timeout: 30_000,
-      });
-    } catch {
-      console.log("⏳ Waiting for Cloudflare challenge...");
-      await this.page.waitForTimeout(10_000);
+    const status = response?.status() ?? 0;
+    if (isBlocked(status, await this.page.title())) {
+      throw new BlockedError(
+        `blocked by source (HTTP ${status}) at ${url}; source skipped`
+      );
     }
+    if (status >= 400) {
+      throw new Error(`HTTP ${status}`);
+    }
+  }
 
-    // Additional wait for content to load
+  async navigateToListings(): Promise<void> {
+    console.log("📍 Navigating to job listings...");
+    await this.open(JOB_LISTINGS_URL, 60_000);
     await randomDelay(2000, 4000);
   }
 
@@ -133,23 +135,19 @@ export class BackpackerBoardScraper {
   }
 
   /**
-   * Scrape a single job page
+   * Scrape a single job page. `null` when it has no title; throws on errors.
    */
   async scrapeJobPage(url: string): Promise<ScrapedJob | null> {
     if (!this.page) {
       throw new Error("Browser not initialized");
     }
 
-    try {
-      console.log(`  📄 Scraping: ${url}`);
-      await this.page.goto(url, {
-        waitUntil: "domcontentloaded",
-        timeout: 30_000,
-      });
-      await randomDelay(1000, 2000);
+    console.log(`  📄 Scraping: ${url}`);
+    await this.open(url, 30_000);
+    await randomDelay(1000, 2000);
 
-      // Use string-based evaluate to avoid tsx transformation issues
-      const jobData = (await this.page.evaluate(`
+    // Use string-based evaluate to avoid tsx transformation issues
+    const jobData = (await this.page.evaluate(`
         (function() {
           function getText(selector) {
             var el = document.querySelector(selector);
@@ -256,102 +254,104 @@ export class BackpackerBoardScraper {
           // Clean description
           description = description.replace(/\\s+/g, " ").replace(/\\n+/g, "\\n").trim();
 
+          var metaTitle = document.querySelector('meta[property="og:title"]');
+
           return {
             title: title,
+            titleCandidates: [metaTitle ? metaTitle.getAttribute("content") || "" : "", document.title, getText(".job-title")],
             company: company,
             location: location,
             description: description,
             salaryText: salaryText,
-            postedDate: postedDate,
-            pageText: document.body.textContent || ""
+            postedDate: postedDate
           };
         })()
       `)) as {
-        title: string;
-        company: string;
-        location: string;
-        description: string;
-        salaryText: string;
-        postedDate: string;
-        pageText: string;
-      };
+      title: string;
+      titleCandidates: string[];
+      company: string;
+      location: string;
+      description: string;
+      salaryText: string;
+      postedDate: string;
+    };
 
-      if (!jobData.title) {
-        console.log(`  ⚠️ Could not extract title from ${url}`);
-        return null;
-      }
-
-      // Process extracted data
-      const salary = parseSalary(jobData.salaryText || jobData.pageText, "NZD");
-      const category = detectCategory(
-        `${jobData.title} ${jobData.description}`
-      );
-      const duration = detectDuration(
-        `${jobData.title} ${jobData.description}`
-      );
-      const employmentType = detectEmploymentType(
-        `${jobData.title} ${jobData.description}`
-      );
-      const accommodation = hasAccommodation(
-        jobData.description || jobData.pageText
-      );
-      const tags = extractTags(jobData.title, jobData.description);
-
-      const scrapedJob: ScrapedJob = {
-        externalId: makeExternalId(url, jobData.title, JOB_ID_REGEX, "bb-"),
-        title: jobData.title,
-        company: jobData.company || "Unknown Company",
-        location: jobData.location || "New Zealand",
-        description:
-          jobData.description ||
-          `Job listing from BackpackerBoard: ${jobData.title}`,
-        salaryText: salary.rawText,
-        salaryAmount: salary.amount,
-        salaryCurrency: salary.currency,
-        salaryFrequency: salary.frequency,
-        category,
-        duration,
-        employmentType,
-        accommodation,
-        sourceUrl: url,
-        postedDate: jobData.postedDate || null,
-        tags,
-      };
-
-      console.log(
-        `  ✅ Scraped: "${scrapedJob.title}" at ${scrapedJob.company}`
-      );
-      return scrapedJob;
-    } catch (error) {
-      console.error(`  ❌ Error scraping ${url}:`, error);
+    if (!jobData.title) {
       return null;
     }
+
+    const title = pickFullTitle(jobData.title, jobData.titleCandidates);
+    // Only the salary field: numbers elsewhere on the page are not pay.
+    const salary = parseSalary(jobData.salaryText, "NZD");
+    const combinedText = `${title} ${jobData.description}`;
+
+    const scrapedJob: ScrapedJob = {
+      externalId: makeExternalId(url, title, JOB_ID_REGEX, "bb-"),
+      title,
+      company: jobData.company,
+      location: jobData.location || "New Zealand",
+      description:
+        jobData.description || `Job listing from BackpackerBoard: ${title}`,
+      salaryText: salary.rawText,
+      salaryAmount: salary.amount,
+      salaryCurrency: salary.currency,
+      salaryFrequency: salary.frequency,
+      category: detectCategory(title, jobData.description),
+      duration: detectDuration(combinedText),
+      employmentType: detectEmploymentType(combinedText),
+      accommodation: hasAccommodation(jobData.description),
+      sourceUrl: url,
+      postedDate: jobData.postedDate || null,
+      tags: extractTags(title, jobData.description),
+    };
+
+    console.log(`  ✅ Scraped: "${scrapedJob.title}" at ${scrapedJob.company}`);
+    return scrapedJob;
   }
 
   /**
    * Scrape all jobs from the listing pages
    */
-  async scrapeAllJobs(maxJobs = 50): Promise<ScrapedJob[]> {
-    const jobs: ScrapedJob[] = [];
+  async scrapeAllJobs(maxJobs = 50): Promise<SourceBatch> {
+    const batch: SourceBatch = {
+      source: "backpackerboard",
+      jobs: [],
+      fetched: 0,
+      skipped: 0,
+      errors: [],
+    };
 
     try {
       await this.navigateToListings();
-      const urls = await this.getJobUrls();
+      const urls = (await this.getJobUrls()).slice(0, maxJobs);
+      batch.fetched = urls.length;
+      console.log(`\n📥 Scraping ${urls.length} jobs...\n`);
 
-      const urlsToScrape = urls.slice(0, maxJobs);
-      console.log(`\n📥 Scraping ${urlsToScrape.length} jobs...\n`);
-
-      for (const url of urlsToScrape) {
-        const job = await this.scrapeJobPage(url);
-        if (job) {
-          jobs.push(job);
+      for (const url of urls) {
+        try {
+          const job = await this.scrapeJobPage(url);
+          if (job) {
+            batch.jobs.push(job);
+          } else {
+            console.log(`  ⚠️ Could not extract title from ${url}`);
+            batch.skipped += 1;
+          }
+        } catch (error) {
+          if (error instanceof BlockedError) {
+            throw error;
+          }
+          batch.errors.push(
+            `${url}: ${error instanceof Error ? error.message : String(error)}`
+          );
         }
         await randomDelay(1500, 3000);
       }
     } catch (error) {
-      console.error("❌ Error during scraping:", error);
+      const message = error instanceof Error ? error.message : String(error);
+      batch.errors.push(message);
+      console.error(`❌ ${message}`);
     }
 
-    return jobs;
+    return batch;
   }
 }

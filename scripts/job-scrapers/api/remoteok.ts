@@ -1,4 +1,19 @@
-import { CATEGORY_MAPPING, type ScrapedJob } from "../../shared/types.ts";
+/**
+ * RemoteOK API source.
+ *
+ * API terms (the `legal` field of the first element of the response; summary,
+ * not a verbatim copy): using the feed requires linking back to the job's
+ * RemoteOK URL and mentioning Remote OK as the source. The job's `url` is
+ * stored as the apply link and the job is stored with source "remoteok". The
+ * full notice is printed on every run so a change in the terms is visible.
+ */
+import {
+  BOT_USER_AGENT,
+  type FetchDeps,
+  fetchWithRetry,
+} from "../../shared/http.ts";
+import { hasAccommodation } from "../../shared/parsing-utils.ts";
+import type { ScrapedJob, SourceBatch } from "../../shared/types.ts";
 
 const API_URL = "https://remoteok.com/api";
 
@@ -14,123 +29,113 @@ const RELEVANT_TAGS = new Set([
   "work-anywhere",
 ]);
 
-type RemoteOKJob = {
+export type RemoteOKJob = {
   id: string;
-  epoch: number;
   date: string;
   company: string;
-  company_logo: string;
   position: string;
   tags: string[];
   description: string;
   location: string;
   url: string;
-  apply_url?: string;
   salary_min?: number;
   salary_max?: number;
   salary?: string;
   legal?: string;
 };
 
-function detectCategory(
-  position: string,
-  tags: string[],
-  description: string
-): string {
-  const lower = `${position} ${tags.join(" ")} ${description}`.toLowerCase();
-  for (const [keyword, category] of Object.entries(CATEGORY_MAPPING)) {
-    if (lower.includes(keyword)) {
-      return category;
-    }
+function salaryText(item: RemoteOKJob): string | null {
+  if (item.salary) {
+    return item.salary;
   }
-  return "remote";
+  if (!item.salary_min) {
+    return null;
+  }
+  return item.salary_max
+    ? `$${item.salary_min}–$${item.salary_max}/yr`
+    : `from $${item.salary_min}/yr`;
 }
 
-function hasAccommodation(text: string): boolean {
-  return ["accommodation", "housing", "live-in", "room included"].some((kw) =>
-    text.toLowerCase().includes(kw)
+function employmentType(tags: string[]): string | null {
+  if (tags.includes("part-time")) {
+    return "PART_TIME";
+  }
+  return tags.includes("full-time") ? "FULL_TIME" : null;
+}
+
+export function toScrapedJob(item: RemoteOKJob): ScrapedJob | null {
+  const tags = (item.tags ?? []).map((t) =>
+    t.toLowerCase().replace(/\s+/g, "-")
   );
+  if (!(item.position?.trim() && tags.some((t) => RELEVANT_TAGS.has(t)))) {
+    return null;
+  }
+  const description = item.description ?? "";
+  // The feed sends 0 for "not stated".
+  const amount = item.salary_min || null;
+  return {
+    externalId: `remoteok-${item.id}`,
+    title: item.position,
+    company: item.company ?? "",
+    location: item.location || "Remote / Worldwide",
+    description: description.slice(0, 10_000),
+    salaryText: salaryText(item),
+    salaryAmount: amount,
+    salaryCurrency: amount ? "USD" : null,
+    salaryFrequency: amount ? "yearly" : null,
+    category: "remote",
+    duration: "permanent",
+    employmentType: employmentType(tags),
+    accommodation: hasAccommodation(description),
+    sourceUrl: item.url,
+    postedDate: item.date ? item.date.split("T")[0] : null,
+    tags: tags.slice(0, 10),
+  };
 }
 
-function buildSalaryText(
-  min?: number,
-  max?: number,
-  raw?: string
-): string | null {
-  if (raw) {
-    return raw;
-  }
-  if (min != null && max != null) {
-    return `$${min}–$${max}/yr`;
-  }
-  if (min != null) {
-    return `from $${min}/yr`;
-  }
-  return null;
-}
-
-export async function fetchRemoteOKJobs(): Promise<ScrapedJob[]> {
+export async function fetchRemoteOKJobs(
+  deps: FetchDeps = {}
+): Promise<SourceBatch> {
   console.log("  🔍 RemoteOK — fetching remote jobs...");
+  const batch: SourceBatch = {
+    source: "remoteok",
+    jobs: [],
+    fetched: 0,
+    skipped: 0,
+    errors: [],
+  };
 
-  const res = await fetch(API_URL, {
-    headers: {
-      // RemoteOK requires a User-Agent header or it returns 403
-      "User-Agent": "BackpackerPortal/1.0 (https://backpackerportal.cz)",
-    },
-  });
-
-  if (!res.ok) {
-    console.warn(`  ⚠️  RemoteOK → HTTP ${res.status}`);
-    return [];
-  }
-
-  const raw = (await res.json()) as RemoteOKJob[];
-
-  // First element is a metadata/legal object — skip it
-  const listings = raw.filter(
-    (item): item is RemoteOKJob => !item.legal && !!item.id
-  );
-
-  const jobs: ScrapedJob[] = [];
-
-  for (const item of listings) {
-    const tags = item.tags ?? [];
-
-    // Only import if at least one relevant (nomad/travel/remote) tag is present
-    const hasRelevantTag = tags.some((t) => RELEVANT_TAGS.has(t.toLowerCase()));
-    if (!hasRelevantTag) {
-      continue;
-    }
-
-    const description = item.description ?? "";
-    const salaryText = buildSalaryText(
-      item.salary_min,
-      item.salary_max,
-      item.salary
+  try {
+    const res = await fetchWithRetry(
+      API_URL,
+      { headers: { "User-Agent": BOT_USER_AGENT } },
+      deps
     );
-
-    jobs.push({
-      externalId: `remoteok-${item.id}`,
-      title: item.position,
-      company: item.company || "Unknown",
-      location: item.location || "Remote / Worldwide",
-      description: description.slice(0, 10_000),
-      salaryText,
-      salaryAmount: item.salary_min ?? null,
-      salaryCurrency: item.salary_min != null ? "USD" : null,
-      salaryFrequency: item.salary_min != null ? "yearly" : null,
-      category: detectCategory(item.position, tags, description),
-      duration: "permanent",
-      employmentType: "FULL_TIME",
-      accommodation: hasAccommodation(description),
-      sourceUrl: item.url,
-      postedDate: item.date ? item.date.split("T")[0] : null,
-      tags: tags.map((t) => t.toLowerCase().replace(/\s+/g, "-")).slice(0, 10),
-    });
+    if (!res.ok) {
+      batch.errors.push(`HTTP ${res.status}; source skipped`);
+      return batch;
+    }
+    const raw = (await res.json()) as RemoteOKJob[];
+    const legal = raw.find((item) => item.legal)?.legal;
+    if (legal) {
+      console.log(`  RemoteOK terms: ${legal}`);
+    }
+    const listings = raw.filter((item) => !item.legal && !!item.id);
+    batch.fetched = listings.length;
+    for (const item of listings) {
+      const job = toScrapedJob(item);
+      if (job) {
+        batch.jobs.push(job);
+      } else {
+        batch.skipped += 1;
+      }
+    }
+  } catch (error) {
+    batch.errors.push(error instanceof Error ? error.message : String(error));
   }
 
   console.log(
-    `  📦 RemoteOK: ${jobs.length} relevant jobs fetched (of ${listings.length} total)`
+    `  📦 RemoteOK: ${batch.jobs.length} relevant jobs of ${batch.fetched}`
   );
-  return jobs;
+  return batch;
 }

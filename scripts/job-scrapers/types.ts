@@ -8,8 +8,9 @@
 export {
   CATEGORY_MAPPING,
   DURATION_MAPPING,
-  type ImportResult,
   type ScrapedJob,
+  type SourceBatch,
+  type SourceResult,
 } from "../shared/types.ts";
 
 export type SiteConfig = {
@@ -33,4 +34,8 @@ export type SiteConfig = {
   locale?: string;
   /** Playwright timezone for the browser context */
   timezoneId?: string;
+  /** Further listing pages to visit besides `listingUrl` */
+  seedUrls?: string[];
+  /** Minimum URL path depth for a link to count as a job page */
+  minPathSegments?: number;
 };

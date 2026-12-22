@@ -4,8 +4,11 @@ export const config = {
 
 const SITE = "https://www.backpackerportal.com";
 const MAX_JOBS = 10;
-const MAX_RECIPIENTS = 300;
+const PAGE_SIZE = 100;
 const CHUNK = 20;
+// Weekly send: anyone mailed more recently than this is skipped.
+const RESEND_GUARD_MS = 6 * 86_400_000;
+const TIMEOUT_MS = 20_000;
 
 type JobRow = {
   id: string;
@@ -13,7 +16,7 @@ type JobRow = {
   company: string | null;
   location: string | null;
 };
-type SubRow = { email: string; unsubscribe_token: string };
+type SubRow = { id: string; email: string; unsubscribe_token: string };
 
 function esc(value: string): string {
   return value
@@ -27,7 +30,8 @@ async function sendBrevoEmail(
   sender: { name: string; email: string },
   toEmail: string,
   subject: string,
-  htmlContent: string
+  htmlContent: string,
+  unsubscribeToken: string
 ): Promise<boolean> {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -37,7 +41,12 @@ async function sendBrevoEmail(
       to: [{ email: toEmail }],
       subject,
       htmlContent,
+      headers: {
+        "List-Unsubscribe": `<${SITE}/api/unsubscribe?token=${unsubscribeToken}>`,
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      },
     }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   return res.ok;
 }
@@ -69,11 +78,102 @@ style="background:#0e7490;color:#fff;padding:12px 20px;border-radius:8px;text-de
 <a href="${SITE}/api/unsubscribe?token=${token}" style="color:#999">Unsubscribe</a>.</p></div>`;
 }
 
-async function fetchJson<T>(url: string, key: string): Promise<T> {
+async function supabaseRequest(
+  url: string,
+  key: string,
+  init: RequestInit & { headers?: Record<string, string> } = {}
+): Promise<Response> {
   const res = await fetch(url, {
-    headers: { apikey: key, Authorization: `Bearer ${key}` },
+    ...init,
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      ...init.headers,
+    },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  return (await res.json()) as T;
+  if (!res.ok) {
+    throw new Error(`Supabase HTTP ${res.status}`);
+  }
+  return res;
+}
+
+function json(body: unknown, status: number): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+type Sender = { name: string; email: string };
+
+async function sendDigests(
+  env: {
+    supabaseUrl: string;
+    serviceRoleKey: string;
+    brevoApiKey: string;
+    sender: Sender;
+  },
+  jobs: JobRow[],
+  subject: string
+) {
+  const table = `${env.supabaseUrl}/rest/v1/newsletter_subscribers`;
+  const cutoff = new Date(Date.now() - RESEND_GUARD_MS).toISOString();
+  const counts = { subscribers: 0, sent: 0, failed: 0, unrecorded: 0 };
+
+  const sendOne = async (s: SubRow) => {
+    const ok = await sendBrevoEmail(
+      env.brevoApiKey,
+      env.sender,
+      s.email,
+      subject,
+      digestHtml(jobs, s.unsubscribe_token),
+      s.unsubscribe_token
+    ).catch(() => false);
+    if (!ok) {
+      counts.failed += 1;
+      return;
+    }
+    counts.sent += 1;
+    try {
+      await supabaseRequest(
+        `${table}?id=eq.${encodeURIComponent(s.id)}`,
+        env.serviceRoleKey,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({
+            last_alert_sent_at: new Date().toISOString(),
+          }),
+        }
+      );
+    } catch (error) {
+      counts.unrecorded += 1;
+      console.error(`Could not record alert for subscriber ${s.id}:`, error);
+    }
+  };
+
+  // Keyset paging: stable even though rows drop out of the filter once sent.
+  let lastId = "";
+  for (;;) {
+    const after = lastId ? `&id=gt.${encodeURIComponent(lastId)}` : "";
+    const res = await supabaseRequest(
+      `${table}?select=id,email,unsubscribe_token&unsubscribed_at=is.null&or=(last_alert_sent_at.is.null,last_alert_sent_at.lt.${cutoff})&order=id.asc&limit=${PAGE_SIZE}${after}`,
+      env.serviceRoleKey
+    );
+    const page = (await res.json()) as SubRow[];
+    counts.subscribers += page.length;
+    for (let i = 0; i < page.length; i += CHUNK) {
+      await Promise.all(page.slice(i, i + CHUNK).map(sendOne));
+    }
+    if (page.length < PAGE_SIZE) {
+      return counts;
+    }
+    lastId = page.at(-1)?.id ?? "";
+  }
 }
 
 export default async function handler(req: Request): Promise<Response> {
@@ -103,48 +203,31 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
-  const jobs = await fetchJson<JobRow[]>(
-    `${supabaseUrl}/rest/v1/jobs?select=id,title,company,location&order=created_at.desc&created_at=gte.${since}&limit=${MAX_JOBS}`,
-    serviceRoleKey
-  );
-  if (!jobs?.length) {
-    return new Response(JSON.stringify({ sent: 0, reason: "no new jobs" }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-
-  const subs = await fetchJson<SubRow[]>(
-    `${supabaseUrl}/rest/v1/newsletter_subscribers?select=email,unsubscribe_token&unsubscribed_at=is.null&limit=${MAX_RECIPIENTS}`,
-    serviceRoleKey
-  );
-  if (!subs?.length) {
-    return new Response(JSON.stringify({ sent: 0, reason: "no subscribers" }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-
-  const subject = `🎒 ${jobs.length} new travel job${jobs.length === 1 ? "" : "s"} this week`;
-  let sent = 0;
-  for (let i = 0; i < subs.length; i += CHUNK) {
-    const batch = subs.slice(i, i + CHUNK);
-    const results = await Promise.all(
-      batch.map((s) =>
-        sendBrevoEmail(
-          brevoApiKey,
-          sender,
-          s.email,
-          subject,
-          digestHtml(jobs, s.unsubscribe_token)
-        ).catch(() => false)
-      )
+  try {
+    const jobsResponse = await supabaseRequest(
+      `${supabaseUrl}/rest/v1/jobs?select=id,title,company,location&order=created_at.desc&created_at=gte.${since}&limit=${MAX_JOBS}`,
+      serviceRoleKey,
+      { headers: { Prefer: "count=exact" } }
     );
-    sent += results.filter(Boolean).length;
-  }
+    const jobs = (await jobsResponse.json()) as JobRow[];
+    if (jobs.length === 0) {
+      return json({ sent: 0, reason: "no new jobs" }, 200);
+    }
+    // "0-9/137": the total ignores the limit on the listed jobs.
+    const total =
+      Number(jobsResponse.headers.get("content-range")?.split("/")[1]) ||
+      jobs.length;
+    const subject = `🎒 ${total} new travel job${total === 1 ? "" : "s"} this week`;
 
-  return new Response(
-    JSON.stringify({ sent, jobs: jobs.length, subscribers: subs.length }),
-    { status: 200, headers: { "Content-Type": "application/json" } }
-  );
+    const counts = await sendDigests(
+      { supabaseUrl, serviceRoleKey, brevoApiKey, sender },
+      jobs,
+      subject
+    );
+    console.log("Job alert run:", JSON.stringify({ jobs: total, ...counts }));
+    return json({ jobs: total, ...counts }, counts.unrecorded ? 500 : 200);
+  } catch (error) {
+    console.error("Job alert run failed:", error);
+    return json({ error: "Job alert run failed" }, 500);
+  }
 }

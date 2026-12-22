@@ -1,9 +1,10 @@
 import { importJobs, validateEnv } from "../shared/job-importer.ts";
+import { reportResults } from "../shared/results.ts";
 import { fetchAdzunaJobs } from "./api/adzuna.ts";
 import { fetchRemoteOKJobs } from "./api/remoteok.ts";
 import { GenericJobScraper } from "./scraper.ts";
 import { SITES } from "./sites.ts";
-import type { ImportResult } from "./types.ts";
+import type { SourceBatch, SourceResult } from "./types.ts";
 
 function parseArgs(): { maxJobs: number; dryRun: boolean; sites: string[] } {
   const args = process.argv.slice(2);
@@ -47,53 +48,42 @@ Environment Variables:
   return { maxJobs, dryRun, sites };
 }
 
-async function runSite(
-  siteSource: string,
-  maxJobs: number,
-  dryRun: boolean
-): Promise<ImportResult> {
-  const config = SITES.find((s) => s.source === siteSource);
-  if (!config) {
-    return {
-      source: siteSource,
-      success: false,
-      totalScraped: 0,
-      newJobs: 0,
-      skippedJobs: 0,
-      errors: [`Unknown site: ${siteSource}`],
-    };
-  }
-
-  console.log(`\n${"═".repeat(50)}`);
-  console.log(`🌍 ${config.name}`);
-  console.log(`${"═".repeat(50)}`);
-
+async function scrapeSite(
+  config: (typeof SITES)[number],
+  maxJobs: number
+): Promise<SourceBatch> {
   const scraper = new GenericJobScraper(config);
-  let scrapedJobs: Awaited<ReturnType<typeof scraper.scrapeAll>> = [];
-
   try {
     await scraper.init();
-    scrapedJobs = await scraper.scrapeAll(maxJobs);
+    return await scraper.scrapeAll(maxJobs);
   } finally {
     await scraper.close();
   }
+}
 
-  if (scrapedJobs.length === 0) {
-    console.log(`⚠️  No jobs scraped from ${config.name}`);
+/** One source failing must not stop the others. */
+async function runSource(
+  source: string,
+  name: string,
+  fetchBatch: () => Promise<SourceBatch>,
+  dryRun: boolean
+): Promise<SourceResult> {
+  console.log(`\n${"═".repeat(50)}\n${name}\n${"═".repeat(50)}`);
+  try {
+    return await importJobs(await fetchBatch(), dryRun);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`❌ ${name}: ${message}`);
     return {
-      source: config.source,
-      success: true,
-      totalScraped: 0,
-      newJobs: 0,
-      skippedJobs: 0,
-      errors: [],
+      source,
+      fetched: 0,
+      imported: 0,
+      refreshed: 0,
+      skipped: 0,
+      failed: 0,
+      errors: [message],
     };
   }
-
-  console.log(
-    `\n📥 Importing ${scrapedJobs.length} jobs from ${config.name}...\n`
-  );
-  return importJobs(scrapedJobs, config.source, dryRun);
 }
 
 async function main() {
@@ -120,59 +110,44 @@ async function main() {
   console.log(`Sites:    ${sitesToRun.map((s) => s.name).join(", ")}`);
   console.log(`Max/site: ${maxJobs}`);
 
-  const results: ImportResult[] = [];
+  const results: SourceResult[] = [];
 
   for (const site of sitesToRun) {
-    const result = await runSite(site.source, maxJobs, dryRun);
-    results.push(result);
+    results.push(
+      await runSource(
+        site.source,
+        site.name,
+        () => scrapeSite(site, maxJobs),
+        dryRun
+      )
+    );
   }
 
   // API sources (no browser needed)
   const skipSites = sites.length > 0;
   if (!skipSites || sites.includes("adzuna")) {
-    console.log(`\n${"═".repeat(50)}`);
-    console.log("🌐 Adzuna API");
-    console.log("═".repeat(50));
-    const adzunaJobs = await fetchAdzunaJobs(maxJobs);
-    results.push(await importJobs(adzunaJobs, "adzuna", dryRun));
+    results.push(
+      await runSource(
+        "adzuna",
+        "Adzuna API",
+        () => fetchAdzunaJobs(maxJobs),
+        dryRun
+      )
+    );
   }
 
   if (!skipSites || sites.includes("remoteok")) {
-    console.log(`\n${"═".repeat(50)}`);
-    console.log("💻 RemoteOK API");
-    console.log("═".repeat(50));
-    const remoteOKJobs = await fetchRemoteOKJobs();
-    results.push(await importJobs(remoteOKJobs, "remoteok", dryRun));
-  }
-
-  // Summary
-  console.log(`\n${"═".repeat(50)}`);
-  console.log("📊 Summary");
-  console.log("═".repeat(50));
-
-  let totalNew = 0;
-  let totalSkipped = 0;
-  let totalErrors = 0;
-  let overallSuccess = true;
-
-  for (const r of results) {
-    console.log(
-      `  ${r.success ? "✅" : "❌"} ${r.source}: scraped=${r.totalScraped} new=${r.newJobs} skipped=${r.skippedJobs} errors=${r.errors.length}`
+    results.push(
+      await runSource(
+        "remoteok",
+        "RemoteOK API",
+        () => fetchRemoteOKJobs(),
+        dryRun
+      )
     );
-    totalNew += r.newJobs;
-    totalSkipped += r.skippedJobs;
-    totalErrors += r.errors.length;
-    if (!r.success) {
-      overallSuccess = false;
-    }
   }
 
-  console.log(`\n  Total new jobs: ${totalNew}`);
-  console.log(`  Total skipped:  ${totalSkipped}`);
-  console.log(`  Total errors:   ${totalErrors}`);
-  console.log("═".repeat(50));
-
-  process.exit(overallSuccess ? 0 : 1);
+  process.exit(reportResults(results));
 }
 
 main().catch((err) => {

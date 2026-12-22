@@ -8,53 +8,62 @@ type CreateContactSubmission = {
   message: string;
 };
 
+/**
+ * Fire-and-forget email notification (non-fatal): the submission is already
+ * stored. The endpoint only accepts signed-in callers.
+ */
+async function notifyByEmail(submissionId: string): Promise<void> {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (!session) {
+    return;
+  }
+  await fetch("/api/send-email", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.access_token}`,
+    },
+    body: JSON.stringify({ type: "contact", submissionId }),
+  });
+}
+
 export const ContactService = {
   /**
    * Submit a contact form to the database
    */
-  async submitContactForm(data: CreateContactSubmission): Promise<string> {
+  async submitContactForm(data: CreateContactSubmission): Promise<void> {
     // Get current user if authenticated (optional)
     const {
       data: { user },
     } = await supabase.auth.getUser();
 
+    // The id is chosen here because guests cannot read the row back.
+    const id = crypto.randomUUID();
     const submission: TablesInsert<"contact_submissions"> = {
+      id,
       name: data.name,
       email: data.email,
       subject: data.subject,
       message: data.message,
-      user_id: user?.id ?? null,
-      status: "new",
+      ...(user ? { user_id: user.id } : {}),
     };
 
-    const { data: result, error } = await supabase
+    // No `.select()`: there is no SELECT policy for guests. `status` is left to
+    // its database default.
+    const { error } = await supabase
       .from("contact_submissions")
-      .insert(submission)
-      .select("id")
-      .single();
+      .insert(submission);
 
     if (error) {
       throw new Error(`Failed to submit contact form: ${error.message}`);
     }
 
-    // Fire-and-forget email notification (non-fatal).
-    // A 429 response from the server-side rate limiter is handled silently here —
-    // the contact form submission already succeeded in Supabase, so the email
-    // notification failure is non-fatal from the user's perspective.
-    void fetch("/api/send-email", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "contact",
-        name: data.name,
-        email: data.email,
-        subject: data.subject,
-        message: data.message,
-      }),
-    }).catch((err: unknown) => {
-      console.warn("Contact email notification failed:", err);
-    });
-
-    return result.id;
+    if (user) {
+      void notifyByEmail(id).catch((err: unknown) => {
+        console.warn("Contact email notification failed:", err);
+      });
+    }
   },
 };

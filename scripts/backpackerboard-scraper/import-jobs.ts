@@ -17,7 +17,8 @@ import {
   importJobs as importJobsShared,
   validateEnv,
 } from "../shared/job-importer.ts";
-import type { ImportResult } from "../shared/types.ts";
+import { reportResults } from "../shared/results.ts";
+import type { SourceResult } from "../shared/types.ts";
 import { BackpackerBoardScraper } from "./scraper.ts";
 
 validateEnv();
@@ -28,74 +29,25 @@ validateEnv();
 async function importJobs(options: {
   maxJobs?: number;
   dryRun?: boolean;
-}): Promise<ImportResult> {
+}): Promise<SourceResult> {
   const { maxJobs = 50, dryRun = false } = options;
 
   console.log("\n🚀 BackpackerBoard Job Import");
-  console.log("═══════════════════════════════════════════");
   console.log(
     `Mode: ${dryRun ? "DRY RUN (no changes will be made)" : "LIVE IMPORT"}`
   );
-  console.log(`Max jobs: ${maxJobs}`);
-  console.log("═══════════════════════════════════════════\n");
-
-  const result: ImportResult = {
-    source: "backpackerboard",
-    success: true,
-    totalScraped: 0,
-    newJobs: 0,
-    skippedJobs: 0,
-    errors: [],
-  };
+  console.log(`Max jobs: ${maxJobs}\n`);
 
   const scraper = new BackpackerBoardScraper();
 
   try {
-    // Initialize and scrape
     await scraper.init();
-    const jobs = await scraper.scrapeAllJobs(maxJobs);
-
+    const batch = await scraper.scrapeAllJobs(maxJobs);
     console.log("\n📥 Processing scraped jobs...\n");
-
-    const importResult = await importJobsShared(
-      jobs,
-      "backpackerboard",
-      dryRun
-    );
-    result.totalScraped = importResult.totalScraped;
-    result.newJobs = importResult.newJobs;
-    result.skippedJobs = importResult.skippedJobs;
-    result.errors = importResult.errors;
-    result.success = importResult.success;
-  } catch (error) {
-    result.success = false;
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    result.errors.push(`Fatal error: ${errorMessage}`);
-    console.error("\n❌ Fatal error during import:", error);
+    return await importJobsShared(batch, dryRun);
   } finally {
     await scraper.close();
   }
-
-  // Print summary
-  console.log("\n═══════════════════════════════════════════");
-  console.log("📊 Import Summary");
-  console.log("═══════════════════════════════════════════");
-  console.log(`Total scraped:  ${result.totalScraped}`);
-  console.log(`New jobs:       ${result.newJobs}`);
-  console.log(`Skipped:        ${result.skippedJobs}`);
-  console.log(`Errors:         ${result.errors.length}`);
-  console.log(`Success:        ${result.success ? "✅" : "❌"}`);
-
-  if (result.errors.length > 0) {
-    console.log("\nErrors:");
-    for (const err of result.errors) {
-      console.log(`  - ${err}`);
-    }
-  }
-
-  console.log("═══════════════════════════════════════════\n");
-
-  return result;
 }
 
 // CLI argument parsing
@@ -149,7 +101,7 @@ if (isMainModule) {
 
   importJobs({ maxJobs, dryRun })
     .then((result) => {
-      process.exit(result.success ? 0 : 1);
+      process.exit(reportResults([result]));
     })
     .catch((error) => {
       console.error("Unhandled error:", error);

@@ -13,6 +13,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
+import { fetchWithTimeout } from "../shared/http.ts";
 
 const SITE_URL = (
   process.env.SITE_URL ?? "https://www.backpackerportal.com"
@@ -241,13 +242,14 @@ async function main() {
   if (url && key) {
     const supabase = createClient(url, key, {
       auth: { autoRefreshToken: false, persistSession: false },
+      global: { fetch: fetchWithTimeout },
     });
 
     const [jobs, listings, logs, plans] = await Promise.all([
       fetchAll(supabase, "jobs", (q) =>
         q.or(`valid_until.is.null,valid_until.gte.${today}`)
       ),
-      fetchAll(supabase, "listings", (q) => q.neq("status", "deleted")),
+      fetchAll(supabase, "listings", (q) => q.eq("status", "for_sale")),
       fetchAll(supabase, "travel_logs", (q) => q.eq("visibility", "PUBLIC")),
       fetchAll(supabase, "travel_plans", (q) => q.eq("visibility", "PUBLIC")),
     ]);

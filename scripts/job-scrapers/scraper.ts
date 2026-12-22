@@ -1,18 +1,22 @@
 import type { Browser, Page } from "playwright";
 import { createBrowser } from "../shared/browser-utils.ts";
+import { isBlocked } from "../shared/http.ts";
 import {
   cleanJobText,
-  detectCategory,
   detectDuration,
   detectEmploymentType,
   extractTags,
   hasAccommodation,
   makeExternalId,
   parseSalary,
+  pickFullTitle,
   randomDelay,
 } from "../shared/parsing-utils.ts";
-import type { ScrapedJob } from "../shared/types.ts";
+import { detectCategory } from "../shared/relevance.ts";
+import type { ScrapedJob, SourceBatch } from "../shared/types.ts";
 import type { SiteConfig } from "./types.ts";
+
+export class BlockedError extends Error {}
 
 export class GenericJobScraper {
   private browser: Browser | null = null;
@@ -81,6 +85,26 @@ export class GenericJobScraper {
     return found;
   }
 
+  /** Open a page; a refusal or bot challenge ends the whole source. */
+  private async open(url: string, timeout: number): Promise<void> {
+    if (!this.page) {
+      throw new Error("Browser not initialized");
+    }
+    const response = await this.page.goto(url, {
+      waitUntil: "domcontentloaded",
+      timeout,
+    });
+    const status = response?.status() ?? 0;
+    if (isBlocked(status, await this.page.title())) {
+      throw new BlockedError(
+        `blocked by source (HTTP ${status}) at ${url}; source skipped`
+      );
+    }
+    if (status >= 400) {
+      throw new Error(`HTTP ${status}`);
+    }
+  }
+
   async getJobUrls(): Promise<string[]> {
     if (!this.page) {
       throw new Error("Browser not initialized");
@@ -94,21 +118,7 @@ export class GenericJobScraper {
 
     for (const pageUrl of pagesToVisit) {
       console.log(`📍 [${this.config.name}] Navigating to ${pageUrl}`);
-      await this.page.goto(pageUrl, {
-        waitUntil: "domcontentloaded",
-        timeout: 60_000,
-      });
-
-      // Wait for Cloudflare if needed
-      try {
-        await this.page.waitForSelector(
-          'body:not(:has-text("Just a moment"))',
-          { timeout: 30_000 }
-        );
-      } catch {
-        console.log(`⏳ [${this.config.name}] Waiting for challenge...`);
-        await this.page.waitForTimeout(10_000);
-      }
+      await this.open(pageUrl, 60_000);
       await randomDelay(2000, 4000);
 
       const urls = await this.collectUrlsFromPage();
@@ -152,20 +162,17 @@ export class GenericJobScraper {
     return filtered;
   }
 
+  /** `null` when the page has no usable title; throws on errors. */
   async scrapeJobPage(url: string): Promise<ScrapedJob | null> {
     if (!this.page) {
       throw new Error("Browser not initialized");
     }
 
-    try {
-      console.log(`  📄 Scraping: ${url}`);
-      await this.page.goto(url, {
-        waitUntil: "domcontentloaded",
-        timeout: 30_000,
-      });
-      await randomDelay(800, 1800);
+    console.log(`  📄 Scraping: ${url}`);
+    await this.open(url, 30_000);
+    await randomDelay(800, 1800);
 
-      const jobData = (await this.page.evaluate(`
+    const jobData = (await this.page.evaluate(`
         (function() {
           // Remove non-content nodes so text extraction never captures cookie
           // banners, navigation, language switchers or tracking scripts.
@@ -192,16 +199,16 @@ export class GenericJobScraper {
 
           var title = "", company = "", location = "", description = "", salaryText = "", postedDate = "";
 
+          var metaTitle = document.querySelector('meta[property="og:title"]');
+          var ogTitle = metaTitle ? metaTitle.getAttribute("content") || "" : "";
+
           // Title: try headings then meta
           var titleSelectors = ["h1", ".job-title", ".position-title", '[itemprop="title"]', "h2.title", ".listing-title"];
           for (var i = 0; i < titleSelectors.length; i++) {
             var t = getText(titleSelectors[i]);
             if (t && t.length > 2 && t.length < 250) { title = t; break; }
           }
-          if (!title) {
-            var metaTitle = document.querySelector('meta[property="og:title"]');
-            if (metaTitle) title = (metaTitle.getAttribute("content") || "").replace(/\\s*[-|].*$/, "").trim();
-          }
+          if (!title) title = ogTitle.replace(/\\s+[-|]\\s+[^-|]*$/, "").trim();
 
           // Company + Location: scan definition lists, tables, and labelled spans
           var labelMap = {
@@ -260,75 +267,93 @@ export class GenericJobScraper {
           }
           description = description.replace(/\\s{3,}/g, "\\n\\n").replace(/\\n{4,}/g, "\\n\\n").trim();
 
-          return { title, company, location, description, salaryText, postedDate, pageText: document.body.textContent || "" };
+          return { title, titleCandidates: [ogTitle, document.title], company, location, description, salaryText, postedDate };
         })()
       `)) as {
-        title: string;
-        company: string;
-        location: string;
-        description: string;
-        salaryText: string;
-        postedDate: string;
-        pageText: string;
-      };
+      title: string;
+      titleCandidates: string[];
+      company: string;
+      location: string;
+      description: string;
+      salaryText: string;
+      postedDate: string;
+    };
 
-      if (!jobData.title) {
-        console.log(`  ⚠️  No title found at ${url}`);
-        return null;
-      }
-
-      const description = cleanJobText(jobData.description, jobData.title);
-      const salarySource = jobData.salaryText || jobData.pageText;
-      const salary = parseSalary(salarySource, this.config.defaultCurrency);
-      const combinedText = `${jobData.title} ${description}`;
-
-      return {
-        externalId: makeExternalId(
-          url,
-          jobData.title,
-          this.config.idRegex,
-          this.config.idPrefix
-        ),
-        title: jobData.title,
-        company: jobData.company || "Unknown",
-        location: jobData.location || this.config.defaultLocation,
-        description:
-          description || `Job at ${jobData.company}: ${jobData.title}`,
-        salaryText: salary.rawText,
-        salaryAmount: salary.amount,
-        salaryCurrency: salary.currency,
-        salaryFrequency: salary.frequency,
-        category: detectCategory(combinedText),
-        duration: detectDuration(combinedText),
-        employmentType: detectEmploymentType(combinedText),
-        accommodation: hasAccommodation(description || jobData.pageText),
-        sourceUrl: url,
-        postedDate: jobData.postedDate || null,
-        tags: extractTags(jobData.title, description),
-      };
-    } catch (err) {
-      console.error(`  ❌ Error scraping ${url}:`, err);
+    if (!jobData.title) {
+      console.log(`  ⚠️  No title found at ${url}`);
       return null;
     }
+
+    const title = pickFullTitle(jobData.title, jobData.titleCandidates);
+    const description = cleanJobText(jobData.description, title);
+    // Only the salary field: numbers elsewhere on the page are not pay.
+    const salary = parseSalary(jobData.salaryText, this.config.defaultCurrency);
+    const combinedText = `${title} ${description}`;
+
+    return {
+      externalId: makeExternalId(
+        url,
+        title,
+        this.config.idRegex,
+        this.config.idPrefix
+      ),
+      title,
+      company: jobData.company,
+      location: jobData.location || this.config.defaultLocation,
+      description:
+        description || [title, jobData.company].filter(Boolean).join(", "),
+      salaryText: salary.rawText,
+      salaryAmount: salary.amount,
+      salaryCurrency: salary.currency,
+      salaryFrequency: salary.frequency,
+      category: detectCategory(title, description),
+      duration: detectDuration(combinedText),
+      employmentType: detectEmploymentType(combinedText),
+      accommodation: hasAccommodation(description),
+      sourceUrl: url,
+      postedDate: jobData.postedDate || null,
+      tags: extractTags(title, description),
+    };
   }
 
-  async scrapeAll(maxJobs = 50): Promise<ScrapedJob[]> {
-    const jobs: ScrapedJob[] = [];
+  async scrapeAll(maxJobs = 50): Promise<SourceBatch> {
+    const batch: SourceBatch = {
+      source: this.config.source,
+      jobs: [],
+      fetched: 0,
+      skipped: 0,
+      errors: [],
+    };
     try {
       const urls = (await this.getJobUrls()).slice(0, maxJobs);
+      batch.fetched = urls.length;
       console.log(
         `\n📥 [${this.config.name}] Scraping ${urls.length} jobs...\n`
       );
       for (const url of urls) {
-        const job = await this.scrapeJobPage(url);
-        if (job) {
-          jobs.push(job);
+        try {
+          const job = await this.scrapeJobPage(url);
+          if (job) {
+            batch.jobs.push(job);
+          } else {
+            console.log(`  ⚠️  No title found at ${url}`);
+            batch.skipped += 1;
+          }
+        } catch (error) {
+          if (error instanceof BlockedError) {
+            throw error;
+          }
+          batch.errors.push(
+            `${url}: ${error instanceof Error ? error.message : String(error)}`
+          );
         }
         await randomDelay(1500, 3000);
       }
-    } catch (err) {
-      console.error(`❌ [${this.config.name}] Fatal scraping error:`, err);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      batch.errors.push(message);
+      console.error(`❌ [${this.config.name}] ${message}`);
     }
-    return jobs;
+    return batch;
   }
 }
