@@ -147,36 +147,37 @@ describe("Sanitization Utils", () => {
   });
 
   describe("sanitizeUrl", () => {
-    it("returns valid http URL unchanged", () => {
-      expect(sanitizeUrl("https://example.com")).toBe("https://example.com");
+    it("normalizes valid HTTP and HTTPS URLs", () => {
+      expect(sanitizeUrl("https://example.com")).toBe("https://example.com/");
+      expect(sanitizeUrl("http://example.com/path")).toBe("http://example.com/path");
     });
 
-    it("prepends https:// to javascript: protocol URLs", () => {
-      // Note: sanitizeUrl adds https:// prefix first, then only strips protocols at start
-      // Since "javascript:" is no longer at start after https:// is added, it remains
-      // This documents the current behavior - may need security review
-      const result = sanitizeUrl("javascript:alert(1)");
-      expect(result).toBe("https://javascript:alert(1)");
+    it("adds HTTPS to a valid URL without a scheme", () => {
+      expect(sanitizeUrl("example.com")).toBe("https://example.com/");
+      expect(sanitizeUrl("example.com/path?q=1")).toBe("https://example.com/path?q=1");
     });
 
-    it("prepends https:// to data: protocol URLs and removes script", () => {
-      // Script tags are removed, but data: protocol remains after https:// prefix
-      const result = sanitizeUrl("data:text/html,<script>alert(1)</script>");
-      expect(result).toBe("https://data:text/html,");
+    it("rejects empty and whitespace-only input", () => {
+      expect(sanitizeUrl("")).toBe("");
+      expect(sanitizeUrl("   ")).toBe("");
     });
 
-    it("adds https:// prefix to empty string", () => {
-      expect(sanitizeUrl("")).toBe("https://");
+    it("rejects dangerous and unsupported schemes", () => {
+      expect(sanitizeUrl("javascript:alert(1)")).toBe("");
+      expect(sanitizeUrl("data:text/html,<script>alert(1)</script>")).toBe("");
+      expect(sanitizeUrl("vbscript:msgbox(1)")).toBe("");
+      expect(sanitizeUrl("file:///etc/passwd")).toBe("");
     });
 
-    it("trims whitespace", () => {
-      expect(sanitizeUrl("  https://example.com  ")).toBe(
-        "https://example.com"
-      );
+    it("rejects protocol-relative URLs, credentials and malformed URLs", () => {
+      expect(sanitizeUrl("//example.com/path")).toBe("");
+      expect(sanitizeUrl("https://user:pass@example.com")).toBe("");
+      expect(sanitizeUrl("https://")).toBe("");
+      expect(sanitizeUrl("https://example.com:invalid")).toBe("");
     });
 
-    it("adds https:// to URLs without protocol", () => {
-      expect(sanitizeUrl("example.com")).toBe("https://example.com");
+    it("trims surrounding whitespace", () => {
+      expect(sanitizeUrl("  https://example.com  ")).toBe("https://example.com/");
     });
   });
 
