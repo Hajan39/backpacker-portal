@@ -50,6 +50,8 @@ export async function jobExists(
   return !!data;
 }
 
+const HTTP_URL = /^https?:\/\//i;
+
 export async function createJob(
   supabase: ReturnType<typeof createSupabaseClient>,
   job: ScrapedJob,
@@ -72,6 +74,7 @@ export async function createJob(
       salary_currency: job.salaryCurrency,
       salary_frequency: job.salaryFrequency,
       tags: job.tags,
+      apply_url: HTTP_URL.test(job.sourceUrl ?? "") ? job.sourceUrl : null,
     })
     .select("id")
     .single();

@@ -13,6 +13,7 @@
       "!**/*.spec.tsx",
       "!**/test",
       "!node_modules",
+      "!.claude",
       "!dist",
       "!coverage",
       "!playwright-report",

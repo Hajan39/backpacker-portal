@@ -595,6 +595,7 @@ export type Database = {
       jobs: {
         Row: {
           accommodation: boolean | null;
+          apply_url: string | null;
           author_id: string;
           category: string;
           company: string;
@@ -617,6 +618,7 @@ export type Database = {
         };
         Insert: {
           accommodation?: boolean | null;
+          apply_url?: string | null;
           author_id: string;
           category: string;
           company: string;
@@ -639,6 +641,7 @@ export type Database = {
         };
         Update: {
           accommodation?: boolean | null;
+          apply_url?: string | null;
           author_id?: string;
           category?: string;
           company?: string;

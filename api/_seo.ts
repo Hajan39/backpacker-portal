@@ -37,7 +37,7 @@ export const TYPE_CONFIG: Record<
   job: {
     table: "jobs",
     select:
-      "title,company,location,description,category,employment_type,duration,salary_amount,salary_currency,salary_frequency,created_at,valid_until",
+      "title,company,location,description,category,employment_type,duration,salary_amount,salary_currency,salary_frequency,created_at,valid_until,apply_url",
     path: "/marketplace/jobs",
   },
   listing: {
@@ -170,6 +170,7 @@ function jobJsonLd(
 }
 
 const TAG_REGEX = /<[^>]+>/g;
+const HTTP_URL = /^https?:\/\//i;
 const PARAGRAPH_SPLIT = /\n\s*\n|\r\n\s*\r\n/;
 const ROOT_REGEX = /<div id="root"><\/div>/;
 
@@ -257,7 +258,12 @@ export function buildMeta(
         ],
         text: rawDescription,
         links: [
-          [canonical, "View and apply on Backpacker Portal"],
+          ...(HTTP_URL.test((entity.apply_url as string) ?? "")
+            ? ([
+                [entity.apply_url as string, "Apply on the employer's site"],
+              ] as [string, string][])
+            : []),
+          [canonical, "View on Backpacker Portal"],
           [`${SITE}/marketplace/jobs`, "Browse all travel jobs"],
         ],
       }),

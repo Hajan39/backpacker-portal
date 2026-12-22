@@ -34,3 +34,4 @@ api/.env
 
 # Claude Code
 .claude/
+.claude/worktrees/
