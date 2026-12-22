@@ -168,7 +168,7 @@ describe("handler", () => {
       expect(html).toContain(
         `<link rel="canonical" href="https://www.backpackerportal.com/guides/${slug}">`
       );
-      expect(html).toContain("Checked on 22 December 2026");
+      expect(html).toContain("Updated 22 December 2026");
       const [article, , faqPage] = jsonLd(html);
       expect(article.dateModified).toBe(guide.updated);
       for (const q of faqPage.mainEntity) {

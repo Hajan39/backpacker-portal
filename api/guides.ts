@@ -129,15 +129,15 @@ function blockHtml(block: Block, order: SourceId[]): string {
 }
 
 const STYLE = `*{box-sizing:border-box}
-body{margin:0;background:#f8f8f6;color:#1f2933;font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
-a{color:#1e3a5f;text-underline-offset:2px}
-header{background:#1e3a5f}
+body{margin:0;background:#f8fafc;color:#0f172a;font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
+a{color:#1e3a8a;text-underline-offset:2px}
+header{background:#fff;border-bottom:1px solid #e2e8f0}
 header nav,main,footer div{max-width:46rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
 header nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding-top:.85rem;padding-bottom:.85rem}
-header a{color:#fff;text-decoration:none;font-weight:600}
-header a.brand{margin-right:auto;font-family:Lora,Georgia,serif}
+header a{color:#1e3a8a;text-decoration:none;font-weight:600}
+header a.brand{margin-right:auto}
 main{padding-top:1.75rem;padding-bottom:3rem}
-h1,h2,h3{font-family:Lora,Georgia,"Times New Roman",serif;color:#1e3a5f;line-height:1.25}
+h1,h2,h3{font-family:Lora,Georgia,"Times New Roman",serif;color:#1e3a8a;line-height:1.25}
 h1{font-size:clamp(1.75rem,6vw,2.4rem);margin:.5rem 0 1rem}
 h2{font-size:1.45rem;margin:2.5rem 0 .75rem;padding-top:1.25rem;border-top:1px solid #dfe3e8}
 h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
@@ -146,14 +146,14 @@ ul,ol{padding-left:1.3rem}
 li{margin-bottom:.4rem}
 .crumbs,.meta,.src{font-size:.875rem;color:#5b6775}
 .src{margin-top:-.5rem}
-.answer{background:#fff;border-left:4px solid #1e3a5f;border-radius:0 8px 8px 0;padding:1rem 1.25rem .1rem;margin:1.25rem 0}
+.answer{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:1rem 1.25rem .1rem;margin:1.25rem 0}
 .toc{background:#fff;border:1px solid #dfe3e8;border-radius:8px;padding:.9rem 1.25rem;font-size:.95rem}
 .toc ul{list-style:none;padding:0;margin:.25rem 0 0;columns:14rem}
 .toc li{margin:0;padding:.15rem 0;break-inside:avoid}
 .scroll{overflow-x:auto;margin:0 0 1rem}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:.95rem;line-height:1.45}
 th,td{border:1px solid #dfe3e8;padding:.5rem .65rem;text-align:left;vertical-align:top}
-thead th{background:#eaeff5;color:#1e3a5f}
+thead th{background:#eaeff5;color:#1e3a8a}
 tbody th{font-weight:600}
 sup.ref{font-size:.7rem;margin-left:.15rem;line-height:0}
 sup.ref a{padding:0 .1rem}
@@ -278,8 +278,8 @@ export function renderGuideHtml(guide: Guide): string {
     )
     .join("");
   const sourcesHtml = order.length
-    ? `<p>Checked on ${CHECKED_ON_LABEL} against these pages.</p><ol>${sources}</ol>`
-    : `<p>Checked on ${CHECKED_ON_LABEL}. This guide is practical advice and quotes no official figures.</p>`;
+    ? `<p>Figures were collected from these official sources on ${CHECKED_ON_LABEL}. Rules and fees change, so confirm them on the linked page before you apply or pay.</p><ol>${sources}</ol>`
+    : "<p>This guide is practical advice and quotes no official figures.</p>";
 
   const organization = {
     "@type": "Organization",
@@ -321,7 +321,7 @@ export function renderGuideHtml(guide: Guide): string {
   const body = `<article>
 <p class="crumbs"><a href="/guides">Guides</a> / ${escapeHtml(guide.title)}</p>
 <h1>${escapeHtml(guide.title)}</h1>
-<p class="meta">Checked on ${CHECKED_ON_LABEL} · <a href="#sources">Sources</a></p>
+<p class="meta">Updated ${CHECKED_ON_LABEL} · <a href="#sources">Sources</a></p>
 <div class="answer">${guide.answer.map((b) => blockHtml(b, order)).join("")}</div>
 <nav class="toc" aria-label="Contents"><strong>On this page</strong><ul>${toc}</ul></nav>
 ${sections}
@@ -396,7 +396,7 @@ export function renderGuideMarkdown(guide: Guide): string {
   const order = guideSources(guide);
   const parts = [
     `# ${guide.title}`,
-    `Checked on ${CHECKED_ON_LABEL}. Canonical: ${SITE}/guides/${guide.slug}`,
+    `Updated ${CHECKED_ON_LABEL}. Canonical: ${SITE}/guides/${guide.slug}`,
     ...guide.answer.map((b) => blockMarkdown(b, order)),
     ...guide.sections.flatMap((s) => [
       `## ${s.heading}`,

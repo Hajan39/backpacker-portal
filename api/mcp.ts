@@ -5,6 +5,8 @@
  *
  *   https://www.backpackerportal.com/mcp
  */
+
+import { findGuide, guideSummaries } from "./_guides.js";
 import {
   CATEGORIES,
   countryCode,
@@ -19,6 +21,7 @@ import {
   SITE,
 } from "./_jobs.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
+import { renderGuideMarkdown } from "./guides.js";
 
 export const config = {
   runtime: "edge",
@@ -106,6 +109,20 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {},
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+  {
+    name: "travel_work_guides",
+    title: "Working-holiday guides",
+    description:
+      "Guides with official sources: working-holiday visas (Australia, New Zealand, Canada, UK, Ireland, Japan), first seasonal job, ski season jobs, job scams. Without a slug it lists them; with a slug it returns the full guide.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", enum: guideSummaries.map((g) => g.slug) },
+      },
       additionalProperties: false,
     },
     annotations: READ_ONLY,
@@ -237,10 +254,35 @@ async function jobOverview() {
   );
 }
 
+function guides(args: Json) {
+  const slug = text(args.slug, "slug");
+  if (!slug) {
+    return Promise.resolve(
+      result(
+        guideSummaries
+          .map((g) => `- [${g.title}](${g.url}) (${g.slug}): ${g.summary}`)
+          .join("\n"),
+        { guides: guideSummaries }
+      )
+    );
+  }
+  const guide = findGuide(slug);
+  if (!guide) {
+    throw new ParamsError(
+      `slug must be one of: ${guideSummaries.map((g) => g.slug).join(", ")}`
+    );
+  }
+  const markdown = renderGuideMarkdown(guide);
+  return Promise.resolve(
+    result(markdown, { slug, url: `${SITE}/guides/${slug}`, markdown })
+  );
+}
+
 const HANDLERS: Record<string, (args: Json) => Promise<unknown>> = {
   search_jobs: searchJobs,
   get_job: getJob,
   job_overview: jobOverview,
+  travel_work_guides: guides,
 };
 
 const respond = (body: unknown, status = 200, headers = {}): Response =>

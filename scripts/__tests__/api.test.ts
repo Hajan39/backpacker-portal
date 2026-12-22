@@ -133,6 +133,16 @@ describe("unsubscribe", () => {
   });
 });
 
+const alertJob = (title: string, country: string) => ({
+  id: JOB,
+  title,
+  company: null,
+  location: "",
+  description: "",
+  country,
+  perks: [],
+});
+
 describe("send-job-alerts", () => {
   const request = () =>
     new Request("https://site.test/api/send-job-alerts", {
@@ -152,10 +162,7 @@ describe("send-job-alerts", () => {
     });
     stubFetch((url, init) => {
       if (url.includes("/jobs?")) {
-        return new Response(
-          JSON.stringify([{ id: JOB, title: "Picker", company: null }]),
-          { headers: { "content-range": "0-0/42" } }
-        );
+        return reply([alertJob("Picker", "NZ"), alertJob("Barista", "AU")]);
       }
       if (url.includes("newsletter_subscribers?select")) {
         const second = url.includes("id=gt.");
@@ -168,18 +175,49 @@ describe("send-job-alerts", () => {
     });
     const res = await sendAlerts(request());
     expect(await res.json()).toEqual({
-      jobs: 42,
+      jobs: 2,
       subscribers: 101,
       sent: 101,
       failed: 0,
       unrecorded: 0,
+      nothingNew: 0,
     });
     const mail = calls.find((c) => c.url.includes("brevo"));
     const body = JSON.parse(String(mail?.init?.body));
-    expect(body.subject).toContain("42 new travel jobs");
+    expect(body.subject).toBe("2 new jobs this week");
     expect(body.headers["List-Unsubscribe-Post"]).toBe(
       "List-Unsubscribe=One-Click"
     );
     expect(calls.filter((c) => c.init?.method === "PATCH")).toHaveLength(101);
+  });
+
+  it("sends only jobs matching the saved search, or nothing", async () => {
+    const subscriber = (id: string, filters: unknown) => ({
+      id,
+      email: `${id}@example.com`,
+      unsubscribe_token: id,
+      filters,
+    });
+    stubFetch((url) => {
+      if (url.includes("/jobs?")) {
+        return reply([alertJob("Picker", "NZ"), alertJob("Barista", "AU")]);
+      }
+      if (url.includes("newsletter_subscribers?select")) {
+        return reply([
+          subscriber("a", { country: "AU", q: "barista" }),
+          subscriber("b", { country: "CA" }),
+        ]);
+      }
+      return reply({});
+    });
+    const res = await sendAlerts(request());
+    expect(await res.json()).toMatchObject({ sent: 1, nothingNew: 1 });
+    const mails = calls.filter((c) => c.url.includes("brevo"));
+    expect(mails).toHaveLength(1);
+    const body = JSON.parse(String(mails[0].init?.body));
+    expect(body.subject).toBe("1 new job this week: barista · Australia");
+    expect(body.htmlContent).toContain("Barista");
+    expect(body.htmlContent).not.toContain("Picker");
+    expect(body.htmlContent).toContain("country=AU&amp;q=barista&amp;utm_");
   });
 });

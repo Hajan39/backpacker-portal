@@ -180,29 +180,18 @@ const LANDING_JOB_CATEGORIES = [
 const LANDING_COUNTRIES = [
   "new-zealand",
   "australia",
-  "thailand",
-  "spain",
   "canada",
   "united-kingdom",
-  "portugal",
-  "indonesia",
-  "japan",
-  "vietnam",
-  "mexico",
-  "greece",
-  "france",
-  "germany",
-  "italy",
-  "ireland",
-  "costa-rica",
+  "united-states",
   "south-africa",
-  "argentina",
-  "croatia",
-  "netherlands",
-  "norway",
-  "philippines",
-  "colombia",
-  "peru",
+];
+const LANDING_PERKS = [
+  "accommodation",
+  "no-experience",
+  "seasonal",
+  "working-holiday",
+  "ski",
+  "summer",
 ];
 // Category×country combos, bounded to the flagship working-holiday
 // destinations so we don't emit hundreds of thin pages. Combos with no
@@ -210,10 +199,9 @@ const LANDING_COUNTRIES = [
 const LANDING_COMBO_COUNTRIES = [
   "new-zealand",
   "australia",
-  "thailand",
-  "spain",
   "canada",
   "united-kingdom",
+  "united-states",
 ];
 const LANDING_ENTRIES: SitemapEntry[] = [
   ...LANDING_JOB_CATEGORIES.map((c) => ({
@@ -226,6 +214,13 @@ const LANDING_ENTRIES: SitemapEntry[] = [
     changefreq: "daily" as ChangeFreq,
     priority: 0.6,
   })),
+  ...LANDING_PERKS.flatMap((perk) =>
+    ["", ...LANDING_COMBO_COUNTRIES.map((c) => `/in/${c}`)].map((suffix) => ({
+      loc: `/jobs/with/${perk}${suffix}`,
+      changefreq: "daily" as ChangeFreq,
+      priority: 0.6,
+    }))
+  ),
   ...LANDING_COMBO_COUNTRIES.flatMap((country) =>
     LANDING_JOB_CATEGORIES.map((cat) => ({
       loc: `/jobs/category/${cat}/in/${country}`,

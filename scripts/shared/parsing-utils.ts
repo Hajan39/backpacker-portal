@@ -17,6 +17,8 @@ const URL_STRIP_TRAILING_SLASH = /\/$/;
 const TRAILING_ELLIPSIS = /\s*(?:\.{3}|…)$/;
 const SITE_NAME_SUFFIX = /\s+[-|–—]\s+[^-|–—]*$/;
 const SPACES = /\s+/g;
+// "23,95" is a price with cents; "1,000" is a thousand.
+const DECIMAL_COMMA = /,(\d{2})$/;
 
 // Boilerplate cleanup — see cleanJobText below.
 const HTML_TAG_REGEX = /<[^>]+>/g;
@@ -118,7 +120,9 @@ export function parseSalary(
   for (const { regex, currency: cur } of SALARY_REGEXES) {
     const match = text.match(regex);
     if (match) {
-      const parsed = Number.parseFloat(match[1].replace(/,/g, ""));
+      const parsed = Number.parseFloat(
+        match[1].replace(DECIMAL_COMMA, ".$1").replace(/,/g, "")
+      );
       if (!Number.isFinite(parsed)) {
         continue;
       }

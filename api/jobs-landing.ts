@@ -33,6 +33,12 @@ export const config = {
 
 const CACHE = "public, s-maxage=3600, stale-while-revalidate=86400";
 const MAX_CARD_PERKS = 3;
+const DATE = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 type Link = { href: string; label: string };
 type Landing = {
@@ -201,7 +207,7 @@ function jobItem(job: JobRow): string {
   const posted = job.created_at?.slice(0, 10);
   return `<li><a href="${jobUrl(job.id)}">${esc(job.title)}</a>
 ${meta ? `<div class="meta">${meta}</div>` : ""}
-<div class="meta">${pay ? `<span class="pay">${esc(pay)}</span> · ` : ""}${posted ? `Listed <time datetime="${posted}">${posted}</time>` : ""}</div>
+<div class="meta">${pay ? `<span class="pay">${esc(pay)}</span> · ` : ""}${posted ? `Listed <time datetime="${posted}">${DATE.format(new Date(posted))}</time>` : ""}</div>
 ${perks ? `<div class="tags">${perks}</div>` : ""}</li>`;
 }
 
@@ -413,7 +419,8 @@ export default async function handler(req: Request): Promise<Response> {
     }
     const { jobs, total } = await findJobs(landing.query);
     if (jobs.length === 0) {
-      return redirectToJobs();
+      // The app keeps the filter and offers an alert for it.
+      return redirectToJobs(appSearchUrl(landing.query));
     }
     const place = type === "country" ? url.searchParams.get("value") : country;
     return renderPage({
