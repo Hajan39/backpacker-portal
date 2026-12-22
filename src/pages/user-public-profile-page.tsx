@@ -1,3 +1,4 @@
+import { useAuth } from "@contexts/auth/auth-context";
 import { useMessages } from "@contexts/messages/messages-context";
 import { UserService } from "@services/user/user-service";
 import { useNavigate, useParams } from "@tanstack/react-router";
@@ -38,6 +39,7 @@ const UserPublicProfilePage: React.FC = () => {
   const { uid } = useParams({ from: "/users/$uid" });
   const navigate = useNavigate();
   const { openOrStartConversation } = useMessages();
+  const { currentUser } = useAuth();
   const { t } = useTranslation();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(false);
@@ -190,23 +192,31 @@ const UserPublicProfilePage: React.FC = () => {
                   )}
 
                   {/* Action Button */}
-                  <Button
-                    className="flex w-full items-center gap-2 sm:w-auto"
-                    onClick={() => {
-                      void openOrStartConversation({
-                        type: "USER",
-                        participant_ids: [profile.id],
-                      }).then(async (convId) => {
-                        await navigate({
-                          to: "/me/messages",
-                          search: { convId },
+                  {currentUser?.id !== profile.id && (
+                    <Button
+                      className="flex w-full items-center gap-2 sm:w-auto"
+                      onClick={() => {
+                        if (!currentUser) {
+                          document
+                            .querySelector<HTMLElement>('[data-auth="login"]')
+                            ?.click();
+                          return;
+                        }
+                        void openOrStartConversation({
+                          type: "USER",
+                          participant_ids: [profile.id],
+                        }).then(async (convId) => {
+                          await navigate({
+                            to: "/me/messages",
+                            search: { convId },
+                          });
                         });
-                      });
-                    }}
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    Send Message
-                  </Button>
+                      }}
+                    >
+                      <MessageSquare className="h-4 w-4" />
+                      Send Message
+                    </Button>
+                  )}
                 </div>
               </div>
             </CardContent>

@@ -154,7 +154,9 @@ export const UserService = {
         const { data: profiles, error } = await supabase.rpc(
           "get_public_profiles",
           {
-            result_limit: limit,
+            // The RPC has no offset, so ask for everything up to the end of
+            // the requested page and slice it here.
+            result_limit: offset + limit,
           }
         );
 
