@@ -122,7 +122,7 @@ const ListingsPage: React.FC = () => {
     useMemo(
       () => [
         {
-          label: t("common.search", "Search"),
+          label: t("common.search.label", "Search"),
           value: searchQuery,
           onRemove: () => setSearchQuery(""),
         },

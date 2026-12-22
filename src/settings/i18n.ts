@@ -53,6 +53,9 @@ i18n
       // Remember an explicit switch first; otherwise use the browser language.
       order: ["localStorage", "navigator"],
       caches: ["localStorage"],
+      // Store "cs", not "cs-CZ": the rest of the app keys flags, labels and
+      // date locales by the bare language code.
+      convertDetectedLanguage: (lng: string) => lng.split("-")[0],
     },
     debug: import.meta.env.DEV,
     interpolation: {

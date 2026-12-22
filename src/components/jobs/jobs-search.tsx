@@ -30,7 +30,7 @@ export const JobsSearch: React.FC<JobsSearchProps> = ({
         />
       </div>
       <Button disabled={loading} onClick={onSearch} variant="outline">
-        {t("jobs.search", "Search")}
+        {t("jobs.search.label", "Search")}
       </Button>
     </div>
   );

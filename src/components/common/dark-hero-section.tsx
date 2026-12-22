@@ -14,6 +14,8 @@ export type DarkHeroSectionProps = {
   }>;
   children?: ReactNode;
   actions?: ReactNode; // CTA buttons or other actions
+  /** Shorter hero for list pages, so results stay above the fold. */
+  compact?: boolean;
 };
 
 export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
@@ -25,6 +27,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
   animatedIcons = [],
   children,
   actions,
+  compact = false,
 }) => {
   return (
     <section className="relative overflow-hidden bg-slate-800">
@@ -57,7 +60,13 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
       )}
 
       {/* Content */}
-      <div className="relative z-20 px-4 py-12 sm:py-16 md:py-24">
+      <div
+        className={
+          compact
+            ? "relative z-20 px-4 py-8 sm:py-10 md:py-12"
+            : "relative z-20 px-4 py-12 sm:py-16 md:py-24"
+        }
+      >
         <div className="container mx-auto max-w-4xl text-center">
           {badge && (
             <div className="mb-4 inline-block rounded-full bg-amber-500/20 px-4 py-1.5 backdrop-blur-sm sm:mb-6 sm:px-6 sm:py-2">
@@ -67,7 +76,13 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
             </div>
           )}
 
-          <h1 className="mb-4 font-bold text-3xl text-white sm:mb-6 sm:text-4xl md:text-5xl lg:text-7xl">
+          <h1
+            className={
+              compact
+                ? "mb-3 font-bold text-3xl text-white sm:text-4xl md:text-5xl"
+                : "mb-4 font-bold text-3xl text-white sm:mb-6 sm:text-4xl md:text-5xl lg:text-7xl"
+            }
+          >
             {title}
           </h1>
 
@@ -78,7 +93,13 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
           )}
 
           {description && (
-            <p className="mx-auto mb-6 max-w-2xl text-slate-200 text-sm leading-relaxed sm:mb-8 sm:text-lg md:text-xl">
+            <p
+              className={
+                compact
+                  ? "mx-auto max-w-2xl text-slate-200 text-sm leading-relaxed sm:text-lg"
+                  : "mx-auto mb-6 max-w-2xl text-slate-200 text-sm leading-relaxed sm:mb-8 sm:text-lg md:text-xl"
+              }
+            >
               {description}
             </p>
           )}

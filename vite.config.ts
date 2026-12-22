@@ -5,6 +5,8 @@ import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig } from "vitest/config";
 
+const REACT_VENDOR = /node_modules\/(react|react-dom|scheduler)\//;
+
 // https://vitejs.dev/config/
 export default defineConfig({
   test: {
@@ -61,6 +63,24 @@ export default defineConfig({
       polyfill: false,
     },
     rollupOptions: {
+      output: {
+        // Stable vendor chunks: app deploys no longer invalidate the cached
+        // framework code, and the browser downloads them in parallel.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) {
+            return;
+          }
+          if (REACT_VENDOR.test(id)) {
+            return "react";
+          }
+          if (id.includes("node_modules/@supabase/")) {
+            return "supabase";
+          }
+          if (id.includes("node_modules/@tanstack/")) {
+            return "tanstack";
+          }
+        },
+      },
       plugins: [
         visualizer({
           filename: "dist/stats.html",

@@ -157,7 +157,7 @@ const TravelPage: React.FC = () => {
 
     if (searchQuery.trim()) {
       result.push({
-        label: t("common.search", "Search"),
+        label: t("common.search.label", "Search"),
         value: searchQuery,
         onRemove: () => setSearchQuery(""),
       });

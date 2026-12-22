@@ -29,6 +29,51 @@ import {
  * - Read operations (getAllJobs, getJobById) - available to all users
  * - Write operations (createJob, updateJob, deleteJob) - requires authentication
  */
+// Characters with a meaning in PostgREST filter syntax. Stripped from free
+// text so a search like "cook, barista (casual)" cannot break the query.
+const FILTER_SYNTAX_CHARS = /[,()"\\%*]/g;
+
+function cleanTerm(value: string): string {
+  return value.replace(FILTER_SYNTAX_CHARS, " ").trim();
+}
+
+type JobFilterQuery<Q> = {
+  ilike(column: string, pattern: string): Q;
+  eq(column: string, value: string | boolean): Q;
+  or(filters: string): Q;
+};
+
+/** Shared filter logic for the list query and the count query. */
+function applyJobFilters<Q extends JobFilterQuery<Q>>(
+  base: Q,
+  filters?: JobFilters
+): Q {
+  let query = base;
+  if (filters?.category) {
+    query = query.ilike("category", `%${filters.category}%`);
+  }
+  const location = filters?.location ? cleanTerm(filters.location) : "";
+  if (location) {
+    query = query.ilike("location", `%${location}%`);
+  }
+  if (filters?.accommodation !== undefined) {
+    query = query.eq("accommodation", filters.accommodation as boolean);
+  }
+  if (filters?.duration) {
+    query = query.eq("duration", filters.duration);
+  }
+  if (filters?.employment_type) {
+    query = query.eq("employment_type", filters.employment_type);
+  }
+  const term = filters?.title ? cleanTerm(filters.title.toLowerCase()) : "";
+  if (term) {
+    query = query.or(
+      `title.ilike.%${term}%,location.ilike.%${term}%,company.ilike.%${term}%,description.ilike.%${term}%`
+    );
+  }
+  return query;
+}
+
 export const JobsService = {
   /**
    * Get jobs authored by the current user (requires auth)
@@ -64,34 +109,13 @@ export const JobsService = {
     filters?: JobFilters & { offset?: number; limit?: number }
   ): Promise<Job[]> {
     try {
-      let query = supabase
-        .from("jobs")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      // Apply filters
-      if (filters?.category) {
-        query = query.ilike("category", `%${filters.category}%`);
-      }
-      if (filters?.location) {
-        query = query.ilike("location", `%${filters.location}%`);
-      }
-      if (filters?.accommodation !== undefined) {
-        query = query.eq("accommodation", filters.accommodation as boolean);
-      }
-      if (filters?.duration) {
-        query = query.eq("duration", filters.duration);
-      }
-      if (filters?.employment_type) {
-        query = query.eq("employment_type", filters.employment_type);
-      }
-      if (filters?.title) {
-        // Full-text search across multiple fields
-        const searchTerm = filters.title.toLowerCase();
-        query = query.or(
-          `title.ilike.%${searchTerm}%,location.ilike.%${searchTerm}%,company.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%`
-        );
-      }
+      let query = applyJobFilters(
+        supabase
+          .from("jobs")
+          .select("*")
+          .order("created_at", { ascending: false }),
+        filters
+      );
 
       // Apply pagination
       if (filters?.limit !== undefined) {
@@ -111,6 +135,20 @@ export const JobsService = {
       console.error("Error fetching jobs:", error);
       handleNetworkError("Failed to fetch jobs", error);
     }
+  },
+
+  /**
+   * Count jobs matching the filters (PUBLIC ACCESS). Head request, no rows.
+   */
+  async countJobs(filters?: JobFilters): Promise<number> {
+    const { count, error } = await applyJobFilters(
+      supabase.from("jobs").select("id", { count: "exact", head: true }),
+      filters
+    );
+    if (error) {
+      throw new Error(`Failed to count jobs: ${error.message}`);
+    }
+    return count ?? 0;
   },
 
   /**

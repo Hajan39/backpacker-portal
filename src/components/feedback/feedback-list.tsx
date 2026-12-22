@@ -294,7 +294,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
             variant="outline"
           >
             <Filter className="mr-2 h-4 w-4" />
-            {t("common.filters", "Filters")}
+            {t("common.filters.title", "Filters")}
             {showFilters ? (
               <ChevronUp className="ml-2 h-4 w-4" />
             ) : (

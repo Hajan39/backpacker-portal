@@ -119,7 +119,7 @@ export const ListingPage = <TItem,>({
               type="button"
             >
               <FilterIcon className="h-4 w-4" />
-              {t("common.filters", "Filters")}
+              {t("common.filters.title", "Filters")}
             </button>
             {createButton && (
               <Button

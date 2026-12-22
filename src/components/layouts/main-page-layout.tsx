@@ -103,6 +103,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
         <DarkHeroSection
           animatedIcons={heroAnimatedIcons}
           badge={heroBadge}
+          compact
           description={description}
           title={title}
         />
@@ -217,7 +218,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
           )}
 
           {/* Results Count */}
-          {resultsCount !== undefined && (
+          {resultsCount !== undefined && !loading && (
             <div className="mb-6 flex items-center justify-between">
               <p className="text-gray-600 text-sm">
                 {resultsLabel ||

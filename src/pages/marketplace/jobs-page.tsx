@@ -2,6 +2,7 @@ import { MainPageLayout } from "@components/layouts/main-page-layout";
 import { useAuth } from "@contexts/auth/auth-context";
 import { JobCard } from "@jobs/job-card";
 import { JobsService } from "@services/jobs/jobs-service";
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import {
   Briefcase,
@@ -12,7 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import type React from "react";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
@@ -22,6 +23,7 @@ import {
   InfiniteScrollList,
 } from "@/components/common/infinite-scroll-container";
 import { useActiveFilters } from "@/hooks/use-active-filters";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canInteract } from "@/utils/auth-utils";
 import {
@@ -31,6 +33,8 @@ import {
 } from "@/utils/constants";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
 import type { JobFilters } from "../../types/jobs";
+
+const SEARCH_DEBOUNCE_MS = 400;
 
 const JobsMap = lazy(() =>
   import("@/components/jobs/jobs-map").then((m) => ({ default: m.JobsMap }))
@@ -49,18 +53,65 @@ const JobOffersPageInfinite: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
 
-  // Honour a ?q= query param on load so shared search links and the
-  // Schema.org SearchAction (sitelinks search box) land on real results.
-  const initialQuery =
-    typeof window === "undefined"
-      ? ""
-      : (new URLSearchParams(window.location.search).get("q")?.trim() ?? "");
+  // Search and the main filters live in the URL (?q=&category=&location=) so
+  // results can be shared, bookmarked and survive the back button. `q` is also
+  // the target of the Schema.org SearchAction.
+  const initialParams = useMemo(
+    () =>
+      new URLSearchParams(
+        typeof window === "undefined" ? "" : window.location.search
+      ),
+    []
+  );
+  const initialQuery = initialParams.get("q")?.trim() ?? "";
 
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [appliedQuery, setAppliedQuery] = useState(initialQuery);
-  const [filters, setFilters] = useState<JobFilters>({});
+  const [filters, setFilters] = useState<JobFilters>(() => ({
+    category: initialParams.get("category") || undefined,
+    location: initialParams.get("location") || undefined,
+  }));
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
+
+  // Search as you type: apply the query shortly after typing stops instead of
+  // waiting for Enter. Typing in the location filter is debounced the same way
+  // so it doesn't fire one request per keystroke.
+  const debouncedSearch = useDebouncedValue(searchQuery, SEARCH_DEBOUNCE_MS);
+  useEffect(() => {
+    setAppliedQuery(debouncedSearch.trim());
+  }, [debouncedSearch]);
+
+  const debouncedLocation = useDebouncedValue(
+    filters.location,
+    SEARCH_DEBOUNCE_MS
+  );
+  const queryFilters = useMemo<JobFilters>(
+    () => ({
+      ...filters,
+      location: debouncedLocation || undefined,
+      title: appliedQuery || undefined,
+    }),
+    [filters, debouncedLocation, appliedQuery]
+  );
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (appliedQuery) {
+      params.set("q", appliedQuery);
+    }
+    if (filters.category) {
+      params.set("category", filters.category);
+    }
+    if (debouncedLocation) {
+      params.set("location", debouncedLocation);
+    }
+    const search = params.toString();
+    const next = `${window.location.pathname}${search ? `?${search}` : ""}`;
+    if (next !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState(window.history.state, "", next);
+    }
+  }, [appliedQuery, filters.category, debouncedLocation]);
 
   // Check if user can interact with jobs
   const canInteractWithJobs = canInteract(currentUser);
@@ -77,15 +128,19 @@ const JobOffersPageInfinite: React.FC = () => {
   } = useInfiniteQueryPagination({
     queryKey: ["jobs-infinite"],
     queryFn: ({ offset, limit }) =>
-      JobsService.getAllJobs({
-        ...filters,
-        title: appliedQuery || undefined,
-        offset,
-        limit,
-      }),
+      JobsService.getAllJobs({ ...queryFilters, offset, limit }),
     pageSize: 20,
-    filters: { ...filters, title: appliedQuery },
+    filters: queryFilters,
   });
+
+  // Total number of matches, so the label says "3,412 job offers" rather than
+  // the size of the page that happens to be loaded.
+  const { data: totalCount } = useQuery({
+    queryKey: ["jobs-count", queryFilters],
+    queryFn: () => JobsService.countJobs(queryFilters),
+    staleTime: 5 * 60 * 1000,
+  });
+  const resultsCount = totalCount ?? jobs.length;
 
   const handleSearch = () => {
     const trimmedQuery = searchQuery.trim();
@@ -136,7 +191,7 @@ const JobOffersPageInfinite: React.FC = () => {
     useMemo(
       () => [
         {
-          label: t("common.search", "Search"),
+          label: t("common.search.label", "Search"),
           value: appliedQuery,
           onRemove: () => {
             setSearchQuery("");
@@ -154,7 +209,9 @@ const JobOffersPageInfinite: React.FC = () => {
         },
         {
           label: t("jobs.filters.category", "Category"),
-          value: filters.category,
+          value: filters.category
+            ? t(`jobs.categories.${filters.category}`, filters.category)
+            : undefined,
           onRemove: () =>
             setFilters((prev) => {
               const { category: _category, ...rest } = prev;
@@ -201,7 +258,7 @@ const JobOffersPageInfinite: React.FC = () => {
             location: value,
           }))
         }
-        placeholder="e.g. Prague"
+        placeholder={t("jobs.filters.locationPlaceholder", "e.g. Sydney")}
         value={filters.location || ""}
       />
 
@@ -308,9 +365,10 @@ const JobOffersPageInfinite: React.FC = () => {
           e.key === "Enter" && handleSearch()
         }
         onToggleFilters={() => setShowFilters(!showFilters)}
-        resultsCount={jobs.length}
-        resultsLabel={t("jobs.results", "Showing {{count}} job offers", {
-          count: jobs.length,
+        resultsCount={resultsCount}
+        resultsLabel={t("jobs.resultsTotal", "{{formattedCount}} job offers", {
+          count: resultsCount,
+          formattedCount: resultsCount.toLocaleString(),
         })}
         searchPlaceholder={t("jobs.search.placeholder", "Search jobs...")}
         searchQuery={searchQuery}
@@ -360,10 +418,7 @@ const JobOffersPageInfinite: React.FC = () => {
               </div>
             }
           >
-            <JobsMap
-              className="mb-8"
-              filters={{ ...filters, title: appliedQuery || undefined }}
-            />
+            <JobsMap className="mb-8" filters={queryFilters} />
           </Suspense>
         ) : (
           <InfiniteScrollContainer

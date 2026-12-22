@@ -125,7 +125,7 @@ const Header: React.FC = () => {
   };
 
   const isAuthenticated = !!currentUser;
-  const currentLanguage = i18n.language;
+  const currentLanguage = i18n.resolvedLanguage ?? i18n.language;
 
   return (
     <>
@@ -229,10 +229,10 @@ const Header: React.FC = () => {
                 >
                   <div className="flex items-center space-x-2">
                     <span className="text-lg transition-transform duration-200 group-hover:scale-110">
-                      {LANG_FLAGS[i18n.language] ?? "🌐"}
+                      {LANG_FLAGS[currentLanguage] ?? "🌐"}
                     </span>
                     <span className="hidden font-medium text-gray-700 sm:inline">
-                      {LANG_CODES[i18n.language] ?? "LANG"}
+                      {LANG_CODES[currentLanguage] ?? "LANG"}
                     </span>
                     <Globe className="h-3 w-3 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
                   </div>
@@ -796,7 +796,7 @@ const Header: React.FC = () => {
 
       {/* Language Modal */}
       <LanguageModal
-        currentLanguage={i18n.language}
+        currentLanguage={currentLanguage}
         isOpen={showLanguageModal}
         onClose={() => setShowLanguageModal(false)}
         onLanguageChange={changeLanguage}

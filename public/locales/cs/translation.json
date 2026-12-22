@@ -294,7 +294,8 @@
     "saveChanges": "Uložit změny",
     "saving": "Ukládám...",
     "search": {
-      "placeholder": "Hledat..."
+      "placeholder": "Hledat...",
+      "label": "Hledat"
     },
     "success": "Úspěch",
     "tryAgain": "Zkuste to prosím znovu"
@@ -323,7 +324,10 @@
       "description": "Propojte se s dalšími backpackery a cestovateli z celého světa",
       "title": "Komunita - Backpacker Portal"
     },
-    "title": "Komunita"
+    "title": "Komunita",
+    "error": {
+      "loadFailed": "Komunitu se nepodařilo načíst. Zkuste to prosím znovu."
+    }
   },
   "contact": {
     "departments": {
@@ -1352,7 +1356,8 @@
       "year": "Rok"
     },
     "search": {
-      "placeholder": "Hledat práce..."
+      "placeholder": "Hledat práce...",
+      "label": "Hledat"
     },
     "searchPlaceholder": "Hledat práce, lokace nebo společnosti...",
     "seo": {
@@ -1377,7 +1382,11 @@
       }
     },
     "viewDetails": "Zobrazit detaily",
-    "viewJobDetails": "Zobrazit detail"
+    "viewJobDetails": "Zobrazit detail",
+    "resultsTotal_one": "{{formattedCount}} nabídka práce",
+    "resultsTotal_few": "{{formattedCount}} nabídky práce",
+    "resultsTotal_many": "{{formattedCount}} nabídky práce",
+    "resultsTotal_other": "{{formattedCount}} nabídek práce"
   },
   "languages": {
     "currentLanguage": "Aktuální jazyk",
@@ -1660,7 +1669,8 @@
     "travel_stories": "Příběhy",
     "travelPlans": "Cestovní plány",
     "vehicles": "Vozidla",
-    "welcomeGuest": "Vítej v komunitě!"
+    "welcomeGuest": "Vítej v komunitě!",
+    "favorites": "Oblíbené"
   },
   "offline": {
     "draftMessages": "Rozpracované zprávy",
@@ -2121,6 +2131,10 @@
     "notifications": {
       "ariaLabel": "Notifikace",
       "title": "Notifikace"
+    },
+    "share": {
+      "copied": "Zkopírováno!",
+      "share": "Sdílet"
     }
   },
   "user": {
@@ -2543,5 +2557,36 @@
     "action": "Instalovat",
     "dismiss": "Teď ne",
     "close": "Zavřít"
+  },
+  "favorites": {
+    "remove": "Odebrat z oblíbených",
+    "add": "Přidat do oblíbených",
+    "title": "Oblíbené",
+    "description": "Vaše uložené inzeráty a pracovní nabídky",
+    "badge": "Vaše oblíbené",
+    "empty": "Zatím žádné oblíbené",
+    "emptyHint": "Klikni na srdíčko u inzerátu nebo pracovní nabídky.",
+    "listings": "Oblíbené inzeráty",
+    "jobs": "Oblíbené pracovní nabídky"
+  },
+  "search": {
+    "placeholder": "Hledat práci, inzeráty, cestovní deníky...",
+    "searching": "Hledám...",
+    "noResults": "Žádné výsledky"
+  },
+  "reactions": {
+    "loginToReact": "Přihlaste se pro reakci"
+  },
+  "file-validation": {
+    "fileTooLarge": "Soubor je příliš velký ({{size}}). Maximální velikost je {{maxSize}}.",
+    "fileSizeApproachingMax": "Soubor je velký ({{size}}) a blíží se limitu.",
+    "invalidFileType": "Typ souboru {{type}} není povolený. Povolené typy: {{allowedTypes}}.",
+    "invalidFileExtension": "Přípona {{extension}} není povolená. Povolené přípony: {{allowedExtensions}}.",
+    "fileCorrupted": "Soubor je prázdný nebo poškozený.",
+    "uncommonFileType": "Neobvyklý typ souboru: {{type}}.",
+    "oldFile": "Tento soubor je poměrně starý. Ověřte, že je to ten správný.",
+    "imageCompressionRecommended": "Obrázek je velký. Po zmenšení se nahraje rychleji.",
+    "tooManyFiles": "Příliš mnoho souborů ({{selectedFiles}}). Nahrát lze nejvýše {{maxFiles}}.",
+    "duplicateFile": "Soubor {{name}} je už vybraný."
   }
 }

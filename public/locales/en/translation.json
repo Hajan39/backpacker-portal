@@ -161,7 +161,8 @@
     "saveChanges": "Save Changes",
     "saving": "Saving...",
     "search": {
-      "placeholder": "Search..."
+      "placeholder": "Search...",
+      "label": "Search"
     },
     "success": "Success",
     "tryAgain": "Please try again"
@@ -190,7 +191,10 @@
       "description": "Connect with fellow backpackers and travelers from around the world",
       "title": "Community - Backpacker Portal"
     },
-    "title": "Community"
+    "title": "Community",
+    "error": {
+      "loadFailed": "Failed to load the community. Please try again."
+    }
   },
   "contact": {
     "departments": {
@@ -1149,7 +1153,8 @@
       "year": "per year"
     },
     "search": {
-      "placeholder": "Search jobs..."
+      "placeholder": "Search jobs...",
+      "label": "Search"
     },
     "searchPlaceholder": "Search in offers...",
     "seo": {
@@ -1173,7 +1178,9 @@
         "removeTag": "Remove tag"
       }
     },
-    "viewDetails": "View details"
+    "viewDetails": "View details",
+    "resultsTotal_one": "{{formattedCount}} job offer",
+    "resultsTotal_other": "{{formattedCount}} job offers"
   },
   "languages": {
     "chinese": "Chinese",
@@ -1469,7 +1476,8 @@
     "travel_stories": "Stories",
     "travelPlans": "Travel Plans",
     "vehicles": "Vehicles",
-    "welcomeGuest": "Welcome to the community!"
+    "welcomeGuest": "Welcome to the community!",
+    "favorites": "Favorites"
   },
   "offline": {
     "draftMessages": "Draft messages (saved locally)",
@@ -1930,6 +1938,10 @@
     "notifications": {
       "ariaLabel": "Notifications",
       "title": "Notifications"
+    },
+    "share": {
+      "copied": "Copied!",
+      "share": "Share"
     }
   },
   "user": {
@@ -2308,5 +2320,36 @@
     "action": "Install",
     "dismiss": "Not now",
     "close": "Dismiss"
+  },
+  "favorites": {
+    "remove": "Remove from favorites",
+    "add": "Add to favorites",
+    "title": "Favorites",
+    "description": "Your saved listings and job offers",
+    "badge": "Your favorites",
+    "empty": "No favorites yet",
+    "emptyHint": "Tap the heart on a listing or job offer to save it here.",
+    "listings": "Favorite listings",
+    "jobs": "Favorite job offers"
+  },
+  "search": {
+    "placeholder": "Search jobs, listings, travel logs...",
+    "searching": "Searching...",
+    "noResults": "No results"
+  },
+  "reactions": {
+    "loginToReact": "Sign in to react"
+  },
+  "file-validation": {
+    "fileTooLarge": "File is too large ({{size}}). Maximum size is {{maxSize}}.",
+    "fileSizeApproachingMax": "File is large ({{size}}) and close to the size limit.",
+    "invalidFileType": "File type {{type}} is not allowed. Allowed types: {{allowedTypes}}.",
+    "invalidFileExtension": "File extension {{extension}} is not allowed. Allowed extensions: {{allowedExtensions}}.",
+    "fileCorrupted": "The file is empty or corrupted.",
+    "uncommonFileType": "Unusual file type: {{type}}.",
+    "oldFile": "This file is quite old. Make sure it is the one you want.",
+    "imageCompressionRecommended": "This image is large. Compressing it will speed up the upload.",
+    "tooManyFiles": "Too many files ({{selectedFiles}}). You can upload at most {{maxFiles}}.",
+    "duplicateFile": "File {{name}} is already selected."
   }
 }
