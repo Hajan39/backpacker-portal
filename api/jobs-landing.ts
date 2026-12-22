@@ -138,8 +138,10 @@ function renderPage(opts: {
   canonical: string;
   jobs: JobRow[];
   related?: { href: string; label: string }[];
+  /** Search results: useful to readers and agents, not worth indexing. */
+  noindex?: boolean;
 }): Response {
-  const { h1, intro, canonical, jobs, related } = opts;
+  const { h1, intro, canonical, jobs, related, noindex = false } = opts;
   const relatedHtml =
     related && related.length > 0
       ? `<div style="margin-top:32px"><h2 style="font-size:18px;margin:0 0 10px">Related searches</h2>
@@ -169,7 +171,7 @@ ${meta ? `<div style="color:#6b7280;font-size:14px;margin-top:2px">${meta}</div>
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE}/images/og-card.png">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow"}">
 <script type="application/ld+json">${jsonLd(jobs)}</script>
 <style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#111;margin:0;background:#fff}
 .wrap{max-width:720px;margin:0 auto;padding:32px 20px}h1{font-size:30px;margin:0 0 8px}
@@ -194,6 +196,79 @@ ${relatedHtml}
   });
 }
 
+// Characters with a meaning in PostgREST filter syntax.
+const FILTER_SYNTAX_CHARS = /[,()"\\%*]/g;
+const MAX_TERM_LENGTH = 80;
+
+function cleanTerm(value: string | null): string {
+  return (value ?? "")
+    .replace(FILTER_SYNTAX_CHARS, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, MAX_TERM_LENGTH);
+}
+
+/**
+ * /jobs/search?q=barista&location=sydney — keyword search rendered as plain
+ * HTML, so assistants and other clients that do not run JavaScript can query
+ * the board. The interactive search lives at /marketplace/jobs.
+ */
+async function searchPage(
+  url: URL,
+  supabaseUrl: string,
+  anonKey: string
+): Promise<Response> {
+  const q = cleanTerm(url.searchParams.get("q"));
+  const location = cleanTerm(url.searchParams.get("location"));
+  if (!(q || location)) {
+    return redirectToJobs();
+  }
+
+  const filters: string[] = [];
+  if (q) {
+    const term = encodeURIComponent(q);
+    filters.push(
+      `or=(title.ilike.*${term}*,company.ilike.*${term}*,location.ilike.*${term}*)`
+    );
+  }
+  if (location) {
+    filters.push(`location=ilike.*${encodeURIComponent(location)}*`);
+  }
+
+  const params = new URLSearchParams();
+  if (q) {
+    params.set("q", q);
+  }
+  if (location) {
+    params.set("location", location);
+  }
+  const what = q ? `"${q}"` : "Travel";
+  const h1 = `${what} jobs${location ? ` in ${location}` : ""}`;
+
+  try {
+    const res = await fetch(
+      `${supabaseUrl}/rest/v1/jobs?select=id,title,company,location,created_at&${filters.join("&")}&order=created_at.desc&limit=50`,
+      { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
+    );
+    if (!res.ok) {
+      return redirectToJobs();
+    }
+    const jobs = (await res.json()) as JobRow[];
+    return renderPage({
+      h1,
+      intro:
+        jobs.length > 0
+          ? `${jobs.length === 50 ? "The 50 newest" : jobs.length} matching jobs on Backpacker Portal, newest first.`
+          : "No current jobs match this search. Try a broader keyword or browse by country or category.",
+      canonical: esc(`${SITE}/jobs/search?${params.toString()}`),
+      jobs,
+      noindex: true,
+    });
+  } catch {
+    return redirectToJobs();
+  }
+}
+
 export default async function handler(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const type = url.searchParams.get("type");
@@ -201,7 +276,13 @@ export default async function handler(req: Request): Promise<Response> {
   const supabaseUrl = process.env.VITE_SUPABASE_URL;
   const anonKey = process.env.VITE_SUPABASE_ANON_KEY;
 
-  if (!(type && value && supabaseUrl && anonKey)) {
+  if (!(type && supabaseUrl && anonKey)) {
+    return redirectToJobs();
+  }
+  if (type === "search") {
+    return searchPage(url, supabaseUrl, anonKey);
+  }
+  if (!value) {
     return redirectToJobs();
   }
 

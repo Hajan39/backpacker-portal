@@ -23,6 +23,8 @@ export type PageMeta = {
   canonical: string;
   ogType: string;
   jsonLd?: Record<string, unknown>;
+  /** Readable page content placed inside #root until the app mounts. */
+  bodyHtml?: string;
 };
 
 // PostgREST table + columns + canonical path per detail type. `filter` is an
@@ -167,6 +169,54 @@ function jobJsonLd(
   return base;
 }
 
+const TAG_REGEX = /<[^>]+>/g;
+const PARAGRAPH_SPLIT = /\n\s*\n|\r\n\s*\r\n/;
+const ROOT_REGEX = /<div id="root"><\/div>/;
+
+/**
+ * Plain, readable HTML for the detail page. Crawlers that do not run
+ * JavaScript (most AI assistants and answer engines) otherwise receive an
+ * empty <div id="root">. React replaces this markup when the app mounts.
+ */
+function contentHtml(opts: {
+  heading: string;
+  facts: [string, string][];
+  text: string;
+  links: [string, string][];
+}): string {
+  const facts = opts.facts
+    .filter(([, value]) => value)
+    .map(
+      ([label, value]) =>
+        `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</li>`
+    )
+    .join("");
+  const paragraphs = opts.text
+    .replace(TAG_REGEX, " ")
+    .split(PARAGRAPH_SPLIT)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join("");
+  const links = opts.links
+    .map(
+      ([href, label]) =>
+        `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`
+    )
+    .join(" · ");
+  return `<article style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;line-height:1.6"><h1>${escapeHtml(
+    opts.heading
+  )}</h1>${facts ? `<ul>${facts}</ul>` : ""}${paragraphs}<nav>${links}</nav></article>`;
+}
+
+function salaryText(e: Record<string, unknown>): string {
+  if (!e.salary_amount) {
+    return "";
+  }
+  const parts = [e.salary_amount, e.salary_currency].filter(Boolean).join(" ");
+  return e.salary_frequency ? `${parts} per ${e.salary_frequency}` : parts;
+}
+
 /** Build entity-specific meta. Returns null when the entity is unusable. */
 export function buildMeta(
   type: DetailType,
@@ -194,6 +244,23 @@ export function buildMeta(
       canonical,
       ogType: "website",
       jsonLd: jobJsonLd(entity, fullDescription, id),
+      bodyHtml: contentHtml({
+        heading: `${title}${entity.company ? ` at ${entity.company}` : ""}`,
+        facts: [
+          ["Company", (entity.company as string) ?? ""],
+          ["Location", (entity.location as string) ?? ""],
+          ["Category", (entity.category as string) ?? ""],
+          ["Type", (entity.employment_type as string) ?? ""],
+          ["Duration", (entity.duration as string) ?? ""],
+          ["Pay", salaryText(entity)],
+          ["Posted", ((entity.created_at as string) ?? "").slice(0, 10)],
+        ],
+        text: rawDescription,
+        links: [
+          [canonical, "View and apply on Backpacker Portal"],
+          [`${SITE}/marketplace/jobs`, "Browse all travel jobs"],
+        ],
+      }),
     };
   }
 
@@ -208,6 +275,16 @@ export function buildMeta(
   return {
     title,
     description: truncate(raw),
+    bodyHtml: contentHtml({
+      heading: title,
+      facts: [
+        ["Location", (entity.location as string) ?? ""],
+        ["Category", (entity.category as string) ?? ""],
+        ["Condition", (entity.condition as string) ?? ""],
+      ],
+      text: raw,
+      links: [[`${SITE}${TYPE_CONFIG[type].path}`, "Browse more"]],
+    }),
     image,
     canonical,
     ogType:
@@ -255,5 +332,8 @@ export function injectMeta(html: string, meta: PageMeta): string {
     ""
   );
   out = out.replace(/<link\s+rel="canonical"[^>]*>/gi, "");
+  if (meta.bodyHtml) {
+    out = out.replace(ROOT_REGEX, `<div id="root">${meta.bodyHtml}</div>`);
+  }
   return out.replace(HEAD_CLOSE_REGEX, `    ${tags}\n  </head>`);
 }

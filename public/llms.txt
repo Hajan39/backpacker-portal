@@ -1,0 +1,56 @@
+# Backpacker Portal
+
+> Free job board for people who work while travelling: working-holiday,
+> seasonal, hospitality, farm, tourism and remote jobs worldwide. Listings are
+> aggregated from public job sources and refreshed daily; expired jobs are
+> removed. No account is needed to browse or to follow a job to its original
+> application page.
+
+All pages below are server-rendered HTML and can be read without JavaScript.
+Each job page includes the full description, location, pay when known, and
+schema.org JobPosting data.
+
+## How to find jobs
+
+- Search by keyword: https://www.backpackerportal.com/jobs/search?q={keyword}
+- Narrow by place: add `&location={city or country}`, e.g. /jobs/search?q=barista&location=sydney
+- By country: https://www.backpackerportal.com/jobs/in/{country}
+- By category: https://www.backpackerportal.com/jobs/category/{category}
+- Category within a country: https://www.backpackerportal.com/jobs/category/{category}/in/{country}
+- A single job: https://www.backpackerportal.com/marketplace/jobs/{id}
+
+Categories: hospitality, agriculture, tourism, retail, construction,
+healthcare, education, remote, other.
+
+Country slugs are lower-case with hyphens, for example `australia`,
+`new-zealand`, `united-kingdom`, `canada`, `thailand`, `spain`, `portugal`,
+`japan`, `costa-rica`. A country or category with no current jobs redirects to
+the full job board.
+
+Search and listing pages return up to 50 jobs, newest first. The interactive
+version of the search, for people, is at
+https://www.backpackerportal.com/marketplace/jobs?q={keyword}
+
+## Popular pages
+
+- [All travel jobs](https://www.backpackerportal.com/marketplace/jobs)
+- [Jobs in Australia](https://www.backpackerportal.com/jobs/in/australia)
+- [Jobs in New Zealand](https://www.backpackerportal.com/jobs/in/new-zealand)
+- [Jobs in Canada](https://www.backpackerportal.com/jobs/in/canada)
+- [Jobs in the United Kingdom](https://www.backpackerportal.com/jobs/in/united-kingdom)
+- [Hospitality jobs](https://www.backpackerportal.com/jobs/category/hospitality)
+- [Farm and agriculture jobs](https://www.backpackerportal.com/jobs/category/agriculture)
+- [Tourism jobs](https://www.backpackerportal.com/jobs/category/tourism)
+- [Remote jobs](https://www.backpackerportal.com/jobs/category/remote)
+
+## Machine-readable index
+
+- [Sitemap index](https://www.backpackerportal.com/sitemap.xml)
+- [All job URLs](https://www.backpackerportal.com/sitemap-jobs.xml)
+- [Country and category pages](https://www.backpackerportal.com/sitemap-landing.xml)
+
+## Other sections
+
+- [Marketplace](https://www.backpackerportal.com/marketplace/listings): second-hand gear and vehicles between travellers
+- [About](https://www.backpackerportal.com/info/about)
+- [Contact](https://www.backpackerportal.com/info/contact)
