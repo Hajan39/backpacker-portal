@@ -13,6 +13,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
+import { guideUrls } from "../../api/_guides.ts";
 import { fetchWithTimeout } from "../shared/http.ts";
 
 const SITE_URL = (
@@ -58,6 +59,12 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { loc: "/legal/privacy-policy", changefreq: "yearly", priority: 0.3 },
   { loc: "/legal/terms-of-service", changefreq: "yearly", priority: 0.3 },
   { loc: "/legal/cookies", changefreq: "yearly", priority: 0.3 },
+  ...guideUrls.map((g) => ({
+    loc: g.path,
+    lastmod: g.lastmod,
+    changefreq: "monthly" as ChangeFreq,
+    priority: 0.7,
+  })),
 ];
 
 function escapeXml(value: string): string {

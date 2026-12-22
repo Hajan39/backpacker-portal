@@ -35,6 +35,8 @@
       "destination": "/api/jobs-landing?type=country&value=:country"
     },
     { "source": "/health", "destination": "/api/health" },
+    { "source": "/guides", "destination": "/api/guides" },
+    { "source": "/guides/:slug", "destination": "/api/guides?slug=:slug" },
     {
       "source": "/((?!assets/|locales/|images/|data/).*)",
       "destination": "/index.html"
