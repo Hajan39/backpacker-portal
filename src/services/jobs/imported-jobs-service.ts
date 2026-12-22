@@ -8,6 +8,9 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { supabase } from "@/settings/supabase";
+import { cleanSearchTerm } from "@/utils/postgrest";
+
+const HTTP_URL = /^https?:\/\//i;
 
 // Create a client without strict typing for the imported_jobs table
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -69,9 +72,10 @@ export async function getImportedJobs(
     query = query.eq("source", filters.source);
   }
 
-  if (filters?.search) {
+  const search = cleanSearchTerm(filters?.search ?? "");
+  if (search) {
     query = query.or(
-      `title.ilike.%${filters.search}%,company.ilike.%${filters.search}%,location.ilike.%${filters.search}%`
+      `title.ilike.%${search}%,company.ilike.%${search}%,location.ilike.%${search}%`
     );
   }
 
@@ -250,6 +254,7 @@ export async function reimportJob(
       salaryCurrency?: string;
       salaryFrequency?: string;
       tags?: string[];
+      sourceUrl?: string;
     };
 
     // Normalize legacy values that predate the employment_type column:
@@ -291,6 +296,9 @@ export async function reimportJob(
         salary_currency: rawData.salaryCurrency || null,
         salary_frequency: rawData.salaryFrequency || null,
         tags: rawData.tags || [],
+        apply_url: HTTP_URL.test(rawData.sourceUrl ?? "")
+          ? rawData.sourceUrl
+          : null,
       })
       .select("id")
       .single();

@@ -1,3 +1,4 @@
+import { cleanSearchTerm } from "@/utils/postgrest";
 import { supabase } from "../../settings/supabase";
 import type {
   CreateTravelLogData,
@@ -114,13 +115,15 @@ export async function getPublicTravelLogs(
     if (options?.filters) {
       const { filters } = options;
 
-      if (filters.location) {
-        query = query.ilike("location", `%${filters.location}%`);
+      const location = cleanSearchTerm(filters.location ?? "");
+      if (location) {
+        query = query.ilike("location", `%${location}%`);
       }
 
-      if (filters.search) {
+      const search = cleanSearchTerm(filters.search ?? "");
+      if (search) {
         query = query.or(
-          `title.ilike.%${filters.search}%,content.ilike.%${filters.search}%,location.ilike.%${filters.search}%`
+          `title.ilike.%${search}%,content.ilike.%${search}%,location.ilike.%${search}%`
         );
       }
     }
@@ -180,7 +183,7 @@ export async function getTravelLogsByLocation(
     .from("travel_logs")
     .select("*")
     .eq("visibility", "PUBLIC")
-    .ilike("location", `%${location}%`)
+    .ilike("location", `%${cleanSearchTerm(location)}%`)
     .order("created_at", { ascending: false });
 
   if (error) {
