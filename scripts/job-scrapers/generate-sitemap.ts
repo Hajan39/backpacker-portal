@@ -6,7 +6,7 @@
  * travel-log / travel-plan detail page — not just the static landing pages.
  *
  * Run via the generate-sitemap GitHub Action (daily, after scraping) or:
- *   SITE_URL=https://backpackerportal.com \
+ *   SITE_URL=https://www.backpackerportal.com \
  *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx generate-sitemap.ts
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 
 const SITE_URL = (
-  process.env.SITE_URL ?? "https://backpackerportal.com"
+  process.env.SITE_URL ?? "https://www.backpackerportal.com"
 ).replace(/\/$/, "");
 
 const PUBLIC_DIR = join(

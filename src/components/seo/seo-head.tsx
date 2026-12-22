@@ -97,7 +97,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
   const ogImageUrl = ogImage.startsWith("http")
     ? ogImage
-    : `https://backpackerportal.com${ogImage}`;
+    : `https://www.backpackerportal.com${ogImage}`;
 
   useEffect(() => {
     // Update document title

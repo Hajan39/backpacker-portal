@@ -15,7 +15,7 @@ display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0
 border-radius:16px;padding:40px 32px}h1{font-size:22px;margin:0 0 8px}p{color:#b9d7dc;margin:0 0 20px}
 a{color:#5eead4;text-decoration:none;font-weight:600}</style></head>
 <body><div class="card"><h1>${title}</h1><p>${message}</p>
-<a href="https://backpackerportal.com">← Back to Backpacker Portal</a></div></body></html>`;
+<a href="https://www.backpackerportal.com">← Back to Backpacker Portal</a></div></body></html>`;
   return new Response(html, {
     status,
     headers: { "Content-Type": "text/html; charset=utf-8" },

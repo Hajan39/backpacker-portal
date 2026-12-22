@@ -1,5 +1,5 @@
 # Robots.txt for Backpacker Portal
-# https://backpackerportal.com
+# https://www.backpackerportal.com
 
 User-agent: *
 Allow: /
@@ -40,4 +40,4 @@ Disallow: /auth/
 Crawl-delay: 1
 
 # Sitemap
-Sitemap: https://backpackerportal.com/sitemap.xml
+Sitemap: https://www.backpackerportal.com/sitemap.xml

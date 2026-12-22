@@ -10,7 +10,7 @@ import {
   WebsiteStructuredData,
 } from "./structured-data";
 
-const SITE_ORIGIN = "https://backpackerportal.com";
+const SITE_ORIGIN = "https://www.backpackerportal.com";
 
 export type SEOWrapperProps = SEOHeadProps & {
   children: React.ReactNode;

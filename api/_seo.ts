@@ -7,7 +7,7 @@
  * JobPosting JSON-LD, so a shared job/listing link shows a correct preview.
  */
 
-const SITE = "https://backpackerportal.com";
+const SITE = "https://www.backpackerportal.com";
 const DEFAULT_IMAGE = `${SITE}/images/og-card.png`;
 const MAX_DESC = 160;
 

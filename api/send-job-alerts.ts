@@ -2,7 +2,7 @@ export const config = {
   runtime: "edge",
 };
 
-const SITE = "https://backpackerportal.com";
+const SITE = "https://www.backpackerportal.com";
 const MAX_JOBS = 10;
 const MAX_RECIPIENTS = 300;
 const CHUNK = 20;

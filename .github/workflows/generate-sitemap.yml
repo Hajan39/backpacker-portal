@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  SITE_URL: "https://backpackerportal.com"
+  SITE_URL: "https://www.backpackerportal.com"
   SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
   SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 

@@ -24,14 +24,30 @@ async function getShell(req: Request): Promise<string> {
   return res.text();
 }
 
-function htmlResponse(html: string): Response {
+function htmlResponse(html: string, status = 200): Response {
   return new Response(html, {
-    status: 200,
+    status,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": CACHE_HEADER,
     },
   });
+}
+
+const ROBOTS_META = /<meta\s+name="robots"[^>]*>/i;
+
+/**
+ * The item does not exist (expired job, deleted listing, private log). Serve
+ * the app shell so the SPA still shows its own "not found" screen, but with a
+ * real 404 and noindex. Returning 200 here made Google file thousands of
+ * expired job URLs as duplicates of the homepage.
+ */
+function notFoundResponse(shell: string): Response {
+  const tag = '<meta name="robots" content="noindex, follow">';
+  const html = ROBOTS_META.test(shell)
+    ? shell.replace(ROBOTS_META, tag)
+    : shell.replace("</head>", `${tag}</head>`);
+  return htmlResponse(html, 404);
 }
 
 export default async function handler(req: Request): Promise<Response> {
@@ -77,7 +93,7 @@ export default async function handler(req: Request): Promise<Response> {
     const rows = (await res.json()) as Record<string, unknown>[];
     const entity = rows?.[0];
     if (!entity) {
-      return htmlResponse(shell);
+      return notFoundResponse(shell);
     }
     const meta = buildMeta(type, entity, id);
     if (!meta) {

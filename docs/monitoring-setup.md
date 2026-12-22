@@ -20,14 +20,14 @@ Sentry je už nakonfigurovaný v `src/settings/sentry.ts` a aktivuje se automati
 ## 📊 Uptime Monitoring
 
 ### Health Check Endpoint
-- URL: `https://backpackerportal.com/health`
+- URL: `https://www.backpackerportal.com/health`
 - Metoda: GET
 - Očekávaná odpověď: `OK`
 - Frekvence kontroly: každých 5 minut
 
 ### Doporučené služby:
 1. **UptimeRobot** (free tier)
-   - Monitoring URL: https://backpackerportal.com/health
+   - Monitoring URL: https://www.backpackerportal.com/health
    - Alert interval: 5 minutes
    - Alert channels: Email + Slack/Discord
 

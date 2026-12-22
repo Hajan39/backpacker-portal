@@ -6,8 +6,8 @@ export const OrganizationStructuredData: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Backpacker Portal",
-    url: "https://backpackerportal.com",
-    logo: "https://backpackerportal.com/favicon.png",
+    url: "https://www.backpackerportal.com",
+    logo: "https://www.backpackerportal.com/favicon.png",
     description:
       "Platform for travelers - jobs, vehicle buying and selling, community",
     foundingDate: "2024",
@@ -212,7 +212,7 @@ export const WebsiteStructuredData: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Backpacker Portal",
-    url: "https://backpackerportal.com",
+    url: "https://www.backpackerportal.com",
     description:
       "Platform for travelers - jobs, vehicle buying and selling, community",
     potentialAction: {
@@ -220,7 +220,7 @@ export const WebsiteStructuredData: React.FC = () => {
       target: {
         "@type": "EntryPoint",
         urlTemplate:
-          "https://backpackerportal.com/marketplace/jobs?q={search_term_string}",
+          "https://www.backpackerportal.com/marketplace/jobs?q={search_term_string}",
       },
       "query-input": "required name=search_term_string",
     },

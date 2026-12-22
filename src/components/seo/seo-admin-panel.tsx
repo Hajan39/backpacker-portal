@@ -8,7 +8,7 @@ export type SEOAdminPanelProps = {
 };
 
 export const SEOAdminPanel: React.FC<SEOAdminPanelProps> = ({
-  baseUrl = "https://backpackerportal.com",
+  baseUrl = "https://www.backpackerportal.com",
   className = "",
 }) => {
   const defaultUrls = getDefaultSitemapUrls();

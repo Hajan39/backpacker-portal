@@ -2,7 +2,7 @@ import { supabase } from "@/settings/supabase";
 
 /**
  * Referral attribution. Invite links look like:
- *   https://backpackerportal.com/?ref=<referrer user id>
+ *   https://www.backpackerportal.com/?ref=<referrer user id>
  * The code is captured on landing, kept in localStorage through the signup
  * funnel, and recorded once the invited user's profile is created.
  */
@@ -92,7 +92,7 @@ export async function recordReferralForNewUser(
 export function buildInviteUrl(userId: string): string {
   const origin =
     typeof window === "undefined"
-      ? "https://backpackerportal.com"
+      ? "https://www.backpackerportal.com"
       : window.location.origin;
   const u = new URL("/", origin);
   u.searchParams.set("ref", userId);

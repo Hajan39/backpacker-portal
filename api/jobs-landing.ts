@@ -14,7 +14,7 @@ export const config = {
  * pages. Cached at the CDN.
  */
 
-const SITE = "https://backpackerportal.com";
+const SITE = "https://www.backpackerportal.com";
 
 const CATEGORY_LABELS: Record<string, { title: string; blurb: string }> = {
   hospitality: {

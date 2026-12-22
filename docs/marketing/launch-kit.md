@@ -111,7 +111,7 @@ r/solotravel (community angle), country-specific working-holiday subs
 Tag outbound links so GA4 shows what works. Pattern:
 
 ```
-https://backpackerportal.com/?utm_source=<where>&utm_medium=<type>&utm_campaign=launch
+https://www.backpackerportal.com/?utm_source=<where>&utm_medium=<type>&utm_campaign=launch
 ```
 
 | Channel | utm_source | utm_medium |
