@@ -1,13 +1,28 @@
+/**
+ * Adzuna API source.
+ *
+ * Adzuna's API terms require attribution and linking to the Adzuna-hosted
+ * listing: `redirect_url` is stored as the apply link and the job is stored
+ * with source "adzuna" so the UI can credit it.
+ */
 import {
-  CATEGORY_MAPPING,
-  DURATION_MAPPING,
-  type ScrapedJob,
-} from "../../shared/types.ts";
-
-const APP_ID = process.env.ADZUNA_APP_ID ?? "";
-const APP_KEY = process.env.ADZUNA_APP_KEY ?? "";
+  BOT_USER_AGENT,
+  type FetchDeps,
+  fetchWithRetry,
+  isBlocked,
+  sleepMs,
+} from "../../shared/http.ts";
+import {
+  detectDuration,
+  extractTags,
+  hasAccommodation,
+} from "../../shared/parsing-utils.ts";
+import { detectCategory, isTravelJob } from "../../shared/relevance.ts";
+import type { ScrapedJob, SourceBatch } from "../../shared/types.ts";
 
 const BASE = "https://api.adzuna.com/v1/api/jobs";
+// Adzuna's default limit is 25 requests per minute.
+const REQUEST_INTERVAL_MS = 2500;
 
 // Countries most relevant for backpacker/working-holiday travel
 const COUNTRIES: Array<{ code: string; currency: string; location: string }> = [
@@ -29,47 +44,11 @@ const KEYWORDS = [
   "ski resort",
 ];
 
-// Jobs must contain at least one of these in title+description to be imported
-const BACKPACKER_KEYWORDS = [
-  "seasonal",
-  "backpacker",
-  "working holiday",
-  "farm work",
-  "farm job",
-  "fruit picking",
-  "harvest",
-  "orchard",
-  "vineyard",
-  "winery",
-  "ski resort",
-  "ski season",
-  "snowboard",
-  "hostel",
-  "lodge",
-  "outdoor",
-  "adventure",
-  "national park",
-  "conservation",
-  "camp counselor",
-  "summer camp",
-  "working visa",
-  "work and travel",
-  "travel job",
-  "nomad",
-  "agriculture",
-  "fruit picker",
-];
-
-function isRelevantToBackpackers(title: string, description: string): boolean {
-  const combined = `${title} ${description}`.toLowerCase();
-  return BACKPACKER_KEYWORDS.some((kw) => combined.includes(kw));
-}
-
-type AdzunaJob = {
+export type AdzunaJob = {
   id: string;
   title: string;
-  company: { display_name: string };
-  location: { display_name: string };
+  company?: { display_name?: string };
+  location?: { display_name?: string };
   description: string;
   salary_min?: number;
   salary_max?: number;
@@ -86,210 +65,191 @@ type AdzunaResponse = {
   count: number;
 };
 
-function detectCategory(
-  adzunaCategory: string | undefined,
-  text: string
-): string {
-  if (adzunaCategory) {
-    const label = adzunaCategory.toLowerCase();
-    if (label.includes("hospitality") || label.includes("catering")) {
-      return "hospitality";
-    }
-    if (label.includes("agri") || label.includes("farm")) {
-      return "agriculture";
-    }
-    if (label.includes("travel") || label.includes("tourism")) {
-      return "tourism";
-    }
-    if (label.includes("retail") || label.includes("sales")) {
-      return "retail";
-    }
-    if (label.includes("teach") || label.includes("educat")) {
-      return "education";
-    }
-    if (label.includes("construct") || label.includes("build")) {
-      return "construction";
-    }
-    if (label.includes("health") || label.includes("care")) {
-      return "healthcare";
-    }
-    if (
-      label.includes("it ") ||
-      label.includes("software") ||
-      label.includes("tech")
-    ) {
-      return "remote";
-    }
+const LABEL_CATEGORIES: [RegExp, string][] = [
+  [/hospitality|catering/i, "hospitality"],
+  [/agri|farm/i, "agriculture"],
+  [/travel|tourism/i, "tourism"],
+  [/retail|sales/i, "retail"],
+  [/teach|educat/i, "education"],
+  [/construct/i, "construction"],
+  [/health|nursing/i, "healthcare"],
+];
+
+function categoryFor(job: AdzunaJob): string {
+  const fromText = detectCategory(job.title, job.description);
+  if (fromText !== "other") {
+    return fromText;
   }
-  const lower = text.toLowerCase();
-  for (const [keyword, category] of Object.entries(CATEGORY_MAPPING)) {
-    if (lower.includes(keyword)) {
-      return category;
-    }
-  }
-  return "other";
+  const label = job.category?.label ?? "";
+  return LABEL_CATEGORIES.find(([re]) => re.test(label))?.[1] ?? "other";
 }
 
-function detectDuration(contractType?: string, text?: string): string {
-  if (contractType === "permanent") {
-    return "permanent";
-  }
-  if (text) {
-    const lower = text.toLowerCase();
-    for (const [keyword, duration] of Object.entries(DURATION_MAPPING)) {
-      if (lower.includes(keyword)) {
-        return duration;
-      }
-    }
-  }
-  return "permanent";
-}
-
-function detectEmploymentType(contractTime?: string): string | null {
+function employmentType(contractTime?: string): string | null {
   if (contractTime === "part_time") {
     return "PART_TIME";
   }
-  if (contractTime === "full_time") {
-    return "FULL_TIME";
-  }
-  return null;
+  return contractTime === "full_time" ? "FULL_TIME" : null;
 }
 
-function hasAccommodation(text: string): boolean {
-  return [
-    "accommodation provided",
-    "accommodation included",
-    "free accommodation",
-    "staff accommodation",
-    "live-in",
-    "housing provided",
-    "room included",
-  ].some((kw) => text.toLowerCase().includes(kw));
+function durationFor(job: AdzunaJob): string {
+  if (job.contract_type === "permanent") {
+    return "permanent";
+  }
+  const fromText = detectDuration(job.description);
+  if (fromText === "permanent" && job.contract_type === "contract") {
+    return "3-6 months";
+  }
+  return fromText;
 }
 
-function extractTags(
-  title: string,
-  description: string,
-  keyword: string
-): string[] {
-  const tags: Set<string> = new Set();
-  const combined = `${title} ${description} ${keyword}`.toLowerCase();
-  for (const kw of [
-    "seasonal",
-    "backpacker",
-    "working-holiday",
-    "farm",
-    "hostel",
-    "hotel",
-    "ski",
-    "outdoor",
-    "adventure",
-    "fruit-picking",
-    "vineyard",
-    "remote",
-    "accommodation",
-    "visa",
-    "part-time",
-    "full-time",
-  ]) {
-    if (combined.includes(kw.replace(/-/g, " "))) {
-      tags.add(kw);
-    }
+/** Contract, temporary and part-time listings first, permanent ones last. */
+function preference(job: AdzunaJob): number {
+  if (job.contract_type === "permanent") {
+    return 2;
   }
-  return Array.from(tags).slice(0, 10);
+  const shortTerm =
+    job.contract_type === "contract" ||
+    job.contract_type === "temporary" ||
+    job.contract_time === "part_time";
+  return shortTerm ? 0 : 1;
+}
+
+export function toScrapedJob(
+  r: AdzunaJob,
+  country: { code: string; currency: string; location: string }
+): ScrapedJob | null {
+  const salaryFrequency = r.salary_min ? "yearly" : null;
+  const relevant = isTravelJob({
+    title: r.title,
+    description: r.description,
+    contractType:
+      r.contract_type ?? (r.contract_time === "part_time" ? "part_time" : null),
+    salaryFrequency,
+  });
+  if (!(relevant && r.title?.trim())) {
+    return null;
+  }
+  const currency = r.currency ?? country.currency;
+  return {
+    externalId: `adzuna-${country.code}-${r.id}`,
+    title: r.title,
+    company: r.company?.display_name ?? "",
+    location: r.location?.display_name || country.location,
+    description: r.description.slice(0, 10_000),
+    salaryText: r.salary_min
+      ? `${r.salary_min}–${r.salary_max ?? r.salary_min} ${currency}`
+      : null,
+    salaryAmount: r.salary_min || null,
+    salaryCurrency: r.salary_min ? currency : null,
+    salaryFrequency,
+    category: categoryFor(r),
+    duration: durationFor(r),
+    employmentType: employmentType(r.contract_time),
+    accommodation: hasAccommodation(r.description),
+    sourceUrl: r.redirect_url,
+    postedDate: r.created ? r.created.split("T")[0] : null,
+    tags: extractTags(r.title, r.description),
+  };
 }
 
 async function searchAdzuna(
+  credentials: { appId: string; appKey: string },
   countryCode: string,
-  keyword: string
-): Promise<AdzunaJob[]> {
+  keyword: string,
+  deps: FetchDeps
+): Promise<Response> {
   const params = new URLSearchParams({
-    app_id: APP_ID,
-    app_key: APP_KEY,
+    app_id: credentials.appId,
+    app_key: credentials.appKey,
     what: keyword,
     results_per_page: "50",
     sort_by: "date",
   });
-  const url = `${BASE}/${countryCode}/search/1?${params}`;
+  return await fetchWithRetry(
+    `${BASE}/${countryCode}/search/1?${params}`,
+    { headers: { Accept: "application/json", "User-Agent": BOT_USER_AGENT } },
+    deps
+  );
+}
 
-  const res = await fetch(url, {
-    headers: { "Content-Type": "application/json" },
-  });
-
-  if (!res.ok) {
-    console.warn(
-      `  ⚠️  Adzuna ${countryCode}/"${keyword}" → HTTP ${res.status}`
-    );
-    return [];
+/** Add one search's results to the batch, short-term listings first. */
+function collect(
+  batch: SourceBatch,
+  results: AdzunaJob[],
+  country: (typeof COUNTRIES)[number],
+  seen: Set<string>,
+  maxPerKeyword: number
+): void {
+  batch.fetched += results.length;
+  let added = 0;
+  for (const r of [...results].sort((a, b) => preference(a) - preference(b))) {
+    const externalId = `adzuna-${country.code}-${r.id}`;
+    const job =
+      added < maxPerKeyword && !seen.has(externalId)
+        ? toScrapedJob(r, country)
+        : null;
+    seen.add(externalId);
+    if (job) {
+      batch.jobs.push(job);
+      added += 1;
+    } else {
+      batch.skipped += 1;
+    }
   }
-
-  const data = (await res.json()) as AdzunaResponse;
-  return data.results ?? [];
 }
 
 export async function fetchAdzunaJobs(
-  maxPerKeyword = 50
-): Promise<ScrapedJob[]> {
-  if (!(APP_ID && APP_KEY)) {
-    console.error("❌ ADZUNA_APP_ID and ADZUNA_APP_KEY are required");
-    return [];
+  maxPerKeyword = 50,
+  deps: FetchDeps = {}
+): Promise<SourceBatch> {
+  const batch: SourceBatch = {
+    source: "adzuna",
+    jobs: [],
+    fetched: 0,
+    skipped: 0,
+    errors: [],
+  };
+  const appId = process.env.ADZUNA_APP_ID ?? "";
+  const appKey = process.env.ADZUNA_APP_KEY ?? "";
+  if (!(appId && appKey)) {
+    batch.errors.push("ADZUNA_APP_ID and ADZUNA_APP_KEY are required");
+    return batch;
   }
 
+  const sleep = deps.sleep ?? sleepMs;
   const seen = new Set<string>();
-  const jobs: ScrapedJob[] = [];
 
-  for (const { code, currency, location } of COUNTRIES) {
+  for (const country of COUNTRIES) {
     for (const keyword of KEYWORDS) {
-      console.log(`  🔍 Adzuna ${code.toUpperCase()} — "${keyword}"`);
-
-      const results = await searchAdzuna(code, keyword);
-      let added = 0;
-
-      for (const r of results) {
-        if (added >= maxPerKeyword) {
-          break;
+      const label = `${country.code}/"${keyword}"`;
+      console.log(`  🔍 Adzuna ${label}`);
+      try {
+        const res = await searchAdzuna(
+          { appId, appKey },
+          country.code,
+          keyword,
+          deps
+        );
+        if (res.ok) {
+          const data = (await res.json()) as AdzunaResponse;
+          collect(batch, data.results ?? [], country, seen, maxPerKeyword);
+        } else {
+          batch.errors.push(`${label}: HTTP ${res.status}`);
+          if (isBlocked(res.status)) {
+            batch.errors.push("Adzuna refused the request; source skipped");
+            return batch;
+          }
         }
-        const externalId = `adzuna-${code}-${r.id}`;
-        if (seen.has(externalId)) {
-          continue;
-        }
-        seen.add(externalId);
-
-        if (!isRelevantToBackpackers(r.title, r.description)) {
-          continue;
-        }
-
-        const combinedText = `${r.title} ${r.description}`;
-        jobs.push({
-          externalId,
-          title: r.title,
-          company: r.company.display_name || "Unknown",
-          location: r.location.display_name || location,
-          description: r.description.slice(0, 10_000),
-          salaryText:
-            r.salary_min != null
-              ? `${r.salary_min}–${r.salary_max ?? r.salary_min} ${r.currency ?? currency}`
-              : null,
-          salaryAmount: r.salary_min ?? null,
-          salaryCurrency:
-            r.currency ?? (r.salary_min != null ? currency : null),
-          salaryFrequency: r.salary_min != null ? "yearly" : null,
-          category: detectCategory(r.category?.label, combinedText),
-          duration: detectDuration(r.contract_type, r.description),
-          employmentType: detectEmploymentType(r.contract_time),
-          accommodation: hasAccommodation(r.description),
-          sourceUrl: r.redirect_url,
-          postedDate: r.created ? r.created.split("T")[0] : null,
-          tags: extractTags(r.title, r.description, keyword),
-        });
-        added++;
+      } catch (error) {
+        batch.errors.push(
+          `${label}: ${error instanceof Error ? error.message : String(error)}`
+        );
       }
 
-      // Be polite to the API — small delay between calls
-      await new Promise((r) => setTimeout(r, 300));
+      await sleep(REQUEST_INTERVAL_MS);
     }
   }
 
-  console.log(`  📦 Adzuna: ${jobs.length} unique jobs fetched`);
-  return jobs;
+  console.log(`  📦 Adzuna: ${batch.jobs.length} relevant unique jobs`);
+  return batch;
 }

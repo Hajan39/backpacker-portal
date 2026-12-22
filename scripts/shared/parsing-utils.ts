@@ -2,16 +2,15 @@
  * Shared parsing utilities for all job scrapers.
  */
 
-import {
-  CATEGORY_MAPPING,
-  DURATION_MAPPING,
-  EMPLOYMENT_MAPPING,
-} from "./types.ts";
+import { DURATION_MAPPING, EMPLOYMENT_MAPPING } from "./types.ts";
 
 // Top-level regex constants for performance
 const MONTH_REGEX = /(\d+)\s*month/;
 const URL_STRIP_HASH = /[?#].*$/;
 const URL_STRIP_TRAILING_SLASH = /\/$/;
+const TRAILING_ELLIPSIS = /\s*(?:\.{3}|…)$/;
+const SITE_NAME_SUFFIX = /\s+[-|–—]\s+[^-|–—]*$/;
+const SPACES = /\s+/g;
 
 // Boilerplate cleanup — see cleanJobText below.
 const HTML_TAG_REGEX = /<[^>]+>/g;
@@ -52,19 +51,6 @@ export const randomDelay = (min = 500, max = 1500): Promise<void> => {
   const delay = Math.floor(Math.random() * (max - min + 1)) + min;
   return new Promise((resolve) => setTimeout(resolve, delay));
 };
-
-/**
- * Detect category from text content.
- */
-export function detectCategory(text: string): string {
-  const lower = text.toLowerCase();
-  for (const [keyword, category] of Object.entries(CATEGORY_MAPPING)) {
-    if (lower.includes(keyword)) {
-      return category;
-    }
-  }
-  return "other";
-}
 
 /**
  * Detect contract length from text content. Returns one of the app's duration
@@ -245,8 +231,8 @@ export function extractTags(title: string, description: string): string[] {
     "summer",
     "winter",
   ]) {
-    if (combined.includes(kw)) {
-      tags.add(kw.replace(/\s+/g, "-"));
+    if (new RegExp(`\\b${kw}s?\\b`).test(combined)) {
+      tags.add(kw.replace(SPACES, "-"));
     }
   }
   return Array.from(tags).slice(0, 10);
@@ -325,4 +311,28 @@ export function makeExternalId(
   }
   // Last resort: base64 hash of URL
   return `${prefix}${Buffer.from(url).toString("base64").slice(0, 12)}`;
+}
+
+/**
+ * Some sites shorten the visible heading ("Fruit Pickers Wanted In Hawk").
+ * Pick the longest candidate that continues the primary title.
+ */
+export function pickFullTitle(primary: string, candidates: string[]): string {
+  const clean = (value: string) => value.replace(SPACES, " ").trim();
+  let best = clean(primary).replace(TRAILING_ELLIPSIS, "");
+  const prefix = best.toLowerCase();
+  for (const candidate of candidates) {
+    const value = clean(candidate ?? "")
+      .replace(SITE_NAME_SUFFIX, "")
+      .replace(TRAILING_ELLIPSIS, "");
+    if (
+      prefix &&
+      value.length > best.length &&
+      value.length <= 250 &&
+      value.toLowerCase().startsWith(prefix)
+    ) {
+      best = value;
+    }
+  }
+  return best;
 }

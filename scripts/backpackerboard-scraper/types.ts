@@ -8,8 +8,9 @@
 export {
   CATEGORY_MAPPING,
   DURATION_MAPPING,
-  type ImportResult,
   type ScrapedJob,
+  type SourceBatch,
+  type SourceResult,
 } from "../shared/types.ts";
 
 export type ImportedJobRecord = {

@@ -10,51 +10,68 @@ on:
         type: boolean
         required: false
         default: false
+      force:
+        description: "Delete even if more than 40% of all jobs would go"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cleanup-jobs
+  cancel-in-progress: false
 
 jobs:
   cleanup:
     name: Delete expired and stale job offers
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v4
-
       - name: Install psql
         run: sudo apt-get install -y postgresql-client
 
       - name: Delete expired jobs
         run: |
+          set -euo pipefail
           DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
 
+          # Imported jobs older than 30 days with no expiry, or any job past its
+          # expiry date. Jobs posted by members are never removed by age.
+          CONDITION="(
+            (valid_until IS NULL AND created_at < now() - interval '30 days'
+             AND EXISTS (SELECT 1 FROM public.imported_jobs i WHERE i.job_id = jobs.id))
+            OR (valid_until IS NOT NULL AND valid_until < current_date)
+          )"
+
           echo "=== Jobs to be deleted ==="
-          psql "$DB_URL" -c "
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "
             SELECT id, title, company, location, created_at, valid_until
-            FROM public.jobs
-            WHERE
-              -- Imported, older than 30 days, no expiry set. Jobs posted by members
-              -- are never removed by age, only by their own expiry date.
-              (valid_until IS NULL AND created_at < now() - interval '30 days'
-               AND EXISTS (SELECT 1 FROM public.imported_jobs i WHERE i.job_id = jobs.id))
-              OR
-              -- Expiry date is in the past
-              (valid_until IS NOT NULL AND valid_until < current_date)
-            ORDER BY created_at;
+            FROM public.jobs WHERE $CONDITION ORDER BY created_at;
           "
 
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
+          COUNTS=$(psql "$DB_URL" -v ON_ERROR_STOP=1 -tAF ' ' -c "
+            SELECT count(*) FILTER (WHERE $CONDITION), count(*) FROM public.jobs;
+          ")
+          read -r TO_DELETE TOTAL <<< "$COUNTS"
+          echo "Would delete $TO_DELETE of $TOTAL jobs."
+
+          if [ "$DRY_RUN" = "true" ]; then
             echo "=== Dry run — nothing deleted ==="
             exit 0
           fi
 
-          psql "$DB_URL" -c "
-            DELETE FROM public.jobs
-            WHERE
-              (valid_until IS NULL AND created_at < now() - interval '30 days'
-               AND EXISTS (SELECT 1 FROM public.imported_jobs i WHERE i.job_id = jobs.id))
-              OR
-              (valid_until IS NOT NULL AND valid_until < current_date);
-          "
+          if [ $((TO_DELETE * 100)) -gt $((TOTAL * 40)) ] && [ "$FORCE" != "true" ]; then
+            echo "::error::Refusing to delete $TO_DELETE of $TOTAL jobs (over 40%). Check the importers, then run manually with force=true."
+            exit 1
+          fi
+
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "DELETE FROM public.jobs WHERE $CONDITION;"
           echo "=== Done ==="
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           PGSSLMODE: require
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}

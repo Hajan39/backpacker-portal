@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import { detectCategory, isTravelJob } from "./relevance.ts";
+
+type Case = [string, boolean, Partial<Parameters<typeof isTravelJob>[0]>?];
+
+const cases: Case[] = [
+  ["Fruit Pickers Wanted", true],
+  ["Seasonal Farm Hand", true],
+  ["Ski Resort Lift Operator", true],
+  ["Backpacker Hostel Receptionist", true],
+  ["Au Pair for family of four", true],
+  ["Summer Camp Counselor", true],
+  ["Tour Guide - South Island", true],
+  ["WWOOF host: organic garden", true],
+  ["Harvest Workers", true],
+  ["Bartender", true],
+  ["Kitchen Hand", true],
+  ["Vineyard Labourer", true],
+  ["Deckhand", true],
+  ["Housekeeper at alpine lodge", true],
+  ["Hostel Manager", true],
+  ["Seasonal Lift Technician", true],
+  ["Farm Manager", true, { description: "Working holiday visas welcome" }],
+  ["Sales Assistant", true, { description: "Seasonal position over summer" }],
+  ["Chef", true, { description: "Join us for the ski season" }],
+  ["Restoration Technician at Aerotek", false],
+  [
+    "Restoration Technician",
+    false,
+    { description: "Seasonal peaks, strong skills, outdoor work" },
+  ],
+  ["Software Developer", false, { description: "Our ski resort clients" }],
+  ["Senior Accountant", false],
+  ["Nurse Practitioner", false, { description: "Career in care" }],
+  ["Mechanical Engineer", false],
+  ["Marketing Manager", false, { description: "Hotel group" }],
+  ["Director of Operations", false],
+  ["Data Analyst", false, { tags: ["adventure"] }],
+  ["Career Advisor", false, { description: "Great communication skills" }],
+  ["Skills Trainer", false],
+  ["Barrister", false],
+  ["Campaign Coordinator", false],
+  ["Office Administrator", false],
+  ["Cook", false, { contractType: "permanent" }],
+  ["Cook", true, { contractType: "permanent", salaryFrequency: "hourly" }],
+  [
+    "Payroll Clerk",
+    false,
+    { description: "Seasonal work", contractType: "permanent" },
+  ],
+];
+
+describe("isTravelJob", () => {
+  it.each(cases)("%s → %s", (title, expected, extra) => {
+    expect(isTravelJob({ title, ...extra })).toBe(expected);
+  });
+});
+
+describe("detectCategory", () => {
+  it.each([
+    ["Career Coach", "Improve your skills", "other"],
+    ["Fruit Picking Team", "", "agriculture"],
+    ["Instructor", "Free staff cafe near a hostel", "education"],
+    ["Ski Patrol", "Meals at the cafe", "tourism"],
+    ["Barista", "Near a farm", "hospitality"],
+    ["Aged Care Worker", "", "healthcare"],
+    ["Waiters and waitresses", "", "hospitality"],
+  ])("%s → %s", (title, description, expected) => {
+    expect(detectCategory(title, description)).toBe(expected);
+  });
+});

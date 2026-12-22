@@ -1,0 +1,185 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import sendEmail from "../../api/send-email.ts";
+import sendAlerts from "../../api/send-job-alerts.ts";
+import unsubscribe from "../../api/unsubscribe.ts";
+
+const USER = "11111111-1111-4111-8111-111111111111";
+const APPLICATION = "22222222-2222-4222-8222-222222222222";
+const JOB = "33333333-3333-4333-8333-333333333333";
+const AUTHOR = "44444444-4444-4444-8444-444444444444";
+
+const reply = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status });
+
+let calls: { url: string; init?: RequestInit }[] = [];
+
+function stubFetch(handler: (url: string, init?: RequestInit) => Response) {
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    calls.push({ url, init });
+    return handler(url, init);
+  });
+}
+
+beforeEach(() => {
+  calls = [];
+  vi.stubEnv("VITE_SUPABASE_URL", "https://db.test");
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
+  vi.stubEnv("BREVO_API_KEY", "brevo");
+  vi.stubEnv("ADMIN_EMAIL", "admin@example.com");
+  vi.stubEnv("CRON_SECRET", "cron");
+  vi.spyOn(console, "log").mockImplementation(() => undefined);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const post = (body: unknown, token?: string) =>
+  new Request("https://site.test/api/send-email", {
+    method: "POST",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify(body),
+  });
+
+function emailBackend(applicant = USER) {
+  stubFetch((url) => {
+    if (url.includes("/auth/v1/user")) {
+      return reply({ id: USER, email: "me@example.com" });
+    }
+    if (url.includes("/applications?")) {
+      return reply([
+        {
+          job_id: JOB,
+          applicant_id: applicant,
+          cover_letter: "<img src=x>\nhello",
+        },
+      ]);
+    }
+    if (url.includes("/jobs?")) {
+      return reply([
+        {
+          id: JOB,
+          title: "Picker\r\nBcc: x",
+          company: "<b>Co</b>",
+          author_id: AUTHOR,
+        },
+      ]);
+    }
+    if (url.includes(`id=eq.${AUTHOR}`)) {
+      return reply([{ email: "boss@example.com" }]);
+    }
+    if (url.includes("/users?")) {
+      return reply([{ name: "Me" }]);
+    }
+    return reply({});
+  });
+}
+
+const application = { type: "job_application", applicationId: APPLICATION };
+
+describe("send-email", () => {
+  it("rejects anonymous callers", async () => {
+    stubFetch(() => reply({}, 401));
+    expect((await sendEmail(post(application))).status).toBe(401);
+    expect((await sendEmail(post(application, "bad"))).status).toBe(401);
+    expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
+  });
+
+  it("builds an escaped email from database rows", async () => {
+    emailBackend();
+    const res = await sendEmail(post(application, "token"));
+    expect(res.status).toBe(200);
+    const sent = JSON.parse(String(calls.at(-1)?.init?.body));
+    expect(sent.to).toEqual([{ email: "boss@example.com" }]);
+    expect(sent.subject).toBe('New application for "Picker Bcc: x"');
+    expect(sent.htmlContent).toContain("&lt;img src=x&gt;<br>hello");
+    expect(sent.htmlContent).toContain("&lt;b&gt;Co&lt;/b&gt;");
+    expect(sent.htmlContent).not.toContain("<img");
+  });
+
+  it("refuses someone else's application and bad ids", async () => {
+    emailBackend(AUTHOR);
+    expect((await sendEmail(post(application, "token"))).status).toBe(403);
+    const bad = { type: "job_application", applicationId: "1&select=*" };
+    expect((await sendEmail(post(bad, "token"))).status).toBe(400);
+    expect((await sendEmail(post({ type: "x" }, "token"))).status).toBe(400);
+    expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
+  });
+});
+
+describe("unsubscribe", () => {
+  const url = `https://site.test/api/unsubscribe?token=${USER}`;
+
+  it("does not change anything on GET", async () => {
+    stubFetch(() => reply([{}]));
+    const res = await unsubscribe(new Request(url));
+    expect(await res.text()).toContain('<form method="post"');
+    expect(calls).toHaveLength(0);
+  });
+
+  it("unsubscribes on POST", async () => {
+    stubFetch(() => reply([{}]));
+    const res = await unsubscribe(
+      new Request(url, {
+        method: "POST",
+        body: "List-Unsubscribe=One-Click",
+      })
+    );
+    expect(res.status).toBe(200);
+    expect(calls[0].init?.method).toBe("PATCH");
+  });
+});
+
+describe("send-job-alerts", () => {
+  const request = () =>
+    new Request("https://site.test/api/send-job-alerts", {
+      headers: { Authorization: "Bearer cron" },
+    });
+
+  it("returns 500 when the database is unreachable", async () => {
+    stubFetch(() => reply({}, 503));
+    expect((await sendAlerts(request())).status).toBe(500);
+  });
+
+  it("pages through subscribers and records each send", async () => {
+    const subscriber = (i: number) => ({
+      id: `id-${String(i).padStart(3, "0")}`,
+      email: `s${i}@example.com`,
+      unsubscribe_token: `t${i}`,
+    });
+    stubFetch((url, init) => {
+      if (url.includes("/jobs?")) {
+        return new Response(
+          JSON.stringify([{ id: JOB, title: "Picker", company: null }]),
+          { headers: { "content-range": "0-0/42" } }
+        );
+      }
+      if (url.includes("newsletter_subscribers?select")) {
+        const second = url.includes("id=gt.");
+        const length = second ? 1 : 100;
+        return reply(
+          Array.from({ length }, (_, i) => subscriber(second ? 100 : i))
+        );
+      }
+      return reply({}, init?.method === "PATCH" ? 200 : 201);
+    });
+    const res = await sendAlerts(request());
+    expect(await res.json()).toEqual({
+      jobs: 42,
+      subscribers: 101,
+      sent: 101,
+      failed: 0,
+      unrecorded: 0,
+    });
+    const mail = calls.find((c) => c.url.includes("brevo"));
+    const body = JSON.parse(String(mail?.init?.body));
+    expect(body.subject).toContain("42 new travel jobs");
+    expect(body.headers["List-Unsubscribe-Post"]).toBe(
+      "List-Unsubscribe=One-Click"
+    );
+    expect(calls.filter((c) => c.init?.method === "PATCH")).toHaveLength(101);
+  });
+});
