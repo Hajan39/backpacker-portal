@@ -10,8 +10,12 @@ export type BrowserInstance = {
 };
 
 /**
- * Launch a Playwright browser with standard anti-detection settings and
+ * Launch a Playwright browser that identifies itself honestly, with
  * resource-blocking rules, then return the browser and a ready page.
+ *
+ * The importer must never disguise itself as a regular visitor: if a site
+ * blocks this user agent, that is the site's decision and the source has to
+ * be dropped or covered by an official feed or written permission.
  *
  * @param opts.locale     - Playwright locale string (default: "en-US")
  * @param opts.timezone   - Playwright timezoneId string (default: "UTC")
@@ -22,16 +26,12 @@ export async function createBrowser(opts?: {
 }): Promise<BrowserInstance> {
   const browser = await chromium.launch({
     headless: true,
-    args: [
-      "--disable-blink-features=AutomationControlled",
-      "--no-sandbox",
-      "--disable-setuid-sandbox",
-    ],
+    args: ["--no-sandbox", "--disable-setuid-sandbox"],
   });
 
   const context = await browser.newContext({
     userAgent:
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "BackpackerPortalBot/1.0 (+https://www.backpackerportal.com/info/contact)",
     viewport: { width: 1920, height: 1080 },
     locale: opts?.locale ?? "en-US",
     timezoneId: opts?.timezone ?? "UTC",

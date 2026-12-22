@@ -191,7 +191,7 @@ jobs:
 The scraper handles Cloudflare protection, but if issues persist:
 - Increase wait times in the scraper
 - Run in non-headless mode to solve challenges manually
-- Consider using a proxy service
+- If the site blocks the importer, stop and ask its operator for a feed or permission
 
 ### Missing Data
 

@@ -46,7 +46,7 @@ const SALARY_REGEXES = [
 ] as const;
 
 /**
- * Utility to wait for a random time to avoid detection.
+ * Wait between requests so the importer does not load the source site.
  */
 export const randomDelay = (min = 500, max = 1500): Promise<void> => {
   const delay = Math.floor(Math.random() * (max - min + 1)) + min;
