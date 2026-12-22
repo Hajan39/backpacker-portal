@@ -156,7 +156,7 @@ const UserPublicProfilePage: React.FC = () => {
                 <div className="flex-1">
                   <div className="mb-4">
                     <h1 className="mb-2 break-all font-bold text-2xl text-gray-900">
-                      {profile.display_name || profile.email}
+                      {profile.display_name || profile.name}
                     </h1>
                     {profile.location && (
                       <div className="flex items-center gap-2 text-muted-foreground">

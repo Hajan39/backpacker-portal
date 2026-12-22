@@ -41,7 +41,7 @@ export async function getLandingStats(): Promise<LandingStats> {
         .eq("visibility", "PUBLIC")
     ),
     safeCount(() =>
-      supabase.from("users").select("*", { count: "exact", head: true })
+      supabase.from("users").select("id", { count: "exact", head: true })
     ),
   ]);
 

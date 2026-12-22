@@ -51,7 +51,7 @@ export type ListingWithOwner = ListingWithDetails & {
   owner: {
     id: string;
     name: string;
-    email: string;
+    display_name: string | null;
     profile_picture: string | null;
   } | null;
 };

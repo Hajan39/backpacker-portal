@@ -12,6 +12,7 @@ import {
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { NewsletterSignup } from "@/components/common/newsletter-signup";
+import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { canAccessCommunity, canSubmitFeedback } from "@/utils/auth-utils";
 
 const Footer: React.FC = () => {
@@ -217,7 +218,16 @@ const Footer: React.FC = () => {
           <div className="flex flex-col items-start justify-between gap-1 text-xs md:flex-row md:items-center md:text-sm">
             <p>
               © {new Date().getFullYear()} BackpackerPortal.{" "}
-              {t("footer.copyright")}
+              {t("footer.copyright")}{" "}
+              {t(
+                "footer.operator",
+                "Operated by {{name}}, company ID {{id}}, {{address}}.",
+                {
+                  name: CONTACT_CONFIG.company.legalName,
+                  id: CONTACT_CONFIG.company.registrationNumber,
+                  address: `${CONTACT_CONFIG.address.street}, ${CONTACT_CONFIG.address.postalCode} ${CONTACT_CONFIG.address.city}`,
+                }
+              )}
             </p>
             <p className="hidden md:block">
               {t("footer.madeWith")} ❤️ {t("footer.forTravelers")}

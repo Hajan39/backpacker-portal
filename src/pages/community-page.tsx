@@ -72,7 +72,7 @@ const CommunityPage: React.FC = () => {
       filtered = filtered.filter(
         (profile) =>
           profile.display_name?.toLowerCase().includes(searchLower) ||
-          profile.email?.toLowerCase().includes(searchLower) ||
+          profile.name?.toLowerCase().includes(searchLower) ||
           profile.bio?.toLowerCase().includes(searchLower) ||
           profile.location?.toLowerCase().includes(searchLower)
       );
@@ -165,7 +165,7 @@ const CommunityPage: React.FC = () => {
       <CommunityPageSEO>
         <MainPageLayout
           description={t("community.seo.description")}
-          title={t("community.seo.title")}
+          title={t("community.title", "Traveler Community")}
           usePageLayout={true}
         >
           <GuestRestrictionBanner
@@ -294,7 +294,7 @@ const CommunityPage: React.FC = () => {
                     <div className="mb-3 flex items-center gap-3">
                       {profile.profile_picture ? (
                         <img
-                          alt={profile.display_name || profile.email}
+                          alt={profile.display_name || profile.name}
                           className="h-12 w-12 rounded-full object-cover"
                           height={48}
                           loading="lazy"
@@ -303,14 +303,14 @@ const CommunityPage: React.FC = () => {
                         />
                       ) : (
                         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
-                          {(profile.display_name || profile.email || "?")
+                          {(profile.display_name || profile.name || "?")
                             .charAt(0)
                             .toUpperCase()}
                         </div>
                       )}
                       <div>
                         <div className="font-semibold text-primary-800">
-                          {profile.display_name || profile.email}
+                          {profile.display_name || profile.name}
                         </div>
                         {profile.location && (
                           <div className="flex items-center gap-1 text-primary-700 text-sm">

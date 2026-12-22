@@ -42,13 +42,21 @@ const mockFrom = vi.fn(() => ({
 }));
 
 const mockRpc = vi.fn();
+const mockGetSession = vi.fn();
 
 vi.mock("@/settings/supabase", () => ({
   supabase: {
     from: (...args: unknown[]) => mockFrom(...(args as [])),
     rpc: (...args: unknown[]) => mockRpc(...(args as [])),
+    auth: { getSession: () => mockGetSession() },
   },
 }));
+
+/** Signs in `userId` for the profile functions (null = guest). */
+const signInAs = (userId: string | null) =>
+  mockGetSession.mockResolvedValue({
+    data: { session: userId ? { user: { id: userId } } : null },
+  });
 
 import { UserService } from "../user-service";
 
@@ -71,6 +79,8 @@ beforeEach(() => {
     error: null,
     select: vi.fn(() => ({ single: mockSingle })),
   }));
+  mockInsert.mockImplementation((): any => ({ error: null }));
+  signInAs("user-1");
 });
 
 // =====================================================
@@ -78,23 +88,28 @@ beforeEach(() => {
 // =====================================================
 
 describe("UserService.createProfile", () => {
-  it("creates and returns user profile", async () => {
-    mockSingle.mockResolvedValueOnce({ data: mockProfile, error: null });
+  it("inserts the profile and reads it back through get_my_profile", async () => {
+    mockRpc.mockResolvedValueOnce({ data: [mockProfile], error: null });
 
-    const result = await UserService.createProfile({ name: "Alice" } as any);
+    const result = await UserService.createProfile({
+      id: "user-1",
+      name: "Alice",
+      email: "alice@example.com",
+    } as any);
 
     expect(mockFrom).toHaveBeenCalledWith("users");
+    expect(mockInsert).toHaveBeenCalled();
+    expect(mockRpc).toHaveBeenCalledWith("get_my_profile");
     expect(result).toEqual(mockProfile);
   });
 
   it("throws on DB error", async () => {
-    mockSingle.mockResolvedValueOnce({
-      data: null,
+    mockInsert.mockImplementationOnce((): any => ({
       error: { message: "Insert failed" },
-    });
+    }));
 
     await expect(
-      UserService.createProfile({ name: "Alice" } as any)
+      UserService.createProfile({ id: "user-1" } as any)
     ).rejects.toThrow("Failed to create user profile: Insert failed");
   });
 });
@@ -104,34 +119,51 @@ describe("UserService.createProfile", () => {
 // =====================================================
 
 describe("UserService.getProfile", () => {
-  it("returns profile when found", async () => {
-    mockSingle.mockResolvedValueOnce({ data: mockProfile, error: null });
+  it("reads the signed-in user's own full profile", async () => {
+    mockRpc.mockResolvedValueOnce({ data: [mockProfile], error: null });
 
     const result = await UserService.getProfile("user-1");
 
-    expect(mockFrom).toHaveBeenCalledWith("users");
+    expect(mockRpc).toHaveBeenCalledWith("get_my_profile");
     expect(result).toEqual(mockProfile);
   });
 
-  it("returns null for PGRST116 (not found)", async () => {
-    mockSingle.mockResolvedValueOnce({
-      data: null,
-      error: { code: "PGRST116", message: "Not found" },
+  it("reads another member through the contact-free function", async () => {
+    const other = { ...mockProfile, id: "user-2", email: "" };
+    mockRpc.mockResolvedValueOnce({ data: [other], error: null });
+
+    const result = await UserService.getProfile("user-2");
+
+    expect(mockRpc).toHaveBeenCalledWith("get_user_profile", {
+      p_user_id: "user-2",
     });
-
-    const result = await UserService.getProfile("nonexistent");
-
-    expect(result).toBeNull();
+    expect(result?.email).toBe("");
+    expect(mockFrom).not.toHaveBeenCalled();
   });
 
-  it("throws on other DB errors", async () => {
-    mockSingle.mockResolvedValueOnce({
+  it("returns null when there is no such profile", async () => {
+    mockRpc.mockResolvedValueOnce({ data: [], error: null });
+
+    expect(await UserService.getProfile("user-1")).toBeNull();
+  });
+
+  it("returns null for a deleted profile", async () => {
+    mockRpc.mockResolvedValueOnce({
+      data: [{ ...mockProfile, deleted_at: "2026-01-01T00:00:00Z" }],
+      error: null,
+    });
+
+    expect(await UserService.getProfile("user-1")).toBeNull();
+  });
+
+  it("throws on DB errors", async () => {
+    mockRpc.mockResolvedValueOnce({
       data: null,
-      error: { code: "500", message: "Connection failed" },
+      error: { code: "42501", message: "permission denied" },
     });
 
     await expect(UserService.getProfile("user-1")).rejects.toThrow(
-      "Failed to fetch user profile: Connection failed"
+      "Failed to fetch user profile: permission denied"
     );
   });
 });
@@ -142,37 +174,34 @@ describe("UserService.getProfile", () => {
 
 describe("UserService.updateProfile", () => {
   it("throws when profile does not exist", async () => {
-    mockSingle.mockResolvedValueOnce({
-      data: null,
-      error: { code: "PGRST116", message: "Not found" },
-    });
+    mockRpc.mockResolvedValueOnce({ data: [], error: null });
 
     await expect(
-      UserService.updateProfile("user-1", { name: "Bob" })
+      UserService.updateProfile("user-1", { bio: "x" } as any)
     ).rejects.toThrow("User profile not found");
+    expect(mockUpdate).not.toHaveBeenCalled();
   });
 
-  it("updates and returns the profile", async () => {
-    // first call: getProfile
-    mockSingle.mockResolvedValueOnce({ data: mockProfile, error: null });
-    // second call: update().eq().select().single()
-    const updated = { ...mockProfile, name: "Bob" };
-    mockSingle.mockResolvedValueOnce({ data: updated, error: null });
+  it("updates without asking for the row back, then reloads it", async () => {
+    const updated = { ...mockProfile, bio: "Updated" };
+    mockRpc
+      .mockResolvedValueOnce({ data: [mockProfile], error: null })
+      .mockResolvedValueOnce({ data: [updated], error: null });
 
-    const result = await UserService.updateProfile("user-1", { name: "Bob" });
+    const result = await UserService.updateProfile("user-1", {
+      bio: "Updated",
+    } as any);
 
+    expect(mockUpdate).toHaveBeenCalledWith({ bio: "Updated" });
     expect(result).toEqual(updated);
   });
 
   it("throws on update DB error", async () => {
-    mockSingle.mockResolvedValueOnce({ data: mockProfile, error: null });
-    mockSingle.mockResolvedValueOnce({
-      data: null,
-      error: { message: "Update failed" },
-    });
+    mockRpc.mockResolvedValueOnce({ data: [mockProfile], error: null });
+    mockUpdateEq.mockReturnValueOnce({ error: { message: "Update failed" } });
 
     await expect(
-      UserService.updateProfile("user-1", { name: "Bob" })
+      UserService.updateProfile("user-1", { bio: "x" } as any)
     ).rejects.toThrow("Failed to update user profile: Update failed");
   });
 });
@@ -254,23 +283,23 @@ describe("UserService.searchProfiles", () => {
 // =====================================================
 
 describe("UserService.getPublicProfileByUserId", () => {
-  it("returns profile when found", async () => {
-    mockSingle.mockResolvedValueOnce({ data: mockProfile, error: null });
+  it("returns the contact-free profile for a guest", async () => {
+    signInAs(null);
+    const publicProfile = { ...mockProfile, email: "" };
+    mockRpc.mockResolvedValueOnce({ data: [publicProfile], error: null });
 
     const result = await UserService.getPublicProfileByUserId("user-1");
 
-    expect(mockFrom).toHaveBeenCalledWith("users");
-    expect(result).toEqual(mockProfile);
+    expect(mockRpc).toHaveBeenCalledWith("get_user_profile", {
+      p_user_id: "user-1",
+    });
+    expect(result).toEqual(publicProfile);
   });
 
-  it("returns null when not found (PGRST116)", async () => {
-    mockSingle.mockResolvedValueOnce({
-      data: null,
-      error: { code: "PGRST116", message: "Not found" },
-    });
+  it("returns null when not found", async () => {
+    signInAs(null);
+    mockRpc.mockResolvedValueOnce({ data: [], error: null });
 
-    const result = await UserService.getPublicProfileByUserId("nonexistent");
-
-    expect(result).toBeNull();
+    expect(await UserService.getPublicProfileByUserId("nonexistent")).toBeNull();
   });
 });

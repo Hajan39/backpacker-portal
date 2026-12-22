@@ -440,22 +440,26 @@ export const JobsService = {
       // A 429 response from the server-side rate limiter is handled silently here —
       // the job application already succeeded in Supabase, so the email
       // notification failure is non-fatal from the user's perspective.
-      void fetch("/api/send-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "job_application",
-          jobId: job.id,
-          jobTitle: job.title,
-          company: job.company,
-          authorId: job.author_id,
-          applicantName: currentUser.email ?? "Applicant",
-          applicantEmail: currentUser.email ?? "",
-          coverLetter: applicationData.cover_letter ?? undefined,
-        }),
-      }).catch((err: unknown) => {
-        console.warn("Job application email notification failed:", err);
-      });
+      // The server loads the job, the author and the application itself and
+      // checks that the caller is the applicant; the client only names the row.
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (session) {
+        void fetch("/api/send-email", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session.access_token}`,
+          },
+          body: JSON.stringify({
+            type: "job_application",
+            applicationId: data.id,
+          }),
+        }).catch((err: unknown) => {
+          console.warn("Job application email notification failed:", err);
+        });
+      }
 
       return data as Application;
     } catch (error) {
@@ -502,8 +506,7 @@ export const JobsService = {
           applicant:applicant_id (
             id,
             name,
-            profile_picture,
-            email
+            profile_picture
           )
         `
         )
@@ -514,7 +517,30 @@ export const JobsService = {
         throw new Error(`Failed to fetch job applications: ${error.message}`);
       }
 
-      return (data as ApplicationWithDetails[]) || [];
+      const applications = (data as ApplicationWithDetails[]) || [];
+
+      // Applicants' email addresses are not readable from the users table.
+      // The employer gets them for their own job through this function.
+      const { data: contacts } = await supabase.rpc("get_applicant_contacts", {
+        p_job_id: jobId,
+      });
+      const emailByApplicant = new Map(
+        (contacts ?? []).map((contact) => [contact.applicant_id, contact.email])
+      );
+
+      return applications.map((application) =>
+        application.applicant
+          ? {
+              ...application,
+              applicant: {
+                ...application.applicant,
+                email:
+                  emailByApplicant.get(application.applicant_id) ??
+                  application.applicant.email,
+              },
+            }
+          : application
+      );
     } catch (error) {
       console.error("Error fetching job applications:", error);
       throw error;

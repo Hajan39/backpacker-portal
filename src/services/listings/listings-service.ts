@@ -286,7 +286,7 @@ export async function getListingWithOwner(
   // Fetch owner info (maybeSingle: returns null instead of error when not found)
   const { data: owner } = await supabase
     .from("users")
-    .select("id, name, email, profile_picture")
+    .select("id, name, display_name, profile_picture")
     .eq("id", listing.owner_id)
     .maybeSingle();
 
@@ -846,13 +846,6 @@ export async function acceptOffer(offerId: string): Promise<ListingTransfer> {
     throw new Error(`Failed to accept offer: ${acceptError.message}`);
   }
 
-  // Get buyer email
-  const { data: buyer } = await supabase
-    .from("users")
-    .select("email")
-    .eq("id", offer.buyer_id)
-    .single();
-
   // Create transfer
   const { data: transfer, error: transferError } = await supabase
     .from("listing_transfers")
@@ -861,7 +854,8 @@ export async function acceptOffer(offerId: string): Promise<ListingTransfer> {
       offer_id: offerId,
       seller_id: offer.listing.owner_id,
       buyer_id: offer.buyer_id,
-      buyer_email: buyer?.email || "",
+      // Filled in by the database from the accepted offer.
+      buyer_email: "",
       final_price: offer.offered_price,
       currency: offer.currency || "CZK",
       status: "pending",

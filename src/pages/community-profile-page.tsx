@@ -52,7 +52,7 @@ const CommunityProfilePage: React.FC = () => {
             <div className="mb-6 flex items-center gap-4">
               {profile.profile_picture ? (
                 <img
-                  alt={profile.display_name || profile.email}
+                  alt={profile.display_name || profile.name}
                   className="h-20 w-20 rounded-full object-cover"
                   height={80}
                   src={profile.profile_picture}
@@ -60,14 +60,14 @@ const CommunityProfilePage: React.FC = () => {
                 />
               ) : (
                 <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary-100 font-bold text-2xl text-primary-700">
-                  {(profile.display_name || profile.email || "?")
+                  {(profile.display_name || profile.name || "?")
                     .charAt(0)
                     .toUpperCase()}
                 </div>
               )}
               <div>
                 <div className="font-bold text-2xl text-gray-900">
-                  {profile.display_name || profile.email}
+                  {profile.display_name || profile.name}
                 </div>
                 <div className="text-gray-600">{profile.location}</div>
               </div>

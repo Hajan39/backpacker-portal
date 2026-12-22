@@ -295,6 +295,11 @@ const JobDetailPage: React.FC = () => {
               "Opens the original posting on {{host}}",
               { host: applyHost }
             )}
+            {job.source
+              ? ` · ${t("jobs.actions.listedVia", "Listed via {{source}}", {
+                  source: job.source,
+                })}`
+              : ""}
           </p>
         </>
       );

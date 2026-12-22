@@ -596,6 +596,7 @@ export type Database = {
         Row: {
           accommodation: boolean | null;
           apply_url: string | null;
+          source: string | null;
           author_id: string;
           category: string;
           company: string;
@@ -619,6 +620,7 @@ export type Database = {
         Insert: {
           accommodation?: boolean | null;
           apply_url?: string | null;
+          source?: string | null;
           author_id: string;
           category: string;
           company: string;
@@ -642,6 +644,7 @@ export type Database = {
         Update: {
           accommodation?: boolean | null;
           apply_url?: string | null;
+          source?: string | null;
           author_id?: string;
           category?: string;
           company?: string;
@@ -1561,6 +1564,18 @@ export type Database = {
       get_referral_count: {
         Args: { uid: string };
         Returns: number;
+      };
+      get_my_profile: {
+        Args: never;
+        Returns: Database["public"]["Tables"]["users"]["Row"][];
+      };
+      get_user_profile: {
+        Args: { p_user_id: string };
+        Returns: Database["public"]["Tables"]["users"]["Row"][];
+      };
+      get_applicant_contacts: {
+        Args: { p_job_id: string };
+        Returns: { applicant_id: string; email: string }[];
       };
       get_public_profiles: {
         Args: { result_limit?: number };

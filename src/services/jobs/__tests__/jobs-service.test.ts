@@ -58,6 +58,10 @@ const mockFrom = vi.fn(() => ({
 vi.mock("@/settings/supabase", () => ({
   supabase: {
     from: (...args: unknown[]) => mockFrom(...(args as [])),
+    rpc: vi.fn().mockResolvedValue({ data: [], error: null }),
+    auth: {
+      getSession: vi.fn().mockResolvedValue({ data: { session: null } }),
+    },
   },
 }));
 

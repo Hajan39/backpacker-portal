@@ -20,11 +20,13 @@
       },
       "safety": {
         "description": "Verified profiles and security measures for all users.",
-        "title": "Safety and Trust"
+        "title": "Safety and Trust",
+        "sourcesDescription": "Jobs are aggregated from public job feeds and members' postings and are not individually verified."
       },
       "vehicles": {
         "description": "Rent or buy a vehicle for your adventure.",
-        "title": "Vehicles for Travelers"
+        "title": "Vehicles for Travelers",
+        "buySellDescription": "Buy or sell a vehicle for your adventure."
       }
     },
     "hero": {
@@ -60,7 +62,8 @@
       },
       "quality": {
         "description": "We provide only verified and quality offers.",
-        "title": "Service Quality"
+        "title": "Service Quality",
+        "sourcesDescription": "Listings come from public job feeds and our members. We do not verify each one, so check the details before you commit."
       },
       "title": "Our Values",
       "transparency": {
@@ -95,7 +98,13 @@
     "emailPlaceholder": "Enter your email",
     "errors": {
       "createAccountFailed": "Failed to create account",
-      "googleSignInFailed": "Failed to sign in with Google"
+      "googleSignInFailed": "Failed to sign in with Google",
+      "signInFailed": "Failed to sign in",
+      "invalidCredentials": "Incorrect email or password.",
+      "emailNotConfirmed": "Please confirm your email address before signing in.",
+      "userAlreadyRegistered": "An account with this email already exists.",
+      "rateLimit": "Too many requests. Please wait a moment and try again.",
+      "weakPassword": "This password is too weak. Use at least 8 characters."
     },
     "extendSession": "Extend Session",
     "forgotPassword": "Forgot Password?",
@@ -139,7 +148,17 @@
     "verificationEmailSent": "Verification email sent successfully!",
     "verifyEmailDescription": "Please check your email and click the verification link to complete your account setup.",
     "verifyingResetLink": "Verifying reset link...",
-    "verifyEmailTitle": "Verify Your Email"
+    "verifyEmailTitle": "Verify Your Email",
+    "signInToContinue": "Sign in to continue",
+    "passwordMinLength": "Password must be at least 8 characters",
+    "checkYourEmail": "Check your email",
+    "passwordResetNeutral": "If an account exists for this address, we sent a reset link.",
+    "close": "Close",
+    "resetLinkInvalidTitle": "Link expired or invalid",
+    "resetLinkInvalidDescription": "This password reset link no longer works. Request a new one.",
+    "requestNewLink": "Request a new link",
+    "resetPasswordTitle": "Reset password",
+    "togglePasswordVisibility": "Show password"
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -472,7 +491,8 @@
       "safety": "Is the platform safe?",
       "safetyAnswer": "Yes, we use Firebase Authentication, GDPR compliance, cookie consent and other security measures. All data is encrypted and protected.",
       "whatIs": "What is Backpacker Portal?",
-      "whatIsAnswer": "Backpacker Portal is a platform for travelers that connects people looking for jobs, buying and selling vehicles, and building community. The goal is to create a safe and useful environment for backpackers."
+      "whatIsAnswer": "Backpacker Portal is a platform for travelers that connects people looking for jobs, buying and selling vehicles, and building community. The goal is to create a safe and useful environment for backpackers.",
+      "securityAnswer": "Sign-in is handled by Supabase Auth, data is sent over encrypted connections, and you control your cookie consent."
     },
     "changelog": {
       "breaking": "Breaking Change",
@@ -482,7 +502,8 @@
     },
     "page": {
       "subtitle": "Answers to frequently asked questions and overview of planned features for Backpacker Portal",
-      "title": "FAQ & Plans"
+      "title": "FAQ",
+      "heading": "FAQ"
     },
     "priority": {
       "high": "High",
@@ -498,7 +519,8 @@
       "performance": "How is performance optimized?",
       "performanceAnswer": "We use lazy loading, code splitting, virtual scrolling, image optimization, caching and other modern techniques for maximum speed.",
       "techStack": "What technologies do you use?",
-      "techStackAnswer": "React 18, TypeScript, TanStack Router, Firebase, Tailwind CSS, Vite and other modern tools for the best performance and developer experience."
+      "techStackAnswer": "React 18, TypeScript, TanStack Router, Firebase, Tailwind CSS, Vite and other modern tools for the best performance and developer experience.",
+      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS and Vite."
     },
     "viewChangelog": "View Changelog"
   },
@@ -629,7 +651,9 @@
     "voteAuthRequired": "Sign in to vote",
     "voteError": "Voting failed",
     "voteSuccess": "Vote recorded!",
-    "voteSuccessMessage": "Thank you for your vote!"
+    "voteSuccessMessage": "Thank you for your vote!",
+    "upvote": "Upvote",
+    "downvote": "Downvote"
   },
   "fileUpload": {
     "authRequiredMessage": "Please sign in to upload files",
@@ -678,7 +702,13 @@
     "madeWith": "Made with",
     "quickLinks": {
       "title": "Quick Links"
-    }
+    },
+    "social": {
+      "instagram": "BackpackerPortal on Instagram",
+      "facebook": "BackpackerPortal on Facebook",
+      "linkedin": "BackpackerPortal on LinkedIn"
+    },
+    "operator": "Operated by {{name}}, company ID {{id}}, {{address}}."
   },
   "gdpr": {
     "consent": {
@@ -738,7 +768,16 @@
       "savePreferences": "Save preferences",
       "termsOfService": "Terms of Service",
       "title": "We use cookies",
-      "shortDescription": "We use cookies to improve your experience."
+      "shortDescription": "We use cookies to improve your experience.",
+      "dismiss": "Dismiss cookie banner",
+      "preferences": "Cookie preferences",
+      "save": "Save preferences",
+      "categories": {
+        "necessary": "Necessary (always on)",
+        "functional": "Functional",
+        "analytics": "Analytics",
+        "marketing": "Marketing"
+      }
     }
   },
   "help": {
@@ -765,7 +804,8 @@
       },
       "vehicles": {
         "description": "Vehicle rental and purchase",
-        "title": "Vehicles"
+        "title": "Vehicles",
+        "buySellDescription": "Buying and selling vehicles"
       }
     },
     "contact": {
@@ -776,7 +816,8 @@
     "faq": {
       "communityJoin": {
         "answer": "Create a profile, join groups based on your interests and start communicating with others.",
-        "question": "How to join the community?"
+        "question": "How to join the community?",
+        "memberAnswer": "Sign up and fill in your profile. The community is a directory of members, and you can send any of them a direct message."
       },
       "howToStart": {
         "answer": "Register, create a profile and start browsing job offers, vehicles or join the traveler community.",
@@ -796,7 +837,8 @@
       },
       "passwordChange": {
         "answer": "In Settings > Security you can change your password or set up two-factor authentication.",
-        "question": "How to change password?"
+        "question": "How to change password?",
+        "resetAnswer": "Sign out, open Sign in, choose \"Forgot password\" and follow the link we email you."
       },
       "profileEdit": {
         "answer": "Go to Settings > Profile and edit your information, photos and preferences.",
@@ -933,7 +975,8 @@
       "signInToApply": "Sign in to apply",
       "signInToApplyHint": "This job was posted by a member. A free account lets you apply and message them.",
       "createAccount": "Create an account",
-      "interested": "Interested?"
+      "interested": "Interested?",
+      "listedVia": "Listed via {{source}}"
     },
     "additionalInfo": "Additional information",
     "applications": {
@@ -1239,7 +1282,9 @@
     "spanish": "Spanish",
     "thai": "Thai",
     "turkish": "Turkish",
-    "vietnamese": "Vietnamese"
+    "vietnamese": "Vietnamese",
+    "dialogDescription": "Choose the language of the interface.",
+    "partiallyTranslated": "Partially translated"
   },
   "listings": {
     "card": {
@@ -2001,7 +2046,8 @@
         "feedback": "Providing feedback",
         "jobs": "Finding and offering jobs",
         "title": "Allowed activities",
-        "vehicles": "Vehicle rental and sale"
+        "vehicles": "Vehicle rental and sale",
+        "vehicleSales": "Buying and selling vehicles"
       },
       "disclaimer": {
         "accuracy": "We do not guarantee the accuracy of user information",
@@ -2040,7 +2086,8 @@
         "inactive": "Inactive accounts may be deactivated",
         "request": "You can request account deletion",
         "title": "Account termination",
-        "violation": "We may terminate account for terms violation"
+        "violation": "We may terminate account for terms violation",
+        "requestByEmail": "You can request account deletion by email to {{email}}"
       },
       "ugc": {
         "ownership": "You retain ownership of content you post; by posting you grant us a non-exclusive, worldwide, royalty-free license to host, store, reproduce, and display it for the purpose of operating and improving the service",
@@ -2229,7 +2276,10 @@
     },
     "navigation": {
       "breadcrumb": "Breadcrumb",
-      "home": "Home"
+      "home": "Home",
+      "main": "Main",
+      "mobile": "Mobile",
+      "skipToContent": "Skip to main content"
     },
     "notifications": {
       "ariaLabel": "Notifications",
@@ -2613,7 +2663,8 @@
     "loading": "…",
     "success": "You're in! Check your inbox. 🎉",
     "already": "You're already subscribed.",
-    "error": "Please enter a valid email and try again."
+    "error": "Please enter a valid email and try again.",
+    "subscribedWeekly": "You're subscribed. Job alerts are sent weekly."
   },
   "install": {
     "title": "Install Backpacker Portal",
@@ -2637,7 +2688,13 @@
   "search": {
     "placeholder": "Search jobs, listings, travel logs...",
     "searching": "Searching...",
-    "noResults": "No results"
+    "noResults": "No results",
+    "types": {
+      "listing": "Listing",
+      "job": "Job",
+      "travelLog": "Travel log"
+    },
+    "clear": "Clear search"
   },
   "reactions": {
     "loginToReact": "Sign in to react"

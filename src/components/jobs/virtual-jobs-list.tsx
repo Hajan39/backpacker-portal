@@ -108,7 +108,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
               )}
             </div>
 
-            {(job.salary_amount || job.salary) && (
+            {Boolean(job.salary_amount || job.salary) && (
               <div className="mb-2 flex items-center gap-1 text-primary-700 text-sm">
                 <DollarSign className="h-4 w-4" />
                 {job.salary_amount && job.salary_currency ? (

@@ -4,7 +4,53 @@ import type {
   UpdateUserProfileData,
   UserProfile,
 } from "@/types/user";
-import { fetchOne, handleNetworkError } from "@/utils/supabase-helpers";
+import { handleNetworkError } from "@/utils/supabase-helpers";
+
+/** PostgREST code for "function does not exist" (database not migrated yet). */
+const FUNCTION_MISSING = "PGRST202";
+
+/** Columns of another member that the API is allowed to read. */
+const PUBLIC_PROFILE_COLUMNS =
+  "id, name, display_name, first_name, last_name, bio, location, nationality, profile_picture, role, travel_experience, is_visible_in_community, profile_data, created_at, updated_at, deleted_at";
+
+/**
+ * Loads a profile through the database functions that decide what the caller
+ * may see: the full row for the signed-in user, a copy without contact data
+ * for anyone else. Email, date of birth and last sign-in are not readable
+ * from the table directly.
+ */
+async function loadProfile(userId: string): Promise<UserProfile | null> {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  const isOwn = session?.user.id === userId;
+
+  const { data, error } = isOwn
+    ? await supabase.rpc("get_my_profile")
+    : await supabase.rpc("get_user_profile", { p_user_id: userId });
+
+  if (error) {
+    if (error.code !== FUNCTION_MISSING) {
+      throw new Error(`Failed to fetch user profile: ${error.message}`);
+    }
+    const legacy = await supabase
+      .from("users")
+      .select("*")
+      .eq("id", userId)
+      .is("deleted_at", null)
+      .maybeSingle();
+    if (legacy.error) {
+      throw new Error(`Failed to fetch user profile: ${legacy.error.message}`);
+    }
+    return (legacy.data as UserProfile | null) ?? null;
+  }
+
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row || row.deleted_at) {
+    return null;
+  }
+  return row as UserProfile;
+}
 
 export const UserService = {
   /**
@@ -13,18 +59,22 @@ export const UserService = {
    */
   async createProfile(data: CreateUserProfileData): Promise<UserProfile> {
     try {
-      const { data: profile, error } = await supabase
-        .from("users")
-        .insert(data)
-        .select()
-        .single();
+      const { error } = await supabase.from("users").insert(data);
 
       if (error) {
         console.error("Error creating user profile:", error);
         throw new Error(`Failed to create user profile: ${error.message}`);
       }
 
-      return profile as UserProfile;
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      const profileId = data.id ?? session?.user.id;
+      const profile = profileId ? await loadProfile(profileId) : null;
+      if (!profile) {
+        throw new Error("Failed to create user profile: profile not found");
+      }
+      return profile;
     } catch (error) {
       console.error("Error creating user profile:", error);
       throw error;
@@ -36,23 +86,7 @@ export const UserService = {
    */
   async getProfile(userId: string): Promise<UserProfile | null> {
     try {
-      const { data: profile, error } = await supabase
-        .from("users")
-        .select("*")
-        .eq("id", userId)
-        .is("deleted_at", null)
-        .single();
-
-      if (error) {
-        if (error.code === "PGRST116") {
-          // Not found
-          return null;
-        }
-        console.error("Error fetching user profile:", error);
-        throw new Error(`Failed to fetch user profile: ${error.message}`);
-      }
-
-      return profile as UserProfile;
+      return await loadProfile(userId);
     } catch (error) {
       console.error("Error fetching user profile:", error);
       throw error;
@@ -73,19 +107,21 @@ export const UserService = {
         throw new Error("User profile not found");
       }
 
-      const { data: profile, error } = await supabase
+      const { error } = await supabase
         .from("users")
         .update(data)
-        .eq("id", userId)
-        .select()
-        .single();
+        .eq("id", userId);
 
       if (error) {
         console.error("Error updating user profile:", error);
         throw new Error(`Failed to update user profile: ${error.message}`);
       }
 
-      return profile as UserProfile;
+      const profile = await loadProfile(userId);
+      if (!profile) {
+        throw new Error("User profile not found");
+      }
+      return profile;
     } catch (error) {
       console.error("Error updating user profile:", error);
       throw error;
@@ -178,7 +214,7 @@ export const UserService = {
         // Fallback to direct query
         const { data: profiles, error } = await supabase
           .from("users")
-          .select("*")
+          .select(PUBLIC_PROFILE_COLUMNS)
           .eq("is_visible_in_community", true)
           .is("deleted_at", null)
           .order("created_at", { ascending: false })
@@ -198,7 +234,7 @@ export const UserService = {
 
   async getPublicProfileByUserId(userId: string): Promise<UserProfile | null> {
     try {
-      return await fetchOne<UserProfile>("users", userId);
+      return await loadProfile(userId);
     } catch (error) {
       handleNetworkError("Failed to fetch public profile", error);
     }

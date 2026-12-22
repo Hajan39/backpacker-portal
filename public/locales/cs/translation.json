@@ -20,7 +20,8 @@
       },
       "safety": {
         "description": "Ověřené profily a bezpečnostní opatření pro všechny uživatele.",
-        "title": "Bezpečnost a důvěra"
+        "title": "Bezpečnost a důvěra",
+        "sourcesDescription": "Pracovní nabídky přebíráme z veřejných zdrojů a od členů a jednotlivě je neověřujeme."
       },
       "vehicles": {
         "card": {
@@ -157,7 +158,8 @@
             "public": "Veřejný",
             "publicDesc": "Kdokoli může objevit a zobrazit tento plán"
           }
-        }
+        },
+        "buySellDescription": "Kupte nebo prodejte vozidlo pro své dobrodružství."
       }
     },
     "hero": {
@@ -193,7 +195,8 @@
       },
       "quality": {
         "description": "Poskytujeme pouze ověřené a kvalitní nabídky.",
-        "title": "Kvalita služeb"
+        "title": "Kvalita služeb",
+        "sourcesDescription": "Nabídky pocházejí z veřejných zdrojů a od našich členů. Neověřujeme každou z nich, proto si údaje před závazkem zkontrolujte."
       },
       "title": "Naše hodnoty",
       "transparency": {
@@ -228,7 +231,13 @@
     "emailPlaceholder": "Zadejte váš email",
     "errors": {
       "createAccountFailed": "Nepodařilo se vytvořit účet",
-      "googleSignInFailed": "Nepodařilo se přihlásit pomocí Google"
+      "googleSignInFailed": "Nepodařilo se přihlásit pomocí Google",
+      "signInFailed": "Přihlášení se nezdařilo",
+      "invalidCredentials": "Nesprávný e-mail nebo heslo.",
+      "emailNotConfirmed": "Před přihlášením potvrďte svou e-mailovou adresu.",
+      "userAlreadyRegistered": "Účet s tímto e-mailem už existuje.",
+      "rateLimit": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
+      "weakPassword": "Heslo je příliš slabé. Použijte alespoň 8 znaků."
     },
     "extendSession": "Prodloužit session",
     "forgotPassword": "Zapomněli jste heslo?",
@@ -272,7 +281,17 @@
     "verificationEmailSent": "Ověřovací email byl úspěšně odeslán!",
     "verifyEmailDescription": "Prosím zkontrolujte svůj email a klikněte na ověřovací odkaz pro dokončení nastavení účtu.",
     "verifyingResetLink": "Ověřujeme odkaz pro obnovení hesla...",
-    "verifyEmailTitle": "Ověřte svůj email"
+    "verifyEmailTitle": "Ověřte svůj email",
+    "signInToContinue": "Pro pokračování se přihlaste",
+    "passwordMinLength": "Heslo musí mít alespoň 8 znaků",
+    "checkYourEmail": "Zkontrolujte svůj e-mail",
+    "passwordResetNeutral": "Pokud k této adrese existuje účet, poslali jsme na ni odkaz pro obnovení hesla.",
+    "close": "Zavřít",
+    "resetLinkInvalidTitle": "Odkaz vypršel nebo je neplatný",
+    "resetLinkInvalidDescription": "Tento odkaz pro obnovení hesla už nefunguje. Vyžádejte si nový.",
+    "requestNewLink": "Poslat nový odkaz",
+    "resetPasswordTitle": "Obnovení hesla",
+    "togglePasswordVisibility": "Zobrazit heslo"
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -607,7 +626,8 @@
       "safety": "Je platforma bezpečná?",
       "safetyAnswer": "Ano, používáme Firebase Authentication, GDPR compliance, cookie consent a další bezpečnostní opatření. Všechna data jsou šifrovaná a chráněná.",
       "whatIs": "Co je Backpacker Portal?",
-      "whatIsAnswer": "Backpacker Portal je platforma pro cestovatele, která spojuje lidi hledající práci, kupující a prodávající vozidla a budující komunitu. Cílem je vytvořit bezpečné a užitečné prostředí pro backpackery."
+      "whatIsAnswer": "Backpacker Portal je platforma pro cestovatele, která spojuje lidi hledající práci, kupující a prodávající vozidla a budující komunitu. Cílem je vytvořit bezpečné a užitečné prostředí pro backpackery.",
+      "securityAnswer": "Přihlášení zajišťuje Supabase Auth, data se přenášejí šifrovaně a souhlas s cookies máte pod kontrolou."
     },
     "changelog": {
       "breaking": "Zásadní změna",
@@ -617,7 +637,8 @@
     },
     "page": {
       "subtitle": "Odpovědi na časté dotazy a přehled plánovaných funkcí pro Backpacker Portal",
-      "title": "FAQ a plány"
+      "title": "Časté dotazy",
+      "heading": "Časté dotazy"
     },
     "priority": {
       "high": "Vysoká",
@@ -633,7 +654,8 @@
       "performance": "Jak je optimalizován výkon?",
       "performanceAnswer": "Používáme lazy loading, code splitting, virtual scrolling, optimalizaci obrázků, caching a další moderní techniky pro maximální rychlost.",
       "techStack": "Jaké technologie používáte?",
-      "techStackAnswer": "React 19, TypeScript, Vite, TanStack Router, TanStack Query, Supabase, Tailwind CSS v4, shadcn/ui, i18next a další moderní technologie."
+      "techStackAnswer": "React 19, TypeScript, Vite, TanStack Router, TanStack Query, Supabase, Tailwind CSS v4, shadcn/ui, i18next a další moderní technologie.",
+      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS a Vite."
     },
     "viewChangelog": "Zobrazit changelog"
   },
@@ -764,7 +786,9 @@
     "voteAuthRequired": "Přihlaste se pro hlasování",
     "voteError": "Hlasování selhalo",
     "voteSuccess": "Hlas zaznamenán!",
-    "voteSuccessMessage": "Děkujeme za váš hlas!"
+    "voteSuccessMessage": "Děkujeme za váš hlas!",
+    "upvote": "Hlasovat pro",
+    "downvote": "Hlasovat proti"
   },
   "fileUpload": {
     "authRequiredMessage": "Pro nahrávání souborů se prosím přihlaste",
@@ -813,7 +837,13 @@
     "madeWith": "Vytvořeno s",
     "quickLinks": {
       "title": "Rychlé odkazy"
-    }
+    },
+    "social": {
+      "instagram": "BackpackerPortal na Instagramu",
+      "facebook": "BackpackerPortal na Facebooku",
+      "linkedin": "BackpackerPortal na LinkedInu"
+    },
+    "operator": "Provozovatel: {{name}}, IČO {{id}}, {{address}}."
   },
   "gdpr": {
     "consent": {
@@ -903,7 +933,16 @@
       "savePreferences": "Uložit preference",
       "termsOfService": "Podmínkách použití",
       "title": "Používáme cookies pro zlepšení vašeho zážitku",
-      "shortDescription": "Cookies nám pomáhají zlepšovat váš zážitek."
+      "shortDescription": "Cookies nám pomáhají zlepšovat váš zážitek.",
+      "dismiss": "Zavřít lištu cookies",
+      "preferences": "Nastavení cookies",
+      "save": "Uložit nastavení",
+      "categories": {
+        "necessary": "Nezbytné (vždy zapnuté)",
+        "functional": "Funkční",
+        "analytics": "Analytické",
+        "marketing": "Marketingové"
+      }
     }
   },
   "help": {
@@ -930,7 +969,8 @@
       },
       "vehicles": {
         "description": "Pronájem a nákup vozidel",
-        "title": "Vozidla"
+        "title": "Vozidla",
+        "buySellDescription": "Nákup a prodej vozidel"
       }
     },
     "contact": {
@@ -941,7 +981,8 @@
     "faq": {
       "communityJoin": {
         "answer": "Vytvořte profil, připojte se ke skupinám podle vašich zájmů a začněte komunikovat s ostatními.",
-        "question": "Jak se připojit ke komunitě?"
+        "question": "Jak se připojit ke komunitě?",
+        "memberAnswer": "Zaregistrujte se a vyplňte profil. Komunita je adresář členů a komukoli z nich můžete poslat přímou zprávu."
       },
       "howToStart": {
         "answer": "Zaregistrujte se, vytvořte profil a začněte procházet nabídky práce, vozidel nebo se připojte ke komunitě cestovatelů.",
@@ -961,7 +1002,8 @@
       },
       "passwordChange": {
         "answer": "V Nastavení > Bezpečnost můžete změnit heslo nebo nastavit dvoufaktorovou autentizaci.",
-        "question": "Jak změnit heslo?"
+        "question": "Jak změnit heslo?",
+        "resetAnswer": "Odhlaste se, otevřete přihlášení, zvolte „Zapomenuté heslo“ a použijte odkaz, který vám pošleme e-mailem."
       },
       "profileEdit": {
         "answer": "Přejděte do Nastavení > Profil a upravte své informace, fotky a preference.",
@@ -1098,7 +1140,8 @@
       "signInToApply": "Přihlaste se a odpovězte",
       "signInToApplyHint": "Tuto nabídku vložil člen portálu. S bezplatným účtem na ni můžete odpovědět a napsat mu.",
       "createAccount": "Vytvořit účet",
-      "interested": "Máte zájem?"
+      "interested": "Máte zájem?",
+      "listedVia": "Převzato ze zdroje {{source}}"
     },
     "additionalInfo": "Další informace",
     "applications": {
@@ -1431,7 +1474,9 @@
     "thai": "Thajština",
     "turkish": "Turečtina",
     "vietnamese": "Vietnamština",
-    "spanish": "Español"
+    "spanish": "Español",
+    "dialogDescription": "Vyberte jazyk rozhraní.",
+    "partiallyTranslated": "Částečně přeloženo"
   },
   "listings": {
     "card": {
@@ -2193,7 +2238,8 @@
         "feedback": "Poskytování zpětné vazby",
         "jobs": "Hledání a nabízení práce",
         "title": "Povolené činnosti",
-        "vehicles": "Pronájem a prodej vozidel"
+        "vehicles": "Pronájem a prodej vozidel",
+        "vehicleSales": "Nákup a prodej vozidel"
       },
       "disclaimer": {
         "accuracy": "Nezaručujeme přesnost informací od uživatelů",
@@ -2232,7 +2278,8 @@
         "inactive": "Neaktivní účty mohou být deaktivovány",
         "request": "Můžete požádat o smazání účtu",
         "title": "Ukončení účtu",
-        "violation": "Můžeme ukončit účet při porušení podmínek"
+        "violation": "Můžeme ukončit účet při porušení podmínek",
+        "requestByEmail": "O smazání účtu můžete požádat e-mailem na {{email}}"
       },
       "ugc": {
         "ownership": "Vlastnictví obsahu, který zveřejníte, vám zůstává; zveřejněním nám udělujete nevýhradní, celosvětovou a bezúplatnou licenci k jeho hostování, ukládání, rozmnožování a zobrazování za účelem provozu a zlepšování služby",
@@ -2421,7 +2468,10 @@
     },
     "navigation": {
       "breadcrumb": "Breadcrumb",
-      "home": "Domů"
+      "home": "Domů",
+      "main": "Hlavní",
+      "mobile": "Mobilní",
+      "skipToContent": "Přejít na hlavní obsah"
     },
     "notifications": {
       "ariaLabel": "Notifikace",
@@ -2849,7 +2899,8 @@
     "loading": "…",
     "success": "Hotovo! Zkontroluj schránku. 🎉",
     "already": "Už jsi přihlášen k odběru.",
-    "error": "Zadej platný e-mail a zkus to znovu."
+    "error": "Zadej platný e-mail a zkus to znovu.",
+    "subscribedWeekly": "Odběr je aktivní. Upozornění na práci posíláme jednou týdně."
   },
   "install": {
     "title": "Nainstaluj Backpacker Portal",
@@ -2873,7 +2924,13 @@
   "search": {
     "placeholder": "Hledat práci, inzeráty, cestovní deníky...",
     "searching": "Hledám...",
-    "noResults": "Žádné výsledky"
+    "noResults": "Žádné výsledky",
+    "types": {
+      "listing": "Inzerát",
+      "job": "Práce",
+      "travelLog": "Cestovní deník"
+    },
+    "clear": "Vymazat hledání"
   },
   "reactions": {
     "loginToReact": "Přihlaste se pro reakci"
