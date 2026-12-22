@@ -4,7 +4,10 @@ export default defineConfig({
   testDir: "./tests/e2e",
   // integration/** requires real auth; the mocked smoke tests have their own
   // config (playwright.smoke.config.ts) because they run against a build.
-  testIgnore: ["**/integration/**", "**/smoke-mocked.spec.ts"],
+  testIgnore: [
+    "**/smoke-mocked.spec.ts",
+    ...(process.env.E2E_TEST_EMAIL ? [] : ["**/integration/**"]),
+  ],
   timeout: 30_000,
   expect: { timeout: 5000 },
   fullyParallel: true,

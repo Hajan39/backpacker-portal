@@ -16,7 +16,7 @@ test.describe("Performance checks", () => {
   test("lazy loaded pages load quickly", async ({ page }) => {
     // Just test that we can navigate to a page (simplified performance test)
     const startTime = Date.now();
-    await page.goto("/marketplace/vehicles");
+    await page.goto("/marketplace/listings");
     await page.waitForLoadState("load"); // Use 'load' instead of 'networkidle' for faster completion
     const loadTime = Date.now() - startTime;
 
@@ -50,21 +50,19 @@ test.describe("Performance checks", () => {
     }
   });
 
-  test("no console errors on page load", async ({ page, context }) => {
+  test("no console errors on page load", async ({ page }) => {
     const errors: string[] = [];
-
-    context.on("page", (page) => {
-      page.on("console", (msg) => {
-        if (msg.type() === "error") {
-          errors.push(msg.text());
-        }
-      });
+    // Attach before navigating, otherwise nothing is ever collected.
+    page.on("console", (msg) => {
+      if (msg.type() === "error") {
+        errors.push(msg.text());
+      }
     });
+    page.on("pageerror", (error) => errors.push(error.message));
 
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    // Should have no console errors
-    expect(errors.length).toBe(0);
+    expect(errors).toEqual([]);
   });
 });
