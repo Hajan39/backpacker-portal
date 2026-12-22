@@ -175,7 +175,7 @@ export function sanitizeUrl(url: string): string {
 
   // Treat protocol-less input as HTTPS, but never repair a dangerous or
   // malformed explicit scheme into a seemingly safe URL.
-  const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(input);
+  const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(input);
   const candidate = hasScheme ? input : `https://${input}`;
 
   try {
