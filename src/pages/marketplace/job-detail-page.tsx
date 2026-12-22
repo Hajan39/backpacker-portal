@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import {
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PriceWithFrequency } from "@/components/common/price-display";
@@ -136,6 +137,9 @@ const JobDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const [showApplyDialog, setShowApplyDialog] = useState(false);
   const [messagingLoading, setMessagingLoading] = useState(false);
+  const [messageError, setMessageError] = useState<string | null>(null);
+  const [justApplied, setJustApplied] = useState(false);
+  const queryClient = useQueryClient();
 
   // Job details are public: anyone can read a posting and follow it to the
   // employer. Only in-app actions (apply, message, save) need an account.
@@ -181,7 +185,10 @@ const JobDetailPage: React.FC = () => {
 
   const handleApplySuccess = () => {
     setShowApplyDialog(false);
-    window.location.reload();
+    setJustApplied(true);
+    void queryClient.invalidateQueries({
+      queryKey: ["job-application", jobId, currentUser?.id],
+    });
   };
 
   const handleMessage = async () => {
@@ -189,6 +196,7 @@ const JobDetailPage: React.FC = () => {
       return;
     }
     setMessagingLoading(true);
+    setMessageError(null);
     try {
       const data: CreateConversationData = {
         type: "JOB",
@@ -205,8 +213,7 @@ const JobDetailPage: React.FC = () => {
       console.error("Error starting conversation:", err);
       const message =
         err instanceof Error ? err.message : "Failed to start conversation";
-      // biome-ignore lint/suspicious/noAlert: simple error feedback
-      alert(`${t("common.error")}: ${message}`);
+      setMessageError(`${t("common.error")}: ${message}`);
     } finally {
       setMessagingLoading(false);
     }
@@ -332,7 +339,12 @@ const JobDetailPage: React.FC = () => {
 
     return (
       <div className="flex flex-col gap-2">
-        {existingApplication ? (
+        {justApplied && (
+          <output className="block text-center text-green-700 text-sm">
+            {t("jobs.application.sent", "Your application has been sent.")}
+          </output>
+        )}
+        {existingApplication && existingApplication.status !== "WITHDRAWN" ? (
           <Badge
             className="h-12 w-full items-center justify-center text-sm"
             variant={getBadgeVariant(existingApplication.status)}
@@ -366,6 +378,7 @@ const JobDetailPage: React.FC = () => {
           <MessageCircle className="mr-2 h-4 w-4" />
           {t("jobs.actions.messageAuthor", "Message Author")}
         </Button>
+        {messageError && <ErrorMessage message={messageError} />}
       </div>
     );
   };

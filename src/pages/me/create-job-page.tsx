@@ -4,7 +4,7 @@ import { useUser } from "@contexts/user/user-context";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import type React from "react";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { JobForm } from "@/components/forms/jobs/job-form";
@@ -17,7 +17,8 @@ const CreateJobPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { profile } = useUser();
-  const { createJob, loading, error } = useJobs();
+  const { createJob, loading } = useJobs();
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleSubmit = useCallback(
     async (
@@ -35,6 +36,10 @@ const CreateJobPage: React.FC = () => {
         company: data.company!,
         location: data.location!,
         salary: data.salary!,
+        salary_amount: data.salary_amount,
+        salary_currency: data.salary_currency,
+        salary_frequency: data.salary_frequency,
+        employment_type: data.employment_type,
         description: data.description!,
         category: data.category!,
         duration: data.duration!,
@@ -43,10 +48,22 @@ const CreateJobPage: React.FC = () => {
         author_id: currentUser.id,
       };
 
-      await createJob(jobData, currentUser, profile);
+      setSubmitError(null);
+      try {
+        await createJob(jobData, currentUser, profile);
+      } catch (err) {
+        console.error("Failed to create job:", err);
+        setSubmitError(
+          t(
+            "jobs.errors.createFailed",
+            "Could not create the job posting. Please try again."
+          )
+        );
+        return;
+      }
       navigate({ to: "/me/jobs" });
     },
-    [currentUser, profile, createJob, navigate]
+    [currentUser, profile, createJob, navigate, t]
   );
 
   const handleCancel = useCallback(() => {
@@ -84,7 +101,7 @@ const CreateJobPage: React.FC = () => {
         {/* Form */}
         <JobForm
           cancelLabel={t("common.cancel", "Cancel")}
-          error={error}
+          error={submitError}
           loading={loading}
           onCancel={handleCancel}
           onSubmit={handleSubmit}

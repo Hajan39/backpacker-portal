@@ -187,12 +187,10 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       }
       return MessagesService.getOrCreateConversation(data, currentUser);
     },
+    // No query invalidation here: the list is filled by the realtime
+    // subscription, and refetching would replace it with an empty one.
     onSuccess: (conv) => {
       setActiveConversationId(conv.id);
-      // Invalidate conversations to trigger refetch via subscription
-      queryClient.invalidateQueries({
-        queryKey: ["conversations", currentUser?.id],
-      });
     },
   });
 

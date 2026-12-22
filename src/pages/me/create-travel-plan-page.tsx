@@ -1,7 +1,8 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { TravelPlanForm } from "@/components/forms/travel/travel-plan-form";
 import { CreateTravelPlanPageSEO } from "@/components/seo/seo-wrapper";
@@ -15,6 +16,9 @@ import type {
 const CreateTravelPlanPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const { t } = useTranslation();
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!currentUser) {
@@ -47,13 +51,27 @@ const CreateTravelPlanPage: React.FC = () => {
       owner_id: currentUser.id,
     };
 
-    const created = await TravelService.createPlan(planData, currentUser);
+    setSaving(true);
+    setFormError(null);
+    try {
+      const created = await TravelService.createPlan(planData, currentUser);
 
-    // Navigate to the created plan
-    navigate({
-      to: "/travel/$planId",
-      params: { planId: created.id },
-    });
+      // Navigate to the created plan
+      navigate({
+        to: "/travel/$planId",
+        params: { planId: created.id },
+      });
+    } catch (err) {
+      console.error("Failed to create travel plan:", err);
+      setFormError(
+        t(
+          "travel.create.error",
+          "Could not create the travel plan. Please try again."
+        )
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleCancel = () => {
@@ -80,6 +98,8 @@ const CreateTravelPlanPage: React.FC = () => {
         {/* Form */}
         <TravelPlanForm
           cancelLabel="Cancel"
+          error={formError}
+          loading={saving}
           onCancel={handleCancel}
           onSubmit={handleSubmit}
           submitLabel="Create Plan"

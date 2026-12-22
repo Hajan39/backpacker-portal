@@ -76,6 +76,7 @@ export function TravelPlanForm({
   error,
 }: TravelPlanFormProps) {
   const { t } = useTranslation();
+  const [dateError, setDateError] = useState<string | null>(null);
   const [destinationInput, setDestinationInput] = useState("");
   const [participantEmail, setParticipantEmail] = useState("");
   const [itineraryItem, setItineraryItem] = useState({
@@ -102,6 +103,21 @@ export function TravelPlanForm({
       ...initialValues,
     } as FormData,
     onSubmit: async ({ value }) => {
+      // ISO dates compare correctly as strings
+      if (
+        value.start_date &&
+        value.end_date &&
+        value.end_date < value.start_date
+      ) {
+        setDateError(
+          t(
+            "travel.create.endBeforeStart",
+            "The end date must not be before the start date."
+          )
+        );
+        return;
+      }
+      setDateError(null);
       const data = {
         title: value.title,
         destinations:
@@ -202,6 +218,7 @@ export function TravelPlanForm({
                 <div className="space-y-2">
                   <Label>{t("travel.create.endDate", "End Date")}</Label>
                   <Input
+                    min={form.state.values.start_date || undefined}
                     onChange={(e) => field.handleChange(e.target.value)}
                     required
                     type="date"
@@ -211,6 +228,12 @@ export function TravelPlanForm({
               )}
             </form.AppField>
           </div>
+
+          {dateError && (
+            <p className="text-red-600 text-sm" role="alert">
+              {dateError}
+            </p>
+          )}
 
           {/* Duration Display */}
           {form.state.values.start_date && form.state.values.end_date && (

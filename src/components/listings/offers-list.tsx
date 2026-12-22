@@ -32,7 +32,8 @@ export function OffersList({
   askingPrice = 0,
   currency = "EUR",
 }: OffersListProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage;
   const { currentUser } = useAuth();
   const queryClient = useQueryClient();
   const [confirmAccept, setConfirmAccept] = useState<string | null>(null);
@@ -190,7 +191,7 @@ export function OffersList({
                       </CardTitle>
                       <CardDescription>
                         {new Date(offer.created_at || "").toLocaleDateString(
-                          "cs-CZ",
+                          locale,
                           {
                             year: "numeric",
                             month: "short",
@@ -216,7 +217,7 @@ export function OffersList({
                   </div>
                   <div className="flex items-baseline justify-between">
                     <div className="font-bold text-2xl">
-                      {offer.offered_price.toLocaleString()}{" "}
+                      {offer.offered_price.toLocaleString(locale)}{" "}
                       {offer.currency || currency}
                     </div>
                     {askingPrice > 0 && (
@@ -226,7 +227,7 @@ export function OffersList({
                         }`}
                       >
                         {diff.amount > 0 ? "-" : "+"}
-                        {Math.abs(diff.amount).toLocaleString()} (
+                        {Math.abs(diff.amount).toLocaleString(locale)} (
                         {Math.abs(Number.parseFloat(diff.percent))}%)
                       </div>
                     )}

@@ -2,6 +2,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MessagesService } from "@/services/messages/messages-service";
 import type { Message } from "@/types/messages";
 
+/** Add the latest messages to the loaded ones without dropping history. */
+export function mergeMessages(
+  current: Message[],
+  incoming: Message[]
+): Message[] {
+  const byId = new Map(current.map((message) => [message.id, message]));
+  for (const message of incoming) {
+    byId.set(message.id, message);
+  }
+  return [...byId.values()].sort((a, b) =>
+    (a.created_at ?? "").localeCompare(b.created_at ?? "")
+  );
+}
+
 /**
  * Hook for infinite scroll loading of messages
  * Loads initial messages and fetches older ones on scroll
@@ -22,10 +36,15 @@ export function useInfiniteScrollMessages(conversationId: string | null) {
     }
 
     setLoading(true);
+    setMessages([]);
+    let isInitialLoad = true;
     const unsub = MessagesService.subscribeMessages(conversationId, (msgs) => {
-      setMessages(msgs);
+      setMessages((prev) => mergeMessages(prev, msgs));
       setLoading(false);
-      setHasMore(msgs.length >= 20); // If we got 20, there might be more
+      if (isInitialLoad) {
+        isInitialLoad = false;
+        setHasMore(msgs.length >= 20); // If we got 20, there might be more
+      }
     });
 
     return () => unsub();

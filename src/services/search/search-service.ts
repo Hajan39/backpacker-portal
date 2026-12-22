@@ -1,4 +1,5 @@
 import { supabase } from "@/settings/supabase";
+import { cleanSearchTerm } from "@/utils/postgrest";
 
 export type SearchResult = {
   id: string;
@@ -9,17 +10,16 @@ export type SearchResult = {
 };
 
 export async function globalSearch(query: string): Promise<SearchResult[]> {
-  if (!query.trim() || query.trim().length < 2) {
+  const q = cleanSearchTerm(query);
+  if (q.length < 2) {
     return [];
   }
-
-  const q = query.trim();
 
   const [listingsRes, jobsRes, logsRes] = await Promise.all([
     supabase
       .from("listings")
       .select("id, title, description, category")
-      .eq("status", "active")
+      .eq("status", "for_sale")
       .or(`title.ilike.%${q}%,description.ilike.%${q}%`)
       .limit(4),
 
@@ -36,6 +36,11 @@ export async function globalSearch(query: string): Promise<SearchResult[]> {
       .or(`title.ilike.%${q}%,location.ilike.%${q}%`)
       .limit(3),
   ]);
+
+  const failure = listingsRes.error ?? jobsRes.error ?? logsRes.error;
+  if (failure) {
+    throw new Error(`Search failed: ${failure.message}`);
+  }
 
   const results: SearchResult[] = [];
 

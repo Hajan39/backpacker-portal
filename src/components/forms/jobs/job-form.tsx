@@ -21,6 +21,8 @@ import {
 import type { CurrencyCode } from "@/utils/currency";
 import { sanitizeText } from "@/utils/sanitization";
 
+const DESCRIPTION_MAX_LENGTH = 10_000;
+
 type FormData = {
   title: string;
   company: string;
@@ -100,15 +102,23 @@ export function JobForm({
       ...initialValues,
     } as FormData,
     onSubmit: async ({ value }) => {
+      // The number input yields strings; "" must be stored as "no salary".
+      const salaryAmount = value.salary_amount
+        ? Number(value.salary_amount)
+        : null;
       const sanitizedData = {
         title: sanitizeText(value.title, { maxLength: 1000 }),
         company: sanitizeText(value.company, { maxLength: 1000 }),
         location: sanitizeText(value.location, { maxLength: 1000 }),
-        salary: value.salary_amount || 0, // Use salary_amount as salary for backward compatibility
-        salary_amount: value.salary_amount,
+        salary: salaryAmount ?? 0, // Use salary_amount as salary for backward compatibility
+        salary_amount: salaryAmount,
         salary_currency: value.salary_currency,
         salary_frequency: value.salary_frequency,
-        description: sanitizeText(value.description, { maxLength: 1000 }),
+        description: sanitizeText(value.description, {
+          maxLength: DESCRIPTION_MAX_LENGTH,
+          allowUrls: true,
+          allowEmails: true,
+        }),
         category: sanitizeText(value.category, { maxLength: 1000 }),
         duration: sanitizeText(value.duration, { maxLength: 1000 }),
         employment_type: value.employment_type
@@ -408,7 +418,16 @@ export function JobForm({
           <form.AppField name="description">
             {(field) => (
               <field.Textarea
+                helperText={t(
+                  "jobs.create.fields.descriptionCounter",
+                  "{{used}} / {{max}} characters",
+                  {
+                    used: field.state.value.length,
+                    max: DESCRIPTION_MAX_LENGTH,
+                  }
+                )}
                 label={t("jobs.create.fields.description", "Job description")}
+                maxLength={DESCRIPTION_MAX_LENGTH}
                 name="description"
                 placeholder={t(
                   "jobs.create.placeholders.description",

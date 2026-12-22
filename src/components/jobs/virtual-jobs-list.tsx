@@ -21,7 +21,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
   onJobClick,
   className = "",
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { withErrorHandling } = useAsyncErrorHandler();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
@@ -116,7 +116,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
                     amount={job.salary_amount}
                     currency={job.salary_currency as CurrencyCode}
                     frequency={job.salary_frequency || undefined}
-                    locale="cs-CZ"
+                    locale={i18n.resolvedLanguage}
                   />
                 ) : (
                   <span>{job.salary}</span>
@@ -166,7 +166,7 @@ const VirtualJobsList: React.FC<VirtualJobsListProps> = ({
         </div>
       </button>
     ),
-    [handleJobClick, t]
+    [handleJobClick, t, i18n.resolvedLanguage]
   );
 
   if (loading) {

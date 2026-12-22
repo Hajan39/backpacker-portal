@@ -25,6 +25,9 @@ type InfiniteScrollContainerProps = {
   /** Component to show when no more items */
   endMessage?: ReactNode;
 
+  /** Set when there are no items, so no "you've seen all" message shows */
+  isEmpty?: boolean;
+
   /** Distance from bottom to trigger auto-load (in pixels) */
   threshold?: number;
 
@@ -58,6 +61,7 @@ export function InfiniteScrollContainer({
   isFetchingNextPage = false,
   loadingComponent,
   endMessage,
+  isEmpty = false,
   threshold = 300,
   useButton = false,
   className = "",
@@ -109,7 +113,7 @@ export function InfiniteScrollContainer({
       )}
 
       {/* End message */}
-      {!(hasMore || isLoading) && (
+      {!(hasMore || isLoading || isEmpty) && (
         <div className="mt-6 text-center text-gray-500">
           {endMessage || <DefaultEndMessage />}
         </div>

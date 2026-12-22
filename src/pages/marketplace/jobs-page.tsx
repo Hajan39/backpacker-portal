@@ -426,6 +426,7 @@ const JobOffersPageInfinite: React.FC = () => {
               </div>
             }
             hasMore={hasNextPage}
+            isEmpty={jobs.length === 0}
             isFetchingNextPage={isFetchingNextPage}
             isLoading={isLoading}
             onLoadMore={loadMore}

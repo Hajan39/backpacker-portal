@@ -25,32 +25,38 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/auth/auth-context";
-import { createOffer } from "@/services/listings/listings-service";
-import type { ListingWithDetails } from "@/types/listings";
+import { createOffer, updateOffer } from "@/services/listings/listings-service";
+import type { ListingOffer, ListingWithDetails } from "@/types/listings";
 import { getAllCurrencies, getPopularCurrencies } from "@/utils/currency";
 
 type MakeOfferDialogProps = {
   listing: ListingWithDetails;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** The buyer's pending offer; when set the dialog updates it. */
+  existingOffer?: ListingOffer | null;
 };
 
 export function MakeOfferDialog({
   listing,
   open,
   onOpenChange,
+  existingOffer,
 }: MakeOfferDialogProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage;
   const { currentUser } = useAuth();
   const queryClient = useQueryClient();
 
-  const [offeredPrice, setOfferedPrice] = useState<string>(
-    listing.sale?.price.toString() || ""
-  );
-  const [currency, setCurrency] = useState<string>(
-    listing.sale?.currency || "EUR"
-  );
-  const [message, setMessage] = useState<string>("");
+  const initialPrice =
+    (existingOffer?.offered_price ?? listing.sale?.price)?.toString() || "";
+  const initialCurrency =
+    existingOffer?.currency || listing.sale?.currency || "EUR";
+  const initialMessage = existingOffer?.message ?? "";
+
+  const [offeredPrice, setOfferedPrice] = useState<string>(initialPrice);
+  const [currency, setCurrency] = useState<string>(initialCurrency);
+  const [message, setMessage] = useState<string>(initialMessage);
 
   const createOfferMutation = useMutation({
     mutationFn: () => {
@@ -61,6 +67,15 @@ export function MakeOfferDialog({
       const price = Number.parseFloat(offeredPrice);
       if (Number.isNaN(price) || price <= 0) {
         throw new Error("Please enter a valid price");
+      }
+
+      if (existingOffer) {
+        return updateOffer(
+          existingOffer.id,
+          price,
+          currency,
+          message.trim() || undefined
+        );
       }
 
       return createOffer(
@@ -74,7 +89,9 @@ export function MakeOfferDialog({
     onSuccess: () => {
       // Show success notification
       toast.success(
-        t("listings.offerSuccess", "Offer submitted successfully!"),
+        existingOffer
+          ? t("listings.offerUpdated", "Offer updated")
+          : t("listings.offerSuccess", "Offer submitted successfully!"),
         {
           description: t(
             "listings.offerSuccessDescription",
@@ -85,12 +102,13 @@ export function MakeOfferDialog({
 
       queryClient.invalidateQueries({ queryKey: ["listing", listing.id] });
       queryClient.invalidateQueries({ queryKey: ["offers", listing.id] });
+      queryClient.invalidateQueries({ queryKey: ["my-offer", listing.id] });
       onOpenChange(false);
 
       // Reset form
-      setOfferedPrice(listing.sale?.price.toString() || "");
-      setCurrency(listing.sale?.currency || "EUR");
-      setMessage("");
+      setOfferedPrice(initialPrice);
+      setCurrency(initialCurrency);
+      setMessage(initialMessage);
     },
     onError: (error) => {
       console.error("[MakeOfferDialog] Failed to create offer:", error);
@@ -118,7 +136,11 @@ export function MakeOfferDialog({
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle>{t("listings.makeOffer", "Make an Offer")}</DialogTitle>
+          <DialogTitle>
+            {existingOffer
+              ? t("listings.detail.updateOffer", "Update Offer")
+              : t("listings.makeOffer", "Make an Offer")}
+          </DialogTitle>
           <DialogDescription>
             {t(
               "listings.makeOfferDescription",
@@ -135,7 +157,8 @@ export function MakeOfferDialog({
                 {t("listings.askingPrice", "Asking Price")}
               </div>
               <div className="font-bold text-2xl">
-                {askingPrice.toLocaleString()} {listing.sale?.currency || "EUR"}
+                {askingPrice.toLocaleString(locale)}{" "}
+                {listing.sale?.currency || "EUR"}
               </div>
             </div>
 
@@ -211,7 +234,7 @@ export function MakeOfferDialog({
                     }
                   >
                     {priceDifference > 0 ? "-" : "+"}
-                    {Math.abs(priceDifference).toLocaleString()} (
+                    {Math.abs(priceDifference).toLocaleString(locale)} (
                     {Math.abs(Number.parseFloat(percentDifference))}%)
                   </span>
                 </div>
@@ -257,9 +280,12 @@ export function MakeOfferDialog({
               {t("common.cancel", "Cancel")}
             </Button>
             <Button disabled={createOfferMutation.isPending} type="submit">
-              {createOfferMutation.isPending
-                ? t("common.submitting", "Submitting...")
-                : t("listings.submitOffer", "Submit Offer")}
+              {createOfferMutation.isPending &&
+                t("common.submitting", "Submitting...")}
+              {!createOfferMutation.isPending &&
+                (existingOffer
+                  ? t("listings.detail.updateOffer", "Update Offer")
+                  : t("listings.submitOffer", "Submit Offer"))}
             </Button>
           </DialogFooter>
         </form>

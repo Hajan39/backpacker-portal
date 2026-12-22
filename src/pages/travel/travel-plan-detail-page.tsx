@@ -6,7 +6,10 @@ import TravelParticipantsForm from "@forms/travel/travel-participants-form";
 import { TravelService } from "@services/travel/travel-service";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { Button } from "@ui/button";
+import { ConfirmDialog } from "@ui/confirm-dialog";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { PageLayout } from "@/components/common/page-layout";
 import { TravelPlanDetailSEO } from "@/components/seo/seo-wrapper";
 import { UserService } from "@/services/user/user-service";
@@ -24,6 +27,9 @@ const TravelPlanDetailPage: React.FC = () => {
   const [itinerary, setItinerary] = useState<TravelPlan["itinerary"]>([]);
   const [visibility, setVisibility] = useState<"PRIVATE" | "PUBLIC">("PRIVATE");
   const { openOrStartConversation } = useMessages();
+  const { t } = useTranslation();
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [participants, setParticipants] = useState<
     Record<string, UserProfile | null>
   >({});
@@ -91,6 +97,23 @@ const TravelPlanDetailPage: React.FC = () => {
     );
   }
 
+  const handleDelete = async () => {
+    setDeleteError(null);
+    try {
+      await TravelService.deletePlan(plan.id, currentUser);
+    } catch (error) {
+      console.error("Failed to delete travel plan:", error);
+      setDeleteError(
+        t(
+          "travel.delete.error",
+          "Failed to delete travel plan. Please try again."
+        )
+      );
+      return;
+    }
+    navigate({ to: "/travel" });
+  };
+
   return (
     <TravelPlanDetailSEO
       description={plan.notes || "Travel plan details and itinerary."}
@@ -125,15 +148,24 @@ const TravelPlanDetailPage: React.FC = () => {
                     Back
                   </Button>
                   <Button
-                    onClick={async () => {
-                      await TravelService.deletePlan(plan.id, currentUser);
-                      navigate({ to: "/travel" });
-                    }}
+                    onClick={() => setConfirmingDelete(true)}
                     variant="secondary"
                   >
                     Delete
                   </Button>
                 </div>
+                {deleteError && <ErrorMessage message={deleteError} />}
+                <ConfirmDialog
+                  confirmLabel={t("common.delete", "Delete")}
+                  onConfirm={handleDelete}
+                  onOpenChange={setConfirmingDelete}
+                  open={confirmingDelete}
+                  title={t(
+                    "travel.delete.confirm",
+                    "Are you sure you want to delete this travel plan?"
+                  )}
+                  variant="destructive"
+                />
               </div>
             ) : (
               <div className="whitespace-pre-wrap text-gray-700">

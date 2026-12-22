@@ -7,6 +7,7 @@ import type {
   FeedbackStatus,
   FeedbackType,
 } from "@/types/feedback";
+import { cleanSearchTerm } from "@/utils/postgrest";
 import {
   fetchOne,
   handleNetworkError,
@@ -435,8 +436,10 @@ export class FeedbackService {
     }
 
     // Apply text search
-    const search = searchTerm.toLowerCase();
-    query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`);
+    const search = cleanSearchTerm(searchTerm.toLowerCase());
+    if (search) {
+      query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`);
+    }
 
     // Apply sorting
     const sortBy = filters.sortBy || "created_at";

@@ -360,9 +360,6 @@ const ListingsPage: React.FC = () => {
         }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
-        headerExtra={
-          <ViewToggle onViewModeChange={setViewMode} viewMode={viewMode} />
-        }
         heroAnimatedIcons={[
           {
             Icon: ShoppingBag,
@@ -389,6 +386,9 @@ const ListingsPage: React.FC = () => {
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
         onToggleFilters={() => setShowFilters(!showFilters)}
+        resultsAside={
+          <ViewToggle onViewModeChange={setViewMode} viewMode={viewMode} />
+        }
         resultsCount={visibleListings.length}
         resultsLabel={t("listings.results", "Showing {{count}} listings", {
           count: visibleListings.length,
@@ -411,6 +411,7 @@ const ListingsPage: React.FC = () => {
               </div>
             }
             hasMore={hasNextPage}
+            isEmpty={listings.length === 0}
             isFetchingNextPage={isFetchingNextPage}
             isLoading={isLoading}
             onLoadMore={loadMore}
