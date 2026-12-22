@@ -45,7 +45,10 @@ async function sendBrevoEmail(
 function jobsHtml(jobs: JobRow[]): string {
   return jobs
     .map((j) => {
-      const sub = [j.company, j.location].filter(Boolean).map(esc).join(" · ");
+      const sub = [j.company, j.location]
+        .filter((v): v is string => Boolean(v))
+        .map(esc)
+        .join(" · ");
       return `<tr><td style="padding:12px 0;border-bottom:1px solid #eee">
 <a href="${SITE}/marketplace/jobs/${j.id}?utm_source=email&utm_medium=job_alert&utm_campaign=weekly"
 style="color:#0e7490;font-weight:600;text-decoration:none;font-size:16px">${esc(j.title)}</a>

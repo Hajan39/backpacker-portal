@@ -154,7 +154,10 @@ function renderPage(opts: {
       : "";
   const rows = jobs
     .map((j) => {
-      const meta = [j.company, j.location].filter(Boolean).map(esc).join(" · ");
+      const meta = [j.company, j.location]
+        .filter((v): v is string => Boolean(v))
+        .map(esc)
+        .join(" · ");
       return `<li style="padding:14px 0;border-bottom:1px solid #e5e7eb">
 <a href="${SITE}/marketplace/jobs/${j.id}" style="color:#0e7490;font-weight:600;font-size:17px;text-decoration:none">${esc(j.title)}</a>
 ${meta ? `<div style="color:#6b7280;font-size:14px;margin-top:2px">${meta}</div>` : ""}</li>`;
