@@ -169,7 +169,7 @@ export function sanitizeUrl(url: string): string {
   }
 
   const input = url.trim();
-  if (!input || /[\\u0000-\\u0020\\u007f]/.test(input) || input.startsWith("//")) {
+  if (!input || /[\u0000-\u0020\u007f]/.test(input) || input.startsWith("//")) {
     return "";
   }
 
