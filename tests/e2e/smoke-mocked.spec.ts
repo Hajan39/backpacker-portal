@@ -24,9 +24,40 @@ const job = (n: number, title: string) => ({
   valid_until: null,
   latitude: null,
   longitude: null,
+  country: "AU",
+  perks: [] as string[],
+  listed: true,
+  source: "adzuna",
 });
 
-const JOBS = [job(1, "Mock fruit picker"), job(2, "Mock hostel receptionist")];
+const JOBS = [
+  { ...job(1, "Mock fruit picker"), perks: ["accommodation", "seasonal"] },
+  { ...job(2, "Mock hostel receptionist"), country: "NZ" },
+];
+
+const FACETS = [
+  { facet: "country", value: "AU", jobs: 1 },
+  { facet: "country", value: "NZ", jobs: 1 },
+  { facet: "category", value: "agriculture", jobs: 2 },
+  { facet: "perk", value: "accommodation", jobs: 1 },
+  { facet: "perk", value: "seasonal", jobs: 1 },
+];
+
+/** The part of PostgREST filtering these tests rely on. */
+function matching(url: URL) {
+  const id = url.searchParams.get("id");
+  const country = url.searchParams.get("country");
+  const perks = url.searchParams.get("perks");
+  const wanted = perks ? perks.slice("cs.{".length, -1).split(",") : [];
+
+  return JOBS.filter(
+    (row) =>
+      (!id?.startsWith("eq.") || row.id === id.slice(3)) &&
+      (!id?.startsWith("in.") || id.includes(row.id)) &&
+      (!country || row.country === country.slice(3)) &&
+      wanted.every((perk) => row.perks.includes(perk))
+  );
+}
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -44,12 +75,11 @@ async function mockSupabase(route: Route): Promise<void> {
     return;
   }
 
-  let rows: ReturnType<typeof job>[] = [];
+  let rows: unknown[] = [];
   if (url.pathname === "/rest/v1/jobs") {
-    const id = url.searchParams.get("id");
-    rows = id?.startsWith("eq.")
-      ? JOBS.filter((row) => row.id === id.slice(3))
-      : JOBS;
+    rows = matching(url);
+  } else if (url.pathname === "/rest/v1/rpc/job_facets") {
+    rows = FACETS;
   }
 
   const headers = {
@@ -132,6 +162,46 @@ test("job detail shows the title and an external apply link", async ({
   const apply = page.getByRole("link", { name: /apply/i }).first();
   await expect(apply).toHaveAttribute("href", APPLY_URL);
   await expect(apply).toHaveAttribute("rel", /noopener/);
+});
+
+test("country and perk filters narrow the list and live in the URL", async ({
+  page,
+}) => {
+  await page.goto("/marketplace/jobs");
+  await page.getByLabel("Country", { exact: true }).selectOption("AU");
+  await page.getByRole("button", { name: /Accommodation included/ }).click();
+
+  await expect(page).toHaveURL(/country=AU&perks=accommodation/);
+  await expect(page.getByText(JOBS[0].title)).toBeVisible();
+  await expect(page.getByText(JOBS[1].title)).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: /Accommodation included/ })
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a guest can save a job and find it under Saved", async ({ page }) => {
+  await page.goto("/marketplace/jobs");
+  const card = page.getByTestId("job-card").filter({ hasText: JOBS[0].title });
+  await card.locator("button[aria-pressed]").click();
+  await expect(card.locator("button[aria-pressed]")).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.goto("/saved");
+  await expect(page.getByTestId("job-card")).toHaveCount(1);
+  await expect(page.getByText(JOBS[0].title)).toBeVisible();
+});
+
+test("the filter sheet returns focus to its button", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/marketplace/jobs");
+  const filters = page.getByRole("button", { name: /^Filters/ });
+  await filters.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(filters).toBeFocused();
 });
 
 test("unknown route shows the not-found page", async ({ page }) => {
