@@ -160,38 +160,39 @@ export const JobsMap: React.FC<JobsMapProps> = ({
 
       const marker = L.marker(pos, { icon: makeMarkerIcon() }).addTo(map);
 
-      marker.bindPopup(
-        `<div style="min-width:200px">
-          <div style="font-weight:700;font-size:14px;margin-bottom:4px">${job.title}</div>
-          <div style="color:#6b7280;font-size:13px;margin-bottom:2px">🏢 ${job.company}</div>
-          <div style="color:#6b7280;font-size:13px;margin-bottom:8px">📍 ${job.location}</div>
-          <a href="/marketplace/jobs/${job.id}"
-             style="
-               display:inline-block;
-               background:#2563EB;color:white;
-               padding:4px 10px;border-radius:6px;
-               font-size:12px;text-decoration:none;
-             "
-             onclick="event.preventDefault();"
-             data-job-id="${job.id}"
-          >${t("jobs.map.viewJob", "View job")}</a>
-        </div>`
+      // Built from DOM nodes: job fields come from users and third-party
+      // feeds, so they must never be interpreted as HTML.
+      const popup = document.createElement("div");
+      popup.style.minWidth = "200px";
+      const addLine = (text: string, style: string) => {
+        const line = document.createElement("div");
+        line.style.cssText = style;
+        line.textContent = text;
+        popup.appendChild(line);
+      };
+      addLine(job.title, "font-weight:700;font-size:14px;margin-bottom:4px");
+      addLine(
+        `🏢 ${job.company}`,
+        "color:#6b7280;font-size:13px;margin-bottom:2px"
       );
-
-      marker.on("popupopen", () => {
-        const link = document.querySelector<HTMLAnchorElement>(
-          `a[data-job-id="${job.id}"]`
-        );
-        if (link) {
-          link.onclick = (e) => {
-            e.preventDefault();
-            navigate({
-              to: "/marketplace/jobs/$jobId",
-              params: { jobId: job.id },
-            });
-          };
-        }
+      addLine(
+        `📍 ${job.location}`,
+        "color:#6b7280;font-size:13px;margin-bottom:8px"
+      );
+      const link = document.createElement("a");
+      link.href = `/marketplace/jobs/${encodeURIComponent(job.id)}`;
+      link.style.cssText =
+        "display:inline-block;background:#2563EB;color:white;padding:4px 10px;border-radius:6px;font-size:12px;text-decoration:none";
+      link.textContent = t("jobs.map.viewJob", "View job");
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigate({
+          to: "/marketplace/jobs/$jobId",
+          params: { jobId: job.id },
+        });
       });
+      popup.appendChild(link);
+      marker.bindPopup(popup);
     }
 
     if (userPos) {

@@ -329,17 +329,18 @@ export function injectMeta(html: string, meta: PageMeta): string {
 
   // Replace the static <title>, then drop the static OG/description/canonical
   // tags we are overriding, and inject the fresh set before </head>.
-  let out = html.replace(
-    TITLE_REGEX,
-    `<title>${escapeHtml(fullTitle)}</title>`
-  );
+  // Replacer functions, not strings: "$" sequences in a job title would
+  // otherwise be expanded by String.replace.
+  const titleTag = `<title>${escapeHtml(fullTitle)}</title>`;
+  let out = html.replace(TITLE_REGEX, () => titleTag);
   out = out.replace(
     /<meta\s+(?:name="description"|property="og:(?:title|description|type|url|image)"|name="twitter:(?:card|title|description|image)")[^>]*>/gi,
     ""
   );
   out = out.replace(/<link\s+rel="canonical"[^>]*>/gi, "");
   if (meta.bodyHtml) {
-    out = out.replace(ROOT_REGEX, `<div id="root">${meta.bodyHtml}</div>`);
+    const root = `<div id="root">${meta.bodyHtml}</div>`;
+    out = out.replace(ROOT_REGEX, () => root);
   }
-  return out.replace(HEAD_CLOSE_REGEX, `    ${tags}\n  </head>`);
+  return out.replace(HEAD_CLOSE_REGEX, () => `    ${tags}\n  </head>`);
 }
