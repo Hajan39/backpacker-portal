@@ -33,5 +33,6 @@ test-results
 api/.env
 
 # Claude Code
-.claude/
+.claude/*
+!.claude/settings.json
 .claude/worktrees/
