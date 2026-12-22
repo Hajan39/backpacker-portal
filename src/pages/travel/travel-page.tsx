@@ -1,8 +1,9 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { TravelService } from "@services/travel/travel-service";
+import { useQuery } from "@tanstack/react-query";
 import { Outlet, useNavigate } from "@tanstack/react-router";
 import { Calendar, Compass, Globe, Map as MapIcon, MapPin } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
@@ -35,26 +36,30 @@ const TravelPage: React.FC = () => {
   const [filters, setFilters] = useState<TravelFilters>({});
   const [showFilters, setShowFilters] = useState(false);
 
-  // Use infinite query for public plans or user's plans
+  // Public plans are shown to everyone
   const {
-    data: allPlans,
+    data: publicPlans,
     isLoading,
     isFetchingNextPage,
     hasNextPage,
     loadMore,
     isError,
   } = useInfiniteQueryPagination({
-    queryKey: currentUser ? ["travel-plans", "my"] : ["travel-plans", "public"],
-    queryFn: async ({ offset, limit }) => {
-      if (currentUser) {
-        // For authenticated users, get their plans (no pagination on getMyPlans yet)
-        const plans = await TravelService.getMyPlans(currentUser);
-        return plans.slice(offset, offset + limit);
-      }
-      // For guests, use paginated public plans
-      return TravelService.getPublicPlans({ offset, limit });
-    },
+    queryKey: ["travel-plans", "public"],
+    queryFn: ({ offset, limit }) =>
+      TravelService.getPublicPlans({ offset, limit }),
     pageSize: 12,
+  });
+
+  // The signed-in user's own plans get their own section
+  const {
+    data: myPlans = [],
+    isLoading: myPlansLoading,
+    isError: isMyPlansError,
+  } = useQuery<TravelPlan[], Error>({
+    queryKey: ["my-travel-plans", currentUser?.id],
+    queryFn: () => TravelService.getMyPlans(currentUser),
+    enabled: !!currentUser,
   });
 
   // Load shared plans separately (for authenticated users only)
@@ -76,8 +81,8 @@ const TravelPage: React.FC = () => {
   }, [currentUser]);
 
   // Filter plans based on search and filters
-  const filteredPlans = useMemo(() => {
-    return allPlans.filter((plan) => {
+  const matchesFilters = useCallback(
+    (plan: TravelPlan) => {
       // Search filter
       if (searchQuery.trim()) {
         const searchLower = searchQuery.toLowerCase();
@@ -128,8 +133,23 @@ const TravelPage: React.FC = () => {
       }
 
       return true;
-    });
-  }, [allPlans, searchQuery, filters]);
+    },
+    [searchQuery, filters]
+  );
+
+  const myFilteredPlans = useMemo(
+    () => myPlans.filter(matchesFilters),
+    [myPlans, matchesFilters]
+  );
+  // Own public plans are already listed in "My plans"
+  const publicFilteredPlans = useMemo(
+    () =>
+      publicPlans.filter(
+        (plan) => plan.owner_id !== currentUser?.id && matchesFilters(plan)
+      ),
+    [publicPlans, currentUser, matchesFilters]
+  );
+  const resultsCount = myFilteredPlans.length + publicFilteredPlans.length;
 
   const clearFilters = () => {
     setSearchQuery("");
@@ -319,7 +339,11 @@ const TravelPage: React.FC = () => {
           "travel.description",
           "Plan your backpacking adventures and connect with fellow travelers"
         )}
-        error={isError ? t("common.error", "Something went wrong") : undefined}
+        error={
+          isError || isMyPlansError
+            ? t("common.error", "Something went wrong")
+            : undefined
+        }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
         heroAnimatedIcons={[
@@ -344,13 +368,13 @@ const TravelPage: React.FC = () => {
             animationClass: "animate-float-slow",
           },
         ]}
-        loading={isLoading}
+        loading={isLoading || myPlansLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
         onToggleFilters={() => setShowFilters(!showFilters)}
-        resultsCount={filteredPlans.length}
+        resultsCount={resultsCount}
         resultsLabel={t("travel.results", "Showing {{count}} travel plans", {
-          count: filteredPlans.length,
+          count: resultsCount,
         })}
         searchPlaceholder={t(
           "travel.search.placeholder",
@@ -362,6 +386,24 @@ const TravelPage: React.FC = () => {
         useHeroMode={true}
         usePageLayout={false}
       >
+        {myFilteredPlans.length > 0 && (
+          <div className="mb-12">
+            <h3 className="mb-6 font-bold text-2xl text-gray-900">
+              {t("travel.my.title", "My Travel Plans")}
+            </h3>
+            <ResultsGrid>
+              {myFilteredPlans.map((plan) => (
+                <TravelPlanCard key={plan.id} plan={plan} />
+              ))}
+            </ResultsGrid>
+          </div>
+        )}
+
+        {currentUser && publicFilteredPlans.length > 0 && (
+          <h3 className="mb-6 font-bold text-2xl text-gray-900">
+            {t("travel.publicPlans", "Public travel plans")}
+          </h3>
+        )}
         <InfiniteScrollContainer
           endMessage={
             <div className="text-center text-gray-500 text-sm">
@@ -369,17 +411,19 @@ const TravelPage: React.FC = () => {
             </div>
           }
           hasMore={hasNextPage}
+          isEmpty={publicFilteredPlans.length === 0}
           isFetchingNextPage={isFetchingNextPage}
           isLoading={isLoading}
           onLoadMore={loadMore}
         >
-          {filteredPlans.length > 0 ? (
+          {publicFilteredPlans.length > 0 && (
             <InfiniteScrollGrid>
-              {filteredPlans.map((plan) => (
+              {publicFilteredPlans.map((plan) => (
                 <TravelPlanCard key={plan.id} plan={plan} />
               ))}
             </InfiniteScrollGrid>
-          ) : (
+          )}
+          {resultsCount === 0 && (
             <EmptyState
               description={t(
                 "travel.noResults.description",

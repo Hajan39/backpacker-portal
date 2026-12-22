@@ -15,8 +15,9 @@ import {
   Users,
 } from "lucide-react";
 import type React from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import type { TravelPlan } from "@/types/travel";
 import { MyTravelPlansPageSEO } from "../../components/seo/seo-wrapper";
@@ -25,6 +26,7 @@ const MyTravelPlansPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser, isSessionReady } = useAuth();
   const navigate = useNavigate();
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const {
     data: plans = [],
     isLoading: loading,
@@ -63,14 +65,14 @@ const MyTravelPlansPage: React.FC = () => {
       return;
     }
 
+    setDeleteError(null);
     try {
       await TravelService.deletePlan(planId, currentUser);
       // Refetch data to update the list
       refetch();
     } catch (error) {
       console.error("Failed to delete travel plan:", error);
-      // biome-ignore lint/suspicious/noAlert: simple error feedback
-      alert(
+      setDeleteError(
         t(
           "travel.delete.error",
           "Failed to delete travel plan. Please try again."
@@ -127,6 +129,7 @@ const MyTravelPlansPage: React.FC = () => {
         onRetry={() => refetch()}
         title={t("travel.my.title", "My Travel Plans")}
       >
+        {deleteError && <ErrorMessage className="mb-4" message={deleteError} />}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {plans.map((plan: TravelPlan) => (
             <div
@@ -152,7 +155,7 @@ const MyTravelPlansPage: React.FC = () => {
                       : t("travel.visibility.private", "Private")}
                   </span>
                 </div>
-                <div className="flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="flex gap-2 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
                   <Link
                     className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
                     params={{ id: plan.id }}
