@@ -1,56 +1,45 @@
-import {
-  Globe,
-  GraduationCap,
-  HardHat,
-  HeartPulse,
-  Laptop,
-  ShoppingBag,
-  Sprout,
-  UtensilsCrossed,
-} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SectionHeading } from "@/components/home/section-heading";
-
-const CATEGORIES = [
-  { slug: "hospitality", label: "Hospitality", Icon: UtensilsCrossed },
-  { slug: "agriculture", label: "Farm work", Icon: Sprout },
-  { slug: "tourism", label: "Tourism", Icon: Globe },
-  { slug: "retail", label: "Retail", Icon: ShoppingBag },
-  { slug: "construction", label: "Construction", Icon: HardHat },
-  { slug: "healthcare", label: "Healthcare", Icon: HeartPulse },
-  { slug: "education", label: "Education", Icon: GraduationCap },
-  { slug: "remote", label: "Remote", Icon: Laptop },
-];
+import { JobsLink } from "@/components/jobs/jobs-link";
+import { categoryLabel } from "@/components/jobs/labels";
+import { useJobFacets } from "@/hooks/use-job-facets";
+import { JOB_CATEGORIES } from "@/utils/constants";
 
 export function BrowseCategories() {
   const { t } = useTranslation();
+  const { data: facets, isLoading } = useJobFacets();
+  const categories = JOB_CATEGORIES.map(({ value }) => ({
+    value,
+    count: facets?.category[value],
+  })).filter(
+    ({ value, count }) => value !== "other" && (!facets || (count ?? 0) > 0)
+  );
 
   return (
     <section
       aria-labelledby="home-categories"
-      className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12"
+      className="mx-auto max-w-5xl px-4 py-8 sm:px-6"
     >
       <SectionHeading
         accent={t("homepage.categories.titleAccent", "category")}
         id="home-categories"
         title={t("homepage.categories.title", "Browse by")}
       />
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {CATEGORIES.map(({ slug, label, Icon }) => (
-          <li key={slug}>
-            <a
-              className="hover:-translate-y-0.5 flex h-full flex-col items-center gap-3 rounded-2xl border border-slate-200/70 bg-white p-4 text-center shadow-sm transition duration-200 hover:border-primary-200 hover:shadow-lg sm:p-5"
-              href={`/jobs/category/${slug}`}
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-900">
-                <Icon aria-hidden="true" className="h-6 w-6" />
-              </span>
-              <span className="font-semibold text-slate-900 text-sm sm:text-base">
-                {t(`homepage.categories.${slug}`, label)}
-              </span>
-            </a>
-          </li>
-        ))}
+      <ul className="flex min-h-24 flex-wrap content-start justify-center gap-2 sm:min-h-11">
+        {!isLoading &&
+          categories.map(({ value, count }) => (
+            <li key={value}>
+              <JobsLink
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 font-medium text-slate-800 text-sm hover:border-primary-400"
+                search={{ category: value }}
+              >
+                {categoryLabel(t, value)}
+                {count !== undefined && (
+                  <span className="text-slate-500 text-xs">{count}</span>
+                )}
+              </JobsLink>
+            </li>
+          ))}
       </ul>
     </section>
   );

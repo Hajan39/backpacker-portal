@@ -1,28 +1,28 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
-import dayjs from "dayjs";
 import {
   ArrowLeft,
+  BookOpen,
   Briefcase,
-  CalendarDays,
-  Clock,
   ExternalLink,
-  Home,
+  Flag,
   LogIn,
-  MapPin,
   MessageCircle,
-  Tag,
-  Wallet,
+  ShieldAlert,
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorMessage } from "@/components/common/error-message";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
-import { PriceWithFrequency } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
 import { ApplyJobForm } from "@/components/forms/jobs/apply-job-form";
 import { JobCard } from "@/components/jobs/job-card";
+import { JobDescription } from "@/components/jobs/job-description";
+import { JobPerkBadges } from "@/components/jobs/job-perks";
+import { categoryLabel, payLabel } from "@/components/jobs/labels";
+import { SourceCredits } from "@/components/jobs/source-credits";
+import { requestAuth } from "@/components/layout/auth-events";
 import { JobDetailSEO, JobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -37,14 +37,24 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import { useMessages } from "@/contexts/messages/messages-context";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { JobsService } from "@/services/jobs/jobs-service";
+import { CONTACT_CONFIG } from "@/settings/contact-config";
 import type { CreateConversationData } from "@/types/messages";
-import type { CurrencyCode } from "@/utils/currency";
+import {
+  countryFlag,
+  countryName,
+  GUIDE_SLUGS,
+  guideHref,
+  humanize,
+  relativeDate,
+  sourceName,
+} from "@/utils/job-format";
+import { getJobPay } from "@/utils/job-pay";
+import { rememberJob } from "@/utils/recent-jobs";
 
 type BadgeVariant = "default" | "destructive" | "secondary";
 
 const HTTP_URL = /^https?:\/\//i;
 const WWW_PREFIX = /^www\./;
-const PARAGRAPH_BREAK = /\n\s*\n/;
 const SIMILAR_JOBS_FETCH = 5;
 const SIMILAR_JOBS_SHOWN = 4;
 
@@ -67,19 +77,6 @@ function hostOf(url: string | null | undefined): string | null {
     return new URL(url).hostname.replace(WWW_PREFIX, "");
   } catch {
     return null;
-  }
-}
-
-/** "full_time" -> "Full time"; used when a value has no translation. */
-function humanize(value: string): string {
-  const text = value.replace(/_/g, " ").toLowerCase();
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-function openAuthDialog(kind: "login" | "register"): void {
-  const button = document.querySelector(`[data-auth="${kind}"]`);
-  if (button instanceof HTMLElement) {
-    button.click();
   }
 }
 
@@ -109,24 +106,6 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     </div>
   );
 };
-
-const Fact: React.FC<{
-  icon: React.ReactNode;
-  label: string;
-  children: React.ReactNode;
-}> = ({ icon, label, children }) => (
-  <div className="flex items-start gap-3">
-    <div className="mt-0.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-800 sm:flex">
-      {icon}
-    </div>
-    <div className="min-w-0">
-      <div className="text-slate-500 text-xs uppercase tracking-wide">
-        {label}
-      </div>
-      <div className="font-medium text-slate-900">{children}</div>
-    </div>
-  </div>
-);
 
 const JobDetailPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -164,10 +143,11 @@ const JobDetailPage: React.FC = () => {
     });
 
   const { data: similarJobs = [] } = useQuery({
-    queryKey: ["jobs-similar", job?.category, jobId],
+    queryKey: ["jobs-similar", job?.category, job?.country, jobId],
     queryFn: async () => {
       const rows = await JobsService.getAllJobs({
         category: job?.category,
+        country: job?.country ?? undefined,
         limit: SIMILAR_JOBS_FETCH,
         offset: 0,
       });
@@ -182,6 +162,12 @@ const JobDetailPage: React.FC = () => {
       trackJobEvent("view", job.id, { job_category: job.category });
     }
   }, [job?.id, job?.category, trackJobEvent]);
+
+  useEffect(() => {
+    if (job?.id) {
+      rememberJob(job);
+    }
+  }, [job]);
 
   const handleApplySuccess = () => {
     setShowApplyDialog(false);
@@ -259,15 +245,35 @@ const JobDetailPage: React.FC = () => {
     );
   }
 
+  const locale = i18n.language;
   const applyHost = hostOf(job.apply_url);
   const isOwner = currentUser?.id === job.author_id;
-  const postedOn = job.created_at
-    ? dayjs(job.created_at).format("D MMM YYYY")
-    : null;
-  const paragraphs = (job.description || "")
-    .split(PARAGRAPH_BREAK)
-    .map((p) => p.trim())
-    .filter(Boolean);
+  const posted = relativeDate(job.created_at, locale);
+  const source = sourceName(job.source);
+  const pay = getJobPay(job, locale);
+  const flag = countryFlag(job.country);
+  const country = job.country ? countryName(job.country, locale) : "";
+  const place = job.location || country;
+  const guide = job.country ? GUIDE_SLUGS[job.country] : undefined;
+  const reportHref = `mailto:${CONTACT_CONFIG.email.general}?subject=${encodeURIComponent(
+    `${t("jobs.detail.reportSubject", "Job report")}: ${window.location.origin}/marketplace/jobs/${job.id}`
+  )}`;
+  const trackApply = () =>
+    trackJobEvent("apply_click", job.id, {
+      destination: applyHost ?? "",
+      job_category: job.category,
+    });
+  const facts = [
+    job.duration && t(`jobs.durations.${job.duration}`, humanize(job.duration)),
+    job.employment_type &&
+      t(
+        `jobs.employmentTypes.${job.employment_type.toUpperCase()}`,
+        humanize(job.employment_type)
+      ),
+    categoryLabel(t, job.category),
+  ].filter(Boolean);
+  const hasApplication =
+    existingApplication && existingApplication.status !== "WITHDRAWN";
 
   const renderApplyActions = () => {
     if (applyHost && job.apply_url) {
@@ -276,12 +282,7 @@ const JobDetailPage: React.FC = () => {
           <Button asChild className="h-12 w-full text-base" size="lg">
             <a
               href={job.apply_url}
-              onClick={() =>
-                trackJobEvent("apply_click", job.id, {
-                  destination: applyHost,
-                  job_category: job.category,
-                })
-              }
+              onClick={trackApply}
               rel="noopener nofollow"
               target="_blank"
             >
@@ -295,9 +296,9 @@ const JobDetailPage: React.FC = () => {
               "Opens the original posting on {{host}}",
               { host: applyHost }
             )}
-            {job.source
+            {source
               ? ` · ${t("jobs.actions.listedVia", "Listed via {{source}}", {
-                  source: job.source,
+                  source,
                 })}`
               : ""}
           </p>
@@ -318,7 +319,7 @@ const JobDetailPage: React.FC = () => {
         <>
           <Button
             className="h-12 w-full text-base"
-            onClick={() => openAuthDialog("login")}
+            onClick={() => requestAuth({ mode: "login" })}
             size="lg"
             type="button"
           >
@@ -331,8 +332,8 @@ const JobDetailPage: React.FC = () => {
               "This job was posted by a member. A free account lets you apply and message them."
             )}{" "}
             <button
-              className="font-medium text-primary-700 underline-offset-2 hover:underline"
-              onClick={() => openAuthDialog("register")}
+              className="min-h-11 font-medium text-primary-800 underline underline-offset-2"
+              onClick={() => requestAuth({ mode: "register" })}
               type="button"
             >
               {t("jobs.actions.createAccount", "Create an account")}
@@ -349,7 +350,7 @@ const JobDetailPage: React.FC = () => {
             {t("jobs.application.sent", "Your application has been sent.")}
           </output>
         )}
-        {existingApplication && existingApplication.status !== "WITHDRAWN" ? (
+        {hasApplication ? (
           <Badge
             className="h-12 w-full items-center justify-center text-sm"
             variant={getBadgeVariant(existingApplication.status)}
@@ -388,6 +389,47 @@ const JobDetailPage: React.FC = () => {
     );
   };
 
+  /** The one primary action for the bar at the bottom of a phone screen. */
+  const renderBarAction = () => {
+    const className = "h-12 shrink-0 px-6 text-base";
+    if (applyHost && job.apply_url) {
+      return (
+        <Button asChild className={className} size="lg">
+          <a
+            href={job.apply_url}
+            onClick={trackApply}
+            rel="noopener nofollow"
+            target="_blank"
+          >
+            {t("jobs.detail.apply", "Apply")}
+            <ExternalLink aria-hidden="true" className="ml-2 size-4" />
+          </a>
+        </Button>
+      );
+    }
+    if (isOwner || hasApplication) {
+      return null;
+    }
+    return (
+      <Button
+        className={className}
+        onClick={() =>
+          currentUser
+            ? setShowApplyDialog(true)
+            : requestAuth({ mode: "login" })
+        }
+        size="lg"
+        type="button"
+      >
+        {currentUser
+          ? t("jobs.detail.apply", "Apply")
+          : t("jobs.actions.signInToApply", "Sign in to apply")}
+      </Button>
+    );
+  };
+  const barAction = renderBarAction();
+  const payText = pay ? payLabel(t, pay) : null;
+
   return (
     <JobDetailSEO
       company={job.company || undefined}
@@ -402,142 +444,107 @@ const JobDetailPage: React.FC = () => {
       validThrough={job.valid_until || undefined}
     >
       <Shell>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
-            {/* Header */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
+          <div className="min-w-0 space-y-4 lg:col-span-2">
             <article className={cardClass}>
-              <div className="mb-4 flex items-start justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-900 font-semibold text-lg text-white">
-                    {job.company?.charAt(0)?.toUpperCase() || "?"}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="truncate font-medium text-slate-700">
-                      {job.company}
-                    </div>
-                    {postedOn && (
-                      <div className="text-slate-500 text-sm">
-                        {t("jobs.details.postedOn", "Posted {{date}}", {
-                          date: postedOn,
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
-                <div className="flex shrink-0 items-center gap-1">
-                  <FavoriteButton itemId={job.id} itemType="job" />
-                  <ShareButton
-                    contentType="job"
-                    id={job.id}
-                    title={job.title}
-                  />
-                </div>
-              </div>
-
-              <h1 className="mb-3 font-bold text-2xl text-slate-900 leading-tight tracking-tight sm:text-3xl">
+              <h1 className="break-words font-bold text-2xl text-slate-900 leading-tight tracking-tight sm:text-3xl">
                 {job.title}
               </h1>
-
-              <div className="mb-5 flex flex-wrap items-center gap-2">
-                <Badge className="text-xs" variant="secondary">
-                  {t(
-                    `jobs.filters.categories.${job.category}`,
-                    humanize(job.category)
+              {job.company && (
+                <p className="mt-2 break-words font-medium text-lg text-slate-700">
+                  {job.company}
+                </p>
+              )}
+              {place && (
+                <p className="mt-1 text-slate-700">
+                  {flag && (
+                    <span aria-label={country} className="mr-1.5" role="img">
+                      {flag}
+                    </span>
                   )}
-                </Badge>
-                {job.accommodation && (
-                  <Badge className="text-xs" variant="outline">
-                    <Home className="mr-1 h-3 w-3" />
-                    {t("jobs.badges.accommodation", "Accommodation")}
-                  </Badge>
-                )}
-                {job.tags?.includes("urgent") && (
-                  <Badge className="text-xs" variant="destructive">
-                    {t("jobs.badges.urgent", "Urgent")}
-                  </Badge>
-                )}
+                  {place}
+                </p>
+              )}
+              {pay && (
+                <div className="mt-3">
+                  <p className="font-bold text-2xl text-slate-900">{payText}</p>
+                  {pay.yearly && (
+                    <p className="text-slate-600 text-sm">
+                      {t(
+                        "jobs.pay.fromYearly",
+                        "Calculated from {{amount}} a year (40 hours a week)",
+                        { amount: pay.yearly }
+                      )}
+                    </p>
+                  )}
+                </div>
+              )}
+              <div className="mt-3 empty:hidden">
+                <JobPerkBadges job={job} />
+              </div>
+              <p className="mt-3 text-slate-600 text-sm">{facts.join(" · ")}</p>
+              <p className="mt-1 text-slate-500 text-sm">
+                {[
+                  posted &&
+                    t("jobs.details.postedOn", "Posted {{date}}", {
+                      date: posted,
+                    }),
+                  source && t("jobs.card.via", "via {{source}}", { source }),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+
+              <SourceCredits jobs={[job]} />
+
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-slate-100 border-t pt-3">
+                <FavoriteButton
+                  className="border border-slate-300"
+                  itemId={job.id}
+                  itemType="job"
+                />
+                <ShareButton
+                  className="h-11"
+                  contentType="job"
+                  id={job.id}
+                  title={job.title}
+                />
               </div>
 
-              <div className="grid grid-cols-2 gap-x-3 gap-y-4">
-                <Fact
-                  icon={<MapPin className="h-4 w-4" />}
-                  label={t("jobs.details.location", "Location")}
-                >
-                  {job.location || "—"}
-                </Fact>
-                <Fact
-                  icon={<Wallet className="h-4 w-4" />}
-                  label={t("jobs.details.salary", "Pay")}
-                >
-                  {job.salary_amount && job.salary_currency ? (
-                    <PriceWithFrequency
-                      amount={job.salary_amount}
-                      currency={job.salary_currency as CurrencyCode}
-                      frequency={job.salary_frequency || undefined}
-                      locale={i18n.language}
-                    />
-                  ) : (
-                    t("jobs.details.salaryNotSpecified", "Not specified")
-                  )}
-                </Fact>
-                <Fact
-                  icon={<Clock className="h-4 w-4" />}
-                  label={t("jobs.details.duration", "Duration")}
-                >
-                  {job.duration
-                    ? t(`jobs.durations.${job.duration}`, job.duration)
-                    : "—"}
-                </Fact>
-                <Fact
-                  icon={<Tag className="h-4 w-4" />}
-                  label={t("jobs.details.type", "Type")}
-                >
-                  {job.employment_type
-                    ? t(
-                        `jobs.employmentTypes.${job.employment_type.toUpperCase()}`,
-                        humanize(job.employment_type)
-                      )
-                    : "—"}
-                </Fact>
-              </div>
-
-              {/* On phones the apply action sits right under the facts. */}
-              <div className="mt-6 lg:hidden">{renderApplyActions()}</div>
+              {/* Member-posted jobs have more than one action. */}
+              {!applyHost && (
+                <div className="mt-4 lg:hidden">{renderApplyActions()}</div>
+              )}
             </article>
 
-            {/* Description */}
             <section className={cardClass}>
               <h2 className="mb-3 font-bold text-slate-900 text-xl">
                 {t("jobs.description.title", "About the job")}
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
-                {paragraphs.length > 0 ? (
-                  paragraphs.map((p) => (
-                    <p className="whitespace-pre-wrap" key={p.slice(0, 48)}>
-                      {p}
-                    </p>
-                  ))
-                ) : (
-                  <p className="text-slate-500">
-                    {t(
-                      "jobs.description.empty",
-                      "No description was provided."
-                    )}
-                  </p>
-                )}
-              </div>
-              {applyHost && (
-                <p className="mt-4 border-slate-100 border-t pt-4 text-slate-500 text-sm">
-                  {t(
-                    "jobs.description.sourceNote",
-                    "This is a summary. The full description and application form are on {{host}}.",
-                    { host: applyHost }
-                  )}
-                </p>
-              )}
+              <JobDescription
+                onOpenOriginal={trackApply}
+                text={job.description || ""}
+                url={applyHost ? job.apply_url : null}
+              />
             </section>
 
-            {/* Map */}
+            <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+              <p className="flex gap-3 text-amber-950 text-sm">
+                <ShieldAlert aria-hidden="true" className="size-5 shrink-0" />
+                {t(
+                  "jobs.detail.safety",
+                  "Never pay to get a job, and don't send money or copies of your ID before you know who the employer is."
+                )}
+              </p>
+              <a
+                className="mt-1 ml-8 inline-flex min-h-11 items-center gap-1.5 font-medium text-amber-950 text-sm underline underline-offset-2"
+                href={reportHref}
+              >
+                <Flag aria-hidden="true" className="size-4" />
+                {t("jobs.detail.report", "Report this job")}
+              </a>
+            </section>
+
             {job.latitude != null && job.longitude != null && (
               <section className={cardClass}>
                 <h2 className="mb-3 font-bold text-slate-900 text-xl">
@@ -545,11 +552,7 @@ const JobDetailPage: React.FC = () => {
                 </h2>
                 <Suspense
                   fallback={
-                    <div className="flex h-[320px] items-center justify-center rounded-xl bg-slate-100">
-                      <p className="text-slate-500 text-sm">
-                        {t("common.loading", "Loading…")}
-                      </p>
-                    </div>
+                    <div className="h-[320px] animate-pulse rounded-xl bg-slate-100" />
                   }
                 >
                   <LocationsMap
@@ -567,36 +570,35 @@ const JobDetailPage: React.FC = () => {
                 </Suspense>
               </section>
             )}
+
+            {guide && (
+              <a
+                className={`${cardClass} flex min-h-11 items-center gap-3 font-semibold text-primary-900 hover:border-primary-300`}
+                href={guideHref(guide)}
+              >
+                <BookOpen aria-hidden="true" className="size-5 shrink-0" />
+                {t("jobs.detail.guide", "Working holiday guide: {{country}}", {
+                  country,
+                })}
+              </a>
+            )}
           </div>
 
-          {/* Sidebar */}
-          <aside className="space-y-6">
-            <div className={`${cardClass} hidden lg:sticky lg:top-24 lg:block`}>
-              <h2 className="mb-1 font-bold text-lg text-slate-900">
+          <aside className="hidden lg:block">
+            <div className={`${cardClass} sticky top-24`}>
+              <h2 className="mb-3 font-bold text-lg text-slate-900">
                 {t("jobs.actions.interested", "Interested?")}
               </h2>
-              <p className="mb-4 text-slate-600 text-sm">
-                {job.company}
-                {job.location ? ` · ${job.location}` : ""}
-              </p>
               {renderApplyActions()}
-              {postedOn && (
-                <div className="mt-4 flex items-center gap-2 border-slate-100 border-t pt-4 text-slate-500 text-sm">
-                  <CalendarDays className="h-4 w-4" />
-                  {t("jobs.details.postedOn", "Posted {{date}}", {
-                    date: postedOn,
-                  })}
-                </div>
-              )}
             </div>
           </aside>
         </div>
 
-        {/* Similar jobs */}
         {similarJobs.length > 0 && (
-          <section className="mt-10">
-            <h2 className="mb-4 font-bold text-slate-900 text-xl">
-              {t("jobs.similar.title", "Similar jobs")}
+          <section className="mt-8">
+            <SourceCredits jobs={similarJobs} />
+            <h2 className="mb-3 font-bold text-slate-900 text-xl">
+              {t("jobs.detail.more", "More jobs like this")}
             </h2>
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {similarJobs.map((similar) => (
@@ -604,6 +606,31 @@ const JobDetailPage: React.FC = () => {
               ))}
             </div>
           </section>
+        )}
+
+        {barAction && (
+          <div
+            className="fixed inset-x-0 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-40 border-slate-200 border-t bg-white px-4 py-2 shadow-[0_-4px_12px_rgb(15_23_42/0.08)] lg:hidden"
+            data-apply-bar=""
+          >
+            <div className="mx-auto flex max-w-xl items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-bold text-slate-900 text-sm">
+                  {payText ?? job.title}
+                </p>
+                <p className="truncate text-slate-600 text-xs">
+                  {applyHost
+                    ? t(
+                        "jobs.actions.applyExternalHint",
+                        "Opens the original posting on {{host}}",
+                        { host: applyHost }
+                      )
+                    : job.company}
+                </p>
+              </div>
+              {barAction}
+            </div>
+          </div>
         )}
 
         {/* Apply dialog (member-posted jobs) */}

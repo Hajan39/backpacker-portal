@@ -171,10 +171,12 @@ export const JobsMap: React.FC<JobsMapProps> = ({
         popup.appendChild(line);
       };
       addLine(job.title, "font-weight:700;font-size:14px;margin-bottom:4px");
-      addLine(
-        `🏢 ${job.company}`,
-        "color:#6b7280;font-size:13px;margin-bottom:2px"
-      );
+      if (job.company) {
+        addLine(
+          `🏢 ${job.company}`,
+          "color:#6b7280;font-size:13px;margin-bottom:2px"
+        );
+      }
       addLine(
         `📍 ${job.location}`,
         "color:#6b7280;font-size:13px;margin-bottom:8px"

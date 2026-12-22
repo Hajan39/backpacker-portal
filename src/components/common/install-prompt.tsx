@@ -89,7 +89,7 @@ export function InstallPrompt() {
   }
 
   return (
-    <div className="fixed inset-x-3 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom)+0.5rem)] z-50 mx-auto max-w-md rounded-2xl border border-slate-200/70 bg-white p-4 shadow-lg lg:bottom-4">
+    <div className="fixed inset-x-3 bottom-[calc(var(--bottom-nav-height)+var(--apply-bar-height)+env(safe-area-inset-bottom)+0.5rem)] z-50 mx-auto max-w-md rounded-2xl border border-slate-200/70 bg-white p-4 shadow-lg lg:bottom-4">
       <div className="flex items-start gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-600 text-white">
           <Download className="h-5 w-5" />

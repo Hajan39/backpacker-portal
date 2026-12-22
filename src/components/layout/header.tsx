@@ -5,29 +5,36 @@ import EmailVerificationBanner from "@forms/auth/email-verification-banner";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import {
+  BookOpen,
   Briefcase,
   Globe,
   Heart,
+  Info,
   LogIn,
   LogOut,
+  Map as MapIcon,
   Menu,
   MessageCircle,
+  MessageSquare,
   Search,
   Settings,
   ShoppingBag,
   User,
   UserPlus,
-  X,
+  Users,
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Sheet } from "@/components/common/sheet";
+import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
 import { OPEN_COMMAND_PALETTE_EVENT } from "../common/command-palette";
 import { AuthDialog } from "./auth-dialog";
 import { GlobalSearch } from "./global-search";
 import LanguageModal from "./language-modal";
+import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 import Navigation from "./navigation";
 import NotificationsBell from "./notifications-bell";
 import { useAuthDialog } from "./use-auth-dialog";
@@ -66,6 +73,9 @@ const LANG_NAMES: Record<string, string> = {
   pl: "Polski",
 };
 
+const MENU_LINK_CLASS =
+  "flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100";
+
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { currentUser, logout, loading } = useAuth();
@@ -79,6 +89,28 @@ const Header: React.FC = () => {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { rememberOpener, restoreFocus } = useReturnFocus(menuButtonRef);
   const auth = useAuthDialog(rememberOpener);
+  useMergeGuestSavedJobs();
+
+  // What opened the menu (header button or bottom navigation).
+  const menuOpener = useRef<HTMLElement | null>(null);
+  // Set when a menu item opens another dialog, which then owns the focus.
+  const handingOver = useRef(false);
+
+  const openMenu = () => {
+    menuOpener.current = document.activeElement as HTMLElement | null;
+    handingOver.current = false;
+    setIsMobileMenuOpen(true);
+  };
+
+  useEffect(() => {
+    window.addEventListener(OPEN_MOBILE_MENU_EVENT, openMenu);
+    return () => window.removeEventListener(OPEN_MOBILE_MENU_EVENT, openMenu);
+  });
+
+  const handOver = () => {
+    handingOver.current = true;
+    setIsMobileMenuOpen(false);
+  };
 
   // Close user menu when clicking outside
   useEffect(() => {
@@ -94,6 +126,8 @@ const Header: React.FC = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -491,17 +525,14 @@ const Header: React.FC = () => {
               <div className="md:hidden">
                 <button
                   aria-expanded={isMobileMenuOpen}
+                  aria-haspopup="dialog"
                   aria-label={t("navigation.menu", "Menu")}
-                  className="relative z-10 inline-flex size-11 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className="inline-flex size-11 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  onClick={openMenu}
                   ref={menuButtonRef}
                   type="button"
                 >
-                  {isMobileMenuOpen ? (
-                    <X className="h-6 w-6" />
-                  ) : (
-                    <Menu className="h-6 w-6" />
-                  )}
+                  <Menu aria-hidden="true" className="h-6 w-6" />
                 </button>
               </div>
             </div>
@@ -509,205 +540,212 @@ const Header: React.FC = () => {
         </div>
       </header>
 
-      {/* Mobile Menu Overlay - Outside header for proper z-index stacking */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-100 md:hidden">
-          {/* Backdrop - full overlay */}
-          <div className="fixed inset-0 bg-slate-900/50" />
-          <button
-            aria-label="Close menu"
-            className="fixed inset-0 z-10"
-            onClick={() => setIsMobileMenuOpen(false)}
-            type="button"
-          />
-          {/* Menu Panel */}
-          <div className="fixed top-0 right-0 z-20 h-full w-80 max-w-[85vw] bg-white shadow-xl">
-            <div className="flex h-full flex-col">
-              {/* Header */}
-              <div className="safe-area-top flex items-center justify-between border-slate-200/70 border-b px-4 py-2">
-                <h2 className="font-semibold text-gray-900 text-lg">
-                  {t("navigation.menu", "Menu")}
-                </h2>
-                <button
-                  aria-label="Close menu"
-                  className="inline-flex size-11 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  type="button"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
+      <Sheet
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          if (!handingOver.current) {
+            menuOpener.current?.focus();
+          }
+        }}
+        onOpenChange={setIsMobileMenuOpen}
+        open={isMobileMenuOpen}
+        side="right"
+        title={t("navigation.menu", "Menu")}
+      >
+        {!(isAuthenticated || loading) && (
+          <div className="mb-4 space-y-2 border-slate-200/70 border-b pb-4">
+            <p className="text-slate-600 text-sm">
+              {t(
+                "navigation.guestNote",
+                "No account needed to search or save jobs."
+              )}
+            </p>
+            <Button
+              className="h-11 w-full rounded-xl bg-primary-900 hover:bg-primary-950"
+              onClick={() => {
+                handOver();
+                auth.openAuth("register");
+              }}
+              size="lg"
+              type="button"
+            >
+              <UserPlus aria-hidden="true" className="mr-2 h-5 w-5" />
+              {t("auth.register", "Register")}
+            </Button>
+            <Button
+              className="h-11 w-full rounded-xl"
+              onClick={() => {
+                handOver();
+                auth.openAuth("login");
+              }}
+              size="lg"
+              type="button"
+              variant="outline"
+            >
+              <LogIn aria-hidden="true" className="mr-2 h-5 w-5" />
+              {t("auth.login", "Login")}
+            </Button>
+          </div>
+        )}
 
-              {/* Menu Content */}
-              <div className="safe-area-bottom min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
-                {/* User Section / Moje */}
-                {(() => {
-                  if (loading) {
-                    return (
-                      <div className="mb-6 flex flex-col items-center justify-center py-12">
-                        <div className="mb-4 h-20 w-20 animate-pulse rounded-full bg-gray-200" />
-                        <div className="mb-3 h-6 w-48 animate-pulse rounded bg-gray-200" />
-                        <div className="h-4 w-64 animate-pulse rounded bg-gray-200" />
-                      </div>
-                    );
-                  }
+        <nav aria-label={t("navigation.menu", "Menu")} className="space-y-1">
+          <Link
+            className={MENU_LINK_CLASS}
+            onClick={closeMenu}
+            to="/marketplace/jobs"
+          >
+            <Briefcase aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            {t("navigation.jobsShort", "Jobs")}
+          </Link>
+          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/saved">
+            <Heart aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            {t("navigation.saved", "Saved")}
+          </Link>
+          <a className={MENU_LINK_CLASS} href="/guides">
+            <BookOpen aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            {t("navigation.guides", "Guides")}
+          </a>
+          <Link
+            className={MENU_LINK_CLASS}
+            onClick={closeMenu}
+            to="/marketplace/listings"
+          >
+            <ShoppingBag
+              aria-hidden="true"
+              className="h-5 w-5 text-slate-500"
+            />
+            {t("navigation.listings", "Marketplace")}
+          </Link>
+          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/travel">
+            <MapIcon aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            {t("navigation.travelPlans", "Travel plans")}
+          </Link>
+          {isAuthenticated && (
+            <>
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/community"
+              >
+                <Users aria-hidden="true" className="h-5 w-5 text-slate-500" />
+                {t("navigation.community", "Community")}
+              </Link>
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/feedback"
+              >
+                <MessageSquare
+                  aria-hidden="true"
+                  className="h-5 w-5 text-slate-500"
+                />
+                {t("navigation.feedback", "Feedback")}
+              </Link>
+            </>
+          )}
+          <Link
+            className={MENU_LINK_CLASS}
+            onClick={closeMenu}
+            to="/info/about"
+          >
+            <Info aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            {t("footer.about.aboutUs", "About Us")}
+          </Link>
+        </nav>
 
-                  if (isAuthenticated) {
-                    return (
-                      <div className="mb-6">
-                        <h3 className="mb-2 px-3 font-sans font-semibold text-slate-500 text-xs uppercase tracking-wide">
-                          {t("navigation.mySection", "My")}
-                        </h3>
-                        <div className="space-y-1">
-                          <Link
-                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            to="/me/profile"
-                          >
-                            <User className="h-5 w-5 text-slate-500" />
-                            <span className="font-medium">
-                              {t("navigation.profile", "Profile")}
-                            </span>
-                          </Link>
-                          <Link
-                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            to="/me/jobs"
-                          >
-                            <Briefcase className="h-5 w-5 text-slate-500" />
-                            <span className="font-medium">
-                              {t("jobs.my.menu", "My job offers")}
-                            </span>
-                          </Link>
-                          <Link
-                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            to="/me/listings"
-                          >
-                            <ShoppingBag className="h-5 w-5 text-slate-500" />
-                            <span className="font-medium">
-                              {t("navigation.myListings", "My Listings")}
-                            </span>
-                          </Link>
-                          <Link
-                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            to="/me/favorites"
-                          >
-                            <Heart className="h-5 w-5 text-slate-500" />
-                            <span className="font-medium">
-                              {t("navigation.favorites", "Favorites")}
-                            </span>
-                          </Link>
-                          <Link
-                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            to="/me/settings"
-                          >
-                            <Settings className="h-5 w-5 text-slate-500" />
-                            <span className="font-medium">
-                              {t("navigation.settings", "Settings")}
-                            </span>
-                          </Link>
-
-                          <div className="mt-2 border-slate-200/70 border-t pt-2">
-                            <button
-                              className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-red-600 hover:bg-red-50"
-                              data-testid="logout-button-mobile"
-                              onClick={() => {
-                                setIsMobileMenuOpen(false);
-                                handleLogout();
-                              }}
-                              type="button"
-                            >
-                              <LogOut className="h-5 w-5" />
-                              <span className="font-medium">
-                                {t("auth.signOut", "Sign out")}
-                              </span>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  }
-
-                  return (
-                    <div className="mb-6">
-                      <h3 className="mb-1 font-bold font-sans text-lg text-slate-900 tracking-tight">
-                        {t(
-                          "navigation.welcomeGuest",
-                          "Welcome to the community!"
-                        )}
-                      </h3>
-                      <p className="mb-4 text-slate-600 text-sm">
-                        {t(
-                          "navigation.guestPrompt",
-                          "Sign in to access all features"
-                        )}
-                      </p>
-                      <div className="space-y-3">
-                        <Button
-                          className="h-11 w-full rounded-xl bg-primary-900 hover:bg-primary-950"
-                          data-auth="register"
-                          onClick={() => {
-                            setIsMobileMenuOpen(false);
-                            auth.openAuth("register");
-                          }}
-                          size="lg"
-                        >
-                          <UserPlus className="mr-2 h-5 w-5" />
-                          {t("auth.register", "Register")}
-                        </Button>
-                        <Button
-                          className="h-11 w-full rounded-xl"
-                          data-auth="login"
-                          onClick={() => {
-                            setIsMobileMenuOpen(false);
-                            auth.openAuth("login");
-                          }}
-                          size="lg"
-                          variant="outline"
-                        >
-                          <LogIn className="mr-2 h-5 w-5" />
-                          {t("auth.login", "Login")}
-                        </Button>
-                      </div>
-                    </div>
-                  );
-                })()}
-
-                {/* Language Switcher */}
-                <div className="border-slate-200/70 border-t pt-4">
-                  <button
-                    className="group w-full rounded-2xl border border-slate-200/70 bg-white px-4 py-3 text-left shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    onClick={() => {
-                      rememberOpener();
-                      setShowLanguageModal(true);
-                      setIsMobileMenuOpen(false);
-                    }}
-                    type="button"
-                  >
-                    <div className="flex items-center space-x-3">
-                      <span className="text-2xl transition-transform duration-200 group-hover:scale-110">
-                        {LANG_FLAGS[currentLanguage] ?? "🌐"}
-                      </span>
-                      <div className="flex-1">
-                        <div className="font-semibold text-gray-900">
-                          {LANG_NAMES[currentLanguage] ?? "Select Language"}
-                        </div>
-                        <div className="text-gray-500 text-sm">
-                          {t("navigation.language", "Language")}
-                        </div>
-                      </div>
-                      <Globe className="h-5 w-5 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
-                    </div>
-                  </button>
-                </div>
-              </div>
+        {isAuthenticated && (
+          <div className="mt-4 border-slate-200/70 border-t pt-4">
+            <h3 className="mb-2 px-3 font-sans font-semibold text-slate-500 text-xs uppercase tracking-wide">
+              {t("navigation.mySection", "My")}
+            </h3>
+            <div className="space-y-1">
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/me/profile"
+              >
+                <User aria-hidden="true" className="h-5 w-5 text-slate-500" />
+                {t("navigation.profile", "Profile")}
+              </Link>
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/me/jobs"
+              >
+                <Briefcase
+                  aria-hidden="true"
+                  className="h-5 w-5 text-slate-500"
+                />
+                {t("jobs.my.menu", "My job offers")}
+              </Link>
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/me/listings"
+              >
+                <ShoppingBag
+                  aria-hidden="true"
+                  className="h-5 w-5 text-slate-500"
+                />
+                {t("navigation.myListings", "My Listings")}
+              </Link>
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/me/favorites"
+              >
+                <Heart aria-hidden="true" className="h-5 w-5 text-slate-500" />
+                {t("navigation.favorites", "Favorites")}
+              </Link>
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/me/settings"
+              >
+                <Settings
+                  aria-hidden="true"
+                  className="h-5 w-5 text-slate-500"
+                />
+                {t("navigation.settings", "Settings")}
+              </Link>
+              <button
+                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left font-medium text-red-700 hover:bg-red-50"
+                data-testid="logout-button-mobile"
+                onClick={() => {
+                  closeMenu();
+                  handleLogout();
+                }}
+                type="button"
+              >
+                <LogOut aria-hidden="true" className="h-5 w-5" />
+                {t("auth.signOut", "Sign out")}
+              </button>
             </div>
           </div>
+        )}
+
+        {/* Language Switcher */}
+        <div className="mt-4 border-slate-200/70 border-t pt-4">
+          <button
+            className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-slate-100"
+            onClick={() => {
+              handOver();
+              rememberOpener();
+              setShowLanguageModal(true);
+            }}
+            type="button"
+          >
+            <span aria-hidden="true" className="text-xl">
+              {LANG_FLAGS[currentLanguage] ?? "🌐"}
+            </span>
+            <span className="flex-1 font-medium text-slate-700">
+              {t("navigation.language", "Language")}:{" "}
+              {LANG_NAMES[currentLanguage] ?? currentLanguage.toUpperCase()}
+            </span>
+            <Globe aria-hidden="true" className="h-5 w-5 text-slate-500" />
+          </button>
         </div>
-      )}
+      </Sheet>
 
       {/* Email Verification Banner */}
       <EmailVerificationBanner className="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8" />

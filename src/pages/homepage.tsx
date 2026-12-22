@@ -1,40 +1,21 @@
-import { useNavigate } from "@tanstack/react-router";
-import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { InviteCard } from "@/components/common/invite-card";
 import { LandingStats } from "@/components/common/landing-stats";
 import { BrowseCategories } from "@/components/home/browse-categories";
 import { BrowseCountries } from "@/components/home/browse-countries";
+import { GuidesTeaser } from "@/components/home/guides-teaser";
 import { HomeHero } from "@/components/home/home-hero";
+import { HowItWorks } from "@/components/home/how-it-works";
 import { LatestJobs } from "@/components/home/latest-jobs";
-import { MoreFeatures } from "@/components/home/more-features";
 import { SignupCta } from "@/components/home/signup-cta";
+import { RecentJobs } from "@/components/jobs/recent-jobs";
+import { requestAuth } from "@/components/layout/auth-events";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { SEOWrapper } from "../components/seo/seo-wrapper";
 
 const HomePage: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { currentUser } = useAuth();
-
-  const handleJobSearch = useCallback(
-    (event: React.FormEvent<HTMLFormElement>) => {
-      event.preventDefault();
-      const q = String(new FormData(event.currentTarget).get("q") ?? "").trim();
-      navigate({
-        to: "/marketplace/jobs",
-        search: (q ? { q } : {}) as never,
-      });
-    },
-    [navigate]
-  );
-
-  const handleRegister = useCallback(() => {
-    const registerButton = document.querySelector('[data-auth="register"]');
-    if (registerButton instanceof HTMLElement) {
-      registerButton.click();
-    }
-  }, []);
 
   return (
     <SEOWrapper
@@ -52,13 +33,15 @@ const HomePage: React.FC = () => {
       ogType="website"
       title={t("homepage.seo.title")}
     >
-      <div className="bg-page-wash">
-        <HomeHero onSearch={handleJobSearch} />
+      <div className="bg-page-wash pb-6">
+        <HomeHero />
         <LandingStats />
         <LatestJobs />
-        <BrowseCategories />
+        <RecentJobs />
         <BrowseCountries />
-        <MoreFeatures />
+        <BrowseCategories />
+        <GuidesTeaser />
+        <HowItWorks />
 
         {/* Invite / referral (logged-in only). Restyled from here so the
             heading and background match the rest of the page. */}
@@ -66,7 +49,9 @@ const HomePage: React.FC = () => {
           <InviteCard />
         </div>
 
-        {!currentUser && <SignupCta onRegister={handleRegister} />}
+        {!currentUser && (
+          <SignupCta onRegister={() => requestAuth({ mode: "register" })} />
+        )}
       </div>
     </SEOWrapper>
   );

@@ -1,10 +1,13 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { Link } from "@tanstack/react-router";
 import {
+  BookOpen,
   Briefcase,
   Facebook,
+  Heart,
   Instagram,
   Linkedin,
+  Map as MapIcon,
   MessageSquare,
   ShoppingBag,
   Users,
@@ -12,14 +15,36 @@ import {
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { NewsletterSignup } from "@/components/common/newsletter-signup";
+import { perkLabel } from "@/components/jobs/labels";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { canAccessCommunity, canSubmitFeedback } from "@/utils/auth-utils";
+import { countryName } from "@/utils/job-format";
+
+// Server-rendered landing pages outside the app router, hence plain anchors.
+const LANDING_PERKS = [
+  { slug: "accommodation", perk: "accommodation" },
+  { slug: "no-experience", perk: "no_experience" },
+  { slug: "seasonal", perk: "seasonal" },
+  { slug: "working-holiday", perk: "working_holiday" },
+  { slug: "ski", perk: "ski" },
+  { slug: "summer", perk: "summer" },
+] as const;
+const LANDING_COUNTRIES = [
+  { slug: "new-zealand", code: "NZ" },
+  { slug: "canada", code: "CA" },
+  { slug: "australia", code: "AU" },
+  { slug: "united-kingdom", code: "GB" },
+];
+const LANDING_CLASS =
+  "inline-flex min-h-11 items-center text-slate-300 hover:text-white md:min-h-8";
 
 const Footer: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { currentUser } = useAuth();
 
   const mobileLinks = [
+    { to: "/marketplace/listings", label: t("navigation.listings") },
+    { to: "/travel", label: t("navigation.travelPlans", "Travel plans") },
     { to: "/info/about", label: t("footer.about.aboutUs") },
     { to: "/info/contact", label: t("footer.about.contact") },
     { to: "/info/help", label: t("footer.about.help") },
@@ -93,6 +118,33 @@ const Footer: React.FC = () => {
                 >
                   <Briefcase className="h-4 w-4" />
                   {t("navigation.jobs")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="flex items-center gap-2 text-slate-300 transition-colors hover:text-white"
+                  to="/saved"
+                >
+                  <Heart className="h-4 w-4" />
+                  {t("navigation.saved", "Saved")}
+                </Link>
+              </li>
+              <li>
+                <a
+                  className="flex items-center gap-2 text-slate-300 transition-colors hover:text-white"
+                  href="/guides"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  {t("navigation.guides", "Guides")}
+                </a>
+              </li>
+              <li>
+                <Link
+                  className="flex items-center gap-2 text-slate-300 transition-colors hover:text-white"
+                  to="/travel"
+                >
+                  <MapIcon className="h-4 w-4" />
+                  {t("navigation.travelPlans", "Travel plans")}
                 </Link>
               </li>
               <li>
@@ -195,6 +247,32 @@ const Footer: React.FC = () => {
             </ul>
           </div>
         </div>
+
+        <nav
+          aria-label={t("footer.popular", "Popular job searches")}
+          className="md:mt-8 md:border-slate-800 md:border-t md:pt-4"
+        >
+          <ul className="flex flex-wrap gap-x-4 text-sm">
+            {LANDING_PERKS.map(({ slug, perk }) => (
+              <li key={slug}>
+                <a className={LANDING_CLASS} href={`/jobs/with/${slug}`}>
+                  {t("footer.jobsWith", "Jobs: {{what}}", {
+                    what: perkLabel(t, perk),
+                  })}
+                </a>
+              </li>
+            ))}
+            {LANDING_COUNTRIES.map(({ slug, code }) => (
+              <li key={slug}>
+                <a className={LANDING_CLASS} href={`/jobs/in/${slug}`}>
+                  {t("footer.jobsWith", "Jobs: {{what}}", {
+                    what: countryName(code, i18n.language),
+                  })}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Newsletter / job alerts email capture */}
         <NewsletterSignup />
