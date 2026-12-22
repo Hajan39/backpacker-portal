@@ -42,3 +42,10 @@ jobs:
       - uses: github/codeql-action/analyze@v3
         with:
           category: "/language:${{ matrix.language }}"
+
+      - name: List findings
+        run: |
+          jq -r '.runs[] | (.tool.driver.rules + [.tool.extensions[]?.rules[]?]) as $rules
+            | .results[] | .ruleId as $id
+            | "\([$rules[] | select(.id == $id) | .properties["security-severity"]] | first // "-") \($id) \(.locations[0].physicalLocation | "\(.artifactLocation.uri):\(.region.startLine)")"' \
+            "$RUNNER_WORKSPACE"/results/*.sarif | sort -rn | head -40
