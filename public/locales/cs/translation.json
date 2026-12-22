@@ -1103,7 +1103,9 @@
     "additionalInfo": "Další informace",
     "applications": {
       "title": "Přihlášky",
-      "empty": "Zatím žádné přihlášky"
+      "empty": "Zatím žádné přihlášky",
+      "loadError": "Přihlášky se nepodařilo načíst.",
+      "updateError": "Přihlášku se nepodařilo upravit. Zkuste to prosím znovu."
     },
     "apply": {
       "coverLetter": "Motivační dopis",
@@ -1176,7 +1178,8 @@
         "tags": "Tagy",
         "tagsHelp": "Přidejte relevantní tagy, aby vaši nabídku práce ostatní snáz našli",
         "title": "Název pozice",
-        "accommodation": "Ubytování je zahrnuto"
+        "accommodation": "Ubytování je zahrnuto",
+        "descriptionCounter": "{{used}} / {{max}} znaků"
       },
       "new": "Vytvořit nabídku",
       "placeholders": {
@@ -1246,7 +1249,10 @@
       "invalidData": "Neplatná data",
       "jobNotFound": "Pracovní nabídka nebyla nalezena",
       "noPermission": "Pro tuto akci nemáte oprávnění",
-      "unexpectedError": "Došlo k neočekávané chybě"
+      "unexpectedError": "Došlo k neočekávané chybě",
+      "createFailed": "Nabídku práce se nepodařilo vytvořit. Zkuste to prosím znovu.",
+      "updateFailed": "Nabídku práce se nepodařilo uložit. Zkuste to prosím znovu.",
+      "deleteFailed": "Nabídku práce se nepodařilo smazat. Zkuste to prosím znovu."
     },
     "filters": {
       "accommodation": "Ubytování",
@@ -1335,7 +1341,9 @@
       "emptyTitle": "Žádné nabídky práce",
       "manage": "Spravovat nabídku",
       "menu": "Moje nabídky práce",
-      "title": "Moje nabídky práce"
+      "title": "Moje nabídky práce",
+      "deleteConfirm": "Smazat nabídku práce",
+      "deleteConfirmDesc": "Smazat „{{title}}“? Tuto akci nelze vrátit zpět."
     },
     "noJobsDescription": "Zkuste upravit vyhledávání nebo filtry",
     "noJobsFound": "Nebyly nalezeny žádné práce",
@@ -1401,6 +1409,9 @@
     "resultsTotal_other": "{{formattedCount}} nabídek práce",
     "similar": {
       "title": "Podobné nabídky"
+    },
+    "application": {
+      "sent": "Vaše přihláška byla odeslána."
     }
   },
   "languages": {
@@ -1475,7 +1486,8 @@
       "updateOffer": "Upravit nabídku",
       "offerRejected": "Vaše nabídka byla odmítnuta",
       "rejectedOffer": "Nabídnuto",
-      "makeNewOffer": "Podat novou nabídku"
+      "makeNewOffer": "Podat novou nabídku",
+      "signInToOffer": "Přihlaste se a podejte nabídku"
     },
     "makeOffer": "Nabídnout cenu",
     "makeOfferDescription": "Odešlete svou nabídku prodávajícímu. Ten bude upozorněn a může ji přijmout nebo odmítnout.",
@@ -1557,7 +1569,10 @@
       "uploadError": "Nepodařilo se nahrát fotografie. Zkuste to prosím znovu.",
       "vehicleDetails": "Detaily vozidla",
       "vin": "VIN",
-      "year": "Rok"
+      "year": "Rok",
+      "invalidYear": "Zadejte rok mezi {{min}} a {{max}}.",
+      "priceRequired": "Chcete-li věc nabídnout k prodeji, zadejte cenu vyšší než 0.",
+      "saveError": "Inzerát se nepodařilo uložit."
     },
     "my": {
       "badge": "Vaše tržiště",
@@ -1623,7 +1638,8 @@
       "sports": "Sport",
       "books": "Knihy",
       "other": "Ostatní"
-    }
+    },
+    "offerUpdated": "Nabídka upravena"
   },
   "location": {
     "backToCountries": "Zpět na země",
@@ -2272,7 +2288,9 @@
       "tripTitle": "Název cesty",
       "visibility": "Viditelnost a sdílení",
       "visibilityLabel": "Kdo může tento plán vidět?",
-      "add": "Přidat"
+      "add": "Přidat",
+      "endBeforeStart": "Datum konce nesmí být před datem začátku.",
+      "error": "Cestovní plán se nepodařilo vytvořit. Zkuste to prosím znovu."
     },
     "createNew": "Vytvořit plán",
     "days": "dní",
@@ -2324,7 +2342,8 @@
       "privateDesc": "Tento plán vidíte jen vy a pozvaní účastníci",
       "publicDesc": "Tento plán může najít a zobrazit kdokoli",
       "public": "Veřejné"
-    }
+    },
+    "publicPlans": "Veřejné cestovní plány"
   },
   "travelLogs": {
     "backToMyLogs": "Zpět na mé příběhy",

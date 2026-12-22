@@ -938,7 +938,9 @@
     "additionalInfo": "Additional information",
     "applications": {
       "empty": "No applications yet",
-      "title": "Applications"
+      "title": "Applications",
+      "loadError": "Could not load applications.",
+      "updateError": "Could not update the application. Please try again."
     },
     "apply": {
       "coverLetter": "Cover Letter",
@@ -1011,7 +1013,8 @@
         "tags": "Tags",
         "tagsHelp": "Add relevant tags to help others find your job offer",
         "title": "Job title",
-        "accommodation": "Accommodation is included"
+        "accommodation": "Accommodation is included",
+        "descriptionCounter": "{{used}} / {{max}} characters"
       },
       "new": "Create Offer",
       "placeholders": {
@@ -1080,7 +1083,10 @@
       "invalidData": "Invalid data",
       "jobNotFound": "Job posting not found",
       "noPermission": "You don't have permission for this action",
-      "unexpectedError": "An unexpected error occurred"
+      "unexpectedError": "An unexpected error occurred",
+      "createFailed": "Could not create the job posting. Please try again.",
+      "updateFailed": "Could not save the job posting. Please try again.",
+      "deleteFailed": "Could not delete the job posting. Please try again."
     },
     "filters": {
       "accommodation": "Accommodation",
@@ -1150,7 +1156,9 @@
       "empty": "You don't have any job offers yet.",
       "emptyTitle": "No job offers",
       "menu": "My job offers",
-      "title": "My Job Offers"
+      "title": "My Job Offers",
+      "deleteConfirm": "Delete job offer",
+      "deleteConfirmDesc": "Delete “{{title}}”? This action cannot be undone."
     },
     "noJobsDescription": "Try adjusting your search or filters",
     "noJobsFound": "No jobs found",
@@ -1209,6 +1217,9 @@
     "resultsTotal_other": "{{formattedCount}} job offers",
     "similar": {
       "title": "Similar jobs"
+    },
+    "application": {
+      "sent": "Your application has been sent."
     }
   },
   "languages": {
@@ -1283,7 +1294,8 @@
       "updateOffer": "Update Offer",
       "offerRejected": "Your offer was rejected",
       "rejectedOffer": "Offered",
-      "makeNewOffer": "Make New Offer"
+      "makeNewOffer": "Make New Offer",
+      "signInToOffer": "Sign in to make an offer"
     },
     "makeOffer": "Make an Offer",
     "makeOfferDescription": "Submit your offer to the seller. They will be notified and can accept or reject it.",
@@ -1365,7 +1377,10 @@
       "uploadError": "Failed to upload photos. Please try again.",
       "vehicleDetails": "Vehicle Details",
       "vin": "VIN",
-      "year": "Year"
+      "year": "Year",
+      "invalidYear": "Enter a year between {{min}} and {{max}}.",
+      "priceRequired": "Enter a price greater than 0 to list the item for sale.",
+      "saveError": "Failed to save the listing."
     },
     "my": {
       "badge": "Your Marketplace",
@@ -1431,7 +1446,8 @@
       "sports": "Sports",
       "books": "Books",
       "other": "Other"
-    }
+    },
+    "offerUpdated": "Offer updated"
   },
   "location": {
     "backToCountries": "← Back to countries",
@@ -2080,7 +2096,9 @@
       "tripTitle": "Trip Title",
       "visibility": "Visibility & Sharing",
       "visibilityLabel": "Who can see this plan?",
-      "basicInfo": "Basic Information"
+      "basicInfo": "Basic Information",
+      "endBeforeStart": "The end date must not be before the start date.",
+      "error": "Could not create the travel plan. Please try again."
     },
     "createNew": "Create Plan",
     "days": "days",
@@ -2132,7 +2150,8 @@
       "privateDesc": "Only you and invited participants can see this plan",
       "publicDesc": "Anyone can discover and view this plan",
       "public": "Public"
-    }
+    },
+    "publicPlans": "Public travel plans"
   },
   "travelLogs": {
     "backToMyLogs": "Back to My Travel Logs",
