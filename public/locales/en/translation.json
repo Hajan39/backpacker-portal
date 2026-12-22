@@ -841,263 +841,80 @@
     }
   },
   "homepage": {
-    "benefits": {
-      "inventory": {
-        "description": "Track what you own, sell, or have passed on",
-        "title": "Your Personal Inventory"
-      },
-      "jobs": {
-        "description": "Offers from different countries, filterable by location",
-        "title": "Seasonal Jobs Worldwide"
-      },
-      "marketplace": {
-        "description": "Buy and sell vehicles, camping gear, backpacks, tents, and all travel equipment",
-        "title": "Marketplace Between Travelers"
-      },
-      "messages": {
-        "description": "Message interested parties directly from the listing",
-        "title": "Direct Messages"
-      },
-      "reputation": {
-        "description": "Build your name among travelers",
-        "title": "Reputation & Community"
-      },
-      "title": "What You Get"
+    "categories": {
+      "agriculture": "Farm work",
+      "construction": "Construction",
+      "education": "Education",
+      "healthcare": "Healthcare",
+      "hospitality": "Hospitality",
+      "remote": "Remote",
+      "retail": "Retail",
+      "title": "Browse by",
+      "titleAccent": "category",
+      "tourism": "Tourism"
     },
-    "cta": {
-      "community": {
-        "button": "Join",
-        "description": "Connect with other travelers",
-        "title": "Community"
-      },
-      "guestPrompt": "Want more options?",
-      "guestSignUp": "Register for free",
-      "jobs": {
-        "button": "Browse Offers",
-        "description": "Find work while traveling around the world",
-        "title": "Jobs"
-      },
-      "subtitle": "Jobs, vehicle buying or joining the community",
-      "title": "Get Started Now",
-      "vehicles": {
-        "button": "Browse Vehicles",
-        "description": "Buy and sell vehicles for travel",
-        "title": "Vehicles"
-      }
-    },
-    "demo": {
-      "community": {
-        "cta": "Register",
-        "description": "Connect with others",
-        "title": "Traveler community"
-      },
-      "jobs": {
-        "cta": "Browse",
-        "description": "Find work around the world",
-        "title": "Jobs while traveling"
-      },
-      "subtitle": "Try out what we can do",
-      "title": "Feature Demo",
-      "vehicles": {
-        "cta": "Browse",
-        "description": "Buy and sell vehicles",
-        "title": "Vehicle marketplace"
-      }
-    },
-    "features": {
-      "community": {
-        "cta": "Join",
-        "description": "Connect with other travelers",
-        "title": "Community"
-      },
-      "feedback": {
-        "cta": "Add",
-        "description": "Share your experiences",
-        "title": "Feedback"
-      },
-      "guest": {
-        "cta": "Register",
-        "description": "Registration gives you access to community, feedback and other features",
-        "title": "More Options"
-      },
-      "jobs": {
-        "cta": "Browse Offers",
-        "description": "Find work while traveling around the world",
-        "title": "Jobs"
-      },
-      "messaging": {
-        "description": "Communicate with other travelers",
-        "title": "Messages"
-      },
-      "subtitle": "Main platform features",
-      "title": "What We Offer",
-      "travel": {
-        "cta": "Plan",
-        "description": "Plan your trips and share them with others",
-        "title": "Travel Planning"
-      },
-      "vehicles": {
-        "cta": "Browse Vehicles",
-        "description": "Buy and sell vehicles for travel",
-        "title": "Vehicles"
-      }
+    "countries": {
+      "australia": "Australia",
+      "canada": "Canada",
+      "france": "France",
+      "germany": "Germany",
+      "ireland": "Ireland",
+      "japan": "Japan",
+      "netherlands": "Netherlands",
+      "newZealand": "New Zealand",
+      "portugal": "Portugal",
+      "spain": "Spain",
+      "thailand": "Thailand",
+      "title": "Browse by",
+      "titleAccent": "country",
+      "unitedKingdom": "United Kingdom"
     },
     "finalCta": {
-      "button": "Sign Up for Free",
-      "subtitle": "Your backpack, your journeys, your community.",
-      "title": "Join Travelers Who Share More Than Just Experiences"
+      "action": "Create a free account",
+      "heading": "Found something you like?",
+      "text": "Create a free account to save jobs and come back to them later."
     },
     "hero": {
-      "badge": "Backpacker Portal",
-      "exploreButton": "Explore Offers",
-      "exploreJobs": "Browse Jobs",
-      "exploreVehicles": "Explore vehicles",
-      "getStarted": "Find Jobs",
-      "guestPrompt": "Want more options?",
-      "guestSignUp": "Sign up for free",
-      "joinButton": "Create a free account",
-      "learnMore": "Buy Vehicles",
-      "note": "Free to browse. No account needed.",
-      "subtitle": "Seasonal, working-holiday and remote jobs for people on the road. Thousands of openings worldwide, refreshed every day.",
-      "title": "Backpacker Portal",
+      "headline": "Find work",
+      "headlineAccent": "while you travel",
+      "popular": "Popular:",
+      "searchButton": "Search jobs",
       "searchLabel": "Search jobs",
       "searchPlaceholder": "Job title, city or country",
-      "searchButton": "Search jobs"
+      "tagline": "Seasonal, working-holiday and remote jobs from around the world, in one place."
     },
-    "howItWorks": {
-      "example": {
-        "intro": "Backpacker Portal connects you with people who share the same travel spirit:",
-        "outro": "Everything in one place, in one community.",
-        "step1": "Find a farm job in Australia",
-        "step2": "Sell a tent you no longer need",
-        "step3": "Sell or pass on travel equipment to the next traveler",
-        "step4": "Connect directly via messages"
-      },
-      "step1": {
-        "description": "Browse job and equipment offers without registration",
-        "title": "Browse Offers"
-      },
-      "step2": {
-        "description": "Create an account and add your own offers",
-        "title": "Sign Up"
-      },
-      "step3": {
-        "description": "Communicate directly with interested parties via messages",
-        "title": "Communicate"
-      },
-      "step4": {
-        "description": "Transfer items between users – your backpack grows with every journey",
-        "title": "Share Items"
-      },
-      "subtitle": "Get started in just a few simple steps",
-      "title": "How It Works"
+    "latest": {
+      "seeAll": "See all jobs",
+      "title": "Latest",
+      "titleAccent": "jobs"
     },
-    "marketplace": {
-      "buy": {
-        "cta": "Browse Offers",
-        "description": "Browse vehicle offers from other travelers",
-        "title": "Buy"
+    "more": {
+      "marketplace": {
+        "description": "Buy or sell vans, camping gear and other travel equipment.",
+        "title": "Marketplace"
       },
-      "manage": {
-        "cta": "My Vehicles",
-        "description": "Manage your vehicles and listings",
-        "title": "Manage"
-      },
-      "sell": {
-        "cta": "List Vehicle",
-        "description": "List your vehicle for sale",
-        "title": "Sell"
-      },
-      "subtitle": "Buy and sell vehicles for travel",
-      "title": "Vehicle Marketplace"
-    },
-    "quickNav": {
-      "community": {
-        "description": "Connect with other travelers"
-      },
-      "jobs": {
-        "description": "Find travel jobs worldwide"
-      },
-      "listings": {
-        "description": "Buy and sell travel equipment"
-      },
-      "messages": {
-        "description": "Your conversations"
-      },
-      "profile": {
-        "description": "Manage your profile"
-      },
-      "register": {
-        "description": "Sign up for free to access all features"
-      },
-      "subtitle": "Discover everything we offer",
-      "title": "Explore",
+      "title": "Also for",
+      "titleAccent": "the road",
       "travel": {
-        "description": "Plan and share your journeys"
+        "description": "Sketch out your route and share it with other travellers.",
+        "title": "Travel plans"
       }
     },
     "seo": {
-      "description": "Join the traveler community. Discover seasonal jobs worldwide, buy and sell equipment between travelers, and connect with people on the road.",
-      "title": "Backpacker Portal - Travel Community, Jobs & Equipment Sharing"
+      "description": "Seasonal, working-holiday and remote jobs for travellers. Search openings by country and category, free and without an account.",
+      "title": "Backpacker Portal - Jobs while travelling"
     },
     "stats": {
-      "countries": {
-        "label": "Countries"
+      "daily": {
+        "label": "new jobs added",
+        "value": "Daily"
+      },
+      "free": {
+        "label": "to browse, no account needed",
+        "value": "Free"
       },
       "jobs": {
-        "label": "Job Offers"
-      },
-      "subtitle": "Platform statistics",
-      "title": "Our Numbers",
-      "users": {
-        "label": "Users"
-      },
-      "vehicles": {
-        "label": "Vehicles"
-      },
-      "stories": {
-        "label": "Travel stories"
-      }
-    },
-    "testimonials": {
-      "emma": {
-        "location": "Netherlands",
-        "text": "I connected with an amazing community of travelers. I recommend it to everyone!"
-      },
-      "miguel": {
-        "location": "Spain",
-        "text": "I bought a van through the platform. Everything went safely and quickly."
-      },
-      "sarah": {
-        "location": "Australia",
-        "text": "BackpackerPortal helped me find work in Australia. Great platform for travelers!"
-      },
-      "subtitle": "Experiences of our users",
-      "title": "What Travelers Say"
-    },
-    "travel": {
-      "cta": "Explore Travel Plans",
-      "description": "Plan your trips and share them with other travelers",
-      "feature": {
-        "description": "Create travel plans, share your itineraries with the community, and discover new destinations from other travelers.",
-        "title": "Plan & Share Your Adventures"
-      },
-      "title": "Travel Planning"
-    },
-    "values": {
-      "global": {
-        "description": "Opportunities around the world",
-        "title": "Global Reach"
-      },
-      "quality": {
-        "description": "Only verified and quality offers",
-        "title": "Quality"
-      },
-      "subtitle": "What makes us different",
-      "title": "Our Values",
-      "trust": {
-        "description": "Safe and verified community of travelers",
-        "title": "Trust"
+        "label": "Travel jobs"
       }
     }
   },

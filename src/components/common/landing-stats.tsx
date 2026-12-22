@@ -3,15 +3,12 @@ import { useTranslation } from "react-i18next";
 import {
   formatCount,
   getLandingStats,
-  type LandingStats as Stats,
 } from "@/services/stats/landing-stats-service";
 
-type Tile = { key: keyof Stats; label: string };
-
 /**
- * Homepage social-proof strip driven by live counts. Only tiles whose count
- * is available (non-null) are rendered — no fabricated numbers, and it grows
- * on its own as the platform fills up.
+ * Homepage facts strip. The job count is live and only shown when available
+ * and non-zero — no fabricated numbers. The other two facts are static and
+ * true by design (public browsing, daily job import).
  */
 export function LandingStats() {
   const { t } = useTranslation();
@@ -23,59 +20,46 @@ export function LandingStats() {
     gcTime: 1000 * 60 * 60,
   });
 
-  const tiles: Tile[] = [
-    { key: "jobs", label: t("homepage.stats.jobs.label", "Travel jobs") },
+  const jobs = data?.jobs;
+  const facts = [
     {
-      key: "listings",
-      label: t("homepage.stats.vehicles.label", "Marketplace items"),
+      key: "free",
+      value: t("homepage.stats.free.value", "Free"),
+      label: t("homepage.stats.free.label", "to browse, no account needed"),
     },
     {
-      key: "travelStories",
-      label: t("homepage.stats.stories.label", "Travel stories"),
+      key: "daily",
+      value: t("homepage.stats.daily.value", "Daily"),
+      label: t("homepage.stats.daily.label", "new jobs added"),
     },
-    { key: "members", label: t("homepage.stats.users.label", "Travelers") },
   ];
-
-  const visible = isLoading
-    ? tiles
-    : tiles.filter((tile) => (data?.[tile.key] ?? null) !== null);
-
-  if (!(isLoading || visible.length)) {
-    return null;
-  }
-
-  let cols = "sm:grid-cols-2";
-  if (visible.length >= 4) {
-    cols = "sm:grid-cols-4";
-  } else if (visible.length === 3) {
-    cols = "sm:grid-cols-3";
+  if (isLoading || jobs) {
+    facts.unshift({
+      key: "jobs",
+      value: jobs ? formatCount(jobs) : "",
+      label: t("homepage.stats.jobs.label", "Travel jobs"),
+    });
   }
 
   return (
-    <section className="border-slate-100 border-b bg-white py-6">
-      <div className="container mx-auto px-4">
-        <div
-          className={`mx-auto grid max-w-3xl grid-cols-2 gap-6 text-center ${cols}`}
-        >
-          {visible.map((tile) => {
-            const value = data?.[tile.key];
-            return (
-              <div key={tile.key}>
-                <div className="font-bold text-2xl text-primary-600 sm:text-3xl">
-                  {isLoading || value == null ? (
-                    <span className="inline-block h-7 w-14 animate-pulse rounded bg-slate-200" />
-                  ) : (
-                    formatCount(value)
-                  )}
-                </div>
-                <div className="mt-1 text-slate-500 text-xs sm:text-sm">
-                  {tile.label}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+    <section className="mx-auto max-w-3xl px-4 py-4 sm:px-6">
+      <dl className="flex divide-x divide-slate-200/70 rounded-2xl border border-slate-200/70 bg-white py-4 text-center shadow-sm">
+        {facts.map((fact) => (
+          <div
+            className="flex flex-1 flex-col-reverse justify-end px-2"
+            key={fact.key}
+          >
+            <dt className="mt-1 text-slate-500 text-xs sm:text-sm">
+              {fact.label}
+            </dt>
+            <dd className="font-bold text-2xl text-primary-900 sm:text-3xl">
+              {fact.value || (
+                <span className="inline-block h-7 w-14 animate-pulse rounded bg-slate-200" />
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

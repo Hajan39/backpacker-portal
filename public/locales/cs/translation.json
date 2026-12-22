@@ -1006,277 +1006,80 @@
     }
   },
   "homepage": {
-    "advanced": {
-      "privacy": {
-        "cta": "Nastavení",
-        "description": "Kompletní ochrana dat",
-        "title": "Soukromí & GDPR"
-      },
-      "subtitle": "Technologie a bezpečnost",
-      "title": "Pokročilé funkce",
-      "upload": {
-        "cta": "Vyzkoušet",
-        "description": "Bezpečné nahrávání s validací",
-        "title": "Nahrávání souborů"
-      }
+    "categories": {
+      "agriculture": "Práce na farmě",
+      "construction": "Stavebnictví",
+      "education": "Vzdělávání",
+      "healthcare": "Zdravotnictví",
+      "hospitality": "Pohostinství",
+      "remote": "Práce na dálku",
+      "retail": "Maloobchod",
+      "title": "Vyberte si",
+      "titleAccent": "podle oboru",
+      "tourism": "Turistický ruch"
     },
-    "benefits": {
-      "inventory": {
-        "description": "Sleduj, co vlastníš, prodáváš nebo jsi předal dál",
-        "title": "Tvůj osobní inventář"
-      },
-      "jobs": {
-        "description": "Nabídky z různých zemí, filtrovatelné podle lokality",
-        "title": "Sezónní práce po světě"
-      },
-      "marketplace": {
-        "description": "Kup a prodávej vozidla, kempingové vybavení, batohy, stany a veškeré cestovatelské vybavení",
-        "title": "Obchod mezi cestovateli"
-      },
-      "messages": {
-        "description": "Napiš zájemci rovnou z inzerátu",
-        "title": "Přímé zprávy"
-      },
-      "reputation": {
-        "description": "Buduj si jméno mezi cestovateli",
-        "title": "Reputace a komunita"
-      },
-      "title": "Co získáš"
-    },
-    "cta": {
-      "community": {
-        "button": "Připojit se",
-        "description": "Spojte se s ostatními cestovateli",
-        "title": "Komunita"
-      },
-      "guestPrompt": "Chcete více možností?",
-      "guestSignUp": "Registrovat se zdarma",
-      "jobs": {
-        "button": "Procházet nabídky",
-        "description": "Najděte práci při cestování po celém světě",
-        "title": "Práce"
-      },
-      "subtitle": "Práce, nákup vozidel nebo připojení ke komunitě",
-      "title": "Začněte hned",
-      "vehicles": {
-        "button": "Procházet vozidla",
-        "description": "Nakupujte a prodávejte vozidla pro cestování",
-        "title": "Vozidla"
-      }
-    },
-    "demo": {
-      "community": {
-        "cta": "Registrovat se",
-        "description": "Spojte se s ostatními",
-        "title": "Komunita cestovatelů"
-      },
-      "jobs": {
-        "cta": "Procházet",
-        "description": "Najděte práci po celém světě",
-        "title": "Práce při cestování"
-      },
-      "subtitle": "Vyzkoušejte co umíme",
-      "title": "Demo funkcí",
-      "vehicles": {
-        "cta": "Procházet",
-        "description": "Kupujte a prodávejte vozidla",
-        "title": "Tržiště vozidel"
-      }
-    },
-    "features": {
-      "community": {
-        "cta": "Připojit se",
-        "description": "Spojte se s ostatními cestovateli",
-        "title": "Komunita"
-      },
-      "feedback": {
-        "cta": "Přidat",
-        "description": "Podělte se o své zkušenosti",
-        "title": "Feedback"
-      },
-      "guest": {
-        "cta": "Registrovat se",
-        "description": "Registrace vám dá přístup ke komunitě, zpětné vazbě a dalším funkcím",
-        "title": "Více možností"
-      },
-      "jobs": {
-        "cta": "Procházet nabídky",
-        "description": "Hledejte práci při cestování po celém světě",
-        "title": "Práce"
-      },
-      "messaging": {
-        "description": "Komunikujte s ostatními cestovateli",
-        "title": "Zprávy"
-      },
-      "subtitle": "Hlavní funkce platformy",
-      "title": "Co umíme",
-      "travel": {
-        "cta": "Plánovat",
-        "description": "Plánujte své cesty a sdílejte je s ostatními",
-        "title": "Plánování cest"
-      },
-      "vehicles": {
-        "cta": "Procházet vozidla",
-        "description": "Nakupujte a prodávejte vozidla pro cestování",
-        "title": "Vozidla"
-      }
+    "countries": {
+      "australia": "Austrálie",
+      "canada": "Kanada",
+      "france": "Francie",
+      "germany": "Německo",
+      "ireland": "Irsko",
+      "japan": "Japonsko",
+      "netherlands": "Nizozemsko",
+      "newZealand": "Nový Zéland",
+      "portugal": "Portugalsko",
+      "spain": "Španělsko",
+      "thailand": "Thajsko",
+      "title": "Vyberte si",
+      "titleAccent": "podle země",
+      "unitedKingdom": "Velká Británie"
     },
     "finalCta": {
-      "button": "Začít nyní",
-      "subtitle": "Připojte se k BackpackerPortal a objevte svět nových možností",
-      "title": "Začněte svou cestu"
+      "action": "Vytvořit účet zdarma",
+      "heading": "Zaujala vás nějaká nabídka?",
+      "text": "Založte si účet zdarma, ukládejte si nabídky a vracejte se k nim, kdykoli budete chtít."
     },
     "hero": {
-      "badge": "Backpacker Portal",
-      "exploreButton": "Prozkoumat nabídky",
-      "exploreJobs": "Procházet práce",
-      "exploreVehicles": "Prozkoumat vozidla",
-      "getStarted": "Najít práci",
-      "guestPrompt": "Chcete více možností?",
-      "guestSignUp": "Registrovat se zdarma",
-      "joinButton": "Vytvořit účet zdarma",
-      "learnMore": "Nakupovat vozidla",
-      "note": "Prohlížení je zdarma a bez registrace.",
-      "subtitle": "Sezónní práce, working holiday a práce na dálku pro lidi na cestách. Tisíce nabídek z celého světa, každý den aktualizované.",
-      "title": "Backpacker Portal",
+      "headline": "Najděte si práci",
+      "headlineAccent": "na cestách",
+      "popular": "Oblíbené:",
+      "searchButton": "Hledat práci",
       "searchLabel": "Hledat práci",
       "searchPlaceholder": "Pozice, město nebo země",
-      "searchButton": "Hledat práci"
+      "tagline": "Sezónní práce, working holiday i práce na dálku z celého světa na jednom místě."
     },
-    "howItWorks": {
-      "example": {
-        "intro": "Backpacker Portal tě propojí s lidmi, kteří sdílí stejnou cestovatelskou duši:",
-        "outro": "Vše na jednom místě, v jedné komunitě.",
-        "step1": "Najdi práci na farmě v Austrálii",
-        "step2": "Prodej stan, který už nepotřebuješ",
-        "step3": "Prodej nebo předej cestovatelské vybavení dalšímu cestovateli",
-        "step4": "Spoj se přímo přes zprávy"
-      },
-      "step1": {
-        "description": "Procházej nabídky práce a vybavení bez registrace",
-        "title": "Prohlížej nabídky"
-      },
-      "step2": {
-        "description": "Vytvoř si účet a přidej svou nabídku",
-        "title": "Zaregistruj se"
-      },
-      "step3": {
-        "description": "Komunikuj přímo se zájemci přes zprávy",
-        "title": "Komunikuj"
-      },
-      "step4": {
-        "description": "Přenášej věci mezi uživateli – tvůj batoh roste s každou cestou",
-        "title": "Předávej věci"
-      },
-      "subtitle": "Začni během několika jednoduchých kroků",
-      "title": "Jak to funguje"
+    "latest": {
+      "seeAll": "Zobrazit všechny nabídky",
+      "title": "Nejnovější",
+      "titleAccent": "nabídky"
     },
-    "marketplace": {
-      "buy": {
-        "cta": "Procházet nabídky",
-        "description": "Procházejte nabídky vozidel od ostatních cestovatelů",
-        "title": "Nakupujte"
+    "more": {
+      "marketplace": {
+        "description": "Kupte nebo prodejte dodávku, kempingovou výbavu a další vybavení na cesty.",
+        "title": "Bazar"
       },
-      "manage": {
-        "cta": "Moje vozidla",
-        "description": "Spravujte svá vozidla a inzeráty",
-        "title": "Spravujte"
-      },
-      "sell": {
-        "cta": "Vystavit vozidlo",
-        "description": "Vystavte své vozidlo na prodej",
-        "title": "Prodávejte"
-      },
-      "subtitle": "Nakupujte a prodávejte vozidla pro cestování",
-      "title": "Trh s vozidly"
-    },
-    "quickNav": {
-      "community": {
-        "description": "Spoj se s ostatními cestovateli"
-      },
-      "jobs": {
-        "description": "Najdi práci při cestování po celém světě"
-      },
-      "listings": {
-        "description": "Kup a prodávej cestovatelské vybavení"
-      },
-      "messages": {
-        "description": "Tvé konverzace"
-      },
-      "profile": {
-        "description": "Spravuj svůj profil"
-      },
-      "register": {
-        "description": "Zaregistruj se zdarma a získej přístup ke všem funkcím"
-      },
-      "subtitle": "Objev vše, co nabízíme",
-      "title": "Prozkoumat",
+      "title": "Hodí se",
+      "titleAccent": "na cestu",
       "travel": {
-        "description": "Plánuj a sdílej své cesty"
+        "description": "Naplánujte si trasu a sdílejte ji s ostatními cestovateli.",
+        "title": "Plány cest"
       }
     },
     "seo": {
-      "description": "Připoj se ke komunitě cestovatelů. Objevuj sezónní práce po světě, kupuj a prodávej vybavení mezi cestovateli a propojuj se s lidmi na cestách.",
-      "title": "Backpacker Portal - Komunita cestovatelů, sdílení práce a vybavení"
+      "description": "Sezónní práce, working holiday a práce na dálku pro cestovatele. Hledejte nabídky podle země i oboru, zdarma a bez registrace.",
+      "title": "Backpacker Portal - Práce na cestách"
     },
     "stats": {
-      "countries": {
-        "label": "Zemí"
+      "daily": {
+        "label": "přibývají nové nabídky",
+        "value": "Denně"
+      },
+      "free": {
+        "label": "prohlížení bez registrace",
+        "value": "Zdarma"
       },
       "jobs": {
-        "label": "Pracovních nabídek"
-      },
-      "subtitle": "Statistiky platformy",
-      "title": "Naše čísla",
-      "users": {
-        "label": "Uživatelů"
-      },
-      "vehicles": {
-        "label": "Vozidel"
-      },
-      "stories": {
-        "label": "Cestovní deníky"
-      }
-    },
-    "testimonials": {
-      "emma": {
-        "location": "Nizozemsko",
-        "text": "Spojila jsem se s úžasnou komunitou cestovatelů. Doporučuji všem!"
-      },
-      "miguel": {
-        "location": "Španělsko",
-        "text": "Koupil jsem si van přes platformu. Všechno proběhlo bezpečně a rychle."
-      },
-      "sarah": {
-        "location": "Austrálie",
-        "text": "BackpackerPortal mi pomohl najít práci v Austrálii. Skvělá platforma pro cestovatele!"
-      },
-      "subtitle": "Zkušenosti našich uživatelů",
-      "title": "Co říkají cestovatelé"
-    },
-    "travel": {
-      "cta": "Prozkoumat plány cest",
-      "description": "Plánuj své cesty a sdílej je s ostatními cestovateli",
-      "feature": {
-        "description": "Vytvářej plány cest, sdílej své itineráře s komunitou a objevuj nové destinace od ostatních cestovatelů.",
-        "title": "Plánuj a sdílej svá dobrodružství"
-      },
-      "title": "Plánování cest"
-    },
-    "values": {
-      "global": {
-        "description": "Příležitosti po celém světě",
-        "title": "Globální dosah"
-      },
-      "quality": {
-        "description": "Pouze ověřené a kvalitní nabídky",
-        "title": "Kvalita"
-      },
-      "subtitle": "Co nás odlišuje",
-      "title": "Naše hodnoty",
-      "trust": {
-        "description": "Bezpečná a ověřená komunita cestovatelů",
-        "title": "Důvěra"
+        "label": "pracovních nabídek"
       }
     }
   },
