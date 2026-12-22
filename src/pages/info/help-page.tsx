@@ -7,7 +7,6 @@ import {
   Car,
   ChevronDown,
   ChevronRight,
-  ExternalLink,
   HelpCircle,
   MessageSquare,
   Search,
@@ -312,11 +311,7 @@ const HelpPage: React.FC = () => {
                   <h3 className="mb-3 font-semibold text-lg text-slate-800">
                     {guide.title}
                   </h3>
-                  <p className="mb-4 text-slate-600">{guide.description}</p>
-                  <Button className="w-full" variant="outline">
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    {t("help.guides.readMore")}
-                  </Button>
+                  <p className="text-slate-600">{guide.description}</p>
                 </div>
               ))}
             </div>

@@ -309,7 +309,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               >
                 <Upload className="h-5 w-5 text-white" />
                 <input
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
                   className="hidden"
                   disabled={uploadingImage}
                   id="profile-image"

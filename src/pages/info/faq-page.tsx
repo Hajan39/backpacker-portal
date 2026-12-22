@@ -239,7 +239,7 @@ const FAQPage: React.FC = () => {
       changes: [
         "First public version of Backpacker Portal",
         "Basic authentication and user profiles",
-        "Firebase backend and hosting",
+        "Hosted backend with authentication and database",
       ],
     },
   ];

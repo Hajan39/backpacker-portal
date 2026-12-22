@@ -67,9 +67,9 @@ export function ListingCard({
               src={primaryImage}
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-gray-300">
-              <ImageOff className="h-10 w-10" />
-              <span className="text-gray-400 text-xs">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-gray-400">
+              <ImageOff aria-hidden="true" className="h-10 w-10" />
+              <span className="text-gray-600 text-xs">
                 {t("listings.card.noImage")}
               </span>
             </div>

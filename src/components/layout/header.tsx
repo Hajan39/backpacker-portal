@@ -219,7 +219,8 @@ const Header: React.FC = () => {
                       {LANG_FLAGS[currentLanguage] ?? "🌐"}
                     </span>
                     <span className="hidden font-medium text-gray-700 sm:inline">
-                      {LANG_CODES[currentLanguage] ?? "LANG"}
+                      {LANG_CODES[currentLanguage] ??
+                        currentLanguage.toUpperCase()}
                     </span>
                     <Globe className="h-3 w-3 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
                   </div>
