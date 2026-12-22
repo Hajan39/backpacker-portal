@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: generate-sitemap
+  cancel-in-progress: false
+
 env:
   SITE_URL: "https://www.backpackerportal.com"
   SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
@@ -31,7 +35,7 @@ jobs:
           cache-dependency-path: scripts/job-scrapers/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Generate sitemap
         run: npx tsx generate-sitemap.ts
@@ -46,5 +50,15 @@ jobs:
             echo "No sitemap changes."
           else
             git commit -m "chore(seo): regenerate sitemap [skip ci]"
-            git push
+            # Main may have moved while the sitemap was being generated.
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed."
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 10))
+            done
+            echo "::error::Could not push the regenerated sitemap."
+            exit 1
           fi

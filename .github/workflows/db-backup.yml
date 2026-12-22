@@ -1,0 +1,50 @@
+name: DB Schema Backup
+
+# Schema only, on purpose: this repository is public, and artifacts of public
+# repositories can be downloaded by any signed-in GitHub user. Data backups
+# need a private destination (see README, "Backup and restore").
+on:
+  schedule:
+    - cron: "17 2 * * 0" # Sundays 02:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  schema-backup:
+    name: Dump public schema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          # pg_dump must be at least as new as the server. Prefer PGDG's 17 and
+          # fall back to the runner's client, which fails loudly if too old.
+          if ! (sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y \
+            && sudo apt-get install -y postgresql-client-17); then
+            echo "::warning::postgresql-client-17 unavailable, using the default client"
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+
+      - name: Dump schema
+        run: |
+          set -euo pipefail
+          DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
+          PG_DUMP=/usr/lib/postgresql/17/bin/pg_dump
+          [ -x "$PG_DUMP" ] || PG_DUMP=pg_dump
+          "$PG_DUMP" "$DB_URL" --schema-only --schema=public --no-owner \
+            --format=custom --file=schema.dump
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-schema-${{ github.run_id }}
+          path: schema.dump
+          retention-days: 30
+          if-no-files-found: error
