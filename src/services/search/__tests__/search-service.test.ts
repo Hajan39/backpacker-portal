@@ -14,6 +14,7 @@ const chain = {
     mockOr(...args);
     return chain;
   },
+  order: () => chain,
   limit: () => mockLimit(),
 };
 
@@ -34,6 +35,12 @@ describe("globalSearch", () => {
     await globalSearch("van");
 
     expect(mockEq).toHaveBeenCalledWith("status", "for_sale");
+  });
+
+  it("searches listed jobs only", async () => {
+    await globalSearch("barista");
+
+    expect(mockEq).toHaveBeenCalledWith("listed", true);
   });
 
   it("strips filter syntax from the search term", async () => {

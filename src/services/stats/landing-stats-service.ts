@@ -26,7 +26,10 @@ async function safeCount(
 export async function getLandingStats(): Promise<LandingStats> {
   const [jobs, listings, travelStories, members] = await Promise.all([
     safeCount(() =>
-      supabase.from("jobs").select("*", { count: "exact", head: true })
+      supabase
+        .from("jobs")
+        .select("*", { count: "exact", head: true })
+        .eq("listed", true)
     ),
     safeCount(() =>
       supabase
