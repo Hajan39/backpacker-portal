@@ -7,6 +7,7 @@ import { CATEGORY_MAPPING } from "./types.ts";
 
 export type TravelJobInput = {
   title: string;
+  company?: string | null;
   description?: string | null;
   tags?: string[];
   contractType?: string | null;
@@ -63,6 +64,69 @@ const STRONG = matchers([
 ]);
 
 const UNAMBIGUOUS = matchers(UNAMBIGUOUS_KEYWORDS);
+// "You are open to working holidays and weekends" is not a working holiday.
+const WORKING_ON_HOLIDAYS =
+  /\b(?:open to|available for|including) working holidays?\b/gi;
+
+// "Seasonal" alone also describes holiday help in a local shop or warehouse.
+const TRAVEL_SPECIFIC = STRONG.filter((re) => !re.test("seasonal"));
+
+// Ordinary local jobs that travellers do not move for.
+const LOCAL_ROUTINE = matchers([
+  "sales associate",
+  "sales assistant",
+  "store associate",
+  "retail associate",
+  "warehouse",
+  "package handler",
+  "driver helper",
+  "driver",
+  "merchandiser",
+  "stocker",
+  "cashier",
+  "customer service",
+  "customer relations",
+  "account associate",
+  "sales representative",
+  "sales rep",
+  "teller",
+  "security officer",
+  "security guard",
+  "care home",
+  "sourcing only",
+  "babysitter",
+  "seasonal associate",
+  "merchandise associate",
+]);
+
+// Never traveller work, whatever else the text says: licensed medical and tax
+// roles, insurance agencies named "Farm", and gig-app sign-up adverts.
+const NEVER = [
+  ...matchers([
+    "technologist",
+    "sonographer",
+    "surgical",
+    "radiology",
+    "physician",
+    "surgeon",
+    "nurse practitioner",
+    "rn",
+    "locum",
+    "physiotherapist",
+    "veterinarian",
+    "dentist",
+    "pharmacist",
+    "underwriter",
+    "tax professional",
+    "tax preparer",
+    "tax associate",
+    "state farm",
+    "farm bureau",
+    "farm credit",
+    "farmers insurance",
+  ]),
+  /\b(?:uber|lyft|doordash|instacart|grubhub|deliveroo|skipthedishes)\b/i,
+];
 
 // Typical traveller work, but also common in ordinary permanent jobs.
 const WEAK = matchers([
@@ -127,6 +191,8 @@ const DENY = matchers([
   "architect",
   "consultant",
   "specialist",
+  "coordinator",
+  "leader",
   "administrator",
   "executive",
   "recruiter",
@@ -149,6 +215,14 @@ const DENY = matchers([
   "vice president",
   "senior",
   "principal",
+  "supervisor",
+  "superviser",
+  "head chef",
+  "executive chef",
+  "registered",
+  "mechanic",
+  "electrician",
+  "plumber",
 ]);
 
 const SHORT_PAY_PERIODS = new Set(["hourly", "daily", "weekly"]);
@@ -163,9 +237,19 @@ function titleScore(title: string): number {
 
 export function isTravelJob(input: TravelJobInput): boolean {
   const title = input.title ?? "";
-  const body = `${input.description ?? ""} ${(input.tags ?? []).join(" ")}`;
+  const body =
+    `${input.description ?? ""} ${(input.tags ?? []).join(" ")}`.replace(
+      WORKING_ON_HOLIDAYS,
+      ""
+    );
 
-  // A professional title needs an explicit travel signal to get through.
+  if (hasAny(`${title} ${input.company ?? ""}`, NEVER)) {
+    return false;
+  }
+  // Professional and everyday local titles need an explicit travel signal.
+  if (hasAny(title, LOCAL_ROUTINE)) {
+    return hasAny(title, TRAVEL_SPECIFIC) || hasAny(body, UNAMBIGUOUS);
+  }
   if (hasAny(title, DENY)) {
     return hasAny(title, STRONG) || hasAny(body, UNAMBIGUOUS);
   }
@@ -192,8 +276,9 @@ const CATEGORY_MATCHERS = Object.entries(CATEGORY_MAPPING).map(
 export function detectCategory(title: string, description = ""): string {
   const scores = new Map<string, number>();
   for (const { category, re } of CATEGORY_MATCHERS) {
-    const score =
-      (re.test(title) ? TITLE_WEIGHT : 0) + (re.test(description) ? 1 : 0);
+    // A "remote" place or a passing mention does not make the job remote work.
+    const inText = category !== "remote" && re.test(description);
+    const score = (re.test(title) ? TITLE_WEIGHT : 0) + (inText ? 1 : 0);
     if (score > 0) {
       scores.set(category, (scores.get(category) ?? 0) + score);
     }

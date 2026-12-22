@@ -17,20 +17,32 @@ import { createSupabaseClient } from "../shared/job-importer.ts";
 const PAGE_SIZE = 1000;
 const UPDATE_CHUNK = 100;
 
-type JobLocation = { id: string; location: string | null };
+type JobLocation = {
+  id: string;
+  location: string | null;
+  country?: string | null;
+};
+
+export type LocationGroup = {
+  location: string;
+  country: string | null;
+  ids: string[];
+};
 
 /** Job ids per distinct location, most common location first. */
-export function groupByLocation(rows: JobLocation[]): [string, string[]][] {
-  const groups = new Map<string, string[]>();
+export function groupByLocation(rows: JobLocation[]): LocationGroup[] {
+  const groups = new Map<string, LocationGroup>();
   for (const row of rows) {
     const query = normalizeLocation(row.location ?? "");
     if (query) {
-      const ids = groups.get(query) ?? [];
-      ids.push(row.id);
-      groups.set(query, ids);
+      const country = row.country ?? null;
+      const key = `${country ?? ""}|${query}`;
+      const group = groups.get(key) ?? { location: query, country, ids: [] };
+      group.ids.push(row.id);
+      groups.set(key, group);
     }
   }
-  return [...groups].sort((a, b) => b[1].length - a[1].length);
+  return [...groups.values()].sort((a, b) => b.ids.length - a.ids.length);
 }
 
 async function fetchJobsWithoutCoordinates(
@@ -40,7 +52,8 @@ async function fetchJobsWithoutCoordinates(
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await supabase
       .from("jobs")
-      .select("id, location")
+      .select("id, location, country")
+      .eq("listed", true)
       .is("latitude", null)
       .order("id")
       .range(from, from + PAGE_SIZE - 1);
@@ -61,8 +74,8 @@ export async function backfill(
   const rows = await fetchJobsWithoutCoordinates(supabase);
   let updated = 0;
   // Cached locations cost nothing, so keep going after the lookup cap is hit.
-  for (const [location, ids] of groupByLocation(rows)) {
-    const coords = await geocoder.geocode(location);
+  for (const { location, country, ids } of groupByLocation(rows)) {
+    const coords = await geocoder.geocode(location, country);
     if (!coords) {
       continue;
     }

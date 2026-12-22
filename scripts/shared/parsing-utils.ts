@@ -2,10 +2,16 @@
  * Shared parsing utilities for all job scrapers.
  */
 
-import { DURATION_MAPPING, EMPLOYMENT_MAPPING } from "./types.ts";
+import { EMPLOYMENT_MAPPING } from "./types.ts";
 
 // Top-level regex constants for performance
-const MONTH_REGEX = /(\d+)\s*month/;
+// "6-month contract", "3 to 4 months fixed term" (the upper number counts).
+const CONTRACT_MONTHS =
+  /\b(?:\d{1,2}\s*(?:-|–|to)\s*)?(\d{1,2})\+?[\s-]*months?[\s-]+(?:fixed|contract|term|temp|temporary|seasonal|season|position|role|assignment|placement|job)\b/i;
+const CONTRACT_FOR_MONTHS =
+  /\b(?:contract|position|role|assignment|work|job)\s+(?:is\s+)?(?:for|of|lasts?)\s+(?:\d{1,2}\s*(?:-|–|to)\s*)?(\d{1,2})\s*months?\b/i;
+const PERMANENT_ROLE =
+  /\bpermanent\s+(?:role|position|job|contract|full|part|employment|opportunity)|\b(?:job type|employment type|contract type|contract)\s*:\s*permanent\b/i;
 const URL_STRIP_HASH = /[?#].*$/;
 const URL_STRIP_TRAILING_SLASH = /\/$/;
 const TRAILING_ELLIPSIS = /\s*(?:\.{3}|…)$/;
@@ -52,31 +58,24 @@ export const randomDelay = (min = 500, max = 1500): Promise<void> => {
   return new Promise((resolve) => setTimeout(resolve, delay));
 };
 
+function bucketForMonths(months: number): string {
+  if (months <= 3) {
+    return "1-3 months";
+  }
+  return months <= 6 ? "3-6 months" : "6+ months";
+}
+
 /**
- * Detect contract length from text content. Returns one of the app's duration
- * buckets; defaults to "permanent" when no length signal is present.
+ * Contract length as stated in the text: one of the app's buckets, or "" when
+ * the text does not say. It never guesses: "contract" or "winter" somewhere in
+ * an advert says nothing about how long the job lasts.
  */
 export function detectDuration(text: string): string {
-  const lower = text.toLowerCase();
-  for (const [keyword, duration] of Object.entries(DURATION_MAPPING)) {
-    if (lower.includes(keyword)) {
-      return duration;
-    }
+  const match = text.match(CONTRACT_MONTHS) ?? text.match(CONTRACT_FOR_MONTHS);
+  if (match) {
+    return bucketForMonths(Number.parseInt(match[1], 10));
   }
-  if (lower.includes("month")) {
-    const match = lower.match(MONTH_REGEX);
-    if (match) {
-      const months = Number.parseInt(match[1], 10);
-      if (months <= 3) {
-        return "1-3 months";
-      }
-      if (months <= 6) {
-        return "3-6 months";
-      }
-      return "6+ months";
-    }
-  }
-  return "permanent";
+  return PERMANENT_ROLE.test(text) ? "permanent" : "";
 }
 
 /**

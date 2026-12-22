@@ -46,7 +46,7 @@ function setup(respond: () => Response = hit, maxLookups?: number) {
 describe("normalizeLocation", () => {
   it.each([
     ["  Queenstown ,  New Zealand. ", "queenstown, new zealand"],
-    ["USA", "usa"],
+    ["USA", null],
     ["Remote / Worldwide", null],
     ["Europe", null],
     ["", null],

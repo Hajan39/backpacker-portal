@@ -31,7 +31,6 @@ const COUNTRIES: Array<{ code: string; currency: string; location: string }> = [
   { code: "au", currency: "AUD", location: "Australia" },
   { code: "nz", currency: "NZD", location: "New Zealand" },
   { code: "ca", currency: "CAD", location: "Canada" },
-  { code: "za", currency: "ZAR", location: "South Africa" },
 ];
 
 // Focused keywords that yield traveler-relevant jobs
@@ -42,6 +41,9 @@ const KEYWORDS = [
   "farm work",
   "fruit picking",
   "ski resort",
+  "hostel",
+  "staff accommodation",
+  "summer camp",
 ];
 
 export type AdzunaJob = {
@@ -52,6 +54,10 @@ export type AdzunaJob = {
   description: string;
   salary_min?: number;
   salary_max?: number;
+  /** "1" when the figure is Adzuna's own estimate, not the employer's. */
+  salary_is_predicted?: string | number | boolean;
+  latitude?: number;
+  longitude?: number;
   currency?: string;
   redirect_url: string;
   created: string;
@@ -95,11 +101,17 @@ function durationFor(job: AdzunaJob): string {
   if (job.contract_type === "permanent") {
     return "permanent";
   }
-  const fromText = detectDuration(job.description);
-  if (fromText === "permanent" && job.contract_type === "contract") {
-    return "3-6 months";
-  }
-  return fromText;
+  return detectDuration(`${job.title}. ${job.description}`);
+}
+
+// Below this a "yearly" figure is really an hourly or weekly one.
+const MIN_YEARLY_SALARY = 5000;
+
+/** The yearly pay the employer stated; estimates are not passed off as pay. */
+function statedSalary(job: AdzunaJob): number | null {
+  const predicted = ["1", "true"].includes(String(job.salary_is_predicted));
+  const amount = job.salary_min ?? 0;
+  return predicted || amount < MIN_YEARLY_SALARY ? null : amount;
 }
 
 /** Contract, temporary and part-time listings first, permanent ones last. */
@@ -118,9 +130,11 @@ export function toScrapedJob(
   r: AdzunaJob,
   country: { code: string; currency: string; location: string }
 ): ScrapedJob | null {
-  const salaryFrequency = r.salary_min ? "yearly" : null;
+  const salary = statedSalary(r);
+  const salaryFrequency = salary ? "yearly" : null;
   const relevant = isTravelJob({
     title: r.title,
+    company: r.company?.display_name,
     description: r.description,
     contractType:
       r.contract_type ?? (r.contract_time === "part_time" ? "part_time" : null),
@@ -136,11 +150,11 @@ export function toScrapedJob(
     company: r.company?.display_name ?? "",
     location: r.location?.display_name || country.location,
     description: r.description.slice(0, 10_000),
-    salaryText: r.salary_min
-      ? `${r.salary_min}–${r.salary_max ?? r.salary_min} ${currency}`
+    salaryText: salary
+      ? `${salary}–${r.salary_max ?? salary} ${currency}`
       : null,
-    salaryAmount: r.salary_min || null,
-    salaryCurrency: r.salary_min ? currency : null,
+    salaryAmount: salary,
+    salaryCurrency: salary ? currency : null,
     salaryFrequency,
     category: categoryFor(r),
     duration: durationFor(r),
@@ -149,6 +163,10 @@ export function toScrapedJob(
     sourceUrl: r.redirect_url,
     postedDate: r.created ? r.created.split("T")[0] : null,
     tags: extractTags(r.title, r.description),
+    coordinates:
+      r.latitude && r.longitude
+        ? { latitude: r.latitude, longitude: r.longitude }
+        : null,
   };
 }
 

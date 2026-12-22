@@ -6,6 +6,19 @@ on:
     - cron: "30 5 * * 0" # Sundays: geocode backfill
   workflow_dispatch:
     inputs:
+      source:
+        description: "What to import (api = Adzuna and RemoteOK)"
+        type: choice
+        required: false
+        default: api
+        options:
+          - api
+          - backpackerboard
+          - anyworkanywhere
+          - coolworks
+          - seasonworkers
+          - eslcafe
+          - backdoorjobs
       max_jobs:
         description: "Max jobs to import per site (default: 50)"
         required: false
@@ -44,18 +57,16 @@ jobs:
       # One at a time: the geocoder's 1 request/second limit is per process.
       max-parallel: 1
       matrix:
-        include:
-          - { source: backpackerboard, dir: backpackerboard-scraper, browser: true }
-          - { source: coolworks, dir: job-scrapers, browser: true }
-          - { source: seasonworkers, dir: job-scrapers, browser: true }
-          - { source: anyworkanywhere, dir: job-scrapers, browser: true }
-          - { source: eslcafe, dir: job-scrapers, browser: true }
-          - { source: backdoorjobs, dir: job-scrapers, browser: true }
-          - { source: adzuna, dir: job-scrapers, browser: false }
-          - { source: remoteok, dir: job-scrapers, browser: false }
+        # Scheduled runs use official APIs only. The scrapers run solely on
+        # request, once the owner of the site has agreed to it.
+        source: ${{ fromJSON(inputs.source && inputs.source != 'api' && format('["{0}"]', inputs.source) || '["adzuna","remoteok"]') }}
     defaults:
       run:
-        working-directory: scripts/${{ matrix.dir }}
+        working-directory: scripts/${{ matrix.source == 'backpackerboard' && 'backpackerboard-scraper' || 'job-scrapers' }}
+
+    env:
+      DIR: ${{ matrix.source == 'backpackerboard' && 'backpackerboard-scraper' || 'job-scrapers' }}
+      NEEDS_BROWSER: ${{ matrix.source != 'adzuna' && matrix.source != 'remoteok' }}
 
     steps:
       - uses: actions/checkout@v4
@@ -64,7 +75,7 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: scripts/${{ matrix.dir }}/package-lock.json
+          cache-dependency-path: scripts/${{ env.DIR }}/package-lock.json
 
       - name: Install dependencies
         run: |
@@ -72,19 +83,19 @@ jobs:
           ln -sf "$(pwd)/node_modules" ../shared/node_modules
 
       - name: Cache Playwright browsers
-        if: matrix.browser
+        if: env.NEEDS_BROWSER == 'true'
         id: playwright-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ matrix.dir }}-${{ hashFiles(format('scripts/{0}/package-lock.json', matrix.dir)) }}
+          key: playwright-chromium-${{ env.DIR }}-${{ hashFiles(format('scripts/{0}/package-lock.json', env.DIR)) }}
 
       - name: Install Playwright Chromium
-        if: matrix.browser && steps.playwright-cache.outputs.cache-hit != 'true'
+        if: env.NEEDS_BROWSER == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium --with-deps
 
       - name: Install Playwright system deps (cached run)
-        if: matrix.browser && steps.playwright-cache.outputs.cache-hit == 'true'
+        if: env.NEEDS_BROWSER == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
 
       - name: Run import
@@ -103,6 +114,34 @@ jobs:
           MAX_JOBS: ${{ inputs.max_jobs }}
           ADZUNA_APP_ID: ${{ matrix.source == 'adzuna' && secrets.ADZUNA_APP_ID || '' }}
           ADZUNA_APP_KEY: ${{ matrix.source == 'adzuna' && secrets.ADZUNA_APP_KEY || '' }}
+
+  curate:
+    name: Hide irrelevant and repeated jobs
+    needs: scrape
+    # Also after a failed source: the others may have added jobs.
+    if: ${{ !cancelled() && needs.scrape.result != 'skipped' && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: scripts/job-scrapers
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: scripts/job-scrapers/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          ln -sf "$(pwd)/node_modules" ../shared/node_modules
+
+      - name: Curate jobs
+        run: npx tsx curate-jobs.ts
 
   backfill-geocode:
     name: Geocode existing jobs

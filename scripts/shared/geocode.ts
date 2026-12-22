@@ -22,7 +22,7 @@ const SPACE_BEFORE_COMMA = /\s*,\s*/g;
 const EDGE_PUNCTUATION = /^[\s,.;:|/-]+|[\s,.;:|/-]+$/g;
 // Strings that do not name a place; a pin for them would be wrong.
 const NOT_A_PLACE =
-  /\b(remote|worldwide|anywhere|online|various|multiple locations|global)\b|^(europe|asia|africa|south america|north america|oceania)$/;
+  /\b(remote|worldwide|anywhere|online|various|multiple locations|global)\b|^(europe|asia|africa|south america|north america|oceania|usa?|uk|united states|united kingdom|australia|new zealand|canada|south africa)$/;
 const MAX_QUERY_LENGTH = 200;
 
 export type Coordinates = { latitude: number; longitude: number };
@@ -40,7 +40,10 @@ export type GeocodeCache = {
 };
 
 export type Geocoder = {
-  geocode(location: string): Promise<Coordinates | null>;
+  geocode(
+    location: string,
+    country?: string | null
+  ): Promise<Coordinates | null>;
   stats: { lookups: number; errors: string[]; stopped: boolean };
 };
 
@@ -113,9 +116,13 @@ export function createGeocoder(
   const memo = new Map<string, Coordinates | null>();
   const stats: Geocoder["stats"] = { lookups: 0, errors: [], stopped: false };
 
-  async function lookup(query: string): Promise<Coordinates | null> {
+  async function lookup(
+    query: string,
+    cacheKey: string,
+    country: string | null
+  ): Promise<Coordinates | null> {
     // A cache that cannot be read stops geocoding: never query uncached.
-    const cached = await cache.get(query);
+    const cached = await cache.get(cacheKey);
     if (cached) {
       return toCoordinates(cached);
     }
@@ -125,7 +132,7 @@ export function createGeocoder(
     await wait();
     stats.lookups += 1;
     const res = await fetchWithRetry(
-      `${ENDPOINT}${encodeURIComponent(query)}`,
+      `${ENDPOINT}${encodeURIComponent(query)}${country ? `&countrycodes=${country.toLowerCase()}` : ""}`,
       { headers: { "User-Agent": BOT_USER_AGENT } },
       { fetchImpl: deps.fetchImpl, sleep }
     );
@@ -143,24 +150,26 @@ export function createGeocoder(
       latitude: found ? latitude : null,
       longitude: found ? longitude : null,
     };
-    await cache.set(query, entry);
+    await cache.set(cacheKey, entry);
     return toCoordinates(entry);
   }
 
   return {
     stats,
-    async geocode(location) {
+    async geocode(location, country = null) {
       const query = normalizeLocation(location);
       if (!query || stats.stopped) {
         return null;
       }
-      const known = memo.get(query);
+      // "Hamilton" is a different place in New Zealand and in Scotland.
+      const cacheKey = country ? `${query}|${country}` : query;
+      const known = memo.get(cacheKey);
       if (known !== undefined) {
         return known;
       }
       let coords: Coordinates | null = null;
       try {
-        coords = await lookup(query);
+        coords = await lookup(query, cacheKey, country);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         stats.errors.push(message);
@@ -169,7 +178,7 @@ export function createGeocoder(
         }
         console.warn(`  Geocoding skipped for "${query}": ${message}`);
       }
-      memo.set(query, coords);
+      memo.set(cacheKey, coords);
       return coords;
     },
   };

@@ -114,12 +114,20 @@ async function findImport(
 async function refreshJob(
   supabase: SupabaseClient,
   jobId: string,
-  externalId: string,
+  job: ScrapedJob,
   source: string
 ): Promise<void> {
+  const row = buildJobRow(job, "");
   const { error } = await supabase
     .from("jobs")
-    .update({ valid_until: validUntil() })
+    .update({
+      valid_until: validUntil(),
+      salary: row.salary,
+      salary_amount: row.salary_amount,
+      salary_currency: row.salary_currency,
+      salary_frequency: row.salary_frequency,
+      ...job.coordinates,
+    })
     .eq("id", jobId);
   if (error) {
     throw new Error(`refresh failed: ${error.message}`);
@@ -127,7 +135,7 @@ async function refreshJob(
   const seen = await supabase
     .from("imported_jobs")
     .update({ last_seen_at: new Date().toISOString() })
-    .eq("external_id", externalId)
+    .eq("external_id", job.externalId)
     .eq("source", source);
   if (seen.error && !MISSING_COLUMN.has(seen.error.code)) {
     throw new Error(`refresh failed: ${seen.error.message}`);
@@ -233,7 +241,7 @@ async function importOne(
 ): Promise<Outcome> {
   const existing = await findImport(supabase, job.externalId, source);
   if (existing?.job_id) {
-    await refreshJob(supabase, existing.job_id, job.externalId, source);
+    await refreshJob(supabase, existing.job_id, job, source);
     return "refreshed";
   }
   // "skipped" marks an import a person removed; do not bring it back.
@@ -241,7 +249,7 @@ async function importOne(
     return "skipped";
   }
 
-  const coords = await geocoder.geocode(job.location);
+  const coords = job.coordinates ?? (await geocoder.geocode(job.location));
   const row = {
     ...buildJobRow(job, process.env.IMPORT_AUTHOR_ID ?? ""),
     ...coords,

@@ -247,7 +247,7 @@ async function main() {
 
     const [jobs, listings, logs, plans] = await Promise.all([
       fetchAll(supabase, "jobs", (q) =>
-        q.or(`valid_until.is.null,valid_until.gte.${today}`)
+        q.eq("listed", true).or(`valid_until.is.null,valid_until.gte.${today}`)
       ),
       fetchAll(supabase, "listings", (q) => q.eq("status", "for_sale")),
       fetchAll(supabase, "travel_logs", (q) => q.eq("visibility", "PUBLIC")),

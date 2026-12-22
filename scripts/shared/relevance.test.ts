@@ -21,7 +21,12 @@ const cases: Case[] = [
   ["Hostel Manager", true],
   ["Seasonal Lift Technician", true],
   ["Farm Manager", true, { description: "Working holiday visas welcome" }],
-  ["Sales Assistant", true, { description: "Seasonal position over summer" }],
+  ["Sales Assistant", false, { description: "Seasonal position over summer" }],
+  ["Sales Assistant, Ski Resort", true],
+  ["Seasonal Driver Helper", false],
+  ["Seasonal Surgical Technologist", false],
+  ["Team Member - State Farm Agent", false],
+  ["Manager", false, { description: "You are open to working holidays" }],
   ["Chef", true, { description: "Join us for the ski season" }],
   ["Restoration Technician at Aerotek", false],
   [

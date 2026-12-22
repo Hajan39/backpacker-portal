@@ -30,6 +30,9 @@ export type ScrapedJob = {
 
   // Tags extracted from listing
   tags: string[];
+
+  // Position given by the source; looked up from `location` when absent
+  coordinates?: { latitude: number; longitude: number } | null;
 };
 
 /** What one source returned, before anything is written to the database. */
@@ -76,9 +79,22 @@ export const CATEGORY_MAPPING: Record<string, string> = {
   reception: "hospitality",
   "front desk": "hospitality",
   "food and beverage": "hospitality",
+  "wait staff": "hospitality",
+  baker: "hospitality",
+  "front of house": "hospitality",
+  barmen: "hospitality",
+  hostess: "hospitality",
 
   // Agriculture
   farm: "agriculture",
+  picker: "agriculture",
+  picking: "agriculture",
+  pruning: "agriculture",
+  packhouse: "agriculture",
+  milker: "agriculture",
+  crop: "agriculture",
+  winery: "agriculture",
+  glasshouse: "agriculture",
   farmhand: "agriculture",
   "fruit picking": "agriculture",
   vineyard: "agriculture",
@@ -102,12 +118,17 @@ export const CATEGORY_MAPPING: Record<string, string> = {
   snowboard: "tourism",
   "national park": "tourism",
   resort: "tourism",
+  "summer camp": "tourism",
+  "camp counselor": "tourism",
+  "park ranger": "tourism",
+  cruise: "tourism",
 
   // Retail
   retail: "retail",
   sales: "retail",
   shop: "retail",
   store: "retail",
+  cashier: "retail",
 
   // Construction
   construction: "construction",
@@ -116,6 +137,9 @@ export const CATEGORY_MAPPING: Record<string, string> = {
   plumber: "construction",
   electrician: "construction",
   labourer: "construction",
+  forklift: "construction",
+  "scissor lift": "construction",
+  scaffolder: "construction",
   labor: "construction",
 
   // Healthcare
@@ -144,8 +168,8 @@ export const CATEGORY_MAPPING: Record<string, string> = {
   freelance: "remote",
 };
 
-// DURATION_MAPPING — contract *length* only. Must match the app's duration
-// buckets: "1-3 months" | "3-6 months" | "6+ months" | "permanent".
+// DURATION_MAPPING — words used by structured "duration" fields. Must match the
+// app's buckets: "1-3 months" | "3-6 months" | "6+ months" | "permanent".
 export const DURATION_MAPPING: Record<string, string> = {
   permanent: "permanent",
   contract: "3-6 months",
