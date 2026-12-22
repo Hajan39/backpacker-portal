@@ -1,6 +1,7 @@
 import { Car, DollarSign, MapPin, Package, Plus, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { CurrencySelect } from "@/components/forms/currency-select";
 import { useAppForm } from "@/components/forms/form-context";
 import {
@@ -24,6 +25,8 @@ import { FileUploadService } from "@/services/file-upload/file-upload-service";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 import type { CurrencyCode } from "@/utils/currency";
+
+const MIN_VEHICLE_YEAR = 1900;
 
 const ImageGalleryUpload = lazy(() =>
   import("@/components/forms/image-gallery-upload").then((m) => ({
@@ -242,85 +245,126 @@ export function ListingForm({
       ...initialValues,
     } as FormData,
     onSubmit: async ({ value }) => {
-      // Upload new photo files if any
-      let uploadedPhotoUrls: string[] = [...value.photos];
-
-      if (photoFiles.length > 0 && currentUser) {
-        try {
-          const uploadedFiles = await fileUploadService.uploadFiles(
-            photoFiles,
-            currentUser.id,
-            t,
-            "listings"
-          );
-          const newUrls = uploadedFiles.map((file) => file.url);
-          uploadedPhotoUrls = [...uploadedPhotoUrls, ...newUrls];
-        } catch (error) {
-          console.error("Failed to upload photos:", error);
-          throw new Error(
-            t(
-              "listings.form.uploadError",
-              "Failed to upload photos. Please try again."
-            )
-          );
-        }
+      setSubmitError(null);
+      const invalid = validate(value);
+      if (invalid) {
+        setSubmitError(invalid);
+        return;
       }
-
-      const data: CreateListingData = {
-        title: value.title,
-        description: value.description,
-        category: value.category,
-        condition: value.condition || null,
-        photos: uploadedPhotoUrls.length > 0 ? uploadedPhotoUrls : null,
-        status: value.forSale ? "for_sale" : "owned",
-      };
-
-      // Add vehicle details if category is vehicle
-      if (value.category === "vehicle") {
-        data.vehicle_details = {
-          make: value.vehicleDetails.make,
-          model: value.vehicleDetails.model,
-          year: value.vehicleDetails.year,
-          mileage_km: value.vehicleDetails.mileage_km || undefined,
-          vin: value.vehicleDetails.vin || undefined,
-          inspection_valid_until:
-            value.vehicleDetails.inspection_valid_until || undefined,
-          inspection_notes: value.vehicleDetails.inspection_notes || undefined,
-          equipment:
-            value.vehicleDetails.equipment.length > 0
-              ? value.vehicleDetails.equipment
-              : undefined,
-        };
+      try {
+        await submit(value);
+      } catch (error) {
+        console.error("Failed to save listing:", error);
+        setSubmitError(
+          error instanceof Error && error.message
+            ? error.message
+            : t("listings.form.saveError", "Failed to save the listing.")
+        );
       }
-
-      // Add sale info if for sale
-      if (value.forSale) {
-        data.sale = {
-          price: value.price,
-          currency: value.currency,
-          status: "active",
-          is_top: value.isTop || undefined,
-        };
-      }
-
-      // Add locations if provided
-      const validLocations = value.locations.filter(
-        (loc) => loc.cityName || loc.countryName
-      );
-      if (validLocations.length > 0) {
-        data.locations = validLocations.map((loc, index) => ({
-          country: loc.countryName || undefined,
-          city: loc.cityName || undefined,
-          latitude: loc.latitude || undefined,
-          longitude: loc.longitude || undefined,
-          is_primary: index === 0, // First location is primary
-        }));
-      }
-
-      await onSubmit(data);
     },
   });
 
+  function validate(value: FormData): string | null {
+    if (value.forSale && !(value.price > 0)) {
+      return t(
+        "listings.form.priceRequired",
+        "Enter a price greater than 0 to list the item for sale."
+      );
+    }
+    if (value.category === "vehicle") {
+      const maxYear = new Date().getFullYear() + 1;
+      const { year } = value.vehicleDetails;
+      if (!(year >= MIN_VEHICLE_YEAR && year <= maxYear)) {
+        return t(
+          "listings.form.invalidYear",
+          "Enter a year between {{min}} and {{max}}.",
+          { min: MIN_VEHICLE_YEAR, max: maxYear }
+        );
+      }
+    }
+    return null;
+  }
+
+  async function submit(value: FormData): Promise<void> {
+    // Upload new photo files if any
+    let uploadedPhotoUrls: string[] = [...value.photos];
+
+    if (photoFiles.length > 0 && currentUser) {
+      try {
+        const uploadedFiles = await fileUploadService.uploadFiles(
+          photoFiles,
+          currentUser.id,
+          t,
+          "listings"
+        );
+        const newUrls = uploadedFiles.map((file) => file.url);
+        uploadedPhotoUrls = [...uploadedPhotoUrls, ...newUrls];
+      } catch (error) {
+        console.error("Failed to upload photos:", error);
+        throw new Error(
+          t(
+            "listings.form.uploadError",
+            "Failed to upload photos. Please try again."
+          )
+        );
+      }
+    }
+
+    const data: CreateListingData = {
+      title: value.title,
+      description: value.description,
+      category: value.category,
+      condition: value.condition || null,
+      photos: uploadedPhotoUrls.length > 0 ? uploadedPhotoUrls : null,
+      status: value.forSale ? "for_sale" : "owned",
+    };
+
+    // Add vehicle details if category is vehicle
+    if (value.category === "vehicle") {
+      data.vehicle_details = {
+        make: value.vehicleDetails.make,
+        model: value.vehicleDetails.model,
+        year: value.vehicleDetails.year,
+        mileage_km: value.vehicleDetails.mileage_km || undefined,
+        vin: value.vehicleDetails.vin || undefined,
+        inspection_valid_until:
+          value.vehicleDetails.inspection_valid_until || undefined,
+        inspection_notes: value.vehicleDetails.inspection_notes || undefined,
+        equipment:
+          value.vehicleDetails.equipment.length > 0
+            ? value.vehicleDetails.equipment
+            : undefined,
+      };
+    }
+
+    // Add sale info if for sale
+    if (value.forSale) {
+      data.sale = {
+        price: value.price,
+        currency: value.currency,
+        status: "active",
+        is_top: value.isTop || undefined,
+      };
+    }
+
+    // Add locations if provided
+    const validLocations = value.locations.filter(
+      (loc) => loc.cityName || loc.countryName
+    );
+    if (validLocations.length > 0) {
+      data.locations = validLocations.map((loc, index) => ({
+        country: loc.countryName || undefined,
+        city: loc.cityName || undefined,
+        latitude: loc.latitude || undefined,
+        longitude: loc.longitude || undefined,
+        is_primary: index === 0, // First location is primary
+      }));
+    }
+
+    await onSubmit(data);
+  }
+
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [equipmentInput, setEquipmentInput] = useState("");
   const [photoFiles, setPhotoFiles] = useState<File[]>([]);
 
@@ -893,6 +937,8 @@ export function ListingForm({
           </form.AppField>
         </CardContent>
       </Card>
+
+      {submitError && <ErrorMessage message={submitError} />}
 
       {/* Submit */}
       <form.Subscribe

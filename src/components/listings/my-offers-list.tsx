@@ -29,7 +29,8 @@ type MyOffersListProps = {
 };
 
 export function MyOffersList({ buyerId }: MyOffersListProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage;
 
   const {
     data: offers,
@@ -177,7 +178,7 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                     <div className="mt-1 text-muted-foreground text-sm">
                       {t("listings.offers.offeredOn", "Offered on")}{" "}
                       {new Date(offer.created_at || "").toLocaleDateString(
-                        "cs-CZ",
+                        locale,
                         {
                           year: "numeric",
                           month: "short",
@@ -202,7 +203,7 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                       {t("listings.offers.askingPrice", "Asking Price")}
                     </div>
                     <div className="font-semibold text-lg">
-                      {listing?.sale?.[0]?.price?.toLocaleString()}{" "}
+                      {listing?.sale?.[0]?.price?.toLocaleString(locale)}{" "}
                       {listing?.sale?.[0]?.currency || "EUR"}
                     </div>
                   </div>
@@ -211,7 +212,8 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                       {t("listings.offers.yourOffer", "Your Offer")}
                     </div>
                     <div className="font-bold text-lg text-primary">
-                      {offer.offered_price.toLocaleString()} {offer.currency}
+                      {offer.offered_price.toLocaleString(locale)}{" "}
+                      {offer.currency}
                     </div>
                   </div>
                 </div>

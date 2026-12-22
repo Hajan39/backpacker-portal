@@ -6,6 +6,7 @@ import {
   CheckCircle,
   Clock,
   DollarSign,
+  LogIn,
   MapPin,
   MessageSquare,
   Package,
@@ -17,6 +18,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
+import { TransferStatus } from "@/components/listings/transfer-status";
 import { ListingDetailSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,8 +26,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useMessages } from "@/contexts/messages/messages-context";
 import {
-  getListingOffers,
+  getListingTransfer,
   getListingWithOwner,
+  getMyOfferForListing,
 } from "@/services/listings/listings-service";
 import type { ListingWithOwner } from "@/types/listings";
 import type { CreateConversationData } from "@/types/messages";
@@ -38,7 +41,8 @@ const LocationsMap = lazy(() =>
 );
 
 const ListingDetailPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage;
   const navigate = useNavigate();
   const { currentUser, isSessionReady } = useAuth();
   const { openOrStartConversation } = useMessages();
@@ -49,15 +53,20 @@ const ListingDetailPage: React.FC = () => {
   const [showOfferDialog, setShowOfferDialog] = useState(false);
   const [contactingLoading, setContactingLoading] = useState(false);
 
-  // Load offers for this listing - only after session is validated
-  const { data: offers = [] } = useQuery({
-    queryKey: ["offers", listingId],
-    queryFn: () => getListingOffers(listingId),
-    enabled: isSessionReady && !!currentUser && !!listing,
+  // The signed-in visitor's own offer and transfer, never other people's
+  const isVisitor = Boolean(
+    currentUser && listing && currentUser.id !== listing.owner_id
+  );
+  const { data: myOffer = null } = useQuery({
+    queryKey: ["my-offer", listingId, currentUser?.id],
+    queryFn: () => getMyOfferForListing(listingId),
+    enabled: isSessionReady && isVisitor,
   });
-
-  // Find current user's offer
-  const myOffer = offers.find((offer) => offer.buyer_id === currentUser?.id);
+  const { data: transfer, isLoading: transferLoading } = useQuery({
+    queryKey: ["transfer", listingId],
+    queryFn: () => getListingTransfer(listingId),
+    enabled: isSessionReady && isVisitor,
+  });
 
   useEffect(() => {
     const loadListing = async () => {
@@ -79,7 +88,7 @@ const ListingDetailPage: React.FC = () => {
     loadListing();
   }, [listingId, t]);
 
-  if (loading) {
+  if (loading || transferLoading) {
     return (
       <PageLayout title="Listing Details">
         <div className="flex items-center justify-center py-12">
@@ -102,8 +111,13 @@ const ListingDetailPage: React.FC = () => {
   const isOwner = currentUser?.id === listing.owner_id;
   const isForSale = listing.status === "for_sale";
 
-  // Non-owners should only see for_sale listings
-  if (!(isOwner || isForSale)) {
+  const hasPendingTransfer =
+    isVisitor &&
+    transfer?.buyer_id === currentUser?.id &&
+    (transfer?.status === "pending" || transfer?.status === "in_progress");
+
+  // Non-owners should only see for_sale listings, or ones they are buying
+  if (!(isOwner || isForSale || hasPendingTransfer)) {
     return (
       <PageLayout title="Listing Details">
         <div className="rounded-lg bg-yellow-50 p-4 text-yellow-800">
@@ -370,11 +384,14 @@ const ListingDetailPage: React.FC = () => {
                         {t("listings.detail.mileage")}
                       </span>
                       <p className="font-medium">
-                        {listing.vehicle_details.mileage_km.toLocaleString()} km
+                        {listing.vehicle_details.mileage_km.toLocaleString(
+                          locale
+                        )}{" "}
+                        km
                       </p>
                     </div>
                   )}
-                  {listing.vehicle_details.vin && (
+                  {isOwner && listing.vehicle_details.vin && (
                     <div>
                       <span className="text-gray-500 text-sm">
                         {t("listings.detail.vin")}
@@ -392,7 +409,7 @@ const ListingDetailPage: React.FC = () => {
                       <p className="font-medium">
                         {new Date(
                           listing.vehicle_details.inspection_valid_until
-                        ).toLocaleDateString("cs-CZ")}
+                        ).toLocaleDateString(locale)}
                       </p>
                     </div>
                   )}
@@ -440,26 +457,57 @@ const ListingDetailPage: React.FC = () => {
               <Calendar className="h-4 w-4" />
               <span>
                 {t("listings.detail.listedOn")}{" "}
-                {new Date(listing.created_at || "").toLocaleDateString("cs-CZ")}
+                {new Date(listing.created_at || "").toLocaleDateString(locale)}
               </span>
             </div>
+
+            {/* Buyer's pending transfer */}
+            {hasPendingTransfer && currentUser && (
+              <div className="mb-6">
+                <TransferStatus
+                  listingId={listing.id}
+                  userId={currentUser.id}
+                />
+              </div>
+            )}
 
             {/* Seller Info & Actions */}
             <div className="border-t pt-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="mb-2 font-semibold text-lg">
-                    {t("listings.detail.seller")}
-                  </h3>
-                  <Link
-                    className="font-medium text-blue-600 hover:underline"
-                    params={{ uid: listing.owner_id }}
-                    to="/users/$uid"
-                  >
-                    {listing.owner?.name ?? listing.owner_id}
-                  </Link>
+                  {listing.owner?.name && (
+                    <>
+                      <h3 className="mb-2 font-semibold text-lg">
+                        {t("listings.detail.seller")}
+                      </h3>
+                      <Link
+                        className="font-medium text-blue-600 hover:underline"
+                        params={{ uid: listing.owner_id }}
+                        to="/users/$uid"
+                      >
+                        {listing.owner.name}
+                      </Link>
+                    </>
+                  )}
                 </div>
-                {!isOwner && currentUser && isForSale && (
+                {!currentUser && isForSale && (
+                  <Button
+                    className="flex w-full items-center gap-2 sm:w-auto"
+                    onClick={() =>
+                      document
+                        .querySelector<HTMLElement>('[data-auth="login"]')
+                        ?.click()
+                    }
+                    type="button"
+                  >
+                    <LogIn className="h-4 w-4" />
+                    {t(
+                      "listings.detail.signInToOffer",
+                      "Sign in to make an offer"
+                    )}
+                  </Button>
+                )}
+                {isVisitor && (isForSale || myOffer) && (
                   <div className="space-y-3">
                     {/* Show existing offer if any */}
                     {myOffer &&
@@ -491,7 +539,9 @@ const ListingDetailPage: React.FC = () => {
                                 </div>
                                 <div className="mt-2 flex items-baseline gap-2">
                                   <span className="font-bold text-2xl text-primary">
-                                    {myOffer.offered_price.toLocaleString()}
+                                    {myOffer.offered_price.toLocaleString(
+                                      locale
+                                    )}
                                   </span>
                                   <span className="text-gray-600">
                                     {myOffer.currency}
@@ -522,7 +572,7 @@ const ListingDetailPage: React.FC = () => {
                                   {t("listings.detail.offeredOn", "Offered on")}{" "}
                                   {new Date(
                                     myOffer.created_at || ""
-                                  ).toLocaleDateString()}
+                                  ).toLocaleDateString(locale)}
                                 </p>
                               </div>
                               {myOffer.status === "pending" && (
@@ -541,7 +591,7 @@ const ListingDetailPage: React.FC = () => {
                           </CardContent>
                         </Card>
                       )}
-                    {myOffer && myOffer.status === "rejected" && (
+                    {isForSale && myOffer && myOffer.status === "rejected" && (
                       <>
                         {/* Show rejected offer with option to make new one */}
                         <Card className="border-red-200 bg-red-50">
@@ -560,13 +610,14 @@ const ListingDetailPage: React.FC = () => {
                                     "listings.detail.rejectedOffer",
                                     "Offered"
                                   )}
-                                  : {myOffer.offered_price.toLocaleString()}{" "}
+                                  :{" "}
+                                  {myOffer.offered_price.toLocaleString(locale)}{" "}
                                   {myOffer.currency}
                                 </p>
                                 <p className="mt-1 text-gray-500 text-xs">
                                   {new Date(
                                     myOffer.created_at || ""
-                                  ).toLocaleDateString()}
+                                  ).toLocaleDateString(locale)}
                                 </p>
                               </div>
                             </div>
@@ -582,16 +633,19 @@ const ListingDetailPage: React.FC = () => {
                         </Button>
                       </>
                     )}
-                    {!myOffer && (
-                      <Button
-                        className="flex w-full items-center gap-2 sm:w-auto"
-                        onClick={() => setShowOfferDialog(true)}
-                        variant="default"
-                      >
-                        <DollarSign className="h-4 w-4" />
-                        {t("listings.detail.makeOffer")}
-                      </Button>
-                    )}
+                    {isForSale &&
+                      !["pending", "accepted", "rejected"].includes(
+                        myOffer?.status ?? ""
+                      ) && (
+                        <Button
+                          className="flex w-full items-center gap-2 sm:w-auto"
+                          onClick={() => setShowOfferDialog(true)}
+                          variant="default"
+                        >
+                          <DollarSign className="h-4 w-4" />
+                          {t("listings.detail.makeOffer")}
+                        </Button>
+                      )}
 
                     <Button
                       className="flex w-full items-center gap-2 sm:w-auto"
@@ -613,6 +667,8 @@ const ListingDetailPage: React.FC = () => {
         {/* Make Offer Dialog */}
         {listing && (
           <MakeOfferDialog
+            existingOffer={myOffer?.status === "pending" ? myOffer : null}
+            key={`${myOffer?.id}-${myOffer?.updated_at}`}
             listing={listing}
             onOpenChange={setShowOfferDialog}
             open={showOfferDialog}

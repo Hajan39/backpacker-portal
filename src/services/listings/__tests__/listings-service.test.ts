@@ -108,6 +108,9 @@ const mockListing = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // clearAllMocks keeps queued *Once results, so reset the terminals fully.
+  mockSingle.mockReset();
+  mockMaybeSingle.mockReset();
   // Default session: the owner of mockListing. Tests that exercise the
   // authorization guards override this per-case.
   mockGetUser.mockResolvedValue({
@@ -366,16 +369,87 @@ describe("getMyListings", () => {
 // =====================================================
 
 describe("publishListing", () => {
-  it("updates listing status to for_sale and upserts a sale", async () => {
-    const eqFn = vi.fn().mockResolvedValue({ data: null, error: null });
-    mockUpdate.mockReturnValueOnce({ eq: eqFn });
-    mockUpsert.mockResolvedValueOnce({ data: null, error: null });
+  it("inserts a sale when there is no active one", async () => {
+    mockMaybeSingle.mockResolvedValueOnce({ data: null, error: null });
+
+    await publishListing("listing-1", { price: 5000, currency: "AUD" });
+
+    expect(mockInsert).toHaveBeenCalledWith(
+      expect.objectContaining({ listing_id: "listing-1", price: 5000 })
+    );
+    expect(mockUpdate).toHaveBeenCalledWith({ status: "for_sale" });
+  });
+
+  it("updates the existing active sale", async () => {
+    mockMaybeSingle.mockResolvedValueOnce({
+      data: { id: "sale-1" },
+      error: null,
+    });
+
+    await publishListing("listing-1", { price: 6000 });
+
+    expect(mockInsert).not.toHaveBeenCalled();
+    expect(mockUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ price: 6000, status: "active" })
+    );
+  });
+
+  it("throws and leaves the listing alone when the sale cannot be saved", async () => {
+    mockMaybeSingle.mockResolvedValueOnce({ data: null, error: null });
+    mockInsert.mockReturnValueOnce({
+      select: vi.fn(),
+      error: { message: "nope" },
+    } as never);
 
     await expect(
-      publishListing("listing-1", { price: 5000, currency: "AUD" })
-    ).resolves.toBeUndefined();
+      publishListing("listing-1", { price: 5000 })
+    ).rejects.toThrow("Failed to publish listing: nope");
+    expect(mockUpdate).not.toHaveBeenCalled();
+  });
+});
 
-    expect(mockUpdate).toHaveBeenCalledWith({ status: "for_sale" });
+// =====================================================
+// client-side filters + pagination
+// =====================================================
+
+describe("getActiveListings with client-side filters", () => {
+  const row = (id: number, price: number) => ({
+    ...mockListing,
+    id: `listing-${id}`,
+    status: "for_sale",
+    listing_sales: [{ id: `sale-${id}`, price, status: "active" }],
+    listing_locations: [],
+    listing_vehicle_details: null,
+  });
+
+  it("keeps scanning until the page is filled with matches", async () => {
+    // First full batch holds a single match, the second one the rest.
+    const first = Array.from({ length: 200 }, (_, i) =>
+      row(i, i === 0 ? 100 : 1)
+    );
+    const second = [row(200, 100), row(201, 100), row(202, 1)];
+    const range = vi
+      .fn()
+      .mockResolvedValueOnce({ data: first, error: null })
+      .mockResolvedValueOnce({ data: second, error: null });
+    const chain: any = {
+      eq: vi.fn(() => chain),
+      order: vi.fn(() => chain),
+      range,
+    };
+    mockSelect.mockImplementation(() => chain);
+
+    const result = await getActiveListings({
+      filters: { min_price: 50 },
+      pagination: { limit: 3, offset: 0 },
+    });
+
+    expect(result.map((l) => l.id)).toEqual([
+      "listing-0",
+      "listing-200",
+      "listing-201",
+    ]);
+    expect(range).toHaveBeenNthCalledWith(2, 200, 399);
   });
 });
 
@@ -635,9 +709,12 @@ describe("confirmTransferAsBuyer", () => {
 
     await confirmTransferAsBuyer("transfer-1");
 
-    // Ownership flips to the buyer and the listing is marked sold.
     expect(mockUpdate).toHaveBeenCalledWith(
-      expect.objectContaining({ owner_id: "buyer-1", status: "sold" })
+      expect.objectContaining({ status: "completed" })
+    );
+    // Ownership is moved by the database, never by the client.
+    expect(mockUpdate).not.toHaveBeenCalledWith(
+      expect.objectContaining({ owner_id: expect.anything() })
     );
   });
 });
