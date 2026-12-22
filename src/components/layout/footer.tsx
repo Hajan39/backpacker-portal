@@ -41,6 +41,10 @@ const Footer: React.FC = () => {
             </p>
             <div className="flex space-x-4">
               <a
+                aria-label={t(
+                  "footer.social.instagram",
+                  "BackpackerPortal on Instagram"
+                )}
                 className="text-slate-400 transition-colors hover:text-white"
                 href="https://instagram.com/backpackerportal"
                 rel="noopener noreferrer"
@@ -49,6 +53,10 @@ const Footer: React.FC = () => {
                 <Instagram className="h-5 w-5" />
               </a>
               <a
+                aria-label={t(
+                  "footer.social.facebook",
+                  "BackpackerPortal on Facebook"
+                )}
                 className="text-slate-400 transition-colors hover:text-white"
                 href="https://facebook.com/backpackerportal"
                 rel="noopener noreferrer"
@@ -57,6 +65,10 @@ const Footer: React.FC = () => {
                 <Facebook className="h-5 w-5" />
               </a>
               <a
+                aria-label={t(
+                  "footer.social.linkedin",
+                  "BackpackerPortal on LinkedIn"
+                )}
                 className="text-slate-400 transition-colors hover:text-white"
                 href="https://linkedin.com/company/backpackerportal"
                 rel="noopener noreferrer"
@@ -88,7 +100,7 @@ const Footer: React.FC = () => {
                   to="/marketplace/listings"
                 >
                   <ShoppingBag className="h-4 w-4" />
-                  {t("navigation.listings", "Tržiště")}
+                  {t("navigation.listings", "Marketplace")}
                 </Link>
               </li>
               {canAccessCommunity(currentUser) && (

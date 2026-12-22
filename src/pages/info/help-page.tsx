@@ -45,7 +45,10 @@ const HelpPage: React.FC = () => {
         id: "vehicles",
         icon: <Car className="h-6 w-6" />,
         title: t("help.categories.vehicles.title"),
-        description: t("help.categories.vehicles.description"),
+        description: t(
+          "help.categories.vehicles.buySellDescription",
+          "Buying and selling vehicles"
+        ),
       },
       {
         id: "community",
@@ -93,18 +96,16 @@ const HelpPage: React.FC = () => {
       },
       {
         category: "vehicles",
-        question: t("help.faq.vehicleRental.question"),
-        answer: t("help.faq.vehicleRental.answer"),
-      },
-      {
-        category: "vehicles",
         question: t("help.faq.vehiclePurchase.question"),
         answer: t("help.faq.vehiclePurchase.answer"),
       },
       {
         category: "community",
         question: t("help.faq.communityJoin.question"),
-        answer: t("help.faq.communityJoin.answer"),
+        answer: t(
+          "help.faq.communityJoin.memberAnswer",
+          "Sign up and fill in your profile. The community is a directory of members, and you can send any of them a direct message."
+        ),
       },
       {
         category: "communication",
@@ -119,7 +120,10 @@ const HelpPage: React.FC = () => {
       {
         category: "account",
         question: t("help.faq.passwordChange.question"),
-        answer: t("help.faq.passwordChange.answer"),
+        answer: t(
+          "help.faq.passwordChange.resetAnswer",
+          'Sign out, open Sign in, choose "Forgot password" and follow the link we email you.'
+        ),
       },
     ],
     [t]
@@ -227,7 +231,7 @@ const HelpPage: React.FC = () => {
                 type="button"
               >
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-br from-amber-500 to-amber-600 text-white shadow-sm transition-all group-hover:scale-105">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-br from-amber-600 to-amber-700 text-white shadow-sm transition-all group-hover:scale-105">
                     <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                       {category.icon}
                     </div>
@@ -262,7 +266,7 @@ const HelpPage: React.FC = () => {
                     <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
                       <div className="border-slate-200 border-b p-6">
                         <h2 className="flex items-center gap-3 font-bold text-2xl text-slate-800">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-linear-to-br from-amber-500 to-amber-600 text-white shadow-sm">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-linear-to-br from-amber-600 to-amber-700 text-white shadow-sm">
                             <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                               {category.icon}
                             </div>

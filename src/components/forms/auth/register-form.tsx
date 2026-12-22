@@ -3,6 +3,10 @@ import { Chrome } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "@/utils/i18n-helpers";
 import { useAppForm } from "../form-context";
+import { getAuthErrorMessage } from "./auth-error-messages";
+import { AuthDescription, AuthTitle } from "./auth-heading";
+
+const MIN_PASSWORD_LENGTH = 8;
 
 type RegisterFormProps = {
   onToggleMode: () => void;
@@ -19,6 +23,11 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
   const [error, setError] = useState<string>("");
   const [registrationSuccess, setRegistrationSuccess] = useState(false);
 
+  const createFailed = () =>
+    t("auth.errors.createAccountFailed", "Failed to create account");
+  const googleFailed = () =>
+    t("auth.errors.googleSignInFailed", "Failed to sign in with Google");
+
   const form = useAppForm({
     defaultValues: {
       email: "",
@@ -30,9 +39,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       setError("");
 
       // Validate password length
-      if (value.password.length < 6) {
+      if (value.password.length < MIN_PASSWORD_LENGTH) {
         setError(
-          t("auth.passwordTooShort", "Password must be at least 6 characters")
+          t("auth.passwordMinLength", "Password must be at least 8 characters")
         );
         setLoading(false);
         return;
@@ -53,21 +62,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
         // Check if email verification is required
         if (signUpError) {
-          setError(
-            signUpError.message ||
-              t("auth.errors.createAccountFailed", "Failed to create account")
-          );
+          setError(getAuthErrorMessage(signUpError, t, createFailed()));
           return; // Don't show success if there's an error
         }
 
         setRegistrationSuccess(true);
         // Don't close modal immediately - show verification message
       } catch (err: unknown) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : t("auth.errors.createAccountFailed", "Failed to create account")
-        );
+        setError(getAuthErrorMessage(err, t, createFailed()));
       } finally {
         setLoading(false);
       }
@@ -82,21 +84,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       const { error: signInError } = await signInWithGoogle();
 
       if (signInError) {
-        setError(
-          signInError.message ||
-            t("auth.errors.googleSignInFailed", "Failed to sign in with Google")
-        );
+        setError(getAuthErrorMessage(signInError, t, googleFailed()));
         return; // Don't call onSuccess if there's an error
       }
 
       // Only call onSuccess if sign in was successful
       onSuccess?.();
     } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : t("auth.errors.googleSignInFailed", "Failed to sign in with Google")
-      );
+      setError(getAuthErrorMessage(err, t, googleFailed()));
     } finally {
       setLoading(false);
     }
@@ -123,12 +118,12 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
               />
             </svg>
           </div>
-          <h2 className="font-bold text-2xl text-gray-900">
+          <AuthTitle className="font-bold text-2xl text-gray-900">
             {t("auth.verifyEmailTitle")}
-          </h2>
-          <p className="mt-2 text-gray-600 text-sm">
+          </AuthTitle>
+          <AuthDescription className="mt-2 text-gray-600 text-sm">
             {t("auth.verifyEmailDescription")}
-          </p>
+          </AuthDescription>
         </div>
 
         <div className="rounded-md border border-info-200 bg-info-50 p-4">
@@ -153,14 +148,19 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
-        <h2 className="font-bold text-2xl text-gray-900">{t("auth.signUp")}</h2>
-        <p className="mt-2 text-gray-600 text-sm">
+        <AuthTitle className="font-bold text-2xl text-gray-900">
+          {t("auth.signUp")}
+        </AuthTitle>
+        <AuthDescription className="mt-2 text-gray-600 text-sm">
           {t("auth.signUpDescription")}
-        </p>
+        </AuthDescription>
       </div>
 
       {error && (
-        <div className="rounded-md border border-danger-200 bg-danger-50 p-3">
+        <div
+          className="rounded-md border border-danger-200 bg-danger-50 p-3"
+          role="alert"
+        >
           <p className="text-danger-800 text-sm">{error}</p>
         </div>
       )}
@@ -177,6 +177,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <form.AppField name="email">
           {(field) => (
             <field.TextField
+              autoComplete="email"
               label={t("auth.email")}
               name="email"
               placeholder={t("auth.emailPlaceholder")}
@@ -189,7 +190,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <form.AppField name="password">
           {(field) => (
             <field.TextField
+              autoComplete="new-password"
               label={t("auth.password")}
+              minLength={MIN_PASSWORD_LENGTH}
               name="password"
               placeholder={t("auth.passwordPlaceholder")}
               required
@@ -201,7 +204,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <form.AppField name="confirmPassword">
           {(field) => (
             <field.TextField
+              autoComplete="new-password"
               label={t("auth.confirmPassword")}
+              minLength={MIN_PASSWORD_LENGTH}
               name="confirmPassword"
               placeholder={t("auth.confirmPasswordPlaceholder")}
               required

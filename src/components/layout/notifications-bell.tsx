@@ -1,3 +1,4 @@
+import { Link, useNavigate } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,6 +18,7 @@ type NotificationsBellProps = {
 
 export function NotificationsBell({ className = "" }: NotificationsBellProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { currentUser } = useAuth();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -80,9 +82,46 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
         setOpen(false);
       }
     };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
     document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
+
+  // A notification only carries the transfer, so look up its listing
+  const openNotification = async (n: ListingTransferNotification) => {
+    setOpen(false);
+    const { data } = await supabase
+      .from("listing_transfers")
+      .select("listing_id")
+      .eq("id", n.transfer_id)
+      .maybeSingle();
+
+    if (data?.listing_id) {
+      navigate({
+        to: "/marketplace/listings/$listingId",
+        params: { listingId: data.listing_id },
+      });
+    } else {
+      navigate({ to: "/me/listings" });
+    }
+
+    if (!n.read) {
+      try {
+        await markTransferNotificationAsRead(n.id);
+        await load();
+      } catch {
+        // Stays unread; "Mark all as read" reports failures
+      }
+    }
+  };
 
   const markAllAsRead = async () => {
     if (!currentUser) {
@@ -116,7 +155,6 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
     <div className={`relative ${className}`} ref={bellRef}>
       <button
         aria-expanded={open}
-        aria-haspopup="true"
         aria-label={t("ui.notifications.ariaLabel", "Notifications")}
         className="relative inline-flex items-center rounded p-1.5 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
         onClick={() => setOpen((v) => !v)}
@@ -144,10 +182,9 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
       </button>
 
       {open && (
-        <div
+        <section
           aria-label={t("ui.notifications.list", "Notifications list")}
-          className="absolute top-full right-0 z-50 mt-2 w-80 max-w-[90vw] rounded-md bg-white py-2 shadow-lg ring-1 ring-black ring-opacity-5"
-          role="menu"
+          className="fixed inset-x-2 top-16 z-50 rounded-md bg-white py-2 shadow-lg ring-1 ring-black ring-opacity-5 sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-80"
         >
           <div className="px-4 pt-1 pb-2">
             <div className="flex items-center justify-between">
@@ -168,10 +205,11 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
             {/* Offer Notifications Section */}
             {offerUnreadCount > 0 && (
               <div className="border-gray-200 border-b px-4 py-3">
-                <a
+                <Link
                   className="group flex w-full items-center justify-between text-left transition-colors hover:bg-gray-50"
-                  href="/me/listings?tab=offers"
                   onClick={() => setOpen(false)}
+                  search={{ tab: "offers" } as never}
+                  to="/me/listings"
                 >
                   <div className="flex items-center gap-3">
                     <span className="inline-block h-2 w-2 rounded-full bg-orange-500" />
@@ -202,7 +240,7 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
                       strokeWidth={2}
                     />
                   </svg>
-                </a>
+                </Link>
               </div>
             )}
 
@@ -216,7 +254,7 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
               <button
                 className="flex w-full items-start gap-3 px-4 py-2 text-left hover:bg-gray-50"
                 key={n.id}
-                role="menuitem"
+                onClick={() => openNotification(n)}
                 type="button"
               >
                 <span
@@ -228,7 +266,7 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
                     <span className="font-medium text-gray-900 text-sm">
                       {n.title}
                     </span>
-                    <span className="text-gray-400 text-xs">
+                    <span className="text-gray-500 text-xs">
                       {/* Firestore Timestamp compatible */}
                       {n.created_at
                         ? dayjs(n.created_at).format("DD.MM.YYYY HH:mm")
@@ -240,7 +278,7 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
               </button>
             ))}
           </div>
-        </div>
+        </section>
       )}
     </div>
   );

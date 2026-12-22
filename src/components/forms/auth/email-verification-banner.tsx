@@ -3,6 +3,7 @@ import { Button } from "@ui/button";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isEmailVerified } from "@/utils/user-utils";
+import { getAuthErrorMessage } from "./auth-error-messages";
 
 type EmailVerificationBannerProps = {
   className?: string;
@@ -14,7 +15,10 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<{
+    text: string;
+    ok: boolean;
+  } | null>(null);
 
   // Prevent state updates after unmount (avoids unhandled rejections in tests)
   const isMountedRef = useRef(true);
@@ -35,24 +39,28 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
       return;
     }
     setLoading(true);
-    setMessage("");
+    setMessage(null);
 
     try {
       // Import authService here to avoid circular dependency
       const { authService } = await import("@/services/auth/auth-service");
-      await authService.resendEmailVerification(currentUser.email || "");
+      const { error } = await authService.resendEmailVerification(
+        currentUser.email || ""
+      );
+      if (error) {
+        throw error;
+      }
       if (isMountedRef.current) {
-        setMessage(t("auth.verificationEmailSent"));
+        setMessage({ ok: true, text: t("auth.verificationEmailSent") });
       }
     } catch (error) {
       if (!isMountedRef.current) {
         return;
       }
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : t("auth.verificationEmailError")
-      );
+      setMessage({
+        ok: false,
+        text: getAuthErrorMessage(error, t, t("auth.verificationEmailError")),
+      });
     } finally {
       if (isMountedRef.current) {
         setLoading(false);
@@ -114,15 +122,13 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
           </p>
 
           {message && (
-            <p
-              className={`mt-2 text-sm ${
-                message.includes("sent")
-                  ? "text-success-600"
-                  : "text-danger-600"
+            <output
+              className={`mt-2 block text-sm ${
+                message.ok ? "text-success-800" : "text-danger-700"
               }`}
             >
-              {message}
-            </p>
+              {message.text}
+            </output>
           )}
 
           <div className="mt-3 flex flex-wrap gap-2">

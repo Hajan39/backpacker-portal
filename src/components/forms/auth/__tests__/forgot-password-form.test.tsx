@@ -1,5 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { authService } from '@services/auth/auth-service';
 import ForgotPasswordForm from '../forgot-password-form';
 
 // Mock react-i18next
@@ -110,5 +111,37 @@ describe('ForgotPasswordForm', () => {
     render(<ForgotPasswordForm {...defaultProps} />);
 
     expect(screen.getByPlaceholderText('Enter your email')).toBeInTheDocument();
+  });
+
+  const submitEmail = () => {
+    fireEvent.change(screen.getByLabelText('Email'), {
+      target: { value: 'someone@example.com' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Send Reset Email' }));
+  };
+
+  it('shows an error returned by the auth service', async () => {
+    vi.mocked(authService.sendPasswordResetEmail).mockResolvedValue({
+      error: { message: 'email rate limit exceeded' } as never,
+    });
+    render(<ForgotPasswordForm {...defaultProps} />);
+
+    submitEmail();
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(mockOnSuccess).not.toHaveBeenCalled();
+  });
+
+  it('shows a neutral confirmation with a close button on success', async () => {
+    vi.mocked(authService.sendPasswordResetEmail).mockResolvedValue({
+      error: null,
+    });
+    const onClose = vi.fn();
+    render(<ForgotPasswordForm {...defaultProps} onClose={onClose} />);
+
+    submitEmail();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

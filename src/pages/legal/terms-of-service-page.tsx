@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import { ContentCard } from "@/components/common/content-card";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
+import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
 import { TermsOfServicePageSEO } from "../../components/seo/seo-wrapper";
@@ -103,7 +104,7 @@ const TermsOfServicePage: React.FC = () => {
       title: t("terms.sections.allowed.title", "Allowed activities"),
       content: [
         t("terms.sections.allowed.jobs", "Finding and offering jobs"),
-        t("terms.sections.allowed.vehicles", "Vehicle rental and sale"),
+        t("terms.sections.allowed.vehicleSales", "Buying and selling vehicles"),
         t(
           "terms.sections.allowed.community",
           "Connecting with the traveler community"
@@ -150,8 +151,9 @@ const TermsOfServicePage: React.FC = () => {
           "Inactive accounts may be deactivated"
         ),
         t(
-          "terms.sections.termination.request",
-          "You can request account deletion"
+          "terms.sections.termination.requestByEmail",
+          "You can request account deletion by email to {{email}}",
+          { email: CONTACT_CONFIG.email.privacy }
         ),
         t(
           "terms.sections.termination.data",

@@ -26,7 +26,7 @@ const CookiesPage: React.FC = () => {
 
   const cookieTypes = [
     {
-      icon: <CheckCircle className="h-6 w-6 text-amber-600" />,
+      icon: <CheckCircle className="h-6 w-6 text-amber-700" />,
       title: t("cookies.types.essential.title"),
       description: t("cookies.types.essential.description"),
       examples: [
@@ -329,7 +329,7 @@ const CookiesPage: React.FC = () => {
               </p>
               <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
                 <div className="flex items-start gap-3">
-                  <Info className="mt-0.5 h-5 w-5 text-amber-600" />
+                  <Info className="mt-0.5 h-5 w-5 text-amber-700" />
                   <div>
                     <h4 className="mb-1 font-semibold text-amber-900">
                       {t("cookies.thirdParty.important")}

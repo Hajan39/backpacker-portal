@@ -296,7 +296,7 @@ const PrivacyPolicyPage: React.FC = () => {
                   key={`right-${generateId()}`}
                 >
                   <div className="p-6">
-                    <h3 className="mb-3 font-semibold text-amber-600 text-lg">
+                    <h3 className="mb-3 font-semibold text-amber-700 text-lg">
                       {right.right}
                     </h3>
                     <p className="text-slate-600">{right.description}</p>

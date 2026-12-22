@@ -13,15 +13,15 @@ const buttonVariants = cva(
         primary:
           "bg-primary-600 text-white shadow-md hover:bg-primary-700 hover:shadow-lg",
         secondary:
-          "bg-secondary-600 text-white shadow-md hover:bg-secondary-700 hover:shadow-lg",
+          "bg-secondary-700 text-white shadow-md hover:bg-secondary-800 hover:shadow-lg",
         amber:
-          "bg-amber-600 text-white shadow-md hover:bg-amber-700 hover:shadow-lg",
+          "bg-amber-700 text-white shadow-md hover:bg-amber-800 hover:shadow-lg",
         success:
-          "bg-success-600 text-white shadow-md hover:bg-success-700 hover:shadow-lg",
+          "bg-success-700 text-white shadow-md hover:bg-success-800 hover:shadow-lg",
         error:
           "bg-error-600 text-white shadow-md hover:bg-error-700 hover:shadow-lg",
         warning:
-          "bg-warning-600 text-white shadow-md hover:bg-warning-700 hover:shadow-lg",
+          "bg-warning-700 text-white shadow-md hover:bg-warning-800 hover:shadow-lg",
         destructive:
           "border-2 border-red-500 bg-white text-red-600 hover:bg-red-50",
         outline:

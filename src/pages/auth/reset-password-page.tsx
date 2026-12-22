@@ -4,8 +4,13 @@ import { Button } from "@ui/button";
 import { CheckCircle, Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { getAuthErrorMessage } from "@/components/forms/auth/auth-error-messages";
+import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
 import { supabase } from "@/settings/supabase";
+
+const LINK_TIMEOUT_MS = 5000;
+const MIN_PASSWORD_LENGTH = 8;
 
 const ResetPasswordPage: React.FC = () => {
   const { t } = useTranslation();
@@ -17,6 +22,15 @@ const ResetPasswordPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
+  const [linkExpired, setLinkExpired] = useState(false);
+
+  useEffect(() => {
+    if (sessionReady) {
+      return;
+    }
+    const timeout = setTimeout(() => setLinkExpired(true), LINK_TIMEOUT_MS);
+    return () => clearTimeout(timeout);
+  }, [sessionReady]);
 
   useEffect(() => {
     const { data: listener } = supabase.auth.onAuthStateChange(
@@ -46,9 +60,9 @@ const ResetPasswordPage: React.FC = () => {
     e.preventDefault();
     setError(null);
 
-    if (password.length < 6) {
+    if (password.length < MIN_PASSWORD_LENGTH) {
       setError(
-        t("auth.passwordTooShort", "Password must be at least 6 characters")
+        t("auth.passwordMinLength", "Password must be at least 8 characters")
       );
       return;
     }
@@ -62,7 +76,13 @@ const ResetPasswordPage: React.FC = () => {
     try {
       const { error: updateError } = await authService.updatePassword(password);
       if (updateError) {
-        setError(updateError.message);
+        setError(
+          getAuthErrorMessage(
+            updateError,
+            t,
+            t("auth.passwordResetError", "Failed to reset password")
+          )
+        );
       } else {
         setSuccess(true);
         setTimeout(() => navigate({ to: "/" }), 3000);
@@ -81,9 +101,9 @@ const ResetPasswordPage: React.FC = () => {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
             <CheckCircle className="h-8 w-8 text-green-600" />
           </div>
-          <h2 className="mb-2 font-bold text-2xl text-gray-900">
+          <h1 className="mb-2 font-bold text-2xl text-gray-900">
             {t("auth.passwordResetSuccess", "Password Updated")}
-          </h2>
+          </h1>
           <p className="text-gray-600 text-sm">
             {t(
               "auth.passwordResetSuccessDescription",
@@ -95,14 +115,41 @@ const ResetPasswordPage: React.FC = () => {
     );
   }
 
+  if (!sessionReady && linkExpired) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center px-4">
+        <div className="w-full max-w-md space-y-4 text-center">
+          <h1 className="font-bold text-2xl text-gray-900">
+            {t("auth.resetLinkInvalidTitle", "Link expired or invalid")}
+          </h1>
+          <p className="text-gray-600 text-sm">
+            {t(
+              "auth.resetLinkInvalidDescription",
+              "This password reset link no longer works. Request a new one."
+            )}
+          </p>
+          <Button
+            onClick={() => requestAuth({ mode: "forgot-password" })}
+            variant="amber"
+          >
+            {t("auth.requestNewLink", "Request a new link")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   if (!sessionReady) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="text-center">
-          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-amber-500" />
-          <p className="text-gray-600 text-sm">
+          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-amber-700" />
+          <h1 className="font-bold text-2xl text-gray-900">
+            {t("auth.resetPasswordTitle", "Reset password")}
+          </h1>
+          <output className="mt-2 block text-gray-600 text-sm">
             {t("auth.verifyingResetLink", "Verifying reset link...")}
-          </p>
+          </output>
         </div>
       </div>
     );
@@ -118,11 +165,11 @@ const ResetPasswordPage: React.FC = () => {
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100">
-            <KeyRound className="h-6 w-6 text-amber-600" />
+            <KeyRound className="h-6 w-6 text-amber-700" />
           </div>
-          <h2 className="font-bold text-2xl text-gray-900">
+          <h1 className="font-bold text-2xl text-gray-900">
             {t("auth.setNewPassword", "Set New Password")}
-          </h2>
+          </h1>
           <p className="mt-2 text-gray-600 text-sm">
             {t(
               "auth.setNewPasswordDescription",
@@ -148,15 +195,17 @@ const ResetPasswordPage: React.FC = () => {
             <div className="relative">
               <input
                 autoComplete="new-password"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 pr-10 text-sm focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 pr-10 text-base focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 md:text-sm"
                 id="password"
-                minLength={6}
+                minLength={MIN_PASSWORD_LENGTH}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 type={showPassword ? "text" : "password"}
                 value={password}
               />
               <button
+                aria-label={t("auth.togglePasswordVisibility", "Show password")}
+                aria-pressed={showPassword}
                 className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
                 onClick={() => setShowPassword(!showPassword)}
                 type="button"
@@ -179,9 +228,9 @@ const ResetPasswordPage: React.FC = () => {
             </label>
             <input
               autoComplete="new-password"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="w-full rounded-md border border-gray-300 px-3 py-2 text-base focus:border-amber-600 focus:outline-none focus:ring-1 focus:ring-amber-500 md:text-sm"
               id="confirmPassword"
-              minLength={6}
+              minLength={MIN_PASSWORD_LENGTH}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
               type={showPassword ? "text" : "password"}

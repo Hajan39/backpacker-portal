@@ -26,7 +26,10 @@ const AboutPage: React.FC = () => {
     {
       icon: <Car className="h-8 w-8" />,
       title: t("about.features.vehicles.title"),
-      description: t("about.features.vehicles.description"),
+      description: t(
+        "about.features.vehicles.buySellDescription",
+        "Buy or sell a vehicle for your adventure."
+      ),
     },
     {
       icon: <Users className="h-8 w-8" />,
@@ -36,7 +39,10 @@ const AboutPage: React.FC = () => {
     {
       icon: <Shield className="h-8 w-8" />,
       title: t("about.features.safety.title"),
-      description: t("about.features.safety.description"),
+      description: t(
+        "about.features.safety.sourcesDescription",
+        "Jobs are aggregated from public job feeds and members' postings and are not individually verified."
+      ),
     },
   ];
 
@@ -49,7 +55,10 @@ const AboutPage: React.FC = () => {
     {
       icon: <Target className="h-6 w-6" />,
       title: t("about.values.quality.title"),
-      description: t("about.values.quality.description"),
+      description: t(
+        "about.values.quality.sourcesDescription",
+        "Listings come from public job feeds and our members. We do not verify each one, so check the details before you commit."
+      ),
     },
     {
       icon: <Eye className="h-6 w-6" />,

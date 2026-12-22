@@ -92,7 +92,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
                 <div className="flex-1">
                   <div className="mb-2 flex items-center gap-2">
                     <div className="flex h-5 w-5 items-center justify-center">
-                      <MessageSquare className="h-5 w-5 text-amber-600" />
+                      <MessageSquare className="h-5 w-5 text-amber-700" />
                     </div>
                     <h2 className="font-bold text-slate-800 text-xl">
                       {t("feedback.submitTitle", "Submit Feedback")}

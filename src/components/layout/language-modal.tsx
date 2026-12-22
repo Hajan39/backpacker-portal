@@ -1,7 +1,11 @@
 import { Button } from "@ui/button";
-import { X } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@ui/dialog";
 import type React from "react";
-import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 type LanguageModalProps = {
@@ -9,7 +13,11 @@ type LanguageModalProps = {
   onClose: () => void;
   currentLanguage: string;
   onLanguageChange: (language: string) => void;
+  onCloseAutoFocus?: (event: Event) => void;
 };
+
+/** Every other language covers only part of the interface. */
+const COMPLETE_LANGUAGES = new Set(["en", "cs"]);
 
 type Language = {
   code: string;
@@ -122,114 +130,44 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
   onClose,
   currentLanguage,
   onLanguageChange,
+  onCloseAutoFocus,
 }) => {
   const { t } = useTranslation();
-  const modalRef = useRef<HTMLDivElement>(null);
-
-  // Close modal when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        modalRef.current &&
-        !modalRef.current.contains(event.target as Node)
-      ) {
-        onClose();
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      // Prevent body scroll when modal is open
-      document.body.style.overflow = "hidden";
-    }
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen, onClose]);
-
-  // Close modal on Escape key
-  useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscape);
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [isOpen, onClose]);
-
-  // Calculate number of columns based on number of languages
-  const getColumnsCount = (languageCount: number): number => {
-    if (languageCount <= 4) {
-      return 1;
-    }
-    if (languageCount <= 8) {
-      return 2;
-    }
-    return 3;
-  };
-
-  const columnsCount = getColumnsCount(languages.length);
 
   const handleLanguageSelect = (languageCode: string) => {
     onLanguageChange(languageCode);
     onClose();
   };
 
-  if (!isOpen) {
-    return null;
-  }
-
-  // Get grid class based on columns count
-  const getGridClass = () => {
-    if (columnsCount === 1) {
-      return "grid-cols-1";
-    }
-    if (columnsCount === 2) {
-      return "grid-cols-1 sm:grid-cols-2";
-    }
-    return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
-  };
-
   return (
-    <div className="fixed inset-0 z-100 flex items-center justify-center bg-slate-900/50 p-4">
-      <div
-        aria-labelledby="language-modal-title"
-        aria-modal="true"
-        className="flex w-full max-w-2xl flex-col rounded-2xl bg-white shadow-xl"
-        ref={modalRef}
-        role="dialog"
+    <Dialog
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      open={isOpen}
+    >
+      <DialogContent
+        className="z-100 flex max-h-[calc(100dvh-2rem)] flex-col gap-0 rounded-2xl bg-white p-0 sm:max-w-2xl"
+        onCloseAutoFocus={onCloseAutoFocus}
+        overlayClassName="z-100 bg-slate-900/50"
       >
-        {/* Header */}
-        <div className="flex shrink-0 items-center justify-between p-6 pb-4">
-          <h2
-            className="font-semibold text-gray-900 text-xl"
-            id="language-modal-title"
-          >
+        <div className="shrink-0 p-6 pr-14 pb-4">
+          <DialogTitle className="text-gray-900 text-xl">
             {t("navigation.language", "Language")}
-          </h2>
-          <Button
-            aria-label={t("ui.modal.close", "Close modal")}
-            className="size-11 p-0"
-            onClick={onClose}
-            size="sm"
-            variant="ghost"
-          >
-            <X className="h-4 w-4" />
-          </Button>
+          </DialogTitle>
+          <DialogDescription className="mt-2">
+            {t(
+              "languages.dialogDescription",
+              "Choose the language of the interface."
+            )}
+          </DialogDescription>
         </div>
 
         {/* Language Grid — scrollable */}
-        <div className="max-h-[60dvh] overflow-y-auto px-6">
-          <div className={`grid gap-4 pb-2 ${getGridClass()}`}>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6">
+          <div className="grid grid-cols-1 gap-4 py-1 sm:grid-cols-2 lg:grid-cols-3">
             {languages.map((language) => (
               <button
                 aria-pressed={currentLanguage === language.code}
@@ -242,21 +180,27 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
                 onClick={() => handleLanguageSelect(language.code)}
                 type="button"
               >
-                <span
-                  aria-label={`${language.name} flag`}
-                  className="text-2xl"
-                  role="img"
-                >
+                <span aria-hidden="true" className="text-2xl">
                   {language.flag}
                 </span>
-                <div className="flex-1">
-                  <div className="font-medium text-gray-900">
+                <span className="flex-1">
+                  <span className="block font-medium text-gray-900">
                     {language.nativeName}
-                  </div>
-                  <div className="text-gray-500 text-sm">{language.name}</div>
-                </div>
+                  </span>
+                  <span className="block text-gray-600 text-sm">
+                    {language.name}
+                  </span>
+                  {!COMPLETE_LANGUAGES.has(language.code) && (
+                    <span className="block text-amber-800 text-xs">
+                      {t(
+                        "languages.partiallyTranslated",
+                        "Partially translated"
+                      )}
+                    </span>
+                  )}
+                </span>
                 {currentLanguage === language.code && (
-                  <div className="h-2 w-2 rounded-full bg-primary-500" />
+                  <span className="h-2 w-2 rounded-full bg-primary-500" />
                 )}
               </button>
             ))}
@@ -269,8 +213,8 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
             {t("common.cancel", "Cancel")}
           </Button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 

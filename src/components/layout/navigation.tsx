@@ -22,7 +22,10 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
   const { currentUser } = useAuth();
 
   return (
-    <nav className={`flex items-center gap-1 ${className}`}>
+    <nav
+      aria-label={t("ui.navigation.main", "Main")}
+      className={`flex items-center gap-1 ${className}`}
+    >
       <Link
         activeProps={ACTIVE_PROPS}
         className={LINK_CLASS}
@@ -58,7 +61,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
           inactiveProps={INACTIVE_PROPS}
           to="/community"
         >
-          {t("navigation.community", "Komunita")}
+          {t("navigation.community", "Community")}
         </Link>
       )}
 

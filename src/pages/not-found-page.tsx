@@ -69,12 +69,12 @@ const NotFoundPage: React.FC = () => {
           {/* Error Message */}
           <Card className="slide-in-from-bottom-4 mb-8 animate-in border-2 duration-700 [animation-delay:200ms]">
             <CardHeader>
-              <CardTitle className="text-2xl md:text-3xl">
+              <h1 className="font-semibold text-2xl leading-tight md:text-3xl">
                 {t(
                   "error.404Title",
                   "Oops! You've wandered off the beaten path"
                 )}
-              </CardTitle>
+              </h1>
             </CardHeader>
             <CardContent>
               <p className="mb-6 text-base text-gray-600 md:text-lg">

@@ -149,4 +149,11 @@ describe('LoginForm', () => {
     expect(passwordField).toHaveAttribute('type', 'password');
     expect(passwordField).toHaveAttribute('required');
   });
+
+  it('sets autocomplete hints', () => {
+    render(<LoginForm {...defaultProps} />);
+
+    expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'email');
+    expect(screen.getByLabelText('Password')).toHaveAttribute('autocomplete', 'current-password');
+  });
 });

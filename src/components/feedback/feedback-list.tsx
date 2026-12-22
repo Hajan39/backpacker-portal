@@ -105,18 +105,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
           await feedbackService.downvoteFeedback(feedbackId, currentUser.id);
         }
 
-        // Update local state
+        // Voting toggles, so read the counts back instead of guessing
+        const counts = await feedbackService.getVoteCounts(feedbackId);
         setFeedbacks((prev) =>
-          prev.map((f) => {
-            if (f.id === feedbackId) {
-              return {
-                ...f,
-                upvotes: isUpvote ? (f.upvotes || 0) + 1 : f.upvotes || 0,
-                downvotes: isUpvote ? f.downvotes || 0 : (f.downvotes || 0) + 1,
-              };
-            }
-            return f;
-          })
+          prev.map((f) => (f.id === feedbackId ? { ...f, ...counts } : f))
         );
 
         showSuccess(
@@ -172,46 +164,46 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
   const getPriorityColor = useCallback((priority: FeedbackPriority) => {
     if (priority === "low") {
-      return "text-green-600 bg-green-100";
+      return "text-green-800 bg-green-100";
     }
     if (priority === "medium") {
-      return "text-yellow-600 bg-yellow-100";
+      return "text-yellow-800 bg-yellow-100";
     }
     if (priority === "high") {
-      return "text-orange-600 bg-orange-100";
+      return "text-orange-800 bg-orange-100";
     }
     if (priority === "critical") {
-      return "text-red-600 bg-red-100";
+      return "text-red-800 bg-red-100";
     }
-    return "text-gray-600 bg-gray-100";
+    return "text-gray-800 bg-gray-100";
   }, []);
 
   const getStatusColor = useCallback((status: FeedbackStatus) => {
     if (status === "submitted") {
-      return "text-blue-600 bg-blue-100";
+      return "text-blue-800 bg-blue-100";
     }
     if (status === "under-review") {
-      return "text-purple-600 bg-purple-100";
+      return "text-purple-800 bg-purple-100";
     }
     if (status === "planned") {
-      return "text-indigo-600 bg-indigo-100";
+      return "text-indigo-800 bg-indigo-100";
     }
     if (status === "in-progress") {
-      return "text-orange-600 bg-orange-100";
+      return "text-orange-800 bg-orange-100";
     }
     if (status === "testing") {
-      return "text-yellow-600 bg-yellow-100";
+      return "text-yellow-800 bg-yellow-100";
     }
     if (status === "completed") {
-      return "text-green-600 bg-green-100";
+      return "text-green-800 bg-green-100";
     }
     if (status === "rejected") {
-      return "text-red-600 bg-red-100";
+      return "text-red-800 bg-red-100";
     }
     if (status === "duplicate") {
-      return "text-gray-600 bg-gray-100";
+      return "text-gray-800 bg-gray-100";
     }
-    return "text-gray-600 bg-gray-100";
+    return "text-gray-800 bg-gray-100";
   }, []);
 
   const getStatusLabel = useCallback(
@@ -335,17 +327,9 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
           </div>
         ) : (
           feedbacks.map((feedback) => (
-            <button
-              className="w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-6 text-left transition-shadow hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            <div
+              className="relative w-full rounded-lg border border-gray-200 bg-white p-6 text-left transition-shadow focus-within:ring-2 focus-within:ring-blue-500 hover:shadow-md"
               key={feedback.id}
-              onClick={() => onFeedbackClick?.(feedback)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onFeedbackClick?.(feedback);
-                }
-              }}
-              type="button"
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -367,7 +351,13 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                   </div>
 
                   <h3 className="mb-2 font-semibold text-gray-900 text-lg">
-                    {feedback.title}
+                    <button
+                      className="cursor-pointer text-left after:absolute after:inset-0 focus:outline-none"
+                      onClick={() => onFeedbackClick?.(feedback)}
+                      type="button"
+                    >
+                      {feedback.title}
+                    </button>
                   </h3>
 
                   <p className="mb-3 line-clamp-2 text-gray-600">
@@ -416,13 +406,11 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                 </div>
 
                 {/* Voting */}
-                <div className="ml-4 flex flex-col items-center gap-2">
+                <div className="relative z-10 ml-4 flex flex-col items-center gap-2">
                   <button
+                    aria-label={`${t("feedback.upvote", "Upvote")} (${feedback.upvotes || 0})`}
                     className="flex flex-col items-center rounded-lg p-2 transition-colors hover:bg-gray-100"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleVote(feedback.id, true);
-                    }}
+                    onClick={() => handleVote(feedback.id, true)}
                     type="button"
                   >
                     <ThumbsUp className="h-5 w-5 text-gray-600" />
@@ -431,11 +419,9 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                     </span>
                   </button>
                   <button
+                    aria-label={`${t("feedback.downvote", "Downvote")} (${feedback.downvotes || 0})`}
                     className="flex flex-col items-center rounded-lg p-2 transition-colors hover:bg-gray-100"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleVote(feedback.id, false);
-                    }}
+                    onClick={() => handleVote(feedback.id, false)}
                     type="button"
                   >
                     <ThumbsDown className="h-5 w-5 text-gray-600" />
@@ -445,7 +431,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                   </button>
                 </div>
               </div>
-            </button>
+            </div>
           ))
         )}
       </div>

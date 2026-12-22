@@ -1,0 +1,51 @@
+type Translate = (key: string, fallback: string) => string;
+
+type AuthErrorLike = { code?: string; message?: string } | null | undefined;
+
+const KNOWN_ERRORS = [
+  {
+    codes: ["invalid_credentials"],
+    pattern: /invalid login credentials/i,
+    key: "auth.errors.invalidCredentials",
+    fallback: "Incorrect email or password.",
+  },
+  {
+    codes: ["email_not_confirmed"],
+    pattern: /email not confirmed/i,
+    key: "auth.errors.emailNotConfirmed",
+    fallback: "Please confirm your email address before signing in.",
+  },
+  {
+    codes: ["user_already_exists", "email_exists"],
+    pattern: /already (been )?registered/i,
+    key: "auth.errors.userAlreadyRegistered",
+    fallback: "An account with this email already exists.",
+  },
+  {
+    codes: ["over_request_rate_limit", "over_email_send_rate_limit"],
+    pattern: /rate limit|only request this after|too many requests/i,
+    key: "auth.errors.rateLimit",
+    fallback: "Too many requests. Please wait a moment and try again.",
+  },
+  {
+    codes: ["weak_password"],
+    pattern: /password should|weak password/i,
+    key: "auth.errors.weakPassword",
+    fallback: "This password is too weak. Use at least 8 characters.",
+  },
+] as const;
+
+/** Translated message for a Supabase auth error, or `fallback` if unknown. */
+export function getAuthErrorMessage(
+  error: unknown,
+  t: Translate,
+  fallback: string
+): string {
+  const { code, message } = (error as AuthErrorLike) ?? {};
+  const known = KNOWN_ERRORS.find(
+    (entry) =>
+      (entry.codes as readonly string[]).includes(code ?? "") ||
+      entry.pattern.test(message ?? "")
+  );
+  return known ? t(known.key, known.fallback) : fallback;
+}

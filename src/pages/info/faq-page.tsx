@@ -65,7 +65,10 @@ const FAQPage: React.FC = () => {
     {
       id: "safety",
       question: t("faq.general.safety"),
-      answer: t("faq.general.safetyAnswer"),
+      answer: t(
+        "faq.general.securityAnswer",
+        "Sign-in is handled by Supabase Auth, data is sent over encrypted connections, and you control your cookie consent."
+      ),
       category: "general",
     },
     {
@@ -95,7 +98,10 @@ const FAQPage: React.FC = () => {
     {
       id: "tech-stack",
       question: t("faq.technical.techStack"),
-      answer: t("faq.technical.techStackAnswer"),
+      answer: t(
+        "faq.technical.stackAnswer",
+        "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS and Vite."
+      ),
       category: "technical",
     },
   ];
@@ -241,41 +247,41 @@ const FAQPage: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "completed":
-        return "text-green-500 bg-green-100";
+        return "text-green-800 bg-green-100";
       case "in-progress":
-        return "text-blue-500 bg-blue-100";
+        return "text-blue-800 bg-blue-100";
       case "planned":
-        return "text-yellow-500 bg-yellow-100";
+        return "text-yellow-800 bg-yellow-100";
       default:
-        return "text-gray-500 bg-gray-100";
+        return "text-gray-800 bg-gray-100";
     }
   };
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case "high":
-        return "text-red-500 bg-red-100";
+        return "text-red-800 bg-red-100";
       case "medium":
-        return "text-yellow-500 bg-yellow-100";
+        return "text-yellow-800 bg-yellow-100";
       case "low":
-        return "text-green-500 bg-green-100";
+        return "text-green-800 bg-green-100";
       default:
-        return "text-gray-500 bg-gray-100";
+        return "text-gray-800 bg-gray-100";
     }
   };
 
   const getTypeColor = (type: string) => {
     switch (type) {
       case "feature":
-        return "text-blue-500 bg-blue-100";
+        return "text-blue-800 bg-blue-100";
       case "improvement":
-        return "text-green-500 bg-green-100";
+        return "text-green-800 bg-green-100";
       case "bugfix":
-        return "text-red-500 bg-red-100";
+        return "text-red-800 bg-red-100";
       case "breaking":
-        return "text-purple-500 bg-purple-100";
+        return "text-purple-800 bg-purple-100";
       default:
-        return "text-gray-500 bg-gray-100";
+        return "text-gray-800 bg-gray-100";
     }
   };
 
@@ -286,7 +292,7 @@ const FAQPage: React.FC = () => {
           {/* Header */}
           <div className="mb-12 text-center">
             <h1 className="mb-4 font-bold text-4xl text-gray-900 md:text-5xl">
-              {t("faq.page.title")}
+              {t("faq.page.heading", "FAQ")}
             </h1>
             <p className="mx-auto max-w-3xl text-gray-600 text-xl">
               {t("faq.page.subtitle")}
