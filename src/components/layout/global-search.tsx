@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "@tanstack/react-router";
 import { BookOpen, Briefcase, Package, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,6 +6,7 @@ import {
   globalSearch,
   type SearchResult,
 } from "@/services/search/search-service";
+import { jobSearchHref } from "@/utils/job-search";
 
 const TYPE_ICON = {
   listing: Package,
@@ -15,7 +16,7 @@ const TYPE_ICON = {
 
 export function GlobalSearch({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
@@ -72,11 +73,13 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
 
-  const handleSelect = (result: SearchResult) => {
+  const goTo = (url: string) => {
     setOpen(false);
     setQuery("");
-    navigate({ to: result.url as never });
+    router.history.push(url);
   };
+
+  const searchAllJobs = () => goTo(jobSearchHref({ q: query.trim() }));
 
   const handleClear = () => {
     setQuery("");
@@ -94,6 +97,11 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
           className="h-9 w-full rounded-md border border-gray-200 bg-white py-1 pr-8 pl-9 text-sm placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && query.trim()) {
+              searchAllJobs();
+            }
+          }}
           placeholder={placeholder}
           ref={inputRef}
           type="search"
@@ -131,7 +139,7 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
                   <li key={`${result.type}-${result.id}`}>
                     <button
                       className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-gray-50"
-                      onClick={() => handleSelect(result)}
+                      onClick={() => goTo(result.url)}
                       type="button"
                     >
                       <Icon className="h-4 w-4 shrink-0 text-gray-400" />
@@ -153,6 +161,17 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
                 );
               })}
             </ul>
+          )}
+          {!loading && (
+            <button
+              className="w-full border-gray-100 border-t px-4 py-3 text-left font-medium text-primary-800 text-sm hover:bg-gray-50"
+              onClick={searchAllJobs}
+              type="button"
+            >
+              {t("search.allJobs", "All jobs matching “{{q}}”", {
+                q: query.trim(),
+              })}
+            </button>
           )}
         </div>
       )}

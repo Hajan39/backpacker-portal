@@ -414,6 +414,23 @@ body {
 /* App shell: height of the mobile bottom navigation (without safe area) */
 :root {
   --bottom-nav-height: 3.75rem;
+  /* Extra room taken by a page's own bottom bar (the job "Apply" bar). */
+  --apply-bar-height: 0px;
+}
+
+@media (max-width: 1023px) {
+  :root:has([data-apply-bar]) {
+    --apply-bar-height: 4.25rem;
+  }
+
+  /* Keep the end of the footer reachable above the bar. */
+  :root:has([data-apply-bar]) footer {
+    padding-bottom: calc(
+      var(--bottom-nav-height) +
+      var(--apply-bar-height) +
+      env(safe-area-inset-bottom)
+    );
+  }
 }
 
 /* A page-level breadcrumb row hides any duplicate breadcrumb in the content */

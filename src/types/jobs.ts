@@ -44,4 +44,29 @@ export type JobFilters = {
   duration?: string;
   employment_type?: string;
   title?: string;
+  /** ISO-3166 alpha-2, e.g. "AU". */
+  country?: string;
+  /** A job must have every one of these. */
+  perks?: JobPerk[];
+};
+
+export const JOB_PERKS = [
+  "accommodation",
+  "meals",
+  "no_experience",
+  "seasonal",
+  "working_holiday",
+  "visa_sponsorship",
+  "ski",
+  "summer",
+  "immediate_start",
+] as const;
+
+export type JobPerk = (typeof JOB_PERKS)[number];
+
+/** Number of listed jobs per filter value, from `job_facets()`. */
+export type JobFacets = {
+  country: Record<string, number>;
+  category: Record<string, number>;
+  perk: Record<string, number>;
 };

@@ -26,7 +26,11 @@ export async function globalSearch(query: string): Promise<SearchResult[]> {
     supabase
       .from("jobs")
       .select("id, title, company, location")
-      .or(`title.ilike.%${q}%,company.ilike.%${q}%,description.ilike.%${q}%`)
+      .eq("listed", true)
+      .or(
+        `title.ilike.%${q}%,location.ilike.%${q}%,company.ilike.%${q}%,description.ilike.%${q}%`
+      )
+      .order("created_at", { ascending: false })
       .limit(4),
 
     supabase
@@ -59,7 +63,7 @@ export async function globalSearch(query: string): Promise<SearchResult[]> {
       id: item.id,
       type: "job",
       title: item.title,
-      subtitle: item.company ?? item.location ?? undefined,
+      subtitle: item.company || item.location || undefined,
       url: `/marketplace/jobs/${item.id}`,
     });
   }

@@ -1,122 +1,58 @@
-import { MainPageLayout } from "@components/layouts/main-page-layout";
-import { useAuth } from "@contexts/auth/auth-context";
-import { JobCard } from "@jobs/job-card";
-import { JobsService } from "@services/jobs/jobs-service";
-import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
-import {
-  Briefcase,
-  DollarSign,
-  List,
-  Map as MapIcon,
-  MapPin,
-  Users,
-} from "lucide-react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { List, Map as MapIcon, Plus, SlidersHorizontal, X } from "lucide-react";
 import type React from "react";
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { Fragment, lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@/components/common/empty-state";
-import { FilterInput } from "@/components/common/filter-input";
-import { FilterSelect } from "@/components/common/filter-select";
+import { InfiniteScrollContainer } from "@/components/common/infinite-scroll-container";
+import { Sheet } from "@/components/common/sheet";
+import { EmptyResults } from "@/components/jobs/empty-results";
+import { JobAlertForm } from "@/components/jobs/job-alert-form";
+import { JobCard } from "@/components/jobs/job-card";
+import { JobCardSkeletons } from "@/components/jobs/job-card-skeleton";
 import {
-  InfiniteScrollContainer,
-  InfiniteScrollList,
-} from "@/components/common/infinite-scroll-container";
-import { useActiveFilters } from "@/hooks/use-active-filters";
-import { useDebouncedValue } from "@/hooks/use-debounced-value";
+  DebouncedField,
+  LocationFields,
+  MoreFilters,
+  PerkChips,
+} from "@/components/jobs/job-filters";
+import { categoryLabel } from "@/components/jobs/labels";
+import { SourceCredits } from "@/components/jobs/source-credits";
+import { useAuth } from "@/contexts/auth/auth-context";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
-import { canInteract } from "@/utils/auth-utils";
-import {
-  EMPLOYMENT_TYPES,
-  JOB_CATEGORIES,
-  JOB_DURATIONS,
-} from "@/utils/constants";
+import { useJobFacets } from "@/hooks/use-job-facets";
+import { useJobSearch } from "@/hooks/use-job-search";
+import { cn } from "@/lib/utils";
+import { JobsService } from "@/services/jobs/jobs-service";
+import { countryName } from "@/utils/job-format";
+import { toJobFilters } from "@/utils/job-search";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
-import type { JobFilters } from "../../types/jobs";
 
-const SEARCH_DEBOUNCE_MS = 400;
+const PAGE_SIZE = 20;
+/** The email sign-up follows this many results. */
+const ALERT_AFTER = 10;
 
 const JobsMap = lazy(() =>
   import("@/components/jobs/jobs-map").then((m) => ({ default: m.JobsMap }))
 );
 
-/**
- * Jobs Page with Infinite Scroll using TanStack Query
- *
- * This is an example implementation showing how to use:
- * - useInfiniteQueryPagination hook
- * - InfiniteScrollContainer component
- * - TanStack Query for server state management
- */
-const JobOffersPageInfinite: React.FC = () => {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
+const VIEWS = [
+  { value: "list", Icon: List, key: "jobs.viewList", label: "List" },
+  { value: "map", Icon: MapIcon, key: "jobs.viewMap", label: "Map" },
+] as const;
+
+type View = (typeof VIEWS)[number]["value"];
+
+const JobsPage: React.FC = () => {
+  const { t, i18n } = useTranslation();
   const { currentUser } = useAuth();
+  const { search, update } = useJobSearch();
+  const facetsQuery = useJobFacets();
+  const facets = facetsQuery.data;
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [view, setView] = useState<View>("list");
+  const filters = toJobFilters(search);
 
-  // Search and the main filters live in the URL (?q=&category=&location=) so
-  // results can be shared, bookmarked and survive the back button. `q` is also
-  // the target of the Schema.org SearchAction.
-  const initialParams = useMemo(
-    () =>
-      new URLSearchParams(
-        typeof window === "undefined" ? "" : window.location.search
-      ),
-    []
-  );
-  const initialQuery = initialParams.get("q")?.trim() ?? "";
-
-  const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [appliedQuery, setAppliedQuery] = useState(initialQuery);
-  const [filters, setFilters] = useState<JobFilters>(() => ({
-    category: initialParams.get("category") || undefined,
-    location: initialParams.get("location") || undefined,
-  }));
-  const [showFilters, setShowFilters] = useState(false);
-  const [viewMode, setViewMode] = useState<"list" | "map">("list");
-
-  // Search as you type: apply the query shortly after typing stops instead of
-  // waiting for Enter. Typing in the location filter is debounced the same way
-  // so it doesn't fire one request per keystroke.
-  const debouncedSearch = useDebouncedValue(searchQuery, SEARCH_DEBOUNCE_MS);
-  useEffect(() => {
-    setAppliedQuery(debouncedSearch.trim());
-  }, [debouncedSearch]);
-
-  const debouncedLocation = useDebouncedValue(
-    filters.location,
-    SEARCH_DEBOUNCE_MS
-  );
-  const queryFilters = useMemo<JobFilters>(
-    () => ({
-      ...filters,
-      location: debouncedLocation || undefined,
-      title: appliedQuery || undefined,
-    }),
-    [filters, debouncedLocation, appliedQuery]
-  );
-
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (appliedQuery) {
-      params.set("q", appliedQuery);
-    }
-    if (filters.category) {
-      params.set("category", filters.category);
-    }
-    if (debouncedLocation) {
-      params.set("location", debouncedLocation);
-    }
-    const search = params.toString();
-    const next = `${window.location.pathname}${search ? `?${search}` : ""}`;
-    if (next !== `${window.location.pathname}${window.location.search}`) {
-      window.history.replaceState(window.history.state, "", next);
-    }
-  }, [appliedQuery, filters.category, debouncedLocation]);
-
-  // Check if user can interact with jobs
-  const canInteractWithJobs = canInteract(currentUser);
-
-  // Use infinite query pagination hook
   const {
     data: jobs,
     isLoading,
@@ -124,345 +60,304 @@ const JobOffersPageInfinite: React.FC = () => {
     hasNextPage,
     loadMore,
     isError,
-    error,
+    refetch,
   } = useInfiniteQueryPagination({
     queryKey: ["jobs-infinite"],
     queryFn: ({ offset, limit }) =>
-      JobsService.getAllJobs({ ...queryFilters, offset, limit }),
-    pageSize: 20,
-    filters: queryFilters,
+      JobsService.getAllJobs({ ...filters, offset, limit }),
+    pageSize: PAGE_SIZE,
+    filters,
   });
 
-  // Total number of matches, so the label says "3,412 job offers" rather than
-  // the size of the page that happens to be loaded.
-  const { data: totalCount } = useQuery({
-    queryKey: ["jobs-count", queryFilters],
-    queryFn: () => JobsService.countJobs(queryFilters),
+  const { data: total } = useQuery({
+    queryKey: ["jobs-count", filters],
+    queryFn: () => JobsService.countJobs(filters),
     staleTime: 5 * 60 * 1000,
+    placeholderData: keepPreviousData,
   });
-  const resultsCount = totalCount ?? jobs.length;
+  const count = total ?? (isLoading ? undefined : jobs.length);
+  const formattedCount = count?.toLocaleString(i18n.language);
 
-  const handleSearch = () => {
-    const trimmedQuery = searchQuery.trim();
-    setAppliedQuery(trimmedQuery);
-  };
+  const clearAll = () =>
+    update({
+      q: undefined,
+      category: undefined,
+      location: undefined,
+      country: undefined,
+      perks: undefined,
+      duration: undefined,
+    });
 
-  const handleCreateJob = () => {
-    if (!canInteractWithJobs) {
-      navigate({ to: "/" });
-      return;
-    }
-    navigate({ to: "/me/jobs/create" });
-  };
+  // Filters that are only visible inside the sheet on phones.
+  const hidden = [
+    search.country && {
+      key: "country",
+      label: countryName(search.country, i18n.language),
+      remove: () => update({ country: undefined }),
+    },
+    search.location && {
+      key: "location",
+      label: search.location,
+      remove: () => update({ location: undefined }),
+    },
+    search.category && {
+      key: "category",
+      label: categoryLabel(t, search.category),
+      remove: () => update({ category: undefined }),
+    },
+    search.duration && {
+      key: "duration",
+      label: t(`jobs.durations.${search.duration}`, search.duration),
+      remove: () => update({ duration: undefined }),
+    },
+  ].filter((item) => !!item);
+  const hasFilters = Object.keys(search).length > 0;
 
-  const hasActiveFilters =
-    Object.values(filters).some(Boolean) || searchQuery.trim();
-
-  const clearFilters = () => {
-    setFilters({});
-    setSearchQuery("");
-    setAppliedQuery("");
-  };
-
-  const durationLabels: Record<string, string> = useMemo(
-    () =>
-      Object.fromEntries(
-        JOB_DURATIONS.map((d) => [
-          d.value,
-          t(`jobs.durations.${d.value}`, d.label),
-        ])
-      ),
-    [t]
-  );
-
-  const employmentTypeLabels: Record<string, string> = useMemo(
-    () =>
-      Object.fromEntries(
-        EMPLOYMENT_TYPES.map((e) => [
-          e.value,
-          t(`jobs.employmentTypes.${e.value}`, e.label),
-        ])
-      ),
-    [t]
-  );
-
-  // Create active filters array for display
-  const activeFilters = useActiveFilters(
-    useMemo(
-      () => [
-        {
-          label: t("common.search.label", "Search"),
-          value: appliedQuery,
-          onRemove: () => {
-            setSearchQuery("");
-            setAppliedQuery("");
-          },
-        },
-        {
-          label: t("jobs.filters.location", "Location"),
-          value: filters.location,
-          onRemove: () =>
-            setFilters((prev) => {
-              const { location: _location, ...rest } = prev;
-              return rest;
-            }),
-        },
-        {
-          label: t("jobs.filters.category", "Category"),
-          value: filters.category
-            ? t(`jobs.categories.${filters.category}`, filters.category)
-            : undefined,
-          onRemove: () =>
-            setFilters((prev) => {
-              const { category: _category, ...rest } = prev;
-              return rest;
-            }),
-        },
-        {
-          label: t("jobs.filters.duration", "Duration"),
-          value: filters.duration
-            ? (durationLabels[filters.duration] ?? filters.duration)
-            : undefined,
-          onRemove: () =>
-            setFilters((prev) => {
-              const { duration: _duration, ...rest } = prev;
-              return rest;
-            }),
-        },
-        {
-          label: t("jobs.filters.employmentType", "Employment type"),
-          value: filters.employment_type
-            ? (employmentTypeLabels[filters.employment_type] ??
-              filters.employment_type)
-            : undefined,
-          onRemove: () =>
-            setFilters((prev) => {
-              const { employment_type: _employmentType, ...rest } = prev;
-              return rest;
-            }),
-        },
-      ],
-      [filters, appliedQuery, t, durationLabels, employmentTypeLabels]
-    )
-  );
-
-  // Filter content for MainPageLayout
-  const filtersContent = (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <FilterInput
-        id="location-filter"
-        label={t("jobs.filters.location", "Location")}
-        onChange={(value) =>
-          setFilters((prev) => ({
-            ...prev,
-            location: value,
-          }))
-        }
-        placeholder={t("jobs.filters.locationPlaceholder", "e.g. Sydney")}
-        value={filters.location || ""}
-      />
-
-      <FilterSelect
-        id="category-filter"
-        label={t("jobs.filters.category", "Category")}
-        onChange={(value) =>
-          setFilters((prev) => ({
-            ...prev,
-            category: value,
-          }))
-        }
-        options={JOB_CATEGORIES.map((c) => ({
-          value: c.value,
-          label: t(`jobs.categories.${c.value}`, c.label),
-        }))}
-        value={filters.category || ""}
-      />
-
-      <FilterSelect
-        id="duration-filter"
-        label={t("jobs.filters.duration", "Duration")}
-        onChange={(value) =>
-          setFilters((prev) => ({
-            ...prev,
-            duration: value,
-          }))
-        }
-        options={JOB_DURATIONS.map((d) => ({
-          value: d.value,
-          label: t(`jobs.durations.${d.value}`, d.label),
-        }))}
-        value={filters.duration || ""}
-      />
-
-      <FilterSelect
-        id="employment-type-filter"
-        label={t("jobs.filters.employmentType", "Employment type")}
-        onChange={(value) =>
-          setFilters((prev) => ({
-            ...prev,
-            employment_type: value,
-          }))
-        }
-        options={EMPLOYMENT_TYPES.map((e) => ({
-          value: e.value,
-          label: t(`jobs.employmentTypes.${e.value}`, e.label),
-        }))}
-        value={filters.employment_type || ""}
-      />
-    </div>
-  );
-
-  const createButton = currentUser
-    ? {
-        label: t("jobs.createNew", "Add offer"),
-        onClick: handleCreateJob,
-      }
-    : undefined;
+  const fieldProps = { search, update, facets };
+  const chipProps = { ...fieldProps, loading: facetsQuery.isLoading };
+  const showResultsLabel =
+    count === undefined
+      ? t("jobs.browse.showResultsUnknown", "Show jobs")
+      : t("jobs.browse.showResults", "Show {{count}} jobs", { count });
 
   return (
     <JobsPageSEO>
-      <MainPageLayout
-        activeFilters={activeFilters}
-        createButton={createButton}
-        description={t(
-          "marketplace.jobs.description",
-          "Find work while traveling or find workers"
-        )}
-        error={
-          isError
-            ? (error as Error)?.message ||
-              t("common.error", "Something went wrong")
-            : undefined
-        }
-        filtersContent={filtersContent}
-        hasActiveFilters={Boolean(hasActiveFilters)}
-        heroAnimatedIcons={[
-          {
-            Icon: Briefcase,
-            position: "top-10 left-10 md:left-20",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: DollarSign,
-            position: "bottom-10 right-10 md:right-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: MapPin,
-            position: "top-20 right-10 md:right-32",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: Users,
-            position: "bottom-20 left-10 md:left-32",
-            animationClass: "animate-float-slow",
-          },
-        ]}
-        loading={isLoading}
-        onClearFilters={clearFilters}
-        onSearchChange={(value: string) => setSearchQuery(value)}
-        onSearchKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) =>
-          e.key === "Enter" && handleSearch()
-        }
-        onToggleFilters={() => setShowFilters(!showFilters)}
-        resultsAside={
-          <div className="inline-flex overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+      <div className="min-h-screen bg-page-wash pt-4 pb-10 sm:pt-8">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h1 className="font-bold text-2xl text-slate-900 tracking-tight sm:text-3xl">
+              {t("jobs.browse.title", "Jobs for travellers")}
+            </h1>
+            {currentUser && (
+              <Link
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 font-medium text-slate-700 text-sm hover:border-primary-400"
+                to="/me/jobs/create"
+              >
+                <Plus aria-hidden="true" className="size-4" />
+                {t("jobs.createNew", "Add offer")}
+              </Link>
+            )}
+          </div>
+
+          <div className="flex gap-2">
+            <div className="min-w-0 flex-1">
+              <DebouncedField
+                hideLabel
+                label={t("jobs.browse.keyword", "Search jobs")}
+                onCommit={(q) => update({ q })}
+                placeholder={t(
+                  "jobs.browse.keywordPlaceholder",
+                  "Job, company or place"
+                )}
+                search
+                value={search.q ?? ""}
+              />
+            </div>
             <button
-              className={`flex items-center gap-1.5 px-3 py-2.5 font-medium text-sm transition-colors ${
-                viewMode === "list"
-                  ? "bg-primary-600 text-white"
-                  : "text-gray-600 hover:bg-gray-50"
-              }`}
-              onClick={() => setViewMode("list")}
+              aria-haspopup="dialog"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 font-medium text-slate-700 text-sm md:hidden"
+              onClick={() => setSheetOpen(true)}
               type="button"
             >
-              <List className="h-4 w-4" />
-              {t("jobs.viewList", "List")}
+              <SlidersHorizontal aria-hidden="true" className="size-4" />
+              {t("common.filters.title", "Filters")}
+              {hidden.length > 0 && (
+                <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary-900 text-white text-xs">
+                  {hidden.length}
+                </span>
+              )}
             </button>
+          </div>
+
+          <div className="mt-3 hidden grid-cols-3 gap-3 md:grid">
+            <LocationFields {...fieldProps} />
+          </div>
+
+          <div className="mt-2 md:hidden">
+            <PerkChips {...chipProps} scroll />
+          </div>
+          <div className="mt-3 hidden md:block">
+            <PerkChips {...chipProps} />
+            <MoreFilters {...fieldProps} />
+          </div>
+
+          {hidden.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-2 md:hidden">
+              {hidden.map((item) => (
+                <li key={item.key}>
+                  <button
+                    aria-label={t(
+                      "common.filters.removeFilter",
+                      "Remove {{label}} filter",
+                      { label: item.label }
+                    )}
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-200/70 px-3 font-medium text-slate-800 text-sm"
+                    onClick={item.remove}
+                    type="button"
+                  >
+                    {item.label}
+                    <X aria-hidden="true" className="size-4" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-2 mb-3 flex min-h-11 items-center justify-between gap-3">
+            <p aria-live="polite" className="text-slate-600 text-sm">
+              {count !== undefined && (
+                <>
+                  <strong className="font-semibold text-slate-900">
+                    {t("jobs.resultsTotal", "{{formattedCount}} job offers", {
+                      count,
+                      formattedCount: formattedCount ?? "",
+                    })}
+                  </strong>
+                  <span className="hidden sm:inline">
+                    {" · "}
+                    {t("jobs.browse.newest", "newest first")}
+                  </span>
+                </>
+              )}
+              {hasFilters && (
+                <button
+                  className="ml-2 min-h-11 font-medium text-primary-800 underline underline-offset-2"
+                  onClick={clearAll}
+                  type="button"
+                >
+                  {t("common.filters.clearAll", "Clear all")}
+                </button>
+              )}
+            </p>
+            <div className="inline-flex shrink-0 rounded-xl border border-slate-300 bg-white p-0.5">
+              {VIEWS.map(({ value, Icon, key, label }) => (
+                <button
+                  aria-pressed={view === value}
+                  className={cn(
+                    "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 font-medium text-sm",
+                    view === value
+                      ? "bg-primary-900 text-white"
+                      : "text-slate-700 hover:bg-slate-100"
+                  )}
+                  key={value}
+                  onClick={() => setView(value)}
+                  type="button"
+                >
+                  <Icon aria-hidden="true" className="size-4" />
+                  {t(key, label)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {view === "list" && <SourceCredits jobs={jobs} />}
+
+          {view === "map" && (
+            <Suspense
+              fallback={
+                <div className="h-[480px] animate-pulse rounded-xl bg-slate-200" />
+              }
+            >
+              <JobsMap className="mb-8" filters={filters} />
+            </Suspense>
+          )}
+
+          {view === "list" && isError && (
+            <div
+              className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"
+              role="alert"
+            >
+              <p>
+                {t(
+                  "jobs.browse.loadError",
+                  "The jobs could not be loaded. Check your connection."
+                )}
+              </p>
+              <button
+                className="mt-2 min-h-11 font-semibold underline"
+                onClick={() => refetch()}
+                type="button"
+              >
+                {t("common.retry", "Try again")}
+              </button>
+            </div>
+          )}
+
+          {view === "list" && !isError && isLoading && (
+            <div className="space-y-3">
+              <JobCardSkeletons />
+            </div>
+          )}
+
+          {view === "list" && !(isError || isLoading) && jobs.length === 0 && (
+            <EmptyResults onClear={clearAll} search={search} update={update} />
+          )}
+
+          {view === "list" && !isError && jobs.length > 0 && (
+            <InfiniteScrollContainer
+              endMessage={
+                <p className="text-slate-600 text-sm">
+                  {t("jobs.endOfList", "You've seen all available jobs")}
+                </p>
+              }
+              hasMore={hasNextPage}
+              isFetchingNextPage={isFetchingNextPage}
+              onLoadMore={loadMore}
+            >
+              <div className="space-y-3">
+                {jobs.map((job, index) => (
+                  <Fragment key={job.id}>
+                    <JobCard job={job} />
+                    {index === Math.min(ALERT_AFTER, jobs.length) - 1 && (
+                      <JobAlertForm search={search} />
+                    )}
+                  </Fragment>
+                ))}
+              </div>
+            </InfiniteScrollContainer>
+          )}
+        </div>
+      </div>
+
+      <Sheet
+        footer={
+          <div className="flex gap-2">
+            {hasFilters && (
+              <button
+                className="min-h-12 rounded-xl border border-slate-300 px-4 font-medium text-slate-700 text-sm"
+                onClick={clearAll}
+                type="button"
+              >
+                {t("common.filters.clearAll", "Clear all")}
+              </button>
+            )}
             <button
-              className={`flex items-center gap-1.5 border-gray-200 border-l px-3 py-1.5 font-medium text-sm transition-colors ${
-                viewMode === "map"
-                  ? "bg-primary-600 text-white"
-                  : "text-gray-600 hover:bg-gray-50"
-              }`}
-              onClick={() => setViewMode("map")}
+              className="min-h-12 flex-1 rounded-xl bg-primary-900 px-4 font-semibold text-white"
+              onClick={() => setSheetOpen(false)}
               type="button"
             >
-              <MapIcon className="h-4 w-4" />
-              {t("jobs.viewMap", "Map")}
+              {showResultsLabel}
             </button>
           </div>
         }
-        resultsCount={resultsCount}
-        resultsLabel={t("jobs.resultsTotal", "{{formattedCount}} job offers", {
-          count: resultsCount,
-          formattedCount: resultsCount.toLocaleString(),
-        })}
-        searchPlaceholder={t("jobs.search.placeholder", "Search jobs...")}
-        searchQuery={searchQuery}
-        showFilters={showFilters}
-        title={t("jobs.title", "Job offers")}
-        useHeroMode={true}
-        usePageLayout={false}
+        onOpenChange={setSheetOpen}
+        open={sheetOpen}
+        side="bottom"
+        title={t("common.filters.title", "Filters")}
       >
-        {viewMode === "map" ? (
-          <Suspense
-            fallback={
-              <div
-                className="flex items-center justify-center rounded-xl bg-gray-100"
-                style={{ minHeight: 480 }}
-              >
-                <p className="text-gray-500">Loading map…</p>
-              </div>
-            }
-          >
-            <JobsMap className="mb-8" filters={queryFilters} />
-          </Suspense>
-        ) : (
-          <InfiniteScrollContainer
-            endMessage={
-              <div className="text-center text-gray-500 text-sm">
-                {t("jobs.endOfList", "You've seen all available jobs")}
-              </div>
-            }
-            hasMore={hasNextPage}
-            isEmpty={jobs.length === 0}
-            isFetchingNextPage={isFetchingNextPage}
-            isLoading={isLoading}
-            onLoadMore={loadMore}
-          >
-            {jobs.length > 0 ? (
-              <InfiniteScrollList>
-                {jobs.map((job) => (
-                  <JobCard job={job} key={job.id} />
-                ))}
-              </InfiniteScrollList>
-            ) : (
-              <EmptyState
-                action={
-                  currentUser
-                    ? {
-                        label: t(
-                          "jobs.createFirst",
-                          "Create the first job offer"
-                        ),
-                        onClick: handleCreateJob,
-                      }
-                    : undefined
-                }
-                description={t(
-                  "jobs.noResults.description",
-                  "Try adjusting your filters or check back later"
-                )}
-                icon={Briefcase}
-                title={t("jobs.noResults.title", "No job offers found")}
-              />
-            )}
-          </InfiniteScrollContainer>
-        )}
-      </MainPageLayout>
+        <div className="space-y-4">
+          <LocationFields {...fieldProps} />
+          <div>
+            <p className="mb-1 font-medium text-slate-700 text-sm">
+              {t("jobs.browse.perks", "Perks")}
+            </p>
+            <PerkChips {...chipProps} />
+          </div>
+          <MoreFilters {...fieldProps} />
+        </div>
+      </Sheet>
     </JobsPageSEO>
   );
 };
 
-export default JobOffersPageInfinite;
+export default JobsPage;

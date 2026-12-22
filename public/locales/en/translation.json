@@ -688,7 +688,7 @@
       "title": "About Us"
     },
     "company": {
-      "description": "Your gateway to jobs, vehicles, and community of travelers around the world.",
+      "description": "Seasonal and working-holiday jobs for travellers.",
       "title": "BackpackerPortal"
     },
     "copyright": "All rights reserved.",
@@ -708,7 +708,9 @@
       "facebook": "BackpackerPortal on Facebook",
       "linkedin": "BackpackerPortal on LinkedIn"
     },
-    "operator": "Operated by {{name}}, company ID {{id}}, {{address}}."
+    "operator": "Operated by {{name}}, company ID {{id}}, {{address}}.",
+    "popular": "Popular job searches",
+    "jobsWith": "Jobs: {{what}}"
   },
   "gdpr": {
     "consent": {
@@ -915,7 +917,7 @@
     "finalCta": {
       "action": "Create a free account",
       "heading": "Found something you like?",
-      "text": "Create a free account to save jobs and come back to them later."
+      "text": "Create a free account to keep your saved jobs on all your devices."
     },
     "hero": {
       "headline": "Find work",
@@ -924,7 +926,10 @@
       "searchButton": "Search jobs",
       "searchLabel": "Search jobs",
       "searchPlaceholder": "Job title, city or country",
-      "tagline": "Seasonal, working-holiday and remote jobs from around the world, in one place."
+      "tagline": "Seasonal, working-holiday and remote jobs from around the world, in one place.",
+      "subline": "Seasonal and working-holiday jobs in New Zealand, the US, Canada, Australia, the UK and more.",
+      "keywordPlaceholder": "Job, company or place",
+      "shortcuts": "Quick searches"
     },
     "latest": {
       "seeAll": "See all jobs",
@@ -958,6 +963,28 @@
       },
       "jobs": {
         "label": "Travel jobs"
+      }
+    },
+    "guides": {
+      "title": "Working holiday guides",
+      "text": "Read about visas and seasonal work before you go.",
+      "all": "All guides"
+    },
+    "how": {
+      "title": "How it",
+      "titleAccent": "works",
+      "who": "Backpacker Portal is run by {{name}} (company ID {{id}}), Czech Republic.",
+      "search": {
+        "title": "Search",
+        "text": "Filter by country, category and what the job offers. Free, no account needed."
+      },
+      "open": {
+        "title": "Open the original posting",
+        "text": "Most jobs are collected from other job sites. We link to where each one was published."
+      },
+      "apply": {
+        "title": "Apply directly",
+        "text": "You apply on that site, to the employer or recruiter. Jobs posted by members need a free account."
       }
     }
   },
@@ -1082,7 +1109,8 @@
     "description": {
       "title": "About the job",
       "empty": "No description was provided.",
-      "sourceNote": "This is a summary. The full description and application form are on {{host}}."
+      "sourceNote": "This is a summary. The full description and application form are on {{host}}.",
+      "full": "Full description on the original posting"
     },
     "details": {
       "duration": "Duration",
@@ -1207,7 +1235,8 @@
     "noJobsFound": "No jobs found",
     "noResults": {
       "description": "Try adjusting your filters or check back later",
-      "title": "No job offers found"
+      "title": "No job offers found",
+      "remove": "Remove “{{label}}”"
     },
     "notFound": "Job not found",
     "notFoundDescription": "The offer may no longer exist or has been deleted",
@@ -1263,6 +1292,86 @@
     },
     "application": {
       "sent": "Your application has been sent."
+    },
+    "perks": {
+      "accommodation": "Accommodation included",
+      "meals": "Meals included",
+      "no_experience": "No experience",
+      "seasonal": "Seasonal",
+      "working_holiday": "Working holiday",
+      "visa_sponsorship": "Visa sponsorship",
+      "ski": "Ski & winter",
+      "summer": "Summer",
+      "immediate_start": "Starts now"
+    },
+    "pay": {
+      "fromYearly": "Calculated from {{amount}} a year (40 hours a week)",
+      "period": {
+        "hour": "hour",
+        "day": "day",
+        "week": "week",
+        "month": "month",
+        "year": "year"
+      }
+    },
+    "card": {
+      "via": "via {{source}}",
+      "remoteOk": "Remote jobs from Remote OK"
+    },
+    "browse": {
+      "title": "Jobs for travellers",
+      "keyword": "Search jobs",
+      "keywordPlaceholder": "Job, company or place",
+      "country": "Country",
+      "anyCountry": "All countries",
+      "city": "City or region",
+      "cityPlaceholder": "e.g. Queenstown",
+      "category": "Category",
+      "anyCategory": "All categories",
+      "perks": "What the job offers",
+      "moreFilters": "More filters",
+      "durationHint": "Only adverts that state a length are shown.",
+      "newest": "newest first",
+      "loadError": "The jobs could not be loaded. Check your connection.",
+      "showResultsUnknown": "Show jobs",
+      "showResults_one": "Show {{count}} job",
+      "showResults_other": "Show {{count}} jobs"
+    },
+    "alert": {
+      "title": "Email me jobs like these",
+      "summary": "Weekly email: new jobs — {{what}}",
+      "summaryAll": "Weekly email: all new jobs",
+      "noDuration": "The contract length filter does not apply to the email.",
+      "email": "Your email",
+      "submit": "Email me",
+      "consent": "By signing up you agree to receive this weekly email. You can unsubscribe at any time.",
+      "privacy": "Privacy policy",
+      "success": "You're subscribed. We email once a week.",
+      "successUnfiltered": "You're subscribed. Filtering isn't available yet, so the weekly email will include all new jobs.",
+      "already": "This address is already subscribed.",
+      "updated": "This address was already subscribed. The weekly email now uses these filters.",
+      "invalid": "Enter a valid email address.",
+      "error": "That didn't work. Please try again."
+    },
+    "detail": {
+      "apply": "Apply",
+      "safety": "Never pay to get a job, and don't send money or copies of your ID before you know who the employer is.",
+      "report": "Report this job",
+      "reportSubject": "Job report",
+      "guide": "Working holiday guide: {{country}}",
+      "more": "More jobs like this"
+    },
+    "saved": {
+      "title": "Saved jobs",
+      "guestNote": "These jobs are saved in this browser only. Sign in to keep them and see them on your other devices.",
+      "signIn": "Sign in to keep them",
+      "gone": "No longer available: {{count}}",
+      "loadError": "Your saved jobs could not be loaded. Please try again.",
+      "empty": "No saved jobs yet. Tap the heart on a job to keep it here.",
+      "listings": "Saved marketplace listings"
+    },
+    "recent": {
+      "title": "Recently viewed"
     }
   },
   "languages": {
@@ -1589,7 +1698,10 @@
       "marketplace": "Marketplace",
       "travel": "Travel",
       "community": "Community",
-      "settings": "Settings"
+      "settings": "Settings",
+      "saved": "Saved",
+      "guides": "Guides",
+      "more": "More"
     }
   },
   "navigation": {
@@ -1623,7 +1735,12 @@
     "travelPlans": "Travel Plans",
     "vehicles": "Vehicles",
     "welcomeGuest": "Welcome to the community!",
-    "favorites": "Favorites"
+    "favorites": "Favorites",
+    "jobsShort": "Jobs",
+    "guides": "Guides",
+    "saved": "Saved",
+    "more": "More",
+    "guestNote": "No account needed to search or save jobs."
   },
   "offline": {
     "draftMessages": "Draft messages (saved locally)",
@@ -2291,8 +2408,12 @@
       "removeTag": "Remove tag"
     },
     "share": {
-      "copied": "Copied!",
-      "share": "Share"
+      "copied": "Link copied",
+      "share": "Share",
+      "failed": "Copy the address bar link"
+    },
+    "sheet": {
+      "close": "Close"
     }
   },
   "user": {
@@ -2638,13 +2759,15 @@
     "placeholder": "Search or jump to…",
     "empty": "No results found.",
     "results": "Results",
-    "open": "Search"
+    "open": "Search",
+    "saved": "Saved jobs",
+    "guides": "Working holiday guides"
   },
   "invite": {
     "title": "Invite friends, grow your crew",
     "subtitle": "Share your link — every traveler who joins helps the whole community.",
     "linkLabel": "Your invite link",
-    "shareText": "Join me on Backpacker Portal — travel jobs, gear & a global community.",
+    "shareText": "Seasonal and working-holiday jobs on Backpacker Portal.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Scout",
@@ -2686,7 +2809,7 @@
     "jobs": "Favorite job offers"
   },
   "search": {
-    "placeholder": "Search jobs, listings, travel logs...",
+    "placeholder": "Search jobs…",
     "searching": "Searching...",
     "noResults": "No results",
     "types": {
@@ -2694,7 +2817,8 @@
       "job": "Job",
       "travelLog": "Travel log"
     },
-    "clear": "Clear search"
+    "clear": "Clear search",
+    "allJobs": "All jobs matching “{{q}}”"
   },
   "reactions": {
     "loginToReact": "Sign in to react"

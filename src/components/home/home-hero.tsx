@@ -1,112 +1,119 @@
+import { useRouter } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import type { FormEvent } from "react";
+import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CountrySelect } from "@/components/jobs/job-filters";
+import { JobsLink } from "@/components/jobs/jobs-link";
+import { perkLabel } from "@/components/jobs/labels";
+import { useJobFacets } from "@/hooks/use-job-facets";
+import type { JobPerk } from "@/types/jobs";
+import { jobSearchHref } from "@/utils/job-search";
 
-type HomeHeroProps = {
-  onSearch: (event: FormEvent<HTMLFormElement>) => void;
-};
-
-// Server-rendered landing pages outside the SPA router, hence plain anchors.
-const POPULAR_LINKS = [
-  {
-    href: "/jobs/in/australia",
-    key: "homepage.countries.australia",
-    label: "Australia",
-  },
-  {
-    href: "/jobs/in/new-zealand",
-    key: "homepage.countries.newZealand",
-    label: "New Zealand",
-  },
-  {
-    href: "/jobs/in/canada",
-    key: "homepage.countries.canada",
-    label: "Canada",
-  },
-  {
-    href: "/jobs/in/united-kingdom",
-    key: "homepage.countries.unitedKingdom",
-    label: "United Kingdom",
-  },
-  {
-    href: "/jobs/category/hospitality",
-    key: "homepage.categories.hospitality",
-    label: "Hospitality",
-  },
-  {
-    href: "/jobs/category/agriculture",
-    key: "homepage.categories.agriculture",
-    label: "Farm work",
-  },
-  {
-    href: "/jobs/category/remote",
-    key: "homepage.categories.remote",
-    label: "Remote",
-  },
+const SHORTCUT_PERKS: JobPerk[] = [
+  "accommodation",
+  "no_experience",
+  "ski",
+  "summer",
+  "working_holiday",
+  "immediate_start",
 ];
 
-export function HomeHero({ onSearch }: HomeHeroProps) {
+const PILL_CLASS =
+  "inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-4 font-medium text-slate-700 text-sm transition-colors hover:border-primary-400 hover:text-primary-900";
+
+/** Keyword + country search and one-tap shortcuts into filtered lists. */
+export function HomeHero() {
   const { t } = useTranslation();
+  const router = useRouter();
+  const { data: facets, isLoading } = useJobFacets();
+  const [country, setCountry] = useState("");
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const q = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+    router.history.push(jobSearchHref({ q, country }));
+  };
+
+  const perks = SHORTCUT_PERKS.filter(
+    (perk) => !facets || (facets.perk[perk] ?? 0) > 0
+  );
 
   return (
-    <section className="mx-auto max-w-5xl px-4 pt-12 pb-8 text-center sm:px-6 sm:pt-20">
-      <h1 className="text-balance font-bold text-4xl text-slate-900 tracking-tight sm:text-5xl lg:text-6xl">
+    <section className="mx-auto max-w-5xl px-4 pt-8 pb-4 text-center sm:px-6 sm:pt-16">
+      <h1 className="text-balance font-bold text-3xl text-slate-900 tracking-tight sm:text-5xl">
         {t("homepage.hero.headline", "Find work")}{" "}
         <span className="font-accent text-primary-700">
           {t("homepage.hero.headlineAccent", "while you travel")}
         </span>
       </h1>
-      <p className="mx-auto mt-4 max-w-2xl text-balance text-base text-slate-600 sm:text-lg">
+      <p className="mx-auto mt-3 max-w-2xl text-balance text-base text-slate-600 sm:text-lg">
         {t(
-          "homepage.hero.tagline",
-          "Seasonal, working-holiday and remote jobs from around the world, in one place."
+          "homepage.hero.subline",
+          "Seasonal and working-holiday jobs in New Zealand, the US, Canada, Australia, the UK and more."
         )}
       </p>
 
       <form
-        className="mx-auto mt-8 flex max-w-2xl flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-lg sm:flex-row sm:items-center"
-        onSubmit={onSearch}
+        className="mx-auto mt-6 flex max-w-3xl flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-lg sm:flex-row sm:items-center"
+        onSubmit={handleSearch}
       >
         <label className="flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-xl px-2 focus-within:ring-2 focus-within:ring-primary-500">
           <Search
             aria-hidden="true"
-            className="h-5 w-5 shrink-0 text-slate-400"
+            className="size-5 shrink-0 text-slate-500"
           />
           <input
             aria-label={t("homepage.hero.searchLabel", "Search jobs")}
-            className="h-12 min-w-0 flex-1 bg-transparent text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            className="h-12 min-w-0 flex-1 bg-transparent text-base text-slate-900 placeholder:text-slate-500 focus:outline-none"
             name="q"
             placeholder={t(
-              "homepage.hero.searchPlaceholder",
-              "Job title, city or country"
+              "homepage.hero.keywordPlaceholder",
+              "Job, company or place"
             )}
             type="search"
           />
         </label>
+        <CountrySelect
+          className="h-12 sm:w-56"
+          facets={facets}
+          onChange={setCountry}
+          value={country}
+        />
         <button
-          className="min-h-12 rounded-xl bg-primary-900 px-6 font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+          className="min-h-12 shrink-0 rounded-xl bg-primary-900 px-6 font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
           type="submit"
         >
           {t("homepage.hero.searchButton", "Search jobs")}
         </button>
       </form>
 
-      <nav
-        aria-label={t("homepage.hero.popular", "Popular:")}
-        className="mt-5 flex flex-wrap items-center justify-center gap-2"
-      >
-        <span className="font-medium text-slate-500 text-sm">
-          {t("homepage.hero.popular", "Popular:")}
-        </span>
-        {POPULAR_LINKS.map((link) => (
-          <a
-            className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white/80 px-4 font-medium text-slate-700 text-sm transition-colors hover:border-primary-300 hover:text-primary-800"
-            href={link.href}
-            key={link.href}
-          >
-            {t(link.key, link.label)}
-          </a>
-        ))}
+      <nav aria-label={t("homepage.hero.shortcuts", "Quick searches")}>
+        <ul className="mt-4 flex min-h-24 flex-wrap content-start items-center justify-center gap-2 sm:min-h-11">
+          {isLoading ? (
+            <li
+              aria-hidden="true"
+              className="h-11 w-full max-w-md animate-pulse rounded-full bg-slate-200"
+            />
+          ) : (
+            <>
+              {perks.map((perk) => (
+                <li key={perk}>
+                  <JobsLink className={PILL_CLASS} search={{ perks: [perk] }}>
+                    {perkLabel(t, perk)}
+                  </JobsLink>
+                </li>
+              ))}
+              <li>
+                <JobsLink
+                  className={PILL_CLASS}
+                  search={{ category: "agriculture" }}
+                >
+                  {t("homepage.categories.agriculture", "Farm work")}
+                </JobsLink>
+              </li>
+            </>
+          )}
+        </ul>
       </nav>
     </section>
   );

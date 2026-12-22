@@ -1,5 +1,5 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouter } from "@tanstack/react-router";
 import {
   BookOpen,
   Briefcase,
@@ -14,6 +14,7 @@ import {
   MessageSquare,
   Bell as NotificationIcon,
   Plus,
+  Search,
   Settings,
   ShoppingBag,
   UserPlus,
@@ -21,6 +22,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { requestAuth } from "@/components/layout/auth-events";
 import {
   CommandDialog,
   CommandEmpty,
@@ -34,6 +36,7 @@ import {
   globalSearch,
   type SearchResult,
 } from "@/services/search/search-service";
+import { jobSearchHref } from "@/utils/job-search";
 
 const RESULT_ICONS: Record<SearchResult["type"], LucideIcon> = {
   job: Briefcase,
@@ -52,6 +55,8 @@ export type CommandActionItem = {
   label: string;
   icon: LucideIcon;
   to?: string;
+  /** A server-rendered page: needs a full page load. */
+  external?: boolean;
   /** Opens the sign-in or sign-up dialog in the header instead of navigating. */
   authAction?: "login" | "register";
   action?: "logout";
@@ -89,6 +94,21 @@ export function getCommandGroups(
           icon: Briefcase,
           to: "/marketplace/jobs",
           keywords: ["work", "employment"],
+        },
+        {
+          id: "saved",
+          label: t("commandPalette.saved", "Saved jobs"),
+          icon: Heart,
+          to: "/saved",
+          keywords: ["saved", "bookmarks", "favorites"],
+        },
+        {
+          id: "guides",
+          label: t("commandPalette.guides", "Working holiday guides"),
+          icon: BookOpen,
+          to: "/guides",
+          external: true,
+          keywords: ["visa"],
         },
         {
           id: "marketplace",
@@ -245,6 +265,7 @@ export function getCommandGroups(
 export function CommandPalette() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const router = useRouter();
   const { currentUser, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -309,18 +330,18 @@ export function CommandPalette() {
       return;
     }
     if (item.authAction) {
-      document
-        .querySelector<HTMLElement>(`[data-auth="${item.authAction}"]`)
-        ?.click();
+      requestAuth({ mode: item.authAction });
     }
-    if (item.to) {
+    if (item.to && item.external) {
+      window.location.assign(item.to);
+    } else if (item.to) {
       navigate({ to: item.to as never });
     }
   };
 
   const goTo = (url: string) => {
     setOpen(false);
-    navigate({ to: url as never });
+    router.history.push(url);
   };
 
   return (
@@ -357,6 +378,22 @@ export function CommandPalette() {
                 </CommandItem>
               );
             })}
+          </CommandGroup>
+        )}
+        {query.trim().length >= 2 && (
+          <CommandGroup heading={t("commandPalette.jobs", "Jobs")}>
+            <CommandItem
+              keywords={[query]}
+              onSelect={() => goTo(jobSearchHref({ q: query.trim() }))}
+              value="search-all-jobs"
+            >
+              <Search className="mr-2 text-muted-foreground" />
+              <span>
+                {t("search.allJobs", "All jobs matching “{{q}}”", {
+                  q: query.trim(),
+                })}
+              </span>
+            </CommandItem>
           </CommandGroup>
         )}
         {groups.map((group, index) => (

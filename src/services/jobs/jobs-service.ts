@@ -8,6 +8,7 @@ import type {
   CreateApplicationData,
   CreateJobData,
   Job,
+  JobFacets,
   JobFilters,
   JobsServiceError,
   UpdateJobData,
@@ -45,6 +46,7 @@ type JobFilterQuery<Q> = {
   ilike(column: string, pattern: string): Q;
   eq(column: string, value: string | boolean): Q;
   or(filters: string): Q;
+  contains(column: string, value: string[]): Q;
 };
 
 /** Shared filter logic for the list query and the count query. */
@@ -52,7 +54,14 @@ function applyJobFilters<Q extends JobFilterQuery<Q>>(
   base: Q,
   filters?: JobFilters
 ): Q {
-  let query = base;
+  // Every public list, count and map query goes through here.
+  let query = base.eq("listed", true);
+  if (filters?.country) {
+    query = query.eq("country", filters.country);
+  }
+  if (filters?.perks?.length) {
+    query = query.contains("perks", filters.perks);
+  }
   if (filters?.category) {
     query = query.ilike("category", `%${filters.category}%`);
   }
@@ -155,6 +164,42 @@ export const JobsService = {
       throw new Error(`Failed to count jobs: ${error.message}`);
     }
     return count ?? 0;
+  },
+
+  /**
+   * Listed jobs per country, category and perk (PUBLIC ACCESS).
+   */
+  async getFacets(): Promise<JobFacets> {
+    const { data, error } = await supabase.rpc("job_facets");
+    if (error) {
+      throw new Error(`Failed to fetch job facets: ${error.message}`);
+    }
+    const facets: JobFacets = { country: {}, category: {}, perk: {} };
+    for (const row of data ?? []) {
+      if (row.facet in facets) {
+        facets[row.facet as keyof JobFacets][row.value] = Number(row.jobs);
+      }
+    }
+    return facets;
+  },
+
+  /**
+   * Listed jobs with the given ids (PUBLIC ACCESS). Ids that are gone or no
+   * longer listed are simply missing from the result.
+   */
+  async getJobsByIds(ids: string[]): Promise<Job[]> {
+    if (ids.length === 0) {
+      return [];
+    }
+    const { data, error } = await supabase
+      .from("jobs")
+      .select("*")
+      .in("id", ids)
+      .eq("listed", true);
+    if (error) {
+      throw new Error(`Failed to fetch jobs: ${error.message}`);
+    }
+    return data as Job[];
   },
 
   /**

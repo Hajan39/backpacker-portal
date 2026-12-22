@@ -1,17 +1,22 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 import type React from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { canAccessCommunity } from "@/utils/auth-utils";
 
-const LINK_CLASS = "rounded-full px-3 py-1.5 text-sm transition-colors lg:px-4";
-const ACTIVE_PROPS = {
-  className: "bg-slate-100 font-semibold text-primary-900",
-};
-const INACTIVE_PROPS = {
-  className:
-    "font-medium text-slate-600 hover:bg-slate-50 hover:text-primary-900",
-};
+const LINK_CLASS = "rounded-full px-3 py-2 text-sm transition-colors lg:px-4";
+const ACTIVE_CLASS = "bg-slate-100 font-semibold text-primary-900";
+const INACTIVE_CLASS =
+  "font-medium text-slate-600 hover:bg-slate-50 hover:text-primary-900";
+const ACTIVE_PROPS = { className: ACTIVE_CLASS };
+const INACTIVE_PROPS = { className: INACTIVE_CLASS };
 
 type NavigationProps = {
   className?: string;
@@ -20,6 +25,20 @@ type NavigationProps = {
 const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+
+  const more = [
+    {
+      to: "/marketplace/listings",
+      label: t("navigation.listings", "Marketplace"),
+    },
+    { to: "/travel", label: t("navigation.travelPlans", "Travel plans") },
+    ...(canAccessCommunity(currentUser)
+      ? [{ to: "/community", label: t("navigation.community", "Community") }]
+      : []),
+  ] as const;
+  const moreActive = more.some(({ to }) => pathname.startsWith(to));
 
   return (
     <nav
@@ -32,44 +51,44 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
         inactiveProps={INACTIVE_PROPS}
         to="/marketplace/jobs"
       >
-        {t("navigation.jobs")}
+        {t("navigation.jobsShort", "Jobs")}
       </Link>
-
-      <Link
-        activeOptions={{ exact: true }}
-        activeProps={ACTIVE_PROPS}
-        className={LINK_CLASS}
-        inactiveProps={INACTIVE_PROPS}
-        to="/marketplace/listings"
-      >
-        {t("navigation.listings", "Listings")}
-      </Link>
-
+      {/* Server-rendered page, outside the app router. */}
+      <a className={`${LINK_CLASS} ${INACTIVE_CLASS}`} href="/guides">
+        {t("navigation.guides", "Guides")}
+      </a>
       <Link
         activeProps={ACTIVE_PROPS}
         className={LINK_CLASS}
         inactiveProps={INACTIVE_PROPS}
-        to="/travel"
+        to="/saved"
       >
-        {t("navigation.travel", "Travel")}
+        {t("navigation.saved", "Saved")}
       </Link>
 
-      {canAccessCommunity(currentUser) && (
-        <Link
-          activeProps={ACTIVE_PROPS}
-          className={LINK_CLASS}
-          inactiveProps={INACTIVE_PROPS}
-          to="/community"
+      <Popover onOpenChange={setOpen} open={open}>
+        <PopoverTrigger
+          className={`${LINK_CLASS} inline-flex items-center gap-1 ${moreActive ? ACTIVE_CLASS : INACTIVE_CLASS}`}
         >
-          {t("navigation.community", "Community")}
-        </Link>
-      )}
-
-      {/* Groups & Stories - připraveno pro budoucí fázi */}
-      {/* 
-      <Link to="/groups">{t('navigation.groups', 'Groups')}</Link>
-      <Link to="/travel-logs">{t('navigation.travel_stories', 'Stories')}</Link>
-      */}
+          {t("navigation.more", "More")}
+          <ChevronDown aria-hidden="true" className="size-4" />
+        </PopoverTrigger>
+        <PopoverContent align="start" className="z-[60] w-52 bg-white p-1">
+          <ul>
+            {more.map(({ to, label }) => (
+              <li key={to}>
+                <Link
+                  className="flex min-h-11 items-center rounded-md px-3 font-medium text-slate-700 text-sm hover:bg-slate-100"
+                  onClick={() => setOpen(false)}
+                  to={to}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </PopoverContent>
+      </Popover>
     </nav>
   );
 };

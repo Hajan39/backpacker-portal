@@ -46,6 +46,7 @@ export function ShareButton({
 }: ShareButtonProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const baseUrl = url ?? window.location.href;
   const campaign = `share_${contentType}`;
@@ -81,8 +82,17 @@ export function ShareButton({
       track("copy_link");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // clipboard not available - ignore
+      setFailed(true);
     }
+  };
+
+  const label = () => {
+    if (copied) {
+      return t("ui.share.copied", "Link copied");
+    }
+    return failed
+      ? t("ui.share.failed", "Copy the address bar link")
+      : t("ui.share.share", "Share");
   };
 
   return (
@@ -94,10 +104,8 @@ export function ShareButton({
       variant={variant}
     >
       {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-      <span className="ml-1.5">
-        {copied
-          ? t("ui.share.copied", "Zkopírováno!")
-          : t("ui.share.share", "Sdílet")}
+      <span aria-live="polite" className="ml-1.5">
+        {label()}
       </span>
     </Button>
   );

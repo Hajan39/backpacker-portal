@@ -42,4 +42,33 @@ describe("subscribeToNewsletter", () => {
     expect(await subscribeToNewsletter("bad")).toBe("error");
     expect(insert).not.toHaveBeenCalled();
   });
+
+  it("sends the chosen filters as strings", async () => {
+    rpc.mockResolvedValue({ data: "subscribed", error: null });
+    await subscribeToNewsletter("a@b.co", "jobs-search", {
+      q: "barista",
+      country: "AU",
+      category: undefined,
+      perks: ["accommodation", "ski"],
+    });
+    expect(rpc).toHaveBeenCalledWith("subscribe_newsletter", {
+      p_email: "a@b.co",
+      p_source: "jobs-search",
+      p_filters: { q: "barista", country: "AU", perks: "accommodation,ski" },
+    });
+  });
+
+  it("falls back to two arguments and says the filters were dropped", async () => {
+    rpc
+      .mockResolvedValueOnce({ data: null, error: { code: "PGRST202" } })
+      .mockResolvedValueOnce({ data: "subscribed", error: null });
+
+    expect(
+      await subscribeToNewsletter("a@b.co", "jobs-search", { country: "AU" })
+    ).toBe("subscribed_unfiltered");
+    expect(rpc).toHaveBeenLastCalledWith("subscribe_newsletter", {
+      p_email: "a@b.co",
+      p_source: "jobs-search",
+    });
+  });
 });

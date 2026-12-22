@@ -14,6 +14,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SplatRouteImport } from './routes/$splat'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as SavedRouteImport } from './routes/saved'
 import { Route as AdminImportsRouteImport } from './routes/admin/imports'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
@@ -98,6 +99,11 @@ const FeedbackRoute = FeedbackRouteImport.update({
 const MarketplaceRoute = MarketplaceRouteImport.update({
   id: '/marketplace',
   path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminImportsRoute = AdminImportsRouteImport.update({
@@ -353,6 +359,7 @@ export interface FileRoutesByFullPath {
   '/$splat': typeof SplatRoute
   '/feedback': typeof FeedbackRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
+  '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRouteWithChildren
   '/faq': typeof FaqLazyRoute
   '/admin/imports': typeof AdminImportsRoute
@@ -404,6 +411,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
   '/$splat': typeof SplatRoute
   '/feedback': typeof FeedbackRoute
+  '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRouteWithChildren
   '/faq': typeof FaqLazyRoute
   '/admin/imports': typeof AdminImportsRoute
@@ -453,6 +461,7 @@ export interface FileRoutesById {
   '/$splat': typeof SplatRoute
   '/feedback': typeof FeedbackRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
+  '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRouteWithChildren
   '/faq': typeof FaqLazyRoute
   '/admin/imports': typeof AdminImportsRoute
@@ -507,6 +516,7 @@ export interface FileRouteTypes {
     | '/$splat'
     | '/feedback'
     | '/marketplace'
+    | '/saved'
     | '/community'
     | '/faq'
     | '/admin/imports'
@@ -558,6 +568,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$splat'
     | '/feedback'
+    | '/saved'
     | '/community'
     | '/faq'
     | '/admin/imports'
@@ -606,6 +617,7 @@ export interface FileRouteTypes {
     | '/$splat'
     | '/feedback'
     | '/marketplace'
+    | '/saved'
     | '/community'
     | '/faq'
     | '/admin/imports'
@@ -659,6 +671,7 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   FeedbackRoute: typeof FeedbackRoute
   MarketplaceRoute: typeof MarketplaceRouteWithChildren
+  SavedRoute: typeof SavedRoute
   CommunityLazyRoute: typeof CommunityLazyRouteWithChildren
   FaqLazyRoute: typeof FaqLazyRoute
   AdminImportsRoute: typeof AdminImportsRoute
@@ -734,6 +747,13 @@ declare module '@tanstack/react-router' {
       path: '/marketplace'
       fullPath: '/marketplace'
       preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/imports': {
@@ -1150,6 +1170,7 @@ const rootRouteChildren: RootRouteChildren = {
   SplatRoute: SplatRoute,
   FeedbackRoute: FeedbackRoute,
   MarketplaceRoute: MarketplaceRouteWithChildren,
+  SavedRoute: SavedRoute,
   CommunityLazyRoute: CommunityLazyRouteWithChildren,
   FaqLazyRoute: FaqLazyRoute,
   AdminImportsRoute: AdminImportsRoute,

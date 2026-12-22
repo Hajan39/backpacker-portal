@@ -111,63 +111,120 @@ beforeEach(() => {
 // getAllJobs
 // =====================================================
 
+/** A query builder that records every call and resolves to `result`. */
+function recorder(result: Record<string, unknown>) {
+  const calls: unknown[][] = [];
+  const builder: any = new Proxy(
+    {},
+    {
+      get(_target, name: string) {
+        if (name === "then") {
+          return (resolve: (value: unknown) => void) => resolve(result);
+        }
+        return (...args: unknown[]) => {
+          calls.push([name, ...args]);
+          return builder;
+        };
+      },
+    }
+  );
+  return { builder, calls };
+}
+
 describe("JobsService.getAllJobs", () => {
   it("fetches all jobs without filters", async () => {
-    mockOrder.mockReturnValueOnce({ data: [mockJob], error: null });
+    const { builder, calls } = recorder({ data: [mockJob], error: null });
+    mockOrder.mockReturnValueOnce(builder);
 
     const result = await JobsService.getAllJobs();
 
     expect(mockFrom).toHaveBeenCalledWith("jobs");
     expect(result).toEqual([mockJob]);
+    expect(calls).toEqual([["eq", "listed", true]]);
   });
 
   it("applies category filter via ilike", async () => {
-    // The chain: select -> order -> ilike -> ...range
-    const mockRangeResult = { data: [mockJob], error: null };
-    const mockIlikeChain: any = {
-      ilike: (): any => mockIlikeChain,
-      eq: (): any => mockIlikeChain,
-      or: (): any => mockIlikeChain,
-      range: vi.fn().mockResolvedValue(mockRangeResult),
-      data: [mockJob],
-      error: null,
-    };
-    mockOrder.mockReturnValueOnce(mockIlikeChain);
+    const { builder, calls } = recorder({ data: [mockJob], error: null });
+    mockOrder.mockReturnValueOnce(builder);
 
-    const result = await JobsService.getAllJobs({
+    await JobsService.getAllJobs({
       category: "agriculture",
       limit: 10,
       offset: 0,
     });
 
-    expect(mockFrom).toHaveBeenCalledWith("jobs");
-    expect(result).toBeDefined();
+    expect(calls).toContainEqual(["ilike", "category", "%agriculture%"]);
+    expect(calls).toContainEqual(["range", 0, 9]);
   });
 
-  it("returns jobs with limit/offset applied", async () => {
-    const mockRangeResult = { data: [mockJob], error: null };
-    const mockChain: any = {
-      ilike: (): any => mockChain,
-      eq: (): any => mockChain,
-      or: (): any => mockChain,
-      range: vi.fn().mockResolvedValue(mockRangeResult),
-    };
-    mockOrder.mockReturnValueOnce(mockChain);
+  it("filters by country and requires every perk", async () => {
+    const { builder, calls } = recorder({ data: [], error: null });
+    mockOrder.mockReturnValueOnce(builder);
 
-    const result = await JobsService.getAllJobs({ limit: 5, offset: 0 });
+    await JobsService.getAllJobs({
+      country: "AU",
+      perks: ["accommodation", "ski"],
+    });
 
-    expect(result).toBeDefined();
+    expect(calls).toContainEqual(["eq", "listed", true]);
+    expect(calls).toContainEqual(["eq", "country", "AU"]);
+    expect(calls).toContainEqual([
+      "contains",
+      "perks",
+      ["accommodation", "ski"],
+    ]);
   });
 
   it("throws on supabase error", async () => {
-    mockOrder.mockReturnValueOnce({
+    const { builder } = recorder({
       data: null,
       error: { message: "DB connection lost" },
     });
+    mockOrder.mockReturnValueOnce(builder);
 
     await expect(JobsService.getAllJobs()).rejects.toThrow(
       "Failed to fetch jobs: DB connection lost"
     );
+  });
+});
+
+describe("JobsService public queries only return listed jobs", () => {
+  it("counts listed jobs with the same filters", async () => {
+    const { builder, calls } = recorder({ count: 7, error: null });
+    mockSelect.mockReturnValueOnce(builder);
+
+    expect(await JobsService.countJobs({ country: "NZ" })).toBe(7);
+    expect(calls).toContainEqual(["eq", "listed", true]);
+    expect(calls).toContainEqual(["eq", "country", "NZ"]);
+  });
+
+  it("maps only listed jobs", async () => {
+    const { builder, calls } = recorder({ data: [], error: null });
+    mockSelect.mockReturnValueOnce(builder);
+
+    await JobsService.getJobsForMap({ perks: ["summer"] });
+
+    expect(calls).toContainEqual(["eq", "listed", true]);
+    expect(calls).toContainEqual(["contains", "perks", ["summer"]]);
+  });
+
+  it("looks saved jobs up among listed jobs", async () => {
+    const { builder, calls } = recorder({ data: [mockJob], error: null });
+    mockSelect.mockReturnValueOnce(builder);
+
+    await JobsService.getJobsByIds(["job-1"]);
+
+    expect(calls).toContainEqual(["in", "id", ["job-1"]]);
+    expect(calls).toContainEqual(["eq", "listed", true]);
+  });
+
+  it("shows the owner all of their jobs", async () => {
+    const { builder, calls } = recorder({ data: [], error: null });
+    mockSelect.mockReturnValueOnce(builder);
+
+    await JobsService.getMyJobs(mockUser);
+
+    expect(calls.map((call) => call[1])).not.toContain("listed");
   });
 });
 

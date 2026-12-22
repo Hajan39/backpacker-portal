@@ -26,36 +26,47 @@ export const FavoritesService = {
     itemId: string
   ): Promise<boolean> {
     // Check if already favorited
-    const { data: existing } = await supabase
+    const { data: existing, error: lookupError } = await supabase
       .from("user_favorites")
       .select("id")
       .eq("user_id", userId)
       .eq("item_type", itemType)
       .eq("item_id", itemId)
       .maybeSingle();
-
-    if (existing) {
-      await supabase.from("user_favorites").delete().eq("id", existing.id);
-      return false; // removed
+    if (lookupError) {
+      throw lookupError;
     }
-    await supabase
-      .from("user_favorites")
-      .insert({ user_id: userId, item_type: itemType, item_id: itemId });
-    return true; // added
+
+    const { error } = existing
+      ? await supabase.from("user_favorites").delete().eq("id", existing.id)
+      : await supabase
+          .from("user_favorites")
+          .insert({ user_id: userId, item_type: itemType, item_id: itemId });
+    if (error) {
+      throw error;
+    }
+    return !existing;
   },
 
-  async isFavorited(
-    userId: string,
-    itemType: "listing" | "job",
-    itemId: string
-  ): Promise<boolean> {
-    const { data } = await supabase
-      .from("user_favorites")
-      .select("id")
-      .eq("user_id", userId)
-      .eq("item_type", itemType)
-      .eq("item_id", itemId)
-      .maybeSingle();
-    return !!data;
+  /** Adds the jobs the user has not saved yet. */
+  async addJobs(userId: string, jobIds: string[]): Promise<void> {
+    const saved = await this.getMyFavorites(userId);
+    const have = new Set(
+      saved.filter((f) => f.item_type === "job").map((f) => f.item_id)
+    );
+    const missing = jobIds.filter((id) => !have.has(id));
+    if (missing.length === 0) {
+      return;
+    }
+    const { error } = await supabase.from("user_favorites").insert(
+      missing.map((id) => ({
+        user_id: userId,
+        item_type: "job" as const,
+        item_id: id,
+      }))
+    );
+    if (error) {
+      throw error;
+    }
   },
 };

@@ -600,14 +600,17 @@ export type Database = {
           author_id: string;
           category: string;
           company: string;
+          country: string | null;
           created_at: string | null;
           description: string;
           duration: string;
           employment_type: string | null;
           id: string;
           latitude: number | null;
+          listed: boolean;
           location: string;
           longitude: number | null;
+          perks: string[];
           salary: number;
           salary_amount: number | null;
           salary_currency: string | null;
@@ -624,14 +627,17 @@ export type Database = {
           author_id: string;
           category: string;
           company: string;
+          country?: string | null;
           created_at?: string | null;
           description: string;
           duration: string;
           employment_type?: string | null;
           id?: string;
           latitude?: number | null;
+          listed?: boolean;
           location: string;
           longitude?: number | null;
+          perks?: string[];
           salary: number;
           salary_amount?: number | null;
           salary_currency?: string | null;
@@ -648,14 +654,17 @@ export type Database = {
           author_id?: string;
           category?: string;
           company?: string;
+          country?: string | null;
           created_at?: string | null;
           description?: string;
           duration?: string;
           employment_type?: string | null;
           id?: string;
           latitude?: number | null;
+          listed?: boolean;
           location?: string;
           longitude?: number | null;
+          perks?: string[];
           salary?: number;
           salary_amount?: number | null;
           salary_currency?: string | null;
@@ -1561,6 +1570,14 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      job_facets: {
+        Args: never;
+        Returns: { facet: string; value: string; jobs: number }[];
+      };
+      subscribe_newsletter: {
+        Args: { p_email: string; p_source: string; p_filters?: Json };
+        Returns: string;
+      };
       get_referral_count: {
         Args: { uid: string };
         Returns: number;

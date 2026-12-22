@@ -823,7 +823,7 @@
       "title": "O nás"
     },
     "company": {
-      "description": "Vaše brána k práci, vozidlům a komunitě cestovatelů po celém světě.",
+      "description": "Sezónní a working holiday práce pro cestovatele.",
       "title": "BackpackerPortal"
     },
     "copyright": "Všechna práva vyhrazena.",
@@ -843,7 +843,9 @@
       "facebook": "BackpackerPortal na Facebooku",
       "linkedin": "BackpackerPortal na LinkedInu"
     },
-    "operator": "Provozovatel: {{name}}, IČO {{id}}, {{address}}."
+    "operator": "Provozovatel: {{name}}, IČO {{id}}, {{address}}.",
+    "popular": "Oblíbená hledání práce",
+    "jobsWith": "Práce: {{what}}"
   },
   "gdpr": {
     "consent": {
@@ -1080,7 +1082,7 @@
     "finalCta": {
       "action": "Vytvořit účet zdarma",
       "heading": "Zaujala vás nějaká nabídka?",
-      "text": "Založte si účet zdarma, ukládejte si nabídky a vracejte se k nim, kdykoli budete chtít."
+      "text": "S bezplatným účtem budete mít uložené nabídky na všech zařízeních."
     },
     "hero": {
       "headline": "Najděte si práci",
@@ -1089,7 +1091,10 @@
       "searchButton": "Hledat práci",
       "searchLabel": "Hledat práci",
       "searchPlaceholder": "Pozice, město nebo země",
-      "tagline": "Sezónní práce, working holiday i práce na dálku z celého světa na jednom místě."
+      "tagline": "Sezónní práce, working holiday i práce na dálku z celého světa na jednom místě.",
+      "subline": "Sezónní a working holiday práce na Novém Zélandu, v USA, Kanadě, Austrálii, Británii a dalších zemích.",
+      "keywordPlaceholder": "Pozice, firma nebo místo",
+      "shortcuts": "Rychlá hledání"
     },
     "latest": {
       "seeAll": "Zobrazit všechny nabídky",
@@ -1123,6 +1128,28 @@
       },
       "jobs": {
         "label": "pracovních nabídek"
+      }
+    },
+    "guides": {
+      "title": "Průvodci working holiday",
+      "text": "Než vyrazíte, přečtěte si o vízech a sezónní práci.",
+      "all": "Všichni průvodci"
+    },
+    "how": {
+      "title": "Jak to",
+      "titleAccent": "funguje",
+      "who": "Backpacker Portal provozuje {{name}} (IČO {{id}}), Česká republika.",
+      "search": {
+        "title": "Vyhledejte",
+        "text": "Filtrujte podle země, oboru a toho, co práce nabízí. Zdarma a bez účtu."
+      },
+      "open": {
+        "title": "Otevřete původní inzerát",
+        "text": "Většinu nabídek sbíráme z jiných pracovních webů. U každé vedeme odkaz tam, kde vyšla."
+      },
+      "apply": {
+        "title": "Odpovězte přímo",
+        "text": "Odpovídáte na daném webu, zaměstnavateli nebo agentuře. Na nabídky od členů portálu potřebujete bezplatný účet."
       }
     }
   },
@@ -1248,7 +1275,8 @@
     "description": {
       "title": "O nabídce",
       "empty": "Popis nebyl uveden.",
-      "sourceNote": "Toto je shrnutí. Celý popis a formulář pro odpověď najdete na {{host}}."
+      "sourceNote": "Toto je shrnutí. Celý popis a formulář pro odpověď najdete na {{host}}.",
+      "full": "Celý popis v původním inzerátu"
     },
     "details": {
       "duration": "Doba trvání",
@@ -1394,7 +1422,8 @@
     "noMoreResultsDescription": "Dosáhli jste konce aktuálních nabídek práce. Vytvořte upozornění pro oznámení o nových příležitostech.",
     "noResults": {
       "description": "Zkuste upravit filtry nebo se vraťte později",
-      "title": "Nebyly nalezeny žádné pracovní nabídky"
+      "title": "Nebyly nalezeny žádné pracovní nabídky",
+      "remove": "Zrušit „{{label}}“"
     },
     "notFound": "Pracovní nabídka nebyla nalezena",
     "notFoundDescription": "Nabídka práce už nemusí existovat nebo mohla být odstraněna",
@@ -1455,6 +1484,87 @@
     },
     "application": {
       "sent": "Vaše přihláška byla odeslána."
+    },
+    "perks": {
+      "accommodation": "Ubytování v ceně",
+      "meals": "Strava v ceně",
+      "no_experience": "Bez praxe",
+      "seasonal": "Sezónní",
+      "working_holiday": "Working holiday",
+      "visa_sponsorship": "Sponzorství víz",
+      "ski": "Lyže a zima",
+      "summer": "Léto",
+      "immediate_start": "Nástup ihned"
+    },
+    "pay": {
+      "fromYearly": "Přepočteno z {{amount}} za rok (40 hodin týdně)",
+      "period": {
+        "hour": "hod.",
+        "day": "den",
+        "week": "týden",
+        "month": "měsíc",
+        "year": "rok"
+      }
+    },
+    "card": {
+      "via": "zdroj: {{source}}",
+      "remoteOk": "Práce na dálku z Remote OK"
+    },
+    "browse": {
+      "title": "Práce pro cestovatele",
+      "keyword": "Hledat práci",
+      "keywordPlaceholder": "Pozice, firma nebo místo",
+      "country": "Země",
+      "anyCountry": "Všechny země",
+      "city": "Město nebo region",
+      "cityPlaceholder": "např. Queenstown",
+      "category": "Obor",
+      "anyCategory": "Všechny obory",
+      "perks": "Co nabídka nabízí",
+      "moreFilters": "Další filtry",
+      "durationHint": "Zobrazí se jen nabídky, které délku uvádějí.",
+      "newest": "od nejnovějších",
+      "loadError": "Nabídky se nepodařilo načíst. Zkontrolujte připojení.",
+      "showResultsUnknown": "Zobrazit nabídky",
+      "showResults_one": "Zobrazit {{count}} nabídku",
+      "showResults_few": "Zobrazit {{count}} nabídky",
+      "showResults_other": "Zobrazit {{count}} nabídek"
+    },
+    "alert": {
+      "title": "Posílejte mi podobné nabídky",
+      "summary": "Týdenní e-mail: nové nabídky — {{what}}",
+      "summaryAll": "Týdenní e-mail: všechny nové nabídky",
+      "noDuration": "Filtr délky práce se na e-mail nevztahuje.",
+      "email": "Váš e-mail",
+      "submit": "Posílat",
+      "consent": "Přihlášením souhlasíte se zasíláním tohoto týdenního e-mailu. Odhlásit se můžete kdykoli.",
+      "privacy": "Zásady ochrany osobních údajů",
+      "success": "Jste přihlášeni. Píšeme jednou týdně.",
+      "successUnfiltered": "Jste přihlášeni. Filtrování zatím není dostupné, týdenní e-mail tak bude obsahovat všechny nové nabídky.",
+      "already": "Tato adresa už odběr má.",
+      "updated": "Tato adresa už odběr měla. Týdenní e-mail teď použije tyto filtry.",
+      "invalid": "Zadejte platnou e-mailovou adresu.",
+      "error": "Nepovedlo se to. Zkuste to prosím znovu."
+    },
+    "detail": {
+      "apply": "Odpovědět",
+      "safety": "Za práci nikdy neplaťte a neposílejte peníze ani kopie dokladů, dokud nevíte, kdo je zaměstnavatel.",
+      "report": "Nahlásit nabídku",
+      "reportSubject": "Nahlášení nabídky",
+      "guide": "Průvodce working holiday: {{country}}",
+      "more": "Další podobné nabídky"
+    },
+    "saved": {
+      "title": "Uložené nabídky",
+      "guestNote": "Nabídky jsou uložené jen v tomto prohlížeči. Po přihlášení o ně nepřijdete a uvidíte je i na dalších zařízeních.",
+      "signIn": "Přihlásit se a ponechat si je",
+      "gone": "Už nedostupné nabídky: {{count}}",
+      "loadError": "Uložené nabídky se nepodařilo načíst. Zkuste to prosím znovu.",
+      "empty": "Zatím nemáte uloženou žádnou nabídku. Klepněte na srdíčko a najdete ji tady.",
+      "listings": "Uložené inzeráty z tržiště"
+    },
+    "recent": {
+      "title": "Naposledy zobrazené"
     }
   },
   "languages": {
@@ -1781,7 +1891,10 @@
       "marketplace": "Tržiště",
       "travel": "Cesty",
       "community": "Komunita",
-      "settings": "Nastavení"
+      "settings": "Nastavení",
+      "saved": "Uložené",
+      "guides": "Průvodce",
+      "more": "Více"
     }
   },
   "navigation": {
@@ -1815,7 +1928,12 @@
     "travelPlans": "Cestovní plány",
     "vehicles": "Vozidla",
     "welcomeGuest": "Vítej v komunitě!",
-    "favorites": "Oblíbené"
+    "favorites": "Oblíbené",
+    "jobsShort": "Práce",
+    "guides": "Průvodce",
+    "saved": "Uložené",
+    "more": "Více",
+    "guestNote": "Hledat a ukládat nabídky můžete i bez účtu."
   },
   "offline": {
     "draftMessages": "Rozpracované zprávy",
@@ -2483,8 +2601,12 @@
       "removeTag": "Odstranit tag"
     },
     "share": {
-      "copied": "Zkopírováno!",
-      "share": "Sdílet"
+      "copied": "Odkaz zkopírován",
+      "share": "Sdílet",
+      "failed": "Zkopírujte odkaz z adresního řádku"
+    },
+    "sheet": {
+      "close": "Zavřít"
     }
   },
   "user": {
@@ -2874,13 +2996,15 @@
     "placeholder": "Hledej nebo přejdi…",
     "empty": "Nic nenalezeno.",
     "results": "Výsledky",
-    "open": "Hledat"
+    "open": "Hledat",
+    "saved": "Uložené nabídky",
+    "guides": "Průvodci working holiday"
   },
   "invite": {
     "title": "Pozvi přátele, rozšiř partu",
     "subtitle": "Sdílej svůj odkaz — každý nový cestovatel pomůže celé komunitě.",
     "linkLabel": "Tvůj zvací odkaz",
-    "shareText": "Přidej se ke mně na Backpacker Portal — práce na cestách, vybavení a globální komunita.",
+    "shareText": "Sezónní a working holiday práce na Backpacker Portal.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Průzkumník",
@@ -2922,7 +3046,7 @@
     "jobs": "Oblíbené pracovní nabídky"
   },
   "search": {
-    "placeholder": "Hledat práci, inzeráty, cestovní deníky...",
+    "placeholder": "Hledat práci…",
     "searching": "Hledám...",
     "noResults": "Žádné výsledky",
     "types": {
@@ -2930,7 +3054,8 @@
       "job": "Práce",
       "travelLog": "Cestovní deník"
     },
-    "clear": "Vymazat hledání"
+    "clear": "Vymazat hledání",
+    "allJobs": "Všechny nabídky pro „{{q}}“"
   },
   "reactions": {
     "loginToReact": "Přihlaste se pro reakci"
