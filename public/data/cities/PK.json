@@ -1,0 +1,2226 @@
+[
+  {
+    "city": "Karachi",
+    "lat": 24.86,
+    "lng": 67.01,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Lahore",
+    "lat": 31.5497,
+    "lng": 74.3436,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kotla Qasim Khan",
+    "lat": 32.5833,
+    "lng": 73.75,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Faisalabad",
+    "lat": 31.4167,
+    "lng": 73.0911,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Rawalpindi",
+    "lat": 33.6,
+    "lng": 73.0333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Gujranwala",
+    "lat": 32.1567,
+    "lng": 74.19,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Peshawar",
+    "lat": 34.0144,
+    "lng": 71.5675,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Multan",
+    "lat": 30.1978,
+    "lng": 71.4697,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Hyderabad City",
+    "lat": 25.3792,
+    "lng": 68.3683,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Islamabad",
+    "lat": 33.6931,
+    "lng": 73.0639,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Islamabad"
+  },
+  {
+    "city": "Quetta",
+    "lat": 30.1833,
+    "lng": 67,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Kumila",
+    "lat": 35.25,
+    "lng": 73.5,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Bahawalpur",
+    "lat": 29.3956,
+    "lng": 71.6836,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Parachinar",
+    "lat": 33.9,
+    "lng": 70.1,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Sargodha",
+    "lat": 32.0836,
+    "lng": 72.6711,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Sialkot City",
+    "lat": 32.4925,
+    "lng": 74.5311,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Sukkur",
+    "lat": 27.7061,
+    "lng": 68.8483,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Pindi Bhattian",
+    "lat": 31.8958,
+    "lng": 73.2761,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Larkana",
+    "lat": 27.5583,
+    "lng": 68.2111,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Chiniot",
+    "lat": 31.7194,
+    "lng": 72.9842,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Shekhupura",
+    "lat": 31.7111,
+    "lng": 73.9878,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Shah Latif Town",
+    "lat": 24.8806,
+    "lng": 67.1625,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Sanghar",
+    "lat": 26.0442,
+    "lng": 68.9536,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Rahimyar Khan",
+    "lat": 28.42,
+    "lng": 70.3,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Jhang City",
+    "lat": 31.2694,
+    "lng": 72.3161,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Dera Ghazi Khan",
+    "lat": 30.0331,
+    "lng": 70.64,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Gujrat",
+    "lat": 32.5739,
+    "lng": 74.0789,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Cantonment",
+    "lat": 31.5167,
+    "lng": 74.3833,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bhawana",
+    "lat": 31.5661,
+    "lng": 72.6461,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Malakwal",
+    "lat": 32.5531,
+    "lng": 73.2067,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Mardan",
+    "lat": 34.2012,
+    "lng": 72.0258,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Thari Mir Wah",
+    "lat": 27.0683,
+    "lng": 68.6023,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Khipro",
+    "lat": 25.823,
+    "lng": 69.377,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Chak Jhumra",
+    "lat": 31.5667,
+    "lng": 73.1833,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Hafizabad",
+    "lat": 32.0714,
+    "lng": 73.6878,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kasur",
+    "lat": 31.1167,
+    "lng": 74.45,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Khairpur Tamewah",
+    "lat": 29.58,
+    "lng": 72.2328,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Chakwal",
+    "lat": 32.9303,
+    "lng": 72.8556,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Khanewal",
+    "lat": 30.3,
+    "lng": 71.9333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Marot",
+    "lat": 28.51,
+    "lng": 71.5,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Mingaora",
+    "lat": 34.7717,
+    "lng": 72.36,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Mehrabpur",
+    "lat": 27.0994,
+    "lng": 68.4208,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Turbat",
+    "lat": 26.0042,
+    "lng": 63.0606,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Khwazakhela",
+    "lat": 34.9333,
+    "lng": 72.4667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Nawabshah",
+    "lat": 26.2442,
+    "lng": 68.41,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Skardu",
+    "lat": 35.2903,
+    "lng": 75.6444,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Kotri",
+    "lat": 25.374,
+    "lng": 68.3013,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Sahiwal",
+    "lat": 30.6611,
+    "lng": 73.1083,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Mirpur Khas",
+    "lat": 25.525,
+    "lng": 69.0158,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Okara",
+    "lat": 30.8092,
+    "lng": 73.4536,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Thatta",
+    "lat": 24.7461,
+    "lng": 67.9244,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Chilas",
+    "lat": 35.4194,
+    "lng": 74.0944,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Mirpur Bhtoro",
+    "lat": 24.73,
+    "lng": 68.25,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Mandi Burewala",
+    "lat": 30.1592,
+    "lng": 72.6817,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Jacobabad",
+    "lat": 28.2769,
+    "lng": 68.4514,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Jhelum",
+    "lat": 32.9425,
+    "lng": 73.7256,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Saddiqabad",
+    "lat": 28.3006,
+    "lng": 70.1302,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kuchlagh",
+    "lat": 31.0833,
+    "lng": 67.1056,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Khapalu",
+    "lat": 35.1667,
+    "lng": 76.3333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Talhar",
+    "lat": 24.8833,
+    "lng": 68.8167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Kohat",
+    "lat": 33.5833,
+    "lng": 71.4333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Muridke",
+    "lat": 31.802,
+    "lng": 74.255,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Muzaffargarh",
+    "lat": 30.0694,
+    "lng": 71.1942,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Ziarat",
+    "lat": 30.381,
+    "lng": 67.727,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Khanpur",
+    "lat": 28.65,
+    "lng": 70.68,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Gojra",
+    "lat": 31.15,
+    "lng": 72.6833,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Panjgur",
+    "lat": 26.9683,
+    "lng": 64.1014,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Mandi Bahauddin",
+    "lat": 32.5797,
+    "lng": 73.4814,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Eminabad",
+    "lat": 32.0422,
+    "lng": 74.26,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Jaranwala",
+    "lat": 31.3333,
+    "lng": 73.4167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Abbottabad",
+    "lat": 34.1558,
+    "lng": 73.2194,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Dadu",
+    "lat": 26.7325,
+    "lng": 67.7792,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Khairpur Mir’s",
+    "lat": 27.5333,
+    "lng": 68.7667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Lodhran",
+    "lat": 29.5333,
+    "lng": 71.6333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bahawalnagar",
+    "lat": 29.9928,
+    "lng": 73.2536,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Khuzdar",
+    "lat": 27.8,
+    "lng": 66.6167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Pakpattan",
+    "lat": 30.3442,
+    "lng": 73.3839,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Taxila",
+    "lat": 33.7458,
+    "lng": 72.7875,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Zafarwal",
+    "lat": 32.35,
+    "lng": 74.9,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Tando Allahyar",
+    "lat": 25.4617,
+    "lng": 68.7167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Sarhari",
+    "lat": 26.1,
+    "lng": 68.4833,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Ahmadpur East",
+    "lat": 29.1439,
+    "lng": 71.2592,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Wazirabad",
+    "lat": 32.4353,
+    "lng": 74.1142,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Vihari",
+    "lat": 30.0419,
+    "lng": 72.3528,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "New Mirpur",
+    "lat": 33.15,
+    "lng": 73.7333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Kamalia",
+    "lat": 30.7333,
+    "lng": 72.65,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kot Addu",
+    "lat": 30.4664,
+    "lng": 70.9656,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Ghotki",
+    "lat": 28.1,
+    "lng": 69.19,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Nowshera",
+    "lat": 34.0153,
+    "lng": 71.9747,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Badin",
+    "lat": 24.6572,
+    "lng": 68.8406,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Swabi",
+    "lat": 34.1202,
+    "lng": 72.4702,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Tando Muhammad Khan",
+    "lat": 25.1239,
+    "lng": 68.5389,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Shahdadpur",
+    "lat": 25.9228,
+    "lng": 68.6206,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Jauharabad",
+    "lat": 32.2919,
+    "lng": 72.2736,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Goth Tando Sumro",
+    "lat": 25.45,
+    "lng": 68.7167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Khushab",
+    "lat": 32.2986,
+    "lng": 72.3508,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Dera Ismail Khan",
+    "lat": 31.8314,
+    "lng": 70.9019,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Bagu Na Mohra",
+    "lat": 33.22,
+    "lng": 73.21,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Chaman",
+    "lat": 30.9222,
+    "lng": 66.4447,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Pishin",
+    "lat": 30.5848,
+    "lng": 66.9948,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Charsadda",
+    "lat": 34.15,
+    "lng": 71.7333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Kandhkot",
+    "lat": 28.244,
+    "lng": 69.181,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Gujar Khan",
+    "lat": 33.253,
+    "lng": 73.304,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bahrain",
+    "lat": 35.2075,
+    "lng": 72.5456,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Kot Radha Kishan",
+    "lat": 31.1725,
+    "lng": 74.0997,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Chishtian",
+    "lat": 29.8,
+    "lng": 72.8333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Renala Khurd",
+    "lat": 30.8833,
+    "lng": 73.6,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Hasilpur",
+    "lat": 29.6917,
+    "lng": 72.5453,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Uch Sharif",
+    "lat": 29.2333,
+    "lng": 71.0667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kambar",
+    "lat": 27.9833,
+    "lng": 68.65,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Attock Khurd",
+    "lat": 33.7667,
+    "lng": 72.3667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Harnai",
+    "lat": 30.1,
+    "lng": 67.9378,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Muzaffarabad",
+    "lat": 34.3583,
+    "lng": 73.4722,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Arifwala",
+    "lat": 30.2981,
+    "lng": 73.0561,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Mianwali",
+    "lat": 32.5853,
+    "lng": 71.5436,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Shabqadar",
+    "lat": 34.2054,
+    "lng": 71.5833,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Nasatta",
+    "lat": 34.1022,
+    "lng": 71.7964,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Jalalpur Jattan",
+    "lat": 32.6419,
+    "lng": 74.2033,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bhakkar",
+    "lat": 31.6278,
+    "lng": 71.0625,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Chauk Azam",
+    "lat": 30.9648,
+    "lng": 71.217,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Dipalpur",
+    "lat": 30.6708,
+    "lng": 73.6533,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kharian",
+    "lat": 32.8108,
+    "lng": 73.8647,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Wadala Sandhuan",
+    "lat": 32.1833,
+    "lng": 74.4,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Mian Channun",
+    "lat": 30.45,
+    "lng": 72.3667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bhalwal",
+    "lat": 32.2656,
+    "lng": 72.8994,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Ratodero",
+    "lat": 27.8,
+    "lng": 68.2833,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Dera Allahyar",
+    "lat": 28.4167,
+    "lng": 68.1667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Kharan",
+    "lat": 28.5833,
+    "lng": 65.4167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Kathri",
+    "lat": 26.4583,
+    "lng": 68.3192,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Jamshoro",
+    "lat": 25.4244,
+    "lng": 68.2811,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Khewra",
+    "lat": 32.65,
+    "lng": 73.0167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Dinga",
+    "lat": 32.641,
+    "lng": 73.7243,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Pattoki",
+    "lat": 31.0167,
+    "lng": 73.85,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Harunabad",
+    "lat": 29.6097,
+    "lng": 73.1378,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Usta Muhammad",
+    "lat": 28.1783,
+    "lng": 68.0431,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Kahror Pakka",
+    "lat": 29.6236,
+    "lng": 71.9167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Toba Tek Singh",
+    "lat": 30.9711,
+    "lng": 72.4825,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Sehwan",
+    "lat": 26.4193,
+    "lng": 67.8594,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Mirpur Mathelo",
+    "lat": 28.0167,
+    "lng": 69.5333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Kahan",
+    "lat": 29.2982,
+    "lng": 68.9023,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Sarai Alamgir",
+    "lat": 32.9,
+    "lng": 73.75,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Samundri",
+    "lat": 31.0625,
+    "lng": 72.9542,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bat Khela",
+    "lat": 34.62,
+    "lng": 71.97,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Shakargarh",
+    "lat": 32.2628,
+    "lng": 75.1583,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Sakrand",
+    "lat": 26.1381,
+    "lng": 68.2731,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Sambrial",
+    "lat": 32.16,
+    "lng": 74.4,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Hala",
+    "lat": 25.81,
+    "lng": 68.43,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Gwadar",
+    "lat": 25.1264,
+    "lng": 62.3225,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Shujaabad",
+    "lat": 29.8792,
+    "lng": 71.3028,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Hujra Shah Muqim",
+    "lat": 30.7333,
+    "lng": 73.8167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kabirwala",
+    "lat": 30.2,
+    "lng": 70.43,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Talamba",
+    "lat": 30.5255,
+    "lng": 72.2398,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Rohri",
+    "lat": 27.6831,
+    "lng": 68.9,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Mansehra",
+    "lat": 34.3339,
+    "lng": 73.2014,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Lala Musa",
+    "lat": 32.7003,
+    "lng": 73.9578,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Saidu Sharif",
+    "lat": 34.75,
+    "lng": 72.3572,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Chunian",
+    "lat": 31.0167,
+    "lng": 73.85,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Talagang",
+    "lat": 32.9278,
+    "lng": 72.4111,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kashmor",
+    "lat": 28.26,
+    "lng": 69.35,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Nankana Sahib",
+    "lat": 31.45,
+    "lng": 73.7067,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Phalia",
+    "lat": 32.4328,
+    "lng": 73.5778,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bannu",
+    "lat": 32.9864,
+    "lng": 70.6044,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Faruka",
+    "lat": 31.8853,
+    "lng": 72.4153,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Pasrur",
+    "lat": 32.2637,
+    "lng": 74.6628,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Timargara",
+    "lat": 34.8278,
+    "lng": 71.8417,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Dina",
+    "lat": 33.0283,
+    "lng": 73.6011,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Rangewala",
+    "lat": 30.8222,
+    "lng": 74.2611,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Chenab Nagar",
+    "lat": 31.7528,
+    "lng": 72.9222,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Hadali",
+    "lat": 32.2922,
+    "lng": 72.1922,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Pabbi",
+    "lat": 34.01,
+    "lng": 71.7975,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Lalian",
+    "lat": 31.8253,
+    "lng": 72.8027,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Liaquatpur",
+    "lat": 28.9353,
+    "lng": 70.9508,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Matta",
+    "lat": 35.0931,
+    "lng": 72.3097,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Abdul Hakim",
+    "lat": 30.55,
+    "lng": 72.1328,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kot Mumin",
+    "lat": 32.1883,
+    "lng": 73.0286,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Hassan Abdal",
+    "lat": 33.8195,
+    "lng": 72.689,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Chak Thirty-six North Branch",
+    "lat": 32.1261,
+    "lng": 72.7297,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Rukan",
+    "lat": 32.4236,
+    "lng": 73.2722,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Buni",
+    "lat": 36.2728,
+    "lng": 72.2597,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Chak Sixty-one Gugera Branch",
+    "lat": 31.5875,
+    "lng": 73.6897,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Chitral",
+    "lat": 35.8461,
+    "lng": 71.7858,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Haripur",
+    "lat": 33.9942,
+    "lng": 72.9333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Nushki",
+    "lat": 29.5556,
+    "lng": 66.0217,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Zhob",
+    "lat": 31.3417,
+    "lng": 69.4486,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Badrashni",
+    "lat": 33.9886,
+    "lng": 72.025,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Kanganpur",
+    "lat": 30.9489,
+    "lng": 73.7433,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Tank",
+    "lat": 32.13,
+    "lng": 70.23,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Mach",
+    "lat": 29.8669,
+    "lng": 67.3264,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Kandiaro",
+    "lat": 27.0581,
+    "lng": 68.2078,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Sukheke Mandi",
+    "lat": 31.8833,
+    "lng": 73.4667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Washuk",
+    "lat": 27.7231,
+    "lng": 64.8122,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Jalalpur Bhattian",
+    "lat": 32.0644,
+    "lng": 73.377,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Safdarabad",
+    "lat": 31.7167,
+    "lng": 73.5667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Safdarabad",
+    "lat": 31.7256,
+    "lng": 73.5771,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Jalalabad",
+    "lat": 35.88,
+    "lng": 74.493,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Choa Saidan Shah",
+    "lat": 32.7167,
+    "lng": 72.9833,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Ranipur",
+    "lat": 27.2889,
+    "lng": 68.5044,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Hangu",
+    "lat": 33.5333,
+    "lng": 71.0667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Charbagh",
+    "lat": 34.8333,
+    "lng": 72.4417,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Kalu Khan",
+    "lat": 34.2167,
+    "lng": 72.3,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Sujawal",
+    "lat": 24.6031,
+    "lng": 68.0792,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Naushahro Firoz",
+    "lat": 26.85,
+    "lng": 68.1333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Sillanwali",
+    "lat": 31.825,
+    "lng": 72.5389,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Allahabad",
+    "lat": 28.9333,
+    "lng": 70.9667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Uthal",
+    "lat": 25.8,
+    "lng": 66.6167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Risalpur Cantonment",
+    "lat": 34.0811,
+    "lng": 71.9725,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Bandhi",
+    "lat": 26.5833,
+    "lng": 68.3,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Surab",
+    "lat": 28.4925,
+    "lng": 66.2597,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Karak",
+    "lat": 33.1167,
+    "lng": 71.1,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Nawan Shahr",
+    "lat": 34.1642,
+    "lng": 73.2639,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Kundian",
+    "lat": 32.4522,
+    "lng": 71.4718,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Umarkot",
+    "lat": 25.3631,
+    "lng": 69.7425,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Chakdarra",
+    "lat": 34.65,
+    "lng": 72.0333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Pasni",
+    "lat": 25.2652,
+    "lng": 63.4698,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Sadda",
+    "lat": 33.7056,
+    "lng": 70.3292,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Landi Kotal",
+    "lat": 34.1053,
+    "lng": 71.1553,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Bagh",
+    "lat": 33.9735,
+    "lng": 73.7918,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Ghuenke",
+    "lat": 32.4244,
+    "lng": 74.4603,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Thal",
+    "lat": 33.3644,
+    "lng": 70.5478,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Chak Five Hundred Seventy-five",
+    "lat": 31.55,
+    "lng": 73.8333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Masho Khel",
+    "lat": 33.9103,
+    "lng": 71.5025,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Dulmial",
+    "lat": 32.7333,
+    "lng": 72.9167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Malak Abad",
+    "lat": 34.8,
+    "lng": 71.8,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Makhdum Rashid",
+    "lat": 30,
+    "lng": 5,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Pind Dadan Khan",
+    "lat": 32.5883,
+    "lng": 73.0447,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Johi",
+    "lat": 26.6921,
+    "lng": 67.6133,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Hajira",
+    "lat": 33.7717,
+    "lng": 73.8961,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Ayun",
+    "lat": 35.7225,
+    "lng": 71.7669,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Sabaur",
+    "lat": 32.8031,
+    "lng": 74.0614,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bhimbar",
+    "lat": 32.9747,
+    "lng": 74.0731,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Atharan Hazari",
+    "lat": 31.1671,
+    "lng": 72.0898,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Batgram",
+    "lat": 34.6833,
+    "lng": 73.0167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Arandu",
+    "lat": 35.3103,
+    "lng": 71.5486,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Jaglot",
+    "lat": 35.685,
+    "lng": 74.6239,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Wahga",
+    "lat": 31.6047,
+    "lng": 74.5731,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Dainyor",
+    "lat": 35.9194,
+    "lng": 74.3889,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Kulachi",
+    "lat": 31.9286,
+    "lng": 70.4592,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Qazi Ahmad",
+    "lat": 26.4083,
+    "lng": 68.1564,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Kalat",
+    "lat": 29.03,
+    "lng": 66.589,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Idak",
+    "lat": 32.9741,
+    "lng": 70.1988,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Phularwan",
+    "lat": 32.1883,
+    "lng": 73.0286,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Kotli",
+    "lat": 33.5156,
+    "lng": 73.9019,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Doaba",
+    "lat": 33.5333,
+    "lng": 70.7333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Murree",
+    "lat": 33.9042,
+    "lng": 73.3903,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Akora",
+    "lat": 34.0006,
+    "lng": 72.1217,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Bela",
+    "lat": 26.2267,
+    "lng": 66.3113,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Mithi",
+    "lat": 24.74,
+    "lng": 69.8,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Gahi Mammar",
+    "lat": 29.7375,
+    "lng": 71.9575,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Tamman",
+    "lat": 33.6772,
+    "lng": 72.8558,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Roulia",
+    "lat": 32.7972,
+    "lng": 74.0639,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Gadani",
+    "lat": 25.1194,
+    "lng": 66.7319,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Dadhar",
+    "lat": 29.47,
+    "lng": 67.65,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Balochistan"
+  },
+  {
+    "city": "Haji Shah",
+    "lat": 33.75,
+    "lng": 72.4,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Baltit",
+    "lat": 36.333,
+    "lng": 74.666,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Dhanot",
+    "lat": 29.5333,
+    "lng": 71.6333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Mian Sahib",
+    "lat": 28.1559,
+    "lng": 68.6397,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Awan Patti",
+    "lat": 34.25,
+    "lng": 73.66,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Sangota",
+    "lat": 34.7833,
+    "lng": 72.4167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Ghora Gali",
+    "lat": 33.8833,
+    "lng": 73.3833,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Mankera",
+    "lat": 31.3833,
+    "lng": 71.4333,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Shergarh",
+    "lat": 30.8281,
+    "lng": 73.7383,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Sultanpur Mor",
+    "lat": 32.1883,
+    "lng": 73.0286,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Nurkot",
+    "lat": 32.2017,
+    "lng": 75.1186,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Abdul Khel",
+    "lat": 32.3997,
+    "lng": 70.9136,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Saidpur",
+    "lat": 33.7421,
+    "lng": 73.0677,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Islamabad"
+  },
+  {
+    "city": "Hattian Bala",
+    "lat": 34.1691,
+    "lng": 73.7432,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Azad Kashmir"
+  },
+  {
+    "city": "Firoza",
+    "lat": 28.75,
+    "lng": 70.8167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Miro Khan",
+    "lat": 27.7597,
+    "lng": 68.0917,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Sindh"
+  },
+  {
+    "city": "Gakuch",
+    "lat": 36.1736,
+    "lng": 73.7667,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Haider Khel",
+    "lat": 32.9449,
+    "lng": 70.296,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Surmon Chogga Grong",
+    "lat": 35.1518,
+    "lng": 76.4454,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Basla",
+    "lat": 33.3833,
+    "lng": 73.3167,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Bunji",
+    "lat": 35.6422,
+    "lng": 74.6336,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Ghota Fatehgarh",
+    "lat": 32.09,
+    "lng": 74.78,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  },
+  {
+    "city": "Jandola",
+    "lat": 32.3317,
+    "lng": 70.1228,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Gilgit",
+    "lat": 35.9208,
+    "lng": 74.3083,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Gilgit-Baltistan"
+  },
+  {
+    "city": "Drazinda",
+    "lat": 31.7069,
+    "lng": 70.1352,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Khyber Pakhtunkhwa"
+  },
+  {
+    "city": "Chak Thathi",
+    "lat": 30.3701,
+    "lng": 73.2215,
+    "country": "Pakistan",
+    "iso2": "PK",
+    "name": "Punjab"
+  }
+]

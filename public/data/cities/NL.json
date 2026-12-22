@@ -1,0 +1,2914 @@
+[
+  {
+    "city": "Tilburg",
+    "lat": 51.5572,
+    "lng": 5.0911,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Amsterdam",
+    "lat": 52.3728,
+    "lng": 4.8936,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Rotterdam",
+    "lat": 51.92,
+    "lng": 4.48,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "The Hague",
+    "lat": 52.08,
+    "lng": 4.31,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Utrecht",
+    "lat": 52.0908,
+    "lng": 5.1217,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Eindhoven",
+    "lat": 51.4344,
+    "lng": 5.4842,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Groningen",
+    "lat": 53.2167,
+    "lng": 6.5667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Almere",
+    "lat": 52.3667,
+    "lng": 5.2167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Flevoland"
+  },
+  {
+    "city": "Breda",
+    "lat": 51.5875,
+    "lng": 4.775,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Nijmegen",
+    "lat": 51.8425,
+    "lng": 5.8528,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Arnhem",
+    "lat": 51.9833,
+    "lng": 5.9167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Haarlem",
+    "lat": 52.3833,
+    "lng": 4.6333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Enschede",
+    "lat": 52.2225,
+    "lng": 6.8925,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "’s-Hertogenbosch",
+    "lat": 51.6833,
+    "lng": 5.3167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Amersfoort",
+    "lat": 52.155,
+    "lng": 5.3875,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Zaanstad",
+    "lat": 52.4333,
+    "lng": 4.8167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Apeldoorn",
+    "lat": 52.21,
+    "lng": 5.97,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Zwolle",
+    "lat": 52.5167,
+    "lng": 6.1,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Zoetermeer",
+    "lat": 52.0667,
+    "lng": 4.5,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Leeuwarden",
+    "lat": 53.2,
+    "lng": 5.7833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Leiden",
+    "lat": 52.16,
+    "lng": 4.49,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Dordrecht",
+    "lat": 51.7958,
+    "lng": 4.6783,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Maastricht",
+    "lat": 50.8667,
+    "lng": 5.6833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Alphen aan den Rijn",
+    "lat": 52.1333,
+    "lng": 4.6667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Alkmaar",
+    "lat": 52.6333,
+    "lng": 4.75,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Delft",
+    "lat": 52.0117,
+    "lng": 4.3592,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Emmen",
+    "lat": 52.7833,
+    "lng": 6.9,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Deventer",
+    "lat": 52.25,
+    "lng": 6.2,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Amstelveen",
+    "lat": 52.3,
+    "lng": 4.85,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Helmond",
+    "lat": 51.4797,
+    "lng": 5.6556,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Oss",
+    "lat": 51.7667,
+    "lng": 5.5167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Hilversum",
+    "lat": 52.2333,
+    "lng": 5.1667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Heerlen",
+    "lat": 50.8833,
+    "lng": 5.9833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Lelystad",
+    "lat": 52.5167,
+    "lng": 5.4833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Flevoland"
+  },
+  {
+    "city": "Purmerend",
+    "lat": 52.5,
+    "lng": 4.95,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Hengelo",
+    "lat": 52.2656,
+    "lng": 6.7931,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Schiedam",
+    "lat": 51.9167,
+    "lng": 4.4,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Zaandam",
+    "lat": 52.4333,
+    "lng": 4.8333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Hoofddorp",
+    "lat": 52.3061,
+    "lng": 4.6907,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Roosendaal",
+    "lat": 51.5314,
+    "lng": 4.4556,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Hoorn",
+    "lat": 52.65,
+    "lng": 5.0667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Vlaardingen",
+    "lat": 51.9167,
+    "lng": 4.35,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Gouda",
+    "lat": 52.0181,
+    "lng": 4.7056,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Almelo",
+    "lat": 52.3567,
+    "lng": 6.6625,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Spijkenisse",
+    "lat": 51.8333,
+    "lng": 4.3167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Ede",
+    "lat": 52.0436,
+    "lng": 5.6667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Assen",
+    "lat": 52.9953,
+    "lng": 6.5606,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Velsen-Zuid",
+    "lat": 52.4667,
+    "lng": 4.6167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Bergen op Zoom",
+    "lat": 51.5,
+    "lng": 4.3,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Capelle aan den IJssel",
+    "lat": 51.9357,
+    "lng": 4.5782,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Veenendaal",
+    "lat": 52.025,
+    "lng": 5.555,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Katwijk",
+    "lat": 52.2,
+    "lng": 4.4167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Zeist",
+    "lat": 52.0906,
+    "lng": 5.2331,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Nieuwegein",
+    "lat": 52.0314,
+    "lng": 5.0919,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Scheveningen",
+    "lat": 52.1081,
+    "lng": 4.2731,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Barneveld",
+    "lat": 52.1333,
+    "lng": 5.5833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Hardenberg",
+    "lat": 52.5758,
+    "lng": 6.6194,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Heerhugowaard",
+    "lat": 52.6667,
+    "lng": 4.8333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Doetinchem",
+    "lat": 51.9656,
+    "lng": 6.2889,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Roermond",
+    "lat": 51.1933,
+    "lng": 5.9872,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Den Helder",
+    "lat": 52.9333,
+    "lng": 4.75,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Oosterhout",
+    "lat": 51.6431,
+    "lng": 4.8569,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Hoogeveen",
+    "lat": 52.7167,
+    "lng": 6.4667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Rijswijk",
+    "lat": 52.0456,
+    "lng": 4.33,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Terneuzen",
+    "lat": 51.3333,
+    "lng": 3.8333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Kampen",
+    "lat": 52.55,
+    "lng": 5.9,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Woerden",
+    "lat": 52.0833,
+    "lng": 4.8833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Houten",
+    "lat": 52.0261,
+    "lng": 5.1728,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Weert",
+    "lat": 51.251,
+    "lng": 5.709,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Harderwijk",
+    "lat": 52.3506,
+    "lng": 5.6172,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Middelburg",
+    "lat": 51.4997,
+    "lng": 3.6136,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Waalwijk",
+    "lat": 51.6825,
+    "lng": 5.0694,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Barendrecht",
+    "lat": 51.85,
+    "lng": 4.5333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "IJmuiden",
+    "lat": 52.4586,
+    "lng": 4.6194,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Zutphen",
+    "lat": 52.14,
+    "lng": 6.195,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Soest",
+    "lat": 52.1733,
+    "lng": 5.2917,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Ridderkerk",
+    "lat": 51.8667,
+    "lng": 4.6,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Schagen",
+    "lat": 52.7833,
+    "lng": 4.8,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Veldhoven",
+    "lat": 51.42,
+    "lng": 5.405,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Kerkrade",
+    "lat": 50.8667,
+    "lng": 6.0667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Drachten",
+    "lat": 53.1,
+    "lng": 6.1,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Medemblik",
+    "lat": 52.6833,
+    "lng": 5.0333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Heusden",
+    "lat": 51.7339,
+    "lng": 5.1383,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Zwijndrecht",
+    "lat": 51.824,
+    "lng": 4.6126,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Vlissingen",
+    "lat": 51.45,
+    "lng": 3.5833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Zevenaar",
+    "lat": 51.9167,
+    "lng": 6.0833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Noordwijk",
+    "lat": 52.2333,
+    "lng": 4.45,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Etten-Leur",
+    "lat": 51.5706,
+    "lng": 4.6356,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Venray",
+    "lat": 51.5258,
+    "lng": 5.9747,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Nijkerk",
+    "lat": 52.2214,
+    "lng": 5.4842,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Rheden",
+    "lat": 52,
+    "lng": 6.0167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "De Bilt",
+    "lat": 52.1167,
+    "lng": 5.2,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Voorburg",
+    "lat": 52.07,
+    "lng": 4.355,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Dronten",
+    "lat": 52.5242,
+    "lng": 5.7125,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Flevoland"
+  },
+  {
+    "city": "Tiel",
+    "lat": 51.8833,
+    "lng": 5.4333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Beverwijk",
+    "lat": 52.4833,
+    "lng": 4.65,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Uden",
+    "lat": 51.6667,
+    "lng": 5.6167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Wijchen",
+    "lat": 51.8067,
+    "lng": 5.7211,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Huizen",
+    "lat": 52.3,
+    "lng": 5.25,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Hellevoetsluis",
+    "lat": 51.8333,
+    "lng": 4.1333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Maarssen",
+    "lat": 52.1351,
+    "lng": 5.0413,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Wageningen",
+    "lat": 51.9644,
+    "lng": 5.6631,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Heemskerk",
+    "lat": 52.5167,
+    "lng": 4.6667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Goes",
+    "lat": 51.5,
+    "lng": 3.8833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Veghel",
+    "lat": 51.6169,
+    "lng": 5.5481,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Raalte",
+    "lat": 52.3828,
+    "lng": 6.2828,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Teijlingen",
+    "lat": 52.2167,
+    "lng": 4.4833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Venlo",
+    "lat": 51.37,
+    "lng": 6.1681,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Gorinchem",
+    "lat": 51.8306,
+    "lng": 4.9742,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Landgraaf",
+    "lat": 50.9083,
+    "lng": 6.0297,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Moerdijk",
+    "lat": 51.7031,
+    "lng": 4.6314,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Sittard",
+    "lat": 51,
+    "lng": 5.8667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Castricum",
+    "lat": 52.55,
+    "lng": 4.6667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Hellendoorn",
+    "lat": 52.3885,
+    "lng": 6.4497,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Hoogvliet",
+    "lat": 51.8667,
+    "lng": 4.35,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Coevorden",
+    "lat": 52.661,
+    "lng": 6.7405,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Leidschendam",
+    "lat": 52.0833,
+    "lng": 4.4,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Tynaarlo",
+    "lat": 53.0833,
+    "lng": 6.6,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Meppel",
+    "lat": 52.6958,
+    "lng": 6.1944,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Lochem",
+    "lat": 52.1606,
+    "lng": 6.4158,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Sneek",
+    "lat": 53.0325,
+    "lng": 5.66,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "IJsselstein",
+    "lat": 52.02,
+    "lng": 5.0422,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Maassluis",
+    "lat": 51.9189,
+    "lng": 4.2567,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Epe",
+    "lat": 52.3464,
+    "lng": 5.9842,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Boxtel",
+    "lat": 51.5911,
+    "lng": 5.3275,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Deurne",
+    "lat": 51.4639,
+    "lng": 5.7947,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Bussum",
+    "lat": 52.2833,
+    "lng": 5.1667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Oisterwijk",
+    "lat": 51.5833,
+    "lng": 5.2,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Papendrecht",
+    "lat": 51.8333,
+    "lng": 4.6833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Aalsmeer",
+    "lat": 52.2667,
+    "lng": 4.75,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Stadskanaal",
+    "lat": 52.9895,
+    "lng": 6.9504,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Oldenzaal",
+    "lat": 52.3125,
+    "lng": 6.9292,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Vught",
+    "lat": 51.6533,
+    "lng": 5.2875,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Renkum",
+    "lat": 51.9738,
+    "lng": 5.7294,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Nieuw-Vennep",
+    "lat": 52.2644,
+    "lng": 4.6347,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Waddinxveen",
+    "lat": 52.05,
+    "lng": 4.65,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Diemen",
+    "lat": 52.3333,
+    "lng": 4.9667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Hendrik-Ido-Ambacht",
+    "lat": 51.85,
+    "lng": 4.63,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Valkenswaard",
+    "lat": 51.35,
+    "lng": 5.4592,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Rosmalen",
+    "lat": 51.7167,
+    "lng": 5.3667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Leusden",
+    "lat": 52.1331,
+    "lng": 5.4297,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Best",
+    "lat": 51.5108,
+    "lng": 5.3922,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Uithoorn",
+    "lat": 52.2333,
+    "lng": 4.8333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Oosterend",
+    "lat": 53.0036,
+    "lng": 6.0664,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Heesch",
+    "lat": 51.7314,
+    "lng": 5.53,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Bergen",
+    "lat": 52.6667,
+    "lng": 4.7167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Sint-Michielsgestel",
+    "lat": 51.6433,
+    "lng": 5.3586,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Zaltbommel",
+    "lat": 51.8123,
+    "lng": 5.247,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Krimpen aan den IJssel",
+    "lat": 51.92,
+    "lng": 4.6,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Nieuwkoop",
+    "lat": 52.1833,
+    "lng": 4.7667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Culemborg",
+    "lat": 51.95,
+    "lng": 5.2333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Boxmeer",
+    "lat": 51.6483,
+    "lng": 5.9444,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Winterswijk",
+    "lat": 51.9667,
+    "lng": 6.7167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Dalfsen",
+    "lat": 52.5064,
+    "lng": 6.2606,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Heerenveen",
+    "lat": 52.95,
+    "lng": 5.9333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Nunspeet",
+    "lat": 52.3667,
+    "lng": 5.7833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Geldrop",
+    "lat": 51.4222,
+    "lng": 5.5578,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Langedijk",
+    "lat": 52.6833,
+    "lng": 4.8,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Vleuten",
+    "lat": 52.1081,
+    "lng": 5.015,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Brunssum",
+    "lat": 50.95,
+    "lng": 5.9667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Veendam",
+    "lat": 53.1,
+    "lng": 6.8667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Hulst",
+    "lat": 51.28,
+    "lng": 4.0528,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Heemstede",
+    "lat": 52.35,
+    "lng": 4.6167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Leiderdorp",
+    "lat": 52.1667,
+    "lng": 4.5333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Blerick",
+    "lat": 51.3705,
+    "lng": 6.1429,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Drimmelen",
+    "lat": 51.6944,
+    "lng": 4.7972,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Pijnacker",
+    "lat": 52.0183,
+    "lng": 4.4361,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Aalten",
+    "lat": 51.925,
+    "lng": 6.5808,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Ermelo",
+    "lat": 52.3,
+    "lng": 5.6331,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Wassenaar",
+    "lat": 52.15,
+    "lng": 4.4,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Werkendam",
+    "lat": 51.8097,
+    "lng": 4.8928,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Dongen",
+    "lat": 51.6258,
+    "lng": 4.9433,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Beuningen",
+    "lat": 51.8667,
+    "lng": 5.7667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Tholen",
+    "lat": 51.5322,
+    "lng": 4.2206,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Emmeloord",
+    "lat": 52.7097,
+    "lng": 5.7508,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Flevoland"
+  },
+  {
+    "city": "Voorschoten",
+    "lat": 52.1333,
+    "lng": 4.45,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Sliedrecht",
+    "lat": 51.8222,
+    "lng": 4.7744,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Veenoord",
+    "lat": 52.9875,
+    "lng": 6.2914,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Duiven",
+    "lat": 51.9472,
+    "lng": 6.0211,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Oegstgeest",
+    "lat": 52.1833,
+    "lng": 4.4667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Steenbergen",
+    "lat": 51.5842,
+    "lng": 4.3194,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Nijverdal",
+    "lat": 52.3631,
+    "lng": 6.4617,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Cuijk",
+    "lat": 51.7269,
+    "lng": 5.8794,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Stein",
+    "lat": 50.9679,
+    "lng": 5.7652,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Baarn",
+    "lat": 52.2117,
+    "lng": 5.2875,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Voorst",
+    "lat": 52.1692,
+    "lng": 6.1428,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Delfzijl",
+    "lat": 53.3333,
+    "lng": 6.9167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Wierden",
+    "lat": 52.3592,
+    "lng": 6.5931,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Putten",
+    "lat": 52.2592,
+    "lng": 5.6069,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Oud-Beijerland",
+    "lat": 51.82,
+    "lng": 4.42,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Haaksbergen",
+    "lat": 52.1547,
+    "lng": 6.7419,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Heiloo",
+    "lat": 52.6,
+    "lng": 4.7167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Goirle",
+    "lat": 51.5203,
+    "lng": 5.0671,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Wijk bij Duurstede",
+    "lat": 51.9742,
+    "lng": 5.3417,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Oldebroek",
+    "lat": 52.4667,
+    "lng": 5.9167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Borne",
+    "lat": 52.3,
+    "lng": 6.75,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Loon op Zand",
+    "lat": 51.6275,
+    "lng": 5.0758,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Bloemendaal",
+    "lat": 52.4,
+    "lng": 4.6,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Elburg",
+    "lat": 52.45,
+    "lng": 5.8333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Sluis",
+    "lat": 51.3089,
+    "lng": 3.3883,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Rucphen",
+    "lat": 51.5325,
+    "lng": 4.5583,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Lisse",
+    "lat": 52.25,
+    "lng": 4.55,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Losser",
+    "lat": 52.2617,
+    "lng": 7.0044,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Zeewolde",
+    "lat": 52.3333,
+    "lng": 5.5167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Flevoland"
+  },
+  {
+    "city": "Beek en Donk",
+    "lat": 51.5161,
+    "lng": 5.6208,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Volendam",
+    "lat": 52.4994,
+    "lng": 5.0675,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Hillegom",
+    "lat": 52.2833,
+    "lng": 4.5833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "’s-Gravenzande",
+    "lat": 52.0053,
+    "lng": 4.174,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Hoogezand",
+    "lat": 53.1572,
+    "lng": 6.7533,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Woensdrecht",
+    "lat": 51.43,
+    "lng": 4.305,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Zundert",
+    "lat": 51.4703,
+    "lng": 4.66,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Bilthoven",
+    "lat": 52.1283,
+    "lng": 5.1986,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "De Meern",
+    "lat": 52.0781,
+    "lng": 5.0281,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Geertruidenberg",
+    "lat": 51.7008,
+    "lng": 4.8603,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Tubbergen",
+    "lat": 52.4,
+    "lng": 6.7667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Urk",
+    "lat": 52.6653,
+    "lng": 5.6058,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Flevoland"
+  },
+  {
+    "city": "Cranendonck",
+    "lat": 51.2853,
+    "lng": 5.5881,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Brummen",
+    "lat": 52.0833,
+    "lng": 6.15,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Nuenen",
+    "lat": 51.4667,
+    "lng": 5.55,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Bladel",
+    "lat": 51.3667,
+    "lng": 5.2167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Rhenen",
+    "lat": 51.9597,
+    "lng": 5.5689,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Alblasserdam",
+    "lat": 51.8667,
+    "lng": 4.6667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Vianen",
+    "lat": 51.9833,
+    "lng": 5.1,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Eersel",
+    "lat": 51.3572,
+    "lng": 5.3147,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Someren",
+    "lat": 51.3847,
+    "lng": 5.7119,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Weesp",
+    "lat": 52.3,
+    "lng": 5.05,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Nootdorp",
+    "lat": 52.0439,
+    "lng": 4.3978,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Druten",
+    "lat": 51.8889,
+    "lng": 5.6044,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Krommenie",
+    "lat": 52.5,
+    "lng": 4.7667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Zuidhorn",
+    "lat": 53.2468,
+    "lng": 6.4077,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Groesbeek",
+    "lat": 51.7833,
+    "lng": 5.9333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Naaldwijk",
+    "lat": 51.9936,
+    "lng": 4.2133,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Oirschot",
+    "lat": 51.5047,
+    "lng": 5.3128,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Edam",
+    "lat": 52.5167,
+    "lng": 5.05,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Heerde",
+    "lat": 52.3833,
+    "lng": 6.0333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Bergeijk",
+    "lat": 51.3203,
+    "lng": 5.3592,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Meerssen",
+    "lat": 50.8858,
+    "lng": 5.7519,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Enkhuizen",
+    "lat": 52.7,
+    "lng": 5.3,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Hardinxveld-Giessendam",
+    "lat": 51.83,
+    "lng": 4.87,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Ommen",
+    "lat": 52.5167,
+    "lng": 6.4167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Middelharnis",
+    "lat": 51.7535,
+    "lng": 4.1647,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Bodegraven",
+    "lat": 52.0822,
+    "lng": 4.7504,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Haren",
+    "lat": 53.1721,
+    "lng": 6.6093,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Sint-Oedenrode",
+    "lat": 51.5636,
+    "lng": 5.4608,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Son en Breugel",
+    "lat": 51.5158,
+    "lng": 5.5022,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Waalre",
+    "lat": 51.3867,
+    "lng": 5.4456,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Brielle",
+    "lat": 51.9017,
+    "lng": 4.1625,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Staphorst",
+    "lat": 52.6333,
+    "lng": 6.2,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Nederweert",
+    "lat": 51.2858,
+    "lng": 5.7486,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Zandvoort",
+    "lat": 52.3667,
+    "lng": 4.5333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Gennep",
+    "lat": 51.6942,
+    "lng": 5.9733,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Gemert",
+    "lat": 51.5558,
+    "lng": 5.6867,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Asten",
+    "lat": 51.4031,
+    "lng": 5.7472,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Rijen",
+    "lat": 51.592,
+    "lng": 4.9168,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Glanerbrug",
+    "lat": 52.215,
+    "lng": 6.9742,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Noordwijkerhout",
+    "lat": 52.2667,
+    "lng": 4.5,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Kaatsheuvel",
+    "lat": 51.6667,
+    "lng": 5.0667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Heumen",
+    "lat": 51.7656,
+    "lng": 5.8433,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Boskoop",
+    "lat": 52.0667,
+    "lng": 4.65,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Harenkarspel",
+    "lat": 52.73,
+    "lng": 4.75,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Vlagtwedde",
+    "lat": 53.0261,
+    "lng": 7.1117,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Schaesberg",
+    "lat": 50.8944,
+    "lng": 6.0158,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Beek",
+    "lat": 50.9394,
+    "lng": 5.7961,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Zevenbergen",
+    "lat": 51.6453,
+    "lng": 4.5997,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Harlingen",
+    "lat": 53.1736,
+    "lng": 5.4272,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Hilvarenbeek",
+    "lat": 51.4861,
+    "lng": 5.1367,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Nuth",
+    "lat": 50.9167,
+    "lng": 5.8833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Bunnik",
+    "lat": 52.05,
+    "lng": 5.2333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Westervoort",
+    "lat": 51.9667,
+    "lng": 5.9667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Sassenheim",
+    "lat": 52.2258,
+    "lng": 4.5225,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Breukelen",
+    "lat": 52.1717,
+    "lng": 5.0017,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Woudrichem",
+    "lat": 51.8128,
+    "lng": 5.0003,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Lopik",
+    "lat": 51.9722,
+    "lng": 4.9464,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Haaren",
+    "lat": 51.6017,
+    "lng": 5.2228,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Beilen",
+    "lat": 52.8567,
+    "lng": 6.5111,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Montfoort",
+    "lat": 52.05,
+    "lng": 4.95,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Julianadorp",
+    "lat": 52.8833,
+    "lng": 4.7333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Wezep",
+    "lat": 52.4635,
+    "lng": 6.0058,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Woudenberg",
+    "lat": 52.0806,
+    "lng": 5.4164,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Uitgeest",
+    "lat": 52.5333,
+    "lng": 4.7167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Winsum",
+    "lat": 53.3312,
+    "lng": 6.5157,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Beesel",
+    "lat": 51.2669,
+    "lng": 6.0392,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Margraten",
+    "lat": 50.8225,
+    "lng": 5.8203,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Reeuwijk",
+    "lat": 52.05,
+    "lng": 4.73,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Badhoevedorp",
+    "lat": 52.3333,
+    "lng": 4.7833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Bergen",
+    "lat": 51.5992,
+    "lng": 6.0336,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Wolvega",
+    "lat": 52.8755,
+    "lng": 5.9969,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Joure",
+    "lat": 52.965,
+    "lng": 5.8,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Horst",
+    "lat": 51.4514,
+    "lng": 6.0536,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Schinnen",
+    "lat": 50.9428,
+    "lng": 5.8894,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Kapelle",
+    "lat": 51.5,
+    "lng": 3.95,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Dedemsvaart",
+    "lat": 52.5997,
+    "lng": 6.4583,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Franeker",
+    "lat": 53.1875,
+    "lng": 5.54,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Oudenbosch",
+    "lat": 51.5892,
+    "lng": 4.5239,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Wieringerwerf",
+    "lat": 52.8506,
+    "lng": 5.0228,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Grave",
+    "lat": 51.7592,
+    "lng": 5.7383,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Made",
+    "lat": 51.6764,
+    "lng": 4.7925,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Raamsdonksveer",
+    "lat": 51.6993,
+    "lng": 4.8792,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Voerendaal",
+    "lat": 50.8825,
+    "lng": 5.9272,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Rozenburg",
+    "lat": 51.9058,
+    "lng": 4.2486,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Neerijnen",
+    "lat": 51.8333,
+    "lng": 5.2833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Dokkum",
+    "lat": 53.3253,
+    "lng": 5.9989,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Hattem",
+    "lat": 52.4744,
+    "lng": 6.0697,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Opmeer",
+    "lat": 52.7,
+    "lng": 4.95,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Klazienaveen",
+    "lat": 52.7282,
+    "lng": 7.0004,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Blaricum",
+    "lat": 52.2667,
+    "lng": 5.25,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Schoonhoven",
+    "lat": 51.9475,
+    "lng": 4.8486,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Appingedam",
+    "lat": 53.3167,
+    "lng": 6.8667,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Sint Anthonis",
+    "lat": 51.6258,
+    "lng": 5.8811,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Eijsden",
+    "lat": 50.7778,
+    "lng": 5.7108,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Landsmeer",
+    "lat": 52.4333,
+    "lng": 4.9167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Wormer",
+    "lat": 52.5,
+    "lng": 4.8167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Laren",
+    "lat": 52.25,
+    "lng": 5.2333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Zierikzee",
+    "lat": 51.6497,
+    "lng": 3.9164,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zeeland"
+  },
+  {
+    "city": "Koog aan de Zaan",
+    "lat": 52.4667,
+    "lng": 4.8,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Leek",
+    "lat": 53.1616,
+    "lng": 6.3847,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Mierlo",
+    "lat": 51.45,
+    "lng": 5.6167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Doesburg",
+    "lat": 52.0167,
+    "lng": 6.1333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Boekel",
+    "lat": 51.6011,
+    "lng": 5.6742,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Malden",
+    "lat": 51.7808,
+    "lng": 5.8544,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Geldermalsen",
+    "lat": 51.8789,
+    "lng": 5.2897,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Lieshout",
+    "lat": 51.5219,
+    "lng": 5.5803,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Hoogland",
+    "lat": 52.1872,
+    "lng": 5.3744,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Simpelveld",
+    "lat": 50.8339,
+    "lng": 5.9814,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Ulft",
+    "lat": 51.8908,
+    "lng": 6.3797,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Lemmer",
+    "lat": 52.8437,
+    "lng": 5.7093,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Hoek van Holland",
+    "lat": 51.9763,
+    "lng": 4.1323,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Oudewater",
+    "lat": 52.025,
+    "lng": 4.8681,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Scherpenzeel",
+    "lat": 52.0792,
+    "lng": 5.4894,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Doorn",
+    "lat": 52.0333,
+    "lng": 5.35,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Vaals",
+    "lat": 50.7694,
+    "lng": 6.0181,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Zuidlaren",
+    "lat": 53.0933,
+    "lng": 6.6823,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Drenthe"
+  },
+  {
+    "city": "Roelofarendsveen",
+    "lat": 52.2,
+    "lng": 4.6333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Burgum",
+    "lat": 53.1922,
+    "lng": 5.9942,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Bolsward",
+    "lat": 53.0667,
+    "lng": 5.5333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Heeze",
+    "lat": 51.3828,
+    "lng": 5.5715,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Heerlerbaan",
+    "lat": 50.8692,
+    "lng": 6.0102,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Limburg"
+  },
+  {
+    "city": "Eerbeek",
+    "lat": 52.1053,
+    "lng": 6.0633,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Vlist",
+    "lat": 51.9867,
+    "lng": 4.7889,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Bergambacht",
+    "lat": 51.9328,
+    "lng": 4.7936,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Liesveld",
+    "lat": 51.9156,
+    "lng": 4.8456,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Genemuiden",
+    "lat": 52.6244,
+    "lng": 6.0397,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Oostzaan",
+    "lat": 52.4333,
+    "lng": 4.8833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Nieuwleusen",
+    "lat": 52.5833,
+    "lng": 6.2833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Nieuw-Lekkerland",
+    "lat": 51.8833,
+    "lng": 4.6833,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Oosterwolde",
+    "lat": 52.9903,
+    "lng": 6.2914,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Fryslân"
+  },
+  {
+    "city": "Monnickendam",
+    "lat": 52.4667,
+    "lng": 5.0333,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Sint Willebrord",
+    "lat": 51.5483,
+    "lng": 4.5881,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Brabant"
+  },
+  {
+    "city": "Eemnes",
+    "lat": 52.25,
+    "lng": 5.25,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Ubbergen",
+    "lat": 51.8333,
+    "lng": 5.9167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Kudelstaart",
+    "lat": 52.2339,
+    "lng": 4.7483,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Denekamp",
+    "lat": 52.3794,
+    "lng": 7.0089,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Overijssel"
+  },
+  {
+    "city": "Groenlo",
+    "lat": 52.05,
+    "lng": 6.6167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "’s-Gravendeel",
+    "lat": 51.7812,
+    "lng": 4.6176,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Zoeterwoude",
+    "lat": 52.1333,
+    "lng": 4.5,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Strijen",
+    "lat": 51.7422,
+    "lng": 4.5514,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  },
+  {
+    "city": "Abcoude",
+    "lat": 52.27,
+    "lng": 4.97,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Wervershoof",
+    "lat": 52.73,
+    "lng": 5.17,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Ter Apel",
+    "lat": 52.8756,
+    "lng": 7.0597,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "Bedum",
+    "lat": 53.3003,
+    "lng": 6.6025,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Groningen"
+  },
+  {
+    "city": "’s-Heerenberg",
+    "lat": 51.8794,
+    "lng": 6.2685,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Gelderland"
+  },
+  {
+    "city": "Zaandijk",
+    "lat": 52.4667,
+    "lng": 4.8,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Noord-Holland"
+  },
+  {
+    "city": "Loenen",
+    "lat": 52.2167,
+    "lng": 5.0167,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Utrecht"
+  },
+  {
+    "city": "Reeuwijksebrug",
+    "lat": 52.0467,
+    "lng": 4.7239,
+    "country": "Netherlands",
+    "iso2": "NL",
+    "name": "Zuid-Holland"
+  }
+]

@@ -1,0 +1,482 @@
+[
+  {
+    "city": "Colombo",
+    "lat": 6.9167,
+    "lng": 79.8333,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Mount Lavinia",
+    "lat": 6.8339,
+    "lng": 79.8644,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Kesbewa",
+    "lat": 6.7914,
+    "lng": 79.9378,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Maharagama",
+    "lat": 6.848,
+    "lng": 79.9265,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Moratuwa",
+    "lat": 6.7804,
+    "lng": 79.88,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Ratnapura",
+    "lat": 6.693,
+    "lng": 80.386,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Sabaragamuwa"
+  },
+  {
+    "city": "Negombo",
+    "lat": 7.2111,
+    "lng": 79.8386,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Kandy",
+    "lat": 7.2931,
+    "lng": 80.635,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Sri Jayewardenepura Kotte",
+    "lat": 6.9,
+    "lng": 79.9164,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Mawanella",
+    "lat": 7.2519,
+    "lng": 80.4453,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Sabaragamuwa"
+  },
+  {
+    "city": "Kotmale",
+    "lat": 7.0142,
+    "lng": 80.5897,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Kalmunai",
+    "lat": 7.409,
+    "lng": 81.8347,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Eastern"
+  },
+  {
+    "city": "Kilinochchi",
+    "lat": 9.4004,
+    "lng": 80.3999,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Central"
+  },
+  {
+    "city": "Hikkaduwa",
+    "lat": 6.1407,
+    "lng": 80.1012,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Trincomalee",
+    "lat": 8.5667,
+    "lng": 81.2333,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Eastern"
+  },
+  {
+    "city": "Galle",
+    "lat": 6.0328,
+    "lng": 80.2156,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Jaffna",
+    "lat": 9.6647,
+    "lng": 80.0167,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Central"
+  },
+  {
+    "city": "Kalpitiya",
+    "lat": 8.2372,
+    "lng": 79.7628,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Western"
+  },
+  {
+    "city": "Batticaloa",
+    "lat": 7.717,
+    "lng": 81.7,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Eastern"
+  },
+  {
+    "city": "Athurugiriya",
+    "lat": 6.8687,
+    "lng": 79.9998,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Tissamaharama",
+    "lat": 6.2765,
+    "lng": 81.2865,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Mawatagama",
+    "lat": 7.4322,
+    "lng": 80.4479,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Western"
+  },
+  {
+    "city": "Weligama",
+    "lat": 5.975,
+    "lng": 80.4297,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Tangalla",
+    "lat": 6.024,
+    "lng": 80.7911,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Dambulla",
+    "lat": 7.86,
+    "lng": 80.6517,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Matara",
+    "lat": 5.95,
+    "lng": 80.5333,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Kolonnawa",
+    "lat": 6.9329,
+    "lng": 79.8848,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Akurana",
+    "lat": 7.3667,
+    "lng": 80.6167,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Galgamuwa",
+    "lat": 8,
+    "lng": 80.2831,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Western"
+  },
+  {
+    "city": "Anuradhapura",
+    "lat": 8.335,
+    "lng": 80.4108,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Northern"
+  },
+  {
+    "city": "Gampaha",
+    "lat": 7.0897,
+    "lng": 79.9925,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Narammala",
+    "lat": 7.4337,
+    "lng": 80.1971,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Western"
+  },
+  {
+    "city": "Dikwella South",
+    "lat": 5.9667,
+    "lng": 80.6833,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Kalawana",
+    "lat": 6.5391,
+    "lng": 80.4039,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Sabaragamuwa"
+  },
+  {
+    "city": "Nikaweratiya",
+    "lat": 7.7475,
+    "lng": 80.1156,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Western"
+  },
+  {
+    "city": "Puttalam",
+    "lat": 8.033,
+    "lng": 79.826,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Western"
+  },
+  {
+    "city": "Bakamune",
+    "lat": 7.7833,
+    "lng": 80.8167,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Northern"
+  },
+  {
+    "city": "Badulla",
+    "lat": 6.9847,
+    "lng": 81.0564,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Uva"
+  },
+  {
+    "city": "Sevanagala",
+    "lat": 6.3635,
+    "lng": 80.9197,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Uva"
+  },
+  {
+    "city": "Vavuniya",
+    "lat": 8.7514,
+    "lng": 80.4971,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Central"
+  },
+  {
+    "city": "Gampola",
+    "lat": 7.1643,
+    "lng": 80.5696,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Mullaittivu",
+    "lat": 9.2833,
+    "lng": 80.8,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Central"
+  },
+  {
+    "city": "Kalutara",
+    "lat": 6.5869,
+    "lng": 79.9603,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Bentota",
+    "lat": 6.4254,
+    "lng": 79.9948,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Matale",
+    "lat": 7.4667,
+    "lng": 80.6167,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Mannar",
+    "lat": 8.9667,
+    "lng": 79.8833,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Central"
+  },
+  {
+    "city": "Bandarawela",
+    "lat": 6.8333,
+    "lng": 80.9853,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Uva"
+  },
+  {
+    "city": "Point Pedro",
+    "lat": 9.8167,
+    "lng": 80.2333,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Central"
+  },
+  {
+    "city": "Pothuhera",
+    "lat": 7.4214,
+    "lng": 80.3303,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Western"
+  },
+  {
+    "city": "Kurunegala",
+    "lat": 7.4833,
+    "lng": 80.3667,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "North Western"
+  },
+  {
+    "city": "Mabole",
+    "lat": 7.0022,
+    "lng": 79.898,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Western"
+  },
+  {
+    "city": "Hakmana",
+    "lat": 6.0836,
+    "lng": 80.6445,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Nuwara Eliya",
+    "lat": 6.9667,
+    "lng": 80.7667,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Galhinna",
+    "lat": 7.4162,
+    "lng": 80.5639,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Kegalle",
+    "lat": 7.2531,
+    "lng": 80.3453,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Sabaragamuwa"
+  },
+  {
+    "city": "Hatton",
+    "lat": 6.8897,
+    "lng": 80.5981,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Gandara West",
+    "lat": 5.9333,
+    "lng": 80.6,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Hambantota",
+    "lat": 6.1244,
+    "lng": 81.1253,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Southern"
+  },
+  {
+    "city": "Abasingammedda",
+    "lat": 7.3147,
+    "lng": 80.666,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Central"
+  },
+  {
+    "city": "Monaragala",
+    "lat": 6.8714,
+    "lng": 81.3487,
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "name": "Uva"
+  }
+]

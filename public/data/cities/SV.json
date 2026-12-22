@@ -1,0 +1,1218 @@
+[
+  {
+    "city": "San Salvador",
+    "lat": 13.6989,
+    "lng": -89.1914,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "San Miguel",
+    "lat": 13.4814,
+    "lng": -88.1775,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "Soyapango",
+    "lat": 13.7333,
+    "lng": -89.15,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Santa Ana",
+    "lat": 13.995,
+    "lng": -89.5561,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "Apopa",
+    "lat": 13.8,
+    "lng": -89.1833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Tonacatepeque",
+    "lat": 13.7833,
+    "lng": -89.1167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Ilopango",
+    "lat": 13.7,
+    "lng": -89.1167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Mejicanos",
+    "lat": 13.7333,
+    "lng": -89.2167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Santa Tecla",
+    "lat": 13.6731,
+    "lng": -89.2406,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Ahuachapán",
+    "lat": 13.9167,
+    "lng": -89.85,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "Delgado",
+    "lat": 13.7167,
+    "lng": -89.1667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "San Martín",
+    "lat": 13.7333,
+    "lng": -89.05,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Colón",
+    "lat": 13.7167,
+    "lng": -89.3667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Usulután",
+    "lat": 13.35,
+    "lng": -88.45,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "Cuscatancingo",
+    "lat": 13.7333,
+    "lng": -89.1833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Izalco",
+    "lat": 13.7333,
+    "lng": -89.6667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Zacatecoluca",
+    "lat": 13.5,
+    "lng": -88.8667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Paz"
+  },
+  {
+    "city": "San Juan Opico",
+    "lat": 13.8833,
+    "lng": -89.35,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "San Marcos",
+    "lat": 13.5833,
+    "lng": -89.2167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Coatepeque",
+    "lat": 13.9167,
+    "lng": -89.5,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "Aguilares",
+    "lat": 13.95,
+    "lng": -89.1833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Chalchuapa",
+    "lat": 13.9833,
+    "lng": -89.6833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "Sonsonate",
+    "lat": 13.7167,
+    "lng": -89.7167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Juayúa",
+    "lat": 13.8333,
+    "lng": -89.7333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Ilobasco",
+    "lat": 13.84,
+    "lng": -88.85,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cabañas"
+  },
+  {
+    "city": "Ciudad Arce",
+    "lat": 13.8333,
+    "lng": -89.4333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Metapán",
+    "lat": 14.3314,
+    "lng": -89.4428,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "San Francisco Menéndez",
+    "lat": 13.8425,
+    "lng": -90.0167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "San Vicente",
+    "lat": 13.6453,
+    "lng": -88.7842,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Vicente"
+  },
+  {
+    "city": "Quezaltepeque",
+    "lat": 13.8333,
+    "lng": -89.2667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Ayutuxtepeque",
+    "lat": 13,
+    "lng": 44,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Cojutepeque",
+    "lat": 13.7167,
+    "lng": -88.9333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "Nahuizalco",
+    "lat": 13.7833,
+    "lng": -89.7333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Antiguo Cuscatlán",
+    "lat": 13.6731,
+    "lng": -89.2406,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Jiquilisco",
+    "lat": 13.3167,
+    "lng": -88.5833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "San Pedro Perulapán",
+    "lat": 13.7667,
+    "lng": -89.0333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "San Antonio del Monte",
+    "lat": 13.7167,
+    "lng": -89.7333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Panchimalco",
+    "lat": 13.6167,
+    "lng": -89.1833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Sensuntepeque",
+    "lat": 13.8667,
+    "lng": -88.6333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cabañas"
+  },
+  {
+    "city": "Ciudad Barrios",
+    "lat": 13.7667,
+    "lng": -88.2667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "Jujutla",
+    "lat": 13.7833,
+    "lng": -89.85,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "La Unión",
+    "lat": 13.3369,
+    "lng": -87.8439,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Unión"
+  },
+  {
+    "city": "Santiago Nonualco",
+    "lat": 13.5167,
+    "lng": -88.95,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Paz"
+  },
+  {
+    "city": "Conchagua",
+    "lat": 13.3,
+    "lng": -87.8667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Unión"
+  },
+  {
+    "city": "La Libertad",
+    "lat": 13.4833,
+    "lng": -89.3167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Armenia",
+    "lat": 13.75,
+    "lng": -89.5,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Santa Rosa de Lima",
+    "lat": 13.6167,
+    "lng": -87.9,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Unión"
+  },
+  {
+    "city": "Nejapa",
+    "lat": 13.8167,
+    "lng": -89.2333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Atiquizaya",
+    "lat": 13.9667,
+    "lng": -89.75,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "Chalatenango",
+    "lat": 14.0333,
+    "lng": -88.9333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "Nueva Concepción",
+    "lat": 14.1333,
+    "lng": -89.3,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "Tacuba",
+    "lat": 13.9,
+    "lng": -89.9333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "Tecoluca",
+    "lat": 13.5333,
+    "lng": -88.7833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Vicente"
+  },
+  {
+    "city": "Acajutla",
+    "lat": 13.59,
+    "lng": -89.8336,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Zaragoza",
+    "lat": 13.5833,
+    "lng": -89.2833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Olocuilta",
+    "lat": 13.5667,
+    "lng": -89.1167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Paz"
+  },
+  {
+    "city": "El Tránsito",
+    "lat": 13.35,
+    "lng": -88.35,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "San Pedro Masahuat",
+    "lat": 13.55,
+    "lng": -89.0333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Paz"
+  },
+  {
+    "city": "Santo Tomás",
+    "lat": 13.6333,
+    "lng": -89.1333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Sonzacate",
+    "lat": 13.7356,
+    "lng": -89.7161,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Suchitoto",
+    "lat": 13.9333,
+    "lng": -89.0333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "Guaymango",
+    "lat": 13.75,
+    "lng": -89.8333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "El Congo",
+    "lat": 13.9,
+    "lng": -89.4833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "La Palma",
+    "lat": 14.3167,
+    "lng": -89.1667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "Chirilagua",
+    "lat": 13.2167,
+    "lng": -88.1386,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "Candelaria de La Frontera",
+    "lat": 14.1167,
+    "lng": -89.65,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "Moncagua",
+    "lat": 13.5333,
+    "lng": -88.25,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "Chinameca",
+    "lat": 13.5,
+    "lng": -88.35,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "San Buenaventura",
+    "lat": 13.5333,
+    "lng": -88.3833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "San Luis Talpa",
+    "lat": 13.4667,
+    "lng": -89.0833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Paz"
+  },
+  {
+    "city": "San Francisco",
+    "lat": 13.7,
+    "lng": -88.1,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Morazán"
+  },
+  {
+    "city": "San Pablo Tacachico",
+    "lat": 13.9833,
+    "lng": -89.3333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Tejutepeque",
+    "lat": 13.85,
+    "lng": -88.9,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cabañas"
+  },
+  {
+    "city": "Apastepeque",
+    "lat": 13.6667,
+    "lng": -88.7667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Vicente"
+  },
+  {
+    "city": "Santiago Texacuangos",
+    "lat": 13.65,
+    "lng": -89.1167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "San Julián",
+    "lat": 13.6976,
+    "lng": -89.5596,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "San Sebastián Salitrillo",
+    "lat": 13.95,
+    "lng": -89.6333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "Jucuapa",
+    "lat": 13.5167,
+    "lng": -88.3833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "Santiago de María",
+    "lat": 13.4833,
+    "lng": -88.4667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "Concepción de Ataco",
+    "lat": 13.8667,
+    "lng": -89.85,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "San Alejo",
+    "lat": 13.4333,
+    "lng": -87.9667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Unión"
+  },
+  {
+    "city": "Texistepeque",
+    "lat": 14.1333,
+    "lng": -89.5,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "Berlín",
+    "lat": 13.5,
+    "lng": -88.5333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "Pasaquina",
+    "lat": 13.5844,
+    "lng": -87.8411,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Unión"
+  },
+  {
+    "city": "San Rafael Cedros",
+    "lat": 13.7333,
+    "lng": -88.8833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "Chapeltique",
+    "lat": 13.6333,
+    "lng": -88.2667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "Anamorós",
+    "lat": 13.7333,
+    "lng": -87.8667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Unión"
+  },
+  {
+    "city": "Puerto El Triunfo",
+    "lat": 13.2833,
+    "lng": -88.55,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "San Ignacio",
+    "lat": 14.3333,
+    "lng": -89.1833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "Lolotique",
+    "lat": 13.55,
+    "lng": -88.35,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "El Paisnal",
+    "lat": 13.9667,
+    "lng": -89.2167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Huizúcar",
+    "lat": 13.5833,
+    "lng": -89.2333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "San Sebastián",
+    "lat": 13.7333,
+    "lng": -88.8333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Vicente"
+  },
+  {
+    "city": "Concepción Quezaltepeque",
+    "lat": 14.0833,
+    "lng": -88.95,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "Tepecoyo",
+    "lat": 13.7003,
+    "lng": -89.4678,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Tejutla",
+    "lat": 14.1667,
+    "lng": -89.1,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "Tamanique",
+    "lat": 13.6,
+    "lng": -89.4167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Jucuarán",
+    "lat": 13.2544,
+    "lng": -88.2489,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "El Carmen",
+    "lat": 13.7167,
+    "lng": -88.9,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "San Rafael Oriente",
+    "lat": 13.3833,
+    "lng": -88.35,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "Mercedes Umaña",
+    "lat": 13.5667,
+    "lng": -88.5,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "El Paraíso",
+    "lat": 14.0833,
+    "lng": -89.0833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "Cuisnahuat",
+    "lat": 13.6333,
+    "lng": -89.6,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Victoria",
+    "lat": 13.95,
+    "lng": -88.6333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cabañas"
+  },
+  {
+    "city": "Ozatlán",
+    "lat": 13.3833,
+    "lng": -88.5,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "El Carmen",
+    "lat": 13.35,
+    "lng": -88,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Unión"
+  },
+  {
+    "city": "Teotepeque",
+    "lat": 13.5853,
+    "lng": -89.5183,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Sacacoyo",
+    "lat": 13.7333,
+    "lng": -89.4667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Santa Cruz Michapa",
+    "lat": 13.7333,
+    "lng": -88.9667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "Concepción Batres",
+    "lat": 13.35,
+    "lng": -88.3667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "San Pedro Nonualco",
+    "lat": 13.6,
+    "lng": -88.9333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Paz"
+  },
+  {
+    "city": "Comasagua",
+    "lat": 13.6333,
+    "lng": -89.3833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Turín",
+    "lat": 13.9667,
+    "lng": -89.8167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "Guatajiagua",
+    "lat": 13.6667,
+    "lng": -88.2,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Morazán"
+  },
+  {
+    "city": "Alegría",
+    "lat": 13.5,
+    "lng": -88.4833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "Sociedad",
+    "lat": 13.7,
+    "lng": -88.0167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Morazán"
+  },
+  {
+    "city": "San Rafael Obrajuelo",
+    "lat": 13.5,
+    "lng": -88.9333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Paz"
+  },
+  {
+    "city": "Rosario de Mora",
+    "lat": 13.5833,
+    "lng": -89.2167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Salvador"
+  },
+  {
+    "city": "Jayaque",
+    "lat": 13.6667,
+    "lng": -89.4333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Caluco",
+    "lat": 13.7167,
+    "lng": -89.65,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Cacaopera",
+    "lat": 13.7667,
+    "lng": -88.0833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Morazán"
+  },
+  {
+    "city": "Chiltiupán",
+    "lat": 13.5833,
+    "lng": -89.4667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Santa María",
+    "lat": 13.35,
+    "lng": -88.4333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "Sesori",
+    "lat": 13.7167,
+    "lng": -88.3667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "San Isidro",
+    "lat": 13.8333,
+    "lng": -88.7167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cabañas"
+  },
+  {
+    "city": "Nahulingo",
+    "lat": 13.7,
+    "lng": -89.7167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "El Refugio",
+    "lat": 13.975,
+    "lng": -89.7072,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "Osicala",
+    "lat": 13.8,
+    "lng": -88.15,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Morazán"
+  },
+  {
+    "city": "Candelaria",
+    "lat": 13.75,
+    "lng": -88.95,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "Santa Isabel Ishuatán",
+    "lat": 13.6167,
+    "lng": -89.5833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "Monte San Juan",
+    "lat": 13.7667,
+    "lng": -88.95,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "San Simón",
+    "lat": 13.8333,
+    "lng": -88.2333,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Morazán"
+  },
+  {
+    "city": "Candelaria",
+    "lat": 13.6833,
+    "lng": -88.9833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "Santa Catarina Masahuat",
+    "lat": 13.7833,
+    "lng": -89.7667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Sonsonate"
+  },
+  {
+    "city": "San Ildefonso",
+    "lat": 13.7,
+    "lng": -88.5667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Vicente"
+  },
+  {
+    "city": "Corinto",
+    "lat": 13.8167,
+    "lng": -87.9667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Morazán"
+  },
+  {
+    "city": "San Bartolomé Perulapía",
+    "lat": 13.7658,
+    "lng": -89.0508,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "San José Villanueva",
+    "lat": 13.5833,
+    "lng": -89.2667,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Polorós",
+    "lat": 13.5844,
+    "lng": -87.8411,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Unión"
+  },
+  {
+    "city": "Chilanga",
+    "lat": 13.7167,
+    "lng": -88.1167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Morazán"
+  },
+  {
+    "city": "La Reina",
+    "lat": 14.1833,
+    "lng": -89.15,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "San José Guayabal",
+    "lat": 13.85,
+    "lng": -89.1,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Cuscatlán"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": 14.0333,
+    "lng": -89.7833,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "Talnique",
+    "lat": 13.6667,
+    "lng": -89.4,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "La Libertad"
+  },
+  {
+    "city": "Santiago de La Frontera",
+    "lat": 14.1667,
+    "lng": -89.6,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Santa Ana"
+  },
+  {
+    "city": "San Jorge",
+    "lat": 13.4167,
+    "lng": -88.35,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "San Jorge",
+    "lat": 13.4167,
+    "lng": -88.35,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "Estanzuelas",
+    "lat": 13.65,
+    "lng": -88.5,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Usulután"
+  },
+  {
+    "city": "Nueva Guadalupe",
+    "lat": 13.5333,
+    "lng": -88.35,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "San Miguel"
+  },
+  {
+    "city": "Dulce Nombre de María",
+    "lat": 14.15,
+    "lng": -89.0167,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Chalatenango"
+  },
+  {
+    "city": "Apaneca",
+    "lat": 13.85,
+    "lng": -89.8,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  },
+  {
+    "city": "San Pedro Puxtla",
+    "lat": 13.7667,
+    "lng": -89.8,
+    "country": "El Salvador",
+    "iso2": "SV",
+    "name": "Ahuachapán"
+  }
+]

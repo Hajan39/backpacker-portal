@@ -1,0 +1,18 @@
+[
+  {
+    "city": "Nuku‘alofa",
+    "lat": -21.1333,
+    "lng": -175.2,
+    "country": "Tonga",
+    "iso2": "TO",
+    "name": "Tongatapu"
+  },
+  {
+    "city": "Neiafu",
+    "lat": -18.6508,
+    "lng": -173.9831,
+    "country": "Tonga",
+    "iso2": "TO",
+    "name": "Vava‘u"
+  }
+]

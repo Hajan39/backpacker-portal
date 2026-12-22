@@ -1,0 +1,2306 @@
+[
+  {
+    "city": "Lisbon",
+    "lat": 38.7122,
+    "lng": -9.134,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Aves",
+    "lat": 41.3703,
+    "lng": -8.4101,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Sintra",
+    "lat": 38.7974,
+    "lng": -9.3904,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Vila Nova de Gaia",
+    "lat": 41.1333,
+    "lng": -8.6167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Porto",
+    "lat": 41.1495,
+    "lng": -8.6108,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Cascais",
+    "lat": 38.6972,
+    "lng": -9.4217,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Loures",
+    "lat": 38.8309,
+    "lng": -9.1684,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Seixal",
+    "lat": 38.6428,
+    "lng": -9.1061,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Braga",
+    "lat": 41.5503,
+    "lng": -8.42,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Almada",
+    "lat": 38.6803,
+    "lng": -9.1583,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Matosinhos",
+    "lat": 41.1867,
+    "lng": -8.6844,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Oeiras",
+    "lat": 38.697,
+    "lng": -9.3017,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Amadora",
+    "lat": 38.75,
+    "lng": -9.2333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Gondomar",
+    "lat": 41.15,
+    "lng": -8.5333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Guimarães",
+    "lat": 41.445,
+    "lng": -8.2908,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Odivelas",
+    "lat": 38.8,
+    "lng": -9.1833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Coimbra",
+    "lat": 40.2111,
+    "lng": -8.4289,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Vila Franca de Xira",
+    "lat": 38.95,
+    "lng": -8.9833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Maia",
+    "lat": 41.2333,
+    "lng": -8.6167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Famalicão",
+    "lat": 41.4144,
+    "lng": -8.5222,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Leiria",
+    "lat": 39.7431,
+    "lng": -8.8069,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Barcelos",
+    "lat": 41.5333,
+    "lng": -8.6167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Funchal",
+    "lat": 32.65,
+    "lng": -16.9167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "Viseu",
+    "lat": 40.6575,
+    "lng": -7.9139,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Valongo",
+    "lat": 41.1833,
+    "lng": -8.5,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Viana do Castelo",
+    "lat": 41.7,
+    "lng": -8.8333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Paredes",
+    "lat": 41.2,
+    "lng": -8.3333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Vila do Conde",
+    "lat": 41.35,
+    "lng": -8.75,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Torres Vedras",
+    "lat": 39.0833,
+    "lng": -9.2667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Aveiro",
+    "lat": 40.6389,
+    "lng": -8.6553,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Barreiro",
+    "lat": 38.6631,
+    "lng": -9.0725,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Queluz",
+    "lat": 38.7566,
+    "lng": -9.2545,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Mafra",
+    "lat": 38.9333,
+    "lng": -9.3333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Penafiel",
+    "lat": 41.2,
+    "lng": -8.2833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Santo Tirso",
+    "lat": 41.3425,
+    "lng": -8.4775,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Loulé",
+    "lat": 37.144,
+    "lng": -8.0235,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Ponta Delgada",
+    "lat": 37.74,
+    "lng": -25.67,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Azores"
+  },
+  {
+    "city": "Moita",
+    "lat": 38.65,
+    "lng": -8.9833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Faro",
+    "lat": 37.0161,
+    "lng": -7.935,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Póvoa de Varzim",
+    "lat": 41.3828,
+    "lng": -8.7628,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Palmela",
+    "lat": 38.5675,
+    "lng": -8.8991,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Santarém",
+    "lat": 39.2333,
+    "lng": -8.6833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Figueira da Foz",
+    "lat": 40.1508,
+    "lng": -8.8618,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Portimão",
+    "lat": 37.1333,
+    "lng": -8.5333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Felgueiras",
+    "lat": 41.3667,
+    "lng": -8.2,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Paços de Ferreira",
+    "lat": 41.2833,
+    "lng": -8.3833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Amarante",
+    "lat": 41.2728,
+    "lng": -8.0825,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Castelo Branco",
+    "lat": 39.8228,
+    "lng": -7.4931,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Castelo Branco"
+  },
+  {
+    "city": "Ovar",
+    "lat": 40.8597,
+    "lng": -8.6253,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Pombal",
+    "lat": 39.9161,
+    "lng": -8.6281,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Alcobaça",
+    "lat": 39.5522,
+    "lng": -8.9775,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Évora",
+    "lat": 38.5667,
+    "lng": -7.9,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Évora"
+  },
+  {
+    "city": "Marco de Canavezes",
+    "lat": 41.1833,
+    "lng": -8.15,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Vila Real",
+    "lat": 41.2953,
+    "lng": -7.7461,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Vila Real"
+  },
+  {
+    "city": "Covilhã",
+    "lat": 40.2833,
+    "lng": -7.5,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Castelo Branco"
+  },
+  {
+    "city": "Caldas da Rainha",
+    "lat": 39.4069,
+    "lng": -9.1363,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Montijo",
+    "lat": 38.7049,
+    "lng": -8.9757,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Rio Tinto",
+    "lat": 41.1833,
+    "lng": -8.5667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Fafe",
+    "lat": 41.45,
+    "lng": -8.1667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Sesimbra",
+    "lat": 38.4437,
+    "lng": -9.0996,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Amora",
+    "lat": 38.6265,
+    "lng": -9.1189,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Vila Verde",
+    "lat": 41.6484,
+    "lng": -8.4367,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Águeda",
+    "lat": 40.5745,
+    "lng": -8.448,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Vale de Cavalos",
+    "lat": 38.65,
+    "lng": -9.15,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Lousada",
+    "lat": 41.2833,
+    "lng": -8.2833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Rio de Mouro",
+    "lat": 38.7689,
+    "lng": -9.3327,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Corroios",
+    "lat": 38.6147,
+    "lng": -9.1508,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Ourém",
+    "lat": 39.65,
+    "lng": -8.5833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Olhão",
+    "lat": 37.0278,
+    "lng": -7.8389,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Albufeira",
+    "lat": 37.0889,
+    "lng": -8.2511,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Ponte de Lima",
+    "lat": 41.7667,
+    "lng": -8.5833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Alenquer",
+    "lat": 39.0531,
+    "lng": -9.0092,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Santa Cruz",
+    "lat": 32.675,
+    "lng": -16.8309,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "Guarda",
+    "lat": 40.5364,
+    "lng": -7.2683,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Guarda"
+  },
+  {
+    "city": "Chaves",
+    "lat": 41.7399,
+    "lng": -7.4707,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Vila Real"
+  },
+  {
+    "city": "Tomar",
+    "lat": 39.6,
+    "lng": -8.4167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Abrantes",
+    "lat": 39.4667,
+    "lng": -8.2,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Marinha Grande",
+    "lat": 39.7478,
+    "lng": -8.9322,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Trofa",
+    "lat": 41.3374,
+    "lng": -8.5596,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Mafamude",
+    "lat": 41.1152,
+    "lng": -8.6036,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Ermezinde",
+    "lat": 41.2133,
+    "lng": -8.5472,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Silves",
+    "lat": 37.1833,
+    "lng": -8.4333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Torres Novas",
+    "lat": 39.4833,
+    "lng": -8.5333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Cantanhede",
+    "lat": 40.3464,
+    "lng": -8.5942,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Beja",
+    "lat": 38.015,
+    "lng": -7.8633,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Beja"
+  },
+  {
+    "city": "Agualva",
+    "lat": 38.77,
+    "lng": -9.2988,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Câmara de Lobos",
+    "lat": 32.65,
+    "lng": -16.9667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "Angra do Heroísmo",
+    "lat": 38.6558,
+    "lng": -27.2153,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Azores"
+  },
+  {
+    "city": "Bragança",
+    "lat": 41.8,
+    "lng": -6.75,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Bragança"
+  },
+  {
+    "city": "Esposende",
+    "lat": 41.5333,
+    "lng": -8.7833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Ribeira Grande",
+    "lat": 37.8167,
+    "lng": -25.5167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Azores"
+  },
+  {
+    "city": "Ílhavo",
+    "lat": 40.6,
+    "lng": -8.6667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Lagos",
+    "lat": 37.1,
+    "lng": -8.6667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Espinho",
+    "lat": 41.01,
+    "lng": -8.64,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Charneca",
+    "lat": 38.6167,
+    "lng": -9.1833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Santiago do Cacém",
+    "lat": 38.0167,
+    "lng": -8.7,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Perafita",
+    "lat": 41.2239,
+    "lng": -8.6989,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Póvoa de Santa Iria",
+    "lat": 38.8562,
+    "lng": -9.0685,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Fundão",
+    "lat": 40.1333,
+    "lng": -7.5,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Castelo Branco"
+  },
+  {
+    "city": "Benavente",
+    "lat": 38.9833,
+    "lng": -8.8167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Senhora da Hora",
+    "lat": 41.1856,
+    "lng": -8.6508,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Tondela",
+    "lat": 40.5164,
+    "lng": -8.0808,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Arrentela",
+    "lat": 38.6267,
+    "lng": -9.1036,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Massamá",
+    "lat": 38.7568,
+    "lng": -9.2748,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Anadia",
+    "lat": 40.4333,
+    "lng": -8.4333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Águas Santas",
+    "lat": 41.2106,
+    "lng": -8.5866,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Estarreja",
+    "lat": 40.75,
+    "lng": -8.5667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Lamego",
+    "lat": 41.0975,
+    "lng": -7.81,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Peniche",
+    "lat": 39.3633,
+    "lng": -9.3792,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Estoril",
+    "lat": 38.7057,
+    "lng": -9.3977,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Montemor-o-Velho",
+    "lat": 40.1725,
+    "lng": -8.6847,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Tavira",
+    "lat": 37.1309,
+    "lng": -7.6506,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Odemira",
+    "lat": 37.5833,
+    "lng": -8.6333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Beja"
+  },
+  {
+    "city": "Lourinhã",
+    "lat": 39.2425,
+    "lng": -9.3122,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Albergaria-a-Velha",
+    "lat": 40.6936,
+    "lng": -8.4806,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Pinhal Novo",
+    "lat": 38.6297,
+    "lng": -8.9136,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Portalegre",
+    "lat": 39.3167,
+    "lng": -7.4167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Portalegre"
+  },
+  {
+    "city": "Cartaxo",
+    "lat": 39.1619,
+    "lng": -8.7864,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Porto de Mós",
+    "lat": 39.6,
+    "lng": -8.8167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Pontinha",
+    "lat": 38.7678,
+    "lng": -9.1994,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Mirandela",
+    "lat": 41.4833,
+    "lng": -7.1833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Bragança"
+  },
+  {
+    "city": "Vizela",
+    "lat": 41.3833,
+    "lng": -8.3,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Almeirim",
+    "lat": 39.209,
+    "lng": -8.6164,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Caniço",
+    "lat": 32.6412,
+    "lng": -16.8504,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "São Mamede de Infesta",
+    "lat": 41.1934,
+    "lng": -8.6143,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Fânzeres",
+    "lat": 41.1667,
+    "lng": -8.5333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Oliveira do Bairro",
+    "lat": 40.5167,
+    "lng": -8.5,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Lagoa",
+    "lat": 37.1347,
+    "lng": -8.4528,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Vale de Cambra",
+    "lat": 40.85,
+    "lng": -8.4,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Vagos",
+    "lat": 40.5553,
+    "lng": -8.6814,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Arcos de Valdevez",
+    "lat": 41.85,
+    "lng": -8.4167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Arouca",
+    "lat": 40.9289,
+    "lng": -8.2436,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Lordelo do Ouro",
+    "lat": 41.1532,
+    "lng": -8.6509,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Salvaterra de Magos",
+    "lat": 39.0253,
+    "lng": -8.7933,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Meixedo",
+    "lat": 41.8522,
+    "lng": -6.7706,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Bragança"
+  },
+  {
+    "city": "Póvoa de Lanhoso",
+    "lat": 41.5667,
+    "lng": -8.2667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Machico",
+    "lat": 32.7,
+    "lng": -16.7667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "Azambuja",
+    "lat": 39.0667,
+    "lng": -8.8667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Seia",
+    "lat": 40.4203,
+    "lng": -7.7033,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Guarda"
+  },
+  {
+    "city": "São João da Madeira",
+    "lat": 40.9,
+    "lng": -8.5,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Bougado",
+    "lat": 41.3306,
+    "lng": -8.5371,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Cacém",
+    "lat": 38.7704,
+    "lng": -9.3081,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Vialonga",
+    "lat": 38.874,
+    "lng": -9.0834,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Rio Maior",
+    "lat": 39.3333,
+    "lng": -8.9333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Belas",
+    "lat": 38.7772,
+    "lng": -9.2608,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Praia da Vitória",
+    "lat": 38.7333,
+    "lng": -27.0667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Azores"
+  },
+  {
+    "city": "Laranjeira",
+    "lat": 38.6567,
+    "lng": -9.1497,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Oliveira do Hospital",
+    "lat": 40.3667,
+    "lng": -7.8667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Ul",
+    "lat": 40.8192,
+    "lng": -8.499,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Oliveira de Azemeis",
+    "lat": 40.84,
+    "lng": -8.4764,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Elvas",
+    "lat": 38.88,
+    "lng": -7.1628,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Portalegre"
+  },
+  {
+    "city": "Baião",
+    "lat": 41.1667,
+    "lng": -8.0333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Costas de Cão",
+    "lat": 38.664,
+    "lng": -9.2,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Caparica",
+    "lat": 38.6683,
+    "lng": -9.19,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Mealhada",
+    "lat": 40.3781,
+    "lng": -8.4514,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Cinfães",
+    "lat": 41.0667,
+    "lng": -8.0833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Entroncamento",
+    "lat": 39.4667,
+    "lng": -8.4667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Celorico de Basto",
+    "lat": 41.3869,
+    "lng": -8.0022,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Alfena",
+    "lat": 41.2381,
+    "lng": -8.5253,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Coruche",
+    "lat": 38.9581,
+    "lng": -8.5283,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Piedade",
+    "lat": 38.6703,
+    "lng": -9.1595,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Soure",
+    "lat": 40.0688,
+    "lng": -8.6277,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Monção",
+    "lat": 42.0733,
+    "lng": -8.48,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Vila Real de Santo António",
+    "lat": 37.2,
+    "lng": -7.4167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Amares",
+    "lat": 41.6333,
+    "lng": -8.35,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Camarate",
+    "lat": 38.8062,
+    "lng": -9.1412,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Sacavém",
+    "lat": 38.7944,
+    "lng": -9.1053,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Mangualde",
+    "lat": 40.6058,
+    "lng": -7.7658,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Santa Iria da Azóia",
+    "lat": 38.8464,
+    "lng": -9.0881,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "São Tiago de Custoias",
+    "lat": 41.2069,
+    "lng": -8.6485,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Parede",
+    "lat": 38.6933,
+    "lng": -9.3569,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Lousã",
+    "lat": 40.1125,
+    "lng": -8.2469,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Alcochete",
+    "lat": 38.7553,
+    "lng": -8.9608,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Montemor-o-Novo",
+    "lat": 38.65,
+    "lng": -8.2167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Évora"
+  },
+  {
+    "city": "Peso da Régua",
+    "lat": 41.1632,
+    "lng": -7.789,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Vila Real"
+  },
+  {
+    "city": "Condeixa-a-Nova",
+    "lat": 40.1167,
+    "lng": -8.5,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "São Pedro do Sul",
+    "lat": 40.75,
+    "lng": -8.0667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Sobrado de Paiva",
+    "lat": 41.0444,
+    "lng": -8.2769,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Ponte de Sôr",
+    "lat": 39.2478,
+    "lng": -8.0097,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Portalegre"
+  },
+  {
+    "city": "Cabeceiras de Basto",
+    "lat": 41.5167,
+    "lng": -8,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Quarteira",
+    "lat": 37.0695,
+    "lng": -8.1006,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Sertã",
+    "lat": 39.8008,
+    "lng": -8.1003,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Castelo Branco"
+  },
+  {
+    "city": "Batalha",
+    "lat": 39.6603,
+    "lng": -8.8247,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Macedo de Cavaleiros",
+    "lat": 41.5333,
+    "lng": -6.95,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Bragança"
+  },
+  {
+    "city": "Ramada",
+    "lat": 38.8036,
+    "lng": -9.1911,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Serpa",
+    "lat": 37.9333,
+    "lng": -7.5833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Beja"
+  },
+  {
+    "city": "Castro Daire",
+    "lat": 40.9,
+    "lng": -7.9333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Penacova",
+    "lat": 40.2667,
+    "lng": -8.2667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Moura",
+    "lat": 38.1397,
+    "lng": -7.4505,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Beja"
+  },
+  {
+    "city": "Sobreda",
+    "lat": 38.6496,
+    "lng": -9.1898,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Nazaré",
+    "lat": 39.6,
+    "lng": -9.0667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Grândola",
+    "lat": 38.1768,
+    "lng": -8.5689,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Anta",
+    "lat": 41.0073,
+    "lng": -8.625,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Falagueira",
+    "lat": 38.7589,
+    "lng": -9.2261,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Cadaval",
+    "lat": 39.25,
+    "lng": -9.1,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Lagoa",
+    "lat": 37.75,
+    "lng": -25.5833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Azores"
+  },
+  {
+    "city": "Valbom",
+    "lat": 41.1333,
+    "lng": -8.5667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Horta",
+    "lat": 38.5333,
+    "lng": -28.6333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Azores"
+  },
+  {
+    "city": "Estremoz",
+    "lat": 38.8422,
+    "lng": -7.5881,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Évora"
+  },
+  {
+    "city": "Sines",
+    "lat": 37.9547,
+    "lng": -8.8642,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "São Martinho do Bispo",
+    "lat": 40.2092,
+    "lng": -8.4765,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Valença",
+    "lat": 42.0282,
+    "lng": -8.6339,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Gouveia",
+    "lat": 40.5,
+    "lng": -7.6,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Guarda"
+  },
+  {
+    "city": "Nelas",
+    "lat": 40.5167,
+    "lng": -7.85,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Gafanha da Nazaré",
+    "lat": 40.6333,
+    "lng": -8.7167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Alcanena",
+    "lat": 39.4589,
+    "lng": -8.6689,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Arruda dos Vinhos",
+    "lat": 38.9833,
+    "lng": -9.0667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Ribeira Brava",
+    "lat": 32.6722,
+    "lng": -17.0639,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "Aldeia de Paio Pires",
+    "lat": 38.6272,
+    "lng": -9.0761,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Fátima",
+    "lat": 39.6256,
+    "lng": -8.6658,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Bombarral",
+    "lat": 39.2672,
+    "lng": -9.1581,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Vila Pouca de Aguiar",
+    "lat": 41.4833,
+    "lng": -7.6333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Vila Real"
+  },
+  {
+    "city": "Miranda do Corvo",
+    "lat": 40.1,
+    "lng": -8.3333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Lamaçães",
+    "lat": 41.5444,
+    "lng": -8.3947,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Alcácer do Sal",
+    "lat": 38.3725,
+    "lng": -8.5133,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Vieira do Minho",
+    "lat": 41.6333,
+    "lng": -8.1333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Moreira",
+    "lat": 41.2486,
+    "lng": -8.6497,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Aldoar",
+    "lat": 41.1695,
+    "lng": -8.6671,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "São Félix da Marinha",
+    "lat": 41.0339,
+    "lng": -8.6233,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Sabugal",
+    "lat": 40.3519,
+    "lng": -7.0894,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Guarda"
+  },
+  {
+    "city": "Mira",
+    "lat": 40.4285,
+    "lng": -8.7363,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Sátão",
+    "lat": 40.7333,
+    "lng": -7.7167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Arcozelo",
+    "lat": 41.0555,
+    "lng": -8.6395,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Sever do Vouga",
+    "lat": 40.7167,
+    "lng": -8.3667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Arganil",
+    "lat": 40.2183,
+    "lng": -8.0542,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Tábua",
+    "lat": 40.3667,
+    "lng": -8.0333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Ponte da Barca",
+    "lat": 41.8078,
+    "lng": -8.4194,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Eiras",
+    "lat": 40.2421,
+    "lng": -8.424,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Alijó",
+    "lat": 41.2764,
+    "lng": -7.4749,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Vila Real"
+  },
+  {
+    "city": "Vendas Novas",
+    "lat": 38.678,
+    "lng": -8.4555,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Évora"
+  },
+  {
+    "city": "Portela",
+    "lat": 38.7828,
+    "lng": -9.1111,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Costa de Caparica",
+    "lat": 38.6446,
+    "lng": -9.2356,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Óbidos",
+    "lat": 39.362,
+    "lng": -9.1571,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Ansião",
+    "lat": 39.9167,
+    "lng": -8.4333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Santa Comba Dão",
+    "lat": 40.3981,
+    "lng": -8.1303,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Calheta",
+    "lat": 32.7333,
+    "lng": -17.1667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "Esmoriz",
+    "lat": 40.962,
+    "lng": -8.6295,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "São João das Lampas",
+    "lat": 38.87,
+    "lng": -9.4211,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Resende",
+    "lat": 41.1,
+    "lng": -7.95,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Vila Frescainha",
+    "lat": 41.5385,
+    "lng": -8.6397,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Feira",
+    "lat": 40.9254,
+    "lng": -8.5428,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Avintes",
+    "lat": 41.1066,
+    "lng": -8.5515,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Reguengos de Monsaraz",
+    "lat": 38.4167,
+    "lng": -7.5333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Évora"
+  },
+  {
+    "city": "Oliveirinha",
+    "lat": 40.6078,
+    "lng": -8.5914,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Valadares",
+    "lat": 41.0937,
+    "lng": -8.6392,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "São Brás de Alportel",
+    "lat": 37.15,
+    "lng": -7.8833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Santo André",
+    "lat": 38.0667,
+    "lng": -8.7833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Murtosa",
+    "lat": 40.7369,
+    "lng": -8.6386,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "São João de Ver",
+    "lat": 40.9536,
+    "lng": -8.5508,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Grijó",
+    "lat": 41.0306,
+    "lng": -8.5815,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Vouzela",
+    "lat": 40.7231,
+    "lng": -8.1122,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Montalegre",
+    "lat": 41.8239,
+    "lng": -7.79,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Vila Real"
+  },
+  {
+    "city": "Cunha Alta",
+    "lat": 40.6017,
+    "lng": -7.6936,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Melres",
+    "lat": 41.0686,
+    "lng": -8.3983,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Vila Franca do Campo",
+    "lat": 37.7167,
+    "lng": -25.4333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Azores"
+  },
+  {
+    "city": "Estreito de Câmara de Lobos",
+    "lat": 32.6667,
+    "lng": -16.9833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "Oliveira de Frades",
+    "lat": 40.7314,
+    "lng": -8.1767,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Ericeira",
+    "lat": 38.9628,
+    "lng": -9.4153,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Moimenta da Beira",
+    "lat": 40.9819,
+    "lng": -7.6158,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Sobral de Monte Agraço",
+    "lat": 39.0167,
+    "lng": -9.15,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Setúbal",
+    "lat": 38.5243,
+    "lng": -8.8926,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Setúbal"
+  },
+  {
+    "city": "Praia do Carvoeiro",
+    "lat": 37.1,
+    "lng": -8.4667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Faro"
+  },
+  {
+    "city": "Santa Clara",
+    "lat": 40.1908,
+    "lng": -8.4383,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Maceira",
+    "lat": 39.6897,
+    "lng": -8.9,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Leiria"
+  },
+  {
+    "city": "Trancoso",
+    "lat": 40.7833,
+    "lng": -7.35,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Guarda"
+  },
+  {
+    "city": "Carregal do Sal",
+    "lat": 40.4333,
+    "lng": -8,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Idanha-a-Nova",
+    "lat": 39.9197,
+    "lng": -7.2367,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Castelo Branco"
+  },
+  {
+    "city": "Guifões",
+    "lat": 41.2011,
+    "lng": -8.665,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Pinhel",
+    "lat": 40.7833,
+    "lng": -7.0667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Guarda"
+  },
+  {
+    "city": "Mortágua",
+    "lat": 40.3947,
+    "lng": -8.2328,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viseu"
+  },
+  {
+    "city": "Tavarede",
+    "lat": 40.1664,
+    "lng": -8.8444,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Coimbra"
+  },
+  {
+    "city": "Aljustrel",
+    "lat": 37.8775,
+    "lng": -8.1653,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Beja"
+  },
+  {
+    "city": "Melgaço",
+    "lat": 42.1167,
+    "lng": -8.2667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Paredes de Coura",
+    "lat": 41.9111,
+    "lng": -8.5597,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Gondizalves",
+    "lat": 41.5426,
+    "lng": -8.4553,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Braga"
+  },
+  {
+    "city": "Rebordosa",
+    "lat": 41.2167,
+    "lng": -8.4167,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Vinhais",
+    "lat": 41.8167,
+    "lng": -7,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Bragança"
+  },
+  {
+    "city": "Carregado",
+    "lat": 39.0167,
+    "lng": -8.9667,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Caxias",
+    "lat": 38.7,
+    "lng": -9.2833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Almargem",
+    "lat": 38.8475,
+    "lng": -9.2714,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Lisboa"
+  },
+  {
+    "city": "Aver-o-Mar",
+    "lat": 41.4039,
+    "lng": -8.769,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Porto"
+  },
+  {
+    "city": "Vila Nova de Cerveira",
+    "lat": 41.94,
+    "lng": -8.7444,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Viana do Castelo"
+  },
+  {
+    "city": "Ponta do Sol",
+    "lat": 32.6811,
+    "lng": -17.1042,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Madeira"
+  },
+  {
+    "city": "Rabo de Peixe",
+    "lat": 37.81,
+    "lng": -25.5856,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Azores"
+  },
+  {
+    "city": "Lourosa",
+    "lat": 40.9833,
+    "lng": -8.55,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Aveiro"
+  },
+  {
+    "city": "Ferreira do Zêzere",
+    "lat": 39.7,
+    "lng": -8.2833,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  },
+  {
+    "city": "Torre de Moncorvo",
+    "lat": 41.2,
+    "lng": -7.1333,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Bragança"
+  },
+  {
+    "city": "Chamusca",
+    "lat": 39.3594,
+    "lng": -8.4808,
+    "country": "Portugal",
+    "iso2": "PT",
+    "name": "Santarém"
+  }
+]

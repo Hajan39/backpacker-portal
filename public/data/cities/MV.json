@@ -1,0 +1,170 @@
+[
+  {
+    "city": "Male",
+    "lat": 4.1753,
+    "lng": 73.5089,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Maale"
+  },
+  {
+    "city": "Hithadhoo",
+    "lat": -0.6094,
+    "lng": 73.0899,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Addu"
+  },
+  {
+    "city": "Kulhudhuffushi",
+    "lat": 6.6225,
+    "lng": 73.0703,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Thiladhunmathee Dhekunuburi"
+  },
+  {
+    "city": "Foammulah",
+    "lat": -0.2932,
+    "lng": 73.4236,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Fuvammulah"
+  },
+  {
+    "city": "Viligili",
+    "lat": 0.7569,
+    "lng": 73.4361,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Huvadhuatholhu Uthuruburi"
+  },
+  {
+    "city": "Thinadhoo",
+    "lat": 0.5302,
+    "lng": 72.9965,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Huvadhuatholhu Dhekunuburi"
+  },
+  {
+    "city": "Naifaru",
+    "lat": 5.4444,
+    "lng": 73.3657,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Faadhippolhu"
+  },
+  {
+    "city": "Kudahuvadhoo",
+    "lat": 2.6711,
+    "lng": 72.8935,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Nilandheatholhu Dhekunuburi"
+  },
+  {
+    "city": "Mahibadhoo",
+    "lat": 3.7575,
+    "lng": 72.9686,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Ariatholhu Dhekunuburi"
+  },
+  {
+    "city": "Eydhafushi",
+    "lat": 5.1038,
+    "lng": 73.0704,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Maalhosmadulu Dhekunuburi"
+  },
+  {
+    "city": "Funadhoo",
+    "lat": 6.1482,
+    "lng": 73.29,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Miladhunmadulu Uthuruburi"
+  },
+  {
+    "city": "Manadhoo",
+    "lat": 5.7628,
+    "lng": 73.4106,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Miladhunmadulu Dhekunuburi"
+  },
+  {
+    "city": "Ungoofaaru",
+    "lat": 5.6681,
+    "lng": 73.0306,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Maalhosmadulu Uthuruburi"
+  },
+  {
+    "city": "Veymandoo",
+    "lat": 2.1881,
+    "lng": 73.0947,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Kolhumadulu"
+  },
+  {
+    "city": "Felidhoo",
+    "lat": 3.4717,
+    "lng": 73.5472,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Felidheatholhu"
+  },
+  {
+    "city": "Rasdhoo",
+    "lat": 4.2631,
+    "lng": 72.9919,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Ariatholhu Uthuruburi"
+  },
+  {
+    "city": "Dhihdhoo",
+    "lat": 6.8874,
+    "lng": 73.114,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Thiladhunmathee Uthuruburi"
+  },
+  {
+    "city": "Muli",
+    "lat": 2.9217,
+    "lng": 73.5811,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Mulakatholhu"
+  },
+  {
+    "city": "Fonadhoo",
+    "lat": 1.8342,
+    "lng": 73.5031,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Hahdhunmathi"
+  },
+  {
+    "city": "Nilandhoo",
+    "lat": 3.0567,
+    "lng": 72.89,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Nilandheatholhu Uthuruburi"
+  },
+  {
+    "city": "Thulusdhoo",
+    "lat": 4.3742,
+    "lng": 73.6517,
+    "country": "Maldives",
+    "iso2": "MV",
+    "name": "Maaleatholhu"
+  }
+]

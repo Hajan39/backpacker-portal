@@ -1,0 +1,98 @@
+[
+  {
+    "city": "Dubai",
+    "lat": 25.2631,
+    "lng": 55.2972,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Dubayy"
+  },
+  {
+    "city": "Abu Dhabi",
+    "lat": 24.4667,
+    "lng": 54.3667,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Abū Z̧aby"
+  },
+  {
+    "city": "Sharjah",
+    "lat": 25.3575,
+    "lng": 55.3908,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Ash Shāriqah"
+  },
+  {
+    "city": "Al ‘Ayn",
+    "lat": 24.2075,
+    "lng": 55.7447,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Abū Z̧aby"
+  },
+  {
+    "city": "‘Ajmān",
+    "lat": 25.4136,
+    "lng": 55.4456,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "‘Ajmān"
+  },
+  {
+    "city": "Ra’s al Khaymah",
+    "lat": 25.7667,
+    "lng": 55.95,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Ra’s al Khaymah"
+  },
+  {
+    "city": "Al Fujayrah",
+    "lat": 25.1222,
+    "lng": 56.3344,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Al Fujayrah"
+  },
+  {
+    "city": "Umm al Qaywayn",
+    "lat": 25.5533,
+    "lng": 55.5475,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Umm al Qaywayn"
+  },
+  {
+    "city": "Kalbā",
+    "lat": 25.0742,
+    "lng": 56.3553,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Ash Shāriqah"
+  },
+  {
+    "city": "Khawr Fakkān",
+    "lat": 25.3333,
+    "lng": 56.35,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Ash Shāriqah"
+  },
+  {
+    "city": "Madīnat Zāyid",
+    "lat": 23.6522,
+    "lng": 53.6536,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Abū Z̧aby"
+  },
+  {
+    "city": "Al Jazīrah al Ḩamrā’",
+    "lat": 25.7089,
+    "lng": 55.7972,
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "name": "Ra’s al Khaymah"
+  }
+]

@@ -1,0 +1,1298 @@
+[
+  {
+    "city": "Prague",
+    "lat": 50.0875,
+    "lng": 14.4214,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Praha"
+  },
+  {
+    "city": "Brno",
+    "lat": 49.1925,
+    "lng": 16.6083,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Ostrava",
+    "lat": 49.8356,
+    "lng": 18.2925,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Plzeň",
+    "lat": 49.7475,
+    "lng": 13.3775,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Plzeňský Kraj"
+  },
+  {
+    "city": "Liberec",
+    "lat": 50.7667,
+    "lng": 15.0667,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Liberecký Kraj"
+  },
+  {
+    "city": "Olomouc",
+    "lat": 49.5939,
+    "lng": 17.2508,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "České Budějovice",
+    "lat": 48.9747,
+    "lng": 14.4747,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihočeský Kraj"
+  },
+  {
+    "city": "Hradec Králové",
+    "lat": 50.2092,
+    "lng": 15.8322,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Pardubice",
+    "lat": 50.0386,
+    "lng": 15.7792,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Ústí nad Labem",
+    "lat": 50.6583,
+    "lng": 14.0417,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Zlín",
+    "lat": 49.2331,
+    "lng": 17.6669,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Havířov",
+    "lat": 49.7831,
+    "lng": 18.4228,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Kladno",
+    "lat": 50.1431,
+    "lng": 14.1053,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Most",
+    "lat": 50.5031,
+    "lng": 13.6367,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Opava",
+    "lat": 49.9381,
+    "lng": 17.9044,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Jihlava",
+    "lat": 49.4003,
+    "lng": 15.5906,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Frýdek-Místek",
+    "lat": 49.6856,
+    "lng": 18.3506,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Teplice",
+    "lat": 50.6444,
+    "lng": 13.8319,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Karviná",
+    "lat": 49.8542,
+    "lng": 18.5428,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Karlovy Vary",
+    "lat": 50.2306,
+    "lng": 12.8725,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Karlovarský Kraj"
+  },
+  {
+    "city": "Chomutov",
+    "lat": 50.4611,
+    "lng": 13.4167,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Děčín",
+    "lat": 50.7736,
+    "lng": 14.1961,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Mladá Boleslav",
+    "lat": 50.4125,
+    "lng": 14.9044,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Jablonec nad Nisou",
+    "lat": 50.7244,
+    "lng": 15.1681,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Liberecký Kraj"
+  },
+  {
+    "city": "Prostějov",
+    "lat": 49.4722,
+    "lng": 17.1106,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Přerov",
+    "lat": 49.4556,
+    "lng": 17.4511,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Česká Lípa",
+    "lat": 50.6886,
+    "lng": 14.5386,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Liberecký Kraj"
+  },
+  {
+    "city": "Třebíč",
+    "lat": 49.215,
+    "lng": 15.8817,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Tábor",
+    "lat": 49.4144,
+    "lng": 14.6578,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihočeský Kraj"
+  },
+  {
+    "city": "Třinec",
+    "lat": 49.6778,
+    "lng": 18.6728,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Znojmo",
+    "lat": 48.8556,
+    "lng": 16.0489,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Kolín",
+    "lat": 50.0281,
+    "lng": 15.2006,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Příbram",
+    "lat": 49.6883,
+    "lng": 14.0092,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Cheb",
+    "lat": 50.0794,
+    "lng": 12.3706,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Karlovarský Kraj"
+  },
+  {
+    "city": "Písek",
+    "lat": 49.3089,
+    "lng": 14.1475,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihočeský Kraj"
+  },
+  {
+    "city": "Trutnov",
+    "lat": 50.5606,
+    "lng": 15.9131,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Kroměříž",
+    "lat": 49.2989,
+    "lng": 17.3931,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Orlová",
+    "lat": 49.8453,
+    "lng": 18.4303,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Líšeň",
+    "lat": 49.2075,
+    "lng": 16.6861,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Břevnov",
+    "lat": 50.0844,
+    "lng": 14.3631,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Vsetín",
+    "lat": 49.3386,
+    "lng": 17.9961,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Šumperk",
+    "lat": 49.9653,
+    "lng": 16.9706,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Uherské Hradiště",
+    "lat": 49.0697,
+    "lng": 17.4597,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Břeclav",
+    "lat": 48.7589,
+    "lng": 16.8819,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Bystrc",
+    "lat": 49.2247,
+    "lng": 16.5239,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Havlíčkŭv Brod",
+    "lat": 49.6078,
+    "lng": 15.5808,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Hodonín",
+    "lat": 48.8489,
+    "lng": 17.1325,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Chrudim",
+    "lat": 49.9511,
+    "lng": 15.7956,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Český Těšín",
+    "lat": 49.7461,
+    "lng": 18.6261,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Nový Jičín",
+    "lat": 49.5944,
+    "lng": 18.0103,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Litoměřice",
+    "lat": 50.5342,
+    "lng": 14.1328,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Klatovy",
+    "lat": 49.3953,
+    "lng": 13.295,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Plzeňský Kraj"
+  },
+  {
+    "city": "Valašské Meziříčí",
+    "lat": 49.4717,
+    "lng": 17.9711,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Krnov",
+    "lat": 50.0906,
+    "lng": 17.6986,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Strakonice",
+    "lat": 49.2614,
+    "lng": 13.9025,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihočeský Kraj"
+  },
+  {
+    "city": "Litvínov",
+    "lat": 50.6008,
+    "lng": 13.6111,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Sokolov",
+    "lat": 50.1814,
+    "lng": 12.6403,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Karlovarský Kraj"
+  },
+  {
+    "city": "Kopřivnice",
+    "lat": 49.5994,
+    "lng": 18.1447,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Kutná Hora",
+    "lat": 49.9483,
+    "lng": 15.2683,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Beroun",
+    "lat": 49.9642,
+    "lng": 14.0739,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Jindřichŭv Hradec",
+    "lat": 49.1442,
+    "lng": 15.0031,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihočeský Kraj"
+  },
+  {
+    "city": "Žďár nad Sázavou",
+    "lat": 49.5628,
+    "lng": 15.9392,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Bohumín",
+    "lat": 49.9042,
+    "lng": 18.3575,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Vyškov",
+    "lat": 49.2775,
+    "lng": 16.9989,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Mělník",
+    "lat": 50.3519,
+    "lng": 14.475,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Blansko",
+    "lat": 49.3631,
+    "lng": 16.6431,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Brandýs nad Labem-Stará Boleslav",
+    "lat": 50.1894,
+    "lng": 14.6672,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Náchod",
+    "lat": 50.4169,
+    "lng": 16.1631,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Jirkov",
+    "lat": 50.5003,
+    "lng": 13.4419,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Žatec",
+    "lat": 50.33,
+    "lng": 13.5444,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Kralupy nad Vltavou",
+    "lat": 50.2408,
+    "lng": 14.3067,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Kadaň",
+    "lat": 50.3761,
+    "lng": 13.2714,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Louny",
+    "lat": 50.3572,
+    "lng": 13.7969,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Hranice",
+    "lat": 49.5525,
+    "lng": 17.7683,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Otrokovice",
+    "lat": 49.21,
+    "lng": 17.5308,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Benešov",
+    "lat": 49.7828,
+    "lng": 14.6886,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Říčany",
+    "lat": 49.9919,
+    "lng": 14.6556,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Slaný",
+    "lat": 50.2306,
+    "lng": 14.0869,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Uherský Brod",
+    "lat": 49.025,
+    "lng": 17.6472,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Pelhřimov",
+    "lat": 49.4314,
+    "lng": 15.2233,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Jičín",
+    "lat": 50.4367,
+    "lng": 15.3517,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Neratovice",
+    "lat": 50.2594,
+    "lng": 14.5178,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Rožnov pod Radhoštěm",
+    "lat": 49.4586,
+    "lng": 18.1431,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Svitavy",
+    "lat": 49.7556,
+    "lng": 16.4694,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Ostrov",
+    "lat": 50.3083,
+    "lng": 12.9478,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Karlovarský Kraj"
+  },
+  {
+    "city": "Rakovník",
+    "lat": 50.1039,
+    "lng": 13.7333,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Šumbark",
+    "lat": 49.7986,
+    "lng": 18.4147,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Nymburk",
+    "lat": 50.1861,
+    "lng": 15.0417,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Dvůr Králové nad Labem",
+    "lat": 50.4331,
+    "lng": 15.8122,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Bruntál",
+    "lat": 49.9883,
+    "lng": 17.4647,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Poděbrady",
+    "lat": 50.1425,
+    "lng": 15.1189,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Česká Třebová",
+    "lat": 49.9019,
+    "lng": 16.4472,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Varnsdorf",
+    "lat": 50.9117,
+    "lng": 14.6183,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Bílina",
+    "lat": 50.5481,
+    "lng": 13.7761,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Turnov",
+    "lat": 50.5872,
+    "lng": 15.1569,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Liberecký Kraj"
+  },
+  {
+    "city": "Tachov",
+    "lat": 49.7953,
+    "lng": 12.6331,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Plzeňský Kraj"
+  },
+  {
+    "city": "Lyžbice",
+    "lat": 49.6669,
+    "lng": 18.6819,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Ráj",
+    "lat": 49.8511,
+    "lng": 18.5639,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Rokycany",
+    "lat": 49.7425,
+    "lng": 13.5956,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Plzeňský Kraj"
+  },
+  {
+    "city": "Mariánské Lázně",
+    "lat": 49.9647,
+    "lng": 12.7011,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Karlovarský Kraj"
+  },
+  {
+    "city": "Klášterec nad Ohří",
+    "lat": 50.3903,
+    "lng": 13.1719,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Ústí nad Orlicí",
+    "lat": 49.9739,
+    "lng": 16.3936,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Milovice",
+    "lat": 50.2289,
+    "lng": 14.8906,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Zábřeh",
+    "lat": 49.8825,
+    "lng": 16.8722,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Hlučín",
+    "lat": 49.8967,
+    "lng": 18.1931,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Šternberk",
+    "lat": 49.7306,
+    "lng": 17.2989,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Český Krumlov",
+    "lat": 48.8111,
+    "lng": 14.3153,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihočeský Kraj"
+  },
+  {
+    "city": "Roudnice nad Labem",
+    "lat": 50.4236,
+    "lng": 14.2539,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Aš",
+    "lat": 50.2239,
+    "lng": 12.195,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Karlovarský Kraj"
+  },
+  {
+    "city": "Krupka",
+    "lat": 50.6844,
+    "lng": 13.8583,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Chodov",
+    "lat": 50.2414,
+    "lng": 12.7439,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Karlovarský Kraj"
+  },
+  {
+    "city": "Jaroměř",
+    "lat": 50.3503,
+    "lng": 15.9183,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Čelákovice",
+    "lat": 50.1606,
+    "lng": 14.75,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Vysoké Mýto",
+    "lat": 49.9533,
+    "lng": 16.1617,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Boskovice",
+    "lat": 49.4875,
+    "lng": 16.66,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Vrchlabí",
+    "lat": 50.6278,
+    "lng": 15.6103,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Velké Meziříčí",
+    "lat": 49.3553,
+    "lng": 16.0122,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Holešov",
+    "lat": 49.3333,
+    "lng": 17.5783,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Zlínský Kraj"
+  },
+  {
+    "city": "Vlašim",
+    "lat": 49.7064,
+    "lng": 14.8989,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Humpolec",
+    "lat": 49.5417,
+    "lng": 15.3572,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Rychnov nad Kněžnou",
+    "lat": 50.1631,
+    "lng": 16.2744,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Nový Bor",
+    "lat": 50.7553,
+    "lng": 14.5536,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Liberecký Kraj"
+  },
+  {
+    "city": "Kuřim",
+    "lat": 49.2986,
+    "lng": 16.5314,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Prachatice",
+    "lat": 49.0131,
+    "lng": 13.9975,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihočeský Kraj"
+  },
+  {
+    "city": "Domažlice",
+    "lat": 49.4406,
+    "lng": 12.9272,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Plzeňský Kraj"
+  },
+  {
+    "city": "Uničov",
+    "lat": 49.7708,
+    "lng": 17.1214,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Rumburk",
+    "lat": 50.9517,
+    "lng": 14.5572,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Kyjov",
+    "lat": 49.0103,
+    "lng": 17.1225,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Sušice",
+    "lat": 49.2311,
+    "lng": 13.5203,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Plzeňský Kraj"
+  },
+  {
+    "city": "Frenštát pod Radhoštěm",
+    "lat": 49.5483,
+    "lng": 18.2108,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Veselí nad Moravou",
+    "lat": 48.9536,
+    "lng": 17.3764,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Jeseník",
+    "lat": 50.2297,
+    "lng": 17.2047,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Králŭv Dvŭr",
+    "lat": 49.9467,
+    "lng": 14.035,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Mizerov",
+    "lat": 49.8603,
+    "lng": 18.5556,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Čáslav",
+    "lat": 49.9117,
+    "lng": 15.395,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Litomyšl",
+    "lat": 49.8719,
+    "lng": 16.3106,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Jesenice",
+    "lat": 49.9683,
+    "lng": 14.5136,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Přelouč",
+    "lat": 50.04,
+    "lng": 15.5603,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Lysá nad Labem",
+    "lat": 50.2014,
+    "lng": 14.8328,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Ivančice",
+    "lat": 49.1014,
+    "lng": 16.3775,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Frýdlant nad Ostravicí",
+    "lat": 49.5928,
+    "lng": 18.3597,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Nové Město na Moravě",
+    "lat": 49.5614,
+    "lng": 16.0742,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Lanškroun",
+    "lat": 49.9122,
+    "lng": 16.6122,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Moravská Třebová",
+    "lat": 49.7581,
+    "lng": 16.6642,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Litovel",
+    "lat": 49.7011,
+    "lng": 17.0761,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Hlinsko",
+    "lat": 49.7622,
+    "lng": 15.9075,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Mohelnice",
+    "lat": 49.7769,
+    "lng": 16.9194,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Olomoucký Kraj"
+  },
+  {
+    "city": "Studénka",
+    "lat": 49.7233,
+    "lng": 18.0786,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Moravskoslezský Kraj"
+  },
+  {
+    "city": "Nové Město nad Metují",
+    "lat": 50.3447,
+    "lng": 16.1517,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  },
+  {
+    "city": "Tišnov",
+    "lat": 49.3486,
+    "lng": 16.4244,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Jihomoravský Kraj"
+  },
+  {
+    "city": "Hostivice",
+    "lat": 50.0814,
+    "lng": 14.2525,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Chotěboř",
+    "lat": 49.7208,
+    "lng": 15.6703,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Vysočina"
+  },
+  {
+    "city": "Nová Paka",
+    "lat": 50.4897,
+    "lng": 15.5136,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Liberecký Kraj"
+  },
+  {
+    "city": "Roztoky",
+    "lat": 50.1614,
+    "lng": 14.3869,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Mnichovo Hradiště",
+    "lat": 50.5214,
+    "lng": 14.9736,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Polička",
+    "lat": 49.715,
+    "lng": 16.2675,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Dobříš",
+    "lat": 49.7811,
+    "lng": 14.1672,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Středočeský Kraj"
+  },
+  {
+    "city": "Lovosice",
+    "lat": 50.515,
+    "lng": 14.0511,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Duchcov",
+    "lat": 50.6039,
+    "lng": 13.7464,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Choceň",
+    "lat": 50.0017,
+    "lng": 16.2231,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Pardubický Kraj"
+  },
+  {
+    "city": "Štětí",
+    "lat": 50.4531,
+    "lng": 14.3742,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Ústecký Kraj"
+  },
+  {
+    "city": "Hořice",
+    "lat": 50.3675,
+    "lng": 15.6314,
+    "country": "Czechia",
+    "iso2": "CZ",
+    "name": "Královéhradecký Kraj"
+  }
+]

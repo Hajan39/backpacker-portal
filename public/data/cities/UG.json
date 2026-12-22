@@ -1,0 +1,1490 @@
+[
+  {
+    "city": "Kampala",
+    "lat": 0.3136,
+    "lng": 32.5811,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kampala"
+  },
+  {
+    "city": "Nansana",
+    "lat": 0.3639,
+    "lng": 32.5286,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Jinja",
+    "lat": 0.4233,
+    "lng": 33.2039,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Jinja"
+  },
+  {
+    "city": "Masaka",
+    "lat": -0.3411,
+    "lng": 31.7361,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Masaka"
+  },
+  {
+    "city": "Kasangati",
+    "lat": 0.4378,
+    "lng": 32.6025,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Mbarara",
+    "lat": -0.6133,
+    "lng": 30.6583,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mbarara"
+  },
+  {
+    "city": "Njeru",
+    "lat": 0.4311,
+    "lng": 33.1478,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buikwe"
+  },
+  {
+    "city": "Mukono",
+    "lat": 0.3533,
+    "lng": 32.7553,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mukono"
+  },
+  {
+    "city": "Gulu",
+    "lat": 2.7817,
+    "lng": 32.2992,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Gulu"
+  },
+  {
+    "city": "Hoima",
+    "lat": 1.4319,
+    "lng": 31.3525,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Hoima"
+  },
+  {
+    "city": "Kasese",
+    "lat": 0.1867,
+    "lng": 30.0881,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kasese"
+  },
+  {
+    "city": "Lugazi",
+    "lat": 0.3833,
+    "lng": 32.9242,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buikwe"
+  },
+  {
+    "city": "Masindi",
+    "lat": 1.6836,
+    "lng": 31.7222,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Masindi"
+  },
+  {
+    "city": "Mityana",
+    "lat": 0.4006,
+    "lng": 32.0422,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mityana"
+  },
+  {
+    "city": "Mubende",
+    "lat": 0.5575,
+    "lng": 31.395,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mubende"
+  },
+  {
+    "city": "Lira",
+    "lat": 2.2472,
+    "lng": 32.9,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Lira"
+  },
+  {
+    "city": "Mbale",
+    "lat": 1.0806,
+    "lng": 34.175,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mbale"
+  },
+  {
+    "city": "Wakiso",
+    "lat": 0.3981,
+    "lng": 32.4781,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Entebbe",
+    "lat": 0.05,
+    "lng": 32.46,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Kireka",
+    "lat": 0.3467,
+    "lng": 32.5,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Kamuli",
+    "lat": 0.945,
+    "lng": 33.125,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kamuli"
+  },
+  {
+    "city": "Apac",
+    "lat": 1.985,
+    "lng": 32.535,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Apac"
+  },
+  {
+    "city": "Busia",
+    "lat": 0.4669,
+    "lng": 34.09,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Busia"
+  },
+  {
+    "city": "Arua",
+    "lat": 3.0353,
+    "lng": 30.9108,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Arua"
+  },
+  {
+    "city": "Soroti",
+    "lat": 1.715,
+    "lng": 33.6111,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Soroti"
+  },
+  {
+    "city": "Fort Portal",
+    "lat": 0.6544,
+    "lng": 30.2744,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kabarole"
+  },
+  {
+    "city": "Mpondwe",
+    "lat": 0.04,
+    "lng": 29.725,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kasese"
+  },
+  {
+    "city": "Nyenga",
+    "lat": 0.38,
+    "lng": 33.15,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buikwe"
+  },
+  {
+    "city": "Iganga",
+    "lat": 0.615,
+    "lng": 33.485,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Iganga"
+  },
+  {
+    "city": "Kabale",
+    "lat": -1.25,
+    "lng": 29.99,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kabale"
+  },
+  {
+    "city": "Kyaliwajjala",
+    "lat": 0.38,
+    "lng": 32.6467,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Mpigi",
+    "lat": 0.23,
+    "lng": 32.33,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mpigi"
+  },
+  {
+    "city": "Luwero",
+    "lat": 0.8331,
+    "lng": 32.4994,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Luwero"
+  },
+  {
+    "city": "Yumbe",
+    "lat": 3.465,
+    "lng": 31.245,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Yumbe"
+  },
+  {
+    "city": "Kitgum",
+    "lat": 3.2889,
+    "lng": 32.8778,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kitgum"
+  },
+  {
+    "city": "Bushenyi",
+    "lat": -0.5417,
+    "lng": 30.1878,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bushenyi"
+  },
+  {
+    "city": "Pallisa",
+    "lat": 1.1675,
+    "lng": 33.71,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Pallisa"
+  },
+  {
+    "city": "Tororo",
+    "lat": 0.6928,
+    "lng": 34.1811,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Tororo"
+  },
+  {
+    "city": "Nebbi",
+    "lat": 2.4792,
+    "lng": 31.09,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nebbi"
+  },
+  {
+    "city": "Ishaka",
+    "lat": -0.545,
+    "lng": 30.1383,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buhweju"
+  },
+  {
+    "city": "Koboko",
+    "lat": 3.41,
+    "lng": 30.96,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Koboko"
+  },
+  {
+    "city": "Rukungiri",
+    "lat": -0.79,
+    "lng": 29.925,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rukungiri"
+  },
+  {
+    "city": "Adjumani",
+    "lat": 3.3772,
+    "lng": 31.7906,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Adjumani"
+  },
+  {
+    "city": "Bugiri",
+    "lat": 0.5694,
+    "lng": 33.7486,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bugiri"
+  },
+  {
+    "city": "Isingiro",
+    "lat": -0.795,
+    "lng": 30.8153,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Isingiro"
+  },
+  {
+    "city": "Paidha",
+    "lat": 2.4167,
+    "lng": 30.9875,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Zombo"
+  },
+  {
+    "city": "Bugembe",
+    "lat": 0.4675,
+    "lng": 33.2414,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Jinja"
+  },
+  {
+    "city": "Kakira",
+    "lat": 0.5036,
+    "lng": 33.2825,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Jinja"
+  },
+  {
+    "city": "Kiryandongo",
+    "lat": 1.9525,
+    "lng": 32.1389,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kiryandongo"
+  },
+  {
+    "city": "Kalisizo",
+    "lat": -0.535,
+    "lng": 31.6225,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rakai"
+  },
+  {
+    "city": "Ibanda",
+    "lat": -0.1347,
+    "lng": 30.495,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Ibanda"
+  },
+  {
+    "city": "Wobulenzi",
+    "lat": 0.72,
+    "lng": 32.53,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Luwero"
+  },
+  {
+    "city": "Kayunga",
+    "lat": 0.7033,
+    "lng": 32.9036,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kayunga"
+  },
+  {
+    "city": "Kamonkoli",
+    "lat": 1.075,
+    "lng": 34.0956,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Budaka"
+  },
+  {
+    "city": "Kyegegwa",
+    "lat": 0.4803,
+    "lng": 31.0547,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kyegegwa"
+  },
+  {
+    "city": "Budaka",
+    "lat": 1.0167,
+    "lng": 33.945,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Tororo"
+  },
+  {
+    "city": "Pakwach",
+    "lat": 2.4619,
+    "lng": 31.4983,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Pakwach"
+  },
+  {
+    "city": "Kakiri",
+    "lat": 0.42,
+    "lng": 32.39,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Bombo",
+    "lat": 0.5778,
+    "lng": 32.545,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Luwero"
+  },
+  {
+    "city": "Kibuku",
+    "lat": 1.0375,
+    "lng": 33.84,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kibuku"
+  },
+  {
+    "city": "Abim",
+    "lat": 2.7019,
+    "lng": 33.66,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Abim"
+  },
+  {
+    "city": "Lukaya",
+    "lat": -0.1508,
+    "lng": 31.8744,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kalungu"
+  },
+  {
+    "city": "Buwenge",
+    "lat": 0.6503,
+    "lng": 33.1703,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Jinja"
+  },
+  {
+    "city": "Butaleja",
+    "lat": 0.925,
+    "lng": 33.945,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Butaleja"
+  },
+  {
+    "city": "Kyenjojo",
+    "lat": 0.61,
+    "lng": 30.6442,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kyenjojo"
+  },
+  {
+    "city": "Buyende",
+    "lat": 1.1475,
+    "lng": 33.1611,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buyende"
+  },
+  {
+    "city": "Kotido",
+    "lat": 3.0061,
+    "lng": 34.1125,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kotido"
+  },
+  {
+    "city": "Kagadi",
+    "lat": 0.9411,
+    "lng": 30.8108,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kagadi"
+  },
+  {
+    "city": "Moyo",
+    "lat": 3.6504,
+    "lng": 31.72,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Moyo"
+  },
+  {
+    "city": "Kiboga",
+    "lat": 0.92,
+    "lng": 31.76,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kiboga"
+  },
+  {
+    "city": "Bundibugyo",
+    "lat": 0.7125,
+    "lng": 30.06,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bundibugyo"
+  },
+  {
+    "city": "Namayumba",
+    "lat": 0.5281,
+    "lng": 32.2506,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Kigumba",
+    "lat": 1.815,
+    "lng": 32.01,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kiryandongo"
+  },
+  {
+    "city": "Makulubita",
+    "lat": 0.5122,
+    "lng": 32.3664,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Luwero"
+  },
+  {
+    "city": "Malaba",
+    "lat": 0.6444,
+    "lng": 34.2606,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Tororo"
+  },
+  {
+    "city": "Kihihi",
+    "lat": -0.7489,
+    "lng": 29.7003,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kanungu"
+  },
+  {
+    "city": "Dokolo",
+    "lat": 1.9186,
+    "lng": 33.17,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Dokolo"
+  },
+  {
+    "city": "Kamwenge",
+    "lat": 0.1861,
+    "lng": 30.4539,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kamwenge"
+  },
+  {
+    "city": "Bukungu",
+    "lat": 1.4361,
+    "lng": 32.8686,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buyende"
+  },
+  {
+    "city": "Sironko",
+    "lat": 1.2306,
+    "lng": 34.2481,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Sironko"
+  },
+  {
+    "city": "Buikwe",
+    "lat": 0.3442,
+    "lng": 33.03,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buikwe"
+  },
+  {
+    "city": "Kikube",
+    "lat": 1.3328,
+    "lng": 31.2075,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kikuube"
+  },
+  {
+    "city": "Ngora",
+    "lat": 1.4575,
+    "lng": 33.7764,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Ngora"
+  },
+  {
+    "city": "Kisoro",
+    "lat": -1.285,
+    "lng": 29.685,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kisoro"
+  },
+  {
+    "city": "Namayingo",
+    "lat": 0.345,
+    "lng": 33.88,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Namayingo"
+  },
+  {
+    "city": "Mayuge",
+    "lat": 0.4578,
+    "lng": 33.48,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mayuge"
+  },
+  {
+    "city": "Busolwe",
+    "lat": 0.8492,
+    "lng": 33.9269,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Butaleja"
+  },
+  {
+    "city": "Kaliro",
+    "lat": 0.8944,
+    "lng": 33.4994,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kaliro"
+  },
+  {
+    "city": "Katosi",
+    "lat": 0.1528,
+    "lng": 32.8014,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mukono"
+  },
+  {
+    "city": "Ntungamo",
+    "lat": -0.8819,
+    "lng": 30.2653,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Ntungamo"
+  },
+  {
+    "city": "Moroto",
+    "lat": 2.53,
+    "lng": 34.67,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Moroto"
+  },
+  {
+    "city": "Lyantonde",
+    "lat": -0.4069,
+    "lng": 31.1575,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Lyantonde"
+  },
+  {
+    "city": "Manafwa",
+    "lat": 0.9564,
+    "lng": 34.2844,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Manafwa"
+  },
+  {
+    "city": "Buwama",
+    "lat": 0.0633,
+    "lng": 32.1064,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mpigi"
+  },
+  {
+    "city": "Kimwanyi",
+    "lat": 0.4533,
+    "lng": 32.6347,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Kyazanga",
+    "lat": -0.3864,
+    "lng": 31.3186,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Lwengo"
+  },
+  {
+    "city": "Lwengo",
+    "lat": -0.3911,
+    "lng": 31.4606,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Lwengo"
+  },
+  {
+    "city": "Gombe",
+    "lat": 0.1811,
+    "lng": 32.1142,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Butambala"
+  },
+  {
+    "city": "Kanungu",
+    "lat": -0.8969,
+    "lng": 29.7756,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kanungu"
+  },
+  {
+    "city": "Kalongo",
+    "lat": 3.04,
+    "lng": 33.3711,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Agago"
+  },
+  {
+    "city": "Matuga",
+    "lat": 0.4603,
+    "lng": 32.5286,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Wakiso"
+  },
+  {
+    "city": "Zombo",
+    "lat": 2.5131,
+    "lng": 30.9081,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Zombo"
+  },
+  {
+    "city": "Mutukula",
+    "lat": -0.9997,
+    "lng": 31.4167,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rakai"
+  },
+  {
+    "city": "Hima",
+    "lat": 0.2906,
+    "lng": 30.1775,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kasese"
+  },
+  {
+    "city": "Lumino",
+    "lat": 0.325,
+    "lng": 33.9958,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Busia"
+  },
+  {
+    "city": "Oyam",
+    "lat": 2.235,
+    "lng": 32.385,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Oyam"
+  },
+  {
+    "city": "Busembatia",
+    "lat": 0.775,
+    "lng": 33.625,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bugweri"
+  },
+  {
+    "city": "Nagongera",
+    "lat": 0.77,
+    "lng": 34.0261,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Tororo"
+  },
+  {
+    "city": "Bukedea",
+    "lat": 1.3475,
+    "lng": 34.0444,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bukedea"
+  },
+  {
+    "city": "Kaabong",
+    "lat": 3.52,
+    "lng": 34.12,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kaabong"
+  },
+  {
+    "city": "Kumi",
+    "lat": 1.4608,
+    "lng": 33.9361,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kumi"
+  },
+  {
+    "city": "Kibiito",
+    "lat": 0.4775,
+    "lng": 30.1925,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bunyangabu"
+  },
+  {
+    "city": "Amolatar",
+    "lat": 1.6517,
+    "lng": 32.825,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Amolatar"
+  },
+  {
+    "city": "Kapchorwa",
+    "lat": 1.4,
+    "lng": 34.45,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kapchorwa"
+  },
+  {
+    "city": "Kyotera",
+    "lat": -0.6317,
+    "lng": 31.5433,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rakai"
+  },
+  {
+    "city": "Serere",
+    "lat": 1.5,
+    "lng": 33.55,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Serere"
+  },
+  {
+    "city": "Kanoni",
+    "lat": 0.1728,
+    "lng": 31.9058,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Gomba"
+  },
+  {
+    "city": "Karagwe",
+    "lat": 0.6769,
+    "lng": 30.1967,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kabarole"
+  },
+  {
+    "city": "Nakasongola",
+    "lat": 1.315,
+    "lng": 32.465,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nakasongola"
+  },
+  {
+    "city": "Bugongi",
+    "lat": -0.6356,
+    "lng": 30.2528,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Sheema"
+  },
+  {
+    "city": "Majanji",
+    "lat": 0.2408,
+    "lng": 33.9914,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Busia"
+  },
+  {
+    "city": "Kiwoko",
+    "lat": 0.8442,
+    "lng": 32.3614,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nakaseke"
+  },
+  {
+    "city": "Semuto",
+    "lat": 0.62,
+    "lng": 32.3278,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nakaseke"
+  },
+  {
+    "city": "Amuru",
+    "lat": 2.8186,
+    "lng": 31.8642,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Amuru"
+  },
+  {
+    "city": "Aduku",
+    "lat": 2.0194,
+    "lng": 32.72,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kwania"
+  },
+  {
+    "city": "Lwakhakha",
+    "lat": 0.7967,
+    "lng": 34.3781,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Manafwa"
+  },
+  {
+    "city": "Masindi Port",
+    "lat": 1.6983,
+    "lng": 32.0778,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kiryandongo"
+  },
+  {
+    "city": "Kazo",
+    "lat": -0.0528,
+    "lng": 30.7569,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kazo"
+  },
+  {
+    "city": "Nkokonjeru",
+    "lat": 0.2394,
+    "lng": 32.9231,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buikwe"
+  },
+  {
+    "city": "Kadama",
+    "lat": 1.0167,
+    "lng": 33.8803,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kibuku"
+  },
+  {
+    "city": "Bukomansimbi",
+    "lat": -0.1667,
+    "lng": 31.6186,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bukomansimbi"
+  },
+  {
+    "city": "Bulisa",
+    "lat": 2.1217,
+    "lng": 31.4156,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buliisa"
+  },
+  {
+    "city": "Katakwi",
+    "lat": 1.915,
+    "lng": 33.955,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Katakwi"
+  },
+  {
+    "city": "Amuria",
+    "lat": 2.03,
+    "lng": 33.6431,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Amuria"
+  },
+  {
+    "city": "Bududa",
+    "lat": 1.01,
+    "lng": 34.3317,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bududa"
+  },
+  {
+    "city": "Nakaseke",
+    "lat": 0.73,
+    "lng": 32.415,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nakaseke"
+  },
+  {
+    "city": "Rakai",
+    "lat": -0.71,
+    "lng": 31.405,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rakai"
+  },
+  {
+    "city": "Rubirizi",
+    "lat": -0.2661,
+    "lng": 30.1069,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rubirizi"
+  },
+  {
+    "city": "Alebtong",
+    "lat": 2.25,
+    "lng": 33.315,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Alebtong"
+  },
+  {
+    "city": "Sembabule",
+    "lat": -0.08,
+    "lng": 31.46,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Sembabule"
+  },
+  {
+    "city": "Kibale",
+    "lat": 0.7911,
+    "lng": 31.075,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kibaale"
+  },
+  {
+    "city": "Kiruhura",
+    "lat": -0.21,
+    "lng": 30.83,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kiruhura"
+  },
+  {
+    "city": "Mitoma",
+    "lat": -0.615,
+    "lng": 30.045,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Mitooma"
+  },
+  {
+    "city": "Napak",
+    "lat": 2.1156,
+    "lng": 34.2267,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Napak"
+  },
+  {
+    "city": "Kalangala",
+    "lat": -0.3214,
+    "lng": 32.2919,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kalangala"
+  },
+  {
+    "city": "Nwoya",
+    "lat": 2.635,
+    "lng": 32,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nwoya"
+  },
+  {
+    "city": "Butalangu",
+    "lat": 0.8228,
+    "lng": 32.2428,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nakaseke"
+  },
+  {
+    "city": "Kaberamaido",
+    "lat": 1.7667,
+    "lng": 33.1522,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kaberamaido"
+  },
+  {
+    "city": "Katwe",
+    "lat": -0.1296,
+    "lng": 29.92,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kasese"
+  },
+  {
+    "city": "Amudat",
+    "lat": 1.9522,
+    "lng": 34.9444,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Amudat"
+  },
+  {
+    "city": "Namutumba",
+    "lat": 0.8363,
+    "lng": 33.6858,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Namutumba"
+  },
+  {
+    "city": "Maracha",
+    "lat": 3.2883,
+    "lng": 30.9408,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Maracha"
+  },
+  {
+    "city": "Namayingo",
+    "lat": 0.2398,
+    "lng": 33.8849,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Namayingo"
+  },
+  {
+    "city": "Luuka Town",
+    "lat": 0.7642,
+    "lng": 33.3319,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Luuka"
+  },
+  {
+    "city": "Kasanda",
+    "lat": 0.5467,
+    "lng": 31.8197,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kasanda"
+  },
+  {
+    "city": "Kinoni",
+    "lat": -0.6583,
+    "lng": 30.4581,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rwampara"
+  },
+  {
+    "city": "Bulambuli",
+    "lat": 1.16,
+    "lng": 34.3967,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bulambuli"
+  },
+  {
+    "city": "Ntoroko",
+    "lat": 1.05,
+    "lng": 30.535,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Ntoroko"
+  },
+  {
+    "city": "Otuke",
+    "lat": 2.4442,
+    "lng": 33.5028,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Otuke"
+  },
+  {
+    "city": "Bupoto",
+    "lat": 0.9061,
+    "lng": 34.3578,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Namisindwa"
+  },
+  {
+    "city": "Agago",
+    "lat": 2.9847,
+    "lng": 33.3306,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Agago"
+  },
+  {
+    "city": "Kitamilo",
+    "lat": 0.2367,
+    "lng": 33.27,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buvuma"
+  },
+  {
+    "city": "Nsiika",
+    "lat": -0.2958,
+    "lng": 30.3433,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Buhweju"
+  },
+  {
+    "city": "Kalaki",
+    "lat": 1.816,
+    "lng": 33.337,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kalaki"
+  },
+  {
+    "city": "Kasaali",
+    "lat": -0.6167,
+    "lng": 31.55,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kyotera"
+  },
+  {
+    "city": "Busesa",
+    "lat": 0.6263,
+    "lng": 33.6003,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bugweri"
+  },
+  {
+    "city": "Nakapiripirit",
+    "lat": 1.9167,
+    "lng": 34.7833,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nakapiripirit"
+  },
+  {
+    "city": "Pader",
+    "lat": 3.05,
+    "lng": 33.2167,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Pader"
+  },
+  {
+    "city": "Kakumiro",
+    "lat": 0.7811,
+    "lng": 31.3231,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kakumiro"
+  },
+  {
+    "city": "Kapelebyong",
+    "lat": 2.2933,
+    "lng": 33.8308,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kapelebyong"
+  },
+  {
+    "city": "Mparo",
+    "lat": -1.1844,
+    "lng": 30.0544,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rukiga"
+  },
+  {
+    "city": "Lamwo",
+    "lat": 3.53,
+    "lng": 32.8,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Lamwo"
+  },
+  {
+    "city": "Budaka",
+    "lat": 1.0173,
+    "lng": 33.9556,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Budaka"
+  },
+  {
+    "city": "Ntara",
+    "lat": 0.0047,
+    "lng": 30.3661,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kitagwenda"
+  },
+  {
+    "city": "Bukwo",
+    "lat": 1.2928,
+    "lng": 34.7531,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Bukwo"
+  },
+  {
+    "city": "Butebo",
+    "lat": 1.1944,
+    "lng": 33.9222,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Butebo"
+  },
+  {
+    "city": "Binyin",
+    "lat": 1.4175,
+    "lng": 34.5344,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kween"
+  },
+  {
+    "city": "Butemba",
+    "lat": 1.143,
+    "lng": 31.603,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kyankwanzi"
+  },
+  {
+    "city": "Kibaale",
+    "lat": 0.7958,
+    "lng": 31.0792,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kibaale"
+  },
+  {
+    "city": "Palenga",
+    "lat": 2.5764,
+    "lng": 32.3544,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Omoro"
+  },
+  {
+    "city": "Kibingo",
+    "lat": -0.57,
+    "lng": 30.415,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Sheema"
+  },
+  {
+    "city": "Leju",
+    "lat": 3.1859,
+    "lng": 31.061,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Arua"
+  },
+  {
+    "city": "Kole",
+    "lat": 2.4286,
+    "lng": 32.8011,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kole"
+  },
+  {
+    "city": "Nabilatuk",
+    "lat": 2.0525,
+    "lng": 34.5734,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Nabilatuk"
+  },
+  {
+    "city": "Rubanda",
+    "lat": -1.1864,
+    "lng": 29.8433,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Rubanda"
+  },
+  {
+    "city": "Kalungu",
+    "lat": -0.1681,
+    "lng": 31.76,
+    "country": "Uganda",
+    "iso2": "UG",
+    "name": "Kalungu"
+  }
+]

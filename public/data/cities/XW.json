@@ -1,0 +1,146 @@
+[
+  {
+    "city": "Hebron",
+    "lat": 31.5293,
+    "lng": 35.0938,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Nāblus",
+    "lat": 32.2199,
+    "lng": 35.2636,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Ţūlkarm",
+    "lat": 32.3104,
+    "lng": 35.0286,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Yattir",
+    "lat": 31.4333,
+    "lng": 35.0833,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Qalqīlyah",
+    "lat": 32.1897,
+    "lng": 34.9706,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Janīn",
+    "lat": 32.4594,
+    "lng": 35.3009,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Ramallah",
+    "lat": 31.9026,
+    "lng": 35.1955,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Az̧ Z̧āhirīyah",
+    "lat": 31.4097,
+    "lng": 34.9733,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Bethlehem",
+    "lat": 31.7049,
+    "lng": 35.2038,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Baytūnyā",
+    "lat": 31.8966,
+    "lng": 35.1705,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Idhnā",
+    "lat": 31.5587,
+    "lng": 34.9744,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Qabāţīyah",
+    "lat": 32.4104,
+    "lng": 35.2809,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Jericho",
+    "lat": 31.8571,
+    "lng": 35.4603,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Bayt Ūmmar",
+    "lat": 31.6233,
+    "lng": 35.1045,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Ya‘bad",
+    "lat": 32.4457,
+    "lng": 35.1682,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Bayt Jālā",
+    "lat": 31.7155,
+    "lng": 35.1879,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Bayt Sāḩūr",
+    "lat": 31.7009,
+    "lng": 35.2263,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  },
+  {
+    "city": "Abū Dīs",
+    "lat": 31.7622,
+    "lng": 35.2617,
+    "country": "West Bank",
+    "iso2": "XW",
+    "name": ""
+  }
+]

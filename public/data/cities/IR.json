@@ -1,0 +1,4010 @@
+[
+  {
+    "city": "Tehran",
+    "lat": 35.6889,
+    "lng": 51.3897,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Mashhad",
+    "lat": 36.3264,
+    "lng": 59.5433,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Eşfahān",
+    "lat": 32.6653,
+    "lng": 51.6703,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Karaj",
+    "lat": 35.8292,
+    "lng": 50.9675,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Alborz"
+  },
+  {
+    "city": "Shīrāz",
+    "lat": 29.61,
+    "lng": 52.5425,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Tabrīz",
+    "lat": 38.0817,
+    "lng": 46.2992,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Ahvāz",
+    "lat": 31.3047,
+    "lng": 48.6783,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Qom",
+    "lat": 34.64,
+    "lng": 50.8764,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qom"
+  },
+  {
+    "city": "Kermānshāh",
+    "lat": 34.3369,
+    "lng": 47.0911,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Kermān",
+    "lat": 30.2625,
+    "lng": 57.0575,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Orūmīyeh",
+    "lat": 37.5439,
+    "lng": 45.0647,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Borvāyeh-ye Al Bū ‘Azīz",
+    "lat": 31.6283,
+    "lng": 48.6147,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Rasht",
+    "lat": 37.2744,
+    "lng": 49.5889,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Bahār",
+    "lat": 34.9078,
+    "lng": 48.4394,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Zāhedān",
+    "lat": 29.5025,
+    "lng": 60.8558,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Hamadān",
+    "lat": 34.8064,
+    "lng": 48.5161,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Yazd",
+    "lat": 31.8822,
+    "lng": 54.3397,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Ardabīl",
+    "lat": 38.2517,
+    "lng": 48.2975,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Ardabīl"
+  },
+  {
+    "city": "Bandar ‘Abbās",
+    "lat": 27.1961,
+    "lng": 56.2878,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Arāk",
+    "lat": 34.0914,
+    "lng": 49.6933,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Eslāmshahr",
+    "lat": 35.5386,
+    "lng": 51.2228,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Sanandaj",
+    "lat": 35.3114,
+    "lng": 46.9961,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "Qazvīn",
+    "lat": 36.2886,
+    "lng": 50.0069,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Zanjān",
+    "lat": 36.6864,
+    "lng": 48.4953,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Zanjān"
+  },
+  {
+    "city": "Gorgān",
+    "lat": 36.8369,
+    "lng": 54.4372,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Shahrīār",
+    "lat": 35.6531,
+    "lng": 51.06,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Shahr-e Qods",
+    "lat": 35.7103,
+    "lng": 51.1131,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Kāshān",
+    "lat": 33.9825,
+    "lng": 51.4325,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Malārd",
+    "lat": 35.6806,
+    "lng": 50.9783,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Marāgheh",
+    "lat": 37.3894,
+    "lng": 46.2378,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Sartā",
+    "lat": 36.4486,
+    "lng": 53.3233,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Dezfūl",
+    "lat": 32.3786,
+    "lng": 48.4144,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Bābol",
+    "lat": 36.5475,
+    "lng": 52.6783,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Qā’em Shahr",
+    "lat": 36.4636,
+    "lng": 52.8581,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Khomeynī Shahr",
+    "lat": 32.6803,
+    "lng": 51.5361,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Sabzevār",
+    "lat": 36.2125,
+    "lng": 57.6764,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Andīmeshk",
+    "lat": 32.4714,
+    "lng": 48.3489,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Āmol",
+    "lat": 36.4703,
+    "lng": 52.3467,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Pākdasht",
+    "lat": 35.4828,
+    "lng": 51.6814,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Najafābād",
+    "lat": 32.6331,
+    "lng": 51.365,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Borūjerd",
+    "lat": 33.9111,
+    "lng": 48.7522,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Lorestān"
+  },
+  {
+    "city": "Madan",
+    "lat": 30.3469,
+    "lng": 48.2825,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Qarchak",
+    "lat": 35.4267,
+    "lng": 51.5842,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Bojnūrd",
+    "lat": 37.4722,
+    "lng": 57.3289,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Shomālī"
+  },
+  {
+    "city": "Varāmīn",
+    "lat": 35.3503,
+    "lng": 51.6364,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Bandar-e Būshehr",
+    "lat": 28.9264,
+    "lng": 50.8514,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Neyshābūr",
+    "lat": 36.22,
+    "lng": 58.82,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Sāveh",
+    "lat": 35.0278,
+    "lng": 50.3611,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Bīrjand",
+    "lat": 32.8781,
+    "lng": 59.2161,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Jonūbī"
+  },
+  {
+    "city": "Nasīm Shahr",
+    "lat": 35.5617,
+    "lng": 51.1617,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Khorramābād",
+    "lat": 33.4875,
+    "lng": 48.3561,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Lorestān"
+  },
+  {
+    "city": "Khowy",
+    "lat": 38.5464,
+    "lng": 44.9542,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Būkān",
+    "lat": 36.515,
+    "lng": 46.2075,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Shahr-e Kord",
+    "lat": 32.3322,
+    "lng": 50.8564,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Semnān",
+    "lat": 35.5811,
+    "lng": 53.3833,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Semnān"
+  },
+  {
+    "city": "Fardīs",
+    "lat": 35.73,
+    "lng": 50.9822,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Alborz"
+  },
+  {
+    "city": "Sīrjān",
+    "lat": 29.437,
+    "lng": 55.6802,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Shāhīn Shahr",
+    "lat": 32.8606,
+    "lng": 51.5531,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Malāyer",
+    "lat": 34.3,
+    "lng": 48.8178,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Mahābād",
+    "lat": 36.7678,
+    "lng": 45.7339,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Saqqez",
+    "lat": 36.2411,
+    "lng": 46.2706,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "Shāhrūd",
+    "lat": 36.4133,
+    "lng": 54.9781,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Semnān"
+  },
+  {
+    "city": "Khodābandeh",
+    "lat": 36,
+    "lng": 48.4167,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Bandar-e Māhshahr",
+    "lat": 30.5567,
+    "lng": 49.1897,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Rafsanjān",
+    "lat": 30.3983,
+    "lng": 55.9919,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Borāzjān",
+    "lat": 29.2694,
+    "lng": 51.22,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Gonbad-e Kāvūs",
+    "lat": 37.2436,
+    "lng": 55.1658,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Marvdasht",
+    "lat": 29.8786,
+    "lng": 52.8067,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Qūchān",
+    "lat": 37.106,
+    "lng": 58.5095,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Jahrom",
+    "lat": 28.5147,
+    "lng": 53.5731,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Kamālshahr",
+    "lat": 35.8658,
+    "lng": 50.8717,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Alborz"
+  },
+  {
+    "city": "Torbat-e Ḩeydarīyeh",
+    "lat": 35.2872,
+    "lng": 59.2219,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Marīvān",
+    "lat": 35.5217,
+    "lng": 46.1806,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "Shahreẕā",
+    "lat": 32.0122,
+    "lng": 51.8594,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Zābol",
+    "lat": 31.0339,
+    "lng": 61.4878,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Khorramshahr",
+    "lat": 30.4394,
+    "lng": 48.1817,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Marand",
+    "lat": 38.4308,
+    "lng": 45.7742,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Jīroft",
+    "lat": 28.6797,
+    "lng": 57.7447,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Salmās",
+    "lat": 38.2028,
+    "lng": 44.7669,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Bam",
+    "lat": 29.0994,
+    "lng": 58.3436,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Behbahān",
+    "lat": 30.5942,
+    "lng": 50.2433,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Dorūd",
+    "lat": 33.4994,
+    "lng": 49.0531,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Lorestān"
+  },
+  {
+    "city": "Naz̧arābād",
+    "lat": 35.9561,
+    "lng": 50.6044,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Alborz"
+  },
+  {
+    "city": "Moḩammad Shahr",
+    "lat": 35.7533,
+    "lng": 50.9014,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Alborz"
+  },
+  {
+    "city": "Bandar-e Anzalī",
+    "lat": 37.4708,
+    "lng": 49.47,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Īrānshahr",
+    "lat": 27.1978,
+    "lng": 60.6836,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Fasā",
+    "lat": 28.9503,
+    "lng": 53.6272,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Bāneh",
+    "lat": 35.9969,
+    "lng": 45.8853,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "Yāsūj",
+    "lat": 30.6672,
+    "lng": 51.5797,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kohgīlūyeh va Bowyer Aḩmad"
+  },
+  {
+    "city": "Chābahār",
+    "lat": 25.2928,
+    "lng": 60.6497,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Robāţ Karīm",
+    "lat": 35.4819,
+    "lng": 51.0808,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Kāshmar",
+    "lat": 35.2447,
+    "lng": 58.4608,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Shūshtar",
+    "lat": 32.045,
+    "lng": 48.8594,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Ahar",
+    "lat": 38.4797,
+    "lng": 47.0669,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Masjed Soleymān",
+    "lat": 31.96,
+    "lng": 49.2881,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Torbat-e Jām",
+    "lat": 35.2431,
+    "lng": 60.625,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Abhar",
+    "lat": 36.1464,
+    "lng": 49.2225,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Zanjān"
+  },
+  {
+    "city": "Mīāneh",
+    "lat": 37.4233,
+    "lng": 47.7136,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Do Gonbadān",
+    "lat": 30.36,
+    "lng": 50.7839,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kohgīlūyeh va Bowyer Aḩmad"
+  },
+  {
+    "city": "Kāzerūn",
+    "lat": 29.6156,
+    "lng": 51.6567,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Behshahr",
+    "lat": 36.6936,
+    "lng": 53.5531,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Alvand",
+    "lat": 36.1867,
+    "lng": 50.0639,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Pīrānshahr",
+    "lat": 36.6956,
+    "lng": 45.1456,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Eslāmābād-e Gharb",
+    "lat": 34.1103,
+    "lng": 46.5275,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Kūhdasht",
+    "lat": 33.5294,
+    "lng": 47.6092,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Lorestān"
+  },
+  {
+    "city": "Fūlād Shahr",
+    "lat": 32.4906,
+    "lng": 51.4211,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Khowrāsgān",
+    "lat": 32.6528,
+    "lng": 51.7589,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Tajrīsh",
+    "lat": 35.8056,
+    "lng": 51.4381,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Shīrvān",
+    "lat": 37.4019,
+    "lng": 57.9281,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Shomālī"
+  },
+  {
+    "city": "Meybod",
+    "lat": 32.2456,
+    "lng": 54.0153,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Tākestān",
+    "lat": 36.0672,
+    "lng": 49.6958,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Langarūd",
+    "lat": 37.1911,
+    "lng": 50.1556,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Būmahen",
+    "lat": 35.7322,
+    "lng": 51.8672,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Bahārestān",
+    "lat": 32.4867,
+    "lng": 51.7808,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Alīgūdarz",
+    "lat": 33.4025,
+    "lng": 49.6903,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Lorestān"
+  },
+  {
+    "city": "Bandar-e Emām Khomeynī",
+    "lat": 30.5491,
+    "lng": 49.0586,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Bandar Emām",
+    "lat": 30.5058,
+    "lng": 49.0742,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Qorveh",
+    "lat": 35.1678,
+    "lng": 47.8008,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "Shūsh",
+    "lat": 32.1947,
+    "lng": 48.2475,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Nahāvand",
+    "lat": 34.1928,
+    "lng": 48.3731,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Bonāb",
+    "lat": 37.3383,
+    "lng": 46.0539,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Ardakān",
+    "lat": 32.3094,
+    "lng": 54.0186,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Rāmhormoz",
+    "lat": 31.2753,
+    "lng": 49.6044,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Meshgīn Shahr",
+    "lat": 38.3906,
+    "lng": 47.6742,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Ardabīl"
+  },
+  {
+    "city": "Bandar-e Genāveh",
+    "lat": 29.5808,
+    "lng": 50.5172,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Naqadeh",
+    "lat": 36.9547,
+    "lng": 45.3881,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Khomeyn",
+    "lat": 33.6422,
+    "lng": 50.0789,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Omīdīyeh",
+    "lat": 30.7583,
+    "lng": 49.705,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Ārān Bīdgol",
+    "lat": 34.0589,
+    "lng": 51.4817,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Bāqershahr",
+    "lat": 35.5344,
+    "lng": 51.4058,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Māhdāsht",
+    "lat": 35.7278,
+    "lng": 50.8089,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Mobārakeh",
+    "lat": 32.3494,
+    "lng": 51.5,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Meshkīn Dasht",
+    "lat": 35.7514,
+    "lng": 50.9397,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Nekā",
+    "lat": 36.65,
+    "lng": 53.2972,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Kangān",
+    "lat": 27.8392,
+    "lng": 52.0608,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Ābyek",
+    "lat": 36.0411,
+    "lng": 50.5306,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Sarāvān",
+    "lat": 27.3708,
+    "lng": 62.3325,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Bābolsar",
+    "lat": 36.7006,
+    "lng": 52.65,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Esfarāyen",
+    "lat": 37.0706,
+    "lng": 57.5056,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Shomālī"
+  },
+  {
+    "city": "Dāmghān",
+    "lat": 36.1642,
+    "lng": 54.3408,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Semnān"
+  },
+  {
+    "city": "Zarand",
+    "lat": 30.8108,
+    "lng": 56.5658,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Borūjen",
+    "lat": 31.9719,
+    "lng": 51.2917,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Dehdasht",
+    "lat": 30.7964,
+    "lng": 50.5658,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kohgīlūyeh va Bowyer Aḩmad"
+  },
+  {
+    "city": "Khāsh",
+    "lat": 28.22,
+    "lng": 61.2114,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Tāybād",
+    "lat": 34.7408,
+    "lng": 60.7792,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Kūt-e ‘Abdollāh",
+    "lat": 31.2447,
+    "lng": 48.6594,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Zarrīn Shahr",
+    "lat": 32.3889,
+    "lng": 51.3733,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Asadābād",
+    "lat": 34.7825,
+    "lng": 48.1219,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Hashtgerd",
+    "lat": 35.9628,
+    "lng": 50.6794,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Alborz"
+  },
+  {
+    "city": "Tonekābon",
+    "lat": 36.8153,
+    "lng": 50.8711,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Khorramdarreh",
+    "lat": 36.2061,
+    "lng": 49.2003,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Zanjān"
+  },
+  {
+    "city": "Eqbālīyeh",
+    "lat": 36.2306,
+    "lng": 49.9225,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Javānrūd",
+    "lat": 34.8078,
+    "lng": 46.4939,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Hashtpar",
+    "lat": 37.7975,
+    "lng": 48.9042,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Şabbāshahr",
+    "lat": 35.5817,
+    "lng": 51.1119,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Bandar-e Torkaman",
+    "lat": 36.9014,
+    "lng": 54.0736,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Chenārān",
+    "lat": 36.6406,
+    "lng": 59.1186,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Bījār",
+    "lat": 35.8729,
+    "lng": 47.5993,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "‘Alīābād-e Katūl",
+    "lat": 36.9075,
+    "lng": 54.8667,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Kahnūj",
+    "lat": 27.9406,
+    "lng": 57.6992,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Sūsangerd",
+    "lat": 31.5569,
+    "lng": 48.1894,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Tūyserkān",
+    "lat": 34.5528,
+    "lng": 48.4417,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Chahār Dangeh",
+    "lat": 35.6056,
+    "lng": 51.3092,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Neyrīz",
+    "lat": 29.1928,
+    "lng": 54.3197,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Nowshahr",
+    "lat": 36.6475,
+    "lng": 51.4931,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Garmsār",
+    "lat": 35.2206,
+    "lng": 52.3389,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Semnān"
+  },
+  {
+    "city": "Damāvand",
+    "lat": 35.6961,
+    "lng": 52.0467,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Golpāyegān",
+    "lat": 33.4508,
+    "lng": 50.2817,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Aznā",
+    "lat": 33.4597,
+    "lng": 49.4547,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Lorestān"
+  },
+  {
+    "city": "Şowme‘eh Sarā",
+    "lat": 37.3,
+    "lng": 49.3142,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Sardasht",
+    "lat": 36.1553,
+    "lng": 45.48,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Bāfq",
+    "lat": 31.605,
+    "lng": 55.4056,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Āstāneh-ye Ashrafīyeh",
+    "lat": 37.2658,
+    "lng": 49.9431,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Āz̄arshahr",
+    "lat": 37.7628,
+    "lng": 45.9758,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Eqlīd",
+    "lat": 30.8928,
+    "lng": 52.6889,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Sonqor",
+    "lat": 34.7828,
+    "lng": 47.5983,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Harsīn",
+    "lat": 34.2706,
+    "lng": 47.5803,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Shahr-e Bābak",
+    "lat": 30.1214,
+    "lng": 55.1228,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Āzādshahr",
+    "lat": 37.0869,
+    "lng": 55.1742,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Takāb",
+    "lat": 36.4008,
+    "lng": 47.1108,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Konārak",
+    "lat": 25.3589,
+    "lng": 60.3992,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Maḩallāt",
+    "lat": 33.9056,
+    "lng": 50.4572,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Darcheh",
+    "lat": 32.6131,
+    "lng": 51.5531,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Qā’en",
+    "lat": 33.7333,
+    "lng": 59.1811,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Jonūbī"
+  },
+  {
+    "city": "Sarakhs",
+    "lat": 36.5425,
+    "lng": 61.1589,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Sarāb",
+    "lat": 37.9422,
+    "lng": 47.5361,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Shādegān",
+    "lat": 30.6492,
+    "lng": 48.6653,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Dowlatābād",
+    "lat": 32.8003,
+    "lng": 51.6958,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Delījān",
+    "lat": 33.9903,
+    "lng": 50.6836,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Gonābād",
+    "lat": 34.3575,
+    "lng": 58.6783,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Khowrmūj",
+    "lat": 28.6572,
+    "lng": 51.3811,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Qeshm",
+    "lat": 26.9494,
+    "lng": 56.2681,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Lordegān",
+    "lat": 31.5094,
+    "lng": 50.8344,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Kord Kūy",
+    "lat": 36.7931,
+    "lng": 54.1122,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Kīsh",
+    "lat": 26.5553,
+    "lng": 53.985,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Ţabas",
+    "lat": 33.5961,
+    "lng": 56.9281,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Jonūbī"
+  },
+  {
+    "city": "Farīmān",
+    "lat": 35.7011,
+    "lng": 59.8464,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Khalkhāl",
+    "lat": 37.6147,
+    "lng": 48.5314,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Ardabīl"
+  },
+  {
+    "city": "Fereydūn Kenār",
+    "lat": 36.685,
+    "lng": 52.5208,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Rūdsar",
+    "lat": 37.1444,
+    "lng": 50.2936,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Falāvarjān",
+    "lat": 32.5558,
+    "lng": 51.5106,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Kahrīzak",
+    "lat": 35.5169,
+    "lng": 51.3603,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Dargaz",
+    "lat": 37.4425,
+    "lng": 59.1072,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Estahbān",
+    "lat": 29.1269,
+    "lng": 54.0394,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Kalāleh",
+    "lat": 37.3789,
+    "lng": 55.4889,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Rāmsar",
+    "lat": 36.9225,
+    "lng": 50.6431,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Şaḩneh",
+    "lat": 34.4819,
+    "lng": 47.69,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Khodābandeh",
+    "lat": 36.1194,
+    "lng": 48.5917,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Zanjān"
+  },
+  {
+    "city": "Sarpol-e Z̄ahāb",
+    "lat": 34.4589,
+    "lng": 45.8614,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Bāft",
+    "lat": 29.235,
+    "lng": 56.5989,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Gerāsh",
+    "lat": 27.6667,
+    "lng": 54.1411,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Shāhīn Dezh",
+    "lat": 36.6806,
+    "lng": 46.5681,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Dīvāndarreh",
+    "lat": 35.9158,
+    "lng": 47.0228,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "‘Ajab Shīr",
+    "lat": 37.4833,
+    "lng": 45.8911,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Aleshtar",
+    "lat": 33.8653,
+    "lng": 48.2622,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Lorestān"
+  },
+  {
+    "city": "Khvāf",
+    "lat": 34.5711,
+    "lng": 60.1439,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Dehlorān",
+    "lat": 32.6892,
+    "lng": 47.2689,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Īlām"
+  },
+  {
+    "city": "Oshnavīyeh",
+    "lat": 37.0364,
+    "lng": 45.0956,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Shahrābād",
+    "lat": 35.6883,
+    "lng": 50.8397,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Zarqān",
+    "lat": 29.7683,
+    "lng": 52.7186,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Farrokh Shahr",
+    "lat": 32.2733,
+    "lng": 50.98,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Kavār",
+    "lat": 29.2017,
+    "lng": 52.6917,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Jam",
+    "lat": 27.8211,
+    "lng": 52.3306,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Eyvān",
+    "lat": 33.8278,
+    "lng": 46.3061,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Īlām"
+  },
+  {
+    "city": "Fārsān",
+    "lat": 32.255,
+    "lng": 50.5631,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Amīr Kolā",
+    "lat": 36.5967,
+    "lng": 52.6658,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Bandar-e Lengeh",
+    "lat": 26.5594,
+    "lng": 54.885,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Mīnūdasht",
+    "lat": 37.2306,
+    "lng": 55.3736,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Qahderījān",
+    "lat": 32.5772,
+    "lng": 51.4539,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Eshtehārd",
+    "lat": 35.725,
+    "lng": 50.365,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Alborz"
+  },
+  {
+    "city": "Bāzeh Kalāgh",
+    "lat": 36.5325,
+    "lng": 59.3636,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Chahchaheh",
+    "lat": 36.5325,
+    "lng": 59.3636,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Bozmargī",
+    "lat": 36.5325,
+    "lng": 59.3636,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Kalāteh-ye Mīr Āb",
+    "lat": 36.5325,
+    "lng": 59.3636,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Sardrūd",
+    "lat": 38.0267,
+    "lng": 46.1528,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Karahrūd",
+    "lat": 34.0628,
+    "lng": 49.6461,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Lāmerd",
+    "lat": 27.3336,
+    "lng": 53.1886,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Hendījān",
+    "lat": 30.2383,
+    "lng": 49.7075,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Germī",
+    "lat": 39.0297,
+    "lng": 48.0803,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Ardabīl"
+  },
+  {
+    "city": "Ferdows",
+    "lat": 34.0192,
+    "lng": 58.1731,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Jonūbī"
+  },
+  {
+    "city": "Rūdehen",
+    "lat": 35.7356,
+    "lng": 51.9072,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Bardaskan",
+    "lat": 35.2625,
+    "lng": 57.9703,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Hādīshahr",
+    "lat": 38.84,
+    "lng": 45.6647,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Fūman",
+    "lat": 37.2242,
+    "lng": 49.3125,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Abarkūh",
+    "lat": 31.1256,
+    "lng": 53.2625,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Malekān",
+    "lat": 37.1428,
+    "lng": 46.1053,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Şafāshahr",
+    "lat": 30.6133,
+    "lng": 53.1928,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Qā’emīyeh",
+    "lat": 29.8525,
+    "lng": 51.5842,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Qarah Ẕīā’ od Dīn",
+    "lat": 38.89,
+    "lng": 45.0283,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Poldokhtar",
+    "lat": 33.1489,
+    "lng": 47.7164,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Lorestān"
+  },
+  {
+    "city": "Bāgh-e Malek",
+    "lat": 31.5247,
+    "lng": 49.8869,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Semīrom",
+    "lat": 31.4094,
+    "lng": 51.5736,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Dehgolān",
+    "lat": 35.2778,
+    "lng": 47.4175,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "Pāveh",
+    "lat": 35.0433,
+    "lng": 46.355,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Bandar-e Deylam",
+    "lat": 30.055,
+    "lng": 50.1653,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Shāhedshahr",
+    "lat": 35.5731,
+    "lng": 51.0869,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Showţ",
+    "lat": 39.2197,
+    "lng": 44.7722,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Bardsīr",
+    "lat": 29.9275,
+    "lng": 56.5764,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Āshkhāneh",
+    "lat": 37.5578,
+    "lng": 56.9258,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Shomālī"
+  },
+  {
+    "city": "Rāmshīr",
+    "lat": 30.8936,
+    "lng": 49.4086,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Ravānsar",
+    "lat": 34.7156,
+    "lng": 46.6519,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Mahdīshahr",
+    "lat": 35.7144,
+    "lng": 53.3569,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Semnān"
+  },
+  {
+    "city": "Gaz",
+    "lat": 32.8061,
+    "lng": 51.6206,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Gotvand",
+    "lat": 32.2433,
+    "lng": 48.8136,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Deyr",
+    "lat": 27.8403,
+    "lng": 51.94,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Gālīkesh",
+    "lat": 37.2728,
+    "lng": 55.4328,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Sheybān",
+    "lat": 31.4061,
+    "lng": 48.7944,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Kelīshād va Sūdarjān",
+    "lat": 32.5489,
+    "lng": 51.5286,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "‘Ālī Shahr",
+    "lat": 28.9269,
+    "lng": 51.0653,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Baravāt",
+    "lat": 29.0656,
+    "lng": 58.4039,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Rāvar",
+    "lat": 31.2633,
+    "lng": 56.8072,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Garmdarreh",
+    "lat": 35.7478,
+    "lng": 51.0678,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Alborz"
+  },
+  {
+    "city": "Goldasht",
+    "lat": 32.6244,
+    "lng": 51.4383,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Gīlān-e Gharb",
+    "lat": 34.1406,
+    "lng": 45.9183,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Shabestar",
+    "lat": 38.18,
+    "lng": 45.7031,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Ḩamīdīyeh",
+    "lat": 31.4811,
+    "lng": 48.435,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Khosrowshahr",
+    "lat": 37.9514,
+    "lng": 46.0508,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Darreh Shahr",
+    "lat": 33.1431,
+    "lng": 47.3794,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Īlām"
+  },
+  {
+    "city": "Ma’mūnīyeh",
+    "lat": 35.305,
+    "lng": 50.4975,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Hafshejān",
+    "lat": 32.2253,
+    "lng": 50.7961,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Galūgāh",
+    "lat": 36.7269,
+    "lng": 53.8089,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Shāzand",
+    "lat": 33.9292,
+    "lng": 49.4103,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Ţorqabeh",
+    "lat": 36.3142,
+    "lng": 59.3725,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Bandar-e Gaz",
+    "lat": 36.7739,
+    "lng": 53.9481,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Moḩammadābād",
+    "lat": 28.6517,
+    "lng": 59.0158,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Hashtrūd",
+    "lat": 37.4758,
+    "lng": 47.0497,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Khvānsār",
+    "lat": 33.2208,
+    "lng": 50.3153,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Farāshband",
+    "lat": 28.8617,
+    "lng": 52.0936,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Khowrzūq",
+    "lat": 32.7783,
+    "lng": 51.6478,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Evaz",
+    "lat": 27.76,
+    "lng": 54.0067,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Sīāhkal",
+    "lat": 37.1536,
+    "lng": 49.8711,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Līkak",
+    "lat": 30.8928,
+    "lng": 50.0928,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kohgīlūyeh va Bowyer Aḩmad"
+  },
+  {
+    "city": "Maḩmūdābād Nemūneh",
+    "lat": 36.2903,
+    "lng": 49.8994,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Jājarm",
+    "lat": 36.95,
+    "lng": 56.38,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Shomālī"
+  },
+  {
+    "city": "Hoveyzeh",
+    "lat": 31.4606,
+    "lng": 48.0781,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Abrīsham",
+    "lat": 32.5675,
+    "lng": 51.5733,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Mahājerān-e Kamar",
+    "lat": 34.0486,
+    "lng": 49.4311,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Khonj",
+    "lat": 27.8897,
+    "lng": 53.4308,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Kabūdarāhang",
+    "lat": 35.2069,
+    "lng": 48.7228,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Bandar-e Kong",
+    "lat": 26.5947,
+    "lng": 54.9381,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Gomīshān",
+    "lat": 37.07,
+    "lng": 54.0769,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Ashkezar",
+    "lat": 31.9997,
+    "lng": 54.2075,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Āb Pakhsh",
+    "lat": 29.3611,
+    "lng": 51.0717,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Nakhl-e Taqī",
+    "lat": 27.5003,
+    "lng": 52.5822,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Choghādak",
+    "lat": 28.9858,
+    "lng": 51.0392,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Kherāmeh",
+    "lat": 29.4992,
+    "lng": 53.3131,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Qaşr-e Shīrīn",
+    "lat": 34.5117,
+    "lng": 45.5792,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Taft",
+    "lat": 31.7494,
+    "lng": 54.2089,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Oskū",
+    "lat": 37.9161,
+    "lng": 46.1244,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Gerd Farāmarz Shāhedīyeh",
+    "lat": 31.9417,
+    "lng": 54.2677,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Abrandābād-e Shāhedīyeh",
+    "lat": 31.9383,
+    "lng": 54.2786,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Nehbandān",
+    "lat": 31.5411,
+    "lng": 60.0397,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Jonūbī"
+  },
+  {
+    "city": "Sarvestān",
+    "lat": 29.2739,
+    "lng": 53.2203,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "‘Anbarābād",
+    "lat": 28.4794,
+    "lng": 57.8414,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Lavāsān",
+    "lat": 35.8208,
+    "lng": 51.6342,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Feyẕābād",
+    "lat": 35.0183,
+    "lng": 58.7839,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Bīdestān",
+    "lat": 36.2308,
+    "lng": 50.1236,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Dīzīcheh",
+    "lat": 32.3869,
+    "lng": 51.5122,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Seyah Cheshmeh",
+    "lat": 39.0619,
+    "lng": 44.3825,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Dastgerd",
+    "lat": 32.8008,
+    "lng": 51.6647,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Nīkshahr",
+    "lat": 26.2253,
+    "lng": 60.2167,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Arsanjān",
+    "lat": 29.9142,
+    "lng": 53.3058,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Mehrān",
+    "lat": 33.1208,
+    "lng": 46.1642,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Īlām"
+  },
+  {
+    "city": "Mollās̄ānī",
+    "lat": 31.585,
+    "lng": 48.885,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Sedeh Lanjān",
+    "lat": 32.3786,
+    "lng": 51.3178,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Sīmīn Shahr",
+    "lat": 37.0264,
+    "lng": 54.2214,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Sa‘ādat Shahr",
+    "lat": 30.0772,
+    "lng": 53.1328,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Dehāqān",
+    "lat": 31.9386,
+    "lng": 51.6475,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Jāsk",
+    "lat": 25.6531,
+    "lng": 57.7817,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Īlkhchī",
+    "lat": 37.9373,
+    "lng": 45.979,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Īlkhechī",
+    "lat": 37.9358,
+    "lng": 45.9794,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Tafresh",
+    "lat": 34.6942,
+    "lng": 50.0211,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Boshrūyeh",
+    "lat": 33.8681,
+    "lng": 57.4286,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Jonūbī"
+  },
+  {
+    "city": "Bīleh Savār",
+    "lat": 39.3794,
+    "lng": 48.3542,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Ardabīl"
+  },
+  {
+    "city": "Haftkel",
+    "lat": 31.4444,
+    "lng": 49.5314,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Ardestān",
+    "lat": 33.3731,
+    "lng": 52.3689,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Tīrān",
+    "lat": 32.7039,
+    "lng": 51.1525,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Manūjān",
+    "lat": 27.4031,
+    "lng": 57.4917,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Manjīl",
+    "lat": 36.7447,
+    "lng": 49.4014,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Chamgardān",
+    "lat": 32.3931,
+    "lng": 51.3392,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Anār",
+    "lat": 30.8656,
+    "lng": 55.2703,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Morteẕá Gerd",
+    "lat": 35.6022,
+    "lng": 51.3486,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Bandar-e Khamīr",
+    "lat": 26.9533,
+    "lng": 55.5853,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Veys",
+    "lat": 31.4861,
+    "lng": 48.8747,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Shāl",
+    "lat": 35.8992,
+    "lng": 49.7689,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Charām",
+    "lat": 30.7461,
+    "lng": 50.7461,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kohgīlūyeh va Bowyer Aḩmad"
+  },
+  {
+    "city": "Ahram",
+    "lat": 28.8828,
+    "lng": 51.2756,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Amlash",
+    "lat": 37.0944,
+    "lng": 50.1928,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Lālejīn",
+    "lat": 34.9742,
+    "lng": 48.4756,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Neqāb",
+    "lat": 36.7108,
+    "lng": 57.41,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Sepīdān",
+    "lat": 30.2594,
+    "lng": 51.9853,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Dargahān",
+    "lat": 26.9667,
+    "lng": 56.0708,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Jūnqān",
+    "lat": 32.1522,
+    "lng": 50.6911,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Razan",
+    "lat": 35.3925,
+    "lng": 49.0331,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Naţanz",
+    "lat": 33.5072,
+    "lng": 51.9136,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Kīāshahr",
+    "lat": 37.4214,
+    "lng": 49.9408,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Fāmenīn",
+    "lat": 35.1139,
+    "lng": 48.9725,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Shāndīz",
+    "lat": 36.3961,
+    "lng": 59.3092,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Hīdaj",
+    "lat": 36.2558,
+    "lng": 49.1314,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Zanjān"
+  },
+  {
+    "city": "Dowbarān",
+    "lat": 28.405,
+    "lng": 54.1878,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Sarāyān",
+    "lat": 33.8636,
+    "lng": 58.5211,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Jonūbī"
+  },
+  {
+    "city": "Rostamābād",
+    "lat": 36.8994,
+    "lng": 49.4931,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Namīn",
+    "lat": 38.4264,
+    "lng": 48.4822,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Ardabīl"
+  },
+  {
+    "city": "Jannat Shahr",
+    "lat": 28.655,
+    "lng": 54.6844,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Sūrān",
+    "lat": 27.2883,
+    "lng": 61.9997,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Bandar-e ‘Asalūyeh",
+    "lat": 27.4744,
+    "lng": 52.6114,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Kharv-e Soflá",
+    "lat": 36.1422,
+    "lng": 59.0158,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Fereydūnshahr",
+    "lat": 32.9419,
+    "lng": 50.1203,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Kalārdasht",
+    "lat": 36.5056,
+    "lng": 51.1589,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Zehak",
+    "lat": 30.8933,
+    "lng": 61.6789,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Farādonbeh",
+    "lat": 32.0064,
+    "lng": 51.2175,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Rābor",
+    "lat": 29.2903,
+    "lng": 56.9133,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Qal‘eh Ganj",
+    "lat": 27.525,
+    "lng": 57.88,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Fannūj",
+    "lat": 26.5753,
+    "lng": 59.6403,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Lowshān",
+    "lat": 36.6278,
+    "lng": 49.5114,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Shahr-e Herāt",
+    "lat": 30.0547,
+    "lng": 54.3717,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Ben",
+    "lat": 32.5447,
+    "lng": 50.7475,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Khomām",
+    "lat": 37.3911,
+    "lng": 49.6597,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Landeh",
+    "lat": 30.9808,
+    "lng": 50.4214,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kohgīlūyeh va Bowyer Aḩmad"
+  },
+  {
+    "city": "Varzaneh",
+    "lat": 32.4197,
+    "lng": 52.6478,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Bāsmenj",
+    "lat": 37.9961,
+    "lng": 46.4722,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Sangar",
+    "lat": 37.1797,
+    "lng": 49.6942,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Nāysar",
+    "lat": 35.3267,
+    "lng": 47.0686,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kordestān"
+  },
+  {
+    "city": "Eyvānekey",
+    "lat": 35.3444,
+    "lng": 52.0714,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Semnān"
+  },
+  {
+    "city": "Sangān",
+    "lat": 34.3961,
+    "lng": 60.2572,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Sarābleh",
+    "lat": 33.7683,
+    "lng": 46.5619,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Īlām"
+  },
+  {
+    "city": "Kalā Chāy",
+    "lat": 37.0789,
+    "lng": 50.3953,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Asfarvarīn",
+    "lat": 35.9331,
+    "lng": 49.7469,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Reẕvānshahr",
+    "lat": 37.5481,
+    "lng": 49.1356,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Sūreshjān",
+    "lat": 32.3167,
+    "lng": 50.6764,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Charmahīn",
+    "lat": 32.3333,
+    "lng": 51.1897,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Senjān",
+    "lat": 34.0506,
+    "lng": 49.6214,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Zābolī",
+    "lat": 27.1283,
+    "lng": 61.6722,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Bampūr",
+    "lat": 27.195,
+    "lng": 60.4547,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Boldājī",
+    "lat": 31.9356,
+    "lng": 51.0544,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Arakvāz-e Malekshāhī",
+    "lat": 33.3847,
+    "lng": 46.5997,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Īlām"
+  },
+  {
+    "city": "Mamqān",
+    "lat": 37.8458,
+    "lng": 45.9719,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Bajestān",
+    "lat": 34.5178,
+    "lng": 58.1844,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Zārach",
+    "lat": 31.9908,
+    "lng": 54.2319,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Rostam Kolā",
+    "lat": 36.6789,
+    "lng": 53.4297,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Qaşr-e Qand",
+    "lat": 26.2356,
+    "lng": 60.7408,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Khorramābād",
+    "lat": 36.7822,
+    "lng": 50.8714,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Poldasht",
+    "lat": 39.3447,
+    "lng": 45.0681,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Kashaf",
+    "lat": 36.3678,
+    "lng": 59.5767,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Kūshk",
+    "lat": 32.6419,
+    "lng": 51.4997,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Lavandevīl",
+    "lat": 38.3089,
+    "lng": 48.8703,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Vaḩdattīyeh",
+    "lat": 29.4842,
+    "lng": 51.2319,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Hamadānak",
+    "lat": 35.5422,
+    "lng": 51.1383,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Sarāb-e Tāveh-ye ‘Olyā",
+    "lat": 30.5981,
+    "lng": 51.5761,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kohgīlūyeh va Bowyer Aḩmad"
+  },
+  {
+    "city": "Chamestān",
+    "lat": 36.4792,
+    "lng": 52.1194,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Shahmīrzād",
+    "lat": 35.77,
+    "lng": 53.3336,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Semnān"
+  },
+  {
+    "city": "Arvand Kenār",
+    "lat": 29.9789,
+    "lng": 48.5206,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Arvand Kenār",
+    "lat": 29.9786,
+    "lng": 48.5189,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Kārīz",
+    "lat": 34.8117,
+    "lng": 60.8239,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Şā’īn Qal‘eh",
+    "lat": 36.3044,
+    "lng": 49.0722,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Zanjān"
+  },
+  {
+    "city": "Ḩaşşeh",
+    "lat": 32.7067,
+    "lng": 51.7556,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Garmeh",
+    "lat": 36.9864,
+    "lng": 56.2881,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Shomālī"
+  },
+  {
+    "city": "Qaşr-e Qomsheh",
+    "lat": 29.7756,
+    "lng": 52.4417,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Khān Bebīn",
+    "lat": 37.0097,
+    "lng": 54.9858,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Shamsābād",
+    "lat": 32.2978,
+    "lng": 48.4283,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Pīr Bakrān",
+    "lat": 32.4678,
+    "lng": 51.5556,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Gol Tappeh",
+    "lat": 35.4867,
+    "lng": 51.565,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Maryānaj",
+    "lat": 34.8308,
+    "lng": 48.4603,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Qal‘eh Chan‘ān",
+    "lat": 31.2403,
+    "lng": 48.7011,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Bāsht",
+    "lat": 30.3611,
+    "lng": 51.1558,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kohgīlūyeh va Bowyer Aḩmad"
+  },
+  {
+    "city": "Kūhbanān",
+    "lat": 31.41,
+    "lng": 56.2825,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Deh Bakrī",
+    "lat": 29.0478,
+    "lng": 57.9119,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Asālem",
+    "lat": 37.7211,
+    "lng": 48.9583,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Qal‘eh Tall",
+    "lat": 31.6331,
+    "lng": 49.8897,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Darb-e Behesht",
+    "lat": 29.2331,
+    "lng": 57.3397,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Dakhān",
+    "lat": 35.125,
+    "lng": 49.5175,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Lasht-e Neshā",
+    "lat": 37.3608,
+    "lng": 49.8611,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Herīs",
+    "lat": 38.2475,
+    "lng": 47.1164,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Bāghīn",
+    "lat": 30.1839,
+    "lng": 56.8075,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Hachīrūd",
+    "lat": 36.6856,
+    "lng": 51.345,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Nūkān",
+    "lat": 34.3608,
+    "lng": 47.1725,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermānshāh"
+  },
+  {
+    "city": "Shahrak-e Enqelāb",
+    "lat": 35.5156,
+    "lng": 51.6867,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Qārī Kolā-ye Araţeh",
+    "lat": 36.4917,
+    "lng": 52.9531,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Dalgān",
+    "lat": 27.4825,
+    "lng": 59.4464,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Rāyen",
+    "lat": 29.5981,
+    "lng": 57.4383,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Meymand",
+    "lat": 28.8683,
+    "lng": 52.7525,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Rāsak",
+    "lat": 26.2356,
+    "lng": 61.4014,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Ardal",
+    "lat": 31.9986,
+    "lng": 50.6622,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Mashhad Rīzeh",
+    "lat": 34.7947,
+    "lng": 60.5144,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Kūcheşfahān",
+    "lat": 37.2783,
+    "lng": 49.7728,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Galleh Dār",
+    "lat": 27.6578,
+    "lng": 52.6594,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Maḩalleh-ye Shīrīnū",
+    "lat": 27.6256,
+    "lng": 52.475,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Şūfīān",
+    "lat": 38.2775,
+    "lng": 45.9808,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Bastak",
+    "lat": 27.1953,
+    "lng": 54.3678,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hormozgān"
+  },
+  {
+    "city": "Sorkheh",
+    "lat": 35.4644,
+    "lng": 53.2086,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Semnān"
+  },
+  {
+    "city": "Mīāndasht",
+    "lat": 33.0758,
+    "lng": 50.1631,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Ţālkhvoncheh",
+    "lat": 32.2622,
+    "lng": 51.5603,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Ḩeşārcheh-ye Pā’īn",
+    "lat": 38.18,
+    "lng": 56.45,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Shomālī"
+  },
+  {
+    "city": "Bavānāt",
+    "lat": 30.4717,
+    "lng": 53.6261,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Zāhed Shahr",
+    "lat": 28.7461,
+    "lng": 53.8039,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Qahjāvarestān",
+    "lat": 32.7044,
+    "lng": 51.8336,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Gorgāb",
+    "lat": 32.8661,
+    "lng": 51.5972,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Salmānshahr",
+    "lat": 36.7058,
+    "lng": 51.1975,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Khesht",
+    "lat": 29.5633,
+    "lng": 51.335,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Qorveh",
+    "lat": 35.3089,
+    "lng": 49.1011,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Shahrak-e Ja‘farīyeh",
+    "lat": 35.6617,
+    "lng": 50.9947,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Dānesfahān",
+    "lat": 35.8117,
+    "lng": 49.7431,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qazvīn"
+  },
+  {
+    "city": "Chahār Borj-e Qadīm",
+    "lat": 37.1256,
+    "lng": 45.9783,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Ja‘farīyeh",
+    "lat": 34.7739,
+    "lng": 50.5164,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Qom"
+  },
+  {
+    "city": "Marvast",
+    "lat": 30.4775,
+    "lng": 54.2128,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Shahr-e Majlesī",
+    "lat": 32.1936,
+    "lng": 51.5006,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Eşfahān"
+  },
+  {
+    "city": "Mīrjāveh",
+    "lat": 29.0147,
+    "lng": 61.4503,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Sīstān va Balūchestān"
+  },
+  {
+    "city": "Dowlatābād",
+    "lat": 35.2842,
+    "lng": 59.5225,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Kaleybar",
+    "lat": 38.8664,
+    "lng": 47.0406,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Moḩammad Yār",
+    "lat": 36.9819,
+    "lng": 45.5222,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Mīlājerd",
+    "lat": 34.6214,
+    "lng": 49.2081,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Abūz̄ar-e Ghaffārī",
+    "lat": 32.1806,
+    "lng": 48.2778,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Joghtāy",
+    "lat": 36.6383,
+    "lng": 57.0717,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Jūraqān",
+    "lat": 34.885,
+    "lng": 48.5561,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Bahābād",
+    "lat": 31.8706,
+    "lng": 56.0253,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Yazd"
+  },
+  {
+    "city": "Sūrak",
+    "lat": 36.5939,
+    "lng": 53.2086,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Golbāf",
+    "lat": 29.8828,
+    "lng": 57.7322,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Ḩorr-e Rīāḩī",
+    "lat": 32.1444,
+    "lng": 48.3906,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Nashtīfān",
+    "lat": 34.435,
+    "lng": 60.1811,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Raẕavī"
+  },
+  {
+    "city": "Eshkanān",
+    "lat": 27.2264,
+    "lng": 53.6064,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Zeydābād",
+    "lat": 29.6008,
+    "lng": 55.5367,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Banārūyeh",
+    "lat": 28.0864,
+    "lng": 54.0481,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Shahr-e Pīr",
+    "lat": 28.3122,
+    "lng": 54.3328,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Bīdkhūn",
+    "lat": 27.4803,
+    "lng": 52.6681,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Pā’īn Chāf",
+    "lat": 37.2294,
+    "lng": 50.2544,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Gīlān"
+  },
+  {
+    "city": "Moslem Ebn-e ‘Aqīl",
+    "lat": 32.0561,
+    "lng": 48.3056,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khūzestān"
+  },
+  {
+    "city": "Jolfā",
+    "lat": 38.9386,
+    "lng": 45.6253,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Komījān",
+    "lat": 34.7181,
+    "lng": 49.325,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Āshtīān",
+    "lat": 34.5222,
+    "lng": 50.0069,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Markazī"
+  },
+  {
+    "city": "Banak",
+    "lat": 27.8714,
+    "lng": 52.0272,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Būshehr"
+  },
+  {
+    "city": "Sarbīsheh",
+    "lat": 32.5775,
+    "lng": 59.7961,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Khorāsān-e Jonūbī"
+  },
+  {
+    "city": "Pardanjān",
+    "lat": 32.2539,
+    "lng": 50.5975,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Chahār Maḩāl va Bakhtīārī"
+  },
+  {
+    "city": "Azandarīān",
+    "lat": 34.5036,
+    "lng": 48.6906,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Hamadān"
+  },
+  {
+    "city": "Marāveh Tappeh",
+    "lat": 37.9031,
+    "lng": 55.9567,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Golestān"
+  },
+  {
+    "city": "Sa‘īdī",
+    "lat": 30.3364,
+    "lng": 57.0994,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Kermān"
+  },
+  {
+    "city": "Shahrak-e Pārs",
+    "lat": 35.6075,
+    "lng": 51.3797,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Tehrān"
+  },
+  {
+    "city": "Seyyedān",
+    "lat": 30.0019,
+    "lng": 53.0033,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Fārs"
+  },
+  {
+    "city": "Kond Rūd",
+    "lat": 38.0094,
+    "lng": 46.4778,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Sharqī"
+  },
+  {
+    "city": "Nalās",
+    "lat": 36.2631,
+    "lng": 45.4933,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Āz̄arbāyjān-e Gharbī"
+  },
+  {
+    "city": "Sārī",
+    "lat": 36.5633,
+    "lng": 53.0601,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Māzandarān"
+  },
+  {
+    "city": "Īlām",
+    "lat": 33.6374,
+    "lng": 46.4227,
+    "country": "Iran",
+    "iso2": "IR",
+    "name": "Īlām"
+  }
+]

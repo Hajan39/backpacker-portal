@@ -1,0 +1,130 @@
+[
+  {
+    "city": "Nicosia",
+    "lat": 35.1725,
+    "lng": 33.365,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lefkosía"
+  },
+  {
+    "city": "Limassol",
+    "lat": 34.6747,
+    "lng": 33.0442,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lemesós"
+  },
+  {
+    "city": "Larnaca",
+    "lat": 34.9167,
+    "lng": 33.6333,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lárnaka"
+  },
+  {
+    "city": "Paphos",
+    "lat": 34.7667,
+    "lng": 32.4167,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Páfos"
+  },
+  {
+    "city": "Famagusta",
+    "lat": 35.125,
+    "lng": 33.9417,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Ammóchostos"
+  },
+  {
+    "city": "Kyrenia",
+    "lat": 35.3403,
+    "lng": 33.3192,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Kerýneia"
+  },
+  {
+    "city": "Mórfou",
+    "lat": 35.1981,
+    "lng": 32.9939,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lefkosía"
+  },
+  {
+    "city": "Káto Polemídia",
+    "lat": 34.6931,
+    "lng": 32.9992,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lemesós"
+  },
+  {
+    "city": "Aradíppou",
+    "lat": 34.9528,
+    "lng": 33.59,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lárnaka"
+  },
+  {
+    "city": "Latsia",
+    "lat": 35.1,
+    "lng": 33.3667,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lefkosía"
+  },
+  {
+    "city": "Paralímni",
+    "lat": 35.0333,
+    "lng": 33.9833,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Ammóchostos"
+  },
+  {
+    "city": "Ágios Athanásios",
+    "lat": 34.7086,
+    "lng": 33.0503,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lemesós"
+  },
+  {
+    "city": "Mésa Geitoniá",
+    "lat": 34.7022,
+    "lng": 33.0453,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lemesós"
+  },
+  {
+    "city": "Germasógeia",
+    "lat": 34.7181,
+    "lng": 33.0856,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lemesós"
+  },
+  {
+    "city": "Ýpsonas",
+    "lat": 34.6894,
+    "lng": 32.9614,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lemesós"
+  },
+  {
+    "city": "Dáli",
+    "lat": 35.0211,
+    "lng": 33.42,
+    "country": "Cyprus",
+    "iso2": "CY",
+    "name": "Lefkosía"
+  }
+]

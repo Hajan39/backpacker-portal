@@ -1,0 +1,234 @@
+[
+  {
+    "city": "Tórshavn",
+    "lat": 62,
+    "lng": -6.7833,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Tórshavn"
+  },
+  {
+    "city": "Klaksvík",
+    "lat": 62.2375,
+    "lng": -6.539,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Klaksvík"
+  },
+  {
+    "city": "Hvalba",
+    "lat": 61.6,
+    "lng": -6.9556,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Hvalba"
+  },
+  {
+    "city": "Skopun",
+    "lat": 61.9125,
+    "lng": -6.8719,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Skopun"
+  },
+  {
+    "city": "Hvannasund",
+    "lat": 62.2833,
+    "lng": -6.5167,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Hvannasund"
+  },
+  {
+    "city": "Porkeri",
+    "lat": 61.4814,
+    "lng": -6.7458,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Porkeri"
+  },
+  {
+    "city": "Fámjin",
+    "lat": 61.5264,
+    "lng": -6.8769,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Fámjin"
+  },
+  {
+    "city": "Sandur",
+    "lat": 61.8344,
+    "lng": -6.8171,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Sandur"
+  },
+  {
+    "city": "Fuglafjørður",
+    "lat": 62.2448,
+    "lng": -6.815,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Fuglafjarður"
+  },
+  {
+    "city": "Hov",
+    "lat": 61.5068,
+    "lng": -6.7599,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Hov"
+  },
+  {
+    "city": "Vágur",
+    "lat": 61.4733,
+    "lng": -6.8175,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Vágur"
+  },
+  {
+    "city": "Saltangará",
+    "lat": 62.1156,
+    "lng": -6.7206,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Runavík"
+  },
+  {
+    "city": "Kvívík",
+    "lat": 62.1186,
+    "lng": -7.0737,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Kvívík"
+  },
+  {
+    "city": "Sumba",
+    "lat": 61.4055,
+    "lng": -6.709,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Sumba"
+  },
+  {
+    "city": "Viðareiði",
+    "lat": 62.36,
+    "lng": -6.5313,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Viðareiði"
+  },
+  {
+    "city": "Norðragøta",
+    "lat": 62.199,
+    "lng": -6.7432,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Eystur"
+  },
+  {
+    "city": "Toftir",
+    "lat": 62.0978,
+    "lng": -6.7369,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Nes"
+  },
+  {
+    "city": "Kirkja",
+    "lat": 62.3263,
+    "lng": -6.3238,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Fugloy"
+  },
+  {
+    "city": "Eiði",
+    "lat": 62.2995,
+    "lng": -7.0924,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Eiði"
+  },
+  {
+    "city": "Sandavágur",
+    "lat": 62.0537,
+    "lng": -7.1498,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Vágar"
+  },
+  {
+    "city": "Skúvoy",
+    "lat": 61.771,
+    "lng": -6.805,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Skúvoy"
+  },
+  {
+    "city": "Skálavík",
+    "lat": 61.8314,
+    "lng": -6.6623,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Skálavík"
+  },
+  {
+    "city": "Sørvágur",
+    "lat": 62.0717,
+    "lng": -7.3066,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Sørvágur"
+  },
+  {
+    "city": "Vestmanna",
+    "lat": 62.1548,
+    "lng": -7.169,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Vestmanna"
+  },
+  {
+    "city": "Strendur",
+    "lat": 62.1096,
+    "lng": -6.7617,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Sjóvar"
+  },
+  {
+    "city": "Tvøroyri",
+    "lat": 61.5544,
+    "lng": -6.8063,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Tvøroyri"
+  },
+  {
+    "city": "Húsavík",
+    "lat": 61.8099,
+    "lng": -6.6813,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Húsavík"
+  },
+  {
+    "city": "Kunoy",
+    "lat": 62.2917,
+    "lng": -6.6702,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Kunoy"
+  },
+  {
+    "city": "Oyrarbakki",
+    "lat": 62.2079,
+    "lng": -6.9997,
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "name": "Sunda"
+  }
+]

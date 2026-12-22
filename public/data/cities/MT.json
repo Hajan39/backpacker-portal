@@ -1,0 +1,546 @@
+[
+  {
+    "city": "Valletta",
+    "lat": 35.8983,
+    "lng": 14.5125,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Valletta"
+  },
+  {
+    "city": "Qormi",
+    "lat": 35.8794,
+    "lng": 14.4722,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Qormi"
+  },
+  {
+    "city": "Saint Paul’s Bay",
+    "lat": 35.9483,
+    "lng": 14.4017,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "San Pawl il-Baħar"
+  },
+  {
+    "city": "Birkirkara",
+    "lat": 35.8967,
+    "lng": 14.4625,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Birkirkara"
+  },
+  {
+    "city": "Sliema",
+    "lat": 35.9122,
+    "lng": 14.5042,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Sliema"
+  },
+  {
+    "city": "Mosta",
+    "lat": 35.9097,
+    "lng": 14.4261,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Mosta"
+  },
+  {
+    "city": "Marsaskala",
+    "lat": 35.8625,
+    "lng": 14.5675,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Marsaskala"
+  },
+  {
+    "city": "Żabbar",
+    "lat": 35.8772,
+    "lng": 14.5381,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Żabbar"
+  },
+  {
+    "city": "Naxxar",
+    "lat": 35.915,
+    "lng": 14.4447,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Naxxar"
+  },
+  {
+    "city": "San Ġwann",
+    "lat": 35.9094,
+    "lng": 14.4786,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "San Ġwann"
+  },
+  {
+    "city": "San Ġiljan",
+    "lat": 35.9186,
+    "lng": 14.49,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "San Ġiljan"
+  },
+  {
+    "city": "Żebbuġ",
+    "lat": 35.8731,
+    "lng": 14.4419,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Żebbuġ"
+  },
+  {
+    "city": "Fgura",
+    "lat": 35.8725,
+    "lng": 14.5228,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Fgura"
+  },
+  {
+    "city": "Żejtun",
+    "lat": 35.8556,
+    "lng": 14.5333,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Żejtun"
+  },
+  {
+    "city": "Rabat",
+    "lat": 35.8817,
+    "lng": 14.3989,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Rabat"
+  },
+  {
+    "city": "Attard",
+    "lat": 35.8928,
+    "lng": 14.4383,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Attard"
+  },
+  {
+    "city": "Żurrieq",
+    "lat": 35.8292,
+    "lng": 14.4758,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Żurrieq"
+  },
+  {
+    "city": "Mellieħa",
+    "lat": 35.9564,
+    "lng": 14.3664,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Mellieħa"
+  },
+  {
+    "city": "Swieqi",
+    "lat": 35.9208,
+    "lng": 14.48,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Swieqi"
+  },
+  {
+    "city": "Ħamrun",
+    "lat": 35.8861,
+    "lng": 14.4894,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Ħamrun"
+  },
+  {
+    "city": "Birżebbuġa",
+    "lat": 35.8256,
+    "lng": 14.5281,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Birżebbuġa"
+  },
+  {
+    "city": "Siġġiewi",
+    "lat": 35.8542,
+    "lng": 14.4383,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Siġġiewi"
+  },
+  {
+    "city": "Paola",
+    "lat": 35.8728,
+    "lng": 14.5075,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Paola"
+  },
+  {
+    "city": "Tarxien",
+    "lat": 35.8658,
+    "lng": 14.5119,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Tarxien"
+  },
+  {
+    "city": "Imsida",
+    "lat": 35.8978,
+    "lng": 14.4894,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Imsida"
+  },
+  {
+    "city": "Gżira",
+    "lat": 35.905,
+    "lng": 14.4944,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Gżira"
+  },
+  {
+    "city": "Santa Venera",
+    "lat": 35.8897,
+    "lng": 14.4778,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Santa Venera"
+  },
+  {
+    "city": "Victoria",
+    "lat": 36.0436,
+    "lng": 14.2431,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Rabat (Ghawdex)"
+  },
+  {
+    "city": "Luqa",
+    "lat": 35.8597,
+    "lng": 14.4892,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Luqa"
+  },
+  {
+    "city": "Cospicua",
+    "lat": 35.8822,
+    "lng": 14.5222,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Bormla"
+  },
+  {
+    "city": "Xagħra",
+    "lat": 36.0503,
+    "lng": 14.2675,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Xagħra"
+  },
+  {
+    "city": "Għaxaq",
+    "lat": 35.8483,
+    "lng": 14.5172,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Għaxaq"
+  },
+  {
+    "city": "Nadur",
+    "lat": 36.0381,
+    "lng": 14.295,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Nadur"
+  },
+  {
+    "city": "Marsa",
+    "lat": 35.8833,
+    "lng": 14.4947,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Marsa"
+  },
+  {
+    "city": "Pietà",
+    "lat": 35.8931,
+    "lng": 14.4936,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Pietà"
+  },
+  {
+    "city": "Balzan",
+    "lat": 35.8981,
+    "lng": 14.4533,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Balzan"
+  },
+  {
+    "city": "Pembroke",
+    "lat": 35.9264,
+    "lng": 14.4808,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Pembroke"
+  },
+  {
+    "city": "Imġarr",
+    "lat": 35.9197,
+    "lng": 14.3664,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Imġarr"
+  },
+  {
+    "city": "Dingli",
+    "lat": 35.8603,
+    "lng": 14.3814,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Dingli"
+  },
+  {
+    "city": "Marsaxlokk",
+    "lat": 35.8417,
+    "lng": 14.5447,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Marsaxlokk"
+  },
+  {
+    "city": "Imqabba",
+    "lat": 35.8442,
+    "lng": 14.4669,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Imqabba"
+  },
+  {
+    "city": "Xewkija",
+    "lat": 36.0331,
+    "lng": 14.2583,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Xewkija"
+  },
+  {
+    "city": "Għajnsielem",
+    "lat": 36.0269,
+    "lng": 14.2903,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Għajnsielem"
+  },
+  {
+    "city": "Iklin",
+    "lat": 35.9042,
+    "lng": 14.4544,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Iklin"
+  },
+  {
+    "city": "Lija",
+    "lat": 35.9014,
+    "lng": 14.4472,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Lija"
+  },
+  {
+    "city": "Kalkara",
+    "lat": 35.8892,
+    "lng": 14.5294,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Kalkara"
+  },
+  {
+    "city": "Gudja",
+    "lat": 35.8483,
+    "lng": 14.5025,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Gudja"
+  },
+  {
+    "city": "Żebbuġ",
+    "lat": 36.0708,
+    "lng": 14.2369,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Żebbuġ (Ghawdex)"
+  },
+  {
+    "city": "Senglea",
+    "lat": 35.8878,
+    "lng": 14.5169,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Isla"
+  },
+  {
+    "city": "Għargħur",
+    "lat": 35.9241,
+    "lng": 14.4534,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Għargħur"
+  },
+  {
+    "city": "Qrendi",
+    "lat": 35.8342,
+    "lng": 14.4589,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Qrendi"
+  },
+  {
+    "city": "Vittoriosa",
+    "lat": 35.8881,
+    "lng": 14.5225,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Birgu"
+  },
+  {
+    "city": "Imtarfa",
+    "lat": 35.8908,
+    "lng": 14.3969,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Imtarfa"
+  },
+  {
+    "city": "Qala",
+    "lat": 36.0353,
+    "lng": 14.3103,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Qala"
+  },
+  {
+    "city": "Floriana",
+    "lat": 35.8933,
+    "lng": 14.5058,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Floriana"
+  },
+  {
+    "city": "Kirkop",
+    "lat": 35.8419,
+    "lng": 14.485,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Kirkop"
+  },
+  {
+    "city": "Safi",
+    "lat": 35.8333,
+    "lng": 14.485,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Safi"
+  },
+  {
+    "city": "Sannat",
+    "lat": 36.0244,
+    "lng": 14.2458,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Sannat"
+  },
+  {
+    "city": "Kerċem",
+    "lat": 36.0406,
+    "lng": 14.2297,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Kerċem"
+  },
+  {
+    "city": "Ta’ Xbiex",
+    "lat": 35.8992,
+    "lng": 14.4981,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Ta’ Xbiex"
+  },
+  {
+    "city": "Xgħajra",
+    "lat": 35.8864,
+    "lng": 14.5472,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Xgħajra"
+  },
+  {
+    "city": "Għarb",
+    "lat": 36.0611,
+    "lng": 14.2092,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Għarb"
+  },
+  {
+    "city": "Munxar",
+    "lat": 36.0303,
+    "lng": 14.2353,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Munxar"
+  },
+  {
+    "city": "Fontana",
+    "lat": 36.0364,
+    "lng": 14.2422,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Fontana"
+  },
+  {
+    "city": "San Lawrenz",
+    "lat": 36.055,
+    "lng": 14.2042,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "San Lawrenz"
+  },
+  {
+    "city": "Għasri",
+    "lat": 36.0583,
+    "lng": 14.2278,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Għasri"
+  },
+  {
+    "city": "Imdina",
+    "lat": 35.8858,
+    "lng": 14.4031,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Imdina"
+  },
+  {
+    "city": "Santa Luċija",
+    "lat": 36.0431,
+    "lng": 14.2172,
+    "country": "Malta",
+    "iso2": "MT",
+    "name": "Santa Luċija"
+  }
+]

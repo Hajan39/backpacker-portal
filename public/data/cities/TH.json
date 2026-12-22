@@ -1,0 +1,3130 @@
+[
+  {
+    "city": "Bangkok",
+    "lat": 13.7525,
+    "lng": 100.4942,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Krung Thep Maha Nakhon"
+  },
+  {
+    "city": "Chiang Mai",
+    "lat": 18.7953,
+    "lng": 98.9986,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Nakhon Ratchasima",
+    "lat": 14.9806,
+    "lng": 102.1,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Khon Kaen",
+    "lat": 16.4333,
+    "lng": 102.8333,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Khon Kaen"
+  },
+  {
+    "city": "Hat Yai",
+    "lat": 7.0167,
+    "lng": 100.4667,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Songkhla"
+  },
+  {
+    "city": "Chon Buri",
+    "lat": 13.3611,
+    "lng": 100.985,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Phatthaya",
+    "lat": 12.9357,
+    "lng": 100.889,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Si Racha",
+    "lat": 13.174,
+    "lng": 100.93,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Phitsanulok",
+    "lat": 16.8158,
+    "lng": 100.2636,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Pak Kret",
+    "lat": 13.9125,
+    "lng": 100.4978,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Mukdahan",
+    "lat": 16.5431,
+    "lng": 104.7228,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Mukdahan"
+  },
+  {
+    "city": "Surat Thani",
+    "lat": 9.1397,
+    "lng": 99.3306,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "Udon Thani",
+    "lat": 17.4167,
+    "lng": 102.75,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Udon Thani"
+  },
+  {
+    "city": "Nakhon Pathom",
+    "lat": 13.8206,
+    "lng": 100.0625,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Pathom"
+  },
+  {
+    "city": "Ban Bang Pu Mai",
+    "lat": 13.5204,
+    "lng": 100.666,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Ban Mangkon",
+    "lat": 13.609,
+    "lng": 100.6638,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Nakhon Si Thammarat",
+    "lat": 8.4364,
+    "lng": 99.9631,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Si Thammarat"
+  },
+  {
+    "city": "Ban Laem Chabang",
+    "lat": 13.0833,
+    "lng": 100.8833,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Nakhon Sawan",
+    "lat": 15.7133,
+    "lng": 100.1353,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Sawan"
+  },
+  {
+    "city": "Ban Map Ta Phut",
+    "lat": 12.7258,
+    "lng": 101.1722,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Rayong"
+  },
+  {
+    "city": "Ban Talat Rangsit",
+    "lat": 13.9833,
+    "lng": 100.6167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Phuket",
+    "lat": 7.8881,
+    "lng": 98.3975,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phuket"
+  },
+  {
+    "city": "Ban Nong Prue",
+    "lat": 12.9228,
+    "lng": 100.9375,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Ban Tha Khlong",
+    "lat": 14.0894,
+    "lng": 100.6236,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Sakon Nakhon",
+    "lat": 17.1564,
+    "lng": 104.1456,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sakon Nakhon"
+  },
+  {
+    "city": "Ban Plai Bua Phatthana",
+    "lat": 13.9032,
+    "lng": 100.3989,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Ko Samui",
+    "lat": 9.5,
+    "lng": 100,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "Chiang Rai",
+    "lat": 19.9094,
+    "lng": 99.8275,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ubon Ratchathani",
+    "lat": 15.2281,
+    "lng": 104.8594,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ubon Ratchathani"
+  },
+  {
+    "city": "Ban Suan",
+    "lat": 13.3516,
+    "lng": 101.0082,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Hua Hin",
+    "lat": 12.5686,
+    "lng": 99.9578,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Prachuap Khiri Khan"
+  },
+  {
+    "city": "Rayong",
+    "lat": 12.6742,
+    "lng": 101.2789,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Rayong"
+  },
+  {
+    "city": "Ban Lam Sam Kaeo",
+    "lat": 13.9728,
+    "lng": 100.6511,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Songkhla",
+    "lat": 7.2061,
+    "lng": 100.5967,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Songkhla"
+  },
+  {
+    "city": "Chachoengsao",
+    "lat": 13.6903,
+    "lng": 101.0703,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chachoengsao"
+  },
+  {
+    "city": "Saraburi",
+    "lat": 14.5286,
+    "lng": 100.9114,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Saraburi"
+  },
+  {
+    "city": "Yala",
+    "lat": 6.5425,
+    "lng": 101.2831,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Yala"
+  },
+  {
+    "city": "Samut Sakhon",
+    "lat": 13.5486,
+    "lng": 100.2775,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Sakhon"
+  },
+  {
+    "city": "Trang",
+    "lat": 7.5575,
+    "lng": 99.6103,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Trang"
+  },
+  {
+    "city": "Ban Bang Kaeo",
+    "lat": 13,
+    "lng": 38,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Ban Rangsit",
+    "lat": 14.0167,
+    "lng": 100.75,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Chaiyaphum",
+    "lat": 15.8056,
+    "lng": 102.0311,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chaiyaphum"
+  },
+  {
+    "city": "Lampang",
+    "lat": 18.3,
+    "lng": 99.5,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lampang"
+  },
+  {
+    "city": "Lop Buri",
+    "lat": 14.8,
+    "lng": 100.6269,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lop Buri"
+  },
+  {
+    "city": "Khlong Luang",
+    "lat": 14.0647,
+    "lng": 100.6458,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Ban Om Noi",
+    "lat": 13.7001,
+    "lng": 100.3241,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Sakhon"
+  },
+  {
+    "city": "Mae Sot",
+    "lat": 16.7131,
+    "lng": 98.5747,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Tak"
+  },
+  {
+    "city": "Muban Saeng Bua Thong",
+    "lat": 13.965,
+    "lng": 100.3924,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Phra Nakhon Si Ayutthaya",
+    "lat": 14.3478,
+    "lng": 100.5606,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phra Nakhon Si Ayutthaya"
+  },
+  {
+    "city": "Bang Bua Thong",
+    "lat": 13.9102,
+    "lng": 100.4258,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Chong Nonsi",
+    "lat": 13.6965,
+    "lng": 100.5427,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Krung Thep Maha Nakhon"
+  },
+  {
+    "city": "Nong Khai",
+    "lat": 17.8681,
+    "lng": 102.7444,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nong Khai"
+  },
+  {
+    "city": "Ban Bang Mae Nang",
+    "lat": 13.8521,
+    "lng": 100.3889,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Pattani",
+    "lat": 6.8664,
+    "lng": 101.2508,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pattani"
+  },
+  {
+    "city": "Ban Pet",
+    "lat": 16.4262,
+    "lng": 102.7609,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Khon Kaen"
+  },
+  {
+    "city": "Singhanakhon",
+    "lat": 7.239,
+    "lng": 100.5527,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Songkhla"
+  },
+  {
+    "city": "Bang Kruai",
+    "lat": 13.805,
+    "lng": 100.4728,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Ban Wat Lak Hok",
+    "lat": 13.552,
+    "lng": 99.9898,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Narathiwat",
+    "lat": 6.4167,
+    "lng": 101.8167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Narathiwat"
+  },
+  {
+    "city": "Maha Sarakham",
+    "lat": 16.1772,
+    "lng": 103.3008,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Maha Sarakham"
+  },
+  {
+    "city": "Si Sa Ket",
+    "lat": 15.1069,
+    "lng": 104.3294,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Si Sa Ket"
+  },
+  {
+    "city": "Surin",
+    "lat": 14,
+    "lng": 53,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surin"
+  },
+  {
+    "city": "Ban Bang Khu Lat",
+    "lat": 13.877,
+    "lng": 100.3687,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Su-ngai Kolok",
+    "lat": 6.0333,
+    "lng": 101.9667,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Narathiwat"
+  },
+  {
+    "city": "Phatthalung",
+    "lat": 7.5,
+    "lng": 100,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phatthalung"
+  },
+  {
+    "city": "Ban Na Pa",
+    "lat": 13.3986,
+    "lng": 101.0077,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Ban Doi Suthep",
+    "lat": 18.7944,
+    "lng": 98.9142,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ratchaburi",
+    "lat": 13.5356,
+    "lng": 99.8133,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Ban Mueang Na Tai",
+    "lat": 19.7308,
+    "lng": 98.9017,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Pak Chong",
+    "lat": 14.708,
+    "lng": 101.4161,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Sukhothai",
+    "lat": 17.0167,
+    "lng": 99.7,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sukhothai"
+  },
+  {
+    "city": "Cha-am",
+    "lat": 12.8,
+    "lng": 99.9667,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchaburi"
+  },
+  {
+    "city": "Kalasin",
+    "lat": 16.4342,
+    "lng": 103.5092,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kalasin"
+  },
+  {
+    "city": "Phra Phutthabat",
+    "lat": 14.7253,
+    "lng": 100.7954,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Saraburi"
+  },
+  {
+    "city": "Roi Et",
+    "lat": 16.0531,
+    "lng": 103.6511,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Roi Et"
+  },
+  {
+    "city": "Chumphon",
+    "lat": 10.4939,
+    "lng": 99.18,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chumphon"
+  },
+  {
+    "city": "Ban Pak Phun",
+    "lat": 8.5298,
+    "lng": 99.9722,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Si Thammarat"
+  },
+  {
+    "city": "Uttaradit",
+    "lat": 17.6231,
+    "lng": 100.0958,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Uttaradit"
+  },
+  {
+    "city": "Krabi",
+    "lat": 8.0592,
+    "lng": 98.9189,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Krabi"
+  },
+  {
+    "city": "Ban Bang Krang",
+    "lat": 13.8422,
+    "lng": 100.4539,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Samut Prakan",
+    "lat": 13.5897,
+    "lng": 100.6386,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Chum Phae",
+    "lat": 16.5443,
+    "lng": 102.0992,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Khon Kaen"
+  },
+  {
+    "city": "Ban Chang",
+    "lat": 12.7208,
+    "lng": 101.0669,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Rayong"
+  },
+  {
+    "city": "Ban Ang Sila",
+    "lat": 13.3364,
+    "lng": 100.9278,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Ban Sai Ma Tai",
+    "lat": 13.8642,
+    "lng": 100.4741,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Thung Song",
+    "lat": 8.154,
+    "lng": 99.7286,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Si Thammarat"
+  },
+  {
+    "city": "Samrong",
+    "lat": 13.6516,
+    "lng": 100.5922,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Fang",
+    "lat": 19.9189,
+    "lng": 99.2136,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Bang Khu Wat",
+    "lat": 13.9576,
+    "lng": 100.4903,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Ban Phai",
+    "lat": 16.06,
+    "lng": 102.731,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Khon Kaen"
+  },
+  {
+    "city": "Kamphaeng Phet",
+    "lat": 16.4811,
+    "lng": 99.5222,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kamphaeng Phet"
+  },
+  {
+    "city": "Bang Phongphang",
+    "lat": 13.6791,
+    "lng": 100.5291,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Tha Yang",
+    "lat": 12.9723,
+    "lng": 99.8827,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchaburi"
+  },
+  {
+    "city": "Warin Chamrap",
+    "lat": 15.1932,
+    "lng": 104.8628,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ubon Ratchathani"
+  },
+  {
+    "city": "Nakhon Phanom",
+    "lat": 17.4069,
+    "lng": 104.7808,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Phanom"
+  },
+  {
+    "city": "Prachuap Khiri Khan",
+    "lat": 11.8167,
+    "lng": 99.8,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Prachuap Khiri Khan"
+  },
+  {
+    "city": "Ban Phonla Krang",
+    "lat": 15.0199,
+    "lng": 102.0123,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Suphan Buri",
+    "lat": 14.4675,
+    "lng": 100.1169,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Suphan Buri"
+  },
+  {
+    "city": "Ban Wang Kalang",
+    "lat": 15.1505,
+    "lng": 98.4525,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kanchanaburi"
+  },
+  {
+    "city": "Phetchaburi",
+    "lat": 13.1119,
+    "lng": 99.9458,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchaburi"
+  },
+  {
+    "city": "Amnat Charoen",
+    "lat": 15.85,
+    "lng": 104.6333,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Amnat Charoen"
+  },
+  {
+    "city": "Kathu",
+    "lat": 7.909,
+    "lng": 98.3332,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phuket"
+  },
+  {
+    "city": "Ban Pa Sak",
+    "lat": 16.8477,
+    "lng": 100.2563,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Piang Luang",
+    "lat": 19.6826,
+    "lng": 98.626,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Kanchanaburi",
+    "lat": 14.0194,
+    "lng": 99.5311,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kanchanaburi"
+  },
+  {
+    "city": "Samut Songkhram",
+    "lat": 13.4097,
+    "lng": 100.0017,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Songkhram"
+  },
+  {
+    "city": "Prachin Buri",
+    "lat": 14.0567,
+    "lng": 101.3739,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Prachin Buri"
+  },
+  {
+    "city": "Ban Khamen",
+    "lat": 13.8823,
+    "lng": 100.2879,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Betong",
+    "lat": 5.7731,
+    "lng": 101.0725,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Yala"
+  },
+  {
+    "city": "Ban Bang Phun",
+    "lat": 13.9851,
+    "lng": 100.5701,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Takhli",
+    "lat": 15.2667,
+    "lng": 100.35,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Sawan"
+  },
+  {
+    "city": "Phetchabun",
+    "lat": 16.4169,
+    "lng": 101.1533,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchabun"
+  },
+  {
+    "city": "Bang Sao Thong",
+    "lat": 13.595,
+    "lng": 100.8304,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Ban Phru",
+    "lat": 6.9514,
+    "lng": 100.4723,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Songkhla"
+  },
+  {
+    "city": "Sattahip",
+    "lat": 12.6664,
+    "lng": 100.9007,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Ban Thoet Thai",
+    "lat": 20.3084,
+    "lng": 99.6445,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Buri Ram",
+    "lat": 14.9942,
+    "lng": 103.1022,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Buri Ram"
+  },
+  {
+    "city": "Sai Mai",
+    "lat": 13.9207,
+    "lng": 100.6455,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Krung Thep Maha Nakhon"
+  },
+  {
+    "city": "Chanthaburi",
+    "lat": 12.6086,
+    "lng": 102.1039,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chanthaburi"
+  },
+  {
+    "city": "Wichian Buri",
+    "lat": 15.6578,
+    "lng": 101.106,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchabun"
+  },
+  {
+    "city": "Ban Pa Tueng",
+    "lat": 20.1339,
+    "lng": 99.8325,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Krathum Baen",
+    "lat": 13.6631,
+    "lng": 100.2572,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Sakhon"
+  },
+  {
+    "city": "Satun",
+    "lat": 6.6147,
+    "lng": 100.0681,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Satun"
+  },
+  {
+    "city": "Wang Nam Yen",
+    "lat": 13.5033,
+    "lng": 102.1812,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sa Kaeo"
+  },
+  {
+    "city": "Nang Rong",
+    "lat": 14.6283,
+    "lng": 102.7933,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Buri Ram"
+  },
+  {
+    "city": "Yasothon",
+    "lat": 15.7972,
+    "lng": 104.1431,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Yasothon"
+  },
+  {
+    "city": "Sadao",
+    "lat": 6.6388,
+    "lng": 100.4234,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Songkhla"
+  },
+  {
+    "city": "Nong Bua Lamphu",
+    "lat": 17.2042,
+    "lng": 102.4444,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nong Bua Lamphu"
+  },
+  {
+    "city": "Loei",
+    "lat": 17.4853,
+    "lng": 101.7303,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Loei"
+  },
+  {
+    "city": "Na Klang",
+    "lat": 17.3072,
+    "lng": 102.1889,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nong Bua Lamphu"
+  },
+  {
+    "city": "Pak Phanang",
+    "lat": 8.3511,
+    "lng": 100.202,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Si Thammarat"
+  },
+  {
+    "city": "Phichit",
+    "lat": 16.4431,
+    "lng": 100.3467,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phichit"
+  },
+  {
+    "city": "Tak",
+    "lat": 16.8711,
+    "lng": 99.125,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Tak"
+  },
+  {
+    "city": "Ban Wiang Phan",
+    "lat": 20.4128,
+    "lng": 99.8853,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Tha Pha",
+    "lat": 13.8454,
+    "lng": 99.8652,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Ban Klang",
+    "lat": 16.976,
+    "lng": 100.56,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Bueng Kan",
+    "lat": 18.3254,
+    "lng": 103.6704,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Bueng Kan"
+  },
+  {
+    "city": "Ban Wat Sala Daeng",
+    "lat": 13.8097,
+    "lng": 100.3589,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Krung Thep Maha Nakhon"
+  },
+  {
+    "city": "Nan",
+    "lat": 18.7833,
+    "lng": 100.7833,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nan"
+  },
+  {
+    "city": "Ban Tha Ton",
+    "lat": 20.0608,
+    "lng": 99.3622,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Na San",
+    "lat": 8.8004,
+    "lng": 99.3637,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "Ban Thap Kwang",
+    "lat": 14.6103,
+    "lng": 101.0753,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Saraburi"
+  },
+  {
+    "city": "Kantharalak",
+    "lat": 14.6406,
+    "lng": 104.6499,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Si Sa Ket"
+  },
+  {
+    "city": "Ban Bueng",
+    "lat": 13.3142,
+    "lng": 101.1114,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Ban Patong",
+    "lat": 7.8931,
+    "lng": 98.2983,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phuket"
+  },
+  {
+    "city": "Ban Fang Tuen",
+    "lat": 19.5497,
+    "lng": 99.7566,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Mon Pin",
+    "lat": 19.9168,
+    "lng": 99.1583,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Phayao",
+    "lat": 19.1653,
+    "lng": 99.9036,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phayao"
+  },
+  {
+    "city": "Ban Bueng Phra",
+    "lat": 16.746,
+    "lng": 100.275,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Na Yang",
+    "lat": 12.8849,
+    "lng": 99.9475,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchaburi"
+  },
+  {
+    "city": "Ban Bang Rin",
+    "lat": 9.9531,
+    "lng": 98.6342,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ranong"
+  },
+  {
+    "city": "Ban Bo Haeo",
+    "lat": 18.3048,
+    "lng": 99.4657,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lampang"
+  },
+  {
+    "city": "Ban Mae Kha Tai",
+    "lat": 18.7352,
+    "lng": 98.9678,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Mae Hia Nai",
+    "lat": 18.7433,
+    "lng": 98.964,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Pathum Thani",
+    "lat": 14.05,
+    "lng": 100.4833,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Tha Bo",
+    "lat": 17.85,
+    "lng": 102.5814,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nong Khai"
+  },
+  {
+    "city": "Ban Mai",
+    "lat": 14.9658,
+    "lng": 102.0205,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Sikhio",
+    "lat": 14.9,
+    "lng": 101.7167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Ban Tha Kham",
+    "lat": 9.1059,
+    "lng": 99.2326,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "San Kamphaeng",
+    "lat": 18.7449,
+    "lng": 99.1195,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Sing Buri",
+    "lat": 14.8911,
+    "lng": 100.4031,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sing Buri"
+  },
+  {
+    "city": "Klaeng",
+    "lat": 12.7797,
+    "lng": 101.6483,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Rayong"
+  },
+  {
+    "city": "Ban Mae Ngon Khilek",
+    "lat": 19.8021,
+    "lng": 99.1614,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Mae Ka Hua Thung",
+    "lat": 19.0942,
+    "lng": 99.9136,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phayao"
+  },
+  {
+    "city": "Sam Phran",
+    "lat": 13.727,
+    "lng": 100.2153,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Pathom"
+  },
+  {
+    "city": "Ban Thum",
+    "lat": 16.4515,
+    "lng": 102.7198,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Khon Kaen"
+  },
+  {
+    "city": "Ban Song",
+    "lat": 8.6355,
+    "lng": 99.3716,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "Tak Bai",
+    "lat": 6.2592,
+    "lng": 102.0531,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Narathiwat"
+  },
+  {
+    "city": "Ban Pong",
+    "lat": 13.8163,
+    "lng": 99.8774,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Rattaphum",
+    "lat": 7.1348,
+    "lng": 100.2565,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Songkhla"
+  },
+  {
+    "city": "Sawankhalok",
+    "lat": 17.316,
+    "lng": 99.8319,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sukhothai"
+  },
+  {
+    "city": "Ban Phe",
+    "lat": 12.6282,
+    "lng": 101.4376,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Rayong"
+  },
+  {
+    "city": "Ban Rawai",
+    "lat": 7.7851,
+    "lng": 98.3316,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phuket"
+  },
+  {
+    "city": "Aranyaprathet",
+    "lat": 13.6928,
+    "lng": 102.5017,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sa Kaeo"
+  },
+  {
+    "city": "Ban Tha Mai I",
+    "lat": 18.7461,
+    "lng": 98.9819,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Pran Buri",
+    "lat": 12.3849,
+    "lng": 99.9016,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Prachuap Khiri Khan"
+  },
+  {
+    "city": "Ban Na Sai",
+    "lat": 17.7334,
+    "lng": 98.9513,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lamphun"
+  },
+  {
+    "city": "Sa Kaeo",
+    "lat": 13.8206,
+    "lng": 102.0589,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sa Kaeo"
+  },
+  {
+    "city": "Ban Cho Ho",
+    "lat": 15.0279,
+    "lng": 102.1395,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Ban Lam Narai",
+    "lat": 15.2039,
+    "lng": 101.1308,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lop Buri"
+  },
+  {
+    "city": "Ban Nong Han",
+    "lat": 18.9,
+    "lng": 99,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Thung Tam Sao",
+    "lat": 6.9476,
+    "lng": 100.3675,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Songkhla"
+  },
+  {
+    "city": "Ban Wang Nok Aen",
+    "lat": 16.83,
+    "lng": 100.48,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ranong",
+    "lat": 9.9619,
+    "lng": 98.6389,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ranong"
+  },
+  {
+    "city": "Ban Kao",
+    "lat": 13.8667,
+    "lng": 99.15,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kanchanaburi"
+  },
+  {
+    "city": "Bang Phae",
+    "lat": 13.6916,
+    "lng": 99.9298,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Chai Prakan",
+    "lat": 19.7322,
+    "lng": 99.1403,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Lam Luk Ka",
+    "lat": 13.9323,
+    "lng": 100.7494,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Ban Dung",
+    "lat": 17.6986,
+    "lng": 103.2611,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Udon Thani"
+  },
+  {
+    "city": "Ban Samo Khae",
+    "lat": 16.8408,
+    "lng": 100.3415,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Si Satchanalai",
+    "lat": 17.5203,
+    "lng": 99.764,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sukhothai"
+  },
+  {
+    "city": "Ban Tha Pho",
+    "lat": 16.8582,
+    "lng": 100.2291,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Chom Thong",
+    "lat": 18.4901,
+    "lng": 98.6747,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Nakhon Nayok",
+    "lat": 14.2069,
+    "lng": 101.2142,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Nayok"
+  },
+  {
+    "city": "Ban Pang Mu",
+    "lat": 19.3336,
+    "lng": 97.9656,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Mae Hong Son"
+  },
+  {
+    "city": "Ban Nong Kathao",
+    "lat": 16.9833,
+    "lng": 100.7833,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Duea",
+    "lat": 16.1264,
+    "lng": 101.901,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chaiyaphum"
+  },
+  {
+    "city": "Uthai Thani",
+    "lat": 15.38,
+    "lng": 100.025,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Uthai Thani"
+  },
+  {
+    "city": "Khao Yoi",
+    "lat": 13.2402,
+    "lng": 99.8243,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchaburi"
+  },
+  {
+    "city": "Ban Khek Noi",
+    "lat": 16.8118,
+    "lng": 100.9671,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchabun"
+  },
+  {
+    "city": "Thoen",
+    "lat": 17.6129,
+    "lng": 99.2161,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lampang"
+  },
+  {
+    "city": "Phrae",
+    "lat": 18.1453,
+    "lng": 100.1419,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phrae"
+  },
+  {
+    "city": "Ban Na Kham",
+    "lat": 14.0048,
+    "lng": 101.8409,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Prachin Buri"
+  },
+  {
+    "city": "Ban Ton Thong Chai",
+    "lat": 18.3375,
+    "lng": 99.5334,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lampang"
+  },
+  {
+    "city": "Ban Ho Mae Salong",
+    "lat": 20.1631,
+    "lng": 99.6225,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Mae Sun Luang",
+    "lat": 19.8305,
+    "lng": 99.1706,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban San Phak Wan Luang",
+    "lat": 18.7049,
+    "lng": 98.9661,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Du",
+    "lat": 19.9691,
+    "lng": 99.8589,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Kaeng",
+    "lat": 16.394,
+    "lng": 102.0586,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chaiyaphum"
+  },
+  {
+    "city": "Chai Nat",
+    "lat": 15.1872,
+    "lng": 100.1283,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chai Nat"
+  },
+  {
+    "city": "Ban Ao Nang",
+    "lat": 8.0314,
+    "lng": 98.8225,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Krabi"
+  },
+  {
+    "city": "Ban Don Kaeo",
+    "lat": 18.8567,
+    "lng": 98.9689,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Nong Kula",
+    "lat": 16.65,
+    "lng": 99.95,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Pak Thong Chai",
+    "lat": 14.7167,
+    "lng": 102.0167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Ban Tha Thong",
+    "lat": 16.8582,
+    "lng": 100.2291,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Det Udom",
+    "lat": 14.906,
+    "lng": 105.0784,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ubon Ratchathani"
+  },
+  {
+    "city": "Bua Yai",
+    "lat": 15.584,
+    "lng": 102.4186,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Thong Pha Phum",
+    "lat": 14.7382,
+    "lng": 98.632,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kanchanaburi"
+  },
+  {
+    "city": "Sai Buri",
+    "lat": 6.7013,
+    "lng": 101.6167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pattani"
+  },
+  {
+    "city": "Ban Mueang Nga",
+    "lat": 18.5997,
+    "lng": 99.0181,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lamphun"
+  },
+  {
+    "city": "Bang Racham",
+    "lat": 14.9,
+    "lng": 100.3167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sing Buri"
+  },
+  {
+    "city": "Taphan Hin",
+    "lat": 16.2209,
+    "lng": 100.4198,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phichit"
+  },
+  {
+    "city": "Ban Bang Muang",
+    "lat": 13.8474,
+    "lng": 100.4167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Ban Tha Luang Lang",
+    "lat": 12.6816,
+    "lng": 102.169,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chanthaburi"
+  },
+  {
+    "city": "Ang Thong",
+    "lat": 14.5925,
+    "lng": 100.4572,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ang Thong"
+  },
+  {
+    "city": "Ban Bung Kha",
+    "lat": 16.1462,
+    "lng": 104.6507,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Yasothon"
+  },
+  {
+    "city": "Ban Mae Kaluang",
+    "lat": 19.0565,
+    "lng": 99.9402,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phayao"
+  },
+  {
+    "city": "Dok Kham Tai",
+    "lat": 19.1624,
+    "lng": 99.9934,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phayao"
+  },
+  {
+    "city": "Ban Don Thong",
+    "lat": 16.904,
+    "lng": 100.3563,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Na Chom Thian",
+    "lat": 12.8356,
+    "lng": 100.9264,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Ban Chomphu Nuea",
+    "lat": 16.6833,
+    "lng": 100.6667,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Khlong",
+    "lat": 16.8353,
+    "lng": 100.232,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Chorakhe Samphan",
+    "lat": 14.3278,
+    "lng": 99.8554,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Suphan Buri"
+  },
+  {
+    "city": "Ban Nong Hoi",
+    "lat": 18.75,
+    "lng": 99.0167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Phra Samut Chedi",
+    "lat": 13.6022,
+    "lng": 100.5721,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Song Phi Nong",
+    "lat": 14.2241,
+    "lng": 100.0209,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Suphan Buri"
+  },
+  {
+    "city": "Ban Krang",
+    "lat": 16.746,
+    "lng": 100.275,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Tat",
+    "lat": 17.3081,
+    "lng": 102.7844,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Udon Thani"
+  },
+  {
+    "city": "Kaeng Khoi",
+    "lat": 14.5862,
+    "lng": 100.9976,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Saraburi"
+  },
+  {
+    "city": "Ban Sop Tia",
+    "lat": 18.3895,
+    "lng": 98.678,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Chaiyo",
+    "lat": 14.6488,
+    "lng": 100.4788,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ang Thong"
+  },
+  {
+    "city": "Lamphun",
+    "lat": 18.5864,
+    "lng": 99.0119,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lamphun"
+  },
+  {
+    "city": "Ban Tom Klang",
+    "lat": 19.199,
+    "lng": 99.8352,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phayao"
+  },
+  {
+    "city": "Rong Kwang",
+    "lat": 18.339,
+    "lng": 100.3174,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phrae"
+  },
+  {
+    "city": "Ban Laem",
+    "lat": 13.2047,
+    "lng": 99.9796,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchaburi"
+  },
+  {
+    "city": "Kantang",
+    "lat": 7.4054,
+    "lng": 99.5156,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Trang"
+  },
+  {
+    "city": "Bang Phlat",
+    "lat": 13.8247,
+    "lng": 100.4908,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Krung Thep Maha Nakhon"
+  },
+  {
+    "city": "Ban Bang Non",
+    "lat": 10.0178,
+    "lng": 98.656,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ranong"
+  },
+  {
+    "city": "Huai Yot",
+    "lat": 7.7894,
+    "lng": 99.6347,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Trang"
+  },
+  {
+    "city": "Nong Khae",
+    "lat": 14.3406,
+    "lng": 100.8673,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Saraburi"
+  },
+  {
+    "city": "Doi Lo",
+    "lat": 18.4667,
+    "lng": 98.7833,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Tap Tao",
+    "lat": 19.7154,
+    "lng": 100.2906,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Huai So Nuea",
+    "lat": 20.0536,
+    "lng": 100.2828,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Na Wa",
+    "lat": 17.4897,
+    "lng": 104.1006,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Phanom"
+  },
+  {
+    "city": "Ban Bo Luang",
+    "lat": 18.1505,
+    "lng": 98.3508,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Bang Sai",
+    "lat": 13.4005,
+    "lng": 100.9994,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Ban Noen Phoem",
+    "lat": 17.1167,
+    "lng": 100.8667,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Muang Ngam",
+    "lat": 7.3508,
+    "lng": 100.4885,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Songkhla"
+  },
+  {
+    "city": "Ban Pae",
+    "lat": 18.2108,
+    "lng": 98.6164,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Wang Saphung",
+    "lat": 17.301,
+    "lng": 101.7685,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Loei"
+  },
+  {
+    "city": "Nong Bua",
+    "lat": 15.8646,
+    "lng": 100.5858,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Sawan"
+  },
+  {
+    "city": "Don Sak",
+    "lat": 9.3168,
+    "lng": 99.6918,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "Ban Nong Kop",
+    "lat": 13.8178,
+    "lng": 99.9353,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Kuchinarai",
+    "lat": 16.541,
+    "lng": 104.05,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kalasin"
+  },
+  {
+    "city": "Ban Phan Don",
+    "lat": 17.1427,
+    "lng": 102.9726,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Udon Thani"
+  },
+  {
+    "city": "Lom Sak",
+    "lat": 16.7798,
+    "lng": 101.2422,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchabun"
+  },
+  {
+    "city": "Ban Mae Tuen",
+    "lat": 18.01,
+    "lng": 98.8809,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lamphun"
+  },
+  {
+    "city": "Phon",
+    "lat": 15.816,
+    "lng": 102.5998,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Khon Kaen"
+  },
+  {
+    "city": "Ban Mae Kham Lang Wat",
+    "lat": 20.2225,
+    "lng": 99.8561,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Den Chai",
+    "lat": 17.9837,
+    "lng": 100.0522,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phrae"
+  },
+  {
+    "city": "Ban Saeo",
+    "lat": 20.2158,
+    "lng": 100.225,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Satuek",
+    "lat": 15.297,
+    "lng": 103.2919,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Buri Ram"
+  },
+  {
+    "city": "Ban Bang Lamung",
+    "lat": 13.047,
+    "lng": 100.9289,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Ban Yang Hom",
+    "lat": 19.9222,
+    "lng": 100.3056,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Kat",
+    "lat": 18.1764,
+    "lng": 97.9339,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Mae Hong Son"
+  },
+  {
+    "city": "Lang Suan",
+    "lat": 9.95,
+    "lng": 99.0667,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chumphon"
+  },
+  {
+    "city": "Kaset Wisai",
+    "lat": 15.6556,
+    "lng": 103.5836,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Roi Et"
+  },
+  {
+    "city": "Salaya",
+    "lat": 13.802,
+    "lng": 100.3211,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Pathom"
+  },
+  {
+    "city": "Tha Chang",
+    "lat": 9.2642,
+    "lng": 99.1922,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "Bang Ban",
+    "lat": 14.3739,
+    "lng": 100.4853,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phra Nakhon Si Ayutthaya"
+  },
+  {
+    "city": "Ban Wang Daeng",
+    "lat": 17.479,
+    "lng": 100.1247,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Uttaradit"
+  },
+  {
+    "city": "Si Wilai",
+    "lat": 18.1819,
+    "lng": 103.7479,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Bueng Kan"
+  },
+  {
+    "city": "Phanat Nikhom",
+    "lat": 13.4458,
+    "lng": 101.1844,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chon Buri"
+  },
+  {
+    "city": "Fao Rai",
+    "lat": 18.0179,
+    "lng": 103.3039,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nong Khai"
+  },
+  {
+    "city": "Mae Wang",
+    "lat": 18.6567,
+    "lng": 98.6816,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Phrai Bueng",
+    "lat": 14.7483,
+    "lng": 104.3626,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Si Sa Ket"
+  },
+  {
+    "city": "Phibun Mangsahan",
+    "lat": 15.2447,
+    "lng": 105.2291,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ubon Ratchathani"
+  },
+  {
+    "city": "Khlung",
+    "lat": 12.4547,
+    "lng": 102.2214,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chanthaburi"
+  },
+  {
+    "city": "Pua",
+    "lat": 19.175,
+    "lng": 100.9162,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nan"
+  },
+  {
+    "city": "Ban Bang Yai",
+    "lat": 13.8409,
+    "lng": 100.3708,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Doi Saket",
+    "lat": 18.8667,
+    "lng": 99.1333,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Wang Sombun",
+    "lat": 13.3618,
+    "lng": 102.1911,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sa Kaeo"
+  },
+  {
+    "city": "Sam Ko",
+    "lat": 14.6074,
+    "lng": 100.2186,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ang Thong"
+  },
+  {
+    "city": "Ban Ko",
+    "lat": 13.6405,
+    "lng": 100.04,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Ban Thung Khao Phuang",
+    "lat": 19.5483,
+    "lng": 98.9538,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Lueak",
+    "lat": 13.7062,
+    "lng": 99.873,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Phai Sali",
+    "lat": 15.6,
+    "lng": 100.6494,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Sawan"
+  },
+  {
+    "city": "Trat",
+    "lat": 12.2417,
+    "lng": 102.5125,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Trat"
+  },
+  {
+    "city": "Prakhon Chai",
+    "lat": 14.6107,
+    "lng": 103.0792,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Buri Ram"
+  },
+  {
+    "city": "Ban Ueam",
+    "lat": 18.4246,
+    "lng": 99.4434,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lampang"
+  },
+  {
+    "city": "Ban Non Sombun",
+    "lat": 18.2983,
+    "lng": 103.6528,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Bueng Kan"
+  },
+  {
+    "city": "Ban Dan Na Kham",
+    "lat": 17.7167,
+    "lng": 100.1333,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Uttaradit"
+  },
+  {
+    "city": "Ban Wisit",
+    "lat": 18.348,
+    "lng": 103.6308,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Bueng Kan"
+  },
+  {
+    "city": "Kut Chap",
+    "lat": 17.4257,
+    "lng": 102.5669,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Udon Thani"
+  },
+  {
+    "city": "Phon Charoen",
+    "lat": 18.0258,
+    "lng": 103.7094,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Bueng Kan"
+  },
+  {
+    "city": "Bueng Khong Long",
+    "lat": 17.9667,
+    "lng": 104.045,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Bueng Kan"
+  },
+  {
+    "city": "Tha Muang",
+    "lat": 13.9612,
+    "lng": 99.6412,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kanchanaburi"
+  },
+  {
+    "city": "Phra Pradaeng",
+    "lat": 13.6592,
+    "lng": 100.5331,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Samut Prakan"
+  },
+  {
+    "city": "Kranuan",
+    "lat": 16.7067,
+    "lng": 103.0788,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Khon Kaen"
+  },
+  {
+    "city": "Ban Bong Tai",
+    "lat": 17.408,
+    "lng": 103.2932,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sakon Nakhon"
+  },
+  {
+    "city": "Ban Bang Toei",
+    "lat": 14.0737,
+    "lng": 100.5079,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Pathum Thani"
+  },
+  {
+    "city": "Ban Pa Hung",
+    "lat": 19.5672,
+    "lng": 99.7013,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Nong Ki",
+    "lat": 14.6868,
+    "lng": 102.538,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Buri Ram"
+  },
+  {
+    "city": "Ban Bu Sung",
+    "lat": 14.9613,
+    "lng": 104.2095,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Si Sa Ket"
+  },
+  {
+    "city": "Sung Noen",
+    "lat": 14.8992,
+    "lng": 101.8208,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Ban Ngao",
+    "lat": 19.6736,
+    "lng": 100.2583,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Kamalasai",
+    "lat": 16.3384,
+    "lng": 103.5756,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kalasin"
+  },
+  {
+    "city": "Ban Pong Yaeng Nai",
+    "lat": 18.8833,
+    "lng": 98.8167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Phak Hai",
+    "lat": 14.4574,
+    "lng": 100.3699,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phra Nakhon Si Ayutthaya"
+  },
+  {
+    "city": "Ban Pha Bong",
+    "lat": 19.2266,
+    "lng": 97.9707,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Mae Hong Son"
+  },
+  {
+    "city": "Tha Mai",
+    "lat": 12.6214,
+    "lng": 102.0048,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chanthaburi"
+  },
+  {
+    "city": "Nong Wua So",
+    "lat": 17.1626,
+    "lng": 102.5727,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Udon Thani"
+  },
+  {
+    "city": "Ban Mae Sam Laep",
+    "lat": 17.975,
+    "lng": 97.7392,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Mae Hong Son"
+  },
+  {
+    "city": "Mae O",
+    "lat": 19.65,
+    "lng": 99.8333,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Mae Chedi",
+    "lat": 19.1833,
+    "lng": 99.5167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Non Sung",
+    "lat": 15.1801,
+    "lng": 102.2569,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Chiang Klang",
+    "lat": 19.2938,
+    "lng": 100.8617,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nan"
+  },
+  {
+    "city": "Ban Bueng Kok",
+    "lat": 16.6833,
+    "lng": 100.0333,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Thap Khlo",
+    "lat": 16.16,
+    "lng": 100.5966,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phichit"
+  },
+  {
+    "city": "Ban Kang",
+    "lat": 18.5444,
+    "lng": 98.8889,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Dong Mada",
+    "lat": 19.7237,
+    "lng": 99.7153,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Lao Yao",
+    "lat": 18.3667,
+    "lng": 98.7833,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lamphun"
+  },
+  {
+    "city": "Ban Nam Dip Luang",
+    "lat": 18.45,
+    "lng": 98.8333,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lamphun"
+  },
+  {
+    "city": "Wiang Sa",
+    "lat": 8.6358,
+    "lng": 99.3666,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "Photharam",
+    "lat": 13.6923,
+    "lng": 99.8497,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ratchaburi"
+  },
+  {
+    "city": "Ban Wiang Ka Long",
+    "lat": 19.2332,
+    "lng": 99.5165,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Mae Rim",
+    "lat": 18.9106,
+    "lng": 98.948,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Phangnga",
+    "lat": 8.4644,
+    "lng": 98.5317,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phangnga"
+  },
+  {
+    "city": "Ban Phan Chali",
+    "lat": 16.63,
+    "lng": 100.48,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Nong Tong",
+    "lat": 18.6115,
+    "lng": 98.9466,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Kanchanadit",
+    "lat": 9.1661,
+    "lng": 99.4701,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Surat Thani"
+  },
+  {
+    "city": "Ban Krot",
+    "lat": 14.3009,
+    "lng": 100.6002,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phra Nakhon Si Ayutthaya"
+  },
+  {
+    "city": "Ban Sathan",
+    "lat": 18.2667,
+    "lng": 100.7167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nan"
+  },
+  {
+    "city": "Ban Bang Phlap",
+    "lat": 13.9385,
+    "lng": 100.4528,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Ban San Pong",
+    "lat": 18.9424,
+    "lng": 98.9439,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Tha Maka",
+    "lat": 13.8865,
+    "lng": 99.801,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kanchanaburi"
+  },
+  {
+    "city": "Ban Khi Lek",
+    "lat": 19.0625,
+    "lng": 98.9396,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Bang Khla",
+    "lat": 13.7214,
+    "lng": 101.2081,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chachoengsao"
+  },
+  {
+    "city": "Ban Bo Phlap",
+    "lat": 13.8366,
+    "lng": 100.0746,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Pathom"
+  },
+  {
+    "city": "Nakhon Thai",
+    "lat": 17.1006,
+    "lng": 100.8374,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Son Loi",
+    "lat": 13.9122,
+    "lng": 100.42,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Nong Kung Si",
+    "lat": 16.6559,
+    "lng": 103.2972,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kalasin"
+  },
+  {
+    "city": "Pong Nam Ron",
+    "lat": 12.9057,
+    "lng": 102.2622,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chanthaburi"
+  },
+  {
+    "city": "Ban Kham Pom",
+    "lat": 15.9671,
+    "lng": 105.1729,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ubon Ratchathani"
+  },
+  {
+    "city": "Ban Chang Phuak",
+    "lat": 18.8032,
+    "lng": 98.9811,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Suwannaphum",
+    "lat": 15.6035,
+    "lng": 103.8021,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Roi Et"
+  },
+  {
+    "city": "Ban Wat Chan",
+    "lat": 16.8033,
+    "lng": 100.2351,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Yaeng",
+    "lat": 16.8833,
+    "lng": 100.8,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Wang Krachae",
+    "lat": 14.2333,
+    "lng": 98.8667,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kanchanaburi"
+  },
+  {
+    "city": "Ban Tha Phra",
+    "lat": 16.348,
+    "lng": 102.7983,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Khon Kaen"
+  },
+  {
+    "city": "Ban Ngio Ngam",
+    "lat": 17.6671,
+    "lng": 100.1754,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Uttaradit"
+  },
+  {
+    "city": "Ban Wang Pradu",
+    "lat": 16.76,
+    "lng": 100.35,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Akat Amnuai",
+    "lat": 17.5964,
+    "lng": 103.9816,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Sakon Nakhon"
+  },
+  {
+    "city": "Kaeng Khro",
+    "lat": 16.1086,
+    "lng": 102.2581,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chaiyaphum"
+  },
+  {
+    "city": "Tha Luang",
+    "lat": 15.0712,
+    "lng": 101.098,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lop Buri"
+  },
+  {
+    "city": "Kosum Phisai",
+    "lat": 16.2486,
+    "lng": 103.0674,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Maha Sarakham"
+  },
+  {
+    "city": "Thung Sai",
+    "lat": 16.3149,
+    "lng": 99.8327,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kamphaeng Phet"
+  },
+  {
+    "city": "Ban Nikhom Phatthana",
+    "lat": 16.7242,
+    "lng": 99.9697,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Thap Than",
+    "lat": 15.4606,
+    "lng": 99.8917,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Uthai Thani"
+  },
+  {
+    "city": "Sai Ngam",
+    "lat": 16.4669,
+    "lng": 99.8902,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kamphaeng Phet"
+  },
+  {
+    "city": "Kui Buri",
+    "lat": 12.0828,
+    "lng": 99.8543,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Prachuap Khiri Khan"
+  },
+  {
+    "city": "Ban Pong Tao",
+    "lat": 18.8333,
+    "lng": 99.95,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lampang"
+  },
+  {
+    "city": "Ban Noen Kum Nueng",
+    "lat": 16.55,
+    "lng": 100.4167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Ban Muang Kham",
+    "lat": 19.5008,
+    "lng": 99.7466,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Takua Pa",
+    "lat": 8.8705,
+    "lng": 98.3438,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phangnga"
+  },
+  {
+    "city": "Ban Si Don Chai",
+    "lat": 20.13,
+    "lng": 100.3614,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Chok Chai",
+    "lat": 14.7333,
+    "lng": 102.1667,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Ban Sai Yoi",
+    "lat": 16.4167,
+    "lng": 100.6,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Pa Mok",
+    "lat": 14.4899,
+    "lng": 100.4485,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ang Thong"
+  },
+  {
+    "city": "Nam Som",
+    "lat": 17.7704,
+    "lng": 102.1895,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Udon Thani"
+  },
+  {
+    "city": "Phimai",
+    "lat": 15.2232,
+    "lng": 102.4947,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nakhon Ratchasima"
+  },
+  {
+    "city": "Yang Talat",
+    "lat": 16.3998,
+    "lng": 103.3678,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Kalasin"
+  },
+  {
+    "city": "Pa Sang",
+    "lat": 18.5262,
+    "lng": 98.9394,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Lamphun"
+  },
+  {
+    "city": "Wiang Haeng",
+    "lat": 19.55,
+    "lng": 98.65,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Mai"
+  },
+  {
+    "city": "Ban Ratchakrut",
+    "lat": 9.7392,
+    "lng": 98.5988,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Ranong"
+  },
+  {
+    "city": "Na Yung",
+    "lat": 17.8975,
+    "lng": 102.1498,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Udon Thani"
+  },
+  {
+    "city": "Ban Charoen Mueang",
+    "lat": 19.6075,
+    "lng": 99.7547,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Chiang Rai"
+  },
+  {
+    "city": "Ban Wat Phrik",
+    "lat": 16.746,
+    "lng": 100.275,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phitsanulok"
+  },
+  {
+    "city": "Mae Hong Son",
+    "lat": 19.3011,
+    "lng": 97.97,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Mae Hong Son"
+  },
+  {
+    "city": "Nonthaburi",
+    "lat": 13.8667,
+    "lng": 100.5167,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Nonthaburi"
+  },
+  {
+    "city": "Ban Huai Hin",
+    "lat": 12.5697,
+    "lng": 99.9443,
+    "country": "Thailand",
+    "iso2": "TH",
+    "name": "Phetchaburi"
+  }
+]

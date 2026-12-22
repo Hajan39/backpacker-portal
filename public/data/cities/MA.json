@@ -1,0 +1,4674 @@
+[
+  {
+    "city": "Casablanca",
+    "lat": 33.5333,
+    "lng": -7.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Tangier",
+    "lat": 35.7767,
+    "lng": -5.8039,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Fès",
+    "lat": 34.0433,
+    "lng": -5.0033,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Marrakech",
+    "lat": 31.63,
+    "lng": -8.0089,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sale",
+    "lat": 34.0333,
+    "lng": -6.8,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Oujda-Angad",
+    "lat": 34.6867,
+    "lng": -1.9114,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Rabat",
+    "lat": 34.0209,
+    "lng": -6.8416,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Agadir",
+    "lat": 30.4214,
+    "lng": -9.5831,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Meknès",
+    "lat": 33.895,
+    "lng": -5.5547,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Kenitra",
+    "lat": 34.25,
+    "lng": -6.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Tétouan",
+    "lat": 35.5667,
+    "lng": -5.3667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Safi",
+    "lat": 32.2833,
+    "lng": -9.2333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Taourirt",
+    "lat": 34.4169,
+    "lng": -2.885,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Temara",
+    "lat": 33.9267,
+    "lng": -6.9122,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Khénifra",
+    "lat": 32.9394,
+    "lng": -5.6675,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "El Jadid",
+    "lat": 33.2333,
+    "lng": -8.5,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Laâyoune",
+    "lat": 27.15,
+    "lng": -13.1989,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Laâyoune-Sakia El Hamra"
+  },
+  {
+    "city": "Ait Melloul",
+    "lat": 30.3342,
+    "lng": -9.4972,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Béni Mellal",
+    "lat": 32.3394,
+    "lng": -6.3608,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Bouskoura",
+    "lat": 33.4489,
+    "lng": -7.6486,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Kouribga",
+    "lat": 32.8833,
+    "lng": -6.9167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Mohammedia",
+    "lat": 33.6833,
+    "lng": -7.3833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Settat",
+    "lat": 33,
+    "lng": -7.6167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Barrechid",
+    "lat": 33.2667,
+    "lng": -7.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Taza",
+    "lat": 34.2167,
+    "lng": -4.0167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Inezgane",
+    "lat": 30.3658,
+    "lng": -9.5381,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Larache",
+    "lat": 35.1833,
+    "lng": -6.15,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Guelmim",
+    "lat": 28.9833,
+    "lng": -10.0667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Guelmim-Oued Noun"
+  },
+  {
+    "city": "My Drarga",
+    "lat": 30.38,
+    "lng": -9.48,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Ksar El Kebir",
+    "lat": 35.009,
+    "lng": -5.9,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Skhirate",
+    "lat": 33.85,
+    "lng": -7.03,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Beni Yakhlef",
+    "lat": 33.6555,
+    "lng": -7.3221,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Sidi Yahya Zaer",
+    "lat": 33.7105,
+    "lng": -6.8831,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Ben Guerir",
+    "lat": 32,
+    "lng": 14,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ait Ali",
+    "lat": 30.1765,
+    "lng": -9.4886,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Nador",
+    "lat": 35.1667,
+    "lng": -2.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "El Kelaa des Srarhna",
+    "lat": 32.0481,
+    "lng": -7.4083,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ad Dakhla",
+    "lat": 23.7081,
+    "lng": -15.9456,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Dakhla-Oued Ed-Dahab"
+  },
+  {
+    "city": "Moulay Abdallah",
+    "lat": 33.1978,
+    "lng": -8.5883,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Oulad Teïma",
+    "lat": 30.4,
+    "lng": -9.2167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Berkane",
+    "lat": 34.9167,
+    "lng": -2.3167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Ain El Aouda",
+    "lat": 33.8111,
+    "lng": -6.7922,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Errachidia",
+    "lat": 31.9319,
+    "lng": -4.4244,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Al Fqih Ben Çalah",
+    "lat": 32.5,
+    "lng": -6.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Ad Darwa",
+    "lat": 33.4167,
+    "lng": -7.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Martil",
+    "lat": 35.6167,
+    "lng": -5.2667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Sidi Slimane",
+    "lat": 34.2167,
+    "lng": -5.7,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Oued Zem",
+    "lat": 32.8667,
+    "lng": -6.5667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Sa’ada",
+    "lat": 31.621,
+    "lng": -8.1303,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Al Khmissat",
+    "lat": 33.8167,
+    "lng": -6.0667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Gueznaia",
+    "lat": 35.7066,
+    "lng": -5.9088,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Wislane",
+    "lat": 30.225,
+    "lng": -8.3801,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Guercif",
+    "lat": 34.2333,
+    "lng": -3.3667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Warzat",
+    "lat": 30.9167,
+    "lng": -6.9167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Fnidq",
+    "lat": 35.85,
+    "lng": -5.35,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Sidi Qacem",
+    "lat": 34.2167,
+    "lng": -5.7,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Sidi Bibi",
+    "lat": 30.2333,
+    "lng": -9.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "M’diq",
+    "lat": 35.6858,
+    "lng": -5.3253,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Youssoufia",
+    "lat": 32.25,
+    "lng": -8.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Midalt",
+    "lat": 32.68,
+    "lng": -4.73,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Aïn Harrouda",
+    "lat": 33.6372,
+    "lng": -7.4483,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Souq Sebt Oulad Nemma",
+    "lat": 32.2948,
+    "lng": -6.7007,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Mehdya",
+    "lat": 34.2597,
+    "lng": -6.65,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Ouezzane",
+    "lat": 34.8,
+    "lng": -5.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Taroudannt",
+    "lat": 30.471,
+    "lng": -8.8806,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Semara",
+    "lat": 26.7394,
+    "lng": -11.6703,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Laâyoune-Sakia El Hamra"
+  },
+  {
+    "city": "Essaouira",
+    "lat": 31.5131,
+    "lng": -9.7697,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tit Mellil",
+    "lat": 33.5533,
+    "lng": -7.4822,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Sidi Bennour",
+    "lat": 32.65,
+    "lng": -8.4333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Douar Ain Chkef",
+    "lat": 33.9652,
+    "lng": -5.288,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sefrou",
+    "lat": 33,
+    "lng": 49,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Mohamed Lahmar",
+    "lat": 34.7167,
+    "lng": -6.2667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Temsia",
+    "lat": 30.36,
+    "lng": -9.414,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Beni Enzar",
+    "lat": 35.2667,
+    "lng": -2.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Al Hoceïma",
+    "lat": 35.2472,
+    "lng": -3.9322,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Tiflet",
+    "lat": 33.8931,
+    "lng": -6.3069,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Douar Laouamra",
+    "lat": 31.8,
+    "lng": -8.7167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Qasbat Tadla",
+    "lat": 32.6,
+    "lng": -6.2667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Aziylal",
+    "lat": 31.9669,
+    "lng": -6.5694,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Al Aaroui",
+    "lat": 34.9833,
+    "lng": -3.0167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Mrirt",
+    "lat": 33.1667,
+    "lng": -5.5667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Chefchaouene",
+    "lat": 35.1714,
+    "lng": -5.2697,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Aourir",
+    "lat": 30.4833,
+    "lng": -9.6333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Tan-Tan",
+    "lat": 28.4333,
+    "lng": -11.1,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Guelmim-Oued Noun"
+  },
+  {
+    "city": "Tineghir",
+    "lat": 31.5147,
+    "lng": -5.5328,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Tinajdad",
+    "lat": 31.5,
+    "lng": -5.0167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Bouknadel",
+    "lat": 34.1333,
+    "lng": -6.7333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Douar Bni Malek",
+    "lat": 34.78,
+    "lng": -5.6425,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Tiznit",
+    "lat": 29.7167,
+    "lng": -9.7167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Cabo Bojador",
+    "lat": 26.1333,
+    "lng": -14.5,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Laâyoune-Sakia El Hamra"
+  },
+  {
+    "city": "Azemmour",
+    "lat": 33.2878,
+    "lng": -8.3422,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Jerada",
+    "lat": 34.3117,
+    "lng": -2.1636,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Azrou",
+    "lat": 33.4417,
+    "lng": -5.2247,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "El Aïoun",
+    "lat": 34.5852,
+    "lng": -2.5056,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Tameslouht",
+    "lat": 31.5,
+    "lng": -8.1,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sidi Yahia El Gharb",
+    "lat": 34.3058,
+    "lng": -6.3058,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Taounate",
+    "lat": 34.5358,
+    "lng": -4.64,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bahharet Oulad Ayyad",
+    "lat": 34.7702,
+    "lng": -6.3047,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Chichaoua",
+    "lat": 31.5333,
+    "lng": -8.7667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tabount",
+    "lat": 30.88,
+    "lng": -6.91,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Benslimane",
+    "lat": 33.6167,
+    "lng": -7.1167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Bellaa",
+    "lat": 30.0314,
+    "lng": -9.5542,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Zaïo",
+    "lat": 34.9333,
+    "lng": -2.7333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Zoumi",
+    "lat": 34.8,
+    "lng": -5.35,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Aguelmous",
+    "lat": 33.15,
+    "lng": -5.8333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Zawyat an Nwaçer",
+    "lat": 33.3611,
+    "lng": -7.6114,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Asilah",
+    "lat": 35.4667,
+    "lng": -6.0333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Douar Oulad Hssine",
+    "lat": 33.068,
+    "lng": -8.5107,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Imzouren",
+    "lat": 35.15,
+    "lng": -3.85,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Dabouziya",
+    "lat": 33.3064,
+    "lng": -8.3548,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Demnat",
+    "lat": 31.7311,
+    "lng": -7.0361,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Ben Ahmed",
+    "lat": 33.0655,
+    "lng": -7.2464,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Oulad Hammou",
+    "lat": 33.2499,
+    "lng": -8.3346,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Boujad",
+    "lat": 32.7667,
+    "lng": -6.4,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Ksebia",
+    "lat": 34.2933,
+    "lng": -6.1594,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Dar Bel Hamri",
+    "lat": 34.1889,
+    "lng": -5.9697,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Sidi Smai’il",
+    "lat": 32.8167,
+    "lng": -8.5,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Mechraa Bel Ksiri",
+    "lat": 34.56,
+    "lng": -5.95,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Zeghanghane",
+    "lat": 35.15,
+    "lng": -3,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Oulad Barhil",
+    "lat": 30.6408,
+    "lng": -8.475,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Al ’Attawia",
+    "lat": 31.8347,
+    "lng": -7.3125,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Bir Jdid",
+    "lat": 33.3737,
+    "lng": -8.0002,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Dar Ould Zidouh",
+    "lat": 32.3167,
+    "lng": -6.9,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Bou Arfa",
+    "lat": 32.5309,
+    "lng": -1.965,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Oulad Zemam",
+    "lat": 32.35,
+    "lng": -6.6333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Taza",
+    "lat": 35.0639,
+    "lng": -5.2025,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Selouane",
+    "lat": 35.0667,
+    "lng": -2.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Fritissa",
+    "lat": 33.6167,
+    "lng": -3.55,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Allal el Bahraoui",
+    "lat": 33.983,
+    "lng": -6.417,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Arfoud",
+    "lat": 31.4361,
+    "lng": -4.2328,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Sabaa Aiyoun",
+    "lat": 33.9,
+    "lng": -5.3667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Aïn Cheggag",
+    "lat": 33.8833,
+    "lng": -5.0333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Missour",
+    "lat": 33.05,
+    "lng": -3.9833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Douar Olad. Salem",
+    "lat": 32.8739,
+    "lng": -8.8588,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Oulad Hassoune",
+    "lat": 31.6503,
+    "lng": -7.8361,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Hairel Nhai",
+    "lat": 35.6108,
+    "lng": -5.9186,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Sidi Lmokhtar",
+    "lat": 31.57,
+    "lng": -9.01,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Lamzoudia",
+    "lat": 31.5833,
+    "lng": -8.4833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ourika Wawrmas",
+    "lat": 30.7167,
+    "lng": -6.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Douar Oulad Aj-jabri",
+    "lat": 32.2567,
+    "lng": -6.7839,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Echemmaia Est",
+    "lat": 32.0786,
+    "lng": -8.6325,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ouaoula",
+    "lat": 31.8667,
+    "lng": -6.75,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Khenichet-sur Ouerrha",
+    "lat": 34.4333,
+    "lng": -5.6667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Zagora",
+    "lat": 30.3306,
+    "lng": -5.8381,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Rich",
+    "lat": 32.2583,
+    "lng": -4.5056,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Sidi Abdel Aziz",
+    "lat": 33.0494,
+    "lng": -8.6886,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Oulad Yaïch",
+    "lat": 32.4167,
+    "lng": -6.3333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Arbaoua",
+    "lat": 34.9,
+    "lng": -5.9167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Oulad Said",
+    "lat": 32.632,
+    "lng": -8.8456,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Zawyat ech Cheïkh",
+    "lat": 32.6414,
+    "lng": -5.9206,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Imi-n-Tanout",
+    "lat": 31.16,
+    "lng": -8.85,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Bourdoud",
+    "lat": 34.5922,
+    "lng": -4.5492,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Boureït",
+    "lat": 34.9833,
+    "lng": -4.9167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Ain Aicha",
+    "lat": 34.4833,
+    "lng": -4.7,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sebt Gzoula",
+    "lat": 32.1167,
+    "lng": -9.0833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Douar Ouled Ayad",
+    "lat": 32.2,
+    "lng": -6.7975,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Douar ’Ayn Dfali",
+    "lat": 34.599,
+    "lng": -5.5488,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Mograne",
+    "lat": 34.4167,
+    "lng": -6.4333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Tamorot",
+    "lat": 34.9333,
+    "lng": -4.7833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Foum el Anser",
+    "lat": 32.3718,
+    "lng": -6.2613,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Souk Tlet El Gharb",
+    "lat": 34.6211,
+    "lng": -6.1336,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Setti Fatma",
+    "lat": 31.2256,
+    "lng": -7.6758,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Skoura",
+    "lat": 31.0606,
+    "lng": -6.5556,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Mnasra",
+    "lat": 34.3603,
+    "lng": -6.5508,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Oulad Salmane",
+    "lat": 34.3356,
+    "lng": -6.4604,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Zegzel",
+    "lat": 34.8407,
+    "lng": -2.3543,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Ayt Mohamed",
+    "lat": 32.5667,
+    "lng": -6.9833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "El Hajeb",
+    "lat": 33.6928,
+    "lng": -5.3711,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Douar Imoukkane",
+    "lat": 35.0298,
+    "lng": -4.8125,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "El Ghiate",
+    "lat": 32.0331,
+    "lng": -9.1625,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tnine Lgharbia",
+    "lat": 32.5719,
+    "lng": -8.8568,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Ain Dfali",
+    "lat": 34.5984,
+    "lng": -5.5473,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Douar Azla",
+    "lat": 35.5564,
+    "lng": -5.2453,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Ait Bouziyane",
+    "lat": 33.8167,
+    "lng": -5.2749,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Ifni",
+    "lat": 29.3833,
+    "lng": -10.1667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Guelmim-Oued Noun"
+  },
+  {
+    "city": "Haddada",
+    "lat": 34.2236,
+    "lng": -6.5111,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Arbi’a Tighadwiyn",
+    "lat": 31.4279,
+    "lng": -7.5253,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sidi Allal Tazi",
+    "lat": 34.5197,
+    "lng": -6.3236,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Had Oulad Issa",
+    "lat": 32.9519,
+    "lng": -8.6982,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Boumia",
+    "lat": 32.7228,
+    "lng": -5.1053,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Oulad Embarek",
+    "lat": 32.2833,
+    "lng": -6.4667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Chouafa",
+    "lat": 34.7667,
+    "lng": -6.05,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Bouznika",
+    "lat": 33.7897,
+    "lng": -7.1575,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Tighedouine",
+    "lat": 31.4236,
+    "lng": -7.5208,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ait Ben Daoudi",
+    "lat": 31.6345,
+    "lng": -7.644,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Safsaf",
+    "lat": 34.5581,
+    "lng": -6.0078,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Alnif",
+    "lat": 31.1167,
+    "lng": -5.1667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Karia Ba Mohamed",
+    "lat": 34.3667,
+    "lng": -5.2,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Saka",
+    "lat": 34.6167,
+    "lng": -3.4167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Sidi Abdelkader",
+    "lat": 33.0494,
+    "lng": -8.6886,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Sidi Rahal",
+    "lat": 33.7897,
+    "lng": -7.1575,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Tamallalt",
+    "lat": 31.8289,
+    "lng": -7.5261,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Reçani",
+    "lat": 31.2859,
+    "lng": -4.2751,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "El Gara",
+    "lat": 33.1119,
+    "lng": -7.4058,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Sidi Jaber",
+    "lat": 32.3833,
+    "lng": -6.4167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Sidi Chiker",
+    "lat": 31.7453,
+    "lng": -8.7069,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tidili Masfiywat",
+    "lat": 31.4667,
+    "lng": -7.6167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Afourar",
+    "lat": 32.2167,
+    "lng": -6.5,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Douar Lamrabih",
+    "lat": 34.8167,
+    "lng": -5.8167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Oulad Fraj",
+    "lat": 32.9667,
+    "lng": -8.2333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Tahla",
+    "lat": 34.05,
+    "lng": -4.42,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tarhzirt",
+    "lat": 32.4333,
+    "lng": -6.1833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Aït Bouchta",
+    "lat": 35.0986,
+    "lng": -3.8397,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Sidi Taibi",
+    "lat": 34.1917,
+    "lng": -6.6845,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "El Ksiba",
+    "lat": 32.5681,
+    "lng": -6.0308,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Bni Frassen",
+    "lat": 34.3833,
+    "lng": -4.3833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Lalla Mimouna",
+    "lat": 34.85,
+    "lng": -6.0669,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Tamri",
+    "lat": 30.695,
+    "lng": -9.825,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Jnane Bouih",
+    "lat": 32.0308,
+    "lng": -8.7894,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Imi n’Oulaoun",
+    "lat": 31.4224,
+    "lng": -6.5641,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Nzalat Laadam",
+    "lat": 32.1,
+    "lng": -7.95,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ait Bousarane",
+    "lat": 31.7318,
+    "lng": -7.0876,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Al Brouj",
+    "lat": 32.505,
+    "lng": -7.1927,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Jdour",
+    "lat": 32.1269,
+    "lng": -8.7633,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Douar Ait Sidi Daoud",
+    "lat": 31.6347,
+    "lng": -7.6444,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tamgrout",
+    "lat": 30.2667,
+    "lng": -5.6667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Laaouama",
+    "lat": 35.7167,
+    "lng": -5.8,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "’Ali Ben Sliman",
+    "lat": 31.91,
+    "lng": -7.21,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Mahbés",
+    "lat": 27.416,
+    "lng": -9.051,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Guelmim-Oued Noun"
+  },
+  {
+    "city": "Station des Essais M.V.A.",
+    "lat": 34.9352,
+    "lng": -2.4306,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Laatatra",
+    "lat": 32.6315,
+    "lng": -8.4148,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Sidi Yakoub",
+    "lat": 31.6667,
+    "lng": -7.0667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Moul El Bergui",
+    "lat": 32.5113,
+    "lng": -8.9849,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Malloussa",
+    "lat": 35.7333,
+    "lng": -5.6333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Talsint",
+    "lat": 32.5398,
+    "lng": -3.4408,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Aït Majdane",
+    "lat": 31.8514,
+    "lng": -6.9658,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Bni Bouayach",
+    "lat": 35.1051,
+    "lng": -3.8403,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Sahel",
+    "lat": 34.9667,
+    "lng": -4.55,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Had Zraqtane",
+    "lat": 31.45,
+    "lng": -7.4,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Aït Tamlil",
+    "lat": 31.48,
+    "lng": -6.94,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Bou Izakarn",
+    "lat": 29.1667,
+    "lng": -9.7333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Guelmim-Oued Noun"
+  },
+  {
+    "city": "Lamrasla",
+    "lat": 32.0247,
+    "lng": -8.9153,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Lqoliaa",
+    "lat": 30.2908,
+    "lng": -9.4661,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Sidi Redouane",
+    "lat": 34.6833,
+    "lng": -5.45,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Zaouïa Aït Ishak",
+    "lat": 32.76,
+    "lng": -5.7233,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Qal’at Mgouna",
+    "lat": 31.2414,
+    "lng": -6.1283,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Oulmes",
+    "lat": 33.445,
+    "lng": -6.0011,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Douar Oulad Mbarek",
+    "lat": 34.2833,
+    "lng": -4.3167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bni Tajjit",
+    "lat": 32.2833,
+    "lng": -3.4833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Dar Chaifat",
+    "lat": 32.55,
+    "lng": -7.5,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Milla’ab",
+    "lat": 31.4737,
+    "lng": -4.7424,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Chouafaa",
+    "lat": 34.7624,
+    "lng": -6.045,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Sidi Zouine",
+    "lat": 31.6706,
+    "lng": -8.3508,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ksar Sghir",
+    "lat": 35.8419,
+    "lng": -5.5586,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Ait Yaazem",
+    "lat": 33.7333,
+    "lng": -5.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Douar Lamjaara",
+    "lat": 34.6147,
+    "lng": -5.2887,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Bou Fekrane",
+    "lat": 33.7667,
+    "lng": -5.4833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Zirara",
+    "lat": 32.35,
+    "lng": -8.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Ketama",
+    "lat": 34.9158,
+    "lng": -4.5686,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Douar Bni Ansar",
+    "lat": 35.1586,
+    "lng": -4.9128,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Sidi Ettiji",
+    "lat": 32.1717,
+    "lng": -8.8686,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Anazzou",
+    "lat": 31.6753,
+    "lng": -7.2672,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Bni Rzine",
+    "lat": 35.0108,
+    "lng": -4.7262,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Sidi Lamine",
+    "lat": 32.9,
+    "lng": -6.05,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Aït Youssef Ou Ali",
+    "lat": 31.9833,
+    "lng": -5.7833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Oulad Amrane",
+    "lat": 32.2833,
+    "lng": -9.2333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tagalft",
+    "lat": 32.2389,
+    "lng": -6.1238,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Ghouazi",
+    "lat": 34.4667,
+    "lng": -5.3,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tabant",
+    "lat": 31.6581,
+    "lng": -6.42,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Oued Jdida",
+    "lat": 33.9333,
+    "lng": -5.3667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sebt Aït Saghiouchen",
+    "lat": 34.0122,
+    "lng": -4.5536,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bouarouss",
+    "lat": 34.3667,
+    "lng": -4.8167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Aç-çahrij",
+    "lat": 31.8,
+    "lng": -7.14,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ahfir",
+    "lat": 34.9514,
+    "lng": -2.1025,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Asni",
+    "lat": 31.25,
+    "lng": -7.9833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Beni Zouli",
+    "lat": 30.4839,
+    "lng": -5.8619,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Aït Faska",
+    "lat": 31.5058,
+    "lng": -7.7161,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Moulay Bousselham",
+    "lat": 34.8786,
+    "lng": -6.2933,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Knemis Dades",
+    "lat": 31.309,
+    "lng": -6.028,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Aghbal",
+    "lat": 34.9394,
+    "lng": -2.1272,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Aïn Taoujdat",
+    "lat": 33.9333,
+    "lng": -5.2167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Azzouz",
+    "lat": 31.76,
+    "lng": -7.66,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Zemrane",
+    "lat": 31.67,
+    "lng": -7.44,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Caidat Sidi Boubker El Haj",
+    "lat": 34.9148,
+    "lng": -6.0735,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Gourrama",
+    "lat": 32.3333,
+    "lng": -4.0833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Ras el Oued",
+    "lat": 34.15,
+    "lng": -4,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Jbabra",
+    "lat": 34.4314,
+    "lng": -4.9642,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Oulad Alioua",
+    "lat": 30.3761,
+    "lng": -9.3203,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Mellila",
+    "lat": 33.3833,
+    "lng": -7.1333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Ihaddadene",
+    "lat": 31.2,
+    "lng": -9.65,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Driouch",
+    "lat": 34.9833,
+    "lng": -3.3833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Tarhzout n’Aït Yazza",
+    "lat": 31.4567,
+    "lng": -5.4192,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Sebt Bni Smith",
+    "lat": 35.1373,
+    "lng": -4.7107,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Skhour Rehamna",
+    "lat": 32.4833,
+    "lng": -7.9167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sabbah",
+    "lat": 33.8036,
+    "lng": -7.0372,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "’Ayn Bni Mathar",
+    "lat": 34.0889,
+    "lng": -2.0247,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Al Hammam",
+    "lat": 33.1868,
+    "lng": -5.6225,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Midar",
+    "lat": 34.95,
+    "lng": -3.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Awlouz",
+    "lat": 30.7,
+    "lng": -8.15,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Souk Et-Tleta des Oulad Hamdane",
+    "lat": 33.1047,
+    "lng": -8.2495,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Galaz",
+    "lat": 34.55,
+    "lng": -4.8,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Douar El Arbaa Bou Quorra",
+    "lat": 34.749,
+    "lng": -5.1982,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Tagounite",
+    "lat": 29.9585,
+    "lng": -5.9151,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Aïn Mediouna",
+    "lat": 34.5,
+    "lng": -4.55,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Mqam at Tolba",
+    "lat": 33.9375,
+    "lng": -6.2544,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Ben Taieb",
+    "lat": 35.0837,
+    "lng": -3.4696,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "’Tlat Bni Oukil",
+    "lat": 32.577,
+    "lng": -6.84,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Ratba",
+    "lat": 34.7833,
+    "lng": -4.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Ain Kansara",
+    "lat": 34.15,
+    "lng": -4.8314,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Ezzhiliga",
+    "lat": 33.3,
+    "lng": -6.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Boula’wane",
+    "lat": 32.8607,
+    "lng": -8.053,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Bou Djeniba",
+    "lat": 32.9,
+    "lng": -6.7833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Oulad Driss",
+    "lat": 31.9996,
+    "lng": -8.2276,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Mediouna",
+    "lat": 33.45,
+    "lng": -7.51,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Esbiaat",
+    "lat": 32.2044,
+    "lng": -8.5608,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Madagh",
+    "lat": 35.0133,
+    "lng": -2.3397,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Targuist",
+    "lat": 34.95,
+    "lng": -4.3,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Goulmima",
+    "lat": 31.6944,
+    "lng": -4.9592,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Ayt ’Attou ou L’Arbi",
+    "lat": 31.5456,
+    "lng": -8.2967,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Masmouda",
+    "lat": 34.7862,
+    "lng": -5.7078,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Oulad Bou Rahmoun",
+    "lat": 32.2954,
+    "lng": -6.6668,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Al Qbab",
+    "lat": 32.7333,
+    "lng": -5.5167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Douar Oulad Driss",
+    "lat": 31.9039,
+    "lng": -8.3024,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Zayda",
+    "lat": 32.8167,
+    "lng": -4.95,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Sidi Azzouz",
+    "lat": 31.7667,
+    "lng": -7.6667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Iheddadene",
+    "lat": 35.15,
+    "lng": -2.9667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Tendrara",
+    "lat": 33.05,
+    "lng": -2,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Douar Hammadi",
+    "lat": 31.609,
+    "lng": -8.4604,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Khat Azakane",
+    "lat": 32.2226,
+    "lng": -9.1343,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Khmis Sidi al ’Aydi",
+    "lat": 33.1228,
+    "lng": -7.6219,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Tazert",
+    "lat": 31.6597,
+    "lng": -7.4092,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Douar Lehgagcha",
+    "lat": 32.55,
+    "lng": -8.7167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Bni Darkoul",
+    "lat": 35.0563,
+    "lng": -5.0688,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Biougra",
+    "lat": 30.2144,
+    "lng": -9.3708,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Toulal",
+    "lat": 32.3036,
+    "lng": -3.9861,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Iygli",
+    "lat": 29.5001,
+    "lng": -9.0501,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Arbaa Laaounate",
+    "lat": 32.7446,
+    "lng": -8.1942,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "El Kansera",
+    "lat": 34.0419,
+    "lng": -5.9272,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Bouchabel",
+    "lat": 34.3833,
+    "lng": -5.0167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Abdelkarim",
+    "lat": 33.1869,
+    "lng": -7.2333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Bhalil",
+    "lat": 33.85,
+    "lng": 4.8667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Ighrem n’Ougdal",
+    "lat": 31.2333,
+    "lng": -7.4333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Tazzarine",
+    "lat": 30.7722,
+    "lng": -5.5458,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "L’Oulja",
+    "lat": 34.2894,
+    "lng": -4.9481,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Ikniwn",
+    "lat": 31.1736,
+    "lng": -5.6733,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Douar Tabouda",
+    "lat": 34.7167,
+    "lng": -5.1333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Ait Lhaj All",
+    "lat": 33.7622,
+    "lng": -5.335,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bezou",
+    "lat": 32.0833,
+    "lng": -7.05,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Douar Souk L‘qolla",
+    "lat": 35.0718,
+    "lng": -5.5702,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Oulad Tayeb",
+    "lat": 33.9598,
+    "lng": -4.9954,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bni Quolla",
+    "lat": 34.738,
+    "lng": -5.5441,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Mensora",
+    "lat": 34.8356,
+    "lng": -4.9655,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Tounfit",
+    "lat": 32.4667,
+    "lng": -5.2333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Boudenib",
+    "lat": 31.9497,
+    "lng": -3.6078,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Oulad Ouchchih",
+    "lat": 35.0939,
+    "lng": -5.9454,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Wawizaght",
+    "lat": 32.1586,
+    "lng": -6.355,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Aghbala",
+    "lat": 32.4833,
+    "lng": -5.6333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Douar Oulad Nader",
+    "lat": 32.3278,
+    "lng": -6.5006,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Ounagha",
+    "lat": 31.5333,
+    "lng": -9.55,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ras El Oued",
+    "lat": 34.339,
+    "lng": -4.5558,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Ourtzagh",
+    "lat": 34.55,
+    "lng": -4.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sebt Labrikiyne",
+    "lat": 32.2944,
+    "lng": -8.0722,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tafrant",
+    "lat": 34.625,
+    "lng": -5.1242,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Douar Sidi Laaroussi",
+    "lat": 31.845,
+    "lng": -9.1586,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Jaidte Lbatma",
+    "lat": 31.6806,
+    "lng": -7.7281,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Oulad Chikh",
+    "lat": 32.8544,
+    "lng": -7.5386,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Sidi Moussa Ben Ali",
+    "lat": 33.5594,
+    "lng": -7.3817,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Aïn Jemaa",
+    "lat": 34.0333,
+    "lng": -5.8,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Aït I’yach",
+    "lat": 32.6667,
+    "lng": -4.9556,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Sidi Kasem",
+    "lat": 35.5339,
+    "lng": -5.2183,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Gharbia",
+    "lat": 35.5153,
+    "lng": -5.9306,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Douar Oulad Youssef",
+    "lat": 32.4807,
+    "lng": -6.3769,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Nkheila",
+    "lat": 32.9572,
+    "lng": -7.0731,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Ouaouzgane",
+    "lat": 35.0167,
+    "lng": -4.5167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Ksar Lmajaz",
+    "lat": 35.8428,
+    "lng": -5.5586,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Douar Toulal",
+    "lat": 33.8951,
+    "lng": -5.6021,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Ahermoumou",
+    "lat": 33.83,
+    "lng": -4.4,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tamsaout",
+    "lat": 29.5333,
+    "lng": -8.85,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Souakene",
+    "lat": 35.1167,
+    "lng": -5.95,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Zaouiat Moulay Bouchta El Khammar",
+    "lat": 34.4833,
+    "lng": -5.1167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tata",
+    "lat": 29.7428,
+    "lng": -7.9725,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Tizi Nisly",
+    "lat": 32.4667,
+    "lng": -5.7667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Reggada",
+    "lat": 29.5205,
+    "lng": -9.6664,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Timezgana",
+    "lat": 34.5833,
+    "lng": -4.7333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Bou Othmane",
+    "lat": 31.9033,
+    "lng": -7.9422,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Talwat",
+    "lat": 31.2883,
+    "lng": -7.2372,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Boumalne",
+    "lat": 31.4236,
+    "lng": -6.0722,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Tizgane",
+    "lat": 35.4136,
+    "lng": -5.0696,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Temsamane",
+    "lat": 35.1167,
+    "lng": -3.6333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Guisser",
+    "lat": 32.7667,
+    "lng": -7.5,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "El Aargub",
+    "lat": 23.6111,
+    "lng": -15.8583,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Dakhla-Oued Ed-Dahab"
+  },
+  {
+    "city": "Ait Ourir",
+    "lat": 31.5644,
+    "lng": -7.6628,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Oulad Hamdane",
+    "lat": 32.3333,
+    "lng": -6.3667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Tahannawt",
+    "lat": 31.3514,
+    "lng": -7.9508,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Oulad Fares",
+    "lat": 35.5167,
+    "lng": -5.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Douar Ras el Ksar",
+    "lat": 33.9819,
+    "lng": -3.7494,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Bni Khloug",
+    "lat": 32.65,
+    "lng": -7.3833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Oulad Hamdane",
+    "lat": 35.2167,
+    "lng": -5.9667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tirhassaline",
+    "lat": 32.7833,
+    "lng": -5.65,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Amizmiz",
+    "lat": 31.2167,
+    "lng": -8.25,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Laamarna",
+    "lat": 31.8944,
+    "lng": -8.9842,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Zemamra",
+    "lat": 32.6215,
+    "lng": -8.7023,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Oulad Amrane el Mekki",
+    "lat": 35.2223,
+    "lng": -5.9555,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Jamaat Shaim",
+    "lat": 32.3486,
+    "lng": -8.8431,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Aj Jourf",
+    "lat": 31.4903,
+    "lng": -4.4014,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Tiddas",
+    "lat": 33.5665,
+    "lng": -6.2659,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Toualet",
+    "lat": 32.7333,
+    "lng": -7.1833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Kissane Ltouqi",
+    "lat": 34.6,
+    "lng": -5.0833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Zaouiet Says",
+    "lat": 32.7931,
+    "lng": -8.6506,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Oued Laou",
+    "lat": 35.45,
+    "lng": -5.0833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Teroual",
+    "lat": 34.6667,
+    "lng": -5.2667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Matmata",
+    "lat": 34.1,
+    "lng": -4.55,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tamanar",
+    "lat": 31,
+    "lng": -9.6667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tilougguit",
+    "lat": 32.0333,
+    "lng": -6.2,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Douar Oulad Naoual",
+    "lat": 34.4936,
+    "lng": -5.7108,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Timahdit",
+    "lat": 33.2369,
+    "lng": -5.06,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bou Adel",
+    "lat": 34.5428,
+    "lng": -4.5075,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Imouzzer Kandar",
+    "lat": 33.73,
+    "lng": -5.01,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Dzouz",
+    "lat": 31.89,
+    "lng": -7.32,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sidi Amer El Hadi",
+    "lat": 34.7992,
+    "lng": -5.8394,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Asjen",
+    "lat": 34.85,
+    "lng": -5.6167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Steha",
+    "lat": 35.3646,
+    "lng": -4.9306,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Ahlaf",
+    "lat": 33.2833,
+    "lng": -7.2,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Mayate",
+    "lat": 32.2667,
+    "lng": -7.5167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Oulad Friha",
+    "lat": 32.6108,
+    "lng": -7.625,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Touama",
+    "lat": 31.5339,
+    "lng": -7.4872,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "El Menzel",
+    "lat": 33.8389,
+    "lng": -4.5458,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Douar Trougout",
+    "lat": 35.18,
+    "lng": -3.77,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Sebt Bni Garfett",
+    "lat": 35.25,
+    "lng": -5.8333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Jem’at Oulad ’Abbou",
+    "lat": 33.1156,
+    "lng": -7.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Lafrayta",
+    "lat": 31.9167,
+    "lng": -7.25,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Commune Sidi Youssef Ben Ahmed",
+    "lat": 33.7861,
+    "lng": -4.8152,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Derdara",
+    "lat": 35.1103,
+    "lng": -5.2872,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Zawyat Ahançal",
+    "lat": 31.8325,
+    "lng": -6.1056,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Oulad Rahmoun",
+    "lat": 32.3278,
+    "lng": -6.5006,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Kariat Ben Aouda",
+    "lat": 34.7667,
+    "lng": -5.95,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Tamazouzt",
+    "lat": 31.3833,
+    "lng": -8.3833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ifrane",
+    "lat": 33.5333,
+    "lng": -5.1167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Agdz",
+    "lat": 30.6978,
+    "lng": -6.4497,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Douar Ain Maatouf",
+    "lat": 34.4352,
+    "lng": -4.5566,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Iazizatene",
+    "lat": 35.2544,
+    "lng": -3.115,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Amdel",
+    "lat": 31.5617,
+    "lng": -8.8944,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Aït Hani",
+    "lat": 31.7483,
+    "lng": -5.5735,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Ar Rommani",
+    "lat": 33.5333,
+    "lng": -6.6167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Souq Sebt Says",
+    "lat": 32.7773,
+    "lng": -8.6433,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Farkhâna",
+    "lat": 35.2833,
+    "lng": -3.0167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Tamezmout",
+    "lat": 30.8075,
+    "lng": -6.1142,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Oued Amlil",
+    "lat": 34.2,
+    "lng": -4.2833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tifni",
+    "lat": 31.6281,
+    "lng": -6.9444,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Oulad Hammou",
+    "lat": 33.1156,
+    "lng": -7.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Tanant",
+    "lat": 31.8667,
+    "lng": -6.95,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Douar El Mellaliyine",
+    "lat": 35.6264,
+    "lng": -5.3414,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "El Ghourdane",
+    "lat": 32.3205,
+    "lng": -8.7637,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Laghzawna",
+    "lat": 33.189,
+    "lng": -7.684,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Al M’aziz",
+    "lat": 33.6667,
+    "lng": -6.3167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "El Arba Des Bir Lenni",
+    "lat": 34.3272,
+    "lng": -4.2039,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Oulad Daoud",
+    "lat": 34.4303,
+    "lng": -4.7728,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Jaqma",
+    "lat": 33.292,
+    "lng": -7.44,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Kenafif",
+    "lat": 30.4167,
+    "lng": -9.0333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Sebt Ait Ikkou",
+    "lat": 33.6686,
+    "lng": -6.1372,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Gammasa",
+    "lat": 31.4182,
+    "lng": -8.3784,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Aghbalou n’Kerdous",
+    "lat": 31.6767,
+    "lng": -5.2976,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Lamhadi",
+    "lat": 32.3,
+    "lng": -9.0167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tnine Sidi Lyamani",
+    "lat": 35.37,
+    "lng": -5.97,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Ain Legdah",
+    "lat": 34.1667,
+    "lng": -4.5,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Al Fayd",
+    "lat": 30.6167,
+    "lng": -8.2167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Saidia",
+    "lat": 35.085,
+    "lng": -2.2392,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Itzer",
+    "lat": 32.8833,
+    "lng": -5.05,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Laqraqra",
+    "lat": 32.4333,
+    "lng": -7.4333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Abadou",
+    "lat": 31.5797,
+    "lng": -7.3122,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Figuig",
+    "lat": 32.1167,
+    "lng": -1.2269,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Lamsabih",
+    "lat": 32.2933,
+    "lng": -8.6889,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sidi Boushab",
+    "lat": 30.074,
+    "lng": -9.279,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Bouderbala",
+    "lat": 33.8123,
+    "lng": -5.2871,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "El Khemis des Beni Chegdal",
+    "lat": 32.4441,
+    "lng": -6.9551,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Taïneste",
+    "lat": 34.5573,
+    "lng": -4.136,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Douar Echbanat",
+    "lat": 34.214,
+    "lng": -5.3508,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Ain Beida",
+    "lat": 31.585,
+    "lng": -8.608,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Imi Mokorn",
+    "lat": 30.1675,
+    "lng": -9.2322,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Douar Jwalla",
+    "lat": 31.89,
+    "lng": -7.44,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sidi Rahhal",
+    "lat": 31.6667,
+    "lng": -7.4833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tawnza",
+    "lat": 32.0944,
+    "lng": -6.6025,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Douar Mzoura",
+    "lat": 34.3167,
+    "lng": -5.9333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Souk et Tnine Jorf el Mellah",
+    "lat": 34.4833,
+    "lng": -5.5169,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Toundout",
+    "lat": 31.2667,
+    "lng": -6.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Msila",
+    "lat": 35.2,
+    "lng": -5.5667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Aïn Zohra",
+    "lat": 34.1,
+    "lng": -6.35,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Ben Qarrich",
+    "lat": 35.5114,
+    "lng": -5.4264,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Bou Zemou",
+    "lat": 32.1114,
+    "lng": -5.5197,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Douar Bouchfaa",
+    "lat": 34.1014,
+    "lng": -4.2939,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Jafra",
+    "lat": 31.5145,
+    "lng": -8.7555,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sidi Ouassay",
+    "lat": 30.05,
+    "lng": -9.6833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Jouamaa",
+    "lat": 35.65,
+    "lng": -5.6833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Moulay Driss Zerhoun",
+    "lat": 34.0542,
+    "lng": -5.5272,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bou’nane",
+    "lat": 32.0275,
+    "lng": -3.04,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Agourai",
+    "lat": 33.6333,
+    "lng": -5.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Abdellah Ben Taazizt",
+    "lat": 34.0019,
+    "lng": -5.3695,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tourza",
+    "lat": 29.4778,
+    "lng": -10.0158,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Guelmim-Oued Noun"
+  },
+  {
+    "city": "Takad Sahel",
+    "lat": 30.25,
+    "lng": -9.55,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Outat Oulad Al Haj",
+    "lat": 33.3333,
+    "lng": -3.6833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Oulad Slim",
+    "lat": 32.7775,
+    "lng": -7.7725,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Mirleft",
+    "lat": 29.6081,
+    "lng": -9.9698,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Guelmim-Oued Noun"
+  },
+  {
+    "city": "Bouabout",
+    "lat": 31.2667,
+    "lng": -9.1833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Ech Chaïbat",
+    "lat": 31.6,
+    "lng": -7.85,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Oulad ’Azzouz",
+    "lat": 32.703,
+    "lng": -6.766,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Imlil",
+    "lat": 31.7567,
+    "lng": -7.0106,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Sidi Ahmed El Khadir",
+    "lat": 32.5167,
+    "lng": -7.3833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Hetane",
+    "lat": 32.8403,
+    "lng": -6.8025,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Aghbalou Aqourar",
+    "lat": 33.9341,
+    "lng": -4.7381,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Bousber",
+    "lat": 34.5667,
+    "lng": -5.3667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Ameskroud",
+    "lat": 30.5308,
+    "lng": -9.3283,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Sidi El Hattab",
+    "lat": 32.2667,
+    "lng": -7.2833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Boujediane",
+    "lat": 35.1114,
+    "lng": -5.7823,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Douar Lehouifrat",
+    "lat": 32.28,
+    "lng": -8.31,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Oulad Amor",
+    "lat": 32.0775,
+    "lng": -7.6122,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Dar Si Aissa",
+    "lat": 32.4199,
+    "lng": -8.908,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Kourimat",
+    "lat": 31.45,
+    "lng": -9.3167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Oulad Chbana",
+    "lat": 33.05,
+    "lng": -7.3833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Gaada",
+    "lat": 35.1594,
+    "lng": -2.9892,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Zawyat Sidi al Mekki",
+    "lat": 33.212,
+    "lng": -7.717,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Berkine",
+    "lat": 33.7665,
+    "lng": -3.8438,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Sidi Abdallah",
+    "lat": 32.5783,
+    "lng": -7.8108,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tissaf",
+    "lat": 33.4,
+    "lng": -3.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Had Dra",
+    "lat": 31.5833,
+    "lng": -9.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Sgamna",
+    "lat": 32.7342,
+    "lng": -7.2025,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Mokrisset",
+    "lat": 34.91,
+    "lng": -5.3536,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Kasba Tanora",
+    "lat": 32.4751,
+    "lng": -6.1498,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Ait Touil",
+    "lat": 33.7842,
+    "lng": -6.1281,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Foum Jam’a",
+    "lat": 31.96,
+    "lng": -6.98,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Douar Oulad Bouziane",
+    "lat": 34.2325,
+    "lng": -5.0444,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Taouloukoult",
+    "lat": 31.2167,
+    "lng": -9.0833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Taouz",
+    "lat": 30.9069,
+    "lng": -3.9958,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Tiztoutine",
+    "lat": 34.9833,
+    "lng": -3.15,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Laanoussar",
+    "lat": 33.6833,
+    "lng": -4.8167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Oulad Imloul",
+    "lat": 32.0333,
+    "lng": -7.7167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Tleta Taghramt",
+    "lat": 35.7877,
+    "lng": -5.4677,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "La’tamna",
+    "lat": 31.91,
+    "lng": -7.34,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Zawyat Sidi Ben Hamdoun",
+    "lat": 33.045,
+    "lng": -7.929,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Douar Oulad Sidi Moussa",
+    "lat": 32.2726,
+    "lng": -7.1987,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Lahfayr",
+    "lat": 30.57,
+    "lng": -8.4878,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Douar Ezzerarda",
+    "lat": 34.7667,
+    "lng": -5.8333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Sidi Bounaga",
+    "lat": 30.7106,
+    "lng": -8.34,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Zaggota",
+    "lat": 34.1667,
+    "lng": -5.5333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Rabat-Salé-Kénitra"
+  },
+  {
+    "city": "Had Laaounate",
+    "lat": 32.6128,
+    "lng": -8.2256,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Taghbalt",
+    "lat": 30.62,
+    "lng": -5.35,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Oulad Khallouf",
+    "lat": 31.79,
+    "lng": -7.07,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Imilchil",
+    "lat": 32.155,
+    "lng": -5.6347,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Mwaline al Oued",
+    "lat": 33.4467,
+    "lng": -7.3283,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Tilmi",
+    "lat": 31.8189,
+    "lng": -5.7718,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Jemaat Oulad Mhamed",
+    "lat": 33.0938,
+    "lng": -7.0519,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Tarhjicht",
+    "lat": 29.0564,
+    "lng": -9.4281,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Guelmim-Oued Noun"
+  },
+  {
+    "city": "Tadla",
+    "lat": 32.4409,
+    "lng": -8.3708,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Aïn el Mediour",
+    "lat": 30.4,
+    "lng": -8.8833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "’Aïn Leuh",
+    "lat": 33.2833,
+    "lng": -5.3833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Sidi Dahbi",
+    "lat": 33.05,
+    "lng": -7.1833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Beni Oulid",
+    "lat": 34.5897,
+    "lng": -4.4514,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bir Tam Tam",
+    "lat": 33.9833,
+    "lng": -4.6333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Bounaamane",
+    "lat": 29.5283,
+    "lng": -9.8044,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Bni Sidel",
+    "lat": 35.1392,
+    "lng": -3.1281,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Douar Ait Taleb",
+    "lat": 32.3839,
+    "lng": -8.1856,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Awfouss",
+    "lat": 31.6833,
+    "lng": -4.1667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Smimou",
+    "lat": 31.2167,
+    "lng": -9.7,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Lambarkiyine",
+    "lat": 33.2,
+    "lng": -7.5,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Aït Ouaoumana",
+    "lat": 32.7128,
+    "lng": -5.8042,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Aït Hadi",
+    "lat": 31.3942,
+    "lng": -8.7725,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Arbaa Sahel",
+    "lat": 29.5993,
+    "lng": -9.877,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Tissint",
+    "lat": 29.9006,
+    "lng": -7.3203,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Brikcha",
+    "lat": 34.9667,
+    "lng": -5.5833,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Mtal",
+    "lat": 32.4908,
+    "lng": -8.3781,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Oulad Saïd",
+    "lat": 32.9676,
+    "lng": -7.8133,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Casablanca-Settat"
+  },
+  {
+    "city": "Ait Rami",
+    "lat": 29.9608,
+    "lng": -9.4234,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Aïn Zora",
+    "lat": 34.66,
+    "lng": -3.53,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Zawiat Moulay Brahim",
+    "lat": 31.2858,
+    "lng": -7.9656,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Msemrir",
+    "lat": 31.7028,
+    "lng": -5.8125,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Drâa-Tafilalet"
+  },
+  {
+    "city": "Arbaa Ayacha",
+    "lat": 35.383,
+    "lng": -5.8333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Lehrhi",
+    "lat": 32.4167,
+    "lng": -6.3167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Aït Tagalla",
+    "lat": 31.9167,
+    "lng": -6.7167,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Béni Mellal-Khénifra"
+  },
+  {
+    "city": "Foum Zguid",
+    "lat": 30.0833,
+    "lng": -6.8667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Tatoufet",
+    "lat": 35.0339,
+    "lng": -5.7706,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Ajdir",
+    "lat": 34.7443,
+    "lng": -3.9735,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Aklim",
+    "lat": 34.9167,
+    "lng": -2.4333,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "El Amim",
+    "lat": 32.2067,
+    "lng": -7.2629,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Za’roura",
+    "lat": 35.2167,
+    "lng": -5.6667,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Oulad Khallouf",
+    "lat": 34.71,
+    "lng": -2.58,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Douar Sidi Msour",
+    "lat": 32.2725,
+    "lng": -7.1986,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Marrakech-Safi"
+  },
+  {
+    "city": "Amtar",
+    "lat": 35.2385,
+    "lng": -4.7943,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Tanger-Tétouan-Al Hoceïma"
+  },
+  {
+    "city": "Outa Bouabane",
+    "lat": 34.2606,
+    "lng": -4.4139,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tizoual",
+    "lat": 31.0244,
+    "lng": -7.8186,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Souss-Massa"
+  },
+  {
+    "city": "Dar El Kebdani",
+    "lat": 35.1203,
+    "lng": -3.3322,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Oriental"
+  },
+  {
+    "city": "Bouhlou",
+    "lat": 34.1333,
+    "lng": -4.4,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Fès-Meknès"
+  },
+  {
+    "city": "Tifariti",
+    "lat": 26.158,
+    "lng": -10.567,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Laâyoune-Sakia El Hamra"
+  },
+  {
+    "city": "Bir Anzarane",
+    "lat": 23.8918,
+    "lng": -14.5364,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Dakhla-Oued Ed-Dahab"
+  },
+  {
+    "city": "Uad Damran",
+    "lat": 27.4181,
+    "lng": -12.9842,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Laâyoune-Sakia El Hamra"
+  },
+  {
+    "city": "Lemsid",
+    "lat": 26.5482,
+    "lng": -13.8482,
+    "country": "Morocco",
+    "iso2": "MA",
+    "name": "Laâyoune-Sakia El Hamra"
+  }
+]

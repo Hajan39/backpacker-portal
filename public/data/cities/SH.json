@@ -1,0 +1,26 @@
+[
+  {
+    "city": "Jamestown",
+    "lat": -15.9251,
+    "lng": -5.7179,
+    "country": "Saint Helena, Ascension, and Tristan da Cunha",
+    "iso2": "SH",
+    "name": "Saint Helena"
+  },
+  {
+    "city": "Edinburgh of the Seven Seas",
+    "lat": -37.0675,
+    "lng": -12.3105,
+    "country": "Saint Helena, Ascension, and Tristan da Cunha",
+    "iso2": "SH",
+    "name": "Tristan da Cunha"
+  },
+  {
+    "city": "Georgetown",
+    "lat": -7.9286,
+    "lng": -14.4119,
+    "country": "Saint Helena, Ascension, and Tristan da Cunha",
+    "iso2": "SH",
+    "name": "Ascension"
+  }
+]

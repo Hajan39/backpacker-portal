@@ -1,0 +1,170 @@
+[
+  {
+    "city": "Bujumbura",
+    "lat": -3.3833,
+    "lng": 29.3667,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Bujumbura Mairie"
+  },
+  {
+    "city": "Gitega",
+    "lat": -3.4283,
+    "lng": 29.925,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Gitega"
+  },
+  {
+    "city": "Ruyigi",
+    "lat": -3.4833,
+    "lng": 30.25,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Karuzi"
+  },
+  {
+    "city": "Ngozi",
+    "lat": -2.9083,
+    "lng": 29.8269,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Ngozi"
+  },
+  {
+    "city": "Rumonge",
+    "lat": -3.9736,
+    "lng": 29.4386,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Rumonge"
+  },
+  {
+    "city": "Zanandore",
+    "lat": -3.25,
+    "lng": 30.1167,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Karuzi"
+  },
+  {
+    "city": "Cibitoke",
+    "lat": -2.8886,
+    "lng": 29.12,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Cibitoke"
+  },
+  {
+    "city": "Gitega",
+    "lat": -3.426,
+    "lng": 29.8436,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Mwaro"
+  },
+  {
+    "city": "Kayanza",
+    "lat": -2.9167,
+    "lng": 29.6167,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Kayanza"
+  },
+  {
+    "city": "Bubanza",
+    "lat": -3.0833,
+    "lng": 29.4,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Bubanza"
+  },
+  {
+    "city": "Gatumba",
+    "lat": -3.3333,
+    "lng": 29.25,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Bujumbura Rural"
+  },
+  {
+    "city": "Karuzi",
+    "lat": -3.1,
+    "lng": 30.1667,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Karuzi"
+  },
+  {
+    "city": "Kirundo",
+    "lat": -2.59,
+    "lng": 30.09,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Kirundo"
+  },
+  {
+    "city": "Muyinga",
+    "lat": -2.85,
+    "lng": 30.3333,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Muyinga"
+  },
+  {
+    "city": "Makamba",
+    "lat": -4.1333,
+    "lng": 29.8,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Makamba"
+  },
+  {
+    "city": "Ruyigi",
+    "lat": -3.4667,
+    "lng": 30.25,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Ruyigi"
+  },
+  {
+    "city": "Rutana",
+    "lat": -3.9236,
+    "lng": 30.0061,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Rutana"
+  },
+  {
+    "city": "Muramvya",
+    "lat": -3.25,
+    "lng": 29.6,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Muramvya"
+  },
+  {
+    "city": "Bururi",
+    "lat": -3.9333,
+    "lng": 29.6167,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Bururi"
+  },
+  {
+    "city": "Cankuzo",
+    "lat": -3.2194,
+    "lng": 30.5528,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Cankuzo"
+  },
+  {
+    "city": "Isale",
+    "lat": -3.3444,
+    "lng": 29.4833,
+    "country": "Burundi",
+    "iso2": "BI",
+    "name": "Bujumbura Rural"
+  }
+]

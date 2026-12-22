@@ -1,0 +1,178 @@
+[
+  {
+    "city": "Thimphu",
+    "lat": 27.4722,
+    "lng": 89.6361,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Thimphu"
+  },
+  {
+    "city": "Phuntsholing",
+    "lat": 26.85,
+    "lng": 89.3833,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Chhukha"
+  },
+  {
+    "city": "Geylegphug",
+    "lat": 26.8706,
+    "lng": 90.4856,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Sarpang"
+  },
+  {
+    "city": "Samdrup Jongkhar",
+    "lat": 26.8,
+    "lng": 91.505,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Samdrup Jongkhar"
+  },
+  {
+    "city": "Wangdue Phodrang",
+    "lat": 27.4833,
+    "lng": 89.9,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Wangdue Phodrang"
+  },
+  {
+    "city": "Punakha",
+    "lat": 27.5833,
+    "lng": 89.8583,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Punakha"
+  },
+  {
+    "city": "Jakar",
+    "lat": 27.55,
+    "lng": 90.7333,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Bumthang"
+  },
+  {
+    "city": "Samtse",
+    "lat": 27.0333,
+    "lng": 89.0833,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Samtse"
+  },
+  {
+    "city": "Mongar",
+    "lat": 27.275,
+    "lng": 91.24,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Mongar"
+  },
+  {
+    "city": "Trashigang",
+    "lat": 27.3326,
+    "lng": 91.5528,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Trashigang"
+  },
+  {
+    "city": "Trashi Yangtse",
+    "lat": 27.5833,
+    "lng": 91.4667,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Trashi Yangtse"
+  },
+  {
+    "city": "Trongsa",
+    "lat": 27.4994,
+    "lng": 90.5047,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Trongsa"
+  },
+  {
+    "city": "Paro",
+    "lat": 27.4333,
+    "lng": 89.4167,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Paro"
+  },
+  {
+    "city": "Zhemgang",
+    "lat": 27.2134,
+    "lng": 90.655,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Zhemgang"
+  },
+  {
+    "city": "Daga",
+    "lat": 27.0667,
+    "lng": 89.8833,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Dagana"
+  },
+  {
+    "city": "Sarpang",
+    "lat": 26.8639,
+    "lng": 90.2674,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Sarpang"
+  },
+  {
+    "city": "Pemagatshel",
+    "lat": 27.0375,
+    "lng": 91.4039,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Pemagatshel"
+  },
+  {
+    "city": "Tsimasham",
+    "lat": 27.0989,
+    "lng": 89.536,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Chhukha"
+  },
+  {
+    "city": "Gasa",
+    "lat": 27.9167,
+    "lng": 89.6833,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Gasa"
+  },
+  {
+    "city": "Haa",
+    "lat": 27.3825,
+    "lng": 89.285,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Haa"
+  },
+  {
+    "city": "Lhuentse",
+    "lat": 27.65,
+    "lng": 91.15,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Lhuentse"
+  },
+  {
+    "city": "Tsirang",
+    "lat": 27.0219,
+    "lng": 90.1229,
+    "country": "Bhutan",
+    "iso2": "BT",
+    "name": "Tsirang"
+  }
+]

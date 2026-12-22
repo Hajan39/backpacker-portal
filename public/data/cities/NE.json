@@ -1,0 +1,242 @@
+[
+  {
+    "city": "Niamey",
+    "lat": 13.515,
+    "lng": 2.1175,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Niamey"
+  },
+  {
+    "city": "Maradi",
+    "lat": 13.501,
+    "lng": 7.1036,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Maradi"
+  },
+  {
+    "city": "Zinder",
+    "lat": 13.8014,
+    "lng": 8.9849,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Zinder"
+  },
+  {
+    "city": "Tahoua",
+    "lat": 14.9,
+    "lng": 5.2599,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tahoua"
+  },
+  {
+    "city": "Agadez",
+    "lat": 16.9959,
+    "lng": 7.9828,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Agadez"
+  },
+  {
+    "city": "Sabara Bangou",
+    "lat": 15.1197,
+    "lng": 2.0006,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tillabéri"
+  },
+  {
+    "city": "Arlit",
+    "lat": 18.7333,
+    "lng": 7.3833,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Agadez"
+  },
+  {
+    "city": "Birnin Konni",
+    "lat": 13.7904,
+    "lng": 5.2599,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tahoua"
+  },
+  {
+    "city": "Matamey",
+    "lat": 13.4231,
+    "lng": 8.4748,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Zinder"
+  },
+  {
+    "city": "Dosso",
+    "lat": 13.0505,
+    "lng": 3.2081,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Dosso"
+  },
+  {
+    "city": "Kouré",
+    "lat": 13.3106,
+    "lng": 2.576,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tillabéri"
+  },
+  {
+    "city": "Gaya",
+    "lat": 11.8853,
+    "lng": 3.4549,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Dosso"
+  },
+  {
+    "city": "Ayorou",
+    "lat": 14.7318,
+    "lng": 0.9195,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tillabéri"
+  },
+  {
+    "city": "Kollo",
+    "lat": 13.0167,
+    "lng": 1.8833,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tillabéri"
+  },
+  {
+    "city": "Diffa",
+    "lat": 13.3171,
+    "lng": 12.6089,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Diffa"
+  },
+  {
+    "city": "Madaoua",
+    "lat": 14.0762,
+    "lng": 5.9586,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tahoua"
+  },
+  {
+    "city": "Dabaga",
+    "lat": 17.2682,
+    "lng": 8.1012,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Agadez"
+  },
+  {
+    "city": "Tillabéri",
+    "lat": 14.212,
+    "lng": 1.4531,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tillabéri"
+  },
+  {
+    "city": "Nguigmi",
+    "lat": 14.2532,
+    "lng": 13.1108,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Diffa"
+  },
+  {
+    "city": "Guidan Roumdji",
+    "lat": 13.6575,
+    "lng": 6.6958,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Maradi"
+  },
+  {
+    "city": "Baléyara",
+    "lat": 13.7841,
+    "lng": 2.9515,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tillabéri"
+  },
+  {
+    "city": "Gouré",
+    "lat": 13.9874,
+    "lng": 10.27,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Zinder"
+  },
+  {
+    "city": "Galmi",
+    "lat": 13.9673,
+    "lng": 5.6747,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tahoua"
+  },
+  {
+    "city": "Tounfafi",
+    "lat": 14.0464,
+    "lng": 5.9812,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tahoua"
+  },
+  {
+    "city": "Bandio",
+    "lat": 13.8888,
+    "lng": 1.0896,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tillabéri"
+  },
+  {
+    "city": "Kawara",
+    "lat": 14.0706,
+    "lng": 5.6715,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tahoua"
+  },
+  {
+    "city": "Toulou",
+    "lat": 14.1688,
+    "lng": 5.199,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tahoua"
+  },
+  {
+    "city": "Gidan Idèr",
+    "lat": 14.0131,
+    "lng": 5.3185,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Tahoua"
+  },
+  {
+    "city": "Takiéta",
+    "lat": 13.6806,
+    "lng": 8.5292,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Zinder"
+  },
+  {
+    "city": "Djado",
+    "lat": 21.015,
+    "lng": 12.3075,
+    "country": "Niger",
+    "iso2": "NE",
+    "name": "Agadez"
+  }
+]

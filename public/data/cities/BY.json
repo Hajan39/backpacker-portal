@@ -1,0 +1,730 @@
+[
+  {
+    "city": "Minsk",
+    "lat": 53.9006,
+    "lng": 27.5586,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minsk"
+  },
+  {
+    "city": "Homyel’",
+    "lat": 52.4453,
+    "lng": 30.9842,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Hrodna",
+    "lat": 53.6667,
+    "lng": 23.8333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Vitsyebsk",
+    "lat": 55.1917,
+    "lng": 30.2056,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Mahilyow",
+    "lat": 53.9167,
+    "lng": 30.35,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Brest",
+    "lat": 52.1347,
+    "lng": 23.6569,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Babruysk",
+    "lat": 53.15,
+    "lng": 29.2333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Baranavichy",
+    "lat": 53.1333,
+    "lng": 26.0167,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Pinsk",
+    "lat": 52.1153,
+    "lng": 26.1031,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Mazyr",
+    "lat": 52.05,
+    "lng": 29.25,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Lida",
+    "lat": 53.8956,
+    "lng": 25.2958,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Orsha",
+    "lat": 54.5092,
+    "lng": 30.4258,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Salihorsk",
+    "lat": 52.8,
+    "lng": 27.5333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Navapolatsk",
+    "lat": 55.5333,
+    "lng": 28.65,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Maladzyechna",
+    "lat": 54.3208,
+    "lng": 26.8572,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Polatsk",
+    "lat": 55.4833,
+    "lng": 28.8,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Zhlobin",
+    "lat": 52.9,
+    "lng": 30.0333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Rechytsa",
+    "lat": 54.3667,
+    "lng": 30.4,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Svyetlahorsk",
+    "lat": 52.6333,
+    "lng": 29.7333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Slutsk",
+    "lat": 53.0333,
+    "lng": 27.5667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Kobryn",
+    "lat": 52.2167,
+    "lng": 24.3667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Slonim",
+    "lat": 53.0833,
+    "lng": 25.3167,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Vawkavysk",
+    "lat": 53.1667,
+    "lng": 24.4667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Kalinkavichy",
+    "lat": 52.125,
+    "lng": 29.3333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Smarhon",
+    "lat": 54.4836,
+    "lng": 26.4,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Rahachow",
+    "lat": 53.1,
+    "lng": 30.05,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Dzyarzhynsk",
+    "lat": 53.6833,
+    "lng": 27.1333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Asipovichy",
+    "lat": 53.2933,
+    "lng": 28.4756,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Horki",
+    "lat": 54.2667,
+    "lng": 30.9833,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Byaroza",
+    "lat": 52.55,
+    "lng": 24.9667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Navahrudak",
+    "lat": 53.5833,
+    "lng": 25.8167,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Vilyeyka",
+    "lat": 54.4972,
+    "lng": 26.9111,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Luninyets",
+    "lat": 52.25,
+    "lng": 26.8,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Krychaw",
+    "lat": 53.7194,
+    "lng": 31.7139,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Horad Smalyavichy",
+    "lat": 54.1,
+    "lng": 28.0667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Ivatsevichy",
+    "lat": 52.7167,
+    "lng": 25.3333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Mar’’ina Horka",
+    "lat": 53.5072,
+    "lng": 28.1522,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Pruzhany",
+    "lat": 52.5567,
+    "lng": 24.4644,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Pastavy",
+    "lat": 55.1167,
+    "lng": 26.8333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Fanipal’",
+    "lat": 53.75,
+    "lng": 27.3333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Dobrush",
+    "lat": 52.4167,
+    "lng": 31.3167,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Hlybokaye",
+    "lat": 55.1333,
+    "lng": 27.6833,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Stowbtsy",
+    "lat": 53.4833,
+    "lng": 26.7333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Zaslawye",
+    "lat": 54.0083,
+    "lng": 27.2847,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Lyepyel",
+    "lat": 54.875,
+    "lng": 28.6944,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Ashmyany",
+    "lat": 54.425,
+    "lng": 25.9375,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Bykhaw",
+    "lat": 53.5167,
+    "lng": 30.25,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Ivanava",
+    "lat": 52.1333,
+    "lng": 25.55,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Nyasvizh",
+    "lat": 53.2167,
+    "lng": 26.6667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Zhytkavichy",
+    "lat": 52.2333,
+    "lng": 27.8667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Lahoysk",
+    "lat": 54.2,
+    "lng": 27.85,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Shchuchyn",
+    "lat": 53.6167,
+    "lng": 24.7333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Astravyets",
+    "lat": 54.6136,
+    "lng": 25.9553,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Klimavichy",
+    "lat": 53.6167,
+    "lng": 31.95,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Kastsyukovichy",
+    "lat": 53.3333,
+    "lng": 32.05,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Shklow",
+    "lat": 54.2236,
+    "lng": 30.2864,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Drahichyn",
+    "lat": 52.1833,
+    "lng": 25.15,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Masty",
+    "lat": 53.417,
+    "lng": 24.55,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Zhabinka",
+    "lat": 52.2006,
+    "lng": 24.0233,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Stolin",
+    "lat": 51.8833,
+    "lng": 26.85,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Hantsavichy",
+    "lat": 52.75,
+    "lng": 26.4333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Khoyniki",
+    "lat": 51.8892,
+    "lng": 29.9644,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Malaryta",
+    "lat": 51.7833,
+    "lng": 24.0833,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Lyelchytsy",
+    "lat": 51.7894,
+    "lng": 28.3214,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Mikashevichy",
+    "lat": 52.2203,
+    "lng": 27.4736,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Novalukoml’",
+    "lat": 54.6569,
+    "lng": 29.15,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Haradok",
+    "lat": 55.4667,
+    "lng": 30,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Byerazino",
+    "lat": 53.8333,
+    "lng": 28.9833,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Lyuban",
+    "lat": 52.7819,
+    "lng": 28.0525,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Klyetsk",
+    "lat": 53.0636,
+    "lng": 26.6372,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Byelaazyorsk",
+    "lat": 52.45,
+    "lng": 25.1667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Staryya Darohi",
+    "lat": 53.0394,
+    "lng": 28.265,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Uzda",
+    "lat": 53.4661,
+    "lng": 27.2244,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Lyakhavichy",
+    "lat": 53.0333,
+    "lng": 26.2667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Brestskaya Voblasts’"
+  },
+  {
+    "city": "Machulishchy",
+    "lat": 53.7814,
+    "lng": 27.5958,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Chervyen",
+    "lat": 53.7078,
+    "lng": 28.4322,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Pyetrykaw",
+    "lat": 52.1333,
+    "lng": 28.5,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Baran",
+    "lat": 54.4833,
+    "lng": 30.3333,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Mstsislaw",
+    "lat": 54.0167,
+    "lng": 31.7167,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Valozhyn",
+    "lat": 54.0833,
+    "lng": 26.5167,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Kapyl",
+    "lat": 53.15,
+    "lng": 27.0917,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Minskaya Voblasts’"
+  },
+  {
+    "city": "Chavusy",
+    "lat": 53.8075,
+    "lng": 30.9714,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Skidal’",
+    "lat": 53.5833,
+    "lng": 24.25,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Byalynichy",
+    "lat": 53.9956,
+    "lng": 29.7094,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Mahilyowskaya Voblasts’"
+  },
+  {
+    "city": "Talachyn",
+    "lat": 54.4167,
+    "lng": 29.7,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Byarozawka",
+    "lat": 53.7167,
+    "lng": 25.5,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Hrodzyenskaya Voblasts’"
+  },
+  {
+    "city": "Braslaw",
+    "lat": 55.6391,
+    "lng": 27.0318,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Vitsyebskaya Voblasts’"
+  },
+  {
+    "city": "Chachersk",
+    "lat": 52.9161,
+    "lng": 30.9161,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Yelsk",
+    "lat": 51.8167,
+    "lng": 29.15,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Vyetka",
+    "lat": 52.5667,
+    "lng": 31.1833,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  },
+  {
+    "city": "Buda-Kashalyova",
+    "lat": 52.7167,
+    "lng": 30.5667,
+    "country": "Belarus",
+    "iso2": "BY",
+    "name": "Homyel’skaya Voblasts’"
+  }
+]

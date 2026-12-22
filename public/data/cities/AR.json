@@ -1,0 +1,4018 @@
+[
+  {
+    "city": "Buenos Aires",
+    "lat": -34.6036,
+    "lng": -58.3814,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires, Ciudad Autónoma de"
+  },
+  {
+    "city": "Córdoba",
+    "lat": -31.4167,
+    "lng": -64.1833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Rosario",
+    "lat": -32.9575,
+    "lng": -60.6394,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Santiago del Estero",
+    "lat": -27.7833,
+    "lng": -64.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "La Plata",
+    "lat": -34.9211,
+    "lng": -57.9544,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Mar del Plata",
+    "lat": -38,
+    "lng": -57.55,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Miguel de Tucumán",
+    "lat": -26.8167,
+    "lng": -65.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Salta",
+    "lat": -24.7833,
+    "lng": -65.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "San Juan",
+    "lat": -31.5342,
+    "lng": -68.5261,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Lanús",
+    "lat": -34.7,
+    "lng": -58.4,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Santa Fe",
+    "lat": -31.6333,
+    "lng": -60.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Corrientes",
+    "lat": -27.4833,
+    "lng": -58.8167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "San Salvador de Jujuy",
+    "lat": -24.1833,
+    "lng": -65.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Bahía Blanca",
+    "lat": -38.7167,
+    "lng": -62.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Resistencia",
+    "lat": -27.4514,
+    "lng": -58.9867,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Neuquén",
+    "lat": -38.9525,
+    "lng": -68.0642,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Posadas",
+    "lat": -27.3667,
+    "lng": -55.9,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Paraná",
+    "lat": -31.7331,
+    "lng": -60.5297,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Quilmes",
+    "lat": -34.7167,
+    "lng": -58.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Merlo",
+    "lat": -34.6653,
+    "lng": -58.7275,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "González Catán",
+    "lat": -34.7667,
+    "lng": -58.6167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Formosa",
+    "lat": -26.1833,
+    "lng": -58.1833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Formosa"
+  },
+  {
+    "city": "Banfield",
+    "lat": -34.75,
+    "lng": -58.3833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "José C. Paz",
+    "lat": -34.5167,
+    "lng": -58.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Rafael",
+    "lat": -34.6,
+    "lng": -68.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Comodoro Rivadavia",
+    "lat": -45.8647,
+    "lng": -67.4808,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Río Cuarto",
+    "lat": -33.1333,
+    "lng": -64.35,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Concordia",
+    "lat": -31.4,
+    "lng": -58.0333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": -32.75,
+    "lng": -60.7333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Godoy Cruz",
+    "lat": -32.9167,
+    "lng": -68.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Isidro Casanova",
+    "lat": -34.7,
+    "lng": -58.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Las Heras",
+    "lat": -32.85,
+    "lng": -68.8167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "La Rioja",
+    "lat": -29.4125,
+    "lng": -66.8542,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Berazategui",
+    "lat": -34.7167,
+    "lng": -58.25,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Hurlingham",
+    "lat": -34.6,
+    "lng": -58.6333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Luis",
+    "lat": -33.3,
+    "lng": -66.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Luis"
+  },
+  {
+    "city": "San Fernando",
+    "lat": -34.45,
+    "lng": -58.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "José María Ezeiza",
+    "lat": -34.8333,
+    "lng": -58.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Nicolás de los Arroyos",
+    "lat": -33.3333,
+    "lng": -60.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Catamarca",
+    "lat": -28.4667,
+    "lng": -65.7833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Catamarca"
+  },
+  {
+    "city": "San Miguel",
+    "lat": -34.5333,
+    "lng": -58.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Rafael Castillo",
+    "lat": -34.7167,
+    "lng": -58.6167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Florencio Varela",
+    "lat": -34.8167,
+    "lng": -58.2833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Justo",
+    "lat": -34.6833,
+    "lng": -58.55,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Mercedes",
+    "lat": -33.6667,
+    "lng": -65.4667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Luis"
+  },
+  {
+    "city": "Ituzaingó",
+    "lat": -34.6667,
+    "lng": -58.6667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Temperley",
+    "lat": -34.7667,
+    "lng": -58.3833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Ramos Mejía",
+    "lat": -34.65,
+    "lng": -58.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Puerto Madryn",
+    "lat": -42.7667,
+    "lng": -65.05,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Mendoza",
+    "lat": -32.8897,
+    "lng": -68.8444,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "San Carlos de Bariloche",
+    "lat": -41.15,
+    "lng": -71.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Lomas de Zamora",
+    "lat": -34.7667,
+    "lng": -58.4,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Bernal",
+    "lat": -34.7,
+    "lng": -58.2833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Esteban Echeverría",
+    "lat": -34.8167,
+    "lng": -58.4667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Gualeguaychú",
+    "lat": -33.0167,
+    "lng": -58.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Zárate",
+    "lat": -34.0833,
+    "lng": -59.0333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Castelar",
+    "lat": -34.6667,
+    "lng": -58.6667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Krause",
+    "lat": -31.5833,
+    "lng": -68.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Luján",
+    "lat": -34.5667,
+    "lng": -59.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Maipú",
+    "lat": -32.9667,
+    "lng": -68.75,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "La Banda",
+    "lat": -27.7333,
+    "lng": -64.25,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "Cipolletti",
+    "lat": -38.9333,
+    "lng": -67.9833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Pergamino",
+    "lat": -33.8833,
+    "lng": -60.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Santa Rosa",
+    "lat": -36.6167,
+    "lng": -64.2833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Pampa"
+  },
+  {
+    "city": "Presidencia Roque Sáenz Peña",
+    "lat": -26.7833,
+    "lng": -60.45,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Concepción del Uruguay",
+    "lat": -32.4833,
+    "lng": -58.2333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Libertad",
+    "lat": -34.6833,
+    "lng": -58.6833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Morón",
+    "lat": -34.65,
+    "lng": -58.6167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Burzaco",
+    "lat": -34.8167,
+    "lng": -58.3667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Río Grande",
+    "lat": -53.7833,
+    "lng": -67.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+  },
+  {
+    "city": "Trelew",
+    "lat": -43.25,
+    "lng": -65.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Río Gallegos",
+    "lat": -51.6233,
+    "lng": -69.2161,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Caseros",
+    "lat": -34.6106,
+    "lng": -58.5625,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Luzuriaga",
+    "lat": -34.6667,
+    "lng": -58.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Ciudad General Belgrano",
+    "lat": -34.7167,
+    "lng": -58.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Rafaela",
+    "lat": -31.2667,
+    "lng": -61.4833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "San Francisco Solano",
+    "lat": -34.7667,
+    "lng": -58.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Necochea",
+    "lat": -38.55,
+    "lng": -58.7333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Olavarría",
+    "lat": -36.9,
+    "lng": -60.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa María",
+    "lat": -32.4103,
+    "lng": -63.2314,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Berisso",
+    "lat": -34.8728,
+    "lng": -57.8858,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Chimbas",
+    "lat": -31.5,
+    "lng": -68.5319,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Campana",
+    "lat": -34.1667,
+    "lng": -58.9167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Junín",
+    "lat": -34.5833,
+    "lng": -60.95,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Rodríguez",
+    "lat": -34.6167,
+    "lng": -58.95,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Grand Bourg",
+    "lat": -34.4833,
+    "lng": -58.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Monte Chingolo",
+    "lat": -34.7333,
+    "lng": -58.35,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Venado Tuerto",
+    "lat": -33.75,
+    "lng": -61.9667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Ushuaia",
+    "lat": -54.8019,
+    "lng": -68.3031,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+  },
+  {
+    "city": "Rivadavia",
+    "lat": -31.5303,
+    "lng": -68.5947,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Rivadavia",
+    "lat": -33.1833,
+    "lng": -68.4667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Puerto Iguazú",
+    "lat": -25.6,
+    "lng": -54.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Remedios de Escalada",
+    "lat": -34.7167,
+    "lng": -58.4,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Pilar",
+    "lat": -34.45,
+    "lng": -58.9167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Gobernador Gálvez",
+    "lat": -33.0256,
+    "lng": -60.6336,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Ezpeleta",
+    "lat": -34.7517,
+    "lng": -58.2344,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Martín",
+    "lat": -33.0806,
+    "lng": -68.4706,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Villa Celina",
+    "lat": -34.7167,
+    "lng": -58.4833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires, Ciudad Autónoma de"
+  },
+  {
+    "city": "San Ramón de la Nueva Orán",
+    "lat": -23.1333,
+    "lng": -64.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "San Pedro",
+    "lat": -33.6792,
+    "lng": -59.6669,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Carlos Paz",
+    "lat": -31.4,
+    "lng": -64.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "La Paz",
+    "lat": -30.75,
+    "lng": -59.65,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Reconquista",
+    "lat": -29.2333,
+    "lng": -59.9333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Ciudadela",
+    "lat": -34.6333,
+    "lng": -58.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Luján de Cuyo",
+    "lat": -32.998,
+    "lng": -68.873,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Goya",
+    "lat": -29.1333,
+    "lng": -59.25,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Bella Vista",
+    "lat": -34.5333,
+    "lng": -58.6667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Lomas del Mirador",
+    "lat": -34.6667,
+    "lng": -58.5297,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Oberá",
+    "lat": -27.4833,
+    "lng": -55.1333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Wilde",
+    "lat": -34.7,
+    "lng": -58.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Martínez",
+    "lat": -34.4833,
+    "lng": -58.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Santo Tomé",
+    "lat": -31.6667,
+    "lng": -60.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Don Torcuato",
+    "lat": -34.5,
+    "lng": -58.6167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Tigre",
+    "lat": -34.5,
+    "lng": -58.6167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Gerli",
+    "lat": -34.6833,
+    "lng": -58.3667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Pirané",
+    "lat": -25.7328,
+    "lng": -59.11,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Formosa"
+  },
+  {
+    "city": "Ensenada Berisso",
+    "lat": -34.8667,
+    "lng": -57.9,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Mercedes",
+    "lat": -34.65,
+    "lng": -59.4333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Banda del Río Salí",
+    "lat": -26.85,
+    "lng": -65.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Tartagal",
+    "lat": -22.5,
+    "lng": -63.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Tres Arroyos",
+    "lat": -38.3667,
+    "lng": -60.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Domínico",
+    "lat": -34.6917,
+    "lng": -58.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Francisco",
+    "lat": -31.4356,
+    "lng": -62.0714,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Los Polvorines",
+    "lat": -34.5,
+    "lng": -58.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Sarandí",
+    "lat": -34.6833,
+    "lng": -58.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Viedma",
+    "lat": -40.8,
+    "lng": -63,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Garín",
+    "lat": -34.4167,
+    "lng": -58.75,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "El Palomar",
+    "lat": -34.6167,
+    "lng": -58.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Beccar",
+    "lat": -34.4667,
+    "lng": -58.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Pedro",
+    "lat": -24.2196,
+    "lng": -64.87,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Punta Alta",
+    "lat": -38.88,
+    "lng": -62.075,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Chivilcoy",
+    "lat": -34.9,
+    "lng": -60.0167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Glew",
+    "lat": -34.8833,
+    "lng": -58.3833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Pico",
+    "lat": -35.6667,
+    "lng": -63.7333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Pampa"
+  },
+  {
+    "city": "Eldorado",
+    "lat": -26.4,
+    "lng": -54.6333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Rafael Calzada",
+    "lat": -34.7833,
+    "lng": -58.3667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Azul",
+    "lat": -36.7833,
+    "lng": -59.85,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Barranqueras",
+    "lat": -27.4833,
+    "lng": -58.9333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Belén de Escobar",
+    "lat": -34.3333,
+    "lng": -58.8167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Ensenada",
+    "lat": -34.8644,
+    "lng": -57.9103,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Mariano Acosta",
+    "lat": -34.7167,
+    "lng": -58.7833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Guernica",
+    "lat": -34.9167,
+    "lng": -58.3833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Plottier",
+    "lat": -38.95,
+    "lng": -68.2333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Caleta Olivia",
+    "lat": -46.4333,
+    "lng": -67.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "El Talar de Pacheco",
+    "lat": -34.4719,
+    "lng": -58.655,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Palpalá",
+    "lat": -24.25,
+    "lng": -65.1167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Yerba Buena",
+    "lat": -26.8167,
+    "lng": -65.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Concepción",
+    "lat": -27.3333,
+    "lng": -65.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Villaguay",
+    "lat": -31.85,
+    "lng": -59.0167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Perico",
+    "lat": -24.3833,
+    "lng": -65.1167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Tunuyán",
+    "lat": -33.5667,
+    "lng": -69.0167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Centenario",
+    "lat": -38.8,
+    "lng": -68.1333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Florida",
+    "lat": -34.5167,
+    "lng": -58.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Alta Gracia",
+    "lat": -31.6667,
+    "lng": -64.4333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "La Reja",
+    "lat": -34.6394,
+    "lng": -58.8283,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Cosquín",
+    "lat": -31.2436,
+    "lng": -64.4653,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": -28.1381,
+    "lng": -58.7681,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Longchamps",
+    "lat": -34.85,
+    "lng": -58.3833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Catriel",
+    "lat": -37.8667,
+    "lng": -67.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Villa Constitución",
+    "lat": -33.2333,
+    "lng": -60.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "General Martín Miguel de Güemes",
+    "lat": -24.6667,
+    "lng": -65.05,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Clorinda",
+    "lat": -25.2833,
+    "lng": -57.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Formosa"
+  },
+  {
+    "city": "San Justo",
+    "lat": -30.7833,
+    "lng": -60.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Libertador General San Martín",
+    "lat": -23.8,
+    "lng": -64.7833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Río Tercero",
+    "lat": -32.1833,
+    "lng": -64.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Trenque Lauquen",
+    "lat": -35.9667,
+    "lng": -62.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Chajarí",
+    "lat": -30.7667,
+    "lng": -57.9833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "La Calera",
+    "lat": -31.3439,
+    "lng": -64.3353,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Pinamar",
+    "lat": -37.1,
+    "lng": -56.85,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Balcarce",
+    "lat": -37.8456,
+    "lng": -58.2578,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Vicente",
+    "lat": -35.0167,
+    "lng": -58.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Isidro",
+    "lat": -34.4739,
+    "lng": -58.525,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Pacheco",
+    "lat": -34.45,
+    "lng": -58.65,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Paso de los Libres",
+    "lat": -29.7167,
+    "lng": -57.0833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Dock Sur",
+    "lat": -34.6417,
+    "lng": -58.3478,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Gualeguay",
+    "lat": -33.15,
+    "lng": -59.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Coronel Suárez",
+    "lat": -37.4667,
+    "lng": -61.9333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Esperanza",
+    "lat": -31.4427,
+    "lng": -60.9257,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Tolosa",
+    "lat": -34.8942,
+    "lng": -57.9647,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Llavallol",
+    "lat": -34.7667,
+    "lng": -58.3833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Ángela",
+    "lat": -27.5833,
+    "lng": -60.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Tortuguitas",
+    "lat": -34.475,
+    "lng": -58.7556,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Claypole",
+    "lat": -34.8,
+    "lng": -58.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Alsina",
+    "lat": -34.6667,
+    "lng": -58.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "José Mármol",
+    "lat": -34.7833,
+    "lng": -58.3667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Apóstoles",
+    "lat": -27.9167,
+    "lng": -55.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Zapala",
+    "lat": -38.9,
+    "lng": -70.0667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Cutral-Có",
+    "lat": -38.9333,
+    "lng": -69.2333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Tafí Viejo",
+    "lat": -26.7333,
+    "lng": -65.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Virreyes",
+    "lat": -34.45,
+    "lng": -58.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Marcos Paz",
+    "lat": -34.7667,
+    "lng": -58.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Ingeniero Pablo Nogués",
+    "lat": -34.4667,
+    "lng": -58.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Chacabuco",
+    "lat": -34.6333,
+    "lng": -60.4667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Funes",
+    "lat": -32.9167,
+    "lng": -60.8167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Aristóbulo del Valle",
+    "lat": -27.1167,
+    "lng": -54.9167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "San Antonio de Padua",
+    "lat": -34.6667,
+    "lng": -58.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Haedo",
+    "lat": -34.65,
+    "lng": -58.6,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Granadero Baigorria",
+    "lat": -32.85,
+    "lng": -60.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "San Martín de los Andes",
+    "lat": -40.1667,
+    "lng": -71.35,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Esquel",
+    "lat": -42.9,
+    "lng": -71.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Nueve de Julio",
+    "lat": -35.45,
+    "lng": -60.8833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Munro",
+    "lat": -34.5333,
+    "lng": -58.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Veinticinco de Mayo",
+    "lat": -35.4167,
+    "lng": -60.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Adelina",
+    "lat": -34.5167,
+    "lng": -58.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Ballester",
+    "lat": -34.5167,
+    "lng": -58.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Villegas",
+    "lat": -35.0333,
+    "lng": -63.0167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Casilda",
+    "lat": -33.05,
+    "lng": -61.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Curuzú Cuatiá",
+    "lat": -29.7833,
+    "lng": -58.0833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Bell Ville",
+    "lat": -32.6333,
+    "lng": -62.6833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Chilecito",
+    "lat": -29.1667,
+    "lng": -67.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Chascomús",
+    "lat": -35.575,
+    "lng": -58.0089,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Mercedes",
+    "lat": -29.2,
+    "lng": -58.0833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Bragado",
+    "lat": -35.1167,
+    "lng": -60.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "City Bell",
+    "lat": -34.85,
+    "lng": -58.05,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Arrecifes",
+    "lat": -34.0667,
+    "lng": -60.1167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Termas de Río Hondo",
+    "lat": -27.4833,
+    "lng": -64.8667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "Cañada de Gómez",
+    "lat": -32.8167,
+    "lng": -61.4,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Aguilares",
+    "lat": -27.4333,
+    "lng": -65.6167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Quitilipi",
+    "lat": -26.8667,
+    "lng": -60.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Fontana",
+    "lat": -27.4167,
+    "lng": -59.0333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Cañuelas",
+    "lat": -35.0333,
+    "lng": -58.7333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Avellaneda",
+    "lat": -34.6625,
+    "lng": -58.3678,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Allen",
+    "lat": -38.9667,
+    "lng": -67.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "General José de San Martín",
+    "lat": -26.5375,
+    "lng": -59.3417,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Jesús María",
+    "lat": -30.9833,
+    "lng": -64.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Pehuajó",
+    "lat": -35.8,
+    "lng": -61.9,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Lobos",
+    "lat": -35.1833,
+    "lng": -59.0833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Pichanal",
+    "lat": -23.3167,
+    "lng": -64.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Cruz del Eje",
+    "lat": -30.7333,
+    "lng": -64.8,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Gobernador Virasora",
+    "lat": -28.05,
+    "lng": -56.0333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Victoria",
+    "lat": -32.6167,
+    "lng": -60.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Miramar",
+    "lat": -38.2667,
+    "lng": -57.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Regina",
+    "lat": -39.1,
+    "lng": -67.0667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Brandsen",
+    "lat": -35.1667,
+    "lng": -58.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Alvear",
+    "lat": -34.9667,
+    "lng": -67.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Villa Dolores",
+    "lat": -31.9333,
+    "lng": -65.2,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Villa Gesell",
+    "lat": -37.25,
+    "lng": -56.9833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Capitán Bermúdez",
+    "lat": -32.8167,
+    "lng": -60.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Bella Vista",
+    "lat": -28.4667,
+    "lng": -59.05,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Garupá",
+    "lat": -27.4833,
+    "lng": -55.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Baradero",
+    "lat": -33.8,
+    "lng": -59.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General San Martín",
+    "lat": -34.5667,
+    "lng": -58.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Adrogue",
+    "lat": -34.8,
+    "lng": -58.3833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Caucete",
+    "lat": -31.65,
+    "lng": -68.2833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Lincoln",
+    "lat": -34.85,
+    "lng": -61.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Malargüe",
+    "lat": -35.475,
+    "lng": -69.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Cinco Saltos",
+    "lat": -38.8167,
+    "lng": -68.0667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Castelli",
+    "lat": -25.95,
+    "lng": -60.6167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Marcos Juárez",
+    "lat": -32.7,
+    "lng": -62.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Santa María",
+    "lat": -26.6833,
+    "lng": -66.0333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Catamarca"
+  },
+  {
+    "city": "San Antonio de Areco",
+    "lat": -34.25,
+    "lng": -59.4667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Las Flores",
+    "lat": -36.0139,
+    "lng": -59.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Frías",
+    "lat": -28.6333,
+    "lng": -65.1333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "San Andrés de Giles",
+    "lat": -34.4333,
+    "lng": -59.4333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Charata",
+    "lat": -27.2167,
+    "lng": -61.2,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Pérez",
+    "lat": -33,
+    "lng": -60.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Muñiz",
+    "lat": -34.5333,
+    "lng": -58.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Rosario de la Frontera",
+    "lat": -25.8,
+    "lng": -64.9667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Dolores",
+    "lat": -36.3167,
+    "lng": -57.6667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Firmat",
+    "lat": -33.45,
+    "lng": -61.4833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Jardín América",
+    "lat": -27.05,
+    "lng": -55.2333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Mar de Ajó",
+    "lat": -36.7203,
+    "lng": -56.6878,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Leandro N. Alem",
+    "lat": -27.6,
+    "lng": -55.3333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Candelaria",
+    "lat": -27.4594,
+    "lng": -55.7453,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Tres Isletas",
+    "lat": -26.35,
+    "lng": -60.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Rawson",
+    "lat": -43.3,
+    "lng": -65.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Vicente López",
+    "lat": -34.5333,
+    "lng": -58.475,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Embarcación",
+    "lat": -23.2167,
+    "lng": -64.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Tapiales",
+    "lat": -34.7058,
+    "lng": -58.5047,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Monte Caseros",
+    "lat": -30.25,
+    "lng": -57.65,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Avellaneda",
+    "lat": -29.1175,
+    "lng": -59.6583,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Santo Tomé",
+    "lat": -28.55,
+    "lng": -56.05,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Añatuya",
+    "lat": -28.4667,
+    "lng": -62.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "Monteros",
+    "lat": -27.1667,
+    "lng": -65.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Colón",
+    "lat": -33.8833,
+    "lng": -61.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Colón",
+    "lat": -32.2167,
+    "lng": -58.1333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Manuel B. Gonnet",
+    "lat": -34.85,
+    "lng": -58.0167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Las Breñas",
+    "lat": -27.0667,
+    "lng": -61.0667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Famaillá",
+    "lat": -27.05,
+    "lng": -65.4,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "El Calafate",
+    "lat": -50.3378,
+    "lng": -72.26,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Nogoyá",
+    "lat": -32.4,
+    "lng": -59.8,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "General Viamonte",
+    "lat": -35,
+    "lng": -61.0333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Melchor Romero",
+    "lat": -34.9492,
+    "lng": -58.0472,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Martín",
+    "lat": -31.4397,
+    "lng": -68.5206,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Machagai",
+    "lat": -26.9167,
+    "lng": -60.0333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Rosario de Lerma",
+    "lat": -24.9833,
+    "lng": -65.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Deán Funes",
+    "lat": -30.4333,
+    "lng": -64.35,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Alejandro Korn",
+    "lat": -34.9667,
+    "lng": -58.3667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Carlos Casares",
+    "lat": -35.6167,
+    "lng": -61.3667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Isidro de Lules",
+    "lat": -26.9333,
+    "lng": -65.35,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Joaquín V. González",
+    "lat": -25.0833,
+    "lng": -64.1833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "San José de Jáchal",
+    "lat": -30.2333,
+    "lng": -68.75,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Pico Truncado",
+    "lat": -46.795,
+    "lng": -67.955,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Don Bosco",
+    "lat": -34.7,
+    "lng": -58.2833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Belgrano",
+    "lat": -35.7667,
+    "lng": -58.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Profesor Salvador Mazza",
+    "lat": -22.05,
+    "lng": -63.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Arroyo Seco",
+    "lat": -33.1667,
+    "lng": -60.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Santa Elena",
+    "lat": -30.95,
+    "lng": -59.8,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Sunchales",
+    "lat": -30.9333,
+    "lng": -61.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Laboulaye",
+    "lat": -34.1167,
+    "lng": -63.4,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Carmen de Patagones",
+    "lat": -40.7833,
+    "lng": -62.9667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Gálvez",
+    "lat": -32.0333,
+    "lng": -61.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Matheu",
+    "lat": -34.3667,
+    "lng": -58.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Saavedra",
+    "lat": -37.7833,
+    "lng": -62.35,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Río Segundo",
+    "lat": -31.6501,
+    "lng": -63.9116,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Villa Elisa",
+    "lat": -34.8533,
+    "lng": -58.0792,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Arroyito",
+    "lat": -31.4167,
+    "lng": -63.05,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Ituzaingó",
+    "lat": -27.6,
+    "lng": -56.6667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Crespo",
+    "lat": -32.0333,
+    "lng": -60.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "San Jorge",
+    "lat": -31.8961,
+    "lng": -61.8597,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Vera",
+    "lat": -29.4667,
+    "lng": -60.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Diamante",
+    "lat": -32.0667,
+    "lng": -60.65,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Billinghurst",
+    "lat": -34.5667,
+    "lng": -58.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Martín Coronado",
+    "lat": -34.6,
+    "lng": -58.55,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Ocampo",
+    "lat": -28.4833,
+    "lng": -59.35,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Santa Rosa de Calamuchita",
+    "lat": -32.0667,
+    "lng": -64.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "El Bolsón",
+    "lat": -41.9667,
+    "lng": -71.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Rufino",
+    "lat": -34.2619,
+    "lng": -62.7114,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Carlos Spegazzini",
+    "lat": -34.8833,
+    "lng": -58.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Nueva",
+    "lat": -32.4331,
+    "lng": -63.2475,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Junín de los Andes",
+    "lat": -39.9167,
+    "lng": -71.0667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Unquillo",
+    "lat": -31.2333,
+    "lng": -64.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Saladas",
+    "lat": -28.25,
+    "lng": -58.6167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Monte Cristo",
+    "lat": -31.3431,
+    "lng": -63.9444,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Aldo Bonzi",
+    "lat": -34.7083,
+    "lng": -58.5181,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Coronda",
+    "lat": -31.9667,
+    "lng": -60.9167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "General Juan Madariaga",
+    "lat": -37.0167,
+    "lng": -57.1333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Las Heras",
+    "lat": -34.9333,
+    "lng": -58.95,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Deheza",
+    "lat": -32.7564,
+    "lng": -63.7889,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Las Heras",
+    "lat": -46.55,
+    "lng": -68.95,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Cerrillos",
+    "lat": -24.9,
+    "lng": -65.4833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Puerto Rico",
+    "lat": -26.8,
+    "lng": -55.0167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Villa Sarmiento",
+    "lat": -34.6333,
+    "lng": -58.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Ayacucho",
+    "lat": -37.1333,
+    "lng": -58.4667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Carcarañá",
+    "lat": -32.85,
+    "lng": -61.15,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Morteros",
+    "lat": -30.7,
+    "lng": -62,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "La Quiaca",
+    "lat": -22.1042,
+    "lng": -65.5972,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Daireaux",
+    "lat": -36.6,
+    "lng": -61.75,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Federación",
+    "lat": -30.9833,
+    "lng": -57.9167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Puan",
+    "lat": -37.55,
+    "lng": -62.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Arenales",
+    "lat": -34.2833,
+    "lng": -61.2833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa San José",
+    "lat": -32.2,
+    "lng": -58.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "La Falda",
+    "lat": -31.0833,
+    "lng": -64.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "San Antonio Oeste",
+    "lat": -40.7333,
+    "lng": -64.95,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Carhué",
+    "lat": -37.1796,
+    "lng": -62.7601,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Federal",
+    "lat": -30.95,
+    "lng": -58.8,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Capitán Sarmiento",
+    "lat": -34.1667,
+    "lng": -59.7833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Plaza Huincul",
+    "lat": -38.9338,
+    "lng": -69.1987,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "La Lucila",
+    "lat": -34.4833,
+    "lng": -58.4833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Santa Rosa",
+    "lat": -33.25,
+    "lng": -68.15,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "General Pinedo",
+    "lat": -27.3167,
+    "lng": -61.2833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Chos Malal",
+    "lat": -37.3833,
+    "lng": -70.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Wanda",
+    "lat": -25.9667,
+    "lng": -54.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "Villa del Rosario",
+    "lat": -31.5833,
+    "lng": -63.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "San Luis del Palmar",
+    "lat": -27.5167,
+    "lng": -58.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Villa Paranacito",
+    "lat": -33.7,
+    "lng": -58.6833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Fray Luis A. Beltrán",
+    "lat": -32.7833,
+    "lng": -60.7333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Bella Vista",
+    "lat": -27.0333,
+    "lng": -65.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Villa Ojo de Agua",
+    "lat": -29.5167,
+    "lng": -63.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "Pilar",
+    "lat": -31.6833,
+    "lng": -63.9,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Tostado",
+    "lat": -29.2333,
+    "lng": -61.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Ceres",
+    "lat": -29.8667,
+    "lng": -61.95,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Rauch",
+    "lat": -36.7667,
+    "lng": -59.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "General Cabrera",
+    "lat": -32.7994,
+    "lng": -63.8683,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "San Cristóbal",
+    "lat": -30.3167,
+    "lng": -61.2333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Benito Juárez",
+    "lat": -37.6667,
+    "lng": -59.7833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa La Angostura",
+    "lat": -40.7625,
+    "lng": -71.6463,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Puerto Deseado",
+    "lat": -47.75,
+    "lng": -65.9167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Roldán",
+    "lat": -32.9011,
+    "lng": -60.9072,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Andalgalá",
+    "lat": -27.6,
+    "lng": -66.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Catamarca"
+  },
+  {
+    "city": "Pigüé",
+    "lat": -37.6167,
+    "lng": -62.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San Javier",
+    "lat": -30.5833,
+    "lng": -59.95,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Puerto San Martín",
+    "lat": -32.7167,
+    "lng": -60.7333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Oncativo",
+    "lat": -31.9167,
+    "lng": -63.6667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "General Enrique Mosconi",
+    "lat": -22.6,
+    "lng": -63.8167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Las Rosas",
+    "lat": -32.4833,
+    "lng": -61.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Chamical",
+    "lat": -30.3667,
+    "lng": -66.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Adolfo Gonzáles Chaves",
+    "lat": -38.0333,
+    "lng": -60.0833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Acasusso",
+    "lat": -34.4667,
+    "lng": -58.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Rosario del Tala",
+    "lat": -32.3,
+    "lng": -59.1333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "San Salvador",
+    "lat": -31.6167,
+    "lng": -58.5,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "General Acha",
+    "lat": -37.3833,
+    "lng": -64.6,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Pampa"
+  },
+  {
+    "city": "Monte Quemado",
+    "lat": -25.8036,
+    "lng": -62.8303,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "La Carlota",
+    "lat": -33.4333,
+    "lng": -63.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Ingeniero Maschwitz",
+    "lat": -34.3667,
+    "lng": -58.75,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Las Lomitas",
+    "lat": -24.7072,
+    "lng": -60.5944,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Formosa"
+  },
+  {
+    "city": "Las Parejas",
+    "lat": -32.6833,
+    "lng": -61.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Laguna Paiva",
+    "lat": -31.3039,
+    "lng": -60.6589,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Villa Unión",
+    "lat": -29.3,
+    "lng": -68.2,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Belén",
+    "lat": -27.65,
+    "lng": -67.0333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Catamarca"
+  },
+  {
+    "city": "Presidencia de la Plaza",
+    "lat": -26.9833,
+    "lng": -59.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Lobería",
+    "lat": -38.1333,
+    "lng": -58.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Malvinas Argentinas",
+    "lat": -31.3697,
+    "lng": -64.0531,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Justo Daract",
+    "lat": -33.8667,
+    "lng": -65.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Luis"
+  },
+  {
+    "city": "Ibicuy",
+    "lat": -33.7333,
+    "lng": -59.1833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Villa Berthet",
+    "lat": -27.2667,
+    "lng": -60.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Carmen de Areco",
+    "lat": -34.3858,
+    "lng": -59.8294,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Recreo",
+    "lat": -29.2667,
+    "lng": -65.0667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Catamarca"
+  },
+  {
+    "city": "Cafayate",
+    "lat": -26.0833,
+    "lng": -65.9667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Tornquist",
+    "lat": -38.1,
+    "lng": -62.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Río Colorado",
+    "lat": -38.9908,
+    "lng": -64.0958,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Pampa"
+  },
+  {
+    "city": "Oliva",
+    "lat": -32.0333,
+    "lng": -63.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Villa General Belgrano",
+    "lat": -31.9667,
+    "lng": -64.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Santa Lucía",
+    "lat": -28.9833,
+    "lng": -59.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Navarro",
+    "lat": -35.0167,
+    "lng": -59.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Coronel Dorrego",
+    "lat": -38.7,
+    "lng": -61.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Tinogasta",
+    "lat": -28.0667,
+    "lng": -67.5667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Catamarca"
+  },
+  {
+    "city": "Ramallo",
+    "lat": -33.3167,
+    "lng": -60.2,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Humahuaca",
+    "lat": -23.2,
+    "lng": -65.35,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Senillosa",
+    "lat": -39.01,
+    "lng": -68.43,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Hernando",
+    "lat": -32.4167,
+    "lng": -63.7333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Capilla del Monte",
+    "lat": -30.85,
+    "lng": -64.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Armstrong",
+    "lat": -32.7833,
+    "lng": -61.6,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "San Bernardo",
+    "lat": -27.2667,
+    "lng": -60.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "El Trébol",
+    "lat": -32.1833,
+    "lng": -61.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "San Carlos Centro",
+    "lat": -31.7333,
+    "lng": -61.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Quimilí",
+    "lat": -27.6333,
+    "lng": -62.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "Roque Pérez",
+    "lat": -35.4167,
+    "lng": -59.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Bernardo de Irigoyen",
+    "lat": -26.25,
+    "lng": -53.9833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Misiones"
+  },
+  {
+    "city": "San Roque",
+    "lat": -28.5667,
+    "lng": -58.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Santa Rosa de Río Primero",
+    "lat": -31.15,
+    "lng": -63.3833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Sarmiento",
+    "lat": -45.6,
+    "lng": -69.0833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Villa Nougues",
+    "lat": -26.8578,
+    "lng": -65.3756,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Campo Largo",
+    "lat": -26.8,
+    "lng": -60.8333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Frontera",
+    "lat": -31.4278,
+    "lng": -62.0619,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Ingeniero White",
+    "lat": -38.7667,
+    "lng": -62.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Corzuela",
+    "lat": -26.9333,
+    "lng": -60.9667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Corral de Bustos",
+    "lat": -33.2833,
+    "lng": -62.2,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Leones",
+    "lat": -32.6589,
+    "lng": -62.2967,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Ranchos",
+    "lat": -35.5333,
+    "lng": -58.2833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "San José de Feliciano",
+    "lat": -30.3833,
+    "lng": -58.75,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Villa Elisa",
+    "lat": -32.1667,
+    "lng": -58.4,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Batán",
+    "lat": -38.0078,
+    "lng": -57.7097,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Choele Choel",
+    "lat": -39.2667,
+    "lng": -65.6833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "La Leonesa",
+    "lat": -27.05,
+    "lng": -58.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Brinkmann",
+    "lat": -30.8669,
+    "lng": -62.0336,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Kaiken",
+    "lat": -54.5062,
+    "lng": -67.1905,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+  },
+  {
+    "city": "Alcorta",
+    "lat": -33.5333,
+    "lng": -61.1167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Ciudad de Loreto",
+    "lat": -28.3,
+    "lng": -64.2,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santiago del Estero"
+  },
+  {
+    "city": "General Alvear",
+    "lat": -36.0333,
+    "lng": -60.0167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Puerto Tirol",
+    "lat": -27.3667,
+    "lng": -59.0667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Basavilbaso",
+    "lat": -32.3667,
+    "lng": -58.8833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Embalse",
+    "lat": -32.1833,
+    "lng": -64.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Henderson",
+    "lat": -36.2833,
+    "lng": -61.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "La Paz",
+    "lat": -33.4667,
+    "lng": -67.55,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Santa María",
+    "lat": -31.2611,
+    "lng": -64.4639,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Pedro Luro",
+    "lat": -39.5,
+    "lng": -62.6833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Villa Cañás",
+    "lat": -34,
+    "lng": -61.6,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Huinca Renancó",
+    "lat": -34.84,
+    "lng": -64.3753,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Abra Pampa",
+    "lat": -22.7167,
+    "lng": -65.7,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Punta Indio",
+    "lat": -35.2667,
+    "lng": -57.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Magdalena",
+    "lat": -35.0833,
+    "lng": -57.5167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Empedrado",
+    "lat": -27.9333,
+    "lng": -58.7833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Capilla del Señor",
+    "lat": -34.2833,
+    "lng": -59.1,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Romang",
+    "lat": -29.5,
+    "lng": -59.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Fe"
+  },
+  {
+    "city": "Monte Rico",
+    "lat": -24.4514,
+    "lng": -65.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Sauce",
+    "lat": -30.0667,
+    "lng": -58.7667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Rada Tilly",
+    "lat": -45.9333,
+    "lng": -67.5333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Santa Sylvina",
+    "lat": -27.7833,
+    "lng": -61.15,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Coronel Du Graty",
+    "lat": -27.6667,
+    "lng": -60.9333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "Mburucuyá",
+    "lat": -28.05,
+    "lng": -58.2333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Urdinarrain",
+    "lat": -32.6856,
+    "lng": -58.8867,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Villa Aberastain",
+    "lat": -31.65,
+    "lng": -68.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Viale",
+    "lat": -31.8667,
+    "lng": -60.0167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Entre Ríos"
+  },
+  {
+    "city": "Maipú",
+    "lat": -36.8667,
+    "lng": -57.8667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Balneario Monte Hermoso",
+    "lat": -38.9833,
+    "lng": -61.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Yacimiento Río Turbio",
+    "lat": -51.5333,
+    "lng": -72.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "La Cruz",
+    "lat": -28.1833,
+    "lng": -56.65,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Corrientes"
+  },
+  {
+    "city": "Pampa del Infierno",
+    "lat": -26.5167,
+    "lng": -61.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chaco"
+  },
+  {
+    "city": "San Julián",
+    "lat": -49.3,
+    "lng": -67.7167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Ingeniero Guillermo N. Juárez",
+    "lat": -23.9,
+    "lng": -61.85,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Formosa"
+  },
+  {
+    "city": "Comandante Luis Piedra Buena",
+    "lat": -49.983,
+    "lng": -68.91,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Ingeniero Jacobacci",
+    "lat": -41.3,
+    "lng": -69.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Las Lajas",
+    "lat": -38.6,
+    "lng": -70.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Neuquén"
+  },
+  {
+    "city": "Veintiocho de Noviembre",
+    "lat": -51.65,
+    "lng": -72.3,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Chepes",
+    "lat": -31.35,
+    "lng": -66.6,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Veinticinco de Mayo",
+    "lat": -37.7712,
+    "lng": -67.7174,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Pampa"
+  },
+  {
+    "city": "General Conesa",
+    "lat": -40.1,
+    "lng": -64.4167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "San Antonio de los Cobres",
+    "lat": -24.2178,
+    "lng": -66.32,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Perito Moreno",
+    "lat": -46.5886,
+    "lng": -70.9242,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Gobernador Gregores",
+    "lat": -48.7667,
+    "lng": -70.25,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Victorica",
+    "lat": -36.2167,
+    "lng": -65.45,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "La Pampa"
+  },
+  {
+    "city": "Comandante Fontana",
+    "lat": -25.3333,
+    "lng": -59.6833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Formosa"
+  },
+  {
+    "city": "El Maitén",
+    "lat": -42.05,
+    "lng": -71.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Uspallata",
+    "lat": -32.5667,
+    "lng": -69.3167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Mendoza"
+  },
+  {
+    "city": "Darregueira",
+    "lat": -37.6996,
+    "lng": -63.1666,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Trancas",
+    "lat": -26.2172,
+    "lng": -65.2831,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Tucumán"
+  },
+  {
+    "city": "Villalonga",
+    "lat": -39.8829,
+    "lng": -62.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Río Mayo",
+    "lat": -45.6869,
+    "lng": -70.26,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Rodeo",
+    "lat": -30.2164,
+    "lng": -69.1394,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "San Juan"
+  },
+  {
+    "city": "Chumbicha",
+    "lat": -28.8667,
+    "lng": -66.2333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Catamarca"
+  },
+  {
+    "city": "Alto Río Senguer",
+    "lat": -45.0167,
+    "lng": -70.8167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Sierra Colorada",
+    "lat": -40.5833,
+    "lng": -67.8,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Villa Rumipal",
+    "lat": -32.1879,
+    "lng": -64.4803,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Córdoba"
+  },
+  {
+    "city": "Los Blancos",
+    "lat": -23.6,
+    "lng": -62.6,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Salta"
+  },
+  {
+    "city": "Susques",
+    "lat": -23.4167,
+    "lng": -66.4833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "Comallo",
+    "lat": -41.0333,
+    "lng": -70.2667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Gastre",
+    "lat": -42.2667,
+    "lng": -69.2167,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Telsen",
+    "lat": -42.3833,
+    "lng": -66.95,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Chubut"
+  },
+  {
+    "city": "Tandil",
+    "lat": -37.3167,
+    "lng": -59.1333,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Buenos Aires"
+  },
+  {
+    "city": "Rinconada",
+    "lat": -22.4333,
+    "lng": -66.1667,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Jujuy"
+  },
+  {
+    "city": "General Roca",
+    "lat": -39.0333,
+    "lng": -67.5833,
+    "country": "Argentina",
+    "iso2": "AR",
+    "name": "Río Negro"
+  }
+]

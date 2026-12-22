@@ -1,0 +1,610 @@
+[
+  {
+    "city": "Zagreb",
+    "lat": 45.8131,
+    "lng": 15.9772,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagreb, Grad"
+  },
+  {
+    "city": "Split",
+    "lat": 43.51,
+    "lng": 16.44,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Rijeka",
+    "lat": 45.3333,
+    "lng": 14.4333,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Primorsko-Goranska Županija"
+  },
+  {
+    "city": "Osijek",
+    "lat": 45.5603,
+    "lng": 18.6703,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Osječko-Baranjska Županija"
+  },
+  {
+    "city": "Sesvete",
+    "lat": 45.8311,
+    "lng": 16.1164,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagreb, Grad"
+  },
+  {
+    "city": "Zadar",
+    "lat": 44.117,
+    "lng": 15.2355,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zadarska Županija"
+  },
+  {
+    "city": "Velika Gorica",
+    "lat": 45.7,
+    "lng": 16.0667,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Pula",
+    "lat": 44.8703,
+    "lng": 13.8456,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Istarska Županija"
+  },
+  {
+    "city": "Karlovac",
+    "lat": 45.4931,
+    "lng": 15.5558,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Karlovačka Županija"
+  },
+  {
+    "city": "Varaždin",
+    "lat": 46.3081,
+    "lng": 16.3378,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Varaždinska Županija"
+  },
+  {
+    "city": "Šibenik",
+    "lat": 43.7339,
+    "lng": 15.8956,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Šibensko-Kninska Županija"
+  },
+  {
+    "city": "Dubrovnik",
+    "lat": 42.6403,
+    "lng": 18.1083,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Dubrovačko-Neretvanska Županija"
+  },
+  {
+    "city": "Sisak",
+    "lat": 45.4872,
+    "lng": 16.3761,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Sisačko-Moslavačka Županija"
+  },
+  {
+    "city": "Kaštel Stari",
+    "lat": 43.55,
+    "lng": 16.35,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Samobor",
+    "lat": 45.8011,
+    "lng": 15.711,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Bjelovar",
+    "lat": 45.8989,
+    "lng": 16.8422,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Bjelovarsko-Bilogorska Županija"
+  },
+  {
+    "city": "Vinkovci",
+    "lat": 45.2833,
+    "lng": 18.8,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Vukovarsko-Srijemska Županija"
+  },
+  {
+    "city": "Koprivnica",
+    "lat": 46.15,
+    "lng": 16.8167,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Koprivničko-Križevačka Županija"
+  },
+  {
+    "city": "Čakovec",
+    "lat": 46.3833,
+    "lng": 16.4333,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Međimurska Županija"
+  },
+  {
+    "city": "Zaprešić",
+    "lat": 45.85,
+    "lng": 15.8,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Solin",
+    "lat": 43.5394,
+    "lng": 16.4831,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Ðakovo",
+    "lat": 45.3083,
+    "lng": 18.4106,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Osječko-Baranjska Županija"
+  },
+  {
+    "city": "Sinj",
+    "lat": 43.7017,
+    "lng": 16.6369,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Vukovar",
+    "lat": 45.35,
+    "lng": 19.0033,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Vukovarsko-Srijemska Županija"
+  },
+  {
+    "city": "Požega",
+    "lat": 45.3314,
+    "lng": 17.6744,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Požeško-Slavonska Županija"
+  },
+  {
+    "city": "Petrinja",
+    "lat": 45.4375,
+    "lng": 16.29,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Sisačko-Moslavačka Županija"
+  },
+  {
+    "city": "Kutina",
+    "lat": 45.4791,
+    "lng": 16.7768,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Sisačko-Moslavačka Županija"
+  },
+  {
+    "city": "Virovitica",
+    "lat": 45.8333,
+    "lng": 17.3833,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Virovitičko-Podravska Županija"
+  },
+  {
+    "city": "Križevci",
+    "lat": 46.0333,
+    "lng": 16.5333,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Koprivničko-Križevačka Županija"
+  },
+  {
+    "city": "Sveta Nedjelja",
+    "lat": 45.8,
+    "lng": 15.7833,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Dugo Selo",
+    "lat": 45.8,
+    "lng": 16.2333,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Slavonski Brod",
+    "lat": 45.1553,
+    "lng": 18.0144,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Brodsko-Posavska Županija"
+  },
+  {
+    "city": "Poreč",
+    "lat": 45.2272,
+    "lng": 13.5952,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Istarska Županija"
+  },
+  {
+    "city": "Viškovo",
+    "lat": 45.3759,
+    "lng": 14.3789,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Primorsko-Goranska Županija"
+  },
+  {
+    "city": "Metković",
+    "lat": 43.05,
+    "lng": 17.65,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Dubrovačko-Neretvanska Županija"
+  },
+  {
+    "city": "Sveti Ivan Zelina",
+    "lat": 45.95,
+    "lng": 16.2333,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Jastrebarsko",
+    "lat": 45.6667,
+    "lng": 15.65,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Našice",
+    "lat": 45.4833,
+    "lng": 18.1,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Osječko-Baranjska Županija"
+  },
+  {
+    "city": "Omiš",
+    "lat": 43.4458,
+    "lng": 16.6883,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Makarska",
+    "lat": 43.2931,
+    "lng": 17.02,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Ivanić-Grad",
+    "lat": 45.7081,
+    "lng": 16.3947,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Vrbovec",
+    "lat": 45.8833,
+    "lng": 16.4333,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Rovinj",
+    "lat": 45.0833,
+    "lng": 13.6333,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Istarska Županija"
+  },
+  {
+    "city": "Ivanec",
+    "lat": 46.2167,
+    "lng": 16.1167,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Varaždinska Županija"
+  },
+  {
+    "city": "Umag",
+    "lat": 45.4336,
+    "lng": 13.5172,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Istarska Županija"
+  },
+  {
+    "city": "Trogir",
+    "lat": 43.5167,
+    "lng": 16.25,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Ogulin",
+    "lat": 45.2669,
+    "lng": 15.2248,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Karlovačka Županija"
+  },
+  {
+    "city": "Novi Marof",
+    "lat": 46.1667,
+    "lng": 16.3333,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Varaždinska Županija"
+  },
+  {
+    "city": "Nova Gradiška",
+    "lat": 45.25,
+    "lng": 17.3833,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Brodsko-Posavska Županija"
+  },
+  {
+    "city": "Knin",
+    "lat": 44.0333,
+    "lng": 16.1833,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Šibensko-Kninska Županija"
+  },
+  {
+    "city": "Krapina",
+    "lat": 46.1589,
+    "lng": 15.8744,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Krapinsko-Zagorska Županija"
+  },
+  {
+    "city": "Slatina",
+    "lat": 45.7,
+    "lng": 17.7,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Virovitičko-Podravska Županija"
+  },
+  {
+    "city": "Gospić",
+    "lat": 44.5469,
+    "lng": 15.3744,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Ličko-Senjska Županija"
+  },
+  {
+    "city": "Novska",
+    "lat": 45.3333,
+    "lng": 16.9833,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Sisačko-Moslavačka Županija"
+  },
+  {
+    "city": "Nedelišće",
+    "lat": 46.38,
+    "lng": 16.39,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Međimurska Županija"
+  },
+  {
+    "city": "Matulji",
+    "lat": 45.3667,
+    "lng": 14.3167,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Primorsko-Goranska Županija"
+  },
+  {
+    "city": "Brdovec",
+    "lat": 45.8703,
+    "lng": 15.7644,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zagrebačka Županija"
+  },
+  {
+    "city": "Opatija",
+    "lat": 45.3347,
+    "lng": 14.3069,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Primorsko-Goranska Županija"
+  },
+  {
+    "city": "Labin",
+    "lat": 45.0833,
+    "lng": 14.1167,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Istarska Županija"
+  },
+  {
+    "city": "Podstrana",
+    "lat": 43.48,
+    "lng": 16.58,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Popovača",
+    "lat": 45.5697,
+    "lng": 16.625,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Sisačko-Moslavačka Županija"
+  },
+  {
+    "city": "Duga Resa",
+    "lat": 45.4472,
+    "lng": 15.4958,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Karlovačka Županija"
+  },
+  {
+    "city": "Kastav",
+    "lat": 45.3726,
+    "lng": 14.349,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Primorsko-Goranska Županija"
+  },
+  {
+    "city": "Daruvar",
+    "lat": 45.6,
+    "lng": 17.2167,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Bjelovarsko-Bilogorska Županija"
+  },
+  {
+    "city": "Crikvenica",
+    "lat": 45.1737,
+    "lng": 14.6924,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Primorsko-Goranska Županija"
+  },
+  {
+    "city": "Valpovo",
+    "lat": 45.65,
+    "lng": 18.4167,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Osječko-Baranjska Županija"
+  },
+  {
+    "city": "Benkovac",
+    "lat": 44.0344,
+    "lng": 15.6128,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Zadarska Županija"
+  },
+  {
+    "city": "Čepin",
+    "lat": 45.5236,
+    "lng": 18.5633,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Osječko-Baranjska Županija"
+  },
+  {
+    "city": "Županja",
+    "lat": 45.0667,
+    "lng": 18.7,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Vukovarsko-Srijemska Županija"
+  },
+  {
+    "city": "Imotski",
+    "lat": 43.45,
+    "lng": 17.2167,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Splitsko-Dalmatinska Županija"
+  },
+  {
+    "city": "Pleternica",
+    "lat": 45.2864,
+    "lng": 17.8019,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Požeško-Slavonska Županija"
+  },
+  {
+    "city": "Belišće",
+    "lat": 45.6825,
+    "lng": 18.4069,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Osječko-Baranjska Županija"
+  },
+  {
+    "city": "Zabok",
+    "lat": 46.05,
+    "lng": 15.9667,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Krapinsko-Zagorska Županija"
+  },
+  {
+    "city": "Vodice",
+    "lat": 43.7506,
+    "lng": 15.7789,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Šibensko-Kninska Županija"
+  },
+  {
+    "city": "Garešnica",
+    "lat": 45.5742,
+    "lng": 16.9408,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Bjelovarsko-Bilogorska Županija"
+  },
+  {
+    "city": "Pazin",
+    "lat": 45.2392,
+    "lng": 13.9386,
+    "country": "Croatia",
+    "iso2": "HR",
+    "name": "Istarska Županija"
+  }
+]

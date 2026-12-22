@@ -1,0 +1,114 @@
+[
+  {
+    "city": "Luxembourg",
+    "lat": 49.6117,
+    "lng": 6.1319,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Luxembourg"
+  },
+  {
+    "city": "Esch-sur-Alzette",
+    "lat": 49.4969,
+    "lng": 5.9806,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Esch-sur-Alzette"
+  },
+  {
+    "city": "Dudelange",
+    "lat": 49.4833,
+    "lng": 6.0833,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Esch-sur-Alzette"
+  },
+  {
+    "city": "Differdange",
+    "lat": 49.5222,
+    "lng": 5.8917,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Esch-sur-Alzette"
+  },
+  {
+    "city": "Diekirch",
+    "lat": 49.8681,
+    "lng": 6.1567,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Diekirch"
+  },
+  {
+    "city": "Echternach",
+    "lat": 49.8117,
+    "lng": 6.4217,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Echternach"
+  },
+  {
+    "city": "Wiltz",
+    "lat": 49.9661,
+    "lng": 5.9325,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Wiltz"
+  },
+  {
+    "city": "Grevenmacher",
+    "lat": 49.6806,
+    "lng": 6.4417,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Grevenmacher"
+  },
+  {
+    "city": "Remich",
+    "lat": 49.5444,
+    "lng": 6.3667,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Remich"
+  },
+  {
+    "city": "Vianden",
+    "lat": 49.9,
+    "lng": 6.2,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Vianden"
+  },
+  {
+    "city": "Capellen",
+    "lat": 49.6444,
+    "lng": 5.9897,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Capellen"
+  },
+  {
+    "city": "Clervaux",
+    "lat": 50.05,
+    "lng": 6.0333,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Clervaux"
+  },
+  {
+    "city": "Mersch",
+    "lat": 49.75,
+    "lng": 6.1,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Mersch"
+  },
+  {
+    "city": "Redange-sur-Attert",
+    "lat": 49.7652,
+    "lng": 5.8894,
+    "country": "Luxembourg",
+    "iso2": "LU",
+    "name": "Redange"
+  }
+]

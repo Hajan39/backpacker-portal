@@ -1,0 +1,1674 @@
+[
+  {
+    "city": "Ljubljana",
+    "lat": 46.0514,
+    "lng": 14.5061,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ljubljana"
+  },
+  {
+    "city": "Maribor",
+    "lat": 46.55,
+    "lng": 15.6333,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Maribor"
+  },
+  {
+    "city": "Celje",
+    "lat": 46.2358,
+    "lng": 15.2675,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Celje"
+  },
+  {
+    "city": "Kranj",
+    "lat": 46.2333,
+    "lng": 14.3667,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kranj"
+  },
+  {
+    "city": "Koper",
+    "lat": 45.55,
+    "lng": 13.7333,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Koper"
+  },
+  {
+    "city": "Velenje",
+    "lat": 46.3625,
+    "lng": 15.1144,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Velenje"
+  },
+  {
+    "city": "Novo Mesto",
+    "lat": 45.8,
+    "lng": 15.1667,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Novo Mesto"
+  },
+  {
+    "city": "Ptuj",
+    "lat": 46.4186,
+    "lng": 15.8714,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ptuj"
+  },
+  {
+    "city": "Trbovlje",
+    "lat": 46.15,
+    "lng": 15.05,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Trbovlje"
+  },
+  {
+    "city": "Kamnik",
+    "lat": 46.2257,
+    "lng": 14.612,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kamnik"
+  },
+  {
+    "city": "Jesenice",
+    "lat": 46.4366,
+    "lng": 14.0602,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Jesenice"
+  },
+  {
+    "city": "Domžale",
+    "lat": 46.1394,
+    "lng": 14.595,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Domžale"
+  },
+  {
+    "city": "Nova Gorica",
+    "lat": 45.9558,
+    "lng": 13.6433,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Nova Gorica"
+  },
+  {
+    "city": "Škofja Loka",
+    "lat": 46.1672,
+    "lng": 14.303,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Škofja Loka"
+  },
+  {
+    "city": "Izola",
+    "lat": 45.5344,
+    "lng": 13.6675,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Izola"
+  },
+  {
+    "city": "Murska Sobota",
+    "lat": 46.6586,
+    "lng": 16.1619,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Murska Sobota"
+  },
+  {
+    "city": "Postojna",
+    "lat": 45.7759,
+    "lng": 14.2137,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Postojna"
+  },
+  {
+    "city": "Logatec",
+    "lat": 45.9167,
+    "lng": 14.2297,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Logatec"
+  },
+  {
+    "city": "Vrhnika",
+    "lat": 45.9624,
+    "lng": 14.2937,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Vrhnika"
+  },
+  {
+    "city": "Slovenska Bistrica",
+    "lat": 46.3941,
+    "lng": 15.5707,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Slovenska Bistrica"
+  },
+  {
+    "city": "Kočevje",
+    "lat": 45.643,
+    "lng": 14.8594,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kočevje"
+  },
+  {
+    "city": "Grosuplje",
+    "lat": 45.9551,
+    "lng": 14.6562,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Grosuplje"
+  },
+  {
+    "city": "Ravne na Koroškem",
+    "lat": 46.5437,
+    "lng": 14.9642,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ravne na Koroškem"
+  },
+  {
+    "city": "Slovenj Gradec",
+    "lat": 46.5094,
+    "lng": 15.0792,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Slovenj Gradec"
+  },
+  {
+    "city": "Krško",
+    "lat": 45.959,
+    "lng": 15.4922,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Krško"
+  },
+  {
+    "city": "Brežice",
+    "lat": 45.9044,
+    "lng": 15.5925,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Brežice"
+  },
+  {
+    "city": "Ajdovščina",
+    "lat": 45.8861,
+    "lng": 13.9097,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ajdovščina"
+  },
+  {
+    "city": "Litija",
+    "lat": 46.0667,
+    "lng": 14.8167,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Litija"
+  },
+  {
+    "city": "Mengeš",
+    "lat": 46.1626,
+    "lng": 14.568,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Mengeš"
+  },
+  {
+    "city": "Sežana",
+    "lat": 45.7034,
+    "lng": 13.8706,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sežana"
+  },
+  {
+    "city": "Zagorje",
+    "lat": 46.1342,
+    "lng": 14.9942,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Zagorje ob Savi"
+  },
+  {
+    "city": "Radovljica",
+    "lat": 46.3425,
+    "lng": 14.1721,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Radovljica"
+  },
+  {
+    "city": "Idrija",
+    "lat": 46.0025,
+    "lng": 14.0275,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Idrija"
+  },
+  {
+    "city": "Črnomelj",
+    "lat": 45,
+    "lng": 34,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Črnomelj"
+  },
+  {
+    "city": "Medvode",
+    "lat": 46.1382,
+    "lng": 14.4147,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Medvode"
+  },
+  {
+    "city": "Slovenske Konjice",
+    "lat": 46.3383,
+    "lng": 15.4233,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Slovenske Konjice"
+  },
+  {
+    "city": "Rogaška Slatina",
+    "lat": 46.2375,
+    "lng": 15.6397,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Rogaška Slatina"
+  },
+  {
+    "city": "Žalec",
+    "lat": 46.251,
+    "lng": 15.1639,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Žalec"
+  },
+  {
+    "city": "Hrastnik",
+    "lat": 46.1479,
+    "lng": 15.1528,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Hrastnik"
+  },
+  {
+    "city": "Šentjur",
+    "lat": 46.2176,
+    "lng": 15.396,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šentjur"
+  },
+  {
+    "city": "Bled",
+    "lat": 46.3688,
+    "lng": 14.114,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Bled"
+  },
+  {
+    "city": "Prevalje",
+    "lat": 46.5438,
+    "lng": 14.9119,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Prevalje"
+  },
+  {
+    "city": "Sevnica",
+    "lat": 46.0092,
+    "lng": 15.3041,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sevnica"
+  },
+  {
+    "city": "Ilirska Bistrica",
+    "lat": 45.5679,
+    "lng": 14.2527,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ilirska Bistrica"
+  },
+  {
+    "city": "Ruše",
+    "lat": 46.5383,
+    "lng": 15.5153,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ruše"
+  },
+  {
+    "city": "Cerknica",
+    "lat": 45.7964,
+    "lng": 14.3581,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Cerknica"
+  },
+  {
+    "city": "Trebnje",
+    "lat": 45.9104,
+    "lng": 15.0086,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Trebnje"
+  },
+  {
+    "city": "Trzin",
+    "lat": 46.1353,
+    "lng": 14.56,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Trzin"
+  },
+  {
+    "city": "Miklavž na Dravskem Polju",
+    "lat": 46.5058,
+    "lng": 15.6972,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Miklavž na Dravskem Polju"
+  },
+  {
+    "city": "Piran",
+    "lat": 45.5283,
+    "lng": 13.5683,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Piran"
+  },
+  {
+    "city": "Šempeter pri Gorici",
+    "lat": 45.9284,
+    "lng": 13.6378,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šempeter-Vrtojba"
+  },
+  {
+    "city": "Tržič",
+    "lat": 46.3581,
+    "lng": 14.293,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Tržič"
+  },
+  {
+    "city": "Žiri",
+    "lat": 46.0469,
+    "lng": 14.1097,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Žiri"
+  },
+  {
+    "city": "Ribnica",
+    "lat": 45.74,
+    "lng": 14.7308,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ribnica"
+  },
+  {
+    "city": "Tolmin",
+    "lat": 46.1857,
+    "lng": 13.7352,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Tolmin"
+  },
+  {
+    "city": "Laško",
+    "lat": 46.1563,
+    "lng": 15.2386,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Laško"
+  },
+  {
+    "city": "Lenart v Slovenskih Goricah",
+    "lat": 46.5755,
+    "lng": 15.8306,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Lenart"
+  },
+  {
+    "city": "Ljutomer",
+    "lat": 46.5208,
+    "lng": 16.1975,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ljutomer"
+  },
+  {
+    "city": "Metlika",
+    "lat": 45.6517,
+    "lng": 15.32,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Metlika"
+  },
+  {
+    "city": "Ankaran",
+    "lat": 45.5793,
+    "lng": 13.7379,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ankaran"
+  },
+  {
+    "city": "Brezovica",
+    "lat": 46.0207,
+    "lng": 14.4178,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Brezovica"
+  },
+  {
+    "city": "Mežica",
+    "lat": 46.5206,
+    "lng": 14.8536,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Mežica"
+  },
+  {
+    "city": "Šenčur",
+    "lat": 46.243,
+    "lng": 14.4181,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šenčur"
+  },
+  {
+    "city": "Dravograd",
+    "lat": 46.5903,
+    "lng": 15.0236,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dravograd"
+  },
+  {
+    "city": "Gornja Radgona",
+    "lat": 46.681,
+    "lng": 15.9883,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Gornja Radgona"
+  },
+  {
+    "city": "Železniki",
+    "lat": 46.2182,
+    "lng": 14.1592,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Železniki"
+  },
+  {
+    "city": "Škofljica",
+    "lat": 45.9836,
+    "lng": 14.5761,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Škofljica"
+  },
+  {
+    "city": "Lendava",
+    "lat": 46.5662,
+    "lng": 16.4499,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Lendava"
+  },
+  {
+    "city": "Rogašovci",
+    "lat": 46.8,
+    "lng": 16.0333,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Rogašovci"
+  },
+  {
+    "city": "Šoštanj",
+    "lat": 46.3798,
+    "lng": 15.0482,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šoštanj"
+  },
+  {
+    "city": "Zreče",
+    "lat": 46.375,
+    "lng": 15.3853,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Zreče"
+  },
+  {
+    "city": "Radlje ob Dravi",
+    "lat": 46.6152,
+    "lng": 15.2264,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Radlje ob Dravi"
+  },
+  {
+    "city": "Rače",
+    "lat": 46.4519,
+    "lng": 15.6814,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Rače-Fram"
+  },
+  {
+    "city": "Borovnica",
+    "lat": 45.9197,
+    "lng": 14.3572,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Borovnica"
+  },
+  {
+    "city": "Vojnik",
+    "lat": 46.2933,
+    "lng": 15.3052,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Vojnik"
+  },
+  {
+    "city": "Beltinci",
+    "lat": 46.606,
+    "lng": 16.2328,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Beltinci"
+  },
+  {
+    "city": "Polzela",
+    "lat": 46.2809,
+    "lng": 15.074,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Polzela"
+  },
+  {
+    "city": "Muta",
+    "lat": 46.6167,
+    "lng": 15.1667,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Muta"
+  },
+  {
+    "city": "Sveta Ana",
+    "lat": 46.6492,
+    "lng": 15.8442,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sveta Ana"
+  },
+  {
+    "city": "Štore",
+    "lat": 46.2219,
+    "lng": 15.3111,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Štore"
+  },
+  {
+    "city": "Ig",
+    "lat": 45.9692,
+    "lng": 14.5394,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ig"
+  },
+  {
+    "city": "Ivančna Gorica",
+    "lat": 45.9374,
+    "lng": 14.8029,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ivančna Gorica"
+  },
+  {
+    "city": "Črna na Koroškem",
+    "lat": 46.4697,
+    "lng": 14.849,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Črna na Koroškem"
+  },
+  {
+    "city": "Radenci",
+    "lat": 46.6472,
+    "lng": 16.0442,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Radenci"
+  },
+  {
+    "city": "Spodnje Hoče",
+    "lat": 46.5,
+    "lng": 15.65,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Hoče-Slivnica"
+  },
+  {
+    "city": "Vipava",
+    "lat": 45.8476,
+    "lng": 13.9624,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Vipava"
+  },
+  {
+    "city": "Pivka",
+    "lat": 45.6833,
+    "lng": 14.2,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Pivka"
+  },
+  {
+    "city": "Mozirje",
+    "lat": 46.3381,
+    "lng": 14.9572,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Mozirje"
+  },
+  {
+    "city": "Semič",
+    "lat": 45.6546,
+    "lng": 15.1783,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Semič"
+  },
+  {
+    "city": "Radeče",
+    "lat": 46.0658,
+    "lng": 15.1728,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Radeče"
+  },
+  {
+    "city": "Lovrenc na Pohorju",
+    "lat": 46.5381,
+    "lng": 15.3844,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Lovrenc na Pohorju"
+  },
+  {
+    "city": "Ormož",
+    "lat": 46.4071,
+    "lng": 16.1505,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ormož"
+  },
+  {
+    "city": "Straža",
+    "lat": 45.7864,
+    "lng": 15.0745,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Straža"
+  },
+  {
+    "city": "Mislinja",
+    "lat": 46.4431,
+    "lng": 15.1931,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Mislinja"
+  },
+  {
+    "city": "Naklo",
+    "lat": 46.2749,
+    "lng": 14.3176,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Naklo"
+  },
+  {
+    "city": "Bohinjska Bistrica",
+    "lat": 46.2742,
+    "lng": 13.9524,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Bohinj"
+  },
+  {
+    "city": "Šmarje",
+    "lat": 46.2272,
+    "lng": 15.5192,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šmarje pri Jelšah"
+  },
+  {
+    "city": "Divača",
+    "lat": 45.682,
+    "lng": 13.9702,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Divača"
+  },
+  {
+    "city": "Cerklje na Gorenjskem",
+    "lat": 46.2488,
+    "lng": 14.4855,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Cerklje na Gorenjskem"
+  },
+  {
+    "city": "Vodice",
+    "lat": 46.1897,
+    "lng": 14.4944,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Vodice"
+  },
+  {
+    "city": "Spodnji Duplek",
+    "lat": 46.5031,
+    "lng": 15.7453,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Duplek"
+  },
+  {
+    "city": "Tabor",
+    "lat": 46.2225,
+    "lng": 15.0081,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Tabor"
+  },
+  {
+    "city": "Odranci",
+    "lat": 46.5833,
+    "lng": 16.2833,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Odranci"
+  },
+  {
+    "city": "Prebold",
+    "lat": 46.2369,
+    "lng": 15.0919,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Prebold"
+  },
+  {
+    "city": "Zgornja Kungota",
+    "lat": 46.6392,
+    "lng": 15.6156,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kungota"
+  },
+  {
+    "city": "Bovec",
+    "lat": 46.3378,
+    "lng": 13.5522,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Bovec"
+  },
+  {
+    "city": "Rogatec",
+    "lat": 46.2294,
+    "lng": 15.7003,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Rogatec"
+  },
+  {
+    "city": "Vuzenica",
+    "lat": 46.5967,
+    "lng": 15.1689,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Vuzenica"
+  },
+  {
+    "city": "Turnišče",
+    "lat": 46.6278,
+    "lng": 16.3203,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Turnišče"
+  },
+  {
+    "city": "Miren",
+    "lat": 45.8962,
+    "lng": 13.6072,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Miren-Kostanjevica"
+  },
+  {
+    "city": "Dragomer",
+    "lat": 46.0189,
+    "lng": 14.382,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Log-Dragomer"
+  },
+  {
+    "city": "Kranjska Gora",
+    "lat": 46.4854,
+    "lng": 13.7871,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kranjska Gora"
+  },
+  {
+    "city": "Šentjernej",
+    "lat": 45.8389,
+    "lng": 15.3361,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šentjernej"
+  },
+  {
+    "city": "Cerkno",
+    "lat": 46.1278,
+    "lng": 13.9875,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Cerkno"
+  },
+  {
+    "city": "Oplotnica",
+    "lat": 46.386,
+    "lng": 15.4458,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Oplotnica"
+  },
+  {
+    "city": "Šmartno",
+    "lat": 46.0441,
+    "lng": 14.8466,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šmartno pri Litiji"
+  },
+  {
+    "city": "Mirna",
+    "lat": 45.9476,
+    "lng": 15.0664,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Mirna"
+  },
+  {
+    "city": "Selnica ob Dravi",
+    "lat": 46.55,
+    "lng": 15.495,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Selnica ob Dravi"
+  },
+  {
+    "city": "Dornava",
+    "lat": 46.4367,
+    "lng": 15.9536,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dornava"
+  },
+  {
+    "city": "Kidričevo",
+    "lat": 46.4036,
+    "lng": 15.7911,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kidričevo"
+  },
+  {
+    "city": "Horjul",
+    "lat": 46.023,
+    "lng": 14.2981,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Horjul"
+  },
+  {
+    "city": "Črenšovci",
+    "lat": 46.5744,
+    "lng": 16.2906,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Črenšovci"
+  },
+  {
+    "city": "Kanal",
+    "lat": 46.088,
+    "lng": 13.6347,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kanal ob Soči"
+  },
+  {
+    "city": "Gorenja Vas",
+    "lat": 46.1069,
+    "lng": 14.1451,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Gorenja Vas-Poljane"
+  },
+  {
+    "city": "Poljčane",
+    "lat": 46.3119,
+    "lng": 15.5792,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Poljčane"
+  },
+  {
+    "city": "Ljubno",
+    "lat": 46.3333,
+    "lng": 14.8333,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ljubno"
+  },
+  {
+    "city": "Kobarid",
+    "lat": 46.2464,
+    "lng": 13.578,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kobarid"
+  },
+  {
+    "city": "Benedikt",
+    "lat": 46.6086,
+    "lng": 15.8883,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Benedikt"
+  },
+  {
+    "city": "Gornji Grad",
+    "lat": 46.2961,
+    "lng": 14.8052,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Gornji Grad"
+  },
+  {
+    "city": "Mirna Peč",
+    "lat": 45.858,
+    "lng": 15.0876,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Mirna Peč"
+  },
+  {
+    "city": "Središče ob Dravi",
+    "lat": 46.3942,
+    "lng": 16.2681,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Središče ob Dravi"
+  },
+  {
+    "city": "Moravče",
+    "lat": 46.1356,
+    "lng": 14.7439,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Moravče"
+  },
+  {
+    "city": "Dobrovnik",
+    "lat": 46.6514,
+    "lng": 16.3525,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dobrovnik"
+  },
+  {
+    "city": "Dobrova",
+    "lat": 46.0533,
+    "lng": 14.4144,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dobrova-Polhov Gradec"
+  },
+  {
+    "city": "Veržej",
+    "lat": 46.5836,
+    "lng": 16.1653,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Veržej"
+  },
+  {
+    "city": "Komenda",
+    "lat": 46.2073,
+    "lng": 14.539,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Komenda"
+  },
+  {
+    "city": "Dolenjske Toplice",
+    "lat": 45.7545,
+    "lng": 15.0583,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dolenjske Toplice"
+  },
+  {
+    "city": "Nazarje",
+    "lat": 46.3202,
+    "lng": 14.9531,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Nazarje"
+  },
+  {
+    "city": "Velika Polana",
+    "lat": 46.5719,
+    "lng": 16.3469,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Velika Polana"
+  },
+  {
+    "city": "Vitanje",
+    "lat": 46.3825,
+    "lng": 15.2956,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Vitanje"
+  },
+  {
+    "city": "Gorišnica",
+    "lat": 46.4147,
+    "lng": 16.0139,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Gorišnica"
+  },
+  {
+    "city": "Pesnica",
+    "lat": 46.6069,
+    "lng": 15.6767,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Pesnica"
+  },
+  {
+    "city": "Sodražica",
+    "lat": 45.7616,
+    "lng": 14.6363,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sodražica"
+  },
+  {
+    "city": "Stari Trg",
+    "lat": 45.7142,
+    "lng": 14.4695,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Loška Dolina"
+  },
+  {
+    "city": "Preddvor",
+    "lat": 46.3052,
+    "lng": 14.4203,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Preddvor"
+  },
+  {
+    "city": "Zgornja Hajdina",
+    "lat": 46.4061,
+    "lng": 15.8386,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Hajdina"
+  },
+  {
+    "city": "Starše",
+    "lat": 46.4658,
+    "lng": 15.7672,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Starše"
+  },
+  {
+    "city": "Sveta Trojica v Slovenskih Goricah",
+    "lat": 46.5767,
+    "lng": 15.8769,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sveta Trojica v Slovenskih Goricah"
+  },
+  {
+    "city": "Moravske-Toplice",
+    "lat": 46.6875,
+    "lng": 16.2256,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Moravske Toplice"
+  },
+  {
+    "city": "Velike Lašče",
+    "lat": 45.8363,
+    "lng": 14.6377,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Velike Lašče"
+  },
+  {
+    "city": "Mokronog",
+    "lat": 45.9426,
+    "lng": 15.149,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Mokronog-Trebelno"
+  },
+  {
+    "city": "Kostanjevica na Krki",
+    "lat": 45.8463,
+    "lng": 15.4249,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kostanjevica na Krki"
+  },
+  {
+    "city": "Komen",
+    "lat": 45.8159,
+    "lng": 13.7507,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Komen"
+  },
+  {
+    "city": "Šmartno",
+    "lat": 46.3297,
+    "lng": 15.0325,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šmartno ob Paki"
+  },
+  {
+    "city": "Kozje",
+    "lat": 46.075,
+    "lng": 15.5603,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kozje"
+  },
+  {
+    "city": "Puconci",
+    "lat": 46.7067,
+    "lng": 16.1564,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Puconci"
+  },
+  {
+    "city": "Grad",
+    "lat": 46.8,
+    "lng": 16.1,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Grad"
+  },
+  {
+    "city": "Majšperk",
+    "lat": 46.3517,
+    "lng": 15.7336,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Majšperk"
+  },
+  {
+    "city": "Videm",
+    "lat": 45.8484,
+    "lng": 14.6944,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dobrepolje"
+  },
+  {
+    "city": "Podčetrtek",
+    "lat": 46.1569,
+    "lng": 15.5986,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Podčetrtek"
+  },
+  {
+    "city": "Zgornje Jezersko",
+    "lat": 46.3951,
+    "lng": 14.4966,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Jezersko"
+  },
+  {
+    "city": "Apače",
+    "lat": 46.6972,
+    "lng": 15.9106,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Apače"
+  },
+  {
+    "city": "Kobilje",
+    "lat": 46.6847,
+    "lng": 16.3978,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kobilje"
+  },
+  {
+    "city": "Dobrna",
+    "lat": 46.3381,
+    "lng": 15.2293,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dobrna"
+  },
+  {
+    "city": "Zgornje Gorje",
+    "lat": 46.3801,
+    "lng": 14.0684,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Gorje"
+  },
+  {
+    "city": "Rečica",
+    "lat": 46.3247,
+    "lng": 14.9228,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Rečica ob Savinji"
+  },
+  {
+    "city": "Križevci",
+    "lat": 46.5683,
+    "lng": 16.1386,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Križevci"
+  },
+  {
+    "city": "Markovci",
+    "lat": 46.3833,
+    "lng": 15.95,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Markovci"
+  },
+  {
+    "city": "Šmarješke Toplice",
+    "lat": 45.8622,
+    "lng": 15.2214,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šmarješke Toplice"
+  },
+  {
+    "city": "Cirkulane",
+    "lat": 46.3453,
+    "lng": 15.9952,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Cirkulane"
+  },
+  {
+    "city": "Videm pri Ptuju",
+    "lat": 46.3686,
+    "lng": 15.9064,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Videm"
+  },
+  {
+    "city": "Lukovica",
+    "lat": 46.1686,
+    "lng": 14.6892,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Lukovica"
+  },
+  {
+    "city": "Kuzma",
+    "lat": 46.8369,
+    "lng": 16.0833,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kuzma"
+  },
+  {
+    "city": "Cankova",
+    "lat": 46.7208,
+    "lng": 16.0225,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Cankova"
+  },
+  {
+    "city": "Gornji Petrovci",
+    "lat": 46.8053,
+    "lng": 16.2225,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Gornji Petrovci"
+  },
+  {
+    "city": "Tišina",
+    "lat": 46.6556,
+    "lng": 16.0933,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Tišina"
+  },
+  {
+    "city": "Ribnica",
+    "lat": 46.5372,
+    "lng": 15.2733,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Ribnica na Pohorju"
+  },
+  {
+    "city": "Luče",
+    "lat": 46.3565,
+    "lng": 14.7436,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Luče"
+  },
+  {
+    "city": "Šalovci",
+    "lat": 46.825,
+    "lng": 16.2981,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šalovci"
+  },
+  {
+    "city": "Juršinci",
+    "lat": 46.4847,
+    "lng": 15.9714,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Juršinci"
+  },
+  {
+    "city": "Podlehnik",
+    "lat": 46.3353,
+    "lng": 15.88,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Podlehnik"
+  },
+  {
+    "city": "Braslovče",
+    "lat": 46.2884,
+    "lng": 15.0386,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Braslovče"
+  },
+  {
+    "city": "Trnovska Vas",
+    "lat": 46.5167,
+    "lng": 15.9,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Trnovska Vas"
+  },
+  {
+    "city": "Jurovski Dol",
+    "lat": 46.6064,
+    "lng": 15.7847,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sveti Jurij v Slovenskih Goricah"
+  },
+  {
+    "city": "Hrib-Loški Potok",
+    "lat": 45.7015,
+    "lng": 14.5901,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Loški Potok"
+  },
+  {
+    "city": "Vitomarci",
+    "lat": 46.5275,
+    "lng": 15.9394,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sveti Andraž v Slovenskih Goricah"
+  },
+  {
+    "city": "Dobrovo",
+    "lat": 45.9989,
+    "lng": 13.5296,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Brda"
+  },
+  {
+    "city": "Šentrupert",
+    "lat": 45.9769,
+    "lng": 15.0897,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šentrupert"
+  },
+  {
+    "city": "Podvelka",
+    "lat": 46.5864,
+    "lng": 15.3286,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Podvelka"
+  },
+  {
+    "city": "Nova Vas",
+    "lat": 45.7726,
+    "lng": 14.5064,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Bloke"
+  },
+  {
+    "city": "Hodoš",
+    "lat": 46.8233,
+    "lng": 16.3342,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Hodoš"
+  },
+  {
+    "city": "Dol",
+    "lat": 46.0884,
+    "lng": 14.6425,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dol pri Ljubljani"
+  },
+  {
+    "city": "Tomaž pri Ormožu",
+    "lat": 46.4842,
+    "lng": 16.0836,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sveti Tomaž"
+  },
+  {
+    "city": "Bistrica ob Sotli",
+    "lat": 46.0569,
+    "lng": 15.6625,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Bistrica ob Sotli"
+  },
+  {
+    "city": "Škocjan",
+    "lat": 45.9069,
+    "lng": 15.2914,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Škocjan"
+  },
+  {
+    "city": "Makole",
+    "lat": 46.3172,
+    "lng": 15.6672,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Makole"
+  },
+  {
+    "city": "Sveti Jurij",
+    "lat": 46.5695,
+    "lng": 16.0235,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Sveti Jurij ob Ščavnici"
+  },
+  {
+    "city": "Solčava",
+    "lat": 46.4201,
+    "lng": 14.6918,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Solčava"
+  },
+  {
+    "city": "Destrnik",
+    "lat": 46.5006,
+    "lng": 15.875,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Destrnik"
+  },
+  {
+    "city": "Cerkvenjak",
+    "lat": 46.5706,
+    "lng": 15.9436,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Cerkvenjak"
+  },
+  {
+    "city": "Razkrižje",
+    "lat": 46.5217,
+    "lng": 16.2811,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Razkrižje"
+  },
+  {
+    "city": "Dobje",
+    "lat": 46.1369,
+    "lng": 15.3945,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Dobje"
+  },
+  {
+    "city": "Osilnica",
+    "lat": 45.5289,
+    "lng": 14.6983,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Osilnica"
+  },
+  {
+    "city": "Vransko",
+    "lat": 46.172,
+    "lng": 14.8217,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Vransko"
+  },
+  {
+    "city": "Kostel",
+    "lat": 45.5088,
+    "lng": 14.91,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Kostel"
+  },
+  {
+    "city": "Žetale",
+    "lat": 46.275,
+    "lng": 15.7939,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Žetale"
+  },
+  {
+    "city": "Šentilj",
+    "lat": 46.6817,
+    "lng": 15.6481,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Šentilj"
+  },
+  {
+    "city": "Žužemberk",
+    "lat": 45.8339,
+    "lng": 14.9292,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Žužemberk"
+  },
+  {
+    "city": "Zavrč",
+    "lat": 46.3917,
+    "lng": 16.0497,
+    "country": "Slovenia",
+    "iso2": "SI",
+    "name": "Zavrč"
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "city": "Amman",
+    "lat": 31.9497,
+    "lng": 35.9328,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al ‘Āşimah"
+  },
+  {
+    "city": "Al Mafraq",
+    "lat": 32.3399,
+    "lng": 36.2052,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al Mafraq"
+  },
+  {
+    "city": "Irbid",
+    "lat": 32.55,
+    "lng": 35.85,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Az Zarqā’",
+    "lat": 32.0833,
+    "lng": 36.1,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Az Zarqā’"
+  },
+  {
+    "city": "Ar Ruşayfah",
+    "lat": 32.0178,
+    "lng": 36.0464,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Az Zarqā’"
+  },
+  {
+    "city": "Al Juwayyidah",
+    "lat": 31.9167,
+    "lng": 35.95,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al ‘Āşimah"
+  },
+  {
+    "city": "Saḩāb",
+    "lat": 31.8667,
+    "lng": 36,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al ‘Āşimah"
+  },
+  {
+    "city": "Ar Ramthā",
+    "lat": 32.5589,
+    "lng": 36.0147,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "‘Ajlūn",
+    "lat": 32.3325,
+    "lng": 35.7517,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "‘Ajlūn"
+  },
+  {
+    "city": "Al ‘Aqabah",
+    "lat": 29.5322,
+    "lng": 35.0061,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al ‘Aqabah"
+  },
+  {
+    "city": "Al Jīzah",
+    "lat": 31.6833,
+    "lng": 35.95,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al ‘Āşimah"
+  },
+  {
+    "city": "As Salţ",
+    "lat": 32.0333,
+    "lng": 35.7333,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al Balqā’"
+  },
+  {
+    "city": "Mādabā",
+    "lat": 31.7167,
+    "lng": 35.8,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Mādabā"
+  },
+  {
+    "city": "Jarash",
+    "lat": 32.2806,
+    "lng": 35.8972,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Jarash"
+  },
+  {
+    "city": "Ma‘ān",
+    "lat": 30.1962,
+    "lng": 35.7341,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Ma‘ān"
+  },
+  {
+    "city": "Al Ḩişn",
+    "lat": 32.4583,
+    "lng": 35.8583,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Aţ Ţurrah",
+    "lat": 32.6368,
+    "lng": 35.99,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Dayr Abū Sa‘īd",
+    "lat": 32.5025,
+    "lng": 35.6922,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Ash Shajarah",
+    "lat": 32.6417,
+    "lng": 35.9417,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Mu’tah",
+    "lat": 31.1,
+    "lng": 35.7,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al Karak"
+  },
+  {
+    "city": "Ash Shūnah ash Shamālīyah",
+    "lat": 32.61,
+    "lng": 35.6081,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Aţ Ţafīlah",
+    "lat": 30.8375,
+    "lng": 35.6044,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Aţ Ţafīlah"
+  },
+  {
+    "city": "Al Fuḩayş",
+    "lat": 32.0167,
+    "lng": 35.7667,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al Balqā’"
+  },
+  {
+    "city": "Al Karak",
+    "lat": 31.1833,
+    "lng": 35.7,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al Karak"
+  },
+  {
+    "city": "Şammā",
+    "lat": 32.57,
+    "lng": 35.69,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Kafr al Mā’",
+    "lat": 32.4839,
+    "lng": 35.6969,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Māḩiş",
+    "lat": 31.9833,
+    "lng": 35.7667,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Al Balqā’"
+  },
+  {
+    "city": "Al Mazār ash Shamālī",
+    "lat": 32.4725,
+    "lng": 35.7928,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Muthallath al Azraq",
+    "lat": 31.8342,
+    "lng": 36.815,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Az Zarqā’"
+  },
+  {
+    "city": "Kafr ‘Awān",
+    "lat": 32.4167,
+    "lng": 35.6833,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Malkā",
+    "lat": 32.6653,
+    "lng": 35.7333,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Irbid"
+  },
+  {
+    "city": "Sākib",
+    "lat": 32.2854,
+    "lng": 35.8113,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Jarash"
+  },
+  {
+    "city": "Buşayrā",
+    "lat": 30.7326,
+    "lng": 35.6094,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "Aţ Ţafīlah"
+  },
+  {
+    "city": "Ḩalāwah",
+    "lat": 32.3828,
+    "lng": 35.6619,
+    "country": "Jordan",
+    "iso2": "JO",
+    "name": "‘Ajlūn"
+  }
+]

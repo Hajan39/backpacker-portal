@@ -1,0 +1,1338 @@
+[
+  {
+    "city": "Belgrade",
+    "lat": 44.8178,
+    "lng": 20.4569,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Novi Sad",
+    "lat": 45.2542,
+    "lng": 19.8425,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Novi Sad"
+  },
+  {
+    "city": "Niš",
+    "lat": 43.3192,
+    "lng": 21.8961,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Niš"
+  },
+  {
+    "city": "Zemun",
+    "lat": 44.85,
+    "lng": 20.4,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Kragujevac",
+    "lat": 44.0142,
+    "lng": 20.9394,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kragujevac"
+  },
+  {
+    "city": "Šabac",
+    "lat": 44.7558,
+    "lng": 19.6939,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Šabac"
+  },
+  {
+    "city": "Smederevo",
+    "lat": 44.6633,
+    "lng": 20.9289,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Smederevo"
+  },
+  {
+    "city": "Valjevo",
+    "lat": 44.2708,
+    "lng": 19.8866,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Valjevo"
+  },
+  {
+    "city": "Loznica",
+    "lat": 44.5333,
+    "lng": 19.2258,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Loznica"
+  },
+  {
+    "city": "Pančevo",
+    "lat": 44.8739,
+    "lng": 20.6519,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Pančevo"
+  },
+  {
+    "city": "Sremska Mitrovica",
+    "lat": 44.9661,
+    "lng": 19.6106,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Sremska Mitrovica"
+  },
+  {
+    "city": "Stara Pazova",
+    "lat": 44.9833,
+    "lng": 20.1667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Stara Pazova"
+  },
+  {
+    "city": "Čačak",
+    "lat": 43.8914,
+    "lng": 20.3497,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Čačak"
+  },
+  {
+    "city": "Požarevac",
+    "lat": 44.62,
+    "lng": 21.1897,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Požarevac"
+  },
+  {
+    "city": "Zrenjanin",
+    "lat": 45.3833,
+    "lng": 20.3894,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Zrenjanin"
+  },
+  {
+    "city": "Kraljevo",
+    "lat": 43.7234,
+    "lng": 20.687,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kraljevo"
+  },
+  {
+    "city": "Novi Pazar",
+    "lat": 43.15,
+    "lng": 20.5167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Novi Pazar"
+  },
+  {
+    "city": "Užice",
+    "lat": 43.85,
+    "lng": 19.85,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Užice"
+  },
+  {
+    "city": "Kruševac",
+    "lat": 43.5833,
+    "lng": 21.3267,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kruševac"
+  },
+  {
+    "city": "Lazarevac",
+    "lat": 44.3828,
+    "lng": 20.2583,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Vranje",
+    "lat": 42.5542,
+    "lng": 21.8972,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Vranje"
+  },
+  {
+    "city": "Ruma",
+    "lat": 45.0031,
+    "lng": 19.8289,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ruma"
+  },
+  {
+    "city": "Paraćin",
+    "lat": 43.8667,
+    "lng": 21.4167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Paraćin"
+  },
+  {
+    "city": "Sombor",
+    "lat": 45.7833,
+    "lng": 19.1167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Sombor"
+  },
+  {
+    "city": "Pirot",
+    "lat": 43.1519,
+    "lng": 22.585,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Pirot"
+  },
+  {
+    "city": "Mladenovac",
+    "lat": 44.4418,
+    "lng": 20.697,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Zaječar",
+    "lat": 43.9042,
+    "lng": 22.2847,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Zaječar"
+  },
+  {
+    "city": "Batajnica",
+    "lat": 44.9022,
+    "lng": 20.2814,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Inđija",
+    "lat": 45.0492,
+    "lng": 20.0792,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Inđija"
+  },
+  {
+    "city": "Aranđelovac",
+    "lat": 44.3042,
+    "lng": 20.5561,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Aranđelovac"
+  },
+  {
+    "city": "Borča",
+    "lat": 44.8697,
+    "lng": 20.4541,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Surčin",
+    "lat": 44.7944,
+    "lng": 20.2781,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Aleksinac",
+    "lat": 43.5383,
+    "lng": 21.7047,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Aleksinac"
+  },
+  {
+    "city": "Smederevska Palanka",
+    "lat": 44.3655,
+    "lng": 20.9587,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Smederevska Palanka"
+  },
+  {
+    "city": "Bujanovac",
+    "lat": 42.4667,
+    "lng": 21.7667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bujanovac"
+  },
+  {
+    "city": "Velika Plana",
+    "lat": 44.3333,
+    "lng": 21.0833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Velika Plana"
+  },
+  {
+    "city": "Gornji Milanovac",
+    "lat": 44.0212,
+    "lng": 20.456,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Gornji Milanovac"
+  },
+  {
+    "city": "Prokuplje",
+    "lat": 43.2339,
+    "lng": 21.5861,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Prokuplje"
+  },
+  {
+    "city": "Prijepolje",
+    "lat": 43.5439,
+    "lng": 19.6514,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Prijepolje"
+  },
+  {
+    "city": "Vršac",
+    "lat": 45.1206,
+    "lng": 21.2986,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Vršac"
+  },
+  {
+    "city": "Kula",
+    "lat": 45.6117,
+    "lng": 19.5292,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kula"
+  },
+  {
+    "city": "Negotin",
+    "lat": 44.2167,
+    "lng": 22.5167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Negotin"
+  },
+  {
+    "city": "Jagodina",
+    "lat": 43.975,
+    "lng": 21.2564,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Jagodina"
+  },
+  {
+    "city": "Šid",
+    "lat": 45.1283,
+    "lng": 19.2264,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Šid"
+  },
+  {
+    "city": "Bor",
+    "lat": 44.1303,
+    "lng": 22.1036,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bor"
+  },
+  {
+    "city": "Petrovaradin",
+    "lat": 45.25,
+    "lng": 19.8667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Novi Sad"
+  },
+  {
+    "city": "Kovin",
+    "lat": 44.7475,
+    "lng": 20.9761,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kovin"
+  },
+  {
+    "city": "Tutin",
+    "lat": 42.9875,
+    "lng": 20.3256,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Tutin"
+  },
+  {
+    "city": "Knjaževac",
+    "lat": 43.5,
+    "lng": 22.4333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Knjaževac"
+  },
+  {
+    "city": "Petrovac na Mlavi",
+    "lat": 44.3783,
+    "lng": 21.4194,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Petrovac na Mlavi"
+  },
+  {
+    "city": "Bečej",
+    "lat": 45.6167,
+    "lng": 20.0333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bečej"
+  },
+  {
+    "city": "Subotica",
+    "lat": 46.1003,
+    "lng": 19.6656,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Subotica"
+  },
+  {
+    "city": "Vlasotince",
+    "lat": 42.9667,
+    "lng": 22.1333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Vlasotince"
+  },
+  {
+    "city": "Kikinda",
+    "lat": 45.8333,
+    "lng": 20.45,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kikinda"
+  },
+  {
+    "city": "Ivanjica",
+    "lat": 43.5811,
+    "lng": 20.2297,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ivanjica"
+  },
+  {
+    "city": "Kaluđerica",
+    "lat": 44.75,
+    "lng": 20.55,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Aleksandrovac",
+    "lat": 43.4553,
+    "lng": 21.0514,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Aleksandrovac"
+  },
+  {
+    "city": "Bajina Bašta",
+    "lat": 43.9731,
+    "lng": 19.5597,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bajina Bašta"
+  },
+  {
+    "city": "Temerin",
+    "lat": 45.4167,
+    "lng": 19.8833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Temerin"
+  },
+  {
+    "city": "Bačka Palanka",
+    "lat": 45.25,
+    "lng": 19.4,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bačka Palanka"
+  },
+  {
+    "city": "Raška",
+    "lat": 43.2856,
+    "lng": 20.6092,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Raška"
+  },
+  {
+    "city": "Vrbas",
+    "lat": 45.5667,
+    "lng": 19.65,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Vrbas"
+  },
+  {
+    "city": "Svilajnac",
+    "lat": 44.2167,
+    "lng": 21.2,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Svilajnac"
+  },
+  {
+    "city": "Apatin",
+    "lat": 45.6667,
+    "lng": 18.9833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Apatin"
+  },
+  {
+    "city": "Despotovac",
+    "lat": 44.0833,
+    "lng": 21.4333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Despotovac"
+  },
+  {
+    "city": "Topola",
+    "lat": 44.2525,
+    "lng": 20.6761,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Topola"
+  },
+  {
+    "city": "Surdulica",
+    "lat": 42.695,
+    "lng": 22.1672,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Surdulica"
+  },
+  {
+    "city": "Lebane",
+    "lat": 42.9167,
+    "lng": 21.7333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Lebane"
+  },
+  {
+    "city": "Sremčica",
+    "lat": 44.6767,
+    "lng": 20.391,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Vladičin Han",
+    "lat": 42.7,
+    "lng": 22.0667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Vladičin Han"
+  },
+  {
+    "city": "Leskovac",
+    "lat": 42.9981,
+    "lng": 21.9461,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Leskovac"
+  },
+  {
+    "city": "Lučani",
+    "lat": 43.8667,
+    "lng": 20.1333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Lučani"
+  },
+  {
+    "city": "Kladovo",
+    "lat": 44.6039,
+    "lng": 22.6072,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kladovo"
+  },
+  {
+    "city": "Senta",
+    "lat": 45.9314,
+    "lng": 20.09,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Senta"
+  },
+  {
+    "city": "Pećinci",
+    "lat": 44.9089,
+    "lng": 19.9664,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Pećinci"
+  },
+  {
+    "city": "Veternik",
+    "lat": 45.2533,
+    "lng": 19.7608,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": ""
+  },
+  {
+    "city": "Arilje",
+    "lat": 43.7531,
+    "lng": 20.0956,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Arilje"
+  },
+  {
+    "city": "Majdanpek",
+    "lat": 44.4167,
+    "lng": 21.9333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Majdanpek"
+  },
+  {
+    "city": "Futog",
+    "lat": 45.2333,
+    "lng": 19.7167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": ""
+  },
+  {
+    "city": "Varvarin",
+    "lat": 43.7167,
+    "lng": 21.3667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Varvarin"
+  },
+  {
+    "city": "Veliko Gradište",
+    "lat": 44.75,
+    "lng": 21.5167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Veliko Gradište"
+  },
+  {
+    "city": "Vladimirci",
+    "lat": 44.6167,
+    "lng": 19.7833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Vladimirci"
+  },
+  {
+    "city": "Krupanj",
+    "lat": 44.3667,
+    "lng": 19.3667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Krupanj"
+  },
+  {
+    "city": "Trstenik",
+    "lat": 43.6186,
+    "lng": 20.9972,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Trstenik"
+  },
+  {
+    "city": "Nova Pazova",
+    "lat": 44.95,
+    "lng": 20.2167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": ""
+  },
+  {
+    "city": "Žitorađa",
+    "lat": 43.1833,
+    "lng": 21.7167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Žitorađa"
+  },
+  {
+    "city": "Brus",
+    "lat": 43.3836,
+    "lng": 21.0336,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Brus"
+  },
+  {
+    "city": "Kuršumlija",
+    "lat": 43.1408,
+    "lng": 21.2678,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kuršumlija"
+  },
+  {
+    "city": "Titel",
+    "lat": 45.2,
+    "lng": 20.3,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Titel"
+  },
+  {
+    "city": "Kučevo",
+    "lat": 44.4833,
+    "lng": 21.6667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kučevo"
+  },
+  {
+    "city": "Lajkovac",
+    "lat": 44.3667,
+    "lng": 20.1667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Lajkovac"
+  },
+  {
+    "city": "Čajetina",
+    "lat": 43.75,
+    "lng": 19.7167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Čajetina"
+  },
+  {
+    "city": "Srbobran",
+    "lat": 45.5333,
+    "lng": 19.7833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Srbobran"
+  },
+  {
+    "city": "Mionica",
+    "lat": 44.25,
+    "lng": 20.0833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Mionica"
+  },
+  {
+    "city": "Svrljig",
+    "lat": 43.4167,
+    "lng": 22.1167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Svrljig"
+  },
+  {
+    "city": "Knić",
+    "lat": 43.9167,
+    "lng": 20.7167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Knić"
+  },
+  {
+    "city": "Sremska Kamenica",
+    "lat": 45.2206,
+    "lng": 19.8392,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": ""
+  },
+  {
+    "city": "Niška Banja",
+    "lat": 43.2943,
+    "lng": 22.0099,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Niš"
+  },
+  {
+    "city": "Sjenica",
+    "lat": 43.2667,
+    "lng": 20,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Sjenica"
+  },
+  {
+    "city": "Merošina",
+    "lat": 43.2833,
+    "lng": 21.7167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Merošina"
+  },
+  {
+    "city": "Kostolac",
+    "lat": 44.7167,
+    "lng": 21.1667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Požarevac"
+  },
+  {
+    "city": "Nova Varoš",
+    "lat": 43.4667,
+    "lng": 19.8203,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Nova Varoš"
+  },
+  {
+    "city": "Žitište",
+    "lat": 45.4833,
+    "lng": 20.55,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Žitište"
+  },
+  {
+    "city": "Novi Bečej",
+    "lat": 45.6,
+    "lng": 20.1167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Novi Bečej"
+  },
+  {
+    "city": "Osečina",
+    "lat": 44.3667,
+    "lng": 19.6,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Osečina"
+  },
+  {
+    "city": "Bela Palanka",
+    "lat": 43.2178,
+    "lng": 22.3067,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bela Palanka"
+  },
+  {
+    "city": "Kosjerić",
+    "lat": 44,
+    "lng": 19.9167,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kosjerić"
+  },
+  {
+    "city": "Bačka Topola",
+    "lat": 45.8167,
+    "lng": 19.6333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bačka Topola"
+  },
+  {
+    "city": "Batočina",
+    "lat": 44.15,
+    "lng": 21.0833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Batočina"
+  },
+  {
+    "city": "Blace",
+    "lat": 43.2906,
+    "lng": 21.2847,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Blace"
+  },
+  {
+    "city": "Rača",
+    "lat": 44.2333,
+    "lng": 20.9833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Rača"
+  },
+  {
+    "city": "Malo Crniće",
+    "lat": 44.5667,
+    "lng": 21.2833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Malo Crniće"
+  },
+  {
+    "city": "Kać",
+    "lat": 45.3,
+    "lng": 19.95,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": ""
+  },
+  {
+    "city": "Rekovac",
+    "lat": 43.8667,
+    "lng": 21.1333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Rekovac"
+  },
+  {
+    "city": "Ugrinovci",
+    "lat": 44.8763,
+    "lng": 20.1876,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Bela Crkva",
+    "lat": 44.8975,
+    "lng": 21.4172,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bela Crkva"
+  },
+  {
+    "city": "Laćarak",
+    "lat": 45.0022,
+    "lng": 19.5686,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": ""
+  },
+  {
+    "city": "Ada",
+    "lat": 45.8,
+    "lng": 20.1333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ada"
+  },
+  {
+    "city": "Sečanj",
+    "lat": 45.3667,
+    "lng": 20.7725,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Sečanj"
+  },
+  {
+    "city": "Vrnjačka Banja",
+    "lat": 43.6167,
+    "lng": 20.9,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Vrnjačka Banja"
+  },
+  {
+    "city": "Kanjiža",
+    "lat": 46.0667,
+    "lng": 20.05,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kanjiža"
+  },
+  {
+    "city": "Ćuprija",
+    "lat": 43.9231,
+    "lng": 21.3686,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ćuprija"
+  },
+  {
+    "city": "Ćićevac",
+    "lat": 43.7167,
+    "lng": 21.45,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ćićevac"
+  },
+  {
+    "city": "Novi Banovci",
+    "lat": 44.95,
+    "lng": 20.2833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": ""
+  },
+  {
+    "city": "Padinska Skela",
+    "lat": 44.9429,
+    "lng": 20.4255,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Žabalj",
+    "lat": 45.3667,
+    "lng": 20.0667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Žabalj"
+  },
+  {
+    "city": "Ražanj",
+    "lat": 43.6667,
+    "lng": 21.55,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ražanj"
+  },
+  {
+    "city": "Crvenka",
+    "lat": 45.6583,
+    "lng": 19.4556,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": ""
+  },
+  {
+    "city": "Sremski Karlovci",
+    "lat": 45.2,
+    "lng": 19.9333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Sremski Karlovci"
+  },
+  {
+    "city": "Dobanovci",
+    "lat": 44.8228,
+    "lng": 20.2219,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beograd"
+  },
+  {
+    "city": "Gadžin Han",
+    "lat": 43.2203,
+    "lng": 22.0258,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Gadžin Han"
+  },
+  {
+    "city": "Golubac",
+    "lat": 44.653,
+    "lng": 21.632,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Golubac"
+  },
+  {
+    "city": "Nova Crnja",
+    "lat": 45.6667,
+    "lng": 20.6,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Nova Crnja"
+  },
+  {
+    "city": "Beočin",
+    "lat": 45.1922,
+    "lng": 19.7203,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Beočin"
+  },
+  {
+    "city": "Dimitrovgrad",
+    "lat": 43.0167,
+    "lng": 22.7833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Dimitrovgrad"
+  },
+  {
+    "city": "Sokobanja",
+    "lat": 43.6394,
+    "lng": 21.8694,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Sokobanja"
+  },
+  {
+    "city": "Odžaci",
+    "lat": 45.5167,
+    "lng": 19.2667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Odžaci"
+  },
+  {
+    "city": "Bački Petrovac",
+    "lat": 45.3606,
+    "lng": 19.5917,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bački Petrovac"
+  },
+  {
+    "city": "Lapovo",
+    "lat": 44.1833,
+    "lng": 21.1,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Lapovo"
+  },
+  {
+    "city": "Bogatić",
+    "lat": 44.8333,
+    "lng": 19.4833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bogatić"
+  },
+  {
+    "city": "Medveđa",
+    "lat": 42.8333,
+    "lng": 21.5833,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Medveđa"
+  },
+  {
+    "city": "Ub",
+    "lat": 44.45,
+    "lng": 20.0667,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ub"
+  },
+  {
+    "city": "Bač",
+    "lat": 45.3833,
+    "lng": 19.2333,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bač"
+  },
+  {
+    "city": "Novi Kneževac",
+    "lat": 46.05,
+    "lng": 20.1,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Novi Kneževac"
+  },
+  {
+    "city": "Mali Iđoš",
+    "lat": 45.7069,
+    "lng": 19.6644,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Mali Iđoš"
+  },
+  {
+    "city": "Kovačica",
+    "lat": 45.1117,
+    "lng": 20.6214,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Kovačica"
+  },
+  {
+    "city": "Irig",
+    "lat": 45.1011,
+    "lng": 19.8583,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Irig"
+  },
+  {
+    "city": "Čoka",
+    "lat": 45.9333,
+    "lng": 20.15,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Čoka"
+  },
+  {
+    "city": "Opovo",
+    "lat": 45.0514,
+    "lng": 20.4247,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Opovo"
+  },
+  {
+    "city": "Plandište",
+    "lat": 45.2269,
+    "lng": 21.1217,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Plandište"
+  },
+  {
+    "city": "Alibunar",
+    "lat": 45.0808,
+    "lng": 20.9658,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Alibunar"
+  },
+  {
+    "city": "Crna Trava",
+    "lat": 42.8101,
+    "lng": 22.299,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Crna Trava"
+  },
+  {
+    "city": "Bosilegrad",
+    "lat": 42.5005,
+    "lng": 22.4728,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bosilegrad"
+  },
+  {
+    "city": "Žagubica",
+    "lat": 44.1979,
+    "lng": 21.7902,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Žagubica"
+  },
+  {
+    "city": "Požega",
+    "lat": 43.8459,
+    "lng": 20.0368,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Požega"
+  },
+  {
+    "city": "Doljevac",
+    "lat": 43.1968,
+    "lng": 21.8334,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Doljevac"
+  },
+  {
+    "city": "Boljevac",
+    "lat": 43.8247,
+    "lng": 21.9519,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Boljevac"
+  },
+  {
+    "city": "Ljubovija",
+    "lat": 44.1869,
+    "lng": 19.3728,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ljubovija"
+  },
+  {
+    "city": "Babušnica",
+    "lat": 43.068,
+    "lng": 22.4115,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Babušnica"
+  },
+  {
+    "city": "Preševo",
+    "lat": 42.3067,
+    "lng": 21.65,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Preševo"
+  },
+  {
+    "city": "Ljig",
+    "lat": 44.2213,
+    "lng": 20.2375,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Ljig"
+  },
+  {
+    "city": "Mali Zvornik",
+    "lat": 44.3992,
+    "lng": 19.1214,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Mali Zvornik"
+  },
+  {
+    "city": "Priboj",
+    "lat": 43.5836,
+    "lng": 19.5258,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Priboj"
+  },
+  {
+    "city": "Bojnik",
+    "lat": 43.0142,
+    "lng": 21.718,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Bojnik"
+  },
+  {
+    "city": "Koceljeva",
+    "lat": 44.4708,
+    "lng": 19.807,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Koceljeva"
+  },
+  {
+    "city": "Žabari",
+    "lat": 44.3562,
+    "lng": 21.2143,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Žabari"
+  },
+  {
+    "city": "Trgovište",
+    "lat": 42.3514,
+    "lng": 22.0921,
+    "country": "Serbia",
+    "iso2": "RS",
+    "name": "Trgovište"
+  }
+]

@@ -1,0 +1,186 @@
+[
+  {
+    "city": "Mindelo",
+    "lat": 16.886,
+    "lng": -24.988,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "São Vicente"
+  },
+  {
+    "city": "Praia",
+    "lat": 14.9177,
+    "lng": -23.5092,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Praia"
+  },
+  {
+    "city": "Tarrafal",
+    "lat": 15.2787,
+    "lng": -23.7516,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Tarrafal"
+  },
+  {
+    "city": "São Filipe",
+    "lat": 14.895,
+    "lng": -24.498,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "São Filipe"
+  },
+  {
+    "city": "Porto Novo",
+    "lat": 17.019,
+    "lng": -25.064,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Porto Novo"
+  },
+  {
+    "city": "Assomada",
+    "lat": 15.0949,
+    "lng": -23.6654,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Santa Catarina"
+  },
+  {
+    "city": "Pedra Badejo",
+    "lat": 15.1375,
+    "lng": -23.5333,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Santa Cruz"
+  },
+  {
+    "city": "Sal Rei",
+    "lat": 16.176,
+    "lng": -22.9171,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Boa Vista"
+  },
+  {
+    "city": "Espargos",
+    "lat": 16.7546,
+    "lng": -22.9453,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Sal"
+  },
+  {
+    "city": "Tarrafal",
+    "lat": 16.566,
+    "lng": -24.357,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Tarrafal de São Nicolau"
+  },
+  {
+    "city": "Ponta do Sol",
+    "lat": 17.202,
+    "lng": -25.093,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Ribeira Grande"
+  },
+  {
+    "city": "Calheta de São Miguel",
+    "lat": 15.1875,
+    "lng": -23.5917,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "São Miguel"
+  },
+  {
+    "city": "Porto Inglês",
+    "lat": 15.1375,
+    "lng": -23.2083,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Maio"
+  },
+  {
+    "city": "Ribeira Grande",
+    "lat": 17.183,
+    "lng": -25.065,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Ribeira Grande"
+  },
+  {
+    "city": "São Domingos",
+    "lat": 15.025,
+    "lng": -23.5625,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "São Domingos"
+  },
+  {
+    "city": "Cidade Velha",
+    "lat": 14.9167,
+    "lng": -23.6042,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Ribeira Grande de Santiago"
+  },
+  {
+    "city": "João Teves",
+    "lat": 15.0667,
+    "lng": -23.5917,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "São Lourenço dos Órgãos"
+  },
+  {
+    "city": "Pombas",
+    "lat": 17.149,
+    "lng": -25.015,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Paul"
+  },
+  {
+    "city": "Picos",
+    "lat": 15.0833,
+    "lng": -23.6333,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "São Salvador do Mundo"
+  },
+  {
+    "city": "Igreja",
+    "lat": 15.0339,
+    "lng": -24.325,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Mosteiros"
+  },
+  {
+    "city": "Nova Sintra",
+    "lat": 14.871,
+    "lng": -24.696,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Brava"
+  },
+  {
+    "city": "Cova Figueira",
+    "lat": 14.89,
+    "lng": -24.294,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Santa Catarina do Fogo"
+  },
+  {
+    "city": "Ribeira Brava",
+    "lat": 16.615,
+    "lng": -24.299,
+    "country": "Cabo Verde",
+    "iso2": "CV",
+    "name": "Ribeira Brava"
+  }
+]

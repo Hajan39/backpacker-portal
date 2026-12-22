@@ -1,0 +1,2370 @@
+[
+  {
+    "city": "Johannesburg",
+    "lat": -26.2044,
+    "lng": 28.0456,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Cape Town",
+    "lat": -33.9253,
+    "lng": 18.4239,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Pretoria",
+    "lat": -25.7461,
+    "lng": 28.1881,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Soweto",
+    "lat": -26.2678,
+    "lng": 27.8585,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Gqeberha",
+    "lat": -33.9581,
+    "lng": 25.6,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Pietermaritzburg",
+    "lat": -29.6167,
+    "lng": 30.3833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Durban",
+    "lat": -29.8833,
+    "lng": 31.05,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Rustenburg",
+    "lat": -25.6667,
+    "lng": 27.2428,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Newcastle",
+    "lat": -27.7464,
+    "lng": 29.9328,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Katlehong",
+    "lat": -26.3333,
+    "lng": 28.15,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Zebediela",
+    "lat": -24.31,
+    "lng": 29.27,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Khayelitsha",
+    "lat": -34.0403,
+    "lng": 18.6778,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Randburg",
+    "lat": -26.0936,
+    "lng": 28.0064,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Roodepoort",
+    "lat": -26.1625,
+    "lng": 27.8725,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Mitchells Plain",
+    "lat": -34.0506,
+    "lng": 18.6181,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Paarl",
+    "lat": -33.7242,
+    "lng": 18.9558,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Mahikeng",
+    "lat": -25.8656,
+    "lng": 25.6436,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "East London",
+    "lat": -33.0175,
+    "lng": 27.9047,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Boksburg",
+    "lat": -26.2125,
+    "lng": 28.2625,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Bloemfontein",
+    "lat": -29.1167,
+    "lng": 26.2167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Germiston",
+    "lat": -26.2178,
+    "lng": 28.1672,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Centurion",
+    "lat": -25.8603,
+    "lng": 28.1894,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Sandton",
+    "lat": -26.107,
+    "lng": 28.0517,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Klerksdorp",
+    "lat": -26.8667,
+    "lng": 26.6667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Bethelsdorp",
+    "lat": -33.8833,
+    "lng": 25.5,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Kempton Park",
+    "lat": -26.1,
+    "lng": 28.2333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Nqutu",
+    "lat": -28.232,
+    "lng": 30.566,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Kroonstad",
+    "lat": -27.65,
+    "lng": 27.2333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Benoni",
+    "lat": -26.1883,
+    "lng": 28.3206,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "George",
+    "lat": -33.9667,
+    "lng": 22.45,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Pinetown",
+    "lat": -29.8167,
+    "lng": 30.85,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Krugersdorp",
+    "lat": -26.1,
+    "lng": 27.7667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Polokwane",
+    "lat": -23.9,
+    "lng": 29.45,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Worcester",
+    "lat": -33.645,
+    "lng": 19.4436,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Springs",
+    "lat": -26.2547,
+    "lng": 28.4428,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Alberton",
+    "lat": -26.2672,
+    "lng": 28.1219,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Winterveld",
+    "lat": -25.42,
+    "lng": 27.949,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Parow",
+    "lat": -33.9,
+    "lng": 18.6,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Empangeni",
+    "lat": -28.75,
+    "lng": 31.9,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Witbank",
+    "lat": -25.877,
+    "lng": 29.201,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Uitenhage",
+    "lat": -33.7667,
+    "lng": 25.4,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "KwaDukuza",
+    "lat": -29.3333,
+    "lng": 31.2917,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Mossel Bay",
+    "lat": -34.1833,
+    "lng": 22.1333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Vereeniging",
+    "lat": -26.6736,
+    "lng": 27.9319,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Kimberley",
+    "lat": -28.7383,
+    "lng": 24.7639,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Mthatha",
+    "lat": -31.5886,
+    "lng": 28.79,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Vanderbijlpark",
+    "lat": -26.6992,
+    "lng": 27.8356,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Grahamstown",
+    "lat": -33.2996,
+    "lng": 26.52,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Hoopstad",
+    "lat": -27.8333,
+    "lng": 25.9167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Midrand",
+    "lat": -25.9992,
+    "lng": 28.1264,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Middelburg",
+    "lat": -25.7681,
+    "lng": 29.4547,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Standerton",
+    "lat": -26.95,
+    "lng": 29.25,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Ermelo",
+    "lat": -26.5333,
+    "lng": 29.9833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Randfontein",
+    "lat": -26.1797,
+    "lng": 27.7042,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Stellenbosch",
+    "lat": -33.9367,
+    "lng": 18.8614,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Sasolburg",
+    "lat": -26.8142,
+    "lng": 27.8286,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Knysna",
+    "lat": -34.0356,
+    "lng": 23.0489,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Upington",
+    "lat": -28.45,
+    "lng": 21.25,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Brakpan",
+    "lat": -26.2353,
+    "lng": 28.37,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Thaba Nchu",
+    "lat": -29.2,
+    "lng": 26.8333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Kwamhlanga",
+    "lat": -25.432,
+    "lng": 28.708,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Thohoyandou",
+    "lat": -22.95,
+    "lng": 30.4833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Queenstown",
+    "lat": -31.9,
+    "lng": 26.8833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Virginia",
+    "lat": -28.1064,
+    "lng": 26.8622,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Ladysmith",
+    "lat": -28.5597,
+    "lng": 29.7806,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Welkom",
+    "lat": -27.9831,
+    "lng": 26.7208,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Plettenberg Bay",
+    "lat": -34.05,
+    "lng": 23.3667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Odendaalsrus",
+    "lat": -27.8667,
+    "lng": 26.6833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Oudtshoorn",
+    "lat": -33.5833,
+    "lng": 22.2,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Bethal",
+    "lat": -26.45,
+    "lng": 29.45,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Richards Bay",
+    "lat": -28.7694,
+    "lng": 32.0594,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Wellington",
+    "lat": -33.6333,
+    "lng": 18.9833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Meyerton",
+    "lat": -26.5583,
+    "lng": 28.0197,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Queensburgh",
+    "lat": -29.8667,
+    "lng": 30.9333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Phuthaditjhaba",
+    "lat": -28.5333,
+    "lng": 28.8167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Brits",
+    "lat": -25.6344,
+    "lng": 27.7811,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Harrismith",
+    "lat": -28.2833,
+    "lng": 29.1333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Kokstad",
+    "lat": -30.5539,
+    "lng": 29.4269,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Edenvale",
+    "lat": -26.1411,
+    "lng": 28.1528,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Vryheid",
+    "lat": -27.7669,
+    "lng": 30.8,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Kuilsrivier",
+    "lat": -33.9414,
+    "lng": 18.7066,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Bothaville",
+    "lat": -27.3833,
+    "lng": 26.6167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Parys",
+    "lat": -26.9,
+    "lng": 27.45,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Kwaggafontein",
+    "lat": -25.3075,
+    "lng": 28.9469,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Grabouw",
+    "lat": -34.15,
+    "lng": 19.0167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Potchefstroom",
+    "lat": -26.715,
+    "lng": 27.1033,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Musina",
+    "lat": -22.3381,
+    "lng": 30.0417,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Schweizer-Reineke",
+    "lat": -27.1833,
+    "lng": 25.3333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Secunda",
+    "lat": -26.5161,
+    "lng": 29.2028,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Despatch",
+    "lat": -33.8015,
+    "lng": 25.4768,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Vredenburg",
+    "lat": -32.9064,
+    "lng": 17.9958,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Nigel",
+    "lat": -26.4203,
+    "lng": 28.4683,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Mmabatho",
+    "lat": -25.85,
+    "lng": 25.6333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Lydenburg",
+    "lat": -25.096,
+    "lng": 30.446,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Siyabuswa",
+    "lat": -25.1167,
+    "lng": 29.05,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Makan",
+    "lat": -25.605,
+    "lng": 27.91,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Namakgale",
+    "lat": -23.938,
+    "lng": 31.028,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Malmesbury",
+    "lat": -33.45,
+    "lng": 18.7333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Graaff-Reinet",
+    "lat": -32.2522,
+    "lng": 24.5406,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Port Shepstone",
+    "lat": -30.75,
+    "lng": 30.45,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Lebowakgomo",
+    "lat": -24.305,
+    "lng": 29.565,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Dundee",
+    "lat": -28.1725,
+    "lng": 30.2314,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Phokeng",
+    "lat": -25.5833,
+    "lng": 27.1333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Beaufort West",
+    "lat": -32.35,
+    "lng": 22.5833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Mankoeng",
+    "lat": -23.886,
+    "lng": 29.718,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Acornhoek",
+    "lat": -24.593,
+    "lng": 31.097,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Ceres",
+    "lat": -33.3667,
+    "lng": 19.3167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Ulundi",
+    "lat": -28.3167,
+    "lng": 31.4167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Westville",
+    "lat": -29.831,
+    "lng": 30.925,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Postmasburg",
+    "lat": -28.3279,
+    "lng": 23.0706,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Kloof",
+    "lat": -29.7833,
+    "lng": 30.8333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Humansdorp",
+    "lat": -34.0333,
+    "lng": 24.7667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Mondlo",
+    "lat": -27.967,
+    "lng": 30.722,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Thabazimbi",
+    "lat": -24.6,
+    "lng": 27.4,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Saldanha",
+    "lat": -32.9978,
+    "lng": 17.9456,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Heilbron",
+    "lat": -27.2836,
+    "lng": 27.9708,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Mtubatuba",
+    "lat": -28.4167,
+    "lng": 32.1833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Jeffrey’s Bay",
+    "lat": -34.0333,
+    "lng": 24.9167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Wesselsbron",
+    "lat": -27.85,
+    "lng": 26.3667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Margate",
+    "lat": -30.85,
+    "lng": 30.3667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Dinokana",
+    "lat": -25.447,
+    "lng": 25.863,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Lichtenburg",
+    "lat": -26.15,
+    "lng": 26.1667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Frankfort",
+    "lat": -27.2833,
+    "lng": 28.5167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Giyani",
+    "lat": -23.31,
+    "lng": 30.7064,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Mathibestad",
+    "lat": -25.276,
+    "lng": 28.178,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Port Alfred",
+    "lat": -33.5917,
+    "lng": 26.8875,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Mpophomeni",
+    "lat": -29.567,
+    "lng": 30.182,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Fort Beaufort",
+    "lat": -32.7789,
+    "lng": 26.6353,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Louis Trichardt",
+    "lat": -23.05,
+    "lng": 29.9,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Stutterheim",
+    "lat": -32.5667,
+    "lng": 27.4167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Hennenman",
+    "lat": -27.9667,
+    "lng": 27.0333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Volksrust",
+    "lat": -27.3667,
+    "lng": 29.8833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "uMhlanga Rocks",
+    "lat": -29.7333,
+    "lng": 31.0708,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Jan Kempdorp",
+    "lat": -27.9194,
+    "lng": 24.8361,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "De Aar",
+    "lat": -30.65,
+    "lng": 24.0167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Bultfontein",
+    "lat": -28.2869,
+    "lng": 26.1506,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Ka-Bungeni",
+    "lat": -23.206,
+    "lng": 30.224,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Carletonville",
+    "lat": -26.3581,
+    "lng": 27.3981,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Warrenton",
+    "lat": -28.1114,
+    "lng": 24.8497,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Nkowakowa",
+    "lat": -23.886,
+    "lng": 30.293,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Hartbeespoort",
+    "lat": -25.7442,
+    "lng": 27.8994,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Estcourt",
+    "lat": -29,
+    "lng": 29.8833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Pampierstad",
+    "lat": -27.776,
+    "lng": 24.69,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Howick",
+    "lat": -29.4667,
+    "lng": 30.2333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Hammanskraal",
+    "lat": -25.4,
+    "lng": 28.2833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Vryburg",
+    "lat": -26.9586,
+    "lng": 24.7322,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Reitz",
+    "lat": -27.8,
+    "lng": 28.4333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Barkly West",
+    "lat": -28.5381,
+    "lng": 24.5186,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Douglas",
+    "lat": -29.05,
+    "lng": 23.7667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Indwe",
+    "lat": -31.466,
+    "lng": 27.333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Itsoseng",
+    "lat": -26.083,
+    "lng": 25.882,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Garsfontein",
+    "lat": -25.7913,
+    "lng": 28.2935,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Deneysville",
+    "lat": -26.895,
+    "lng": 28.0983,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Setlagode",
+    "lat": -26.287,
+    "lng": 25.117,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Fouriesburg",
+    "lat": -28.6227,
+    "lng": 28.2109,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Allanridge",
+    "lat": -27.7544,
+    "lng": 26.6367,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Ganyesa",
+    "lat": -26.5908,
+    "lng": 24.1594,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Ballitoville",
+    "lat": -29.5333,
+    "lng": 31.2167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Somerset East",
+    "lat": -32.7167,
+    "lng": 25.5833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Middelburg",
+    "lat": -31.4939,
+    "lng": 25.0172,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Taung",
+    "lat": -27.5625,
+    "lng": 24.7481,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Vredendal",
+    "lat": -31.6644,
+    "lng": 18.5061,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Stilfontein",
+    "lat": -26.8428,
+    "lng": 26.7744,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Mooirivier",
+    "lat": -29.2,
+    "lng": 29.9833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Vrede",
+    "lat": -27.43,
+    "lng": 29.16,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Glencoe",
+    "lat": -28.1833,
+    "lng": 30.15,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Villiers",
+    "lat": -27.0333,
+    "lng": 28.6,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Velddrif",
+    "lat": -32.7833,
+    "lng": 18.1667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Colesberg",
+    "lat": -30.7167,
+    "lng": 25.1,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Kingsborough",
+    "lat": -30.0833,
+    "lng": 30.8667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Bethlehem",
+    "lat": -28.224,
+    "lng": 28.311,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "eMuziwezinto",
+    "lat": -30.3167,
+    "lng": 30.6667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Riversdale",
+    "lat": -34.0969,
+    "lng": 21.2622,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Bethulie",
+    "lat": -30.4667,
+    "lng": 25.9667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Turffontein",
+    "lat": -26.2446,
+    "lng": 28.0397,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Zastron",
+    "lat": -30.3,
+    "lng": 27.0833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Bredasdorp",
+    "lat": -34.5333,
+    "lng": 20.0417,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Kinross",
+    "lat": -26.4167,
+    "lng": 29.0833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Kriel",
+    "lat": -26.255,
+    "lng": 29.263,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Montagu",
+    "lat": -33.7833,
+    "lng": 20.1167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Alice",
+    "lat": -32.7892,
+    "lng": 26.835,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Makapanstad",
+    "lat": -25.239,
+    "lng": 28.116,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Ritchie",
+    "lat": -29.05,
+    "lng": 24.6,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Eshowe",
+    "lat": -28.8883,
+    "lng": 31.4483,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Vredefort",
+    "lat": -27.0167,
+    "lng": 27.3833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Tzaneen",
+    "lat": -23.8333,
+    "lng": 30.1667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Edenburg",
+    "lat": -29.7347,
+    "lng": 25.9369,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Breyten",
+    "lat": -26.3,
+    "lng": 29.9833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Morokweng",
+    "lat": -26.127,
+    "lng": 23.775,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Prieska",
+    "lat": -29.6683,
+    "lng": 22.7439,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Primrose",
+    "lat": -26.1833,
+    "lng": 28.1667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Bedfordview",
+    "lat": -26.1794,
+    "lng": 28.1361,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "eManzimtoti",
+    "lat": -30.05,
+    "lng": 30.8833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Koppies",
+    "lat": -27.2333,
+    "lng": 27.5833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Kirkwood",
+    "lat": -33.4003,
+    "lng": 25.4425,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Daniëlskuil",
+    "lat": -28.2,
+    "lng": 23.5833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Orkney",
+    "lat": -26.9789,
+    "lng": 26.6692,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Makwassie",
+    "lat": -27.3167,
+    "lng": 25.9833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Hillcrest",
+    "lat": -29.78,
+    "lng": 30.7628,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Ashton",
+    "lat": -33.8347,
+    "lng": 20.0547,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Okkerneutboom",
+    "lat": -24.595,
+    "lng": 31.139,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Phalaborwa",
+    "lat": -23.9333,
+    "lng": 31.1167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Kuruman",
+    "lat": -27.45,
+    "lng": 23.4333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Caledon",
+    "lat": -34.23,
+    "lng": 19.4283,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Pretoria-Noord",
+    "lat": -25.6731,
+    "lng": 28.1733,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Elandsdoorn",
+    "lat": -25.288,
+    "lng": 29.196,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Petrus Steyn",
+    "lat": -27.65,
+    "lng": 28.1333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Springbok",
+    "lat": -29.6667,
+    "lng": 17.8833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Casteel",
+    "lat": -24.7247,
+    "lng": 31.0201,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Buffelshoek",
+    "lat": -24.6308,
+    "lng": 31.1383,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Groutville",
+    "lat": -29.388,
+    "lng": 31.245,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Summerstrand",
+    "lat": -33.9914,
+    "lng": 25.6569,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "New Germany",
+    "lat": -29.8,
+    "lng": 30.8833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Jeppe’s Reef",
+    "lat": -25.72,
+    "lng": 31.477,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Dysselsdorp",
+    "lat": -33.5667,
+    "lng": 22.4333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Matatiele",
+    "lat": -30.3422,
+    "lng": 28.8061,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "eXobho",
+    "lat": -30.1572,
+    "lng": 30.0647,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Amersfoort",
+    "lat": -27.0078,
+    "lng": 29.8711,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Adelaide",
+    "lat": -32.7078,
+    "lng": 26.2956,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Lenyenye",
+    "lat": -23.972,
+    "lng": 30.269,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Piketberg",
+    "lat": -32.9,
+    "lng": 18.7667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Keimoes",
+    "lat": -28.7,
+    "lng": 20.9667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Barberton",
+    "lat": -25.7861,
+    "lng": 31.0531,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Hankey",
+    "lat": -33.8314,
+    "lng": 24.8808,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Gansbaai",
+    "lat": -34.5828,
+    "lng": 19.3522,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Molteno",
+    "lat": -31.3961,
+    "lng": 26.3631,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Saint Helena Bay",
+    "lat": -32.7583,
+    "lng": 18.0278,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Kathu",
+    "lat": -27.7,
+    "lng": 23.05,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Mount Fletcher",
+    "lat": -30.692,
+    "lng": 28.503,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Gonubie",
+    "lat": -32.943,
+    "lng": 28.008,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Mogogelo",
+    "lat": -25.354,
+    "lng": 28.138,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Scottburgh",
+    "lat": -30.2833,
+    "lng": 30.75,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Vaal Reefs",
+    "lat": -26.929,
+    "lng": 26.736,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "De Doorns",
+    "lat": -33.4833,
+    "lng": 19.6833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Riebeeckstad",
+    "lat": -27.9188,
+    "lng": 26.8188,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Ventersburg",
+    "lat": -28.0833,
+    "lng": 27.1333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Bhisho",
+    "lat": -32.8494,
+    "lng": 27.4381,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Langeloop",
+    "lat": -25.684,
+    "lng": 31.635,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Ekuvukeni",
+    "lat": -28.466,
+    "lng": 30.157,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Sannieshof",
+    "lat": -26.5333,
+    "lng": 25.8,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Warden",
+    "lat": -27.8539,
+    "lng": 28.9667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Mogwase",
+    "lat": -25.276,
+    "lng": 27.216,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Delareyville",
+    "lat": -26.6833,
+    "lng": 25.4667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Groot-Brakrivier",
+    "lat": -34.0425,
+    "lng": 22.2314,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Hartswater",
+    "lat": -27.7667,
+    "lng": 24.8167,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Koffiefontein",
+    "lat": -29.4081,
+    "lng": 25.0022,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Delportshoop",
+    "lat": -28.4167,
+    "lng": 24.3,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Hopetown",
+    "lat": -29.6258,
+    "lng": 24.0856,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Westonaria",
+    "lat": -26.3178,
+    "lng": 27.6506,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Olifantshoek",
+    "lat": -27.9333,
+    "lng": 22.7333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Evander",
+    "lat": -26.4719,
+    "lng": 29.11,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Alexandria",
+    "lat": -33.6533,
+    "lng": 26.4083,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Villiersdorp",
+    "lat": -33.9908,
+    "lng": 19.2894,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Barkly East",
+    "lat": -30.9681,
+    "lng": 27.5933,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Koloti",
+    "lat": -23.746,
+    "lng": 29.307,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Kraaipan",
+    "lat": -26.294,
+    "lng": 25.297,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Ga-Kgapane",
+    "lat": -23.649,
+    "lng": 30.226,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Ncora",
+    "lat": -31.7938,
+    "lng": 27.7579,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Sitebe",
+    "lat": -29.089,
+    "lng": 31.432,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Wepener",
+    "lat": -29.7333,
+    "lng": 27.0333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Harding",
+    "lat": -30.5833,
+    "lng": 29.8833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Kakamas",
+    "lat": -28.8,
+    "lng": 20.65,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Onverwacht",
+    "lat": -23.685,
+    "lng": 27.696,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Limpopo"
+  },
+  {
+    "city": "Fochville",
+    "lat": -26.4833,
+    "lng": 27.4833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Hertzogville",
+    "lat": -28.1333,
+    "lng": 25.5,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Robertson",
+    "lat": -33.8,
+    "lng": 19.8833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Mabeskraal",
+    "lat": -25.196,
+    "lng": 26.803,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Boekenhouthoek",
+    "lat": -25.303,
+    "lng": 29.015,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Sabie",
+    "lat": -25.0978,
+    "lng": 30.7792,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Steynsrus",
+    "lat": -27.95,
+    "lng": 27.5667,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Zeerust",
+    "lat": -25.5333,
+    "lng": 26.0833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Bonnievale",
+    "lat": -33.9275,
+    "lng": 20.1006,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Greytown",
+    "lat": -29.0667,
+    "lng": 30.5833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Mbuzini",
+    "lat": -25.9333,
+    "lng": 31.9333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Tulbagh",
+    "lat": -33.285,
+    "lng": 19.1378,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Machadodorp",
+    "lat": -25.6667,
+    "lng": 30.25,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Cofimvaba",
+    "lat": -32.0025,
+    "lng": 27.5806,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Doornkop",
+    "lat": -26.2328,
+    "lng": 27.7833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Cullinan",
+    "lat": -25.6728,
+    "lng": 28.5208,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Gauteng"
+  },
+  {
+    "city": "Gillitts",
+    "lat": -29.7972,
+    "lng": 30.7944,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Cradock",
+    "lat": -32.165,
+    "lng": 25.6175,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Boshof",
+    "lat": -28.55,
+    "lng": 25.2333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Carnarvon",
+    "lat": -30.9667,
+    "lng": 22.1333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Port Saint John’s",
+    "lat": -31.6288,
+    "lng": 29.5369,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Vanrhynsdorp",
+    "lat": -31.6167,
+    "lng": 18.7333,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Hermanus",
+    "lat": -34.4167,
+    "lng": 19.25,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Komatipoort",
+    "lat": -25.4333,
+    "lng": 31.95,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Swellendam",
+    "lat": -34.0231,
+    "lng": 20.44,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Western Cape"
+  },
+  {
+    "city": "Aliwal North",
+    "lat": -30.7,
+    "lng": 26.7,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  },
+  {
+    "city": "Pofadder",
+    "lat": -29.1286,
+    "lng": 19.3947,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Brandfort",
+    "lat": -28.7014,
+    "lng": 26.4589,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Free State"
+  },
+  {
+    "city": "Bloemhof",
+    "lat": -27.65,
+    "lng": 25.59,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "North West"
+  },
+  {
+    "city": "Alexander Bay",
+    "lat": -28.6083,
+    "lng": 16.5033,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Northern Cape"
+  },
+  {
+    "city": "Ubombo",
+    "lat": -27.5667,
+    "lng": 32.0833,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "KwaZulu-Natal"
+  },
+  {
+    "city": "Nelspruit",
+    "lat": -25.4745,
+    "lng": 30.9703,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Mpumalanga"
+  },
+  {
+    "city": "Gqeberha",
+    "lat": -33.9681,
+    "lng": 25.5981,
+    "country": "South Africa",
+    "iso2": "ZA",
+    "name": "Eastern Cape"
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "city": "Beirut",
+    "lat": 33.8981,
+    "lng": 35.5058,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Beyrouth"
+  },
+  {
+    "city": "Tripoli",
+    "lat": 34.4367,
+    "lng": 35.8344,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "Sidon",
+    "lat": 33.5606,
+    "lng": 35.3758,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Sud"
+  },
+  {
+    "city": "El Minié",
+    "lat": 34.447,
+    "lng": 35.8178,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "Borj Hammoud",
+    "lat": 33.8936,
+    "lng": 35.5403,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Joünié",
+    "lat": 33.9697,
+    "lng": 35.6156,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Zahlé",
+    "lat": 33.8333,
+    "lng": 35.9167,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Béqaa"
+  },
+  {
+    "city": "Baabda",
+    "lat": 33.8333,
+    "lng": 35.5333,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Baalbek",
+    "lat": 34.0063,
+    "lng": 36.2073,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Baalbek-Hermel"
+  },
+  {
+    "city": "Nabatîyé",
+    "lat": 33.3833,
+    "lng": 35.45,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Nabatîyé"
+  },
+  {
+    "city": "Borj el Qoblé",
+    "lat": 33.2631,
+    "lng": 35.2389,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Sud"
+  },
+  {
+    "city": "Tyre",
+    "lat": 33.2708,
+    "lng": 35.1961,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Sud"
+  },
+  {
+    "city": "Qabb Eliâs",
+    "lat": 33.7986,
+    "lng": 35.825,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Béqaa"
+  },
+  {
+    "city": "El Ghâzîyé",
+    "lat": 33.5186,
+    "lng": 35.3661,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Sud"
+  },
+  {
+    "city": "Aarsâl",
+    "lat": 34.1794,
+    "lng": 36.4208,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Baalbek-Hermel"
+  },
+  {
+    "city": "Batroûn",
+    "lat": 34.25,
+    "lng": 35.65,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "Jbaïl",
+    "lat": 34.1236,
+    "lng": 35.6519,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Barr Eliâs",
+    "lat": 33.775,
+    "lng": 35.9,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Béqaa"
+  },
+  {
+    "city": "Aaley",
+    "lat": 33.8,
+    "lng": 35.6,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Chmistâr",
+    "lat": 33.9667,
+    "lng": 36.0167,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Baalbek-Hermel"
+  },
+  {
+    "city": "El Fanar",
+    "lat": 33.8667,
+    "lng": 35.5667,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Bent Jbaïl",
+    "lat": 33.1208,
+    "lng": 35.4336,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Nabatîyé"
+  },
+  {
+    "city": "Zghartā",
+    "lat": 34.4,
+    "lng": 35.9,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "El Khiyam",
+    "lat": 33.3272,
+    "lng": 35.6111,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Nabatîyé"
+  },
+  {
+    "city": "Qornet Chahouâne",
+    "lat": 33.92,
+    "lng": 35.67,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Ehden",
+    "lat": 34.2919,
+    "lng": 35.9546,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "Bcharré",
+    "lat": 34.2511,
+    "lng": 36.0111,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "Majdel Aanjar",
+    "lat": 33.7075,
+    "lng": 35.9039,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Béqaa"
+  },
+  {
+    "city": "El Hermel",
+    "lat": 34.3914,
+    "lng": 36.3958,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Baalbek-Hermel"
+  },
+  {
+    "city": "Kfar Kiddé",
+    "lat": 34.2028,
+    "lng": 35.6544,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "El Bâzoûrîyé",
+    "lat": 33.2539,
+    "lng": 35.2717,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Sud"
+  },
+  {
+    "city": "Dbaïyé",
+    "lat": 33.9353,
+    "lng": 35.5897,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Baaqlîne",
+    "lat": 33.6797,
+    "lng": 35.5583,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Joubb Jannîne",
+    "lat": 33.6333,
+    "lng": 35.7833,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Béqaa"
+  },
+  {
+    "city": "Kahhalé",
+    "lat": 33.8219,
+    "lng": 35.5875,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Barja",
+    "lat": 33.6497,
+    "lng": 35.4433,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Hasroûn",
+    "lat": 34.2419,
+    "lng": 35.9794,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "El Qâa",
+    "lat": 34.3436,
+    "lng": 36.4756,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Baalbek-Hermel"
+  },
+  {
+    "city": "Chaqra",
+    "lat": 33.1917,
+    "lng": 35.4628,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Nabatîyé"
+  },
+  {
+    "city": "Bteghrîne",
+    "lat": 33.93,
+    "lng": 35.745,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Qoubaiyat",
+    "lat": 34.5683,
+    "lng": 36.2764,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Aakkâr"
+  },
+  {
+    "city": "Sarafand",
+    "lat": 33.4517,
+    "lng": 35.2908,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Sud"
+  },
+  {
+    "city": "Srîfa",
+    "lat": 33.2814,
+    "lng": 35.3964,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Sud"
+  },
+  {
+    "city": "Chartoûn",
+    "lat": 33.7711,
+    "lng": 35.6858,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Qâna",
+    "lat": 33.2092,
+    "lng": 35.2992,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Sud"
+  },
+  {
+    "city": "Amioûn",
+    "lat": 34.3,
+    "lng": 35.8,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "Râs el Metn",
+    "lat": 33.85,
+    "lng": 35.6667,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Ed Dâmoûr",
+    "lat": 33.7333,
+    "lng": 35.45,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Mont-Liban"
+  },
+  {
+    "city": "Kfar Aabîda",
+    "lat": 34.2264,
+    "lng": 35.66,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Liban-Nord"
+  },
+  {
+    "city": "Halba",
+    "lat": 34.5506,
+    "lng": 36.0781,
+    "country": "Lebanon",
+    "iso2": "LB",
+    "name": "Aakkâr"
+  }
+]

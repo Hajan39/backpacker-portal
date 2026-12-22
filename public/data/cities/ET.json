@@ -1,0 +1,1138 @@
+[
+  {
+    "city": "Addis Ababa",
+    "lat": 9.03,
+    "lng": 38.74,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Ādīs Ābeba"
+  },
+  {
+    "city": "K’ebrī Beyah",
+    "lat": 9.0833,
+    "lng": 43.0833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "K’ebrī Dehar",
+    "lat": 6.7333,
+    "lng": 44.2667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Warder",
+    "lat": 6.9667,
+    "lng": 45.35,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Shashemenē",
+    "lat": 7.2,
+    "lng": 38.6,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Godē",
+    "lat": 5.9527,
+    "lng": 43.5516,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Nazrēt",
+    "lat": 8.5414,
+    "lng": 39.2689,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Mekele",
+    "lat": 13.4969,
+    "lng": 39.4769,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Āwasa",
+    "lat": 7.05,
+    "lng": 38.4667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sīdama"
+  },
+  {
+    "city": "Dire Dawa",
+    "lat": 9.6,
+    "lng": 41.8667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Dirē Dawa"
+  },
+  {
+    "city": "Sodo",
+    "lat": 6.855,
+    "lng": 37.7808,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Bahir Dar",
+    "lat": 11.6,
+    "lng": 37.3833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Gelemso",
+    "lat": 8.8167,
+    "lng": 40.5167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Desē",
+    "lat": 11.1333,
+    "lng": 39.6333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Āwarē",
+    "lat": 8.2667,
+    "lng": 44.15,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Harar",
+    "lat": 9.3111,
+    "lng": 42.1278,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Hārerī Hizb"
+  },
+  {
+    "city": "Jijiga",
+    "lat": 9.35,
+    "lng": 42.8,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Jīma",
+    "lat": 7.6667,
+    "lng": 36.8333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Harshin",
+    "lat": 9.2167,
+    "lng": 43.5878,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Āfdem",
+    "lat": 9.4667,
+    "lng": 41,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Mersa",
+    "lat": 11.6667,
+    "lng": 39.6583,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Babīlē",
+    "lat": 9.2167,
+    "lng": 42.3333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Debre Zeyit",
+    "lat": 8.75,
+    "lng": 38.9833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Gambēla",
+    "lat": 8.25,
+    "lng": 34.5833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Gambēla Hizboch"
+  },
+  {
+    "city": "Shirē",
+    "lat": 14.1,
+    "lng": 38.2833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Mīzan Teferī",
+    "lat": 7,
+    "lng": 35.5833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub M‘irab Ītyop’iya Hizboch"
+  },
+  {
+    "city": "Denan",
+    "lat": 6.5,
+    "lng": 43.5,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Yabēlo",
+    "lat": 4.8833,
+    "lng": 38.0833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Kombolcha",
+    "lat": 11.0867,
+    "lng": 39.7367,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Gonder",
+    "lat": 12.6075,
+    "lng": 37.4592,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Ādīgala",
+    "lat": 10.4236,
+    "lng": 42.2333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Nek’emtē",
+    "lat": 9.0833,
+    "lng": 36.55,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Ārba Minch’",
+    "lat": 6.0333,
+    "lng": 37.55,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Togoch’alē",
+    "lat": 9.6014,
+    "lng": 43.3361,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Hosa’ina",
+    "lat": 7.55,
+    "lng": 37.85,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Bodītī",
+    "lat": 6.8667,
+    "lng": 37.8667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Āsela",
+    "lat": 7.95,
+    "lng": 39.1167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Āksum",
+    "lat": 14.1208,
+    "lng": 38.7278,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Debre Birhan",
+    "lat": 9.6833,
+    "lng": 39.5333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Debre Mark’os",
+    "lat": 10.3333,
+    "lng": 37.7167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Dīla",
+    "lat": 6.4083,
+    "lng": 38.3083,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Ādīgrat",
+    "lat": 14.2667,
+    "lng": 39.45,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Debre Tabor",
+    "lat": 11.85,
+    "lng": 38.0167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Semera",
+    "lat": 11.7922,
+    "lng": 41.0086,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āfar"
+  },
+  {
+    "city": "Mojo",
+    "lat": 8.65,
+    "lng": 39.0833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Sebeta",
+    "lat": 8.9111,
+    "lng": 38.6214,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Goba",
+    "lat": 7,
+    "lng": 39.9833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Hāgere Hiywet",
+    "lat": 8.9833,
+    "lng": 37.85,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Weldiya",
+    "lat": 11.8306,
+    "lng": 39.6,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Robē",
+    "lat": 7.1167,
+    "lng": 40,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Yirga ‘Alem",
+    "lat": 6.75,
+    "lng": 38.4167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sīdama"
+  },
+  {
+    "city": "Ādwa",
+    "lat": 14.1667,
+    "lng": 38.9,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Giyon",
+    "lat": 8.5333,
+    "lng": 37.9667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Mek’ī",
+    "lat": 8.15,
+    "lng": 38.8167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Bedēsa",
+    "lat": 6.883,
+    "lng": 37.9329,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Āzezo",
+    "lat": 12.5586,
+    "lng": 37.4308,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Butajīra",
+    "lat": 8.1208,
+    "lng": 38.3792,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Ālamat’ā",
+    "lat": 12.4167,
+    "lng": 39.55,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Āreka",
+    "lat": 7.071,
+    "lng": 37.7076,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Gīmbī",
+    "lat": 9.1667,
+    "lng": 35.8333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Chagne",
+    "lat": 10.95,
+    "lng": 36.5,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Jinka",
+    "lat": 5.7833,
+    "lng": 36.5667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Wik’ro",
+    "lat": 13.7833,
+    "lng": 39.6,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Degeh Bur",
+    "lat": 8.2167,
+    "lng": 43.5667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Dembī Dolo",
+    "lat": 8.5353,
+    "lng": 34.8003,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Welk’īt’ē",
+    "lat": 8.2833,
+    "lng": 37.7833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Metu",
+    "lat": 8.3,
+    "lng": 35.5833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Shakīso",
+    "lat": 5.75,
+    "lng": 38.9167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Hāra Gebeya",
+    "lat": 11.8333,
+    "lng": 39.7333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Fichē",
+    "lat": 9.8,
+    "lng": 38.7333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "K’olīto",
+    "lat": 7.3122,
+    "lng": 38.0892,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Dolo Odo",
+    "lat": 4.1667,
+    "lng": 42.0667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Werota",
+    "lat": 11.9167,
+    "lng": 37.7,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Mota",
+    "lat": 11.0833,
+    "lng": 37.8667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Finote Selam",
+    "lat": 10.7,
+    "lng": 37.2667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Genet",
+    "lat": 9.05,
+    "lng": 38.5,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Āgaro",
+    "lat": 7.8558,
+    "lng": 36.5858,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Burē",
+    "lat": 10.7,
+    "lng": 37.0667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Moyalē",
+    "lat": 3.527,
+    "lng": 39.056,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Kobo",
+    "lat": 12.15,
+    "lng": 39.6333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Ādīs Zemen",
+    "lat": 12.1167,
+    "lng": 37.7833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Dangila",
+    "lat": 11.2667,
+    "lng": 36.8333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Dodola",
+    "lat": 6.9833,
+    "lng": 39.1833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Maychew",
+    "lat": 12.7833,
+    "lng": 39.5333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Asaita",
+    "lat": 11.5667,
+    "lng": 41.4333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āfar"
+  },
+  {
+    "city": "Sek’ot’a",
+    "lat": 12.6253,
+    "lng": 39.035,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Himora",
+    "lat": 14.2861,
+    "lng": 36.6097,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Mī’ēso",
+    "lat": 9.2333,
+    "lng": 40.75,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Metahāra",
+    "lat": 8.9,
+    "lng": 39.9167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Ādēt",
+    "lat": 11.2667,
+    "lng": 37.4833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Injibara",
+    "lat": 10.95,
+    "lng": 36.9333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Welench’ītī",
+    "lat": 8.6667,
+    "lng": 39.4333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Bonga",
+    "lat": 7.2667,
+    "lng": 36.2333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub M‘irab Ītyop’iya Hizboch"
+  },
+  {
+    "city": "Debark’",
+    "lat": 13.1333,
+    "lng": 37.9,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Batī",
+    "lat": 11.1833,
+    "lng": 40.0167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Āsosa",
+    "lat": 10.0667,
+    "lng": 34.5167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Bīnshangul Gumuz"
+  },
+  {
+    "city": "Bichena",
+    "lat": 10.45,
+    "lng": 38.2,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Nejo",
+    "lat": 9.5,
+    "lng": 35.5,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Gebre Guracha",
+    "lat": 9.8,
+    "lng": 38.4,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Aysha",
+    "lat": 10.75,
+    "lng": 42.5667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Bedelē",
+    "lat": 8.45,
+    "lng": 36.35,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Āsasa",
+    "lat": 7.1,
+    "lng": 39.1944,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Kemisē",
+    "lat": 10.7167,
+    "lng": 39.8667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Ābomsa",
+    "lat": 8.5833,
+    "lng": 39.85,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Nefas Mewch’a",
+    "lat": 11.7333,
+    "lng": 38.4667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Bedēsa",
+    "lat": 8.9,
+    "lng": 40.7833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Lalībela",
+    "lat": 12.0317,
+    "lng": 39.0411,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Gīnīr",
+    "lat": 7.1333,
+    "lng": 40.7,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Cheraro",
+    "lat": 14.3958,
+    "lng": 37.7731,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Huruta",
+    "lat": 8.15,
+    "lng": 39.35,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Korem",
+    "lat": 12.5,
+    "lng": 39.5167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Dēra",
+    "lat": 8.3333,
+    "lng": 39.3167,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Bek’ojī",
+    "lat": 7.5833,
+    "lng": 39.3333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Hīrna",
+    "lat": 9.2167,
+    "lng": 41.1,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Ābīy Ādī",
+    "lat": 13.6231,
+    "lng": 39.0017,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Dejen",
+    "lat": 10.1667,
+    "lng": 38.1333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Funyan Bīra",
+    "lat": 9.35,
+    "lng": 42.4,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Dembecha",
+    "lat": 10.55,
+    "lng": 37.4833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Shambu",
+    "lat": 9.5667,
+    "lng": 37.1,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Kelafo",
+    "lat": 5.5889,
+    "lng": 44.2056,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Gesuba",
+    "lat": 6.7242,
+    "lng": 37.5567,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Debre Werk’",
+    "lat": 10.6667,
+    "lng": 38.1667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "‘Alem T’ēna",
+    "lat": 8.3,
+    "lng": 38.95,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Ādīs ‘Alem",
+    "lat": 9.0333,
+    "lng": 38.4,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Shīnīlē",
+    "lat": 9.6667,
+    "lng": 41.8333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Kofelē",
+    "lat": 7,
+    "lng": 38.75,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Dabat",
+    "lat": 12.9842,
+    "lng": 37.765,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Kwīhā",
+    "lat": 13.4769,
+    "lng": 39.545,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Sendafa",
+    "lat": 9.15,
+    "lng": 39.0333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Dolo Bay",
+    "lat": 4.1833,
+    "lng": 42.0833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Sumalē"
+  },
+  {
+    "city": "Negēlē",
+    "lat": 5.3167,
+    "lng": 39.5833,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Fīnch’a’ā",
+    "lat": 9.9,
+    "lng": 37.45,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Āwash",
+    "lat": 8.9944,
+    "lng": 40.1667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āfar"
+  },
+  {
+    "city": "Chencha",
+    "lat": 6.25,
+    "lng": 37.5667,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "YeDebub Bihēroch Bihēreseboch na Hizboch"
+  },
+  {
+    "city": "Kele",
+    "lat": 6.0833,
+    "lng": 38.0333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Were Īlu",
+    "lat": 10.6,
+    "lng": 39.4333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Sagurē",
+    "lat": 7.75,
+    "lng": 39.15,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Mēga",
+    "lat": 4.0167,
+    "lng": 38.25,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Gorē",
+    "lat": 8.149,
+    "lng": 35.537,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  },
+  {
+    "city": "Shendē",
+    "lat": 10.6333,
+    "lng": 36.9333,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Āmara"
+  },
+  {
+    "city": "Intich’o",
+    "lat": 14.2667,
+    "lng": 39.15,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Tigray"
+  },
+  {
+    "city": "Ādamī Tulu",
+    "lat": 7.8667,
+    "lng": 38.7,
+    "country": "Ethiopia",
+    "iso2": "ET",
+    "name": "Oromīya"
+  }
+]

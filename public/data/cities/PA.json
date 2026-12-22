@@ -1,0 +1,298 @@
+[
+  {
+    "city": "Panama City",
+    "lat": 8.9711,
+    "lng": -79.5347,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "San Miguelito",
+    "lat": 9.0503,
+    "lng": -79.4707,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "David",
+    "lat": 8.4333,
+    "lng": -82.4333,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Chiriquí"
+  },
+  {
+    "city": "Colón",
+    "lat": 9.365,
+    "lng": -79.875,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Colón"
+  },
+  {
+    "city": "Tocumen",
+    "lat": 9.0894,
+    "lng": -79.3831,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "La Chorrera",
+    "lat": 8.8792,
+    "lng": -79.7822,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá Oeste"
+  },
+  {
+    "city": "Balboa Heights",
+    "lat": 8.95,
+    "lng": -79.55,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "Chilibre",
+    "lat": 9.154,
+    "lng": -79.6202,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "Pacora",
+    "lat": 9.08,
+    "lng": -79.28,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "Aguadulce",
+    "lat": 8.2415,
+    "lng": -80.5398,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Coclé"
+  },
+  {
+    "city": "Santiago",
+    "lat": 8.1004,
+    "lng": -80.9833,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Veraguas"
+  },
+  {
+    "city": "Alcalde Díaz",
+    "lat": 9.1227,
+    "lng": -79.5567,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "Arraiján",
+    "lat": 8.9398,
+    "lng": -79.6404,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá Oeste"
+  },
+  {
+    "city": "Cativá",
+    "lat": 9.3624,
+    "lng": -79.8357,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Colón"
+  },
+  {
+    "city": "Kusapín",
+    "lat": 9.18,
+    "lng": -81.89,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Ngäbe-Buglé"
+  },
+  {
+    "city": "Changuinola",
+    "lat": 9.4333,
+    "lng": -82.5167,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Bocas del Toro"
+  },
+  {
+    "city": "Ancón",
+    "lat": 8.9627,
+    "lng": -79.5474,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "Nuevo Arraiján",
+    "lat": 8.92,
+    "lng": -79.72,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá Oeste"
+  },
+  {
+    "city": "Penonomé",
+    "lat": 8.5187,
+    "lng": -80.3553,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Coclé"
+  },
+  {
+    "city": "Chepo",
+    "lat": 9.1678,
+    "lng": -79.0935,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá"
+  },
+  {
+    "city": "Puerto Armuelles",
+    "lat": 8.2833,
+    "lng": -82.8667,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Chiriquí"
+  },
+  {
+    "city": "El Coco",
+    "lat": 8.8701,
+    "lng": -79.8041,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá Oeste"
+  },
+  {
+    "city": "Sabanitas",
+    "lat": 9.3452,
+    "lng": -79.8054,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Colón"
+  },
+  {
+    "city": "Bajo Boquete",
+    "lat": 8.78,
+    "lng": -82.44,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Chiriquí"
+  },
+  {
+    "city": "Puerto Caimito",
+    "lat": 8.8739,
+    "lng": -79.7157,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Panamá Oeste"
+  },
+  {
+    "city": "Puerto Pilón",
+    "lat": 9.3632,
+    "lng": -79.7933,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Colón"
+  },
+  {
+    "city": "Bocas del Toro",
+    "lat": 9.3333,
+    "lng": -82.25,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Bocas del Toro"
+  },
+  {
+    "city": "Almirante",
+    "lat": 9.3,
+    "lng": -82.4,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Bocas del Toro"
+  },
+  {
+    "city": "Paso Canoas",
+    "lat": 8.5333,
+    "lng": -82.8333,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Chiriquí"
+  },
+  {
+    "city": "Las Tablas",
+    "lat": 7.7667,
+    "lng": -80.2833,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Los Santos"
+  },
+  {
+    "city": "La Palma",
+    "lat": 8.3982,
+    "lng": -78.1402,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Darién"
+  },
+  {
+    "city": "Jaqué",
+    "lat": 7.519,
+    "lng": -78.166,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Darién"
+  },
+  {
+    "city": "Buabidi",
+    "lat": 8.4667,
+    "lng": -81.7,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Ngäbe-Buglé"
+  },
+  {
+    "city": "Chitré",
+    "lat": 7.9667,
+    "lng": -80.4333,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Herrera"
+  },
+  {
+    "city": "Gaigirgordub",
+    "lat": 9.5583,
+    "lng": -78.9483,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Guna Yala"
+  },
+  {
+    "city": "Unión Chocó",
+    "lat": 8.0778,
+    "lng": -77.5583,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Emberá-Wounaan"
+  },
+  {
+    "city": "Sieyik",
+    "lat": 9.3833,
+    "lng": -82.6522,
+    "country": "Panama",
+    "iso2": "PA",
+    "name": "Naso Tjër Di"
+  }
+]

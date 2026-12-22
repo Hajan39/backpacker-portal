@@ -1,0 +1,850 @@
+[
+  {
+    "city": "Vienna",
+    "lat": 48.2083,
+    "lng": 16.3725,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Wien"
+  },
+  {
+    "city": "Graz",
+    "lat": 47.0708,
+    "lng": 15.4386,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Linz",
+    "lat": 48.3058,
+    "lng": 14.2864,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Lochau",
+    "lat": 47.5167,
+    "lng": 9.75,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Salzburg",
+    "lat": 47.8,
+    "lng": 13.045,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Salzburg"
+  },
+  {
+    "city": "Innsbruck",
+    "lat": 47.2683,
+    "lng": 11.3933,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Klagenfurt",
+    "lat": 46.6167,
+    "lng": 14.3,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Wels",
+    "lat": 48.15,
+    "lng": 14.0167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Villach",
+    "lat": 46.6167,
+    "lng": 13.85,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Sankt Pölten",
+    "lat": 48.2,
+    "lng": 15.6167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Krems an der Donau",
+    "lat": 48.4167,
+    "lng": 15.6167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Dornbirn",
+    "lat": 47.4139,
+    "lng": 9.7444,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Wiener Neustadt",
+    "lat": 47.8089,
+    "lng": 16.2325,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Steyr",
+    "lat": 48.0333,
+    "lng": 14.4167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Feldkirch",
+    "lat": 47.2381,
+    "lng": 9.5983,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Bregenz",
+    "lat": 47.505,
+    "lng": 9.7492,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Leonding",
+    "lat": 48.2667,
+    "lng": 14.25,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Klosterneuburg",
+    "lat": 48.3042,
+    "lng": 16.3167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Baden",
+    "lat": 48.0075,
+    "lng": 16.2344,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Wolfsberg",
+    "lat": 46.85,
+    "lng": 14.8333,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Leoben",
+    "lat": 47.3817,
+    "lng": 15.0972,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Traun",
+    "lat": 48.2217,
+    "lng": 14.2397,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Lustenau",
+    "lat": 47.4297,
+    "lng": 9.6597,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Amstetten",
+    "lat": 48.1167,
+    "lng": 14.8667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Kapfenberg",
+    "lat": 47.4333,
+    "lng": 15.2833,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Hallein",
+    "lat": 47.6831,
+    "lng": 13.0969,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Salzburg"
+  },
+  {
+    "city": "Mödling",
+    "lat": 48.0833,
+    "lng": 16.2667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Kufstein",
+    "lat": 47.5833,
+    "lng": 12.1667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Traiskirchen",
+    "lat": 48.0167,
+    "lng": 16.3,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Ansfelden",
+    "lat": 48.2083,
+    "lng": 14.2889,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Schwechat",
+    "lat": 48.1411,
+    "lng": 16.4786,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Braunau am Inn",
+    "lat": 48.2583,
+    "lng": 13.035,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Hohenems",
+    "lat": 47.3667,
+    "lng": 9.6667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Stockerau",
+    "lat": 48.3833,
+    "lng": 16.2167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Saalfelden am Steinernen Meer",
+    "lat": 47.4269,
+    "lng": 12.8483,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Salzburg"
+  },
+  {
+    "city": "Telfs",
+    "lat": 47.2833,
+    "lng": 11.0667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Bruck an der Mur",
+    "lat": 47.4167,
+    "lng": 15.2667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Spittal an der Drau",
+    "lat": 46.7833,
+    "lng": 13.4833,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Perchtoldsdorf",
+    "lat": 48.1167,
+    "lng": 16.2667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Bludenz",
+    "lat": 47.1333,
+    "lng": 9.8167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Ternitz",
+    "lat": 47.7167,
+    "lng": 16.0333,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Eisenstadt",
+    "lat": 47.85,
+    "lng": 16.5167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Burgenland"
+  },
+  {
+    "city": "Feldkirchen",
+    "lat": 46.7167,
+    "lng": 14.1,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Bad Ischl",
+    "lat": 47.7203,
+    "lng": 13.6333,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Hall in Tirol",
+    "lat": 47.2833,
+    "lng": 11.5,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Wörgl",
+    "lat": 47.4833,
+    "lng": 12.0667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Schwaz",
+    "lat": 47.35,
+    "lng": 11.7,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Marchtrenk",
+    "lat": 48.1917,
+    "lng": 14.1106,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Hard",
+    "lat": 47.4667,
+    "lng": 9.6667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Feldbach",
+    "lat": 46.95,
+    "lng": 15.8833,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Gmunden",
+    "lat": 47.9181,
+    "lng": 13.7994,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Leibnitz",
+    "lat": 46.7831,
+    "lng": 15.545,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Korneuburg",
+    "lat": 48.3453,
+    "lng": 16.3331,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Neunkirchen",
+    "lat": 47.7333,
+    "lng": 16.0833,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Knittelfeld",
+    "lat": 47.215,
+    "lng": 14.8294,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Sankt Veit an der Glan",
+    "lat": 46.7667,
+    "lng": 14.3667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Vöcklabruck",
+    "lat": 48.0086,
+    "lng": 13.6558,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Mistelbach",
+    "lat": 48.5667,
+    "lng": 16.5667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Enns",
+    "lat": 48.2167,
+    "lng": 14.475,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Lienz",
+    "lat": 46.8297,
+    "lng": 12.7697,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Ried im Innkreis",
+    "lat": 48.21,
+    "lng": 13.4894,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Brunn am Gebirge",
+    "lat": 48.1,
+    "lng": 16.2833,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Rankweil",
+    "lat": 47.2667,
+    "lng": 9.65,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Bad Vöslau",
+    "lat": 47.9667,
+    "lng": 16.2167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Groß-Enzersdorf",
+    "lat": 48.2,
+    "lng": 16.55,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Deutschlandsberg",
+    "lat": 46.8161,
+    "lng": 15.215,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Hollabrunn",
+    "lat": 48.5667,
+    "lng": 16.1,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Weiz",
+    "lat": 47.2169,
+    "lng": 15.6331,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Götzis",
+    "lat": 47.3331,
+    "lng": 9.6333,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Gänserndorf",
+    "lat": 48.3406,
+    "lng": 16.7175,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Waidhofen an der Ybbs",
+    "lat": 47.9667,
+    "lng": 14.7667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Sankt Johann im Pongau",
+    "lat": 47.35,
+    "lng": 13.2,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Salzburg"
+  },
+  {
+    "city": "Gerasdorf bei Wien",
+    "lat": 48.295,
+    "lng": 16.4675,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Trofaiach",
+    "lat": 47.426,
+    "lng": 15.0067,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Völkermarkt",
+    "lat": 46.6667,
+    "lng": 14.6333,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Ebreichsdorf",
+    "lat": 47.9667,
+    "lng": 16.4,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Seekirchen am Wallersee",
+    "lat": 47.9,
+    "lng": 13.1333,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Salzburg"
+  },
+  {
+    "city": "Gleisdorf",
+    "lat": 47.1039,
+    "lng": 15.7083,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Zwettl",
+    "lat": 48.6033,
+    "lng": 15.1689,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Bischofshofen",
+    "lat": 47.4172,
+    "lng": 13.2194,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Salzburg"
+  },
+  {
+    "city": "Imst",
+    "lat": 47.2394,
+    "lng": 10.7381,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Lauterach",
+    "lat": 47.4772,
+    "lng": 9.7314,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Vorarlberg"
+  },
+  {
+    "city": "Strasshof an der Nordbahn",
+    "lat": 48.3194,
+    "lng": 16.6475,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Sankt Andrä",
+    "lat": 46.7667,
+    "lng": 14.8167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Köflach",
+    "lat": 47.0667,
+    "lng": 15.0833,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Laakirchen",
+    "lat": 47.9828,
+    "lng": 13.8242,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Altmünster",
+    "lat": 47.9014,
+    "lng": 13.7514,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Zell am See",
+    "lat": 47.3167,
+    "lng": 12.8,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Salzburg"
+  },
+  {
+    "city": "Sankt Johann in Tirol",
+    "lat": 47.5225,
+    "lng": 12.4256,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Purkersdorf",
+    "lat": 48.2092,
+    "lng": 16.1792,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Judenburg",
+    "lat": 47.1725,
+    "lng": 14.6603,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Perg",
+    "lat": 48.2503,
+    "lng": 14.6336,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Wiener Neudorf",
+    "lat": 48.0833,
+    "lng": 16.3167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Voitsberg",
+    "lat": 47.0333,
+    "lng": 15.15,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Sierning",
+    "lat": 48.0447,
+    "lng": 14.31,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Sankt Valentin",
+    "lat": 48.1667,
+    "lng": 14.5333,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Rum",
+    "lat": 47.2872,
+    "lng": 11.4581,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Tirol"
+  },
+  {
+    "city": "Guntramsdorf",
+    "lat": 48.05,
+    "lng": 16.3167,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Berndorf",
+    "lat": 47.9428,
+    "lng": 16.1036,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Velden am Wörthersee",
+    "lat": 46.6,
+    "lng": 14.0333,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Kärnten"
+  },
+  {
+    "city": "Attnang-Puchheim",
+    "lat": 48.0167,
+    "lng": 13.7197,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Maria Enzersdorf",
+    "lat": 48.1,
+    "lng": 16.2833,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Engerwitzdorf",
+    "lat": 48.3397,
+    "lng": 14.4256,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Oberösterreich"
+  },
+  {
+    "city": "Stainz",
+    "lat": 46.8833,
+    "lng": 15.2667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  },
+  {
+    "city": "Deutsch-Wagram",
+    "lat": 48.3,
+    "lng": 16.5667,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Niederösterreich"
+  },
+  {
+    "city": "Fürstenfeld",
+    "lat": 47.05,
+    "lng": 16.0833,
+    "country": "Austria",
+    "iso2": "AT",
+    "name": "Steiermark"
+  }
+]

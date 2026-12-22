@@ -1,0 +1,1826 @@
+[
+  {
+    "city": "Bucharest",
+    "lat": 44.4325,
+    "lng": 26.1039,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bucureşti"
+  },
+  {
+    "city": "Cluj-Napoca",
+    "lat": 46.7667,
+    "lng": 23.5833,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Cluj"
+  },
+  {
+    "city": "Iaşi",
+    "lat": 47.1622,
+    "lng": 27.5889,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Constanţa",
+    "lat": 44.1667,
+    "lng": 28.6333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Timişoara",
+    "lat": 45.7597,
+    "lng": 21.23,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Timiş"
+  },
+  {
+    "city": "Braşov",
+    "lat": 45.6667,
+    "lng": 25.6167,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Braşov"
+  },
+  {
+    "city": "Craiova",
+    "lat": 44.3333,
+    "lng": 23.8167,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dolj"
+  },
+  {
+    "city": "Galaţi",
+    "lat": 45.4233,
+    "lng": 28.0425,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Galaţi"
+  },
+  {
+    "city": "Oradea",
+    "lat": 47.0722,
+    "lng": 21.9211,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bihor"
+  },
+  {
+    "city": "Ploieşti",
+    "lat": 44.9411,
+    "lng": 26.0225,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Brăila",
+    "lat": 45.2692,
+    "lng": 27.9575,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Brăila"
+  },
+  {
+    "city": "Arad",
+    "lat": 46.175,
+    "lng": 21.3125,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Arad"
+  },
+  {
+    "city": "Piteşti",
+    "lat": 44.8606,
+    "lng": 24.8678,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Argeş"
+  },
+  {
+    "city": "Bacău",
+    "lat": 46.5833,
+    "lng": 26.9167,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bacău"
+  },
+  {
+    "city": "Sibiu",
+    "lat": 45.7928,
+    "lng": 24.1519,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Sibiu"
+  },
+  {
+    "city": "Suceava",
+    "lat": 47.6514,
+    "lng": 26.2556,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Târgu-Mureş",
+    "lat": 46.5456,
+    "lng": 24.5625,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mureş"
+  },
+  {
+    "city": "Baia Mare",
+    "lat": 47.6567,
+    "lng": 23.5719,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Maramureş"
+  },
+  {
+    "city": "Buzău",
+    "lat": 45.1531,
+    "lng": 26.8208,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Buzău"
+  },
+  {
+    "city": "Râmnicu Vâlcea",
+    "lat": 45.1047,
+    "lng": 24.3756,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vâlcea"
+  },
+  {
+    "city": "Satu Mare",
+    "lat": 47.79,
+    "lng": 22.89,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Satu Mare"
+  },
+  {
+    "city": "Botoşani",
+    "lat": 47.7486,
+    "lng": 26.6694,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Botoşani"
+  },
+  {
+    "city": "Reşiţa",
+    "lat": 45.3008,
+    "lng": 21.8892,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Caraş-Severin"
+  },
+  {
+    "city": "Drobeta-Turnu Severin",
+    "lat": 44.6333,
+    "lng": 22.65,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mehedinţi"
+  },
+  {
+    "city": "Piatra Neamţ",
+    "lat": 46.9275,
+    "lng": 26.3708,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Neamţ"
+  },
+  {
+    "city": "Bistriţa",
+    "lat": 47.1333,
+    "lng": 24.5,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bistriţa-Năsăud"
+  },
+  {
+    "city": "Târgu Jiu",
+    "lat": 45.0342,
+    "lng": 23.2747,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Gorj"
+  },
+  {
+    "city": "Târgovişte",
+    "lat": 44.9244,
+    "lng": 25.4572,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dâmboviţa"
+  },
+  {
+    "city": "Focşani",
+    "lat": 45.7,
+    "lng": 27.1797,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vrancea"
+  },
+  {
+    "city": "Tulcea",
+    "lat": 45.1775,
+    "lng": 28.8036,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Tulcea"
+  },
+  {
+    "city": "Alba Iulia",
+    "lat": 46.0669,
+    "lng": 23.57,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Alba"
+  },
+  {
+    "city": "Slatina",
+    "lat": 44.4297,
+    "lng": 24.3642,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Olt"
+  },
+  {
+    "city": "Vaslui",
+    "lat": 46.6383,
+    "lng": 27.7292,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vaslui"
+  },
+  {
+    "city": "Călăraşi",
+    "lat": 44.2,
+    "lng": 27.3333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Călăraşi"
+  },
+  {
+    "city": "Giurgiu",
+    "lat": 43.9008,
+    "lng": 25.9739,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Giurgiu"
+  },
+  {
+    "city": "Popeşti-Leordeni",
+    "lat": 44.38,
+    "lng": 26.17,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Deva",
+    "lat": 45.8781,
+    "lng": 22.9144,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Bârlad",
+    "lat": 46.2167,
+    "lng": 27.6667,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vaslui"
+  },
+  {
+    "city": "Zalău",
+    "lat": 47.1911,
+    "lng": 23.0572,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Sălaj"
+  },
+  {
+    "city": "Hunedoara",
+    "lat": 45.7697,
+    "lng": 22.9203,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Floreşti",
+    "lat": 46.7475,
+    "lng": 23.4908,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Cluj"
+  },
+  {
+    "city": "Sfântu-Gheorghe",
+    "lat": 45.8636,
+    "lng": 25.7875,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Covasna"
+  },
+  {
+    "city": "Roman",
+    "lat": 46.93,
+    "lng": 26.93,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Neamţ"
+  },
+  {
+    "city": "Voluntari",
+    "lat": 44.4925,
+    "lng": 26.1914,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bucureşti"
+  },
+  {
+    "city": "Turda",
+    "lat": 46.5667,
+    "lng": 23.7833,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Cluj"
+  },
+  {
+    "city": "Miercurea-Ciuc",
+    "lat": 46.3594,
+    "lng": 25.8017,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Harghita"
+  },
+  {
+    "city": "Slobozia",
+    "lat": 44.5639,
+    "lng": 27.3661,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ialomiţa"
+  },
+  {
+    "city": "Alexandria",
+    "lat": 43.9686,
+    "lng": 25.3333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Teleorman"
+  },
+  {
+    "city": "Bragadiru",
+    "lat": 44.3708,
+    "lng": 25.975,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Media",
+    "lat": 46.15,
+    "lng": 24.35,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Sibiu"
+  },
+  {
+    "city": "Lugoj",
+    "lat": 45.7056,
+    "lng": 21.9258,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Timiş"
+  },
+  {
+    "city": "Medgidia",
+    "lat": 44.2503,
+    "lng": 28.2614,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Năvodari",
+    "lat": 44.3211,
+    "lng": 28.6133,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Oneşti",
+    "lat": 46.2586,
+    "lng": 26.7692,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bacău"
+  },
+  {
+    "city": "Pantelimon",
+    "lat": 44.45,
+    "lng": 26.2,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Tecuci",
+    "lat": 45.8467,
+    "lng": 27.4278,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Galaţi"
+  },
+  {
+    "city": "Sighetu Marmaţiei",
+    "lat": 47.9286,
+    "lng": 23.8925,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Maramureş"
+  },
+  {
+    "city": "Mangalia",
+    "lat": 43.8172,
+    "lng": 28.5828,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Dej",
+    "lat": 47.0872,
+    "lng": 23.8053,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Cluj"
+  },
+  {
+    "city": "Odorheiu Secuiesc",
+    "lat": 46.3139,
+    "lng": 25.3017,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Harghita"
+  },
+  {
+    "city": "Petroşani",
+    "lat": 45.4122,
+    "lng": 23.3733,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Săcele",
+    "lat": 45.62,
+    "lng": 25.7097,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Braşov"
+  },
+  {
+    "city": "Paşcani",
+    "lat": 47.2494,
+    "lng": 26.7272,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Râmnicu Sărat",
+    "lat": 45.38,
+    "lng": 27.06,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Buzău"
+  },
+  {
+    "city": "Reghin",
+    "lat": 46.7758,
+    "lng": 24.7083,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mureş"
+  },
+  {
+    "city": "Mioveni",
+    "lat": 44.9569,
+    "lng": 24.9406,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Argeş"
+  },
+  {
+    "city": "Câmpina",
+    "lat": 45.13,
+    "lng": 25.74,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Borşa",
+    "lat": 47.6553,
+    "lng": 24.6631,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Maramureş"
+  },
+  {
+    "city": "Câmpulung",
+    "lat": 45.2678,
+    "lng": 25.0464,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Argeş"
+  },
+  {
+    "city": "Feteşti",
+    "lat": 44.415,
+    "lng": 27.8236,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ialomiţa"
+  },
+  {
+    "city": "Caracal",
+    "lat": 44.1125,
+    "lng": 24.3472,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Olt"
+  },
+  {
+    "city": "Sebeş",
+    "lat": 45.96,
+    "lng": 23.57,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Alba"
+  },
+  {
+    "city": "Făgăraş",
+    "lat": 45.8447,
+    "lng": 24.9742,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Braşov"
+  },
+  {
+    "city": "Curtea de Argeş",
+    "lat": 45.1392,
+    "lng": 24.6792,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Argeş"
+  },
+  {
+    "city": "Huşi",
+    "lat": 46.6742,
+    "lng": 28.0597,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vaslui"
+  },
+  {
+    "city": "Rădăuţi",
+    "lat": 47.8425,
+    "lng": 25.9192,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Sighişoara",
+    "lat": 46.2169,
+    "lng": 24.7911,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mureş"
+  },
+  {
+    "city": "Fălticeni",
+    "lat": 47.4597,
+    "lng": 26.3,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Dorohoi",
+    "lat": 47.9597,
+    "lng": 26.3997,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Botoşani"
+  },
+  {
+    "city": "Olteniţa",
+    "lat": 44.0867,
+    "lng": 26.6367,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Călăraşi"
+  },
+  {
+    "city": "Roşiori de Vede",
+    "lat": 44.1114,
+    "lng": 24.9942,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Teleorman"
+  },
+  {
+    "city": "Cisnădie",
+    "lat": 45.7128,
+    "lng": 24.1508,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Sibiu"
+  },
+  {
+    "city": "Otopeni",
+    "lat": 44.55,
+    "lng": 26.07,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Caransebeş",
+    "lat": 45.4214,
+    "lng": 22.2219,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Caraş-Severin"
+  },
+  {
+    "city": "Zărneşti",
+    "lat": 45.5667,
+    "lng": 25.3333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Braşov"
+  },
+  {
+    "city": "Aiud",
+    "lat": 46.3122,
+    "lng": 23.7292,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Alba"
+  },
+  {
+    "city": "Târnăveni",
+    "lat": 46.3297,
+    "lng": 24.27,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mureş"
+  },
+  {
+    "city": "Câmpia Turzii",
+    "lat": 46.5486,
+    "lng": 23.88,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Cluj"
+  },
+  {
+    "city": "Buftea",
+    "lat": 44.57,
+    "lng": 25.95,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Codlea",
+    "lat": 45.6969,
+    "lng": 25.4439,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Braşov"
+  },
+  {
+    "city": "Dumbrăviţa",
+    "lat": 45.8,
+    "lng": 21.25,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Timiş"
+  },
+  {
+    "city": "Comăneşti",
+    "lat": 46.4297,
+    "lng": 26.45,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bacău"
+  },
+  {
+    "city": "Gherla",
+    "lat": 47.02,
+    "lng": 23.9,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Cluj"
+  },
+  {
+    "city": "Vulcan",
+    "lat": 45.3811,
+    "lng": 23.2914,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Moineşti",
+    "lat": 46.4333,
+    "lng": 26.4833,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bacău"
+  },
+  {
+    "city": "Petrila",
+    "lat": 45.45,
+    "lng": 23.42,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Turnu Măgurele",
+    "lat": 43.7517,
+    "lng": 24.8708,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Teleorman"
+  },
+  {
+    "city": "Cugir",
+    "lat": 45.8436,
+    "lng": 23.3636,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Alba"
+  },
+  {
+    "city": "Dudu",
+    "lat": 44.4563,
+    "lng": 25.9906,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Carei",
+    "lat": 47.6839,
+    "lng": 22.4669,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Satu Mare"
+  },
+  {
+    "city": "Lupeni",
+    "lat": 45.3603,
+    "lng": 23.2383,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Târgu Neamţ",
+    "lat": 47.2025,
+    "lng": 26.3586,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Neamţ"
+  },
+  {
+    "city": "Giroc",
+    "lat": 45.7,
+    "lng": 21.2333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Timiş"
+  },
+  {
+    "city": "Blaj",
+    "lat": 46.1753,
+    "lng": 23.9144,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Alba"
+  },
+  {
+    "city": "Orăştie",
+    "lat": 45.85,
+    "lng": 23.2,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Băicoi",
+    "lat": 45.0453,
+    "lng": 25.8658,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Valu lui Traian",
+    "lat": 44.165,
+    "lng": 28.455,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Târgu Secuiesc",
+    "lat": 45.9969,
+    "lng": 26.1406,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Covasna"
+  },
+  {
+    "city": "Roşu",
+    "lat": 44.4509,
+    "lng": 26.0083,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bucureşti"
+  },
+  {
+    "city": "Balş",
+    "lat": 44.35,
+    "lng": 24.0994,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Olt"
+  },
+  {
+    "city": "Motru",
+    "lat": 44.8036,
+    "lng": 22.9708,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Gorj"
+  },
+  {
+    "city": "Băileşti",
+    "lat": 44.0308,
+    "lng": 23.3525,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dolj"
+  },
+  {
+    "city": "Râşnov",
+    "lat": 45.5933,
+    "lng": 25.4603,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Braşov"
+  },
+  {
+    "city": "Gheorgheni",
+    "lat": 46.72,
+    "lng": 25.59,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Harghita"
+  },
+  {
+    "city": "Salonta",
+    "lat": 46.8,
+    "lng": 21.65,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bihor"
+  },
+  {
+    "city": "Câmpulung Moldovenesc",
+    "lat": 47.5308,
+    "lng": 25.5514,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Drăgăşani",
+    "lat": 44.6611,
+    "lng": 24.2606,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vâlcea"
+  },
+  {
+    "city": "Moreni",
+    "lat": 44.9803,
+    "lng": 25.6444,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dâmboviţa"
+  },
+  {
+    "city": "Vişeu de Sus",
+    "lat": 47.7092,
+    "lng": 24.4239,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Maramureş"
+  },
+  {
+    "city": "Adjud",
+    "lat": 46.1,
+    "lng": 27.1797,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vrancea"
+  },
+  {
+    "city": "Vicovu de Sus",
+    "lat": 47.9258,
+    "lng": 25.68,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Cernavodă",
+    "lat": 44.3381,
+    "lng": 28.0336,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Filiaşi",
+    "lat": 44.4,
+    "lng": 23.52,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dolj"
+  },
+  {
+    "city": "Breaza",
+    "lat": 45.1872,
+    "lng": 25.6622,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Chitila",
+    "lat": 44.5083,
+    "lng": 25.9819,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Luduş",
+    "lat": 46.4778,
+    "lng": 24.0961,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mureş"
+  },
+  {
+    "city": "Cumpăna",
+    "lat": 44.1128,
+    "lng": 28.5558,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Negreşti-Oaş",
+    "lat": 47.8694,
+    "lng": 23.4242,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Satu Mare"
+  },
+  {
+    "city": "Valea Lupului",
+    "lat": 47.1833,
+    "lng": 27.5,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Măgurele",
+    "lat": 44.3494,
+    "lng": 26.0297,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Baia-Sprie",
+    "lat": 47.6592,
+    "lng": 23.7042,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Maramureş"
+  },
+  {
+    "city": "Buhuşi",
+    "lat": 46.715,
+    "lng": 26.7042,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bacău"
+  },
+  {
+    "city": "Ovidiu",
+    "lat": 44.27,
+    "lng": 28.56,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Calafat",
+    "lat": 43.9858,
+    "lng": 22.9575,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dolj"
+  },
+  {
+    "city": "Berceni",
+    "lat": 44.3167,
+    "lng": 26.1833,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Marghita",
+    "lat": 47.35,
+    "lng": 22.3333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bihor"
+  },
+  {
+    "city": "Corabia",
+    "lat": 43.7736,
+    "lng": 24.5033,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Olt"
+  },
+  {
+    "city": "Urziceni",
+    "lat": 44.7181,
+    "lng": 26.6453,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ialomiţa"
+  },
+  {
+    "city": "Gura Humorului",
+    "lat": 47.5539,
+    "lng": 25.8892,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Dărmăneşti",
+    "lat": 46.37,
+    "lng": 26.4797,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bacău"
+  },
+  {
+    "city": "Mizil",
+    "lat": 45,
+    "lng": 26.4406,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Pucioasa",
+    "lat": 45.0742,
+    "lng": 25.4342,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dâmboviţa"
+  },
+  {
+    "city": "Bocşa",
+    "lat": 45.3747,
+    "lng": 21.7106,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Caraş-Severin"
+  },
+  {
+    "city": "Bolintin Vale",
+    "lat": 44.4472,
+    "lng": 25.7572,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Giurgiu"
+  },
+  {
+    "city": "Brad",
+    "lat": 46.1294,
+    "lng": 22.79,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Topliţa",
+    "lat": 46.9236,
+    "lng": 25.3458,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Harghita"
+  },
+  {
+    "city": "Zimnicea",
+    "lat": 43.6522,
+    "lng": 25.3681,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Teleorman"
+  },
+  {
+    "city": "Găeşti",
+    "lat": 44.7194,
+    "lng": 25.3197,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dâmboviţa"
+  },
+  {
+    "city": "Vatra Dornei",
+    "lat": 47.3461,
+    "lng": 25.3594,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Avrig",
+    "lat": 45.7081,
+    "lng": 24.3747,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Sibiu"
+  },
+  {
+    "city": "Ocna Mureş",
+    "lat": 46.39,
+    "lng": 23.86,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Alba"
+  },
+  {
+    "city": "Sântana",
+    "lat": 46.35,
+    "lng": 21.5,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Arad"
+  },
+  {
+    "city": "Vălenii de Munte",
+    "lat": 45.1856,
+    "lng": 26.0397,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Pecica",
+    "lat": 46.17,
+    "lng": 21.07,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Arad"
+  },
+  {
+    "city": "Darabani",
+    "lat": 48.1864,
+    "lng": 26.5892,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Botoşani"
+  },
+  {
+    "city": "Sânpetru",
+    "lat": 45.7167,
+    "lng": 25.6333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Braşov"
+  },
+  {
+    "city": "Matca",
+    "lat": 45.85,
+    "lng": 27.5333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Galaţi"
+  },
+  {
+    "city": "Valea Adâncă",
+    "lat": 47.1256,
+    "lng": 27.5565,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Domneşti",
+    "lat": 44.4,
+    "lng": 25.9167,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Mărăşeşti",
+    "lat": 45.88,
+    "lng": 27.23,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vrancea"
+  },
+  {
+    "city": "Simeria",
+    "lat": 45.85,
+    "lng": 23.01,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Beclean",
+    "lat": 47.1797,
+    "lng": 24.1797,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bistriţa-Năsăud"
+  },
+  {
+    "city": "Marginea",
+    "lat": 47.8167,
+    "lng": 25.8333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Târgu Lăpuş",
+    "lat": 47.4525,
+    "lng": 23.8631,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Maramureş"
+  },
+  {
+    "city": "Comarnic",
+    "lat": 45.2511,
+    "lng": 25.6353,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Dolhasca",
+    "lat": 47.4303,
+    "lng": 26.6094,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Sângeorz-Băi",
+    "lat": 47.37,
+    "lng": 24.68,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bistriţa-Năsăud"
+  },
+  {
+    "city": "Scorniceşti",
+    "lat": 44.595,
+    "lng": 24.5469,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Olt"
+  },
+  {
+    "city": "Săcueni",
+    "lat": 47.3525,
+    "lng": 22.0914,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bihor"
+  },
+  {
+    "city": "Sânnicolau Mare",
+    "lat": 46.0636,
+    "lng": 20.6125,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Timiş"
+  },
+  {
+    "city": "Jilava",
+    "lat": 44.3328,
+    "lng": 26.0781,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Lunca Cetăţuii",
+    "lat": 47.0931,
+    "lng": 27.5662,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Flămânzi",
+    "lat": 47.55,
+    "lng": 26.8667,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Botoşani"
+  },
+  {
+    "city": "Târgu Ocna",
+    "lat": 46.28,
+    "lng": 26.62,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bacău"
+  },
+  {
+    "city": "Hârlău",
+    "lat": 47.4278,
+    "lng": 26.9114,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Dăbuleni",
+    "lat": 43.8011,
+    "lng": 24.0919,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dolj"
+  },
+  {
+    "city": "Boldeşti-Scăeni",
+    "lat": 45.03,
+    "lng": 26.03,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Rovinari",
+    "lat": 44.9125,
+    "lng": 23.1622,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Gorj"
+  },
+  {
+    "city": "Năsăud",
+    "lat": 47.2833,
+    "lng": 24.4067,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bistriţa-Năsăud"
+  },
+  {
+    "city": "Pechea",
+    "lat": 45.6333,
+    "lng": 27.8,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Galaţi"
+  },
+  {
+    "city": "Jimbolia",
+    "lat": 45.7931,
+    "lng": 20.7375,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Timiş"
+  },
+  {
+    "city": "Urlaţi",
+    "lat": 44.9911,
+    "lng": 26.2306,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Videle",
+    "lat": 44.2833,
+    "lng": 25.5333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Teleorman"
+  },
+  {
+    "city": "Călan",
+    "lat": 45.7319,
+    "lng": 23.0247,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Lipova",
+    "lat": 46.0917,
+    "lng": 21.6917,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Arad"
+  },
+  {
+    "city": "Fundeni",
+    "lat": 44.4595,
+    "lng": 26.1668,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bucureşti"
+  },
+  {
+    "city": "Mogoşoaia",
+    "lat": 44.5333,
+    "lng": 26,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Beiuş",
+    "lat": 46.65,
+    "lng": 22.35,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bihor"
+  },
+  {
+    "city": "Drăgăneşti-Olt",
+    "lat": 44.1697,
+    "lng": 24.53,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Olt"
+  },
+  {
+    "city": "Sovata",
+    "lat": 46.5961,
+    "lng": 25.0744,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mureş"
+  },
+  {
+    "city": "Jibou",
+    "lat": 47.2667,
+    "lng": 23.25,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Sălaj"
+  },
+  {
+    "city": "Aleşd",
+    "lat": 47.0572,
+    "lng": 22.3969,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bihor"
+  },
+  {
+    "city": "Lumina",
+    "lat": 44.2833,
+    "lng": 28.5667,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Târgu Frumos",
+    "lat": 47.2097,
+    "lng": 27.0131,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Salcea",
+    "lat": 47.65,
+    "lng": 26.37,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Săbăoani",
+    "lat": 47.0167,
+    "lng": 26.85,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Neamţ"
+  },
+  {
+    "city": "Nehoiu",
+    "lat": 45.3531,
+    "lng": 26.305,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Buzău"
+  },
+  {
+    "city": "Costeşti",
+    "lat": 44.6697,
+    "lng": 24.88,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Argeş"
+  },
+  {
+    "city": "Odobeşti",
+    "lat": 45.7667,
+    "lng": 27.0667,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Vrancea"
+  },
+  {
+    "city": "Topoloveni",
+    "lat": 44.8069,
+    "lng": 25.0839,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Argeş"
+  },
+  {
+    "city": "Oraviţa",
+    "lat": 45.0403,
+    "lng": 21.6853,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Caraş-Severin"
+  },
+  {
+    "city": "Moisei",
+    "lat": 47.6561,
+    "lng": 24.5381,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Maramureş"
+  },
+  {
+    "city": "Titu",
+    "lat": 44.6622,
+    "lng": 25.5736,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dâmboviţa"
+  },
+  {
+    "city": "Poienile de sub Munte",
+    "lat": 47.8167,
+    "lng": 24.4333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Maramureş"
+  },
+  {
+    "city": "Moldova Nouă",
+    "lat": 44.7178,
+    "lng": 21.6639,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Caraş-Severin"
+  },
+  {
+    "city": "Babadag",
+    "lat": 44.8981,
+    "lng": 28.7419,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Tulcea"
+  },
+  {
+    "city": "Covasna",
+    "lat": 45.8492,
+    "lng": 26.1853,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Covasna"
+  },
+  {
+    "city": "Murfatlar",
+    "lat": 44.1736,
+    "lng": 28.4083,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Sângeorgiu de Mureş",
+    "lat": 46.55,
+    "lng": 24.4667,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mureş"
+  },
+  {
+    "city": "Cajvana",
+    "lat": 47.7044,
+    "lng": 25.9694,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Tunari",
+    "lat": 44.55,
+    "lng": 26.1333,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Sinaia",
+    "lat": 45.35,
+    "lng": 25.5514,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Prahova"
+  },
+  {
+    "city": "Strehaia",
+    "lat": 44.6222,
+    "lng": 23.1972,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mehedinţi"
+  },
+  {
+    "city": "Poiana Mare",
+    "lat": 43.9333,
+    "lng": 23.0833,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Dolj"
+  },
+  {
+    "city": "Podu Iloaiei",
+    "lat": 47.2167,
+    "lng": 27.2667,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Apahida",
+    "lat": 46.8078,
+    "lng": 23.74,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Cluj"
+  },
+  {
+    "city": "Valea lui Mihai",
+    "lat": 47.52,
+    "lng": 22.13,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Bihor"
+  },
+  {
+    "city": "Ianca",
+    "lat": 45.135,
+    "lng": 27.4747,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Brăila"
+  },
+  {
+    "city": "Liteni",
+    "lat": 47.52,
+    "lng": 26.5319,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Suceava"
+  },
+  {
+    "city": "Baciu",
+    "lat": 46.7928,
+    "lng": 23.525,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Cluj"
+  },
+  {
+    "city": "Ineu",
+    "lat": 46.4258,
+    "lng": 21.8369,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Arad"
+  },
+  {
+    "city": "Cristuru Secuiesc",
+    "lat": 46.2917,
+    "lng": 25.0353,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Harghita"
+  },
+  {
+    "city": "Haţeg",
+    "lat": 45.6075,
+    "lng": 22.95,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Hunedoara"
+  },
+  {
+    "city": "Afumaţi",
+    "lat": 44.525,
+    "lng": 26.2522,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Ilfov"
+  },
+  {
+    "city": "Hârşova",
+    "lat": 44.6833,
+    "lng": 27.9519,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Constanţa"
+  },
+  {
+    "city": "Tomeşti",
+    "lat": 47.1333,
+    "lng": 27.7,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Iaşi"
+  },
+  {
+    "city": "Orşova",
+    "lat": 44.7253,
+    "lng": 22.3961,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Mehedinţi"
+  },
+  {
+    "city": "Lieşti",
+    "lat": 45.6193,
+    "lng": 27.5416,
+    "country": "Romania",
+    "iso2": "RO",
+    "name": "Galaţi"
+  }
+]

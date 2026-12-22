@@ -1,0 +1,994 @@
+[
+  {
+    "city": "Oslo",
+    "lat": 59.9133,
+    "lng": 10.7389,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Oslo"
+  },
+  {
+    "city": "Bergen",
+    "lat": 60.3925,
+    "lng": 5.3233,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Trondheim",
+    "lat": 63.44,
+    "lng": 10.4,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  },
+  {
+    "city": "Stavanger",
+    "lat": 58.97,
+    "lng": 5.7314,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Sandvika",
+    "lat": 59.89,
+    "lng": 10.5264,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Drammen",
+    "lat": 59.7439,
+    "lng": 10.2045,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Sandefjord",
+    "lat": 59.1288,
+    "lng": 10.2197,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Kristiansand",
+    "lat": 58.1467,
+    "lng": 7.9956,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Fredrikstad",
+    "lat": 59.2181,
+    "lng": 10.9298,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Nordre Fåle",
+    "lat": 59.75,
+    "lng": 10.8667,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Asker",
+    "lat": 59.8331,
+    "lng": 10.4392,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Sandnes",
+    "lat": 58.85,
+    "lng": 5.7333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Tønsberg",
+    "lat": 59.2981,
+    "lng": 10.4236,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Sarpsborg",
+    "lat": 59.2839,
+    "lng": 11.1096,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Ålesund",
+    "lat": 62.4723,
+    "lng": 6.1549,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Møre og Romsdal"
+  },
+  {
+    "city": "Skien",
+    "lat": 59.2096,
+    "lng": 9.609,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Lørenskog",
+    "lat": 59.8989,
+    "lng": 10.9642,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Arendal",
+    "lat": 58.4617,
+    "lng": 8.7721,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Haugesund",
+    "lat": 59.4164,
+    "lng": 5.27,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Bodø",
+    "lat": 67.2827,
+    "lng": 14.3751,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Nordland"
+  },
+  {
+    "city": "Tromsø",
+    "lat": 69.6517,
+    "lng": 18.9556,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Porsgrunn",
+    "lat": 59.1419,
+    "lng": 9.6568,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Ringsaker",
+    "lat": 60.9,
+    "lng": 10.7333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Halden",
+    "lat": 59.15,
+    "lng": 11.3833,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Askøy",
+    "lat": 60.4,
+    "lng": 5.1833,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Ski",
+    "lat": 59.7167,
+    "lng": 10.8333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Lier",
+    "lat": 59.8675,
+    "lng": 10.2142,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Hamar",
+    "lat": 60.7944,
+    "lng": 11.0678,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Oppegård",
+    "lat": 59.7797,
+    "lng": 10.7519,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Nittedal",
+    "lat": 60.0731,
+    "lng": 10.8722,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Harstad",
+    "lat": 68.7989,
+    "lng": 16.5314,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Kongsberg",
+    "lat": 59.65,
+    "lng": 9.65,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Sand",
+    "lat": 59.0886,
+    "lng": 10.4317,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Eidsvoll",
+    "lat": 60.3167,
+    "lng": 11.2333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Larvik",
+    "lat": 59.0532,
+    "lng": 10.0271,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Stjørdal",
+    "lat": 63.4703,
+    "lng": 10.9122,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  },
+  {
+    "city": "Borre",
+    "lat": 59.3819,
+    "lng": 10.438,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Helleland",
+    "lat": 58.8333,
+    "lng": 5.6,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Røyken",
+    "lat": 59.7336,
+    "lng": 10.4289,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Nøtterøy",
+    "lat": 59.2011,
+    "lng": 10.4078,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Nedre Eiker",
+    "lat": 59.7667,
+    "lng": 10.0333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Stange",
+    "lat": 60.7167,
+    "lng": 11.1833,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Molde",
+    "lat": 62.7375,
+    "lng": 7.1631,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Møre og Romsdal"
+  },
+  {
+    "city": "Ås",
+    "lat": 59.6667,
+    "lng": 10.8,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Kleppe",
+    "lat": 58.7667,
+    "lng": 5.6667,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Gjøvik",
+    "lat": 60.7957,
+    "lng": 10.6916,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Lillehammer",
+    "lat": 61.1161,
+    "lng": 10.4578,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Horten",
+    "lat": 59.4172,
+    "lng": 10.4834,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Frøyland",
+    "lat": 58.9167,
+    "lng": 5.85,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Høyland",
+    "lat": 58.6833,
+    "lng": 5.5833,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Nesoddtangen",
+    "lat": 59.8086,
+    "lng": 10.6556,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Time",
+    "lat": 58.7333,
+    "lng": 5.7,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Os",
+    "lat": 60.1835,
+    "lng": 5.4666,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Stord",
+    "lat": 59.7738,
+    "lng": 5.4903,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Mo i Rana",
+    "lat": 66.3167,
+    "lng": 14.1667,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Nordland"
+  },
+  {
+    "city": "Kristiansund",
+    "lat": 63.1105,
+    "lng": 7.7279,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Møre og Romsdal"
+  },
+  {
+    "city": "Åsane",
+    "lat": 60.4744,
+    "lng": 5.325,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Kosvik",
+    "lat": 58.15,
+    "lng": 8.0667,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Tromsdalen",
+    "lat": 69.65,
+    "lng": 19.0167,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Hønefoss",
+    "lat": 60.1667,
+    "lng": 10.3,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Rygge",
+    "lat": 59.3747,
+    "lng": 10.7147,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Voss",
+    "lat": 60.7025,
+    "lng": 6.4231,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Frogn",
+    "lat": 59.6989,
+    "lng": 10.6553,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Lindås",
+    "lat": 60.7381,
+    "lng": 5.16,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Nannestad",
+    "lat": 60.2456,
+    "lng": 10.9528,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Alta",
+    "lat": 69.9686,
+    "lng": 23.2714,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Vennesla",
+    "lat": 58.3106,
+    "lng": 7.8569,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Verdal",
+    "lat": 63.7922,
+    "lng": 11.4817,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  },
+  {
+    "city": "Malvik",
+    "lat": 63.4333,
+    "lng": 10.6833,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  },
+  {
+    "city": "Askim",
+    "lat": 59.5832,
+    "lng": 11.1629,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Bamble",
+    "lat": 59.0197,
+    "lng": 9.5608,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Leirvik",
+    "lat": 59.78,
+    "lng": 5.4994,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Narvik",
+    "lat": 68.4383,
+    "lng": 17.4278,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Nordland"
+  },
+  {
+    "city": "Gran",
+    "lat": 60.3667,
+    "lng": 10.5667,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Strand",
+    "lat": 59.05,
+    "lng": 5.9333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Drøbak",
+    "lat": 59.6667,
+    "lng": 10.6333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Fåberg",
+    "lat": 61.1667,
+    "lng": 10.4,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Grimstad",
+    "lat": 58.3405,
+    "lng": 8.5934,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Vestby",
+    "lat": 59.6051,
+    "lng": 10.7524,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Stjørdalshalsen",
+    "lat": 63.4667,
+    "lng": 10.9333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  },
+  {
+    "city": "Steinkjer",
+    "lat": 64.0147,
+    "lng": 11.4942,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  },
+  {
+    "city": "Sørum",
+    "lat": 60,
+    "lng": 11.2333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Bryne",
+    "lat": 58.7333,
+    "lng": 5.65,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Sogndal",
+    "lat": 61.2315,
+    "lng": 7.1027,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Bømlo",
+    "lat": 59.6,
+    "lng": 5.2167,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Kongsvinger",
+    "lat": 60.1905,
+    "lng": 11.9977,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Randaberg",
+    "lat": 58.9994,
+    "lng": 5.6186,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Stokke",
+    "lat": 59.2236,
+    "lng": 10.3002,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Elverum",
+    "lat": 60.8833,
+    "lng": 11.5667,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Egersund",
+    "lat": 58.45,
+    "lng": 6.0067,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Lenvik",
+    "lat": 69.3836,
+    "lng": 17.9675,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Kopervik",
+    "lat": 59.2833,
+    "lng": 5.3,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Tysvær",
+    "lat": 59.3319,
+    "lng": 5.4897,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Rogaland"
+  },
+  {
+    "city": "Enebakk",
+    "lat": 59.7639,
+    "lng": 11.1444,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Søgne",
+    "lat": 58.0942,
+    "lng": 7.7725,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Lommedalen",
+    "lat": 59.95,
+    "lng": 10.4667,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Mandal",
+    "lat": 58.0333,
+    "lng": 7.45,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Brumunddal",
+    "lat": 60.8833,
+    "lng": 10.9333,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Innlandet"
+  },
+  {
+    "city": "Volda",
+    "lat": 62.15,
+    "lng": 6.1,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Møre og Romsdal"
+  },
+  {
+    "city": "Ørsta",
+    "lat": 62.2,
+    "lng": 6.15,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Møre og Romsdal"
+  },
+  {
+    "city": "Lyngdal",
+    "lat": 58.1333,
+    "lng": 7.0833,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Kragerø",
+    "lat": 58.8869,
+    "lng": 9.3469,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Førde",
+    "lat": 61.4519,
+    "lng": 5.8569,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Levanger",
+    "lat": 63.7464,
+    "lng": 11.2996,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  },
+  {
+    "city": "Eidsberg",
+    "lat": 59.5,
+    "lng": 11.3833,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Farsund",
+    "lat": 58.0833,
+    "lng": 6.8,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Agder"
+  },
+  {
+    "city": "Sande",
+    "lat": 59.5936,
+    "lng": 10.2076,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Mosjøen",
+    "lat": 65.8333,
+    "lng": 13.2,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Nordland"
+  },
+  {
+    "city": "Frøn",
+    "lat": 59.9347,
+    "lng": 10.7089,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Oslo"
+  },
+  {
+    "city": "Fauske",
+    "lat": 67.2627,
+    "lng": 15.3913,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Nordland"
+  },
+  {
+    "city": "Lunner",
+    "lat": 60.2528,
+    "lng": 10.6672,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Notodden",
+    "lat": 59.5594,
+    "lng": 9.2585,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestfold og Telemark"
+  },
+  {
+    "city": "Florø",
+    "lat": 61.5986,
+    "lng": 5.0172,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Ulstein",
+    "lat": 62.3564,
+    "lng": 5.8539,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Møre og Romsdal"
+  },
+  {
+    "city": "Kaldsletta",
+    "lat": 69.6167,
+    "lng": 18.95,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Namsos",
+    "lat": 64.467,
+    "lng": 11.494,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  },
+  {
+    "city": "Hammerfest",
+    "lat": 70.6634,
+    "lng": 23.6821,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Moss",
+    "lat": 59.4339,
+    "lng": 10.6575,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Viken"
+  },
+  {
+    "city": "Vadsø",
+    "lat": 70.0733,
+    "lng": 29.7497,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Vossevangen",
+    "lat": 60.63,
+    "lng": 6.441,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Vestland"
+  },
+  {
+    "city": "Svolvær",
+    "lat": 68.2333,
+    "lng": 14.5667,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Nordland"
+  },
+  {
+    "city": "Finnsnes",
+    "lat": 69.2406,
+    "lng": 18.0086,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Kirkenes",
+    "lat": 69.7271,
+    "lng": 30.0451,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Troms og Finnmark"
+  },
+  {
+    "city": "Rørvik",
+    "lat": 64.868,
+    "lng": 11.2053,
+    "country": "Norway",
+    "iso2": "NO",
+    "name": "Trøndelag"
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "city": "Libreville",
+    "lat": 0.3901,
+    "lng": 9.4544,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Estuaire"
+  },
+  {
+    "city": "Port-Gentil",
+    "lat": -0.7167,
+    "lng": 8.7833,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Ogooué-Maritime"
+  },
+  {
+    "city": "Franceville",
+    "lat": -1.6333,
+    "lng": 13.5833,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Haut-Ogooué"
+  },
+  {
+    "city": "Owendo",
+    "lat": 0.2912,
+    "lng": 9.5047,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Estuaire"
+  },
+  {
+    "city": "Oyem",
+    "lat": 1.6,
+    "lng": 11.5736,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Woleu-Ntem"
+  },
+  {
+    "city": "Ntoum",
+    "lat": 0.3905,
+    "lng": 9.761,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Estuaire"
+  },
+  {
+    "city": "Moanda",
+    "lat": -1.5655,
+    "lng": 13.2,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Haut-Ogooué"
+  },
+  {
+    "city": "Lambaréné",
+    "lat": -0.6883,
+    "lng": 10.2319,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Moyen-Ogooué"
+  },
+  {
+    "city": "Mouila",
+    "lat": -1.8667,
+    "lng": 11.055,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Ngounié"
+  },
+  {
+    "city": "Tchibanga",
+    "lat": -2.9331,
+    "lng": 10.9831,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Nyanga"
+  },
+  {
+    "city": "Bitam",
+    "lat": 2.0833,
+    "lng": 11.4833,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Woleu-Ntem"
+  },
+  {
+    "city": "Koulamoutou",
+    "lat": -1.1333,
+    "lng": 12.4833,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Ogooué-Lolo"
+  },
+  {
+    "city": "Makokou",
+    "lat": 0.5667,
+    "lng": 12.8667,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Ogooué-Ivindo"
+  },
+  {
+    "city": "Okondja",
+    "lat": -0.6829,
+    "lng": 13.7833,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Haut-Ogooué"
+  },
+  {
+    "city": "Ndendé",
+    "lat": -2.3829,
+    "lng": 11.3833,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Ngounié"
+  },
+  {
+    "city": "Mayumba",
+    "lat": -3.4167,
+    "lng": 10.65,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Nyanga"
+  },
+  {
+    "city": "Mitzic",
+    "lat": 0.7833,
+    "lng": 11.5667,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Woleu-Ntem"
+  },
+  {
+    "city": "Mékambo",
+    "lat": 1.0171,
+    "lng": 13.9333,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Ogooué-Ivindo"
+  },
+  {
+    "city": "Omboué",
+    "lat": -1.5662,
+    "lng": 9.25,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Ogooué-Maritime"
+  },
+  {
+    "city": "Bifoun",
+    "lat": -0.3329,
+    "lng": 10.3832,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Moyen-Ogooué"
+  },
+  {
+    "city": "Gamba",
+    "lat": -2.65,
+    "lng": 10,
+    "country": "Gabon",
+    "iso2": "GA",
+    "name": "Ogooué-Maritime"
+  }
+]

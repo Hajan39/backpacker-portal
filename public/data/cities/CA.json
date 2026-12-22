@@ -1,0 +1,3882 @@
+[
+  {
+    "city": "Toronto",
+    "lat": 43.7417,
+    "lng": -79.3733,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Montréal",
+    "lat": 45.5089,
+    "lng": -73.5617,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Vancouver",
+    "lat": 49.25,
+    "lng": -123.1,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Calgary",
+    "lat": 51.05,
+    "lng": -114.0667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Edmonton",
+    "lat": 53.5344,
+    "lng": -113.4903,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Ottawa",
+    "lat": 45.4247,
+    "lng": -75.695,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Winnipeg",
+    "lat": 49.8844,
+    "lng": -97.1464,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Quebec City",
+    "lat": 46.8139,
+    "lng": -71.2081,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Hamilton",
+    "lat": 43.2567,
+    "lng": -79.8692,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Mississauga",
+    "lat": 43.6,
+    "lng": -79.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Brampton",
+    "lat": 43.6833,
+    "lng": -79.7667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Surrey",
+    "lat": 49.19,
+    "lng": -122.8489,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Kitchener",
+    "lat": 43.4186,
+    "lng": -80.4728,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Halifax",
+    "lat": 44.6475,
+    "lng": -63.5906,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Laval",
+    "lat": 45.5833,
+    "lng": -73.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "London",
+    "lat": 42.9836,
+    "lng": -81.2497,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Victoria",
+    "lat": 48.4283,
+    "lng": -123.3647,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Markham",
+    "lat": 43.8767,
+    "lng": -79.2633,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Oshawa",
+    "lat": 43.9,
+    "lng": -78.85,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Vaughan",
+    "lat": 43.8333,
+    "lng": -79.5,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Windsor",
+    "lat": 42.2833,
+    "lng": -83,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Gatineau",
+    "lat": 45.4833,
+    "lng": -75.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Saskatoon",
+    "lat": 52.1333,
+    "lng": -106.6833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Longueuil",
+    "lat": 45.5333,
+    "lng": -73.5167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Burnaby",
+    "lat": 49.2667,
+    "lng": -122.9667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "St. Catharines",
+    "lat": 43.1833,
+    "lng": -79.2333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Regina",
+    "lat": 50.4547,
+    "lng": -104.6067,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Oakville",
+    "lat": 43.45,
+    "lng": -79.6833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Richmond",
+    "lat": 49.1667,
+    "lng": -123.1333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Richmond Hill",
+    "lat": 43.8667,
+    "lng": -79.4333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Burlington",
+    "lat": 43.3167,
+    "lng": -79.8,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "St. John's",
+    "lat": 47.4817,
+    "lng": -52.7971,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Newfoundland and Labrador"
+  },
+  {
+    "city": "Kelowna",
+    "lat": 49.8881,
+    "lng": -119.4956,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Sherbrooke",
+    "lat": 45.4,
+    "lng": -71.9,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Sudbury",
+    "lat": 46.49,
+    "lng": -81.01,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Barrie",
+    "lat": 44.3711,
+    "lng": -79.6769,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Abbotsford",
+    "lat": 49.05,
+    "lng": -122.3167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Lévis",
+    "lat": 46.8,
+    "lng": -71.1833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Coquitlam",
+    "lat": 49.2839,
+    "lng": -122.7919,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Saguenay",
+    "lat": 48.4167,
+    "lng": -71.0667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Guelph",
+    "lat": 43.55,
+    "lng": -80.25,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Trois-Rivières",
+    "lat": 46.35,
+    "lng": -72.55,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Whitby",
+    "lat": 43.8833,
+    "lng": -78.9417,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Cambridge",
+    "lat": 43.3972,
+    "lng": -80.3114,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Kanata",
+    "lat": 45.3333,
+    "lng": -75.9,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Milton",
+    "lat": 43.5083,
+    "lng": -79.8833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Kingston",
+    "lat": 44.3128,
+    "lng": -76.4553,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Ajax",
+    "lat": 43.8583,
+    "lng": -79.0364,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Waterloo",
+    "lat": 43.4667,
+    "lng": -80.5167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Terrebonne",
+    "lat": 45.7,
+    "lng": -73.6333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Moncton",
+    "lat": 46.1328,
+    "lng": -64.7714,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Saanich",
+    "lat": 48.484,
+    "lng": -123.381,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "White Rock",
+    "lat": 49.025,
+    "lng": -122.8028,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Thunder Bay",
+    "lat": 48.3822,
+    "lng": -89.2461,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Delta",
+    "lat": 49.0847,
+    "lng": -123.0586,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Nanaimo",
+    "lat": 49.1642,
+    "lng": -123.9364,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Brantford",
+    "lat": 43.1667,
+    "lng": -80.25,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Chatham",
+    "lat": 42.4229,
+    "lng": -82.1324,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Chicoutimi",
+    "lat": 48.4333,
+    "lng": -71.0667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Clarington",
+    "lat": 43.935,
+    "lng": -78.6083,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Saint-Jérôme",
+    "lat": 45.7833,
+    "lng": -74,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Red Deer",
+    "lat": 52.2681,
+    "lng": -113.8111,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Pickering",
+    "lat": 43.8354,
+    "lng": -79.089,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Lethbridge",
+    "lat": 49.6942,
+    "lng": -112.8328,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Kamloops",
+    "lat": 50.6761,
+    "lng": -120.3408,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Saint-Jean-sur-Richelieu",
+    "lat": 45.3167,
+    "lng": -73.2667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Niagara Falls",
+    "lat": 43.06,
+    "lng": -79.1067,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Cape Breton",
+    "lat": 46.1389,
+    "lng": -60.1931,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Chilliwack",
+    "lat": 49.1577,
+    "lng": -121.9509,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Brossard",
+    "lat": 45.4667,
+    "lng": -73.45,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Maple Ridge",
+    "lat": 49.2167,
+    "lng": -122.6,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Newmarket",
+    "lat": 44.05,
+    "lng": -79.4667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Repentigny",
+    "lat": 45.7333,
+    "lng": -73.4667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Peterborough",
+    "lat": 44.3,
+    "lng": -78.3167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Drummondville",
+    "lat": 45.8833,
+    "lng": -72.4833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Kawartha Lakes",
+    "lat": 44.35,
+    "lng": -78.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "New Westminster",
+    "lat": 49.2069,
+    "lng": -122.9111,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Prince George",
+    "lat": 53.9169,
+    "lng": -122.7494,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Caledon",
+    "lat": 43.8667,
+    "lng": -79.8667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Châteauguay",
+    "lat": 45.38,
+    "lng": -73.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Belleville",
+    "lat": 44.1667,
+    "lng": -77.3833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Airdrie",
+    "lat": 51.2917,
+    "lng": -114.0144,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Sarnia",
+    "lat": 42.9994,
+    "lng": -82.3089,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Wood Buffalo",
+    "lat": 57.6042,
+    "lng": -111.3284,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Sault Ste. Marie",
+    "lat": 46.5333,
+    "lng": -84.35,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Saint John",
+    "lat": 45.2806,
+    "lng": -66.0761,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Welland",
+    "lat": 42.9833,
+    "lng": -79.2333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Granby",
+    "lat": 45.4,
+    "lng": -72.7333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "St. Albert",
+    "lat": 53.6303,
+    "lng": -113.6258,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Fort McMurray",
+    "lat": 56.7333,
+    "lng": -111.3833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Fredericton",
+    "lat": 45.9636,
+    "lng": -66.6431,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Grande Prairie",
+    "lat": 55.1708,
+    "lng": -118.7947,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Medicine Hat",
+    "lat": 50.0417,
+    "lng": -110.6775,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Halton Hills",
+    "lat": 43.63,
+    "lng": -79.95,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Aurora",
+    "lat": 44,
+    "lng": -79.4667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Port Coquitlam",
+    "lat": 49.2625,
+    "lng": -122.7811,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Mirabel",
+    "lat": 45.65,
+    "lng": -74.0833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Blainville",
+    "lat": 45.67,
+    "lng": -73.88,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Lac-Brome",
+    "lat": 45.2167,
+    "lng": -72.5167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "North Vancouver",
+    "lat": 49.3202,
+    "lng": -123.0699,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Saint-Hyacinthe",
+    "lat": 45.6167,
+    "lng": -72.95,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Bowmanville",
+    "lat": 43.9125,
+    "lng": -78.6871,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Beloeil",
+    "lat": 45.5667,
+    "lng": -73.2,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "North Bay",
+    "lat": 46.3,
+    "lng": -79.45,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Charlottetown",
+    "lat": 46.2403,
+    "lng": -63.1347,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Prince Edward Island"
+  },
+  {
+    "city": "Vernon",
+    "lat": 50.267,
+    "lng": -119.272,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Brandon",
+    "lat": 49.8483,
+    "lng": -99.95,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Mascouche",
+    "lat": 45.75,
+    "lng": -73.6,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Stouffville",
+    "lat": 43.9667,
+    "lng": -79.25,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Shawinigan",
+    "lat": 46.5667,
+    "lng": -72.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Joliette",
+    "lat": 46.0167,
+    "lng": -73.45,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Rimouski",
+    "lat": 48.45,
+    "lng": -68.53,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Courtenay",
+    "lat": 49.6878,
+    "lng": -124.9944,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Dollard-des-Ormeaux",
+    "lat": 45.4833,
+    "lng": -73.8167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Cornwall",
+    "lat": 45.0275,
+    "lng": -74.74,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Victoriaville",
+    "lat": 46.05,
+    "lng": -71.9667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Georgina",
+    "lat": 44.3,
+    "lng": -79.4333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Woodstock",
+    "lat": 43.1306,
+    "lng": -80.7467,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Langford Station",
+    "lat": 48.4506,
+    "lng": -123.5058,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Quinte West",
+    "lat": 44.1833,
+    "lng": -77.5667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "St. Thomas",
+    "lat": 42.775,
+    "lng": -81.1833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Saint-Eustache",
+    "lat": 45.57,
+    "lng": -73.9,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "West Vancouver",
+    "lat": 49.3667,
+    "lng": -123.1667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Georgetown",
+    "lat": 43.6526,
+    "lng": -79.9281,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "New Tecumseth",
+    "lat": 44.0833,
+    "lng": -79.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Innisfil",
+    "lat": 44.3,
+    "lng": -79.5833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Vaudreuil-Dorion",
+    "lat": 45.4,
+    "lng": -74.0333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Bradford West Gwillimbury",
+    "lat": 44.1333,
+    "lng": -79.6333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Salaberry-de-Valleyfield",
+    "lat": 45.25,
+    "lng": -74.13,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Rouyn-Noranda",
+    "lat": 48.2333,
+    "lng": -79.0167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Boucherville",
+    "lat": 45.6,
+    "lng": -73.45,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Mission",
+    "lat": 49.1337,
+    "lng": -122.3112,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Timmins",
+    "lat": 48.4667,
+    "lng": -81.3333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Lakeshore",
+    "lat": 42.2399,
+    "lng": -82.6511,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Brant",
+    "lat": 43.1167,
+    "lng": -80.3667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Spruce Grove",
+    "lat": 53.545,
+    "lng": -113.9008,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Bradford",
+    "lat": 44.1167,
+    "lng": -79.5667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Campbell River",
+    "lat": 50.0244,
+    "lng": -125.2475,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Prince Albert",
+    "lat": 53.2,
+    "lng": -105.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Penticton",
+    "lat": 49.4911,
+    "lng": -119.5886,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Sorel-Tracy",
+    "lat": 46.0333,
+    "lng": -73.1167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "East Kelowna",
+    "lat": 49.8625,
+    "lng": -119.5833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Leamington",
+    "lat": 42.0667,
+    "lng": -82.5833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "East Gwillimbury",
+    "lat": 44.1333,
+    "lng": -79.4167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Côte-Saint-Luc",
+    "lat": 45.4687,
+    "lng": -73.6673,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Orangeville",
+    "lat": 43.9167,
+    "lng": -80.1167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Leduc",
+    "lat": 53.2594,
+    "lng": -113.5492,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Moose Jaw",
+    "lat": 50.3933,
+    "lng": -105.5519,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Port Moody",
+    "lat": 49.2831,
+    "lng": -122.8317,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Pointe-Claire",
+    "lat": 45.45,
+    "lng": -73.8167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Orillia",
+    "lat": 44.6,
+    "lng": -79.4167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Stratford",
+    "lat": 43.3708,
+    "lng": -80.9819,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Saint-Georges",
+    "lat": 46.0966,
+    "lng": -70.6768,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Fort Erie",
+    "lat": 42.9167,
+    "lng": -79.0167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Val-d’Or",
+    "lat": 48.1,
+    "lng": -77.7833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "LaSalle",
+    "lat": 42.2167,
+    "lng": -83.0667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Cochrane",
+    "lat": 51.189,
+    "lng": -114.467,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "North Cowichan",
+    "lat": 48.8236,
+    "lng": -123.7192,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Lloydminster",
+    "lat": 53.2783,
+    "lng": -110.005,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Chambly",
+    "lat": 45.4311,
+    "lng": -73.2873,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Centre Wellington",
+    "lat": 43.7,
+    "lng": -80.3667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Okotoks",
+    "lat": 50.725,
+    "lng": -113.975,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Alma",
+    "lat": 48.55,
+    "lng": -71.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Sainte-Julie",
+    "lat": 45.5833,
+    "lng": -73.3333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Saint-Constant",
+    "lat": 45.37,
+    "lng": -73.57,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Langley",
+    "lat": 49.0987,
+    "lng": -122.6597,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Grimsby",
+    "lat": 43.2,
+    "lng": -79.55,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Magog",
+    "lat": 45.2667,
+    "lng": -72.15,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Boisbriand",
+    "lat": 45.62,
+    "lng": -73.83,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Whitehorse",
+    "lat": 60.7029,
+    "lng": -135.0691,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Yukon"
+  },
+  {
+    "city": "Dieppe",
+    "lat": 46.0989,
+    "lng": -64.7242,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "King",
+    "lat": 44.0463,
+    "lng": -79.6044,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Parksville",
+    "lat": 49.315,
+    "lng": -124.312,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Conception Bay South",
+    "lat": 47.5167,
+    "lng": -52.9833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Newfoundland and Labrador"
+  },
+  {
+    "city": "Keswick",
+    "lat": 44.25,
+    "lng": -79.4667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Fort Saskatchewan",
+    "lat": 53.7128,
+    "lng": -113.2133,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Woolwich",
+    "lat": 43.5667,
+    "lng": -80.4833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Bolton",
+    "lat": 43.8833,
+    "lng": -79.7333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Sainte-Thérèse",
+    "lat": 45.6333,
+    "lng": -73.85,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Clarence-Rockland",
+    "lat": 45.4833,
+    "lng": -75.2,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "La Prairie",
+    "lat": 45.42,
+    "lng": -73.5,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Saint-Bruno-de-Montarville",
+    "lat": 45.5333,
+    "lng": -73.35,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Midland",
+    "lat": 44.75,
+    "lng": -79.8833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Thetford Mines",
+    "lat": 46.1,
+    "lng": -71.3,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Lincoln",
+    "lat": 43.13,
+    "lng": -79.43,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Quispamsis",
+    "lat": 45.4322,
+    "lng": -65.9462,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Wasaga Beach",
+    "lat": 44.5206,
+    "lng": -80.0167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Collingwood",
+    "lat": 44.5,
+    "lng": -80.2167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Sept-Îles",
+    "lat": 50.2167,
+    "lng": -66.3833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Duncan",
+    "lat": 48.7787,
+    "lng": -123.7079,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Hudson",
+    "lat": 45.45,
+    "lng": -74.15,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Saint-Lin--Laurentides",
+    "lat": 45.85,
+    "lng": -73.7667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Tsawwassen",
+    "lat": 49.0436,
+    "lng": -123.0985,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Strathroy-Caradoc",
+    "lat": 42.9575,
+    "lng": -81.6167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Squamish",
+    "lat": 49.7017,
+    "lng": -123.1589,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Thorold",
+    "lat": 43.1167,
+    "lng": -79.2,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Truro",
+    "lat": 45.3647,
+    "lng": -63.28,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Amherstburg",
+    "lat": 42.1,
+    "lng": -83.0833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "L’Assomption",
+    "lat": 45.8333,
+    "lng": -73.4167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Tecumseh",
+    "lat": 42.2431,
+    "lng": -82.9256,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Alliston",
+    "lat": 44.15,
+    "lng": -79.8667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Fergus",
+    "lat": 43.707,
+    "lng": -80.3777,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Ladner",
+    "lat": 49.0833,
+    "lng": -123.0833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Candiac",
+    "lat": 45.38,
+    "lng": -73.52,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Essa",
+    "lat": 44.25,
+    "lng": -79.7833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Paradise",
+    "lat": 47.5333,
+    "lng": -52.8667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Newfoundland and Labrador"
+  },
+  {
+    "city": "Saint-Lambert",
+    "lat": 45.5,
+    "lng": -73.5167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Mount Pearl Park",
+    "lat": 47.5189,
+    "lng": -52.8058,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Newfoundland and Labrador"
+  },
+  {
+    "city": "Lindsay",
+    "lat": 44.35,
+    "lng": -78.7333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Saint-Lazare",
+    "lat": 45.4,
+    "lng": -74.1333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Owen Sound",
+    "lat": 44.5667,
+    "lng": -80.9333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Brockville",
+    "lat": 44.5833,
+    "lng": -75.6833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Chestermere",
+    "lat": 51.05,
+    "lng": -113.8225,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Kingsville",
+    "lat": 42.1,
+    "lng": -82.7167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Port Alberni",
+    "lat": 49.2339,
+    "lng": -124.805,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Springwater",
+    "lat": 44.4333,
+    "lng": -79.7333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Scugog",
+    "lat": 44.09,
+    "lng": -78.936,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Uxbridge",
+    "lat": 44.1167,
+    "lng": -79.1333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Fort St. John",
+    "lat": 56.2465,
+    "lng": -120.8476,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Wilmot",
+    "lat": 43.4,
+    "lng": -80.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Essex",
+    "lat": 42.0833,
+    "lng": -82.9,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Varennes",
+    "lat": 45.6833,
+    "lng": -73.4333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Oro-Medonte",
+    "lat": 44.5667,
+    "lng": -79.5833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Mont-Royal",
+    "lat": 45.5161,
+    "lng": -73.6431,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Beaumont",
+    "lat": 53.3572,
+    "lng": -113.4147,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Baie-Comeau",
+    "lat": 49.2167,
+    "lng": -68.15,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Riverview",
+    "lat": 46.0613,
+    "lng": -64.8052,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Cobourg",
+    "lat": 43.9667,
+    "lng": -78.1667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Cranbrook",
+    "lat": 49.5097,
+    "lng": -115.7667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Yellowknife",
+    "lat": 62.4709,
+    "lng": -114.4053,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Northwest Territories"
+  },
+  {
+    "city": "South Frontenac",
+    "lat": 44.5081,
+    "lng": -76.4939,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Rivière-du-Loup",
+    "lat": 47.8333,
+    "lng": -69.5333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Port Colborne",
+    "lat": 42.8833,
+    "lng": -79.25,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Saint-Augustin-de-Desmaures",
+    "lat": 46.7333,
+    "lng": -71.4667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Huntsville",
+    "lat": 45.3333,
+    "lng": -79.2167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Sainte-Marthe-sur-le-Lac",
+    "lat": 45.53,
+    "lng": -73.93,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Lloydminster",
+    "lat": 53.2807,
+    "lng": -110.035,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Westmount",
+    "lat": 45.4833,
+    "lng": -73.6,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Russell",
+    "lat": 45.2569,
+    "lng": -75.3583,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Les Coteaux",
+    "lat": 45.28,
+    "lng": -74.23,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Salmon Arm",
+    "lat": 50.7022,
+    "lng": -119.2722,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Kirkland",
+    "lat": 45.45,
+    "lng": -73.8667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Corner Brook",
+    "lat": 48.9287,
+    "lng": -57.926,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Newfoundland and Labrador"
+  },
+  {
+    "city": "New Glasgow",
+    "lat": 45.5926,
+    "lng": -62.6455,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Dorval",
+    "lat": 45.45,
+    "lng": -73.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Beaconsfield",
+    "lat": 45.4333,
+    "lng": -73.8667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Pitt Meadows",
+    "lat": 49.2333,
+    "lng": -122.6833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Niagara-on-the-Lake",
+    "lat": 43.2553,
+    "lng": -79.0717,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Colwood",
+    "lat": 48.4236,
+    "lng": -123.4958,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Middlesex Centre",
+    "lat": 43.05,
+    "lng": -81.45,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Mont-Saint-Hilaire",
+    "lat": 45.5622,
+    "lng": -73.1917,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Camrose",
+    "lat": 53.0167,
+    "lng": -112.8333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Selwyn",
+    "lat": 44.4167,
+    "lng": -78.3333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Tillsonburg",
+    "lat": 42.8667,
+    "lng": -80.7333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Pelham",
+    "lat": 43.0333,
+    "lng": -79.3333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Petawawa",
+    "lat": 45.9,
+    "lng": -77.2833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Stony Plain",
+    "lat": 53.5264,
+    "lng": -114.0069,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Oak Bay",
+    "lat": 48.4264,
+    "lng": -123.3228,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "North Grenville",
+    "lat": 44.9667,
+    "lng": -75.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Loyalist",
+    "lat": 44.25,
+    "lng": -76.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Deux-Montagnes",
+    "lat": 45.5333,
+    "lng": -73.8833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Steinbach",
+    "lat": 49.5258,
+    "lng": -96.6839,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Saint-Colomban",
+    "lat": 45.73,
+    "lng": -74.13,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Miramichi",
+    "lat": 47.0196,
+    "lng": -65.5072,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Esquimalt",
+    "lat": 48.4306,
+    "lng": -123.4147,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Buckingham",
+    "lat": 45.5889,
+    "lng": -75.4164,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Central Saanich",
+    "lat": 48.5142,
+    "lng": -123.3839,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Sainte-Catherine",
+    "lat": 45.4,
+    "lng": -73.58,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Port Hope",
+    "lat": 43.95,
+    "lng": -78.3,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Inverness",
+    "lat": 46.2,
+    "lng": -61.1,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Saint-Basile-le-Grand",
+    "lat": 45.5333,
+    "lng": -73.2833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "L’Ancienne-Lorette",
+    "lat": 46.8,
+    "lng": -71.35,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Glace Bay",
+    "lat": 46.2,
+    "lng": -59.9667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Swift Current",
+    "lat": 50.2881,
+    "lng": -107.7939,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Pembroke",
+    "lat": 45.8167,
+    "lng": -77.1,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Edmundston",
+    "lat": 47.3765,
+    "lng": -68.3253,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Yorkton",
+    "lat": 51.2139,
+    "lng": -102.4628,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Springfield",
+    "lat": 49.9292,
+    "lng": -96.6939,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Sylvan Lake",
+    "lat": 52.3083,
+    "lng": -114.0964,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Simcoe",
+    "lat": 42.8376,
+    "lng": -80.3073,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Strathroy",
+    "lat": 42.9558,
+    "lng": -81.6226,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Bracebridge",
+    "lat": 45.0333,
+    "lng": -79.3,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Summerside",
+    "lat": 46.4,
+    "lng": -63.7833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Prince Edward Island"
+  },
+  {
+    "city": "Canmore",
+    "lat": 51.089,
+    "lng": -115.359,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Bathurst",
+    "lat": 47.62,
+    "lng": -65.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Greater Napanee",
+    "lat": 44.25,
+    "lng": -76.95,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Lake Country",
+    "lat": 50.0833,
+    "lng": -119.4142,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Laurentides",
+    "lat": 45.85,
+    "lng": -73.7667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Hanover",
+    "lat": 49.4433,
+    "lng": -96.8492,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Winkler",
+    "lat": 49.1817,
+    "lng": -97.9397,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Saint-Charles-Borromée",
+    "lat": 46.05,
+    "lng": -73.4667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Cowansville",
+    "lat": 45.2,
+    "lng": -72.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Sainte-Anne-des-Plaines",
+    "lat": 45.7617,
+    "lng": -73.8204,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Gaspé",
+    "lat": 48.8333,
+    "lng": -64.4833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Sooke",
+    "lat": 48.3761,
+    "lng": -123.7378,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Kenora",
+    "lat": 49.7667,
+    "lng": -94.4833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Cold Lake",
+    "lat": 54.4642,
+    "lng": -110.1825,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Paris",
+    "lat": 43.2,
+    "lng": -80.3833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Brooks",
+    "lat": 50.5642,
+    "lng": -111.8989,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Kentville",
+    "lat": 45.0775,
+    "lng": -64.4958,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Comox",
+    "lat": 49.6733,
+    "lng": -124.9022,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Pincourt",
+    "lat": 45.3833,
+    "lng": -73.9833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Mississippi Mills",
+    "lat": 45.2167,
+    "lng": -76.2,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "St. Clair",
+    "lat": 42.7833,
+    "lng": -82.35,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Terrace",
+    "lat": 54.5164,
+    "lng": -128.5997,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Mercier",
+    "lat": 45.32,
+    "lng": -73.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Angus",
+    "lat": 44.3167,
+    "lng": -79.8833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "West Lincoln",
+    "lat": 43.0667,
+    "lng": -79.5667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Lavaltrie",
+    "lat": 45.8833,
+    "lng": -73.2833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "New Hamburg",
+    "lat": 43.3808,
+    "lng": -80.7062,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "West Nipissing / Nipissing Ouest",
+    "lat": 46.3667,
+    "lng": -79.9167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Strathmore",
+    "lat": 51.0378,
+    "lng": -113.4003,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "High River",
+    "lat": 50.5808,
+    "lng": -113.8744,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Clearview",
+    "lat": 44.3981,
+    "lng": -80.0742,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Lachute",
+    "lat": 45.65,
+    "lng": -74.3333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Rosemère",
+    "lat": 45.6369,
+    "lng": -73.8,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Matane",
+    "lat": 48.85,
+    "lng": -67.5333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Thames Centre",
+    "lat": 43.03,
+    "lng": -81.08,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Powell River",
+    "lat": 49.8353,
+    "lng": -124.5247,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Carleton Place",
+    "lat": 45.1333,
+    "lng": -76.1333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Guelph/Eramosa",
+    "lat": 43.63,
+    "lng": -80.22,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Grand Falls",
+    "lat": 48.9578,
+    "lng": -55.6633,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Newfoundland and Labrador"
+  },
+  {
+    "city": "North Battleford",
+    "lat": 52.7575,
+    "lng": -108.2861,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Mont-Laurier",
+    "lat": 46.55,
+    "lng": -75.5,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Central Elgin",
+    "lat": 42.7667,
+    "lng": -81.1,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Mistassini",
+    "lat": 48.8229,
+    "lng": -72.2154,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Saugeen Shores",
+    "lat": 44.4333,
+    "lng": -81.3667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Ingersoll",
+    "lat": 43.0392,
+    "lng": -80.8836,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Beauharnois",
+    "lat": 45.32,
+    "lng": -73.87,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Rockland",
+    "lat": 45.5459,
+    "lng": -75.2836,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "South Stormont",
+    "lat": 45.0833,
+    "lng": -74.9667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Bécancour",
+    "lat": 46.3333,
+    "lng": -72.4333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Severn",
+    "lat": 44.75,
+    "lng": -79.5167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Lacombe",
+    "lat": 52.4683,
+    "lng": -113.7369,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Sainte-Sophie",
+    "lat": 45.82,
+    "lng": -73.9,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Port-Alfred",
+    "lat": 48.3333,
+    "lng": -70.8833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Val-des-Monts",
+    "lat": 45.65,
+    "lng": -75.6667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Beamsville",
+    "lat": 43.171,
+    "lng": -79.4767,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Saint-Amable",
+    "lat": 45.65,
+    "lng": -73.3,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Portage La Prairie",
+    "lat": 49.9728,
+    "lng": -98.2919,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "South Glengarry",
+    "lat": 45.2,
+    "lng": -74.5833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Sainte-Marie",
+    "lat": 46.45,
+    "lng": -71.0333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "North Perth",
+    "lat": 43.73,
+    "lng": -80.95,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Thompson",
+    "lat": 55.7433,
+    "lng": -97.8553,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Trent Hills",
+    "lat": 44.3142,
+    "lng": -77.8514,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Trail",
+    "lat": 49.095,
+    "lng": -117.71,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "The Nation / La Nation",
+    "lat": 45.35,
+    "lng": -75.0333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Amos",
+    "lat": 48.5667,
+    "lng": -78.1167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Wetaskiwin",
+    "lat": 52.9694,
+    "lng": -113.3769,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "West Grey",
+    "lat": 44.1833,
+    "lng": -80.8167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Warman",
+    "lat": 52.3219,
+    "lng": -106.5842,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Sydney Mines",
+    "lat": 46.2333,
+    "lng": -60.2167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Dawson Creek",
+    "lat": 55.7606,
+    "lng": -120.2356,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Sidney",
+    "lat": 48.6506,
+    "lng": -123.3986,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Gravenhurst",
+    "lat": 44.9167,
+    "lng": -79.3667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Prince Rupert",
+    "lat": 54.3122,
+    "lng": -130.3271,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Perth East",
+    "lat": 43.47,
+    "lng": -80.95,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "North Saanich",
+    "lat": 48.6142,
+    "lng": -123.42,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Caledonia",
+    "lat": 43.0773,
+    "lng": -79.9514,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Prévost",
+    "lat": 45.87,
+    "lng": -74.08,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Sainte-Adèle",
+    "lat": 45.95,
+    "lng": -74.13,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Sainte-Agathe-des-Monts",
+    "lat": 46.05,
+    "lng": -74.28,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Quesnel",
+    "lat": 52.9784,
+    "lng": -122.4927,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Les Îles-de-la-Madeleine",
+    "lat": 47.3833,
+    "lng": -61.8667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Taché",
+    "lat": 49.7081,
+    "lng": -96.6736,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Wellington North",
+    "lat": 43.9,
+    "lng": -80.57,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "St. Andrews",
+    "lat": 50.27,
+    "lng": -96.9747,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Williams Lake",
+    "lat": 52.1294,
+    "lng": -122.1383,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Gander",
+    "lat": 48.9569,
+    "lng": -54.6089,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Newfoundland and Labrador"
+  },
+  {
+    "city": "Whistler",
+    "lat": 50.1208,
+    "lng": -122.9544,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Brighton",
+    "lat": 44.1222,
+    "lng": -77.7642,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Tiny",
+    "lat": 44.6833,
+    "lng": -79.95,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Hawkesbury",
+    "lat": 45.6,
+    "lng": -74.6,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Carignan",
+    "lat": 45.45,
+    "lng": -73.3,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Brock",
+    "lat": 44.3167,
+    "lng": -79.0833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "L’Île-Perrot",
+    "lat": 45.3833,
+    "lng": -73.95,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Summerland",
+    "lat": 49.6006,
+    "lng": -119.6778,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Chatham",
+    "lat": 47.0443,
+    "lng": -65.3781,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "St. Clements",
+    "lat": 50.2689,
+    "lng": -96.6742,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "View Royal",
+    "lat": 48.4517,
+    "lng": -123.4339,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Montmagny",
+    "lat": 46.9833,
+    "lng": -70.55,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Cantley",
+    "lat": 45.5667,
+    "lng": -75.7833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Erin",
+    "lat": 43.7667,
+    "lng": -80.0667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Notre-Dame-de-l'Île-Perrot",
+    "lat": 45.3667,
+    "lng": -73.9333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Kincardine",
+    "lat": 44.1667,
+    "lng": -81.6333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Elliot Lake",
+    "lat": 46.3833,
+    "lng": -82.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Bromont",
+    "lat": 45.3167,
+    "lng": -72.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Arnprior",
+    "lat": 45.4333,
+    "lng": -76.35,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "North Dundas",
+    "lat": 45.0833,
+    "lng": -75.35,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Wellesley",
+    "lat": 43.55,
+    "lng": -80.7167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Nelson",
+    "lat": 49.5,
+    "lng": -117.2833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Ladysmith",
+    "lat": 48.9975,
+    "lng": -123.8203,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Coldstream",
+    "lat": 50.22,
+    "lng": -119.2481,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Hauterive",
+    "lat": 49.1833,
+    "lng": -68.2667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Georgian Bluffs",
+    "lat": 44.65,
+    "lng": -81.0333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Weyburn",
+    "lat": 49.6611,
+    "lng": -103.8525,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "La Tuque",
+    "lat": 48.0652,
+    "lng": -74.0528,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Norwich",
+    "lat": 42.9833,
+    "lng": -80.6,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Meaford",
+    "lat": 44.58,
+    "lng": -80.73,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Adjala-Tosorontio",
+    "lat": 44.1333,
+    "lng": -79.9333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Hamilton Township",
+    "lat": 44.054,
+    "lng": -78.2164,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Stratford",
+    "lat": 46.2167,
+    "lng": -63.0893,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Prince Edward Island"
+  },
+  {
+    "city": "Estevan",
+    "lat": 49.1392,
+    "lng": -102.9861,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Dolbeau",
+    "lat": 48.8666,
+    "lng": -72.2333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "South Dundas",
+    "lat": 44.9167,
+    "lng": -75.2667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Binbrook",
+    "lat": 43.122,
+    "lng": -79.805,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Elmira",
+    "lat": 43.5996,
+    "lng": -80.5604,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Lambton Shores",
+    "lat": 43.1833,
+    "lng": -81.9,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "North Dumfries",
+    "lat": 43.32,
+    "lng": -80.38,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Martensville",
+    "lat": 52.2897,
+    "lng": -106.6667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "Mapleton",
+    "lat": 43.7358,
+    "lng": -80.6681,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Rawdon",
+    "lat": 46.05,
+    "lng": -73.7167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Morinville",
+    "lat": 53.8022,
+    "lng": -113.6497,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Wallaceburg",
+    "lat": 42.5984,
+    "lng": -82.3916,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Blackfalds",
+    "lat": 52.3833,
+    "lng": -113.8,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Chester",
+    "lat": 44.65,
+    "lng": -64.3,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Queens",
+    "lat": 44.0333,
+    "lng": -64.7167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Selkirk",
+    "lat": 50.1436,
+    "lng": -96.8839,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Saint-Félicien",
+    "lat": 48.65,
+    "lng": -72.45,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Roberval",
+    "lat": 48.52,
+    "lng": -72.23,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Rideau Lakes",
+    "lat": 44.6667,
+    "lng": -76.2167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Sechelt",
+    "lat": 49.4742,
+    "lng": -123.7542,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Bois-des-Filion",
+    "lat": 45.6667,
+    "lng": -73.75,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "North Glengarry",
+    "lat": 45.3333,
+    "lng": -74.7333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "South Huron",
+    "lat": 43.32,
+    "lng": -81.5,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Marieville",
+    "lat": 45.4333,
+    "lng": -73.1667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Penetanguishene",
+    "lat": 44.7667,
+    "lng": -79.9333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Tay",
+    "lat": 44.7167,
+    "lng": -79.7667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Castlegar",
+    "lat": 49.3256,
+    "lng": -117.6661,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Cavan Monaghan",
+    "lat": 44.2,
+    "lng": -78.4667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Morden",
+    "lat": 49.1919,
+    "lng": -98.1006,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Temiskaming Shores",
+    "lat": 47.5167,
+    "lng": -79.6833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Hinton",
+    "lat": 53.4114,
+    "lng": -117.5639,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Saint-Sauveur",
+    "lat": 45.9,
+    "lng": -74.17,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Grey Highlands",
+    "lat": 44.3333,
+    "lng": -80.5,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "East St. Paul",
+    "lat": 49.9772,
+    "lng": -97.0103,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Stoneham-et-Tewkesbury",
+    "lat": 47.1667,
+    "lng": -71.4333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Alfred and Plantagenet",
+    "lat": 45.5667,
+    "lng": -74.9167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Mont-Tremblant",
+    "lat": 46.1167,
+    "lng": -74.6,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Port Elgin",
+    "lat": 44.4333,
+    "lng": -81.3833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Saint-Zotique",
+    "lat": 45.25,
+    "lng": -74.25,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Saint-Raymond",
+    "lat": 46.9,
+    "lng": -71.8333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Tottenham",
+    "lat": 44.0238,
+    "lng": -79.8045,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Gibsons",
+    "lat": 49.4028,
+    "lng": -123.5036,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Port Perry",
+    "lat": 44.1,
+    "lng": -78.9333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Amherst",
+    "lat": 45.8167,
+    "lng": -64.2167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Elizabethtown-Kitley",
+    "lat": 44.7,
+    "lng": -75.8833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Listowel",
+    "lat": 43.7351,
+    "lng": -80.9533,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Crystal Beach",
+    "lat": 42.8661,
+    "lng": -79.0624,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Smiths Falls",
+    "lat": 44.9,
+    "lng": -76.0167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Lorraine",
+    "lat": 45.6833,
+    "lng": -73.7833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Ramara",
+    "lat": 44.6333,
+    "lng": -79.2167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Notre-Dame-des-Prairies",
+    "lat": 46.05,
+    "lng": -73.4333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Leeds and the Thousand Islands",
+    "lat": 44.45,
+    "lng": -76.08,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Brockton",
+    "lat": 44.1667,
+    "lng": -81.2167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Laurentian Valley",
+    "lat": 45.7681,
+    "lng": -77.2239,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Mono",
+    "lat": 44.0167,
+    "lng": -80.0667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Acton",
+    "lat": 43.6333,
+    "lng": -80.0333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Sainte-Julienne",
+    "lat": 45.97,
+    "lng": -73.72,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Qualicum Beach",
+    "lat": 49.35,
+    "lng": -124.4333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "British Columbia"
+  },
+  {
+    "city": "Malahide",
+    "lat": 42.7928,
+    "lng": -80.9361,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Oromocto",
+    "lat": 45.8488,
+    "lng": -66.4788,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Whitecourt",
+    "lat": 54.1417,
+    "lng": -115.6833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Olds",
+    "lat": 51.7928,
+    "lng": -114.1067,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Huron East",
+    "lat": 43.63,
+    "lng": -81.28,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Beckwith",
+    "lat": 45.0833,
+    "lng": -76.0667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Labrador City",
+    "lat": 52.95,
+    "lng": -66.9167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Newfoundland and Labrador"
+  },
+  {
+    "city": "Shelburne",
+    "lat": 44.0833,
+    "lng": -80.2,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Stanley",
+    "lat": 49.1331,
+    "lng": -98.0656,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Manitoba"
+  },
+  {
+    "city": "Taber",
+    "lat": 49.7847,
+    "lng": -112.1508,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Donnacona",
+    "lat": 46.6747,
+    "lng": -71.7294,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Corman Park No. 344",
+    "lat": 52.2291,
+    "lng": -106.8002,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Saskatchewan"
+  },
+  {
+    "city": "L’Epiphanie",
+    "lat": 45.8483,
+    "lng": -73.5061,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "West Perth",
+    "lat": 43.47,
+    "lng": -81.2,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Campbellton",
+    "lat": 48.005,
+    "lng": -66.6731,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Bridgewater",
+    "lat": 44.37,
+    "lng": -64.52,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nova Scotia"
+  },
+  {
+    "city": "Coaldale",
+    "lat": 49.7333,
+    "lng": -112.6167,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Alberta"
+  },
+  {
+    "city": "Pont-Rouge",
+    "lat": 46.75,
+    "lng": -71.7,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Champlain",
+    "lat": 45.5333,
+    "lng": -74.65,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Coaticook",
+    "lat": 45.1333,
+    "lng": -71.8,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Embrun",
+    "lat": 45.2735,
+    "lng": -75.292,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "Minto",
+    "lat": 43.9167,
+    "lng": -80.8667,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Ontario"
+  },
+  {
+    "city": "La Pêche",
+    "lat": 45.6833,
+    "lng": -75.9833,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Quebec"
+  },
+  {
+    "city": "Shediac",
+    "lat": 46.2167,
+    "lng": -64.5333,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "New Brunswick"
+  },
+  {
+    "city": "Iqaluit",
+    "lat": 63.7598,
+    "lng": -68.5107,
+    "country": "Canada",
+    "iso2": "CA",
+    "name": "Nunavut"
+  }
+]

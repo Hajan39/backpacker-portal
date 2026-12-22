@@ -1,0 +1,602 @@
+[
+  {
+    "city": "Dublin",
+    "lat": 53.3497,
+    "lng": -6.2603,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Dublin"
+  },
+  {
+    "city": "Finglas",
+    "lat": 53.3892,
+    "lng": -6.2969,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Dublin"
+  },
+  {
+    "city": "Cork",
+    "lat": 51.9,
+    "lng": -8.4731,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cork"
+  },
+  {
+    "city": "Galway",
+    "lat": 53.2729,
+    "lng": -9.0418,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Galway"
+  },
+  {
+    "city": "Tallaght",
+    "lat": 53.2878,
+    "lng": -6.3411,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "South Dublin"
+  },
+  {
+    "city": "Limerick",
+    "lat": 52.6653,
+    "lng": -8.6238,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Limerick"
+  },
+  {
+    "city": "Lucan",
+    "lat": 53.3592,
+    "lng": -6.4389,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "South Dublin"
+  },
+  {
+    "city": "Waterford",
+    "lat": 52.2583,
+    "lng": -7.119,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Waterford"
+  },
+  {
+    "city": "Clondalkin",
+    "lat": 53.3187,
+    "lng": -6.4092,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "South Dublin"
+  },
+  {
+    "city": "Drogheda",
+    "lat": 53.715,
+    "lng": -6.3525,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Louth"
+  },
+  {
+    "city": "Dún Dealgan",
+    "lat": 54.0044,
+    "lng": -6.4003,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Louth"
+  },
+  {
+    "city": "Swords",
+    "lat": 53.4597,
+    "lng": -6.2181,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Fingal"
+  },
+  {
+    "city": "Navan",
+    "lat": 53.6528,
+    "lng": -6.6814,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Meath"
+  },
+  {
+    "city": "Blackrock",
+    "lat": 53.3015,
+    "lng": -6.1778,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Dún Laoghaire-Rathdown"
+  },
+  {
+    "city": "Douglas",
+    "lat": 51.8744,
+    "lng": -8.435,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cork"
+  },
+  {
+    "city": "Tralee",
+    "lat": 52.2675,
+    "lng": -9.6962,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kerry"
+  },
+  {
+    "city": "Carlow",
+    "lat": 52.8306,
+    "lng": -6.9317,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Carlow"
+  },
+  {
+    "city": "Ennis",
+    "lat": 52.8463,
+    "lng": -8.9807,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Clare"
+  },
+  {
+    "city": "Dunleary",
+    "lat": 53.3,
+    "lng": -6.14,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Dún Laoghaire-Rathdown"
+  },
+  {
+    "city": "Port Laoise",
+    "lat": 53.0309,
+    "lng": -7.3008,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Laois"
+  },
+  {
+    "city": "Rathfarnham",
+    "lat": 53.3006,
+    "lng": -6.2828,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "South Dublin"
+  },
+  {
+    "city": "Baile Átha Luain",
+    "lat": 53.4236,
+    "lng": -7.9425,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Westmeath"
+  },
+  {
+    "city": "Ashtown",
+    "lat": 53.3753,
+    "lng": -6.3306,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Dublin"
+  },
+  {
+    "city": "Mullingar",
+    "lat": 53.5333,
+    "lng": -7.35,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Westmeath"
+  },
+  {
+    "city": "Letterkenny",
+    "lat": 54.95,
+    "lng": -7.7333,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Donegal"
+  },
+  {
+    "city": "Kilkenny",
+    "lat": 52.6477,
+    "lng": -7.2561,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kilkenny"
+  },
+  {
+    "city": "Greystones",
+    "lat": 53.1408,
+    "lng": -6.0631,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Wicklow"
+  },
+  {
+    "city": "Naas",
+    "lat": 53.2158,
+    "lng": -6.6669,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kildare"
+  },
+  {
+    "city": "Celbridge",
+    "lat": 53.3416,
+    "lng": -6.5442,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kildare"
+  },
+  {
+    "city": "Wexford",
+    "lat": 52.3383,
+    "lng": -6.4617,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Wexford"
+  },
+  {
+    "city": "Ballyfermot",
+    "lat": 53.3428,
+    "lng": -6.3548,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Dublin"
+  },
+  {
+    "city": "Sligo",
+    "lat": 54.2667,
+    "lng": -8.4833,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Sligo"
+  },
+  {
+    "city": "Ballincollig",
+    "lat": 51.8833,
+    "lng": -8.5833,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cork"
+  },
+  {
+    "city": "Mullach Íde",
+    "lat": 53.4508,
+    "lng": -6.1544,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Fingal"
+  },
+  {
+    "city": "Clonmel",
+    "lat": 52.355,
+    "lng": -7.7039,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Tipperary"
+  },
+  {
+    "city": "Carrigaline",
+    "lat": 51.8117,
+    "lng": -8.3986,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cork"
+  },
+  {
+    "city": "Stillorgan",
+    "lat": 53.2888,
+    "lng": -6.1958,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Dún Laoghaire-Rathdown"
+  },
+  {
+    "city": "Terenure",
+    "lat": 53.3097,
+    "lng": -6.2853,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "South Dublin"
+  },
+  {
+    "city": "Maigh Nuad",
+    "lat": 53.385,
+    "lng": -6.5936,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kildare"
+  },
+  {
+    "city": "Baile an Bhiataigh",
+    "lat": 53.7014,
+    "lng": -6.2461,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Meath"
+  },
+  {
+    "city": "Donacarney",
+    "lat": 53.7133,
+    "lng": -6.2792,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Meath"
+  },
+  {
+    "city": "Leixlip",
+    "lat": 53.3636,
+    "lng": -6.4864,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kildare"
+  },
+  {
+    "city": "Tullamore",
+    "lat": 53.2667,
+    "lng": -7.5,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Offaly"
+  },
+  {
+    "city": "Killarney",
+    "lat": 52.0588,
+    "lng": -9.5072,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kerry"
+  },
+  {
+    "city": "Midleton",
+    "lat": 51.9094,
+    "lng": -8.1736,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cork"
+  },
+  {
+    "city": "Arklow",
+    "lat": 52.7941,
+    "lng": -6.1649,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Wicklow"
+  },
+  {
+    "city": "Castlebar",
+    "lat": 53.85,
+    "lng": -9.3,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Mayo"
+  },
+  {
+    "city": "Wicklow",
+    "lat": 52.9779,
+    "lng": -6.033,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Wicklow"
+  },
+  {
+    "city": "Cobh",
+    "lat": 51.851,
+    "lng": -8.2967,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cork"
+  },
+  {
+    "city": "Enniscorthy",
+    "lat": 52.5008,
+    "lng": -6.5578,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Wexford"
+  },
+  {
+    "city": "An Cabhán",
+    "lat": 53.9908,
+    "lng": -7.3606,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cavan"
+  },
+  {
+    "city": "Gorey",
+    "lat": 52.6747,
+    "lng": -6.2925,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Wexford"
+  },
+  {
+    "city": "Tramore",
+    "lat": 52.1589,
+    "lng": -7.1464,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Waterford"
+  },
+  {
+    "city": "Palmerston",
+    "lat": 53.3628,
+    "lng": -6.3656,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Fingal"
+  },
+  {
+    "city": "Athy",
+    "lat": 52.99,
+    "lng": -6.99,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kildare"
+  },
+  {
+    "city": "Longford",
+    "lat": 53.727,
+    "lng": -7.7998,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Longford"
+  },
+  {
+    "city": "Rush",
+    "lat": 53.5218,
+    "lng": -6.0891,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Fingal"
+  },
+  {
+    "city": "Na Sceirí",
+    "lat": 53.5828,
+    "lng": -6.1083,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Fingal"
+  },
+  {
+    "city": "Killiney",
+    "lat": 53.2651,
+    "lng": -6.1137,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Dún Laoghaire-Rathdown"
+  },
+  {
+    "city": "Ráth Tó",
+    "lat": 53.5081,
+    "lng": -6.4625,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Meath"
+  },
+  {
+    "city": "Glanmire",
+    "lat": 51.9158,
+    "lng": -8.3997,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cork"
+  },
+  {
+    "city": "Nenagh",
+    "lat": 52.8619,
+    "lng": -8.1967,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Tipperary"
+  },
+  {
+    "city": "Donabate",
+    "lat": 53.4872,
+    "lng": -6.1519,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Fingal"
+  },
+  {
+    "city": "Tuam",
+    "lat": 53.5167,
+    "lng": -8.85,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Galway"
+  },
+  {
+    "city": "Shannon",
+    "lat": 52.7137,
+    "lng": -8.8686,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Clare"
+  },
+  {
+    "city": "Lusca",
+    "lat": 53.5281,
+    "lng": -6.1692,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Fingal"
+  },
+  {
+    "city": "Kilcock",
+    "lat": 53.4022,
+    "lng": -6.6708,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Kildare"
+  },
+  {
+    "city": "New Ross",
+    "lat": 52.3967,
+    "lng": -6.9367,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Wexford"
+  },
+  {
+    "city": "Youghal",
+    "lat": 51.9517,
+    "lng": -7.8456,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Cork"
+  },
+  {
+    "city": "Monaghan",
+    "lat": 54.2478,
+    "lng": -6.9708,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Monaghan"
+  },
+  {
+    "city": "Ros Comáin",
+    "lat": 53.6333,
+    "lng": -8.1833,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Roscommon"
+  },
+  {
+    "city": "Carrick on Shannon",
+    "lat": 53.9469,
+    "lng": -8.09,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Leitrim"
+  },
+  {
+    "city": "Donegal",
+    "lat": 54.65,
+    "lng": -8.117,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Donegal"
+  },
+  {
+    "city": "Lifford",
+    "lat": 54.8356,
+    "lng": -7.4779,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Donegal"
+  },
+  {
+    "city": "Trim",
+    "lat": 53.555,
+    "lng": -6.7917,
+    "country": "Ireland",
+    "iso2": "IE",
+    "name": "Meath"
+  }
+]

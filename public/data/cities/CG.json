@@ -1,0 +1,274 @@
+[
+  {
+    "city": "Brazzaville",
+    "lat": -4.2667,
+    "lng": 15.2667,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Brazzaville"
+  },
+  {
+    "city": "Pointe-Noire",
+    "lat": -4.7975,
+    "lng": 11.8503,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Pointe-Noire"
+  },
+  {
+    "city": "Tchibota",
+    "lat": -4.1794,
+    "lng": 11.3731,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Kouilou"
+  },
+  {
+    "city": "Dolisie",
+    "lat": -4.2006,
+    "lng": 12.6792,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Niari"
+  },
+  {
+    "city": "Kayes",
+    "lat": -4.1683,
+    "lng": 13.2933,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Bouenza"
+  },
+  {
+    "city": "Oyo",
+    "lat": -1.1603,
+    "lng": 15.9736,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Cuvette"
+  },
+  {
+    "city": "Bétou",
+    "lat": 3.0594,
+    "lng": 18.5142,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Likouala"
+  },
+  {
+    "city": "Madingou",
+    "lat": -4.1642,
+    "lng": 13.5517,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Bouenza"
+  },
+  {
+    "city": "Impfondo",
+    "lat": 1.6186,
+    "lng": 18.0622,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Likouala"
+  },
+  {
+    "city": "Hinda",
+    "lat": -4.6167,
+    "lng": 12.0406,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Kouilou"
+  },
+  {
+    "city": "Sibiti",
+    "lat": -3.685,
+    "lng": 13.3511,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Lékoumou"
+  },
+  {
+    "city": "Mossaka",
+    "lat": -1.2258,
+    "lng": 16.7947,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Cuvette"
+  },
+  {
+    "city": "Ouésso",
+    "lat": 1.6106,
+    "lng": 16.0514,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Sangha"
+  },
+  {
+    "city": "Bouansa",
+    "lat": -4.2178,
+    "lng": 13.7628,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Bouenza"
+  },
+  {
+    "city": "Loutété",
+    "lat": -4.2972,
+    "lng": 13.8556,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Bouenza"
+  },
+  {
+    "city": "Gamboma",
+    "lat": -1.8711,
+    "lng": 15.8781,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Plateaux"
+  },
+  {
+    "city": "Owando",
+    "lat": -0.4833,
+    "lng": 15.8975,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Cuvette"
+  },
+  {
+    "city": "Djambala",
+    "lat": -2.54,
+    "lng": 14.7519,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Plateaux"
+  },
+  {
+    "city": "Mouyondzi",
+    "lat": -3.9956,
+    "lng": 13.9219,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Bouenza"
+  },
+  {
+    "city": "Mindouli",
+    "lat": -4.2747,
+    "lng": 14.3575,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Pool"
+  },
+  {
+    "city": "Makoua",
+    "lat": -0.0067,
+    "lng": 15.6181,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Cuvette"
+  },
+  {
+    "city": "Loudima Poste",
+    "lat": -4.1122,
+    "lng": 13.06,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Bouenza"
+  },
+  {
+    "city": "Mossendjo",
+    "lat": -2.9453,
+    "lng": 12.7156,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Niari"
+  },
+  {
+    "city": "Enyellé",
+    "lat": 2.8119,
+    "lng": 18.0136,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Likouala"
+  },
+  {
+    "city": "Boloso",
+    "lat": 2.0333,
+    "lng": 15.2,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Sangha"
+  },
+  {
+    "city": "Kinkala",
+    "lat": -4.3567,
+    "lng": 14.7589,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Pool"
+  },
+  {
+    "city": "Etoumbi",
+    "lat": 0.0208,
+    "lng": 14.8933,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Cuvette"
+  },
+  {
+    "city": "Souanké",
+    "lat": 2.0833,
+    "lng": 14.1333,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Sangha"
+  },
+  {
+    "city": "Boundji",
+    "lat": -1.0264,
+    "lng": 15.3478,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Cuvette"
+  },
+  {
+    "city": "Dongou",
+    "lat": 2.0447,
+    "lng": 18.0525,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Likouala"
+  },
+  {
+    "city": "Ewo",
+    "lat": -0.8742,
+    "lng": 14.8167,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Cuvette-Ouest"
+  },
+  {
+    "city": "Kéllé",
+    "lat": -0.0608,
+    "lng": 14.4878,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Cuvette-Ouest"
+  },
+  {
+    "city": "Sémbé",
+    "lat": 1.6553,
+    "lng": 14.5708,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Sangha"
+  },
+  {
+    "city": "Loango",
+    "lat": -4.6561,
+    "lng": 11.8114,
+    "country": "Congo (Brazzaville)",
+    "iso2": "CG",
+    "name": "Kouilou"
+  }
+]

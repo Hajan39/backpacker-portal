@@ -1,0 +1,1322 @@
+[
+  {
+    "city": "Havana",
+    "lat": 23.1367,
+    "lng": -82.3589,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Santiago de Cuba",
+    "lat": 20.0217,
+    "lng": -75.8294,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Santiago de Cuba"
+  },
+  {
+    "city": "Holguín",
+    "lat": 20.8872,
+    "lng": -76.2631,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Camagüey",
+    "lat": 21.3786,
+    "lng": -77.9186,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Santa Clara",
+    "lat": 22.4067,
+    "lng": -79.9531,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Bayamo",
+    "lat": 20.3795,
+    "lng": -76.6433,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Guantánamo",
+    "lat": 20.1383,
+    "lng": -75.2061,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Guantánamo"
+  },
+  {
+    "city": "Carlos Manuel de Céspedes",
+    "lat": 21.5767,
+    "lng": -78.2775,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Arroyo Naranjo",
+    "lat": 23.0436,
+    "lng": -82.3328,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Las Tunas",
+    "lat": 20.9667,
+    "lng": -76.95,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "Pinar del Río",
+    "lat": 22.4122,
+    "lng": -83.6719,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Cienfuegos",
+    "lat": 22.1456,
+    "lng": -80.4364,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Cienfuegos"
+  },
+  {
+    "city": "San Miguel del Padrón",
+    "lat": 23.0964,
+    "lng": -82.3267,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Matanzas",
+    "lat": 23.0494,
+    "lng": -81.5736,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Manzanillo",
+    "lat": 20.3397,
+    "lng": -77.1086,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "La Lisa",
+    "lat": 23.0247,
+    "lng": -82.4631,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Ciego de Ávila",
+    "lat": 21.8481,
+    "lng": -78.7631,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Sancti Spíritus",
+    "lat": 21.9339,
+    "lng": -79.4439,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "Marianao",
+    "lat": 23.0833,
+    "lng": -82.4333,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Centro Habana",
+    "lat": 23.1348,
+    "lng": -82.3701,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Cerro",
+    "lat": 23.0881,
+    "lng": -82.395,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Palma Soriano",
+    "lat": 20.2139,
+    "lng": -75.9919,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Santiago de Cuba"
+  },
+  {
+    "city": "Guanabacoa",
+    "lat": 23.1252,
+    "lng": -82.3007,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Contramaestre",
+    "lat": 20.3,
+    "lng": -76.2506,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Santiago de Cuba"
+  },
+  {
+    "city": "Mayarí",
+    "lat": 20.6592,
+    "lng": -75.6781,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Puerto Padre",
+    "lat": 21.195,
+    "lng": -76.6017,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "San Luis",
+    "lat": 20.1881,
+    "lng": -75.8486,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Santiago de Cuba"
+  },
+  {
+    "city": "Jagüey Grande",
+    "lat": 22.5292,
+    "lng": -81.1325,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Consolación del Sur",
+    "lat": 22.5083,
+    "lng": -83.5172,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Cárdenas",
+    "lat": 23.0428,
+    "lng": -81.2036,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "San José de las Lajas",
+    "lat": 22.9614,
+    "lng": -82.1511,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Baracoa",
+    "lat": 20.3444,
+    "lng": -74.4956,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Guantánamo"
+  },
+  {
+    "city": "Trinidad",
+    "lat": 21.8019,
+    "lng": -79.9842,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "Cotorro",
+    "lat": 23.0261,
+    "lng": -82.2475,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Moa",
+    "lat": 20.6556,
+    "lng": -74.9417,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Colón",
+    "lat": 22.7225,
+    "lng": -80.9067,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Florida",
+    "lat": 21.5294,
+    "lng": -78.2228,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Placetas",
+    "lat": 22.3158,
+    "lng": -79.6556,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Gibara",
+    "lat": 21.1072,
+    "lng": -76.1367,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Güines",
+    "lat": 22.8475,
+    "lng": -82.0236,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Manicaragua",
+    "lat": 22.15,
+    "lng": -79.9764,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Yara",
+    "lat": 20.2767,
+    "lng": -76.9469,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Morón",
+    "lat": 22.1108,
+    "lng": -78.6278,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Artemisa",
+    "lat": 22.8136,
+    "lng": -82.7633,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Jiguaní",
+    "lat": 20.3731,
+    "lng": -76.4222,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Jovellanos",
+    "lat": 22.8106,
+    "lng": -81.1981,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Camajuaní",
+    "lat": 22.4678,
+    "lng": -79.7239,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Bartolomé Masó",
+    "lat": 20.1686,
+    "lng": -76.9428,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Santa Lucía",
+    "lat": 21.0281,
+    "lng": -75.9964,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Yaguajay",
+    "lat": 22.3303,
+    "lng": -79.2369,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "Sagua la Grande",
+    "lat": 22.8086,
+    "lng": -80.0711,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Ranchuelo",
+    "lat": 22.3358,
+    "lng": -80.1131,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Vertientes",
+    "lat": 21.2569,
+    "lng": -78.1492,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Báguanos",
+    "lat": 20.7631,
+    "lng": -76.0297,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Jobabo",
+    "lat": 20.9075,
+    "lng": -77.2819,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "Cumanayagua",
+    "lat": 22.1522,
+    "lng": -80.2011,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Cienfuegos"
+  },
+  {
+    "city": "Santo Domingo",
+    "lat": 22.5833,
+    "lng": -80.2383,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Jesús Menéndez",
+    "lat": 21.1633,
+    "lng": -76.4775,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "Salvador",
+    "lat": 20.2094,
+    "lng": -75.2231,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Guantánamo"
+  },
+  {
+    "city": "Remedios",
+    "lat": 22.4922,
+    "lng": -79.5458,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Nueva Gerona",
+    "lat": 21.8847,
+    "lng": -82.8011,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Isla de la Juventud"
+  },
+  {
+    "city": "Río Cauto",
+    "lat": 20.5636,
+    "lng": -76.9172,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Sagua de Tánamo",
+    "lat": 20.5858,
+    "lng": -75.2417,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Guisa",
+    "lat": 20.2608,
+    "lng": -76.5381,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "San Juan y Martínez",
+    "lat": 22.2667,
+    "lng": -83.8333,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Regla",
+    "lat": 23.1317,
+    "lng": -82.3364,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "La Habana"
+  },
+  {
+    "city": "Bahía Honda",
+    "lat": 22.9064,
+    "lng": -83.1639,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Jatibonico",
+    "lat": 21.9464,
+    "lng": -79.1675,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "Mariel",
+    "lat": 22.9936,
+    "lng": -82.7539,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Campechuela",
+    "lat": 20.2333,
+    "lng": -77.2792,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Niquero",
+    "lat": 20.0472,
+    "lng": -77.5781,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Chambas",
+    "lat": 22.1967,
+    "lng": -78.9133,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Majibacoa",
+    "lat": 20.9172,
+    "lng": -76.8764,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "Santa Cruz del Sur",
+    "lat": 20.7118,
+    "lng": -77.9986,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Cacocum",
+    "lat": 20.7439,
+    "lng": -76.3242,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Nuevitas",
+    "lat": 21.5403,
+    "lng": -77.2644,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Los Palacios",
+    "lat": 22.5822,
+    "lng": -83.2489,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Caibarién",
+    "lat": 22.5158,
+    "lng": -79.4722,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "San Germán",
+    "lat": 20.6011,
+    "lng": -76.1325,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Güira de Melena",
+    "lat": 22.8019,
+    "lng": -82.5047,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Sandino",
+    "lat": 22.0815,
+    "lng": -84.204,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Caimito",
+    "lat": 22.9575,
+    "lng": -82.5964,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Amancio",
+    "lat": 20.8197,
+    "lng": -77.5844,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "Guáimaro",
+    "lat": 21.0589,
+    "lng": -77.3478,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Minas",
+    "lat": 21.4894,
+    "lng": -77.605,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Guane",
+    "lat": 22.2006,
+    "lng": -84.0839,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Guamá Abajo",
+    "lat": 19.9758,
+    "lng": -76.41,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Santiago de Cuba"
+  },
+  {
+    "city": "La Palma",
+    "lat": 22.7472,
+    "lng": -83.5525,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Unión de Reyes",
+    "lat": 22.8003,
+    "lng": -81.5372,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Santa Cruz del Norte",
+    "lat": 23.1537,
+    "lng": -81.9261,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Banes",
+    "lat": 20.9697,
+    "lng": -75.7117,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "San Antonio de los Baños",
+    "lat": 22.8889,
+    "lng": -82.4989,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Mella",
+    "lat": 20.3694,
+    "lng": -75.9111,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Santiago de Cuba"
+  },
+  {
+    "city": "San Luis",
+    "lat": 22.2828,
+    "lng": -83.7681,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Taguasco",
+    "lat": 22.005,
+    "lng": -79.265,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "Baraguá",
+    "lat": 21.6819,
+    "lng": -78.6244,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Rodas",
+    "lat": 22.3428,
+    "lng": -80.5553,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Cienfuegos"
+  },
+  {
+    "city": "Cabaiguán",
+    "lat": 22.0839,
+    "lng": -79.4953,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "Palmira",
+    "lat": 22.2444,
+    "lng": -80.3944,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Cienfuegos"
+  },
+  {
+    "city": "Media Luna",
+    "lat": 20.1444,
+    "lng": -77.4361,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Cueto",
+    "lat": 20.6481,
+    "lng": -75.9317,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Encrucijada",
+    "lat": 22.618,
+    "lng": -79.866,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Colombia",
+    "lat": 20.9906,
+    "lng": -77.4158,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "Aguada de Pasajeros",
+    "lat": 22.3847,
+    "lng": -80.8461,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Cienfuegos"
+  },
+  {
+    "city": "Fomento",
+    "lat": 22.1053,
+    "lng": -79.7203,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "Minas de Matahambre",
+    "lat": 22.5822,
+    "lng": -83.9492,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Buey Arriba",
+    "lat": 20.1736,
+    "lng": -76.7494,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Perico",
+    "lat": 22.7753,
+    "lng": -81.0153,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Alquízar",
+    "lat": 22.8067,
+    "lng": -82.5828,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Pedro Betancourt",
+    "lat": 22.7303,
+    "lng": -81.2908,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Quivicán",
+    "lat": 22.8247,
+    "lng": -82.3558,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Esmeralda",
+    "lat": 21.8561,
+    "lng": -78.1114,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "San Cristóbal",
+    "lat": 22.7169,
+    "lng": -83.0511,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Primero de Enero",
+    "lat": 21.9453,
+    "lng": -78.4189,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Cruces",
+    "lat": 22.3419,
+    "lng": -80.2761,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Cienfuegos"
+  },
+  {
+    "city": "Sibanicú",
+    "lat": 21.2389,
+    "lng": -77.5211,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Manatí",
+    "lat": 21.3144,
+    "lng": -76.9378,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "Pilón",
+    "lat": 19.9053,
+    "lng": -77.3208,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Venezuela",
+    "lat": 21.7375,
+    "lng": -78.7934,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Ciro Redondo",
+    "lat": 22.0189,
+    "lng": -78.7031,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Bejucal",
+    "lat": 22.9328,
+    "lng": -82.3869,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Viñales",
+    "lat": 22.6153,
+    "lng": -83.7158,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Calimete",
+    "lat": 22.5339,
+    "lng": -80.9097,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Majagua",
+    "lat": 21.9244,
+    "lng": -78.9906,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Madruga",
+    "lat": 22.9114,
+    "lng": -81.8561,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Cifuentes",
+    "lat": 22.6208,
+    "lng": -80.0661,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "San Antonio del Sur",
+    "lat": 20.0569,
+    "lng": -74.8078,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Guantánamo"
+  },
+  {
+    "city": "Batabanó",
+    "lat": 22.7167,
+    "lng": -82.2833,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Limonar",
+    "lat": 22.9561,
+    "lng": -81.4086,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Corralillo",
+    "lat": 22.9856,
+    "lng": -80.5831,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Nueva Paz",
+    "lat": 22.7667,
+    "lng": -81.75,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Jaruco",
+    "lat": 23.0428,
+    "lng": -82.0094,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Bauta",
+    "lat": 22.9919,
+    "lng": -82.5492,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Mantua",
+    "lat": 22.2908,
+    "lng": -84.2875,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Pinar del Río"
+  },
+  {
+    "city": "Abreus",
+    "lat": 22.2806,
+    "lng": -80.5678,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Cienfuegos"
+  },
+  {
+    "city": "Los Arabos",
+    "lat": 22.74,
+    "lng": -80.7161,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Guanajay",
+    "lat": 22.9306,
+    "lng": -82.6881,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "Lajas",
+    "lat": 22.4164,
+    "lng": -80.2906,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Cienfuegos"
+  },
+  {
+    "city": "Cayo Mambí",
+    "lat": 20.6647,
+    "lng": -75.2814,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Martí",
+    "lat": 22.9522,
+    "lng": -80.9167,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "San Nicolás",
+    "lat": 22.7819,
+    "lng": -81.9069,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Antilla",
+    "lat": 20.8411,
+    "lng": -75.7206,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Holguín"
+  },
+  {
+    "city": "Manuel Tames",
+    "lat": 20.1803,
+    "lng": -75.0514,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Guantánamo"
+  },
+  {
+    "city": "Varadero",
+    "lat": 23.1394,
+    "lng": -81.2861,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Florencia",
+    "lat": 22.1475,
+    "lng": -78.9669,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Melena del Sur",
+    "lat": 22.7814,
+    "lng": -82.1486,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Quemado de Güines",
+    "lat": 22.79,
+    "lng": -80.2561,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Cauto Cristo",
+    "lat": 20.5571,
+    "lng": -76.4727,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Granma"
+  },
+  {
+    "city": "Jimaguayú",
+    "lat": 21.2422,
+    "lng": -77.8263,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Candelaria",
+    "lat": 22.7439,
+    "lng": -82.9581,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Artemisa"
+  },
+  {
+    "city": "La Sierpe",
+    "lat": 21.7606,
+    "lng": -79.2433,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "Najasa",
+    "lat": 21.0836,
+    "lng": -77.7472,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Bolivia",
+    "lat": 22.075,
+    "lng": -78.3503,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  },
+  {
+    "city": "Jamaica",
+    "lat": 22.9756,
+    "lng": -82.1685,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Mayabeque"
+  },
+  {
+    "city": "Guayos",
+    "lat": 22.0496,
+    "lng": -79.4611,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Sancti Spíritus"
+  },
+  {
+    "city": "San Antonio de las Vueltas",
+    "lat": 22.5162,
+    "lng": -79.7013,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Vázquez",
+    "lat": 21.1403,
+    "lng": -76.7297,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Las Tunas"
+  },
+  {
+    "city": "Esperanza",
+    "lat": 22.4468,
+    "lng": -80.0971,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Caimanera",
+    "lat": 19.9908,
+    "lng": -75.152,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Guantánamo"
+  },
+  {
+    "city": "Agramonte",
+    "lat": 22.6768,
+    "lng": -81.1161,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Sola",
+    "lat": 21.6744,
+    "lng": -77.6806,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Camagüey"
+  },
+  {
+    "city": "Mataguá",
+    "lat": 22.2369,
+    "lng": -79.9992,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Villa Clara"
+  },
+  {
+    "city": "Imías",
+    "lat": 20.0694,
+    "lng": -74.6314,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Guantánamo"
+  },
+  {
+    "city": "Australia",
+    "lat": 22.4989,
+    "lng": -81.1349,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Matanzas"
+  },
+  {
+    "city": "Falla",
+    "lat": 22.171,
+    "lng": -78.7872,
+    "country": "Cuba",
+    "iso2": "CU",
+    "name": "Ciego de Ávila"
+  }
+]

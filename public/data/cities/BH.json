@@ -1,0 +1,82 @@
+[
+  {
+    "city": "Manama",
+    "lat": 26.2233,
+    "lng": 50.5875,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Al ‘Āşimah"
+  },
+  {
+    "city": "Al Muḩarraq",
+    "lat": 26.25,
+    "lng": 50.6167,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Al Muḩarraq"
+  },
+  {
+    "city": "Madīnat Ḩamad",
+    "lat": 26.1128,
+    "lng": 50.5139,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Ash Shamālīyah"
+  },
+  {
+    "city": "Jidd Ḩafş",
+    "lat": 26.219,
+    "lng": 50.538,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Al ‘Āşimah"
+  },
+  {
+    "city": "Madīnat ‘Īsá",
+    "lat": 26.1736,
+    "lng": 50.5478,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Al Janūbīyah"
+  },
+  {
+    "city": "Sitrah",
+    "lat": 26.12,
+    "lng": 50.65,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Al ‘Āşimah"
+  },
+  {
+    "city": "Al Hamalah",
+    "lat": 26.1497,
+    "lng": 50.4653,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Ash Shamālīyah"
+  },
+  {
+    "city": "Ad Dirāz",
+    "lat": 26.2186,
+    "lng": 50.4756,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Ash Shamālīyah"
+  },
+  {
+    "city": "Al Mālikīyah",
+    "lat": 26.1008,
+    "lng": 50.4878,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Ash Shamālīyah"
+  },
+  {
+    "city": "Karrānah",
+    "lat": 26.2306,
+    "lng": 50.5108,
+    "country": "Bahrain",
+    "iso2": "BH",
+    "name": "Ash Shamālīyah"
+  }
+]

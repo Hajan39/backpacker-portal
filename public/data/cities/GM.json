@@ -1,0 +1,154 @@
+[
+  {
+    "city": "Banjul",
+    "lat": 13.4581,
+    "lng": -16.5786,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Banjul"
+  },
+  {
+    "city": "Serekunda",
+    "lat": 13.445,
+    "lng": -16.675,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Kanifing"
+  },
+  {
+    "city": "Kanifing",
+    "lat": 13.4475,
+    "lng": -16.6725,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Kanifing"
+  },
+  {
+    "city": "Brikama",
+    "lat": 13.2667,
+    "lng": -16.65,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "West Coast"
+  },
+  {
+    "city": "Bakau",
+    "lat": 13.4833,
+    "lng": -16.6833,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Kanifing"
+  },
+  {
+    "city": "Sukuta",
+    "lat": 13.4167,
+    "lng": -16.7,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "West Coast"
+  },
+  {
+    "city": "Sareh Mowndeh",
+    "lat": 13.4036,
+    "lng": -16.6833,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "West Coast"
+  },
+  {
+    "city": "Farafenni",
+    "lat": 13.5667,
+    "lng": -15.6,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "North Bank"
+  },
+  {
+    "city": "Mansa Konko",
+    "lat": 13.4667,
+    "lng": -15.55,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Lower River"
+  },
+  {
+    "city": "Basse Santa Su",
+    "lat": 13.3167,
+    "lng": -14.2167,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Upper River"
+  },
+  {
+    "city": "Gunjur",
+    "lat": 13.1833,
+    "lng": -16.7667,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "West Coast"
+  },
+  {
+    "city": "Essau",
+    "lat": 13.4833,
+    "lng": -16.5333,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "North Bank"
+  },
+  {
+    "city": "Busumbala",
+    "lat": 13.3333,
+    "lng": -16.6667,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "West Coast"
+  },
+  {
+    "city": "Brikama Ba",
+    "lat": 13.5333,
+    "lng": -14.9333,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Central River"
+  },
+  {
+    "city": "Gambissara",
+    "lat": 13.2333,
+    "lng": -14.3167,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Upper River"
+  },
+  {
+    "city": "Diabugu",
+    "lat": 13.3833,
+    "lng": -14.4,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Upper River"
+  },
+  {
+    "city": "Bansang",
+    "lat": 13.4333,
+    "lng": -14.65,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Central River"
+  },
+  {
+    "city": "Janjanbureh",
+    "lat": 13.5341,
+    "lng": -14.7662,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "Central River"
+  },
+  {
+    "city": "Kerewan",
+    "lat": 13.5,
+    "lng": -16.0833,
+    "country": "Gambia, The",
+    "iso2": "GM",
+    "name": "North Bank"
+  }
+]

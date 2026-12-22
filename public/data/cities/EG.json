@@ -1,0 +1,1498 @@
+[
+  {
+    "city": "Cairo",
+    "lat": 30.0444,
+    "lng": 31.2358,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qāhirah"
+  },
+  {
+    "city": "Giza",
+    "lat": 29.987,
+    "lng": 31.2118,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Alexandria",
+    "lat": 31.1975,
+    "lng": 29.8925,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Iskandarīyah"
+  },
+  {
+    "city": "Shubrā al Khaymah",
+    "lat": 30.1286,
+    "lng": 31.2422,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Ashmūn",
+    "lat": 30.2974,
+    "lng": 30.9764,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Sinnūris",
+    "lat": 29.4072,
+    "lng": 30.8667,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Fayyūm"
+  },
+  {
+    "city": "Dayrūţ",
+    "lat": 27.5564,
+    "lng": 30.8106,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Ţūkh",
+    "lat": 30.3549,
+    "lng": 31.2011,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Al Manşūrah",
+    "lat": 31.05,
+    "lng": 31.3833,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Ḩalwān",
+    "lat": 29.8493,
+    "lng": 31.3327,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qāhirah"
+  },
+  {
+    "city": "Al Maḩallah al Kubrá",
+    "lat": 30.9667,
+    "lng": 31.1667,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Shibīn al Qanāţir",
+    "lat": 30.3127,
+    "lng": 31.3202,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Abū Ḩummuş",
+    "lat": 31.0931,
+    "lng": 30.3142,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Port Said",
+    "lat": 31.2625,
+    "lng": 32.3061,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Būr Sa‘īd"
+  },
+  {
+    "city": "Al Fayyūm",
+    "lat": 29.3,
+    "lng": 30.8333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Fayyūm"
+  },
+  {
+    "city": "Suez",
+    "lat": 29.9667,
+    "lng": 32.5333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "As Suways"
+  },
+  {
+    "city": "Abū Ţisht",
+    "lat": 26.1204,
+    "lng": 32.0954,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Al Fashn",
+    "lat": 28.8231,
+    "lng": 30.899,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Banī Suwayf"
+  },
+  {
+    "city": "Akhmīm",
+    "lat": 26.5667,
+    "lng": 31.75,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Sūhāj"
+  },
+  {
+    "city": "Al Marāghah",
+    "lat": 26.6998,
+    "lng": 31.6046,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Sūhāj"
+  },
+  {
+    "city": "Ismailia",
+    "lat": 30.5833,
+    "lng": 32.2667,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Ismā‘īlīyah"
+  },
+  {
+    "city": "Al Bājūr",
+    "lat": 30.4305,
+    "lng": 31.0368,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Awsīm",
+    "lat": 30.1222,
+    "lng": 31.1333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Talā",
+    "lat": 30.6798,
+    "lng": 30.9436,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Ţalkhā",
+    "lat": 31.0592,
+    "lng": 31.3767,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Asyūţ",
+    "lat": 27.1869,
+    "lng": 31.1714,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Madīnat as Sādis min Uktūbar",
+    "lat": 29.9361,
+    "lng": 30.9269,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Dikirnis",
+    "lat": 31.089,
+    "lng": 31.5948,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Ash Shuhadā’",
+    "lat": 30.5968,
+    "lng": 30.8993,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Birkat as Sab‘",
+    "lat": 30.6291,
+    "lng": 31.0824,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Az Zaqāzīq",
+    "lat": 30.5667,
+    "lng": 31.5,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al Waqf",
+    "lat": 26.0866,
+    "lng": 32.4226,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Al ‘Ajamī",
+    "lat": 31.1227,
+    "lng": 29.7838,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Iskandarīyah"
+  },
+  {
+    "city": "Al Maţarīyah",
+    "lat": 31.1833,
+    "lng": 32.0333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Shubrākhīt",
+    "lat": 31.0279,
+    "lng": 30.7149,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Kafr Şaqr",
+    "lat": 30.7934,
+    "lng": 31.6257,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Qillīn",
+    "lat": 31.0475,
+    "lng": 30.8549,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Kafr ash Shaykh"
+  },
+  {
+    "city": "Shibīn al Kawm",
+    "lat": 30.55,
+    "lng": 31,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Aswān",
+    "lat": 24.0889,
+    "lng": 32.8997,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Aswān"
+  },
+  {
+    "city": "Ţanţā",
+    "lat": 30.7833,
+    "lng": 31,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Al ‘Āshir min Ramaḑān",
+    "lat": 30.2964,
+    "lng": 31.7463,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Damanhūr",
+    "lat": 31.05,
+    "lng": 30.4667,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Al Minyā",
+    "lat": 28.0833,
+    "lng": 30.75,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Biyalā",
+    "lat": 31.1742,
+    "lng": 31.2218,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Kafr ash Shaykh"
+  },
+  {
+    "city": "Sāqultah",
+    "lat": 26.6582,
+    "lng": 31.6714,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Sūhāj"
+  },
+  {
+    "city": "Al Ghardaqah",
+    "lat": 27.2578,
+    "lng": 33.8117,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Baḩr al Aḩmar"
+  },
+  {
+    "city": "Mallawī",
+    "lat": 27.7306,
+    "lng": 30.8425,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Farshūţ",
+    "lat": 26.055,
+    "lng": 32.1627,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Damietta",
+    "lat": 31.4167,
+    "lng": 31.8214,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Dumyāţ"
+  },
+  {
+    "city": "Luxor",
+    "lat": 25.6967,
+    "lng": 32.6444,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Uqşur"
+  },
+  {
+    "city": "Timayy al Imdīd",
+    "lat": 30.9438,
+    "lng": 31.5293,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Qinā",
+    "lat": 26.1667,
+    "lng": 32.7167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Şidfā",
+    "lat": 26.9664,
+    "lng": 31.3795,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Sūhāj",
+    "lat": 26.5606,
+    "lng": 31.6917,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Sūhāj"
+  },
+  {
+    "city": "Banī Suwayf",
+    "lat": 29.0667,
+    "lng": 31.0833,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Banī Suwayf"
+  },
+  {
+    "city": "Al ‘Arīsh",
+    "lat": 31.1249,
+    "lng": 33.8006,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Shamāl Sīnā’"
+  },
+  {
+    "city": "Ar Raḩmānīyah",
+    "lat": 31.1048,
+    "lng": 30.6414,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Banhā",
+    "lat": 30.4628,
+    "lng": 31.1797,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Qalyūb",
+    "lat": 30.1997,
+    "lng": 31.2053,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Kafr ash Shaykh",
+    "lat": 31.1,
+    "lng": 30.95,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Kafr ash Shaykh"
+  },
+  {
+    "city": "Disūq",
+    "lat": 31.1325,
+    "lng": 30.6478,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Kafr ash Shaykh"
+  },
+  {
+    "city": "Bilbays",
+    "lat": 30.4167,
+    "lng": 31.5667,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Idfū",
+    "lat": 24.9781,
+    "lng": 32.8789,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Aswān"
+  },
+  {
+    "city": "Rosetta",
+    "lat": 31.4014,
+    "lng": 30.4194,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Mīt Ghamr",
+    "lat": 30.7192,
+    "lng": 31.2628,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Munūf",
+    "lat": 30.4667,
+    "lng": 30.9333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Fāqūs",
+    "lat": 30.7282,
+    "lng": 31.797,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Maţrūḩ",
+    "lat": 31.3333,
+    "lng": 27.2167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Maţrūḩ"
+  },
+  {
+    "city": "Idkū",
+    "lat": 31.3058,
+    "lng": 30.2956,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Kafr ad Dawwār",
+    "lat": 31.1339,
+    "lng": 30.1297,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Jirjā",
+    "lat": 26.3383,
+    "lng": 31.8917,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Sūhāj"
+  },
+  {
+    "city": "Ra’s Ghārib",
+    "lat": 28.3597,
+    "lng": 33.0775,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Baḩr al Aḩmar"
+  },
+  {
+    "city": "Al Jammālīyah",
+    "lat": 31.1806,
+    "lng": 31.865,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Ziftá",
+    "lat": 30.7119,
+    "lng": 31.2394,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Samālūţ",
+    "lat": 28.3122,
+    "lng": 30.71,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Al Badrashayn",
+    "lat": 29.85,
+    "lng": 31.2667,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Ibshawāy",
+    "lat": 29.359,
+    "lng": 30.6806,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Fayyūm"
+  },
+  {
+    "city": "Manfalūţ",
+    "lat": 27.3128,
+    "lng": 30.9703,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Rafaḩ",
+    "lat": 31.282,
+    "lng": 34.2387,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Shamāl Sīnā’"
+  },
+  {
+    "city": "Mīt Salsīl",
+    "lat": 31.1676,
+    "lng": 31.8012,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Banī Mazār",
+    "lat": 28.5036,
+    "lng": 30.8003,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Madīnat as Sādāt",
+    "lat": 30.4182,
+    "lng": 30.5747,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Al Khānkah",
+    "lat": 30.2104,
+    "lng": 31.3681,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Armant",
+    "lat": 25.6167,
+    "lng": 32.5333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Kafr az Zayyāt",
+    "lat": 30.8248,
+    "lng": 30.818,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Maghāghah",
+    "lat": 28.6483,
+    "lng": 30.8422,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Sharm ash Shaykh",
+    "lat": 27.8519,
+    "lng": 34.305,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Janūb Sīnā’"
+  },
+  {
+    "city": "Kawm Umbū",
+    "lat": 24.4667,
+    "lng": 32.95,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Aswān"
+  },
+  {
+    "city": "Abū Tīj",
+    "lat": 27.0442,
+    "lng": 31.3189,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Būr Fu’ād",
+    "lat": 31.2314,
+    "lng": 32.3253,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Būr Sa‘īd"
+  },
+  {
+    "city": "‘Izbat al Burj",
+    "lat": 31.5084,
+    "lng": 31.8411,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Al Qūşīyah",
+    "lat": 27.4444,
+    "lng": 30.8167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Kirdāsah",
+    "lat": 30.031,
+    "lng": 31.1111,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Isnā",
+    "lat": 25.2933,
+    "lng": 32.5564,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Abnūb",
+    "lat": 27.2667,
+    "lng": 31.15,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Hihyā",
+    "lat": 30.6687,
+    "lng": 31.5904,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al Minshāh",
+    "lat": 26.4769,
+    "lng": 31.8036,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Sūhāj"
+  },
+  {
+    "city": "Al Qurayn",
+    "lat": 30.6161,
+    "lng": 31.735,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Ash Shaykh Zuwayd",
+    "lat": 31.2119,
+    "lng": 34.1106,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Shamāl Sīnā’"
+  },
+  {
+    "city": "Daljā",
+    "lat": 27.643,
+    "lng": 30.7001,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Abū Qurqāş",
+    "lat": 27.9304,
+    "lng": 30.8383,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Sīdī Barānī",
+    "lat": 31.6108,
+    "lng": 25.9256,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Maţrūḩ"
+  },
+  {
+    "city": "Aş Şaff",
+    "lat": 29.5647,
+    "lng": 31.2811,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Bibā",
+    "lat": 28.9218,
+    "lng": 30.9844,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Banī Suwayf"
+  },
+  {
+    "city": "Samannūd",
+    "lat": 30.9622,
+    "lng": 31.2425,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Abū Za‘bal",
+    "lat": 30.2495,
+    "lng": 31.3545,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Dandarah",
+    "lat": 26.1422,
+    "lng": 32.6697,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Al Khārjah",
+    "lat": 25.44,
+    "lng": 30.55,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Wādī al Jadīd"
+  },
+  {
+    "city": "Al Balyanā",
+    "lat": 26.2329,
+    "lng": 31.9993,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Sūhāj"
+  },
+  {
+    "city": "Maţāy",
+    "lat": 28.4189,
+    "lng": 30.7792,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Banī ‘Ubayd",
+    "lat": 31.0247,
+    "lng": 31.6487,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Naj‘ Ḩammādī",
+    "lat": 26.05,
+    "lng": 32.25,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Kafr al Baţţīkh",
+    "lat": 31.404,
+    "lng": 31.7378,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Dumyāţ"
+  },
+  {
+    "city": "Abū al Maţāmīr",
+    "lat": 30.9102,
+    "lng": 30.1744,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Buḩayrah"
+  },
+  {
+    "city": "Al ‘Ayyāţ",
+    "lat": 29.6197,
+    "lng": 31.2575,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Şān al Ḩajar al Qiblīyah",
+    "lat": 30.9769,
+    "lng": 31.88,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al Badārī",
+    "lat": 26.9925,
+    "lng": 31.4156,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Kafr al Kurdī",
+    "lat": 31.1684,
+    "lng": 31.7655,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Dayr Mawās",
+    "lat": 27.6414,
+    "lng": 30.8494,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Ihnāsyā al Madīnah",
+    "lat": 29.0833,
+    "lng": 30.9333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Banī Suwayf"
+  },
+  {
+    "city": "Nabarūh",
+    "lat": 31.0975,
+    "lng": 31.3031,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Darāw",
+    "lat": 24.4003,
+    "lng": 32.9306,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Aswān"
+  },
+  {
+    "city": "Abū Qīr",
+    "lat": 31.3167,
+    "lng": 30.0667,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Iskandarīyah"
+  },
+  {
+    "city": "Fāraskūr",
+    "lat": 31.3297,
+    "lng": 31.7147,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Dumyāţ"
+  },
+  {
+    "city": "Badr",
+    "lat": 30.1401,
+    "lng": 31.7305,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qāhirah"
+  },
+  {
+    "city": "Shanawān",
+    "lat": 30.5031,
+    "lng": 31.0058,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Maḩallat Damanah",
+    "lat": 31.0729,
+    "lng": 31.495,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Al Ḩusaynīyah",
+    "lat": 30.8617,
+    "lng": 31.9181,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Abū Şuwayr",
+    "lat": 30.5698,
+    "lng": 32.1146,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Safājā",
+    "lat": 26.7517,
+    "lng": 33.9344,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Baḩr al Aḩmar"
+  },
+  {
+    "city": "Qiman al ‘Arūs",
+    "lat": 29.3005,
+    "lng": 31.1683,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Banī Suwayf"
+  },
+  {
+    "city": "As Sarw",
+    "lat": 31.2387,
+    "lng": 31.6538,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Dumyāţ"
+  },
+  {
+    "city": "Qahā",
+    "lat": 30.2833,
+    "lng": 31.2,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Al Karnak",
+    "lat": 25.7184,
+    "lng": 32.6581,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Uqşur"
+  },
+  {
+    "city": "An Nazlah",
+    "lat": 29.3063,
+    "lng": 30.6513,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Fayyūm"
+  },
+  {
+    "city": "Quţūr",
+    "lat": 30.9765,
+    "lng": 30.9532,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Hirrīyat Raznah",
+    "lat": 30.6028,
+    "lng": 31.5372,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Kafr Shukr",
+    "lat": 30.547,
+    "lng": 31.2673,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Sīwah",
+    "lat": 29.2,
+    "lng": 25.5167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Maţrūḩ"
+  },
+  {
+    "city": "Kafr Sa‘d",
+    "lat": 31.3557,
+    "lng": 31.6848,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Dumyāţ"
+  },
+  {
+    "city": "Shārūnah",
+    "lat": 28.594,
+    "lng": 30.8516,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Abū Şīr Banā",
+    "lat": 30.9127,
+    "lng": 31.2427,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Qifţ",
+    "lat": 26,
+    "lng": 32.8167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Naqādah",
+    "lat": 25.9017,
+    "lng": 32.7242,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Mīt Namā",
+    "lat": 30.1453,
+    "lng": 31.2343,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Qalyūbīyah"
+  },
+  {
+    "city": "Al Qays",
+    "lat": 28.4833,
+    "lng": 30.7833,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Sunbāţ",
+    "lat": 30.8057,
+    "lng": 31.207,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Şā al Ḩajar",
+    "lat": 30.9647,
+    "lng": 30.7683,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Jarājūs",
+    "lat": 25.8681,
+    "lng": 32.7566,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Banī Murr",
+    "lat": 27.224,
+    "lng": 31.1955,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Asyūţ"
+  },
+  {
+    "city": "Zāwiyat Razīn",
+    "lat": 30.4125,
+    "lng": 30.8532,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Dayr Abū Ḩinnis",
+    "lat": 27.7864,
+    "lng": 30.905,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Banī Ḩasan ash Shurūq",
+    "lat": 27.9314,
+    "lng": 30.8753,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Ajā",
+    "lat": 30.9416,
+    "lng": 31.2904,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Biyahmū",
+    "lat": 29.3675,
+    "lng": 30.8528,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Fayyūm"
+  },
+  {
+    "city": "Al Bayahū",
+    "lat": 28.2614,
+    "lng": 30.7317,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Al Ḩībah",
+    "lat": 28.8,
+    "lng": 30.9167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Baḩr al Aḩmar"
+  },
+  {
+    "city": "Al Bahnasā",
+    "lat": 28.5353,
+    "lng": 30.6606,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Bi’r al ‘Abd",
+    "lat": 31,
+    "lng": 33.0167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Shamāl Sīnā’"
+  },
+  {
+    "city": "Al Madāmūd",
+    "lat": 25.7333,
+    "lng": 32.7125,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Uqşur"
+  },
+  {
+    "city": "Sakhā",
+    "lat": 31.0881,
+    "lng": 30.9456,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Kafr ash Shaykh"
+  },
+  {
+    "city": "Dayr al Barshā",
+    "lat": 27.7572,
+    "lng": 30.91,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Aḑ Ḑab‘ah",
+    "lat": 31.0338,
+    "lng": 28.4333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Maţrūḩ"
+  },
+  {
+    "city": "Birqāsh",
+    "lat": 30.1692,
+    "lng": 31.0417,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Qantīr",
+    "lat": 30.8032,
+    "lng": 31.8379,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Sidmant al Jabal",
+    "lat": 29.0856,
+    "lng": 30.9344,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Fayyūm"
+  },
+  {
+    "city": "Dinshawāy",
+    "lat": 30.6,
+    "lng": 30.8167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minūfīyah"
+  },
+  {
+    "city": "Aţ Ţūr",
+    "lat": 28.2333,
+    "lng": 33.6167,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Janūb Sīnā’"
+  },
+  {
+    "city": "Burj al ‘Arab",
+    "lat": 30.9167,
+    "lng": 29.5333,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Iskandarīyah"
+  },
+  {
+    "city": "Dishāshah",
+    "lat": 28.9831,
+    "lng": 30.8492,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Banī Suwayf"
+  },
+  {
+    "city": "Mīt Damsīs",
+    "lat": 30.8267,
+    "lng": 31.2226,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "Al Qal‘ah",
+    "lat": 26.0051,
+    "lng": 32.8178,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Qal‘at an Nakhl",
+    "lat": 29.9107,
+    "lng": 33.7492,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Shamāl Sīnā’"
+  },
+  {
+    "city": "Sawādah",
+    "lat": 28.0775,
+    "lng": 30.7953,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Abjīj",
+    "lat": 29.2861,
+    "lng": 30.8152,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Fayyūm"
+  },
+  {
+    "city": "Qufādah",
+    "lat": 28.5812,
+    "lng": 30.7554,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Shanhūr",
+    "lat": 25.8604,
+    "lng": 32.7779,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Qinā"
+  },
+  {
+    "city": "Mandīshah",
+    "lat": 28.3515,
+    "lng": 28.9317,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Jīzah"
+  },
+  {
+    "city": "Al Hammāmīyah",
+    "lat": 26.9308,
+    "lng": 31.4877,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Baḩr al Aḩmar"
+  },
+  {
+    "city": "Dayr as Sanqūrīyah",
+    "lat": 28.4868,
+    "lng": 30.6648,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Minyā"
+  },
+  {
+    "city": "Najrīj",
+    "lat": 30.9724,
+    "lng": 30.8671,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Gharbīyah"
+  },
+  {
+    "city": "Râs el-Barr",
+    "lat": 31.525,
+    "lng": 31.8406,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Ad Daqahlīyah"
+  },
+  {
+    "city": "As Sallūm",
+    "lat": 31.55,
+    "lng": 25.16,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Maţrūḩ"
+  },
+  {
+    "city": "Qaşr al Farāfirah",
+    "lat": 27.0671,
+    "lng": 27.9666,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Wādī al Jadīd"
+  },
+  {
+    "city": "Al Qaşr",
+    "lat": 25.6959,
+    "lng": 28.8837,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Wādī al Jadīd"
+  },
+  {
+    "city": "Al ‘Alamayn",
+    "lat": 30.8333,
+    "lng": 28.95,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Maţrūḩ"
+  },
+  {
+    "city": "Barnīs",
+    "lat": 23.946,
+    "lng": 35.4842,
+    "country": "Egypt",
+    "iso2": "EG",
+    "name": "Al Baḩr al Aḩmar"
+  }
+]

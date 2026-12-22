@@ -1,0 +1,362 @@
+[
+  {
+    "city": "Khartoum",
+    "lat": 15.6031,
+    "lng": 32.5265,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Khartoum"
+  },
+  {
+    "city": "Omdurman",
+    "lat": 15.6835,
+    "lng": 32.4629,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Khartoum"
+  },
+  {
+    "city": "Khartoum North",
+    "lat": 15.6333,
+    "lng": 32.6333,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Khartoum"
+  },
+  {
+    "city": "Port Sudan",
+    "lat": 19.6158,
+    "lng": 37.2164,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Red Sea"
+  },
+  {
+    "city": "El Geneina",
+    "lat": 13.45,
+    "lng": 22.44,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "West Darfur"
+  },
+  {
+    "city": "Kassala",
+    "lat": 15.45,
+    "lng": 36.4,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Kassala"
+  },
+  {
+    "city": "El Fasher",
+    "lat": 13.63,
+    "lng": 25.35,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "North Darfur"
+  },
+  {
+    "city": "Nyala",
+    "lat": 12.05,
+    "lng": 24.8833,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "South Darfur"
+  },
+  {
+    "city": "El Obeid",
+    "lat": 13.1833,
+    "lng": 30.2167,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "North Kordofan"
+  },
+  {
+    "city": "Gedaref",
+    "lat": 14.0333,
+    "lng": 35.3833,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Gedaref"
+  },
+  {
+    "city": "Wad Medani",
+    "lat": 14.4,
+    "lng": 33.51,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Gezira"
+  },
+  {
+    "city": "Kūstī",
+    "lat": 13.17,
+    "lng": 32.66,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "White Nile"
+  },
+  {
+    "city": "Ed Daein",
+    "lat": 11.4672,
+    "lng": 26.1317,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "East Darfur"
+  },
+  {
+    "city": "Singa",
+    "lat": 13.1483,
+    "lng": 33.9311,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Sennar"
+  },
+  {
+    "city": "Kurmuk",
+    "lat": 10.5563,
+    "lng": 34.2848,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Blue Nile"
+  },
+  {
+    "city": "Ar Ruseris",
+    "lat": 11.8633,
+    "lng": 34.3877,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Blue Nile"
+  },
+  {
+    "city": "Ed Damazin",
+    "lat": 11.7704,
+    "lng": 34.35,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Blue Nile"
+  },
+  {
+    "city": "Al Manāqil",
+    "lat": 14.2504,
+    "lng": 32.98,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Gezira"
+  },
+  {
+    "city": "Sannār",
+    "lat": 13.55,
+    "lng": 33.6,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Sennar"
+  },
+  {
+    "city": "Atbara",
+    "lat": 17.7167,
+    "lng": 33.9833,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "River Nile"
+  },
+  {
+    "city": "Ed Damer",
+    "lat": 17.59,
+    "lng": 33.96,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "River Nile"
+  },
+  {
+    "city": "An Nuhūd",
+    "lat": 12.6904,
+    "lng": 28.42,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "West Kordofan"
+  },
+  {
+    "city": "Kadugli",
+    "lat": 11.01,
+    "lng": 29.7,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "South Kordofan"
+  },
+  {
+    "city": "Ad Diwem",
+    "lat": 13.9904,
+    "lng": 32.3,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "White Nile"
+  },
+  {
+    "city": "Dongola",
+    "lat": 19.1769,
+    "lng": 30.4839,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Northern"
+  },
+  {
+    "city": "Umm Ruwaba",
+    "lat": 12.9058,
+    "lng": 31.2156,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "North Kordofan"
+  },
+  {
+    "city": "Shendi",
+    "lat": 16.6805,
+    "lng": 33.42,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "River Nile"
+  },
+  {
+    "city": "Ad Dabbah",
+    "lat": 18.05,
+    "lng": 30.95,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Northern"
+  },
+  {
+    "city": "Abū Ḩamad",
+    "lat": 19.5375,
+    "lng": 33.3275,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "River Nile"
+  },
+  {
+    "city": "Kutum",
+    "lat": 14.2056,
+    "lng": 24.65,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "North Darfur"
+  },
+  {
+    "city": "Sawākin",
+    "lat": 19.1025,
+    "lng": 37.33,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Red Sea"
+  },
+  {
+    "city": "Tokār",
+    "lat": 18.4333,
+    "lng": 37.7333,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Red Sea"
+  },
+  {
+    "city": "Zalingei",
+    "lat": 12.9092,
+    "lng": 23.4706,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Central Darfur"
+  },
+  {
+    "city": "Al Qiţena",
+    "lat": 14.8648,
+    "lng": 32.3668,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "White Nile"
+  },
+  {
+    "city": "Babanūsah",
+    "lat": 11.3334,
+    "lng": 27.8,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "West Kordofan"
+  },
+  {
+    "city": "Wādī Ḩalfā’",
+    "lat": 21.8,
+    "lng": 31.35,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Northern"
+  },
+  {
+    "city": "Berber",
+    "lat": 18.017,
+    "lng": 33.9833,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "River Nile"
+  },
+  {
+    "city": "Kuraymah",
+    "lat": 18.55,
+    "lng": 31.85,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Northern"
+  },
+  {
+    "city": "Umm Badr",
+    "lat": 14.2333,
+    "lng": 27.95,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "North Kordofan"
+  },
+  {
+    "city": "Marawī",
+    "lat": 18.4833,
+    "lng": 31.8167,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Northern"
+  },
+  {
+    "city": "Karmah an Nuzul",
+    "lat": 19.6008,
+    "lng": 30.4097,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Northern"
+  },
+  {
+    "city": "Haya",
+    "lat": 18.3461,
+    "lng": 36.3969,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "Red Sea"
+  },
+  {
+    "city": "Rabak",
+    "lat": 13.188,
+    "lng": 32.7437,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "White Nile"
+  },
+  {
+    "city": "Al Mijlad",
+    "lat": 11.0337,
+    "lng": 27.7333,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "West Kordofan"
+  },
+  {
+    "city": "El Fula",
+    "lat": 11.712,
+    "lng": 28.3462,
+    "country": "Sudan",
+    "iso2": "SD",
+    "name": "West Kordofan"
+  }
+]

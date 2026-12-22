@@ -1,0 +1,42 @@
+[
+  {
+    "city": "Castries",
+    "lat": 14.0108,
+    "lng": -60.9894,
+    "country": "Saint Lucia",
+    "iso2": "LC",
+    "name": "Castries"
+  },
+  {
+    "city": "Gros Islet",
+    "lat": 14.081,
+    "lng": -60.953,
+    "country": "Saint Lucia",
+    "iso2": "LC",
+    "name": "Gros-Islet"
+  },
+  {
+    "city": "Micoud",
+    "lat": 13.819,
+    "lng": -60.9,
+    "country": "Saint Lucia",
+    "iso2": "LC",
+    "name": "Micoud"
+  },
+  {
+    "city": "Vieux Fort",
+    "lat": 13.728,
+    "lng": -60.954,
+    "country": "Saint Lucia",
+    "iso2": "LC",
+    "name": "Vieux-Fort"
+  },
+  {
+    "city": "Bisee",
+    "lat": 14.0243,
+    "lng": -60.9744,
+    "country": "Saint Lucia",
+    "iso2": "LC",
+    "name": "Castries"
+  }
+]

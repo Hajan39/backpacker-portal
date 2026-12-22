@@ -1,0 +1,2034 @@
+[
+  {
+    "city": "Santiago",
+    "lat": -33.4372,
+    "lng": -70.6506,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Concepción",
+    "lat": -36.8282,
+    "lng": -73.0514,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Puente Alto",
+    "lat": -33.6167,
+    "lng": -70.5667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Maipú",
+    "lat": -33.5167,
+    "lng": -70.7667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "La Florida",
+    "lat": -33.5333,
+    "lng": -70.5833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Antofagasta",
+    "lat": -23.65,
+    "lng": -70.4,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Antofagasta"
+  },
+  {
+    "city": "Viña del Mar",
+    "lat": -33.0244,
+    "lng": -71.5517,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "San Bernardo",
+    "lat": -33.5833,
+    "lng": -70.7,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Valparaíso",
+    "lat": -33.0461,
+    "lng": -71.6197,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Temuco",
+    "lat": -38.7333,
+    "lng": -72.6667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Las Condes",
+    "lat": -33.4117,
+    "lng": -70.55,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Osorno",
+    "lat": -40.5725,
+    "lng": -73.1353,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Rancagua",
+    "lat": -34.1667,
+    "lng": -70.75,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Peñalolén",
+    "lat": -33.4833,
+    "lng": -70.55,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Quilicura",
+    "lat": -33.3667,
+    "lng": -70.7333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Talca",
+    "lat": -35.4269,
+    "lng": -71.6656,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Coquimbo",
+    "lat": -29.9531,
+    "lng": -71.3433,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Arica",
+    "lat": -18.4784,
+    "lng": -70.3212,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Arica y Parinacota"
+  },
+  {
+    "city": "La Serena",
+    "lat": -29.9,
+    "lng": -71.25,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Iquique",
+    "lat": -20.2167,
+    "lng": -70.15,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Tarapacá"
+  },
+  {
+    "city": "La Pintana",
+    "lat": -33.5833,
+    "lng": -70.6333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "El Bosque",
+    "lat": -33.5667,
+    "lng": -70.675,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Puerto Montt",
+    "lat": -41.4667,
+    "lng": -72.9333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Chillán",
+    "lat": -36.6,
+    "lng": -72.1167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Talcahuano",
+    "lat": -36.7167,
+    "lng": -73.1219,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Copiapó",
+    "lat": -27.3664,
+    "lng": -70.3331,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Atacama"
+  },
+  {
+    "city": "Calama",
+    "lat": -22.4667,
+    "lng": -68.9333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Antofagasta"
+  },
+  {
+    "city": "Valdivia",
+    "lat": -39.8139,
+    "lng": -73.2458,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Melipilla",
+    "lat": -33.6253,
+    "lng": -71.2711,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Quilpué",
+    "lat": -33.05,
+    "lng": -71.45,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Colina",
+    "lat": -33.2017,
+    "lng": -70.6703,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Los Ángeles",
+    "lat": -37.4667,
+    "lng": -72.35,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Curicó",
+    "lat": -34.9833,
+    "lng": -71.2333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Renca",
+    "lat": -33.4,
+    "lng": -70.7167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Conchalí",
+    "lat": -33.3833,
+    "lng": -70.675,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Villa Alemana",
+    "lat": -33.0422,
+    "lng": -71.3733,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Ovalle",
+    "lat": -30.6,
+    "lng": -71.2,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Punta Arenas",
+    "lat": -53.1667,
+    "lng": -70.9333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Magallanes y de la Antártica Chilena"
+  },
+  {
+    "city": "La Granja",
+    "lat": -33.5333,
+    "lng": -70.625,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Macul",
+    "lat": -32.6583,
+    "lng": -70.6,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Coronel",
+    "lat": -37.0167,
+    "lng": -73.2167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Alto Hospicio",
+    "lat": -20.25,
+    "lng": -70.1167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Tarapacá"
+  },
+  {
+    "city": "Lo Barnechea",
+    "lat": -33.35,
+    "lng": -70.5167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Espejo",
+    "lat": -33.5167,
+    "lng": -70.6917,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Buin",
+    "lat": -33.7333,
+    "lng": -70.7333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "San Ramón",
+    "lat": -33.5333,
+    "lng": -70.6417,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "San Joaquín",
+    "lat": -33.4792,
+    "lng": -70.6413,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "La Reina",
+    "lat": -33.45,
+    "lng": -70.55,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Peñaflor",
+    "lat": -33.6167,
+    "lng": -70.9167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Los Cerrillos",
+    "lat": -33.5,
+    "lng": -70.7167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "San Antonio",
+    "lat": -33.5933,
+    "lng": -71.6217,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Chiguayante",
+    "lat": -36.9167,
+    "lng": -73.0167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Padre Hurtado",
+    "lat": -33.5667,
+    "lng": -70.8333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Padre Las Casas",
+    "lat": -38.7667,
+    "lng": -72.6,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Linares",
+    "lat": -35.85,
+    "lng": -71.6,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Quillota",
+    "lat": -32.8667,
+    "lng": -71.25,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Paine",
+    "lat": -33.8167,
+    "lng": -70.75,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "San Felipe",
+    "lat": -32.75,
+    "lng": -70.7239,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Coyhaique",
+    "lat": -45.5667,
+    "lng": -72.0667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Aysén"
+  },
+  {
+    "city": "Los Andes",
+    "lat": -32.8333,
+    "lng": -70.6167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "San Fernando",
+    "lat": -34.5833,
+    "lng": -70.9833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Talagante",
+    "lat": -33.6667,
+    "lng": -70.8667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Rengo",
+    "lat": -34.4167,
+    "lng": -70.8667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Villarrica",
+    "lat": -39.2667,
+    "lng": -72.2167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "La Calera",
+    "lat": -32.7867,
+    "lng": -71.1972,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Angol",
+    "lat": -37.8,
+    "lng": -72.7167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Penco",
+    "lat": -36.7333,
+    "lng": -72.9833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Limache",
+    "lat": -33.0167,
+    "lng": -71.2667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Vallenar",
+    "lat": -28.5708,
+    "lng": -70.7581,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Atacama"
+  },
+  {
+    "city": "San Vicente de Tagua Tagua",
+    "lat": -34.4394,
+    "lng": -71.0761,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Lota",
+    "lat": -37.0833,
+    "lng": -73.1667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "San Clemente",
+    "lat": -35.55,
+    "lng": -71.4833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Machalí",
+    "lat": -34.1825,
+    "lng": -70.6514,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Tomé",
+    "lat": -36.6167,
+    "lng": -72.95,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Alerce",
+    "lat": -41.4,
+    "lng": -72.9333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Constitución",
+    "lat": -35.3333,
+    "lng": -72.4167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Cauquenes",
+    "lat": -35.9667,
+    "lng": -72.35,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Molina",
+    "lat": -35.1144,
+    "lng": -71.2825,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Parral",
+    "lat": -36.15,
+    "lng": -71.8333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Placilla de Peñuelas",
+    "lat": -33.1156,
+    "lng": -71.5678,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Ancud",
+    "lat": -41.8667,
+    "lng": -73.8333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Maule",
+    "lat": -35.5333,
+    "lng": -71.7,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Lampa",
+    "lat": -33.2833,
+    "lng": -70.9,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Isla de Maipo",
+    "lat": -33.75,
+    "lng": -70.9,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Santa Cruz",
+    "lat": -34.6372,
+    "lng": -71.3631,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Victoria",
+    "lat": -38.2333,
+    "lng": -72.3333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Cañete",
+    "lat": -37.7994,
+    "lng": -73.3953,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Lautaro",
+    "lat": -38.5167,
+    "lng": -72.45,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Chimbarongo",
+    "lat": -34.7089,
+    "lng": -71.0431,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Castro",
+    "lat": -42.4667,
+    "lng": -73.8,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Curanilahue",
+    "lat": -37.4764,
+    "lng": -73.3444,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Concón",
+    "lat": -32.9167,
+    "lng": -71.5167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Quintero",
+    "lat": -32.7833,
+    "lng": -71.5333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Nueva Imperial",
+    "lat": -38.7433,
+    "lng": -72.95,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Graneros",
+    "lat": -34.0647,
+    "lng": -70.7264,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Monte Patria",
+    "lat": -30.8333,
+    "lng": -70.7,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "San Javier",
+    "lat": -36.6,
+    "lng": -71.75,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Pucón",
+    "lat": -39.2767,
+    "lng": -71.9744,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Longaví",
+    "lat": -35.9667,
+    "lng": -71.6833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Vicuña",
+    "lat": -30.0333,
+    "lng": -70.7167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Cabrero",
+    "lat": -37.0333,
+    "lng": -72.4,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Mulchén",
+    "lat": -37.7167,
+    "lng": -72.2333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Teno",
+    "lat": -34.8667,
+    "lng": -71.1833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Chillán Viejo",
+    "lat": -36.6239,
+    "lng": -72.1358,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Nacimiento",
+    "lat": -37.5,
+    "lng": -72.6667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "La Unión",
+    "lat": -40.2833,
+    "lng": -73.0833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "El Monte",
+    "lat": -33.6833,
+    "lng": -71.0167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Puerto Varas",
+    "lat": -41.3167,
+    "lng": -72.9833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Requínoa",
+    "lat": -34.2786,
+    "lng": -70.8117,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Carahue",
+    "lat": -38.7089,
+    "lng": -73.1647,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Salamanca",
+    "lat": -31.7667,
+    "lng": -70.9667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Las Cabras",
+    "lat": -34.2917,
+    "lng": -71.3097,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Curacaví",
+    "lat": -33.4,
+    "lng": -71.15,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Tocopilla",
+    "lat": -22.0889,
+    "lng": -70.1958,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Antofagasta"
+  },
+  {
+    "city": "Quellón",
+    "lat": -43.0992,
+    "lng": -73.5961,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Lebu",
+    "lat": -37.6,
+    "lng": -73.6667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Collipulli",
+    "lat": -37.95,
+    "lng": -72.4333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Cartagena",
+    "lat": -33.5425,
+    "lng": -71.5958,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Llaillay",
+    "lat": -32.8403,
+    "lng": -70.9483,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Vilcún",
+    "lat": -38.65,
+    "lng": -72.2333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Freire",
+    "lat": -38.9558,
+    "lng": -72.6256,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Laja",
+    "lat": -37.2667,
+    "lng": -72.7,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "La Cruz",
+    "lat": -32.8281,
+    "lng": -71.1761,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Pitrufquén",
+    "lat": -38.9833,
+    "lng": -72.65,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Casablanca",
+    "lat": -33.3167,
+    "lng": -71.4167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Nogales",
+    "lat": -32.735,
+    "lng": -71.2025,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Puerto Natales",
+    "lat": -51.7333,
+    "lng": -72.5167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Magallanes y de la Antártica Chilena"
+  },
+  {
+    "city": "Loncoche",
+    "lat": -39.3667,
+    "lng": -72.6333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Los Vilos",
+    "lat": -31.9167,
+    "lng": -71.5167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Hualqui",
+    "lat": -36.96,
+    "lng": -72.93,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Purranque",
+    "lat": -40.9167,
+    "lng": -73.1667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Illapel",
+    "lat": -31.6333,
+    "lng": -71.1667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Bulnes",
+    "lat": -36.7425,
+    "lng": -72.2983,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Yumbel",
+    "lat": -37.1333,
+    "lng": -72.5333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Pichidegua",
+    "lat": -34.3586,
+    "lng": -71.2831,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Los Álamos",
+    "lat": -37.6272,
+    "lng": -73.4619,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Los Bajos",
+    "lat": -41.0698,
+    "lng": -72.9317,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Frutillar Alto",
+    "lat": -41.0872,
+    "lng": -73.0956,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Cabildo",
+    "lat": -32.4275,
+    "lng": -71.0664,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "La Ligua",
+    "lat": -32.45,
+    "lng": -71.2167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Paillaco",
+    "lat": -40.0667,
+    "lng": -72.8833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Cunco",
+    "lat": -38.9167,
+    "lng": -72.0333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Doñihue",
+    "lat": -34.2261,
+    "lng": -70.965,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Retiro",
+    "lat": -36.0333,
+    "lng": -71.7667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Los Lagos",
+    "lat": -39.85,
+    "lng": -72.8333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Calera de Tango",
+    "lat": -33.6302,
+    "lng": -70.7616,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Hijuelas",
+    "lat": -32.7986,
+    "lng": -71.1439,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Coltauco",
+    "lat": -34.3,
+    "lng": -71.1,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Colbún",
+    "lat": -35.7,
+    "lng": -71.4167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Arauco",
+    "lat": -37.25,
+    "lng": -73.3167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Sagrada Familia",
+    "lat": -35,
+    "lng": -71.3833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Puerto Aysén",
+    "lat": -45.4,
+    "lng": -72.6833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Aysén"
+  },
+  {
+    "city": "Traiguén",
+    "lat": -38.25,
+    "lng": -72.6833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "San Esteban",
+    "lat": -32.7992,
+    "lng": -70.5803,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Río Bueno",
+    "lat": -40.3167,
+    "lng": -72.9667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Batuco",
+    "lat": -33.2308,
+    "lng": -70.8089,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Yerbas Buenas",
+    "lat": -35.75,
+    "lng": -71.5667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Pirque",
+    "lat": -33.6333,
+    "lng": -70.55,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Curacautín",
+    "lat": -38.4333,
+    "lng": -71.8833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Llanquihue",
+    "lat": -41.2581,
+    "lng": -73.0086,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Caldera",
+    "lat": -27.0667,
+    "lng": -70.8333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Atacama"
+  },
+  {
+    "city": "Los Muermos",
+    "lat": -41.4,
+    "lng": -73.4833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Calbuco",
+    "lat": -41.7667,
+    "lng": -73.1333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Coelemu",
+    "lat": -36.4878,
+    "lng": -72.7028,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Olmué",
+    "lat": -32.9953,
+    "lng": -71.1856,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Maullín",
+    "lat": -41.6167,
+    "lng": -73.6,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Teodoro Schmidt",
+    "lat": -38.9949,
+    "lng": -73.0894,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Nancagua",
+    "lat": -34.6667,
+    "lng": -71.2167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Putaendo",
+    "lat": -32.6278,
+    "lng": -70.7167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Bellavista",
+    "lat": -34.9333,
+    "lng": -71.3167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Chépica",
+    "lat": -34.7333,
+    "lng": -71.2833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Tiltil",
+    "lat": -33.0817,
+    "lng": -70.9278,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Río Negro",
+    "lat": -40.7833,
+    "lng": -73.2,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Villa Alegre",
+    "lat": -35.6747,
+    "lng": -71.7439,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Santa María",
+    "lat": -32.7469,
+    "lng": -70.6597,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Gorbea",
+    "lat": -39.1,
+    "lng": -72.6833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Peumo",
+    "lat": -34.3961,
+    "lng": -71.1694,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Tierra Amarilla",
+    "lat": -27.4822,
+    "lng": -70.2658,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Atacama"
+  },
+  {
+    "city": "Diego de Almagro",
+    "lat": -26.3911,
+    "lng": -70.0458,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Atacama"
+  },
+  {
+    "city": "Futrono",
+    "lat": -40.1333,
+    "lng": -72.4,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Combarbalá",
+    "lat": -31.1833,
+    "lng": -71,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Tucapel",
+    "lat": -37.2833,
+    "lng": -71.95,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Santa Bárbara",
+    "lat": -37.6706,
+    "lng": -72.0214,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "San José de Maipo",
+    "lat": -33.64,
+    "lng": -70.3531,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Calle Larga",
+    "lat": -32.8831,
+    "lng": -70.6486,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "El Tabo",
+    "lat": -33.4586,
+    "lng": -71.6619,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Catemu",
+    "lat": -32.8828,
+    "lng": -70.6483,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Santa Juana",
+    "lat": -37.166,
+    "lng": -72.933,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Chañaral",
+    "lat": -26.3444,
+    "lng": -70.6219,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Atacama"
+  },
+  {
+    "city": "Olivar Bajo",
+    "lat": -34.2289,
+    "lng": -70.8799,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Olivar",
+    "lat": -34.233,
+    "lng": -70.883,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Frutillar",
+    "lat": -41.1228,
+    "lng": -73.0581,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Purén",
+    "lat": -38.0319,
+    "lng": -73.0728,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Pichilemu",
+    "lat": -34.3919,
+    "lng": -72.0139,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "San Francisco de Mostazal",
+    "lat": -33.9799,
+    "lng": -70.7122,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Quirihue",
+    "lat": -36.2833,
+    "lng": -72.5333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Codegua",
+    "lat": -34.0347,
+    "lng": -70.6686,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Quinta de Tilcoco",
+    "lat": -34.3547,
+    "lng": -70.9636,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Rinconada de Malloa",
+    "lat": -34.4464,
+    "lng": -70.9458,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Taltal",
+    "lat": -25.2833,
+    "lng": -69.7667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Antofagasta"
+  },
+  {
+    "city": "Galvarino",
+    "lat": -38.4,
+    "lng": -72.7833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Palmilla",
+    "lat": -34.6042,
+    "lng": -71.3583,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Lumaco",
+    "lat": -38.15,
+    "lng": -72.9167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Puyehue",
+    "lat": -40.6833,
+    "lng": -72.6,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "El Quisco",
+    "lat": -33.3913,
+    "lng": -71.6929,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Panguipulli",
+    "lat": -39.6444,
+    "lng": -72.3306,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Andacollo",
+    "lat": -30.2303,
+    "lng": -71.0858,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Chicureo Abajo",
+    "lat": -33.2833,
+    "lng": -70.6333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Punitaqui",
+    "lat": -30.9,
+    "lng": -71.2667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Yungay",
+    "lat": -37.1194,
+    "lng": -72.0189,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Ñiquén",
+    "lat": -36.3,
+    "lng": -71.9,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Peralillo",
+    "lat": -34.4875,
+    "lng": -71.4917,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Pinto",
+    "lat": -36.7036,
+    "lng": -71.8922,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "San Nicolás",
+    "lat": -36.5033,
+    "lng": -72.2122,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Cholchol",
+    "lat": -38.6,
+    "lng": -72.8333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "María Pinto",
+    "lat": -33.5167,
+    "lng": -71.1167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Lonquimay",
+    "lat": -38.4333,
+    "lng": -71.2333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Algarrobo",
+    "lat": -33.3911,
+    "lng": -71.6928,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "San Pablo",
+    "lat": -40.4,
+    "lng": -73.0167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Petorca",
+    "lat": -32.2514,
+    "lng": -70.9314,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "Renaico",
+    "lat": -37.6667,
+    "lng": -72.5833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Nueva Toltén",
+    "lat": -39.1786,
+    "lng": -73.1656,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "San Pedro",
+    "lat": -33.8944,
+    "lng": -71.4558,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Región Metropolitana"
+  },
+  {
+    "city": "Huachipato",
+    "lat": -36.7481,
+    "lng": -73.0986,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Tirúa",
+    "lat": -38.3414,
+    "lng": -73.4911,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Lago Ranco",
+    "lat": -40.3167,
+    "lng": -72.5,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Rauco",
+    "lat": -34.9167,
+    "lng": -71.3167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Negrete",
+    "lat": -37.5833,
+    "lng": -72.5333,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Curepto",
+    "lat": -35.0833,
+    "lng": -72.0167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Hualañe",
+    "lat": -34.9765,
+    "lng": -71.8048,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Pica",
+    "lat": -20.4892,
+    "lng": -69.3294,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Tarapacá"
+  },
+  {
+    "city": "Pozo Almonte",
+    "lat": -20.2667,
+    "lng": -69.8,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Tarapacá"
+  },
+  {
+    "city": "Mejillones",
+    "lat": -23.1,
+    "lng": -70.45,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Antofagasta"
+  },
+  {
+    "city": "Canela Baja",
+    "lat": -31.3989,
+    "lng": -71.4561,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Coquimbo"
+  },
+  {
+    "city": "Chanco",
+    "lat": -36.2859,
+    "lng": -72.7107,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Ñuble"
+  },
+  {
+    "city": "Chanco",
+    "lat": -36.2667,
+    "lng": -72.7167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Maule"
+  },
+  {
+    "city": "Lo Miranda",
+    "lat": -34.19,
+    "lng": -70.89,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Libertador General Bernardo O’Higgins"
+  },
+  {
+    "city": "Puerto Octay",
+    "lat": -40.9667,
+    "lng": -72.9,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Huasco",
+    "lat": -28.4664,
+    "lng": -71.2192,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Atacama"
+  },
+  {
+    "city": "Florida",
+    "lat": -36.8167,
+    "lng": -72.6667,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Biobío"
+  },
+  {
+    "city": "Rocas de Santo Domingo",
+    "lat": -33.6358,
+    "lng": -71.6281,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Valparaíso"
+  },
+  {
+    "city": "San Juan de la Costa",
+    "lat": -40.5167,
+    "lng": -73.4,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Hualaihué",
+    "lat": -42.1,
+    "lng": -72.4167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Lanco",
+    "lat": -39.45,
+    "lng": -72.7833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Oficina María Elena",
+    "lat": -22.3451,
+    "lng": -69.6615,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Antofagasta"
+  },
+  {
+    "city": "Chonchi",
+    "lat": -42.6219,
+    "lng": -73.7742,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Los Lagos"
+  },
+  {
+    "city": "Cochrane",
+    "lat": -47.2547,
+    "lng": -72.575,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Aysén"
+  },
+  {
+    "city": "Toltén",
+    "lat": -39.2166,
+    "lng": -73.2123,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Araucanía"
+  },
+  {
+    "city": "Puerto Williams",
+    "lat": -54.9333,
+    "lng": -67.6167,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Magallanes y de la Antártica Chilena"
+  },
+  {
+    "city": "Villa O’Higgins",
+    "lat": -48.4683,
+    "lng": -72.56,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Aysén"
+  },
+  {
+    "city": "Toconao",
+    "lat": -23.1903,
+    "lng": -68.005,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Antofagasta"
+  },
+  {
+    "city": "Cuya",
+    "lat": -19.1597,
+    "lng": -70.1794,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Tarapacá"
+  },
+  {
+    "city": "Lagunas",
+    "lat": -20.9829,
+    "lng": -69.6833,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Tarapacá"
+  },
+  {
+    "city": "Chuquicamata",
+    "lat": -22.3169,
+    "lng": -68.9301,
+    "country": "Chile",
+    "iso2": "CL",
+    "name": "Antofagasta"
+  }
+]

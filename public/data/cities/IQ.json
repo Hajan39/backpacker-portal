@@ -1,0 +1,850 @@
+[
+  {
+    "city": "Baghdad",
+    "lat": 33.3153,
+    "lng": 44.3661,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Baghdād"
+  },
+  {
+    "city": "Mosul",
+    "lat": 36.3667,
+    "lng": 43.1167,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Al Başrah",
+    "lat": 30.515,
+    "lng": 47.81,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Başrah"
+  },
+  {
+    "city": "Kirkuk",
+    "lat": 35.4667,
+    "lng": 44.4,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Karkūk"
+  },
+  {
+    "city": "As Sulaymānīyah",
+    "lat": 35.55,
+    "lng": 45.4333,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "As Sulaymānīyah"
+  },
+  {
+    "city": "Ar Ramādī",
+    "lat": 33.4258,
+    "lng": 43.2992,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Erbil",
+    "lat": 36.1911,
+    "lng": 44.0094,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Arbīl"
+  },
+  {
+    "city": "An Najaf",
+    "lat": 32.029,
+    "lng": 44.3396,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "An Najaf"
+  },
+  {
+    "city": "Karbalā’",
+    "lat": 32.6167,
+    "lng": 44.0333,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Karbalā’"
+  },
+  {
+    "city": "An Nāşirīyah",
+    "lat": 31.0439,
+    "lng": 46.2575,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dhī Qār"
+  },
+  {
+    "city": "Al Ḩillah",
+    "lat": 32.4833,
+    "lng": 44.4333,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Bābil"
+  },
+  {
+    "city": "Al ‘Amārah",
+    "lat": 31.8333,
+    "lng": 47.15,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Maysān"
+  },
+  {
+    "city": "Ba‘qūbah",
+    "lat": 33.7447,
+    "lng": 44.6436,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Ad Dīwānīyah",
+    "lat": 31.9892,
+    "lng": 44.9247,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Qādisīyah"
+  },
+  {
+    "city": "Az Zubayr",
+    "lat": 30.3892,
+    "lng": 47.7081,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Başrah"
+  },
+  {
+    "city": "Sawrān",
+    "lat": 36.6532,
+    "lng": 44.5441,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Arbīl"
+  },
+  {
+    "city": "Dahūk",
+    "lat": 36.85,
+    "lng": 42.9833,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dahūk"
+  },
+  {
+    "city": "Ash Shāmīyah",
+    "lat": 31.9625,
+    "lng": 44.6008,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Qādisīyah"
+  },
+  {
+    "city": "Al Qurnah",
+    "lat": 31.0155,
+    "lng": 47.4336,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Başrah"
+  },
+  {
+    "city": "Al Ḩamzah",
+    "lat": 31.7244,
+    "lng": 44.9769,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Qādisīyah"
+  },
+  {
+    "city": "Rāniyah",
+    "lat": 36.255,
+    "lng": 44.8822,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "As Sulaymānīyah"
+  },
+  {
+    "city": "Ash Shaţrah",
+    "lat": 31.4175,
+    "lng": 46.1772,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dhī Qār"
+  },
+  {
+    "city": "Sab‘ al Būr",
+    "lat": 33.4617,
+    "lng": 44.1557,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Baghdād"
+  },
+  {
+    "city": "Al Fallūjah",
+    "lat": 33.35,
+    "lng": 43.7833,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Kalār",
+    "lat": 34.6281,
+    "lng": 45.3185,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "As Sulaymānīyah"
+  },
+  {
+    "city": "Abī al Khaşīb",
+    "lat": 30.4464,
+    "lng": 47.9781,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Başrah"
+  },
+  {
+    "city": "As Samāwah",
+    "lat": 31.3167,
+    "lng": 45.2833,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Muthanná"
+  },
+  {
+    "city": "‘Aqrah",
+    "lat": 36.7604,
+    "lng": 43.8943,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "At Tājī",
+    "lat": 33.5294,
+    "lng": 44.2775,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Baghdād"
+  },
+  {
+    "city": "Zākhū",
+    "lat": 37.1436,
+    "lng": 42.6819,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dahūk"
+  },
+  {
+    "city": "Abū Ghurayb",
+    "lat": 33.3056,
+    "lng": 44.1848,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Baghdād"
+  },
+  {
+    "city": "Al Kūfah",
+    "lat": 32.03,
+    "lng": 44.4,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "An Najaf"
+  },
+  {
+    "city": "Al Miqdādīyah",
+    "lat": 33.9786,
+    "lng": 44.9369,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Sāmarrā’",
+    "lat": 34.1959,
+    "lng": 43.8857,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Şalāḩ ad Dīn"
+  },
+  {
+    "city": "Nāḩiyat Ghammās",
+    "lat": 31.7422,
+    "lng": 44.6102,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Qādisīyah"
+  },
+  {
+    "city": "Nāḩiyat Khān Banī Sa‘d",
+    "lat": 33.5656,
+    "lng": 44.5435,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Ţūz Khūrmātū",
+    "lat": 34.8881,
+    "lng": 44.6325,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Şalāḩ ad Dīn"
+  },
+  {
+    "city": "Salmān Bāk",
+    "lat": 33.102,
+    "lng": 44.5835,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Baghdād"
+  },
+  {
+    "city": "Ar Rumaythah",
+    "lat": 31.5283,
+    "lng": 45.2039,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Muthanná"
+  },
+  {
+    "city": "Qal‘at Sukkar",
+    "lat": 31.8632,
+    "lng": 46.0732,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dhī Qār"
+  },
+  {
+    "city": "Umm Qaşr",
+    "lat": 30.0342,
+    "lng": 47.9294,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Başrah"
+  },
+  {
+    "city": "Tikrīt",
+    "lat": 34.6,
+    "lng": 43.6833,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Şalāḩ ad Dīn"
+  },
+  {
+    "city": "Al Fāw",
+    "lat": 29.98,
+    "lng": 48.47,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Başrah"
+  },
+  {
+    "city": "Nāḩiyat al Iskandarīyah",
+    "lat": 32.9,
+    "lng": 44.35,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Bābil"
+  },
+  {
+    "city": "Ad Dujayl",
+    "lat": 33.8467,
+    "lng": 44.2344,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Şalāḩ ad Dīn"
+  },
+  {
+    "city": "Rawānduz",
+    "lat": 36.6121,
+    "lng": 44.5237,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Arbīl"
+  },
+  {
+    "city": "Nāḩiyat al Karmah",
+    "lat": 33.3997,
+    "lng": 43.9089,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Al Hindīyah",
+    "lat": 32.5467,
+    "lng": 44.2277,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Karbalā’"
+  },
+  {
+    "city": "Al Ḩayy",
+    "lat": 32.1742,
+    "lng": 46.0433,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Wāsiţ"
+  },
+  {
+    "city": "Imam Qasim",
+    "lat": 32.298,
+    "lng": 44.6828,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Bābil"
+  },
+  {
+    "city": "Tall ‘Afar",
+    "lat": 36.3792,
+    "lng": 42.4497,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Aş Şuwayrah",
+    "lat": 32.9256,
+    "lng": 44.7758,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Wāsiţ"
+  },
+  {
+    "city": "Al Musayyib",
+    "lat": 32.7786,
+    "lng": 44.29,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Bābil"
+  },
+  {
+    "city": "Afak",
+    "lat": 32.0889,
+    "lng": 45.2506,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Qādisīyah"
+  },
+  {
+    "city": "Al Qā’im",
+    "lat": 34.3925,
+    "lng": 40.9895,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Saymayl",
+    "lat": 36.8582,
+    "lng": 42.8482,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dahūk"
+  },
+  {
+    "city": "An Nu‘mānīyah",
+    "lat": 32.5562,
+    "lng": 45.4129,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Wāsiţ"
+  },
+  {
+    "city": "Az Zubaydīyah",
+    "lat": 32.7588,
+    "lng": 45.1773,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Wāsiţ"
+  },
+  {
+    "city": "Hīt",
+    "lat": 33.6417,
+    "lng": 42.825,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Jamjamāl",
+    "lat": 35.5333,
+    "lng": 44.8342,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "As Sulaymānīyah"
+  },
+  {
+    "city": "Ḩalabjah",
+    "lat": 35.1833,
+    "lng": 45.9833,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "As Sulaymānīyah"
+  },
+  {
+    "city": "Balad",
+    "lat": 34.0147,
+    "lng": 44.1456,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Şalāḩ ad Dīn"
+  },
+  {
+    "city": "Sayyid Şādiq",
+    "lat": 35.35,
+    "lng": 45.8667,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "As Sulaymānīyah"
+  },
+  {
+    "city": "Bayjī",
+    "lat": 34.9292,
+    "lng": 43.4931,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Şalāḩ ad Dīn"
+  },
+  {
+    "city": "As Sa‘dīyah",
+    "lat": 34.1906,
+    "lng": 45.1208,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Ḩadīthah",
+    "lat": 34.1366,
+    "lng": 42.3773,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Al ‘Azīzīyah",
+    "lat": 32.9094,
+    "lng": 45.0636,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Wāsiţ"
+  },
+  {
+    "city": "Tāzah Khūrmātū",
+    "lat": 35.3024,
+    "lng": 44.3264,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Karkūk"
+  },
+  {
+    "city": "Al Hāshimīyah",
+    "lat": 32.3744,
+    "lng": 44.6569,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Bābil"
+  },
+  {
+    "city": "Qalādizay",
+    "lat": 36.1811,
+    "lng": 45.1286,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "As Sulaymānīyah"
+  },
+  {
+    "city": "Al Jabāyish",
+    "lat": 30.9549,
+    "lng": 46.9751,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dhī Qār"
+  },
+  {
+    "city": "Buhriz",
+    "lat": 33.7069,
+    "lng": 44.6554,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Al Ḩamdānīyah",
+    "lat": 36.2698,
+    "lng": 43.3754,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Kifrī",
+    "lat": 34.6896,
+    "lng": 44.9606,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Madīnat al Ḩabbānīyah",
+    "lat": 33.3836,
+    "lng": 43.5855,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Khānah Sūr",
+    "lat": 36.4778,
+    "lng": 41.6114,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "‘Aynkāwah",
+    "lat": 36.2306,
+    "lng": 43.9944,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Arbīl"
+  },
+  {
+    "city": "Jalawlā’",
+    "lat": 34.2739,
+    "lng": 45.1691,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Mandalī",
+    "lat": 33.7481,
+    "lng": 45.555,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Ḩarīr",
+    "lat": 36.5517,
+    "lng": 44.3516,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Arbīl"
+  },
+  {
+    "city": "Bāţūfah",
+    "lat": 37.1744,
+    "lng": 43.0132,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dahūk"
+  },
+  {
+    "city": "Ar Ruţbah",
+    "lat": 33.0333,
+    "lng": 40.2833,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Aş Şaqlāwīyah",
+    "lat": 33.3964,
+    "lng": 43.6833,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Shaqlāwah",
+    "lat": 36.3964,
+    "lng": 44.3436,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Arbīl"
+  },
+  {
+    "city": "Makhmūr",
+    "lat": 35.7833,
+    "lng": 43.5833,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Arbīl"
+  },
+  {
+    "city": "Nāḩiyat al Kifl",
+    "lat": 32.2302,
+    "lng": 44.3817,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Bābil"
+  },
+  {
+    "city": "Sinjār",
+    "lat": 36.3208,
+    "lng": 41.8764,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Zurbāţīyah",
+    "lat": 33.1581,
+    "lng": 46.0385,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Wāsiţ"
+  },
+  {
+    "city": "‘Anah",
+    "lat": 34.3686,
+    "lng": 41.9819,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Kūysinjaq",
+    "lat": 36.0828,
+    "lng": 44.6286,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Arbīl"
+  },
+  {
+    "city": "Rāwah",
+    "lat": 34.4792,
+    "lng": 41.9083,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Al Anbār"
+  },
+  {
+    "city": "Tall Qaşab",
+    "lat": 36.2586,
+    "lng": 41.9438,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Ash Shaykhān",
+    "lat": 36.6959,
+    "lng": 43.352,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Aḑ Ḑulū‘īyah",
+    "lat": 34.0328,
+    "lng": 44.2248,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Şalāḩ ad Dīn"
+  },
+  {
+    "city": "Sinūnī",
+    "lat": 36.468,
+    "lng": 41.7105,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Maşīf Sarsink",
+    "lat": 37.0405,
+    "lng": 43.3435,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dahūk"
+  },
+  {
+    "city": "Ḩammām al ‘Alīl",
+    "lat": 36.1581,
+    "lng": 43.2594,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Barţalah",
+    "lat": 36.3537,
+    "lng": 43.3813,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Amirlī",
+    "lat": 34.7271,
+    "lng": 44.5878,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Şalāḩ ad Dīn"
+  },
+  {
+    "city": "Tall Banāt",
+    "lat": 36.261,
+    "lng": 42.0223,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Kūhbil",
+    "lat": 36.5169,
+    "lng": 41.9605,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Khānaqīn",
+    "lat": 34.3483,
+    "lng": 45.3906,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Diyālá"
+  },
+  {
+    "city": "Mahād",
+    "lat": 36.6478,
+    "lng": 43.4075,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Nīnawá"
+  },
+  {
+    "city": "Al ‘Amādīyah",
+    "lat": 37.0919,
+    "lng": 43.487,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Dahūk"
+  },
+  {
+    "city": "Āltūn Kawbrī",
+    "lat": 35.7534,
+    "lng": 44.1473,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Karkūk"
+  },
+  {
+    "city": "Al Kūt",
+    "lat": 32.4907,
+    "lng": 45.8304,
+    "country": "Iraq",
+    "iso2": "IQ",
+    "name": "Wāsiţ"
+  }
+]

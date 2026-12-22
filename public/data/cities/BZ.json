@@ -1,0 +1,66 @@
+[
+  {
+    "city": "Belize City",
+    "lat": 17.4986,
+    "lng": -88.1886,
+    "country": "Belize",
+    "iso2": "BZ",
+    "name": "Belize"
+  },
+  {
+    "city": "San Ignacio",
+    "lat": 17.1588,
+    "lng": -89.0696,
+    "country": "Belize",
+    "iso2": "BZ",
+    "name": "Cayo"
+  },
+  {
+    "city": "Orange Walk",
+    "lat": 18.075,
+    "lng": -88.5583,
+    "country": "Belize",
+    "iso2": "BZ",
+    "name": "Orange Walk"
+  },
+  {
+    "city": "Corozal",
+    "lat": 18.4,
+    "lng": -88.4,
+    "country": "Belize",
+    "iso2": "BZ",
+    "name": "Corozal"
+  },
+  {
+    "city": "San Pedro",
+    "lat": 17.9214,
+    "lng": -87.9611,
+    "country": "Belize",
+    "iso2": "BZ",
+    "name": "Belize"
+  },
+  {
+    "city": "Dangriga",
+    "lat": 16.9667,
+    "lng": -88.2167,
+    "country": "Belize",
+    "iso2": "BZ",
+    "name": "Stann Creek"
+  },
+  {
+    "city": "Punta Gorda",
+    "lat": 16.1,
+    "lng": -88.8,
+    "country": "Belize",
+    "iso2": "BZ",
+    "name": "Toledo"
+  },
+  {
+    "city": "Belmopan",
+    "lat": 17.2522,
+    "lng": -88.7639,
+    "country": "Belize",
+    "iso2": "BZ",
+    "name": "Cayo"
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "city": "Yerevan",
+    "lat": 40.1814,
+    "lng": 44.5144,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Yerevan"
+  },
+  {
+    "city": "Gyumri",
+    "lat": 40.7894,
+    "lng": 43.8475,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Shirak"
+  },
+  {
+    "city": "Vanadzor",
+    "lat": 40.8128,
+    "lng": 44.4883,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Lorri"
+  },
+  {
+    "city": "Ejmiatsin",
+    "lat": 40.1728,
+    "lng": 44.2925,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Armavir"
+  },
+  {
+    "city": "Hrazdan",
+    "lat": 40.5,
+    "lng": 44.7667,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Kotayk’"
+  },
+  {
+    "city": "Abovyan",
+    "lat": 40.2739,
+    "lng": 44.6256,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Kotayk’"
+  },
+  {
+    "city": "Kapan",
+    "lat": 39.2011,
+    "lng": 46.415,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Syunik’"
+  },
+  {
+    "city": "Armavir",
+    "lat": 40.15,
+    "lng": 44.04,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Armavir"
+  },
+  {
+    "city": "Charentsavan",
+    "lat": 40.4097,
+    "lng": 44.6431,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Kotayk’"
+  },
+  {
+    "city": "Stepanavan",
+    "lat": 41.0096,
+    "lng": 44.3841,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Lorri"
+  },
+  {
+    "city": "Sevan",
+    "lat": 40.555,
+    "lng": 44.9536,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Geghark’unik’"
+  },
+  {
+    "city": "Ashtarak",
+    "lat": 40.2975,
+    "lng": 44.3617,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Aragatsotn"
+  },
+  {
+    "city": "Masis",
+    "lat": 40.0633,
+    "lng": 44.4408,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Ararat"
+  },
+  {
+    "city": "Artashat",
+    "lat": 39.9539,
+    "lng": 44.5506,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Ararat"
+  },
+  {
+    "city": "Gavarr",
+    "lat": 40.3667,
+    "lng": 45.1333,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Geghark’unik’"
+  },
+  {
+    "city": "Goris",
+    "lat": 39.5111,
+    "lng": 46.3417,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Syunik’"
+  },
+  {
+    "city": "Artik",
+    "lat": 40.6167,
+    "lng": 43.95,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Shirak"
+  },
+  {
+    "city": "Artik",
+    "lat": 40.6172,
+    "lng": 43.9758,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Shirak"
+  },
+  {
+    "city": "Ijevan",
+    "lat": 40.8756,
+    "lng": 45.1492,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Tavush"
+  },
+  {
+    "city": "Dilijan",
+    "lat": 40.7408,
+    "lng": 44.8631,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Tavush"
+  },
+  {
+    "city": "Spitak",
+    "lat": 40.8372,
+    "lng": 44.2675,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Lorri"
+  },
+  {
+    "city": "Sisian",
+    "lat": 39.5208,
+    "lng": 46.0322,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Syunik’"
+  },
+  {
+    "city": "Vedi",
+    "lat": 39.91,
+    "lng": 44.73,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Ararat"
+  },
+  {
+    "city": "Alaverdi",
+    "lat": 41.1333,
+    "lng": 44.65,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Lorri"
+  },
+  {
+    "city": "Vardenis",
+    "lat": 40.18,
+    "lng": 45.72,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Geghark’unik’"
+  },
+  {
+    "city": "Martuni",
+    "lat": 40.14,
+    "lng": 45.3064,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Geghark’unik’"
+  },
+  {
+    "city": "Yeghvard",
+    "lat": 40.3217,
+    "lng": 44.4814,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Kotayk’"
+  },
+  {
+    "city": "Vardenik",
+    "lat": 40.135,
+    "lng": 45.4364,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Geghark’unik’"
+  },
+  {
+    "city": "Metsamor",
+    "lat": 40.1428,
+    "lng": 44.1164,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Armavir"
+  },
+  {
+    "city": "Berd",
+    "lat": 40.8808,
+    "lng": 45.3917,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Tavush"
+  },
+  {
+    "city": "Byureghavan",
+    "lat": 40.3147,
+    "lng": 44.5936,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Kotayk’"
+  },
+  {
+    "city": "Nor Hachn",
+    "lat": 40.3019,
+    "lng": 44.5831,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Kotayk’"
+  },
+  {
+    "city": "Tashir",
+    "lat": 41.1244,
+    "lng": 44.2819,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Lorri"
+  },
+  {
+    "city": "Nerk’in Getashen",
+    "lat": 40.1458,
+    "lng": 45.2639,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Geghark’unik’"
+  },
+  {
+    "city": "Yeghegnadzor",
+    "lat": 39.7667,
+    "lng": 45.35,
+    "country": "Armenia",
+    "iso2": "AM",
+    "name": "Vayots’ Dzor"
+  }
+]

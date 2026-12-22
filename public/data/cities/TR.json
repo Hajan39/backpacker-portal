@@ -1,0 +1,5690 @@
+[
+  {
+    "city": "Istanbul",
+    "lat": 41.0136,
+    "lng": 28.955,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Ankara",
+    "lat": 39.93,
+    "lng": 32.85,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Bursa",
+    "lat": 40.1833,
+    "lng": 29.05,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "İzmir",
+    "lat": 38.42,
+    "lng": 27.14,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Konya",
+    "lat": 37.8667,
+    "lng": 32.4833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Gaziantep",
+    "lat": 37.0628,
+    "lng": 37.3792,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gaziantep"
+  },
+  {
+    "city": "Diyarbakır",
+    "lat": 37.91,
+    "lng": 40.24,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Adana",
+    "lat": 37,
+    "lng": 35.3213,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Kayseri",
+    "lat": 38.7225,
+    "lng": 35.4875,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Samsun",
+    "lat": 41.2903,
+    "lng": 36.3336,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Antalya",
+    "lat": 36.8874,
+    "lng": 30.7075,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Mersin",
+    "lat": 36.8,
+    "lng": 34.6333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Esenyurt",
+    "lat": 41.0342,
+    "lng": 28.68,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Çankaya",
+    "lat": 39.9244,
+    "lng": 32.8856,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Keçiören",
+    "lat": 40,
+    "lng": 32.8667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Osmangazi",
+    "lat": 40.1983,
+    "lng": 29.06,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Eskişehir",
+    "lat": 39.7767,
+    "lng": 30.5206,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Eskişehir"
+  },
+  {
+    "city": "Seyhan",
+    "lat": 36.9831,
+    "lng": 35.3328,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Erzurum",
+    "lat": 39.9086,
+    "lng": 41.2769,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Pendik",
+    "lat": 40.8747,
+    "lng": 29.235,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Bağcılar",
+    "lat": 41.0344,
+    "lng": 28.8564,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Umraniye",
+    "lat": 41.0311,
+    "lng": 29.1081,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Yenimahalle",
+    "lat": 39.9719,
+    "lng": 32.8119,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Selçuklu",
+    "lat": 37.8814,
+    "lng": 32.4922,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Mamak",
+    "lat": 39.9422,
+    "lng": 32.9231,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Yıldırım",
+    "lat": 40.11,
+    "lng": 29.0821,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Denizli",
+    "lat": 37.7833,
+    "lng": 29.0964,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Etimesgut",
+    "lat": 39.9458,
+    "lng": 32.6694,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Yukarıkaraman",
+    "lat": 36.9167,
+    "lng": 30.6833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Şanlıurfa",
+    "lat": 37.1583,
+    "lng": 38.7917,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Melikgazi",
+    "lat": 38.7167,
+    "lng": 35.5,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Sincan",
+    "lat": 39.9594,
+    "lng": 32.5767,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Kahramanmaraş",
+    "lat": 37.5833,
+    "lng": 36.9333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Nilüfer",
+    "lat": 40.2833,
+    "lng": 28.95,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Van",
+    "lat": 38.4942,
+    "lng": 43.38,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Buca",
+    "lat": 38.35,
+    "lng": 27.1667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Malatya",
+    "lat": 38.3486,
+    "lng": 38.3194,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Kartal",
+    "lat": 40.8872,
+    "lng": 29.19,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Kâğıthane",
+    "lat": 41.0719,
+    "lng": 28.9664,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Bornova",
+    "lat": 38.4697,
+    "lng": 27.2211,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Batman",
+    "lat": 37.887,
+    "lng": 41.132,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Batman"
+  },
+  {
+    "city": "Demiryol",
+    "lat": 37.887,
+    "lng": 41.132,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Batman"
+  },
+  {
+    "city": "Erköklü",
+    "lat": 37.887,
+    "lng": 41.132,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Batman"
+  },
+  {
+    "city": "Avcılar",
+    "lat": 40.9792,
+    "lng": 28.7214,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Esenler",
+    "lat": 41.0339,
+    "lng": 28.8903,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Kayapınar",
+    "lat": 37.95,
+    "lng": 40.1667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Beylikdüzü",
+    "lat": 41.0011,
+    "lng": 28.6419,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Altındağ",
+    "lat": 39.9636,
+    "lng": 32.9033,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Kocasinan",
+    "lat": 38.7333,
+    "lng": 35.4833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Gebze",
+    "lat": 40.8,
+    "lng": 29.4333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Bağlar",
+    "lat": 37.9167,
+    "lng": 40.1833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Yüreğir",
+    "lat": 36.9928,
+    "lng": 35.3764,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Hatay",
+    "lat": 36.2025,
+    "lng": 36.1606,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Elazığ",
+    "lat": 38.6744,
+    "lng": 39.2228,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Elazığ"
+  },
+  {
+    "city": "Manisa",
+    "lat": 38.6144,
+    "lng": 27.4292,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Sivas",
+    "lat": 39.75,
+    "lng": 37.0167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sivas"
+  },
+  {
+    "city": "Alanya",
+    "lat": 36.55,
+    "lng": 32,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Kocaeli",
+    "lat": 40.7625,
+    "lng": 29.9175,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Sultanbeyli",
+    "lat": 40.9683,
+    "lng": 29.2617,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Tarsus",
+    "lat": 36.9165,
+    "lng": 34.8951,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Sarıyer",
+    "lat": 41.1669,
+    "lng": 29.0572,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Meram",
+    "lat": 37.8364,
+    "lng": 32.4383,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Pamukkale",
+    "lat": 37.9167,
+    "lng": 29.1167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Karşıyaka",
+    "lat": 38.4594,
+    "lng": 27.1153,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Yeşilyurt",
+    "lat": 38.2961,
+    "lng": 38.2489,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Konak",
+    "lat": 38.4189,
+    "lng": 27.1285,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Arnavutköy",
+    "lat": 41.1856,
+    "lng": 28.7406,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Küçükçekmece",
+    "lat": 41,
+    "lng": 28.8,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Balıkesir",
+    "lat": 39.6333,
+    "lng": 27.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Battalgazi",
+    "lat": 38.4228,
+    "lng": 38.3656,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Çorlu",
+    "lat": 41.15,
+    "lng": 27.8,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Çekme",
+    "lat": 41.0369,
+    "lng": 29.1786,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "İnegöl",
+    "lat": 40.0806,
+    "lng": 29.5097,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Trabzon",
+    "lat": 41.005,
+    "lng": 39.7225,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Tuzla",
+    "lat": 40.8161,
+    "lng": 29.3006,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Güngören",
+    "lat": 41.0225,
+    "lng": 28.8717,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Sakarya",
+    "lat": 40.7833,
+    "lng": 30.4,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Büyükçekmece",
+    "lat": 41.02,
+    "lng": 28.5775,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Bayat",
+    "lat": 40.5455,
+    "lng": 34.957,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çorum"
+  },
+  {
+    "city": "Çorum",
+    "lat": 40.5455,
+    "lng": 34.957,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çorum"
+  },
+  {
+    "city": "Siverek",
+    "lat": 37.75,
+    "lng": 39.3167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Kızıltepe",
+    "lat": 37.1939,
+    "lng": 40.5861,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Adıyaman",
+    "lat": 37.7639,
+    "lng": 38.2778,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adıyaman"
+  },
+  {
+    "city": "Karaköprü",
+    "lat": 37.1847,
+    "lng": 38.7908,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Kütahya",
+    "lat": 39.4167,
+    "lng": 29.9833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kütahya"
+  },
+  {
+    "city": "Aydın",
+    "lat": 37.8481,
+    "lng": 27.8453,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Manavgat",
+    "lat": 36.7833,
+    "lng": 31.4333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Osmaniye",
+    "lat": 37.075,
+    "lng": 36.25,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Osmaniye"
+  },
+  {
+    "city": "Afyonkarahisar",
+    "lat": 38.7578,
+    "lng": 30.5386,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Afyonkarahisar"
+  },
+  {
+    "city": "İskenderun",
+    "lat": 36.5817,
+    "lng": 36.165,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Beykoz",
+    "lat": 41.1342,
+    "lng": 29.0922,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Isparta",
+    "lat": 37.7647,
+    "lng": 30.5567,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Isparta"
+  },
+  {
+    "city": "Aksaray",
+    "lat": 38.3742,
+    "lng": 34.0289,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aksaray"
+  },
+  {
+    "city": "Uşak",
+    "lat": 38.6778,
+    "lng": 29.4042,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Uşak"
+  },
+  {
+    "city": "Ordu",
+    "lat": 40.9833,
+    "lng": 37.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Mezitli",
+    "lat": 36.75,
+    "lng": 34.5333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Sarıçam",
+    "lat": 37.0333,
+    "lng": 35.4167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Yenişehir",
+    "lat": 37.9333,
+    "lng": 40.2333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Silivri",
+    "lat": 41.0736,
+    "lng": 28.2478,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Çiğli",
+    "lat": 38.4833,
+    "lng": 27.05,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Torbalı",
+    "lat": 38.1619,
+    "lng": 27.3583,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Viranşehir",
+    "lat": 37.2306,
+    "lng": 39.7653,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Çerkezköy",
+    "lat": 41.2889,
+    "lng": 28.0042,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Menemen",
+    "lat": 38.6,
+    "lng": 27.0667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Düzce",
+    "lat": 40.8417,
+    "lng": 31.1583,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Düzce"
+  },
+  {
+    "city": "Kırıkkale",
+    "lat": 39.8417,
+    "lng": 33.5139,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırıkkale"
+  },
+  {
+    "city": "Tekirdağ",
+    "lat": 40.9778,
+    "lng": 27.5153,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Bolu",
+    "lat": 40.7347,
+    "lng": 31.6075,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bolu"
+  },
+  {
+    "city": "Edirne",
+    "lat": 41.6769,
+    "lng": 26.5556,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Edirne"
+  },
+  {
+    "city": "Körfez",
+    "lat": 40.7833,
+    "lng": 29.7333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Fethiye",
+    "lat": 36.6514,
+    "lng": 29.1231,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Akhisar",
+    "lat": 38.9239,
+    "lng": 27.84,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Gölcük",
+    "lat": 40.7172,
+    "lng": 29.8228,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Turgutlu",
+    "lat": 38.5,
+    "lng": 27.7,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Karaman",
+    "lat": 37.1819,
+    "lng": 33.2181,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Karaman"
+  },
+  {
+    "city": "Bodrum",
+    "lat": 37.0378,
+    "lng": 27.4242,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Erciş",
+    "lat": 39.0311,
+    "lng": 43.3597,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Niğde",
+    "lat": 37.9667,
+    "lng": 34.6792,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Niğde"
+  },
+  {
+    "city": "Talas",
+    "lat": 38.6833,
+    "lng": 35.5667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Edremit",
+    "lat": 39.5922,
+    "lng": 27.02,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Bandırma",
+    "lat": 40.35,
+    "lng": 27.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Samandağ",
+    "lat": 36.085,
+    "lng": 35.9806,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Salihli",
+    "lat": 38.4811,
+    "lng": 28.1392,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Tokat",
+    "lat": 40.3139,
+    "lng": 36.5542,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tokat"
+  },
+  {
+    "city": "Nazilli",
+    "lat": 37.9125,
+    "lng": 28.3206,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Siirt",
+    "lat": 37.925,
+    "lng": 41.9458,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Siirt"
+  },
+  {
+    "city": "Ceyhan",
+    "lat": 37.0289,
+    "lng": 35.8125,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Erdemli",
+    "lat": 36.6056,
+    "lng": 34.3111,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Ereğli",
+    "lat": 37.5128,
+    "lng": 34.0483,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Çayırova",
+    "lat": 40.8,
+    "lng": 29.4167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Mahmutlu",
+    "lat": 39.7464,
+    "lng": 39.4914,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzincan"
+  },
+  {
+    "city": "Büyük Çakırman",
+    "lat": 39.7464,
+    "lng": 39.4914,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzincan"
+  },
+  {
+    "city": "Buğdaylı",
+    "lat": 39.7464,
+    "lng": 39.4914,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzincan"
+  },
+  {
+    "city": "Erzincan",
+    "lat": 39.7464,
+    "lng": 39.4914,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzincan"
+  },
+  {
+    "city": "Kırşehir",
+    "lat": 39.1456,
+    "lng": 34.1608,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırşehir"
+  },
+  {
+    "city": "Gölbaşı",
+    "lat": 39.7953,
+    "lng": 32.8028,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Ağrı",
+    "lat": 39.7186,
+    "lng": 43.0508,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ağrı"
+  },
+  {
+    "city": "Nizip",
+    "lat": 37.01,
+    "lng": 37.7972,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gaziantep"
+  },
+  {
+    "city": "Milas",
+    "lat": 37.3167,
+    "lng": 27.7833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Derince",
+    "lat": 40.7539,
+    "lng": 29.8231,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Çanakkale",
+    "lat": 40.1519,
+    "lng": 26.4056,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Bafra",
+    "lat": 41.5722,
+    "lng": 35.9147,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Elbistan",
+    "lat": 38.2014,
+    "lng": 37.1883,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Çarşamba",
+    "lat": 41.1992,
+    "lng": 36.7275,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Serik",
+    "lat": 36.9167,
+    "lng": 31.1,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Gaziemir",
+    "lat": 38.3214,
+    "lng": 27.1275,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Kapaklı",
+    "lat": 41.3333,
+    "lng": 27.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Karatepe",
+    "lat": 40.7333,
+    "lng": 29.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Ergani",
+    "lat": 38.2692,
+    "lng": 39.7617,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Bingöl",
+    "lat": 38.8861,
+    "lng": 40.5017,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bingöl"
+  },
+  {
+    "city": "Yalova",
+    "lat": 40.6556,
+    "lng": 29.275,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yalova"
+  },
+  {
+    "city": "Ödemiş",
+    "lat": 38.2311,
+    "lng": 27.9719,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Kozan",
+    "lat": 37.45,
+    "lng": 35.8,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Silifke",
+    "lat": 36.3761,
+    "lng": 33.9322,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Ünye",
+    "lat": 41.1272,
+    "lng": 37.2881,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Cizre",
+    "lat": 37.332,
+    "lng": 42.187,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şırnak"
+  },
+  {
+    "city": "Kuşadası",
+    "lat": 37.8597,
+    "lng": 27.2597,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Mardin",
+    "lat": 37.3131,
+    "lng": 40.735,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Akçaabat",
+    "lat": 41.0167,
+    "lng": 39.55,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Dörtyol",
+    "lat": 36.8428,
+    "lng": 36.2244,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Polatlı",
+    "lat": 39.5842,
+    "lng": 32.1472,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Edremit",
+    "lat": 38.4242,
+    "lng": 43.2561,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Fatsa",
+    "lat": 41.0306,
+    "lng": 37.5,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Giresun",
+    "lat": 40.9153,
+    "lng": 38.3894,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Giresun"
+  },
+  {
+    "city": "Kastamonu",
+    "lat": 41.3764,
+    "lng": 33.7764,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kastamonu"
+  },
+  {
+    "city": "Lüleburgaz",
+    "lat": 41.4056,
+    "lng": 27.3569,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırklareli"
+  },
+  {
+    "city": "Karabük",
+    "lat": 41.1986,
+    "lng": 32.6264,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Karabük"
+  },
+  {
+    "city": "Nevşehir",
+    "lat": 38.6264,
+    "lng": 34.7139,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Nevşehir"
+  },
+  {
+    "city": "Akçakale",
+    "lat": 36.7108,
+    "lng": 38.9478,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Söke",
+    "lat": 37.7508,
+    "lng": 27.4103,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Ereğli",
+    "lat": 41.2792,
+    "lng": 31.4208,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Zonguldak"
+  },
+  {
+    "city": "Kırıkhan",
+    "lat": 36.4975,
+    "lng": 36.3608,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Muş",
+    "lat": 38.7333,
+    "lng": 41.4911,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muş"
+  },
+  {
+    "city": "Gemlik",
+    "lat": 40.4317,
+    "lng": 29.1561,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Midyat",
+    "lat": 37.4167,
+    "lng": 41.3697,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Rize",
+    "lat": 41.0247,
+    "lng": 40.5222,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Rize"
+  },
+  {
+    "city": "Bismil",
+    "lat": 37.8467,
+    "lng": 40.6661,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Nusaybin",
+    "lat": 37.075,
+    "lng": 41.2153,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Amasya",
+    "lat": 40.65,
+    "lng": 35.8331,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Amasya"
+  },
+  {
+    "city": "Kemalpaşa",
+    "lat": 38.4278,
+    "lng": 27.4161,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Kilis",
+    "lat": 36.7167,
+    "lng": 37.1167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kilis"
+  },
+  {
+    "city": "Soma",
+    "lat": 39.1883,
+    "lng": 27.6089,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Kayabaşı",
+    "lat": 41.1167,
+    "lng": 28.7333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Silopi",
+    "lat": 37.2486,
+    "lng": 42.4703,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şırnak"
+  },
+  {
+    "city": "Reyhanlı",
+    "lat": 36.2681,
+    "lng": 36.5675,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Mudanya",
+    "lat": 40.3764,
+    "lng": 28.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Menderes",
+    "lat": 38.254,
+    "lng": 27.134,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Bergama",
+    "lat": 39.1167,
+    "lng": 27.1833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Aliağa",
+    "lat": 38.8008,
+    "lng": 26.9728,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Alaşehir",
+    "lat": 38.35,
+    "lng": 28.5167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Gürsu",
+    "lat": 40.2144,
+    "lng": 29.1931,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Mustafakemalpaşa",
+    "lat": 40.0353,
+    "lng": 28.4117,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Akyazı",
+    "lat": 40.6833,
+    "lng": 30.6253,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Zonguldak",
+    "lat": 41.4564,
+    "lng": 31.7986,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Zonguldak"
+  },
+  {
+    "city": "Iğdır",
+    "lat": 39.9208,
+    "lng": 44.0444,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Iğdır"
+  },
+  {
+    "city": "Arsuz",
+    "lat": 36.4128,
+    "lng": 35.8867,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Suruç",
+    "lat": 36.9764,
+    "lng": 38.4269,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Aşağıçinik",
+    "lat": 41.2719,
+    "lng": 36.3508,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Sur",
+    "lat": 37.9106,
+    "lng": 40.2358,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Kadirli",
+    "lat": 37.3697,
+    "lng": 36.1,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Osmaniye"
+  },
+  {
+    "city": "Marmaris",
+    "lat": 36.85,
+    "lng": 28.2667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Didim",
+    "lat": 37.3756,
+    "lng": 27.2678,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Harran",
+    "lat": 36.8708,
+    "lng": 39.025,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Çubuk",
+    "lat": 40.2386,
+    "lng": 33.0331,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Burdur",
+    "lat": 37.7194,
+    "lng": 30.2833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Burdur"
+  },
+  {
+    "city": "Akşehir",
+    "lat": 38.3575,
+    "lng": 31.4164,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Birecik",
+    "lat": 37.025,
+    "lng": 37.9769,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Yozgat",
+    "lat": 39.8208,
+    "lng": 34.8083,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yozgat"
+  },
+  {
+    "city": "Kars",
+    "lat": 40.6078,
+    "lng": 43.0958,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kars"
+  },
+  {
+    "city": "Çankırı",
+    "lat": 40.5986,
+    "lng": 33.6192,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çankırı"
+  },
+  {
+    "city": "Ceylanpınar",
+    "lat": 36.8461,
+    "lng": 40.0489,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Vezirköprü",
+    "lat": 41.1431,
+    "lng": 35.46,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Hendek",
+    "lat": 40.805,
+    "lng": 30.7492,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Tire",
+    "lat": 38.0833,
+    "lng": 27.7333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Kâhta",
+    "lat": 37.7803,
+    "lng": 38.6217,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adıyaman"
+  },
+  {
+    "city": "Silvan",
+    "lat": 38.1422,
+    "lng": 41.0014,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Kırklareli",
+    "lat": 41.7347,
+    "lng": 27.2253,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırklareli"
+  },
+  {
+    "city": "Karacabey",
+    "lat": 40.2167,
+    "lng": 28.35,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Yüksekova",
+    "lat": 37.569,
+    "lng": 44.283,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hakkâri"
+  },
+  {
+    "city": "Keşan",
+    "lat": 40.85,
+    "lng": 26.6333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Edirne"
+  },
+  {
+    "city": "Muğla",
+    "lat": 37.2167,
+    "lng": 28.3667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Yıldız",
+    "lat": 41.6344,
+    "lng": 32.3375,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bartın"
+  },
+  {
+    "city": "Gürgenpınarı",
+    "lat": 41.6344,
+    "lng": 32.3375,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bartın"
+  },
+  {
+    "city": "Uzungöz",
+    "lat": 41.6344,
+    "lng": 32.3375,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bartın"
+  },
+  {
+    "city": "Bartın",
+    "lat": 41.6344,
+    "lng": 32.3375,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bartın"
+  },
+  {
+    "city": "Orhangazi",
+    "lat": 40.4889,
+    "lng": 29.3083,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Balçova",
+    "lat": 38.3856,
+    "lng": 27.0581,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Doğubayazıt",
+    "lat": 39.5472,
+    "lng": 44.0833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ağrı"
+  },
+  {
+    "city": "Afşin",
+    "lat": 38.2464,
+    "lng": 36.9186,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Döşemealtı",
+    "lat": 37.0236,
+    "lng": 30.6011,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Tatvan",
+    "lat": 38.5022,
+    "lng": 42.2814,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bitlis"
+  },
+  {
+    "city": "Türkoğlu",
+    "lat": 37.3914,
+    "lng": 36.8522,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Beyşehir",
+    "lat": 37.6764,
+    "lng": 31.7261,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Aksu",
+    "lat": 36.95,
+    "lng": 30.85,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Çatalca",
+    "lat": 41.1417,
+    "lng": 28.4631,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Çınar",
+    "lat": 37.7242,
+    "lng": 40.415,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Şırnak",
+    "lat": 37.52,
+    "lng": 42.459,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şırnak"
+  },
+  {
+    "city": "Erbaa",
+    "lat": 40.6744,
+    "lng": 36.5681,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tokat"
+  },
+  {
+    "city": "Gönen",
+    "lat": 40.1014,
+    "lng": 27.6514,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Urla",
+    "lat": 38.3222,
+    "lng": 26.7647,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Bilecik",
+    "lat": 40.1431,
+    "lng": 29.9792,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bilecik"
+  },
+  {
+    "city": "Ayvalık",
+    "lat": 39.3167,
+    "lng": 26.6944,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Kumluca",
+    "lat": 36.3667,
+    "lng": 30.2833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Tavşanlı",
+    "lat": 39.5333,
+    "lng": 29.4833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kütahya"
+  },
+  {
+    "city": "Bozüyük",
+    "lat": 39.9078,
+    "lng": 30.0367,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bilecik"
+  },
+  {
+    "city": "Terme",
+    "lat": 41.2092,
+    "lng": 36.9739,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Karasu",
+    "lat": 41.1036,
+    "lng": 30.6936,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Pazarcık",
+    "lat": 37.4894,
+    "lng": 37.2967,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Çumra",
+    "lat": 37.575,
+    "lng": 32.7747,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "İslahiye",
+    "lat": 37.025,
+    "lng": 36.6345,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gaziantep"
+  },
+  {
+    "city": "Develi",
+    "lat": 38.3886,
+    "lng": 35.4925,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Anamur",
+    "lat": 36.0243,
+    "lng": 32.8026,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Seydişehir",
+    "lat": 37.4183,
+    "lng": 31.8506,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Burhaniye",
+    "lat": 39.5,
+    "lng": 26.95,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Narlıdere",
+    "lat": 38.3911,
+    "lng": 27.0028,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Mut",
+    "lat": 36.6458,
+    "lng": 33.4375,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Turhal",
+    "lat": 40.39,
+    "lng": 36.09,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tokat"
+  },
+  {
+    "city": "Derik",
+    "lat": 37.3658,
+    "lng": 40.2697,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Patnos",
+    "lat": 39.2358,
+    "lng": 42.8686,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ağrı"
+  },
+  {
+    "city": "Merzifon",
+    "lat": 40.875,
+    "lng": 35.4633,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Amasya"
+  },
+  {
+    "city": "Seferhisar",
+    "lat": 38.2,
+    "lng": 26.8333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Altınözü",
+    "lat": 36.1,
+    "lng": 36.23,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Çivril",
+    "lat": 38.3014,
+    "lng": 29.7386,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Özalp",
+    "lat": 38.6583,
+    "lng": 43.9894,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Karamürsel",
+    "lat": 40.6892,
+    "lng": 29.615,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Uzunköprü",
+    "lat": 41.2667,
+    "lng": 26.6833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Edirne"
+  },
+  {
+    "city": "Çaldıran",
+    "lat": 39.1419,
+    "lng": 43.9139,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Kaş",
+    "lat": 36.202,
+    "lng": 29.638,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Hakkari",
+    "lat": 37.577,
+    "lng": 43.739,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hakkâri"
+  },
+  {
+    "city": "Sinop",
+    "lat": 42.0267,
+    "lng": 35.1511,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sinop"
+  },
+  {
+    "city": "Biga",
+    "lat": 40.2281,
+    "lng": 27.2422,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Devrek",
+    "lat": 41.2333,
+    "lng": 31.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Zonguldak"
+  },
+  {
+    "city": "Düziçi",
+    "lat": 37.2431,
+    "lng": 36.4567,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Osmaniye"
+  },
+  {
+    "city": "Hassa",
+    "lat": 36.7994,
+    "lng": 36.5178,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Saruhanlı",
+    "lat": 38.7342,
+    "lng": 27.5658,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Tekkeköy",
+    "lat": 41.2125,
+    "lng": 36.4569,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Korkuteli",
+    "lat": 37.0667,
+    "lng": 30.2,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "İncirliova",
+    "lat": 37.8547,
+    "lng": 27.7236,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Sorgun",
+    "lat": 39.8144,
+    "lng": 35.1903,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yozgat"
+  },
+  {
+    "city": "Acıpayam",
+    "lat": 37.425,
+    "lng": 29.3539,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Yenişehir",
+    "lat": 40.2644,
+    "lng": 29.6531,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Ortaca",
+    "lat": 36.8389,
+    "lng": 28.7644,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Kızılpınar",
+    "lat": 41.2667,
+    "lng": 27.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Gazipaşa",
+    "lat": 36.2728,
+    "lng": 32.3131,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Ilgın",
+    "lat": 38.2792,
+    "lng": 31.9139,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Dilovası",
+    "lat": 40.7797,
+    "lng": 29.535,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Mahmutlar",
+    "lat": 36.4928,
+    "lng": 32.0992,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Mahmutlar",
+    "lat": 36.4928,
+    "lng": 32.0992,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırıkkale"
+  },
+  {
+    "city": "Bitlis",
+    "lat": 38.4,
+    "lng": 42.1083,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bitlis"
+  },
+  {
+    "city": "Safranbolu",
+    "lat": 41.2494,
+    "lng": 32.6833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Karabük"
+  },
+  {
+    "city": "Kandıra",
+    "lat": 41.0722,
+    "lng": 30.1611,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kocaeli"
+  },
+  {
+    "city": "Bozova",
+    "lat": 37.3628,
+    "lng": 38.5256,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Kulu",
+    "lat": 39.0892,
+    "lng": 33.0806,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Malkara",
+    "lat": 40.8933,
+    "lng": 26.9042,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Çiftlikköy",
+    "lat": 40.65,
+    "lng": 29.3333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yalova"
+  },
+  {
+    "city": "Geyve",
+    "lat": 40.5089,
+    "lng": 30.29,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Saray",
+    "lat": 41.4411,
+    "lng": 27.9216,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Cihanbeyli",
+    "lat": 38.6581,
+    "lng": 32.9281,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Göksun",
+    "lat": 38.0211,
+    "lng": 36.4917,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Karapınar",
+    "lat": 37.7147,
+    "lng": 33.5508,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Finike",
+    "lat": 36.3,
+    "lng": 30.15,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Çermik",
+    "lat": 38.1372,
+    "lng": 39.4511,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Kemer",
+    "lat": 36.6,
+    "lng": 30.55,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Arifiye",
+    "lat": 40.7167,
+    "lng": 30.3667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Bulancak",
+    "lat": 40.9333,
+    "lng": 38.2333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Giresun"
+  },
+  {
+    "city": "Çeşme",
+    "lat": 38.3236,
+    "lng": 26.3028,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Bigadiç",
+    "lat": 39.3925,
+    "lng": 28.1311,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Araklı",
+    "lat": 40.9333,
+    "lng": 40.05,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Çine",
+    "lat": 37.6117,
+    "lng": 28.0614,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Beypazarı",
+    "lat": 40.1703,
+    "lng": 31.9211,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Bayburt",
+    "lat": 40.2597,
+    "lng": 40.2278,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bayburt"
+  },
+  {
+    "city": "Dalaman",
+    "lat": 36.7667,
+    "lng": 28.8,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Dikili",
+    "lat": 39.0667,
+    "lng": 26.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Yomra",
+    "lat": 40.9589,
+    "lng": 39.8469,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Sapanca",
+    "lat": 40.6906,
+    "lng": 30.2703,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Bucak",
+    "lat": 37.4592,
+    "lng": 30.5953,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Burdur"
+  },
+  {
+    "city": "Muradiye",
+    "lat": 38.9947,
+    "lng": 43.7681,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Yatağan",
+    "lat": 37.3425,
+    "lng": 28.1394,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Elmadağ",
+    "lat": 39.9208,
+    "lng": 33.2308,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "İznik",
+    "lat": 40.4292,
+    "lng": 29.7211,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Germencik",
+    "lat": 37.8697,
+    "lng": 27.6058,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Başkale",
+    "lat": 38.0475,
+    "lng": 44.015,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Yakacık",
+    "lat": 36.75,
+    "lng": 36.2167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Of",
+    "lat": 40.945,
+    "lng": 40.2644,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Kiraz",
+    "lat": 38.2306,
+    "lng": 28.2044,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Şile",
+    "lat": 41.1764,
+    "lng": 29.6128,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Kula",
+    "lat": 38.5458,
+    "lng": 28.6494,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Kozlu",
+    "lat": 41.4333,
+    "lng": 31.75,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Zonguldak"
+  },
+  {
+    "city": "Hilvan",
+    "lat": 37.5886,
+    "lng": 38.9556,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Bor",
+    "lat": 37.8964,
+    "lng": 34.5628,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Niğde"
+  },
+  {
+    "city": "Tavas",
+    "lat": 37.5728,
+    "lng": 29.0714,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Halfeti",
+    "lat": 37.2289,
+    "lng": 37.9457,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şanlıurfa"
+  },
+  {
+    "city": "Erzin",
+    "lat": 36.9533,
+    "lng": 36.2033,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Nurdağı",
+    "lat": 37.1789,
+    "lng": 36.7397,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gaziantep"
+  },
+  {
+    "city": "Elmalı",
+    "lat": 36.7333,
+    "lng": 29.9,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Akyurt",
+    "lat": 40.1333,
+    "lng": 33.0833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Evren",
+    "lat": 39.0167,
+    "lng": 33.8,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Hıdırbey",
+    "lat": 36.203,
+    "lng": 36.129,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Bayındır",
+    "lat": 38.2192,
+    "lng": 27.6481,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Suluova",
+    "lat": 40.8333,
+    "lng": 35.65,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Amasya"
+  },
+  {
+    "city": "Köyceğiz",
+    "lat": 36.9714,
+    "lng": 28.6889,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Gümüşhane",
+    "lat": 40.4597,
+    "lng": 39.4778,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gümüşhane"
+  },
+  {
+    "city": "Çınarcık",
+    "lat": 40.6333,
+    "lng": 29.1167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yalova"
+  },
+  {
+    "city": "Havza",
+    "lat": 40.9667,
+    "lng": 35.6667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Selçuk",
+    "lat": 37.95,
+    "lng": 27.3667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Güzelbahçe",
+    "lat": 38.3356,
+    "lng": 26.8911,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Susurluk",
+    "lat": 39.9139,
+    "lng": 28.1603,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Doğanşehir",
+    "lat": 38.0958,
+    "lng": 37.8792,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Kırkağaç",
+    "lat": 39.1056,
+    "lng": 27.6733,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Besni",
+    "lat": 37.6942,
+    "lng": 37.8614,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adıyaman"
+  },
+  {
+    "city": "Niksar",
+    "lat": 40.5917,
+    "lng": 36.9517,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tokat"
+  },
+  {
+    "city": "Yayladağı",
+    "lat": 35.9025,
+    "lng": 36.0606,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Demirci",
+    "lat": 39.045,
+    "lng": 28.6581,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Horasan",
+    "lat": 40.0397,
+    "lng": 42.1711,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Mazıdağı",
+    "lat": 37.4792,
+    "lng": 40.4864,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Kurtalan",
+    "lat": 37.9261,
+    "lng": 41.7003,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Siirt"
+  },
+  {
+    "city": "Dicle",
+    "lat": 38.375,
+    "lng": 40.0733,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Görükle",
+    "lat": 40.2333,
+    "lng": 28.8333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Sarıgöl",
+    "lat": 38.2381,
+    "lng": 28.6961,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Yahyalı",
+    "lat": 38.1,
+    "lng": 35.3608,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Hamidiye",
+    "lat": 40.0997,
+    "lng": 26.3967,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Banaz",
+    "lat": 38.7333,
+    "lng": 29.75,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Uşak"
+  },
+  {
+    "city": "Aktuluk",
+    "lat": 39.1064,
+    "lng": 39.5472,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tunceli"
+  },
+  {
+    "city": "Tunceli",
+    "lat": 39.1064,
+    "lng": 39.5472,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tunceli"
+  },
+  {
+    "city": "Foça",
+    "lat": 38.6667,
+    "lng": 26.7667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Belen",
+    "lat": 36.4889,
+    "lng": 36.1944,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Kulp",
+    "lat": 38.6642,
+    "lng": 41.0067,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Honaz",
+    "lat": 37.7578,
+    "lng": 29.2642,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Karaağaç",
+    "lat": 36.5667,
+    "lng": 36.1333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Zile",
+    "lat": 40.3,
+    "lng": 35.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tokat"
+  },
+  {
+    "city": "Şarköy",
+    "lat": 40.6039,
+    "lng": 27.1064,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Bolvadin",
+    "lat": 38.7167,
+    "lng": 31.05,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Afyonkarahisar"
+  },
+  {
+    "city": "Çukurçayır",
+    "lat": 40.9867,
+    "lng": 39.7297,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Oğuzeli",
+    "lat": 36.965,
+    "lng": 37.5092,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gaziantep"
+  },
+  {
+    "city": "Gölbaşı",
+    "lat": 37.7839,
+    "lng": 37.6444,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adıyaman"
+  },
+  {
+    "city": "Dursunbey",
+    "lat": 39.5878,
+    "lng": 28.6275,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Şereflikoçhisar",
+    "lat": 38.9444,
+    "lng": 33.5419,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Araban",
+    "lat": 37.4247,
+    "lng": 37.6928,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gaziantep"
+  },
+  {
+    "city": "Bozdoğan",
+    "lat": 37.6728,
+    "lng": 28.3103,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Hani",
+    "lat": 38.4136,
+    "lng": 40.3925,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Sındırgı",
+    "lat": 39.24,
+    "lng": 28.175,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Ezine",
+    "lat": 39.79,
+    "lng": 26.3325,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Erdek",
+    "lat": 40.3986,
+    "lng": 27.7931,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Gürpınar",
+    "lat": 38.3269,
+    "lng": 43.4133,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Gallipoli",
+    "lat": 40.4139,
+    "lng": 26.6703,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Bostaniçi",
+    "lat": 38.5072,
+    "lng": 43.4356,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "İvrindi",
+    "lat": 39.5833,
+    "lng": 27.4833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Andırın",
+    "lat": 37.5764,
+    "lng": 36.3506,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Kadınhanı",
+    "lat": 38.2397,
+    "lng": 32.2114,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Yahşihan",
+    "lat": 39.8503,
+    "lng": 33.4536,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırıkkale"
+  },
+  {
+    "city": "Çan",
+    "lat": 40.0275,
+    "lng": 27.0475,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Arsin",
+    "lat": 40.95,
+    "lng": 39.9333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Sarayköy",
+    "lat": 37.9264,
+    "lng": 28.9267,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Ferizli",
+    "lat": 40.9333,
+    "lng": 30.4833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Ardeşen",
+    "lat": 41.19,
+    "lng": 40.9831,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Rize"
+  },
+  {
+    "city": "Osmancık",
+    "lat": 40.9667,
+    "lng": 34.8,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çorum"
+  },
+  {
+    "city": "Hayrabolu",
+    "lat": 41.2131,
+    "lng": 27.1,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Pamukova",
+    "lat": 40.5167,
+    "lng": 30.1667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Sungurlu",
+    "lat": 40.161,
+    "lng": 34.377,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çorum"
+  },
+  {
+    "city": "İdil",
+    "lat": 37.341,
+    "lng": 41.894,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şırnak"
+  },
+  {
+    "city": "Çaycuma",
+    "lat": 41.4267,
+    "lng": 32.0758,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Zonguldak"
+  },
+  {
+    "city": "Perşembe",
+    "lat": 41.0656,
+    "lng": 37.7714,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Oltu",
+    "lat": 40.5456,
+    "lng": 41.9958,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Muratlı",
+    "lat": 41.1742,
+    "lng": 27.5086,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Bünyan",
+    "lat": 38.8486,
+    "lng": 35.8592,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Marmara Ereğlisi",
+    "lat": 40.9697,
+    "lng": 27.9553,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Babaeski",
+    "lat": 41.4325,
+    "lng": 27.0931,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırklareli"
+  },
+  {
+    "city": "İncesu",
+    "lat": 38.6222,
+    "lng": 35.1847,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Boyabat",
+    "lat": 41.4653,
+    "lng": 34.7708,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sinop"
+  },
+  {
+    "city": "Tosya",
+    "lat": 41.0172,
+    "lng": 34.0383,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kastamonu"
+  },
+  {
+    "city": "Kınık",
+    "lat": 39.0939,
+    "lng": 27.3767,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Kumru",
+    "lat": 40.8744,
+    "lng": 37.2639,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Köşk",
+    "lat": 37.8533,
+    "lng": 28.0517,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Havran",
+    "lat": 39.5583,
+    "lng": 27.0983,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Gülnar",
+    "lat": 36.3389,
+    "lng": 33.3986,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Akçakoca",
+    "lat": 41.0878,
+    "lng": 31.1244,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Düzce"
+  },
+  {
+    "city": "Akçadağ",
+    "lat": 38.345,
+    "lng": 37.9686,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Kozluk",
+    "lat": 38.1944,
+    "lng": 41.4911,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Batman"
+  },
+  {
+    "city": "Sarayönü",
+    "lat": 38.2661,
+    "lng": 32.4064,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Demre",
+    "lat": 36.2472,
+    "lng": 29.9828,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Ahlat",
+    "lat": 38.7528,
+    "lng": 42.4944,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bitlis"
+  },
+  {
+    "city": "Bulanık",
+    "lat": 39.095,
+    "lng": 42.2667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muş"
+  },
+  {
+    "city": "Korgan",
+    "lat": 40.8247,
+    "lng": 37.3467,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Dargeçit",
+    "lat": 37.544,
+    "lng": 41.72,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Yerköy",
+    "lat": 39.6381,
+    "lng": 34.4672,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yozgat"
+  },
+  {
+    "city": "Vakfıkebir",
+    "lat": 41.0475,
+    "lng": 39.2797,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Harbiye",
+    "lat": 36.145,
+    "lng": 36.1411,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Pasinler",
+    "lat": 39.9797,
+    "lng": 41.6756,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "İmamoğlu",
+    "lat": 37.2589,
+    "lng": 35.6728,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Ondokuzmayıs",
+    "lat": 41.4944,
+    "lng": 36.0789,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Gevaş",
+    "lat": 38.2978,
+    "lng": 43.1056,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Kızılcahamam",
+    "lat": 40.4697,
+    "lng": 32.6506,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Simav",
+    "lat": 39.0833,
+    "lng": 28.9833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kütahya"
+  },
+  {
+    "city": "Bozyazı",
+    "lat": 36.1,
+    "lng": 32.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Espiye",
+    "lat": 40.95,
+    "lng": 38.7333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Giresun"
+  },
+  {
+    "city": "Gediz",
+    "lat": 38.9939,
+    "lng": 29.3914,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kütahya"
+  },
+  {
+    "city": "Buldan",
+    "lat": 38.045,
+    "lng": 28.8306,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Ula",
+    "lat": 37.1036,
+    "lng": 28.4147,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Nallıhan",
+    "lat": 40.1836,
+    "lng": 31.3506,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Gördes",
+    "lat": 38.9328,
+    "lng": 28.2903,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "İpsala",
+    "lat": 40.9167,
+    "lng": 26.3833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Edirne"
+  },
+  {
+    "city": "Kuyucak",
+    "lat": 37.9153,
+    "lng": 28.4592,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Haymana",
+    "lat": 39.4311,
+    "lng": 32.4956,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Gölköy",
+    "lat": 40.6875,
+    "lng": 37.6178,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Sürmene",
+    "lat": 40.9142,
+    "lng": 40.1125,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Artvin",
+    "lat": 41.1833,
+    "lng": 41.8181,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Artvin"
+  },
+  {
+    "city": "Güroymak",
+    "lat": 38.5769,
+    "lng": 42.0211,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bitlis"
+  },
+  {
+    "city": "Karayazı",
+    "lat": 39.7039,
+    "lng": 42.1486,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Bozkır",
+    "lat": 37.1886,
+    "lng": 32.2456,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Kovancılar",
+    "lat": 38.7217,
+    "lng": 39.8672,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Elazığ"
+  },
+  {
+    "city": "Denizciler",
+    "lat": 36.65,
+    "lng": 36.2167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Datça",
+    "lat": 36.7283,
+    "lng": 27.6869,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Savur",
+    "lat": 37.5375,
+    "lng": 40.8892,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Maçka",
+    "lat": 40.8119,
+    "lng": 39.6131,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Hınıs",
+    "lat": 39.3586,
+    "lng": 41.7003,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Alaçam",
+    "lat": 41.61,
+    "lng": 35.595,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Ürgüp",
+    "lat": 38.6314,
+    "lng": 34.9131,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Nevşehir"
+  },
+  {
+    "city": "Darende",
+    "lat": 38.5472,
+    "lng": 37.5111,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Çayeli",
+    "lat": 40.75,
+    "lng": 41.0667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Rize"
+  },
+  {
+    "city": "Kaynarca",
+    "lat": 41.0308,
+    "lng": 30.3075,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Lice",
+    "lat": 38.45,
+    "lng": 40.65,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Hopa",
+    "lat": 41.3903,
+    "lng": 41.4194,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Artvin"
+  },
+  {
+    "city": "Beşikdüzü",
+    "lat": 41.0494,
+    "lng": 39.2353,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Şarkışla",
+    "lat": 39.35,
+    "lng": 36.4,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sivas"
+  },
+  {
+    "city": "Gerede",
+    "lat": 40.8006,
+    "lng": 32.1986,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bolu"
+  },
+  {
+    "city": "Karataş",
+    "lat": 36.5625,
+    "lng": 35.3803,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Selimpaşa",
+    "lat": 41.054,
+    "lng": 28.367,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Pelitli",
+    "lat": 40.9833,
+    "lng": 39.8,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Tekman",
+    "lat": 39.645,
+    "lng": 41.5083,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Yakınca",
+    "lat": 38.3,
+    "lng": 38.25,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Emirdağ",
+    "lat": 39.0167,
+    "lng": 31.15,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Afyonkarahisar"
+  },
+  {
+    "city": "Ardahan",
+    "lat": 41.1111,
+    "lng": 42.7022,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ardahan"
+  },
+  {
+    "city": "Kocaali",
+    "lat": 41.0547,
+    "lng": 30.8503,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Yavuzeli",
+    "lat": 37.3192,
+    "lng": 37.5686,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gaziantep"
+  },
+  {
+    "city": "Kavak",
+    "lat": 41.0736,
+    "lng": 36.0403,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Yalvaç",
+    "lat": 38.2956,
+    "lng": 31.18,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Isparta"
+  },
+  {
+    "city": "Çağlayancerit",
+    "lat": 37.7506,
+    "lng": 37.2931,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Karaçoban",
+    "lat": 39.3508,
+    "lng": 42.1119,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Akdağmadeni",
+    "lat": 39.6658,
+    "lng": 35.8836,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yozgat"
+  },
+  {
+    "city": "Karaisalı",
+    "lat": 37.2611,
+    "lng": 35.06,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Koçarlı",
+    "lat": 37.7608,
+    "lng": 27.7061,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Kepsut",
+    "lat": 39.6889,
+    "lng": 28.1522,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Aşkale",
+    "lat": 39.9211,
+    "lng": 40.6947,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Eğil",
+    "lat": 38.2572,
+    "lng": 40.0847,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Kaman",
+    "lat": 39.3575,
+    "lng": 33.7239,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırşehir"
+  },
+  {
+    "city": "Kelkit",
+    "lat": 40.1286,
+    "lng": 39.4383,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gümüşhane"
+  },
+  {
+    "city": "Akkuş",
+    "lat": 40.7931,
+    "lng": 37.0164,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Pınarbaşı",
+    "lat": 38.722,
+    "lng": 36.391,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Kağızman",
+    "lat": 40.1583,
+    "lng": 43.1342,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kars"
+  },
+  {
+    "city": "Tomarza",
+    "lat": 38.4472,
+    "lng": 35.7992,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Yunak",
+    "lat": 38.8172,
+    "lng": 31.7356,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Aybastı",
+    "lat": 40.6867,
+    "lng": 37.3992,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Alaplı",
+    "lat": 41.1806,
+    "lng": 31.3861,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Zonguldak"
+  },
+  {
+    "city": "Genç",
+    "lat": 38.75,
+    "lng": 40.556,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bingöl"
+  },
+  {
+    "city": "Tirebolu",
+    "lat": 41.0056,
+    "lng": 38.8167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Giresun"
+  },
+  {
+    "city": "Bala",
+    "lat": 39.5539,
+    "lng": 33.1211,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Ortaköy",
+    "lat": 38.7361,
+    "lng": 34.0403,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aksaray"
+  },
+  {
+    "city": "Diyadin",
+    "lat": 39.54,
+    "lng": 43.6772,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ağrı"
+  },
+  {
+    "city": "Sultanhisar",
+    "lat": 37.8897,
+    "lng": 28.1575,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Solhan",
+    "lat": 38.9681,
+    "lng": 41.0536,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bingöl"
+  },
+  {
+    "city": "Sivrihisar",
+    "lat": 39.45,
+    "lng": 31.5378,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Eskişehir"
+  },
+  {
+    "city": "Velimeşe",
+    "lat": 41.25,
+    "lng": 27.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Kilimli",
+    "lat": 41.4833,
+    "lng": 31.8333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Zonguldak"
+  },
+  {
+    "city": "Pozantı",
+    "lat": 37.4278,
+    "lng": 34.8711,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Alaca",
+    "lat": 40.1683,
+    "lng": 34.8425,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çorum"
+  },
+  {
+    "city": "Saray",
+    "lat": 38.6506,
+    "lng": 44.17,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Selendi",
+    "lat": 38.7444,
+    "lng": 28.8678,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Kale",
+    "lat": 37.4392,
+    "lng": 28.8453,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Gerze",
+    "lat": 41.8056,
+    "lng": 35.1981,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sinop"
+  },
+  {
+    "city": "Ayvacık",
+    "lat": 41.0036,
+    "lng": 36.6319,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Malazgirt",
+    "lat": 39.1478,
+    "lng": 42.5442,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muş"
+  },
+  {
+    "city": "Boğazlıyan",
+    "lat": 39.1942,
+    "lng": 35.2472,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yozgat"
+  },
+  {
+    "city": "Görele",
+    "lat": 41.0333,
+    "lng": 39,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Giresun"
+  },
+  {
+    "city": "Orhaneli",
+    "lat": 39.9028,
+    "lng": 28.9875,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Çatak",
+    "lat": 38.0086,
+    "lng": 43.0597,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Sarıkaya",
+    "lat": 39.4936,
+    "lng": 35.3769,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yozgat"
+  },
+  {
+    "city": "Narlıca",
+    "lat": 36.2333,
+    "lng": 36.2167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Şemdinli",
+    "lat": 37.308,
+    "lng": 44.571,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hakkâri"
+  },
+  {
+    "city": "Manyas",
+    "lat": 40.0464,
+    "lng": 27.97,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Konaklı",
+    "lat": 36.5833,
+    "lng": 31.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Çal",
+    "lat": 38.0836,
+    "lng": 29.3989,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Yakacık",
+    "lat": 40.9164,
+    "lng": 29.2222,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Yumurtalık",
+    "lat": 36.7678,
+    "lng": 35.7922,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Karacasu",
+    "lat": 37.7308,
+    "lng": 28.6061,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "İskilip",
+    "lat": 40.7361,
+    "lng": 34.4739,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çorum"
+  },
+  {
+    "city": "Arhavi",
+    "lat": 41.3333,
+    "lng": 41.3,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Artvin"
+  },
+  {
+    "city": "Çameli",
+    "lat": 37.0708,
+    "lng": 29.3453,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Taşköprü",
+    "lat": 41.5097,
+    "lng": 34.2142,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kastamonu"
+  },
+  {
+    "city": "Ulubey",
+    "lat": 40.8761,
+    "lng": 37.7406,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Ahmetli",
+    "lat": 38.5183,
+    "lng": 27.9386,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Gömeç",
+    "lat": 39.3911,
+    "lng": 26.84,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Savaştepe",
+    "lat": 39.3839,
+    "lng": 27.6547,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Eğirdir",
+    "lat": 37.875,
+    "lng": 30.8506,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Isparta"
+  },
+  {
+    "city": "Tufanbeyli",
+    "lat": 38.2647,
+    "lng": 36.2225,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Turgutalp",
+    "lat": 39.1833,
+    "lng": 27.5833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Osmaneli",
+    "lat": 40.35,
+    "lng": 30.0167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bilecik"
+  },
+  {
+    "city": "Gölhisar",
+    "lat": 37.1408,
+    "lng": 29.5075,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Burdur"
+  },
+  {
+    "city": "Bahçe",
+    "lat": 37.2,
+    "lng": 36.5833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Osmaniye"
+  },
+  {
+    "city": "Hazro",
+    "lat": 38.2561,
+    "lng": 40.7831,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Şenkaya",
+    "lat": 40.5619,
+    "lng": 42.3464,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Asarcık",
+    "lat": 41.0314,
+    "lng": 36.2683,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Suşehri",
+    "lat": 40.1658,
+    "lng": 38.0942,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sivas"
+  },
+  {
+    "city": "Aladağ",
+    "lat": 37.5464,
+    "lng": 35.3986,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Davutlar",
+    "lat": 37.7333,
+    "lng": 27.3,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Feke",
+    "lat": 37.815,
+    "lng": 35.9125,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Serinyol",
+    "lat": 36.3667,
+    "lng": 36.2,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Eşme",
+    "lat": 38.4,
+    "lng": 28.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Uşak"
+  },
+  {
+    "city": "Bayramiç",
+    "lat": 39.8128,
+    "lng": 26.61,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Çat",
+    "lat": 39.6111,
+    "lng": 40.9789,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Yeşilhisar",
+    "lat": 38.35,
+    "lng": 35.0867,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Kestel",
+    "lat": 36.5161,
+    "lng": 32.0743,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Kocaköy",
+    "lat": 38.2897,
+    "lng": 40.5014,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Yenice",
+    "lat": 40.0883,
+    "lng": 29.4211,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Sarıkamış",
+    "lat": 40.3381,
+    "lng": 42.5731,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kars"
+  },
+  {
+    "city": "Tortum",
+    "lat": 40.2981,
+    "lng": 41.6325,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Çarşıbaşı",
+    "lat": 41.0833,
+    "lng": 39.3833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Avsallar",
+    "lat": 36.5833,
+    "lng": 31.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Gölmarmara",
+    "lat": 38.7167,
+    "lng": 27.9167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Taşucu",
+    "lat": 36.3333,
+    "lng": 33.8833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Hüyük",
+    "lat": 37.9519,
+    "lng": 31.5958,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Vize",
+    "lat": 41.5736,
+    "lng": 27.7653,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırklareli"
+  },
+  {
+    "city": "Adilcevaz",
+    "lat": 38.8058,
+    "lng": 42.7469,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bitlis"
+  },
+  {
+    "city": "Şuhut",
+    "lat": 38.5333,
+    "lng": 30.55,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Afyonkarahisar"
+  },
+  {
+    "city": "Özdere",
+    "lat": 38.0175,
+    "lng": 27.1283,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Lapseki",
+    "lat": 40.3439,
+    "lng": 26.6836,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Avanos",
+    "lat": 38.715,
+    "lng": 34.8467,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Nevşehir"
+  },
+  {
+    "city": "Çifteler",
+    "lat": 39.3831,
+    "lng": 31.0392,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Eskişehir"
+  },
+  {
+    "city": "Doğanhisar",
+    "lat": 38.1447,
+    "lng": 31.6781,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Karakoçan",
+    "lat": 38.95,
+    "lng": 40.0333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Elazığ"
+  },
+  {
+    "city": "Söğütlü",
+    "lat": 40.9,
+    "lng": 30.4833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "İspir",
+    "lat": 40.4836,
+    "lng": 40.9953,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Çay",
+    "lat": 38.5833,
+    "lng": 31.0333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Afyonkarahisar"
+  },
+  {
+    "city": "Gümüşhacıköy",
+    "lat": 40.8667,
+    "lng": 35.2167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Amasya"
+  },
+  {
+    "city": "Serinhisar",
+    "lat": 37.5806,
+    "lng": 29.2697,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Altınekin",
+    "lat": 38.3078,
+    "lng": 32.8686,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Köprüköy",
+    "lat": 39.9756,
+    "lng": 41.8711,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Kargıpınar",
+    "lat": 36.6667,
+    "lng": 34.4167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Ömerli",
+    "lat": 37.4025,
+    "lng": 40.9561,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Saimbeyli",
+    "lat": 37.9833,
+    "lng": 36.0833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Adana"
+  },
+  {
+    "city": "Yeşilli",
+    "lat": 37.3406,
+    "lng": 40.8258,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Söğüt",
+    "lat": 40.0186,
+    "lng": 30.1814,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bilecik"
+  },
+  {
+    "city": "Bahçesaray",
+    "lat": 38.1286,
+    "lng": 42.8075,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Van"
+  },
+  {
+    "city": "Tonya",
+    "lat": 40.8856,
+    "lng": 39.2922,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Sarıoğlan",
+    "lat": 39.0769,
+    "lng": 35.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Mucur",
+    "lat": 39.0636,
+    "lng": 34.3783,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırşehir"
+  },
+  {
+    "city": "Karapürçek",
+    "lat": 40.6425,
+    "lng": 30.5386,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sakarya"
+  },
+  {
+    "city": "Kumlu",
+    "lat": 36.3728,
+    "lng": 36.4528,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Hanımçiftliği",
+    "lat": 38.3833,
+    "lng": 38.3333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Düzköy",
+    "lat": 40.8742,
+    "lng": 39.4256,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Ayancık",
+    "lat": 41.95,
+    "lng": 34.5833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sinop"
+  },
+  {
+    "city": "İkizce",
+    "lat": 41.0531,
+    "lng": 37.0769,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Ortaklar",
+    "lat": 37.8833,
+    "lng": 27.5,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Mesudiye",
+    "lat": 40.4625,
+    "lng": 37.7725,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Derecik",
+    "lat": 37.083,
+    "lng": 44.311,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hakkâri"
+  },
+  {
+    "city": "Çaykara",
+    "lat": 40.7475,
+    "lng": 40.2419,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Hasköy",
+    "lat": 38.6822,
+    "lng": 41.6894,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muş"
+  },
+  {
+    "city": "Çatalpınar",
+    "lat": 40.8789,
+    "lng": 37.4531,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Buharkent",
+    "lat": 37.9617,
+    "lng": 28.7422,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Ayaş",
+    "lat": 40.0167,
+    "lng": 32.3333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Meriç",
+    "lat": 41.1833,
+    "lng": 26.4167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Edirne"
+  },
+  {
+    "city": "Kalecik",
+    "lat": 40.0972,
+    "lng": 33.4083,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  },
+  {
+    "city": "Köprübaşı",
+    "lat": 38.7497,
+    "lng": 28.4047,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Manisa"
+  },
+  {
+    "city": "Sason",
+    "lat": 38.3803,
+    "lng": 41.3953,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Batman"
+  },
+  {
+    "city": "Gürgentepe",
+    "lat": 40.7883,
+    "lng": 37.6017,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Seyitgazi",
+    "lat": 39.4456,
+    "lng": 30.6939,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Eskişehir"
+  },
+  {
+    "city": "Pütürge",
+    "lat": 38.1967,
+    "lng": 38.8697,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Gülşehir",
+    "lat": 38.7464,
+    "lng": 34.6206,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Nevşehir"
+  },
+  {
+    "city": "Hacılar",
+    "lat": 38.6497,
+    "lng": 35.4503,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Balya",
+    "lat": 39.75,
+    "lng": 27.5833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Balıkesir"
+  },
+  {
+    "city": "Hizan",
+    "lat": 38.2256,
+    "lng": 42.4269,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bitlis"
+  },
+  {
+    "city": "Bozkurt",
+    "lat": 37.8167,
+    "lng": 29.6167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Acarlar",
+    "lat": 37.8244,
+    "lng": 27.7467,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Narman",
+    "lat": 40.3472,
+    "lng": 41.8683,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Erzurum"
+  },
+  {
+    "city": "Nurhak",
+    "lat": 37.9658,
+    "lng": 37.4272,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Karaburun",
+    "lat": 38.6333,
+    "lng": 26.5167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Tömük",
+    "lat": 36.6667,
+    "lng": 34.3833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Uludere",
+    "lat": 37.446,
+    "lng": 42.852,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şırnak"
+  },
+  {
+    "city": "Beydağ",
+    "lat": 38.0833,
+    "lng": 28.2333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Yazıhan",
+    "lat": 38.5969,
+    "lng": 38.1878,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Umurlu",
+    "lat": 37.85,
+    "lng": 27.9667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Çaybaşı",
+    "lat": 41.0175,
+    "lng": 37.0983,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Yenipazar",
+    "lat": 37.8269,
+    "lng": 28.1975,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Yeniçiftlik",
+    "lat": 41.0167,
+    "lng": 27.85,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tekirdağ"
+  },
+  {
+    "city": "Zara",
+    "lat": 39.895,
+    "lng": 37.7531,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sivas"
+  },
+  {
+    "city": "Ermenek",
+    "lat": 36.6389,
+    "lng": 32.8925,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Karaman"
+  },
+  {
+    "city": "Şiran",
+    "lat": 40.1894,
+    "lng": 39.1267,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gümüşhane"
+  },
+  {
+    "city": "Aydıncık",
+    "lat": 36.1417,
+    "lng": 33.3178,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mersin"
+  },
+  {
+    "city": "Emet",
+    "lat": 39.3333,
+    "lng": 29.2667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kütahya"
+  },
+  {
+    "city": "Toprakkale",
+    "lat": 37.0669,
+    "lng": 36.1464,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Osmaniye"
+  },
+  {
+    "city": "Borçka",
+    "lat": 41.3636,
+    "lng": 41.6792,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Artvin"
+  },
+  {
+    "city": "Beldibi",
+    "lat": 36.8667,
+    "lng": 28.2667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Taşova",
+    "lat": 40.75,
+    "lng": 36.3167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Amasya"
+  },
+  {
+    "city": "Kuzuculu",
+    "lat": 36.8833,
+    "lng": 36.2333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Beşiri",
+    "lat": 37.921,
+    "lng": 41.292,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Batman"
+  },
+  {
+    "city": "Cide",
+    "lat": 41.8922,
+    "lng": 33.0044,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kastamonu"
+  },
+  {
+    "city": "Side",
+    "lat": 36.7667,
+    "lng": 31.3889,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Hadim",
+    "lat": 36.9883,
+    "lng": 32.4569,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Sultanhanı",
+    "lat": 38.25,
+    "lng": 33.55,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aksaray"
+  },
+  {
+    "city": "Keles",
+    "lat": 39.9136,
+    "lng": 29.2294,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Varto",
+    "lat": 39.1731,
+    "lng": 41.4558,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muş"
+  },
+  {
+    "city": "Derinkuyu",
+    "lat": 38.3736,
+    "lng": 34.7347,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Nevşehir"
+  },
+  {
+    "city": "Kavaklıdere",
+    "lat": 37.4469,
+    "lng": 28.3633,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Muğla"
+  },
+  {
+    "city": "Cumayeri",
+    "lat": 40.8736,
+    "lng": 30.9508,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Düzce"
+  },
+  {
+    "city": "Fındıklı",
+    "lat": 41.1333,
+    "lng": 41.0167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Rize"
+  },
+  {
+    "city": "Armutlu",
+    "lat": 40.5167,
+    "lng": 28.8333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yalova"
+  },
+  {
+    "city": "Divriği",
+    "lat": 39.3667,
+    "lng": 38.1167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sivas"
+  },
+  {
+    "city": "Ilıcaköy",
+    "lat": 36.8219,
+    "lng": 31.3672,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Çüngüş",
+    "lat": 38.2128,
+    "lng": 39.2869,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Diyarbakır"
+  },
+  {
+    "city": "Şebin Karahisar",
+    "lat": 40.2886,
+    "lng": 38.4233,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Giresun"
+  },
+  {
+    "city": "Gürün",
+    "lat": 38.7225,
+    "lng": 37.2775,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sivas"
+  },
+  {
+    "city": "Küçükkuyu",
+    "lat": 39.55,
+    "lng": 26.6167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Küçük Dalyan",
+    "lat": 36.2167,
+    "lng": 36.1667,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "İnebolu",
+    "lat": 41.9747,
+    "lng": 33.7608,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kastamonu"
+  },
+  {
+    "city": "Karpuzlu",
+    "lat": 37.5592,
+    "lng": 27.8344,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Aydın"
+  },
+  {
+    "city": "Gölyaka",
+    "lat": 40.7769,
+    "lng": 30.9958,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Düzce"
+  },
+  {
+    "city": "Akseki",
+    "lat": 37.0486,
+    "lng": 31.79,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Gökçe",
+    "lat": 37.207,
+    "lng": 40.697,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Yeşilköy",
+    "lat": 36.8667,
+    "lng": 36.2,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Şalpazarı",
+    "lat": 40.9422,
+    "lng": 39.1942,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Trabzon"
+  },
+  {
+    "city": "Alaçatı",
+    "lat": 38.2814,
+    "lng": 26.3742,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İzmir"
+  },
+  {
+    "city": "Ortaköy",
+    "lat": 37.222,
+    "lng": 40.785,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Mardin"
+  },
+  {
+    "city": "Ekinözü",
+    "lat": 38.0617,
+    "lng": 37.1928,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kahramanmaraş"
+  },
+  {
+    "city": "Çukurca",
+    "lat": 37.2469,
+    "lng": 43.6117,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hakkâri"
+  },
+  {
+    "city": "Akbez",
+    "lat": 36.85,
+    "lng": 36.5167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Çanta",
+    "lat": 41.0806,
+    "lng": 28.0819,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Gemerek",
+    "lat": 39.1819,
+    "lng": 36.0681,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sivas"
+  },
+  {
+    "city": "Eleşkirt",
+    "lat": 39.7981,
+    "lng": 42.6744,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ağrı"
+  },
+  {
+    "city": "Kaynaşlı",
+    "lat": 40.7667,
+    "lng": 31.3167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Düzce"
+  },
+  {
+    "city": "Şarkîkaraağaç",
+    "lat": 38.0803,
+    "lng": 31.3658,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Isparta"
+  },
+  {
+    "city": "Kabataş",
+    "lat": 40.75,
+    "lng": 37.45,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ordu"
+  },
+  {
+    "city": "Erenler",
+    "lat": 38.8197,
+    "lng": 30.5406,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Afyonkarahisar"
+  },
+  {
+    "city": "Alpu",
+    "lat": 39.7667,
+    "lng": 30.95,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Eskişehir"
+  },
+  {
+    "city": "Arapgir",
+    "lat": 39.0333,
+    "lng": 38.4833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Malatya"
+  },
+  {
+    "city": "Çilimli",
+    "lat": 40.9,
+    "lng": 31.05,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Düzce"
+  },
+  {
+    "city": "Kumçatı",
+    "lat": 37.471,
+    "lng": 42.317,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Şırnak"
+  },
+  {
+    "city": "Reşadiye",
+    "lat": 40.3914,
+    "lng": 37.3383,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Tokat"
+  },
+  {
+    "city": "Gökçeada",
+    "lat": 40.1608,
+    "lng": 25.8444,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Ayvacık",
+    "lat": 39.6011,
+    "lng": 26.4047,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çanakkale"
+  },
+  {
+    "city": "Kadriye",
+    "lat": 36.85,
+    "lng": 31.05,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Çerkeş",
+    "lat": 40.8139,
+    "lng": 32.8908,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çankırı"
+  },
+  {
+    "city": "Tuzluca",
+    "lat": 40.0494,
+    "lng": 43.6608,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Iğdır"
+  },
+  {
+    "city": "Yazıkonak",
+    "lat": 38.6167,
+    "lng": 39.3,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Elazığ"
+  },
+  {
+    "city": "Palu",
+    "lat": 38.7039,
+    "lng": 39.9511,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Elazığ"
+  },
+  {
+    "city": "Kadıköy",
+    "lat": 40.6167,
+    "lng": 29.2333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yalova"
+  },
+  {
+    "city": "Çekerek",
+    "lat": 40.0731,
+    "lng": 35.4947,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yozgat"
+  },
+  {
+    "city": "Güney",
+    "lat": 38.1544,
+    "lng": 29.0678,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Denizli"
+  },
+  {
+    "city": "Çeltik",
+    "lat": 39.0244,
+    "lng": 31.7906,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Gümüşova",
+    "lat": 40.85,
+    "lng": 30.9333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Düzce"
+  },
+  {
+    "city": "Karkamış",
+    "lat": 36.8339,
+    "lng": 37.9969,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Gaziantep"
+  },
+  {
+    "city": "Sarız",
+    "lat": 38.4792,
+    "lng": 36.5006,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kayseri"
+  },
+  {
+    "city": "Güneysınır",
+    "lat": 37.2981,
+    "lng": 32.7211,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Konya"
+  },
+  {
+    "city": "Keşap",
+    "lat": 40.9167,
+    "lng": 38.5167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Giresun"
+  },
+  {
+    "city": "Çobanlar",
+    "lat": 38.7,
+    "lng": 30.7833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Afyonkarahisar"
+  },
+  {
+    "city": "Keskin",
+    "lat": 39.6731,
+    "lng": 33.6136,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Kırıkkale"
+  },
+  {
+    "city": "Belek",
+    "lat": 36.85,
+    "lng": 31.05,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Antalya"
+  },
+  {
+    "city": "Karayılan",
+    "lat": 36.7167,
+    "lng": 36.2333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Altınova",
+    "lat": 40.6975,
+    "lng": 29.5114,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yalova"
+  },
+  {
+    "city": "Yenice",
+    "lat": 41.2,
+    "lng": 32.3292,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Karabük"
+  },
+  {
+    "city": "Karlıova",
+    "lat": 39.2992,
+    "lng": 41.0142,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bingöl"
+  },
+  {
+    "city": "Kangal",
+    "lat": 39.2367,
+    "lng": 37.3886,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Sivas"
+  },
+  {
+    "city": "Büyükorhan",
+    "lat": 39.75,
+    "lng": 28.9167,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Bursa"
+  },
+  {
+    "city": "Eruh",
+    "lat": 37.7497,
+    "lng": 42.1797,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Siirt"
+  },
+  {
+    "city": "Şabanözü",
+    "lat": 40.4825,
+    "lng": 33.2836,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Çankırı"
+  },
+  {
+    "city": "Şefaatlı",
+    "lat": 39.5017,
+    "lng": 34.7522,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Yozgat"
+  },
+  {
+    "city": "Aktepe",
+    "lat": 36.7,
+    "lng": 36.4833,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Hatay"
+  },
+  {
+    "city": "Güneysu",
+    "lat": 40.9781,
+    "lng": 40.6136,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Rize"
+  },
+  {
+    "city": "Havsa",
+    "lat": 41.5492,
+    "lng": 26.8217,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Edirne"
+  },
+  {
+    "city": "Yakakent",
+    "lat": 41.6222,
+    "lng": 35.5314,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Samsun"
+  },
+  {
+    "city": "Gökçebey",
+    "lat": 41.3081,
+    "lng": 32.1417,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Zonguldak"
+  },
+  {
+    "city": "Adalar",
+    "lat": 40.8578,
+    "lng": 29.12,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "İstanbul"
+  },
+  {
+    "city": "Kızılcaşar",
+    "lat": 39.8167,
+    "lng": 32.7333,
+    "country": "Turkey",
+    "iso2": "TR",
+    "name": "Ankara"
+  }
+]

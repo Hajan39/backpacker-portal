@@ -1,0 +1,898 @@
+[
+  {
+    "city": "Dushanbe",
+    "lat": 38.5367,
+    "lng": 68.78,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Dushanbe"
+  },
+  {
+    "city": "Khŭjand",
+    "lat": 40.2833,
+    "lng": 69.6333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Vahdat",
+    "lat": 38.5531,
+    "lng": 69.0206,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Hisor",
+    "lat": 38.5264,
+    "lng": 68.5381,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Panjakent",
+    "lat": 39.5,
+    "lng": 67.6167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Tursunzoda",
+    "lat": 38.5108,
+    "lng": 68.2303,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Isfara",
+    "lat": 40.1167,
+    "lng": 70.6333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Istaravshan",
+    "lat": 39.9108,
+    "lng": 69.0064,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Konibodom",
+    "lat": 40.2833,
+    "lng": 70.4167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Kŭlob",
+    "lat": 37.9092,
+    "lng": 69.7819,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Bokhtar",
+    "lat": 37.8364,
+    "lng": 68.7803,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Norak",
+    "lat": 38.3833,
+    "lng": 69.3167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Ghŭlakandoz",
+    "lat": 40.1617,
+    "lng": 69.4678,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Zargar",
+    "lat": 37.8,
+    "lng": 68.65,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Levakant",
+    "lat": 37.8667,
+    "lng": 68.9167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Chimteppa",
+    "lat": 38.4667,
+    "lng": 68.7333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Roghun",
+    "lat": 38.6978,
+    "lng": 69.7522,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Isfisor",
+    "lat": 40.2433,
+    "lng": 69.7447,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Sarikishty",
+    "lat": 38.4667,
+    "lng": 68.7,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Navgilem",
+    "lat": 40.1333,
+    "lng": 70.65,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Qaratog",
+    "lat": 38.55,
+    "lng": 68.2833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Obburdon",
+    "lat": 40.4278,
+    "lng": 69.3047,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Chorkŭh",
+    "lat": 39.9739,
+    "lng": 70.5822,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Yovon",
+    "lat": 38.3167,
+    "lng": 69.05,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Simiganj",
+    "lat": 38.6525,
+    "lng": 69.0064,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Rokhaty",
+    "lat": 38.6,
+    "lng": 68.9333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Chorbog",
+    "lat": 38.6667,
+    "lng": 68.7667,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Danghara",
+    "lat": 38.0983,
+    "lng": 69.3467,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Khorugh",
+    "lat": 37.4833,
+    "lng": 71.55,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Kŭhistoni Badakhshon"
+  },
+  {
+    "city": "Dahana",
+    "lat": 38.0583,
+    "lng": 69.8667,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Pongoz",
+    "lat": 40.75,
+    "lng": 70.25,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Bakhor",
+    "lat": 38.55,
+    "lng": 68.9833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Muchun",
+    "lat": 39.8833,
+    "lng": 69.1833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Navabad",
+    "lat": 38.5667,
+    "lng": 68.5167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Jilikŭl",
+    "lat": 37.4928,
+    "lng": 68.5286,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Farkhor",
+    "lat": 37.5,
+    "lng": 69.4,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Somoniyon",
+    "lat": 38.4422,
+    "lng": 68.7769,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Hulbuk",
+    "lat": 37.805,
+    "lng": 69.6464,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Firuzoba",
+    "lat": 40.3,
+    "lng": 70.4,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Dalyoni Bolo",
+    "lat": 39.7422,
+    "lng": 68.9944,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Moskva",
+    "lat": 37.6567,
+    "lng": 69.6292,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Shahriston",
+    "lat": 39.7667,
+    "lng": 68.8167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Kulkent",
+    "lat": 40.15,
+    "lng": 70.7,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Mehnatobod",
+    "lat": 37.7167,
+    "lng": 69.55,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Lohutí",
+    "lat": 40.25,
+    "lng": 70.1333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Qal’acha",
+    "lat": 40.1333,
+    "lng": 69.6833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Naryn",
+    "lat": 38.2,
+    "lng": 68.9,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Almasi",
+    "lat": 38.6833,
+    "lng": 68.6,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Oshoba",
+    "lat": 40.7347,
+    "lng": 70.4417,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Paldorak",
+    "lat": 40.4833,
+    "lng": 69.3,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Ghafurov",
+    "lat": 40.22,
+    "lng": 69.73,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Ėsanboy",
+    "lat": 38.0833,
+    "lng": 68.3833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Durbat",
+    "lat": 38.5333,
+    "lng": 68.6333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Lohur",
+    "lat": 38.3833,
+    "lng": 68.7,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Poshkent",
+    "lat": 39.8833,
+    "lng": 69.0333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Mogiyon",
+    "lat": 39.25,
+    "lng": 67.65,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Dashtigulho",
+    "lat": 37.7,
+    "lng": 69.5,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Kosatarosh",
+    "lat": 39.4,
+    "lng": 67.75,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Abdurahmoni Jomí",
+    "lat": 37.9458,
+    "lng": 68.8117,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Dŭstí",
+    "lat": 37.3486,
+    "lng": 68.6733,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Chubek",
+    "lat": 37.6167,
+    "lng": 69.7,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Navraftor",
+    "lat": 37.7333,
+    "lng": 68.7667,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Patar",
+    "lat": 40.3333,
+    "lng": 70.45,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Gazantarak",
+    "lat": 39.9667,
+    "lng": 69.1333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Mujikharf",
+    "lat": 38.85,
+    "lng": 69.8833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Shahritus",
+    "lat": 37.2667,
+    "lng": 68.1333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Ghonchí",
+    "lat": 39.9589,
+    "lng": 69.1369,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Sujina",
+    "lat": 39.4833,
+    "lng": 67.7167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Chorbogh",
+    "lat": 39.8667,
+    "lng": 69.0833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Mastchoh",
+    "lat": 40.3667,
+    "lng": 69.3333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Sultonobod",
+    "lat": 38.45,
+    "lng": 68.95,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Chilgazí",
+    "lat": 40.15,
+    "lng": 70.7333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Adrasmon",
+    "lat": 40.6486,
+    "lng": 69.9856,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Bŭston",
+    "lat": 40.5217,
+    "lng": 69.3308,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Romit",
+    "lat": 38.7167,
+    "lng": 69.3167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Seshambe",
+    "lat": 38.5333,
+    "lng": 68.25,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Vakhsh",
+    "lat": 37.7108,
+    "lng": 68.8311,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Ayní",
+    "lat": 39.3975,
+    "lng": 68.5406,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Dehmoí",
+    "lat": 40.2167,
+    "lng": 69.5167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Mŭ’minobod",
+    "lat": 38.1083,
+    "lng": 70.0292,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Ayni",
+    "lat": 38.6667,
+    "lng": 68.8167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Qiblaí",
+    "lat": 38.6167,
+    "lng": 68.8333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Amondara",
+    "lat": 39.5178,
+    "lng": 67.8131,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Pushing",
+    "lat": 38.1833,
+    "lng": 69.4333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Rabot",
+    "lat": 38.6167,
+    "lng": 68.1833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Sebiston",
+    "lat": 38.25,
+    "lng": 69.2833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Sangtŭda",
+    "lat": 38.0333,
+    "lng": 69.0833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Panj",
+    "lat": 37.2353,
+    "lng": 69.0972,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Gulshan",
+    "lat": 37.5833,
+    "lng": 69.4333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Mehnatobod",
+    "lat": 40.2,
+    "lng": 68.95,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Dehqonobod",
+    "lat": 37.6333,
+    "lng": 69.45,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Obikiik",
+    "lat": 38.1586,
+    "lng": 68.6722,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Khonobod",
+    "lat": 40.2,
+    "lng": 70.6,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Kalaidasht",
+    "lat": 38.6333,
+    "lng": 69.5,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Varzobkala",
+    "lat": 38.7667,
+    "lng": 68.8167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Vanj",
+    "lat": 38.3731,
+    "lng": 71.4553,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Kŭhistoni Badakhshon"
+  },
+  {
+    "city": "Shahrinav",
+    "lat": 38.5667,
+    "lng": 68.3333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Shing",
+    "lat": 39.2833,
+    "lng": 67.8,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Shŭrobod",
+    "lat": 37.8403,
+    "lng": 70.0419,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Khovaling",
+    "lat": 38.3386,
+    "lng": 69.9728,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Khatlon"
+  },
+  {
+    "city": "Khurmi",
+    "lat": 39.5167,
+    "lng": 67.5833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Kalanak",
+    "lat": 39.0833,
+    "lng": 70.5,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Fayzobod",
+    "lat": 38.55,
+    "lng": 69.3167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Nijoní",
+    "lat": 39.9667,
+    "lng": 68.9167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Navabad",
+    "lat": 38.5278,
+    "lng": 68.675,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Chavkandak",
+    "lat": 39.9,
+    "lng": 68.9333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Rasht",
+    "lat": 39.0167,
+    "lng": 70.3833,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Pakhtaobod",
+    "lat": 38.4667,
+    "lng": 68.1333,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Nohiyahoi Tobei Jumhurí"
+  },
+  {
+    "city": "Langar",
+    "lat": 39.45,
+    "lng": 69.55,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Rarz",
+    "lat": 39.3803,
+    "lng": 68.7442,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  },
+  {
+    "city": "Buved",
+    "lat": 37.5833,
+    "lng": 71.5167,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Kŭhistoni Badakhshon"
+  },
+  {
+    "city": "Farob",
+    "lat": 39.2408,
+    "lng": 67.47,
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "name": "Sughd"
+  }
+]

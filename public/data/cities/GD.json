@@ -1,0 +1,18 @@
+[
+  {
+    "city": "Saint George’s",
+    "lat": 12.05,
+    "lng": -61.75,
+    "country": "Grenada",
+    "iso2": "GD",
+    "name": "Saint George"
+  },
+  {
+    "city": "Saint David’s",
+    "lat": 12.0444,
+    "lng": -61.6806,
+    "country": "Grenada",
+    "iso2": "GD",
+    "name": "Saint David"
+  }
+]

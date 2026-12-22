@@ -1,0 +1,1482 @@
+[
+  {
+    "city": "Athens",
+    "lat": 37.9842,
+    "lng": 23.7281,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Thessaloníki",
+    "lat": 40.6403,
+    "lng": 22.9356,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Piraeus",
+    "lat": 37.943,
+    "lng": 23.6469,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Týrnavos",
+    "lat": 39.7333,
+    "lng": 22.2833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Irákleio",
+    "lat": 35.3403,
+    "lng": 25.1344,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Pátra",
+    "lat": 38.25,
+    "lng": 21.7333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Peristéri",
+    "lat": 38.0167,
+    "lng": 23.6833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Lárisa",
+    "lat": 39.6417,
+    "lng": 22.4167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Acharnés",
+    "lat": 38.0833,
+    "lng": 23.7333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kallithéa",
+    "lat": 37.95,
+    "lng": 23.7,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kalamariá",
+    "lat": 40.5833,
+    "lng": 22.95,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Glyfáda",
+    "lat": 37.8667,
+    "lng": 23.75,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Níkaia",
+    "lat": 37.9667,
+    "lng": 23.6333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Vólos",
+    "lat": 39.3667,
+    "lng": 22.9333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Ílion",
+    "lat": 38.0333,
+    "lng": 23.7,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Évosmos",
+    "lat": 40.6689,
+    "lng": 22.9083,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Chalándri",
+    "lat": 38.0167,
+    "lng": 23.8,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Ilioúpoli",
+    "lat": 37.9333,
+    "lng": 23.75,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Keratsíni",
+    "lat": 37.9667,
+    "lng": 23.6167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Néa Smýrni",
+    "lat": 37.95,
+    "lng": 23.7167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Maroúsi",
+    "lat": 38.05,
+    "lng": 23.8,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Ágios Dimítrios",
+    "lat": 37.9333,
+    "lng": 23.7333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Zográfos",
+    "lat": 37.9783,
+    "lng": 23.7717,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kavála",
+    "lat": 40.9333,
+    "lng": 24.4,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Aigáleo",
+    "lat": 37.992,
+    "lng": 23.678,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Ioánnina",
+    "lat": 39.6636,
+    "lng": 20.8522,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Ípeiros"
+  },
+  {
+    "city": "Palaió Fáliro",
+    "lat": 37.9333,
+    "lng": 23.7,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Néa Ionía",
+    "lat": 38.0333,
+    "lng": 23.75,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Agía Paraskeví",
+    "lat": 38.0117,
+    "lng": 23.82,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Tríkala",
+    "lat": 39.55,
+    "lng": 21.7667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Korydallós",
+    "lat": 37.9833,
+    "lng": 23.65,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Petroúpoli",
+    "lat": 38.0333,
+    "lng": 23.6833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Pallíni",
+    "lat": 38,
+    "lng": 23.8833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kateríni",
+    "lat": 40.2667,
+    "lng": 22.5,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Výronas",
+    "lat": 37.9617,
+    "lng": 23.7533,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Chalkída",
+    "lat": 38.4625,
+    "lng": 23.595,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Stereá Elláda"
+  },
+  {
+    "city": "Xánthi",
+    "lat": 41.1333,
+    "lng": 24.8833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Sérres",
+    "lat": 41.0833,
+    "lng": 23.55,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Galátsi",
+    "lat": 38.0167,
+    "lng": 23.75,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Ródos",
+    "lat": 36.4412,
+    "lng": 28.2225,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Nótio Aigaío"
+  },
+  {
+    "city": "Kardítsa",
+    "lat": 39.3667,
+    "lng": 21.9167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Thérmi",
+    "lat": 40.55,
+    "lng": 23.0167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Chaniá",
+    "lat": 35.5167,
+    "lng": 24.0167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Agrínio",
+    "lat": 38.6167,
+    "lng": 21.4,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Irákleio",
+    "lat": 38.05,
+    "lng": 23.7667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Lamía",
+    "lat": 38.9,
+    "lng": 22.4333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Stereá Elláda"
+  },
+  {
+    "city": "Kifisiá",
+    "lat": 38.0833,
+    "lng": 23.8167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Chaïdári",
+    "lat": 38.0167,
+    "lng": 23.65,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Stavroúpoli",
+    "lat": 40.6667,
+    "lng": 22.9333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Pýrgos",
+    "lat": 37.6667,
+    "lng": 21.4333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Dráma",
+    "lat": 41.15,
+    "lng": 24.1467,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Vergína",
+    "lat": 40.5203,
+    "lng": 22.2019,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Véroia",
+    "lat": 40.5167,
+    "lng": 22.2,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Álimos",
+    "lat": 37.9167,
+    "lng": 23.7167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Zákynthos",
+    "lat": 37.8,
+    "lng": 20.75,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Ionía Nísia"
+  },
+  {
+    "city": "Oraiókastro",
+    "lat": 40.7333,
+    "lng": 22.9167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Alexandroúpoli",
+    "lat": 40.85,
+    "lng": 25.8667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Komotiní",
+    "lat": 41.1219,
+    "lng": 25.4042,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Kalamáta",
+    "lat": 37.0378,
+    "lng": 22.1111,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Lagkadás",
+    "lat": 40.75,
+    "lng": 23.0667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Pylaía",
+    "lat": 40.6,
+    "lng": 22.9833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Ampelókipoi",
+    "lat": 40.65,
+    "lng": 22.9167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Sykiés",
+    "lat": 40.65,
+    "lng": 22.95,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Áno Liósia",
+    "lat": 38.0833,
+    "lng": 23.7,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kozáni",
+    "lat": 40.3,
+    "lng": 21.7833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Makedonía"
+  },
+  {
+    "city": "Argyroúpoli",
+    "lat": 37.9,
+    "lng": 23.75,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Vrilíssia",
+    "lat": 38.0333,
+    "lng": 23.8333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Ágioi Anárgyroi",
+    "lat": 38.0267,
+    "lng": 23.7183,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Ptolemaḯda",
+    "lat": 40.5167,
+    "lng": 21.6833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Makedonía"
+  },
+  {
+    "city": "Orestiáda",
+    "lat": 41.5,
+    "lng": 26.5333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Voúla",
+    "lat": 37.85,
+    "lng": 23.75,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Asprópyrgos",
+    "lat": 38.0667,
+    "lng": 23.5833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Marathónas",
+    "lat": 38.15,
+    "lng": 23.95,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Cholargós",
+    "lat": 38,
+    "lng": 23.8,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kórinthos",
+    "lat": 37.9386,
+    "lng": 22.9272,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Giannitsá",
+    "lat": 40.7833,
+    "lng": 22.4,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Trípoli",
+    "lat": 37.5167,
+    "lng": 22.3833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Salamína",
+    "lat": 37.9667,
+    "lng": 23.5,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Metamórfosi",
+    "lat": 38.05,
+    "lng": 23.75,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Gérakas",
+    "lat": 38.0333,
+    "lng": 23.85,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Livadeiá",
+    "lat": 38.4333,
+    "lng": 22.8667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Stereá Elláda"
+  },
+  {
+    "city": "Kamateró",
+    "lat": 38.0597,
+    "lng": 23.712,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Paianía",
+    "lat": 37.95,
+    "lng": 23.85,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Chíos",
+    "lat": 38.3725,
+    "lng": 26.1375,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Vóreio Aigaío"
+  },
+  {
+    "city": "Agía Varvára",
+    "lat": 38,
+    "lng": 23.65,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Amaliáda",
+    "lat": 37.8,
+    "lng": 21.35,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Kaisarianí",
+    "lat": 37.9683,
+    "lng": 23.7583,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Mytilíni",
+    "lat": 39.1,
+    "lng": 26.55,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Vóreio Aigaío"
+  },
+  {
+    "city": "Pérama",
+    "lat": 37.9667,
+    "lng": 23.5667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Elassóna",
+    "lat": 39.8833,
+    "lng": 22.1833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Moscháto",
+    "lat": 37.95,
+    "lng": 23.6667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Néa Filadélfeia",
+    "lat": 38.0367,
+    "lng": 23.7367,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Elefsína",
+    "lat": 38.0333,
+    "lng": 23.5333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Réthymno",
+    "lat": 35.3689,
+    "lng": 24.4739,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Melíssia",
+    "lat": 38.05,
+    "lng": 23.8333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Argostóli",
+    "lat": 38.1733,
+    "lng": 20.4908,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Ionía Nísia"
+  },
+  {
+    "city": "Kérkyra",
+    "lat": 39.6239,
+    "lng": 19.9214,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Ionía Nísia"
+  },
+  {
+    "city": "Dáfni",
+    "lat": 37.95,
+    "lng": 23.7333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Lefkáda",
+    "lat": 38.7167,
+    "lng": 20.65,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Ionía Nísia"
+  },
+  {
+    "city": "Árgos",
+    "lat": 37.6167,
+    "lng": 22.7167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Artémida",
+    "lat": 37.9667,
+    "lng": 24,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Árta",
+    "lat": 39.165,
+    "lng": 20.9875,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Ípeiros"
+  },
+  {
+    "city": "Ágios Nikólaos",
+    "lat": 35.1833,
+    "lng": 25.7167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Áno Sýros",
+    "lat": 37.4333,
+    "lng": 24.9167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Nótio Aigaío"
+  },
+  {
+    "city": "Grevená",
+    "lat": 40.085,
+    "lng": 21.4275,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Makedonía"
+  },
+  {
+    "city": "Polýgyros",
+    "lat": 40.3667,
+    "lng": 23.4333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Péfki",
+    "lat": 38.0667,
+    "lng": 23.8,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Gázi",
+    "lat": 35.325,
+    "lng": 25.0667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Aígio",
+    "lat": 38.2506,
+    "lng": 22.0811,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Koropí",
+    "lat": 37.9,
+    "lng": 23.8733,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Thebes",
+    "lat": 38.3208,
+    "lng": 23.3178,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Stereá Elláda"
+  },
+  {
+    "city": "Aridaía",
+    "lat": 40.9667,
+    "lng": 22.05,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Néa Erythraía",
+    "lat": 38.0833,
+    "lng": 23.8167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Skýdra",
+    "lat": 40.7667,
+    "lng": 22.15,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Néa Mákri",
+    "lat": 38.0833,
+    "lng": 23.9833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Chortiátis",
+    "lat": 40.6333,
+    "lng": 23.0167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Édessa",
+    "lat": 40.8,
+    "lng": 22.05,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Náousa",
+    "lat": 40.6333,
+    "lng": 22.0667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Flórina",
+    "lat": 40.7833,
+    "lng": 21.4,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Makedonía"
+  },
+  {
+    "city": "Panórama",
+    "lat": 40.5833,
+    "lng": 23.0333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Peraía",
+    "lat": 40.5,
+    "lng": 22.925,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Vári",
+    "lat": 37.8333,
+    "lng": 23.8,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Ellinikó",
+    "lat": 37.8667,
+    "lng": 23.7333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kalývia Thorikoú",
+    "lat": 37.8333,
+    "lng": 23.9167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Efkarpía",
+    "lat": 40.6833,
+    "lng": 22.95,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Ágios Ioánnis Réntis",
+    "lat": 37.9667,
+    "lng": 23.6667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Chrysoúpoli",
+    "lat": 40.9833,
+    "lng": 24.7,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Néa Alikarnassós",
+    "lat": 35.3167,
+    "lng": 25.1833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Rafína",
+    "lat": 38.0167,
+    "lng": 24,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Náfplio",
+    "lat": 37.5658,
+    "lng": 22.8,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Préveza",
+    "lat": 38.9575,
+    "lng": 20.7517,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Ípeiros"
+  },
+  {
+    "city": "Távros",
+    "lat": 37.9667,
+    "lng": 23.695,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Papágos",
+    "lat": 37.99,
+    "lng": 23.7933,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Mégara",
+    "lat": 37.9964,
+    "lng": 23.3444,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Drapetsóna",
+    "lat": 37.9467,
+    "lng": 23.625,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Péfka",
+    "lat": 40.65,
+    "lng": 22.9833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Ermoúpoli",
+    "lat": 37.4333,
+    "lng": 24.9167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Nótio Aigaío"
+  },
+  {
+    "city": "Spáta",
+    "lat": 37.9667,
+    "lng": 23.9167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Mesolóngi",
+    "lat": 38.3692,
+    "lng": 21.4278,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Alexándreia",
+    "lat": 40.6333,
+    "lng": 22.45,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Ialysós",
+    "lat": 36.4167,
+    "lng": 28.15,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Nótio Aigaío"
+  },
+  {
+    "city": "Kastoriá",
+    "lat": 40.5167,
+    "lng": 21.2667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Makedonía"
+  },
+  {
+    "city": "Sámos",
+    "lat": 37.7475,
+    "lng": 26.9825,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Vóreio Aigaío"
+  },
+  {
+    "city": "Mándra",
+    "lat": 38.0667,
+    "lng": 23.5,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Ierápetra",
+    "lat": 35.0117,
+    "lng": 25.7414,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Giánnouli",
+    "lat": 39.6667,
+    "lng": 22.4,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Kilkís",
+    "lat": 40.9833,
+    "lng": 22.8667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Anatolí",
+    "lat": 39.6333,
+    "lng": 20.8667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Ípeiros"
+  },
+  {
+    "city": "Xylókastro",
+    "lat": 38.0667,
+    "lng": 22.6333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Glyká Nerá",
+    "lat": 37.9917,
+    "lng": 23.8483,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kalampáka",
+    "lat": 39.7081,
+    "lng": 21.6284,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Polýkastro",
+    "lat": 41,
+    "lng": 22.5667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Náfpaktos",
+    "lat": 38.3939,
+    "lng": 21.8306,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Néo Psychikó",
+    "lat": 38,
+    "lng": 23.7833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Néo Vouprásio",
+    "lat": 38.0333,
+    "lng": 21.3667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Skilloúnta",
+    "lat": 37.6061,
+    "lng": 21.687,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Ymittós",
+    "lat": 37.95,
+    "lng": 23.7333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Néo Karlovási",
+    "lat": 37.7833,
+    "lng": 26.7,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Vóreio Aigaío"
+  },
+  {
+    "city": "Vochaïkó",
+    "lat": 37.9333,
+    "lng": 22.8,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Fílippoi",
+    "lat": 41.0167,
+    "lng": 24.2833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Tympáki",
+    "lat": 35.0667,
+    "lng": 24.7667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Irákleia",
+    "lat": 41.1833,
+    "lng": 23.2833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Epanomí",
+    "lat": 40.4333,
+    "lng": 22.9333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Zefýri",
+    "lat": 38.0667,
+    "lng": 23.7167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Lágos",
+    "lat": 41.0667,
+    "lng": 24.9833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Lykóvrysi",
+    "lat": 38.0667,
+    "lng": 23.7833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Kálymnos",
+    "lat": 36.99,
+    "lng": 26.985,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Nótio Aigaío"
+  },
+  {
+    "city": "Kranídi",
+    "lat": 37.38,
+    "lng": 23.159,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Psychikó",
+    "lat": 38.0167,
+    "lng": 23.7667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Attikí"
+  },
+  {
+    "city": "Vasiliká",
+    "lat": 40.48,
+    "lng": 23.1367,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Fársala",
+    "lat": 39.3,
+    "lng": 22.3833,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Thessalía"
+  },
+  {
+    "city": "Koufália",
+    "lat": 40.7783,
+    "lng": 22.5767,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Kiáto",
+    "lat": 38.0117,
+    "lng": 22.7467,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Kalávryta",
+    "lat": 38.0333,
+    "lng": 22.1167,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Domokós",
+    "lat": 39.1333,
+    "lng": 22.3,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Stereá Elláda"
+  },
+  {
+    "city": "Amfilochía",
+    "lat": 38.85,
+    "lng": 21.1667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Chalástra",
+    "lat": 40.6333,
+    "lng": 22.7333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kentrikí Makedonía"
+  },
+  {
+    "city": "Messíni",
+    "lat": 37.05,
+    "lng": 22,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Kos",
+    "lat": 36.85,
+    "lng": 27.2333,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Nótio Aigaío"
+  },
+  {
+    "city": "Zacháro",
+    "lat": 37.4833,
+    "lng": 21.65,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Dytikí Elláda"
+  },
+  {
+    "city": "Didymóteicho",
+    "lat": 41.35,
+    "lng": 26.5,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Anatolikí Makedonía kai Thráki"
+  },
+  {
+    "city": "Arkalochóri",
+    "lat": 35.1441,
+    "lng": 25.2606,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  },
+  {
+    "city": "Mýrina",
+    "lat": 39.8833,
+    "lng": 25.0667,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Vóreio Aigaío"
+  },
+  {
+    "city": "Spárti",
+    "lat": 37.0739,
+    "lng": 22.4294,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Pelopónnisos"
+  },
+  {
+    "city": "Siteía",
+    "lat": 35.2,
+    "lng": 26.1,
+    "country": "Greece",
+    "iso2": "GR",
+    "name": "Kríti"
+  }
+]

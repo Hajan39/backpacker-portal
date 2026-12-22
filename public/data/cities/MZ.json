@@ -1,0 +1,442 @@
+[
+  {
+    "city": "Maputo",
+    "lat": -25.9153,
+    "lng": 32.5764,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Maputo"
+  },
+  {
+    "city": "Matola",
+    "lat": -25.9667,
+    "lng": 32.4667,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Maputo"
+  },
+  {
+    "city": "Nampula",
+    "lat": -15.1167,
+    "lng": 39.2667,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Nampula"
+  },
+  {
+    "city": "Beira",
+    "lat": -19.8333,
+    "lng": 34.85,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Sofala"
+  },
+  {
+    "city": "António Enes",
+    "lat": -16.2308,
+    "lng": 39.9105,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Nampula"
+  },
+  {
+    "city": "Chimoio",
+    "lat": -19.1167,
+    "lng": 33.45,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Manica"
+  },
+  {
+    "city": "Cidade de Nacala",
+    "lat": -14.55,
+    "lng": 40.6833,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Nampula"
+  },
+  {
+    "city": "Malema",
+    "lat": -14.9486,
+    "lng": 37.4144,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Nampula"
+  },
+  {
+    "city": "Quelimane",
+    "lat": -17.8764,
+    "lng": 36.8872,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Zambézia"
+  },
+  {
+    "city": "Tete",
+    "lat": -16.1579,
+    "lng": 33.5898,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Tete"
+  },
+  {
+    "city": "Vila Junqueiro",
+    "lat": -15.4669,
+    "lng": 36.9778,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Zambézia"
+  },
+  {
+    "city": "Lichinga",
+    "lat": -13.3,
+    "lng": 35.2456,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Niassa"
+  },
+  {
+    "city": "Pemba",
+    "lat": -12.9667,
+    "lng": 40.5167,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Cabo Delgado"
+  },
+  {
+    "city": "Xai-Xai",
+    "lat": -25.05,
+    "lng": 33.65,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Gaza"
+  },
+  {
+    "city": "Maxixe",
+    "lat": -23.8597,
+    "lng": 35.3472,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Inhambane"
+  },
+  {
+    "city": "Cuamba",
+    "lat": -14.82,
+    "lng": 36.5486,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Niassa"
+  },
+  {
+    "city": "Montepuez",
+    "lat": -13.1167,
+    "lng": 39,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Cabo Delgado"
+  },
+  {
+    "city": "Dondo",
+    "lat": -19.6167,
+    "lng": 34.75,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Sofala"
+  },
+  {
+    "city": "Mocuba",
+    "lat": -16.8391,
+    "lng": 36.9855,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Zambézia"
+  },
+  {
+    "city": "Mocuba",
+    "lat": -16.8496,
+    "lng": 38.26,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Zambézia"
+  },
+  {
+    "city": "Inhambane",
+    "lat": -23.865,
+    "lng": 35.3833,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Inhambane"
+  },
+  {
+    "city": "Chokwé",
+    "lat": -24.5253,
+    "lng": 33.0086,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Gaza"
+  },
+  {
+    "city": "Manhiça",
+    "lat": -25.4,
+    "lng": 32.8,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Maputo"
+  },
+  {
+    "city": "Pebane",
+    "lat": -17.2642,
+    "lng": 38.135,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Zambézia"
+  },
+  {
+    "city": "Chibuto",
+    "lat": -24.6867,
+    "lng": 33.5306,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Gaza"
+  },
+  {
+    "city": "Moatize",
+    "lat": -16.1167,
+    "lng": 33.75,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Tete"
+  },
+  {
+    "city": "Songo",
+    "lat": -15.5958,
+    "lng": 32.7647,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Tete"
+  },
+  {
+    "city": "Macomia",
+    "lat": -12.2467,
+    "lng": 40.1208,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Cabo Delgado"
+  },
+  {
+    "city": "Zumbo",
+    "lat": -15.6148,
+    "lng": 30.444,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Tete"
+  },
+  {
+    "city": "Mocímboa da Praia",
+    "lat": -11.35,
+    "lng": 40.3333,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Cabo Delgado"
+  },
+  {
+    "city": "Namaacha",
+    "lat": -25.9667,
+    "lng": 32.0333,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Maputo"
+  },
+  {
+    "city": "Catandica",
+    "lat": -18.0564,
+    "lng": 33.1747,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Manica"
+  },
+  {
+    "city": "Mocímboa",
+    "lat": -11.3196,
+    "lng": 40.35,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Cabo Delgado"
+  },
+  {
+    "city": "Manjacaze",
+    "lat": -24.7117,
+    "lng": 33.8828,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Gaza"
+  },
+  {
+    "city": "Palma",
+    "lat": -10.7833,
+    "lng": 40.4833,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Cabo Delgado"
+  },
+  {
+    "city": "Ulongué",
+    "lat": -14.7167,
+    "lng": 34.3667,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Tete"
+  },
+  {
+    "city": "Catembe",
+    "lat": -26.0092,
+    "lng": 32.5667,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Maputo"
+  },
+  {
+    "city": "Vilankulo",
+    "lat": -22,
+    "lng": 35.3167,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Inhambane"
+  },
+  {
+    "city": "Macia",
+    "lat": -25.0333,
+    "lng": 33.1,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Gaza"
+  },
+  {
+    "city": "Mapai",
+    "lat": -22.7306,
+    "lng": 32.0583,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Gaza"
+  },
+  {
+    "city": "Chinde",
+    "lat": -18.5833,
+    "lng": 36.4667,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Zambézia"
+  },
+  {
+    "city": "Ilha de Moçambique",
+    "lat": -15.0367,
+    "lng": 40.7328,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Nampula"
+  },
+  {
+    "city": "Ancuabe",
+    "lat": -12.9833,
+    "lng": 39.85,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Cabo Delgado"
+  },
+  {
+    "city": "Inhassoro",
+    "lat": -21.5347,
+    "lng": 35.2022,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Inhambane"
+  },
+  {
+    "city": "Regedor Zavala",
+    "lat": -24.6833,
+    "lng": 34.6667,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Inhambane"
+  },
+  {
+    "city": "Závora",
+    "lat": -24.515,
+    "lng": 35.1997,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Inhambane"
+  },
+  {
+    "city": "Marrupa",
+    "lat": -13.1833,
+    "lng": 37.5,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Niassa"
+  },
+  {
+    "city": "Nicoadala",
+    "lat": -17.6077,
+    "lng": 36.8197,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Zambézia"
+  },
+  {
+    "city": "Manica",
+    "lat": -18.9344,
+    "lng": 32.8756,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Manica"
+  },
+  {
+    "city": "Ligonha",
+    "lat": -15.1757,
+    "lng": 37.74,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Nampula"
+  },
+  {
+    "city": "Regedor Quissico",
+    "lat": -24.7257,
+    "lng": 34.766,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Inhambane"
+  },
+  {
+    "city": "Massangena",
+    "lat": -21.5373,
+    "lng": 32.9564,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Gaza"
+  },
+  {
+    "city": "Panda",
+    "lat": -24.0629,
+    "lng": 34.7303,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Inhambane"
+  },
+  {
+    "city": "Chiramba",
+    "lat": -16.8921,
+    "lng": 34.6559,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Manica"
+  },
+  {
+    "city": "Espungabera",
+    "lat": -20.4531,
+    "lng": 32.7725,
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "name": "Manica"
+  }
+]

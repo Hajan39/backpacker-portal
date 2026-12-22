@@ -1,0 +1,1514 @@
+[
+  {
+    "city": "Tashkent",
+    "lat": 41.3111,
+    "lng": 69.2797,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Namangan",
+    "lat": 41.0011,
+    "lng": 71.6683,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Andijon",
+    "lat": 40.7833,
+    "lng": 72.3333,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Samarkand",
+    "lat": 39.6547,
+    "lng": 66.9758,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Nukus",
+    "lat": 42.4667,
+    "lng": 59.6,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Farg‘ona",
+    "lat": 40.3864,
+    "lng": 71.7864,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Bukhara",
+    "lat": 39.7667,
+    "lng": 64.4231,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Qarshi",
+    "lat": 38.8667,
+    "lng": 65.8,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Qo‘qon",
+    "lat": 40.5286,
+    "lng": 70.9425,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Marg‘ilon",
+    "lat": 40.4711,
+    "lng": 71.7247,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Jizzax",
+    "lat": 40.1158,
+    "lng": 67.8422,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Angren",
+    "lat": 41.0167,
+    "lng": 70.1436,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Termiz",
+    "lat": 37.2167,
+    "lng": 67.2833,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Chirchiq",
+    "lat": 41.4667,
+    "lng": 69.5833,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Urganch",
+    "lat": 41.55,
+    "lng": 60.6333,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Navoiy",
+    "lat": 40.0844,
+    "lng": 65.3792,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Shahrisabz",
+    "lat": 39.05,
+    "lng": 66.8333,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Olmaliq",
+    "lat": 40.85,
+    "lng": 69.6,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Xiva",
+    "lat": 41.3814,
+    "lng": 60.3611,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Kogon Shahri",
+    "lat": 39.7275,
+    "lng": 64.5547,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Chust",
+    "lat": 40.9978,
+    "lng": 71.2403,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Urgut Shahri",
+    "lat": 39.419,
+    "lng": 67.2612,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Quvasoy",
+    "lat": 40.3,
+    "lng": 71.9667,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Bekobod",
+    "lat": 40.2167,
+    "lng": 69.2167,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Kattaqo’rg’on Shahri",
+    "lat": 39.8989,
+    "lng": 66.2561,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Guliston",
+    "lat": 40.4833,
+    "lng": 68.7833,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Zarafshon Shahri",
+    "lat": 41.6081,
+    "lng": 64.2264,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Denov",
+    "lat": 38.2667,
+    "lng": 67.9,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Shahrixon",
+    "lat": 40.7167,
+    "lng": 72.05,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Xo‘jayli Shahri",
+    "lat": 42.4,
+    "lng": 59.45,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Kattagan",
+    "lat": 39.7167,
+    "lng": 64.55,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Asaka",
+    "lat": 40.6333,
+    "lng": 72.2333,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Yangiyŭl",
+    "lat": 41.1125,
+    "lng": 69.0467,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Parkent",
+    "lat": 41.2944,
+    "lng": 69.6764,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Beruniy",
+    "lat": 41.6833,
+    "lng": 60.75,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Chortoq",
+    "lat": 41.0689,
+    "lng": 71.8153,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Kosonsoy",
+    "lat": 41.25,
+    "lng": 71.55,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Tŭrtkŭl",
+    "lat": 41.55,
+    "lng": 61,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Quva",
+    "lat": 40.5247,
+    "lng": 72.07,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Yangiyer",
+    "lat": 40.2667,
+    "lng": 68.8167,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Xonobod",
+    "lat": 40.8,
+    "lng": 73,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "G’ijduvon Shahri",
+    "lat": 40.1,
+    "lng": 64.6667,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Oqtosh Shahri",
+    "lat": 39.9269,
+    "lng": 65.9256,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Kitob",
+    "lat": 39.1336,
+    "lng": 66.8819,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Uchqŭrghon Shahri",
+    "lat": 41.1214,
+    "lng": 72.0936,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Xonqa",
+    "lat": 41.4742,
+    "lng": 60.7822,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Ohangaron",
+    "lat": 40.9061,
+    "lng": 69.6444,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Qo‘ng‘irot Shahri",
+    "lat": 43.0521,
+    "lng": 58.846,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Qŭnghirot",
+    "lat": 43.0497,
+    "lng": 58.8542,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Chimboy Shahri",
+    "lat": 42.9295,
+    "lng": 59.782,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Dashtobod",
+    "lat": 40.1269,
+    "lng": 68.4944,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Piskent",
+    "lat": 40.8992,
+    "lng": 69.3425,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Rishton",
+    "lat": 40.3567,
+    "lng": 71.2847,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Paxtaobod",
+    "lat": 40.9294,
+    "lng": 72.4969,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Manghit",
+    "lat": 42.1167,
+    "lng": 60.0667,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Qorasuv",
+    "lat": 40.7222,
+    "lng": 72.8872,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Nurota",
+    "lat": 40.565,
+    "lng": 65.685,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Buloqboshi",
+    "lat": 40.6222,
+    "lng": 72.5028,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Qo‘rg‘ontepa",
+    "lat": 40.7336,
+    "lng": 72.7583,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Keles",
+    "lat": 41.4033,
+    "lng": 69.2067,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "To‘raqo‘rg‘on",
+    "lat": 41,
+    "lng": 71.5158,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Pop",
+    "lat": 40.8736,
+    "lng": 71.1089,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Uychi",
+    "lat": 41.0294,
+    "lng": 71.8483,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Bulung’ur Shahri",
+    "lat": 39.76,
+    "lng": 67.27,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Sherobod",
+    "lat": 37.6667,
+    "lng": 67,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Oltinko‘l",
+    "lat": 43.0758,
+    "lng": 58.9067,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Qibray",
+    "lat": 41.3897,
+    "lng": 69.465,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Boysun",
+    "lat": 38.2,
+    "lng": 67.2,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Gurlan",
+    "lat": 41.85,
+    "lng": 60.4,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Xovos",
+    "lat": 40.2197,
+    "lng": 68.84,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Zomin Shaharchasi",
+    "lat": 39.9631,
+    "lng": 68.3939,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Haqqulobod",
+    "lat": 40.9061,
+    "lng": 72.1194,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Uchquduq Shahri",
+    "lat": 42.1567,
+    "lng": 63.5556,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Iskandar",
+    "lat": 41.5581,
+    "lng": 69.7047,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Dardoq",
+    "lat": 40.8156,
+    "lng": 72.8311,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Poytug‘",
+    "lat": 40.9,
+    "lng": 72.25,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Oltiariq",
+    "lat": 40.3917,
+    "lng": 71.4767,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Salor",
+    "lat": 41.3833,
+    "lng": 69.3583,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Baliqchi",
+    "lat": 40.9,
+    "lng": 71.8528,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Sho‘rchi",
+    "lat": 38.0111,
+    "lng": 67.7875,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Yaypan",
+    "lat": 40.3758,
+    "lng": 70.8156,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "G’allaorol Shahri",
+    "lat": 40.0214,
+    "lng": 67.5975,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "G‘uzor",
+    "lat": 38.6208,
+    "lng": 66.2481,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Chinobod",
+    "lat": 40.8767,
+    "lng": 71.9725,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Jalolquduq",
+    "lat": 40.7194,
+    "lng": 72.6428,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Paxtakor Shahri",
+    "lat": 40.3153,
+    "lng": 67.9544,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Chiroqchi",
+    "lat": 39.0336,
+    "lng": 66.5739,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Chinoz",
+    "lat": 40.9375,
+    "lng": 68.7578,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Yangi Marg‘ilon",
+    "lat": 40.4311,
+    "lng": 71.7183,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Beshariq",
+    "lat": 40.4358,
+    "lng": 70.6103,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Jarqo‘rg‘on",
+    "lat": 37.5083,
+    "lng": 67.4167,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Qorako‘l Shahri",
+    "lat": 39.5028,
+    "lng": 63.8556,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Bo‘ka",
+    "lat": 40.8136,
+    "lng": 69.2019,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "G‘azalkent",
+    "lat": 41.5625,
+    "lng": 69.775,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Juma Shahri",
+    "lat": 39.7161,
+    "lng": 66.6642,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Karmana",
+    "lat": 40.1422,
+    "lng": 65.3625,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Chelak",
+    "lat": 39.9203,
+    "lng": 66.8611,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Yakkabog‘",
+    "lat": 38.98,
+    "lng": 66.68,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Xo‘jaobod",
+    "lat": 40.6653,
+    "lng": 72.5667,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Sultonobod",
+    "lat": 40.7644,
+    "lng": 72.9764,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Krasnogorskiy",
+    "lat": 41.1542,
+    "lng": 69.6697,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Shovot",
+    "lat": 41.65,
+    "lng": 60.3,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Beshkent Shahri",
+    "lat": 38.8167,
+    "lng": 65.65,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Shirin",
+    "lat": 40.2269,
+    "lng": 69.1344,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Hazorasp",
+    "lat": 41.3167,
+    "lng": 61.0667,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Qo’shko’pir",
+    "lat": 41.5333,
+    "lng": 60.35,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Toshloq",
+    "lat": 40.4808,
+    "lng": 71.7608,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Do’stlik Shahri",
+    "lat": 40.5247,
+    "lng": 68.0358,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Vobkent Shahri",
+    "lat": 40.0333,
+    "lng": 64.5167,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Baxt",
+    "lat": 40.7139,
+    "lng": 68.6933,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Jomboy Shahri",
+    "lat": 39.6989,
+    "lng": 67.0933,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Taxtako‘pir",
+    "lat": 43.0225,
+    "lng": 60.2886,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Yangirabot",
+    "lat": 40.0372,
+    "lng": 65.9653,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Yangi Mirishkor",
+    "lat": 38.8514,
+    "lng": 65.2778,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Druzhba",
+    "lat": 41.2222,
+    "lng": 61.3067,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Burbaliq",
+    "lat": 40.3247,
+    "lng": 71.3692,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Do‘stobod",
+    "lat": 40.8564,
+    "lng": 68.9281,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Vodil",
+    "lat": 40.1789,
+    "lng": 71.7297,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Sardoba",
+    "lat": 40.5422,
+    "lng": 68.4125,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Ishtixon Shahri",
+    "lat": 39.9664,
+    "lng": 66.4861,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Gagarin Shahri",
+    "lat": 40.6619,
+    "lng": 68.1722,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Kimyogarlar",
+    "lat": 39.6672,
+    "lng": 66.8461,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Qumqo‘rg‘on",
+    "lat": 37.8278,
+    "lng": 67.5972,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Tinchlik",
+    "lat": 40.4264,
+    "lng": 71.4956,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Uzun",
+    "lat": 38.3667,
+    "lng": 68.0056,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Bo‘ston",
+    "lat": 41.85,
+    "lng": 60.9333,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Romitan Shahri",
+    "lat": 39.9333,
+    "lng": 64.3833,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Sariosiyo",
+    "lat": 38.4133,
+    "lng": 67.9572,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "O‘nhayot",
+    "lat": 41.0103,
+    "lng": 71.7614,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Shofirkon Shahri",
+    "lat": 40.1167,
+    "lng": 64.5,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Boyovut",
+    "lat": 40.2822,
+    "lng": 69.0183,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Toyloq Qishlog’i",
+    "lat": 39.6014,
+    "lng": 67.0908,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Sariq",
+    "lat": 37.6722,
+    "lng": 67.2375,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Marhamat",
+    "lat": 40.5,
+    "lng": 72.3333,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Mŭynoq",
+    "lat": 43.7667,
+    "lng": 59.0333,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Nishon Tumani",
+    "lat": 38.6558,
+    "lng": 65.6994,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Charxin",
+    "lat": 39.6967,
+    "lng": 66.7686,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Ŭrtaowul",
+    "lat": 41.1908,
+    "lng": 69.1494,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Bag‘dod",
+    "lat": 40.4606,
+    "lng": 71.2214,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Yozyovon",
+    "lat": 40.6619,
+    "lng": 71.7431,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Loyish Shaharchasi",
+    "lat": 39.8839,
+    "lng": 66.7481,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Galaosiyo Shahri",
+    "lat": 39.85,
+    "lng": 64.45,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Eski Arab",
+    "lat": 40.3686,
+    "lng": 71.4231,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Kegeyli Shahar",
+    "lat": 42.7767,
+    "lng": 59.6078,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Payariq Shahri",
+    "lat": 39.9892,
+    "lng": 66.8458,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Qorao‘zak",
+    "lat": 43.0275,
+    "lng": 60.0125,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "G’oliblar Qishlog’i",
+    "lat": 40.4953,
+    "lng": 67.8778,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Qiziltepa",
+    "lat": 40.0361,
+    "lng": 64.8503,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Paxtaobod",
+    "lat": 40.3453,
+    "lng": 68.1925,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Kuyganyor",
+    "lat": 40.8611,
+    "lng": 72.3111,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Andijon",
+    "lat": 40.6444,
+    "lng": 72.3639,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Yangiariq",
+    "lat": 41.3628,
+    "lng": 60.6075,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Gulbahor",
+    "lat": 41.0747,
+    "lng": 69.0275,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Oqqo‘rg‘on",
+    "lat": 40.8764,
+    "lng": 69.0453,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Qorashina",
+    "lat": 38.3394,
+    "lng": 66.5619,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Ziyodin Shaharchasi",
+    "lat": 40.0342,
+    "lng": 65.6547,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Payshamba Shahri",
+    "lat": 40.0078,
+    "lng": 66.2372,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Yangiqo‘rg‘on",
+    "lat": 41.1872,
+    "lng": 71.7333,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Dang‘ara",
+    "lat": 40.5831,
+    "lng": 70.91,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Sharg‘un",
+    "lat": 38.46,
+    "lng": 67.9669,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Eski Yakkabog‘",
+    "lat": 38.9314,
+    "lng": 66.8389,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Tallimarjon Shahri",
+    "lat": 38.2967,
+    "lng": 65.5533,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Bog’ot",
+    "lat": 41.35,
+    "lng": 60.8167,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Shumanay",
+    "lat": 42.6333,
+    "lng": 58.9167,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Usmat Shaharchasi",
+    "lat": 39.7386,
+    "lng": 67.6433,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Dehqonobod",
+    "lat": 40.5314,
+    "lng": 69.0342,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Nuriston",
+    "lat": 38.4892,
+    "lng": 65.6464,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qashqadaryo"
+  },
+  {
+    "city": "Qanliko‘l",
+    "lat": 42.8333,
+    "lng": 59,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Qoraqalpog‘iston"
+  },
+  {
+    "city": "Uchtepa Qishlog’i",
+    "lat": 40.205,
+    "lng": 67.9011,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Bandixon",
+    "lat": 37.8614,
+    "lng": 67.3861,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Jomasho‘y",
+    "lat": 40.8633,
+    "lng": 71.4597,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Namangan"
+  },
+  {
+    "city": "Shohimardon",
+    "lat": 39.9833,
+    "lng": 71.8,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Farg‘ona"
+  },
+  {
+    "city": "Xishrov",
+    "lat": 39.6383,
+    "lng": 66.8897,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Oyim",
+    "lat": 40.8242,
+    "lng": 72.7414,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Ingichka",
+    "lat": 39.7389,
+    "lng": 65.9922,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Nurobod Shahri",
+    "lat": 39.6086,
+    "lng": 66.2867,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Bo‘z",
+    "lat": 40.6833,
+    "lng": 71.9167,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Andijon"
+  },
+  {
+    "city": "Xalqobod",
+    "lat": 37.4597,
+    "lng": 66.9222,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "Qorovulbozor",
+    "lat": 39.5,
+    "lng": 64.8,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Zarbdor Shaharchasi",
+    "lat": 40.0747,
+    "lng": 68.1683,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Jizzax"
+  },
+  {
+    "city": "Dahbed",
+    "lat": 39.7636,
+    "lng": 66.9131,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Samarqand"
+  },
+  {
+    "city": "Qahramon",
+    "lat": 40.305,
+    "lng": 68.6017,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Sirdaryo"
+  },
+  {
+    "city": "Yangiobod",
+    "lat": 41.1192,
+    "lng": 70.0942,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  },
+  {
+    "city": "Angor",
+    "lat": 37.4639,
+    "lng": 67.15,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Surxondaryo"
+  },
+  {
+    "city": "G‘ozg‘on",
+    "lat": 40.5944,
+    "lng": 65.4964,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Navoiy"
+  },
+  {
+    "city": "Jondor Shaharchasi",
+    "lat": 39.7333,
+    "lng": 64.1833,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Buxoro"
+  },
+  {
+    "city": "Qoravul",
+    "lat": 41.5569,
+    "lng": 60.5914,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Qorovul",
+    "lat": 41.5538,
+    "lng": 60.5823,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Xorazm"
+  },
+  {
+    "city": "Tŭytepa",
+    "lat": 41.0428,
+    "lng": 69.3572,
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "name": "Toshkent"
+  }
+]

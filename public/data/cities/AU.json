@@ -1,0 +1,2194 @@
+[
+  {
+    "city": "Melbourne",
+    "lat": -37.8142,
+    "lng": 144.9631,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Sydney",
+    "lat": -33.8667,
+    "lng": 151.2,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Brisbane",
+    "lat": -27.4678,
+    "lng": 153.0281,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Perth",
+    "lat": -31.9558,
+    "lng": 115.8597,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Adelaide",
+    "lat": -34.9275,
+    "lng": 138.6,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Gold Coast",
+    "lat": -28.0167,
+    "lng": 153.4,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Cranbourne",
+    "lat": -38.0996,
+    "lng": 145.2834,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Canberra",
+    "lat": -35.2931,
+    "lng": 149.1269,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Australian Capital Territory"
+  },
+  {
+    "city": "Central Coast",
+    "lat": -33.3,
+    "lng": 151.2,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Wollongong",
+    "lat": -34.4331,
+    "lng": 150.8831,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Ipswich",
+    "lat": -27.6144,
+    "lng": 152.7608,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Hobart",
+    "lat": -42.8806,
+    "lng": 147.325,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Geelong",
+    "lat": -38.15,
+    "lng": 144.35,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Townsville",
+    "lat": -19.25,
+    "lng": 146.8167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Newcastle",
+    "lat": -32.9306,
+    "lng": 151.7542,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Cairns",
+    "lat": -16.92,
+    "lng": 145.78,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Darwin",
+    "lat": -12.4381,
+    "lng": 130.8411,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Northern Territory"
+  },
+  {
+    "city": "Ballarat",
+    "lat": -37.5608,
+    "lng": 143.8475,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Toowoomba",
+    "lat": -27.5667,
+    "lng": 151.95,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Bendigo",
+    "lat": -36.75,
+    "lng": 144.2667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Mandurah",
+    "lat": -32.5289,
+    "lng": 115.7231,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Launceston",
+    "lat": -41.4419,
+    "lng": 147.145,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Melton",
+    "lat": -37.6833,
+    "lng": 144.5833,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Mackay",
+    "lat": -21.1411,
+    "lng": 149.1858,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Bunbury",
+    "lat": -33.3272,
+    "lng": 115.6369,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Bundaberg",
+    "lat": -24.8661,
+    "lng": 152.3494,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Maroochydore",
+    "lat": -26.6553,
+    "lng": 153.0932,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Rockhampton",
+    "lat": -23.3781,
+    "lng": 150.5136,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Buderim",
+    "lat": -26.6847,
+    "lng": 153.0532,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Hervey Bay",
+    "lat": -25.29,
+    "lng": 152.84,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Wagga Wagga",
+    "lat": -35.1189,
+    "lng": 147.3689,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Pakenham",
+    "lat": -38.0712,
+    "lng": 145.4878,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Port Macquarie",
+    "lat": -31.4333,
+    "lng": 152.9,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Caloundra",
+    "lat": -26.8047,
+    "lng": 153.1338,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Dubbo",
+    "lat": -32.2569,
+    "lng": 148.6011,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Orange",
+    "lat": -33.2833,
+    "lng": 149.1,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Frankston",
+    "lat": -38.1333,
+    "lng": 145.1167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Sunbury",
+    "lat": -37.5811,
+    "lng": 144.7139,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Gladstone",
+    "lat": -23.8427,
+    "lng": 151.2555,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Mildura",
+    "lat": -34.1889,
+    "lng": 142.1583,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Bathurst",
+    "lat": -33.42,
+    "lng": 149.5778,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Palmerston",
+    "lat": -12.4806,
+    "lng": 130.9831,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Northern Territory"
+  },
+  {
+    "city": "Geraldton",
+    "lat": -28.7744,
+    "lng": 114.6089,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Shepparton",
+    "lat": -36.3833,
+    "lng": 145.4,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Southport",
+    "lat": -27.9678,
+    "lng": 153.4136,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Kalgoorlie",
+    "lat": -30.7489,
+    "lng": 121.4658,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Dandenong",
+    "lat": -37.981,
+    "lng": 145.215,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Warrnambool",
+    "lat": -38.3833,
+    "lng": 142.4833,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Quakers Hill",
+    "lat": -33.7361,
+    "lng": 150.8778,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Caboolture",
+    "lat": -27.085,
+    "lng": 152.9513,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Coffs Harbour",
+    "lat": -30.3022,
+    "lng": 153.1189,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Mount Gambier",
+    "lat": -37.8294,
+    "lng": 140.7828,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Busselton",
+    "lat": -33.6478,
+    "lng": 115.3458,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Albany",
+    "lat": -35.0228,
+    "lng": 117.8814,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Traralgon",
+    "lat": -38.1958,
+    "lng": 146.5403,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Goulburn",
+    "lat": -34.7558,
+    "lng": 149.7206,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Alice Springs",
+    "lat": -23.7,
+    "lng": 133.87,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Northern Territory"
+  },
+  {
+    "city": "Warragul",
+    "lat": -38.15,
+    "lng": 145.9333,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Devonport",
+    "lat": -41.18,
+    "lng": 146.3503,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Whyalla",
+    "lat": -33.0333,
+    "lng": 137.5667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Armidale",
+    "lat": -30.5,
+    "lng": 151.65,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Wodonga",
+    "lat": -36.1214,
+    "lng": 146.8881,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Coomera",
+    "lat": -27.8722,
+    "lng": 153.3147,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Kwinana",
+    "lat": -32.2394,
+    "lng": 115.7702,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Kurri Kurri",
+    "lat": -32.8167,
+    "lng": 151.4833,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Burnie",
+    "lat": -41.0636,
+    "lng": 145.8753,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Narangba",
+    "lat": -27.2022,
+    "lng": 152.9591,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Griffith",
+    "lat": -34.29,
+    "lng": 146.04,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Mount Eliza",
+    "lat": -38.189,
+    "lng": 145.092,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Broken Hill",
+    "lat": -31.95,
+    "lng": 141.4667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Wangaratta",
+    "lat": -36.3583,
+    "lng": 146.3125,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Karratha",
+    "lat": -20.7364,
+    "lng": 116.8464,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Nerang",
+    "lat": -27.9902,
+    "lng": 153.3358,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Taree",
+    "lat": -31.9,
+    "lng": 152.45,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Banora Point",
+    "lat": -28.2167,
+    "lng": 153.5333,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Ormeau",
+    "lat": -27.7966,
+    "lng": 153.26,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Lara",
+    "lat": -38.0167,
+    "lng": 144.4167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Maryborough",
+    "lat": -25.5375,
+    "lng": 152.7019,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Ulladulla",
+    "lat": -35.3486,
+    "lng": 150.4678,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Rochedale",
+    "lat": -27.5991,
+    "lng": 153.1297,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Cessnock",
+    "lat": -32.8342,
+    "lng": 151.3555,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Horsham",
+    "lat": -36.7167,
+    "lng": 142.2,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Echuca",
+    "lat": -36.1333,
+    "lng": 144.75,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Murray Bridge",
+    "lat": -35.117,
+    "lng": 139.267,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Wallan",
+    "lat": -37.4167,
+    "lng": 144.9833,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Australind",
+    "lat": -33.28,
+    "lng": 115.726,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Barwon Heads",
+    "lat": -38.25,
+    "lng": 144.5167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Port Lincoln",
+    "lat": -34.7322,
+    "lng": 135.8586,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Emerald",
+    "lat": -23.5208,
+    "lng": 148.1619,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Mount Barker",
+    "lat": -35.0667,
+    "lng": 138.85,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Morwell",
+    "lat": -38.2333,
+    "lng": 146.4,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Forster",
+    "lat": -32.1806,
+    "lng": 152.5117,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Sale",
+    "lat": -38.1,
+    "lng": 147.0667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Penrith",
+    "lat": -33.7511,
+    "lng": 150.6942,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Torquay",
+    "lat": -38.3333,
+    "lng": 144.3167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Goonellabah",
+    "lat": -28.8167,
+    "lng": 153.3167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Raymond Terrace",
+    "lat": -32.7615,
+    "lng": 151.7441,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Leopold",
+    "lat": -38.1892,
+    "lng": 144.4644,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Campbelltown",
+    "lat": -34.0667,
+    "lng": 150.8167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Drouin",
+    "lat": -38.1333,
+    "lng": 145.85,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Warwick",
+    "lat": -28.2152,
+    "lng": 152.0352,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Dalby",
+    "lat": -27.1813,
+    "lng": 151.2661,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Rutherford",
+    "lat": -32.7153,
+    "lng": 151.525,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Broome",
+    "lat": -17.9619,
+    "lng": 122.2361,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Somerville",
+    "lat": -38.226,
+    "lng": 145.177,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Gracemere",
+    "lat": -23.4391,
+    "lng": 150.4558,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Batemans Bay",
+    "lat": -35.7081,
+    "lng": 150.1744,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Nambour",
+    "lat": -26.6269,
+    "lng": 152.9591,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Corinda",
+    "lat": -27.4858,
+    "lng": 153.1011,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Muswellbrook",
+    "lat": -32.2656,
+    "lng": 150.8886,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Gympie",
+    "lat": -26.19,
+    "lng": 152.6655,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Kingston",
+    "lat": -42.9769,
+    "lng": 147.3083,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Grafton",
+    "lat": -29.6833,
+    "lng": 152.9333,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Kangaroo Flat",
+    "lat": -36.7833,
+    "lng": 144.2333,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Bowral",
+    "lat": -34.4792,
+    "lng": 150.4181,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Benalla",
+    "lat": -36.5519,
+    "lng": 145.9817,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Esperance",
+    "lat": -33.8611,
+    "lng": 121.8919,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Kingaroy",
+    "lat": -26.541,
+    "lng": 151.84,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Hamilton",
+    "lat": -37.7333,
+    "lng": 142.0167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Casino",
+    "lat": -28.8667,
+    "lng": 153.05,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Swan Hill",
+    "lat": -35.3333,
+    "lng": 143.55,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Parkes",
+    "lat": -33.1333,
+    "lng": 148.1667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Mudgee",
+    "lat": -32.6125,
+    "lng": 149.5872,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Currumbin",
+    "lat": -28.1575,
+    "lng": 153.4686,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Portland",
+    "lat": -38.3333,
+    "lng": 141.6,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Mount Evelyn",
+    "lat": -37.783,
+    "lng": 145.385,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Inverell",
+    "lat": -29.7667,
+    "lng": 151.1167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Bowen",
+    "lat": -20.0102,
+    "lng": 148.2416,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Highfields",
+    "lat": -27.4633,
+    "lng": 151.9458,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Andergrove",
+    "lat": -21.093,
+    "lng": 149.1855,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Nowra",
+    "lat": -34.8808,
+    "lng": 150.6075,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Coolum Beach",
+    "lat": -26.5295,
+    "lng": 153.091,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Flemington",
+    "lat": -33.868,
+    "lng": 151.0709,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Wollert",
+    "lat": -37.597,
+    "lng": 145.033,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Colac",
+    "lat": -38.3403,
+    "lng": 143.5847,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Gisborne",
+    "lat": -37.49,
+    "lng": 144.5889,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Kelso",
+    "lat": -33.4189,
+    "lng": 149.6058,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Yanchep",
+    "lat": -31.55,
+    "lng": 115.634,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Moe",
+    "lat": -38.1722,
+    "lng": 146.2678,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Moranbah",
+    "lat": -22.0016,
+    "lng": 148.0533,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Ballina",
+    "lat": -28.8636,
+    "lng": 153.5328,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Redlynch",
+    "lat": -16.8894,
+    "lng": 145.6977,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Mareeba",
+    "lat": -16.9969,
+    "lng": 145.423,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Moss Vale",
+    "lat": -34.55,
+    "lng": 150.3833,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Gunnedah",
+    "lat": -30.9667,
+    "lng": 150.25,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Cowra",
+    "lat": -33.8339,
+    "lng": 148.7,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Ayr",
+    "lat": -19.5744,
+    "lng": 147.4066,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Tweed Heads",
+    "lat": -28.1833,
+    "lng": 153.55,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Bongaree",
+    "lat": -27.0813,
+    "lng": 153.1636,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Charters Towers",
+    "lat": -20.0765,
+    "lng": 146.2614,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Katoomba",
+    "lat": -33.71,
+    "lng": 150.31,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Maryborough",
+    "lat": -37.05,
+    "lng": 143.735,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Young",
+    "lat": -34.3,
+    "lng": 148.3,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Bairnsdale",
+    "lat": -37.8275,
+    "lng": 147.625,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Leeton",
+    "lat": -34.5667,
+    "lng": 146.4,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Atherton",
+    "lat": -17.2658,
+    "lng": 145.478,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Narrabri",
+    "lat": -30.3167,
+    "lng": 149.7667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Moree",
+    "lat": -29.4658,
+    "lng": 149.8339,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Ararat",
+    "lat": -37.2833,
+    "lng": 142.9167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Kiama",
+    "lat": -34.6708,
+    "lng": 150.8542,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Forbes",
+    "lat": -33.3833,
+    "lng": 148.0167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Cooma",
+    "lat": -36.235,
+    "lng": 149.1258,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Seymour",
+    "lat": -37.03,
+    "lng": 145.13,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Port Augusta",
+    "lat": -32.4925,
+    "lng": 137.7658,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Northam",
+    "lat": -31.6531,
+    "lng": 116.6661,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Roma",
+    "lat": -26.5733,
+    "lng": 148.7869,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Newman",
+    "lat": -23.3539,
+    "lng": 119.7319,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Deniliquin",
+    "lat": -35.5297,
+    "lng": 144.9569,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Yeppoon",
+    "lat": -23.1288,
+    "lng": 150.7444,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Queanbeyan",
+    "lat": -35.3533,
+    "lng": 149.2342,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Tumut",
+    "lat": -35.3047,
+    "lng": 148.2228,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Yamba",
+    "lat": -29.4333,
+    "lng": 153.35,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Biloela",
+    "lat": -24.4002,
+    "lng": 150.5133,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Stawell",
+    "lat": -37.05,
+    "lng": 142.7667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Byron Bay",
+    "lat": -28.6431,
+    "lng": 153.615,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Goondiwindi",
+    "lat": -28.5461,
+    "lng": 150.3097,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Richmond",
+    "lat": -33.6,
+    "lng": 150.75,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Cobram",
+    "lat": -35.9667,
+    "lng": 145.65,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "McMinns Lagoon",
+    "lat": -12.5329,
+    "lng": 131.05,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Northern Territory"
+  },
+  {
+    "city": "Scone",
+    "lat": -32.0833,
+    "lng": 150.85,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Singleton",
+    "lat": -32.5667,
+    "lng": 151.1697,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Wonthaggi",
+    "lat": -38.6056,
+    "lng": 145.5917,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Lithgow",
+    "lat": -33.4833,
+    "lng": 150.15,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Albury",
+    "lat": -36.0806,
+    "lng": 146.9158,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Kununurra",
+    "lat": -15.7736,
+    "lng": 128.7386,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Ingham",
+    "lat": -18.6508,
+    "lng": 146.1572,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Narrogin",
+    "lat": -32.936,
+    "lng": 117.178,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Victor Harbor",
+    "lat": -35.55,
+    "lng": 138.6167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Manjimup",
+    "lat": -34.2411,
+    "lng": 116.1464,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Berri",
+    "lat": -34.2833,
+    "lng": 140.6,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Port Hedland",
+    "lat": -20.31,
+    "lng": 118.6011,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Katanning",
+    "lat": -33.6908,
+    "lng": 117.5553,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Lismore",
+    "lat": -28.8167,
+    "lng": 153.2833,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Merimbula",
+    "lat": -36.8981,
+    "lng": 149.9011,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Ceduna",
+    "lat": -32.1167,
+    "lng": 133.6667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Port Douglas",
+    "lat": -16.4834,
+    "lng": 145.4652,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Wallaroo",
+    "lat": -33.9167,
+    "lng": 137.6167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Proserpine",
+    "lat": -20.4016,
+    "lng": 148.5808,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Weipa",
+    "lat": -12.63,
+    "lng": 141.8786,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Smithton",
+    "lat": -40.8417,
+    "lng": 145.125,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Clare",
+    "lat": -33.8333,
+    "lng": 138.6,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Tom Price",
+    "lat": -22.6939,
+    "lng": 117.795,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Bordertown",
+    "lat": -36.3118,
+    "lng": 140.7702,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Longreach",
+    "lat": -23.4422,
+    "lng": 144.2491,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Charleville",
+    "lat": -26.4016,
+    "lng": 146.2383,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Cloncurry",
+    "lat": -20.7047,
+    "lng": 140.5053,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Exmouth",
+    "lat": -21.9331,
+    "lng": 114.1281,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Merredin",
+    "lat": -31.482,
+    "lng": 118.279,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Scottsdale",
+    "lat": -41.1611,
+    "lng": 147.5164,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Mount Barker",
+    "lat": -34.63,
+    "lng": 117.6669,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Maitland",
+    "lat": -32.7167,
+    "lng": 151.55,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Queenstown",
+    "lat": -42.0806,
+    "lng": 145.5556,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Bourke",
+    "lat": -30.0817,
+    "lng": 145.9511,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Tumby Bay",
+    "lat": -34.3667,
+    "lng": 136.1,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Halls Creek",
+    "lat": -18.23,
+    "lng": 127.67,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Peterborough",
+    "lat": -32.9667,
+    "lng": 138.8333,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Port Denison",
+    "lat": -29.275,
+    "lng": 114.9194,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Penola",
+    "lat": -37.3786,
+    "lng": 140.8362,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Kingston South East",
+    "lat": -36.8167,
+    "lng": 139.85,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Wagin",
+    "lat": -33.3167,
+    "lng": 117.35,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Kalbarri",
+    "lat": -27.71,
+    "lng": 114.16,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Katherine",
+    "lat": -14.4667,
+    "lng": 132.2667,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Northern Territory"
+  },
+  {
+    "city": "Barcaldine",
+    "lat": -23.5555,
+    "lng": 145.2888,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Innisfail",
+    "lat": -17.5238,
+    "lng": 146.0311,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Ouyen",
+    "lat": -35.0667,
+    "lng": 142.3167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Victoria"
+  },
+  {
+    "city": "Hughenden",
+    "lat": -20.8438,
+    "lng": 144.1986,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Cowell",
+    "lat": -33.6833,
+    "lng": 136.9167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Streaky Bay",
+    "lat": -32.799,
+    "lng": 134.2048,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Laverton",
+    "lat": -28.6278,
+    "lng": 122.4031,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Meningie",
+    "lat": -35.6883,
+    "lng": 139.3378,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Winton",
+    "lat": -22.3913,
+    "lng": 143.0381,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Yulara",
+    "lat": -25.2069,
+    "lng": 130.971,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Northern Territory"
+  },
+  {
+    "city": "Gingin",
+    "lat": -31.34,
+    "lng": 115.91,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Onslow",
+    "lat": -21.64,
+    "lng": 115.11,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Bicheno",
+    "lat": -41.8667,
+    "lng": 148.2833,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Wyndham",
+    "lat": -15.4825,
+    "lng": 128.1228,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Roebourne",
+    "lat": -20.7667,
+    "lng": 117.15,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Pannawonica",
+    "lat": -21.6333,
+    "lng": 116.3333,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Meekatharra",
+    "lat": -26.5936,
+    "lng": 118.4953,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Leonora",
+    "lat": -28.8845,
+    "lng": 121.3308,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Gawler",
+    "lat": -34.5981,
+    "lng": 138.745,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Kimba",
+    "lat": -33.1396,
+    "lng": 136.4191,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Oatlands",
+    "lat": -42.3,
+    "lng": 147.3706,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Tasmania"
+  },
+  {
+    "city": "Norseman",
+    "lat": -32.1961,
+    "lng": 121.7781,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Wilcannia",
+    "lat": -31.5569,
+    "lng": 143.3792,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Quilpie",
+    "lat": -26.6161,
+    "lng": 144.2675,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Southern Cross",
+    "lat": -31.2306,
+    "lng": 119.3278,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Karumba",
+    "lat": -17.4838,
+    "lng": 140.8397,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Kempsey",
+    "lat": -31.0833,
+    "lng": 152.8333,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Mount Magnet",
+    "lat": -28.06,
+    "lng": 117.8461,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Richmond",
+    "lat": -20.7305,
+    "lng": 143.1425,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Woomera",
+    "lat": -31.1496,
+    "lng": 136.8,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Morawa",
+    "lat": -29.2111,
+    "lng": 116.0089,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Theodore",
+    "lat": -24.9472,
+    "lng": 150.0755,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Eidsvold",
+    "lat": -25.3719,
+    "lng": 151.123,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Three Springs",
+    "lat": -29.5333,
+    "lng": 115.7617,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Ravensthorpe",
+    "lat": -33.5817,
+    "lng": 120.0469,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Pine Creek",
+    "lat": -13.8235,
+    "lng": 131.8262,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Northern Territory"
+  },
+  {
+    "city": "Andamooka",
+    "lat": -30.4485,
+    "lng": 137.1651,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Adelaide River",
+    "lat": -13.2378,
+    "lng": 131.1047,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Northern Territory"
+  },
+  {
+    "city": "Burketown",
+    "lat": -17.7408,
+    "lng": 139.5477,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Georgetown",
+    "lat": -18.2922,
+    "lng": 143.548,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Boulia",
+    "lat": -22.9097,
+    "lng": 139.9066,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Carnarvon",
+    "lat": -24.8672,
+    "lng": 113.6611,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Western Australia"
+  },
+  {
+    "city": "Thargomindah",
+    "lat": -27.9922,
+    "lng": 143.8197,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Tamworth",
+    "lat": -31.0833,
+    "lng": 150.9167,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Port Pirie",
+    "lat": -33.1858,
+    "lng": 138.0169,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  },
+  {
+    "city": "Ivanhoe",
+    "lat": -32.9164,
+    "lng": 144.2994,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "New South Wales"
+  },
+  {
+    "city": "Camooweal",
+    "lat": -19.9211,
+    "lng": 138.1194,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Bedourie",
+    "lat": -24.3594,
+    "lng": 139.4691,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Mount Isa",
+    "lat": -20.7261,
+    "lng": 139.4939,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Birdsville",
+    "lat": -25.8986,
+    "lng": 139.3513,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Windorah",
+    "lat": -25.4205,
+    "lng": 142.6544,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "Queensland"
+  },
+  {
+    "city": "Kingoonya",
+    "lat": -30.917,
+    "lng": 135.3147,
+    "country": "Australia",
+    "iso2": "AU",
+    "name": "South Australia"
+  }
+]

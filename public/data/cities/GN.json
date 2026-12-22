@@ -1,0 +1,258 @@
+[
+  {
+    "city": "Conakry",
+    "lat": 9.5092,
+    "lng": -13.7122,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Conakry"
+  },
+  {
+    "city": "Mamou",
+    "lat": 10.3833,
+    "lng": -12.0833,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Mamou"
+  },
+  {
+    "city": "N’Zérékoré",
+    "lat": 7.7522,
+    "lng": -8.8217,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "N’Zérékoré"
+  },
+  {
+    "city": "Guéckédou",
+    "lat": 8.5667,
+    "lng": -10.1333,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "N’Zérékoré"
+  },
+  {
+    "city": "Kankan",
+    "lat": 10.3833,
+    "lng": -9.3,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kankan"
+  },
+  {
+    "city": "Siguiri",
+    "lat": 11.4167,
+    "lng": -9.1667,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kankan"
+  },
+  {
+    "city": "Kindia",
+    "lat": 10.0497,
+    "lng": -12.8542,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kindia"
+  },
+  {
+    "city": "Boké",
+    "lat": 10.94,
+    "lng": -14.3,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Boké"
+  },
+  {
+    "city": "Labé",
+    "lat": 11.3167,
+    "lng": -12.2833,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Labé"
+  },
+  {
+    "city": "Faranah",
+    "lat": 10.0333,
+    "lng": -10.7333,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Faranah"
+  },
+  {
+    "city": "Kamsar",
+    "lat": 10.65,
+    "lng": -14.6167,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Boké"
+  },
+  {
+    "city": "Kissidougou",
+    "lat": 9.1905,
+    "lng": -10.12,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Faranah"
+  },
+  {
+    "city": "Macenta",
+    "lat": 8.5504,
+    "lng": -9.48,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "N’Zérékoré"
+  },
+  {
+    "city": "Dabola",
+    "lat": 10.75,
+    "lng": -11.1167,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Faranah"
+  },
+  {
+    "city": "Kéniéran",
+    "lat": 11.1167,
+    "lng": -8.9333,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kankan"
+  },
+  {
+    "city": "Télimélé",
+    "lat": 10.905,
+    "lng": -13.043,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kindia"
+  },
+  {
+    "city": "Yomou",
+    "lat": 7.566,
+    "lng": -9.2533,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "N’Zérékoré"
+  },
+  {
+    "city": "Tougué",
+    "lat": 11.44,
+    "lng": -11.67,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Labé"
+  },
+  {
+    "city": "Fria",
+    "lat": 10.3804,
+    "lng": -13.55,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Boké"
+  },
+  {
+    "city": "Pita",
+    "lat": 11.08,
+    "lng": -12.401,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Mamou"
+  },
+  {
+    "city": "Doura",
+    "lat": 12.0167,
+    "lng": -9.0167,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kankan"
+  },
+  {
+    "city": "Kérouané",
+    "lat": 9.2704,
+    "lng": -9.02,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kankan"
+  },
+  {
+    "city": "Kouroussa",
+    "lat": 10.653,
+    "lng": -9.892,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kankan"
+  },
+  {
+    "city": "Koundara",
+    "lat": 12.48,
+    "lng": -13.296,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Boké"
+  },
+  {
+    "city": "Beyla",
+    "lat": 8.6833,
+    "lng": -8.6333,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "N’Zérékoré"
+  },
+  {
+    "city": "Forécariah",
+    "lat": 9.43,
+    "lng": -13.098,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Kindia"
+  },
+  {
+    "city": "Sansalé",
+    "lat": 11.1167,
+    "lng": -14.85,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Boké"
+  },
+  {
+    "city": "Gaoual",
+    "lat": 11.754,
+    "lng": -13.213,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Boké"
+  },
+  {
+    "city": "Dalaba",
+    "lat": 10.656,
+    "lng": -12.272,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Mamou"
+  },
+  {
+    "city": "Dinguiraye",
+    "lat": 11.299,
+    "lng": -10.726,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Faranah"
+  },
+  {
+    "city": "Mali",
+    "lat": 12.084,
+    "lng": -12.301,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Labé"
+  },
+  {
+    "city": "Boffa",
+    "lat": 10.185,
+    "lng": -14.043,
+    "country": "Guinea",
+    "iso2": "GN",
+    "name": "Boké"
+  }
+]

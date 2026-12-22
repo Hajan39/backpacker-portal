@@ -1,0 +1,34 @@
+[
+  {
+    "city": "Nassau",
+    "lat": 25.0442,
+    "lng": -77.3503,
+    "country": "Bahamas, The",
+    "iso2": "BS",
+    "name": ""
+  },
+  {
+    "city": "Lucaya",
+    "lat": 26.5117,
+    "lng": -78.6431,
+    "country": "Bahamas, The",
+    "iso2": "BS",
+    "name": "City of Freeport"
+  },
+  {
+    "city": "Freeport City",
+    "lat": 26.5286,
+    "lng": -78.6967,
+    "country": "Bahamas, The",
+    "iso2": "BS",
+    "name": "City of Freeport"
+  },
+  {
+    "city": "West End",
+    "lat": 26.6867,
+    "lng": -78.975,
+    "country": "Bahamas, The",
+    "iso2": "BS",
+    "name": "West Grand Bahama"
+  }
+]

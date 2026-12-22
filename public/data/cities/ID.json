@@ -1,0 +1,2378 @@
+[
+  {
+    "city": "Jakarta",
+    "lat": -6.175,
+    "lng": 106.8275,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jakarta"
+  },
+  {
+    "city": "Surabaya",
+    "lat": -7.2458,
+    "lng": 112.7378,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Medan",
+    "lat": 3.5894,
+    "lng": 98.6739,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Malang",
+    "lat": -7.98,
+    "lng": 112.62,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Bekasi",
+    "lat": -6.2333,
+    "lng": 107,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Depok",
+    "lat": -6.394,
+    "lng": 106.8225,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Tangerang",
+    "lat": -6.1703,
+    "lng": 106.6403,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Semarang",
+    "lat": -6.99,
+    "lng": 110.4225,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Palembang",
+    "lat": -2.9861,
+    "lng": 104.7556,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Selatan"
+  },
+  {
+    "city": "Sangereng",
+    "lat": -6.2889,
+    "lng": 106.7181,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Makassar",
+    "lat": -5.1331,
+    "lng": 119.4136,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Bagam",
+    "lat": 1.13,
+    "lng": 104.0531,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Riau"
+  },
+  {
+    "city": "Sumedang",
+    "lat": -6.84,
+    "lng": 107.9208,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Batam Centre",
+    "lat": 1.1272,
+    "lng": 104.0556,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Riau"
+  },
+  {
+    "city": "Cilacap",
+    "lat": -7.7167,
+    "lng": 109.017,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Bandar Lampung",
+    "lat": -5.45,
+    "lng": 105.2667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Lampung"
+  },
+  {
+    "city": "Pekanbaru",
+    "lat": 0.5092,
+    "lng": 101.4453,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Riau"
+  },
+  {
+    "city": "Bogor",
+    "lat": -6.5966,
+    "lng": 106.7972,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Samarinda",
+    "lat": -0.5,
+    "lng": 117.1378,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Timur"
+  },
+  {
+    "city": "Pontianak",
+    "lat": -0.0206,
+    "lng": 109.3414,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Barat"
+  },
+  {
+    "city": "Tasikmalaya",
+    "lat": -7.3161,
+    "lng": 108.1975,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Denpasar",
+    "lat": -8.6717,
+    "lng": 115.2339,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Banjarmasin",
+    "lat": -3.32,
+    "lng": 114.5925,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Selatan"
+  },
+  {
+    "city": "Serang",
+    "lat": -6.12,
+    "lng": 106.1503,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Banten"
+  },
+  {
+    "city": "Jambi",
+    "lat": -1.59,
+    "lng": 103.61,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jambi"
+  },
+  {
+    "city": "Balikpapan",
+    "lat": -1.2768,
+    "lng": 116.8277,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Timur"
+  },
+  {
+    "city": "Cimahi",
+    "lat": -6.8712,
+    "lng": 107.5548,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Surakarta",
+    "lat": -7.5667,
+    "lng": 110.8167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Kupang",
+    "lat": -10.1702,
+    "lng": 123.6077,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Manado Light",
+    "lat": 1.4858,
+    "lng": 124.8347,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Utara"
+  },
+  {
+    "city": "Manado",
+    "lat": 1.4931,
+    "lng": 124.8413,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Utara"
+  },
+  {
+    "city": "Lembok",
+    "lat": -8.565,
+    "lng": 116.351,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Barat"
+  },
+  {
+    "city": "Bandung",
+    "lat": -6.912,
+    "lng": 107.6097,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Yogyakarta",
+    "lat": -7.8014,
+    "lng": 110.3644,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Yogyakarta"
+  },
+  {
+    "city": "Jayapura",
+    "lat": -2.533,
+    "lng": 140.717,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua"
+  },
+  {
+    "city": "Mataram",
+    "lat": -8.5833,
+    "lng": 116.1167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Barat"
+  },
+  {
+    "city": "Cilegon",
+    "lat": -6.0027,
+    "lng": 106.0112,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Banten"
+  },
+  {
+    "city": "Ambon",
+    "lat": -3.6967,
+    "lng": 128.1783,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku"
+  },
+  {
+    "city": "Cibinong",
+    "lat": -6.485,
+    "lng": 106.842,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Bengkulu",
+    "lat": -3.7956,
+    "lng": 102.2592,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bengkulu"
+  },
+  {
+    "city": "Palu",
+    "lat": -0.895,
+    "lng": 119.8594,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tengah"
+  },
+  {
+    "city": "Kendari",
+    "lat": -3.9907,
+    "lng": 122.5086,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tenggara"
+  },
+  {
+    "city": "Sukabumi",
+    "lat": -6.9181,
+    "lng": 106.9315,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Karawang",
+    "lat": -6.3125,
+    "lng": 107.295,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Jember",
+    "lat": -8.1727,
+    "lng": 113.6873,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Pekalongan",
+    "lat": -6.8833,
+    "lng": 109.6667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Cirebon",
+    "lat": -6.7071,
+    "lng": 108.5574,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Pondokaren",
+    "lat": -6.2811,
+    "lng": 106.7019,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Sorong",
+    "lat": -0.8667,
+    "lng": 131.25,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Barat"
+  },
+  {
+    "city": "Mamuju",
+    "lat": -2.6833,
+    "lng": 118.9,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Barat"
+  },
+  {
+    "city": "Pematangsiantar",
+    "lat": 2.96,
+    "lng": 99.06,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Tegal",
+    "lat": -6.8675,
+    "lng": 109.1375,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Majene",
+    "lat": -3.5403,
+    "lng": 118.9707,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Barat"
+  },
+  {
+    "city": "Binjai",
+    "lat": 3.5986,
+    "lng": 98.4803,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Dumai",
+    "lat": 1.6667,
+    "lng": 101.45,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Riau"
+  },
+  {
+    "city": "Pasarkemis",
+    "lat": -6.1703,
+    "lng": 106.53,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Cimanggis",
+    "lat": -6.3645,
+    "lng": 106.8591,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Kediri",
+    "lat": -7.8111,
+    "lng": 112.0047,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Palangkaraya",
+    "lat": -2.21,
+    "lng": 113.92,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Banda Aceh",
+    "lat": 5.55,
+    "lng": 95.3175,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Purwokerto",
+    "lat": -7.4278,
+    "lng": 109.2417,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Singkawang",
+    "lat": 0.9,
+    "lng": 108.9833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Barat"
+  },
+  {
+    "city": "Padangsidempuan",
+    "lat": 1.3786,
+    "lng": 99.2722,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Tanjung Morawa",
+    "lat": 3.5167,
+    "lng": 98.7833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Probolinggo",
+    "lat": -7.75,
+    "lng": 113.2167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Ciputat",
+    "lat": -6.3111,
+    "lng": 106.7619,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Pangkalpinang",
+    "lat": -2.1333,
+    "lng": 106.1167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Bangka Belitung"
+  },
+  {
+    "city": "Bitung",
+    "lat": 1.4472,
+    "lng": 125.1978,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Utara"
+  },
+  {
+    "city": "Banjarbaru",
+    "lat": -3.4425,
+    "lng": 114.8325,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Selatan"
+  },
+  {
+    "city": "Cikupa",
+    "lat": -6.4947,
+    "lng": 106.6511,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Lubuklinggau",
+    "lat": -3.2967,
+    "lng": 102.8617,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Selatan"
+  },
+  {
+    "city": "Ternate",
+    "lat": 0.78,
+    "lng": 127.3819,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku Utara"
+  },
+  {
+    "city": "Banjar",
+    "lat": -7.3695,
+    "lng": 108.5414,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Tanjungpinang",
+    "lat": 0.9188,
+    "lng": 104.4554,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Riau"
+  },
+  {
+    "city": "Madiun",
+    "lat": -7.63,
+    "lng": 111.5231,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Tarakan",
+    "lat": 3.3,
+    "lng": 117.6333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Utara"
+  },
+  {
+    "city": "Martapura",
+    "lat": -3.45,
+    "lng": 114.8333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Selatan"
+  },
+  {
+    "city": "Sawangan",
+    "lat": -6.4086,
+    "lng": 106.7647,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Gorontalo",
+    "lat": 0.5422,
+    "lng": 123.0614,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Gorontalo"
+  },
+  {
+    "city": "Batu",
+    "lat": -7.872,
+    "lng": 112.525,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Prabumulih",
+    "lat": -3.4328,
+    "lng": 104.2356,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Selatan"
+  },
+  {
+    "city": "Pasuruan",
+    "lat": -7.6406,
+    "lng": 112.9065,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Padalarang",
+    "lat": -6.8435,
+    "lng": 107.4779,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Singosari",
+    "lat": -7.8925,
+    "lng": 112.6658,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Lhokseumawe",
+    "lat": 5.1881,
+    "lng": 97.1403,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Palopo",
+    "lat": -3,
+    "lng": 120.2,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Petarukan",
+    "lat": -6.8961,
+    "lng": 109.4514,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Purwakarta",
+    "lat": -6.5533,
+    "lng": 107.4472,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Langsa",
+    "lat": 4.48,
+    "lng": 97.9633,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Curug",
+    "lat": -6.3711,
+    "lng": 106.8,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Cianjur",
+    "lat": -6.82,
+    "lng": 107.1408,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Rantau Prapat",
+    "lat": 2.3333,
+    "lng": 100.05,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Salatiga",
+    "lat": -7.3247,
+    "lng": 110.5444,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Beji",
+    "lat": -6.3704,
+    "lng": 106.8176,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Tebingtinggi",
+    "lat": 3.3194,
+    "lng": 99.1522,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Teluknaga",
+    "lat": -6.0989,
+    "lng": 106.6381,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Sampit",
+    "lat": -2.5333,
+    "lng": 112.95,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Tanjungbalai",
+    "lat": 2.97,
+    "lng": 99.8,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Ungaran",
+    "lat": -7.1381,
+    "lng": 110.405,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Tigaraksa",
+    "lat": -6.2667,
+    "lng": 106.4667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Metro",
+    "lat": -5.1167,
+    "lng": 105.3,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Lampung"
+  },
+  {
+    "city": "Bontang",
+    "lat": 0.1333,
+    "lng": 117.5,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Timur"
+  },
+  {
+    "city": "Singaraja",
+    "lat": -8.1167,
+    "lng": 115.0833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Baubau",
+    "lat": -5.4622,
+    "lng": 122.6058,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tenggara"
+  },
+  {
+    "city": "Saumlaki",
+    "lat": -7.975,
+    "lng": 131.3075,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku"
+  },
+  {
+    "city": "Kisaran",
+    "lat": 2.9833,
+    "lng": 99.6125,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Rangkasbitung",
+    "lat": -6.3667,
+    "lng": 106.25,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Banten"
+  },
+  {
+    "city": "Tinipuka",
+    "lat": -4.55,
+    "lng": 136.89,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Tengah"
+  },
+  {
+    "city": "Subang",
+    "lat": -6.5714,
+    "lng": 107.7614,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Gunungsitoli",
+    "lat": 1.2833,
+    "lng": 97.6167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Bima",
+    "lat": -8.46,
+    "lng": 118.7267,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Barat"
+  },
+  {
+    "city": "Pageralam",
+    "lat": -4.0167,
+    "lng": 103.25,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Selatan"
+  },
+  {
+    "city": "Batang",
+    "lat": -6.9081,
+    "lng": 109.7304,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Gubeng",
+    "lat": -7.2729,
+    "lng": 112.7493,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Adonara",
+    "lat": -8.25,
+    "lng": 123.15,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Blitar",
+    "lat": -8.1,
+    "lng": 112.15,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Leuwiliang",
+    "lat": -6.5742,
+    "lng": 106.632,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Mojokerto",
+    "lat": -7.4722,
+    "lng": 112.4336,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Parepare",
+    "lat": -4.0167,
+    "lng": 119.6236,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Garut",
+    "lat": -7.2167,
+    "lng": 107.9,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Payakumbuh",
+    "lat": -0.2333,
+    "lng": 100.6333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Magelang",
+    "lat": -7.4667,
+    "lng": 110.2167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Baleraja",
+    "lat": -6.5167,
+    "lng": 107.9169,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Paleng",
+    "lat": -1.4,
+    "lng": 123.1667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tengah"
+  },
+  {
+    "city": "Pati",
+    "lat": -6.7415,
+    "lng": 111.0347,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Indramayu",
+    "lat": -6.3528,
+    "lng": 108.3242,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Kotamobagu",
+    "lat": 0.7333,
+    "lng": 124.3167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Utara"
+  },
+  {
+    "city": "Pelabuhanratu",
+    "lat": -6.9878,
+    "lng": 106.5439,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Soasio",
+    "lat": 0.6833,
+    "lng": 127.4,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku Utara"
+  },
+  {
+    "city": "Banyuwangi",
+    "lat": -8.2186,
+    "lng": 114.3669,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Soreang",
+    "lat": -7.0372,
+    "lng": 107.5167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Tarogong",
+    "lat": -7.215,
+    "lng": 107.8856,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Rawajaya",
+    "lat": -7.58,
+    "lng": 108.8828,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Tenggarong",
+    "lat": -0.4,
+    "lng": 116.9667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Timur"
+  },
+  {
+    "city": "Kuningan",
+    "lat": -6.9764,
+    "lng": 108.4844,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Bukittinggi",
+    "lat": -0.3056,
+    "lng": 100.3692,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Lawang",
+    "lat": -7.83,
+    "lng": 112.7,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Sepatan",
+    "lat": -6.1143,
+    "lng": 106.5784,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Manokwari",
+    "lat": -0.8667,
+    "lng": 134.0833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Barat"
+  },
+  {
+    "city": "Raba",
+    "lat": -8.4614,
+    "lng": 118.7469,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Barat"
+  },
+  {
+    "city": "Pangkalan Bun",
+    "lat": -2.6833,
+    "lng": 111.6167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Biak",
+    "lat": -1.18,
+    "lng": 136.08,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua"
+  },
+  {
+    "city": "Tanjungpandan",
+    "lat": -2.75,
+    "lng": 107.75,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Bangka Belitung"
+  },
+  {
+    "city": "Sumber",
+    "lat": -6.7544,
+    "lng": 108.4858,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Cinere",
+    "lat": -6.3333,
+    "lng": 106.7833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Sungai Penuh",
+    "lat": -2.0589,
+    "lng": 101.3914,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jambi"
+  },
+  {
+    "city": "Sungailiat",
+    "lat": -1.8561,
+    "lng": 106.1192,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Bangka Belitung"
+  },
+  {
+    "city": "Nabire",
+    "lat": -3.3622,
+    "lng": 135.5028,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Tengah"
+  },
+  {
+    "city": "Ciamis",
+    "lat": -7.3281,
+    "lng": 108.3336,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Tomohon",
+    "lat": 1.325,
+    "lng": 124.8389,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Utara"
+  },
+  {
+    "city": "Sibolga",
+    "lat": 1.74,
+    "lng": 98.78,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Simeulu",
+    "lat": 2.63,
+    "lng": 96.09,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Ketapang",
+    "lat": -1.85,
+    "lng": 109.9833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Barat"
+  },
+  {
+    "city": "Tatakan",
+    "lat": -6.1116,
+    "lng": 106.1036,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Banten"
+  },
+  {
+    "city": "Cisauk",
+    "lat": -6.3333,
+    "lng": 106.65,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Pamekasan",
+    "lat": -7.1574,
+    "lng": 113.4718,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Bangkalan",
+    "lat": -7.0253,
+    "lng": 112.7519,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Tuban",
+    "lat": -6.9,
+    "lng": 112.05,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Ende",
+    "lat": -8.8333,
+    "lng": 121.65,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Karanganyar",
+    "lat": -7.6033,
+    "lng": 110.9778,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Pariaman",
+    "lat": -0.6264,
+    "lng": 100.1178,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Sumenep",
+    "lat": -7.0049,
+    "lng": 113.8496,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Sentani",
+    "lat": -2.5636,
+    "lng": 140.5146,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua"
+  },
+  {
+    "city": "Bangil",
+    "lat": -7.5978,
+    "lng": 112.7846,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Tual",
+    "lat": -5.6368,
+    "lng": 132.7508,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku"
+  },
+  {
+    "city": "Jepara",
+    "lat": -6.5333,
+    "lng": 110.6667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Watampone",
+    "lat": -4.5386,
+    "lng": 120.3297,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Mandiraja Kulon",
+    "lat": -7.4722,
+    "lng": 109.5133,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Subulussalam",
+    "lat": 2.6422,
+    "lng": 98.0042,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Maumere",
+    "lat": -8.6222,
+    "lng": 122.2122,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Atambua",
+    "lat": -9.1061,
+    "lng": 124.8925,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Ubud",
+    "lat": -8.5069,
+    "lng": 115.2624,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Singaparna",
+    "lat": -7.3497,
+    "lng": 108.1106,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Majalengka",
+    "lat": -6.8353,
+    "lng": 108.2278,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Bagan Si Api-api",
+    "lat": 2.1667,
+    "lng": 100.8167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Riau"
+  },
+  {
+    "city": "Kresek",
+    "lat": -6.1314,
+    "lng": 106.38,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Waingapu",
+    "lat": -9.65,
+    "lng": 120.2667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Raha Tiga",
+    "lat": -4.8311,
+    "lng": 122.7239,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tenggara"
+  },
+  {
+    "city": "Raha",
+    "lat": -4.8311,
+    "lng": 122.7239,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tenggara"
+  },
+  {
+    "city": "Solok",
+    "lat": -0.7997,
+    "lng": 100.6661,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Kampung Tengah",
+    "lat": 1.4836,
+    "lng": 101.9561,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Riau"
+  },
+  {
+    "city": "Bengkalis",
+    "lat": 1.4897,
+    "lng": 102.0797,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Riau"
+  },
+  {
+    "city": "Wamena",
+    "lat": -4.0975,
+    "lng": 138.9511,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Pegunungan"
+  },
+  {
+    "city": "Lahat",
+    "lat": -3.8,
+    "lng": 103.5333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Selatan"
+  },
+  {
+    "city": "Ruteng",
+    "lat": -8.6127,
+    "lng": 120.463,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Kronjo",
+    "lat": -6.0667,
+    "lng": 106.4167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Toboali",
+    "lat": -2.9997,
+    "lng": 106.4656,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Bangka Belitung"
+  },
+  {
+    "city": "Meulaboh",
+    "lat": 4.1333,
+    "lng": 96.1167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Ambarawa",
+    "lat": -7.2667,
+    "lng": 110.4,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Tanjung Selor",
+    "lat": 2.85,
+    "lng": 117.3833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Utara"
+  },
+  {
+    "city": "Sumbawa Besar",
+    "lat": -8.5,
+    "lng": 117.4167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Barat"
+  },
+  {
+    "city": "Sawahlunto",
+    "lat": -0.6667,
+    "lng": 100.7833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Dompu",
+    "lat": -8.5364,
+    "lng": 118.4633,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Barat"
+  },
+  {
+    "city": "Taliwang",
+    "lat": -8.7336,
+    "lng": 116.8667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Barat"
+  },
+  {
+    "city": "Bebandem",
+    "lat": -8.4046,
+    "lng": 115.5395,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Barabai",
+    "lat": -2.5833,
+    "lng": 115.3833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Selatan"
+  },
+  {
+    "city": "Jambe",
+    "lat": -6.316,
+    "lng": 106.4853,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Kuala Kapuas",
+    "lat": -3.0013,
+    "lng": 114.3916,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Karak",
+    "lat": -0.5298,
+    "lng": 101.5721,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Riau"
+  },
+  {
+    "city": "Lubuk Sikaping",
+    "lat": 0.15,
+    "lng": 100.1667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Padangpanjang",
+    "lat": -0.45,
+    "lng": 100.4167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Menggala",
+    "lat": -4.475,
+    "lng": 105.2414,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Lampung"
+  },
+  {
+    "city": "Amahai",
+    "lat": -3.3439,
+    "lng": 128.9322,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku"
+  },
+  {
+    "city": "Gombong",
+    "lat": -7.6,
+    "lng": 109.5167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Kandangan",
+    "lat": -2.7833,
+    "lng": 115.2667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Selatan"
+  },
+  {
+    "city": "Tunglangan",
+    "lat": -8.4167,
+    "lng": 115.3,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Berastagi",
+    "lat": 3.1833,
+    "lng": 98.5167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Luwuk",
+    "lat": -0.9396,
+    "lng": 122.79,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tengah"
+  },
+  {
+    "city": "Kefamenanu",
+    "lat": -9.4467,
+    "lng": 124.4781,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Poso",
+    "lat": -1.4,
+    "lng": 120.75,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tengah"
+  },
+  {
+    "city": "Muara Teweh",
+    "lat": -0.9535,
+    "lng": 114.8981,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Parigi",
+    "lat": -7.6914,
+    "lng": 108.5372,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Barru",
+    "lat": -4.3587,
+    "lng": 119.6399,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Pemangkat",
+    "lat": 1.1768,
+    "lng": 108.9624,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Barat"
+  },
+  {
+    "city": "Pemangkat",
+    "lat": -1.1003,
+    "lng": 109.8902,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Barat"
+  },
+  {
+    "city": "Tarutung",
+    "lat": 2.0167,
+    "lng": 98.9667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Kaimana",
+    "lat": -3.6444,
+    "lng": 133.6953,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Barat"
+  },
+  {
+    "city": "Cimerak",
+    "lat": -7.7422,
+    "lng": 108.4244,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Rantepao",
+    "lat": -2.969,
+    "lng": 119.9,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Betun",
+    "lat": -9.4953,
+    "lng": 124.9603,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Kotabumi",
+    "lat": -4.8333,
+    "lng": 104.9,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Lampung"
+  },
+  {
+    "city": "Larantuka",
+    "lat": -8.3133,
+    "lng": 123.0042,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Soe",
+    "lat": -9.8667,
+    "lng": 124.2833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Amuntai",
+    "lat": -2.4177,
+    "lng": 115.2494,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Selatan"
+  },
+  {
+    "city": "Kualaserba",
+    "lat": 4.2333,
+    "lng": 97.8667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Ampana",
+    "lat": -0.8667,
+    "lng": 121.5833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tengah"
+  },
+  {
+    "city": "Leramatang",
+    "lat": -8.4,
+    "lng": 123.57,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Masamba",
+    "lat": -2.5531,
+    "lng": 120.3275,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Manggar",
+    "lat": -2.89,
+    "lng": 108.27,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Bangka Belitung"
+  },
+  {
+    "city": "Cakung",
+    "lat": -6.2138,
+    "lng": 106.9473,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jakarta"
+  },
+  {
+    "city": "Sabang",
+    "lat": 5.8942,
+    "lng": 95.3192,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Mantingan",
+    "lat": -7.3682,
+    "lng": 111.1644,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Namlea",
+    "lat": -3.25,
+    "lng": 127.0833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku"
+  },
+  {
+    "city": "Bangkinang",
+    "lat": 0.35,
+    "lng": 101.0333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Riau"
+  },
+  {
+    "city": "Bayur",
+    "lat": -0.261,
+    "lng": 100.222,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Pande",
+    "lat": -8.684,
+    "lng": 115.2264,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Tambolaka",
+    "lat": -9.4333,
+    "lng": 119.2333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Sungaiselam",
+    "lat": -2.3839,
+    "lng": 105.98,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Bangka Belitung"
+  },
+  {
+    "city": "Tahuna",
+    "lat": 3.6119,
+    "lng": 125.5008,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Utara"
+  },
+  {
+    "city": "Praya",
+    "lat": -8.7223,
+    "lng": 116.2923,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Barat"
+  },
+  {
+    "city": "Saparua",
+    "lat": -3.5749,
+    "lng": 128.647,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku"
+  },
+  {
+    "city": "Merauke",
+    "lat": -8.4932,
+    "lng": 140.4018,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Selatan"
+  },
+  {
+    "city": "Pangururan",
+    "lat": 2.6075,
+    "lng": 98.6959,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Bintuni",
+    "lat": -2.1167,
+    "lng": 133.5333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Barat"
+  },
+  {
+    "city": "Tobelo",
+    "lat": 1.7319,
+    "lng": 128.0078,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku Utara"
+  },
+  {
+    "city": "Waikabubak",
+    "lat": -9.6358,
+    "lng": 119.4131,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Sanana",
+    "lat": -2.0545,
+    "lng": 125.9754,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku Utara"
+  },
+  {
+    "city": "Sendawar",
+    "lat": 2.1833,
+    "lng": 98.3833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Utara"
+  },
+  {
+    "city": "Airmadidi",
+    "lat": 1.4333,
+    "lng": 124.9833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Utara"
+  },
+  {
+    "city": "Lewoleba",
+    "lat": -8.3833,
+    "lng": 123.4,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Kulat",
+    "lat": -8.8243,
+    "lng": 115.0983,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Rappang",
+    "lat": -3.8447,
+    "lng": 119.8205,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Bungku",
+    "lat": -2.5333,
+    "lng": 121.9667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tengah"
+  },
+  {
+    "city": "Tegalbuleud",
+    "lat": -7.3578,
+    "lng": 106.622,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Benua Baru",
+    "lat": 0.9878,
+    "lng": 117.98,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Timur"
+  },
+  {
+    "city": "Tembagapura",
+    "lat": -4.1428,
+    "lng": 137.0906,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Tengah"
+  },
+  {
+    "city": "Blangmangat",
+    "lat": 5.1881,
+    "lng": 97.1403,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Tapaktuan",
+    "lat": 3.25,
+    "lng": 97.1667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Puruk Cahu",
+    "lat": -0.6384,
+    "lng": 114.5677,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Kuala Pembuang",
+    "lat": -3.3871,
+    "lng": 112.5434,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Teminabuan",
+    "lat": -1.4333,
+    "lng": 132.0167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Barat"
+  },
+  {
+    "city": "Kalabahi",
+    "lat": -8.2167,
+    "lng": 124.5167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Fakfak",
+    "lat": -2.9167,
+    "lng": 132.3,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Barat"
+  },
+  {
+    "city": "Kasongan",
+    "lat": -1.8959,
+    "lng": 113.3878,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Kolonodale",
+    "lat": -1.9833,
+    "lng": 121.3333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tengah"
+  },
+  {
+    "city": "Buntok",
+    "lat": -1.719,
+    "lng": 114.8448,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Piru",
+    "lat": -3.0811,
+    "lng": 128.1411,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku"
+  },
+  {
+    "city": "Ransiki",
+    "lat": -1.5,
+    "lng": 134.1667,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua Barat"
+  },
+  {
+    "city": "Melonguane",
+    "lat": 4.0045,
+    "lng": 126.6827,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Utara"
+  },
+  {
+    "city": "Cipanas",
+    "lat": -6.733,
+    "lng": 107.041,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Painan",
+    "lat": -1.3511,
+    "lng": 100.5756,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Sungai Guntung",
+    "lat": 0.2956,
+    "lng": 103.6114,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Riau"
+  },
+  {
+    "city": "Serui",
+    "lat": -1.878,
+    "lng": 136.237,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Papua"
+  },
+  {
+    "city": "Kuala Kurun",
+    "lat": -1.1016,
+    "lng": 113.8664,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Perigi Dua",
+    "lat": -6.2656,
+    "lng": 106.6969,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Barat"
+  },
+  {
+    "city": "Maba",
+    "lat": 0.7,
+    "lng": 128.3,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku Utara"
+  },
+  {
+    "city": "Pajo",
+    "lat": -8.5167,
+    "lng": 120.3333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Nusa Tenggara Timur"
+  },
+  {
+    "city": "Putussibau",
+    "lat": 0.8575,
+    "lng": 112.925,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Barat"
+  },
+  {
+    "city": "Padang",
+    "lat": -0.95,
+    "lng": 100.3531,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sumatera Barat"
+  },
+  {
+    "city": "Ban",
+    "lat": -8.2333,
+    "lng": 115.4833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Sonosari",
+    "lat": -7.8014,
+    "lng": 110.3644,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Yogyakarta"
+  },
+  {
+    "city": "Kehen",
+    "lat": -8.5589,
+    "lng": 115.2869,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Tentena",
+    "lat": -1.7822,
+    "lng": 120.6494,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Tengah"
+  },
+  {
+    "city": "Tibubeneng",
+    "lat": -8.6469,
+    "lng": 115.1503,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Tamiang Layang",
+    "lat": -2.116,
+    "lng": 115.1691,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kalimantan Tengah"
+  },
+  {
+    "city": "Kelandis",
+    "lat": -8.6595,
+    "lng": 115.227,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Bali"
+  },
+  {
+    "city": "Haria",
+    "lat": -3.5833,
+    "lng": 128.6167,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku"
+  },
+  {
+    "city": "Makale",
+    "lat": -3.1,
+    "lng": 119.85,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  },
+  {
+    "city": "Karimunjawa",
+    "lat": -5.8192,
+    "lng": 110.459,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Jantho",
+    "lat": 5.3,
+    "lng": 95.6333,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Aceh"
+  },
+  {
+    "city": "Tlagasana",
+    "lat": -7.1786,
+    "lng": 109.5057,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Tengah"
+  },
+  {
+    "city": "Galela",
+    "lat": 1.8236,
+    "lng": 127.8431,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku Utara"
+  },
+  {
+    "city": "Ranai",
+    "lat": 3.9333,
+    "lng": 108.3833,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Riau"
+  },
+  {
+    "city": "Slateng Dua",
+    "lat": -8.1324,
+    "lng": 113.9836,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Jawa Timur"
+  },
+  {
+    "city": "Sofifi",
+    "lat": 0.7244,
+    "lng": 127.5806,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Maluku Utara"
+  },
+  {
+    "city": "Buton",
+    "lat": 4.217,
+    "lng": 108.2,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Kepulauan Riau"
+  },
+  {
+    "city": "Pinrang",
+    "lat": -3.7857,
+    "lng": 119.6522,
+    "country": "Indonesia",
+    "iso2": "ID",
+    "name": "Sulawesi Selatan"
+  }
+]

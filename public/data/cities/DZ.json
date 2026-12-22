@@ -1,0 +1,4426 @@
+[
+  {
+    "city": "Algiers",
+    "lat": 36.7325,
+    "lng": 3.0872,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Oran",
+    "lat": 35.6969,
+    "lng": -0.6331,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Constantine",
+    "lat": 36.35,
+    "lng": 6.6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "Batna",
+    "lat": 35.55,
+    "lng": 6.1667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Sétif",
+    "lat": 36.19,
+    "lng": 5.41,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Annaba",
+    "lat": 36.9,
+    "lng": 7.7667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Annaba"
+  },
+  {
+    "city": "Sidi Aïssa",
+    "lat": 36.5,
+    "lng": 4.2978,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Sidi Bel Abbès",
+    "lat": 35.1939,
+    "lng": -0.6414,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sidi Bel Abbès"
+  },
+  {
+    "city": "Biskra",
+    "lat": 34.85,
+    "lng": 5.7333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Tébessa",
+    "lat": 35.4,
+    "lng": 8.1167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Ouargla",
+    "lat": 31.95,
+    "lng": 5.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "El Khroub",
+    "lat": 36.2667,
+    "lng": 6.7,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "Tiaret",
+    "lat": 35.3667,
+    "lng": 1.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Bejaïa",
+    "lat": 36.7511,
+    "lng": 5.0642,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Bir el Djir",
+    "lat": 35.7367,
+    "lng": -0.5542,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Bordj Bou Arreridj",
+    "lat": 36.0667,
+    "lng": 4.7667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Béchar",
+    "lat": 31.6167,
+    "lng": -2.2167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Béchar"
+  },
+  {
+    "city": "Skikda",
+    "lat": 36.8667,
+    "lng": 6.9,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Skikda"
+  },
+  {
+    "city": "Djelfa",
+    "lat": 34.6667,
+    "lng": 3.25,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Souk Ahras",
+    "lat": 36.2864,
+    "lng": 7.9511,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Souk Ahras"
+  },
+  {
+    "city": "Chlef",
+    "lat": 36.1647,
+    "lng": 1.3317,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "El Eulma",
+    "lat": 36.15,
+    "lng": 5.6833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Bordj el Kiffan",
+    "lat": 36.7375,
+    "lng": 3.1931,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Mostaganem",
+    "lat": 35.9333,
+    "lng": 0.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Touggourt",
+    "lat": 33.1,
+    "lng": 6.0667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Touggourt"
+  },
+  {
+    "city": "Médéa",
+    "lat": 36.2675,
+    "lng": 2.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Tizi Ouzou",
+    "lat": 36.7167,
+    "lng": 4.05,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "El Oued",
+    "lat": 33.3611,
+    "lng": 6.8606,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "Laghouat",
+    "lat": 33.8028,
+    "lng": 2.875,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Laghouat"
+  },
+  {
+    "city": "M’Sila",
+    "lat": 35.7019,
+    "lng": 4.5472,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Jijel",
+    "lat": 36.8167,
+    "lng": 5.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Relizane",
+    "lat": 35.7333,
+    "lng": 0.55,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Relizane"
+  },
+  {
+    "city": "Saïda",
+    "lat": 34.8333,
+    "lng": 0.15,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Saïda"
+  },
+  {
+    "city": "Baraki",
+    "lat": 36.6667,
+    "lng": 3.1,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Guelma",
+    "lat": 36.45,
+    "lng": 7.4333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Guelma"
+  },
+  {
+    "city": "Ghardaïa",
+    "lat": 32.4833,
+    "lng": 3.6667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ghardaïa"
+  },
+  {
+    "city": "Berrouaghia",
+    "lat": 36.1333,
+    "lng": 2.9167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Aïn Beïda",
+    "lat": 35.7833,
+    "lng": 7.3833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "Maghnia",
+    "lat": 34.8617,
+    "lng": -1.7306,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Bou Saada",
+    "lat": 36.7524,
+    "lng": 4.5833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Mascara",
+    "lat": 35.4,
+    "lng": 0.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Khenchela",
+    "lat": 35.4167,
+    "lng": 7.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Khenchela"
+  },
+  {
+    "city": "Barika",
+    "lat": 35.3972,
+    "lng": 5.3658,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Messaad",
+    "lat": 34.1667,
+    "lng": 3.5,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Aflou",
+    "lat": 34.1089,
+    "lng": 2.1019,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Laghouat"
+  },
+  {
+    "city": "Aïn Oussera",
+    "lat": 35.4489,
+    "lng": 2.9044,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Blida",
+    "lat": 36.4686,
+    "lng": 2.8319,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Es Senia",
+    "lat": 35.65,
+    "lng": -0.6333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Bab Ezzouar",
+    "lat": 36.7217,
+    "lng": 3.1853,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Tamanrasset",
+    "lat": 22.7889,
+    "lng": 5.5256,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tamanrasset"
+  },
+  {
+    "city": "Arzew",
+    "lat": 35.85,
+    "lng": -0.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Aïn M’Lila",
+    "lat": 36.0361,
+    "lng": 6.5708,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "Hassi Bahbah",
+    "lat": 35.0667,
+    "lng": 3.0333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "El Bayadh",
+    "lat": 33.6803,
+    "lng": 1.0203,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Bayadh"
+  },
+  {
+    "city": "Mohammadia",
+    "lat": 35.5833,
+    "lng": 0.0667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Khemis Miliana",
+    "lat": 36.2667,
+    "lng": 2.2167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "El Milia",
+    "lat": 36.75,
+    "lng": 6.2667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Hamma Bouziane",
+    "lat": 36.5333,
+    "lng": 6.7167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "Chelghoum el Aïd",
+    "lat": 36.1667,
+    "lng": 6.1667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Dar el Beïda",
+    "lat": 36.7142,
+    "lng": 3.2125,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Oum el Bouaghi",
+    "lat": 35.8775,
+    "lng": 7.1136,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "Sougueur",
+    "lat": 35.1833,
+    "lng": 1.5,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Taher",
+    "lat": 36.7719,
+    "lng": 5.8983,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Birkhadem",
+    "lat": 36.7167,
+    "lng": 3.05,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Bir el Ater",
+    "lat": 34.7497,
+    "lng": 8.0578,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Khemis el Khechna",
+    "lat": 36.65,
+    "lng": 3.3306,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Merouana",
+    "lat": 35.6333,
+    "lng": 5.9167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Aïn Temouchent",
+    "lat": 35.3,
+    "lng": -1.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Cheria",
+    "lat": 35.2667,
+    "lng": 7.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Tissemsilt",
+    "lat": 35.6078,
+    "lng": 1.8111,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tissemsilt"
+  },
+  {
+    "city": "Aïn Oulmene",
+    "lat": 35.9167,
+    "lng": 5.3,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Tlemcen",
+    "lat": 34.8828,
+    "lng": -1.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Sig",
+    "lat": 35.5278,
+    "lng": -0.1861,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Mila",
+    "lat": 36.4503,
+    "lng": 6.2644,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Bouira",
+    "lat": 36.38,
+    "lng": 3.9014,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Adrar",
+    "lat": 27.8667,
+    "lng": -0.2833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Ksar el Boukhari",
+    "lat": 35.8856,
+    "lng": 2.7508,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Reghaïa",
+    "lat": 36.7631,
+    "lng": 3.3426,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Aïn Defla",
+    "lat": 36.2652,
+    "lng": 1.9703,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "Hadjout",
+    "lat": 36.5167,
+    "lng": 2.4167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Mecheria",
+    "lat": 33.55,
+    "lng": -0.2833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Naama"
+  },
+  {
+    "city": "Bordj Menaïel",
+    "lat": 36.7417,
+    "lng": 3.7231,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Oued Rhiou",
+    "lat": 35.9667,
+    "lng": 0.9167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Relizane"
+  },
+  {
+    "city": "Assi Bou Nif",
+    "lat": 35.7,
+    "lng": -0.5,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Ouled Djellal",
+    "lat": 34.4167,
+    "lng": 5.0667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouled Djellal"
+  },
+  {
+    "city": "Tighenif",
+    "lat": 35.4167,
+    "lng": 0.3333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Rouiba",
+    "lat": 36.7333,
+    "lng": 3.2833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Kolea",
+    "lat": 36.6406,
+    "lng": 2.765,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Baba Hassen",
+    "lat": 36.7,
+    "lng": 2.9667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Meskiana",
+    "lat": 35.6333,
+    "lng": 7.6667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "Aïn Touta",
+    "lat": 35.3833,
+    "lng": 5.9,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Lakhdaria",
+    "lat": 36.5622,
+    "lng": 3.5944,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Sidi ech Chahmi",
+    "lat": 35.6667,
+    "lng": -0.5167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Rouissat",
+    "lat": 31.9167,
+    "lng": 5.35,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "El Attaf",
+    "lat": 36.2167,
+    "lng": 1.6667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "Boufarik",
+    "lat": 36.5706,
+    "lng": 2.9108,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Azzaba",
+    "lat": 36.7333,
+    "lng": 7.1,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Skikda"
+  },
+  {
+    "city": "Chekfa",
+    "lat": 36.7667,
+    "lng": 5.9667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Boudouaou",
+    "lat": 36.73,
+    "lng": 3.41,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Oulad Yaïch",
+    "lat": 36.5039,
+    "lng": 2.8619,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Morsott",
+    "lat": 35.6667,
+    "lng": 8.0167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Frenda",
+    "lat": 35.0667,
+    "lng": 1.05,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Ksar Chellala",
+    "lat": 35.2167,
+    "lng": 2.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Ouenza",
+    "lat": 35.95,
+    "lng": 8.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Aïn Sefra",
+    "lat": 32.75,
+    "lng": -0.5833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Naama"
+  },
+  {
+    "city": "Akbou",
+    "lat": 36.4667,
+    "lng": 4.5333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Zeralda",
+    "lat": 36.7167,
+    "lng": 2.85,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Râs el Oued",
+    "lat": 35.9497,
+    "lng": 5.0358,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Boukadir",
+    "lat": 36.0667,
+    "lng": 1.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "’Aïn Merane",
+    "lat": 36.1628,
+    "lng": 0.9706,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Relizane"
+  },
+  {
+    "city": "Tamalous",
+    "lat": 36.8361,
+    "lng": 6.6417,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Skikda"
+  },
+  {
+    "city": "Djamaa",
+    "lat": 33.5333,
+    "lng": 6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Sour el Ghozlane",
+    "lat": 36.1472,
+    "lng": 3.6906,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Saoula",
+    "lat": 36.7,
+    "lng": 3.0167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "’Aïn el Turk",
+    "lat": 35.7408,
+    "lng": -0.7492,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "El Meghaïer",
+    "lat": 33.9506,
+    "lng": 5.9242,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Meghaier"
+  },
+  {
+    "city": "Fouka",
+    "lat": 36.6667,
+    "lng": 2.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Telerghma",
+    "lat": 36.1167,
+    "lng": 6.3667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Aïn Fakroun",
+    "lat": 35.9667,
+    "lng": 6.8667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "’Aïn Azel",
+    "lat": 35.8433,
+    "lng": 5.5219,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Chetouane",
+    "lat": 34.9203,
+    "lng": -1.2897,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Oued Sly",
+    "lat": 36.1,
+    "lng": 1.2,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Douera",
+    "lat": 36.6667,
+    "lng": 2.95,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Ouled Moussa",
+    "lat": 36.6831,
+    "lng": 3.3681,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Tindouf",
+    "lat": 27.6753,
+    "lng": -8.1286,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tindouf"
+  },
+  {
+    "city": "Hassi Messaoud",
+    "lat": 31.7,
+    "lng": 6.0667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Miliana",
+    "lat": 36.3,
+    "lng": 2.2333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "Beni Saf",
+    "lat": 35.3,
+    "lng": -1.3833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "’Aïn Arnat",
+    "lat": 36.1833,
+    "lng": 5.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "El Affroun",
+    "lat": 36.4667,
+    "lng": 2.6333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Tadjenanet",
+    "lat": 36.1167,
+    "lng": 5.9833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Oued Fodda",
+    "lat": 36.1833,
+    "lng": 1.5333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Boumerdes",
+    "lat": 36.7603,
+    "lng": 3.4724,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Meftah",
+    "lat": 36.6167,
+    "lng": 3.2333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Sidi Moussa",
+    "lat": 36.6056,
+    "lng": 3.0886,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Metlili Chaamba",
+    "lat": 32.2728,
+    "lng": 3.6275,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ghardaïa"
+  },
+  {
+    "city": "Reguiba",
+    "lat": 33.5667,
+    "lng": 6.7167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "El Golea",
+    "lat": 30.5833,
+    "lng": 2.8833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Meniaa"
+  },
+  {
+    "city": "Sebdou",
+    "lat": 34.6333,
+    "lng": -1.3333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "’Aïn el Melh",
+    "lat": 34.8483,
+    "lng": 4.1611,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Magra",
+    "lat": 35.6,
+    "lng": 5.0667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Guemar",
+    "lat": 33.5,
+    "lng": 6.8333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "Sidi Khaled",
+    "lat": 34.3833,
+    "lng": 4.9833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Staoueli",
+    "lat": 36.75,
+    "lng": 2.8833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Draa el Mizan",
+    "lat": 36.5333,
+    "lng": 3.8333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Aïn Tedeles",
+    "lat": 35.9947,
+    "lng": 0.2956,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Emîr Abdelkader",
+    "lat": 36.75,
+    "lng": 5.8333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Bougara",
+    "lat": 36.5333,
+    "lng": 3.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Drean",
+    "lat": 36.6833,
+    "lng": 7.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Annaba"
+  },
+  {
+    "city": "Souma",
+    "lat": 36.5183,
+    "lng": 2.9053,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Sidi Ali",
+    "lat": 36.1047,
+    "lng": 0.4233,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Ouled Beni Messous",
+    "lat": 36.7833,
+    "lng": 2.9833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Oued Athmenia",
+    "lat": 36.2497,
+    "lng": 6.2861,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Collo",
+    "lat": 37.0056,
+    "lng": 6.5603,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Skikda"
+  },
+  {
+    "city": "Ténès",
+    "lat": 36.5122,
+    "lng": 1.3044,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Bou Noura",
+    "lat": 32.4825,
+    "lng": 3.7036,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ghardaïa"
+  },
+  {
+    "city": "Hammam Bou Hadjar",
+    "lat": 35.3792,
+    "lng": -0.9706,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Kherrata",
+    "lat": 36.5,
+    "lng": 5.2833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Tebesbest",
+    "lat": 33.1167,
+    "lng": 6.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Ouled Fares",
+    "lat": 36.2667,
+    "lng": 1.1833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Hammam Dalaa",
+    "lat": 35.9281,
+    "lng": 4.3744,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Azazga",
+    "lat": 36.7453,
+    "lng": 4.3711,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Sidi Lakhdar",
+    "lat": 36.1428,
+    "lng": 0.4606,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Aïn Taya",
+    "lat": 36.7917,
+    "lng": 3.2889,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Cherchell",
+    "lat": 36.6075,
+    "lng": 2.19,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Takhemaret",
+    "lat": 35.1072,
+    "lng": 0.6833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Oued el Alleug",
+    "lat": 36.55,
+    "lng": 2.7833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Selmane",
+    "lat": 35.6833,
+    "lng": 4.7833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Beni Tamou",
+    "lat": 36.5333,
+    "lng": 2.8167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Beni Slimane",
+    "lat": 36.227,
+    "lng": 3.306,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Ghazaouet",
+    "lat": 35.1,
+    "lng": -1.85,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Sidi Okba",
+    "lat": 34.75,
+    "lng": 5.9,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Didouche Mourad",
+    "lat": 36.45,
+    "lng": 6.6333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "El Arrouch",
+    "lat": 36.6531,
+    "lng": 6.8364,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Skikda"
+  },
+  {
+    "city": "Timimoun",
+    "lat": 29.2628,
+    "lng": -0.2389,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Timimoun"
+  },
+  {
+    "city": "‘Aïn el Hadjel",
+    "lat": 35.6739,
+    "lng": 3.8817,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Dellys",
+    "lat": 36.9133,
+    "lng": 3.9141,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Oued Zenati",
+    "lat": 36.3167,
+    "lng": 7.1667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Guelma"
+  },
+  {
+    "city": "Aïn el Bya",
+    "lat": 35.8167,
+    "lng": -0.2833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Arris",
+    "lat": 35.25,
+    "lng": 6.35,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Isser",
+    "lat": 36.716,
+    "lng": 3.666,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Aïn Bessem",
+    "lat": 36.2967,
+    "lng": 3.67,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Aïn Smara",
+    "lat": 36.2664,
+    "lng": 6.4967,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "I-n-Salah",
+    "lat": 27.195,
+    "lng": 2.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "In Salah"
+  },
+  {
+    "city": "Nedroma",
+    "lat": 35,
+    "lng": -1.7333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Terga",
+    "lat": 35.4167,
+    "lng": -1.1833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "El Abiodh Sidi Cheikh",
+    "lat": 32.8986,
+    "lng": 0.5444,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Bayadh"
+  },
+  {
+    "city": "Bougaa",
+    "lat": 36.3333,
+    "lng": 5.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Remchi",
+    "lat": 35.0667,
+    "lng": -1.4333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Hassi Khelifa",
+    "lat": 33.5622,
+    "lng": 6.9903,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "’Aïn Abid",
+    "lat": 36.2325,
+    "lng": 6.944,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "Draa Ben Khedda",
+    "lat": 36.7333,
+    "lng": 3.9667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Boghni",
+    "lat": 36.55,
+    "lng": 3.95,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Birtouta",
+    "lat": 36.65,
+    "lng": 3,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Aïn Kercha",
+    "lat": 35.9167,
+    "lng": 6.7,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "Chabet el Ameur",
+    "lat": 36.6333,
+    "lng": 3.7,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Berriane",
+    "lat": 32.8333,
+    "lng": 3.7667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ghardaïa"
+  },
+  {
+    "city": "Djendel",
+    "lat": 36.2186,
+    "lng": 2.4089,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "Zemoura",
+    "lat": 35.7167,
+    "lng": 0.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Relizane"
+  },
+  {
+    "city": "El Idrissia",
+    "lat": 34.45,
+    "lng": 2.5333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "El Kseur",
+    "lat": 36.6844,
+    "lng": 4.8522,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "N’Gaous",
+    "lat": 35.555,
+    "lng": 5.6106,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Tizi Gheniff",
+    "lat": 36.5833,
+    "lng": 3.7667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "L’Arbaa Naït Irathen",
+    "lat": 36.6367,
+    "lng": 4.2067,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Sendjas",
+    "lat": 36.0667,
+    "lng": 1.4,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Ouled Haddaj",
+    "lat": 36.72,
+    "lng": 3.35,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Ahmer el ’Aïn",
+    "lat": 36.4781,
+    "lng": 2.5639,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Timizart",
+    "lat": 36.8,
+    "lng": 4.2667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Ammi Moussa",
+    "lat": 35.8667,
+    "lng": 1.1167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Relizane"
+  },
+  {
+    "city": "Tazmalt",
+    "lat": 36.3844,
+    "lng": 4.3992,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Zighout Youcef",
+    "lat": 36.5333,
+    "lng": 6.7167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "Kaïs",
+    "lat": 35.4947,
+    "lng": 6.9242,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Khenchela"
+  },
+  {
+    "city": "Sabra",
+    "lat": 34.8333,
+    "lng": -1.5333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Mouzaïa",
+    "lat": 36.4667,
+    "lng": 2.6833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Ouled Ben Abd el Kader",
+    "lat": 36.0258,
+    "lng": 1.2764,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Sidi Lakhdar",
+    "lat": 36.2653,
+    "lng": 2.1617,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "Tablat",
+    "lat": 36.4167,
+    "lng": 3.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Babar",
+    "lat": 35.1692,
+    "lng": 7.1013,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Khenchela"
+  },
+  {
+    "city": "Sfizef",
+    "lat": 35.2333,
+    "lng": -0.25,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sidi Bel Abbès"
+  },
+  {
+    "city": "Bordj el Bahri",
+    "lat": 36.8167,
+    "lng": 3.2333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Theniet el Had",
+    "lat": 35.8708,
+    "lng": 2.0289,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "Ouled Fayet",
+    "lat": 36.7333,
+    "lng": 2.95,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Taougrite",
+    "lat": 36.25,
+    "lng": 0.9167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Ouled Slama Tahta",
+    "lat": 36.5483,
+    "lng": 3.11,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Tazoult-Lambese",
+    "lat": 35.49,
+    "lng": 6.26,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "El Abadia",
+    "lat": 36.2667,
+    "lng": 1.6833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "Barbacha",
+    "lat": 36.5667,
+    "lng": 4.9667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Bouguirat",
+    "lat": 35.7508,
+    "lng": 0.2556,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Feidh el Botma",
+    "lat": 34.5278,
+    "lng": 3.7819,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Birine",
+    "lat": 35.6333,
+    "lng": 3.2167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Dar Chioukh",
+    "lat": 34.9,
+    "lng": 3.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Sidi Akkacha",
+    "lat": 36.4667,
+    "lng": 1.3,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Zeboudja",
+    "lat": 36.35,
+    "lng": 1.4333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Hennaya",
+    "lat": 34.95,
+    "lng": -1.3667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Zemmouri",
+    "lat": 36.7833,
+    "lng": 3.6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Ouled Mimoun",
+    "lat": 34.9,
+    "lng": -1.0333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Kaous",
+    "lat": 36.7702,
+    "lng": 5.8136,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Ouled Rahmoun",
+    "lat": 36.1803,
+    "lng": 6.705,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "Misserghin",
+    "lat": 35.6167,
+    "lng": -0.7333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Chellalat el Adhaouara",
+    "lat": 35.9403,
+    "lng": 3.4139,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "El Hadjar",
+    "lat": 36.8,
+    "lng": 7.7333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Annaba"
+  },
+  {
+    "city": "Foughala",
+    "lat": 34.7167,
+    "lng": 5.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "El Tarf",
+    "lat": 36.767,
+    "lng": 8.317,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Tarf"
+  },
+  {
+    "city": "Menaceur",
+    "lat": 36.492,
+    "lng": 2.2208,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Rouached",
+    "lat": 36.4583,
+    "lng": 6.0397,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Tipasa",
+    "lat": 36.5919,
+    "lng": 2.4494,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Debila",
+    "lat": 33.5064,
+    "lng": 6.9381,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "El Karimia",
+    "lat": 36.1167,
+    "lng": 1.55,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Illiltene",
+    "lat": 36.5161,
+    "lng": 4.3944,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Télagh",
+    "lat": 34.7833,
+    "lng": -0.5667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sidi Bel Abbès"
+  },
+  {
+    "city": "Aïn Kechera",
+    "lat": 36.7483,
+    "lng": 6.4325,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Skikda"
+  },
+  {
+    "city": "’Aïn Boucif",
+    "lat": 35.8912,
+    "lng": 3.1585,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Tadjmout",
+    "lat": 33.8667,
+    "lng": 2.5167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Laghouat"
+  },
+  {
+    "city": "Mekla",
+    "lat": 36.6833,
+    "lng": 4.2667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Freha",
+    "lat": 36.75,
+    "lng": 4.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Douar Bou Tlelis",
+    "lat": 35.573,
+    "lng": -0.9,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Ksar el Hirane",
+    "lat": 33.7833,
+    "lng": 3.15,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Laghouat"
+  },
+  {
+    "city": "Beni Amrane",
+    "lat": 36.6667,
+    "lng": 3.5833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Berhoum",
+    "lat": 35.65,
+    "lng": 5.0333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Khelil",
+    "lat": 36.1756,
+    "lng": 5.0292,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Oued el Djemaa",
+    "lat": 35.7972,
+    "lng": 0.6814,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Relizane"
+  },
+  {
+    "city": "Beni Rached",
+    "lat": 36.2806,
+    "lng": 1.5161,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Makouda",
+    "lat": 36.7833,
+    "lng": 4.0667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Bordj Ghdir",
+    "lat": 35.9,
+    "lng": 4.89,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Tadmaït",
+    "lat": 36.75,
+    "lng": 3.9,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Amoucha",
+    "lat": 36.3833,
+    "lng": 5.4167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Bouzeghaia",
+    "lat": 36.3333,
+    "lng": 1.25,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "El Amria",
+    "lat": 35.5333,
+    "lng": -1.0167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Naciria",
+    "lat": 36.75,
+    "lng": 3.8333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Mechta Ouled Oulha",
+    "lat": 35.6706,
+    "lng": 4.8778,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Kadiria",
+    "lat": 36.5333,
+    "lng": 3.6833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Had Sahary",
+    "lat": 35.3517,
+    "lng": 3.3608,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Souahlia",
+    "lat": 35.0333,
+    "lng": -1.8833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Kheïredine",
+    "lat": 35.9806,
+    "lng": 0.1681,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Ghriss",
+    "lat": 35.25,
+    "lng": 0.1667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Bourkika",
+    "lat": 36.5,
+    "lng": 2.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Djinet",
+    "lat": 36.8833,
+    "lng": 3.7167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Robbah",
+    "lat": 33.2811,
+    "lng": 6.9108,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "Sayada",
+    "lat": 35.95,
+    "lng": 0.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Hassi Maameche",
+    "lat": 35.8611,
+    "lng": 0.725,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Sidi Amrane",
+    "lat": 33.5,
+    "lng": 6.0167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Sirat",
+    "lat": 35.78,
+    "lng": 0.1919,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "M’Chedallah",
+    "lat": 36.3667,
+    "lng": 4.2667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Beni Douala",
+    "lat": 36.6167,
+    "lng": 4.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Chebli",
+    "lat": 36.5778,
+    "lng": 3.0083,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Beni Mered",
+    "lat": 36.5233,
+    "lng": 2.8617,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Thenia",
+    "lat": 36.7278,
+    "lng": 3.5539,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Lioua",
+    "lat": 34.6375,
+    "lng": 5.3958,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Oum Drou",
+    "lat": 36.2,
+    "lng": 1.3833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Mansourah",
+    "lat": 36.0819,
+    "lng": 4.46,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Oued el Aneb",
+    "lat": 36.8833,
+    "lng": 7.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Annaba"
+  },
+  {
+    "city": "Tizi-n-Bechar",
+    "lat": 36.4311,
+    "lng": 5.36,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Sidi Lahssen",
+    "lat": 35.1633,
+    "lng": -0.6958,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sidi Bel Abbès"
+  },
+  {
+    "city": "Bordj Bounaama",
+    "lat": 35.85,
+    "lng": 1.6167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tissemsilt"
+  },
+  {
+    "city": "Beni Haoua",
+    "lat": 36.5333,
+    "lng": 1.5667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "El Hammadia",
+    "lat": 35.9833,
+    "lng": 4.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Sour",
+    "lat": 36.0006,
+    "lng": 0.3414,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Aomar",
+    "lat": 36.5,
+    "lng": 3.7667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "’Aïn el Bell",
+    "lat": 34.35,
+    "lng": 3.2167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Reggane",
+    "lat": 26.7203,
+    "lng": 0.1728,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "’Aïn el Hammam",
+    "lat": 36.5714,
+    "lng": 4.3097,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Tala Yfassene",
+    "lat": 36.4583,
+    "lng": 5.0889,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Taïbet",
+    "lat": 33.0833,
+    "lng": 6.3833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Abou el Hassan",
+    "lat": 36.4167,
+    "lng": 1.2,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "El Ancer",
+    "lat": 36.8,
+    "lng": 6.1667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Temacine",
+    "lat": 33.0219,
+    "lng": 6.0228,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Mesra",
+    "lat": 35.8333,
+    "lng": 0.1667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Sidi Merouane",
+    "lat": 36.5333,
+    "lng": 1.3333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "’Aïn Mabed",
+    "lat": 34.8,
+    "lng": 3.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Merad",
+    "lat": 36.4667,
+    "lng": 2.4333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Rechaïga",
+    "lat": 35.4081,
+    "lng": 1.9733,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Bir Kasdali",
+    "lat": 36.15,
+    "lng": 5.0333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Arbaoun",
+    "lat": 36.4667,
+    "lng": 5.65,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Charef",
+    "lat": 34.6167,
+    "lng": 2.8,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Arbatache",
+    "lat": 36.6361,
+    "lng": 3.3708,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Oued el Abtal",
+    "lat": 35.45,
+    "lng": 0.6833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Tirmitine",
+    "lat": 36.6618,
+    "lng": 3.9848,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "El Malah",
+    "lat": 35.3883,
+    "lng": -1.0944,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Zahana",
+    "lat": 35.5167,
+    "lng": -0.4167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Ben ’Aknoûn",
+    "lat": 36.75,
+    "lng": 3,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Râs el Ma",
+    "lat": 34.4974,
+    "lng": -0.8195,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sidi Bel Abbès"
+  },
+  {
+    "city": "Medjedel",
+    "lat": 35.15,
+    "lng": 3.6833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Timoktene",
+    "lat": 27.0217,
+    "lng": 1.015,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Bougtob",
+    "lat": 34.0425,
+    "lng": 0.0892,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Bayadh"
+  },
+  {
+    "city": "Bettioua",
+    "lat": 35.8,
+    "lng": -0.2667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "El Achir",
+    "lat": 36.0667,
+    "lng": 4.6333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Maoussa",
+    "lat": 35.3833,
+    "lng": 0.25,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Ben Daoud",
+    "lat": 35.7192,
+    "lng": 0.5203,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Relizane"
+  },
+  {
+    "city": "El Bordj",
+    "lat": 35.5158,
+    "lng": 0.3017,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Sidi Kada",
+    "lat": 35.3333,
+    "lng": 0.35,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Herenfa",
+    "lat": 36.2453,
+    "lng": 1.0458,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Beni Fouda",
+    "lat": 36.2861,
+    "lng": 5.6072,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "El Omaria",
+    "lat": 36.2667,
+    "lng": 3.0333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Fornaka",
+    "lat": 35.7517,
+    "lng": -0.0161,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Sigus",
+    "lat": 36.1167,
+    "lng": 6.7833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "Oued el Kheïr",
+    "lat": 35.9503,
+    "lng": 0.3808,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Aïn Zaouïa",
+    "lat": 36.55,
+    "lng": 3.8944,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "El Kouif",
+    "lat": 35.5,
+    "lng": 8.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Illizi",
+    "lat": 26.505,
+    "lng": 8.4822,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Illizi"
+  },
+  {
+    "city": "Souaflia",
+    "lat": 35.85,
+    "lng": 0.3333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Tizi Rached",
+    "lat": 36.6667,
+    "lng": 4.1833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Damous",
+    "lat": 36.55,
+    "lng": 1.7,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Bou Hanifia el Hamamat",
+    "lat": 35.3167,
+    "lng": -0.05,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Mers el Kebir",
+    "lat": 35.7286,
+    "lng": -0.7069,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Sidi Daoud",
+    "lat": 36.85,
+    "lng": 3.85,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Ighram",
+    "lat": 36.4667,
+    "lng": 4.5167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Azeffoun",
+    "lat": 36.9,
+    "lng": 4.4167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Aïn Feka",
+    "lat": 35.4333,
+    "lng": 3.5833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "’Aïn Abessa",
+    "lat": 36.3,
+    "lng": 5.295,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Djouab",
+    "lat": 36.1333,
+    "lng": 3.4333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "N’Goussa",
+    "lat": 32.1408,
+    "lng": 5.3083,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Tichi",
+    "lat": 36.6667,
+    "lng": 5.1667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Bou Hadjar",
+    "lat": 36.5031,
+    "lng": 8.1053,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Tarf"
+  },
+  {
+    "city": "Ouled Chebel",
+    "lat": 36.6,
+    "lng": 3,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Blida"
+  },
+  {
+    "city": "Berriche",
+    "lat": 35.9167,
+    "lng": 7.3833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "Naama",
+    "lat": 33.2622,
+    "lng": -0.3144,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Naama"
+  },
+  {
+    "city": "Chorfa",
+    "lat": 36.3617,
+    "lng": 4.3308,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "’Aïn Babouche",
+    "lat": 35.9411,
+    "lng": 7.1856,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "Medjana",
+    "lat": 36.1333,
+    "lng": 4.6667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "El Ach",
+    "lat": 35.95,
+    "lng": 4.6833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Mecheraa Asfa",
+    "lat": 35.3839,
+    "lng": 1.0533,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Ouamri",
+    "lat": 36.2333,
+    "lng": 2.5667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "Baghlia",
+    "lat": 36.8167,
+    "lng": 3.85,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Hammam M’Baïls",
+    "lat": 36.3258,
+    "lng": 7.6436,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Guelma"
+  },
+  {
+    "city": "Hadjadj",
+    "lat": 36.1,
+    "lng": 0.3333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Ouadhia",
+    "lat": 36.55,
+    "lng": 4.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Boudjima",
+    "lat": 36.8,
+    "lng": 4.15,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Mouiat Ouennsa",
+    "lat": 33.1969,
+    "lng": 6.7053,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "Souagui",
+    "lat": 36.1167,
+    "lng": 3.2333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Ebn Ziad",
+    "lat": 36.3833,
+    "lng": 6.4667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Constantine"
+  },
+  {
+    "city": "Ain el Hadid",
+    "lat": 35.0581,
+    "lng": 0.8833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Tizi-n-Tleta",
+    "lat": 36.5457,
+    "lng": 4.0571,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Guerouma",
+    "lat": 36.4833,
+    "lng": 3.4333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Medrissa",
+    "lat": 34.9,
+    "lng": 1.2333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Sidi Ghiles",
+    "lat": 36.5833,
+    "lng": 2.1167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tipaza"
+  },
+  {
+    "city": "Chemini",
+    "lat": 36.6,
+    "lng": 4.6167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Boumahra Ahmed",
+    "lat": 36.45,
+    "lng": 7.5167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Guelma"
+  },
+  {
+    "city": "Es Sebt",
+    "lat": 36.6624,
+    "lng": 7.0774,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Skikda"
+  },
+  {
+    "city": "Melouza",
+    "lat": 35.9808,
+    "lng": 4.1861,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Mazagran",
+    "lat": 35.9019,
+    "lng": 0.7269,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Belkheir",
+    "lat": 36.4667,
+    "lng": 7.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Guelma"
+  },
+  {
+    "city": "Bouchegouf",
+    "lat": 36.4667,
+    "lng": 7.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Guelma"
+  },
+  {
+    "city": "Texenna",
+    "lat": 36.65,
+    "lng": 5.7833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "El Hadjira",
+    "lat": 32.6167,
+    "lng": 5.5167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Tsabit",
+    "lat": 28.3503,
+    "lng": -0.2208,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Harchoune",
+    "lat": 36.1139,
+    "lng": 1.5056,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Oulad Dahmane",
+    "lat": 36.3667,
+    "lng": 3.4667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "El Ateuf",
+    "lat": 32.4775,
+    "lng": 3.7478,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ghardaïa"
+  },
+  {
+    "city": "Labiod Medjadja",
+    "lat": 36.25,
+    "lng": 1.4,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Chaabat el Leham",
+    "lat": 35.3361,
+    "lng": -1.1011,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Bellaa",
+    "lat": 36.2,
+    "lng": 5.85,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "Djanet",
+    "lat": 24.555,
+    "lng": 9.4853,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djanet"
+  },
+  {
+    "city": "Djebahia",
+    "lat": 36.4764,
+    "lng": 3.7578,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Benfreha",
+    "lat": 35.6933,
+    "lng": -0.4192,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Adekar Kebouche",
+    "lat": 36.6833,
+    "lng": 4.6667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Blidet Amor",
+    "lat": 32.9514,
+    "lng": 5.9806,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Zaouiet Kounta",
+    "lat": 27.2167,
+    "lng": -0.2,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Aïn Nouissy",
+    "lat": 35.8,
+    "lng": 0.05,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Ouled Sidi Brahim",
+    "lat": 36.3667,
+    "lng": 3.7167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Ahmed Rachedi",
+    "lat": 36.4,
+    "lng": 6.1167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Aït Yaïch",
+    "lat": 36.5811,
+    "lng": 4.3303,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Iflissen",
+    "lat": 36.8636,
+    "lng": 4.2203,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Mnagueur",
+    "lat": 33.1264,
+    "lng": 6.3519,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Mers el Hadjad",
+    "lat": 35.7833,
+    "lng": -0.1667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Bougzoul",
+    "lat": 35.6997,
+    "lng": 2.8478,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Sidi Ben Adda",
+    "lat": 35.3,
+    "lng": -1.1833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Moudjbara",
+    "lat": 34.5037,
+    "lng": 3.4704,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Khadra",
+    "lat": 36.25,
+    "lng": 0.5667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Selmana",
+    "lat": 34.1833,
+    "lng": 3.6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Takerbouzt",
+    "lat": 36.418,
+    "lng": 4.3428,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Tarhzout",
+    "lat": 33.4833,
+    "lng": 6.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "Oued Taria",
+    "lat": 35.1167,
+    "lng": 0.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Tidjelabine",
+    "lat": 36.7333,
+    "lng": 3.5,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Megarine",
+    "lat": 33.1944,
+    "lng": 6.0944,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Settara",
+    "lat": 36.7167,
+    "lng": 6.3333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "El Kerma",
+    "lat": 35.6167,
+    "lng": -0.5667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Abadla",
+    "lat": 31.0167,
+    "lng": -2.7333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Béchar"
+  },
+  {
+    "city": "Menaa",
+    "lat": 35.1667,
+    "lng": 6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Kenadsa",
+    "lat": 31.5333,
+    "lng": -2.4167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Béchar"
+  },
+  {
+    "city": "El Hachimia",
+    "lat": 36.2333,
+    "lng": 3.8333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Bou Sfer",
+    "lat": 35.7108,
+    "lng": -0.8106,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Chahbounia",
+    "lat": 35.55,
+    "lng": 2.6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Bouzina",
+    "lat": 35.2833,
+    "lng": 6.1167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Sidi Abd el Moumene",
+    "lat": 35.6528,
+    "lng": 0.0139,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Bouskene",
+    "lat": 36.1833,
+    "lng": 3.2333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Oued Tlélat",
+    "lat": 35.55,
+    "lng": -0.45,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Aïn Youcef",
+    "lat": 35.05,
+    "lng": -1.3667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Afir",
+    "lat": 36.7676,
+    "lng": 3.7029,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "El Esnam",
+    "lat": 36.3211,
+    "lng": 4.0139,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Benairia",
+    "lat": 36.35,
+    "lng": 1.3833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Aïn Lechiakh",
+    "lat": 36.1569,
+    "lng": 2.4042,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Defla"
+  },
+  {
+    "city": "’Aïn Mouilah",
+    "lat": 34.75,
+    "lng": 3.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Sali",
+    "lat": 25.9606,
+    "lng": -0.0275,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Bensekrane",
+    "lat": 35.0667,
+    "lng": -1.2167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Debbache el Hadj Douadi",
+    "lat": 36.275,
+    "lng": 6.1764,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Mechtras",
+    "lat": 36.55,
+    "lng": 4,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Nakhla",
+    "lat": 33.2833,
+    "lng": 6.95,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "Ouzera",
+    "lat": 36.25,
+    "lng": 2.85,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Ziama Mansouria",
+    "lat": 36.6667,
+    "lng": 5.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Gueltat Sidi Saad",
+    "lat": 34.3,
+    "lng": 1.95,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Laghouat"
+  },
+  {
+    "city": "El Adjiba",
+    "lat": 36.3333,
+    "lng": 4.15,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "’Aïn el Assel",
+    "lat": 36.7864,
+    "lng": 8.3825,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Tarf"
+  },
+  {
+    "city": "Arhribs",
+    "lat": 36.8022,
+    "lng": 4.3228,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Iferhounene",
+    "lat": 36.5167,
+    "lng": 4.3833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "’Aïn el Arbaa",
+    "lat": 35.4075,
+    "lng": -0.8817,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "El Aouana",
+    "lat": 36.7667,
+    "lng": 5.6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Sidi Makhlouf",
+    "lat": 34.1333,
+    "lng": 3.0167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Laghouat"
+  },
+  {
+    "city": "Sidi Aoun",
+    "lat": 33.5422,
+    "lng": 6.905,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "Hassi Fedoul",
+    "lat": 35.4333,
+    "lng": 2.2167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Yakouren",
+    "lat": 36.7333,
+    "lng": 4.45,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "’Aïn Kerma",
+    "lat": 36.5939,
+    "lng": 8.2011,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Tarf"
+  },
+  {
+    "city": "Hassi el Ghella",
+    "lat": 35.45,
+    "lng": -1.05,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "El Marsa",
+    "lat": 36.8111,
+    "lng": 3.2556,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Alger"
+  },
+  {
+    "city": "Si Mustapha",
+    "lat": 36.7247,
+    "lng": 3.6153,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Froha",
+    "lat": 35.3,
+    "lng": 0.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Stidia",
+    "lat": 35.8333,
+    "lng": -0.3,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Tigzirt",
+    "lat": 36.9,
+    "lng": 4.1167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Oued Cheham",
+    "lat": 36.3833,
+    "lng": 7.7667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Guelma"
+  },
+  {
+    "city": "Oued Seguin",
+    "lat": 36.171,
+    "lng": 6.42,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Aougrout",
+    "lat": 28.7,
+    "lng": 0.3167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Sidi Ladjel",
+    "lat": 35.4333,
+    "lng": 2.5,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Djelfa"
+  },
+  {
+    "city": "Bechloul",
+    "lat": 36.3167,
+    "lng": 4.0667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Tafaraoui",
+    "lat": 35.4833,
+    "lng": -0.5167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "’Aïn Roua",
+    "lat": 36.3344,
+    "lng": 5.1806,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sétif"
+  },
+  {
+    "city": "El Ançor",
+    "lat": 35.6833,
+    "lng": -0.8667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Dhalaa",
+    "lat": 35.4611,
+    "lng": 7.5472,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Khenchela"
+  },
+  {
+    "city": "Medroussa",
+    "lat": 35.1667,
+    "lng": 1.2,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tiaret"
+  },
+  {
+    "city": "Sidi Baizid",
+    "lat": 35.75,
+    "lng": 2.3833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Charouine",
+    "lat": 29.0186,
+    "lng": -0.2578,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Teniet el Abed",
+    "lat": 35.2469,
+    "lng": 6.1906,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Djemmorah",
+    "lat": 35.0667,
+    "lng": 5.8333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Beni Ounif",
+    "lat": 32.05,
+    "lng": -1.25,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Béchar"
+  },
+  {
+    "city": "’Aïn Tolba",
+    "lat": 35.2483,
+    "lng": -1.2489,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Galbois",
+    "lat": 36.2,
+    "lng": 4.49,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "’Aïn Taghrout",
+    "lat": 36.1289,
+    "lng": 5.0767,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Ksar Sbahi",
+    "lat": 36.0833,
+    "lng": 7.25,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oum el Bouaghi"
+  },
+  {
+    "city": "El Hamel",
+    "lat": 35.1333,
+    "lng": 4.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Bir Ghbalou",
+    "lat": 36.2642,
+    "lng": 3.5836,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Tizi",
+    "lat": 35.3167,
+    "lng": 0.0667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Oued Sebbah",
+    "lat": 35.3725,
+    "lng": -0.8114,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Beni Abbès",
+    "lat": 30.08,
+    "lng": -2.1,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Béni Abbès"
+  },
+  {
+    "city": "Bouchagroun",
+    "lat": 34.7217,
+    "lng": 5.4656,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Bou Khadra",
+    "lat": 35.7444,
+    "lng": 8.0325,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Sidi Namane",
+    "lat": 36.7581,
+    "lng": 3.9839,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Asfour",
+    "lat": 36.6667,
+    "lng": 7.9833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Tarf"
+  },
+  {
+    "city": "Bouhmama",
+    "lat": 35.2833,
+    "lng": 6.7333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Khenchela"
+  },
+  {
+    "city": "’Aïn Fekan",
+    "lat": 35.225,
+    "lng": -0.0017,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Bir Ben Laabed",
+    "lat": 36.2175,
+    "lng": 3.4267,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Rabta",
+    "lat": 35.9167,
+    "lng": 4.75,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Boudouaou el Bahri",
+    "lat": 36.7733,
+    "lng": 3.3872,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Bordj Okhriss",
+    "lat": 36.0833,
+    "lng": 3.9667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Sidi Brahim",
+    "lat": 35.2606,
+    "lng": -0.5675,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Sidi Bel Abbès"
+  },
+  {
+    "city": "Ben Nasseur",
+    "lat": 33.1108,
+    "lng": 6.4411,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ouargla"
+  },
+  {
+    "city": "Bel Imour",
+    "lat": 35.9806,
+    "lng": 4.8797,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Bordj Zemoura",
+    "lat": 36.2667,
+    "lng": 4.85,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "’Aïn Tellout",
+    "lat": 34.9167,
+    "lng": -0.9667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tlemcen"
+  },
+  {
+    "city": "Sidi Embarek",
+    "lat": 36.1039,
+    "lng": 4.9119,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Jean-Mermoz",
+    "lat": 35.5606,
+    "lng": -0.0844,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Benyahia Abderrahmane",
+    "lat": 36.2333,
+    "lng": 6.0167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mila"
+  },
+  {
+    "city": "Akabli",
+    "lat": 26.7086,
+    "lng": 1.3689,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Zelfana",
+    "lat": 32.3969,
+    "lng": 4.2261,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Ghardaïa"
+  },
+  {
+    "city": "Sidi Abdelaziz",
+    "lat": 36.85,
+    "lng": 6.05,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Ouled Rabah",
+    "lat": 36.2833,
+    "lng": 3.1333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Oggaz",
+    "lat": 35.5667,
+    "lng": -0.2667,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "M’Chouneche",
+    "lat": 34.95,
+    "lng": 6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Zérizer",
+    "lat": 36.7272,
+    "lng": 7.8947,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Tarf"
+  },
+  {
+    "city": "Kouinine",
+    "lat": 33.4,
+    "lng": 6.8333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "’Aïn Naga",
+    "lat": 34.6883,
+    "lng": 6.0886,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Ben N’Choud",
+    "lat": 36.8622,
+    "lng": 3.8806,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Boumerdes"
+  },
+  {
+    "city": "Fenoughil",
+    "lat": 27.6028,
+    "lng": -0.3056,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Souama",
+    "lat": 36.6417,
+    "lng": 4.3417,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Tamzoura",
+    "lat": 35.4167,
+    "lng": -0.65,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Aïn Temouchent"
+  },
+  {
+    "city": "Bekkaria",
+    "lat": 35.3722,
+    "lng": 8.2422,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Boufatis",
+    "lat": 35.6833,
+    "lng": -0.4167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Ouled Brahim",
+    "lat": 36.2444,
+    "lng": 2.9336,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Toudja",
+    "lat": 36.75,
+    "lng": 4.9,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Bou Nouh",
+    "lat": 36.5,
+    "lng": 3.9333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Tixter",
+    "lat": 36.05,
+    "lng": 5.0833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Tamentit",
+    "lat": 27.7672,
+    "lng": -0.2678,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Adrar"
+  },
+  {
+    "city": "Negrine",
+    "lat": 34.4833,
+    "lng": 7.5167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tébessa"
+  },
+  {
+    "city": "Tarmount",
+    "lat": 35.8167,
+    "lng": 4.2833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "M’sila"
+  },
+  {
+    "city": "Assi-Ben Okba",
+    "lat": 35.7294,
+    "lng": -0.4658,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Oran"
+  },
+  {
+    "city": "Tassera",
+    "lat": 36.0369,
+    "lng": 5.0022,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Bou Arréridj"
+  },
+  {
+    "city": "Bordj Mokhtar",
+    "lat": 21.3289,
+    "lng": 0.9542,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bordj Badji Mokhtar"
+  },
+  {
+    "city": "Lac des Oiseaux",
+    "lat": 36.7833,
+    "lng": 8.1167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Tarf"
+  },
+  {
+    "city": "Oued Essalem",
+    "lat": 35.5833,
+    "lng": 0.9167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Relizane"
+  },
+  {
+    "city": "Ouled Rached",
+    "lat": 36.2119,
+    "lng": 4.1106,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Aïn el Hadjar",
+    "lat": 36.3333,
+    "lng": 3.8,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bouira"
+  },
+  {
+    "city": "Zoubiria",
+    "lat": 36.0667,
+    "lng": 2.9,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "I-n-Amenas",
+    "lat": 28.0408,
+    "lng": 9.5431,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Illizi"
+  },
+  {
+    "city": "Tenedla",
+    "lat": 33.6753,
+    "lng": 6.0339,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "El Oued"
+  },
+  {
+    "city": "Hacine",
+    "lat": 35.4569,
+    "lng": -0.0025,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mascara"
+  },
+  {
+    "city": "Abalessa",
+    "lat": 22.89,
+    "lng": 4.8472,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tamanrasset"
+  },
+  {
+    "city": "Ifigha",
+    "lat": 36.6667,
+    "lng": 4.4167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tizi Ouzou"
+  },
+  {
+    "city": "Nechmeya",
+    "lat": 36.6114,
+    "lng": 7.5133,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Annaba"
+  },
+  {
+    "city": "Ksar Belezma",
+    "lat": 35.6756,
+    "lng": 5.9033,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Batna"
+  },
+  {
+    "city": "Ouled Rahou",
+    "lat": 36.0069,
+    "lng": 0.5919,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Ben Chicao",
+    "lat": 36.1997,
+    "lng": 2.8486,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Seddouk Oufella",
+    "lat": 36.6061,
+    "lng": 4.6389,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Bouati Mahmoud",
+    "lat": 36.5833,
+    "lng": 7.3333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Guelma"
+  },
+  {
+    "city": "El Outaya",
+    "lat": 35.0333,
+    "lng": 5.6,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Chahana",
+    "lat": 36.6794,
+    "lng": 5.9572,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Jijel"
+  },
+  {
+    "city": "Boukhralfa",
+    "lat": 36.6144,
+    "lng": 5.0872,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "Lichana",
+    "lat": 34.7247,
+    "lng": 5.4325,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Chetma",
+    "lat": 34.85,
+    "lng": 5.8167,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Biskra"
+  },
+  {
+    "city": "Bouaiche",
+    "lat": 35.5528,
+    "lng": 2.3586,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Médéa"
+  },
+  {
+    "city": "Amalou",
+    "lat": 36.4778,
+    "lng": 4.6333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "El Ghomri",
+    "lat": 35.6833,
+    "lng": 0.2,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Mostaganem"
+  },
+  {
+    "city": "Tamza",
+    "lat": 35.3167,
+    "lng": 6.8333,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Khenchela"
+  },
+  {
+    "city": "Ouled Abbes",
+    "lat": 36.2167,
+    "lng": 1.4833,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Chlef"
+  },
+  {
+    "city": "Tifra",
+    "lat": 36.6667,
+    "lng": 4.7,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Bejaïa"
+  },
+  {
+    "city": "In Guezzam",
+    "lat": 19.5686,
+    "lng": 5.7722,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "In Guezzam"
+  },
+  {
+    "city": "I-n-Amguel",
+    "lat": 23.6936,
+    "lng": 5.1647,
+    "country": "Algeria",
+    "iso2": "DZ",
+    "name": "Tamanrasset"
+  }
+]

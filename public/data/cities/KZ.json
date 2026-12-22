@@ -1,0 +1,1170 @@
+[
+  {
+    "city": "Almaty",
+    "lat": 43.24,
+    "lng": 76.915,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Shymkent",
+    "lat": 42.3167,
+    "lng": 69.5958,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Shymkent"
+  },
+  {
+    "city": "Astana",
+    "lat": 51.1472,
+    "lng": 71.4222,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Nur-Sultan"
+  },
+  {
+    "city": "Qaraghandy",
+    "lat": 49.8028,
+    "lng": 73.1056,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Öskemen",
+    "lat": 49.9833,
+    "lng": 82.6167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "East Kazakhstan"
+  },
+  {
+    "city": "Aqtöbe",
+    "lat": 50.2836,
+    "lng": 57.2297,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqtöbe"
+  },
+  {
+    "city": "Taraz",
+    "lat": 42.9,
+    "lng": 71.3667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Semey",
+    "lat": 50.4333,
+    "lng": 80.2667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Abay"
+  },
+  {
+    "city": "Pavlodar",
+    "lat": 52.3,
+    "lng": 76.95,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Pavlodar"
+  },
+  {
+    "city": "Türkistan",
+    "lat": 43.3019,
+    "lng": 68.2692,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Qyzylorda",
+    "lat": 44.85,
+    "lng": 65.5167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qyzylorda"
+  },
+  {
+    "city": "Oral",
+    "lat": 51.2225,
+    "lng": 51.3725,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "West Kazakhstan"
+  },
+  {
+    "city": "Qostanay",
+    "lat": 53.2,
+    "lng": 63.62,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Petropavl",
+    "lat": 54.8833,
+    "lng": 69.1667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "North Kazakhstan"
+  },
+  {
+    "city": "Kökshetaū",
+    "lat": 53.2833,
+    "lng": 69.3833,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Temirtaū",
+    "lat": 50.05,
+    "lng": 72.95,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Aqtaū",
+    "lat": 43.6525,
+    "lng": 51.1575,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Mangghystaū"
+  },
+  {
+    "city": "Ekibastuz",
+    "lat": 51.6667,
+    "lng": 75.3667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Pavlodar"
+  },
+  {
+    "city": "Zhangaözen",
+    "lat": 43.3378,
+    "lng": 52.8553,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Mangghystaū"
+  },
+  {
+    "city": "Atyraū",
+    "lat": 47.1167,
+    "lng": 51.8833,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Atyraū"
+  },
+  {
+    "city": "Rudnyy",
+    "lat": 52.9667,
+    "lng": 63.1333,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Zhezqazghan",
+    "lat": 47.7833,
+    "lng": 67.7,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Ulytaū"
+  },
+  {
+    "city": "Kentaū",
+    "lat": 43.5167,
+    "lng": 68.5167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Taldyqorghan",
+    "lat": 45.0167,
+    "lng": 78.3667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhetisū"
+  },
+  {
+    "city": "Balqash",
+    "lat": 46.8481,
+    "lng": 74.995,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Aqsū",
+    "lat": 52.0333,
+    "lng": 76.9167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Pavlodar"
+  },
+  {
+    "city": "Sätbayev",
+    "lat": 47.9,
+    "lng": 67.5333,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Ulytaū"
+  },
+  {
+    "city": "Qaskeleng",
+    "lat": 43.2,
+    "lng": 76.62,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Kapchagay",
+    "lat": 43.8833,
+    "lng": 77.0833,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Ridder",
+    "lat": 50.35,
+    "lng": 83.5167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "East Kazakhstan"
+  },
+  {
+    "city": "Zyryanovsk",
+    "lat": 49.7453,
+    "lng": 84.2548,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "East Kazakhstan"
+  },
+  {
+    "city": "Talghar",
+    "lat": 43.3,
+    "lng": 77.2333,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Stepnogorsk",
+    "lat": 52.3497,
+    "lng": 71.89,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Uzynaghash",
+    "lat": 43.2297,
+    "lng": 76.31,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Shchūchīnsk",
+    "lat": 52.9333,
+    "lng": 70.2,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Qarabulaq",
+    "lat": 42.5167,
+    "lng": 69.8,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Zharkent",
+    "lat": 44.1667,
+    "lng": 80,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhetisū"
+  },
+  {
+    "city": "Qapshaghay",
+    "lat": 43.8844,
+    "lng": 77.0687,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Soran",
+    "lat": 49.7833,
+    "lng": 72.85,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Ayagöz",
+    "lat": 47.9667,
+    "lng": 80.4333,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Abay"
+  },
+  {
+    "city": "Arys",
+    "lat": 42.4333,
+    "lng": 68.8,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Beyneū",
+    "lat": 45.3247,
+    "lng": 55.1958,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Mangghystaū"
+  },
+  {
+    "city": "Baikonur",
+    "lat": 45.6167,
+    "lng": 63.3167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qyzylorda"
+  },
+  {
+    "city": "Qorday",
+    "lat": 43.0369,
+    "lng": 74.7114,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Saryaghash",
+    "lat": 41.4667,
+    "lng": 69.1667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Shakhtīnsk",
+    "lat": 49.71,
+    "lng": 72.5872,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Qulsary",
+    "lat": 46.9833,
+    "lng": 54.0167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Atyraū"
+  },
+  {
+    "city": "Esik",
+    "lat": 43.35,
+    "lng": 77.4667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Zhetisay",
+    "lat": 40.7753,
+    "lng": 68.3272,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Shū",
+    "lat": 43.5983,
+    "lng": 73.7614,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Zhitiqara",
+    "lat": 52.1908,
+    "lng": 61.2011,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Aksay",
+    "lat": 51.1678,
+    "lng": 52.995,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "West Kazakhstan"
+  },
+  {
+    "city": "Sayram",
+    "lat": 42.3,
+    "lng": 69.7667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Shymkent"
+  },
+  {
+    "city": "Shiyeli",
+    "lat": 44.1789,
+    "lng": 66.7328,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qyzylorda"
+  },
+  {
+    "city": "Staryy Beyneu",
+    "lat": 45.1834,
+    "lng": 55.1,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Mangghystaū"
+  },
+  {
+    "city": "Otegen Batyr",
+    "lat": 43.3333,
+    "lng": 77.05,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Balyqshy",
+    "lat": 47.0667,
+    "lng": 51.8667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Atyraū"
+  },
+  {
+    "city": "Tekeli",
+    "lat": 44.83,
+    "lng": 78.8239,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhetisū"
+  },
+  {
+    "city": "Qarataū",
+    "lat": 43.1667,
+    "lng": 70.45,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Aral",
+    "lat": 46.7833,
+    "lng": 61.6667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qyzylorda"
+  },
+  {
+    "city": "Atbasar",
+    "lat": 51.8,
+    "lng": 68.3333,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Oktyabr’sk",
+    "lat": 49.4556,
+    "lng": 57.4161,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqtöbe"
+  },
+  {
+    "city": "Sortöbe",
+    "lat": 42.86,
+    "lng": 75.23,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Shamalgan",
+    "lat": 43.3708,
+    "lng": 76.6236,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Arqalyq",
+    "lat": 50.2481,
+    "lng": 66.9278,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Shalqar",
+    "lat": 47.8333,
+    "lng": 59.6,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqtöbe"
+  },
+  {
+    "city": "Boralday",
+    "lat": 43.3603,
+    "lng": 76.8578,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Shelek",
+    "lat": 43.5972,
+    "lng": 78.2511,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Abay",
+    "lat": 49.6311,
+    "lng": 72.8539,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Lengir",
+    "lat": 42.1819,
+    "lng": 69.8878,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Üshtöbe",
+    "lat": 45.2422,
+    "lng": 77.9822,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhetisū"
+  },
+  {
+    "city": "Sarykemer",
+    "lat": 43.0106,
+    "lng": 71.5172,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Oytal",
+    "lat": 42.9153,
+    "lng": 73.2549,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Qarazhal",
+    "lat": 48.0253,
+    "lng": 70.7999,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Ulytaū"
+  },
+  {
+    "city": "Khromtaū",
+    "lat": 50.2503,
+    "lng": 58.4347,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqtöbe"
+  },
+  {
+    "city": "Mangghystaū",
+    "lat": 43.6956,
+    "lng": 51.3261,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Mangghystaū"
+  },
+  {
+    "city": "Zhangatas",
+    "lat": 43.5705,
+    "lng": 69.7335,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Zhetigen",
+    "lat": 43.6743,
+    "lng": 77.1082,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Alga",
+    "lat": 49.9028,
+    "lng": 57.3333,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqtöbe"
+  },
+  {
+    "city": "Atasū",
+    "lat": 48.6903,
+    "lng": 71.6499,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Ulytaū"
+  },
+  {
+    "city": "Töle Bī",
+    "lat": 43,
+    "lng": 40,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Shemonaīkha",
+    "lat": 50.6269,
+    "lng": 81.9109,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "East Kazakhstan"
+  },
+  {
+    "city": "Zhosaly",
+    "lat": 45.4893,
+    "lng": 64.0915,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qyzylorda"
+  },
+  {
+    "city": "Uryzhar",
+    "lat": 47.09,
+    "lng": 81.6228,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Abay"
+  },
+  {
+    "city": "Shongzhy",
+    "lat": 43.5417,
+    "lng": 79.4703,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Makīnsk",
+    "lat": 52.6292,
+    "lng": 70.4169,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Qarabulaq",
+    "lat": 44.9089,
+    "lng": 78.4922,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhetisū"
+  },
+  {
+    "city": "Üsharal",
+    "lat": 46.1697,
+    "lng": 80.9394,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhetisū"
+  },
+  {
+    "city": "Bayserke",
+    "lat": 43.4797,
+    "lng": 77.0336,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Maqat",
+    "lat": 47.65,
+    "lng": 53.3167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Atyraū"
+  },
+  {
+    "city": "Qazyqurt",
+    "lat": 41.7598,
+    "lng": 69.388,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Zaysan",
+    "lat": 47.4667,
+    "lng": 84.8667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "East Kazakhstan"
+  },
+  {
+    "city": "Sarqan",
+    "lat": 45.41,
+    "lng": 79.9186,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhetisū"
+  },
+  {
+    "city": "Eski Īkan",
+    "lat": 43.1833,
+    "lng": 68.5333,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Ushkonyr",
+    "lat": 43.1942,
+    "lng": 76.5367,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Aqköl",
+    "lat": 52,
+    "lng": 70.9333,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Masangshy",
+    "lat": 42.9289,
+    "lng": 75.3019,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Shetpe",
+    "lat": 44.1667,
+    "lng": 52.1167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Mangghystaū"
+  },
+  {
+    "city": "Īnderbor",
+    "lat": 48.55,
+    "lng": 51.7833,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Atyraū"
+  },
+  {
+    "city": "Qulan",
+    "lat": 42.91,
+    "lng": 72.715,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Balpyq Bī",
+    "lat": 44.8947,
+    "lng": 78.2083,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhetisū"
+  },
+  {
+    "city": "Tuzdybastaū",
+    "lat": 43.3189,
+    "lng": 77.0594,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Ereymentaū",
+    "lat": 51.6167,
+    "lng": 73.1,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Baūyrzhan Momyshuly",
+    "lat": 42.6189,
+    "lng": 70.7597,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Taiynsha",
+    "lat": 53.8478,
+    "lng": 69.7639,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "North Kazakhstan"
+  },
+  {
+    "city": "Zhetibay",
+    "lat": 43.5942,
+    "lng": 52.0789,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Mangghystaū"
+  },
+  {
+    "city": "Novoīshīmskīy",
+    "lat": 53.1981,
+    "lng": 66.7694,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "North Kazakhstan"
+  },
+  {
+    "city": "Esil",
+    "lat": 51.9556,
+    "lng": 66.4042,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Derbisek",
+    "lat": 41.5608,
+    "lng": 69.3378,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Emba",
+    "lat": 48.8267,
+    "lng": 58.1442,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqtöbe"
+  },
+  {
+    "city": "Abay",
+    "lat": 43.2092,
+    "lng": 76.7603,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Lūgovoy",
+    "lat": 42.9472,
+    "lng": 72.7644,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Serebryansk",
+    "lat": 49.6819,
+    "lng": 83.2847,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "East Kazakhstan"
+  },
+  {
+    "city": "Lenīnskīy",
+    "lat": 52.2528,
+    "lng": 76.7789,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Pavlodar"
+  },
+  {
+    "city": "Krasnyy Yar",
+    "lat": 53.3239,
+    "lng": 69.2525,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Qarabalyq",
+    "lat": 53.7506,
+    "lng": 62.0502,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Aqadyr",
+    "lat": 48.2749,
+    "lng": 72.8599,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Borovskoy",
+    "lat": 53.7964,
+    "lng": 64.1894,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Saūmalköl",
+    "lat": 53.2914,
+    "lng": 68.1094,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "North Kazakhstan"
+  },
+  {
+    "city": "Sholaqqorghan",
+    "lat": 43.765,
+    "lng": 69.1758,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Türkistan"
+  },
+  {
+    "city": "Qarqaraly",
+    "lat": 49.4167,
+    "lng": 75.4167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Kegen",
+    "lat": 43.0197,
+    "lng": 79.2203,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Almaty"
+  },
+  {
+    "city": "Qashyr",
+    "lat": 53.0804,
+    "lng": 76.09,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Pavlodar"
+  },
+  {
+    "city": "Makhambet",
+    "lat": 47.6667,
+    "lng": 51.5833,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Atyraū"
+  },
+  {
+    "city": "Aqsū",
+    "lat": 52.4502,
+    "lng": 71.9597,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Chapaev",
+    "lat": 50.2,
+    "lng": 51.1667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "West Kazakhstan"
+  },
+  {
+    "city": "Būlaevo",
+    "lat": 54.9056,
+    "lng": 70.4439,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "North Kazakhstan"
+  },
+  {
+    "city": "Qusmuryn",
+    "lat": 52.458,
+    "lng": 64.6,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Osakarovka",
+    "lat": 50.5619,
+    "lng": 72.5681,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Sharbaqty",
+    "lat": 52.4999,
+    "lng": 78.1499,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Pavlodar"
+  },
+  {
+    "city": "Ertis",
+    "lat": 53.3337,
+    "lng": 75.459,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Pavlodar"
+  },
+  {
+    "city": "Qazaly",
+    "lat": 45.7667,
+    "lng": 62.1,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qyzylorda"
+  },
+  {
+    "city": "Bayghanīn",
+    "lat": 48.6917,
+    "lng": 55.874,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqtöbe"
+  },
+  {
+    "city": "Zhänibek",
+    "lat": 49.4167,
+    "lng": 46.85,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "West Kazakhstan"
+  },
+  {
+    "city": "Kishkeneköl",
+    "lat": 53.6394,
+    "lng": 72.3439,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "North Kazakhstan"
+  },
+  {
+    "city": "Bestöbe",
+    "lat": 52.4997,
+    "lng": 73.0997,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Tobyl",
+    "lat": 52.698,
+    "lng": 62.5749,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Zholymbet",
+    "lat": 51.7502,
+    "lng": 71.7099,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Shar",
+    "lat": 49.5858,
+    "lng": 81.0478,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Abay"
+  },
+  {
+    "city": "Derzhavīnsk",
+    "lat": 51.1,
+    "lng": 66.3167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Fort-Shevchenko",
+    "lat": 44.5167,
+    "lng": 50.2667,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Mangghystaū"
+  },
+  {
+    "city": "Torghay",
+    "lat": 49.626,
+    "lng": 63.499,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qostanay"
+  },
+  {
+    "city": "Otar",
+    "lat": 43.5375,
+    "lng": 75.2089,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  },
+  {
+    "city": "Saryshaghan",
+    "lat": 46.1167,
+    "lng": 73.6167,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Qaraghandy"
+  },
+  {
+    "city": "Zhaltyr",
+    "lat": 51.6324,
+    "lng": 69.8328,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Aqmola"
+  },
+  {
+    "city": "Burubaytal",
+    "lat": 44.935,
+    "lng": 74.018,
+    "country": "Kazakhstan",
+    "iso2": "KZ",
+    "name": "Zhambyl"
+  }
+]

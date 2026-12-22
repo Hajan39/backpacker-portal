@@ -1,0 +1,1618 @@
+[
+  {
+    "city": "Zürich",
+    "lat": 47.3744,
+    "lng": 8.5411,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Geneva",
+    "lat": 46.2017,
+    "lng": 6.1469,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Basel",
+    "lat": 47.5606,
+    "lng": 7.5906,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Stadt"
+  },
+  {
+    "city": "Lausanne",
+    "lat": 46.52,
+    "lng": 6.6333,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Bern",
+    "lat": 46.948,
+    "lng": 7.4474,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Winterthur",
+    "lat": 47.4992,
+    "lng": 8.7267,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Lucerne",
+    "lat": 47.0523,
+    "lng": 8.3059,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Luzern"
+  },
+  {
+    "city": "Sankt Gallen",
+    "lat": 47.4233,
+    "lng": 9.3772,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Lugano",
+    "lat": 46.0103,
+    "lng": 8.9625,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Ticino"
+  },
+  {
+    "city": "Biel/Bienne",
+    "lat": 47.1372,
+    "lng": 7.2472,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Bellinzona",
+    "lat": 46.1956,
+    "lng": 9.0238,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Ticino"
+  },
+  {
+    "city": "Thun",
+    "lat": 46.759,
+    "lng": 7.63,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Köniz",
+    "lat": 46.925,
+    "lng": 7.4153,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "La Chaux-de-Fonds",
+    "lat": 47.1028,
+    "lng": 6.83,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Neuchâtel"
+  },
+  {
+    "city": "Fribourg",
+    "lat": 46.8,
+    "lng": 7.15,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Fribourg"
+  },
+  {
+    "city": "Uster",
+    "lat": 47.3492,
+    "lng": 8.7192,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Schaffhausen",
+    "lat": 47.6965,
+    "lng": 8.6339,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schaffhausen"
+  },
+  {
+    "city": "Chur",
+    "lat": 46.8521,
+    "lng": 9.5297,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Graubünden"
+  },
+  {
+    "city": "Vernier",
+    "lat": 46.2,
+    "lng": 6.1,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Sion",
+    "lat": 46.2304,
+    "lng": 7.3661,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Valais"
+  },
+  {
+    "city": "Neuchâtel",
+    "lat": 47,
+    "lng": 6.9333,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Neuchâtel"
+  },
+  {
+    "city": "Landecy",
+    "lat": 46.1834,
+    "lng": 6.1166,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Zug",
+    "lat": 47.1681,
+    "lng": 8.5169,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zug"
+  },
+  {
+    "city": "Yverdon-les-Bains",
+    "lat": 46.7785,
+    "lng": 6.6408,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Emmen",
+    "lat": 47.0772,
+    "lng": 8.3,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Luzern"
+  },
+  {
+    "city": "Dübendorf",
+    "lat": 47.3981,
+    "lng": 8.6194,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Kriens",
+    "lat": 47.0344,
+    "lng": 8.28,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Luzern"
+  },
+  {
+    "city": "Rapperswil-Jona",
+    "lat": 47.2286,
+    "lng": 8.8317,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Dietikon",
+    "lat": 47.4056,
+    "lng": 8.4039,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Montreux",
+    "lat": 46.435,
+    "lng": 6.9125,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Baar",
+    "lat": 47.1956,
+    "lng": 8.5264,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zug"
+  },
+  {
+    "city": "Wetzikon",
+    "lat": 47.3208,
+    "lng": 8.7931,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Meyrin",
+    "lat": 46.2167,
+    "lng": 6.0667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Wil",
+    "lat": 47.4664,
+    "lng": 9.0497,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Horgen",
+    "lat": 47.2608,
+    "lng": 8.5975,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Bulle",
+    "lat": 46.6167,
+    "lng": 7.05,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Fribourg"
+  },
+  {
+    "city": "Carouge",
+    "lat": 46.1833,
+    "lng": 6.1333,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Frauenfeld",
+    "lat": 47.558,
+    "lng": 8.8964,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Thurgau"
+  },
+  {
+    "city": "Kreuzlingen",
+    "lat": 47.6458,
+    "lng": 9.1783,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Thurgau"
+  },
+  {
+    "city": "Oberwingert",
+    "lat": 47.517,
+    "lng": 8.769,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Wädenswil",
+    "lat": 47.2303,
+    "lng": 8.6722,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Aarau",
+    "lat": 47.3923,
+    "lng": 8.0446,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Riehen",
+    "lat": 47.5806,
+    "lng": 7.6492,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Stadt"
+  },
+  {
+    "city": "Allschwil",
+    "lat": 47.5508,
+    "lng": 7.5358,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Renens",
+    "lat": 46.5333,
+    "lng": 6.5833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Wettingen",
+    "lat": 47.4659,
+    "lng": 8.3267,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Nyon",
+    "lat": 46.3833,
+    "lng": 6.2333,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Bülach",
+    "lat": 47.5189,
+    "lng": 8.5422,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Vevey",
+    "lat": 46.4667,
+    "lng": 6.85,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Opfikon",
+    "lat": 47.4331,
+    "lng": 8.5719,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Kloten",
+    "lat": 47.4481,
+    "lng": 8.5828,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Reinach",
+    "lat": 47.4936,
+    "lng": 7.5908,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Baden",
+    "lat": 47.4729,
+    "lng": 8.308,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Onex",
+    "lat": 46.1833,
+    "lng": 6.1,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Adliswil",
+    "lat": 47.3122,
+    "lng": 8.5256,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Schlieren",
+    "lat": 47.3989,
+    "lng": 8.4497,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Volketswil",
+    "lat": 47.3906,
+    "lng": 8.6953,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Thalwil",
+    "lat": 47.2953,
+    "lng": 8.5647,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Olten",
+    "lat": 47.3531,
+    "lng": 7.9078,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Solothurn"
+  },
+  {
+    "city": "Pully",
+    "lat": 46.5167,
+    "lng": 6.6667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Regensdorf",
+    "lat": 47.4383,
+    "lng": 8.4744,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Gossau",
+    "lat": 47.4164,
+    "lng": 9.25,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Muttenz",
+    "lat": 47.5228,
+    "lng": 7.6452,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Monthey",
+    "lat": 46.25,
+    "lng": 6.95,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Valais"
+  },
+  {
+    "city": "Ostermundigen",
+    "lat": 46.9553,
+    "lng": 7.4833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Stegen",
+    "lat": 47.4764,
+    "lng": 8.7697,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Littau",
+    "lat": 47.0494,
+    "lng": 8.2639,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Luzern"
+  },
+  {
+    "city": "Martigny",
+    "lat": 46.1022,
+    "lng": 7.075,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Valais"
+  },
+  {
+    "city": "Grenchen",
+    "lat": 47.1931,
+    "lng": 7.3958,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Solothurn"
+  },
+  {
+    "city": "Sierre",
+    "lat": 46.2918,
+    "lng": 7.532,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Valais"
+  },
+  {
+    "city": "Solothurn",
+    "lat": 47.2081,
+    "lng": 7.5375,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Solothurn"
+  },
+  {
+    "city": "Pratteln",
+    "lat": 47.5185,
+    "lng": 7.6928,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Burgdorf",
+    "lat": 47.0567,
+    "lng": 7.6264,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Freienbach",
+    "lat": 47.2047,
+    "lng": 8.7578,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schwyz"
+  },
+  {
+    "city": "Wallisellen",
+    "lat": 47.415,
+    "lng": 8.5967,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Wohlen",
+    "lat": 47.3506,
+    "lng": 8.2778,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Locarno",
+    "lat": 46.1664,
+    "lng": 8.7997,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Ticino"
+  },
+  {
+    "city": "Herisau",
+    "lat": 47.3851,
+    "lng": 9.2786,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Appenzell Ausserrhoden"
+  },
+  {
+    "city": "Steffisburg",
+    "lat": 46.7831,
+    "lng": 7.6333,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Morges",
+    "lat": 46.5167,
+    "lng": 6.5,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Binningen",
+    "lat": 47.5333,
+    "lng": 7.5667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Langenthal",
+    "lat": 47.2153,
+    "lng": 7.7889,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Einsiedeln",
+    "lat": 47.1278,
+    "lng": 8.7431,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schwyz"
+  },
+  {
+    "city": "Lyss",
+    "lat": 47.075,
+    "lng": 7.3069,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Schwyz",
+    "lat": 47.0211,
+    "lng": 8.6536,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schwyz"
+  },
+  {
+    "city": "Wülflingen",
+    "lat": 47.51,
+    "lng": 8.683,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Mendrisio",
+    "lat": 45.8667,
+    "lng": 8.9833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Ticino"
+  },
+  {
+    "city": "Arbon",
+    "lat": 47.5167,
+    "lng": 9.4333,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Thurgau"
+  },
+  {
+    "city": "Liestal",
+    "lat": 47.4839,
+    "lng": 7.735,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Stäfa",
+    "lat": 47.2401,
+    "lng": 8.7328,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Küsnacht",
+    "lat": 47.3181,
+    "lng": 8.5825,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Horw",
+    "lat": 47.0164,
+    "lng": 8.3111,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Luzern"
+  },
+  {
+    "city": "Thônex",
+    "lat": 46.1833,
+    "lng": 6.1833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Meilen",
+    "lat": 47.2703,
+    "lng": 8.6411,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Oftringen",
+    "lat": 47.315,
+    "lng": 7.9236,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Amriswil",
+    "lat": 47.5497,
+    "lng": 9.3,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Thurgau"
+  },
+  {
+    "city": "Rheinfelden",
+    "lat": 47.5539,
+    "lng": 7.7958,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Versoix",
+    "lat": 46.2833,
+    "lng": 6.1667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Richterswil",
+    "lat": 47.2081,
+    "lng": 8.7058,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Zollikon",
+    "lat": 47.3422,
+    "lng": 8.5783,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Brig-Glis",
+    "lat": 46.3159,
+    "lng": 7.9876,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Valais"
+  },
+  {
+    "city": "Gland",
+    "lat": 46.42,
+    "lng": 6.27,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Küssnacht",
+    "lat": 47.0828,
+    "lng": 8.4408,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schwyz"
+  },
+  {
+    "city": "Muri",
+    "lat": 46.9319,
+    "lng": 7.4872,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Uzwil",
+    "lat": 47.4367,
+    "lng": 9.1342,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Ecublens",
+    "lat": 46.5333,
+    "lng": 6.5667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Spiez",
+    "lat": 46.6831,
+    "lng": 7.6664,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Delémont",
+    "lat": 47.3653,
+    "lng": 7.3472,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Jura"
+  },
+  {
+    "city": "Buchs",
+    "lat": 47.1656,
+    "lng": 9.4711,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Prilly",
+    "lat": 46.5333,
+    "lng": 6.6,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Affoltern am Albis",
+    "lat": 47.2817,
+    "lng": 8.4502,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Chêne-Bougeries",
+    "lat": 46.1833,
+    "lng": 6.1833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Rüti",
+    "lat": 47.2614,
+    "lng": 8.8556,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Le Grand-Saconnex",
+    "lat": 46.2333,
+    "lng": 6.1167,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Mattenhof",
+    "lat": 47.5165,
+    "lng": 8.802,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Münchenstein",
+    "lat": 47.5186,
+    "lng": 7.6174,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Villars-sur-Glâne",
+    "lat": 46.7833,
+    "lng": 7.1167,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Fribourg"
+  },
+  {
+    "city": "Arth",
+    "lat": 47.0644,
+    "lng": 8.5242,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schwyz"
+  },
+  {
+    "city": "Pfäffikon",
+    "lat": 47.3667,
+    "lng": 8.7822,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "La Tour-de-Peilz",
+    "lat": 46.45,
+    "lng": 6.8667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Spreitenbach",
+    "lat": 47.4181,
+    "lng": 8.3661,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Waltikon",
+    "lat": 47.3667,
+    "lng": 8.5833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Altstätten",
+    "lat": 47.378,
+    "lng": 9.5488,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Zofingen",
+    "lat": 47.2884,
+    "lng": 7.9475,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Veyrier",
+    "lat": 46.1667,
+    "lng": 6.1833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Bassersdorf",
+    "lat": 47.4431,
+    "lng": 8.6283,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Weinfelden",
+    "lat": 47.5698,
+    "lng": 9.112,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Thurgau"
+  },
+  {
+    "city": "Belp",
+    "lat": 46.8914,
+    "lng": 7.4972,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Worb",
+    "lat": 46.9306,
+    "lng": 7.5644,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Männedorf",
+    "lat": 47.2553,
+    "lng": 8.6917,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Hinwil",
+    "lat": 47.3033,
+    "lng": 8.8444,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Romanshorn",
+    "lat": 47.5635,
+    "lng": 9.3564,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Thurgau"
+  },
+  {
+    "city": "Oberwil",
+    "lat": 47.5135,
+    "lng": 7.5546,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Brugg",
+    "lat": 47.4864,
+    "lng": 8.2083,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Möhlin",
+    "lat": 47.5583,
+    "lng": 7.8458,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Davos",
+    "lat": 46.8091,
+    "lng": 9.8398,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Graubünden"
+  },
+  {
+    "city": "Risch",
+    "lat": 47.134,
+    "lng": 8.4662,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zug"
+  },
+  {
+    "city": "Plan-les-Ouates",
+    "lat": 46.1667,
+    "lng": 6.1167,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Lenzburg",
+    "lat": 47.3875,
+    "lng": 8.1803,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Flawil",
+    "lat": 47.4053,
+    "lng": 9.1977,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Neuhausen am Rheinfall",
+    "lat": 47.6831,
+    "lng": 8.6167,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schaffhausen"
+  },
+  {
+    "city": "Le Locle",
+    "lat": 47.0532,
+    "lng": 6.7482,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Neuchâtel"
+  },
+  {
+    "city": "Suhr",
+    "lat": 47.3747,
+    "lng": 8.0806,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Sarnen",
+    "lat": 46.8969,
+    "lng": 8.2469,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Obwalden"
+  },
+  {
+    "city": "Aesch",
+    "lat": 47.4694,
+    "lng": 7.5942,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Birsfelden",
+    "lat": 47.5531,
+    "lng": 7.6231,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Stadt"
+  },
+  {
+    "city": "Lutry",
+    "lat": 46.5,
+    "lng": 6.6833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Bernex",
+    "lat": 46.1667,
+    "lng": 6.0667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Genève"
+  },
+  {
+    "city": "Maur",
+    "lat": 47.3417,
+    "lng": 8.6703,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Aigle",
+    "lat": 46.3167,
+    "lng": 6.9667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Naters",
+    "lat": 46.3237,
+    "lng": 7.9886,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Valais"
+  },
+  {
+    "city": "Steinhaus",
+    "lat": 47.1969,
+    "lng": 8.4861,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Luzern"
+  },
+  {
+    "city": "Payerne",
+    "lat": 46.8167,
+    "lng": 6.9333,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Gossau",
+    "lat": 47.3081,
+    "lng": 8.7567,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Sursee",
+    "lat": 47.1742,
+    "lng": 8.1081,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Luzern"
+  },
+  {
+    "city": "Therwil",
+    "lat": 47.4997,
+    "lng": 7.55,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Hochdorf",
+    "lat": 47.1664,
+    "lng": 8.2889,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Luzern"
+  },
+  {
+    "city": "Urdorf",
+    "lat": 47.3867,
+    "lng": 8.4278,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Wald",
+    "lat": 47.2753,
+    "lng": 8.9144,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Estavayer-le-Lac",
+    "lat": 46.85,
+    "lng": 6.8472,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Fribourg"
+  },
+  {
+    "city": "Wittenbach",
+    "lat": 47.4667,
+    "lng": 9.3795,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Widnau",
+    "lat": 47.3997,
+    "lng": 9.6333,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Epalinges",
+    "lat": 46.55,
+    "lng": 6.6667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Eschenbach",
+    "lat": 47.2398,
+    "lng": 8.9216,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Rorschach",
+    "lat": 47.4786,
+    "lng": 9.4936,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Embrach",
+    "lat": 47.5103,
+    "lng": 8.5933,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Altdorf",
+    "lat": 46.8806,
+    "lng": 8.6394,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Uri"
+  },
+  {
+    "city": "Langnau",
+    "lat": 46.9433,
+    "lng": 7.7853,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Wohleiberg",
+    "lat": 46.9719,
+    "lng": 7.3569,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Bern"
+  },
+  {
+    "city": "Goldach",
+    "lat": 47.4831,
+    "lng": 9.4664,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Niederhasli",
+    "lat": 47.4822,
+    "lng": 8.4861,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Schübelbach",
+    "lat": 47.1733,
+    "lng": 8.9264,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schwyz"
+  },
+  {
+    "city": "Mels",
+    "lat": 47.0497,
+    "lng": 9.4167,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Arlesheim",
+    "lat": 47.4922,
+    "lng": 7.6203,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Basel-Landschaft"
+  },
+  {
+    "city": "Rothrist",
+    "lat": 47.3028,
+    "lng": 7.8833,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Kirchberg",
+    "lat": 47.4116,
+    "lng": 9.0402,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Aadorf",
+    "lat": 47.4939,
+    "lng": 8.8975,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Thurgau"
+  },
+  {
+    "city": "Ingenbohl",
+    "lat": 47.0028,
+    "lng": 8.6117,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schwyz"
+  },
+  {
+    "city": "Oberriet",
+    "lat": 47.3164,
+    "lng": 9.5664,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Zuchwil",
+    "lat": 47.2056,
+    "lng": 7.5597,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Solothurn"
+  },
+  {
+    "city": "Unterägeri",
+    "lat": 47.1386,
+    "lng": 8.5844,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zug"
+  },
+  {
+    "city": "Kilchberg",
+    "lat": 47.3247,
+    "lng": 8.5492,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Landquart",
+    "lat": 46.9497,
+    "lng": 9.5667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Graubünden"
+  },
+  {
+    "city": "Neuenhof",
+    "lat": 47.4469,
+    "lng": 8.3292,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Hünenberg",
+    "lat": 47.1761,
+    "lng": 8.4264,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zug"
+  },
+  {
+    "city": "La Grande Racine",
+    "lat": 46.9068,
+    "lng": 6.7633,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Neuchâtel"
+  },
+  {
+    "city": "Fully",
+    "lat": 46.1333,
+    "lng": 7.1167,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Valais"
+  },
+  {
+    "city": "Hombrechtikon",
+    "lat": 47.2533,
+    "lng": 8.7703,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Lachen",
+    "lat": 47.1911,
+    "lng": 8.8567,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Schwyz"
+  },
+  {
+    "city": "Wattwil",
+    "lat": 47.2957,
+    "lng": 9.083,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Sankt Gallen"
+  },
+  {
+    "city": "Bussy",
+    "lat": 46.55,
+    "lng": 6.55,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Conthey",
+    "lat": 46.2167,
+    "lng": 7.3,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Valais"
+  },
+  {
+    "city": "Bremgarten",
+    "lat": 47.3528,
+    "lng": 8.34,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Egg",
+    "lat": 47.1987,
+    "lng": 8.6699,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Egg",
+    "lat": 47.3019,
+    "lng": 8.6906,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Fällanden",
+    "lat": 47.3717,
+    "lng": 8.64,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Zürich"
+  },
+  {
+    "city": "Biberist",
+    "lat": 47.1828,
+    "lng": 7.5586,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Solothurn"
+  },
+  {
+    "city": "Obersiggenthal",
+    "lat": 47.4869,
+    "lng": 8.2921,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Aargau"
+  },
+  {
+    "city": "Le Mont-sur-Lausanne",
+    "lat": 46.5217,
+    "lng": 6.6269,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Vaud"
+  },
+  {
+    "city": "Stans",
+    "lat": 46.9594,
+    "lng": 8.3667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Nidwalden"
+  },
+  {
+    "city": "Glarus",
+    "lat": 47.0333,
+    "lng": 9.0667,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Glarus"
+  },
+  {
+    "city": "Appenzell",
+    "lat": 47.3306,
+    "lng": 9.4086,
+    "country": "Switzerland",
+    "iso2": "CH",
+    "name": "Appenzell Innerrhoden"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "city": "Manzini",
+    "lat": -26.495,
+    "lng": 31.388,
+    "country": "Eswatini",
+    "iso2": "SZ",
+    "name": "Manzini"
+  },
+  {
+    "city": "Mbabane",
+    "lat": -26.3167,
+    "lng": 31.1333,
+    "country": "Eswatini",
+    "iso2": "SZ",
+    "name": "Hhohho"
+  },
+  {
+    "city": "Siteki",
+    "lat": -26.455,
+    "lng": 31.952,
+    "country": "Eswatini",
+    "iso2": "SZ",
+    "name": "Lubombo"
+  },
+  {
+    "city": "Lobamba",
+    "lat": -26.4667,
+    "lng": 31.2,
+    "country": "Eswatini",
+    "iso2": "SZ",
+    "name": "Hhohho"
+  },
+  {
+    "city": "Piggs Peak",
+    "lat": -25.961,
+    "lng": 31.247,
+    "country": "Eswatini",
+    "iso2": "SZ",
+    "name": "Hhohho"
+  },
+  {
+    "city": "Lavumisa",
+    "lat": -27.2962,
+    "lng": 31.9,
+    "country": "Eswatini",
+    "iso2": "SZ",
+    "name": "Shiselweni"
+  },
+  {
+    "city": "Hlatikulu",
+    "lat": -27,
+    "lng": 31.4167,
+    "country": "Eswatini",
+    "iso2": "SZ",
+    "name": "Shiselweni"
+  },
+  {
+    "city": "Nhlangano",
+    "lat": -27.1122,
+    "lng": 31.1983,
+    "country": "Eswatini",
+    "iso2": "SZ",
+    "name": "Shiselweni"
+  }
+]

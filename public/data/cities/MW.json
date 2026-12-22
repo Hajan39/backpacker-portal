@@ -1,0 +1,266 @@
+[
+  {
+    "city": "Lilongwe",
+    "lat": -13.9669,
+    "lng": 33.7873,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Lilongwe"
+  },
+  {
+    "city": "Blantyre",
+    "lat": -15.7861,
+    "lng": 35.0058,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Blantyre"
+  },
+  {
+    "city": "Mzuzu",
+    "lat": -11.45,
+    "lng": 34.0333,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Mzimba"
+  },
+  {
+    "city": "Zomba",
+    "lat": -15.386,
+    "lng": 35.3188,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Zomba"
+  },
+  {
+    "city": "Karonga",
+    "lat": -9.9329,
+    "lng": 33.9333,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Karonga"
+  },
+  {
+    "city": "Kasungu",
+    "lat": -13.0364,
+    "lng": 33.4822,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Kasungu"
+  },
+  {
+    "city": "Mangochi",
+    "lat": -14.4722,
+    "lng": 35.2639,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Mangochi"
+  },
+  {
+    "city": "Salima",
+    "lat": -13.7829,
+    "lng": 34.4333,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Salima"
+  },
+  {
+    "city": "Liwonde",
+    "lat": -15.0667,
+    "lng": 35.2333,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Balaka"
+  },
+  {
+    "city": "Dedza",
+    "lat": -14.3667,
+    "lng": 34.3333,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Dedza"
+  },
+  {
+    "city": "Nkhotakota",
+    "lat": -12.9163,
+    "lng": 34.3,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Nkhotakota"
+  },
+  {
+    "city": "Mchinji",
+    "lat": -13.8167,
+    "lng": 32.9,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Mchinji"
+  },
+  {
+    "city": "Nsanje",
+    "lat": -16.9167,
+    "lng": 35.2667,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Nsanje"
+  },
+  {
+    "city": "Mzimba",
+    "lat": -11.9,
+    "lng": 33.6,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Mzimba"
+  },
+  {
+    "city": "Chiromo",
+    "lat": -16.55,
+    "lng": 35.1332,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Nsanje"
+  },
+  {
+    "city": "Mponela",
+    "lat": -13.531,
+    "lng": 33.7393,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Dowa"
+  },
+  {
+    "city": "Rumphi",
+    "lat": -11.0172,
+    "lng": 33.8539,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Rumphi"
+  },
+  {
+    "city": "Ntcheu",
+    "lat": -14.8167,
+    "lng": 34.6333,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Ntcheu"
+  },
+  {
+    "city": "Mulanje",
+    "lat": -16.0333,
+    "lng": 35.5,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Mulanje"
+  },
+  {
+    "city": "Mwanza",
+    "lat": -15.6167,
+    "lng": 34.5167,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Mwanza"
+  },
+  {
+    "city": "Chitipa",
+    "lat": -9.7024,
+    "lng": 33.2697,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Chitipa"
+  },
+  {
+    "city": "Monkey Bay",
+    "lat": -14.0728,
+    "lng": 34.9201,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Mangochi"
+  },
+  {
+    "city": "Nkhata Bay",
+    "lat": -11.6333,
+    "lng": 34.3,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Nkhata Bay"
+  },
+  {
+    "city": "Luchenza",
+    "lat": -16.0167,
+    "lng": 35.3,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Thyolo"
+  },
+  {
+    "city": "Ntchisi",
+    "lat": -13.3753,
+    "lng": 34.0036,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Ntchisi"
+  },
+  {
+    "city": "Dowa",
+    "lat": -13.6532,
+    "lng": 33.9385,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Dowa"
+  },
+  {
+    "city": "Thyolo",
+    "lat": -16.0667,
+    "lng": 35.1333,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Thyolo"
+  },
+  {
+    "city": "Phalombe",
+    "lat": -15.8,
+    "lng": 35.65,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Phalombe"
+  },
+  {
+    "city": "Chiradzulu",
+    "lat": -15.6746,
+    "lng": 35.1407,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Chiradzulu"
+  },
+  {
+    "city": "Machinga",
+    "lat": -14.9667,
+    "lng": 35.5167,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Machinga"
+  },
+  {
+    "city": "Balaka",
+    "lat": -14.9889,
+    "lng": 34.9591,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Balaka"
+  },
+  {
+    "city": "Neno",
+    "lat": -15.3981,
+    "lng": 34.6534,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Neno"
+  },
+  {
+    "city": "Chikwawa",
+    "lat": -16.035,
+    "lng": 34.801,
+    "country": "Malawi",
+    "iso2": "MW",
+    "name": "Chikwawa"
+  }
+]

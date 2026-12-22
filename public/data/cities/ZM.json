@@ -1,0 +1,330 @@
+[
+  {
+    "city": "Lusaka",
+    "lat": -15.4167,
+    "lng": 28.2833,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Lusaka"
+  },
+  {
+    "city": "Kitwe",
+    "lat": -12.8167,
+    "lng": 28.2,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Copperbelt"
+  },
+  {
+    "city": "Ndola",
+    "lat": -12.9689,
+    "lng": 28.6325,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Copperbelt"
+  },
+  {
+    "city": "Chipata",
+    "lat": -13.6453,
+    "lng": 32.6464,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Eastern"
+  },
+  {
+    "city": "Kabwe",
+    "lat": -14.4333,
+    "lng": 28.45,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Central"
+  },
+  {
+    "city": "Chingola",
+    "lat": -12.5333,
+    "lng": 27.85,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Copperbelt"
+  },
+  {
+    "city": "Kafue",
+    "lat": -15.7667,
+    "lng": 28.1833,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Lusaka"
+  },
+  {
+    "city": "Mongu",
+    "lat": -15.2775,
+    "lng": 23.1319,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Western"
+  },
+  {
+    "city": "Luanshya",
+    "lat": -13.1333,
+    "lng": 28.4,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Copperbelt"
+  },
+  {
+    "city": "Mufulira",
+    "lat": -12.5356,
+    "lng": 28.2419,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Copperbelt"
+  },
+  {
+    "city": "Kashikishi",
+    "lat": -9.3,
+    "lng": 28.7167,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Luapula"
+  },
+  {
+    "city": "Nchelenge",
+    "lat": -9.3533,
+    "lng": 28.7403,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Luapula"
+  },
+  {
+    "city": "Livingstone",
+    "lat": -17.85,
+    "lng": 25.8667,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Southern"
+  },
+  {
+    "city": "Mansa",
+    "lat": -11.2,
+    "lng": 28.8833,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Luapula"
+  },
+  {
+    "city": "Bwana Mkubwa",
+    "lat": -12.9833,
+    "lng": 28.7,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Copperbelt"
+  },
+  {
+    "city": "Kasempa",
+    "lat": -13.455,
+    "lng": 25.835,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "North-Western"
+  },
+  {
+    "city": "Kasama",
+    "lat": -10.2117,
+    "lng": 31.1783,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Northern"
+  },
+  {
+    "city": "Mporokoso",
+    "lat": -9.3833,
+    "lng": 30.1,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Northern"
+  },
+  {
+    "city": "Solwezi",
+    "lat": -12.1433,
+    "lng": 26.3858,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "North-Western"
+  },
+  {
+    "city": "Chililabombwe",
+    "lat": -12.3667,
+    "lng": 27.8278,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Copperbelt"
+  },
+  {
+    "city": "Chirundu",
+    "lat": -16.05,
+    "lng": 28.8333,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Southern"
+  },
+  {
+    "city": "Mazabuka",
+    "lat": -15.8467,
+    "lng": 27.7475,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Southern"
+  },
+  {
+    "city": "Choma",
+    "lat": -16.7711,
+    "lng": 26.9922,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Southern"
+  },
+  {
+    "city": "Mpika",
+    "lat": -11.83,
+    "lng": 31.46,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Muchinga"
+  },
+  {
+    "city": "Kawambwa",
+    "lat": -9.7914,
+    "lng": 29.0789,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Luapula"
+  },
+  {
+    "city": "Mbala",
+    "lat": -8.8333,
+    "lng": 31.3833,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Northern"
+  },
+  {
+    "city": "Sesheke",
+    "lat": -17.4667,
+    "lng": 24.3,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Western"
+  },
+  {
+    "city": "Mumbwa",
+    "lat": -14.9853,
+    "lng": 27.0619,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Central"
+  },
+  {
+    "city": "Mwinilunga",
+    "lat": -11.7172,
+    "lng": 24.4289,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "North-Western"
+  },
+  {
+    "city": "Chinsali",
+    "lat": -10.5522,
+    "lng": 32.0692,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Muchinga"
+  },
+  {
+    "city": "Kapiri Mposhi",
+    "lat": -13.9772,
+    "lng": 28.6847,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Central"
+  },
+  {
+    "city": "Kaoma",
+    "lat": -14.8,
+    "lng": 24.8,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Western"
+  },
+  {
+    "city": "Chifubu",
+    "lat": -12.9333,
+    "lng": 28.6167,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Copperbelt"
+  },
+  {
+    "city": "Chilonga",
+    "lat": -12.0244,
+    "lng": 31.3364,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Muchinga"
+  },
+  {
+    "city": "Lundazi",
+    "lat": -12.3,
+    "lng": 33.1833,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Eastern"
+  },
+  {
+    "city": "Nakonde",
+    "lat": -9.3314,
+    "lng": 32.7548,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Muchinga"
+  },
+  {
+    "city": "Senanga",
+    "lat": -16.1167,
+    "lng": 23.2667,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Western"
+  },
+  {
+    "city": "Kalabo",
+    "lat": -14.9911,
+    "lng": 22.6789,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Western"
+  },
+  {
+    "city": "Zambezi",
+    "lat": -13.55,
+    "lng": 23.1167,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "North-Western"
+  },
+  {
+    "city": "Lukulu",
+    "lat": -14.4083,
+    "lng": 23.2667,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Western"
+  },
+  {
+    "city": "Nyimba",
+    "lat": -14.5495,
+    "lng": 30.81,
+    "country": "Zambia",
+    "iso2": "ZM",
+    "name": "Eastern"
+  }
+]

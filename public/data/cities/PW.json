@@ -1,0 +1,26 @@
+[
+  {
+    "city": "Koror",
+    "lat": 7.3419,
+    "lng": 134.4792,
+    "country": "Palau",
+    "iso2": "PW",
+    "name": "Koror"
+  },
+  {
+    "city": "Melekeok",
+    "lat": 7.5006,
+    "lng": 134.6241,
+    "country": "Palau",
+    "iso2": "PW",
+    "name": "Melekeok"
+  },
+  {
+    "city": "Ngerulmud",
+    "lat": 7.5006,
+    "lng": 134.6242,
+    "country": "Palau",
+    "iso2": "PW",
+    "name": "Melekeok"
+  }
+]

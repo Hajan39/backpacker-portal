@@ -1,0 +1,90 @@
+[
+  {
+    "city": "Schaan",
+    "lat": 47.1667,
+    "lng": 9.5097,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Schaan"
+  },
+  {
+    "city": "Vaduz",
+    "lat": 47.1406,
+    "lng": 9.5222,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Vaduz"
+  },
+  {
+    "city": "Triesen",
+    "lat": 47.1,
+    "lng": 9.5333,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Triesen"
+  },
+  {
+    "city": "Balzers",
+    "lat": 47.0667,
+    "lng": 9.5,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Balzers"
+  },
+  {
+    "city": "Eschen",
+    "lat": 47.2167,
+    "lng": 9.5167,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Eschen"
+  },
+  {
+    "city": "Mauren",
+    "lat": 47.2167,
+    "lng": 9.5333,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Mauren"
+  },
+  {
+    "city": "Triesenberg",
+    "lat": 47.1181,
+    "lng": 9.5433,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Triesenberg"
+  },
+  {
+    "city": "Ruggell",
+    "lat": 47.2433,
+    "lng": 9.53,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Ruggell"
+  },
+  {
+    "city": "Gamprin",
+    "lat": 47.2167,
+    "lng": 9.5,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Gamprin"
+  },
+  {
+    "city": "Schellenberg",
+    "lat": 47.2336,
+    "lng": 9.5481,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Schellenberg"
+  },
+  {
+    "city": "Planken",
+    "lat": 47.1833,
+    "lng": 9.5333,
+    "country": "Liechtenstein",
+    "iso2": "LI",
+    "name": "Planken"
+  }
+]

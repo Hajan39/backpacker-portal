@@ -1,0 +1,466 @@
+[
+  {
+    "city": "Chisinau",
+    "lat": 47.0228,
+    "lng": 28.8353,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Chişinău"
+  },
+  {
+    "city": "Tiraspol",
+    "lat": 46.85,
+    "lng": 29.6333,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Stînga Nistrului"
+  },
+  {
+    "city": "Bălţi",
+    "lat": 47.7667,
+    "lng": 27.9167,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Bălţi"
+  },
+  {
+    "city": "Bender",
+    "lat": 46.8333,
+    "lng": 29.4833,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Bender"
+  },
+  {
+    "city": "Rîbniţa",
+    "lat": 47.7664,
+    "lng": 29.0006,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Stînga Nistrului"
+  },
+  {
+    "city": "Ungheni",
+    "lat": 47.2167,
+    "lng": 27.8167,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Ungheni"
+  },
+  {
+    "city": "Cahul",
+    "lat": 45.9075,
+    "lng": 28.1944,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Cahul"
+  },
+  {
+    "city": "Dubăsari",
+    "lat": 47.2667,
+    "lng": 29.1667,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Stînga Nistrului"
+  },
+  {
+    "city": "Soroca",
+    "lat": 48.1667,
+    "lng": 28.3,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Soroca"
+  },
+  {
+    "city": "Orhei",
+    "lat": 47.3831,
+    "lng": 28.8231,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Orhei"
+  },
+  {
+    "city": "Comrat",
+    "lat": 46.3003,
+    "lng": 28.6572,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Găgăuzia"
+  },
+  {
+    "city": "Slobozia",
+    "lat": 46.7293,
+    "lng": 29.7045,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Stînga Nistrului"
+  },
+  {
+    "city": "Straşeni",
+    "lat": 47.1414,
+    "lng": 28.6103,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Străşeni"
+  },
+  {
+    "city": "Ceadîr-Lunga",
+    "lat": 46.055,
+    "lng": 28.8303,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Găgăuzia"
+  },
+  {
+    "city": "Codru",
+    "lat": 46.9753,
+    "lng": 28.8194,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Chişinău"
+  },
+  {
+    "city": "Edineţ",
+    "lat": 48.1667,
+    "lng": 27.3167,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Edineţ"
+  },
+  {
+    "city": "Durleşti",
+    "lat": 47.0178,
+    "lng": 28.7625,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Chişinău"
+  },
+  {
+    "city": "Drochia",
+    "lat": 48.0333,
+    "lng": 27.75,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Drochia"
+  },
+  {
+    "city": "Căuşeni",
+    "lat": 46.6442,
+    "lng": 29.4139,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Căuşeni"
+  },
+  {
+    "city": "Ialoveni",
+    "lat": 46.9431,
+    "lng": 28.7778,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Ialoveni"
+  },
+  {
+    "city": "Hînceşti",
+    "lat": 46.8258,
+    "lng": 28.5936,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Hînceşti"
+  },
+  {
+    "city": "Sîngerei",
+    "lat": 47.6333,
+    "lng": 28.15,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Sîngerei"
+  },
+  {
+    "city": "Taraclia",
+    "lat": 45.9,
+    "lng": 28.6689,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Taraclia"
+  },
+  {
+    "city": "Vulcăneşti",
+    "lat": 45.6842,
+    "lng": 28.4028,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Găgăuzia"
+  },
+  {
+    "city": "Făleşti",
+    "lat": 47.5722,
+    "lng": 27.7139,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Făleşti"
+  },
+  {
+    "city": "Floreşti",
+    "lat": 47.8933,
+    "lng": 28.3014,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Floreşti"
+  },
+  {
+    "city": "Cimişlia",
+    "lat": 46.52,
+    "lng": 28.7842,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Cimişlia"
+  },
+  {
+    "city": "Congaz",
+    "lat": 46.1092,
+    "lng": 28.6044,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Găgăuzia"
+  },
+  {
+    "city": "Rezina",
+    "lat": 47.7492,
+    "lng": 28.9622,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Rezina"
+  },
+  {
+    "city": "Costeşti",
+    "lat": 46.8678,
+    "lng": 28.8022,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Ialoveni"
+  },
+  {
+    "city": "Anenii Noi",
+    "lat": 46.8817,
+    "lng": 29.2308,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Anenii Noi"
+  },
+  {
+    "city": "Călăraşi",
+    "lat": 47.25,
+    "lng": 28.3,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Călăraşi"
+  },
+  {
+    "city": "Cricova",
+    "lat": 47.1389,
+    "lng": 28.8614,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Chişinău"
+  },
+  {
+    "city": "Dnestrovsc",
+    "lat": 46.6222,
+    "lng": 29.9133,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Stînga Nistrului"
+  },
+  {
+    "city": "Truşeni",
+    "lat": 47.0689,
+    "lng": 28.6797,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Chişinău"
+  },
+  {
+    "city": "Băcioi",
+    "lat": 46.9122,
+    "lng": 28.8839,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Chişinău"
+  },
+  {
+    "city": "Sîngera",
+    "lat": 46.9131,
+    "lng": 28.9775,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Chişinău"
+  },
+  {
+    "city": "Borogani",
+    "lat": 46.5028,
+    "lng": 28.5442,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Cantemir"
+  },
+  {
+    "city": "Grigoriopol",
+    "lat": 47.1536,
+    "lng": 29.2964,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Stînga Nistrului"
+  },
+  {
+    "city": "Rîşcani",
+    "lat": 47.9572,
+    "lng": 27.5539,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Rîşcani"
+  },
+  {
+    "city": "Copceac",
+    "lat": 45.85,
+    "lng": 28.6947,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Găgăuzia"
+  },
+  {
+    "city": "Peresecina",
+    "lat": 47.2522,
+    "lng": 28.7689,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Orhei"
+  },
+  {
+    "city": "Chiţcani",
+    "lat": 46.7856,
+    "lng": 29.6086,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Stînga Nistrului"
+  },
+  {
+    "city": "Camenca",
+    "lat": 48.0333,
+    "lng": 28.7,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Stînga Nistrului"
+  },
+  {
+    "city": "Stăuceni",
+    "lat": 47.0875,
+    "lng": 28.8703,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Chişinău"
+  },
+  {
+    "city": "Glodeni",
+    "lat": 47.7667,
+    "lng": 27.5167,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Glodeni"
+  },
+  {
+    "city": "Basarabeasca",
+    "lat": 46.3336,
+    "lng": 28.9614,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Basarabeasca"
+  },
+  {
+    "city": "Nisporeni",
+    "lat": 47.0833,
+    "lng": 28.1833,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Nisporeni"
+  },
+  {
+    "city": "Leova",
+    "lat": 46.4786,
+    "lng": 28.2553,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Leova"
+  },
+  {
+    "city": "Teleneşti",
+    "lat": 47.5028,
+    "lng": 28.3667,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Teleneşti"
+  },
+  {
+    "city": "Donduşeni",
+    "lat": 48.2167,
+    "lng": 27.5833,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Donduşeni"
+  },
+  {
+    "city": "Ştefan Vodă",
+    "lat": 46.5129,
+    "lng": 29.6619,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Ştefan Vodă"
+  },
+  {
+    "city": "Criuleni",
+    "lat": 47.2167,
+    "lng": 29.1614,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Criuleni"
+  },
+  {
+    "city": "Briceni",
+    "lat": 48.3611,
+    "lng": 27.0839,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Briceni"
+  },
+  {
+    "city": "Şoldăneşti",
+    "lat": 47.8161,
+    "lng": 28.7972,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Şoldăneşti"
+  },
+  {
+    "city": "Cantemir",
+    "lat": 46.2781,
+    "lng": 28.2008,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Cantemir"
+  },
+  {
+    "city": "Ocniţa",
+    "lat": 48.3853,
+    "lng": 27.4392,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Ocniţa"
+  },
+  {
+    "city": "Cocieri",
+    "lat": 47.3,
+    "lng": 29.1167,
+    "country": "Moldova",
+    "iso2": "MD",
+    "name": "Dubăsari"
+  }
+]

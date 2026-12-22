@@ -1,0 +1,98 @@
+[
+  {
+    "city": "Apia",
+    "lat": -13.8333,
+    "lng": -171.75,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Tuamasaga"
+  },
+  {
+    "city": "Afega",
+    "lat": -13.8019,
+    "lng": -171.8217,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Tuamasaga"
+  },
+  {
+    "city": "Safotu",
+    "lat": -13.4528,
+    "lng": -172.4036,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Gagaifomauga"
+  },
+  {
+    "city": "Leulumoega",
+    "lat": -13.8167,
+    "lng": -171.9167,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "A‘ana"
+  },
+  {
+    "city": "Asau",
+    "lat": -13.5194,
+    "lng": -172.6372,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Vaisigano"
+  },
+  {
+    "city": "Lufilufi",
+    "lat": -13.85,
+    "lng": -171.5833,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Atua"
+  },
+  {
+    "city": "Vailoa",
+    "lat": -13.7558,
+    "lng": -172.3064,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Palauli"
+  },
+  {
+    "city": "Saleaula",
+    "lat": -13.4501,
+    "lng": -172.3335,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Gaga‘emauga"
+  },
+  {
+    "city": "Samamea",
+    "lat": -13.9333,
+    "lng": -171.5333,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Va‘a-o-Fonoti"
+  },
+  {
+    "city": "Safotulafai",
+    "lat": -13.6817,
+    "lng": -172.185,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Fa‘asaleleaga"
+  },
+  {
+    "city": "Mulifanua",
+    "lat": -13.8333,
+    "lng": -171.9833,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Aiga-i-le-Tai"
+  },
+  {
+    "city": "Satupa‘itea",
+    "lat": -13.7659,
+    "lng": -172.3269,
+    "country": "Samoa",
+    "iso2": "WS",
+    "name": "Satupa‘itea"
+  }
+]

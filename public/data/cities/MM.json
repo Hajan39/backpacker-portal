@@ -1,0 +1,1042 @@
+[
+  {
+    "city": "Rangoon",
+    "lat": 16.795,
+    "lng": 96.16,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Yangon"
+  },
+  {
+    "city": "Mandalay",
+    "lat": 21.9831,
+    "lng": 96.0844,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Nay Pyi Taw",
+    "lat": 19.7475,
+    "lng": 96.115,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Nay Pyi Taw"
+  },
+  {
+    "city": "Kyaukse",
+    "lat": 21.6131,
+    "lng": 96.1303,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Hpa-An",
+    "lat": 16.8906,
+    "lng": 97.6333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Maungdaw",
+    "lat": 20.8167,
+    "lng": 92.3667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Magway",
+    "lat": 20.15,
+    "lng": 94.95,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Pathein",
+    "lat": 16.7842,
+    "lng": 94.7333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Bago",
+    "lat": 17.3333,
+    "lng": 96.4833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Taunggyi",
+    "lat": 20.7836,
+    "lng": 97.0354,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Mawlamyine",
+    "lat": 16.4847,
+    "lng": 97.6258,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mon State"
+  },
+  {
+    "city": "Natogyi",
+    "lat": 21.4167,
+    "lng": 95.65,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Myitkyina",
+    "lat": 25.3833,
+    "lng": 97.4,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kachin State"
+  },
+  {
+    "city": "Myeik",
+    "lat": 12.4333,
+    "lng": 98.6,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Tanintharyi"
+  },
+  {
+    "city": "Thingangyun",
+    "lat": 16.8281,
+    "lng": 96.1842,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Yangon"
+  },
+  {
+    "city": "Monywa",
+    "lat": 22.1083,
+    "lng": 95.1417,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Myawadi",
+    "lat": 16.6878,
+    "lng": 98.5083,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Ingabu",
+    "lat": 17.8167,
+    "lng": 95.2667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Kyaukpyu",
+    "lat": 19.4264,
+    "lng": 93.5458,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Meiktila",
+    "lat": 20.8833,
+    "lng": 95.8833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Letpandan",
+    "lat": 17.7866,
+    "lng": 95.7507,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Katha",
+    "lat": 24.1822,
+    "lng": 96.3306,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Muse",
+    "lat": 23.9792,
+    "lng": 97.9047,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Mahlaing",
+    "lat": 21.09,
+    "lng": 95.64,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Mudon",
+    "lat": 16.2578,
+    "lng": 97.7164,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mon State"
+  },
+  {
+    "city": "Lashio",
+    "lat": 22.9333,
+    "lng": 97.75,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Dawei",
+    "lat": 14.0833,
+    "lng": 98.2,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Tanintharyi"
+  },
+  {
+    "city": "Taungdwingyi",
+    "lat": 20.0017,
+    "lng": 95.5461,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Thanatpin",
+    "lat": 17.2942,
+    "lng": 96.58,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Myebon",
+    "lat": 20.05,
+    "lng": 93.3667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Pyay",
+    "lat": 18.8165,
+    "lng": 95.2114,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Thandwe",
+    "lat": 18.4667,
+    "lng": 94.3667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Mogaung",
+    "lat": 25.3014,
+    "lng": 96.9417,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kachin State"
+  },
+  {
+    "city": "Thaton",
+    "lat": 16.925,
+    "lng": 97.3667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mon State"
+  },
+  {
+    "city": "Ponnagyun",
+    "lat": 20.3342,
+    "lng": 93.0039,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "An",
+    "lat": 19.7833,
+    "lng": 94.0333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Taungoo",
+    "lat": 18.9333,
+    "lng": 96.4333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Htison",
+    "lat": 15.9,
+    "lng": 98.1833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Sittwe",
+    "lat": 20.167,
+    "lng": 92.785,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Pyinmana",
+    "lat": 19.75,
+    "lng": 96.2,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Nay Pyi Taw"
+  },
+  {
+    "city": "Paletwa",
+    "lat": 21.3,
+    "lng": 92.85,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Chin State"
+  },
+  {
+    "city": "Myingyan",
+    "lat": 21.46,
+    "lng": 95.3883,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Möng Tun",
+    "lat": 20.3,
+    "lng": 98.9333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Mogok",
+    "lat": 22.9167,
+    "lng": 96.5,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Shwebo",
+    "lat": 22.5667,
+    "lng": 95.7,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Paingkyon",
+    "lat": 17.0242,
+    "lng": 97.9844,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Thanhlyin",
+    "lat": 16.7333,
+    "lng": 96.25,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Yangon"
+  },
+  {
+    "city": "Hinthada",
+    "lat": 17.6461,
+    "lng": 95.4603,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Pyapon",
+    "lat": 16.286,
+    "lng": 95.6658,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Kengtung",
+    "lat": 21.2917,
+    "lng": 99.6083,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Myaydo",
+    "lat": 19.3667,
+    "lng": 95.2167,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Haka",
+    "lat": 22.6455,
+    "lng": 93.605,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Sagaing",
+    "lat": 21.8822,
+    "lng": 95.9786,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Zigon",
+    "lat": 18.3385,
+    "lng": 95.623,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Myaungmya",
+    "lat": 16.6036,
+    "lng": 94.9289,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Kawthoung",
+    "lat": 9.9833,
+    "lng": 98.55,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Tanintharyi"
+  },
+  {
+    "city": "Allanmyo",
+    "lat": 19.3783,
+    "lng": 95.2279,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Buthidaung",
+    "lat": 20.8667,
+    "lng": 92.5333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Bhamo",
+    "lat": 24.2667,
+    "lng": 97.2333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kachin State"
+  },
+  {
+    "city": "Yenangyaung",
+    "lat": 20.4597,
+    "lng": 94.8742,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Thongwa",
+    "lat": 16.7547,
+    "lng": 96.5193,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Yangon"
+  },
+  {
+    "city": "Tachilek",
+    "lat": 20.4528,
+    "lng": 99.8958,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Leiktho",
+    "lat": 19.2222,
+    "lng": 96.5811,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Namtu",
+    "lat": 23.0925,
+    "lng": 97.4011,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Nyaungu",
+    "lat": 21.2,
+    "lng": 94.9167,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Kawkareik",
+    "lat": 16.5556,
+    "lng": 98.24,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Wakema",
+    "lat": 16.6,
+    "lng": 95.1833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Labutta",
+    "lat": 16.1467,
+    "lng": 94.7611,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Mindat",
+    "lat": 21.3667,
+    "lng": 93.9833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Chin State"
+  },
+  {
+    "city": "Pyu",
+    "lat": 18.4819,
+    "lng": 96.4369,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Mawlaik",
+    "lat": 23.2833,
+    "lng": 94.0833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Chauk",
+    "lat": 20.8833,
+    "lng": 94.8167,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Tamu",
+    "lat": 24.2167,
+    "lng": 94.3097,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Maubin",
+    "lat": 16.73,
+    "lng": 95.65,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Myanaung",
+    "lat": 18.2833,
+    "lng": 95.3167,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Myedu",
+    "lat": 23.1833,
+    "lng": 95.4,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Hlegu",
+    "lat": 17.0953,
+    "lng": 96.2211,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Yangon"
+  },
+  {
+    "city": "Kyaukme",
+    "lat": 22.5392,
+    "lng": 97.0283,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Tonzang",
+    "lat": 23.6,
+    "lng": 93.7,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Chin State"
+  },
+  {
+    "city": "Ye",
+    "lat": 15.2467,
+    "lng": 97.8556,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mon State"
+  },
+  {
+    "city": "Namhkam",
+    "lat": 23.8333,
+    "lng": 97.6833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Mohnyin",
+    "lat": 24.7833,
+    "lng": 96.3667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kachin State"
+  },
+  {
+    "city": "Tawsalun",
+    "lat": 21.406,
+    "lng": 94.136,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Sami",
+    "lat": 21.2933,
+    "lng": 93.0965,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Chin State"
+  },
+  {
+    "city": "Aungban",
+    "lat": 20.6667,
+    "lng": 96.6333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Lewe",
+    "lat": 19.6333,
+    "lng": 96.1167,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Nay Pyi Taw"
+  },
+  {
+    "city": "Du Yar",
+    "lat": 15.2617,
+    "lng": 97.7819,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mon State"
+  },
+  {
+    "city": "Taungup",
+    "lat": 18.85,
+    "lng": 94.2333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Nyaungdon",
+    "lat": 17.0461,
+    "lng": 95.6374,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Nansang",
+    "lat": 20.8889,
+    "lng": 97.7361,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Kyonpyaw",
+    "lat": 17.3,
+    "lng": 95.2,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Kawlin",
+    "lat": 23.7903,
+    "lng": 95.6806,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Panglong",
+    "lat": 24.1003,
+    "lng": 98.3139,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Yesagyo",
+    "lat": 21.6333,
+    "lng": 95.2414,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Kyeintali",
+    "lat": 18.0061,
+    "lng": 94.49,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Amarapura",
+    "lat": 21.9,
+    "lng": 96.05,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mandalay"
+  },
+  {
+    "city": "Minbu",
+    "lat": 20.18,
+    "lng": 94.87,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  },
+  {
+    "city": "Minbya",
+    "lat": 20.3622,
+    "lng": 93.2733,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Khaw Zar Chaung Wa",
+    "lat": 15.0375,
+    "lng": 97.8293,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mon State"
+  },
+  {
+    "city": "Palaw",
+    "lat": 12.9597,
+    "lng": 98.6545,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Tanintharyi"
+  },
+  {
+    "city": "Zalun",
+    "lat": 17.4719,
+    "lng": 95.5522,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Shanywathit",
+    "lat": 17.4244,
+    "lng": 97.8878,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Kamamaung",
+    "lat": 17.3469,
+    "lng": 97.6528,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Khampat",
+    "lat": 23.7823,
+    "lng": 94.1442,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Pantanaw",
+    "lat": 16.985,
+    "lng": 95.4656,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Ngathainggyaung",
+    "lat": 17.4,
+    "lng": 95.0833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Tiddim",
+    "lat": 23.3758,
+    "lng": 93.6539,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Chin State"
+  },
+  {
+    "city": "Hakha",
+    "lat": 22.6428,
+    "lng": 93.6096,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Chin State"
+  },
+  {
+    "city": "Pauktaw",
+    "lat": 20.2128,
+    "lng": 93.1308,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Mawkanin",
+    "lat": 15.5106,
+    "lng": 97.8533,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Mon State"
+  },
+  {
+    "city": "Kawa",
+    "lat": 17.0897,
+    "lng": 96.4663,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Bawgalegyi",
+    "lat": 18.9144,
+    "lng": 96.7856,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Nawnghkio",
+    "lat": 22.3167,
+    "lng": 96.8,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Kyaunggon",
+    "lat": 17.1,
+    "lng": 95.1833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Wān Long",
+    "lat": 22.1667,
+    "lng": 99.1833,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Kyaukmyaung",
+    "lat": 22.5833,
+    "lng": 95.95,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Razua",
+    "lat": 22.0529,
+    "lng": 93.4086,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Chin State"
+  },
+  {
+    "city": "Okpo",
+    "lat": 18.1167,
+    "lng": 95.6667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Bago"
+  },
+  {
+    "city": "Hlaingbwe",
+    "lat": 17.1333,
+    "lng": 97.8333,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayin State"
+  },
+  {
+    "city": "Shingbwiyang",
+    "lat": 26.6667,
+    "lng": 96.2167,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kachin State"
+  },
+  {
+    "city": "Loikaw",
+    "lat": 19.6742,
+    "lng": 97.2092,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kayah State"
+  },
+  {
+    "city": "Indaw",
+    "lat": 24.2214,
+    "lng": 96.1433,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Sagaing"
+  },
+  {
+    "city": "Ngaputaw",
+    "lat": 16.5378,
+    "lng": 94.6936,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Sadon",
+    "lat": 25.3927,
+    "lng": 97.8996,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kachin State"
+  },
+  {
+    "city": "Chaungtha",
+    "lat": 16.9667,
+    "lng": 94.45,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Ayeyarwady"
+  },
+  {
+    "city": "Putao",
+    "lat": 27.3258,
+    "lng": 97.4225,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Kachin State"
+  },
+  {
+    "city": "Ramree",
+    "lat": 19.0833,
+    "lng": 93.8667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Rakhine State"
+  },
+  {
+    "city": "Falam",
+    "lat": 22.9136,
+    "lng": 93.6778,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Chin State"
+  },
+  {
+    "city": "Hsenwi",
+    "lat": 23.3,
+    "lng": 97.9667,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Shan State"
+  },
+  {
+    "city": "Pakokku",
+    "lat": 21.332,
+    "lng": 95.0866,
+    "country": "Burma",
+    "iso2": "MM",
+    "name": "Magway"
+  }
+]

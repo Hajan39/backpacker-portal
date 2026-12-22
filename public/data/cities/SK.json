@@ -1,0 +1,666 @@
+[
+  {
+    "city": "Bratislava",
+    "lat": 48.1447,
+    "lng": 17.1128,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Bratislava"
+  },
+  {
+    "city": "Košice",
+    "lat": 48.7167,
+    "lng": 21.25,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Petržalka",
+    "lat": 48.1333,
+    "lng": 17.1167,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Bratislava"
+  },
+  {
+    "city": "Prešov",
+    "lat": 49,
+    "lng": 21.2333,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Žilina",
+    "lat": 49.2167,
+    "lng": 18.7333,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Nitra",
+    "lat": 48.3147,
+    "lng": 18.0875,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Banská Bystrica",
+    "lat": 48.7353,
+    "lng": 19.1453,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Trnava",
+    "lat": 48.3777,
+    "lng": 17.5862,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Trenčín",
+    "lat": 48.8919,
+    "lng": 18.0367,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trenčin"
+  },
+  {
+    "city": "Martin",
+    "lat": 49.0636,
+    "lng": 18.9214,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Poprad",
+    "lat": 49.05,
+    "lng": 20.3,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Prievidza",
+    "lat": 48.7714,
+    "lng": 18.6242,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Zvolen",
+    "lat": 48.5744,
+    "lng": 19.1533,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Nové Zámky",
+    "lat": 47.9831,
+    "lng": 18.1728,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Považská Bystrica",
+    "lat": 49.1167,
+    "lng": 18.45,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Michalovce",
+    "lat": 48.7575,
+    "lng": 21.9183,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Spišská Nová Ves",
+    "lat": 48.95,
+    "lng": 20.5667,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Komárno",
+    "lat": 47.7633,
+    "lng": 18.1283,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Levice",
+    "lat": 48.2136,
+    "lng": 18.6069,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Humenné",
+    "lat": 48.9306,
+    "lng": 21.9122,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Liptovský Mikuláš",
+    "lat": 49.0811,
+    "lng": 19.6181,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Bardejov",
+    "lat": 49.295,
+    "lng": 21.2758,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Ružomberok",
+    "lat": 49.0786,
+    "lng": 19.3083,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Piešťany",
+    "lat": 48.5842,
+    "lng": 17.8336,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Lučenec",
+    "lat": 48.3314,
+    "lng": 19.6708,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Topoľčany",
+    "lat": 48.55,
+    "lng": 18.1833,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Pezinok",
+    "lat": 48.2919,
+    "lng": 17.2661,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Bratislava"
+  },
+  {
+    "city": "Dunajská Streda",
+    "lat": 47.9961,
+    "lng": 17.6147,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Trebišov",
+    "lat": 48.6333,
+    "lng": 21.7167,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Čadca",
+    "lat": 49.4386,
+    "lng": 18.7883,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Rimavská Sobota",
+    "lat": 48.3814,
+    "lng": 20.02,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Dubnica nad Váhom",
+    "lat": 48.9606,
+    "lng": 18.1739,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Partizánske",
+    "lat": 48.6333,
+    "lng": 18.3667,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Šaľa",
+    "lat": 48.15,
+    "lng": 17.8833,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Vranov nad Topľou",
+    "lat": 48.8806,
+    "lng": 21.6731,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Hlohovec",
+    "lat": 48.4311,
+    "lng": 17.8031,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Senec",
+    "lat": 48.2189,
+    "lng": 17.3997,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Bratislava"
+  },
+  {
+    "city": "Brezno",
+    "lat": 48.8036,
+    "lng": 19.6381,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Nové Mesto nad Váhom",
+    "lat": 48.7547,
+    "lng": 17.8308,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Senica",
+    "lat": 48.6806,
+    "lng": 17.3667,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Malacky",
+    "lat": 48.4381,
+    "lng": 17.0236,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Bratislava"
+  },
+  {
+    "city": "Snina",
+    "lat": 48.9881,
+    "lng": 22.1567,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Dolný Kubín",
+    "lat": 49.2117,
+    "lng": 19.2992,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Rožňava",
+    "lat": 48.6586,
+    "lng": 20.5314,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Púchov",
+    "lat": 49.12,
+    "lng": 18.3306,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Žiar nad Hronom",
+    "lat": 48.5919,
+    "lng": 18.8533,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Bánovce nad Bebravou",
+    "lat": 48.7186,
+    "lng": 18.2581,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Handlová",
+    "lat": 48.7272,
+    "lng": 18.7619,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Sered’",
+    "lat": 48.2833,
+    "lng": 17.7333,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Stará Ľubovňa",
+    "lat": 49.3167,
+    "lng": 20.6833,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Skalica",
+    "lat": 48.8422,
+    "lng": 17.2267,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Kežmarok",
+    "lat": 49.1383,
+    "lng": 20.4292,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Galanta",
+    "lat": 48.1914,
+    "lng": 17.7308,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Kysucké Nové Mesto",
+    "lat": 49.3,
+    "lng": 18.7833,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Levoča",
+    "lat": 49.0228,
+    "lng": 20.5906,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Detva",
+    "lat": 48.5572,
+    "lng": 19.4208,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Šamorín",
+    "lat": 48.0267,
+    "lng": 17.3117,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Stupava",
+    "lat": 48.2833,
+    "lng": 17.0333,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Bratislava"
+  },
+  {
+    "city": "Sabinov",
+    "lat": 49.1,
+    "lng": 21.1,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Zlaté Moravce",
+    "lat": 48.3781,
+    "lng": 18.3964,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Bytča",
+    "lat": 49.2228,
+    "lng": 18.5581,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Revúca",
+    "lat": 48.6833,
+    "lng": 20.1167,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Holíč",
+    "lat": 48.8122,
+    "lng": 17.1606,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Trnava"
+  },
+  {
+    "city": "Myjava",
+    "lat": 48.7492,
+    "lng": 17.5644,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Veľký Krtíš",
+    "lat": 48.215,
+    "lng": 19.3381,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Kolárovo",
+    "lat": 47.9153,
+    "lng": 17.9972,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Nová Dubnica",
+    "lat": 48.9331,
+    "lng": 18.1439,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Moldava nad Bodvou",
+    "lat": 48.6156,
+    "lng": 20.9992,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Svidník",
+    "lat": 49.3056,
+    "lng": 21.5678,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Stropkov",
+    "lat": 49.205,
+    "lng": 21.6514,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Prešov"
+  },
+  {
+    "city": "Fiľakovo",
+    "lat": 48.2719,
+    "lng": 19.8286,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Štúrovo",
+    "lat": 47.7992,
+    "lng": 18.7181,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Banská Štiavnica",
+    "lat": 48.4586,
+    "lng": 18.8931,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Banská Bystrica"
+  },
+  {
+    "city": "Šurany",
+    "lat": 48.0833,
+    "lng": 18.1833,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Modra",
+    "lat": 48.3331,
+    "lng": 17.3069,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Bratislava"
+  },
+  {
+    "city": "Tvrdošín",
+    "lat": 49.3369,
+    "lng": 19.5503,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Žilina"
+  },
+  {
+    "city": "Smižany",
+    "lat": 48.9584,
+    "lng": 20.5177,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Bernolákovo",
+    "lat": 48.1992,
+    "lng": 17.3003,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Bratislava"
+  },
+  {
+    "city": "Veľké Kapušany",
+    "lat": 48.55,
+    "lng": 22.0833,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Krompachy",
+    "lat": 48.9167,
+    "lng": 20.8744,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  },
+  {
+    "city": "Stará Turá",
+    "lat": 48.7767,
+    "lng": 17.6961,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Vráble",
+    "lat": 48.25,
+    "lng": 18.3167,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Nitra"
+  },
+  {
+    "city": "Sečovce",
+    "lat": 48.7,
+    "lng": 21.65,
+    "country": "Slovakia",
+    "iso2": "SK",
+    "name": "Košice"
+  }
+]

@@ -1,0 +1,722 @@
+[
+  {
+    "city": "Asunción",
+    "lat": -25.2945,
+    "lng": -57.6435,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Asunción"
+  },
+  {
+    "city": "Ciudad del Este",
+    "lat": -25.5167,
+    "lng": -54.6161,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Alto Paraná"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": -25.34,
+    "lng": -57.52,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Luque",
+    "lat": -25.2672,
+    "lng": -57.4853,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Capiatá",
+    "lat": -25.3538,
+    "lng": -57.4426,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Fernando de la Mora",
+    "lat": -25.3281,
+    "lng": -57.5509,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Ñemby",
+    "lat": -25.394,
+    "lng": -57.5398,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Pedro Juan Caballero",
+    "lat": -22.5446,
+    "lng": -55.76,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Amambay"
+  },
+  {
+    "city": "Presidente Franco",
+    "lat": -25.5638,
+    "lng": -54.611,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Alto Paraná"
+  },
+  {
+    "city": "Itauguá",
+    "lat": -25.3926,
+    "lng": -57.3542,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Mariano Roque Alonso",
+    "lat": -25.2079,
+    "lng": -57.532,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Limpio",
+    "lat": -25.1673,
+    "lng": -57.4695,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Itá",
+    "lat": -25.5096,
+    "lng": -57.36,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Villa Elisa",
+    "lat": -25.3734,
+    "lng": -57.5841,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "San Antonio",
+    "lat": -25.4138,
+    "lng": -57.5659,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Encarnación",
+    "lat": -27.3472,
+    "lng": -55.8739,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Itapúa"
+  },
+  {
+    "city": "Areguá",
+    "lat": -25.3125,
+    "lng": -57.3847,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Ayolas",
+    "lat": -27.3842,
+    "lng": -56.8395,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Misiones"
+  },
+  {
+    "city": "Villa Curuguaty",
+    "lat": -24.4692,
+    "lng": -55.6947,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Canindeyú"
+  },
+  {
+    "city": "Horqueta",
+    "lat": -23.3396,
+    "lng": -57.05,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Concepción"
+  },
+  {
+    "city": "Villa Hayes",
+    "lat": -25.09,
+    "lng": -57.53,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Presidente Hayes"
+  },
+  {
+    "city": "Caacupé",
+    "lat": -25.387,
+    "lng": -57.14,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "Villarrica",
+    "lat": -25.75,
+    "lng": -56.4333,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Guairá"
+  },
+  {
+    "city": "San Estanislao",
+    "lat": -24.6657,
+    "lng": -56.4467,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "San Pedro"
+  },
+  {
+    "city": "Coronel Oviedo",
+    "lat": -25.45,
+    "lng": -56.44,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Caaguazú"
+  },
+  {
+    "city": "San Ignacio",
+    "lat": -26.8876,
+    "lng": -57.023,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Misiones"
+  },
+  {
+    "city": "Concepción",
+    "lat": -23.4064,
+    "lng": -57.4344,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Concepción"
+  },
+  {
+    "city": "Salto del Guairá",
+    "lat": -24.0625,
+    "lng": -54.3069,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Canindeyú"
+  },
+  {
+    "city": "Villeta",
+    "lat": -25.5123,
+    "lng": -57.5647,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "San Pedro de Ycuamandiyú",
+    "lat": -24.09,
+    "lng": -57.08,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "San Pedro"
+  },
+  {
+    "city": "Ypané",
+    "lat": -25.4561,
+    "lng": -57.5069,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Yhú",
+    "lat": -25.0578,
+    "lng": -55.9227,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Caaguazú"
+  },
+  {
+    "city": "Guarambaré",
+    "lat": -25.491,
+    "lng": -57.4557,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Carapeguá",
+    "lat": -25.7634,
+    "lng": -57.2468,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Paraguarí"
+  },
+  {
+    "city": "Pilar",
+    "lat": -26.8695,
+    "lng": -58.3,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Ñeembucú"
+  },
+  {
+    "city": "Yaguarón",
+    "lat": -25.5622,
+    "lng": -57.2866,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Paraguarí"
+  },
+  {
+    "city": "Yby Yaú",
+    "lat": -22.9661,
+    "lng": -56.5407,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Concepción"
+  },
+  {
+    "city": "Ypacaraí",
+    "lat": -25.41,
+    "lng": -57.28,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Central"
+  },
+  {
+    "city": "Teniente Primero Manuel Irala Fernández",
+    "lat": -22.8174,
+    "lng": -59.582,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Presidente Hayes"
+  },
+  {
+    "city": "San Juan Nepomuceno",
+    "lat": -26.1117,
+    "lng": -55.9353,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Caazapá"
+  },
+  {
+    "city": "Caazapá",
+    "lat": -26.2,
+    "lng": -56.38,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Caazapá"
+  },
+  {
+    "city": "Tobatí",
+    "lat": -25.2611,
+    "lng": -57.0833,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "Paraguarí",
+    "lat": -25.62,
+    "lng": -57.16,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Paraguarí"
+  },
+  {
+    "city": "Arroyito",
+    "lat": -23.1751,
+    "lng": -56.7781,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Concepción"
+  },
+  {
+    "city": "San Bernardino",
+    "lat": -25.3044,
+    "lng": -57.2938,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "Santa Rosa",
+    "lat": -26.8873,
+    "lng": -56.849,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Misiones"
+  },
+  {
+    "city": "Loreto",
+    "lat": -23.2747,
+    "lng": -57.3269,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Concepción"
+  },
+  {
+    "city": "Filadelfia",
+    "lat": -22.34,
+    "lng": -60.03,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Boquerón"
+  },
+  {
+    "city": "Tres de Mayo",
+    "lat": -26.4813,
+    "lng": -56.0959,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Caazapá"
+  },
+  {
+    "city": "Estancia Pozo Colorado",
+    "lat": -23.4333,
+    "lng": -58.9667,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Presidente Hayes"
+  },
+  {
+    "city": "Pirayú",
+    "lat": -25.4842,
+    "lng": -57.2361,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Paraguarí"
+  },
+  {
+    "city": "San Juan Bautista",
+    "lat": -26.68,
+    "lng": -57.15,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Misiones"
+  },
+  {
+    "city": "Loma Plata",
+    "lat": -22.382,
+    "lng": -59.8325,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Boquerón"
+  },
+  {
+    "city": "Acahay",
+    "lat": -25.9141,
+    "lng": -57.1133,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Paraguarí"
+  },
+  {
+    "city": "Benjamín Aceval",
+    "lat": -24.9974,
+    "lng": -57.5524,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Presidente Hayes"
+  },
+  {
+    "city": "Quiindy",
+    "lat": -25.9725,
+    "lng": -57.2382,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Paraguarí"
+  },
+  {
+    "city": "Atyrá",
+    "lat": -25.2794,
+    "lng": -57.1729,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "Mbuyapey",
+    "lat": -26.221,
+    "lng": -56.7565,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Paraguarí"
+  },
+  {
+    "city": "Doctor Juan Eulogio Estigarribia",
+    "lat": -25.3718,
+    "lng": -55.7046,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Caaguazú"
+  },
+  {
+    "city": "Coronel Bogado",
+    "lat": -27.17,
+    "lng": -56.25,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Itapúa"
+  },
+  {
+    "city": "Altos",
+    "lat": -25.2621,
+    "lng": -57.2494,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "Emboscada",
+    "lat": -25.1241,
+    "lng": -57.3481,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "Caraguatay",
+    "lat": -25.2384,
+    "lng": -56.8269,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "San Lázaro",
+    "lat": -22.1074,
+    "lng": -57.9622,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Concepción"
+  },
+  {
+    "city": "Belén",
+    "lat": -23.4695,
+    "lng": -57.24,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Concepción"
+  },
+  {
+    "city": "Capitán Bado",
+    "lat": -23.2673,
+    "lng": -55.5388,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Amambay"
+  },
+  {
+    "city": "Itacurubí de la Cordillera",
+    "lat": -25.4616,
+    "lng": -56.8533,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "Lima",
+    "lat": -23.885,
+    "lng": -56.4789,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "San Pedro"
+  },
+  {
+    "city": "Repatriación",
+    "lat": -25.5352,
+    "lng": -55.9924,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Caaguazú"
+  },
+  {
+    "city": "Alberdi",
+    "lat": -26.1873,
+    "lng": -58.1426,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Ñeembucú"
+  },
+  {
+    "city": "Capitán Mauricio José Troche",
+    "lat": -25.6189,
+    "lng": -56.2769,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Guairá"
+  },
+  {
+    "city": "Borja",
+    "lat": -25.9514,
+    "lng": -56.4961,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Guairá"
+  },
+  {
+    "city": "Veinticinco de Diciembre",
+    "lat": -24.7,
+    "lng": -56.55,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "San Pedro"
+  },
+  {
+    "city": "Francisco Caballero Álvarez",
+    "lat": -24.1533,
+    "lng": -54.6672,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Canindeyú"
+  },
+  {
+    "city": "Katueté",
+    "lat": -24.2483,
+    "lng": -54.7596,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Canindeyú"
+  },
+  {
+    "city": "Bella Vista",
+    "lat": -22.1296,
+    "lng": -56.52,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Amambay"
+  },
+  {
+    "city": "Hohenau",
+    "lat": -27.0796,
+    "lng": -55.75,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Itapúa"
+  },
+  {
+    "city": "Villa del Rosario",
+    "lat": -24.4196,
+    "lng": -57.1,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "San Pedro"
+  },
+  {
+    "city": "Puerto Casado",
+    "lat": -22.2896,
+    "lng": -57.94,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Alto Paraguay"
+  },
+  {
+    "city": "Fuerte Olimpo",
+    "lat": -21.0696,
+    "lng": -57.9,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Alto Paraguay"
+  },
+  {
+    "city": "Villa Ygatimí",
+    "lat": -24.0796,
+    "lng": -55.5,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Canindeyú"
+  },
+  {
+    "city": "Arroyos y Esteros",
+    "lat": -25.05,
+    "lng": -57.09,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Cordillera"
+  },
+  {
+    "city": "Abaí",
+    "lat": -26.0296,
+    "lng": -55.94,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Caazapá"
+  },
+  {
+    "city": "Mariscal José Félix Estigarribia",
+    "lat": -22.03,
+    "lng": -60.61,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Boquerón"
+  },
+  {
+    "city": "Ypejhú",
+    "lat": -23.91,
+    "lng": -55.46,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Canindeyú"
+  },
+  {
+    "city": "Pozo Colorado",
+    "lat": -23.43,
+    "lng": -58.86,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Presidente Hayes"
+  },
+  {
+    "city": "Capitán Pablo Lagerenza",
+    "lat": -19.9161,
+    "lng": -60.7833,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Alto Paraguay"
+  },
+  {
+    "city": "Ñacunday",
+    "lat": -26.02,
+    "lng": -54.7699,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Alto Paraná"
+  },
+  {
+    "city": "General Eugenio A. Garay",
+    "lat": -20.52,
+    "lng": -62.21,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Boquerón"
+  },
+  {
+    "city": "Puerto Pinasco",
+    "lat": -22.64,
+    "lng": -57.79,
+    "country": "Paraguay",
+    "iso2": "PY",
+    "name": "Presidente Hayes"
+  }
+]
