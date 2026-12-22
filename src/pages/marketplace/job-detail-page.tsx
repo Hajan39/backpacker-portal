@@ -115,7 +115,7 @@ const Fact: React.FC<{
   children: React.ReactNode;
 }> = ({ icon, label, children }) => (
   <div className="flex items-start gap-3">
-    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-800">
+    <div className="mt-0.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-800 sm:flex">
       {icon}
     </div>
     <div className="min-w-0">
@@ -440,7 +440,7 @@ const JobDetailPage: React.FC = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-4">
                 <Fact
                   icon={<MapPin className="h-4 w-4" />}
                   label={t("jobs.details.location", "Location")}

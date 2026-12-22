@@ -737,7 +737,8 @@
       "retryFailed": "Retry",
       "savePreferences": "Save preferences",
       "termsOfService": "Terms of Service",
-      "title": "We use cookies"
+      "title": "We use cookies",
+      "shortDescription": "We use cookies to improve your experience."
     }
   },
   "help": {
@@ -1521,7 +1522,14 @@
     "jobs": "Job Offers",
     "jobsDesc": "Find travel jobs worldwide",
     "vehicles": "Vehicles",
-    "vehiclesDesc": "Buy and sell vehicles"
+    "vehiclesDesc": "Buy and sell vehicles",
+    "mobile": {
+      "jobs": "Jobs",
+      "marketplace": "Marketplace",
+      "travel": "Travel",
+      "community": "Community",
+      "settings": "Settings"
+    }
   },
   "navigation": {
     "about": "About",

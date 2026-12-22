@@ -365,20 +365,7 @@ const JobOffersPageInfinite: React.FC = () => {
           e.key === "Enter" && handleSearch()
         }
         onToggleFilters={() => setShowFilters(!showFilters)}
-        resultsCount={resultsCount}
-        resultsLabel={t("jobs.resultsTotal", "{{formattedCount}} job offers", {
-          count: resultsCount,
-          formattedCount: resultsCount.toLocaleString(),
-        })}
-        searchPlaceholder={t("jobs.search.placeholder", "Search jobs...")}
-        searchQuery={searchQuery}
-        showFilters={showFilters}
-        title={t("jobs.title", "Job offers")}
-        useHeroMode={true}
-        usePageLayout={false}
-      >
-        {/* List / Map toggle */}
-        <div className="mb-4 flex justify-end">
+        resultsAside={
           <div className="inline-flex overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
             <button
               className={`flex items-center gap-1.5 px-3 py-2.5 font-medium text-sm transition-colors ${
@@ -405,8 +392,19 @@ const JobOffersPageInfinite: React.FC = () => {
               {t("jobs.viewMap", "Map")}
             </button>
           </div>
-        </div>
-
+        }
+        resultsCount={resultsCount}
+        resultsLabel={t("jobs.resultsTotal", "{{formattedCount}} job offers", {
+          count: resultsCount,
+          formattedCount: resultsCount.toLocaleString(),
+        })}
+        searchPlaceholder={t("jobs.search.placeholder", "Search jobs...")}
+        searchQuery={searchQuery}
+        showFilters={showFilters}
+        title={t("jobs.title", "Job offers")}
+        useHeroMode={true}
+        usePageLayout={false}
+      >
         {viewMode === "map" ? (
           <Suspense
             fallback={

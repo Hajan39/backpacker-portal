@@ -902,7 +902,8 @@
       "retryFailed": "Zkusit znovu neúspěšné",
       "savePreferences": "Uložit preference",
       "termsOfService": "Podmínkách použití",
-      "title": "Používáme cookies pro zlepšení vašeho zážitku"
+      "title": "Používáme cookies pro zlepšení vašeho zážitku",
+      "shortDescription": "Cookies nám pomáhají zlepšovat váš zážitek."
     }
   },
   "help": {
@@ -1713,7 +1714,14 @@
     "jobs": "Pracovní nabídky",
     "jobsDesc": "Najdi práci po celém světě",
     "vehicles": "Vozidla",
-    "vehiclesDesc": "Kup a prodej vozidla"
+    "vehiclesDesc": "Kup a prodej vozidla",
+    "mobile": {
+      "jobs": "Práce",
+      "marketplace": "Tržiště",
+      "travel": "Cesty",
+      "community": "Komunita",
+      "settings": "Nastavení"
+    }
   },
   "navigation": {
     "about": "O nás",

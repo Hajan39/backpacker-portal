@@ -54,6 +54,8 @@ export type MainPageLayoutProps = {
   // Content
   resultsCount?: number;
   resultsLabel?: string;
+  /** Rendered at the right end of the results row (e.g. a view switch). */
+  resultsAside?: React.ReactNode;
   loading?: boolean;
   error?: string | null;
   sidebar?: React.ReactNode; // Optional sidebar content
@@ -86,6 +88,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
   activeFilters = [],
   resultsCount,
   resultsLabel,
+  resultsAside,
   loading = false,
   error,
   children,
@@ -220,13 +223,14 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Results Count */}
           {resultsCount !== undefined && !loading && (
-            <div className="mb-6 flex items-center justify-between">
+            <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
               <p className="text-gray-600 text-sm">
                 {resultsLabel ||
                   t("common.results", "Showing {{count}} items", {
                     count: resultsCount,
                   })}
               </p>
+              {resultsAside}
             </div>
           )}
 
