@@ -169,13 +169,13 @@ test("country and perk filters narrow the list and live in the URL", async ({
 }) => {
   await page.goto("/marketplace/jobs");
   await page.getByLabel("Country", { exact: true }).selectOption("AU");
-  await page.getByRole("button", { name: /Accommodation included/ }).click();
+  await page.getByRole("button", { name: /With accommodation/ }).click();
 
   await expect(page).toHaveURL(/country=AU&perks=accommodation/);
   await expect(page.getByText(JOBS[0].title)).toBeVisible();
   await expect(page.getByText(JOBS[1].title)).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: /Accommodation included/ })
+    page.getByRole("button", { name: /With accommodation/ })
   ).toHaveAttribute("aria-pressed", "true");
 });
 

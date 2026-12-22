@@ -9,12 +9,15 @@ const SKELETONS = ["a", "b", "c", "d"];
 const CARD_CLASS =
   "flex min-h-14 items-center gap-3 rounded-2xl border border-slate-200/70 bg-white px-4 py-3 shadow-sm";
 
-/** Only countries that have listed jobs, with the real number of them. */
+// A tile that leads to one or two adverts is a dead end.
+const MIN_JOBS = 5;
+
+/** Countries with a real choice of listed jobs, with their number. */
 export function BrowseCountries() {
   const { t, i18n } = useTranslation();
   const { data: facets, isLoading } = useJobFacets();
   const countries = Object.entries(facets?.country ?? {})
-    .filter(([, count]) => count > 0)
+    .filter(([, count]) => count >= MIN_JOBS)
     .sort(([, a], [, b]) => b - a)
     .slice(0, SHOWN);
 

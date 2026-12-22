@@ -39,7 +39,7 @@ function doneMessage(
     return filtered
       ? t(
           "jobs.alert.updated",
-          "This address was already subscribed. The weekly email now uses these filters."
+          "This address already gets the weekly email. To change its filters, unsubscribe using the link in the email and sign up again here."
         )
       : t("jobs.alert.already", "This address is already subscribed.");
   }

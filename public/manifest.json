@@ -1,7 +1,7 @@
 {
   "name": "Backpacker Portal",
   "short_name": "Backpacker",
-  "description": "Connect with fellow travelers worldwide. Find travel jobs, buy/sell vehicles, and join our global backpacker community.",
+  "description": "Seasonal and working-holiday jobs for people who work while they travel.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

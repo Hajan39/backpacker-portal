@@ -4,7 +4,7 @@ import { humanize } from "@/utils/job-format";
 import type { JobPay } from "@/utils/job-pay";
 
 const PERK_FALLBACKS: Record<JobPerk, string> = {
-  accommodation: "Accommodation included",
+  accommodation: "With accommodation",
   meals: "Meals included",
   no_experience: "No experience",
   seasonal: "Seasonal",

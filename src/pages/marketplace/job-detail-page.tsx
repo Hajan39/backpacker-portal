@@ -596,7 +596,6 @@ const JobDetailPage: React.FC = () => {
 
         {similarJobs.length > 0 && (
           <section className="mt-8">
-            <SourceCredits jobs={similarJobs} />
             <h2 className="mb-3 font-bold text-slate-900 text-xl">
               {t("jobs.detail.more", "More jobs like this")}
             </h2>
@@ -605,6 +604,7 @@ const JobDetailPage: React.FC = () => {
                 <JobCard job={similar} key={similar.id} />
               ))}
             </div>
+            <SourceCredits jobs={similarJobs} />
           </section>
         )}
 

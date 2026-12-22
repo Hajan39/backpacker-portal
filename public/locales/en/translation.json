@@ -1294,7 +1294,7 @@
       "sent": "Your application has been sent."
     },
     "perks": {
-      "accommodation": "Accommodation included",
+      "accommodation": "With accommodation",
       "meals": "Meals included",
       "no_experience": "No experience",
       "seasonal": "Seasonal",
@@ -1349,7 +1349,7 @@
       "success": "You're subscribed. We email once a week.",
       "successUnfiltered": "You're subscribed. Filtering isn't available yet, so the weekly email will include all new jobs.",
       "already": "This address is already subscribed.",
-      "updated": "This address was already subscribed. The weekly email now uses these filters.",
+      "updated": "This address already gets the weekly email. To change its filters, unsubscribe using the link in the email and sign up again here.",
       "invalid": "Enter a valid email address.",
       "error": "That didn't work. Please try again."
     },

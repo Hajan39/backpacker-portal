@@ -375,7 +375,7 @@ function blockMarkdown(block: Block, order: SourceId[]): string {
   let out: string;
   if (block.type === "table") {
     const row = (cells: string[]) =>
-      `| ${cells.map((c) => markdownText(c).replace(/\|/g, "\\|")).join(" | ")} |`;
+      `| ${cells.map((c) => markdownText(c).replace(/[\\|]/g, "\\$&")).join(" | ")} |`;
     out = [
       row(block.head),
       row(block.head.map(() => "---")),

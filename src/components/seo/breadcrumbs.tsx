@@ -21,6 +21,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   className = "",
 }) => {
   const { t } = useTranslation();
+  // Section names are translated; titles of jobs and listings are shown as is.
+  const label = (name: string) =>
+    name === "Jobs" ? t("nav.jobs", "Jobs") : name;
   const navigate = useNavigate();
 
   const allItems = showHome
@@ -52,7 +55,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                   {index === 0 && showHome ? (
                     <Home aria-hidden="true" className="mr-1 inline h-4 w-4" />
                   ) : null}
-                  {item.name}
+                  {label(item.name)}
                 </span>
               ) : (
                 <button
@@ -69,7 +72,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                       className="mr-1 h-4 w-4 shrink-0"
                     />
                   ) : null}
-                  <span>{item.name}</span>
+                  <span>{label(item.name)}</span>
                 </button>
               )}
             </li>

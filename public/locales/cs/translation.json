@@ -1486,7 +1486,7 @@
       "sent": "Vaše přihláška byla odeslána."
     },
     "perks": {
-      "accommodation": "Ubytování v ceně",
+      "accommodation": "S ubytováním",
       "meals": "Strava v ceně",
       "no_experience": "Bez praxe",
       "seasonal": "Sezónní",
@@ -1542,7 +1542,7 @@
       "success": "Jste přihlášeni. Píšeme jednou týdně.",
       "successUnfiltered": "Jste přihlášeni. Filtrování zatím není dostupné, týdenní e-mail tak bude obsahovat všechny nové nabídky.",
       "already": "Tato adresa už odběr má.",
-      "updated": "Tato adresa už odběr měla. Týdenní e-mail teď použije tyto filtry.",
+      "updated": "Tato adresa už týdenní e-mail dostává. Chceš-li změnit filtry, odhlas se odkazem v e-mailu a přihlas se tady znovu.",
       "invalid": "Zadejte platnou e-mailovou adresu.",
       "error": "Nepovedlo se to. Zkuste to prosím znovu."
     },
