@@ -13,12 +13,6 @@ const TYPE_ICON = {
   travel_log: BookOpen,
 } as const;
 
-const TYPE_LABEL = {
-  listing: "Výpis",
-  job: "Práce",
-  travel_log: "Log",
-} as const;
-
 export function GlobalSearch({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -29,6 +23,15 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const placeholder = t(
+    "search.placeholder",
+    "Search jobs, listings, travel logs..."
+  );
+  const typeLabels = {
+    listing: t("search.types.listing", "Listing"),
+    job: t("search.types.job", "Job"),
+    travel_log: t("search.types.travelLog", "Travel log"),
+  } as const;
 
   useEffect(() => {
     if (debounceRef.current) {
@@ -87,16 +90,18 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
       <div className="relative flex items-center">
         <Search className="pointer-events-none absolute left-3 h-4 w-4 text-gray-400" />
         <input
+          aria-label={placeholder}
           className="h-9 w-full rounded-md border border-gray-200 bg-white py-1 pr-8 pl-9 text-sm placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
-          placeholder={t("search.placeholder", "Hledat výpisy, práce, logy...")}
+          placeholder={placeholder}
           ref={inputRef}
           type="search"
           value={query}
         />
         {query && (
           <button
+            aria-label={t("search.clear", "Clear search")}
             className="absolute right-2 p-0.5 text-gray-400 hover:text-gray-600"
             onClick={handleClear}
             type="button"
@@ -110,12 +115,12 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
         <div className="absolute top-full left-0 z-50 mt-1 w-full min-w-[320px] rounded-md border border-gray-200 bg-white shadow-lg">
           {loading && (
             <div className="px-4 py-3 text-center text-gray-500 text-sm">
-              {t("search.searching", "Hledám...")}
+              {t("search.searching", "Searching...")}
             </div>
           )}
           {!loading && results.length === 0 && query.length >= 2 && (
             <div className="px-4 py-3 text-center text-gray-500 text-sm">
-              {t("search.noResults", "Žádné výsledky")}
+              {t("search.noResults", "No results")}
             </div>
           )}
           {!loading && results.length > 0 && (
@@ -141,7 +146,7 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
                         )}
                       </div>
                       <span className="shrink-0 rounded bg-gray-100 px-1.5 py-0.5 text-gray-500 text-xs">
-                        {TYPE_LABEL[result.type]}
+                        {typeLabels[result.type]}
                       </span>
                     </button>
                   </li>

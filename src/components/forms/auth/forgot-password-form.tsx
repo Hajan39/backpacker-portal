@@ -1,21 +1,29 @@
 import { authService } from "@services/auth/auth-service";
+import { Button } from "@ui/button";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppForm } from "../form-context";
+import { getAuthErrorMessage } from "./auth-error-messages";
+import { AuthDescription, AuthTitle } from "./auth-heading";
 
 type ForgotPasswordFormProps = {
   onBackToLogin: () => void;
   onSuccess?: () => void;
+  onClose?: () => void;
 };
 
 const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
   onBackToLogin,
   onSuccess,
+  onClose,
 }) => {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState(false);
+
+  const resetFailed = () =>
+    t("auth.passwordResetError", "Failed to send reset email");
 
   const form = useAppForm({
     defaultValues: {
@@ -26,13 +34,17 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
       setError("");
 
       try {
-        await authService.sendPasswordResetEmail(value.email);
+        const { error: resetError } = await authService.sendPasswordResetEmail(
+          value.email
+        );
+        if (resetError) {
+          setError(getAuthErrorMessage(resetError, t, resetFailed()));
+          return;
+        }
         setSuccess(true);
         onSuccess?.();
       } catch (err: unknown) {
-        setError(
-          err instanceof Error ? err.message : t("auth.passwordResetError")
-        );
+        setError(getAuthErrorMessage(err, t, resetFailed()));
       } finally {
         setLoading(false);
       }
@@ -60,16 +72,24 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
             </svg>
           </div>
 
-          <h2 className="font-bold text-2xl text-gray-900">
-            {t("auth.passwordResetEmailSent")}
-          </h2>
+          <AuthTitle className="font-bold text-2xl text-gray-900">
+            {t("auth.checkYourEmail", "Check your email")}
+          </AuthTitle>
 
-          <p className="mt-2 text-gray-600 text-sm">
-            {t("auth.passwordResetEmailDescription")}
-          </p>
+          <AuthDescription className="mt-2 text-gray-600 text-sm">
+            {t(
+              "auth.passwordResetNeutral",
+              "If an account exists for this address, we sent a reset link."
+            )}
+          </AuthDescription>
         </div>
 
         <div className="space-y-3">
+          {onClose && (
+            <Button className="w-full" onClick={onClose} type="button">
+              {t("auth.close", "Close")}
+            </Button>
+          )}
           <form.CancelButton className="w-full" onClick={onBackToLogin}>
             {t("auth.backToLogin")}
           </form.CancelButton>
@@ -81,17 +101,20 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
-        <h2 className="font-bold text-2xl text-gray-900">
+        <AuthTitle className="font-bold text-2xl text-gray-900">
           {t("auth.forgotPassword")}
-        </h2>
+        </AuthTitle>
 
-        <p className="mt-2 text-gray-600 text-sm">
+        <AuthDescription className="mt-2 text-gray-600 text-sm">
           {t("auth.forgotPasswordDescription")}
-        </p>
+        </AuthDescription>
       </div>
 
       {error && (
-        <div className="rounded-md border border-danger-200 bg-danger-50 p-3">
+        <div
+          className="rounded-md border border-danger-200 bg-danger-50 p-3"
+          role="alert"
+        >
           <p className="text-danger-800 text-sm">{error}</p>
         </div>
       )}
@@ -107,6 +130,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
         <form.AppField name="email">
           {(field) => (
             <field.TextField
+              autoComplete="email"
               label={t("auth.email")}
               name="email"
               placeholder={t("auth.emailPlaceholder")}

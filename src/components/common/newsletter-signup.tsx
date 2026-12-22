@@ -58,7 +58,10 @@ export function NewsletterSignup() {
             <CheckCircle2 className="h-5 w-5" />
             {status === "already"
               ? t("newsletter.already", "You're already subscribed.")
-              : t("newsletter.success", "You're in! Check your inbox. 🎉")}
+              : t(
+                  "newsletter.subscribedWeekly",
+                  "You're subscribed. Job alerts are sent weekly."
+                )}
           </p>
         ) : (
           <form className="flex w-full max-w-md gap-2" onSubmit={handleSubmit}>

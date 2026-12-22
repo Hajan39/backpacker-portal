@@ -1,16 +1,30 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { readAuthNext, storeAuthNext } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
 import { supabase } from "@/settings/supabase";
+import { getSafeNextPath } from "@/utils/auth-guards";
 
 const AuthCallbackPage: React.FC = () => {
   const navigate = useNavigate();
+  const router = useRouter();
   const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // Return to the page that asked for sign-in, if any
+    const finishSignIn = () => {
+      const next = getSafeNextPath(readAuthNext());
+      storeAuthNext(null);
+      if (next) {
+        router.history.push(next);
+      } else {
+        navigate({ to: "/" });
+      }
+    };
+
     // Handle the OAuth callback
     const handleCallback = async () => {
       try {
@@ -40,8 +54,7 @@ const AuthCallbackPage: React.FC = () => {
           }
 
           if (data.session) {
-            // Redirect to home on success
-            navigate({ to: "/" });
+            finishSignIn();
             return;
           }
         }
@@ -58,7 +71,7 @@ const AuthCallbackPage: React.FC = () => {
         }
 
         if (sessionData.session) {
-          navigate({ to: "/" });
+          finishSignIn();
         } else {
           console.warn("No session found after OAuth callback");
           setError("No session found");
@@ -72,7 +85,7 @@ const AuthCallbackPage: React.FC = () => {
     };
 
     handleCallback();
-  }, [navigate]);
+  }, [navigate, router]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50">

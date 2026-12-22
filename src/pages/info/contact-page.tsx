@@ -291,7 +291,7 @@ const ContactPage: React.FC = () => {
                       className="group relative flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-amber-300 hover:shadow-md"
                       key={info.id}
                     >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-500 to-amber-600 text-white shadow-sm transition-all group-hover:scale-105">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-600 to-amber-700 text-white shadow-sm transition-all group-hover:scale-105">
                         <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                           {info.icon}
                         </div>
@@ -300,7 +300,7 @@ const ContactPage: React.FC = () => {
                         <h4 className="font-semibold text-slate-800">
                           {info.title}
                         </h4>
-                        <p className="font-medium text-amber-600">
+                        <p className="font-medium text-amber-700">
                           {info.value}
                         </p>
                         <p className="text-slate-600 text-sm">
@@ -323,7 +323,7 @@ const ContactPage: React.FC = () => {
                       className="group relative flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-amber-300 hover:shadow-md"
                       key={dept.id}
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-500 to-amber-600 text-white shadow-sm transition-all group-hover:scale-105">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-600 to-amber-700 text-white shadow-sm transition-all group-hover:scale-105">
                         <div className="h-5 w-5 [&>svg]:h-full [&>svg]:w-full">
                           {dept.icon}
                         </div>
@@ -333,7 +333,7 @@ const ContactPage: React.FC = () => {
                           {dept.title}
                         </h4>
                         <a
-                          className="font-medium text-amber-600 hover:underline"
+                          className="font-medium text-amber-700 hover:underline"
                           href={`mailto:${dept.email}`}
                         >
                           {dept.email}

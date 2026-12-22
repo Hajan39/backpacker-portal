@@ -4,6 +4,8 @@ import { Chrome } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppForm } from "../form-context";
+import { getAuthErrorMessage } from "./auth-error-messages";
+import { AuthDescription, AuthTitle } from "./auth-heading";
 
 type LoginFormProps = {
   onToggleMode: () => void;
@@ -20,6 +22,10 @@ const LoginForm: React.FC<LoginFormProps> = ({
   const { signIn, signInWithGoogle } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
+
+  const signInFailed = () => t("auth.errors.signInFailed", "Failed to sign in");
+  const googleFailed = () =>
+    t("auth.errors.googleSignInFailed", "Failed to sign in with Google");
 
   const {
     canAttempt,
@@ -68,7 +74,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
         if (signInError) {
           recordAttempt();
-          setError(signInError.message || "Failed to sign in");
+          setError(getAuthErrorMessage(signInError, t, signInFailed()));
           return; // Don't call onSuccess if there's an error
         }
 
@@ -76,7 +82,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
         onSuccess?.();
       } catch (err: unknown) {
         recordAttempt();
-        setError(err instanceof Error ? err.message : "Failed to sign in");
+        setError(getAuthErrorMessage(err, t, signInFailed()));
       } finally {
         setLoading(false);
       }
@@ -97,7 +103,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
       if (signInError) {
         recordAttempt();
-        setError(signInError.message || "Failed to sign in with Google");
+        setError(getAuthErrorMessage(signInError, t, googleFailed()));
         return; // Don't call onSuccess if there's an error
       }
 
@@ -105,9 +111,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
       onSuccess?.();
     } catch (err: unknown) {
       recordAttempt();
-      setError(
-        err instanceof Error ? err.message : "Failed to sign in with Google"
-      );
+      setError(getAuthErrorMessage(err, t, googleFailed()));
     } finally {
       setLoading(false);
     }
@@ -116,16 +120,19 @@ const LoginForm: React.FC<LoginFormProps> = ({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
-        <h2 className="font-bold text-2xl text-primary-800">
+        <AuthTitle className="font-bold text-2xl text-primary-800">
           {t("auth.signIn")}
-        </h2>
-        <p className="mt-2 text-primary-700 text-sm">
+        </AuthTitle>
+        <AuthDescription className="mt-2 text-primary-700 text-sm">
           {t("auth.signInDescription")}
-        </p>
+        </AuthDescription>
       </div>
 
       {error && (
-        <div className="rounded-md border border-danger-200 bg-danger-50 p-3">
+        <div
+          className="rounded-md border border-danger-200 bg-danger-50 p-3"
+          role="alert"
+        >
           <p className="text-danger-800 text-sm">{error}</p>
         </div>
       )}
@@ -161,6 +168,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
         <form.AppField name="email">
           {(field) => (
             <field.TextField
+              autoComplete="email"
               label={t("auth.email")}
               name="email"
               placeholder={t("auth.emailPlaceholder")}
@@ -173,6 +181,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
         <form.AppField name="password">
           {(field) => (
             <field.TextField
+              autoComplete="current-password"
               label={t("auth.password")}
               name="password"
               placeholder={t("auth.passwordPlaceholder")}

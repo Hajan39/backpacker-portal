@@ -1,10 +1,14 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Briefcase, MapPin, Settings, Store, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { requestAuth } from "./auth-events";
 
 export const MobileBottomNav: React.FC = () => {
   const { t } = useTranslation();
   const location = useLocation();
+  const { currentUser, loading } = useAuth();
+  const isGuest = !(currentUser || loading);
 
   const isActive = (path: string) => location.pathname.startsWith(path);
 
@@ -72,7 +76,10 @@ export const MobileBottomNav: React.FC = () => {
   const allNavItems = [...navItems, ...actionItems];
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-slate-200/70 border-t bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden">
+    <nav
+      aria-label={t("ui.navigation.mobile", "Mobile")}
+      className="fixed inset-x-0 bottom-0 z-50 border-slate-200/70 border-t bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden"
+    >
       <div className="mx-auto flex h-(--bottom-nav-height) max-w-xl items-stretch">
         {/* All Navigation Items */}
         {allNavItems.map((item) => {
@@ -81,16 +88,13 @@ export const MobileBottomNav: React.FC = () => {
             ? location.pathname === item.to
             : isActive(item.to);
 
-          return (
-            <Link
-              className={`relative flex min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-1 px-0.5 transition-colors ${
-                active
-                  ? "text-primary-900"
-                  : "text-slate-500 hover:text-primary-900"
-              }`}
-              key={item.to}
-              to={item.to}
-            >
+          const className = `relative flex min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-1 px-0.5 transition-colors ${
+            active
+              ? "text-primary-900"
+              : "text-slate-600 hover:text-primary-900"
+          }`;
+          const content = (
+            <>
               {active && (
                 <span
                   aria-hidden="true"
@@ -112,6 +116,26 @@ export const MobileBottomNav: React.FC = () => {
               >
                 {item.label}
               </span>
+            </>
+          );
+
+          // Guests get the sign-in dialog instead of a guard redirect
+          if (isGuest && item.to.startsWith("/me/")) {
+            return (
+              <button
+                className={className}
+                key={item.to}
+                onClick={() => requestAuth({ next: item.to })}
+                type="button"
+              >
+                {content}
+              </button>
+            );
+          }
+
+          return (
+            <Link className={className} key={item.to} to={item.to}>
+              {content}
             </Link>
           );
         })}

@@ -2,9 +2,6 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { useMessages } from "@contexts/messages/messages-context";
 import { useUser } from "@contexts/user/user-context";
 import EmailVerificationBanner from "@forms/auth/email-verification-banner";
-import ForgotPasswordForm from "@forms/auth/forgot-password-form";
-import LoginForm from "@forms/auth/login-form";
-import RegisterForm from "@forms/auth/register-form";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import {
@@ -28,10 +25,13 @@ import { useTranslation } from "react-i18next";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
 import { OPEN_COMMAND_PALETTE_EVENT } from "../common/command-palette";
+import { AuthDialog } from "./auth-dialog";
 import { GlobalSearch } from "./global-search";
 import LanguageModal from "./language-modal";
 import Navigation from "./navigation";
 import NotificationsBell from "./notifications-bell";
+import { useAuthDialog } from "./use-auth-dialog";
+import { useReturnFocus } from "./use-return-focus";
 
 const LANG_FLAGS: Record<string, string> = {
   en: "🇬🇧",
@@ -72,14 +72,13 @@ const Header: React.FC = () => {
   const { profile } = useUser();
   const { unreadCount } = useMessages();
   const navigate = useNavigate();
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [authMode, setAuthMode] = useState<
-    "login" | "register" | "forgot-password"
-  >("login");
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showLanguageModal, setShowLanguageModal] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { rememberOpener, restoreFocus } = useReturnFocus(menuButtonRef);
+  const auth = useAuthDialog(rememberOpener);
 
   // Close user menu when clicking outside
   useEffect(() => {
@@ -98,21 +97,6 @@ const Header: React.FC = () => {
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
-  };
-
-  const openAuthModal = (mode: "login" | "register" | "forgot-password") => {
-    setAuthMode(mode);
-    setShowAuthModal(true);
-  };
-
-  const closeAuthModal = () => {
-    setShowAuthModal(false);
-    // Reset to login mode when closing
-    setAuthMode("login");
-  };
-
-  const handleBackToLogin = () => {
-    setAuthMode("login");
   };
 
   const handleLogout = async () => {
@@ -171,10 +155,13 @@ const Header: React.FC = () => {
                 <Search className="h-5 w-5 text-slate-600" />
               </button>
 
+              {/* One instance for all widths: it holds a realtime channel */}
+              {currentUser && <NotificationsBell />}
+
               {/* Mobile Only: Messages */}
               {currentUser && canAccessMessenger(currentUser) && (
                 <button
-                  aria-label="Messages"
+                  aria-label={t("navigation.messages", "Messages")}
                   className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-slate-100 md:hidden"
                   onClick={() => {
                     navigate({
@@ -196,10 +183,9 @@ const Header: React.FC = () => {
 
               {/* Desktop Only: Notifications, Messages, Auth and Language */}
               <div className="hidden items-center space-x-4 md:flex">
-                {currentUser && <NotificationsBell />}
                 {currentUser && canAccessMessenger(currentUser) && (
                   <button
-                    aria-label="Messages"
+                    aria-label={t("navigation.messages", "Messages")}
                     className="relative inline-flex items-center"
                     onClick={() => {
                       navigate({
@@ -222,7 +208,10 @@ const Header: React.FC = () => {
                 <button
                   aria-label="Language selector"
                   className="group relative flex items-center space-x-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  onClick={() => setShowLanguageModal(true)}
+                  onClick={() => {
+                    rememberOpener();
+                    setShowLanguageModal(true);
+                  }}
                   type="button"
                 >
                   <div className="flex items-center space-x-2">
@@ -402,7 +391,9 @@ const Header: React.FC = () => {
                         >
                           <div className="flex items-center space-x-2">
                             <Heart className="h-4 w-4" />
-                            <span>{t("navigation.favorites", "Oblíbené")}</span>
+                            <span>
+                              {t("navigation.favorites", "Favorites")}
+                            </span>
                           </div>
                         </Link>
 
@@ -474,7 +465,9 @@ const Header: React.FC = () => {
                   <div className="flex items-center space-x-3">
                     <Button
                       data-auth="login"
-                      onClick={() => openAuthModal("login")}
+                      onClick={(e) =>
+                        auth.openAuth("login", { opener: e.currentTarget })
+                      }
                       size="sm"
                       variant="ghost"
                     >
@@ -482,7 +475,9 @@ const Header: React.FC = () => {
                     </Button>
                     <Button
                       data-auth="register"
-                      onClick={() => openAuthModal("register")}
+                      onClick={(e) =>
+                        auth.openAuth("register", { opener: e.currentTarget })
+                      }
                       size="sm"
                     >
                       {t("auth.signUp")}
@@ -494,9 +489,11 @@ const Header: React.FC = () => {
               {/* Mobile Menu Button */}
               <div className="md:hidden">
                 <button
-                  aria-label="Toggle menu"
+                  aria-expanded={isMobileMenuOpen}
+                  aria-label={t("navigation.menu", "Menu")}
                   className="relative z-10 inline-flex size-11 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  ref={menuButtonRef}
                   type="button"
                 >
                   {isMobileMenuOpen ? (
@@ -558,7 +555,7 @@ const Header: React.FC = () => {
                     return (
                       <div className="mb-6">
                         <h3 className="mb-2 px-3 font-sans font-semibold text-slate-500 text-xs uppercase tracking-wide">
-                          {t("navigation.mySection", "Moje")}
+                          {t("navigation.mySection", "My")}
                         </h3>
                         <div className="space-y-1">
                           <Link
@@ -568,7 +565,7 @@ const Header: React.FC = () => {
                           >
                             <User className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
-                              {t("navigation.profile", "Profil")}
+                              {t("navigation.profile", "Profile")}
                             </span>
                           </Link>
                           <Link
@@ -578,7 +575,7 @@ const Header: React.FC = () => {
                           >
                             <Briefcase className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
-                              {t("jobs.my.menu", "Moje nabídky práce")}
+                              {t("jobs.my.menu", "My job offers")}
                             </span>
                           </Link>
                           <Link
@@ -588,7 +585,7 @@ const Header: React.FC = () => {
                           >
                             <ShoppingBag className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
-                              {t("navigation.myListings", "Moje inzeráty")}
+                              {t("navigation.myListings", "My Listings")}
                             </span>
                           </Link>
                           <Link
@@ -598,7 +595,7 @@ const Header: React.FC = () => {
                           >
                             <Heart className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
-                              {t("navigation.favorites", "Oblíbené")}
+                              {t("navigation.favorites", "Favorites")}
                             </span>
                           </Link>
                           <Link
@@ -608,7 +605,7 @@ const Header: React.FC = () => {
                           >
                             <Settings className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
-                              {t("navigation.settings", "Nastavení")}
+                              {t("navigation.settings", "Settings")}
                             </span>
                           </Link>
 
@@ -624,7 +621,7 @@ const Header: React.FC = () => {
                             >
                               <LogOut className="h-5 w-5" />
                               <span className="font-medium">
-                                {t("auth.signOut", "Odhlásit se")}
+                                {t("auth.signOut", "Sign out")}
                               </span>
                             </button>
                           </div>
@@ -636,12 +633,15 @@ const Header: React.FC = () => {
                   return (
                     <div className="mb-6">
                       <h3 className="mb-1 font-bold font-sans text-lg text-slate-900 tracking-tight">
-                        {t("navigation.welcomeGuest", "Vítej v komunitě!")}
+                        {t(
+                          "navigation.welcomeGuest",
+                          "Welcome to the community!"
+                        )}
                       </h3>
                       <p className="mb-4 text-slate-600 text-sm">
                         {t(
                           "navigation.guestPrompt",
-                          "Přihlas se a získej přístup ke všem funkcím"
+                          "Sign in to access all features"
                         )}
                       </p>
                       <div className="space-y-3">
@@ -650,25 +650,25 @@ const Header: React.FC = () => {
                           data-auth="register"
                           onClick={() => {
                             setIsMobileMenuOpen(false);
-                            openAuthModal("register");
+                            auth.openAuth("register");
                           }}
                           size="lg"
                         >
                           <UserPlus className="mr-2 h-5 w-5" />
-                          {t("auth.register", "Registrovat se")}
+                          {t("auth.register", "Register")}
                         </Button>
                         <Button
                           className="h-11 w-full rounded-xl"
                           data-auth="login"
                           onClick={() => {
                             setIsMobileMenuOpen(false);
-                            openAuthModal("login");
+                            auth.openAuth("login");
                           }}
                           size="lg"
                           variant="outline"
                         >
                           <LogIn className="mr-2 h-5 w-5" />
-                          {t("auth.login", "Přihlásit se")}
+                          {t("auth.login", "Login")}
                         </Button>
                       </div>
                     </div>
@@ -680,6 +680,7 @@ const Header: React.FC = () => {
                   <button
                     className="group w-full rounded-2xl border border-slate-200/70 bg-white px-4 py-3 text-left shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
                     onClick={() => {
+                      rememberOpener();
                       setShowLanguageModal(true);
                       setIsMobileMenuOpen(false);
                     }}
@@ -694,7 +695,7 @@ const Header: React.FC = () => {
                           {LANG_NAMES[currentLanguage] ?? "Select Language"}
                         </div>
                         <div className="text-gray-500 text-sm">
-                          {t("navigation.language", "Jazyk")}
+                          {t("navigation.language", "Language")}
                         </div>
                       </div>
                       <Globe className="h-5 w-5 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
@@ -711,60 +712,22 @@ const Header: React.FC = () => {
       <EmailVerificationBanner className="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8" />
 
       {/* Auth Modal */}
-      {showAuthModal && (
-        <div className="fixed inset-0 z-100 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-full w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex justify-end">
-              <button
-                className="text-gray-400 hover:text-gray-600"
-                onClick={() => setShowAuthModal(false)}
-                type="button"
-              >
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <title>Close</title>
-                  <path
-                    d="M6 18L18 6M6 6l12 12"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                  />
-                </svg>
-              </button>
-            </div>
-
-            {authMode === "login" && (
-              <LoginForm
-                onForgotPassword={() => setAuthMode("forgot-password")}
-                onSuccess={closeAuthModal}
-                onToggleMode={() => setAuthMode("register")}
-              />
-            )}
-            {authMode === "register" && (
-              <RegisterForm
-                onSuccess={closeAuthModal}
-                onToggleMode={() => setAuthMode("login")}
-              />
-            )}
-            {authMode === "forgot-password" && (
-              <ForgotPasswordForm
-                onBackToLogin={handleBackToLogin}
-                onSuccess={closeAuthModal}
-              />
-            )}
-          </div>
-        </div>
-      )}
+      <AuthDialog
+        mode={auth.mode}
+        onCloseAutoFocus={restoreFocus}
+        onDismiss={auth.dismiss}
+        onModeChange={auth.setMode}
+        onSuccess={auth.succeed}
+        open={auth.open}
+        showNotice={auth.showNotice}
+      />
 
       {/* Language Modal */}
       <LanguageModal
         currentLanguage={currentLanguage}
         isOpen={showLanguageModal}
         onClose={() => setShowLanguageModal(false)}
+        onCloseAutoFocus={restoreFocus}
         onLanguageChange={changeLanguage}
       />
     </>
