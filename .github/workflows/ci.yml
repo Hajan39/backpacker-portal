@@ -78,7 +78,7 @@ jobs:
 
   e2e-smoke:
     name: E2E smoke (mocked backend)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright browsers need a supported image
     needs: [lint-and-typecheck, test]
     steps:
       - uses: actions/checkout@v4
