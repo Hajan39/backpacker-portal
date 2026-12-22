@@ -6,6 +6,7 @@
  * <head> with entity-specific title/description/Open Graph/Twitter tags plus
  * JobPosting JSON-LD, so a shared job/listing link shows a correct preview.
  */
+import { countryName, perkLabel } from "./_jobs.js";
 
 const SITE = "https://www.backpackerportal.com";
 const DEFAULT_IMAGE = `${SITE}/images/og-card.png`;
@@ -13,6 +14,7 @@ const MAX_DESC = 160;
 
 const TITLE_REGEX = /<title>[\s\S]*?<\/title>/i;
 const HEAD_CLOSE_REGEX = /<\/head>/i;
+const ROBOTS_REGEX = /<meta\s+name="robots"[^>]*>/i;
 
 export type DetailType = "job" | "listing" | "travel_log" | "travel_plan";
 
@@ -25,6 +27,8 @@ export type PageMeta = {
   jsonLd?: Record<string, unknown>;
   /** Readable page content placed inside #root until the app mounts. */
   bodyHtml?: string;
+  /** Hidden from public lists: reachable by link, not worth indexing. */
+  noindex?: boolean;
 };
 
 // PostgREST table + columns + canonical path per detail type. `filter` is an
@@ -37,7 +41,7 @@ export const TYPE_CONFIG: Record<
   job: {
     table: "jobs",
     select:
-      "title,company,location,description,category,employment_type,duration,salary_amount,salary_currency,salary_frequency,created_at,valid_until,apply_url",
+      "title,company,location,country,description,category,employment_type,duration,perks,listed,source,salary_amount,salary_currency,salary_frequency,created_at,valid_until,apply_url",
     path: "/marketplace/jobs",
   },
   listing: {
@@ -90,18 +94,32 @@ const SALARY_UNIT_MAP: Record<string, string> = {
 // classic backpacker/seasonal work. Emitted alongside the hours type.
 const TEMPORARY_DURATIONS = new Set(["1-3 months", "3-6 months"]);
 
-/**
- * Google accepts an array of employmentType values. We always emit the hours
- * type (full/part) and add TEMPORARY for fixed short-term contracts.
- */
+/** Only what the advert states; Google accepts an array of values. */
 function employmentTypes(e: Record<string, unknown>): string[] {
-  const base =
-    EMPLOYMENT_TYPE_MAP[(e.employment_type as string) ?? ""] ?? "FULL_TIME";
-  const types = [base];
+  const hours = EMPLOYMENT_TYPE_MAP[(e.employment_type as string) ?? ""];
+  const types = hours ? [hours] : [];
   if (TEMPORARY_DURATIONS.has((e.duration as string) ?? "")) {
     types.push("TEMPORARY");
   }
   return types;
+}
+
+const TRUNCATED = /(?:…|\.\.\.)\s*$/;
+
+/**
+ * Google wants the complete advert, a named employer and a place. A job without
+ * them gets no JobPosting markup rather than invented values: incomplete
+ * postings put the whole site's job markup at risk.
+ */
+function qualifiesForJobPosting(e: Record<string, unknown>): boolean {
+  const description = (e.description as string) ?? "";
+  return Boolean(
+    e.company &&
+      e.listed !== false &&
+      description.length > 100 &&
+      !TRUNCATED.test(description) &&
+      (e.location || e.category === "remote")
+  );
 }
 
 function jobJsonLd(
@@ -112,6 +130,8 @@ function jobJsonLd(
   const salaryAmount = e.salary_amount as number | null;
   const isRemote = (e.category as string) === "remote";
   const location = (e.location as string) || "";
+  const country = (e.country as string) || "";
+  const types = employmentTypes(e);
 
   const base: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -125,21 +145,22 @@ function jobJsonLd(
     },
     hiringOrganization: {
       "@type": "Organization",
-      name: e.company || "Unknown",
+      name: e.company,
     },
-    employmentType: employmentTypes(e),
+    ...(types.length > 0 ? { employmentType: types } : {}),
+    directApply: false,
     datePosted: ((e.created_at as string) ?? "").split("T")[0],
     ...(e.valid_until ? { validThrough: e.valid_until } : {}),
-    ...(salaryAmount != null
+    ...(salaryAmount && e.salary_currency
       ? {
           baseSalary: {
             "@type": "MonetaryAmount",
-            currency: (e.salary_currency as string) ?? "USD",
+            currency: e.salary_currency,
             value: {
               "@type": "QuantitativeValue",
               value: salaryAmount,
               unitText:
-                SALARY_UNIT_MAP[(e.salary_frequency as string) ?? ""] ?? "YEAR",
+                SALARY_UNIT_MAP[(e.salary_frequency as string) ?? ""] ?? "HOUR",
             },
           },
         }
@@ -150,10 +171,10 @@ function jobJsonLd(
   // when we actually have a place. Non-remote roles always carry a location.
   if (isRemote) {
     base.jobLocationType = "TELECOMMUTE";
-    if (location) {
+    if (country) {
       base.applicantLocationRequirements = {
         "@type": "Country",
-        name: location,
+        name: countryName(country),
       };
     }
   } else {
@@ -161,7 +182,8 @@ function jobJsonLd(
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
-        addressLocality: location || "Worldwide",
+        addressLocality: location,
+        ...(country ? { addressCountry: country } : {}),
       },
     };
   }
@@ -244,12 +266,20 @@ export function buildMeta(
       image: DEFAULT_IMAGE,
       canonical,
       ogType: "website",
-      jsonLd: jobJsonLd(entity, fullDescription, id),
+      ...(qualifiesForJobPosting(entity)
+        ? { jsonLd: jobJsonLd(entity, fullDescription, id) }
+        : {}),
+      noindex: entity.listed === false,
       bodyHtml: contentHtml({
         heading: `${title}${entity.company ? ` at ${entity.company}` : ""}`,
         facts: [
           ["Company", (entity.company as string) ?? ""],
           ["Location", (entity.location as string) ?? ""],
+          ["Country", countryName(entity.country as string)],
+          [
+            "Mentions",
+            ((entity.perks as string[]) ?? []).map(perkLabel).join(", "),
+          ],
           ["Category", (entity.category as string) ?? ""],
           ["Type", (entity.employment_type as string) ?? ""],
           ["Duration", (entity.duration as string) ?? ""],
@@ -260,7 +290,7 @@ export function buildMeta(
         links: [
           ...(HTTP_URL.test((entity.apply_url as string) ?? "")
             ? ([
-                [entity.apply_url as string, "Apply on the employer's site"],
+                [entity.apply_url as string, "Apply on the original posting"],
               ] as [string, string][])
             : []),
           [canonical, "View on Backpacker Portal"],
@@ -317,6 +347,7 @@ export function injectMeta(html: string, meta: PageMeta): string {
     metaTag("name", "twitter:description", meta.description),
     metaTag("name", "twitter:image", meta.image),
     `<link rel="canonical" href="${escapeHtml(meta.canonical)}">`,
+    ...(meta.noindex ? [metaTag("name", "robots", "noindex, follow")] : []),
     ...(meta.jsonLd
       ? [
           // Escape "<" so a "</script>" inside scraped text cannot break out.
@@ -338,6 +369,9 @@ export function injectMeta(html: string, meta: PageMeta): string {
     ""
   );
   out = out.replace(/<link\s+rel="canonical"[^>]*>/gi, "");
+  if (meta.noindex) {
+    out = out.replace(ROBOTS_REGEX, "");
+  }
   if (meta.bodyHtml) {
     const root = `<div id="root">${meta.bodyHtml}</div>`;
     out = out.replace(ROOT_REGEX, () => root);

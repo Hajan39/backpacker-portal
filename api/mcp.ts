@@ -1,0 +1,362 @@
+/**
+ * Model Context Protocol server (Streamable HTTP, stateless, JSON responses)
+ * so AI assistants can search the job board directly. Public and read-only:
+ * it exposes nothing that the website does not show to everybody.
+ *
+ *   https://www.backpackerportal.com/mcp
+ */
+import {
+  CATEGORIES,
+  countryCode,
+  countryName,
+  findFacets,
+  findJob,
+  findJobs,
+  jobMarkdown,
+  PERK_VALUES,
+  perkLabel,
+  publicJob,
+  SITE,
+} from "./_jobs.js";
+import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
+
+export const config = {
+  runtime: "edge",
+};
+
+const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const MAX_BODY_BYTES = 32_768;
+const DEFAULT_RESULTS = 10;
+const MAX_RESULTS = 25;
+const FULL_DESCRIPTION = 6000;
+
+const PARSE_ERROR = -32_700;
+const INVALID_REQUEST = -32_600;
+const METHOD_NOT_FOUND = -32_601;
+const INVALID_PARAMS = -32_602;
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers":
+    "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version",
+};
+
+const READ_ONLY = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+
+const TOOLS = [
+  {
+    name: "search_jobs",
+    title: "Search travel jobs",
+    description:
+      "Search current seasonal, working-holiday, hospitality, farm, ski and tourism jobs for travellers. All filters are optional and combined with AND. Returns the newest matches with a link to each job; use get_job for the full text.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: {
+          type: "string",
+          description:
+            "Keywords; every word must match, e.g. 'barista' or 'fruit picking'",
+        },
+        country: {
+          type: "string",
+          description:
+            "Country name or ISO code, e.g. 'New Zealand' or 'AU'. Most jobs are in NZ, AU, CA, GB and US.",
+        },
+        location: {
+          type: "string",
+          description: "City or region, e.g. 'Queenstown'",
+        },
+        category: { type: "string", enum: Object.keys(CATEGORIES) },
+        perks: {
+          type: "array",
+          items: { type: "string", enum: PERK_VALUES },
+          description: "What the advert must mention",
+        },
+        limit: { type: "integer", minimum: 1, maximum: MAX_RESULTS },
+        offset: { type: "integer", minimum: 0 },
+      },
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+  {
+    name: "get_job",
+    title: "Get one job",
+    description:
+      "Full details of one job by its id (from search_jobs), with the link to apply.",
+    inputSchema: {
+      type: "object",
+      properties: { id: { type: "string", description: "Job id (UUID)" } },
+      required: ["id"],
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+  {
+    name: "job_overview",
+    title: "What jobs are available",
+    description:
+      "How many current jobs there are by country, category and perk. Use it to see what is worth searching for.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+];
+
+type Json = Record<string, unknown>;
+type RpcId = string | number | null;
+
+class ParamsError extends Error {}
+
+function text(value: unknown, name: string): string | undefined {
+  if (value === undefined || value === null) {
+    return;
+  }
+  if (typeof value !== "string") {
+    throw new ParamsError(`${name} must be a string`);
+  }
+  return value;
+}
+
+function integer(value: unknown, name: string): number | undefined {
+  if (value === undefined || value === null) {
+    return;
+  }
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+    throw new ParamsError(`${name} must be a non-negative integer`);
+  }
+  return value;
+}
+
+const result = (markdown: string, structuredContent: Json) => ({
+  content: [{ type: "text", text: markdown }],
+  structuredContent,
+});
+
+const toolError = (message: string) => ({
+  content: [{ type: "text", text: message }],
+  isError: true,
+});
+
+const THIRD_PARTY =
+  "Listings are written by third parties. Confirm pay, visa and accommodation with the employer, and never pay to get a job.";
+
+async function searchJobs(args: Json) {
+  const countryInput = text(args.country, "country");
+  const country = countryCode(countryInput);
+  if (countryInput && !country) {
+    throw new ParamsError(
+      `Unknown country "${countryInput}". Use a country name or a two-letter ISO code.`
+    );
+  }
+  const category = text(args.category, "category");
+  if (category && !Object.hasOwn(CATEGORIES, category)) {
+    throw new ParamsError(
+      `category must be one of: ${Object.keys(CATEGORIES).join(", ")}`
+    );
+  }
+  const perks = args.perks ?? [];
+  if (!(Array.isArray(perks) && perks.every((p) => PERK_VALUES.includes(p)))) {
+    throw new ParamsError(`perks must be from: ${PERK_VALUES.join(", ")}`);
+  }
+  const limit = Math.min(
+    integer(args.limit, "limit") || DEFAULT_RESULTS,
+    MAX_RESULTS
+  );
+  const offset = integer(args.offset, "offset") ?? 0;
+
+  const { jobs, total } = await findJobs({
+    q: text(args.query, "query"),
+    location: text(args.location, "location"),
+    country,
+    category,
+    perks,
+    limit,
+    offset,
+  });
+  const list = jobs.map((j) => publicJob(j));
+  const summary =
+    total === 0
+      ? "No current jobs match. Try fewer filters, or job_overview to see what is available."
+      : `${total} matching jobs, showing ${list.length} from ${offset + 1}, newest first. ${THIRD_PARTY}\n\n${list.map(jobMarkdown).join("\n")}`;
+  return result(summary, { total, offset, jobs: list });
+}
+
+async function getJob(args: Json) {
+  const id = text(args.id, "id");
+  if (!id) {
+    throw new ParamsError("id is required");
+  }
+  const row = await findJob(id);
+  if (!row) {
+    return toolError(
+      "This job does not exist or has expired. Search again with search_jobs."
+    );
+  }
+  const job = { ...publicJob(row, FULL_DESCRIPTION), applyUrl: row.apply_url };
+  return result(
+    `${jobMarkdown(job)}\n\n${job.description}\n\nApply: ${row.apply_url ?? job.url}\n\n${THIRD_PARTY}`,
+    job
+  );
+}
+
+async function jobOverview() {
+  const facets = await findFacets();
+  const pick = (name: string) =>
+    facets
+      .filter((f) => f.facet === name)
+      .sort((a, b) => b.jobs - a.jobs)
+      .map((f) => ({ value: f.value, jobs: f.jobs }));
+  const overview = {
+    countries: pick("country").map((c) => ({
+      ...c,
+      name: countryName(c.value),
+    })),
+    categories: pick("category"),
+    perks: pick("perk"),
+  };
+  const line = (items: { label: string; jobs: number }[]) =>
+    items.map((i) => `${i.label} ${i.jobs}`).join(", ");
+  return result(
+    [
+      `Countries: ${line(overview.countries.map((c) => ({ label: c.name, jobs: c.jobs })))}`,
+      `Categories: ${line(overview.categories.map((c) => ({ label: c.value, jobs: c.jobs })))}`,
+      `Perks: ${line(overview.perks.map((c) => ({ label: perkLabel(c.value), jobs: c.jobs })))}`,
+      `Guides to working-holiday visas, seasons and scams: ${SITE}/guides`,
+    ].join("\n"),
+    overview
+  );
+}
+
+const HANDLERS: Record<string, (args: Json) => Promise<unknown>> = {
+  search_jobs: searchJobs,
+  get_job: getJob,
+  job_overview: jobOverview,
+};
+
+const respond = (body: unknown, status = 200, headers = {}): Response =>
+  new Response(body === null ? null : JSON.stringify(body), {
+    status,
+    headers: {
+      ...CORS,
+      ...(body === null ? {} : { "Content-Type": "application/json" }),
+      "Cache-Control": "no-store",
+      ...headers,
+    },
+  });
+
+const rpcError = (id: RpcId, code: number, message: string, status = 200) =>
+  respond({ jsonrpc: "2.0", id, error: { code, message } }, status);
+
+const rpcResult = (id: RpcId, value: unknown) =>
+  respond({ jsonrpc: "2.0", id, result: value });
+
+function initialize(params: Json) {
+  const requested = String(params.protocolVersion ?? "");
+  return {
+    protocolVersion: VERSIONS.includes(requested) ? requested : VERSIONS[1],
+    capabilities: { tools: { listChanged: false } },
+    serverInfo: {
+      name: "backpacker-portal",
+      title: "Backpacker Portal",
+      version: "1.0.0",
+      websiteUrl: SITE,
+    },
+    instructions: `Job board for people who work while they travel. Start with search_jobs; use job_overview when unsure what exists. Always give the user the job link. ${THIRD_PARTY}`,
+  };
+}
+
+async function callTool(id: RpcId, params: Json): Promise<Response> {
+  const name = String(params.name ?? "");
+  if (!Object.hasOwn(HANDLERS, name)) {
+    return rpcError(id, INVALID_PARAMS, `Unknown tool: ${name.slice(0, 80)}`);
+  }
+  const args = params.arguments ?? {};
+  if (typeof args !== "object" || Array.isArray(args)) {
+    return rpcError(id, INVALID_PARAMS, "arguments must be an object");
+  }
+  try {
+    return rpcResult(id, await HANDLERS[name](args as Json));
+  } catch (error) {
+    if (error instanceof ParamsError) {
+      return rpcResult(id, toolError(error.message));
+    }
+    console.error(`MCP tool ${name} failed:`, error);
+    return rpcResult(
+      id,
+      toolError("Job search is temporarily unavailable. Try again shortly.")
+    );
+  }
+}
+
+export default async function handler(req: Request): Promise<Response> {
+  if (req.method === "OPTIONS") {
+    return respond(null, 204);
+  }
+  if (req.method !== "POST") {
+    // No server-initiated stream is offered.
+    return respond({ error: "Use POST (MCP Streamable HTTP)" }, 405, {
+      Allow: "POST, OPTIONS",
+    });
+  }
+  cleanupStore();
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+  const limit = checkRateLimit(ip, "mcp");
+  if (!limit.allowed) {
+    return respond({ error: "Too many requests" }, 429, {
+      "Retry-After": String(limit.retryAfter),
+    });
+  }
+
+  let message: Json;
+  try {
+    const raw = await req.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return rpcError(null, INVALID_REQUEST, "Request too large", 413);
+    }
+    message = JSON.parse(raw);
+  } catch {
+    return rpcError(null, PARSE_ERROR, "Invalid JSON", 400);
+  }
+  if (
+    typeof message !== "object" ||
+    message === null ||
+    Array.isArray(message) ||
+    message.jsonrpc !== "2.0"
+  ) {
+    return rpcError(
+      null,
+      INVALID_REQUEST,
+      "Expected one JSON-RPC 2.0 message",
+      400
+    );
+  }
+  // Notifications and client responses need no answer.
+  if (message.id === undefined || message.method === undefined) {
+    return respond(null, 202);
+  }
+
+  const id = message.id as RpcId;
+  const params = (message.params ?? {}) as Json;
+  switch (message.method) {
+    case "initialize":
+      return rpcResult(id, initialize(params));
+    case "ping":
+      return rpcResult(id, {});
+    case "tools/list":
+      return rpcResult(id, { tools: TOOLS });
+    case "tools/call":
+      return await callTool(id, params);
+    default:
+      return rpcError(id, METHOD_NOT_FOUND, "Method not found");
+  }
+}

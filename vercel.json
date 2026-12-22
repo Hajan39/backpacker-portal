@@ -18,6 +18,27 @@
       "source": "/travel/:id",
       "destination": "/api/render?type=travel_plan&id=:id"
     },
+    { "source": "/mcp", "destination": "/api/mcp" },
+    {
+      "source": "/jobs/search.json",
+      "destination": "/api/jobs-landing?format=json"
+    },
+    {
+      "source": "/jobs/search.md",
+      "destination": "/api/jobs-landing?format=md"
+    },
+    {
+      "source": "/jobs/feed.xml",
+      "destination": "/api/jobs-landing?format=rss"
+    },
+    {
+      "source": "/jobs/with/:perk/in/:country",
+      "destination": "/api/jobs-landing?type=perk&value=:perk&country=:country"
+    },
+    {
+      "source": "/jobs/with/:perk",
+      "destination": "/api/jobs-landing?type=perk&value=:perk"
+    },
     {
       "source": "/jobs/search",
       "destination": "/api/jobs-landing?type=search"
