@@ -66,7 +66,10 @@ vi.mock("@/services/geocoding/geocoding-service", () => ({
   geocodeLocation: vi.fn().mockResolvedValue(null),
 }));
 
+import { geocodeLocation } from "@/services/geocoding/geocoding-service";
 import { JobsService } from "../jobs-service";
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const mockUser = {
   id: "user-123",
@@ -97,6 +100,7 @@ const mockJob = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mockSingle.mockReset();
 });
 
 // =====================================================
@@ -252,6 +256,102 @@ describe("JobsService.createJob", () => {
     expect(mockInsert).toHaveBeenCalledWith(
       expect.objectContaining({ author_id: "user-123" })
     );
+  });
+});
+
+describe("JobsService.createJob field pass-through", () => {
+  it("stores salary details, employment type and a default expiry", async () => {
+    mockSingle.mockResolvedValueOnce({ data: mockJob, error: null });
+
+    await JobsService.createJob(
+      {
+        title: "Cook",
+        location: "Cairns",
+        company: "Reef Cafe",
+        author_id: "user-123",
+        salary: 30,
+        salary_amount: 30,
+        salary_currency: "AUD",
+        salary_frequency: "hourly",
+        employment_type: "PART_TIME",
+        description: "Cooking.",
+        category: "hospitality",
+        duration: "seasonal",
+      },
+      mockUser,
+      null
+    );
+
+    expect(mockInsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        salary_amount: 30,
+        salary_currency: "AUD",
+        salary_frequency: "hourly",
+        employment_type: "PART_TIME",
+        valid_until: expect.stringMatching(ISO_DATE),
+      })
+    );
+  });
+});
+
+describe("JobsService.updateJob coordinates", () => {
+  it("does not geocode or clear coordinates for an unchanged location", async () => {
+    mockSingle
+      .mockResolvedValueOnce({ data: mockJob, error: null })
+      .mockResolvedValueOnce({ data: mockJob, error: null });
+
+    await JobsService.updateJob(
+      "job-1",
+      { title: "New title", location: mockJob.location },
+      mockUser,
+      null
+    );
+
+    expect(geocodeLocation).not.toHaveBeenCalled();
+    expect(mockUpdate).toHaveBeenCalledWith({
+      title: "New title",
+      location: mockJob.location,
+    });
+  });
+
+  it("keeps old coordinates when geocoding the new location fails", async () => {
+    mockSingle
+      .mockResolvedValueOnce({ data: mockJob, error: null })
+      .mockResolvedValueOnce({ data: mockJob, error: null });
+
+    await JobsService.updateJob(
+      "job-1",
+      { location: "Nowhere" },
+      mockUser,
+      null
+    );
+
+    expect(mockUpdate).toHaveBeenCalledWith({ location: "Nowhere" });
+  });
+});
+
+describe("JobsService.applyForJob after withdrawing", () => {
+  it("revives the withdrawn application instead of inserting", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
+    mockSingle
+      .mockResolvedValueOnce({ data: mockJob, error: null })
+      .mockResolvedValueOnce({
+        data: { id: "app-1", status: "WITHDRAWN" },
+        error: null,
+      })
+      .mockResolvedValueOnce({ data: { id: "app-1" }, error: null });
+
+    await JobsService.applyForJob(
+      "job-1",
+      { job_id: "job-1", applicant_id: "user-123", cover_letter: "Again" },
+      mockUser
+    );
+
+    expect(mockUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "PENDING", cover_letter: "Again" })
+    );
+    expect(mockInsert).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
   });
 });
 

@@ -33,18 +33,18 @@ type JobsContextType = {
     jobData: CreateJobData,
     user: User | null,
     userProfile: UserProfile | null
-  ) => Promise<Job | null>;
+  ) => Promise<Job>;
   updateJob: (
     jobId: string,
     updateData: UpdateJobData,
     user: User | null,
     userProfile: UserProfile | null
-  ) => Promise<Job | null>;
+  ) => Promise<Job>;
   deleteJob: (
     jobId: string,
     user: User | null,
     userProfile: UserProfile | null
-  ) => Promise<boolean>;
+  ) => Promise<void>;
   // Utility
   clearError: () => void;
   // React Query specific
@@ -76,6 +76,9 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
   const [currentSearchQuery, setCurrentSearchQuery] = useState<
     string | undefined
   >(undefined);
+  // The list is only fetched once a consumer asks for it, so pages that just
+  // create or edit jobs don't download every posting.
+  const [listRequested, setListRequested] = useState(false);
 
   // Main jobs query
   const {
@@ -91,6 +94,7 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
       }
       return JobsService.getAllJobs(currentFilters);
     },
+    enabled: listRequested,
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 
@@ -255,14 +259,12 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
   }, [createJobMutation, updateJobMutation, deleteJobMutation]);
 
   // Read operations (public access)
-  const getAllJobs = useCallback(
-    async (filters?: JobFilters) => {
-      setCurrentFilters(filters);
-      setCurrentSearchQuery(undefined);
-      await refetchJobsQuery();
-    },
-    [refetchJobsQuery]
-  );
+  const getAllJobs = useCallback((filters?: JobFilters) => {
+    setCurrentFilters(filters);
+    setCurrentSearchQuery(undefined);
+    setListRequested(true);
+    return Promise.resolve();
+  }, []);
 
   const getJobById = useCallback(
     async (id: string): Promise<Job | null> => {
@@ -277,55 +279,38 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
     [queryClient]
   );
 
-  const searchJobs = useCallback(
-    async (query: string, filters?: JobFilters) => {
-      setCurrentSearchQuery(query);
-      setCurrentFilters(filters);
-      await refetchJobsQuery();
-    },
-    [refetchJobsQuery]
-  );
+  const searchJobs = useCallback((query: string, filters?: JobFilters) => {
+    setCurrentSearchQuery(query);
+    setCurrentFilters(filters);
+    setListRequested(true);
+    return Promise.resolve();
+  }, []);
 
-  // Write operations (requires JOB_POSTER role)
+  // Write operations (requires JOB_POSTER role). Errors propagate to the
+  // caller so that a failed save is never treated as a success.
   const createJob = useCallback(
-    async (
+    (
       jobData: CreateJobData,
       user: User | null,
       userProfile: UserProfile | null
-    ): Promise<Job | null> => {
-      try {
-        const result = await createJobMutation.mutateAsync({
-          jobData,
-          user,
-          userProfile,
-        });
-        return result;
-      } catch (_err) {
-        return null;
-      }
-    },
+    ): Promise<Job> =>
+      createJobMutation.mutateAsync({ jobData, user, userProfile }),
     [createJobMutation]
   );
 
   const updateJob = useCallback(
-    async (
+    (
       jobId: string,
       updateData: UpdateJobData,
       user: User | null,
       userProfile: UserProfile | null
-    ): Promise<Job | null> => {
-      try {
-        const result = await updateJobMutation.mutateAsync({
-          jobId,
-          updateData,
-          user,
-          userProfile,
-        });
-        return result;
-      } catch (_err) {
-        return null;
-      }
-    },
+    ): Promise<Job> =>
+      updateJobMutation.mutateAsync({
+        jobId,
+        updateData,
+        user,
+        userProfile,
+      }),
     [updateJobMutation]
   );
 
@@ -334,17 +319,8 @@ export const JobsProvider: React.FC<JobsProviderProps> = ({ children }) => {
       jobId: string,
       user: User | null,
       userProfile: UserProfile | null
-    ): Promise<boolean> => {
-      try {
-        await deleteJobMutation.mutateAsync({
-          jobId,
-          user,
-          userProfile,
-        });
-        return true;
-      } catch (_err) {
-        return false;
-      }
+    ): Promise<void> => {
+      await deleteJobMutation.mutateAsync({ jobId, user, userProfile });
     },
     [deleteJobMutation]
   );

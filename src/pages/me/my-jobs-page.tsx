@@ -1,12 +1,17 @@
 import { useAuth } from "@contexts/auth/auth-context";
+import { useJobs } from "@contexts/jobs/jobs-context";
+import { useUser } from "@contexts/user/user-context";
 import { JobsService } from "@services/jobs/jobs-service";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Briefcase, Calendar, DollarSign, Users } from "lucide-react";
 import type React from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
+import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { Job } from "@/types/jobs";
 import { MyJobsPageSEO } from "../../components/seo/seo-wrapper";
 
@@ -14,6 +19,10 @@ const MyJobsPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser, isSessionReady } = useAuth();
   const navigate = useNavigate();
+  const { profile } = useUser();
+  const { deleteJob } = useJobs();
+  const [jobToDelete, setJobToDelete] = useState<Job | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     if (isSessionReady && !currentUser) {
@@ -36,6 +45,24 @@ const MyJobsPage: React.FC = () => {
   if (!currentUser) {
     return null;
   }
+
+  const confirmDelete = async () => {
+    if (!jobToDelete) {
+      return;
+    }
+    setDeleteError(null);
+    try {
+      await deleteJob(jobToDelete.id, currentUser, profile);
+    } catch (err) {
+      console.error("Failed to delete job:", err);
+      setDeleteError(
+        t(
+          "jobs.errors.deleteFailed",
+          "Could not delete the job posting. Please try again."
+        )
+      );
+    }
+  };
 
   return (
     <MyJobsPageSEO>
@@ -81,6 +108,7 @@ const MyJobsPage: React.FC = () => {
         onRetry={() => refetch()}
         title={t("jobs.my.title", "My Job Offers")}
       >
+        {deleteError && <ErrorMessage className="mb-4" message={deleteError} />}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
             <div
@@ -99,11 +127,37 @@ const MyJobsPage: React.FC = () => {
                 >
                   {t("common.edit", "Edit")}
                 </Link>
+                <Button
+                  onClick={() => setJobToDelete(job)}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  {t("common.delete", "Delete")}
+                </Button>
               </div>
             </div>
           ))}
         </div>
       </MyItemsPageLayout>
+
+      <ConfirmDialog
+        confirmLabel={t("common.delete", "Delete")}
+        description={t(
+          "jobs.my.deleteConfirmDesc",
+          "Delete “{{title}}”? This action cannot be undone.",
+          { title: jobToDelete?.title ?? "" }
+        )}
+        onConfirm={confirmDelete}
+        onOpenChange={(open) => {
+          if (!open) {
+            setJobToDelete(null);
+          }
+        }}
+        open={jobToDelete !== null}
+        title={t("jobs.my.deleteConfirm", "Delete job offer")}
+        variant="destructive"
+      />
     </MyJobsPageSEO>
   );
 };

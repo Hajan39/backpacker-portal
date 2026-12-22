@@ -18,6 +18,7 @@ import {
   assertOwnership,
   requireAuthentication,
 } from "@/utils/auth-utils";
+import { cleanSearchTerm } from "@/utils/postgrest";
 import {
   fetchOne,
   handleNetworkError,
@@ -29,12 +30,15 @@ import {
  * - Read operations (getAllJobs, getJobById) - available to all users
  * - Write operations (createJob, updateJob, deleteJob) - requires authentication
  */
-// Characters with a meaning in PostgREST filter syntax. Stripped from free
-// text so a search like "cook, barista (casual)" cannot break the query.
-const FILTER_SYNTAX_CHARS = /[,()"\\%*]/g;
+// How long a posting stays valid when the poster gives no expiry date.
+const DEFAULT_VALIDITY_DAYS = 60;
+const MAP_COLUMNS = "id,title,company,location,latitude,longitude";
 
-function cleanTerm(value: string): string {
-  return value.replace(FILTER_SYNTAX_CHARS, " ").trim();
+/** `valid_until` is a `date` column, so send YYYY-MM-DD. */
+function defaultValidUntil(): string {
+  const date = new Date();
+  date.setDate(date.getDate() + DEFAULT_VALIDITY_DAYS);
+  return date.toISOString().slice(0, 10);
 }
 
 type JobFilterQuery<Q> = {
@@ -52,7 +56,7 @@ function applyJobFilters<Q extends JobFilterQuery<Q>>(
   if (filters?.category) {
     query = query.ilike("category", `%${filters.category}%`);
   }
-  const location = filters?.location ? cleanTerm(filters.location) : "";
+  const location = filters?.location ? cleanSearchTerm(filters.location) : "";
   if (location) {
     query = query.ilike("location", `%${location}%`);
   }
@@ -65,7 +69,9 @@ function applyJobFilters<Q extends JobFilterQuery<Q>>(
   if (filters?.employment_type) {
     query = query.eq("employment_type", filters.employment_type);
   }
-  const term = filters?.title ? cleanTerm(filters.title.toLowerCase()) : "";
+  const term = filters?.title
+    ? cleanSearchTerm(filters.title.toLowerCase())
+    : "";
   if (term) {
     query = query.or(
       `title.ilike.%${term}%,location.ilike.%${term}%,company.ilike.%${term}%,description.ilike.%${term}%`
@@ -204,6 +210,10 @@ export const JobsService = {
           location: jobData.location,
           company: jobData.company,
           salary: jobData.salary,
+          salary_amount: jobData.salary_amount ?? null,
+          salary_currency: jobData.salary_currency ?? null,
+          salary_frequency: jobData.salary_frequency ?? null,
+          valid_until: jobData.valid_until ?? defaultValidUntil(),
           description: jobData.description,
           category: jobData.category,
           duration: jobData.duration,
@@ -274,12 +284,19 @@ export const JobsService = {
       const supabaseUpdateData: Record<string, unknown> = pickDefined(
         updateData as Record<string, unknown>
       );
-      if (updateData.location !== undefined) {
+      // Re-geocode only when the location really changed, and keep the old
+      // coordinates if geocoding fails.
+      if (
+        updateData.location !== undefined &&
+        updateData.location !== existingJob.location
+      ) {
         const coords = await geocodeLocation(updateData.location).catch(
           () => null
         );
-        supabaseUpdateData.latitude = coords?.lat ?? null;
-        supabaseUpdateData.longitude = coords?.lng ?? null;
+        if (coords) {
+          supabaseUpdateData.latitude = coords.lat;
+          supabaseUpdateData.longitude = coords.lng;
+        }
       }
 
       const { data, error } = await supabase
@@ -344,39 +361,22 @@ export const JobsService = {
   },
 
   async getJobsForMap(filters?: JobFilters): Promise<Job[]> {
-    let query = supabase
-      .from("jobs")
-      .select("*")
-      .not("latitude", "is", null)
-      .not("longitude", "is", null)
-      .order("created_at", { ascending: false })
-      .limit(1000);
-
     // Mirror the list view's filters so the map reflects the same results.
-    if (filters?.category) {
-      query = query.ilike("category", `%${filters.category}%`);
-    }
-    if (filters?.location) {
-      query = query.ilike("location", `%${filters.location}%`);
-    }
-    if (filters?.duration) {
-      query = query.eq("duration", filters.duration);
-    }
-    if (filters?.employment_type) {
-      query = query.eq("employment_type", filters.employment_type);
-    }
-    if (filters?.title) {
-      const searchTerm = filters.title.toLowerCase();
-      query = query.or(
-        `title.ilike.%${searchTerm}%,location.ilike.%${searchTerm}%,company.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%`
-      );
-    }
-
-    const { data, error } = await query;
+    // Only the columns the markers need are fetched.
+    const { data, error } = await applyJobFilters(
+      supabase
+        .from("jobs")
+        .select(MAP_COLUMNS)
+        .not("latitude", "is", null)
+        .not("longitude", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(1000),
+      filters
+    );
     if (error) {
       throw new Error(`Failed to fetch jobs for map: ${error.message}`);
     }
-    return data as Job[];
+    return data as unknown as Job[];
   },
 
   // =====================================================
@@ -406,26 +406,31 @@ export const JobsService = {
         throw error;
       }
 
-      // Check if already applied
+      // Check if already applied. A withdrawn application can be revived.
       const existingApplication = await this.getApplicationByJobAndApplicant(
         jobId,
         currentUser.id
       );
-      if (existingApplication) {
+      if (existingApplication && existingApplication.status !== "WITHDRAWN") {
         throw new Error("You have already applied for this job");
       }
 
-      const { data, error } = await supabase
-        .from("applications")
-        .insert({
-          job_id: jobId,
-          applicant_id: currentUser.id,
-          status: applicationData.status || "PENDING",
-          cover_letter: applicationData.cover_letter,
-          resume_url: applicationData.resume_url,
-        })
-        .select()
-        .single();
+      const content = {
+        cover_letter: applicationData.cover_letter,
+        resume_url: applicationData.resume_url,
+      };
+      const write = existingApplication
+        ? supabase
+            .from("applications")
+            .update({ ...content, status: "PENDING" })
+            .eq("id", existingApplication.id)
+        : supabase.from("applications").insert({
+            ...content,
+            job_id: jobId,
+            applicant_id: currentUser.id,
+            status: applicationData.status || "PENDING",
+          });
+      const { data, error } = await write.select().single();
 
       if (error) {
         throw new Error(`Failed to apply for job: ${error.message}`);

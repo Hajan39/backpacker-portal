@@ -29,8 +29,11 @@ const EditJobPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { profile } = useUser();
-  const { getJobById } = useJobs();
-  const { updateJob, loading, error } = useJobs();
+  const { updateJob, loading } = useJobs();
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [applicationsError, setApplicationsError] = useState<string | null>(
+    null
+  );
   const { id: jobId } = useParams({ from: "/me/jobs/$id" });
 
   const [applications, setApplications] = useState<ApplicationWithDetails[]>(
@@ -46,7 +49,7 @@ const EditJobPage: React.FC = () => {
     error: queryError,
   } = useQuery<Job | null, Error>({
     queryKey: ["job", jobId],
-    queryFn: () => getJobById(jobId),
+    queryFn: () => JobsService.getJobById(jobId),
   });
 
   const isLoading = jobLoading;
@@ -68,17 +71,21 @@ const EditJobPage: React.FC = () => {
 
       try {
         setApplicationsLoading(true);
+        setApplicationsError(null);
         const apps = await JobsService.getJobApplications(job.id, currentUser);
         setApplications(apps);
       } catch (err) {
         console.error("Failed to load applications:", err);
         setApplications([]);
+        setApplicationsError(
+          t("jobs.applications.loadError", "Could not load applications.")
+        );
       } finally {
         setApplicationsLoading(false);
       }
     }
     void loadApplications();
-  }, [job, currentUser]);
+  }, [job, currentUser, t]);
 
   const handleUpdateApplicationStatus = async (
     applicationId: string,
@@ -88,6 +95,7 @@ const EditJobPage: React.FC = () => {
       return;
     }
 
+    setApplicationsError(null);
     try {
       await JobsService.updateApplicationStatus(
         applicationId,
@@ -101,6 +109,12 @@ const EditJobPage: React.FC = () => {
       }
     } catch (err) {
       console.error("Failed to update application status:", err);
+      setApplicationsError(
+        t(
+          "jobs.applications.updateError",
+          "Could not update the application. Please try again."
+        )
+      );
     }
   };
 
@@ -113,7 +127,19 @@ const EditJobPage: React.FC = () => {
       return;
     }
 
-    await updateJob(job.id, data as UpdateJobData, currentUser, profile);
+    setSubmitError(null);
+    try {
+      await updateJob(job.id, data as UpdateJobData, currentUser, profile);
+    } catch (err) {
+      console.error("Failed to update job:", err);
+      setSubmitError(
+        t(
+          "jobs.errors.updateFailed",
+          "Could not save the job posting. Please try again."
+        )
+      );
+      return;
+    }
     navigate({ to: "/me/jobs" });
   };
 
@@ -210,7 +236,7 @@ const EditJobPage: React.FC = () => {
         {/* Form */}
         <JobForm
           cancelLabel={t("common.cancel", "Cancel")}
-          error={error}
+          error={submitError}
           initialValues={jobToFormData(job)}
           loading={loading}
           onCancel={handleCancel}
@@ -230,6 +256,9 @@ const EditJobPage: React.FC = () => {
             </div>
           </CardHeader>
           <CardContent>
+            {applicationsError && (
+              <ErrorMessage className="mb-4" message={applicationsError} />
+            )}
             <ApplicationsList
               applications={applications}
               emptyMessage={t("jobs.applications.empty", "No applications yet")}
