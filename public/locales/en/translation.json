@@ -924,7 +924,15 @@
     "actions": {
       "apply": "Apply Now",
       "messageAuthor": "Message Author",
-      "backToList": "Back to Jobs"
+      "backToList": "Back to Jobs",
+      "allJobs": "All jobs",
+      "applyExternal": "Apply for this job",
+      "applyExternalHint": "Opens the original posting on {{host}}",
+      "ownJob": "This is your job posting.",
+      "signInToApply": "Sign in to apply",
+      "signInToApplyHint": "This job was posted by a member. A free account lets you apply and message them.",
+      "createAccount": "Create an account",
+      "interested": "Interested?"
     },
     "additionalInfo": "Additional information",
     "applications": {
@@ -1025,14 +1033,18 @@
     "createFirst": "Create the first job offer",
     "createNew": "Add offer",
     "description": {
-      "title": "Job Description"
+      "title": "About the job",
+      "empty": "No description was provided.",
+      "sourceNote": "This is a summary. The full description and application form are on {{host}}."
     },
     "details": {
       "duration": "Duration",
       "location": "Location",
-      "salary": "Salary",
+      "salary": "Pay",
       "salaryNotSpecified": "Not specified",
-      "type": "Job Type"
+      "type": "Job Type",
+      "postedOn": "Posted {{date}}",
+      "whereTitle": "Where it is"
     },
     "duration": {
       "longTerm": "Long Term",
@@ -1048,14 +1060,19 @@
     "edit": "Edit",
     "employmentTypes": {
       "PART_TIME": "Part Time",
-      "FULL_TIME": "Full Time"
+      "FULL_TIME": "Full Time",
+      "CONTRACT": "Contract",
+      "TEMPORARY": "Temporary",
+      "CASUAL": "Casual"
     },
     "endOfList": "You've seen all available jobs",
     "error": {
-      "backToList": "Back to Jobs",
+      "backToList": "Browse all jobs",
       "loadFailed": "Failed to load job details",
       "notFound": "Job not found",
-      "title": "Error Loading Job"
+      "title": "Error Loading Job",
+      "gone": "This job is no longer available",
+      "goneHint": "It has probably been filled or has expired. There are plenty of other openings."
     },
     "errors": {
       "insufficientPermissions": "Insufficient permissions:",
@@ -1188,7 +1205,10 @@
     "resultsTotal_one": "{{formattedCount}} job offer",
     "viewList": "List",
     "viewMap": "Map",
-    "resultsTotal_other": "{{formattedCount}} job offers"
+    "resultsTotal_other": "{{formattedCount}} job offers",
+    "similar": {
+      "title": "Similar jobs"
+    }
   },
   "languages": {
     "chinese": "Chinese",

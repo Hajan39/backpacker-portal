@@ -1089,7 +1089,15 @@
     "actions": {
       "apply": "Přihlásit se",
       "messageAuthor": "Napsat autorovi",
-      "backToList": "Zpět na práce"
+      "backToList": "Zpět na práce",
+      "allJobs": "Všechny nabídky",
+      "applyExternal": "Odpovědět na nabídku",
+      "applyExternalHint": "Otevře původní inzerát na {{host}}",
+      "ownJob": "Toto je vaše nabídka.",
+      "signInToApply": "Přihlaste se a odpovězte",
+      "signInToApplyHint": "Tuto nabídku vložil člen portálu. S bezplatným účtem na ni můžete odpovědět a napsat mu.",
+      "createAccount": "Vytvořit účet",
+      "interested": "Máte zájem?"
     },
     "additionalInfo": "Další informace",
     "applications": {
@@ -1191,14 +1199,18 @@
     "createFirst": "Vytvořte první nabídku práce",
     "createNew": "Přidat nabídku",
     "description": {
-      "title": "Popis práce"
+      "title": "O nabídce",
+      "empty": "Popis nebyl uveden.",
+      "sourceNote": "Toto je shrnutí. Celý popis a formulář pro odpověď najdete na {{host}}."
     },
     "details": {
       "duration": "Doba trvání",
       "location": "Lokace",
-      "salary": "Plat",
-      "salaryNotSpecified": "Není specifikováno",
-      "type": "Typ práce"
+      "salary": "Odměna",
+      "salaryNotSpecified": "Neuvedeno",
+      "type": "Typ práce",
+      "postedOn": "Zveřejněno {{date}}",
+      "whereTitle": "Kde to je"
     },
     "duration": {
       "longTerm": "Dlouhodobé",
@@ -1214,14 +1226,19 @@
     "edit": "Upravit nabídku",
     "employmentTypes": {
       "PART_TIME": "Částečný úvazek",
-      "FULL_TIME": "Plný úvazek"
+      "FULL_TIME": "Plný úvazek",
+      "CONTRACT": "Kontrakt",
+      "TEMPORARY": "Dočasná práce",
+      "CASUAL": "Brigáda"
     },
     "endOfList": "Viděl jsi všechny dostupné práce",
     "error": {
-      "backToList": "Zpět na práce",
+      "backToList": "Procházet všechny nabídky",
       "loadFailed": "Nepodařilo se načíst detaily práce",
       "notFound": "Práce nenalezena",
-      "title": "Chyba načítání práce"
+      "title": "Chyba načítání práce",
+      "gone": "Tato nabídka už není dostupná",
+      "goneHint": "Nejspíš je obsazená nebo vypršela. Volných míst je ale spousta."
     },
     "errors": {
       "insufficientPermissions": "Nedostatečná oprávnění:",
@@ -1380,7 +1397,10 @@
     "resultsTotal_many": "{{formattedCount}} nabídky práce",
     "viewList": "Seznam",
     "viewMap": "Mapa",
-    "resultsTotal_other": "{{formattedCount}} nabídek práce"
+    "resultsTotal_other": "{{formattedCount}} nabídek práce",
+    "similar": {
+      "title": "Podobné nabídky"
+    }
   },
   "languages": {
     "chinese": "Čínština",
