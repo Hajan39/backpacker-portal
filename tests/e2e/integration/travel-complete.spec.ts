@@ -2,11 +2,16 @@ import { expect, test } from "@playwright/test";
 
 /**
  * KOMPLETNÍ TRAVEL LOGS & PLÁNY TESTY
- * Test credentials: fyebyrtijdfnslrctv@nesopf.com / Test123
+ * Credentials come from E2E_TEST_EMAIL / E2E_TEST_PASSWORD.
  */
 
-const TEST_EMAIL = "fyebyrtijdfnslrctv@nesopf.com";
-const TEST_PASSWORD = "Test123";
+const TEST_EMAIL = process.env.E2E_TEST_EMAIL ?? "";
+const TEST_PASSWORD = process.env.E2E_TEST_PASSWORD ?? "";
+
+test.skip(
+  !(TEST_EMAIL && TEST_PASSWORD),
+  "Set E2E_TEST_EMAIL and E2E_TEST_PASSWORD to run authenticated tests"
+);
 
 // Helper function pro přihlášení
 async function login(page) {

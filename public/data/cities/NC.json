@@ -1,0 +1,50 @@
+[
+  {
+    "city": "Nouméa",
+    "lat": -22.2625,
+    "lng": 166.4443,
+    "country": "New Caledonia",
+    "iso2": "NC",
+    "name": "Province Sud"
+  },
+  {
+    "city": "Dumbéa",
+    "lat": -22.1576,
+    "lng": 166.4572,
+    "country": "New Caledonia",
+    "iso2": "NC",
+    "name": "Province Sud"
+  },
+  {
+    "city": "Mont-Dore",
+    "lat": -22.2833,
+    "lng": 166.5833,
+    "country": "New Caledonia",
+    "iso2": "NC",
+    "name": "Province Sud"
+  },
+  {
+    "city": "Païta",
+    "lat": -22.1289,
+    "lng": 166.369,
+    "country": "New Caledonia",
+    "iso2": "NC",
+    "name": "Province Sud"
+  },
+  {
+    "city": "Koné",
+    "lat": -21.059,
+    "lng": 164.8518,
+    "country": "New Caledonia",
+    "iso2": "NC",
+    "name": "Province Nord"
+  },
+  {
+    "city": "Wé",
+    "lat": -20.9,
+    "lng": 167.2667,
+    "country": "New Caledonia",
+    "iso2": "NC",
+    "name": "Province Îles"
+  }
+]

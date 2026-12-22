@@ -1,0 +1,130 @@
+[
+  {
+    "city": "Asmara",
+    "lat": 15.3358,
+    "lng": 38.9411,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Ma’ĭkel"
+  },
+  {
+    "city": "Keren",
+    "lat": 15.7778,
+    "lng": 38.4581,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "‘Anseba"
+  },
+  {
+    "city": "Gwelej",
+    "lat": 14.75,
+    "lng": 36.7167,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Gash-Barka"
+  },
+  {
+    "city": "Assab",
+    "lat": 13.0078,
+    "lng": 42.7411,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Debubawi K’eyyĭḥ Baḥri"
+  },
+  {
+    "city": "Massawa",
+    "lat": 15.6097,
+    "lng": 39.45,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Semienawi K’eyyĭḥ Baḥri"
+  },
+  {
+    "city": "Mendefera",
+    "lat": 14.8833,
+    "lng": 38.8167,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Debub"
+  },
+  {
+    "city": "Dbarwa",
+    "lat": 15.1,
+    "lng": 38.8333,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Debub"
+  },
+  {
+    "city": "Barentu",
+    "lat": 15.1167,
+    "lng": 37.6,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Gash-Barka"
+  },
+  {
+    "city": "Bēylul",
+    "lat": 13.2639,
+    "lng": 42.3347,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Debubawi K’eyyĭḥ Baḥri"
+  },
+  {
+    "city": "Adi Keyh",
+    "lat": 14.8333,
+    "lng": 39.3667,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Ma’ĭkel"
+  },
+  {
+    "city": "Ghinda’e",
+    "lat": 15.45,
+    "lng": 39.0833,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Semienawi K’eyyĭḥ Baḥri"
+  },
+  {
+    "city": "Edd",
+    "lat": 13.9333,
+    "lng": 41.7,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Debubawi K’eyyĭḥ Baḥri"
+  },
+  {
+    "city": "Dek’emhāre",
+    "lat": 15.0667,
+    "lng": 39.0333,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Debub"
+  },
+  {
+    "city": "Ak’ordat",
+    "lat": 15.55,
+    "lng": 37.8833,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Gash-Barka"
+  },
+  {
+    "city": "Nefasīt",
+    "lat": 15.3333,
+    "lng": 39.0619,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Semienawi K’eyyĭḥ Baḥri"
+  },
+  {
+    "city": "Teseney",
+    "lat": 15.11,
+    "lng": 36.6575,
+    "country": "Eritrea",
+    "iso2": "ER",
+    "name": "Gash-Barka"
+  }
+]

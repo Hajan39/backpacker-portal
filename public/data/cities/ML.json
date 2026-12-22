@@ -1,0 +1,2322 @@
+[
+  {
+    "city": "Bamako",
+    "lat": 12.6458,
+    "lng": -7.9922,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Bamako"
+  },
+  {
+    "city": "Zégoua",
+    "lat": 10.4519,
+    "lng": -5.6511,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Sikasso",
+    "lat": 11.3167,
+    "lng": -5.6667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Koutiala",
+    "lat": 12.3833,
+    "lng": -5.4667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Ségou",
+    "lat": 13.45,
+    "lng": -6.2667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kayes",
+    "lat": 14.4497,
+    "lng": -11.4367,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Mopti",
+    "lat": 14.49,
+    "lng": -4.18,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Niono",
+    "lat": 14.25,
+    "lng": -6,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Somasso",
+    "lat": 12.8728,
+    "lng": -5.6033,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kati",
+    "lat": 12.7504,
+    "lng": -8.08,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Koro",
+    "lat": 14.0639,
+    "lng": -3.0753,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Nioro",
+    "lat": 15.1833,
+    "lng": -9.55,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Bougouni",
+    "lat": 11.4177,
+    "lng": -7.4832,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Baguinéda",
+    "lat": 12.6129,
+    "lng": -7.7734,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Kolondiéba",
+    "lat": 11.0883,
+    "lng": -6.8925,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Pèlèngana",
+    "lat": 13.4275,
+    "lng": -6.2219,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kouri",
+    "lat": 12.1833,
+    "lng": -4.8031,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kadiolo",
+    "lat": 10.55,
+    "lng": -5.7667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Koumantou",
+    "lat": 11.4072,
+    "lng": -6.8467,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Wolossébougou",
+    "lat": 11.9989,
+    "lng": -7.914,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Gao",
+    "lat": 16.2667,
+    "lng": -0.05,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Dyero",
+    "lat": 12.8292,
+    "lng": -6.4964,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kita",
+    "lat": 13.0504,
+    "lng": -9.4833,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Markala",
+    "lat": 13.6739,
+    "lng": -6.075,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Dialakorodji",
+    "lat": 12.7036,
+    "lng": -7.9647,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Sangarébougou",
+    "lat": 12.9697,
+    "lng": -8.4375,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Misséni",
+    "lat": 10.3181,
+    "lng": -6.0758,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Massigui",
+    "lat": 11.86,
+    "lng": -6.7692,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Mondoro",
+    "lat": 14.6717,
+    "lng": -1.9511,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Sokoura",
+    "lat": 14.5461,
+    "lng": -4.0914,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Dandéresso",
+    "lat": 11.4867,
+    "lng": -5.4819,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "San",
+    "lat": 13.3004,
+    "lng": -4.9,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Fourou",
+    "lat": 10.7397,
+    "lng": -6.1439,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Djidian Kéniéba",
+    "lat": 13.0975,
+    "lng": -11.3953,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Sadiola",
+    "lat": 13.8911,
+    "lng": -11.6928,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Sébékoro",
+    "lat": 13.6822,
+    "lng": -9.0411,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Garalo",
+    "lat": 10.99,
+    "lng": -7.437,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kolongo-Bozo",
+    "lat": 13.8806,
+    "lng": -5.6861,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Sanankoroba",
+    "lat": 12.3975,
+    "lng": -7.9394,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Siribala",
+    "lat": 14.0433,
+    "lng": -6.1067,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kona",
+    "lat": 14.9467,
+    "lng": -3.8933,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Zinzana",
+    "lat": 13.2506,
+    "lng": -5.9678,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Mpessoba",
+    "lat": 12.6725,
+    "lng": -5.7156,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Dinangorou",
+    "lat": 14.4519,
+    "lng": -2.2419,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Niamina",
+    "lat": 13.3131,
+    "lng": -6.9831,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Timbuktu",
+    "lat": 16.7735,
+    "lng": -3.0074,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Diabali",
+    "lat": 14.6936,
+    "lng": -6.0169,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Diakon",
+    "lat": 14.6275,
+    "lng": -10.7347,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Kignan",
+    "lat": 11.8553,
+    "lng": -6.0164,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Katiéna",
+    "lat": 13.3225,
+    "lng": -5.6411,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Djenné",
+    "lat": 13.9,
+    "lng": -4.55,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Moninnpébougou",
+    "lat": 14.1508,
+    "lng": -5.5208,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Barouéli",
+    "lat": 13.0769,
+    "lng": -6.8311,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Ansongo",
+    "lat": 15.665,
+    "lng": 0.5028,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Lobougoula",
+    "lat": 11.0375,
+    "lng": -5.9906,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Dioungani",
+    "lat": 14.3131,
+    "lng": -2.7394,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Massantola",
+    "lat": 13.4889,
+    "lng": -7.8058,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Niéna",
+    "lat": 11.4247,
+    "lng": -6.3458,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Boro",
+    "lat": 14.0152,
+    "lng": -7.5121,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Dialoubé",
+    "lat": 15.0192,
+    "lng": -4.2325,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Kléla",
+    "lat": 11.6886,
+    "lng": -5.6622,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Konséguéla",
+    "lat": 12.4094,
+    "lng": -5.8767,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Diéma",
+    "lat": 14.5333,
+    "lng": -9.2,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Banamba",
+    "lat": 13.55,
+    "lng": -7.45,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Ouatagouna",
+    "lat": 15.1786,
+    "lng": 0.7239,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Ségala Mba",
+    "lat": 14.5585,
+    "lng": -10.9617,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Falou",
+    "lat": 14.5967,
+    "lng": -7.935,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Bankass",
+    "lat": 14.0775,
+    "lng": -3.5158,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Bourèm Guindou",
+    "lat": 16.9004,
+    "lng": -0.35,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Didiéni",
+    "lat": 13.885,
+    "lng": -8.0928,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Dougabougou",
+    "lat": 13.8186,
+    "lng": -6.1189,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Moribabougou",
+    "lat": 13.12,
+    "lng": -7.63,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Bamba",
+    "lat": 17.035,
+    "lng": -1.405,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Diangouté Kamara",
+    "lat": 14.5447,
+    "lng": -9.5128,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Douentza",
+    "lat": 14.995,
+    "lng": -2.9667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Sirakorola",
+    "lat": 13.2861,
+    "lng": -7.5681,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Sitakili",
+    "lat": 13.1069,
+    "lng": -11.2325,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Bourem",
+    "lat": 16.9542,
+    "lng": -0.3503,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Toguéré-Koumbé",
+    "lat": 14.9169,
+    "lng": -4.5947,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Mahina",
+    "lat": 13.2964,
+    "lng": -10.6489,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Sibi",
+    "lat": 12.3756,
+    "lng": -8.335,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Sokoura",
+    "lat": 13.5025,
+    "lng": -3.7661,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Kaboïla",
+    "lat": 11.2139,
+    "lng": -5.6339,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Gourma Rharous",
+    "lat": 16.88,
+    "lng": -1.9239,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Konobougou",
+    "lat": 12.9169,
+    "lng": -6.7578,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Béma",
+    "lat": 15.0411,
+    "lng": -9.3533,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Bandiagara",
+    "lat": 14.35,
+    "lng": -3.6111,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Fatimé",
+    "lat": 13.5739,
+    "lng": -5.3815,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Koumia",
+    "lat": 12.5967,
+    "lng": -4.6864,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Gouna",
+    "lat": 10.9167,
+    "lng": -8,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Madougou",
+    "lat": 14.3992,
+    "lng": -3.0789,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Fatoma",
+    "lat": 14.6111,
+    "lng": -4.0614,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Ngorkou",
+    "lat": 15.6597,
+    "lng": -3.7158,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Kenndié",
+    "lat": 14.7006,
+    "lng": -3.4178,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Sanando",
+    "lat": 12.9672,
+    "lng": -6.4083,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Koulikoro",
+    "lat": 12.8833,
+    "lng": -7.55,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Ourikela",
+    "lat": 12.1097,
+    "lng": -5.0628,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kébila",
+    "lat": 11.2833,
+    "lng": -7.0333,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Sokolo",
+    "lat": 14.7328,
+    "lng": -6.1219,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kouoro",
+    "lat": 12.0147,
+    "lng": -5.7081,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Sansanding",
+    "lat": 13.7253,
+    "lng": -6.0042,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Hombori",
+    "lat": 15.2789,
+    "lng": -1.6978,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Koussané",
+    "lat": 14.8842,
+    "lng": -11.2347,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Youwarou",
+    "lat": 15.3683,
+    "lng": -4.2628,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Kamabougou",
+    "lat": 12.4822,
+    "lng": -6.7911,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Dialakoroba",
+    "lat": 12.2664,
+    "lng": -7.9261,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Boura",
+    "lat": 12.4117,
+    "lng": -4.5392,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Finnkolo",
+    "lat": 11.2681,
+    "lng": -5.5111,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Sanso",
+    "lat": 11.7114,
+    "lng": -6.8503,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Yorosso",
+    "lat": 12.3581,
+    "lng": -4.7769,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Dioumanzana",
+    "lat": 12.596,
+    "lng": -7.3083,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Gavimané",
+    "lat": 15.135,
+    "lng": -9.8936,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Bankoumana",
+    "lat": 12.4214,
+    "lng": -7.6075,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Zantiébougou",
+    "lat": 11.2308,
+    "lng": -7.2703,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kontéla",
+    "lat": 14.7664,
+    "lng": -11.1022,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Kokofata",
+    "lat": 12.8833,
+    "lng": -9.95,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Walia",
+    "lat": 13.5939,
+    "lng": -10.3775,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Ménaka",
+    "lat": 15.9167,
+    "lng": 2.4,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Soye",
+    "lat": 14.2281,
+    "lng": -4.2783,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Fangasso",
+    "lat": 13.5333,
+    "lng": -4.45,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Touna",
+    "lat": 13.1172,
+    "lng": -5.8303,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Diondiori",
+    "lat": 14.6167,
+    "lng": -4.7667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Bafoulabé",
+    "lat": 13.8064,
+    "lng": -10.8322,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Guiré",
+    "lat": 14.6433,
+    "lng": -6.6908,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Sangasso",
+    "lat": 12.1567,
+    "lng": -5.6231,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Dorou",
+    "lat": 14.4569,
+    "lng": -3.0936,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Saré-Yamou",
+    "lat": 16.0897,
+    "lng": -3.2353,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Kassama",
+    "lat": 13.0544,
+    "lng": -11.1239,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Sibila",
+    "lat": 13.7775,
+    "lng": -5.8781,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kouloum",
+    "lat": 14.4714,
+    "lng": -11.3644,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Diallassagou",
+    "lat": 13.7378,
+    "lng": -3.6264,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Koporo-Kénié-na",
+    "lat": 14.1308,
+    "lng": -3.3539,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Djidian",
+    "lat": 13.2014,
+    "lng": -9.4572,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Tyèlè",
+    "lat": 12.3036,
+    "lng": -7.5658,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Andéranboukan",
+    "lat": 15.4275,
+    "lng": 3.0175,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Nara",
+    "lat": 15.18,
+    "lng": -7.28,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Ngolonianasso",
+    "lat": 12.4269,
+    "lng": -5.6831,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kassaro",
+    "lat": 12.9517,
+    "lng": -8.8781,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Sandaré",
+    "lat": 14.7,
+    "lng": -10.3,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Nossombougou",
+    "lat": 13.0967,
+    "lng": -7.9342,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Sakouéba",
+    "lat": 13.3117,
+    "lng": -6.2797,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Blindio",
+    "lat": 11.6183,
+    "lng": -6.3428,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Tominian",
+    "lat": 13.2875,
+    "lng": -4.5933,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Ouankoro",
+    "lat": 13.3822,
+    "lng": -3.8308,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Souba",
+    "lat": 13.4125,
+    "lng": -6.5953,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Koula",
+    "lat": 13.1117,
+    "lng": -7.6514,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Segué",
+    "lat": 13.8153,
+    "lng": -2.965,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Dialafara",
+    "lat": 13.4631,
+    "lng": -11.3797,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Faléa",
+    "lat": 12.2647,
+    "lng": -11.2753,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Douétiré",
+    "lat": 16.5833,
+    "lng": -3.3667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Kanrangana",
+    "lat": 12.2297,
+    "lng": -5.0353,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Zébala",
+    "lat": 12.3114,
+    "lng": -5.1533,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kangaba",
+    "lat": 11.9333,
+    "lng": -8.4167,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Sinsina",
+    "lat": 12.3517,
+    "lng": -5.4422,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Boki-Wéré",
+    "lat": 14.0106,
+    "lng": -5.6033,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Bambara-Maoundé",
+    "lat": 15.8503,
+    "lng": -2.7847,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Konodimini",
+    "lat": 13.3264,
+    "lng": -6.4231,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Soumpi",
+    "lat": 15.8436,
+    "lng": -4.3256,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Kassorola",
+    "lat": 12.7556,
+    "lng": -4.9742,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Goundam",
+    "lat": 16.4144,
+    "lng": -3.6708,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Ségoubougou",
+    "lat": 13.3481,
+    "lng": -6.3889,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Mafuné",
+    "lat": 12.7847,
+    "lng": -4.3597,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Diabigué",
+    "lat": 15.1528,
+    "lng": -9.3228,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Léré",
+    "lat": 15.7117,
+    "lng": -4.9117,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Safo",
+    "lat": 12.7675,
+    "lng": -7.9236,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Guioyo",
+    "lat": 13.5033,
+    "lng": -8.2453,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Mandiakui",
+    "lat": 13.0197,
+    "lng": -4.4644,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Lakamané",
+    "lat": 14.506,
+    "lng": -9.907,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Diafarabé",
+    "lat": 14.1381,
+    "lng": -5.0178,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Namala Guimbala",
+    "lat": 13.3636,
+    "lng": -9.3875,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Kifosso",
+    "lat": 12.5014,
+    "lng": -4.8992,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Nkouraba",
+    "lat": 12.485,
+    "lng": -7.4717,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Sagala",
+    "lat": 14.1103,
+    "lng": -7.8881,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Nonkon",
+    "lat": 13.2214,
+    "lng": -7.8539,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Bangassi-Nangou",
+    "lat": 14.4961,
+    "lng": -11.5078,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Dougouni",
+    "lat": 12.1436,
+    "lng": -6.0011,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Doumanaba",
+    "lat": 11.675,
+    "lng": -5.9314,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kidal",
+    "lat": 18.4333,
+    "lng": 1.4,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kidal"
+  },
+  {
+    "city": "Lambidou",
+    "lat": 14.3122,
+    "lng": -9.5508,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Ngolobougou",
+    "lat": 12.1733,
+    "lng": -6.7089,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Tamani",
+    "lat": 13.1067,
+    "lng": -7.8379,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Koumaïra",
+    "lat": 15.7833,
+    "lng": -3.8667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Timissa",
+    "lat": 13.8228,
+    "lng": -4.2078,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Konina",
+    "lat": 12.4567,
+    "lng": -5.7725,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Diankabou",
+    "lat": 14.5844,
+    "lng": -3.0814,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Youdiou",
+    "lat": 14.2772,
+    "lng": -3.1703,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Pinia",
+    "lat": 14.2639,
+    "lng": -3.9464,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Diéramana",
+    "lat": 12.8517,
+    "lng": -5.4003,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Yangasso",
+    "lat": 13.0775,
+    "lng": -5.3203,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Yéréré",
+    "lat": 15.259,
+    "lng": -9.427,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Miena",
+    "lat": 12.6297,
+    "lng": -5.9903,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Fakola",
+    "lat": 10.5444,
+    "lng": -6.9147,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Aïbongo",
+    "lat": 16.2381,
+    "lng": -3.2842,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Toubakoro",
+    "lat": 13.8747,
+    "lng": -7.1819,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Koundian",
+    "lat": 13.1589,
+    "lng": -10.6803,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Sibirila",
+    "lat": 11.4272,
+    "lng": -7.7667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kambila",
+    "lat": 12.7931,
+    "lng": -8.105,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Sido",
+    "lat": 11.6653,
+    "lng": -7.5997,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Diaï Koura",
+    "lat": 15.18,
+    "lng": -9.984,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Bamafélé",
+    "lat": 13.0956,
+    "lng": -10.3967,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Koubel-Koundia",
+    "lat": 14.9853,
+    "lng": -3.0311,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Sébékoro",
+    "lat": 13.4669,
+    "lng": -7.7881,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Kokri",
+    "lat": 13.9606,
+    "lng": -5.5153,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Sanankoro Djitoumou",
+    "lat": 12.0547,
+    "lng": -7.7072,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Dinbéla",
+    "lat": 11.7275,
+    "lng": -6.3581,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kani-Bonzon",
+    "lat": 14.1403,
+    "lng": -3.6183,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Danga",
+    "lat": 16.4619,
+    "lng": -3.1314,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Niandjila",
+    "lat": 11.7975,
+    "lng": -6.5447,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Samé",
+    "lat": 14.4833,
+    "lng": -11.5667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Toukoroba",
+    "lat": 13.6083,
+    "lng": -7.0389,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Dianguirdé",
+    "lat": 14.494,
+    "lng": -9.015,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Dianké",
+    "lat": 15.7258,
+    "lng": -4.6428,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Nangola",
+    "lat": 12.6661,
+    "lng": -6.6042,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Diéli",
+    "lat": 13.0667,
+    "lng": -5.1167,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Diamou",
+    "lat": 14.0939,
+    "lng": -11.2669,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Kobiri",
+    "lat": 13.1192,
+    "lng": -9.9011,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Gogui",
+    "lat": 15.6858,
+    "lng": -9.3297,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Madiama",
+    "lat": 13.7947,
+    "lng": -4.3961,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Kadiana",
+    "lat": 10.75,
+    "lng": -6.5,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Boussé",
+    "lat": 13.5069,
+    "lng": -5.9362,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Bourem Inali",
+    "lat": 16.6883,
+    "lng": -2.8528,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Soubala",
+    "lat": 13.8625,
+    "lng": -3.5,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Tioribougou",
+    "lat": 13.3808,
+    "lng": -7.9872,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Diré",
+    "lat": 16.2667,
+    "lng": -3.4,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Niagadina",
+    "lat": 12.1339,
+    "lng": -8.2289,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Mountougoula",
+    "lat": 12.5289,
+    "lng": -7.8217,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Barapiré",
+    "lat": 14.3053,
+    "lng": -3.0517,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Alahina",
+    "lat": 15.2267,
+    "lng": -8.7447,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Lessogou",
+    "lat": 13.8118,
+    "lng": -3.6026,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Doukombo",
+    "lat": 14.3511,
+    "lng": -3.6558,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Sinkolo",
+    "lat": 12.2056,
+    "lng": -5.0403,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Tourougoumbé",
+    "lat": 15.266,
+    "lng": -9.229,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Pemmpéréna",
+    "lat": 11.4222,
+    "lng": -5.7469,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Ténenkou",
+    "lat": 14.4556,
+    "lng": -4.9181,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Dimmbal",
+    "lat": 14.0257,
+    "lng": -3.6152,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Niasso",
+    "lat": 13.2008,
+    "lng": -5.0403,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kourouma",
+    "lat": 11.0503,
+    "lng": -6.0728,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kassa",
+    "lat": 14.7247,
+    "lng": -3.0664,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Sanzana",
+    "lat": 12.0958,
+    "lng": -6.2053,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Tambaga",
+    "lat": 12.9667,
+    "lng": -9.8667,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Sorontona",
+    "lat": 13.0678,
+    "lng": -4.9083,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Nanpala",
+    "lat": 14.1478,
+    "lng": -5.8642,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Dabiya",
+    "lat": 12.6686,
+    "lng": -11.1389,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Matomou",
+    "lat": 13.8514,
+    "lng": -4.9647,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Bougoula",
+    "lat": 12.3149,
+    "lng": -7.7971,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Gori",
+    "lat": 15.1083,
+    "lng": -10.7639,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Bendougouba",
+    "lat": 13.0575,
+    "lng": -9.3956,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Ouolodo",
+    "lat": 13.2019,
+    "lng": -7.9286,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Folomana",
+    "lat": 13.6006,
+    "lng": -5.1553,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Krèmiss",
+    "lat": 15.3505,
+    "lng": -10.3458,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Minanba",
+    "lat": 12.3922,
+    "lng": -4.6678,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Da",
+    "lat": 13.16,
+    "lng": -4.9111,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Sirakoro",
+    "lat": 13.4253,
+    "lng": -9.1497,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Bougaribaya",
+    "lat": 12.8167,
+    "lng": -9.85,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Guémoukouraba",
+    "lat": 14.2639,
+    "lng": -9.3208,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Zaniéna",
+    "lat": 11.2708,
+    "lng": -6.4258,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Toukoto",
+    "lat": 13.4478,
+    "lng": -9.8764,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Mora",
+    "lat": 14.3283,
+    "lng": -4.6045,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Souleï",
+    "lat": 13.8778,
+    "lng": -5.2458,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Ntorosso",
+    "lat": 13.1422,
+    "lng": -5.0631,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Dandoli",
+    "lat": 14.3953,
+    "lng": -3.5425,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Dindanko",
+    "lat": 14.1233,
+    "lng": -9.5031,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Samabouro",
+    "lat": 12.8586,
+    "lng": -5.5061,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Kiban",
+    "lat": 13.5767,
+    "lng": -7.3528,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Farako",
+    "lat": 11.3583,
+    "lng": -6.5797,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Wakoro",
+    "lat": 12.5994,
+    "lng": -6.69,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Dényékoro",
+    "lat": 12.3603,
+    "lng": -6.7078,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Banikane",
+    "lat": 16.9494,
+    "lng": -1.7481,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Diouna",
+    "lat": 13.4325,
+    "lng": -5.8194,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Fatao",
+    "lat": 14.3247,
+    "lng": -9.5311,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Wa",
+    "lat": 13.6933,
+    "lng": -4.4006,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Baniré Koré",
+    "lat": 15.2072,
+    "lng": -9.1517,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Méridiala",
+    "lat": 12.0917,
+    "lng": -7.2592,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Togou",
+    "lat": 13.5911,
+    "lng": -5.9981,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Diamou",
+    "lat": 12.1469,
+    "lng": -7.2544,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Kaï",
+    "lat": 10.9667,
+    "lng": -5.7,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Baramandougou",
+    "lat": 13.6,
+    "lng": -4.6,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Ntossoni",
+    "lat": 12.6383,
+    "lng": -5.5789,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Sikasso"
+  },
+  {
+    "city": "Gendou",
+    "lat": 12.8292,
+    "lng": -6.4964,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Inékar",
+    "lat": 15.9594,
+    "lng": 3.1411,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Gao"
+  },
+  {
+    "city": "Moribila",
+    "lat": 12.6594,
+    "lng": -5.0469,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Tougouni",
+    "lat": 13.2189,
+    "lng": -7.2086,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Koulikoro"
+  },
+  {
+    "city": "Dougoufé",
+    "lat": 13.315,
+    "lng": -6.6311,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Ségou"
+  },
+  {
+    "city": "Dala",
+    "lat": 15.1058,
+    "lng": -2.6389,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Mopti"
+  },
+  {
+    "city": "Aguelhok",
+    "lat": 19.4614,
+    "lng": 0.8589,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kidal"
+  },
+  {
+    "city": "Tessalit",
+    "lat": 20.2011,
+    "lng": 1.0125,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kidal"
+  },
+  {
+    "city": "Taoudenni",
+    "lat": 22.6666,
+    "lng": -3.9834,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  },
+  {
+    "city": "Yélimané",
+    "lat": 15.1337,
+    "lng": -10.5666,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Satadougou",
+    "lat": 12.617,
+    "lng": -11.4066,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Kayes"
+  },
+  {
+    "city": "Araouane",
+    "lat": 18.9,
+    "lng": -3.5299,
+    "country": "Mali",
+    "iso2": "ML",
+    "name": "Tombouctou"
+  }
+]

@@ -1,0 +1,6266 @@
+[
+  {
+    "city": "Madrid",
+    "lat": 40.4169,
+    "lng": -3.7033,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Barcelona",
+    "lat": 41.3833,
+    "lng": 2.1833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Valencia",
+    "lat": 39.47,
+    "lng": -0.3764,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Sevilla",
+    "lat": 37.39,
+    "lng": -5.99,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Málaga",
+    "lat": 36.7194,
+    "lng": -4.42,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Bilbao",
+    "lat": 43.2569,
+    "lng": -2.9236,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Zaragoza",
+    "lat": 41.65,
+    "lng": -0.8833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Murcia",
+    "lat": 37.9861,
+    "lng": -1.1303,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Las Palmas",
+    "lat": 28.1258,
+    "lng": -15.4353,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Palma",
+    "lat": 39.5667,
+    "lng": 2.65,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Santa Cruz",
+    "lat": 28.4667,
+    "lng": -16.25,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Alicante",
+    "lat": 38.3453,
+    "lng": -0.4831,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Córdoba",
+    "lat": 37.89,
+    "lng": -4.78,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Valladolid",
+    "lat": 41.6528,
+    "lng": -4.7236,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Vigo",
+    "lat": 42.2314,
+    "lng": -8.7124,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Gijón",
+    "lat": 43.5333,
+    "lng": -5.7,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Vitoria-Gasteiz",
+    "lat": 42.85,
+    "lng": -2.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "A Coruña",
+    "lat": 43.365,
+    "lng": -8.41,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Elche",
+    "lat": 38.2669,
+    "lng": -0.6983,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Granada",
+    "lat": 37.1781,
+    "lng": -3.6008,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tarrasa",
+    "lat": 41.57,
+    "lng": 2.013,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Badalona",
+    "lat": 41.4489,
+    "lng": 2.2461,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Sabadell",
+    "lat": 41.5486,
+    "lng": 2.1075,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Oviedo",
+    "lat": 43.36,
+    "lng": -5.845,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Cartagena",
+    "lat": 37.6019,
+    "lng": -0.9842,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Jerez de la Frontera",
+    "lat": 36.6817,
+    "lng": -6.1378,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Móstoles",
+    "lat": 40.3333,
+    "lng": -3.8667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Pamplona",
+    "lat": 42.8167,
+    "lng": -1.65,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Navarre"
+  },
+  {
+    "city": "Almería",
+    "lat": 36.8417,
+    "lng": -2.4639,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alcalá de Henares",
+    "lat": 40.4667,
+    "lng": -3.3667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Leganés",
+    "lat": 40.3281,
+    "lng": -3.7644,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Fuenlabrada",
+    "lat": 40.2833,
+    "lng": -3.8,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Getafe",
+    "lat": 40.3047,
+    "lng": -3.7311,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Donostia",
+    "lat": 43.3214,
+    "lng": -1.9856,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Castellón de la Plana",
+    "lat": 39.9831,
+    "lng": -0.0331,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Burgos",
+    "lat": 42.35,
+    "lng": -3.7067,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Albacete",
+    "lat": 38.9956,
+    "lng": -1.8558,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Santander",
+    "lat": 43.4628,
+    "lng": -3.805,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Alcorcón",
+    "lat": 40.35,
+    "lng": -3.8333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Guadalajara",
+    "lat": 40.6337,
+    "lng": -3.1674,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "La Laguna",
+    "lat": 28.4853,
+    "lng": -16.3167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Marbella",
+    "lat": 36.5167,
+    "lng": -4.8833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Girona",
+    "lat": 41.9844,
+    "lng": 2.8211,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Logroño",
+    "lat": 42.465,
+    "lng": -2.4456,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Badajoz",
+    "lat": 38.8803,
+    "lng": -6.9753,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Salamanca",
+    "lat": 40.965,
+    "lng": -5.6642,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Lleida",
+    "lat": 41.6167,
+    "lng": 0.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Huelva",
+    "lat": 37.25,
+    "lng": -6.95,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tarragona",
+    "lat": 41.1175,
+    "lng": 1.2528,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Dos Hermanas",
+    "lat": 37.2836,
+    "lng": -5.9222,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Parla",
+    "lat": 40.2372,
+    "lng": -3.7742,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Mataró",
+    "lat": 41.5333,
+    "lng": 2.45,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Torrejón de Ardoz",
+    "lat": 40.4614,
+    "lng": -3.4978,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Algeciras",
+    "lat": 36.1275,
+    "lng": -5.4539,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "León",
+    "lat": 42.6056,
+    "lng": -5.57,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Alcobendas",
+    "lat": 40.5333,
+    "lng": -3.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Jaén",
+    "lat": 37.7667,
+    "lng": -3.7711,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Cádiz",
+    "lat": 36.535,
+    "lng": -6.2975,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Reus",
+    "lat": 41.156,
+    "lng": 1.108,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Roquetas de Mar",
+    "lat": 36.7642,
+    "lng": -2.6147,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Ourense",
+    "lat": 42.3364,
+    "lng": -7.8633,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Telde",
+    "lat": 27.9833,
+    "lng": -15.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "San Vicente de Baracaldo",
+    "lat": 43.2972,
+    "lng": -2.9917,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Vaciamadrid",
+    "lat": 40.3394,
+    "lng": -3.5181,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Santiago de Compostela",
+    "lat": 42.8778,
+    "lng": -8.5444,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Lugo",
+    "lat": 43.0167,
+    "lng": -7.55,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "San Cugat del Vallés",
+    "lat": 41.4667,
+    "lng": 2.0833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Las Rozas de Madrid",
+    "lat": 40.4917,
+    "lng": -3.8733,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Lorca",
+    "lat": 37.6798,
+    "lng": -1.6944,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Cáceres",
+    "lat": 39.4833,
+    "lng": -6.3667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "San Sebastián de los Reyes",
+    "lat": 40.5469,
+    "lng": -3.6258,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Torrevieja",
+    "lat": 37.9778,
+    "lng": -0.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Fernando",
+    "lat": 36.4667,
+    "lng": -6.2,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Mijas",
+    "lat": 36.6,
+    "lng": -4.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "El Ejido",
+    "lat": 36.7831,
+    "lng": -2.8167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "El Puerto de Santa María",
+    "lat": 36.6015,
+    "lng": -6.2381,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Chiclana de la Frontera",
+    "lat": 36.4167,
+    "lng": -6.15,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Torrente",
+    "lat": 39.4389,
+    "lng": -0.4656,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Arona",
+    "lat": 28.1,
+    "lng": -16.6667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Toledo",
+    "lat": 39.8567,
+    "lng": -4.0244,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Vélez-Málaga",
+    "lat": 36.7833,
+    "lng": -4.1,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Ciudad de Melilla",
+    "lat": 35.2922,
+    "lng": -2.9408,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Melilla"
+  },
+  {
+    "city": "Fuengirola",
+    "lat": 36.5417,
+    "lng": -4.625,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "San Baudilio de Llobregat",
+    "lat": 41.336,
+    "lng": 2.043,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Valdemoro",
+    "lat": 40.1908,
+    "lng": -3.6742,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Talavera de la Reina",
+    "lat": 39.9583,
+    "lng": -4.8328,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Ciudad de Ceuta",
+    "lat": 35.8883,
+    "lng": -5.3156,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Ceuta"
+  },
+  {
+    "city": "Pontevedra",
+    "lat": 42.4333,
+    "lng": -8.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Rubí",
+    "lat": 41.4933,
+    "lng": 2.0325,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Orihuela",
+    "lat": 38.0856,
+    "lng": -0.9469,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Manresa",
+    "lat": 41.7294,
+    "lng": 1.8272,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Gandía",
+    "lat": 38.9667,
+    "lng": -0.1833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Estepona",
+    "lat": 36.4264,
+    "lng": -5.1472,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Benalmádena",
+    "lat": 36.6,
+    "lng": -4.5167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Molina de Segura",
+    "lat": 38.0548,
+    "lng": -1.2131,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Alcalá de Guadaira",
+    "lat": 37.3333,
+    "lng": -5.85,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Palencia",
+    "lat": 42.0167,
+    "lng": -4.5333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Ciudad Real",
+    "lat": 38.9833,
+    "lng": -3.9167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Avilés",
+    "lat": 43.5561,
+    "lng": -5.9083,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Paterna",
+    "lat": 39.5028,
+    "lng": -0.4406,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Benidorm",
+    "lat": 38.5342,
+    "lng": -0.1314,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Majadahonda",
+    "lat": 40.4728,
+    "lng": -3.8722,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Sagunto",
+    "lat": 39.68,
+    "lng": -0.2783,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Torremolinos",
+    "lat": 36.6218,
+    "lng": -4.5003,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Sanlúcar de Barrameda",
+    "lat": 36.7667,
+    "lng": -6.35,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Castelldefels",
+    "lat": 41.286,
+    "lng": 1.982,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Villanueva y Geltrú",
+    "lat": 41.2242,
+    "lng": 1.7256,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Viladecáns",
+    "lat": 41.3158,
+    "lng": 2.0197,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Collado-Villalba",
+    "lat": 40.6333,
+    "lng": -4.0083,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "El Prat de Llobregat",
+    "lat": 41.3333,
+    "lng": 2.1,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Arrecife",
+    "lat": 28.9625,
+    "lng": -13.5506,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Ferrol",
+    "lat": 43.4844,
+    "lng": -8.2328,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Granollers",
+    "lat": 41.608,
+    "lng": 2.288,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "La Línea de la Concepción",
+    "lat": 36.1681,
+    "lng": -5.3486,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Ponferrada",
+    "lat": 42.55,
+    "lng": -6.5833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Irún",
+    "lat": 43.3378,
+    "lng": -1.7888,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Boadilla del Monte",
+    "lat": 40.4069,
+    "lng": -3.875,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Alcoy",
+    "lat": 38.6983,
+    "lng": -0.4736,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Vicente del Raspeig",
+    "lat": 38.3964,
+    "lng": -0.5253,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Mérida",
+    "lat": 38.9,
+    "lng": -6.3333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Aranjuez",
+    "lat": 40.0333,
+    "lng": -3.6028,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Motril",
+    "lat": 36.75,
+    "lng": -3.5167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Zamora",
+    "lat": 41.4989,
+    "lng": -5.7556,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Ávila",
+    "lat": 40.65,
+    "lng": -4.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Granadilla de Abona",
+    "lat": 28.1167,
+    "lng": -16.5667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Colmenar Viejo",
+    "lat": 40.6589,
+    "lng": -3.7658,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Pinto",
+    "lat": 40.25,
+    "lng": -3.7,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Linares",
+    "lat": 38.0833,
+    "lng": -3.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Huesca",
+    "lat": 42.1333,
+    "lng": -0.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "San Bartolomé",
+    "lat": 27.9256,
+    "lng": -15.5725,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Elda",
+    "lat": 38.4789,
+    "lng": -0.7967,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Ibiza",
+    "lat": 38.9089,
+    "lng": 1.4328,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Cuenca",
+    "lat": 40.0667,
+    "lng": -2.15,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Pola de Siero",
+    "lat": 43.3833,
+    "lng": -5.65,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Villareal",
+    "lat": 39.9378,
+    "lng": -0.1014,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Mollet",
+    "lat": 41.539,
+    "lng": 2.213,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Rincón de la Victoria",
+    "lat": 36.7167,
+    "lng": -4.2833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Utrera",
+    "lat": 37.183,
+    "lng": -5.767,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Torrelavega",
+    "lat": 43.3531,
+    "lng": -4.0458,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Segovia",
+    "lat": 40.9481,
+    "lng": -4.1183,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Adeje",
+    "lat": 28.1167,
+    "lng": -16.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Figueras",
+    "lat": 42.2667,
+    "lng": 2.965,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Vich",
+    "lat": 41.9301,
+    "lng": 2.2549,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Gavá",
+    "lat": 41.3072,
+    "lng": 2.0039,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Mairena del Aljarafe",
+    "lat": 37.3333,
+    "lng": -6.0667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Manacor",
+    "lat": 39.5667,
+    "lng": 3.2,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Esplugas de Llobregat",
+    "lat": 41.3767,
+    "lng": 2.0858,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Alcira",
+    "lat": 39.15,
+    "lng": -0.435,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Denia",
+    "lat": 38.8444,
+    "lng": 0.1111,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Felíu de Llobregat",
+    "lat": 41.3833,
+    "lng": 2.0439,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Santurce-Antiguo",
+    "lat": 43.3303,
+    "lng": -3.0314,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Mislata",
+    "lat": 39.475,
+    "lng": -0.4156,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Antonio Abad",
+    "lat": 37.6261,
+    "lng": -0.9896,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Puertollano",
+    "lat": 38.6833,
+    "lng": -4.1167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Portugalete",
+    "lat": 43.3194,
+    "lng": -3.0194,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Puerto del Rosario",
+    "lat": 28.5,
+    "lng": -13.8667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Alhaurín de la Torre",
+    "lat": 36.6667,
+    "lng": -4.55,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alcantarilla",
+    "lat": 37.9722,
+    "lng": -1.2094,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Lucena",
+    "lat": 37.4089,
+    "lng": -4.4853,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Lloret de Mar",
+    "lat": 41.7,
+    "lng": 2.8333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "La Orotava",
+    "lat": 28.3906,
+    "lng": -16.5247,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Blanes",
+    "lat": 41.676,
+    "lng": 2.793,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Puerto Real",
+    "lat": 36.5292,
+    "lng": -6.1919,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Santa Eulalia del Río",
+    "lat": 38,
+    "lng": 59,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Antequera",
+    "lat": 37.0183,
+    "lng": -4.5597,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Villafranca del Panadés",
+    "lat": 41,
+    "lng": 20,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Igualada",
+    "lat": 41.5833,
+    "lng": 1.6167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Soria",
+    "lat": 41.7667,
+    "lng": -2.4667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Burjasot",
+    "lat": 39.5064,
+    "lng": -0.4067,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "La Rinconada",
+    "lat": 37.4878,
+    "lng": -5.9789,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Vendrell",
+    "lat": 41.2203,
+    "lng": 1.5347,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Marratxi",
+    "lat": 39.6422,
+    "lng": 2.7528,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Torre-Pacheco",
+    "lat": 37.7333,
+    "lng": -0.95,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Lluchmayor",
+    "lat": 39.4833,
+    "lng": 2.8833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Plasencia",
+    "lat": 40.0333,
+    "lng": -6.1,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Écija",
+    "lat": 37.5333,
+    "lng": -5.0833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Narón",
+    "lat": 43.55,
+    "lng": -8.15,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Ripollet",
+    "lat": 41.4969,
+    "lng": 2.1574,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "San Fernando de Henares",
+    "lat": 40.4256,
+    "lng": -3.5353,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Arucas",
+    "lat": 28.1188,
+    "lng": -15.5231,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Olot",
+    "lat": 42.1833,
+    "lng": 2.4833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Los Palacios y Villafranca",
+    "lat": 37.1625,
+    "lng": -5.9242,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tudela",
+    "lat": 42.0653,
+    "lng": -1.6067,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Navarre"
+  },
+  {
+    "city": "Santa Pola",
+    "lat": 38.1897,
+    "lng": -0.5556,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Adrián de Besós",
+    "lat": 41.4285,
+    "lng": 2.223,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Oleiros",
+    "lat": 43.3333,
+    "lng": -8.3166,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Sama",
+    "lat": 43.3,
+    "lng": -5.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Villagarcía de Arosa",
+    "lat": 42.5977,
+    "lng": -8.7632,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Don Benito",
+    "lat": 38.9545,
+    "lng": -5.8617,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Águilas",
+    "lat": 37.4042,
+    "lng": -1.5819,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Arroyomolinos",
+    "lat": 40.2667,
+    "lng": -3.9,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Moncada",
+    "lat": 41.4872,
+    "lng": 2.1878,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Burriana",
+    "lat": 39.8894,
+    "lng": -0.0925,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Cambrils",
+    "lat": 41.0667,
+    "lng": 1.0583,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Teruel",
+    "lat": 40.3436,
+    "lng": -1.1072,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Tomelloso",
+    "lat": 39.1578,
+    "lng": -3.0208,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Onteniente",
+    "lat": 38.8222,
+    "lng": -0.6072,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Mieres",
+    "lat": 43.2508,
+    "lng": -5.7767,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "El Plan",
+    "lat": 37.6405,
+    "lng": -1.0085,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Miranda de Ebro",
+    "lat": 42.6833,
+    "lng": -2.9333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "San Javier",
+    "lat": 37.8037,
+    "lng": -0.8343,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Inca",
+    "lat": 39.7167,
+    "lng": 2.9167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Andújar",
+    "lat": 38.0392,
+    "lng": -4.0506,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Cieza",
+    "lat": 38.2392,
+    "lng": -1.4189,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Tortosa",
+    "lat": 40.8128,
+    "lng": 0.5233,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Azuqueca de Henares",
+    "lat": 40.5647,
+    "lng": -3.2681,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Yecla",
+    "lat": 38.6136,
+    "lng": -1.1147,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Mazarrón",
+    "lat": 37.5983,
+    "lng": -1.3139,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "San Juan Despí",
+    "lat": 41.3681,
+    "lng": 2.0581,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Galapagar",
+    "lat": 40.5764,
+    "lng": -4.0019,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Villajoyosa",
+    "lat": 38.5053,
+    "lng": -0.2328,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Villena",
+    "lat": 38.635,
+    "lng": -0.8658,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Almendralejo",
+    "lat": 38.6833,
+    "lng": -6.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Úbeda",
+    "lat": 38.0133,
+    "lng": -3.3705,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "San Roque",
+    "lat": 36.2097,
+    "lng": -5.3844,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Petrel",
+    "lat": 38.4845,
+    "lng": -0.7696,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Arteijo",
+    "lat": 43.3044,
+    "lng": -8.5114,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Aldaya",
+    "lat": 39.4639,
+    "lng": -0.4628,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Salt",
+    "lat": 41.9761,
+    "lng": 2.7881,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Aranda de Duero",
+    "lat": 41.6833,
+    "lng": -3.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Totana",
+    "lat": 37.7711,
+    "lng": -1.5003,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Castro-Urdiales",
+    "lat": 43.3844,
+    "lng": -3.215,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Ronda",
+    "lat": 36.7372,
+    "lng": -5.1647,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Agüimes",
+    "lat": 27.8833,
+    "lng": -15.4333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Níjar",
+    "lat": 36.9667,
+    "lng": -2.2,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Amés",
+    "lat": 42.9,
+    "lng": -8.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Ingenio",
+    "lat": 27.9214,
+    "lng": -15.4325,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Sitges",
+    "lat": 41.237,
+    "lng": 1.823,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Manises",
+    "lat": 39.4833,
+    "lng": -0.45,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Pedro de Ribas",
+    "lat": 41.2597,
+    "lng": 1.7736,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Calafell",
+    "lat": 41.202,
+    "lng": 1.57,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Carballo",
+    "lat": 43.2167,
+    "lng": -8.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Alcázar de San Juan",
+    "lat": 39.4056,
+    "lng": -3.2056,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Navalcarnero",
+    "lat": 40.2847,
+    "lng": -4.0136,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Puerto de la Cruz",
+    "lat": 28.4167,
+    "lng": -16.5333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Coria del Río",
+    "lat": 37.2833,
+    "lng": -6.05,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Culleredo",
+    "lat": 43.2883,
+    "lng": -8.3894,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Arcos de la Frontera",
+    "lat": 36.75,
+    "lng": -5.8,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Salou",
+    "lat": 41.077,
+    "lng": 1.144,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Valdepeñas",
+    "lat": 38.7617,
+    "lng": -3.385,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Crevillente",
+    "lat": 38.2486,
+    "lng": -0.8089,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Illescas",
+    "lat": 40.1167,
+    "lng": -3.8333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Hellín",
+    "lat": 38.5167,
+    "lng": -1.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Vinaroz",
+    "lat": 40.4686,
+    "lng": 0.4736,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Catarroja",
+    "lat": 39.4028,
+    "lng": -0.4044,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Alacuás",
+    "lat": 39.4583,
+    "lng": -0.4628,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Mahón",
+    "lat": 39.8875,
+    "lng": 4.2611,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Durango",
+    "lat": 43.1689,
+    "lng": -2.63,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "San Andrés del Rabanedo",
+    "lat": 42.6167,
+    "lng": -5.6,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Puente-Genil",
+    "lat": 37.3833,
+    "lng": -4.7667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "La Oliva",
+    "lat": 28.6111,
+    "lng": -13.9278,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Benicarló",
+    "lat": 40.4167,
+    "lng": 0.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Rota",
+    "lat": 36.6167,
+    "lng": -6.35,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Carmona",
+    "lat": 37.4667,
+    "lng": -5.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Lepe",
+    "lat": 37.2542,
+    "lng": -7.2033,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Redondela",
+    "lat": 42.2833,
+    "lng": -8.6167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Premiá de Mar",
+    "lat": 41.4919,
+    "lng": 2.3619,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Cártama",
+    "lat": 36.7114,
+    "lng": -4.6306,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Vícar",
+    "lat": 36.8317,
+    "lng": -2.6431,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Candelaria",
+    "lat": 28.3547,
+    "lng": -16.3711,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "San Pedro del Pinatar",
+    "lat": 37.8167,
+    "lng": -0.75,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Camas",
+    "lat": 37.4,
+    "lng": -6.0333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Martorell",
+    "lat": 41.477,
+    "lng": 1.928,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Almazora",
+    "lat": 39.9403,
+    "lng": -0.0625,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Sueca",
+    "lat": 39.2,
+    "lng": -0.3114,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Vicente dels Horts",
+    "lat": 41.3953,
+    "lng": 2.0108,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Sestao",
+    "lat": 43.3108,
+    "lng": -3.0056,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Villaviciosa de Odón",
+    "lat": 40.3583,
+    "lng": -3.9033,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Seseña",
+    "lat": 40.1036,
+    "lng": -3.6981,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Algemesí",
+    "lat": 39.1897,
+    "lng": -0.4378,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Muchamiel",
+    "lat": 38.4136,
+    "lng": -0.4456,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Paiporta",
+    "lat": 39.4278,
+    "lng": -0.4183,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Lebrija",
+    "lat": 36.9194,
+    "lng": -6.0781,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alhaurín el Grande",
+    "lat": 36.6331,
+    "lng": -4.6831,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Bétera",
+    "lat": 39.5933,
+    "lng": -0.4628,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Arriaga",
+    "lat": 42.8667,
+    "lng": -2.68,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Almuñécar",
+    "lat": 36.7333,
+    "lng": -3.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Jumilla",
+    "lat": 38.4792,
+    "lng": -1.325,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Paracuellos de Jarama",
+    "lat": 40.55,
+    "lng": -3.5167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Morón de la Frontera",
+    "lat": 37.1222,
+    "lng": -5.4517,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Santa Eugenia",
+    "lat": 42.5667,
+    "lng": -8.9833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "San Andrés de la Barca",
+    "lat": 41.4478,
+    "lng": 1.9769,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Molíns de Rey",
+    "lat": 41.4139,
+    "lng": 2.0158,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Calpe",
+    "lat": 38.6444,
+    "lng": 0.0461,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Cangas",
+    "lat": 42.2642,
+    "lng": -8.7819,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Alboraya",
+    "lat": 39.5,
+    "lng": -0.3522,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Novelda",
+    "lat": 38.385,
+    "lng": -0.768,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Ciempozuelos",
+    "lat": 40.1592,
+    "lng": -3.6183,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Oliva",
+    "lat": 38.9194,
+    "lng": -0.1211,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Santa Perpetua de Moguda",
+    "lat": 41.5375,
+    "lng": 2.1819,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "San Juan de Alicante",
+    "lat": 38.4014,
+    "lng": -0.4367,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Onda",
+    "lat": 39.9625,
+    "lng": -0.2639,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Coín",
+    "lat": 36.6667,
+    "lng": -4.75,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Villanueva de la Serena",
+    "lat": 38.9667,
+    "lng": -5.8,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Adra",
+    "lat": 36.7478,
+    "lng": -3.0161,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tomares",
+    "lat": 37.3764,
+    "lng": -6.0458,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Armilla",
+    "lat": 37.15,
+    "lng": -3.6167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Torrelodones",
+    "lat": 40.5756,
+    "lng": -3.9292,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Villarrobledo",
+    "lat": 39.2667,
+    "lng": -2.6,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Liria",
+    "lat": 39.6258,
+    "lng": -0.5942,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Calahorra",
+    "lat": 42.3,
+    "lng": -1.9667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Valls",
+    "lat": 41.2883,
+    "lng": 1.2519,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Almonte",
+    "lat": 37.2667,
+    "lng": -6.5167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Gáldar",
+    "lat": 28.1439,
+    "lng": -15.6503,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Cambre",
+    "lat": 43.283,
+    "lng": -8.333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Galdácano",
+    "lat": 43.2306,
+    "lng": -2.8458,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Olesa de Montserrat",
+    "lat": 41.545,
+    "lng": 1.8944,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Erandio",
+    "lat": 43.3047,
+    "lng": -2.9731,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Los Barrios",
+    "lat": 36.1833,
+    "lng": -5.4833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Martos",
+    "lat": 37.7167,
+    "lng": -3.9667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Icod de los Vinos",
+    "lat": 28.35,
+    "lng": -16.7,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Almansa",
+    "lat": 38,
+    "lng": 52,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Mairena del Alcor",
+    "lat": 37.3667,
+    "lng": -5.7333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Ibi",
+    "lat": 38.6272,
+    "lng": -0.5753,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Cullera",
+    "lat": 39.1639,
+    "lng": -0.2517,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Marín",
+    "lat": 42.3933,
+    "lng": -8.7,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Conil de la Frontera",
+    "lat": 36.2667,
+    "lng": -6.0833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Altea",
+    "lat": 38.5986,
+    "lng": -0.0519,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Mejorada del Campo",
+    "lat": 40.3967,
+    "lng": -3.3858,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Pilar de la Horadada",
+    "lat": 37.8667,
+    "lng": -0.7833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Vilaseca de Solcina",
+    "lat": 41.1108,
+    "lng": 1.145,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Alhama de Murcia",
+    "lat": 37.8514,
+    "lng": -1.4264,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Moguer",
+    "lat": 37,
+    "lng": 16,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Teguise",
+    "lat": 29.05,
+    "lng": -13.5667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Zarautz",
+    "lat": 43.2833,
+    "lng": -2.1667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Puenteareas",
+    "lat": 42.1667,
+    "lng": -8.5,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "San Juan de Aznalfarache",
+    "lat": 37.3667,
+    "lng": -6.0167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Bormujos",
+    "lat": 37.3667,
+    "lng": -6.0667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "San Felíu de Guixols",
+    "lat": 41.7833,
+    "lng": 3.0333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Laguna de Duero",
+    "lat": 41.5833,
+    "lng": -4.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "El Palmar",
+    "lat": 37.9422,
+    "lng": -1.1614,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Villanueva de la Cañada",
+    "lat": 40.45,
+    "lng": -3.9833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Torre del Mar",
+    "lat": 36.75,
+    "lng": -4.0833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Barbate de Franco",
+    "lat": 36.1833,
+    "lng": -5.9167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Picasent",
+    "lat": 39.3611,
+    "lng": -0.46,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Guía de Isora",
+    "lat": 28.211,
+    "lng": -16.7784,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Esparraguera",
+    "lat": 41.5381,
+    "lng": 1.8692,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Aljaraque",
+    "lat": 37.2667,
+    "lng": -7.0167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Almoradí",
+    "lat": 38.1097,
+    "lng": -0.7894,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Las Torres de Cotillas",
+    "lat": 38.0264,
+    "lng": -1.2436,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Montilla",
+    "lat": 37.5833,
+    "lng": -4.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Maracena",
+    "lat": 37.2,
+    "lng": -3.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Nerja",
+    "lat": 36.7469,
+    "lng": -3.8789,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alfafar",
+    "lat": 39.4222,
+    "lng": -0.3906,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Moncada",
+    "lat": 39.5431,
+    "lng": -0.3928,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Aspe",
+    "lat": 38.3456,
+    "lng": -0.7689,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Priego de Córdoba",
+    "lat": 37.4333,
+    "lng": -4.1833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Güimar",
+    "lat": 28.315,
+    "lng": -16.41,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Amposta",
+    "lat": 40.7106,
+    "lng": 0.5808,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Isla-Cristina",
+    "lat": 37.1992,
+    "lng": -7.3214,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Ayamonte",
+    "lat": 37.2,
+    "lng": -7.4,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Pájara",
+    "lat": 28.3511,
+    "lng": -14.1075,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Torrox",
+    "lat": 36.75,
+    "lng": -3.95,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alcalá la Real",
+    "lat": 37.45,
+    "lng": -3.9167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Cartaya",
+    "lat": 37.2833,
+    "lng": -7.15,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Manlleu",
+    "lat": 42,
+    "lng": 2.2836,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Alcudia",
+    "lat": 39.8525,
+    "lng": 3.1192,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Carcagente",
+    "lat": 39.1222,
+    "lng": -0.4489,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Puzol",
+    "lat": 39.6167,
+    "lng": -0.3011,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Mogán",
+    "lat": 27.8667,
+    "lng": -15.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "San Juan de Vilasar",
+    "lat": 41.506,
+    "lng": 2.391,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "La Unión",
+    "lat": 37.6192,
+    "lng": -0.8756,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Palafrugell",
+    "lat": 41.9174,
+    "lng": 3.1631,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Archena",
+    "lat": 38.115,
+    "lng": -1.2992,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Sant Just Desvern",
+    "lat": 41.383,
+    "lng": 2.075,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Loja",
+    "lat": 37.1667,
+    "lng": -4.15,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Algete",
+    "lat": 40.5978,
+    "lng": -3.5003,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Requena",
+    "lat": 39.4861,
+    "lng": -1.1017,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Los Llanos de Aridane",
+    "lat": 28.65,
+    "lng": -17.9,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Huércal-Overa",
+    "lat": 37.3833,
+    "lng": -1.9333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Bañolas",
+    "lat": 42.1194,
+    "lng": 2.7664,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Baza",
+    "lat": 37.4833,
+    "lng": -2.7667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Palma del Río",
+    "lat": 37.7,
+    "lng": -5.2833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alza",
+    "lat": 43.3139,
+    "lng": -1.9347,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Atarfe",
+    "lat": 37.2229,
+    "lng": -3.6899,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Calella",
+    "lat": 41.6128,
+    "lng": 2.6575,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Rosas",
+    "lat": 42.2631,
+    "lng": 3.1831,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Hernani",
+    "lat": 43.2667,
+    "lng": -1.9667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Benicasim",
+    "lat": 40.0553,
+    "lng": 0.0642,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Lalín",
+    "lat": 42.65,
+    "lng": -8.1167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Silla",
+    "lat": 39.3611,
+    "lng": -0.4114,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Medina del Campo",
+    "lat": 41.3,
+    "lng": -4.9167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Cabra",
+    "lat": 37,
+    "lng": 28,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "San Martín de la Vega",
+    "lat": 40.2094,
+    "lng": -3.5722,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Chipiona",
+    "lat": 36.7333,
+    "lng": -6.4333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tolosa",
+    "lat": 43.1333,
+    "lng": -2.0833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Calatayud",
+    "lat": 41.35,
+    "lng": -1.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Humanes de Madrid",
+    "lat": 40.2539,
+    "lng": -3.8278,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Callosa de Segura",
+    "lat": 38.1225,
+    "lng": -0.8797,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Barañáin",
+    "lat": 42.8,
+    "lng": -1.6667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Navarre"
+  },
+  {
+    "city": "La Eliana",
+    "lat": 39.5661,
+    "lng": -0.5281,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Albolote",
+    "lat": 37.2306,
+    "lng": -3.6569,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Amorebieta",
+    "lat": 43.2192,
+    "lng": -2.7342,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Los Alcázares",
+    "lat": 37.7436,
+    "lng": -0.8497,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Vera",
+    "lat": 37.25,
+    "lng": -1.8667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "San Bartolomé",
+    "lat": 29.0016,
+    "lng": -13.6139,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "El Arahal",
+    "lat": 37.2667,
+    "lng": -5.55,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Marchena",
+    "lat": 37.3333,
+    "lng": -5.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Malgrat de Mar",
+    "lat": 41.65,
+    "lng": 2.75,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Moaña",
+    "lat": 42.2833,
+    "lng": -8.75,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "El Viso del Alcor",
+    "lat": 37.3833,
+    "lng": -5.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "La Corredoría",
+    "lat": 43.3853,
+    "lng": -5.8208,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Cardedeu",
+    "lat": 41.6406,
+    "lng": 2.3594,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Utebo",
+    "lat": 41.7167,
+    "lng": -1,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Boiro",
+    "lat": 42.65,
+    "lng": -8.9,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Felanitx",
+    "lat": 39.4669,
+    "lng": 3.1483,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "La Nucía",
+    "lat": 38.6172,
+    "lng": -0.1231,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Celoni",
+    "lat": 41.69,
+    "lng": 2.49,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "San Lorenzo de El Escorial",
+    "lat": 40.5936,
+    "lng": -4.1428,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Guadix",
+    "lat": 37.3006,
+    "lng": -3.135,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Fuente-Álamo de Murcia",
+    "lat": 37.7394,
+    "lng": -1.1881,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Tarifa",
+    "lat": 36.014,
+    "lng": -5.606,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Villaquilambre",
+    "lat": 42.6167,
+    "lng": -5.6,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Huércal de Almería",
+    "lat": 36.8833,
+    "lng": -2.4333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Santa Brígida",
+    "lat": 28.0338,
+    "lng": -15.4998,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Tárrega",
+    "lat": 41.6469,
+    "lng": 1.1392,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "El Astillero",
+    "lat": 43.4017,
+    "lng": -3.8194,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Baena",
+    "lat": 37.6167,
+    "lng": -4.3167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tordera",
+    "lat": 41.7008,
+    "lng": 2.72,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Caldas de Montbuy",
+    "lat": 41.6292,
+    "lng": 2.1694,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Monforte de Lemos",
+    "lat": 42.5164,
+    "lng": -7.5161,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Nigrán",
+    "lat": 42.1419,
+    "lng": -8.8056,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Lora del Río",
+    "lat": 37.65,
+    "lng": -5.5167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Yaiza",
+    "lat": 28.955,
+    "lng": -13.7667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Guardamar del Segura",
+    "lat": 38.0897,
+    "lng": -0.655,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Manilva",
+    "lat": 36.3833,
+    "lng": -5.25,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Munguía",
+    "lat": 43.3547,
+    "lng": -2.8472,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Torredembarra",
+    "lat": 41.15,
+    "lng": 1.4,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Sangenjo",
+    "lat": 42.4017,
+    "lng": -8.8067,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Lumbreras",
+    "lat": 37.5633,
+    "lng": -1.8072,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Manzanares",
+    "lat": 38.9964,
+    "lng": -3.3731,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Balaguer",
+    "lat": 41.79,
+    "lng": 0.805,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Monzón",
+    "lat": 41.91,
+    "lng": 0.19,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Daimiel",
+    "lat": 39.0833,
+    "lng": -3.6167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Tabernes de Valldigna",
+    "lat": 39.0722,
+    "lng": -0.2658,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Pollensa",
+    "lat": 39.8772,
+    "lng": 3.0164,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Mula",
+    "lat": 38.0419,
+    "lng": -1.4906,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Barbastro",
+    "lat": 42.0361,
+    "lng": 0.1264,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Piera",
+    "lat": 41.5222,
+    "lng": 1.7494,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Poyo",
+    "lat": 42.4333,
+    "lng": -8.6667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Villanueva del Pardillo",
+    "lat": 40.4833,
+    "lng": -3.9667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Osuna",
+    "lat": 37.2333,
+    "lng": -5.1,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Canovellas",
+    "lat": 41.6203,
+    "lng": 2.2847,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "La Garriga",
+    "lat": 41.6833,
+    "lng": 2.2833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Bailén",
+    "lat": 38.0833,
+    "lng": -3.7667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Benavente",
+    "lat": 42.0031,
+    "lng": -5.6742,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Chiva",
+    "lat": 39.4714,
+    "lng": -0.7197,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Cubellas",
+    "lat": 41,
+    "lng": 12,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Masamagrell",
+    "lat": 39.5703,
+    "lng": -0.33,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Rojales",
+    "lat": 38.0833,
+    "lng": -0.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Berga",
+    "lat": 42.1011,
+    "lng": 1.8439,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Castilleja de la Cuesta",
+    "lat": 37.3833,
+    "lng": -6.05,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Sada",
+    "lat": 43.35,
+    "lng": -8.25,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Ejea de los Caballeros",
+    "lat": 42.1292,
+    "lng": -1.1372,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Montornés del Vallés",
+    "lat": 41.5333,
+    "lng": 2.2667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Guadarrama",
+    "lat": 40.6728,
+    "lng": -4.0889,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Bermeo",
+    "lat": 43.42,
+    "lng": -2.7264,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Albal",
+    "lat": 39.3972,
+    "lng": -0.4156,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Guernica y Luno",
+    "lat": 43.3167,
+    "lng": -2.6667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Navalmoral de la Mata",
+    "lat": 39.8983,
+    "lng": -5.5403,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Pozoblanco",
+    "lat": 38.3833,
+    "lng": -4.85,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Zafra",
+    "lat": 38.4167,
+    "lng": -6.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Churriana de la Vega",
+    "lat": 37.15,
+    "lng": -3.65,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "La Algaba",
+    "lat": 37.45,
+    "lng": -6,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Arenys de Mar",
+    "lat": 41.5819,
+    "lng": 2.5503,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "El Escorial",
+    "lat": 40.5817,
+    "lng": -4.1258,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Espartinas",
+    "lat": 37.3833,
+    "lng": -6.1167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tuineje",
+    "lat": 28.325,
+    "lng": -14.0486,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Ubrique",
+    "lat": 36.6833,
+    "lng": -5.45,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Carlet",
+    "lat": 39.2264,
+    "lng": -0.5211,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Las Cabezas de San Juan",
+    "lat": 36.9817,
+    "lng": -5.9406,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Benetúser",
+    "lat": 39.425,
+    "lng": -0.3961,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Santomera",
+    "lat": 38.0617,
+    "lng": -1.0492,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Alcañiz",
+    "lat": 41.0511,
+    "lng": -0.1336,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Aguadulce",
+    "lat": 36.7642,
+    "lng": -2.6147,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Punta Umbría",
+    "lat": 37.1667,
+    "lng": -6.95,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Vallirana",
+    "lat": 41.3878,
+    "lng": 1.9322,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Villalbilla",
+    "lat": 40.4339,
+    "lng": -3.2989,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Miguelturra",
+    "lat": 38.9667,
+    "lng": -3.95,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Cunit",
+    "lat": 41.1983,
+    "lng": 1.6406,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Tarancón",
+    "lat": 40.0167,
+    "lng": -3,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Meco",
+    "lat": 40.5539,
+    "lng": -3.3261,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Corbera de Llobregat",
+    "lat": 41.4169,
+    "lng": 1.9314,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Baeza",
+    "lat": 37.9833,
+    "lng": -3.4667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Ermúa",
+    "lat": 43.1875,
+    "lng": -2.5008,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "La Roda",
+    "lat": 39.207,
+    "lng": -2.1604,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Santa Cruz de la Palma",
+    "lat": 28.6825,
+    "lng": -17.765,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Mollerusa",
+    "lat": 41.6319,
+    "lng": 0.8961,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Montijo",
+    "lat": 38.91,
+    "lng": -6.6175,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Fraga",
+    "lat": 41.52,
+    "lng": 0.35,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Santa Úrsula",
+    "lat": 28.425,
+    "lng": -16.4917,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Villaviciosa",
+    "lat": 43.4833,
+    "lng": -5.4333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Santafé",
+    "lat": 37.1894,
+    "lng": -3.7181,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Cuevas del Almanzora",
+    "lat": 37.3,
+    "lng": -1.8667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "La Solana",
+    "lat": 38.65,
+    "lng": -3.0667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Arnedo",
+    "lat": 42.2167,
+    "lng": -2.1,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Vieiro",
+    "lat": 43.6481,
+    "lng": -7.59,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Azpeitia",
+    "lat": 43.1819,
+    "lng": -2.2653,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Canet de Mar",
+    "lat": 41.5833,
+    "lng": 2.5833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Cuarte de Huerva",
+    "lat": 41.5833,
+    "lng": -0.9167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Gondomar",
+    "lat": 42.1111,
+    "lng": -8.7611,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Torelló",
+    "lat": 42.0495,
+    "lng": 2.265,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Ogíjares",
+    "lat": 37.1167,
+    "lng": -3.6,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alpedrete",
+    "lat": 40.6583,
+    "lng": -4.0322,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Sopelana",
+    "lat": 43.3814,
+    "lng": -2.9792,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "La Carolina",
+    "lat": 38.2667,
+    "lng": -3.6167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Santa Marta de Tormes",
+    "lat": 40.9494,
+    "lng": -5.6325,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Alginet",
+    "lat": 39.2625,
+    "lng": -0.4683,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Andoain",
+    "lat": 43.2167,
+    "lng": -2.0167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Cehegín",
+    "lat": 38.0925,
+    "lng": -1.7989,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Ocaña",
+    "lat": 39.9569,
+    "lng": -3.4967,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "La Carlota",
+    "lat": 37.6667,
+    "lng": -4.9333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Sanlúcar la Mayor",
+    "lat": 37.3831,
+    "lng": -6.2,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Bollullos par del Condado",
+    "lat": 37.3358,
+    "lng": -6.5364,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Pilas",
+    "lat": 37.3017,
+    "lng": -6.2986,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Torrijos",
+    "lat": 39.9833,
+    "lng": -4.2814,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Noya",
+    "lat": 42.7833,
+    "lng": -8.8833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Nules",
+    "lat": 39.8525,
+    "lng": -0.1506,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Beasain",
+    "lat": 43.0458,
+    "lng": -2.1894,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Torre del Campo",
+    "lat": 37.7667,
+    "lng": -3.8833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Llanera",
+    "lat": 43.4667,
+    "lng": -5.9333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Moralzarzal",
+    "lat": 40.675,
+    "lng": -3.9694,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Jaca",
+    "lat": 42.55,
+    "lng": -0.55,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Santa Cruz de Bezana",
+    "lat": 43.4442,
+    "lng": -3.9031,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Antigua",
+    "lat": 28.4186,
+    "lng": -14.0111,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Verín",
+    "lat": 41.9408,
+    "lng": -7.4358,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Villalba",
+    "lat": 43.3,
+    "lng": -7.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Tomiño",
+    "lat": 41.9833,
+    "lng": -8.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "San Agustín de Guadalix",
+    "lat": 40.6781,
+    "lng": -3.615,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Santa Margarita",
+    "lat": 39.7033,
+    "lng": 3.1036,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Cambados",
+    "lat": 42.5,
+    "lng": -8.8,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Sóller",
+    "lat": 39.7675,
+    "lng": 2.714,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Santa Coloma de Farnés",
+    "lat": 41.8647,
+    "lng": 2.6642,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Llanes",
+    "lat": 43.4214,
+    "lng": -4.7564,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Gines",
+    "lat": 37.3875,
+    "lng": -6.0781,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Sarria",
+    "lat": 42.7833,
+    "lng": -7.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Valdemorillo",
+    "lat": 40.5017,
+    "lng": -4.0667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Canals",
+    "lat": 38.9611,
+    "lng": -0.585,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Godella",
+    "lat": 39.52,
+    "lng": -0.4114,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Albatera",
+    "lat": 38.1786,
+    "lng": -0.8681,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Guillena",
+    "lat": 37.5333,
+    "lng": -6.05,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Torredonjimeno",
+    "lat": 37.7667,
+    "lng": -3.95,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Betanzos",
+    "lat": 43.2792,
+    "lng": -8.2106,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Muriedas",
+    "lat": 43.4303,
+    "lng": -3.8603,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Aguilar",
+    "lat": 37.5167,
+    "lng": -4.65,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Gibraleón",
+    "lat": 37.3753,
+    "lng": -6.9694,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alovera",
+    "lat": 40.5967,
+    "lng": -3.2481,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "La Llagosta",
+    "lat": 41.5156,
+    "lng": 2.1928,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Abrera",
+    "lat": 41.5167,
+    "lng": 1.9,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Abarán",
+    "lat": 38.2031,
+    "lng": -1.4003,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Castellbisbal",
+    "lat": 41.476,
+    "lng": 1.983,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Berja",
+    "lat": 36.8453,
+    "lng": -2.9469,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Campo de Criptana",
+    "lat": 39.4,
+    "lng": -3.1167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Vejer de la Frontera",
+    "lat": 36.25,
+    "lng": -5.9667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Sant Sadurní d’Anoia",
+    "lat": 41.4261,
+    "lng": 1.785,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Santañy",
+    "lat": 39.3542,
+    "lng": 3.1283,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Brenes",
+    "lat": 37.55,
+    "lng": -5.8667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Teror",
+    "lat": 28.0589,
+    "lng": -15.5475,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Capdepera",
+    "lat": 39.7,
+    "lng": 3.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Argentona",
+    "lat": 41.55,
+    "lng": 2.4,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Ceuti",
+    "lat": 38.0789,
+    "lng": -1.2722,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Teulada",
+    "lat": 38.7292,
+    "lng": 0.1019,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Velilla de San Antonio",
+    "lat": 40.3667,
+    "lng": -3.4833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Monóvar",
+    "lat": 38.4369,
+    "lng": -0.8381,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Vilanova del Camí",
+    "lat": 41.5667,
+    "lng": 1.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Palos de la Frontera",
+    "lat": 37.2283,
+    "lng": -6.8944,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Salobreña",
+    "lat": 36.7467,
+    "lng": -3.5869,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Mongat",
+    "lat": 41.469,
+    "lng": 2.2805,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Valverde del Camino",
+    "lat": 37.5667,
+    "lng": -6.75,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Fene",
+    "lat": 43.4667,
+    "lng": -8.1667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Torroella de Montgrí",
+    "lat": 42.0439,
+    "lng": 3.1286,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Albox",
+    "lat": 37.3833,
+    "lng": -2.1333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Estepa",
+    "lat": 37.2917,
+    "lng": -4.8792,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Bayona",
+    "lat": 42.1178,
+    "lng": -8.8506,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Santiago del Teide",
+    "lat": 28.2972,
+    "lng": -16.8139,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Villafranca de los Barros",
+    "lat": 38.5667,
+    "lng": -6.3333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Benaguacil",
+    "lat": 39.5933,
+    "lng": -0.5864,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Benisa",
+    "lat": 38.715,
+    "lng": 0.05,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Huétor Vega",
+    "lat": 37.15,
+    "lng": -3.5667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Pola de Laviana",
+    "lat": 43.2358,
+    "lng": -5.5563,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Béjar",
+    "lat": 40.3833,
+    "lng": -5.7667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Son Servera",
+    "lat": 39.6208,
+    "lng": 3.36,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Acalá del Río",
+    "lat": 37.5167,
+    "lng": -5.9667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Villamartín",
+    "lat": 36.8667,
+    "lng": -5.65,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Campos del Puerto",
+    "lat": 39.4306,
+    "lng": 3.0194,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Castelló de Ampurias",
+    "lat": 42.2583,
+    "lng": 3.075,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Socuéllamos",
+    "lat": 39.2933,
+    "lng": -2.7942,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Benifayó",
+    "lat": 39.2847,
+    "lng": -0.4281,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Coria",
+    "lat": 39.9819,
+    "lng": -6.5372,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Bolaños de Calatrava",
+    "lat": 38.8831,
+    "lng": -3.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Andraitx",
+    "lat": 39.5833,
+    "lng": 2.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Fuensalida",
+    "lat": 40.05,
+    "lng": -4.2,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Haro",
+    "lat": 42.5833,
+    "lng": -2.85,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Arrigorriaga",
+    "lat": 43.2078,
+    "lng": -2.8861,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "San Andrés de Llevaneras",
+    "lat": 41.5733,
+    "lng": 2.4828,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Pulpí",
+    "lat": 37.4019,
+    "lng": -1.7508,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Picaña",
+    "lat": 39.4361,
+    "lng": -0.435,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "La Puebla del Río",
+    "lat": 37.2667,
+    "lng": -6.05,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Ciudad-Rodrigo",
+    "lat": 40.5969,
+    "lng": -6.5392,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Bueu",
+    "lat": 42.3167,
+    "lng": -8.7833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Pallejá",
+    "lat": 41.4242,
+    "lng": 1.9978,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Bullas",
+    "lat": 38.0497,
+    "lng": -1.6706,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Oropesa",
+    "lat": 40.0922,
+    "lng": 0.1339,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Medina Sidonia",
+    "lat": 36.4667,
+    "lng": -5.9167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Olivenza",
+    "lat": 38.6858,
+    "lng": -7.1008,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Utiel",
+    "lat": 39.5672,
+    "lng": -1.2067,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Azcoitia",
+    "lat": 43.1792,
+    "lng": -2.3106,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Peligros",
+    "lat": 37.2333,
+    "lng": -3.6333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Lardero",
+    "lat": 42.4333,
+    "lng": -2.4667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Castalla",
+    "lat": 38.5967,
+    "lng": -0.6708,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Elgóibar",
+    "lat": 43.2142,
+    "lng": -2.4169,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Oñate",
+    "lat": 43.0333,
+    "lng": -2.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Beniel",
+    "lat": 38.0464,
+    "lng": -1.0014,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Cocentaina",
+    "lat": 38.745,
+    "lng": -0.4406,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Cangas de Narcea",
+    "lat": 43.1714,
+    "lng": -6.5389,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Tegueste",
+    "lat": 28.5167,
+    "lng": -16.3333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Mancha Real",
+    "lat": 37.7864,
+    "lng": -3.6125,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Jódar",
+    "lat": 37.8333,
+    "lng": -3.35,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Sonseca",
+    "lat": 39.7,
+    "lng": -3.95,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Bollullos de la Mitación",
+    "lat": 37.3333,
+    "lng": -6.1333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Beniaján",
+    "lat": 37.9833,
+    "lng": -1.0667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Berriozar",
+    "lat": 42.8361,
+    "lng": -1.6714,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Navarre"
+  },
+  {
+    "city": "Fortuna",
+    "lat": 38.1789,
+    "lng": -1.1233,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Barbadanes",
+    "lat": 42.3003,
+    "lng": -7.9064,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Quintanar de la Orden",
+    "lat": 39.5906,
+    "lng": -3.0428,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Bargas",
+    "lat": 39.94,
+    "lng": -4.0194,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Villamarchante",
+    "lat": 39.5689,
+    "lng": -0.6206,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Sant Joan de Vilatorrada",
+    "lat": 41.75,
+    "lng": 1.8,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Meliana",
+    "lat": 39.5272,
+    "lng": -0.3492,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Cabanillas del Campo",
+    "lat": 40.6383,
+    "lng": -3.2353,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Alberique",
+    "lat": 39.1167,
+    "lng": -0.5211,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Cassá de la Selva",
+    "lat": 41.8892,
+    "lng": 2.8772,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Santoña",
+    "lat": 43.4414,
+    "lng": -3.4575,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Sedaví",
+    "lat": 39.425,
+    "lng": -0.385,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Brunete",
+    "lat": 40.4,
+    "lng": -3.9936,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Los Corrales de Buelna",
+    "lat": 43.2617,
+    "lng": -4.0653,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Yuncos",
+    "lat": 40.0833,
+    "lng": -3.8667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "La Puebla de Cazalla",
+    "lat": 37.2222,
+    "lng": -5.3125,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tafalla",
+    "lat": 42.5277,
+    "lng": -1.6745,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Navarre"
+  },
+  {
+    "city": "Laredo",
+    "lat": 43.4144,
+    "lng": -3.41,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Rianxo",
+    "lat": 42.65,
+    "lng": -8.8167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Cantillana",
+    "lat": 37.6,
+    "lng": -5.8167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "La Palma del Condado",
+    "lat": 37.3842,
+    "lng": -6.5517,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Huétor-Tájar",
+    "lat": 37.1947,
+    "lng": -4.0464,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Daganzo de Arriba",
+    "lat": 40.5433,
+    "lng": -3.4572,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Garrucha",
+    "lat": 37.1842,
+    "lng": -1.8214,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Alcora",
+    "lat": 40.0667,
+    "lng": -0.2,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Tarazona de Aragón",
+    "lat": 41.9044,
+    "lng": -1.7242,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Santa Margarita de Mombúy",
+    "lat": 41.5756,
+    "lng": 1.6092,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Griñón",
+    "lat": 40.2167,
+    "lng": -3.85,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Gelves",
+    "lat": 37.3333,
+    "lng": -6.0167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Salvatierra de Miño",
+    "lat": 42.0833,
+    "lng": -8.5,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Caspe",
+    "lat": 41.2333,
+    "lng": -0.0333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "El Álamo",
+    "lat": 40.2306,
+    "lng": -3.9944,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Luanco",
+    "lat": 43.61,
+    "lng": -5.79,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Alhendín",
+    "lat": 37.1167,
+    "lng": -3.65,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Masanasa",
+    "lat": 39.4083,
+    "lng": -0.3989,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Amurrio",
+    "lat": 43.0528,
+    "lng": -3.0014,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Villacarrillo",
+    "lat": 38.1,
+    "lng": -3.0833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Astorga",
+    "lat": 42.4589,
+    "lng": -6.0633,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Peñarroya-Pueblonuevo",
+    "lat": 38.3,
+    "lng": -5.2667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Calasparra",
+    "lat": 38.2306,
+    "lng": -1.7,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Pola de Lena",
+    "lat": 43.1583,
+    "lng": -5.8292,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Zumaia",
+    "lat": 43.2972,
+    "lng": -2.2569,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Caudete",
+    "lat": 38.7044,
+    "lng": -0.9881,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Alcaudete",
+    "lat": 37.5833,
+    "lng": -4.1,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Villanueva de Arosa",
+    "lat": 42.5628,
+    "lng": -8.8278,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Alella",
+    "lat": 41.495,
+    "lng": 2.296,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Alguazas",
+    "lat": 38.0514,
+    "lng": -1.2414,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Foz",
+    "lat": 43.5694,
+    "lng": -7.2583,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Pizarra",
+    "lat": 36.7667,
+    "lng": -4.7,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Sax",
+    "lat": 38.5394,
+    "lng": -0.8161,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Canteras",
+    "lat": 37.6122,
+    "lng": -1.0438,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "El Espinar",
+    "lat": 40.7186,
+    "lng": -4.2478,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "San Vicente de Castellet",
+    "lat": 41.6678,
+    "lng": 1.8633,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Binéfar",
+    "lat": 41.85,
+    "lng": 0.3,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Madridejos",
+    "lat": 39.4667,
+    "lng": -3.5333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "El Molar",
+    "lat": 40.7336,
+    "lng": -3.5814,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Alayor",
+    "lat": 39.9339,
+    "lng": 4.1403,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Masquefa",
+    "lat": 41.5036,
+    "lng": 1.8136,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "La Bañeza",
+    "lat": 42.2975,
+    "lng": -5.9017,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Alcarraz",
+    "lat": 41.5661,
+    "lng": 0.5261,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Cabañaquinta",
+    "lat": 43.1,
+    "lng": -5.5833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Mengibar",
+    "lat": 37.9683,
+    "lng": -3.8089,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Santa María de Palautordera",
+    "lat": 41.6953,
+    "lng": 2.4458,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Morayra",
+    "lat": 38.688,
+    "lng": 0.1345,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": ""
+  },
+  {
+    "city": "Ribadeo",
+    "lat": 43.5336,
+    "lng": -7.0403,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Torrejón de la Calzada",
+    "lat": 40.2,
+    "lng": -3.8,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Consuegra",
+    "lat": 39.4619,
+    "lng": -3.6064,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Mora",
+    "lat": 39.684,
+    "lng": -3.777,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Fuente Palmera",
+    "lat": 37.7032,
+    "lng": -5.1041,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "La Escala",
+    "lat": 42.114,
+    "lng": 3.139,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Alfaro",
+    "lat": 42.1783,
+    "lng": -1.7492,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Matadepera",
+    "lat": 41.6036,
+    "lng": 2.0244,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "San Juan del Puerto",
+    "lat": 37.3167,
+    "lng": -6.8333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Valsequillo de Gran Canaria",
+    "lat": 28,
+    "lng": -15.4667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Buñol",
+    "lat": 39.4194,
+    "lng": -0.7906,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Rute",
+    "lat": 37.3167,
+    "lng": -4.3667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Rafelbuñol",
+    "lat": 39.5922,
+    "lng": -0.3342,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Pinos Puente",
+    "lat": 37.25,
+    "lng": -3.75,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Grado",
+    "lat": 43.3881,
+    "lng": -6.0736,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Zumárraga",
+    "lat": 43.0831,
+    "lng": -2.3167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Sevilla La Nueva",
+    "lat": 40.3475,
+    "lng": -4.0286,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Monserrat",
+    "lat": 39.3575,
+    "lng": -0.6031,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Sangonera la Verde",
+    "lat": 37.9333,
+    "lng": -1.2,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Murcia"
+  },
+  {
+    "city": "Cervelló",
+    "lat": 41.3978,
+    "lng": 1.9578,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Segorbe",
+    "lat": 39.85,
+    "lng": -0.4833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Fernán-Núñez",
+    "lat": 37.6667,
+    "lng": -4.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tabernes Blanques",
+    "lat": 39.5083,
+    "lng": -0.3656,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Corró de Vall",
+    "lat": 41.6278,
+    "lng": 2.2972,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Colmenarejo",
+    "lat": 40.5608,
+    "lng": -4.0169,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Villarrubia de los Ojos",
+    "lat": 39.2167,
+    "lng": -3.6,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Caldas de Reyes",
+    "lat": 42.6028,
+    "lng": -8.6383,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Sabiñánigo",
+    "lat": 42.5144,
+    "lng": -0.3744,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Maliaño",
+    "lat": 43.4186,
+    "lng": -3.835,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "San Sebastián de la Gomera",
+    "lat": 28.0922,
+    "lng": -17.11,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Senmanat",
+    "lat": 41.6092,
+    "lng": 2.1369,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Burela de Cabo",
+    "lat": 43.65,
+    "lng": -7.4,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "Padul",
+    "lat": 37.0244,
+    "lng": -3.6267,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Piedras Blancas",
+    "lat": 43.56,
+    "lng": -5.976,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Cervera",
+    "lat": 41.6656,
+    "lng": 1.2714,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Cuéllar",
+    "lat": 41.4009,
+    "lng": -4.3136,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Llagostera",
+    "lat": 41.8292,
+    "lng": 2.8933,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Olivares",
+    "lat": 37.4167,
+    "lng": -6.15,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Solsona",
+    "lat": 41.9978,
+    "lng": 1.5208,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Palamós",
+    "lat": 41.85,
+    "lng": 3.1292,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Arenys de Munt",
+    "lat": 41.61,
+    "lng": 2.54,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Villacañas",
+    "lat": 39.6333,
+    "lng": -3.3333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Catral",
+    "lat": 38.1594,
+    "lng": -0.805,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Umbrete",
+    "lat": 37.3667,
+    "lng": -6.15,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tocina",
+    "lat": 37.6,
+    "lng": -5.7333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Ripoll",
+    "lat": 42.2006,
+    "lng": 2.1928,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Puig",
+    "lat": 39.5896,
+    "lng": -0.3031,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Santa María de Cayón",
+    "lat": 43.3114,
+    "lng": -3.8525,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Miajadas",
+    "lat": 39.15,
+    "lng": -6.0667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Finestrat",
+    "lat": 38.5669,
+    "lng": -0.2125,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Muro del Alcoy",
+    "lat": 38.7797,
+    "lng": -0.4361,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "San Lorenzo de Descardazar",
+    "lat": 39.6097,
+    "lng": 3.2839,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Santa Comba",
+    "lat": 43.0383,
+    "lng": -8.8142,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "La Victoria de Acentejo",
+    "lat": 28.4333,
+    "lng": -16.4667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Tiana",
+    "lat": 41.4831,
+    "lng": 2.2697,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Binisalem",
+    "lat": 39.6886,
+    "lng": 2.8422,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Balearic Islands"
+  },
+  {
+    "city": "Cistérniga",
+    "lat": 41.6167,
+    "lng": -4.6833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Sauzal",
+    "lat": 28.4778,
+    "lng": -16.4361,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Palomares del Río",
+    "lat": 37.3167,
+    "lng": -6.05,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "San Fructuoso de Bagés",
+    "lat": 41.752,
+    "lng": 1.8745,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Manzanares el Real",
+    "lat": 40.7272,
+    "lng": -3.8611,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "San Fausto de Campcentellas",
+    "lat": 41.5061,
+    "lng": 2.24,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Villamediana de Iregua",
+    "lat": 42.4333,
+    "lng": -2.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "La Rioja"
+  },
+  {
+    "city": "Loeches",
+    "lat": 40.3833,
+    "lng": -3.4,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Jerez de los Caballeros",
+    "lat": 38.3203,
+    "lng": -6.7714,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "La Matanza de Acentejo",
+    "lat": 28.4528,
+    "lng": -16.4556,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Arico el Nuevo",
+    "lat": 28.1667,
+    "lng": -16.4667,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Canary Islands"
+  },
+  {
+    "city": "Tineo",
+    "lat": 43.3333,
+    "lng": -6.4167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Asturias"
+  },
+  {
+    "city": "Suances",
+    "lat": 43.4333,
+    "lng": -4.05,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Benahavís",
+    "lat": 36.519,
+    "lng": -5.0454,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Almusafes",
+    "lat": 39.2903,
+    "lng": -0.4147,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Montoro",
+    "lat": 38.0167,
+    "lng": -4.3833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Cheste",
+    "lat": 39.4797,
+    "lng": -0.6844,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Monforte del Cid",
+    "lat": 38.3833,
+    "lng": -0.7167,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "Almagro",
+    "lat": 38.8878,
+    "lng": -3.7122,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-La Mancha"
+  },
+  {
+    "city": "Montmeló",
+    "lat": 41.5547,
+    "lng": 2.25,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Silleda",
+    "lat": 42.7,
+    "lng": -8.2333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Galicia"
+  },
+  {
+    "city": "San Martín de Valdeiglesias",
+    "lat": 40.364,
+    "lng": -4.401,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Hoyo de Manzanares",
+    "lat": 40.6333,
+    "lng": -3.8833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Madrid"
+  },
+  {
+    "city": "Playa de Aro",
+    "lat": 41.8176,
+    "lng": 3.0683,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Corella",
+    "lat": 42.1147,
+    "lng": -1.7867,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Navarre"
+  },
+  {
+    "city": "Pedreguer",
+    "lat": 38.7933,
+    "lng": 0.0342,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Valencia"
+  },
+  {
+    "city": "La Mujer",
+    "lat": 36.7522,
+    "lng": -2.6839,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Tudela de Duero",
+    "lat": 41.5842,
+    "lng": -4.58,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Tordesillas",
+    "lat": 41.5,
+    "lng": -5,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Castille-Leon"
+  },
+  {
+    "city": "Zuera",
+    "lat": 41.8667,
+    "lng": -0.7833,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Aragon"
+  },
+  {
+    "city": "Ortuella",
+    "lat": 43.3103,
+    "lng": -3.0569,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Basque Country"
+  },
+  {
+    "city": "Santiponce",
+    "lat": 37.4353,
+    "lng": -6.0433,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "Trujillo",
+    "lat": 39.4653,
+    "lng": -5.8789,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Extremadura"
+  },
+  {
+    "city": "Monachil",
+    "lat": 37.1319,
+    "lng": -3.5389,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Andalusia"
+  },
+  {
+    "city": "San Juan de Palamós",
+    "lat": 41.8565,
+    "lng": 3.1294,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Reinosa",
+    "lat": 43.0019,
+    "lng": -4.1378,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Polinyá",
+    "lat": 41.558,
+    "lng": 2.158,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Colindres",
+    "lat": 43.3967,
+    "lng": -3.4483,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Cantabria"
+  },
+  {
+    "city": "Vidreras",
+    "lat": 41.7903,
+    "lng": 2.775,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Tona",
+    "lat": 41.85,
+    "lng": 2.2333,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  },
+  {
+    "city": "Caldas de Malavella",
+    "lat": 41.8394,
+    "lng": 2.8106,
+    "country": "Spain",
+    "iso2": "ES",
+    "name": "Catalonia"
+  }
+]

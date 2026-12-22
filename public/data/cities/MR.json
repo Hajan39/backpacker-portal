@@ -1,0 +1,194 @@
+[
+  {
+    "city": "Nouakchott",
+    "lat": 18.0858,
+    "lng": -15.9785,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Nouakchott Ouest"
+  },
+  {
+    "city": "Arafat",
+    "lat": 18.0583,
+    "lng": -15.9621,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Nouakchott Sud"
+  },
+  {
+    "city": "Dar Naim",
+    "lat": 18.0973,
+    "lng": -15.9327,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Nouakchott Nord"
+  },
+  {
+    "city": "Nouadhibou",
+    "lat": 20.9333,
+    "lng": -17.0333,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Dakhlet Nouadhibou"
+  },
+  {
+    "city": "Kiffa",
+    "lat": 16.6164,
+    "lng": -11.4044,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Assaba"
+  },
+  {
+    "city": "Zouerate",
+    "lat": 22.7333,
+    "lng": -12.4667,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Tiris Zemmour"
+  },
+  {
+    "city": "Rosso",
+    "lat": 16.5128,
+    "lng": -15.805,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Trarza"
+  },
+  {
+    "city": "Kaédi",
+    "lat": 16.1503,
+    "lng": -13.5037,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Gorgol"
+  },
+  {
+    "city": "Ksar",
+    "lat": 18.0995,
+    "lng": -15.9574,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Nouakchott Ouest"
+  },
+  {
+    "city": "Sélibaby",
+    "lat": 15.167,
+    "lng": -12.1833,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Guidimaka"
+  },
+  {
+    "city": "Aioun",
+    "lat": 16.6614,
+    "lng": -9.615,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Hodh el Gharbi"
+  },
+  {
+    "city": "Atar",
+    "lat": 20.5167,
+    "lng": -13.05,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Adrar"
+  },
+  {
+    "city": "Guérou",
+    "lat": 16.8177,
+    "lng": -11.8359,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Assaba"
+  },
+  {
+    "city": "Néma",
+    "lat": 16.6171,
+    "lng": -7.25,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Hodh ech Chargui"
+  },
+  {
+    "city": "Timbedgha",
+    "lat": 16.2447,
+    "lng": -8.1675,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Hodh ech Chargui"
+  },
+  {
+    "city": "Tidjikja",
+    "lat": 18.55,
+    "lng": -11.4166,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Tagant"
+  },
+  {
+    "city": "Aleg",
+    "lat": 17.058,
+    "lng": -13.909,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Brakna"
+  },
+  {
+    "city": "Boutilimit",
+    "lat": 17.5504,
+    "lng": -14.7,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Trarza"
+  },
+  {
+    "city": "Fdérik",
+    "lat": 22.6783,
+    "lng": -12.7114,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Tiris Zemmour"
+  },
+  {
+    "city": "Akjoujt",
+    "lat": 19.747,
+    "lng": -14.391,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Inchiri"
+  },
+  {
+    "city": "Bogué",
+    "lat": 16.5904,
+    "lng": -14.27,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Brakna"
+  },
+  {
+    "city": "Bîr Mogreïn",
+    "lat": 25.2167,
+    "lng": -11.6167,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Tiris Zemmour"
+  },
+  {
+    "city": "Chegga",
+    "lat": 25.3719,
+    "lng": -5.7867,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Tiris Zemmour"
+  },
+  {
+    "city": "Tevragh Zeina",
+    "lat": 18.0989,
+    "lng": -15.9885,
+    "country": "Mauritania",
+    "iso2": "MR",
+    "name": "Nouakchott Ouest"
+  }
+]

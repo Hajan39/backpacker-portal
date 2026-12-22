@@ -1,0 +1,586 @@
+[
+  {
+    "city": "Mogadishu",
+    "lat": 2.0392,
+    "lng": 45.3419,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Banaadir"
+  },
+  {
+    "city": "Hargeysa",
+    "lat": 9.56,
+    "lng": 44.065,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Woqooyi Galbeed"
+  },
+  {
+    "city": "Baidoa",
+    "lat": 3.1167,
+    "lng": 43.65,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bay"
+  },
+  {
+    "city": "Baardheere",
+    "lat": 2.3447,
+    "lng": 42.2764,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Gedo"
+  },
+  {
+    "city": "Gaalkacyo",
+    "lat": 6.7697,
+    "lng": 47.4308,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Mudug"
+  },
+  {
+    "city": "Boosaaso",
+    "lat": 11.28,
+    "lng": 49.18,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Cadaado",
+    "lat": 6.1393,
+    "lng": 46.6241,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Galguduud"
+  },
+  {
+    "city": "Garoowe",
+    "lat": 8.4,
+    "lng": 48.4833,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Nugaal"
+  },
+  {
+    "city": "Berbera",
+    "lat": 10.4396,
+    "lng": 45.0143,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Woqooyi Galbeed"
+  },
+  {
+    "city": "Burco",
+    "lat": 9.5221,
+    "lng": 45.5336,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Togdheer"
+  },
+  {
+    "city": "Ceel Baraf",
+    "lat": 3.2072,
+    "lng": 45.7593,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Dhexe"
+  },
+  {
+    "city": "Qardho",
+    "lat": 9.5004,
+    "lng": 49.166,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Buurhakaba",
+    "lat": 2.7837,
+    "lng": 44.0833,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bay"
+  },
+  {
+    "city": "Marka",
+    "lat": 1.7156,
+    "lng": 44.7703,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Hoose"
+  },
+  {
+    "city": "Kismaayo",
+    "lat": -0.3603,
+    "lng": 42.5489,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Jubbada Hoose"
+  },
+  {
+    "city": "Luuq",
+    "lat": 3.8005,
+    "lng": 42.55,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Gedo"
+  },
+  {
+    "city": "Jamaame",
+    "lat": 0.0722,
+    "lng": 42.7506,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Jubbada Hoose"
+  },
+  {
+    "city": "Jilib",
+    "lat": 0.4883,
+    "lng": 42.7853,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Jubbada Dhexe"
+  },
+  {
+    "city": "Aw Dheegle",
+    "lat": 1.9775,
+    "lng": 44.8325,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Hoose"
+  },
+  {
+    "city": "Bu’aale",
+    "lat": 1.0833,
+    "lng": 42.5833,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Jubbada Dhexe"
+  },
+  {
+    "city": "Jawhar",
+    "lat": 2.7833,
+    "lng": 45.5,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Dhexe"
+  },
+  {
+    "city": "Afmadow",
+    "lat": 0.5127,
+    "lng": 42.0796,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Jubbada Hoose"
+  },
+  {
+    "city": "Barwaaqo",
+    "lat": 3.4832,
+    "lng": 42.1868,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Gedo"
+  },
+  {
+    "city": "Caracase",
+    "lat": 3.7532,
+    "lng": 42.5441,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Gedo"
+  },
+  {
+    "city": "Xuddur",
+    "lat": 4.12,
+    "lng": 43.8878,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bakool"
+  },
+  {
+    "city": "Ufeyn",
+    "lat": 10.6524,
+    "lng": 49.7537,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Afgooye",
+    "lat": 2.1381,
+    "lng": 45.1212,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Hoose"
+  },
+  {
+    "city": "Wisil",
+    "lat": 5.4281,
+    "lng": 48.1201,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Mudug"
+  },
+  {
+    "city": "Badhan",
+    "lat": 10.7142,
+    "lng": 48.3359,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Sanaag"
+  },
+  {
+    "city": "Xarardheere",
+    "lat": 4.6544,
+    "lng": 47.8575,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Mudug"
+  },
+  {
+    "city": "Beledweyne",
+    "lat": 4.736,
+    "lng": 45.204,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Hiiraan"
+  },
+  {
+    "city": "Qoryooley",
+    "lat": 1.7878,
+    "lng": 44.53,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Hoose"
+  },
+  {
+    "city": "Qoorlugud",
+    "lat": 8.5533,
+    "lng": 46.2256,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Togdheer"
+  },
+  {
+    "city": "Buqda Caqable",
+    "lat": 4.0601,
+    "lng": 45.2577,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Hiiraan"
+  },
+  {
+    "city": "Oodweyne",
+    "lat": 9.4092,
+    "lng": 45.064,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Togdheer"
+  },
+  {
+    "city": "Bura",
+    "lat": 3.1722,
+    "lng": 42.1411,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Gedo"
+  },
+  {
+    "city": "Bilis Qooqaani",
+    "lat": 0.2837,
+    "lng": 41.7141,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Jubbada Hoose"
+  },
+  {
+    "city": "Bacaadweyn",
+    "lat": 7.1919,
+    "lng": 47.5261,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Mudug"
+  },
+  {
+    "city": "Godinlabe",
+    "lat": 5.8794,
+    "lng": 46.6308,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Galguduud"
+  },
+  {
+    "city": "Ceel Dheere",
+    "lat": 5.3686,
+    "lng": 46.1913,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Galguduud"
+  },
+  {
+    "city": "Busaar",
+    "lat": 2.6778,
+    "lng": 41.3253,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Gedo"
+  },
+  {
+    "city": "Garbahaarrey",
+    "lat": 3.35,
+    "lng": 42.2667,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Gedo"
+  },
+  {
+    "city": "Baraawe",
+    "lat": 1.1133,
+    "lng": 44.0303,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Hoose"
+  },
+  {
+    "city": "Uar Esgudud",
+    "lat": 1.2667,
+    "lng": 41.3833,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Gedo"
+  },
+  {
+    "city": "Wanlaweyn",
+    "lat": 2.6185,
+    "lng": 44.8938,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Hoose"
+  },
+  {
+    "city": "Baxdo",
+    "lat": 5.789,
+    "lng": 47.2266,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Galguduud"
+  },
+  {
+    "city": "Eyl",
+    "lat": 7.9667,
+    "lng": 49.85,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Nugaal"
+  },
+  {
+    "city": "Dan Gorayo",
+    "lat": 8.7269,
+    "lng": 49.3416,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Diinsoor",
+    "lat": 2.4085,
+    "lng": 42.9771,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bay"
+  },
+  {
+    "city": "Qandala",
+    "lat": 11.4667,
+    "lng": 49.8667,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Saylac",
+    "lat": 11.3539,
+    "lng": 43.4731,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Awdal"
+  },
+  {
+    "city": "Bandar Murcaayo",
+    "lat": 11.6833,
+    "lng": 50.45,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Yufle",
+    "lat": 10.3758,
+    "lng": 47.1964,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Sanaag"
+  },
+  {
+    "city": "Bandarbeyla",
+    "lat": 9.4833,
+    "lng": 50.8167,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Xaafuun",
+    "lat": 10.4167,
+    "lng": 51.2667,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Buqkoosaar",
+    "lat": 4.5109,
+    "lng": 44.8165,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Hiiraan"
+  },
+  {
+    "city": "Jalalaqsi",
+    "lat": 3.3766,
+    "lng": 45.5996,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Hiiraan"
+  },
+  {
+    "city": "Hobyo",
+    "lat": 5.3505,
+    "lng": 48.5268,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Mudug"
+  },
+  {
+    "city": "Cadale",
+    "lat": 2.7603,
+    "lng": 46.3222,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Shabeellaha Dhexe"
+  },
+  {
+    "city": "Buuhoodle",
+    "lat": 8.2547,
+    "lng": 46.3283,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Togdheer"
+  },
+  {
+    "city": "Buraan",
+    "lat": 10.2167,
+    "lng": 48.7,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Sanaag"
+  },
+  {
+    "city": "Kiridh",
+    "lat": 8.9805,
+    "lng": 46.1293,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Togdheer"
+  },
+  {
+    "city": "Gadoon",
+    "lat": 5.692,
+    "lng": 46.6764,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Galguduud"
+  },
+  {
+    "city": "Widhwidh",
+    "lat": 8.4541,
+    "lng": 46.7083,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Togdheer"
+  },
+  {
+    "city": "Ceelbuur",
+    "lat": 4.685,
+    "lng": 46.6175,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Galguduud"
+  },
+  {
+    "city": "Mereeg",
+    "lat": 3.7666,
+    "lng": 47.3,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Galguduud"
+  },
+  {
+    "city": "Caluula",
+    "lat": 11.967,
+    "lng": 50.75,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Dhuusamarreeb",
+    "lat": 5.5375,
+    "lng": 46.3875,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Galguduud"
+  },
+  {
+    "city": "Buur Gaabo",
+    "lat": -1.2192,
+    "lng": 41.8372,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Jubbada Hoose"
+  },
+  {
+    "city": "Hurdiyo",
+    "lat": 10.5667,
+    "lng": 51.1333,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Bari"
+  },
+  {
+    "city": "Ceerigaabo",
+    "lat": 10.6162,
+    "lng": 47.3679,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Sanaag"
+  },
+  {
+    "city": "Laascaanood",
+    "lat": 8.4774,
+    "lng": 47.3597,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Sool"
+  },
+  {
+    "city": "Boorama",
+    "lat": 9.9361,
+    "lng": 43.1828,
+    "country": "Somalia",
+    "iso2": "SO",
+    "name": "Awdal"
+  }
+]

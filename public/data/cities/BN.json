@@ -1,0 +1,50 @@
+[
+  {
+    "city": "Bandar Seri Begawan",
+    "lat": 4.8903,
+    "lng": 114.9422,
+    "country": "Brunei",
+    "iso2": "BN",
+    "name": "Brunei dan Muara"
+  },
+  {
+    "city": "Seria",
+    "lat": 4.6141,
+    "lng": 114.3302,
+    "country": "Brunei",
+    "iso2": "BN",
+    "name": "Belait"
+  },
+  {
+    "city": "Tutong",
+    "lat": 4.8067,
+    "lng": 114.6592,
+    "country": "Brunei",
+    "iso2": "BN",
+    "name": "Tutong"
+  },
+  {
+    "city": "Kampong Tunah Jambu",
+    "lat": 4.9957,
+    "lng": 115.0019,
+    "country": "Brunei",
+    "iso2": "BN",
+    "name": "Brunei dan Muara"
+  },
+  {
+    "city": "Kuala Belait",
+    "lat": 4.5828,
+    "lng": 114.1918,
+    "country": "Brunei",
+    "iso2": "BN",
+    "name": "Belait"
+  },
+  {
+    "city": "Bangar",
+    "lat": 4.7086,
+    "lng": 115.0739,
+    "country": "Brunei",
+    "iso2": "BN",
+    "name": "Temburong"
+  }
+]

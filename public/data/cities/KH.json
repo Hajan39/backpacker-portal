@@ -1,0 +1,258 @@
+[
+  {
+    "city": "Phnom Penh",
+    "lat": 11.5696,
+    "lng": 104.921,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Phnom Penh"
+  },
+  {
+    "city": "Siem Reap",
+    "lat": 13.3622,
+    "lng": 103.8597,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Siem Reap"
+  },
+  {
+    "city": "Battambang",
+    "lat": 13.1028,
+    "lng": 103.1983,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Battambang"
+  },
+  {
+    "city": "Kampong Cham",
+    "lat": 12,
+    "lng": 105.45,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kampong Cham"
+  },
+  {
+    "city": "Sisophon",
+    "lat": 13.5839,
+    "lng": 102.9736,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Banteay Meanchey"
+  },
+  {
+    "city": "Paoy Paet",
+    "lat": 13.65,
+    "lng": 102.5667,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Banteay Meanchey"
+  },
+  {
+    "city": "Kampong Trach",
+    "lat": 10.5585,
+    "lng": 104.4675,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kampot"
+  },
+  {
+    "city": "Sihanoukville",
+    "lat": 10.6333,
+    "lng": 103.5,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Preah Sihanouk"
+  },
+  {
+    "city": "Samraong",
+    "lat": 14.25,
+    "lng": 103.5833,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Oddar Meanchey"
+  },
+  {
+    "city": "Kratie",
+    "lat": 12.4881,
+    "lng": 106.0188,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kratie"
+  },
+  {
+    "city": "Pursat",
+    "lat": 12.5337,
+    "lng": 103.9167,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Pursat"
+  },
+  {
+    "city": "Takeo",
+    "lat": 10.9833,
+    "lng": 104.7833,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Takeo"
+  },
+  {
+    "city": "Chbar Mon",
+    "lat": 11.4533,
+    "lng": 104.5208,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kampong Speu"
+  },
+  {
+    "city": "Kampong Chhnang",
+    "lat": 12.25,
+    "lng": 104.6667,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kampong Chhnang"
+  },
+  {
+    "city": "Svay Rieng",
+    "lat": 11.0833,
+    "lng": 105.8,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Svay Rieng"
+  },
+  {
+    "city": "Kampot",
+    "lat": 10.6,
+    "lng": 104.1667,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kampot"
+  },
+  {
+    "city": "Prey Veng",
+    "lat": 11.484,
+    "lng": 105.324,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Prey Veng"
+  },
+  {
+    "city": "Krong Kep",
+    "lat": 10.4833,
+    "lng": 104.3167,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kep"
+  },
+  {
+    "city": "Suong",
+    "lat": 11.9118,
+    "lng": 105.6582,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Tbong Khmum"
+  },
+  {
+    "city": "Koh Kong",
+    "lat": 11.6167,
+    "lng": 102.9833,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Koh Kong"
+  },
+  {
+    "city": "Kampong Speu",
+    "lat": 11.452,
+    "lng": 104.519,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kampong Speu"
+  },
+  {
+    "city": "Kampong Thom",
+    "lat": 12.7,
+    "lng": 104.9,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kampong Thom"
+  },
+  {
+    "city": "Banlung",
+    "lat": 13.7394,
+    "lng": 106.9873,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Ratanakiri"
+  },
+  {
+    "city": "Stung Treng",
+    "lat": 13.5259,
+    "lng": 105.9683,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Stung Treng"
+  },
+  {
+    "city": "Tbeng Meanchey",
+    "lat": 13.8167,
+    "lng": 104.9667,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Preah Vihear"
+  },
+  {
+    "city": "Preah Vihear",
+    "lat": 13.8047,
+    "lng": 104.9783,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Preah Vihear"
+  },
+  {
+    "city": "Kampong Thum",
+    "lat": 12.712,
+    "lng": 104.889,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kampong Thom"
+  },
+  {
+    "city": "Lumphat",
+    "lat": 13.507,
+    "lng": 106.981,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Ratanakiri"
+  },
+  {
+    "city": "Svay Pak",
+    "lat": 11.646,
+    "lng": 104.8741,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Phnom Penh"
+  },
+  {
+    "city": "Sen Monorom",
+    "lat": 12.4558,
+    "lng": 107.1881,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Mondolkiri"
+  },
+  {
+    "city": "Pailin",
+    "lat": 12.8489,
+    "lng": 102.6093,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Pailin"
+  },
+  {
+    "city": "Ta Khmau",
+    "lat": 11.4833,
+    "lng": 104.95,
+    "country": "Cambodia",
+    "iso2": "KH",
+    "name": "Kandal"
+  }
+]

@@ -1,0 +1,314 @@
+[
+  {
+    "city": "Riga",
+    "lat": 56.9475,
+    "lng": 24.1069,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Rīga"
+  },
+  {
+    "city": "Daugavpils",
+    "lat": 55.8714,
+    "lng": 26.5161,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Augšdaugava"
+  },
+  {
+    "city": "Liepāja",
+    "lat": 56.5083,
+    "lng": 21.0111,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Liepāja"
+  },
+  {
+    "city": "Jelgava",
+    "lat": 56.6522,
+    "lng": 23.7244,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Jelgava"
+  },
+  {
+    "city": "Jūrmala",
+    "lat": 56.9665,
+    "lng": 23.7221,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Jūrmala"
+  },
+  {
+    "city": "Ventspils",
+    "lat": 57.3906,
+    "lng": 21.5733,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Ventspils"
+  },
+  {
+    "city": "Rēzekne",
+    "lat": 56.5067,
+    "lng": 27.3308,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Rēzekne"
+  },
+  {
+    "city": "Ogre",
+    "lat": 56.8169,
+    "lng": 24.6047,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Ogre"
+  },
+  {
+    "city": "Valmiera",
+    "lat": 57.5381,
+    "lng": 25.4231,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Valmiera"
+  },
+  {
+    "city": "Jēkabpils",
+    "lat": 56.4975,
+    "lng": 25.8664,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Jēkabpils"
+  },
+  {
+    "city": "Salaspils",
+    "lat": 56.8614,
+    "lng": 24.35,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Salaspils"
+  },
+  {
+    "city": "Mārupe",
+    "lat": 56.9069,
+    "lng": 24.0575,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Mārupe"
+  },
+  {
+    "city": "Tukums",
+    "lat": 56.9688,
+    "lng": 23.1535,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Tukums"
+  },
+  {
+    "city": "Cēsis",
+    "lat": 57.3131,
+    "lng": 25.2747,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Cēsis"
+  },
+  {
+    "city": "Sigulda",
+    "lat": 57.1539,
+    "lng": 24.8544,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Sigulda"
+  },
+  {
+    "city": "Kuldīga",
+    "lat": 56.9667,
+    "lng": 21.9667,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Kuldīga"
+  },
+  {
+    "city": "Olaine",
+    "lat": 56.7844,
+    "lng": 23.9369,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Olaine"
+  },
+  {
+    "city": "Bauska",
+    "lat": 56.4067,
+    "lng": 24.1875,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Bauska"
+  },
+  {
+    "city": "Saldus",
+    "lat": 56.6667,
+    "lng": 22.4936,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Saldus"
+  },
+  {
+    "city": "Talsi",
+    "lat": 57.2444,
+    "lng": 22.5867,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Talsi"
+  },
+  {
+    "city": "Dobele",
+    "lat": 56.6258,
+    "lng": 23.2811,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Dobele"
+  },
+  {
+    "city": "Ādaži",
+    "lat": 57.0769,
+    "lng": 24.3236,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Ādaži"
+  },
+  {
+    "city": "Ludza",
+    "lat": 56.5439,
+    "lng": 27.7211,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Ludza"
+  },
+  {
+    "city": "Krāslava",
+    "lat": 55.8956,
+    "lng": 27.1644,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Krāslava"
+  },
+  {
+    "city": "Aizkraukle",
+    "lat": 56.6008,
+    "lng": 25.255,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Aizkraukle"
+  },
+  {
+    "city": "Līvāni",
+    "lat": 56.3539,
+    "lng": 26.1761,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Līvāni"
+  },
+  {
+    "city": "Gulbene",
+    "lat": 57.175,
+    "lng": 26.7564,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Gulbene"
+  },
+  {
+    "city": "Limbaži",
+    "lat": 57.5147,
+    "lng": 24.7131,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Limbaži"
+  },
+  {
+    "city": "Madona",
+    "lat": 56.8542,
+    "lng": 26.2206,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Madona"
+  },
+  {
+    "city": "Alūksne",
+    "lat": 57.4239,
+    "lng": 27.0503,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Alūksne"
+  },
+  {
+    "city": "Preiļi",
+    "lat": 56.2942,
+    "lng": 26.7247,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Preiļi"
+  },
+  {
+    "city": "Balvi",
+    "lat": 57.1292,
+    "lng": 27.2667,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Balvi"
+  },
+  {
+    "city": "Ulbroka",
+    "lat": 56.9408,
+    "lng": 24.2861,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Ropaži"
+  },
+  {
+    "city": "Smiltene",
+    "lat": 57.4242,
+    "lng": 25.9064,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Smiltene"
+  },
+  {
+    "city": "Ķekava",
+    "lat": 56.8266,
+    "lng": 24.23,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Ķekava"
+  },
+  {
+    "city": "Valka",
+    "lat": 57.7753,
+    "lng": 26.0214,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Valka"
+  },
+  {
+    "city": "Saulkrasti",
+    "lat": 57.2636,
+    "lng": 24.4164,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Saulkrasti"
+  },
+  {
+    "city": "Ropaži",
+    "lat": 56.9718,
+    "lng": 24.6318,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Ropaži"
+  },
+  {
+    "city": "Varakļāni",
+    "lat": 56.6078,
+    "lng": 26.755,
+    "country": "Latvia",
+    "iso2": "LV",
+    "name": "Varakļāni"
+  }
+]

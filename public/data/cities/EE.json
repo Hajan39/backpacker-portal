@@ -1,0 +1,162 @@
+[
+  {
+    "city": "Tallinn",
+    "lat": 59.4372,
+    "lng": 24.7453,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Tallinn"
+  },
+  {
+    "city": "Tartu",
+    "lat": 58.38,
+    "lng": 26.7225,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Tartu"
+  },
+  {
+    "city": "Narva",
+    "lat": 59.3758,
+    "lng": 28.1961,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Narva"
+  },
+  {
+    "city": "Pärnu",
+    "lat": 58.3833,
+    "lng": 24.5,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Pärnu"
+  },
+  {
+    "city": "Kohtla-Järve",
+    "lat": 59.3978,
+    "lng": 27.2572,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Kohtla-Järve"
+  },
+  {
+    "city": "Viljandi",
+    "lat": 58.3667,
+    "lng": 25.6,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Viljandi"
+  },
+  {
+    "city": "Maardu",
+    "lat": 59.4781,
+    "lng": 25.0161,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Maardu"
+  },
+  {
+    "city": "Rakvere",
+    "lat": 59.35,
+    "lng": 26.35,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Rakvere"
+  },
+  {
+    "city": "Kuressaare",
+    "lat": 58.25,
+    "lng": 22.4833,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Saaremaa"
+  },
+  {
+    "city": "Sillamäe",
+    "lat": 59.3931,
+    "lng": 27.7742,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Sillamäe"
+  },
+  {
+    "city": "Võru",
+    "lat": 57.8486,
+    "lng": 26.9928,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Võru"
+  },
+  {
+    "city": "Valga",
+    "lat": 57.7833,
+    "lng": 26.0333,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Valga"
+  },
+  {
+    "city": "Keila",
+    "lat": 59.3086,
+    "lng": 24.4225,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Keila"
+  },
+  {
+    "city": "Jõhvi",
+    "lat": 59.3575,
+    "lng": 27.4269,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Jõhvi"
+  },
+  {
+    "city": "Haapsalu",
+    "lat": 58.9394,
+    "lng": 23.5408,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Haapsalu"
+  },
+  {
+    "city": "Paide",
+    "lat": 58.8833,
+    "lng": 25.5572,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Paide"
+  },
+  {
+    "city": "Põlva",
+    "lat": 58.0603,
+    "lng": 27.0694,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Põlva"
+  },
+  {
+    "city": "Rapla",
+    "lat": 58.9944,
+    "lng": 24.8011,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Rapla"
+  },
+  {
+    "city": "Jõgeva",
+    "lat": 58.7469,
+    "lng": 26.4,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Jõgeva"
+  },
+  {
+    "city": "Kärdla",
+    "lat": 58.9981,
+    "lng": 22.7467,
+    "country": "Estonia",
+    "iso2": "EE",
+    "name": "Hiiumaa"
+  }
+]

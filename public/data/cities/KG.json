@@ -1,0 +1,754 @@
+[
+  {
+    "city": "Bishkek",
+    "lat": 42.8667,
+    "lng": 74.5667,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Bishkek"
+  },
+  {
+    "city": "Osh",
+    "lat": 40.5333,
+    "lng": 72.7833,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Jalal-Abad",
+    "lat": 40.9375,
+    "lng": 72.9861,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Karakol",
+    "lat": 42.4906,
+    "lng": 78.3936,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Balykchy",
+    "lat": 42.4603,
+    "lng": 76.1872,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Tokmok",
+    "lat": 42.839,
+    "lng": 75.291,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Kyzyl-Kyya",
+    "lat": 40.2667,
+    "lng": 72.05,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Özgön",
+    "lat": 40.7667,
+    "lng": 73.3,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Kara-Balta",
+    "lat": 42.8306,
+    "lng": 73.8857,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Bazar-Korgon",
+    "lat": 41.0376,
+    "lng": 72.7459,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Talas",
+    "lat": 42.5184,
+    "lng": 72.2429,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Talas"
+  },
+  {
+    "city": "Naryn",
+    "lat": 41.4333,
+    "lng": 76,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Naryn"
+  },
+  {
+    "city": "Isfana",
+    "lat": 39.8389,
+    "lng": 69.5276,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Aravan",
+    "lat": 40.5161,
+    "lng": 72.4996,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Sokuluk",
+    "lat": 42.854,
+    "lng": 74.3026,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Suzak",
+    "lat": 40.8982,
+    "lng": 72.9048,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Batken",
+    "lat": 40.0625,
+    "lng": 70.8194,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Iradan",
+    "lat": 40.2667,
+    "lng": 72.1,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Kant",
+    "lat": 42.8833,
+    "lng": 74.85,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Novopokrovka",
+    "lat": 42.8686,
+    "lng": 74.7368,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Belovodskoe",
+    "lat": 42.8333,
+    "lng": 74.1167,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Shark",
+    "lat": 40.5569,
+    "lng": 72.8264,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Jangy-Nookat",
+    "lat": 40.25,
+    "lng": 72.55,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Kara-Suu",
+    "lat": 40.7,
+    "lng": 72.8833,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Lebedinovka",
+    "lat": 42.88,
+    "lng": 74.68,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Toktogul",
+    "lat": 41.8826,
+    "lng": 72.9372,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Kurshab",
+    "lat": 40.6664,
+    "lng": 73.1367,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Kashkar-Kyshtak",
+    "lat": 40.6223,
+    "lng": 72.831,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Mayluu-Suu",
+    "lat": 41.2457,
+    "lng": 72.448,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Voyenno-Antonovka",
+    "lat": 42.8738,
+    "lng": 74.4406,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Massy",
+    "lat": 41.064,
+    "lng": 72.6375,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Tash-Kömür",
+    "lat": 41.3461,
+    "lng": 72.2171,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Kara-Köl",
+    "lat": 41.6333,
+    "lng": 72.6667,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Novopavlovka",
+    "lat": 42.87,
+    "lng": 74.48,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Eski-Nookat",
+    "lat": 40.2713,
+    "lng": 72.6131,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Ivanovka",
+    "lat": 42.8878,
+    "lng": 75.085,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Myrza-Ake",
+    "lat": 40.7529,
+    "lng": 73.4153,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Kara-Kulja",
+    "lat": 40.6322,
+    "lng": 73.5925,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Kyzyl-Suu",
+    "lat": 42.3421,
+    "lng": 78.0064,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Ala-Buka",
+    "lat": 41.4083,
+    "lng": 71.4806,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Kochkor-Ata",
+    "lat": 41.0358,
+    "lng": 72.4814,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Uch-Korgon",
+    "lat": 40.2288,
+    "lng": 72.0592,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "At-Bashy",
+    "lat": 41.1725,
+    "lng": 75.7968,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Naryn"
+  },
+  {
+    "city": "Aleksandrovka",
+    "lat": 42.8524,
+    "lng": 74.2224,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Bökönbaev",
+    "lat": 42.11,
+    "lng": 76.99,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Kerben",
+    "lat": 41.5,
+    "lng": 71.75,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Teploklyuchenka",
+    "lat": 42.4995,
+    "lng": 78.527,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Frunze",
+    "lat": 40.1233,
+    "lng": 71.7221,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Gülchö",
+    "lat": 40.3138,
+    "lng": 73.4442,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Kyzyl-Adyr",
+    "lat": 42.62,
+    "lng": 71.59,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Talas"
+  },
+  {
+    "city": "Dyykan-Kyshtak",
+    "lat": 40.516,
+    "lng": 72.7869,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Sülüktü",
+    "lat": 39.9365,
+    "lng": 69.5678,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Sovetskoe",
+    "lat": 41.0518,
+    "lng": 72.7397,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Kara-Kyshtak",
+    "lat": 40.1187,
+    "lng": 72.1005,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Chüy",
+    "lat": 42.8197,
+    "lng": 75.2823,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Tüp",
+    "lat": 42.7276,
+    "lng": 78.3648,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Shamaldy-Say",
+    "lat": 41.2006,
+    "lng": 72.1789,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Kök-Janggak",
+    "lat": 41.0307,
+    "lng": 73.2058,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Nariman",
+    "lat": 40.5972,
+    "lng": 72.7946,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Kyzyl-Kyshtak",
+    "lat": 40.5382,
+    "lng": 72.7768,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Alamedin",
+    "lat": 42.89,
+    "lng": 74.63,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Jangy-Kyshtak",
+    "lat": 40.55,
+    "lng": 72.7306,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Cholpon-Ata",
+    "lat": 42.6494,
+    "lng": 77.0822,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Bek-Abad",
+    "lat": 40.8472,
+    "lng": 72.9714,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Buzhum",
+    "lat": 40.0048,
+    "lng": 70.8352,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Kochkor",
+    "lat": 42.2155,
+    "lng": 75.7566,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Naryn"
+  },
+  {
+    "city": "Naryn",
+    "lat": 41.1328,
+    "lng": 72.0816,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Arslanbob",
+    "lat": 41.3382,
+    "lng": 72.9291,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Kazarman",
+    "lat": 41.4045,
+    "lng": 74.0283,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Imeni Chapayeva",
+    "lat": 40.2778,
+    "lng": 72.6361,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Petrovka",
+    "lat": 42.8392,
+    "lng": 74.0203,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Kara-Tash",
+    "lat": 40.2165,
+    "lng": 72.6244,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Gülbaar",
+    "lat": 40.4874,
+    "lng": 72.6525,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Baetov",
+    "lat": 41.2667,
+    "lng": 74.957,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Naryn"
+  },
+  {
+    "city": "Leninskoe",
+    "lat": 42.9706,
+    "lng": 74.6625,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Maevka",
+    "lat": 42.9093,
+    "lng": 74.5685,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Kemin",
+    "lat": 42.7846,
+    "lng": 75.6892,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Aydarken",
+    "lat": 39.9333,
+    "lng": 71.3333,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Chong-Aryk",
+    "lat": 42.8172,
+    "lng": 74.5809,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Bishkek"
+  },
+  {
+    "city": "Kulundu",
+    "lat": 40.1069,
+    "lng": 69.6431,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Ak-Suu",
+    "lat": 42.8092,
+    "lng": 74.1001,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Kayyngdy",
+    "lat": 42.8247,
+    "lng": 73.6758,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Barskoon",
+    "lat": 42.1579,
+    "lng": 77.6036,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Anan’evo",
+    "lat": 42.7364,
+    "lng": 77.6738,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  },
+  {
+    "city": "Tepe-Korgon",
+    "lat": 40.5928,
+    "lng": 72.3956,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Osh"
+  },
+  {
+    "city": "Kara-Bak",
+    "lat": 40.1583,
+    "lng": 70.8167,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Ladan Kara",
+    "lat": 40.9185,
+    "lng": 72.9486,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Jalal-Abad"
+  },
+  {
+    "city": "Shopokov",
+    "lat": 42.8547,
+    "lng": 74.3422,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Karavan",
+    "lat": 40.2951,
+    "lng": 72.1863,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Panfilovka",
+    "lat": 42.7917,
+    "lng": 73.6778,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Vostochnyy",
+    "lat": 39.9222,
+    "lng": 69.6486,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Batken"
+  },
+  {
+    "city": "Sadovoye",
+    "lat": 42.8539,
+    "lng": 74.1725,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Chüy"
+  },
+  {
+    "city": "Pokrovka",
+    "lat": 42.75,
+    "lng": 71.6,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Talas"
+  },
+  {
+    "city": "Saruu",
+    "lat": 42.3207,
+    "lng": 77.9176,
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "name": "Ysyk-Köl"
+  }
+]

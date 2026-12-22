@@ -1,0 +1,490 @@
+[
+  {
+    "city": "Vilnius",
+    "lat": 54.6872,
+    "lng": 25.28,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Vilniaus Miestas"
+  },
+  {
+    "city": "Kaunas",
+    "lat": 54.9,
+    "lng": 23.9333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kauno Miestas"
+  },
+  {
+    "city": "Klaipėda",
+    "lat": 55.7125,
+    "lng": 21.135,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Klaipėdos Miestas"
+  },
+  {
+    "city": "Šiauliai",
+    "lat": 55.9281,
+    "lng": 23.3167,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Šiaulių Miestas"
+  },
+  {
+    "city": "Panevėžys",
+    "lat": 55.725,
+    "lng": 24.3639,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Panevėžio Miestas"
+  },
+  {
+    "city": "Alytus",
+    "lat": 54.4,
+    "lng": 24.05,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Alytaus Miestas"
+  },
+  {
+    "city": "Marijampolė",
+    "lat": 54.5567,
+    "lng": 23.3544,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Marijampolė"
+  },
+  {
+    "city": "Mažeikiai",
+    "lat": 56.3167,
+    "lng": 22.3333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Mažeikiai"
+  },
+  {
+    "city": "Jonava",
+    "lat": 55.0722,
+    "lng": 24.2806,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Jonava"
+  },
+  {
+    "city": "Utena",
+    "lat": 55.5,
+    "lng": 25.6,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Utena"
+  },
+  {
+    "city": "Kėdainiai",
+    "lat": 55.2833,
+    "lng": 23.9667,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kėdainiai"
+  },
+  {
+    "city": "Telšiai",
+    "lat": 55.9833,
+    "lng": 22.25,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Telšiai"
+  },
+  {
+    "city": "Tauragė",
+    "lat": 55.2522,
+    "lng": 22.2897,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Tauragė"
+  },
+  {
+    "city": "Ukmergė",
+    "lat": 55.25,
+    "lng": 24.7667,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Ukmergė"
+  },
+  {
+    "city": "Visaginas",
+    "lat": 55.6,
+    "lng": 26.4333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Visaginas"
+  },
+  {
+    "city": "Palanga",
+    "lat": 55.9167,
+    "lng": 21.0667,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Palangos Miestas"
+  },
+  {
+    "city": "Plungė",
+    "lat": 55.9167,
+    "lng": 21.85,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Plungė"
+  },
+  {
+    "city": "Kretinga",
+    "lat": 55.89,
+    "lng": 21.2422,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kretinga"
+  },
+  {
+    "city": "Šilutė",
+    "lat": 55.35,
+    "lng": 21.4833,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Šilutė"
+  },
+  {
+    "city": "Gargždai",
+    "lat": 55.7128,
+    "lng": 21.4033,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Klaipėda"
+  },
+  {
+    "city": "Radviliškis",
+    "lat": 55.8,
+    "lng": 23.55,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Radviliškis"
+  },
+  {
+    "city": "Druskininkai",
+    "lat": 54.0206,
+    "lng": 23.9725,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Druskininkai"
+  },
+  {
+    "city": "Elektrėnai",
+    "lat": 54.7886,
+    "lng": 24.6612,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Elektrénai"
+  },
+  {
+    "city": "Rokiškis",
+    "lat": 55.9667,
+    "lng": 25.5833,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Rokiškis"
+  },
+  {
+    "city": "Aukštieji Paneriai",
+    "lat": 54.6262,
+    "lng": 25.181,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Vilniaus Miestas"
+  },
+  {
+    "city": "Kuršėnai",
+    "lat": 56,
+    "lng": 22.9333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Šiauliai"
+  },
+  {
+    "city": "Jurbarkas",
+    "lat": 55.0833,
+    "lng": 22.7667,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Jurbarkas"
+  },
+  {
+    "city": "Likiškiai",
+    "lat": 54.4,
+    "lng": 23.981,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Alytus"
+  },
+  {
+    "city": "Biržai",
+    "lat": 56.2,
+    "lng": 24.75,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Biržai"
+  },
+  {
+    "city": "Vilkaviškis",
+    "lat": 54.6667,
+    "lng": 23.0333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Vilkaviškis"
+  },
+  {
+    "city": "Garliava",
+    "lat": 54.8167,
+    "lng": 23.8667,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kaunas"
+  },
+  {
+    "city": "Grigiškės",
+    "lat": 54.6694,
+    "lng": 25.0917,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Vilniaus Miestas"
+  },
+  {
+    "city": "Raseiniai",
+    "lat": 55.3797,
+    "lng": 23.1239,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Raseiniai"
+  },
+  {
+    "city": "Lentvaris",
+    "lat": 54.6333,
+    "lng": 25.05,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Trakai"
+  },
+  {
+    "city": "Prienai",
+    "lat": 54.6333,
+    "lng": 23.95,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Prienai"
+  },
+  {
+    "city": "Anykščiai",
+    "lat": 55.5344,
+    "lng": 25.1072,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Anykščiai"
+  },
+  {
+    "city": "Joniškis",
+    "lat": 56.2333,
+    "lng": 23.6167,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Joniškis"
+  },
+  {
+    "city": "Kaišiadorys",
+    "lat": 54.8653,
+    "lng": 24.4682,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kaišiadorys"
+  },
+  {
+    "city": "Naujoji Akmenė",
+    "lat": 56.3167,
+    "lng": 22.8833,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Akmenė"
+  },
+  {
+    "city": "Varėna",
+    "lat": 54.2167,
+    "lng": 24.5667,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Varėna"
+  },
+  {
+    "city": "Kelmė",
+    "lat": 55.6333,
+    "lng": 22.9333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kelmė"
+  },
+  {
+    "city": "Šalčininkai",
+    "lat": 54.3111,
+    "lng": 25.3806,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Šalčininkai"
+  },
+  {
+    "city": "Pasvalys",
+    "lat": 56.0611,
+    "lng": 24.4,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Pasvalys"
+  },
+  {
+    "city": "Kupiškis",
+    "lat": 55.8333,
+    "lng": 24.9667,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kupiškis"
+  },
+  {
+    "city": "Zarasai",
+    "lat": 55.7306,
+    "lng": 26.2472,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Zarasai"
+  },
+  {
+    "city": "Trakai",
+    "lat": 54.6333,
+    "lng": 24.9333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Trakai"
+  },
+  {
+    "city": "Širvintos",
+    "lat": 55.05,
+    "lng": 24.95,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Širvintos"
+  },
+  {
+    "city": "Molėtai",
+    "lat": 55.2333,
+    "lng": 25.4167,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Molėtai"
+  },
+  {
+    "city": "Kazlų Rūda",
+    "lat": 54.7492,
+    "lng": 23.4865,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kazlų Rūdos"
+  },
+  {
+    "city": "Šakiai",
+    "lat": 54.9556,
+    "lng": 23.0444,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Šakiai"
+  },
+  {
+    "city": "Skuodas",
+    "lat": 56.2667,
+    "lng": 21.5333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Skuodas"
+  },
+  {
+    "city": "Ignalina",
+    "lat": 55.3406,
+    "lng": 26.1605,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Ignalina"
+  },
+  {
+    "city": "Šilalė",
+    "lat": 55.4833,
+    "lng": 22.1833,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Šilalė"
+  },
+  {
+    "city": "Pakruojis",
+    "lat": 55.9833,
+    "lng": 23.85,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Pakruojis"
+  },
+  {
+    "city": "Švenčionys",
+    "lat": 55.1333,
+    "lng": 26.1556,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Švenčionys"
+  },
+  {
+    "city": "Kalvarija",
+    "lat": 54.4147,
+    "lng": 23.2281,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Kalvarija"
+  },
+  {
+    "city": "Lazdijai",
+    "lat": 54.2347,
+    "lng": 23.5167,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Lazdijai"
+  },
+  {
+    "city": "Rietavas",
+    "lat": 55.7167,
+    "lng": 21.9333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Rietavas"
+  },
+  {
+    "city": "Birštonas",
+    "lat": 54.6,
+    "lng": 24.0333,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Birštonas"
+  },
+  {
+    "city": "Nida",
+    "lat": 55.3033,
+    "lng": 21.0056,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Neringa"
+  },
+  {
+    "city": "Pagėgiai",
+    "lat": 55.1333,
+    "lng": 21.9167,
+    "country": "Lithuania",
+    "iso2": "LT",
+    "name": "Pagégiai"
+  }
+]

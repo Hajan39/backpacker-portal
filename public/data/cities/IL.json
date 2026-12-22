@@ -1,0 +1,626 @@
+[
+  {
+    "city": "Jerusalem",
+    "lat": 31.7789,
+    "lng": 35.2256,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Jerusalem"
+  },
+  {
+    "city": "Haifa",
+    "lat": 32.8192,
+    "lng": 34.9992,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Tel Aviv-Yafo",
+    "lat": 32.08,
+    "lng": 34.78,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Rishon LeẔiyyon",
+    "lat": 31.95,
+    "lng": 34.8,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Petaẖ Tiqwa",
+    "lat": 32.0833,
+    "lng": 34.8833,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Ashdod",
+    "lat": 31.7978,
+    "lng": 34.6503,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Netanya",
+    "lat": 32.3286,
+    "lng": 34.8567,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Beersheba",
+    "lat": 31.2522,
+    "lng": 34.7867,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Holon",
+    "lat": 32.0167,
+    "lng": 34.7667,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Bené Beraq",
+    "lat": 32.0807,
+    "lng": 34.8338,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Ramat Gan",
+    "lat": 32.07,
+    "lng": 34.8235,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Ashqelon",
+    "lat": 31.6658,
+    "lng": 34.5664,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Reẖovot",
+    "lat": 31.8914,
+    "lng": 34.8078,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Bat Yam",
+    "lat": 32.0231,
+    "lng": 34.7503,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Bet Shemesh",
+    "lat": 31.7514,
+    "lng": 34.9886,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Jerusalem"
+  },
+  {
+    "city": "Kefar Sava",
+    "lat": 32.1858,
+    "lng": 34.9077,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Modi‘in Makkabbim Re‘ut",
+    "lat": 31.9339,
+    "lng": 34.9856,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Hadera",
+    "lat": 32.45,
+    "lng": 34.9167,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Herẕliyya",
+    "lat": 32.1556,
+    "lng": 34.8422,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Nazareth",
+    "lat": 32.7019,
+    "lng": 35.3033,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Lod",
+    "lat": 31.95,
+    "lng": 34.9,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Ramla",
+    "lat": 31.9275,
+    "lng": 34.8625,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Ra‘ananna",
+    "lat": 32.1833,
+    "lng": 34.8667,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Qiryat Gat",
+    "lat": 31.61,
+    "lng": 34.7642,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Rahat",
+    "lat": 31.3925,
+    "lng": 34.7544,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Afula",
+    "lat": 32.6064,
+    "lng": 35.2881,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Nahariyya",
+    "lat": 33.0058,
+    "lng": 35.0989,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Givatayim",
+    "lat": 32.0697,
+    "lng": 34.8117,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Hod HaSharon",
+    "lat": 32.15,
+    "lng": 34.8833,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Rosh Ha‘Ayin",
+    "lat": 32.0833,
+    "lng": 34.95,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Qiryat Ata",
+    "lat": 32.8,
+    "lng": 35.1,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Umm el Faḥm",
+    "lat": 32.5194,
+    "lng": 35.1536,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Eilat",
+    "lat": 29.55,
+    "lng": 34.95,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Nes Ẕiyyona",
+    "lat": 31.9333,
+    "lng": 34.8,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "‘Akko",
+    "lat": 32.9278,
+    "lng": 35.0817,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "El‘ad",
+    "lat": 32.0523,
+    "lng": 34.9512,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Ramat HaSharon",
+    "lat": 32.1461,
+    "lng": 34.8394,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Karmiel",
+    "lat": 32.9136,
+    "lng": 35.2961,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Tiberias",
+    "lat": 32.7944,
+    "lng": 35.5333,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Eṭ Ṭaiyiba",
+    "lat": 32.2667,
+    "lng": 35,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Ben Zakkay",
+    "lat": 31.8833,
+    "lng": 34.7333,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Pardés H̱anna Karkur",
+    "lat": 32.4711,
+    "lng": 34.9675,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Qiryat Moẕqin",
+    "lat": 32.8333,
+    "lng": 35.0833,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Qiryat Ono",
+    "lat": 32.0636,
+    "lng": 34.8553,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Shefar‘am",
+    "lat": 32.8056,
+    "lng": 35.1694,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Qiryat Bialik",
+    "lat": 32.8333,
+    "lng": 35.0833,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Qiryat Yam",
+    "lat": 32.8333,
+    "lng": 35.0667,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Or Yehuda",
+    "lat": 32.0333,
+    "lng": 34.85,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Tel Aviv"
+  },
+  {
+    "city": "Ẕefat",
+    "lat": 32.9658,
+    "lng": 35.4983,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Dimona",
+    "lat": 31.07,
+    "lng": 35.03,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Tamra",
+    "lat": 32.8536,
+    "lng": 35.1978,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Netivot",
+    "lat": 31.4167,
+    "lng": 34.5833,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Sakhnīn",
+    "lat": 32.8667,
+    "lng": 35.3,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Be’er Ya‘aqov",
+    "lat": 31.9436,
+    "lng": 34.8392,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Yehud",
+    "lat": 32.0333,
+    "lng": 34.8833,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Ofaqim",
+    "lat": 31.2833,
+    "lng": 34.6167,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Kefar Yona",
+    "lat": 32.3171,
+    "lng": 34.9358,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Rama",
+    "lat": 32.8511,
+    "lng": 35.3386,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Gedera",
+    "lat": 31.8139,
+    "lng": 34.7783,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Eṭ Ṭīra",
+    "lat": 32.2328,
+    "lng": 34.9503,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Migdal Ha‘Emeq",
+    "lat": 32.6714,
+    "lng": 35.2406,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Giv‘at Shemu’él",
+    "lat": 32.0781,
+    "lng": 34.8489,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Arad",
+    "lat": 31.2603,
+    "lng": 35.2147,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Yoqne‘am ‘Illit",
+    "lat": 32.6594,
+    "lng": 35.11,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Nesher",
+    "lat": 32.7711,
+    "lng": 35.0394,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Ma‘alot Tarshīḥā",
+    "lat": 33.0167,
+    "lng": 35.2708,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Qiryat Mal’akhi",
+    "lat": 31.7333,
+    "lng": 34.75,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Sederot",
+    "lat": 31.525,
+    "lng": 34.5969,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Southern"
+  },
+  {
+    "city": "Qiryat Shemona",
+    "lat": 33.2075,
+    "lng": 35.5697,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Gan Yavne",
+    "lat": 31.7886,
+    "lng": 34.7053,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Tirat Karmel",
+    "lat": 32.7667,
+    "lng": 34.9667,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Kafr Qāsim",
+    "lat": 32.1142,
+    "lng": 34.9772,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Qalansuwa",
+    "lat": 32.285,
+    "lng": 34.9811,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Central"
+  },
+  {
+    "city": "Bet She’an",
+    "lat": 32.5,
+    "lng": 35.5,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Or ‘Aqiva",
+    "lat": 32.5,
+    "lng": 34.9167,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Jisr ez Zarqā",
+    "lat": 32.5381,
+    "lng": 34.9122,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  },
+  {
+    "city": "Majdal Shams",
+    "lat": 33.2667,
+    "lng": 35.7667,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Northern"
+  },
+  {
+    "city": "Atlit",
+    "lat": 32.6872,
+    "lng": 34.9383,
+    "country": "Israel",
+    "iso2": "IL",
+    "name": "Haifa"
+  }
+]

@@ -4,8 +4,7 @@
 Tento dokument obsahuje kompletní testovací scénáře pro end-to-end testování celé aplikace Backpacker Portal.
 
 ## 🔑 Testovací účet
-- **Email**: fyebyrtijdfnslrctv@nesopf.com
-- **Heslo**: Test123
+Přihlašovací údaje testovacího účtu nejsou v repozitáři. Testy je čtou z proměnných prostředí `E2E_TEST_EMAIL` a `E2E_TEST_PASSWORD`; bez nich se přihlášené scénáře přeskakují.
 
 ---
 
@@ -85,6 +84,9 @@ Tento dokument obsahuje kompletní testovací scénáře pro end-to-end testová
 - [ ] Ověřit odstranění ze seznamu
 
 ### 2.5 Přihlášení na job
+Detail nabídky je veřejný. Importované nabídky se vyřizují externím odkazem na web zaměstnavatele; formulář v aplikaci mají jen nabídky od členů (vyžaduje přihlášení).
+
+- [ ] U importované nabídky ověřit externí odkaz "Apply for this job" (`rel="noopener"`)
 - [ ] Navigovat na job detail (cizí job)
 - [ ] Kliknout "Apply for this job"
 - [ ] Vyplnit application form (cover letter)
@@ -97,7 +99,7 @@ Tento dokument obsahuje kompletní testovací scénáře pro end-to-end testová
 ## 3️⃣ MARKETPLACE - VEHICLES
 
 ### 3.1 Procházení vozidel
-- [ ] Navigovat na /marketplace/vehicles
+- [ ] Navigovat na /marketplace/listings
 - [ ] Ověřit zobrazení seznamu vehicles
 - [ ] Ověřit filtry (typ vozidla, cena, rok, lokace)
 - [ ] Ověřit vyhledávání
@@ -106,7 +108,7 @@ Tento dokument obsahuje kompletní testovací scénáře pro end-to-end testová
 
 ### 3.2 Vytvoření inzerátu vozidla
 - [ ] Přihlásit se jako test user
-- [ ] Navigovat na /marketplace/vehicles/create
+- [ ] Navigovat na /me/listings/create
 - [ ] Vyplnit vehicle type (Camper Van, RV, SUV, atd.)
 - [ ] Vyplnit title a description
 - [ ] Zadat cenu a currency

@@ -1,0 +1,3698 @@
+[
+  {
+    "city": "Kyiv",
+    "lat": 50.45,
+    "lng": 30.5233,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyiv, Misto"
+  },
+  {
+    "city": "Kharkiv",
+    "lat": 49.9925,
+    "lng": 36.2311,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Odesa",
+    "lat": 46.492,
+    "lng": 30.7081,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Dnipro",
+    "lat": 48.4675,
+    "lng": 35.04,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Donetsk",
+    "lat": 48.0028,
+    "lng": 37.8053,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Lviv",
+    "lat": 49.8425,
+    "lng": 24.0322,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Zaporizhzhia",
+    "lat": 47.85,
+    "lng": 35.1175,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Bazal’tove",
+    "lat": 50.6765,
+    "lng": 26.16,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Kryvyi Rih",
+    "lat": 47.91,
+    "lng": 33.39,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Sevastopol",
+    "lat": 44.605,
+    "lng": 33.5225,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sevastopol, Misto"
+  },
+  {
+    "city": "Mykolaiv",
+    "lat": 46.975,
+    "lng": 31.995,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Luhansk",
+    "lat": 48.5678,
+    "lng": 39.3031,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Vinnytsia",
+    "lat": 49.2333,
+    "lng": 28.4833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Makiivka",
+    "lat": 48.0556,
+    "lng": 37.9611,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Simferopol",
+    "lat": 44.9519,
+    "lng": 34.1022,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Chernihiv",
+    "lat": 51.4939,
+    "lng": 31.2947,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Poltava",
+    "lat": 49.5894,
+    "lng": 34.5514,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Kherson",
+    "lat": 46.6425,
+    "lng": 32.625,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Khmelnytskyi",
+    "lat": 49.4167,
+    "lng": 27,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Cherkasy",
+    "lat": 49.4444,
+    "lng": 32.0597,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Chernivtsi",
+    "lat": 48.3,
+    "lng": 25.9333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernivetska Oblast"
+  },
+  {
+    "city": "Zhytomyr",
+    "lat": 50.25,
+    "lng": 28.6667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Sumy",
+    "lat": 50.9119,
+    "lng": 34.8028,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Rivne",
+    "lat": 50.6192,
+    "lng": 26.2519,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Horlivka",
+    "lat": 48.3,
+    "lng": 38.05,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Ivano-Frankivsk",
+    "lat": 48.9228,
+    "lng": 24.7106,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Kamianske",
+    "lat": 48.5167,
+    "lng": 34.6133,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Ternopil",
+    "lat": 49.5667,
+    "lng": 25.6,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Lutsk",
+    "lat": 50.75,
+    "lng": 25.3358,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Kropyvnytskyi",
+    "lat": 48.5,
+    "lng": 32.2667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Kremenchuk",
+    "lat": 49.0631,
+    "lng": 33.4039,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Bila Tserkva",
+    "lat": 49.7989,
+    "lng": 30.1153,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Kerch",
+    "lat": 45.3619,
+    "lng": 36.4711,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Melitopol",
+    "lat": 46.8489,
+    "lng": 35.3675,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Kramatorsk",
+    "lat": 48.7392,
+    "lng": 37.5839,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Mariupol",
+    "lat": 47.0958,
+    "lng": 37.5494,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Uzhhorod",
+    "lat": 48.6239,
+    "lng": 22.295,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Brovary",
+    "lat": 50.5111,
+    "lng": 30.79,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Berdiansk",
+    "lat": 46.7556,
+    "lng": 36.7889,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Yevpatoriia",
+    "lat": 45.1939,
+    "lng": 33.3681,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Nikopol",
+    "lat": 47.5667,
+    "lng": 34.4,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Sloviansk",
+    "lat": 48.8533,
+    "lng": 37.625,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Pavlohrad",
+    "lat": 48.5167,
+    "lng": 35.8667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Sievierodonetsk",
+    "lat": 48.9481,
+    "lng": 38.4933,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Kamianets-Podilskyi",
+    "lat": 48.6833,
+    "lng": 26.5833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Lysychansk",
+    "lat": 48.9167,
+    "lng": 38.4,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Mukacheve",
+    "lat": 48.45,
+    "lng": 22.75,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Konotop",
+    "lat": 51.2167,
+    "lng": 33.2,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Uman",
+    "lat": 48.75,
+    "lng": 30.2167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Krasnyi Luch",
+    "lat": 48.1333,
+    "lng": 38.9333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Khrustalnyi",
+    "lat": 48.1333,
+    "lng": 38.9333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Yalta",
+    "lat": 44.4994,
+    "lng": 34.17,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Yenakiieve",
+    "lat": 48.2167,
+    "lng": 38.2,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Oleksandriia",
+    "lat": 48.6667,
+    "lng": 33.1167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Stakhanov",
+    "lat": 48.5681,
+    "lng": 38.6586,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Drohobych",
+    "lat": 49.35,
+    "lng": 23.5,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Berdychiv",
+    "lat": 49.9,
+    "lng": 28.5667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Shostka",
+    "lat": 51.8667,
+    "lng": 33.4833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Bakhmut",
+    "lat": 48.5947,
+    "lng": 38.0008,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Izmail",
+    "lat": 45.3517,
+    "lng": 28.8364,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Novomoskovsk",
+    "lat": 48.6333,
+    "lng": 35.2167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Fedosiia",
+    "lat": 45.0342,
+    "lng": 35.3792,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Kovel",
+    "lat": 51.2167,
+    "lng": 24.7167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Kostiantynivka",
+    "lat": 48.5333,
+    "lng": 37.7167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Nizhyn",
+    "lat": 51.0381,
+    "lng": 31.8861,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Smila",
+    "lat": 49.2336,
+    "lng": 31.8822,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Irpin",
+    "lat": 50.5167,
+    "lng": 30.25,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Kalush",
+    "lat": 49.0442,
+    "lng": 24.3597,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Chervonohrad",
+    "lat": 50.3867,
+    "lng": 24.2289,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Boryspil",
+    "lat": 50.35,
+    "lng": 30.95,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Dovzhansk",
+    "lat": 48.0778,
+    "lng": 39.6472,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Pervomaisk",
+    "lat": 48.0439,
+    "lng": 30.85,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Korosten",
+    "lat": 50.95,
+    "lng": 28.6333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Kolomyia",
+    "lat": 48.5306,
+    "lng": 25.0403,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Stryi",
+    "lat": 49.25,
+    "lng": 23.85,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Chornomorsk",
+    "lat": 46,
+    "lng": 18,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Khartsyzk",
+    "lat": 48.0428,
+    "lng": 38.1425,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Rubizhne",
+    "lat": 49.01,
+    "lng": 38.3714,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Novohrad-Volynskyi",
+    "lat": 50.5833,
+    "lng": 27.6333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Druzhkivka",
+    "lat": 48.6214,
+    "lng": 37.5278,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Chystiakove",
+    "lat": 48.0219,
+    "lng": 38.6264,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Lozova",
+    "lat": 48.8833,
+    "lng": 36.3833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Enerhodar",
+    "lat": 47.4989,
+    "lng": 34.6558,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Antratsyt",
+    "lat": 48.1192,
+    "lng": 39.09,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Pryluky",
+    "lat": 50.5892,
+    "lng": 32.3856,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Horishni Plavni",
+    "lat": 49.0167,
+    "lng": 33.6667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Novovolynsk",
+    "lat": 50.7333,
+    "lng": 24.1667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Snizhne",
+    "lat": 48.0283,
+    "lng": 38.7656,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Shakhtarsk",
+    "lat": 48.0469,
+    "lng": 38.4686,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Bilhorod-Dnistrovskyi",
+    "lat": 46.1833,
+    "lng": 30.35,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Okhtyrka",
+    "lat": 50.303,
+    "lng": 34.892,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Myrnohrad",
+    "lat": 48.2911,
+    "lng": 37.2681,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Rovenky",
+    "lat": 48.0711,
+    "lng": 39.3428,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Marhanets",
+    "lat": 47.6447,
+    "lng": 34.6042,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Izium",
+    "lat": 49.2128,
+    "lng": 37.2569,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Brianka",
+    "lat": 48.5133,
+    "lng": 38.6431,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Nova Kakhovka",
+    "lat": 46.755,
+    "lng": 33.375,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Lubny",
+    "lat": 50.0167,
+    "lng": 33,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Fastiv",
+    "lat": 50.0833,
+    "lng": 29.9167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Svitlovodsk",
+    "lat": 49.0503,
+    "lng": 33.2419,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Vyshneve",
+    "lat": 50.3869,
+    "lng": 30.3581,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Krasnodon",
+    "lat": 48.3,
+    "lng": 39.7333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Zhovti Vody",
+    "lat": 48.35,
+    "lng": 33.5,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Varash",
+    "lat": 51.3444,
+    "lng": 25.8508,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Shepetivka",
+    "lat": 50.1833,
+    "lng": 27.0667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Podilsk",
+    "lat": 47.7419,
+    "lng": 29.535,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Dzhankoi",
+    "lat": 45.7086,
+    "lng": 34.3933,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Yuzhnoukrainsk",
+    "lat": 47.8217,
+    "lng": 31.175,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Volodymyrivka",
+    "lat": 50.8481,
+    "lng": 24.3222,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Myrhorod",
+    "lat": 49.9667,
+    "lng": 33.6,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Romny",
+    "lat": 50.75,
+    "lng": 33.4667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Pokrov",
+    "lat": 47.6533,
+    "lng": 34.0842,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Bucha",
+    "lat": 50.5464,
+    "lng": 30.235,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Vasylkiv",
+    "lat": 50.1783,
+    "lng": 30.3158,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Dubno",
+    "lat": 50.3931,
+    "lng": 25.735,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Netishyn",
+    "lat": 50.35,
+    "lng": 26.6333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Pervomaisk",
+    "lat": 48.6297,
+    "lng": 38.5619,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Slavuta",
+    "lat": 50.3028,
+    "lng": 26.8683,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Kakhovka",
+    "lat": 46.7978,
+    "lng": 33.475,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Boyarka",
+    "lat": 50.3292,
+    "lng": 30.2886,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Sambir",
+    "lat": 49.5167,
+    "lng": 23.2028,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Yasynuvata",
+    "lat": 48.1278,
+    "lng": 37.8625,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Starokostiantyniv",
+    "lat": 49.7556,
+    "lng": 27.2208,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Zhmerynka",
+    "lat": 49.05,
+    "lng": 28.1,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Voznesensk",
+    "lat": 47.5667,
+    "lng": 31.3,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Obukhiv",
+    "lat": 50.13,
+    "lng": 30.6567,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Yuzhne",
+    "lat": 46.63,
+    "lng": 31.1,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Boryslav",
+    "lat": 49.2892,
+    "lng": 23.4189,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Hlukhiv",
+    "lat": 51.6747,
+    "lng": 33.9133,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Novoyavorovskoye",
+    "lat": 49.9311,
+    "lng": 23.5731,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Chuhuiv",
+    "lat": 49.8356,
+    "lng": 36.6864,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Kostopil",
+    "lat": 50.8833,
+    "lng": 26.45,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Mohyliv-Podilskyi",
+    "lat": 48.45,
+    "lng": 27.7833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Synelnykove",
+    "lat": 48.3178,
+    "lng": 35.5119,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Novyi Rozdil",
+    "lat": 49.4697,
+    "lng": 24.1367,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Tokmak",
+    "lat": 47.2556,
+    "lng": 35.7056,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Ternivka",
+    "lat": 48.5167,
+    "lng": 36,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Alushta",
+    "lat": 44.6672,
+    "lng": 34.3978,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Sarny",
+    "lat": 51.3372,
+    "lng": 26.6058,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Pervomaiskyi",
+    "lat": 49.3869,
+    "lng": 36.2142,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Truskavets",
+    "lat": 49.2806,
+    "lng": 23.505,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Chortkiv",
+    "lat": 49.0075,
+    "lng": 25.7906,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Dobropillia",
+    "lat": 48.4689,
+    "lng": 37.0828,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Khust",
+    "lat": 48.1814,
+    "lng": 23.2978,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Bakhchysarai",
+    "lat": 44.7528,
+    "lng": 33.8608,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Khrestivka",
+    "lat": 48.1464,
+    "lng": 38.3606,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Zolotonosha",
+    "lat": 49.6686,
+    "lng": 32.0422,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Pershotravens’k",
+    "lat": 48.3475,
+    "lng": 36.4017,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Khmilnyk",
+    "lat": 49.5569,
+    "lng": 27.9572,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Kirovsk",
+    "lat": 48.6375,
+    "lng": 38.6428,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Holubivske",
+    "lat": 48.6333,
+    "lng": 38.65,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Kupiansk",
+    "lat": 49.7167,
+    "lng": 37.5833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Balakliia",
+    "lat": 49.4658,
+    "lng": 36.8678,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Pereyaslav-Khmel’nyts’kyy",
+    "lat": 50.065,
+    "lng": 31.445,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Yany Kapu",
+    "lat": 45.9675,
+    "lng": 33.8003,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Sofiyivs’ka Borshchahivka",
+    "lat": 50.4114,
+    "lng": 30.3692,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Haisyn",
+    "lat": 48.8103,
+    "lng": 29.3842,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Vynohradiv",
+    "lat": 48.1497,
+    "lng": 23.025,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Malyn",
+    "lat": 50.7689,
+    "lng": 29.27,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Saky",
+    "lat": 45.1336,
+    "lng": 33.5772,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Perevalsk",
+    "lat": 48.4333,
+    "lng": 38.8167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Zdolbuniv",
+    "lat": 50.5094,
+    "lng": 26.2597,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Slavutych",
+    "lat": 51.5206,
+    "lng": 30.7569,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Armiansk",
+    "lat": 46.1074,
+    "lng": 33.6919,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Debaltseve",
+    "lat": 48.3333,
+    "lng": 38.4,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Korostyshiv",
+    "lat": 50.3167,
+    "lng": 29.0667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Oleshky",
+    "lat": 46.6167,
+    "lng": 32.7167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Zolochiv",
+    "lat": 49.8075,
+    "lng": 24.9031,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Lebedyn",
+    "lat": 50.5831,
+    "lng": 34.4822,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Pesochin",
+    "lat": 49.9594,
+    "lng": 36.1108,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Berehove",
+    "lat": 48.2056,
+    "lng": 22.6472,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Polonne",
+    "lat": 50.12,
+    "lng": 27.5078,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Kaniv",
+    "lat": 49.75,
+    "lng": 31.4667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Brody",
+    "lat": 50.0831,
+    "lng": 25.1477,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Vyshhorod",
+    "lat": 50.5833,
+    "lng": 30.5,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Hadyach",
+    "lat": 50.3667,
+    "lng": 34,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Dokuchaievsk",
+    "lat": 47.7519,
+    "lng": 37.6783,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Nadvirna",
+    "lat": 48.6333,
+    "lng": 24.5833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Ladyzhyn",
+    "lat": 48.6667,
+    "lng": 29.25,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Molodohvardiisk",
+    "lat": 48.3444,
+    "lng": 39.6583,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Koziatyn",
+    "lat": 49.7167,
+    "lng": 28.8333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Krolevets",
+    "lat": 51.55,
+    "lng": 33.3833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Vilnohirsk",
+    "lat": 48.4781,
+    "lng": 34.0281,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Selydove",
+    "lat": 48.15,
+    "lng": 37.3039,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Bilohorodka",
+    "lat": 50.3942,
+    "lng": 30.2314,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Znamianka",
+    "lat": 48.7136,
+    "lng": 32.6733,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Merefa",
+    "lat": 49.8167,
+    "lng": 36.05,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Volnovakha",
+    "lat": 47.6022,
+    "lng": 37.4919,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Kremenets",
+    "lat": 50.1081,
+    "lng": 25.7275,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Dolyna",
+    "lat": 48.9706,
+    "lng": 24.0111,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Sukhodilsk",
+    "lat": 48.35,
+    "lng": 39.7167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Sokal",
+    "lat": 50.4833,
+    "lng": 24.2833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Stebnyk",
+    "lat": 49.3,
+    "lng": 23.5667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Lyman",
+    "lat": 48.9853,
+    "lng": 37.8111,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Liubotyn",
+    "lat": 49.9483,
+    "lng": 35.9294,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Krasnohrad",
+    "lat": 49.3667,
+    "lng": 35.45,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Okhmalynka",
+    "lat": 47.5333,
+    "lng": 29.3,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Trostyanets’",
+    "lat": 50.4667,
+    "lng": 34.95,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Vynnyky",
+    "lat": 49.8156,
+    "lng": 24.1297,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Yahotyn",
+    "lat": 50.2569,
+    "lng": 31.7817,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Henichesk",
+    "lat": 46.1667,
+    "lng": 34.8,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Kiliia",
+    "lat": 45.45,
+    "lng": 29.2667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Kalynivka",
+    "lat": 49.4472,
+    "lng": 28.5231,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Hostomel",
+    "lat": 50.5692,
+    "lng": 30.2653,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Khotyn",
+    "lat": 48.5069,
+    "lng": 26.4903,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernivetska Oblast"
+  },
+  {
+    "city": "Krasyliv",
+    "lat": 49.6519,
+    "lng": 26.9706,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Volochysk",
+    "lat": 49.5333,
+    "lng": 26.1667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Dolynska",
+    "lat": 48.1111,
+    "lng": 32.7647,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Piatykhatky",
+    "lat": 48.4136,
+    "lng": 33.7028,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Kreminna",
+    "lat": 49.05,
+    "lng": 38.2167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Polohy",
+    "lat": 47.4833,
+    "lng": 36.25,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Amvrosiivka",
+    "lat": 47.7833,
+    "lng": 38.4833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Kivsharivka",
+    "lat": 49.6289,
+    "lng": 37.6831,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Zuhres",
+    "lat": 48.0167,
+    "lng": 38.2667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Balta",
+    "lat": 47.94,
+    "lng": 29.6219,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Pelahiivka",
+    "lat": 48.0989,
+    "lng": 38.6128,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Horodok",
+    "lat": 49.1667,
+    "lng": 26.5667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Dniprorudne",
+    "lat": 47.3863,
+    "lng": 34.997,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Reni",
+    "lat": 45.4575,
+    "lng": 28.2711,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Kotsyubyns’ke",
+    "lat": 50.49,
+    "lng": 30.3347,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyiv, Misto"
+  },
+  {
+    "city": "Vovchansk",
+    "lat": 50.2878,
+    "lng": 36.9428,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Rozdilna",
+    "lat": 46.8486,
+    "lng": 30.0792,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Derhachi",
+    "lat": 50.1066,
+    "lng": 36.1211,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Korsun-Shevchenkivskyi",
+    "lat": 49.4833,
+    "lng": 31.2833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Berezhany",
+    "lat": 49.4458,
+    "lng": 24.9361,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Svalyava",
+    "lat": 48.5472,
+    "lng": 22.9861,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Verkhnodniprovsk",
+    "lat": 48.6561,
+    "lng": 34.3283,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Skadovsk",
+    "lat": 46.1167,
+    "lng": 32.9167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Bakhmach",
+    "lat": 51.1831,
+    "lng": 32.8297,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Krasnohorivka",
+    "lat": 48.0067,
+    "lng": 37.5128,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Sudak",
+    "lat": 44.8514,
+    "lng": 34.9725,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Apostolove",
+    "lat": 47.6594,
+    "lng": 33.7167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Bilohirsk",
+    "lat": 45.0544,
+    "lng": 34.6022,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Shpola",
+    "lat": 48.9997,
+    "lng": 31.3922,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Yuvileine",
+    "lat": 48.5531,
+    "lng": 39.1742,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Zvenyhorodka",
+    "lat": 49.0697,
+    "lng": 30.9678,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Svatove",
+    "lat": 49.415,
+    "lng": 38.155,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Horodok",
+    "lat": 49.7833,
+    "lng": 23.6444,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Novoukrainka",
+    "lat": 48.3231,
+    "lng": 31.5242,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Berezan",
+    "lat": 50.3197,
+    "lng": 31.47,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Iziaslav",
+    "lat": 50.1167,
+    "lng": 26.8,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Starobilsk",
+    "lat": 49.2775,
+    "lng": 38.9242,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Vatutine",
+    "lat": 49.0119,
+    "lng": 31.0714,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Dunaivtsi",
+    "lat": 48.8894,
+    "lng": 26.8569,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Bilopillya",
+    "lat": 51.1458,
+    "lng": 34.3117,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Rakhiv",
+    "lat": 48.05,
+    "lng": 24.2,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Taromske",
+    "lat": 48.4617,
+    "lng": 34.7828,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Ilovaisk",
+    "lat": 47.926,
+    "lng": 38.194,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Bar",
+    "lat": 49.075,
+    "lng": 27.6761,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Ovruch",
+    "lat": 51.3244,
+    "lng": 28.8081,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Chervonopartyzansk",
+    "lat": 48.0833,
+    "lng": 39.7833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Skvyra",
+    "lat": 49.7167,
+    "lng": 29.6667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Novyi Buh",
+    "lat": 47.6833,
+    "lng": 32.5,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Pyryatyn",
+    "lat": 50.25,
+    "lng": 32.5333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Putyvl",
+    "lat": 51.3167,
+    "lng": 33.8667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sumska Oblast"
+  },
+  {
+    "city": "Bolhrad",
+    "lat": 45.6672,
+    "lng": 28.6128,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Ostroh",
+    "lat": 50.3333,
+    "lng": 26.5167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Burshtyn",
+    "lat": 49.2583,
+    "lng": 24.6278,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Slobozhanske",
+    "lat": 48.5336,
+    "lng": 35.0781,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Bilozerske",
+    "lat": 48.8667,
+    "lng": 37.1333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Bohodukhiv",
+    "lat": 50.1617,
+    "lng": 35.5256,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Mykolaiv",
+    "lat": 49.5247,
+    "lng": 23.9789,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Artsyz",
+    "lat": 45.9944,
+    "lng": 29.4322,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Vil’nyans’k",
+    "lat": 47.9419,
+    "lng": 35.4281,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Sadovoye",
+    "lat": 46.05,
+    "lng": 30.3667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Mykolaivka",
+    "lat": 48.8521,
+    "lng": 37.774,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Ukrainka",
+    "lat": 50.1531,
+    "lng": 30.7435,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Storozhynets",
+    "lat": 48.1619,
+    "lng": 25.72,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernivetska Oblast"
+  },
+  {
+    "city": "Karlivka",
+    "lat": 49.45,
+    "lng": 35.1333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Novohrodivka",
+    "lat": 48.2,
+    "lng": 37.3394,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Velykodolynske",
+    "lat": 46.3447,
+    "lng": 30.5783,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Haivoron",
+    "lat": 48.3333,
+    "lng": 29.8667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Tulchyn",
+    "lat": 48.6744,
+    "lng": 28.8497,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Zhovkva",
+    "lat": 50.055,
+    "lng": 23.9767,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Kivertsi",
+    "lat": 50.8331,
+    "lng": 25.4614,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Zmiiv",
+    "lat": 49.6944,
+    "lng": 36.3592,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Radomyshl",
+    "lat": 50.4947,
+    "lng": 29.2333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Slobozhanske",
+    "lat": 49.5961,
+    "lng": 36.5269,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Ochakiv",
+    "lat": 46.6186,
+    "lng": 31.5392,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Nyzhnia Krynka",
+    "lat": 48.1144,
+    "lng": 38.1606,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Hola Prystan",
+    "lat": 46.5167,
+    "lng": 32.5167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Bunhe",
+    "lat": 48.2206,
+    "lng": 38.2739,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Zbarazh",
+    "lat": 49.6667,
+    "lng": 25.7778,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Solonytsivka",
+    "lat": 49.9869,
+    "lng": 36.0619,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Zhashkiv",
+    "lat": 49.2358,
+    "lng": 30.1111,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Terebovlya",
+    "lat": 49.3,
+    "lng": 25.6903,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Kaharlyk",
+    "lat": 49.8522,
+    "lng": 30.8092,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Mala Vyska",
+    "lat": 48.65,
+    "lng": 31.6333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Berezne",
+    "lat": 50.9967,
+    "lng": 26.7394,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Horodyshche",
+    "lat": 49.2925,
+    "lng": 31.4581,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Zolote",
+    "lat": 48.6928,
+    "lng": 38.5194,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Nosivka",
+    "lat": 50.93,
+    "lng": 31.5806,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Talne",
+    "lat": 48.8886,
+    "lng": 30.7042,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Yavoriv",
+    "lat": 49.9469,
+    "lng": 23.3931,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Zelenodolsk",
+    "lat": 47.5658,
+    "lng": 33.6464,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Perehinske",
+    "lat": 48.81,
+    "lng": 24.19,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Petrovske",
+    "lat": 48.2833,
+    "lng": 38.8833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Tetiiv",
+    "lat": 49.3708,
+    "lng": 29.69,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Antonivka",
+    "lat": 46.6808,
+    "lng": 32.7358,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Hvardiiske",
+    "lat": 45.1,
+    "lng": 34,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Vasylivka",
+    "lat": 47.4431,
+    "lng": 35.2819,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Prymorskyi",
+    "lat": 45.1167,
+    "lng": 35.4806,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Khorol",
+    "lat": 49.7667,
+    "lng": 33.2667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Borodyanka",
+    "lat": 50.6439,
+    "lng": 29.9339,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Rozhyshche",
+    "lat": 50.9131,
+    "lng": 25.27,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Novhorod-Siverskyi",
+    "lat": 51.9972,
+    "lng": 33.2667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Biliaivka",
+    "lat": 46,
+    "lng": 28,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Stanytsia Luhanska",
+    "lat": 48.6706,
+    "lng": 39.4722,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Chasiv Yar",
+    "lat": 48.5884,
+    "lng": 37.8359,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Koriukivka",
+    "lat": 51.7833,
+    "lng": 32.25,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Hnivan",
+    "lat": 49.0911,
+    "lng": 28.3486,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Bashtanka",
+    "lat": 47.4056,
+    "lng": 32.4375,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Buchach",
+    "lat": 49.0833,
+    "lng": 25.4,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Kamianka-Dniprovska",
+    "lat": 47.4628,
+    "lng": 34.4061,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Snihurivka",
+    "lat": 47.0736,
+    "lng": 32.8,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Uzyn",
+    "lat": 49.8242,
+    "lng": 30.4425,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Beryslav",
+    "lat": 46.8333,
+    "lng": 33.4167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Zhdanivka",
+    "lat": 48.1375,
+    "lng": 38.2608,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Krykhivtsi",
+    "lat": 48.9008,
+    "lng": 24.6662,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Kotelva",
+    "lat": 50,
+    "lng": 3,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Bershad",
+    "lat": 48.3728,
+    "lng": 29.5325,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Manevychi",
+    "lat": 51.2914,
+    "lng": 25.5331,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Kamin-Kashyrskyi",
+    "lat": 51.62,
+    "lng": 24.9653,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Mykhailivka",
+    "lat": 47.2694,
+    "lng": 35.2222,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Nova Odesa",
+    "lat": 47.3097,
+    "lng": 31.7792,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Mykolaivska Oblast"
+  },
+  {
+    "city": "Horodnia",
+    "lat": 51.8931,
+    "lng": 31.5947,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Liubashivka",
+    "lat": 47.8358,
+    "lng": 30.2642,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Kalmiuske",
+    "lat": 47.6667,
+    "lng": 38.0667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Vakhrusheve",
+    "lat": 48.1667,
+    "lng": 38.8333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Nemyriv",
+    "lat": 48.9667,
+    "lng": 28.85,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Shchastia",
+    "lat": 48.7333,
+    "lng": 39.2333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Ovidiopol",
+    "lat": 46.2447,
+    "lng": 30.4447,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Zimna Voda",
+    "lat": 49.8222,
+    "lng": 23.9028,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Chornomorske",
+    "lat": 45.5019,
+    "lng": 32.7025,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Vasylkivka",
+    "lat": 48.2083,
+    "lng": 36.0294,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Baryshivka",
+    "lat": 50.3539,
+    "lng": 31.3167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Baranivka",
+    "lat": 50.3,
+    "lng": 27.6667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Prymorsk",
+    "lat": 46.7333,
+    "lng": 36.35,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Dachne",
+    "lat": 46.5775,
+    "lng": 30.5489,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Kurman",
+    "lat": 45.4947,
+    "lng": 34.2947,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Svitlodarsk",
+    "lat": 48.4333,
+    "lng": 38.2167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Myronivka",
+    "lat": 49.65,
+    "lng": 30.9833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Illintsi",
+    "lat": 49.1056,
+    "lng": 29.2089,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Yakymivka",
+    "lat": 46.7,
+    "lng": 35.1667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Novoazovsk",
+    "lat": 47.1117,
+    "lng": 38.0825,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Lokhvytsya",
+    "lat": 50.3598,
+    "lng": 33.2723,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Kamianka",
+    "lat": 49.0333,
+    "lng": 32.1,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Rokytne",
+    "lat": 49.6667,
+    "lng": 30.4833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Mena",
+    "lat": 51.5167,
+    "lng": 32.2167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Siversk",
+    "lat": 48.8631,
+    "lng": 38.0972,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Tatarbunary",
+    "lat": 45.8403,
+    "lng": 29.6125,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Novomyrhorod",
+    "lat": 48.7833,
+    "lng": 31.65,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Sosnivka",
+    "lat": 50.2944,
+    "lng": 24.25,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Yampil",
+    "lat": 48.24,
+    "lng": 28.2783,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Ukrainsk",
+    "lat": 48.1,
+    "lng": 37.3833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Borshchiv",
+    "lat": 48.8028,
+    "lng": 26.0364,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Snovsk",
+    "lat": 51.8203,
+    "lng": 31.9508,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Lymanka",
+    "lat": 46.3883,
+    "lng": 30.6808,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Ivankiv",
+    "lat": 50.9328,
+    "lng": 29.9047,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Hrebinka",
+    "lat": 50.1167,
+    "lng": 32.4167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Bobrovytsia",
+    "lat": 50.745,
+    "lng": 31.3869,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Novotroitske",
+    "lat": 46.35,
+    "lng": 34.3333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Soledar",
+    "lat": 48.6953,
+    "lng": 38.0675,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Mospyne",
+    "lat": 47.9,
+    "lng": 38.0667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Novodnistrovsk",
+    "lat": 48.5778,
+    "lng": 27.4414,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernivetska Oblast"
+  },
+  {
+    "city": "Nova Vodolaha",
+    "lat": 49.7192,
+    "lng": 35.8761,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Krasnoilsk",
+    "lat": 48.0147,
+    "lng": 25.5872,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernivetska Oblast"
+  },
+  {
+    "city": "Radyvyliv",
+    "lat": 50.1286,
+    "lng": 25.2644,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Kamianka-Buzka",
+    "lat": 50.1,
+    "lng": 24.35,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Bobrynets",
+    "lat": 48.0578,
+    "lng": 32.1581,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Ichnia",
+    "lat": 50.85,
+    "lng": 32.4,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Valky",
+    "lat": 49.8333,
+    "lng": 35.6167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Hirnyk",
+    "lat": 48.05,
+    "lng": 37.3667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Zhydachiv",
+    "lat": 49.385,
+    "lng": 24.1444,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Inkerman",
+    "lat": 44.6,
+    "lng": 33.6,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Sevastopol, Misto"
+  },
+  {
+    "city": "Haspra",
+    "lat": 44.4361,
+    "lng": 34.1106,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Lyuboml’",
+    "lat": 51.2236,
+    "lng": 24.0328,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Bolekhiv",
+    "lat": 49.0669,
+    "lng": 23.8514,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Korolevo",
+    "lat": 48.15,
+    "lng": 23.1333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Verkhivtseve",
+    "lat": 48.4853,
+    "lng": 34.2539,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Tavriisk",
+    "lat": 46.75,
+    "lng": 33.4167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Letychiv",
+    "lat": 49.3833,
+    "lng": 27.6167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Sartana",
+    "lat": 47.1667,
+    "lng": 37.6833,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Olevsk",
+    "lat": 51.2167,
+    "lng": 27.65,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Novooleksiivka",
+    "lat": 46.2261,
+    "lng": 34.6417,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Teplodar",
+    "lat": 46.5036,
+    "lng": 30.3244,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Khrystynivka",
+    "lat": 48.8,
+    "lng": 29.9667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Rodynske",
+    "lat": 48.3531,
+    "lng": 37.21,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Sieverne",
+    "lat": 48.0858,
+    "lng": 38.6942,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Derazhnia",
+    "lat": 49.2667,
+    "lng": 27.4333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khmelnytska Oblast"
+  },
+  {
+    "city": "Dubliany",
+    "lat": 49.8961,
+    "lng": 24.0925,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Novgorodskoye",
+    "lat": 48.3319,
+    "lng": 37.8364,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Sniatyn",
+    "lat": 48.45,
+    "lng": 25.5667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Tarashcha",
+    "lat": 49.55,
+    "lng": 30.5,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Radekhiv",
+    "lat": 50.2828,
+    "lng": 24.6375,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Pereshchepyne",
+    "lat": 49.0167,
+    "lng": 35.35,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Vysokyi",
+    "lat": 49.8875,
+    "lng": 36.1211,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Shyroke",
+    "lat": 47.6844,
+    "lng": 33.2728,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Ratne",
+    "lat": 51.65,
+    "lng": 24.5333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Zymohiria",
+    "lat": 48.5819,
+    "lng": 38.9319,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Pokrovske",
+    "lat": 47.9825,
+    "lng": 36.2339,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Kobeliaky",
+    "lat": 49.1333,
+    "lng": 34.2,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Syurte",
+    "lat": 48.5038,
+    "lng": 22.2267,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Borzna",
+    "lat": 51.2531,
+    "lng": 32.4292,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernihivska Oblast"
+  },
+  {
+    "city": "Bilenke",
+    "lat": 48.7664,
+    "lng": 37.6314,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Mizhhiria",
+    "lat": 48.5286,
+    "lng": 23.5019,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Berezivka",
+    "lat": 47.2039,
+    "lng": 30.9128,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Chaplynka",
+    "lat": 46.3644,
+    "lng": 33.5331,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Novopskov",
+    "lat": 49.5383,
+    "lng": 39.1019,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Makariv",
+    "lat": 50.4597,
+    "lng": 29.8147,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Dymka",
+    "lat": 48.0972,
+    "lng": 25.9753,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernivetska Oblast"
+  },
+  {
+    "city": "Pustomyty",
+    "lat": 49.7139,
+    "lng": 23.9108,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Dubrovytsya",
+    "lat": 51.5667,
+    "lng": 26.5667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Vesele",
+    "lat": 47.0158,
+    "lng": 34.9122,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zaporizka Oblast"
+  },
+  {
+    "city": "Chornobaivka",
+    "lat": 46.7006,
+    "lng": 32.5478,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Teplohirsk",
+    "lat": 48.5967,
+    "lng": 38.5828,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Bilozerka",
+    "lat": 46.6278,
+    "lng": 32.4431,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Smoline",
+    "lat": 48.6017,
+    "lng": 31.2947,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Hlyboka",
+    "lat": 48.0833,
+    "lng": 25.9333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernivetska Oblast"
+  },
+  {
+    "city": "Pohrebyshche",
+    "lat": 49.4833,
+    "lng": 29.2667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Zinkiv",
+    "lat": 50.2103,
+    "lng": 34.3581,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Irshava",
+    "lat": 48.3,
+    "lng": 23.05,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Obukhivka",
+    "lat": 48.5433,
+    "lng": 34.8589,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Bezliudivka",
+    "lat": 49.8692,
+    "lng": 36.2697,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Cherniakhiv",
+    "lat": 50.455,
+    "lng": 28.6653,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zhytomyrska Oblast"
+  },
+  {
+    "city": "Pokotylivka",
+    "lat": 49.9114,
+    "lng": 36.1786,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kharkivska Oblast"
+  },
+  {
+    "city": "Velykyi Bychkiv",
+    "lat": 47.9667,
+    "lng": 24.015,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Hirske",
+    "lat": 48.7519,
+    "lng": 38.495,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Marinka",
+    "lat": 47.9419,
+    "lng": 37.5036,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Mostyska",
+    "lat": 49.7942,
+    "lng": 23.1525,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Velyki Luchky",
+    "lat": 48.42,
+    "lng": 22.5611,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Pivnichne",
+    "lat": 48.3886,
+    "lng": 37.9067,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Reshetylivka",
+    "lat": 49.5667,
+    "lng": 34.0667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Velyka Dymerka",
+    "lat": 50.5928,
+    "lng": 30.9103,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Stryzhavka",
+    "lat": 49.3103,
+    "lng": 28.4808,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Vinnytska Oblast"
+  },
+  {
+    "city": "Novyi Svit",
+    "lat": 47.8058,
+    "lng": 38.0186,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Donetska Oblast"
+  },
+  {
+    "city": "Kalanchak",
+    "lat": 46.2522,
+    "lng": 33.2906,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Khersonska Oblast"
+  },
+  {
+    "city": "Tysmenytsia",
+    "lat": 48.9008,
+    "lng": 24.8492,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Hlobyne",
+    "lat": 49.3903,
+    "lng": 33.2503,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Poltavska Oblast"
+  },
+  {
+    "city": "Khodoriv",
+    "lat": 49.4044,
+    "lng": 24.3122,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Yasenivskyi",
+    "lat": 48.1606,
+    "lng": 39.2175,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Hurzuf",
+    "lat": 44.5528,
+    "lng": 34.2875,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Zalishchyky",
+    "lat": 48.65,
+    "lng": 25.7333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Horokhiv",
+    "lat": 50.4994,
+    "lng": 24.765,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Volynska Oblast"
+  },
+  {
+    "city": "Tiachiv",
+    "lat": 48.0114,
+    "lng": 23.5722,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Monastyryshche",
+    "lat": 48.99,
+    "lng": 29.8011,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Horodenka",
+    "lat": 48.6675,
+    "lng": 25.5003,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Hlevakha",
+    "lat": 50.2622,
+    "lng": 30.2894,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kyivska Oblast"
+  },
+  {
+    "city": "Kozova",
+    "lat": 49.4319,
+    "lng": 25.1594,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ternopilska Oblast"
+  },
+  {
+    "city": "Nyzhnohirskyi",
+    "lat": 45.4436,
+    "lng": 34.7406,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Krym, Avtonomna Respublika"
+  },
+  {
+    "city": "Volodymyrets",
+    "lat": 51.4208,
+    "lng": 26.145,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Rivnenska Oblast"
+  },
+  {
+    "city": "Tlumach",
+    "lat": 48.8667,
+    "lng": 25,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Ivano-Frankivska Oblast"
+  },
+  {
+    "city": "Busk",
+    "lat": 49.9667,
+    "lng": 24.6333,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Lvivska Oblast"
+  },
+  {
+    "city": "Chop",
+    "lat": 48.4333,
+    "lng": 22.2,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Zakarpatska Oblast"
+  },
+  {
+    "city": "Ilarionove",
+    "lat": 48.4092,
+    "lng": 35.2753,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Dnipropetrovska Oblast"
+  },
+  {
+    "city": "Pomichna",
+    "lat": 48.25,
+    "lng": 31.4167,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Kirovohradska Oblast"
+  },
+  {
+    "city": "Liubymivka",
+    "lat": 48.0397,
+    "lng": 39.44,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Nerubaiske",
+    "lat": 46.5502,
+    "lng": 30.6311,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Odeska Oblast"
+  },
+  {
+    "city": "Uspenka",
+    "lat": 48.3939,
+    "lng": 39.1536,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Luhanska Oblast"
+  },
+  {
+    "city": "Sokyriany",
+    "lat": 48.45,
+    "lng": 27.3667,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Chernivetska Oblast"
+  },
+  {
+    "city": "Chyhyryn",
+    "lat": 49.0772,
+    "lng": 32.6492,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  },
+  {
+    "city": "Biloziria",
+    "lat": 49.3053,
+    "lng": 31.8922,
+    "country": "Ukraine",
+    "iso2": "UA",
+    "name": "Cherkaska Oblast"
+  }
+]

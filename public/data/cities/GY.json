@@ -1,0 +1,98 @@
+[
+  {
+    "city": "Georgetown",
+    "lat": 6.8011,
+    "lng": -58.155,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Demerara-Mahaica"
+  },
+  {
+    "city": "Linden",
+    "lat": 6,
+    "lng": -58.3,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Upper Demerara-Berbice"
+  },
+  {
+    "city": "New Amsterdam",
+    "lat": 6.25,
+    "lng": -57.5167,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "East Berbice-Corentyne"
+  },
+  {
+    "city": "Anna Regina",
+    "lat": 7.2633,
+    "lng": -58.4806,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Pomeroon-Supenaam"
+  },
+  {
+    "city": "Princetown",
+    "lat": 5.9049,
+    "lng": -57.1391,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "East Berbice-Corentyne"
+  },
+  {
+    "city": "Bartica",
+    "lat": 6.4,
+    "lng": -58.6167,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Cuyuni-Mazaruni"
+  },
+  {
+    "city": "Lethem",
+    "lat": 3.3833,
+    "lng": -59.8,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Upper Takutu-Upper Essequibo"
+  },
+  {
+    "city": "Mahdia",
+    "lat": 5.2825,
+    "lng": -59.15,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Potaro-Siparuni"
+  },
+  {
+    "city": "Mabaruma",
+    "lat": 8.2,
+    "lng": -59.7833,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Barima-Waini"
+  },
+  {
+    "city": "Ituni",
+    "lat": 5.5333,
+    "lng": -58.25,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Upper Demerara-Berbice"
+  },
+  {
+    "city": "Vreed-en-Hoop",
+    "lat": 6.8076,
+    "lng": -58.1815,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Essequibo Islands-West Demerara"
+  },
+  {
+    "city": "Fort Wellington",
+    "lat": 6.4,
+    "lng": -57.6167,
+    "country": "Guyana",
+    "iso2": "GY",
+    "name": "Mahaica-Berbice"
+  }
+]

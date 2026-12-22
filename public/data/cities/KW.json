@@ -1,0 +1,42 @@
+[
+  {
+    "city": "Kuwait City",
+    "lat": 29.3697,
+    "lng": 47.9783,
+    "country": "Kuwait",
+    "iso2": "KW",
+    "name": "Al ‘Āşimah"
+  },
+  {
+    "city": "Al Jahrā’",
+    "lat": 29.35,
+    "lng": 47.6833,
+    "country": "Kuwait",
+    "iso2": "KW",
+    "name": "Al Jahrā’"
+  },
+  {
+    "city": "Abū Ḩulayfah",
+    "lat": 29.1322,
+    "lng": 48.1261,
+    "country": "Kuwait",
+    "iso2": "KW",
+    "name": "Al Aḩmadī"
+  },
+  {
+    "city": "Al Aḩmadī",
+    "lat": 29.0769,
+    "lng": 48.0838,
+    "country": "Kuwait",
+    "iso2": "KW",
+    "name": "Al Aḩmadī"
+  },
+  {
+    "city": "Ar Riqqah",
+    "lat": 29.1489,
+    "lng": 48.1057,
+    "country": "Kuwait",
+    "iso2": "KW",
+    "name": "Al Aḩmadī"
+  }
+]

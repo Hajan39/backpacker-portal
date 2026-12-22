@@ -1,0 +1,218 @@
+[
+  {
+    "city": "Juba",
+    "lat": 4.83,
+    "lng": 31.58,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Central Equatoria"
+  },
+  {
+    "city": "Bor",
+    "lat": 6.2072,
+    "lng": 31.5591,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Jonglei"
+  },
+  {
+    "city": "Kajo Kaji",
+    "lat": 3.8863,
+    "lng": 31.667,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Central Equatoria"
+  },
+  {
+    "city": "Yei",
+    "lat": 4.0904,
+    "lng": 30.68,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Central Equatoria"
+  },
+  {
+    "city": "Magwe",
+    "lat": 4.1354,
+    "lng": 32.2869,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Eastern Equatoria"
+  },
+  {
+    "city": "Wau",
+    "lat": 7.7,
+    "lng": 27.99,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Western Bahr el Ghazal"
+  },
+  {
+    "city": "Maridi",
+    "lat": 4.9151,
+    "lng": 29.4769,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Western Equatoria"
+  },
+  {
+    "city": "Malakal",
+    "lat": 9.5369,
+    "lng": 31.656,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Upper Nile"
+  },
+  {
+    "city": "Leer",
+    "lat": 8.3031,
+    "lng": 30.1406,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Unity"
+  },
+  {
+    "city": "Kuacjok",
+    "lat": 8.3028,
+    "lng": 27.98,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Warrap"
+  },
+  {
+    "city": "Renk",
+    "lat": 11.7431,
+    "lng": 32.8049,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Upper Nile"
+  },
+  {
+    "city": "Farajok",
+    "lat": 3.8651,
+    "lng": 32.4821,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Eastern Equatoria"
+  },
+  {
+    "city": "Yambio",
+    "lat": 4.5705,
+    "lng": 28.4163,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Western Equatoria"
+  },
+  {
+    "city": "Nimule",
+    "lat": 3.6,
+    "lng": 32.05,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Eastern Equatoria"
+  },
+  {
+    "city": "Gogrial",
+    "lat": 8.5337,
+    "lng": 28.1167,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Warrap"
+  },
+  {
+    "city": "Aweil",
+    "lat": 8.7666,
+    "lng": 27.4,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Northern Bahr el Ghazal"
+  },
+  {
+    "city": "Rumbek",
+    "lat": 6.8,
+    "lng": 29.6833,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Lakes"
+  },
+  {
+    "city": "Ikoto",
+    "lat": 4.0795,
+    "lng": 33.1089,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Eastern Equatoria"
+  },
+  {
+    "city": "Torit",
+    "lat": 4.4118,
+    "lng": 32.5705,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Eastern Equatoria"
+  },
+  {
+    "city": "Tonj",
+    "lat": 7.2739,
+    "lng": 28.6775,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Warrap"
+  },
+  {
+    "city": "Kafia Kingi",
+    "lat": 9.2734,
+    "lng": 24.417,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Western Bahr el Ghazal"
+  },
+  {
+    "city": "Yirol",
+    "lat": 6.5525,
+    "lng": 30.4981,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Lakes"
+  },
+  {
+    "city": "Tambura",
+    "lat": 5.6,
+    "lng": 27.4667,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Western Equatoria"
+  },
+  {
+    "city": "Bentiu",
+    "lat": 9.2333,
+    "lng": 29.8333,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Unity"
+  },
+  {
+    "city": "Kapoeta",
+    "lat": 4.7721,
+    "lng": 33.5902,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Eastern Equatoria"
+  },
+  {
+    "city": "Melut",
+    "lat": 10.4337,
+    "lng": 32.2,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Upper Nile"
+  },
+  {
+    "city": "Nasir",
+    "lat": 8.6004,
+    "lng": 33.0666,
+    "country": "South Sudan",
+    "iso2": "SS",
+    "name": "Upper Nile"
+  }
+]

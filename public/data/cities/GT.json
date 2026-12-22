@@ -1,0 +1,2546 @@
+[
+  {
+    "city": "Guatemala City",
+    "lat": 14.6417,
+    "lng": -90.5133,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Mixco",
+    "lat": 14.6331,
+    "lng": -90.6064,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Villa Nueva",
+    "lat": 14.5269,
+    "lng": -90.5875,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "San Juan Sacatepéquez",
+    "lat": 14.7189,
+    "lng": -90.6442,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "San Pedro Carchá",
+    "lat": 15.4667,
+    "lng": -90.3,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Cobán",
+    "lat": 15.4833,
+    "lng": -90.3667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Quetzaltenango",
+    "lat": 14.8333,
+    "lng": -91.5167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Jalapa",
+    "lat": 14.6333,
+    "lng": -89.9833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jalapa"
+  },
+  {
+    "city": "Escuintla",
+    "lat": 14.2978,
+    "lng": -90.7869,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Villa Canales",
+    "lat": 14.4833,
+    "lng": -90.5333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Jutiapa",
+    "lat": 14.2828,
+    "lng": -89.8925,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Amatitlán",
+    "lat": 14.4833,
+    "lng": -90.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Chichicastenango",
+    "lat": 14.9333,
+    "lng": -91.1167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Momostenango",
+    "lat": 15,
+    "lng": 2,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Totonicapán"
+  },
+  {
+    "city": "Huehuetenango",
+    "lat": 15.3147,
+    "lng": -91.4761,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Petapa",
+    "lat": 14.5,
+    "lng": -90.5667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Santa Lucía Cotzumalguapa",
+    "lat": 14.35,
+    "lng": -91.0167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Chinautla",
+    "lat": 14.7,
+    "lng": -90.5,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Coatepeque",
+    "lat": 14.7,
+    "lng": -91.8667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Totonicapán",
+    "lat": 14.9108,
+    "lng": -91.3606,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Totonicapán"
+  },
+  {
+    "city": "Chimaltenango",
+    "lat": 14.6622,
+    "lng": -90.8208,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Tecpán Guatemala",
+    "lat": 14.7667,
+    "lng": -91,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Pochuta",
+    "lat": 14.545,
+    "lng": -91.0889,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Chiquimula",
+    "lat": 14.7833,
+    "lng": -89.5333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "Puerto Barrios",
+    "lat": 15.7133,
+    "lng": -88.5899,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Izabal"
+  },
+  {
+    "city": "Retalhuleu",
+    "lat": 14.5333,
+    "lng": -91.6833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "Malacatán",
+    "lat": 14.9,
+    "lng": -92.0497,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Joyabaj",
+    "lat": 14.995,
+    "lng": -90.8075,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Morales",
+    "lat": 15.4725,
+    "lng": -88.8414,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Izabal"
+  },
+  {
+    "city": "Sololá",
+    "lat": 14.7667,
+    "lng": -91.1833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "Sayaxché",
+    "lat": 16.5167,
+    "lng": -90.1833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Santa Cruz del Quiché",
+    "lat": 15.03,
+    "lng": -91.15,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Senahú",
+    "lat": 15.4164,
+    "lng": -89.8203,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "San Martín Jilotepeque",
+    "lat": 14.7833,
+    "lng": -90.8,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Chiantla",
+    "lat": 15.35,
+    "lng": -91.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San José Pinula",
+    "lat": 14.55,
+    "lng": -90.4167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Santa Catarina Pinula",
+    "lat": 14.5667,
+    "lng": -90.5,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Nahualá",
+    "lat": 14.85,
+    "lng": -91.3167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "La Libertad",
+    "lat": 16.7861,
+    "lng": -90.1167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "San Pedro Sacatepéquez",
+    "lat": 14.9667,
+    "lng": -91.7667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Concepción Tutuapa",
+    "lat": 15.2833,
+    "lng": -91.7833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Mazatenango",
+    "lat": 14.5333,
+    "lng": -91.5,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "El Estor",
+    "lat": 15.5333,
+    "lng": -89.35,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Izabal"
+  },
+  {
+    "city": "Nueva Concepción",
+    "lat": 14.1997,
+    "lng": -91.2997,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Tacaná",
+    "lat": 15.2414,
+    "lng": -92.0683,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Panzos",
+    "lat": 15.4,
+    "lng": -89.6667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "San Cristóbal Verapaz",
+    "lat": 15.365,
+    "lng": -90.4792,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Comitancillo",
+    "lat": 15.0833,
+    "lng": -91.7167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Lívingston",
+    "lat": 15.83,
+    "lng": -88.75,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Izabal"
+  },
+  {
+    "city": "San Pedro Pinula",
+    "lat": 14.6667,
+    "lng": -89.85,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jalapa"
+  },
+  {
+    "city": "Fray Bartolomé de Las Casas",
+    "lat": 15.8456,
+    "lng": -89.8658,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "San Luis",
+    "lat": 16.1989,
+    "lng": -89.4403,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Jocotán",
+    "lat": 14.8167,
+    "lng": -89.3833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "Palencia",
+    "lat": 14.6667,
+    "lng": -90.3667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Uspantán",
+    "lat": 15.3458,
+    "lng": -90.8694,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Palín",
+    "lat": 14.4039,
+    "lng": -90.6986,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Patzún",
+    "lat": 14.6833,
+    "lng": -91.0167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Salamá",
+    "lat": 15.1,
+    "lng": -90.2667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Baja Verapaz"
+  },
+  {
+    "city": "Santa María La Pila",
+    "lat": 15.6056,
+    "lng": -89.8125,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Poptún",
+    "lat": 16.3222,
+    "lng": -89.4222,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Chisec",
+    "lat": 15.8125,
+    "lng": -90.3217,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Puerto San José",
+    "lat": 13.9333,
+    "lng": -90.8167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "San Pedro Ayampuc",
+    "lat": 14.7833,
+    "lng": -90.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Chicacao",
+    "lat": 14.5333,
+    "lng": -91.3167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Cuilco",
+    "lat": 15.4,
+    "lng": -91.9667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Zacapa",
+    "lat": 14.9667,
+    "lng": -89.5333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "San Francisco El Alto",
+    "lat": 14.95,
+    "lng": -91.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Totonicapán"
+  },
+  {
+    "city": "San Antonio Suchitepéquez",
+    "lat": 14.5333,
+    "lng": -91.4167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Los Amates",
+    "lat": 15.2667,
+    "lng": -89.1,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Izabal"
+  },
+  {
+    "city": "Purulhá",
+    "lat": 15.2667,
+    "lng": -90.2,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Baja Verapaz"
+  },
+  {
+    "city": "Chiquimulilla",
+    "lat": 14.0833,
+    "lng": -90.3833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Soloma",
+    "lat": 15.7167,
+    "lng": -91.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Tiquisate",
+    "lat": 14.2833,
+    "lng": -91.3667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Fraijanes",
+    "lat": 14.4667,
+    "lng": -90.4333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Tajumulco",
+    "lat": 15.0833,
+    "lng": -91.8833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Camotán",
+    "lat": 14.8167,
+    "lng": -89.3817,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "San Juan Chamelco",
+    "lat": 15.4257,
+    "lng": -90.3263,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Ostuncalco",
+    "lat": 14.8667,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "La Democracia",
+    "lat": 15.6333,
+    "lng": -91.8667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Santa Catarina Ixtahuacán",
+    "lat": 14.8,
+    "lng": -91.3667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "Barberena",
+    "lat": 14.3167,
+    "lng": -90.3667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Cubulco",
+    "lat": 15.1083,
+    "lng": -90.6306,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Baja Verapaz"
+  },
+  {
+    "city": "San Mateo Ixtatán",
+    "lat": 15.8333,
+    "lng": -91.4833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Aguacatán",
+    "lat": 15.35,
+    "lng": -91.3167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Antigua Guatemala",
+    "lat": 14.5667,
+    "lng": -90.7333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Santa María Chiquimula",
+    "lat": 15.0292,
+    "lng": -91.3294,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Totonicapán"
+  },
+  {
+    "city": "San Pedro Sacatepéquez",
+    "lat": 14.6833,
+    "lng": -90.6333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Ixtahuacán",
+    "lat": 15.4167,
+    "lng": -91.7667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Colomba",
+    "lat": 14.7167,
+    "lng": -91.7333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Esquipulas",
+    "lat": 14.5667,
+    "lng": -89.35,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "San Andrés Villa Seca",
+    "lat": 14.5667,
+    "lng": -91.5833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "San Agustín Acasaguastlán",
+    "lat": 14.95,
+    "lng": -89.9667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "El Progreso"
+  },
+  {
+    "city": "Sacapulas",
+    "lat": 15.2892,
+    "lng": -91.0892,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "San Benito",
+    "lat": 16.9167,
+    "lng": -89.9,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "La Gomera",
+    "lat": 14.0833,
+    "lng": -91.05,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Asunción Mita",
+    "lat": 14.3333,
+    "lng": -89.7167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "San Miguel Ixtahuacán",
+    "lat": 15.25,
+    "lng": -91.75,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "San Pablo",
+    "lat": 14.9333,
+    "lng": -92,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "El Tumbador",
+    "lat": 14.8667,
+    "lng": -91.9333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Chajul",
+    "lat": 15.4872,
+    "lng": -91.0347,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Santa Eulalia",
+    "lat": 15.7333,
+    "lng": -91.4586,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Nentón",
+    "lat": 15.8,
+    "lng": -91.75,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Tucurú",
+    "lat": 15.3,
+    "lng": -90.0667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Gualán",
+    "lat": 15.1333,
+    "lng": -89.3667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "San Marcos",
+    "lat": 14.9653,
+    "lng": -91.7958,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "La Libertad",
+    "lat": 15.5,
+    "lng": -91.8333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Santo Domingo Suchitepéquez",
+    "lat": 14.4667,
+    "lng": -91.4833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Masagua",
+    "lat": 14.2,
+    "lng": -90.85,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Mataquescuintla",
+    "lat": 14.5336,
+    "lng": -90.1839,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jalapa"
+  },
+  {
+    "city": "Cunén",
+    "lat": 15.3333,
+    "lng": -91.0333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Cantel",
+    "lat": 14.8112,
+    "lng": -91.4555,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Cuilapa",
+    "lat": 14.2833,
+    "lng": -90.3,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Génova",
+    "lat": 14.6167,
+    "lng": -91.8333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Sumpango",
+    "lat": 14.6478,
+    "lng": -90.7347,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Rabinal",
+    "lat": 15.068,
+    "lng": -90.489,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Baja Verapaz"
+  },
+  {
+    "city": "Santiago Atitlán",
+    "lat": 14.6333,
+    "lng": -91.2333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "Colotenango",
+    "lat": 15.4167,
+    "lng": -91.7167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Santa Bárbara",
+    "lat": 15.3167,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Flores",
+    "lat": 16.9297,
+    "lng": -89.8917,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Jacaltenango",
+    "lat": 15.6667,
+    "lng": -91.7333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Tejutla",
+    "lat": 15.1225,
+    "lng": -91.8053,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "El Asintal",
+    "lat": 14.6,
+    "lng": -91.7333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "San Sebastián Huehuetenango",
+    "lat": 15.3833,
+    "lng": -91.5833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Chicamán",
+    "lat": 15.3483,
+    "lng": -90.7994,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Yepocapa",
+    "lat": 14.5,
+    "lng": -90.95,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "San Cristóbal Totonicapán",
+    "lat": 14.9167,
+    "lng": -91.4333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Totonicapán"
+  },
+  {
+    "city": "Sanarate",
+    "lat": 14.795,
+    "lng": -90.1922,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "El Progreso"
+  },
+  {
+    "city": "Nuevo San Carlos",
+    "lat": 14.6,
+    "lng": -91.7,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "Tactic",
+    "lat": 15.3167,
+    "lng": -90.3511,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "San Pedro Necta",
+    "lat": 15.5,
+    "lng": -91.7667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Patulul",
+    "lat": 14.4167,
+    "lng": -91.1667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Ciudad Vieja",
+    "lat": 14.5233,
+    "lng": -90.7667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Patzicía",
+    "lat": 14.6317,
+    "lng": -90.9269,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Raxruhá",
+    "lat": 15.8666,
+    "lng": -90.0424,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Zacualpa",
+    "lat": 15.0272,
+    "lng": -90.8778,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Todos Santos Cuchumatán",
+    "lat": 15.5167,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Olintepeque",
+    "lat": 14.8833,
+    "lng": -91.5167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Nueva Santa Rosa",
+    "lat": 14.3811,
+    "lng": -90.2761,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Las Cruces",
+    "lat": 16.6583,
+    "lng": -90.295,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "San Raimundo",
+    "lat": 14.7647,
+    "lng": -90.5956,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "Champerico",
+    "lat": 14.293,
+    "lng": -91.914,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "La Unión",
+    "lat": 14.9667,
+    "lng": -89.2833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "San Pédro Jocopilas",
+    "lat": 15.0953,
+    "lng": -91.1508,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Comapa",
+    "lat": 14.1167,
+    "lng": -89.9167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Santiago Sacatepéquez",
+    "lat": 14.6531,
+    "lng": -90.6525,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "San Miguel Chicaj",
+    "lat": 15.1,
+    "lng": -90.4,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Baja Verapaz"
+  },
+  {
+    "city": "Taxisco",
+    "lat": 14.0667,
+    "lng": -90.4667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "San Juan Cotzal",
+    "lat": 15.4353,
+    "lng": -91.0356,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "San Miguel Acatán",
+    "lat": 15.7,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Cuyotenango",
+    "lat": 14.5333,
+    "lng": -91.5667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "San Carlos Sija",
+    "lat": 14.9833,
+    "lng": -91.55,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Santa Cruz Verapaz",
+    "lat": 15.3667,
+    "lng": -90.4333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "San Andrés Itzapa",
+    "lat": 14.6167,
+    "lng": -90.85,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Catarina",
+    "lat": 14.85,
+    "lng": -92.0833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "San Andrés",
+    "lat": 16.9675,
+    "lng": -89.9103,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "La Blanca",
+    "lat": 14.5791,
+    "lng": -92.1414,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "San José Poaquil",
+    "lat": 14.8167,
+    "lng": -90.9,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "San Martín Sacatepéquez",
+    "lat": 14.8246,
+    "lng": -91.6425,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Chiché",
+    "lat": 15.0106,
+    "lng": -91.065,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Nuevo Progreso",
+    "lat": 14.8,
+    "lng": -91.9167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "San Carlos Alzatate",
+    "lat": 14.5,
+    "lng": -90.0667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jalapa"
+  },
+  {
+    "city": "San Lucas Tolimán",
+    "lat": 14.6333,
+    "lng": -91.1333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "Santa Catarina Mita",
+    "lat": 14.45,
+    "lng": -89.75,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "El Palmar",
+    "lat": 14.65,
+    "lng": -91.5833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Jalpatagua",
+    "lat": 14.1333,
+    "lng": -90.0167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Jerez",
+    "lat": 14.1,
+    "lng": -89.75,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Monjas",
+    "lat": 14.5,
+    "lng": -89.8667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jalapa"
+  },
+  {
+    "city": "Río Bravo",
+    "lat": 14.4011,
+    "lng": -91.3195,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "San Juan Ixcoy",
+    "lat": 15.6,
+    "lng": -91.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San Antonio Ilotenango",
+    "lat": 15.0544,
+    "lng": -91.2294,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "San Sebastián",
+    "lat": 14.5667,
+    "lng": -91.65,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "Ciudad Melchor de Mencos",
+    "lat": 17.0667,
+    "lng": -89.15,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Olopa",
+    "lat": 14.6833,
+    "lng": -89.35,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "Dolores",
+    "lat": 16.5142,
+    "lng": -89.4158,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Quezaltepeque",
+    "lat": 14.6333,
+    "lng": -89.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "Conguaco",
+    "lat": 14.05,
+    "lng": -90.0333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "San Andrés Xecul",
+    "lat": 14.9,
+    "lng": -91.4833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Totonicapán"
+  },
+  {
+    "city": "Zaragoza",
+    "lat": 14.65,
+    "lng": -90.8833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "San Agustín Chahal",
+    "lat": 15.75,
+    "lng": -89.5667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Pueblo Nuevo Viñas",
+    "lat": 14.2333,
+    "lng": -90.4667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "San Lucas Sacatepéquez",
+    "lat": 14.6167,
+    "lng": -90.65,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Acatenango",
+    "lat": 14.5544,
+    "lng": -90.9439,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "San Jerónimo",
+    "lat": 15.0611,
+    "lng": -90.2403,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Baja Verapaz"
+  },
+  {
+    "city": "Alotenango",
+    "lat": 14.4878,
+    "lng": -90.8058,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Cabricán",
+    "lat": 15.0747,
+    "lng": -91.6486,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "San Andrés Sajcabajá",
+    "lat": 15.1756,
+    "lng": -90.9417,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Santa Bárbara",
+    "lat": 14.4333,
+    "lng": -91.2333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Guastatoya",
+    "lat": 14.85,
+    "lng": -90.0667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "El Progreso"
+  },
+  {
+    "city": "Ciudad Tecún Umán",
+    "lat": 14.6667,
+    "lng": -92.15,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Sipacapa",
+    "lat": 15.2122,
+    "lng": -91.6347,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Oratorio",
+    "lat": 14.2281,
+    "lng": -90.1758,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "San Luis Jilotepeque",
+    "lat": 14.65,
+    "lng": -89.7333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jalapa"
+  },
+  {
+    "city": "Santa María de Jesús",
+    "lat": 14.4933,
+    "lng": -90.7094,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Santa María Ixhuatán",
+    "lat": 14.1833,
+    "lng": -90.2667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Samayac",
+    "lat": 14.5833,
+    "lng": -91.4667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "San Felipe",
+    "lat": 14.6206,
+    "lng": -91.5961,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "Lanquín",
+    "lat": 15.5667,
+    "lng": -89.9667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Siquinalá",
+    "lat": 14.3,
+    "lng": -90.9667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "La Máquina",
+    "lat": 14.3,
+    "lng": -91.5667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Casillas",
+    "lat": 14.4167,
+    "lng": -90.25,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "San Juan Atitán",
+    "lat": 15.4333,
+    "lng": -91.6333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San Sebastián Coatán",
+    "lat": 15.7333,
+    "lng": -91.5667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "El Quetzal",
+    "lat": 14.7667,
+    "lng": -91.8167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "El Progreso",
+    "lat": 14.35,
+    "lng": -89.85,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Santa Lucia La Reforma",
+    "lat": 15.1333,
+    "lng": -91.2333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Totonicapán"
+  },
+  {
+    "city": "La Esperanza",
+    "lat": 14.8667,
+    "lng": -91.5667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Ixchiguán",
+    "lat": 15.1675,
+    "lng": -91.9319,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Flores Costa Cuca",
+    "lat": 14.65,
+    "lng": -91.8167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "San Francisco Zapotitlán",
+    "lat": 14.5833,
+    "lng": -91.5167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Tamahú",
+    "lat": 15.3333,
+    "lng": -90.1667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Alta Verapaz"
+  },
+  {
+    "city": "Santa Ana",
+    "lat": 16.8069,
+    "lng": -89.8272,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Ipala",
+    "lat": 14.6191,
+    "lng": -89.6226,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "Quesada",
+    "lat": 14.2667,
+    "lng": -90.0333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "El Tejar",
+    "lat": 14.65,
+    "lng": -90.8,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Santa Apolonia",
+    "lat": 14.7833,
+    "lng": -90.9667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "La Reforma",
+    "lat": 14.8,
+    "lng": -91.8167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Jocotenango",
+    "lat": 14.5819,
+    "lng": -90.7436,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Río Hondo",
+    "lat": 15.0464,
+    "lng": -89.5847,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "Pajapita",
+    "lat": 14.7167,
+    "lng": -92.0333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "La Democracia",
+    "lat": 14.2308,
+    "lng": -90.9472,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Malacatancito",
+    "lat": 15.2167,
+    "lng": -91.5167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San José Ojetenam",
+    "lat": 15.2167,
+    "lng": -91.9667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "San Antonio La Paz",
+    "lat": 14.75,
+    "lng": -90.2833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "El Progreso"
+  },
+  {
+    "city": "San Pablo Jocopilas",
+    "lat": 14.5833,
+    "lng": -91.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Guazacapán",
+    "lat": 14.0667,
+    "lng": -90.4167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Santa Lucía Utatlán",
+    "lat": 14.7667,
+    "lng": -91.2667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "Salcajá",
+    "lat": 14.8833,
+    "lng": -91.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Santa Rosa de Lima",
+    "lat": 14.3833,
+    "lng": -90.3,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Concepción Huista",
+    "lat": 15.6167,
+    "lng": -91.6833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San Antonio Sacatepéquez",
+    "lat": 14.9667,
+    "lng": -91.7333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Concepción Chiquirichapa",
+    "lat": 14.85,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Palestina de los Altos",
+    "lat": 14.9333,
+    "lng": -91.7,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Parramos",
+    "lat": 14.6078,
+    "lng": -90.8031,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Iztapa",
+    "lat": 13.9331,
+    "lng": -90.7075,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Teculután",
+    "lat": 14.9831,
+    "lng": -89.5667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "Atescatempa",
+    "lat": 14.175,
+    "lng": -89.7417,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Pastores",
+    "lat": 14.6,
+    "lng": -90.75,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "El Rodeo",
+    "lat": 14.9167,
+    "lng": -91.9667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Cajolá",
+    "lat": 14.9167,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "San Antonio Huista",
+    "lat": 15.65,
+    "lng": -91.7667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San Juan Ermita",
+    "lat": 14.7667,
+    "lng": -89.4333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "San Rafael La Independencia",
+    "lat": 15.7167,
+    "lng": -91.5333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San Vicente Pacaya",
+    "lat": 14.4161,
+    "lng": -90.6392,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "San Rafael Pie de la Cuesta",
+    "lat": 14.9333,
+    "lng": -91.9167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Yupiltepeque",
+    "lat": 14.2,
+    "lng": -89.7833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Sipacate",
+    "lat": 13.9333,
+    "lng": -91.15,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "San Cristóbal Cucho",
+    "lat": 14.9,
+    "lng": -91.7833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Santa Cruz Naranjo",
+    "lat": 14.3858,
+    "lng": -90.3708,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Agua Blanca",
+    "lat": 14.4833,
+    "lng": -89.6494,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Guanagazapa",
+    "lat": 14.2333,
+    "lng": -90.65,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "Santa Lucía Milpas Altas",
+    "lat": 14.5833,
+    "lng": -90.6833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Almolonga",
+    "lat": 14.8122,
+    "lng": -91.4944,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "San Bernardino",
+    "lat": 14.5333,
+    "lng": -91.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Sibinal",
+    "lat": 15.1342,
+    "lng": -92.05,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Chuarrancho",
+    "lat": 14.8181,
+    "lng": -90.5153,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Guatemala"
+  },
+  {
+    "city": "San Francisco",
+    "lat": 16.7833,
+    "lng": -89.9361,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Santa Cruz Muluá",
+    "lat": 14.5833,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "Panajachel",
+    "lat": 14.7406,
+    "lng": -91.1594,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "Zunil",
+    "lat": 14.7833,
+    "lng": -91.4833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "San Bartolomé Jocotenango",
+    "lat": 15.1928,
+    "lng": -91.0775,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "San Antonio Palopó",
+    "lat": 14.7,
+    "lng": -91.1167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "San Miguel Dueñas",
+    "lat": 14.5167,
+    "lng": -90.8,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "El Chal",
+    "lat": 16.64,
+    "lng": -89.65,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Petén"
+  },
+  {
+    "city": "Huitán",
+    "lat": 15.1,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Cabañas",
+    "lat": 14.9333,
+    "lng": -89.8,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "Granados",
+    "lat": 14.9139,
+    "lng": -90.5233,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Baja Verapaz"
+  },
+  {
+    "city": "Santo Domingo Xenacoj",
+    "lat": 14.6822,
+    "lng": -90.7067,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "El Rodeo",
+    "lat": 14.3906,
+    "lng": -90.8314,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Escuintla"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": 15.0211,
+    "lng": -91.7378,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Esquipulas Palo Gordo",
+    "lat": 14.9333,
+    "lng": -91.8167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "San José Acatempa",
+    "lat": 14.2667,
+    "lng": -90.1333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": 14.4833,
+    "lng": -91.5167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "San Rafael Las Flores",
+    "lat": 14.4814,
+    "lng": -90.1733,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "San Rafael Petzal",
+    "lat": 15.4167,
+    "lng": -91.6667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Sansare",
+    "lat": 14.75,
+    "lng": -90.1167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "El Progreso"
+  },
+  {
+    "city": "Chinique",
+    "lat": 15.0411,
+    "lng": -91.0269,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "San Jorge",
+    "lat": 14.9333,
+    "lng": -89.6,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "El Jícaro",
+    "lat": 14.9131,
+    "lng": -89.8953,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "El Progreso"
+  },
+  {
+    "city": "San Juan La Laguna",
+    "lat": 14.7,
+    "lng": -91.2833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "San Jacinto",
+    "lat": 14.6667,
+    "lng": -89.5,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "Usumatlán",
+    "lat": 14.9489,
+    "lng": -89.7767,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "San Martín Zapotitlán",
+    "lat": 14.6,
+    "lng": -91.6,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Retalhuleu"
+  },
+  {
+    "city": "San Juan Tecuaco",
+    "lat": 14.0836,
+    "lng": -90.2664,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Santa Rosa"
+  },
+  {
+    "city": "Santo Tomás La Unión",
+    "lat": 14.6333,
+    "lng": -91.3833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Ocós",
+    "lat": 14.5094,
+    "lng": -92.1933,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "San Marcos"
+  },
+  {
+    "city": "Magdalena Milpas Altas",
+    "lat": 14.5453,
+    "lng": -90.6753,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Canillá",
+    "lat": 15.1667,
+    "lng": -90.85,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "San Antonio Aguas Calientes",
+    "lat": 14.5333,
+    "lng": -90.7667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  },
+  {
+    "city": "Playa Grande",
+    "lat": 15.9833,
+    "lng": -90.7667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "Morazán",
+    "lat": 14.9328,
+    "lng": -90.1431,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "El Progreso"
+  },
+  {
+    "city": "Concepción Las Minas",
+    "lat": 14.5167,
+    "lng": -89.45,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "San Miguel Panán",
+    "lat": 14.5333,
+    "lng": -91.3667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "San Bartolo",
+    "lat": 15.0844,
+    "lng": -91.4558,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Totonicapán"
+  },
+  {
+    "city": "Huité",
+    "lat": 14.9333,
+    "lng": -89.7167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "San José El Ídolo",
+    "lat": 14.45,
+    "lng": -91.4167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Tectitán",
+    "lat": 15.3333,
+    "lng": -92.0333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San Pedro La Laguna",
+    "lat": 14.694,
+    "lng": -91.272,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "Pueblo Nuevo",
+    "lat": 14.65,
+    "lng": -91.5333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "Pasaco",
+    "lat": 13.9833,
+    "lng": -90.2,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Moyuta",
+    "lat": 14.0333,
+    "lng": -90.0833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Santa Cruz Balanyá",
+    "lat": 14.6833,
+    "lng": -90.9167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chimaltenango"
+  },
+  {
+    "city": "Estanzuela",
+    "lat": 15,
+    "lng": -89.5667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Zacapa"
+  },
+  {
+    "city": "Santa Ana Huista",
+    "lat": 15.6833,
+    "lng": -91.8167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "San Gaspar Ixchil",
+    "lat": 15.3833,
+    "lng": -91.7167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "Zapotitlán",
+    "lat": 14.1333,
+    "lng": -89.8333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jutiapa"
+  },
+  {
+    "city": "Santiago Chimaltenango",
+    "lat": 15.4814,
+    "lng": -91.7261,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Huehuetenango"
+  },
+  {
+    "city": "El Chol",
+    "lat": 14.9667,
+    "lng": -90.4833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Baja Verapaz"
+  },
+  {
+    "city": "Santa Clara La Laguna",
+    "lat": 14.7167,
+    "lng": -91.3,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sololá"
+  },
+  {
+    "city": "Pachalum",
+    "lat": 14.9269,
+    "lng": -90.665,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quiché"
+  },
+  {
+    "city": "San Miguel Sigüilá",
+    "lat": 14.9,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "San Francisco la Unión",
+    "lat": 14.9167,
+    "lng": -91.5333,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "San Juan Bautista",
+    "lat": 14.4167,
+    "lng": -91.1833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "San José La Arada",
+    "lat": 14.7167,
+    "lng": -89.5833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Chiquimula"
+  },
+  {
+    "city": "San Manuel Chaparrón",
+    "lat": 14.5167,
+    "lng": -89.7667,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Jalapa"
+  },
+  {
+    "city": "Sibilia",
+    "lat": 15,
+    "lng": -91.6167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "San Mateo",
+    "lat": 14.8667,
+    "lng": -91.5833,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Quetzaltenango"
+  },
+  {
+    "city": "Zunilito",
+    "lat": 14.6167,
+    "lng": -91.5167,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Suchitepéquez"
+  },
+  {
+    "city": "San Bartolomé Milpas Altas",
+    "lat": 14.6072,
+    "lng": -90.6781,
+    "country": "Guatemala",
+    "iso2": "GT",
+    "name": "Sacatepéquez"
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "city": "Tirana",
+    "lat": 41.3272,
+    "lng": 19.8186,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Tiranë"
+  },
+  {
+    "city": "Durrës",
+    "lat": 41.3133,
+    "lng": 19.4458,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Durrës"
+  },
+  {
+    "city": "Vlorë",
+    "lat": 40.45,
+    "lng": 19.4833,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Vlorë"
+  },
+  {
+    "city": "Kamëz",
+    "lat": 41.3833,
+    "lng": 19.7667,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Tiranë"
+  },
+  {
+    "city": "Elbasan",
+    "lat": 41.1111,
+    "lng": 20.0806,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Elbasan"
+  },
+  {
+    "city": "Shkodër",
+    "lat": 42.0681,
+    "lng": 19.5119,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Shkodër"
+  },
+  {
+    "city": "Fier",
+    "lat": 40.7167,
+    "lng": 19.55,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Fier"
+  },
+  {
+    "city": "Korçë",
+    "lat": 40.6167,
+    "lng": 20.7667,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Korçë"
+  },
+  {
+    "city": "Sarandë",
+    "lat": 39.877,
+    "lng": 20,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Vlorë"
+  },
+  {
+    "city": "Berat",
+    "lat": 40.7049,
+    "lng": 19.9497,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Berat"
+  },
+  {
+    "city": "Lushnjë",
+    "lat": 40.9333,
+    "lng": 19.7,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Fier"
+  },
+  {
+    "city": "Pogradec",
+    "lat": 40.9,
+    "lng": 20.65,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Korçë"
+  },
+  {
+    "city": "Kavajë",
+    "lat": 41.1842,
+    "lng": 19.5619,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Tiranë"
+  },
+  {
+    "city": "Gjirokastër",
+    "lat": 40.0758,
+    "lng": 20.1389,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Gjirokastër"
+  },
+  {
+    "city": "Fushë-Krujë",
+    "lat": 41.4833,
+    "lng": 19.7167,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Durrës"
+  },
+  {
+    "city": "Laç",
+    "lat": 41.6353,
+    "lng": 19.7131,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Lezhë"
+  },
+  {
+    "city": "Sukth",
+    "lat": 41.3833,
+    "lng": 19.5333,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Durrës"
+  },
+  {
+    "city": "Buçimas",
+    "lat": 40.8914,
+    "lng": 20.6814,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Korçë"
+  },
+  {
+    "city": "Kukës",
+    "lat": 42.0833,
+    "lng": 20.4167,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Kukës"
+  },
+  {
+    "city": "Lezhë",
+    "lat": 41.7819,
+    "lng": 19.6444,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Lezhë"
+  },
+  {
+    "city": "Patos",
+    "lat": 40.6841,
+    "lng": 19.6194,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Fier"
+  },
+  {
+    "city": "Peshkopi",
+    "lat": 41.6833,
+    "lng": 20.4281,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Dibër"
+  },
+  {
+    "city": "Librazhd-Qendër",
+    "lat": 41.1969,
+    "lng": 20.3356,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Elbasan"
+  },
+  {
+    "city": "Kuçovë",
+    "lat": 40.8039,
+    "lng": 19.9144,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Berat"
+  },
+  {
+    "city": "Krujë",
+    "lat": 41.5108,
+    "lng": 19.7925,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Durrës"
+  },
+  {
+    "city": "Burrel",
+    "lat": 41.6083,
+    "lng": 20.0111,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Dibër"
+  },
+  {
+    "city": "Perondi",
+    "lat": 40.7789,
+    "lng": 19.9231,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Berat"
+  },
+  {
+    "city": "Libonik",
+    "lat": 40.75,
+    "lng": 20.7167,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Korçë"
+  },
+  {
+    "city": "Rrëshen",
+    "lat": 41.7667,
+    "lng": 19.8833,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Lezhë"
+  },
+  {
+    "city": "Belsh",
+    "lat": 40.9833,
+    "lng": 19.8833,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Elbasan"
+  },
+  {
+    "city": "Gramsh",
+    "lat": 40.8667,
+    "lng": 20.1833,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Elbasan"
+  },
+  {
+    "city": "Librazhd",
+    "lat": 41.1833,
+    "lng": 20.3167,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Elbasan"
+  },
+  {
+    "city": "Përmet",
+    "lat": 40.2333,
+    "lng": 20.35,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Gjirokastër"
+  },
+  {
+    "city": "Bajram Curri",
+    "lat": 42.3583,
+    "lng": 20.0761,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Kukës"
+  },
+  {
+    "city": "Tepelenë",
+    "lat": 40.2965,
+    "lng": 20.0186,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Gjirokastër"
+  },
+  {
+    "city": "Çorovodë",
+    "lat": 40.5042,
+    "lng": 20.2272,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Berat"
+  },
+  {
+    "city": "Ersekë",
+    "lat": 40.3333,
+    "lng": 20.6833,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Korçë"
+  },
+  {
+    "city": "Pukë",
+    "lat": 42.05,
+    "lng": 19.9,
+    "country": "Albania",
+    "iso2": "AL",
+    "name": "Shkodër"
+  }
+]

@@ -1,0 +1,722 @@
+[
+  {
+    "city": "Douala",
+    "lat": 4.05,
+    "lng": 9.7,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Littoral"
+  },
+  {
+    "city": "Yaoundé",
+    "lat": 3.8667,
+    "lng": 11.5167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Garoua",
+    "lat": 9.3,
+    "lng": 13.4,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Nord"
+  },
+  {
+    "city": "Bamenda",
+    "lat": 5.9614,
+    "lng": 10.1517,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Bafoussam",
+    "lat": 5.4667,
+    "lng": 10.4167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Maroua",
+    "lat": 10.5971,
+    "lng": 14.3157,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Ngaoundéré",
+    "lat": 7.3167,
+    "lng": 13.5833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Adamaoua"
+  },
+  {
+    "city": "Nkongsamba",
+    "lat": 4.95,
+    "lng": 9.9333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Littoral"
+  },
+  {
+    "city": "Bibémi",
+    "lat": 9.3167,
+    "lng": 13.8833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Nord"
+  },
+  {
+    "city": "Buea",
+    "lat": 4.1667,
+    "lng": 9.2333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "South-West"
+  },
+  {
+    "city": "Kousséri",
+    "lat": 12.0833,
+    "lng": 15.0333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Bogo",
+    "lat": 10.734,
+    "lng": 14.608,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Bertoua",
+    "lat": 4.5833,
+    "lng": 13.6833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Est"
+  },
+  {
+    "city": "Widekum",
+    "lat": 5.8717,
+    "lng": 9.7706,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Maga",
+    "lat": 10.85,
+    "lng": 14.9333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Foumban",
+    "lat": 5.7167,
+    "lng": 10.9167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Bafut",
+    "lat": 6.0833,
+    "lng": 10.1,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Kumbo",
+    "lat": 6.205,
+    "lng": 10.685,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Eséka",
+    "lat": 3.65,
+    "lng": 10.7667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Tiko",
+    "lat": 4.075,
+    "lng": 9.36,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "South-West"
+  },
+  {
+    "city": "Ébolowa",
+    "lat": 2.9167,
+    "lng": 11.15,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Sud"
+  },
+  {
+    "city": "Dschang",
+    "lat": 5.45,
+    "lng": 10.0667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Edéa",
+    "lat": 3.8,
+    "lng": 10.1333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Littoral"
+  },
+  {
+    "city": "Tibati",
+    "lat": 6.4667,
+    "lng": 12.6333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Adamaoua"
+  },
+  {
+    "city": "Melong",
+    "lat": 5.1211,
+    "lng": 9.9528,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Littoral"
+  },
+  {
+    "city": "Bafia",
+    "lat": 4.75,
+    "lng": 11.2167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Guider",
+    "lat": 9.9342,
+    "lng": 13.9486,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Nord"
+  },
+  {
+    "city": "Sangmélima",
+    "lat": 2.9333,
+    "lng": 11.9833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Sud"
+  },
+  {
+    "city": "Mbalmayo",
+    "lat": 3.5167,
+    "lng": 11.5,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Kribi",
+    "lat": 2.935,
+    "lng": 9.91,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Sud"
+  },
+  {
+    "city": "Foumbot",
+    "lat": 5.5,
+    "lng": 10.6333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Mora",
+    "lat": 11.05,
+    "lng": 14.15,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Baham",
+    "lat": 5.3333,
+    "lng": 10.4,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Mbouda",
+    "lat": 5.6333,
+    "lng": 10.25,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Akonolinga",
+    "lat": 3.7667,
+    "lng": 12.25,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Loum",
+    "lat": 4.718,
+    "lng": 9.73,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Littoral"
+  },
+  {
+    "city": "Baba I",
+    "lat": 6.0622,
+    "lng": 10.4903,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Yagoua",
+    "lat": 10.3428,
+    "lng": 15.2406,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Meïganga",
+    "lat": 6.53,
+    "lng": 14.37,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Adamaoua"
+  },
+  {
+    "city": "Ambam",
+    "lat": 2.3833,
+    "lng": 11.2833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Sud"
+  },
+  {
+    "city": "Mokolo",
+    "lat": 10.74,
+    "lng": 13.8,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Bamessing",
+    "lat": 5.9847,
+    "lng": 10.3603,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Obala",
+    "lat": 4.1667,
+    "lng": 11.5333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Bamendjou",
+    "lat": 5.4,
+    "lng": 10.3167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Monatélé",
+    "lat": 4.2667,
+    "lng": 11.2,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Mamfe",
+    "lat": 5.7667,
+    "lng": 9.2833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "South-West"
+  },
+  {
+    "city": "Ngaoundal",
+    "lat": 6.5,
+    "lng": 13.2667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Adamaoua"
+  },
+  {
+    "city": "Biwong",
+    "lat": 3.1333,
+    "lng": 11.15,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Sud"
+  },
+  {
+    "city": "Batouri",
+    "lat": 4.4333,
+    "lng": 14.3667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Est"
+  },
+  {
+    "city": "Bafang",
+    "lat": 5.15,
+    "lng": 10.1833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Batcha",
+    "lat": 5.15,
+    "lng": 10.1833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Messaména",
+    "lat": 3.7333,
+    "lng": 12.8333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Est"
+  },
+  {
+    "city": "Kumba",
+    "lat": 4.6333,
+    "lng": 9.45,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "South-West"
+  },
+  {
+    "city": "Kaelé",
+    "lat": 10.1,
+    "lng": 14.45,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Nanga Eboko",
+    "lat": 4.6708,
+    "lng": 12.3731,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Mbanga",
+    "lat": 4.5092,
+    "lng": 9.5681,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Littoral"
+  },
+  {
+    "city": "Manjo",
+    "lat": 4.85,
+    "lng": 9.8167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Littoral"
+  },
+  {
+    "city": "Figuil",
+    "lat": 9.7667,
+    "lng": 13.9667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Nord"
+  },
+  {
+    "city": "Pitoa",
+    "lat": 9.3833,
+    "lng": 13.5333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Nord"
+  },
+  {
+    "city": "Lagdo",
+    "lat": 9.05,
+    "lng": 13.7333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Nord"
+  },
+  {
+    "city": "Nguti",
+    "lat": 5.3167,
+    "lng": 9.4167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "South-West"
+  },
+  {
+    "city": "Limbe",
+    "lat": 4.0167,
+    "lng": 9.2167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "South-West"
+  },
+  {
+    "city": "Bamessi",
+    "lat": 6.0333,
+    "lng": 10.5792,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Kalfou",
+    "lat": 10.2833,
+    "lng": 14.9333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Extrême-Nord"
+  },
+  {
+    "city": "Wum",
+    "lat": 6.3833,
+    "lng": 10.0667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Yokadouma",
+    "lat": 3.5167,
+    "lng": 15.05,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Est"
+  },
+  {
+    "city": "Touboro",
+    "lat": 7.7708,
+    "lng": 15.3567,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Nord"
+  },
+  {
+    "city": "Ayos",
+    "lat": 3.9069,
+    "lng": 12.5272,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Garoua Boulaï",
+    "lat": 5.8833,
+    "lng": 14.55,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Est"
+  },
+  {
+    "city": "Bélabo",
+    "lat": 4.9333,
+    "lng": 13.3,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Est"
+  },
+  {
+    "city": "Mbandjok",
+    "lat": 4.45,
+    "lng": 11.9,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Bambalang",
+    "lat": 5.8867,
+    "lng": 10.5331,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Kekem",
+    "lat": 5.1667,
+    "lng": 10.0333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Nkoteng",
+    "lat": 4.5167,
+    "lng": 12.0333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Bamukumbit",
+    "lat": 5.8167,
+    "lng": 10.4167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Bamumkumbit",
+    "lat": 5.8167,
+    "lng": 10.4167,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Abong Mbang",
+    "lat": 3.9833,
+    "lng": 13.1667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Est"
+  },
+  {
+    "city": "Bafanji",
+    "lat": 5.8361,
+    "lng": 10.4,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Diang",
+    "lat": 4.5833,
+    "lng": 13.35,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Est"
+  },
+  {
+    "city": "Ngoulemakong",
+    "lat": 3.0833,
+    "lng": 11.4333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Sud"
+  },
+  {
+    "city": "Yoko",
+    "lat": 5.5924,
+    "lng": 12.3158,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Ngou",
+    "lat": 5.2,
+    "lng": 10.3833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Tefam",
+    "lat": 5.2667,
+    "lng": 10.4667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Ouest"
+  },
+  {
+    "city": "Mfou",
+    "lat": 3.96,
+    "lng": 11.93,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Balikumbat",
+    "lat": 5.8928,
+    "lng": 10.3597,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "North-West"
+  },
+  {
+    "city": "Akom II",
+    "lat": 2.7833,
+    "lng": 10.5667,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Sud"
+  },
+  {
+    "city": "Olamzé",
+    "lat": 2.2167,
+    "lng": 11.0833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Sud"
+  },
+  {
+    "city": "Akono",
+    "lat": 3.4997,
+    "lng": 11.3267,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Centre"
+  },
+  {
+    "city": "Kontcha",
+    "lat": 7.9667,
+    "lng": 12.2333,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "Adamaoua"
+  },
+  {
+    "city": "Aiyomojok",
+    "lat": 5.7504,
+    "lng": 8.9833,
+    "country": "Cameroon",
+    "iso2": "CM",
+    "name": "South-West"
+  }
+]

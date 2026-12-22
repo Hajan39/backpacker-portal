@@ -1,0 +1,1178 @@
+[
+  {
+    "city": "Tunis",
+    "lat": 36.8064,
+    "lng": 10.1817,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tunis"
+  },
+  {
+    "city": "Sfax",
+    "lat": 34.74,
+    "lng": 10.76,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sfax"
+  },
+  {
+    "city": "Sousse",
+    "lat": 35.8333,
+    "lng": 10.6333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Kairouan",
+    "lat": 35.6772,
+    "lng": 10.1008,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kairouan"
+  },
+  {
+    "city": "Gabès",
+    "lat": 33.8833,
+    "lng": 10.1167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gabès"
+  },
+  {
+    "city": "Bizerte",
+    "lat": 37.2778,
+    "lng": 9.8639,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Sukrah",
+    "lat": 36.8833,
+    "lng": 10.25,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "L’Ariana"
+  },
+  {
+    "city": "Sakiet ed Daier",
+    "lat": 34.8,
+    "lng": 10.78,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sfax"
+  },
+  {
+    "city": "Ariana",
+    "lat": 36.8625,
+    "lng": 10.1956,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "L’Ariana"
+  },
+  {
+    "city": "Gafsa",
+    "lat": 34.4225,
+    "lng": 8.7842,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gafsa"
+  },
+  {
+    "city": "Kasserine",
+    "lat": 35.1667,
+    "lng": 8.8333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kasserine"
+  },
+  {
+    "city": "Monastir",
+    "lat": 35.7694,
+    "lng": 10.8194,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Hammamet",
+    "lat": 36.4,
+    "lng": 10.6167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Sakiet ez Zit",
+    "lat": 34.8,
+    "lng": 10.77,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sfax"
+  },
+  {
+    "city": "La Marsa",
+    "lat": 36.8764,
+    "lng": 10.3253,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tunis"
+  },
+  {
+    "city": "Ben Arous",
+    "lat": 36.7472,
+    "lng": 10.3333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Ben Arous"
+  },
+  {
+    "city": "Msaken",
+    "lat": 35.7333,
+    "lng": 10.5833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Béja",
+    "lat": 36.7333,
+    "lng": 9.1833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Béja"
+  },
+  {
+    "city": "Ben Gardane",
+    "lat": 33.1389,
+    "lng": 11.2167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Médenine"
+  },
+  {
+    "city": "Houmt Souk",
+    "lat": 33.8667,
+    "lng": 10.85,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Médenine"
+  },
+  {
+    "city": "Nabeul",
+    "lat": 36.4542,
+    "lng": 10.7347,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Medenine",
+    "lat": 33.3547,
+    "lng": 10.5053,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Médenine"
+  },
+  {
+    "city": "Zarzis",
+    "lat": 33.5,
+    "lng": 11.1167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Médenine"
+  },
+  {
+    "city": "Mahdia",
+    "lat": 35.5,
+    "lng": 11.0667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Mahdia"
+  },
+  {
+    "city": "Feriana",
+    "lat": 34.95,
+    "lng": 8.5667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kasserine"
+  },
+  {
+    "city": "Fouchana",
+    "lat": 36.7,
+    "lng": 10.1667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Ben Arous"
+  },
+  {
+    "city": "Le Kram",
+    "lat": 36.8333,
+    "lng": 10.3167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tunis"
+  },
+  {
+    "city": "Le Bardo",
+    "lat": 36.8092,
+    "lng": 10.1406,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tunis"
+  },
+  {
+    "city": "Radès",
+    "lat": 36.7667,
+    "lng": 10.2833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Ben Arous"
+  },
+  {
+    "city": "Tataouine",
+    "lat": 32.9306,
+    "lng": 10.45,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tataouine"
+  },
+  {
+    "city": "Oued Lill",
+    "lat": 36.8333,
+    "lng": 10.05,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Manouba"
+  },
+  {
+    "city": "Korba",
+    "lat": 36.5667,
+    "lng": 10.8667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Midoun",
+    "lat": 33.8,
+    "lng": 11,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Médenine"
+  },
+  {
+    "city": "Kelaa Kebira",
+    "lat": 35.8667,
+    "lng": 10.5333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Kélibia",
+    "lat": 36.85,
+    "lng": 11.1,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Moknine",
+    "lat": 35.6333,
+    "lng": 10.9,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Menzel Temime",
+    "lat": 36.7833,
+    "lng": 10.9833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Menzel Bourguiba",
+    "lat": 37.15,
+    "lng": 9.7833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Ksar Hellal",
+    "lat": 35.6429,
+    "lng": 10.8911,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Djemmal",
+    "lat": 35.64,
+    "lng": 10.76,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "El Kef",
+    "lat": 36.1822,
+    "lng": 8.7147,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kef"
+  },
+  {
+    "city": "Bir Ali Ben Khalifa",
+    "lat": 34.7339,
+    "lng": 10.1,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sfax"
+  },
+  {
+    "city": "Dar Chabanne",
+    "lat": 36.47,
+    "lng": 10.75,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Sidi Bouzid",
+    "lat": 35.0381,
+    "lng": 9.4858,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sidi Bouzid"
+  },
+  {
+    "city": "Jendouba",
+    "lat": 36.4833,
+    "lng": 8.7833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Jendouba"
+  },
+  {
+    "city": "Hammam Sousse",
+    "lat": 35.8589,
+    "lng": 10.5939,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "El Hamma",
+    "lat": 33.8864,
+    "lng": 9.7951,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gabès"
+  },
+  {
+    "city": "La Goulette",
+    "lat": 36.8181,
+    "lng": 10.305,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tunis"
+  },
+  {
+    "city": "Soliman",
+    "lat": 36.7,
+    "lng": 10.4833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Jedeïda",
+    "lat": 36.8333,
+    "lng": 9.9167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Manouba"
+  },
+  {
+    "city": "Kalaa Srira",
+    "lat": 35.8236,
+    "lng": 10.5583,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Hammam-Lif",
+    "lat": 36.7333,
+    "lng": 10.3333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Ben Arous"
+  },
+  {
+    "city": "Teboulba",
+    "lat": 35.67,
+    "lng": 10.9,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Tozeur",
+    "lat": 33.9167,
+    "lng": 8.1333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tozeur"
+  },
+  {
+    "city": "Metlaoui",
+    "lat": 34.3333,
+    "lng": 8.4,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gafsa"
+  },
+  {
+    "city": "Sbeitla",
+    "lat": 35.2297,
+    "lng": 9.1294,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kasserine"
+  },
+  {
+    "city": "Ksour Essaf",
+    "lat": 35.43,
+    "lng": 10.98,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Mahdia"
+  },
+  {
+    "city": "Ez Zahra",
+    "lat": 36.7439,
+    "lng": 10.3083,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Ben Arous"
+  },
+  {
+    "city": "Manouba",
+    "lat": 36.8078,
+    "lng": 10.1011,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Manouba"
+  },
+  {
+    "city": "Siliana",
+    "lat": 36.0819,
+    "lng": 9.3747,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Siliana"
+  },
+  {
+    "city": "Douz",
+    "lat": 33.45,
+    "lng": 9.0167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kébili"
+  },
+  {
+    "city": "El Ksar",
+    "lat": 34.39,
+    "lng": 8.8,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gafsa"
+  },
+  {
+    "city": "Mateur",
+    "lat": 37.04,
+    "lng": 9.665,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Akouda",
+    "lat": 35.8714,
+    "lng": 10.5697,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Rass el Djebel",
+    "lat": 37.215,
+    "lng": 10.12,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Beni Khiar",
+    "lat": 36.4667,
+    "lng": 10.7833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Tebourba",
+    "lat": 36.8333,
+    "lng": 9.8333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Manouba"
+  },
+  {
+    "city": "Kebili",
+    "lat": 33.705,
+    "lng": 8.965,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kébili"
+  },
+  {
+    "city": "Rhennouch",
+    "lat": 33.93,
+    "lng": 10.07,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gabès"
+  },
+  {
+    "city": "Mégrine",
+    "lat": 36.7667,
+    "lng": 10.2333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Ben Arous"
+  },
+  {
+    "city": "Dahmani",
+    "lat": 35.95,
+    "lng": 8.8333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kef"
+  },
+  {
+    "city": "Grombalia",
+    "lat": 36.6,
+    "lng": 10.5,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Ar Rudayyif",
+    "lat": 34.3833,
+    "lng": 8.15,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gafsa"
+  },
+  {
+    "city": "El Fahs",
+    "lat": 36.3667,
+    "lng": 9.9,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Zaghouan"
+  },
+  {
+    "city": "Ajim",
+    "lat": 33.7167,
+    "lng": 10.75,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Médenine"
+  },
+  {
+    "city": "Takelsa",
+    "lat": 36.7833,
+    "lng": 10.6333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Medjez el Bab",
+    "lat": 36.6436,
+    "lng": 9.6042,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Béja"
+  },
+  {
+    "city": "Ouardenine",
+    "lat": 35.72,
+    "lng": 10.67,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Beni Khalled",
+    "lat": 36.65,
+    "lng": 10.6,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "La Mornaghia",
+    "lat": 36.7667,
+    "lng": 10.0167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Manouba"
+  },
+  {
+    "city": "Nefta",
+    "lat": 33.8833,
+    "lng": 7.8833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tozeur"
+  },
+  {
+    "city": "Zaghouan",
+    "lat": 36.4056,
+    "lng": 10.1431,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Zaghouan"
+  },
+  {
+    "city": "Chebba",
+    "lat": 35.2372,
+    "lng": 11.115,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Mahdia"
+  },
+  {
+    "city": "Tabarka",
+    "lat": 36.9544,
+    "lng": 8.7581,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Jendouba"
+  },
+  {
+    "city": "Moularès",
+    "lat": 34.4833,
+    "lng": 8.2667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gafsa"
+  },
+  {
+    "city": "El Jem",
+    "lat": 35.2967,
+    "lng": 10.7128,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Mahdia"
+  },
+  {
+    "city": "Sahline",
+    "lat": 35.7506,
+    "lng": 10.7122,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Carthage",
+    "lat": 36.8528,
+    "lng": 10.3233,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tunis"
+  },
+  {
+    "city": "Tinja",
+    "lat": 37.1667,
+    "lng": 9.7667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Tabursuq",
+    "lat": 36.4572,
+    "lng": 9.2483,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Béja"
+  },
+  {
+    "city": "Zaouiet Sousse",
+    "lat": 35.7833,
+    "lng": 10.6333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Métouia",
+    "lat": 33.9667,
+    "lng": 10,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gabès"
+  },
+  {
+    "city": "Bekalta",
+    "lat": 35.6167,
+    "lng": 11,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Ghardimaou",
+    "lat": 36.45,
+    "lng": 8.4333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Jendouba"
+  },
+  {
+    "city": "Tajerouine",
+    "lat": 35.8833,
+    "lng": 8.55,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kef"
+  },
+  {
+    "city": "Menzel Abderhaman",
+    "lat": 37.23,
+    "lng": 9.86,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Mennzel Bou Zelfa",
+    "lat": 36.6817,
+    "lng": 10.5847,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "El Alia",
+    "lat": 37.1667,
+    "lng": 10.0333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Thala",
+    "lat": 35.5667,
+    "lng": 8.6667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kasserine"
+  },
+  {
+    "city": "Galaat el Andeless",
+    "lat": 37.0625,
+    "lng": 10.1183,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "L’Ariana"
+  },
+  {
+    "city": "Banbalah",
+    "lat": 35.7,
+    "lng": 10.8,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Mareth",
+    "lat": 33.6333,
+    "lng": 10.3,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gabès"
+  },
+  {
+    "city": "Mahires",
+    "lat": 34.5333,
+    "lng": 10.5,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sfax"
+  },
+  {
+    "city": "Bennane",
+    "lat": 35.6833,
+    "lng": 10.8333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Goubellat",
+    "lat": 36.5333,
+    "lng": 9.6667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Béja"
+  },
+  {
+    "city": "Gammarth",
+    "lat": 36.9097,
+    "lng": 10.2867,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tunis"
+  },
+  {
+    "city": "El Maknassi",
+    "lat": 34.6042,
+    "lng": 9.6056,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sidi Bouzid"
+  },
+  {
+    "city": "Bou Salem",
+    "lat": 36.6167,
+    "lng": 8.9667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Jendouba"
+  },
+  {
+    "city": "Ksibet el Mediouni",
+    "lat": 35.69,
+    "lng": 10.85,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Degache",
+    "lat": 33.9833,
+    "lng": 8.2167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tozeur"
+  },
+  {
+    "city": "El Guetar",
+    "lat": 34.3372,
+    "lng": 8.9528,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gafsa"
+  },
+  {
+    "city": "Messadine",
+    "lat": 35.7619,
+    "lng": 10.5953,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Seïada",
+    "lat": 35.67,
+    "lng": 10.9,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Hammam el Rhezez",
+    "lat": 36.89,
+    "lng": 11.12,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Maktar",
+    "lat": 35.8606,
+    "lng": 9.2058,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Siliana"
+  },
+  {
+    "city": "Testour",
+    "lat": 36.55,
+    "lng": 9.45,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Béja"
+  },
+  {
+    "city": "Bou Arada",
+    "lat": 36.35,
+    "lng": 9.6167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Siliana"
+  },
+  {
+    "city": "Khunays",
+    "lat": 35.7122,
+    "lng": 10.8167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "M’dhilla",
+    "lat": 34.25,
+    "lng": 8.75,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gafsa"
+  },
+  {
+    "city": "Bou Arkoub",
+    "lat": 36.54,
+    "lng": 10.55,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "As Sars",
+    "lat": 36.0833,
+    "lng": 9.0167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kef"
+  },
+  {
+    "city": "Skhira",
+    "lat": 34.3006,
+    "lng": 10.0708,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sfax"
+  },
+  {
+    "city": "Zriba-Village",
+    "lat": 36.3333,
+    "lng": 10.25,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Bou Merdès",
+    "lat": 35.45,
+    "lng": 10.7333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Mahdia"
+  },
+  {
+    "city": "Agareb",
+    "lat": 34.4333,
+    "lng": 10.1833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sfax"
+  },
+  {
+    "city": "Er Regueb",
+    "lat": 34.8667,
+    "lng": 9.7833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sidi Bouzid"
+  },
+  {
+    "city": "Rejiche",
+    "lat": 35.4667,
+    "lng": 11.0333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Mahdia"
+  },
+  {
+    "city": "Sidi Tabet",
+    "lat": 36.9139,
+    "lng": 10.0361,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "L’Ariana"
+  },
+  {
+    "city": "Enfida",
+    "lat": 36.1353,
+    "lng": 10.3808,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Ousseltia",
+    "lat": 35.84,
+    "lng": 9.58,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kairouan"
+  },
+  {
+    "city": "Hajeb el Aïoun",
+    "lat": 35.39,
+    "lng": 9.54,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kairouan"
+  },
+  {
+    "city": "Rhar el Melah",
+    "lat": 37.1667,
+    "lng": 10.1833,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Sidi Bou Ali",
+    "lat": 35.9561,
+    "lng": 10.4722,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "Gafour",
+    "lat": 36.34,
+    "lng": 9.32,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Siliana"
+  },
+  {
+    "city": "Remada",
+    "lat": 32.3061,
+    "lng": 10.3822,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tataouine"
+  },
+  {
+    "city": "Harqalah",
+    "lat": 36.0333,
+    "lng": 10.5,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Sousse"
+  },
+  {
+    "city": "El Metline",
+    "lat": 37.25,
+    "lng": 10.05,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Bizerte"
+  },
+  {
+    "city": "Jerissa",
+    "lat": 35.85,
+    "lng": 8.6333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kef"
+  },
+  {
+    "city": "Aïne Draham",
+    "lat": 36.7833,
+    "lng": 8.7,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Jendouba"
+  },
+  {
+    "city": "El Haouaria",
+    "lat": 37.05,
+    "lng": 11.0167,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Ghomrassen",
+    "lat": 33.0592,
+    "lng": 10.34,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tataouine"
+  },
+  {
+    "city": "Menzel Kamel",
+    "lat": 35.6333,
+    "lng": 10.6667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "Tazarka",
+    "lat": 36.55,
+    "lng": 10.8333,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Nabeul"
+  },
+  {
+    "city": "Wadhraf",
+    "lat": 33.9833,
+    "lng": 9.9667,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Gabès"
+  },
+  {
+    "city": "Beni Hassane",
+    "lat": 35.57,
+    "lng": 10.82,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Monastir"
+  },
+  {
+    "city": "El Golaa",
+    "lat": 33.705,
+    "lng": 8.965,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Kébili"
+  },
+  {
+    "city": "Dehiba",
+    "lat": 32.0167,
+    "lng": 10.7,
+    "country": "Tunisia",
+    "iso2": "TN",
+    "name": "Tataouine"
+  }
+]

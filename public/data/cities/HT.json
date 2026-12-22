@@ -1,0 +1,994 @@
+[
+  {
+    "city": "Port-au-Prince",
+    "lat": 18.5425,
+    "lng": -72.3386,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Carrefour",
+    "lat": 18.5333,
+    "lng": -72.4,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Pétion-Ville",
+    "lat": 18.5098,
+    "lng": -72.2856,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Gonaïves",
+    "lat": 19.4456,
+    "lng": -72.6883,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Croix-des-Bouquets",
+    "lat": 18.5761,
+    "lng": -72.2269,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Delmas",
+    "lat": 18.55,
+    "lng": -72.3,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Petite Rivière de l’Artibonite",
+    "lat": 19.124,
+    "lng": -72.4817,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Saint-Marc",
+    "lat": 19.1167,
+    "lng": -72.7,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Cap-Haïtien",
+    "lat": 19.75,
+    "lng": -72.2,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Jean-Rabel",
+    "lat": 19.85,
+    "lng": -73.2,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  },
+  {
+    "city": "Jacmel",
+    "lat": 18.235,
+    "lng": -72.537,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Arcahaie",
+    "lat": 18.7702,
+    "lng": -72.5123,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Tabarre",
+    "lat": 18.5833,
+    "lng": -72.2667,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Dessalines",
+    "lat": 19.2618,
+    "lng": -72.5161,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Port-de-Paix",
+    "lat": 19.95,
+    "lng": -72.8333,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  },
+  {
+    "city": "Aquin",
+    "lat": 18.2797,
+    "lng": -73.3943,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Hinche",
+    "lat": 19.143,
+    "lng": -72.004,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Centre"
+  },
+  {
+    "city": "Saint-Michel de l’Atalaye",
+    "lat": 19.3708,
+    "lng": -72.3347,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Léogâne",
+    "lat": 18.5108,
+    "lng": -72.6339,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Les Cayes",
+    "lat": 18.2,
+    "lng": -73.75,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Belladère",
+    "lat": 18.85,
+    "lng": -71.7833,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Centre"
+  },
+  {
+    "city": "Ganthier",
+    "lat": 18.5316,
+    "lng": -72.0633,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Saint-Louis du Nord",
+    "lat": 19.934,
+    "lng": -72.7214,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  },
+  {
+    "city": "Limonade",
+    "lat": 19.6701,
+    "lng": -72.1243,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Limbé",
+    "lat": 19.706,
+    "lng": -72.4034,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Torbeck",
+    "lat": 18.1634,
+    "lng": -73.8095,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Anse à Galets",
+    "lat": 18.8345,
+    "lng": -72.8664,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Bainet",
+    "lat": 18.184,
+    "lng": -72.7523,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Cabaret",
+    "lat": 18.7358,
+    "lng": -72.4193,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Saint-Louis du Sud",
+    "lat": 18.2624,
+    "lng": -73.546,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Miragoâne",
+    "lat": 18.4411,
+    "lng": -73.0883,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nippes"
+  },
+  {
+    "city": "Acul du Nord",
+    "lat": 19.6807,
+    "lng": -72.3198,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Cornillon",
+    "lat": 18.6755,
+    "lng": -71.9527,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Thomazeau",
+    "lat": 18.653,
+    "lng": -72.0939,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Belle-Anse",
+    "lat": 18.2377,
+    "lng": -72.0664,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Cerca la Source",
+    "lat": 19.167,
+    "lng": -71.7901,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Centre"
+  },
+  {
+    "city": "Marigot",
+    "lat": 18.2317,
+    "lng": -72.3229,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Bas Limbé",
+    "lat": 19.7684,
+    "lng": -72.3847,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Plaisance",
+    "lat": 19.598,
+    "lng": -72.4699,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Verrettes",
+    "lat": 19.0505,
+    "lng": -72.4658,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Boucan Carré",
+    "lat": 18.9667,
+    "lng": -72.2,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Centre"
+  },
+  {
+    "city": "Borgne",
+    "lat": 19.8451,
+    "lng": -72.5235,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Cavaillon",
+    "lat": 18.2999,
+    "lng": -73.6546,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Camp Perrin",
+    "lat": 18.3265,
+    "lng": -73.8673,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Casale",
+    "lat": 18.7999,
+    "lng": -72.3828,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Anse Rouge",
+    "lat": 19.6333,
+    "lng": -73.05,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Maïssade",
+    "lat": 19.1761,
+    "lng": -72.1396,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Centre"
+  },
+  {
+    "city": "Thomassique",
+    "lat": 19.0821,
+    "lng": -71.8385,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Centre"
+  },
+  {
+    "city": "Pilate",
+    "lat": 19.6675,
+    "lng": -72.5523,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Fonds Verrettes",
+    "lat": 18.3957,
+    "lng": -71.8563,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "L’Asile",
+    "lat": 18.384,
+    "lng": -73.4144,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nippes"
+  },
+  {
+    "city": "Les Abricots",
+    "lat": 18.649,
+    "lng": -74.3079,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Trou du Nord",
+    "lat": 19.6167,
+    "lng": -72.0244,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Port-Margot",
+    "lat": 19.7518,
+    "lng": -72.4301,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Anse d’Hainault",
+    "lat": 18.4853,
+    "lng": -74.4514,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "La Vallée de Jacmel",
+    "lat": 18.2694,
+    "lng": -72.667,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Petit-Trou de Nippes",
+    "lat": 18.5269,
+    "lng": -73.5088,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nippes"
+  },
+  {
+    "city": "Pestel",
+    "lat": 18.5411,
+    "lng": -73.7947,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Bombardopolis",
+    "lat": 19.7,
+    "lng": -73.3333,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  },
+  {
+    "city": "Ville Bonheur",
+    "lat": 18.816,
+    "lng": -72.2019,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Centre"
+  },
+  {
+    "city": "Anse-à-Veau",
+    "lat": 18.5037,
+    "lng": -73.344,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nippes"
+  },
+  {
+    "city": "Fort Liberté",
+    "lat": 19.6656,
+    "lng": -71.8448,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Bassin Bleu",
+    "lat": 19.7833,
+    "lng": -72.8,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  },
+  {
+    "city": "Côtes de Fer",
+    "lat": 18.1887,
+    "lng": -73.0029,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Saintard",
+    "lat": 18.8253,
+    "lng": -72.5496,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Milot",
+    "lat": 19.6084,
+    "lng": -72.2132,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Baradères",
+    "lat": 18.4826,
+    "lng": -73.6388,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nippes"
+  },
+  {
+    "city": "Ennery",
+    "lat": 19.4834,
+    "lng": -72.4854,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Terre Neuve",
+    "lat": 19.6,
+    "lng": -72.7833,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Chantal",
+    "lat": 18.2017,
+    "lng": -73.8896,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Jérémie",
+    "lat": 18.6339,
+    "lng": -74.1184,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Anse-à-Foleur",
+    "lat": 19.8926,
+    "lng": -72.6201,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  },
+  {
+    "city": "Anse à Pitre",
+    "lat": 18.0431,
+    "lng": -71.7583,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Les Palmes",
+    "lat": 18.3333,
+    "lng": -72.85,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Petite Rivière de Nippes",
+    "lat": 18.4764,
+    "lng": -73.2413,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nippes"
+  },
+  {
+    "city": "Savanette",
+    "lat": 18.6833,
+    "lng": -72.05,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Pignon",
+    "lat": 19.337,
+    "lng": -72.1171,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Arniquet",
+    "lat": 18.1463,
+    "lng": -73.875,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "La Source",
+    "lat": 18.0714,
+    "lng": -73.9006,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Roseaux",
+    "lat": 18.6006,
+    "lng": -74.0195,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Plaine du Nord",
+    "lat": 19.6771,
+    "lng": -72.2697,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Les Anglais",
+    "lat": 18.3058,
+    "lng": -74.2192,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Dame-Marie",
+    "lat": 18.5615,
+    "lng": -74.4205,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Gressier",
+    "lat": 18.5409,
+    "lng": -72.5268,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Dondon",
+    "lat": 19.5273,
+    "lng": -72.2434,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Chardonnières",
+    "lat": 18.2742,
+    "lng": -74.1659,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Mombin Crochu",
+    "lat": 19.3688,
+    "lng": -71.9824,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Moron",
+    "lat": 18.5604,
+    "lng": -74.2578,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Les Irois",
+    "lat": 18.4049,
+    "lng": -74.4528,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Grande Saline",
+    "lat": 19.25,
+    "lng": -72.7833,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Thiotte",
+    "lat": 18.2438,
+    "lng": -71.8416,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Pointe à Raquettes",
+    "lat": 18.7847,
+    "lng": -73.0617,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Corail",
+    "lat": 18.5677,
+    "lng": -73.8894,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Maniche",
+    "lat": 18.345,
+    "lng": -73.7772,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Sainte-Suzanne",
+    "lat": 19.5834,
+    "lng": -72.0889,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Terrier Rouge",
+    "lat": 19.6363,
+    "lng": -71.9548,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Tiburon",
+    "lat": 18.3266,
+    "lng": -74.3953,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Arnaud",
+    "lat": 18.4481,
+    "lng": -73.387,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nippes"
+  },
+  {
+    "city": "Les Côteaux",
+    "lat": 18.206,
+    "lng": -74.0401,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Quartier Morin",
+    "lat": 19.697,
+    "lng": -72.1571,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Fond des Blancs",
+    "lat": 18.2778,
+    "lng": -73.1273,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Liancourt",
+    "lat": 19.1247,
+    "lng": -72.5371,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Montrouis",
+    "lat": 18.9511,
+    "lng": -72.7057,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Ranquitte",
+    "lat": 19.4133,
+    "lng": -72.0808,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Chapelle",
+    "lat": 19.4167,
+    "lng": -72.55,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "Cerca Carvajal",
+    "lat": 19.2696,
+    "lng": -71.9386,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Centre"
+  },
+  {
+    "city": "Vallières",
+    "lat": 19.4355,
+    "lng": -71.9209,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Bahon",
+    "lat": 19.4696,
+    "lng": -72.1147,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord"
+  },
+  {
+    "city": "Baie de Henne",
+    "lat": 19.6667,
+    "lng": -73.2,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  },
+  {
+    "city": "Port-à-Piment",
+    "lat": 18.2498,
+    "lng": -74.0972,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Mont-Organisé",
+    "lat": 19.4082,
+    "lng": -71.7813,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Chambellan",
+    "lat": 18.5504,
+    "lng": -74.3132,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Laferrière",
+    "lat": 18.5712,
+    "lng": -74.3309,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Roche-à-Bateau",
+    "lat": 18.1818,
+    "lng": -74.0034,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud"
+  },
+  {
+    "city": "Capotille",
+    "lat": 19.448,
+    "lng": -71.6929,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Ferrier",
+    "lat": 19.6155,
+    "lng": -71.7779,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Beaumont",
+    "lat": 18.4787,
+    "lng": -73.9564,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Grand’Anse"
+  },
+  {
+    "city": "Petit-Goâve",
+    "lat": 18.4314,
+    "lng": -72.8669,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Ouest"
+  },
+  {
+    "city": "Perches",
+    "lat": 19.522,
+    "lng": -71.9232,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Grand Gosier",
+    "lat": 18.1854,
+    "lng": -71.9182,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Sud-Est"
+  },
+  {
+    "city": "Carice",
+    "lat": 19.3779,
+    "lng": -71.8303,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Est"
+  },
+  {
+    "city": "Pont Sondé",
+    "lat": 19.1484,
+    "lng": -72.6144,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Artibonite"
+  },
+  {
+    "city": "La Pointe",
+    "lat": 19.95,
+    "lng": -72.7833,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  },
+  {
+    "city": "Chansolme",
+    "lat": 19.8833,
+    "lng": -72.8333,
+    "country": "Haiti",
+    "iso2": "HT",
+    "name": "Nord-Ouest"
+  }
+]

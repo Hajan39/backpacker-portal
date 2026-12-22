@@ -8,7 +8,13 @@ import { defineConfig } from "vitest/config";
 const REACT_VENDOR = /node_modules\/(react|react-dom|scheduler)\//;
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  define: {
+    // Vercel exposes the commit under an unprefixed name; used as Sentry release.
+    "import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA": JSON.stringify(
+      process.env.VERCEL_GIT_COMMIT_SHA ?? ""
+    ),
+  },
   test: {
     globals: true,
     environment: "jsdom",
@@ -29,9 +35,14 @@ export default defineConfig({
     }),
     react(),
   ],
-  esbuild: {
-    drop: ["console", "debugger"],
-  },
+  // Production only: keep console.error/warn, and leave dev output untouched.
+  esbuild:
+    command === "build"
+      ? {
+          drop: ["debugger"],
+          pure: ["console.log", "console.debug", "console.info"],
+        }
+      : {},
   resolve: {
     alias: {
       "@ui": resolve(__dirname, "src/components/ui"),
@@ -82,14 +93,17 @@ export default defineConfig({
           }
         },
       },
-      plugins: [
-        visualizer({
-          filename: "dist/stats.html",
-          open: false,
-          gzipSize: true,
-          brotliSize: true,
-        }),
-      ],
+      // `ANALYZE=1 npm run build` writes a bundle report outside dist/.
+      plugins: process.env.ANALYZE
+        ? [
+            visualizer({
+              filename: "node_modules/.cache/bundle-stats.html",
+              open: false,
+              gzipSize: true,
+              brotliSize: true,
+            }),
+          ]
+        : [],
     },
   },
-});
+}));

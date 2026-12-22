@@ -1,0 +1,1666 @@
+[
+  {
+    "city": "Cotonou",
+    "lat": 6.3667,
+    "lng": 2.4333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Littoral"
+  },
+  {
+    "city": "Abomey-Calavi",
+    "lat": 6.4486,
+    "lng": 2.3556,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Godomè",
+    "lat": 6.3667,
+    "lng": 2.35,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Banikoara",
+    "lat": 11.3,
+    "lng": 2.4333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Djougou",
+    "lat": 9.7,
+    "lng": 1.6667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Tchaourou",
+    "lat": 8.8833,
+    "lng": 2.6,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Parakou",
+    "lat": 9.35,
+    "lng": 2.6167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Bakaga",
+    "lat": 9.35,
+    "lng": 2.6167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Kandi",
+    "lat": 11.1286,
+    "lng": 2.9369,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Aplahoué",
+    "lat": 6.9333,
+    "lng": 1.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Kalalé",
+    "lat": 10.2953,
+    "lng": 3.3786,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Malanville",
+    "lat": 11.8667,
+    "lng": 3.3833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Kétou",
+    "lat": 7.3581,
+    "lng": 2.6075,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Bohicon",
+    "lat": 7.2,
+    "lng": 2.0667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Djakotomé",
+    "lat": 6.9,
+    "lng": 1.7167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Porto-Novo",
+    "lat": 6.4972,
+    "lng": 2.605,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Zagnanado",
+    "lat": 7.2667,
+    "lng": 2.35,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Bassila",
+    "lat": 9.0167,
+    "lng": 1.6667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Avrankou",
+    "lat": 6.55,
+    "lng": 2.6667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Allada",
+    "lat": 6.65,
+    "lng": 2.15,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Missérété",
+    "lat": 6.5625,
+    "lng": 2.5853,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Glazoué",
+    "lat": 7.9736,
+    "lng": 2.24,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Pobé",
+    "lat": 6.9667,
+    "lng": 2.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Djidja",
+    "lat": 7.3333,
+    "lng": 1.9333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Lalo",
+    "lat": 6.9167,
+    "lng": 1.8833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Gogounou",
+    "lat": 10.8386,
+    "lng": 2.8361,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Adjaouèrè",
+    "lat": 7,
+    "lng": 2.6167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Sakété",
+    "lat": 6.7364,
+    "lng": 2.6581,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Matéri",
+    "lat": 10.6978,
+    "lng": 1.0633,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Ifanhim",
+    "lat": 6.6667,
+    "lng": 2.7167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Ndali",
+    "lat": 9.8608,
+    "lng": 2.7181,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Dassa-Zoumé",
+    "lat": 7.75,
+    "lng": 2.1833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Kouandé",
+    "lat": 10.3317,
+    "lng": 1.6914,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Banté",
+    "lat": 8.4167,
+    "lng": 1.8833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Lokossa",
+    "lat": 6.6333,
+    "lng": 1.7167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Natitingou",
+    "lat": 10.3,
+    "lng": 1.3667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Tota",
+    "lat": 6.8,
+    "lng": 1.7833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Adjarra",
+    "lat": 6.5333,
+    "lng": 2.6667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Ouidah",
+    "lat": 6.3667,
+    "lng": 2.0833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Sinendé",
+    "lat": 10.3447,
+    "lng": 2.3792,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Abomey",
+    "lat": 7.1856,
+    "lng": 1.9881,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Ségbana",
+    "lat": 10.9278,
+    "lng": 3.6944,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Toviklin",
+    "lat": 6.8333,
+    "lng": 1.8167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Boukoumbé",
+    "lat": 10.1833,
+    "lng": 1.1,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Pèrèrè",
+    "lat": 9.7994,
+    "lng": 2.9928,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Péhonko",
+    "lat": 10.2283,
+    "lng": 2.0019,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "So-Awa",
+    "lat": 6.4667,
+    "lng": 2.4167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Ekpé",
+    "lat": 6.4,
+    "lng": 2.5333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Toffo",
+    "lat": 6.85,
+    "lng": 2.0833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Tanguiéta",
+    "lat": 10.6167,
+    "lng": 1.2667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Péda-Houéyogbé",
+    "lat": 6.45,
+    "lng": 1.9333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Ouaké",
+    "lat": 9.6617,
+    "lng": 1.3847,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Zogbodomé",
+    "lat": 7.0833,
+    "lng": 2.1,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Kopargo",
+    "lat": 9.8375,
+    "lng": 1.5481,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Bopa",
+    "lat": 6.5833,
+    "lng": 1.9833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Nikki",
+    "lat": 9.9333,
+    "lng": 3.2083,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Karimama",
+    "lat": 12.0667,
+    "lng": 3.1833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Dangbo",
+    "lat": 6.5,
+    "lng": 2.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Adjohon",
+    "lat": 6.7,
+    "lng": 2.4667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Ouinhri",
+    "lat": 7,
+    "lng": 2.45,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Grand-Popo",
+    "lat": 6.2833,
+    "lng": 1.8333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Athiémé",
+    "lat": 6.5833,
+    "lng": 1.6667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Agbangnizoun",
+    "lat": 7.0667,
+    "lng": 1.9667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Tori-Bossito",
+    "lat": 6.5031,
+    "lng": 2.145,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Bonou",
+    "lat": 6.9,
+    "lng": 2.45,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Cové",
+    "lat": 7.2333,
+    "lng": 2.3,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Toukountouna",
+    "lat": 10.4986,
+    "lng": 1.3756,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Kérou",
+    "lat": 10.825,
+    "lng": 2.1094,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Savalou",
+    "lat": 7.9333,
+    "lng": 1.9667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Comé",
+    "lat": 6.4,
+    "lng": 1.8833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Savé",
+    "lat": 8.0333,
+    "lng": 2.4833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Bembèrèkè",
+    "lat": 10.225,
+    "lng": 2.6681,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Agblangandan",
+    "lat": 6.3667,
+    "lng": 2.5167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Founougo",
+    "lat": 11.4808,
+    "lng": 2.5322,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Golo-Djigbé",
+    "lat": 6.5403,
+    "lng": 2.3253,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Bouka",
+    "lat": 10.2167,
+    "lng": 3.1333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Paouignan",
+    "lat": 7.6937,
+    "lng": 2.2673,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Idigny",
+    "lat": 7.4833,
+    "lng": 2.7,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Guéné",
+    "lat": 11.7306,
+    "lng": 3.2242,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Goumori",
+    "lat": 11.1833,
+    "lng": 2.2833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Azové",
+    "lat": 6.95,
+    "lng": 1.7,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Doutou",
+    "lat": 6.55,
+    "lng": 1.8833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Sori",
+    "lat": 10.7281,
+    "lng": 2.7825,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Bagou",
+    "lat": 10.8147,
+    "lng": 2.7164,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Vakon",
+    "lat": 6.5167,
+    "lng": 2.5667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Kissa",
+    "lat": 7.0333,
+    "lng": 1.7833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Issaba",
+    "lat": 7.0833,
+    "lng": 2.6167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Atchoupa",
+    "lat": 6.5333,
+    "lng": 2.6333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Bouanri",
+    "lat": 10.2,
+    "lng": 2.8667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Togba",
+    "lat": 7.1,
+    "lng": 1.6667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Zinvié",
+    "lat": 6.6167,
+    "lng": 2.35,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Biro",
+    "lat": 9.9,
+    "lng": 2.9333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Tohoué",
+    "lat": 6.3967,
+    "lng": 2.5853,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Lobogo",
+    "lat": 6.6333,
+    "lng": 1.9,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Kolokondé",
+    "lat": 9.9,
+    "lng": 1.7667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Akassato",
+    "lat": 6.5,
+    "lng": 2.3667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Tobré",
+    "lat": 10.2,
+    "lng": 2.1333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Massé",
+    "lat": 7.1578,
+    "lng": 2.5436,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Aklanpa",
+    "lat": 8.1684,
+    "lng": 2.232,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Azaourissè",
+    "lat": 6.6944,
+    "lng": 2.5075,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Tantéga",
+    "lat": 10.85,
+    "lng": 1.0333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Tiahounkossi",
+    "lat": 10.8167,
+    "lng": 1.0667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Ina",
+    "lat": 9.9833,
+    "lng": 2.7167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Adjahomé",
+    "lat": 7.0618,
+    "lng": 1.8368,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Angara-Débou",
+    "lat": 11.3289,
+    "lng": 3.0406,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Garou",
+    "lat": 11.8053,
+    "lng": 3.4739,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Ségou",
+    "lat": 6.6167,
+    "lng": 2.2167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Banigbé",
+    "lat": 6.9,
+    "lng": 2.65,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Sérarou",
+    "lat": 9.5833,
+    "lng": 2.65,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Dassari",
+    "lat": 10.8158,
+    "lng": 1.1406,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Toui",
+    "lat": 8.6833,
+    "lng": 2.6,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Bétérou",
+    "lat": 9.2,
+    "lng": 2.2667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Sakabansi",
+    "lat": 10.0442,
+    "lng": 3.3821,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Briniamaro",
+    "lat": 10.7411,
+    "lng": 2.0731,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Sinmpérékou",
+    "lat": 11.2333,
+    "lng": 2.4167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Onklou",
+    "lat": 9.5,
+    "lng": 1.9833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Dahé",
+    "lat": 6.5167,
+    "lng": 1.95,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Pahou",
+    "lat": 6.3833,
+    "lng": 2.2167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Ayomi",
+    "lat": 6.7833,
+    "lng": 1.7167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Adakplamé",
+    "lat": 7.45,
+    "lng": 2.55,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Méridjonou",
+    "lat": 6.4619,
+    "lng": 2.6774,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Gouka",
+    "lat": 8.1333,
+    "lng": 1.9667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Manta",
+    "lat": 10.3564,
+    "lng": 1.1056,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Doumé",
+    "lat": 8.0167,
+    "lng": 1.6333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Atomé-Avégamé",
+    "lat": 7.2333,
+    "lng": 1.65,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Hévié",
+    "lat": 6.4167,
+    "lng": 2.25,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Toura",
+    "lat": 11.2436,
+    "lng": 2.3831,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Gouandé",
+    "lat": 10.7828,
+    "lng": 0.9186,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Gomparou",
+    "lat": 11.3,
+    "lng": 2.4489,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Donwari",
+    "lat": 11.1197,
+    "lng": 2.8558,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Kouti",
+    "lat": 6.5542,
+    "lng": 2.6616,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Birni",
+    "lat": 9.9892,
+    "lng": 1.5269,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Siki",
+    "lat": 10.1833,
+    "lng": 2.3833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Kika",
+    "lat": 9.3,
+    "lng": 2.2667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Pira",
+    "lat": 8.5,
+    "lng": 1.7333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Soklogbo",
+    "lat": 7.6937,
+    "lng": 2.2673,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Godohou",
+    "lat": 7.0333,
+    "lng": 1.7833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Ouénou",
+    "lat": 9.787,
+    "lng": 2.6375,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Katagon",
+    "lat": 6.6333,
+    "lng": 2.5833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Sagon",
+    "lat": 7.15,
+    "lng": 2.4167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Gbanhi",
+    "lat": 8.4497,
+    "lng": 2.4737,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Sam",
+    "lat": 11.0333,
+    "lng": 2.7333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Sokouhoué",
+    "lat": 6.9,
+    "lng": 1.6667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Kountouri",
+    "lat": 10.405,
+    "lng": 0.9425,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Tori-Cada",
+    "lat": 6.5833,
+    "lng": 2.2,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Coussé",
+    "lat": 6.85,
+    "lng": 2.1333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Lissegazoun",
+    "lat": 6.6167,
+    "lng": 2.0833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Gbéroubouè",
+    "lat": 10.5333,
+    "lng": 2.7333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Péonga",
+    "lat": 10.3333,
+    "lng": 3.2667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Dérassi",
+    "lat": 10.1667,
+    "lng": 3.2667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Kaboua",
+    "lat": 8.25,
+    "lng": 2.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Agamé",
+    "lat": 6.7333,
+    "lng": 1.7667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Guinagourou",
+    "lat": 9.5667,
+    "lng": 2.95,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Niémasson",
+    "lat": 10.3078,
+    "lng": 2.0378,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Sérékali",
+    "lat": 9.9186,
+    "lng": 3.0434,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Sanson",
+    "lat": 9.2833,
+    "lng": 2.4333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Gounarou",
+    "lat": 10.8667,
+    "lng": 2.85,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Agouna",
+    "lat": 7.5667,
+    "lng": 1.7,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Fô-Bouré",
+    "lat": 10.1167,
+    "lng": 2.4,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Adohoun",
+    "lat": 6.6333,
+    "lng": 1.6667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Kilibo",
+    "lat": 8.5717,
+    "lng": 2.6017,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Ouédo-Aguéko",
+    "lat": 6.4963,
+    "lng": 2.4268,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Yoko",
+    "lat": 6.7,
+    "lng": 2.6167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Lonkly",
+    "lat": 7.1333,
+    "lng": 1.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Takon",
+    "lat": 6.65,
+    "lng": 2.6167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Dougba",
+    "lat": 8.4497,
+    "lng": 2.4737,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Libanté",
+    "lat": 10.7936,
+    "lng": 3.5828,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Dan",
+    "lat": 7.3167,
+    "lng": 2.0667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Firou",
+    "lat": 10.9192,
+    "lng": 1.9386,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Ahogbeya",
+    "lat": 7.0333,
+    "lng": 1.9167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Ganvié",
+    "lat": 6.4667,
+    "lng": 2.4167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Pabégou",
+    "lat": 9.8333,
+    "lng": 1.5492,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Hozin",
+    "lat": 6.5333,
+    "lng": 2.55,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Ouédo",
+    "lat": 6.4833,
+    "lng": 2.45,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Massi",
+    "lat": 9.9167,
+    "lng": 1.4667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Tomboutou",
+    "lat": 11.855,
+    "lng": 3.2892,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Birni Lafia",
+    "lat": 11.9783,
+    "lng": 3.2225,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Basso",
+    "lat": 10.5,
+    "lng": 3.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Kouarfa",
+    "lat": 10.4833,
+    "lng": 1.5167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Agatogba",
+    "lat": 6.4,
+    "lng": 1.9,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Tayakou",
+    "lat": 10.55,
+    "lng": 1.2,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Zoudjamé",
+    "lat": 6.8167,
+    "lng": 1.8667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Datori",
+    "lat": 10.4017,
+    "lng": 0.7828,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Dasso",
+    "lat": 7.0167,
+    "lng": 2.4667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Agoué",
+    "lat": 6.25,
+    "lng": 1.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Mono"
+  },
+  {
+    "city": "Bougou",
+    "lat": 9.4333,
+    "lng": 1.6167,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Sonsoro",
+    "lat": 11.0875,
+    "lng": 2.7597,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Dagbé",
+    "lat": 6.5667,
+    "lng": 2.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Sokotindji",
+    "lat": 10.8528,
+    "lng": 3.4297,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Alibori"
+  },
+  {
+    "city": "Barei",
+    "lat": 9.6833,
+    "lng": 1.5667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Tasso",
+    "lat": 9.6737,
+    "lng": 3.2333,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Borgou"
+  },
+  {
+    "city": "Lagbé",
+    "lat": 6.6833,
+    "lng": 2.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Lanta",
+    "lat": 7.1,
+    "lng": 1.8667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Dodji-Bata",
+    "lat": 6.6833,
+    "lng": 2.2833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Ouédémè",
+    "lat": 6.7,
+    "lng": 1.6833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Adjido",
+    "lat": 7.0333,
+    "lng": 1.9833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Akpassi",
+    "lat": 8.45,
+    "lng": 1.8833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Collines"
+  },
+  {
+    "city": "Takouta",
+    "lat": 10.3,
+    "lng": 1.2,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Mousoulou",
+    "lat": 7.3899,
+    "lng": 1.9367,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Igana",
+    "lat": 7.0333,
+    "lng": 2.7,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Plateau"
+  },
+  {
+    "city": "Ouando",
+    "lat": 6.5542,
+    "lng": 2.6616,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Avabodji",
+    "lat": 6.4533,
+    "lng": 2.5275,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Ouémé"
+  },
+  {
+    "city": "Adjarra",
+    "lat": 6.5333,
+    "lng": 2.2667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atlantique"
+  },
+  {
+    "city": "Dékanmé",
+    "lat": 7.1333,
+    "lng": 1.9667,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Zou"
+  },
+  {
+    "city": "Locogahoué",
+    "lat": 6.8,
+    "lng": 1.783,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  },
+  {
+    "city": "Sèmèrè",
+    "lat": 9.6268,
+    "lng": 1.4515,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Donga"
+  },
+  {
+    "city": "Tanmpègré",
+    "lat": 10.48,
+    "lng": 1.45,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Atacora"
+  },
+  {
+    "city": "Dogbo",
+    "lat": 6.8167,
+    "lng": 1.7833,
+    "country": "Benin",
+    "iso2": "BJ",
+    "name": "Couffo"
+  }
+]

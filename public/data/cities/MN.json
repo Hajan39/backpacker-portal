@@ -1,0 +1,234 @@
+[
+  {
+    "city": "Ulaanbaatar",
+    "lat": 47.9214,
+    "lng": 106.9055,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Ulaanbaatar"
+  },
+  {
+    "city": "Mörön",
+    "lat": 49.6375,
+    "lng": 100.1614,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Hövsgöl"
+  },
+  {
+    "city": "Erdenet",
+    "lat": 49.0278,
+    "lng": 104.0444,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Orhon"
+  },
+  {
+    "city": "Darhan",
+    "lat": 49.4867,
+    "lng": 105.9228,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Darhan-Uul"
+  },
+  {
+    "city": "Darhan",
+    "lat": 49.6167,
+    "lng": 106.35,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Selenge"
+  },
+  {
+    "city": "Ölgiy",
+    "lat": 48.9683,
+    "lng": 89.9686,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Bayan-Ölgiy"
+  },
+  {
+    "city": "Choybalsan",
+    "lat": 48.0706,
+    "lng": 114.5228,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Dornod"
+  },
+  {
+    "city": "Arvayheer",
+    "lat": 46.2689,
+    "lng": 102.7575,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Övörhangay"
+  },
+  {
+    "city": "Nalayh",
+    "lat": 47.7725,
+    "lng": 107.255,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Ulaanbaatar"
+  },
+  {
+    "city": "Ulaangom",
+    "lat": 49.9833,
+    "lng": 92.0667,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Uvs"
+  },
+  {
+    "city": "Bayanhongor",
+    "lat": 46.1944,
+    "lng": 100.7181,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Bayanhongor"
+  },
+  {
+    "city": "Hovd",
+    "lat": 48.0042,
+    "lng": 91.6406,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Hovd"
+  },
+  {
+    "city": "Uliastay",
+    "lat": 47.7428,
+    "lng": 96.8433,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Dzavhan"
+  },
+  {
+    "city": "Tsetserleg",
+    "lat": 47.4769,
+    "lng": 101.4503,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Arhangay"
+  },
+  {
+    "city": "Öndörhaan",
+    "lat": 47.3167,
+    "lng": 110.65,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Hentiy"
+  },
+  {
+    "city": "Saynshand",
+    "lat": 44.8917,
+    "lng": 110.1367,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Dornogovĭ"
+  },
+  {
+    "city": "Dalanzadgad",
+    "lat": 43.57,
+    "lng": 104.4258,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Ömnögovĭ"
+  },
+  {
+    "city": "Sühbaatar",
+    "lat": 50.2364,
+    "lng": 106.2064,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Selenge"
+  },
+  {
+    "city": "Dzüünharaa",
+    "lat": 48.8666,
+    "lng": 106.4666,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Selenge"
+  },
+  {
+    "city": "Altay",
+    "lat": 46.3728,
+    "lng": 96.2572,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Govĭ-Altay"
+  },
+  {
+    "city": "Harhorin",
+    "lat": 47.2,
+    "lng": 102.8333,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Övörhangay"
+  },
+  {
+    "city": "Dzuunmod",
+    "lat": 47.7069,
+    "lng": 106.9528,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Töv"
+  },
+  {
+    "city": "Baruun-Urt",
+    "lat": 46.6829,
+    "lng": 113.2786,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Sühbaatar"
+  },
+  {
+    "city": "Mandalgovĭ",
+    "lat": 45.7667,
+    "lng": 106.2708,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Dundgovĭ"
+  },
+  {
+    "city": "Bulgan",
+    "lat": 48.8125,
+    "lng": 103.5347,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Bulgan"
+  },
+  {
+    "city": "Choyr",
+    "lat": 46.3611,
+    "lng": 108.3611,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Govĭsümber"
+  },
+  {
+    "city": "Höshööt",
+    "lat": 48.9408,
+    "lng": 89.1383,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Bayan-Ölgiy"
+  },
+  {
+    "city": "Ulaan-Uul",
+    "lat": 44.3337,
+    "lng": 111.2333,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Dornogovĭ"
+  },
+  {
+    "city": "Dalandzadgad",
+    "lat": 43.5708,
+    "lng": 104.425,
+    "country": "Mongolia",
+    "iso2": "MN",
+    "name": "Ömnögovĭ"
+  }
+]

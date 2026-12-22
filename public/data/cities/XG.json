@@ -1,0 +1,74 @@
+[
+  {
+    "city": "Gaza",
+    "lat": 31.5069,
+    "lng": 34.456,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  },
+  {
+    "city": "Khān Yūnis",
+    "lat": 31.3402,
+    "lng": 34.3063,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  },
+  {
+    "city": "Jabālyā",
+    "lat": 31.5272,
+    "lng": 34.4835,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  },
+  {
+    "city": "Rafaḩ",
+    "lat": 31.287,
+    "lng": 34.2595,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  },
+  {
+    "city": "Bayt Lāhyā",
+    "lat": 31.5464,
+    "lng": 34.4951,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  },
+  {
+    "city": "Dayr al Balaḩ",
+    "lat": 31.4178,
+    "lng": 34.3503,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  },
+  {
+    "city": "Banī Suhaylā",
+    "lat": 31.3434,
+    "lng": 34.3234,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  },
+  {
+    "city": "‘Abasān al Kabīrah",
+    "lat": 31.3191,
+    "lng": 34.3401,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  },
+  {
+    "city": "Az Zuwāydah",
+    "lat": 31.4395,
+    "lng": 34.3805,
+    "country": "Gaza Strip",
+    "iso2": "XG",
+    "name": ""
+  }
+]

@@ -1,0 +1,1274 @@
+[
+  {
+    "city": "Budapest",
+    "lat": 47.4983,
+    "lng": 19.0408,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Budapest"
+  },
+  {
+    "city": "Győr",
+    "lat": 47.6842,
+    "lng": 17.6344,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Győr-Moson-Sopron"
+  },
+  {
+    "city": "Debrecen",
+    "lat": 47.53,
+    "lng": 21.6392,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Szeged",
+    "lat": 46.25,
+    "lng": 20.1667,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Csongrád-Csanád"
+  },
+  {
+    "city": "Szombathely",
+    "lat": 47.2351,
+    "lng": 16.6219,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Vas"
+  },
+  {
+    "city": "Miskolc",
+    "lat": 48.1,
+    "lng": 20.7833,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Pécs",
+    "lat": 46.0708,
+    "lng": 18.2331,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Baranya"
+  },
+  {
+    "city": "Nyíregyháza",
+    "lat": 47.9558,
+    "lng": 21.7168,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Szabolcs-Szatmár-Bereg"
+  },
+  {
+    "city": "Kecskemét",
+    "lat": 46.9075,
+    "lng": 19.6917,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Sopron",
+    "lat": 47.6849,
+    "lng": 16.5831,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Sopron"
+  },
+  {
+    "city": "Székesfehérvár",
+    "lat": 47.191,
+    "lng": 18.4108,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Fejér"
+  },
+  {
+    "city": "Érd",
+    "lat": 47.3833,
+    "lng": 18.9167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Szolnok",
+    "lat": 47.1747,
+    "lng": 20.1764,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Jász-Nagykun-Szolnok"
+  },
+  {
+    "city": "Tatabánya",
+    "lat": 47.5862,
+    "lng": 18.3949,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Komárom-Esztergom"
+  },
+  {
+    "city": "Kaposvár",
+    "lat": 46.3667,
+    "lng": 17.7833,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Somogy"
+  },
+  {
+    "city": "Veszprém",
+    "lat": 47.1,
+    "lng": 17.9167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Veszprém"
+  },
+  {
+    "city": "Zalaegerszeg",
+    "lat": 46.8392,
+    "lng": 16.8511,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Zala"
+  },
+  {
+    "city": "Békéscsaba",
+    "lat": 46.6833,
+    "lng": 21.0833,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Békés"
+  },
+  {
+    "city": "Eger",
+    "lat": 47.8989,
+    "lng": 20.3747,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Heves"
+  },
+  {
+    "city": "Dunakeszi",
+    "lat": 47.6297,
+    "lng": 19.1381,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Nagykanizsa",
+    "lat": 46.4558,
+    "lng": 16.9975,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Nagykanizsa"
+  },
+  {
+    "city": "Hódmezővásárhely",
+    "lat": 46.4303,
+    "lng": 20.3189,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hódmezővásárhely"
+  },
+  {
+    "city": "Dunaújváros",
+    "lat": 46.9833,
+    "lng": 18.9167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Dunaújváros"
+  },
+  {
+    "city": "Szigetszentmiklós",
+    "lat": 47.3453,
+    "lng": 19.0483,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Cegléd",
+    "lat": 47.1772,
+    "lng": 19.7981,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Mosonmagyaróvár",
+    "lat": 47.8737,
+    "lng": 17.2687,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Győr-Moson-Sopron"
+  },
+  {
+    "city": "Vác",
+    "lat": 47.7753,
+    "lng": 19.1311,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Baja",
+    "lat": 46.1833,
+    "lng": 18.9536,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Gödöllő",
+    "lat": 47.6,
+    "lng": 19.3667,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Salgótarján",
+    "lat": 48.0853,
+    "lng": 19.7867,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Nógrád"
+  },
+  {
+    "city": "Ózd",
+    "lat": 48.2192,
+    "lng": 20.2869,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Szekszárd",
+    "lat": 46.3558,
+    "lng": 18.7039,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Tolna"
+  },
+  {
+    "city": "Budaörs",
+    "lat": 47.4606,
+    "lng": 18.9578,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Hajdúböszörmény",
+    "lat": 47.6667,
+    "lng": 21.5167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Esztergom",
+    "lat": 47.7856,
+    "lng": 18.7403,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Komárom-Esztergom"
+  },
+  {
+    "city": "Kiskunfélegyháza",
+    "lat": 46.705,
+    "lng": 19.85,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Pápa",
+    "lat": 47.3237,
+    "lng": 17.468,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Veszprém"
+  },
+  {
+    "city": "Szentendre",
+    "lat": 47.6733,
+    "lng": 19.0725,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Gyula",
+    "lat": 46.65,
+    "lng": 21.2828,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Békés"
+  },
+  {
+    "city": "Gyöngyös",
+    "lat": 47.7833,
+    "lng": 19.9333,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Heves"
+  },
+  {
+    "city": "Ajka",
+    "lat": 47.1006,
+    "lng": 17.5522,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Veszprém"
+  },
+  {
+    "city": "Kiskunhalas",
+    "lat": 46.4319,
+    "lng": 19.4883,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Jászberény",
+    "lat": 47.5,
+    "lng": 19.9167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Jász-Nagykun-Szolnok"
+  },
+  {
+    "city": "Orosháza",
+    "lat": 46.5678,
+    "lng": 20.6428,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Békés"
+  },
+  {
+    "city": "Szentes",
+    "lat": 46.6519,
+    "lng": 20.2572,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Csongrád-Csanád"
+  },
+  {
+    "city": "Gyál",
+    "lat": 47.3822,
+    "lng": 19.2136,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Siófok",
+    "lat": 46.9,
+    "lng": 18.05,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Somogy"
+  },
+  {
+    "city": "Kazincbarcika",
+    "lat": 48.2531,
+    "lng": 20.6456,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Hajdúszoboszló",
+    "lat": 47.45,
+    "lng": 21.3833,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Dunaharaszti",
+    "lat": 47.3553,
+    "lng": 19.0844,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Tata",
+    "lat": 47.65,
+    "lng": 18.3167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Komárom-Esztergom"
+  },
+  {
+    "city": "Nagykőrös",
+    "lat": 47.0331,
+    "lng": 19.7839,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Göd",
+    "lat": 47.6906,
+    "lng": 19.1344,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Makó",
+    "lat": 46.22,
+    "lng": 20.4789,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Csongrád-Csanád"
+  },
+  {
+    "city": "Vecsés",
+    "lat": 47.4108,
+    "lng": 19.2722,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Veresegyház",
+    "lat": 47.6569,
+    "lng": 19.2847,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Fót",
+    "lat": 47.6092,
+    "lng": 19.1928,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Komárom",
+    "lat": 47.74,
+    "lng": 18.1217,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Komárom-Esztergom"
+  },
+  {
+    "city": "Gyömrő",
+    "lat": 47.4353,
+    "lng": 19.3986,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Hatvan",
+    "lat": 47.6681,
+    "lng": 19.6697,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Heves"
+  },
+  {
+    "city": "Monor",
+    "lat": 47.3475,
+    "lng": 19.4489,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Komló",
+    "lat": 46.1911,
+    "lng": 18.2611,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Baranya"
+  },
+  {
+    "city": "Várpalota",
+    "lat": 47.1972,
+    "lng": 18.1394,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Veszprém"
+  },
+  {
+    "city": "Törökszentmiklós",
+    "lat": 47.1833,
+    "lng": 20.4167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Jász-Nagykun-Szolnok"
+  },
+  {
+    "city": "Pomáz",
+    "lat": 47.6472,
+    "lng": 19.0269,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Szigethalom",
+    "lat": 47.3228,
+    "lng": 19.0128,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Karcag",
+    "lat": 47.3167,
+    "lng": 20.9333,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Jász-Nagykun-Szolnok"
+  },
+  {
+    "city": "Százhalombatta",
+    "lat": 47.3167,
+    "lng": 18.9114,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Paks",
+    "lat": 46.6219,
+    "lng": 18.8558,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Tolna"
+  },
+  {
+    "city": "Oroszlány",
+    "lat": 47.4892,
+    "lng": 18.3164,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Komárom-Esztergom"
+  },
+  {
+    "city": "Keszthely",
+    "lat": 46.7675,
+    "lng": 17.2463,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Zala"
+  },
+  {
+    "city": "Dabas",
+    "lat": 47.1833,
+    "lng": 19.3167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Békés",
+    "lat": 46.7769,
+    "lng": 21.125,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Békés"
+  },
+  {
+    "city": "Pécel",
+    "lat": 47.4911,
+    "lng": 19.3419,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Mohács",
+    "lat": 45.9958,
+    "lng": 18.6797,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Baranya"
+  },
+  {
+    "city": "Dombóvár",
+    "lat": 46.3769,
+    "lng": 18.131,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Tolna"
+  },
+  {
+    "city": "Balmazújváros",
+    "lat": 47.6167,
+    "lng": 21.35,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Hajdúnánás",
+    "lat": 47.85,
+    "lng": 21.4333,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Budakeszi",
+    "lat": 47.5111,
+    "lng": 18.93,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Mezőkövesd",
+    "lat": 47.8067,
+    "lng": 20.5647,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Mezőtúr",
+    "lat": 47.0042,
+    "lng": 20.6181,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Jász-Nagykun-Szolnok"
+  },
+  {
+    "city": "Csongrád",
+    "lat": 46.7111,
+    "lng": 20.1403,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Csongrád-Csanád"
+  },
+  {
+    "city": "Biatorbágy",
+    "lat": 47.4742,
+    "lng": 18.8236,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Mátészalka",
+    "lat": 47.9431,
+    "lng": 22.3167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Szabolcs-Szatmár-Bereg"
+  },
+  {
+    "city": "Kisvárda",
+    "lat": 48.2264,
+    "lng": 22.0844,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Szabolcs-Szatmár-Bereg"
+  },
+  {
+    "city": "Tiszaújváros",
+    "lat": 47.9228,
+    "lng": 21.0519,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Abony",
+    "lat": 47.1892,
+    "lng": 20.0053,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Törökbálint",
+    "lat": 47.4356,
+    "lng": 18.9156,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Pilisvörösvár",
+    "lat": 47.6211,
+    "lng": 18.9108,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Szarvas",
+    "lat": 46.85,
+    "lng": 20.6,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Békés"
+  },
+  {
+    "city": "Kalocsa",
+    "lat": 46.5333,
+    "lng": 18.9856,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Sárvár",
+    "lat": 47.25,
+    "lng": 16.9333,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Vas"
+  },
+  {
+    "city": "Hajdúsámson",
+    "lat": 47.6,
+    "lng": 21.7667,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Tapolca",
+    "lat": 46.8828,
+    "lng": 17.4411,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Veszprém"
+  },
+  {
+    "city": "Berettyóújfalu",
+    "lat": 47.2167,
+    "lng": 21.55,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Balassagyarmat",
+    "lat": 48.0712,
+    "lng": 19.2937,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Nógrád"
+  },
+  {
+    "city": "Gárdony",
+    "lat": 47.1973,
+    "lng": 18.6091,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Fejér"
+  },
+  {
+    "city": "Albertirsa",
+    "lat": 47.24,
+    "lng": 19.6067,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Kerepestarcsa",
+    "lat": 47.5478,
+    "lng": 19.2633,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Mór",
+    "lat": 47.3717,
+    "lng": 18.2086,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Fejér"
+  },
+  {
+    "city": "Kiskőrös",
+    "lat": 46.6203,
+    "lng": 19.2836,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Püspökladány",
+    "lat": 47.3197,
+    "lng": 21.1139,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Hajdúhadház",
+    "lat": 47.6833,
+    "lng": 21.6667,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Hajdú-Bihar"
+  },
+  {
+    "city": "Sátoraljaújhely",
+    "lat": 48.3941,
+    "lng": 21.6561,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Balatonfüred",
+    "lat": 46.95,
+    "lng": 17.8833,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Veszprém"
+  },
+  {
+    "city": "Üllő",
+    "lat": 47.3842,
+    "lng": 19.3444,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Maglód",
+    "lat": 47.4439,
+    "lng": 19.3525,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Tiszavasvári",
+    "lat": 47.9511,
+    "lng": 21.3689,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Szabolcs-Szatmár-Bereg"
+  },
+  {
+    "city": "Újfehértó",
+    "lat": 47.8,
+    "lng": 21.6833,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Szabolcs-Szatmár-Bereg"
+  },
+  {
+    "city": "Halásztelek",
+    "lat": 47.3608,
+    "lng": 18.9878,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Budakalász",
+    "lat": 47.6215,
+    "lng": 19.046,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Bonyhád",
+    "lat": 46.3,
+    "lng": 18.53,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Tolna"
+  },
+  {
+    "city": "Gyomaendrőd",
+    "lat": 46.9361,
+    "lng": 20.8233,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Békés"
+  },
+  {
+    "city": "Nagykáta",
+    "lat": 47.4178,
+    "lng": 19.7414,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Pilis",
+    "lat": 47.2858,
+    "lng": 19.5469,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Kőszeg",
+    "lat": 47.3819,
+    "lng": 16.5522,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Vas"
+  },
+  {
+    "city": "Tiszakécske",
+    "lat": 46.9311,
+    "lng": 20.095,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Lajosmizse",
+    "lat": 47.0264,
+    "lng": 19.5575,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Isaszeg",
+    "lat": 47.5333,
+    "lng": 19.4,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Diósd",
+    "lat": 47.4042,
+    "lng": 18.9458,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Sárbogárd",
+    "lat": 46.8878,
+    "lng": 18.6193,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Fejér"
+  },
+  {
+    "city": "Dorog",
+    "lat": 47.7194,
+    "lng": 18.7292,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Komárom-Esztergom"
+  },
+  {
+    "city": "Tököl",
+    "lat": 47.3219,
+    "lng": 18.9619,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Sajószentpéter",
+    "lat": 48.2169,
+    "lng": 20.7183,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Bicske",
+    "lat": 47.4907,
+    "lng": 18.6363,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Fejér"
+  },
+  {
+    "city": "Nyírbátor",
+    "lat": 47.8353,
+    "lng": 22.13,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Szabolcs-Szatmár-Bereg"
+  },
+  {
+    "city": "Kiskunmajsa",
+    "lat": 46.4922,
+    "lng": 19.7367,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Bács-Kiskun"
+  },
+  {
+    "city": "Bátonyterenye",
+    "lat": 47.9892,
+    "lng": 19.8286,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Nógrád"
+  },
+  {
+    "city": "Ráckeve",
+    "lat": 47.1608,
+    "lng": 18.9456,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Solymár",
+    "lat": 47.591,
+    "lng": 18.929,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Tiszafüred",
+    "lat": 47.619,
+    "lng": 20.76,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Jász-Nagykun-Szolnok"
+  },
+  {
+    "city": "Tolna",
+    "lat": 46.425,
+    "lng": 18.775,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Tolna"
+  },
+  {
+    "city": "Sárospatak",
+    "lat": 48.3189,
+    "lng": 21.5661,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Marcali",
+    "lat": 46.5831,
+    "lng": 17.4064,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Somogy"
+  },
+  {
+    "city": "Tárnok",
+    "lat": 47.3597,
+    "lng": 18.8586,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Csömör",
+    "lat": 47.5467,
+    "lng": 19.2244,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Körmend",
+    "lat": 47.011,
+    "lng": 16.606,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Vas"
+  },
+  {
+    "city": "Kapuvár",
+    "lat": 47.6,
+    "lng": 17.0333,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Győr-Moson-Sopron"
+  },
+  {
+    "city": "Balatonalmádi",
+    "lat": 47.0292,
+    "lng": 18.0219,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Veszprém"
+  },
+  {
+    "city": "Ócsa",
+    "lat": 47.2933,
+    "lng": 19.2258,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Tiszaföldvár",
+    "lat": 46.9833,
+    "lng": 20.25,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Jász-Nagykun-Szolnok"
+  },
+  {
+    "city": "Kisújszállás",
+    "lat": 47.2167,
+    "lng": 20.7667,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Jász-Nagykun-Szolnok"
+  },
+  {
+    "city": "Heves",
+    "lat": 47.6,
+    "lng": 20.2833,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Heves"
+  },
+  {
+    "city": "Erdőkertes",
+    "lat": 47.6749,
+    "lng": 19.3158,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Celldömölk",
+    "lat": 47.2557,
+    "lng": 17.1491,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Vas"
+  },
+  {
+    "city": "Barcs",
+    "lat": 45.96,
+    "lng": 17.46,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Somogy"
+  },
+  {
+    "city": "Csorna",
+    "lat": 47.6167,
+    "lng": 17.25,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Győr-Moson-Sopron"
+  },
+  {
+    "city": "Szigetvár",
+    "lat": 46.0475,
+    "lng": 17.7994,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Baranya"
+  },
+  {
+    "city": "Mezőberény",
+    "lat": 46.8256,
+    "lng": 21.0289,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Békés"
+  },
+  {
+    "city": "Nagyatád",
+    "lat": 46.2294,
+    "lng": 17.3575,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Somogy"
+  },
+  {
+    "city": "Kiskunlacháza",
+    "lat": 47.2,
+    "lng": 19.0167,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Edelény",
+    "lat": 48.2967,
+    "lng": 20.7442,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Borsod-Abaúj-Zemplén"
+  },
+  {
+    "city": "Sarkad",
+    "lat": 46.74,
+    "lng": 21.3778,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Békés"
+  },
+  {
+    "city": "Nagykálló",
+    "lat": 47.8831,
+    "lng": 21.85,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Szabolcs-Szatmár-Bereg"
+  },
+  {
+    "city": "Dunavarsány",
+    "lat": 47.2828,
+    "lng": 19.0661,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Nagykovácsi",
+    "lat": 47.58,
+    "lng": 18.88,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Siklós",
+    "lat": 45.8519,
+    "lng": 18.2986,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Baranya"
+  },
+  {
+    "city": "Páty",
+    "lat": 47.5167,
+    "lng": 18.8333,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  },
+  {
+    "city": "Piliscsaba",
+    "lat": 47.6336,
+    "lng": 18.8269,
+    "country": "Hungary",
+    "iso2": "HU",
+    "name": "Pest"
+  }
+]

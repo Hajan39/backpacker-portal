@@ -42,6 +42,28 @@ const SUPPORTED_LANGUAGES = [
   "zh",
 ] as const;
 
+const SITE_ORIGIN = "https://www.backpackerportal.com";
+const PRIVATE_PATH_REGEX = /^\/(?:me|admin|auth)(?:\/|$)/;
+const TRAILING_SLASHES_REGEX = /\/+$/;
+
+// Canonical used when a page does not pass one: production host + path, without
+// query string or hash, and without a trailing slash (except for the root).
+export function defaultCanonicalUrl(pathname: string): string {
+  return `${SITE_ORIGIN}${pathname.replace(TRAILING_SLASHES_REGEX, "") || "/"}`;
+}
+
+function setCanonical(href: string): void {
+  let canonical = document.querySelector<HTMLLinkElement>(
+    'link[rel="canonical"]'
+  );
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+  canonical.setAttribute("href", href);
+}
+
 export type SEOHeadProps = {
   title: string;
   description: string;
@@ -97,7 +119,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
   const ogImageUrl = ogImage.startsWith("http")
     ? ogImage
-    : `https://www.backpackerportal.com${ogImage}`;
+    : `${SITE_ORIGIN}${ogImage}`;
+
+  const { pathname } = window.location;
+  const pageUrl = canonicalUrl || defaultCanonicalUrl(pathname);
+  // Private areas are never indexable, whatever the page passes in.
+  const blockIndexing = noIndex || PRIVATE_PATH_REGEX.test(pathname);
 
   useEffect(() => {
     // Update document title
@@ -136,7 +163,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     updateMetaTag("author", author || "Backpacker Portal");
     updateMetaTag(
       "robots",
-      `${noIndex ? "noindex" : "index"}, ${noFollow ? "nofollow" : "follow"}`
+      `${blockIndexing ? "noindex" : "index"}, ${noFollow ? "nofollow" : "follow"}`
     );
 
     // Open Graph Meta Tags
@@ -147,7 +174,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     updateMetaTag("og:image:width", "1200", "og:image:width");
     updateMetaTag("og:image:height", "630", "og:image:height");
     updateMetaTag("og:image:alt", title, "og:image:alt");
-    updateMetaTag("og:url", canonicalUrl || window.location.href, "og:url");
+    updateMetaTag("og:url", pageUrl, "og:url");
     updateMetaTag("og:site_name", "Backpacker Portal", "og:site_name");
     updateMetaTag(
       "og:locale",
@@ -194,18 +221,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       });
     }
 
-    // Canonical URL
-    if (canonicalUrl) {
-      let canonical = document.querySelector(
-        'link[rel="canonical"]'
-      ) as HTMLLinkElement;
-      if (!canonical) {
-        canonical = document.createElement("link");
-        canonical.setAttribute("rel", "canonical");
-        document.head.appendChild(canonical);
-      }
-      canonical.setAttribute("href", canonicalUrl);
-    }
+    setCanonical(pageUrl);
 
     // Structured Data
     if (structuredData) {
@@ -222,7 +238,6 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
     // Hreflang — tell crawlers this page is available in all supported languages.
     // Since i18n is client-side (no URL prefixes), all variants point to the same URL.
-    const pageUrl = canonicalUrl || window.location.href;
     const existingHreflangs = document.querySelectorAll(
       'link[rel="alternate"][hreflang]'
     );
@@ -251,13 +266,15 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       for (const el of hreflangLinks) {
         el.remove();
       }
+      // By now the URL is the next route's, which may not render a SEOHead.
+      setCanonical(defaultCanonicalUrl(window.location.pathname));
     };
   }, [
     fullTitle,
     fullDescription,
     fullKeywords,
     ogImageUrl,
-    canonicalUrl,
+    pageUrl,
     structuredData,
     ogType,
     author,
@@ -265,7 +282,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     modifiedTime,
     section,
     tags,
-    noIndex,
+    blockIndexing,
     noFollow,
     title,
     currentLang,

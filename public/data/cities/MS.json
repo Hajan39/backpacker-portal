@@ -1,0 +1,18 @@
+[
+  {
+    "city": "Brades",
+    "lat": 16.7928,
+    "lng": -62.2106,
+    "country": "Montserrat",
+    "iso2": "MS",
+    "name": "Saint Peter"
+  },
+  {
+    "city": "Plymouth",
+    "lat": 16.7064,
+    "lng": -62.2158,
+    "country": "Montserrat",
+    "iso2": "MS",
+    "name": "Saint Anthony"
+  }
+]

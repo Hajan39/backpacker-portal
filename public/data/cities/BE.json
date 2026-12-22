@@ -1,0 +1,3194 @@
+[
+  {
+    "city": "Brussels",
+    "lat": 50.8467,
+    "lng": 4.3525,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Antwerp",
+    "lat": 51.2178,
+    "lng": 4.4003,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Gent",
+    "lat": 51.0536,
+    "lng": 3.7253,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Charleroi",
+    "lat": 50.4167,
+    "lng": 4.4442,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Liège",
+    "lat": 50.6397,
+    "lng": 5.5706,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Schaarbeek",
+    "lat": 50.8675,
+    "lng": 4.3736,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Anderlecht",
+    "lat": 50.8333,
+    "lng": 4.3333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Bruges",
+    "lat": 51.2089,
+    "lng": 3.2242,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Namur",
+    "lat": 50.4667,
+    "lng": 4.8667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Moortebeek",
+    "lat": 50.8547,
+    "lng": 4.3386,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Mons",
+    "lat": 50.4547,
+    "lng": 3.9525,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Aalst",
+    "lat": 50.9383,
+    "lng": 4.0392,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Mechelen",
+    "lat": 51.0281,
+    "lng": 4.4803,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Deurne",
+    "lat": 51.2247,
+    "lng": 4.4625,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "La Louvière",
+    "lat": 50.4667,
+    "lng": 4.1833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Sint-Niklaas",
+    "lat": 51.1667,
+    "lng": 4.1333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kortrijk",
+    "lat": 50.8275,
+    "lng": 3.2658,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Hasselt",
+    "lat": 50.9304,
+    "lng": 5.3383,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ostend",
+    "lat": 51.2258,
+    "lng": 2.9194,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Tournai",
+    "lat": 50.6056,
+    "lng": 3.3881,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Genk",
+    "lat": 50.9653,
+    "lng": 5.5006,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Roeselare",
+    "lat": 50.9333,
+    "lng": 3.1167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Seraing",
+    "lat": 50.5986,
+    "lng": 5.5122,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Laeken",
+    "lat": 50.8778,
+    "lng": 4.3558,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Mouscron",
+    "lat": 50.7333,
+    "lng": 3.2167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Forest",
+    "lat": 50.8131,
+    "lng": 4.3247,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Verviers",
+    "lat": 50.5835,
+    "lng": 5.8641,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Jette",
+    "lat": 50.8667,
+    "lng": 4.3333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Beveren",
+    "lat": 51.2,
+    "lng": 4.25,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Etterbeek",
+    "lat": 50.8333,
+    "lng": 4.3833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Beringen",
+    "lat": 51.0507,
+    "lng": 5.2216,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Borgerhout",
+    "lat": 51.2167,
+    "lng": 4.4333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Dendermonde",
+    "lat": 51.0333,
+    "lng": 4.1,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Merksem",
+    "lat": 51.2428,
+    "lng": 4.4414,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Deinze",
+    "lat": 50.9833,
+    "lng": 3.5333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Turnhout",
+    "lat": 51.3231,
+    "lng": 4.9483,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Vilvoorde",
+    "lat": 50.9333,
+    "lng": 4.4167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Berchem",
+    "lat": 51.2,
+    "lng": 4.4167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Heist-op-den-Berg",
+    "lat": 51.0758,
+    "lng": 4.7286,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lokeren",
+    "lat": 51.1,
+    "lng": 3.9833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Evere",
+    "lat": 50.8667,
+    "lng": 4.4,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Dilbeek",
+    "lat": 50.845,
+    "lng": 4.265,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Hoboken",
+    "lat": 51.1667,
+    "lng": 4.3667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Geel",
+    "lat": 51.1661,
+    "lng": 4.9919,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Truiden",
+    "lat": 50.8156,
+    "lng": 5.1868,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Herstal",
+    "lat": 50.6644,
+    "lng": 5.63,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Braine-l’Alleud",
+    "lat": 50.6833,
+    "lng": 4.3667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Ninove",
+    "lat": 50.8333,
+    "lng": 4.0167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Halle",
+    "lat": 50.7361,
+    "lng": 4.2372,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Waregem",
+    "lat": 50.8833,
+    "lng": 3.4167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wilrijk",
+    "lat": 51.1667,
+    "lng": 4.3833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Brasschaat",
+    "lat": 51.2914,
+    "lng": 4.495,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Mechelen-aan-de-Maas",
+    "lat": 50.9967,
+    "lng": 5.7025,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Grimbergen",
+    "lat": 50.9333,
+    "lng": 4.3833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Mol",
+    "lat": 51.1842,
+    "lng": 5.1156,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lierre",
+    "lat": 51.1311,
+    "lng": 4.5697,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Tienen",
+    "lat": 50.8075,
+    "lng": 4.9372,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Châtelet",
+    "lat": 50.4039,
+    "lng": 4.5253,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Evergem",
+    "lat": 51.1167,
+    "lng": 3.7,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Zaventem",
+    "lat": 50.8667,
+    "lng": 4.4667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ieper",
+    "lat": 50.8508,
+    "lng": 2.885,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Schoten",
+    "lat": 51.25,
+    "lng": 4.5,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wavre",
+    "lat": 50.7147,
+    "lng": 4.6107,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Lommel",
+    "lat": 51.2317,
+    "lng": 5.311,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Pieters-Leeuw",
+    "lat": 50.7833,
+    "lng": 4.25,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Menen",
+    "lat": 50.8,
+    "lng": 3.1167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Binche",
+    "lat": 50.4103,
+    "lng": 4.1652,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Geraardsbergen",
+    "lat": 50.7667,
+    "lng": 3.8667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Knokke-Heist",
+    "lat": 51.3333,
+    "lng": 3.2833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Asse",
+    "lat": 50.9,
+    "lng": 4.2,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bilzen",
+    "lat": 50.873,
+    "lng": 5.5163,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Amandsberg",
+    "lat": 51.0539,
+    "lng": 3.7492,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Oudenaarde",
+    "lat": 50.85,
+    "lng": 3.6,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wevelgem",
+    "lat": 50.8,
+    "lng": 3.1667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Courcelles",
+    "lat": 50.4667,
+    "lng": 4.3667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Tongeren",
+    "lat": 50.7807,
+    "lng": 5.4623,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Arlon",
+    "lat": 49.6836,
+    "lng": 5.8167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Kessel-Lo",
+    "lat": 50.9,
+    "lng": 4.75,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Waterloo",
+    "lat": 50.7175,
+    "lng": 4.3979,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Aarschot",
+    "lat": 50.9875,
+    "lng": 4.8333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Temse",
+    "lat": 51.1167,
+    "lng": 4.2,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Brecht",
+    "lat": 51.3494,
+    "lng": 4.6394,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ath",
+    "lat": 50.6167,
+    "lng": 3.7667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Izegem",
+    "lat": 50.9167,
+    "lng": 3.2,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Nivelles",
+    "lat": 50.5833,
+    "lng": 4.3167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Herentals",
+    "lat": 51.1767,
+    "lng": 4.8364,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ans",
+    "lat": 50.6625,
+    "lng": 5.52,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Harelbeke",
+    "lat": 50.85,
+    "lng": 3.3,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Soignies",
+    "lat": 50.5667,
+    "lng": 4.0667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Andenne",
+    "lat": 50.4833,
+    "lng": 5.1,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Sint-Joost-ten-Node",
+    "lat": 50.85,
+    "lng": 4.3833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Kapellen",
+    "lat": 51.3167,
+    "lng": 4.4333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ronse",
+    "lat": 50.75,
+    "lng": 3.6,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Zottegem",
+    "lat": 50.8667,
+    "lng": 3.8,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Willebroek",
+    "lat": 51.0667,
+    "lng": 4.3667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Flémalle-Haute",
+    "lat": 50.6011,
+    "lng": 5.4628,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Mortsel",
+    "lat": 51.1667,
+    "lng": 4.4667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Gembloux",
+    "lat": 50.561,
+    "lng": 4.697,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Tubize",
+    "lat": 50.693,
+    "lng": 4.2047,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Lanaken",
+    "lat": 50.8925,
+    "lng": 5.6497,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wetteren",
+    "lat": 51,
+    "lng": 3.8833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Oupeye",
+    "lat": 50.71,
+    "lng": 5.6449,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Ganshoren",
+    "lat": 50.8667,
+    "lng": 4.3167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Maaseik",
+    "lat": 51.1019,
+    "lng": 5.7856,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Overijse",
+    "lat": 50.7751,
+    "lng": 4.5372,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Beersel",
+    "lat": 50.7667,
+    "lng": 4.3,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Westerlo",
+    "lat": 51.0897,
+    "lng": 4.9153,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Hamme",
+    "lat": 51.0833,
+    "lng": 4.1333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Merelbeke",
+    "lat": 51,
+    "lng": 3.75,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Zwevegem",
+    "lat": 50.8,
+    "lng": 3.3333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Saint-Nicolas",
+    "lat": 50.6302,
+    "lng": 5.5373,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Montegnée",
+    "lat": 50.6333,
+    "lng": 5.5333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Diest",
+    "lat": 50.9847,
+    "lng": 5.0514,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Maldegem",
+    "lat": 51.2,
+    "lng": 3.4333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Oostkamp",
+    "lat": 51.15,
+    "lng": 3.2333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Heverlee",
+    "lat": 50.86,
+    "lng": 4.69,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Saint-Ghislain",
+    "lat": 50.45,
+    "lng": 3.8167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Zemst",
+    "lat": 50.9722,
+    "lng": 4.4222,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Manage",
+    "lat": 50.5,
+    "lng": 4.2333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Scherpenheuvel",
+    "lat": 50.9797,
+    "lng": 4.9764,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Nijlen",
+    "lat": 51.1611,
+    "lng": 4.6703,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Marcinelle",
+    "lat": 50.3992,
+    "lng": 4.4469,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Ekeren",
+    "lat": 51.2833,
+    "lng": 4.4167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Balen",
+    "lat": 51.1708,
+    "lng": 5.1697,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Zedelgem",
+    "lat": 51.1333,
+    "lng": 3.1333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Fleurus",
+    "lat": 50.4843,
+    "lng": 4.5518,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Rixensart",
+    "lat": 50.7167,
+    "lng": 4.5333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Lochristi",
+    "lat": 51.1,
+    "lng": 3.8333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Braine-le-Comte",
+    "lat": 50.6,
+    "lng": 4.1333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Edegem",
+    "lat": 51.15,
+    "lng": 4.45,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Tervuren",
+    "lat": 50.8167,
+    "lng": 4.5,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Koekelberg",
+    "lat": 50.8667,
+    "lng": 4.3333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Koksijde",
+    "lat": 51.1,
+    "lng": 2.65,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Frameries",
+    "lat": 50.4088,
+    "lng": 3.8906,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Zoersel",
+    "lat": 51.2675,
+    "lng": 4.7126,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Herent",
+    "lat": 50.9081,
+    "lng": 4.6706,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Hoogstraten",
+    "lat": 51.4008,
+    "lng": 4.7611,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bornem",
+    "lat": 51.1,
+    "lng": 4.2333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Huy",
+    "lat": 50.5201,
+    "lng": 5.2375,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Zonhoven",
+    "lat": 50.9914,
+    "lng": 5.3709,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kontich",
+    "lat": 51.1333,
+    "lng": 4.45,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Zele",
+    "lat": 51.0667,
+    "lng": 4.0333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Chaudfontaine",
+    "lat": 50.5818,
+    "lng": 5.634,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Eeklo",
+    "lat": 51.1833,
+    "lng": 3.55,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Katelijne-Waver",
+    "lat": 51.0667,
+    "lng": 4.5333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Colfontaine",
+    "lat": 50.4138,
+    "lng": 3.8555,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Wuustwezel",
+    "lat": 51.3922,
+    "lng": 4.5942,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Torhout",
+    "lat": 51.05,
+    "lng": 3.1,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Tielt",
+    "lat": 51,
+    "lng": 3.3167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Blankenberge",
+    "lat": 51.3,
+    "lng": 3.1167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kortenberg",
+    "lat": 50.8865,
+    "lng": 4.5412,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Denderleeuw",
+    "lat": 50.8833,
+    "lng": 4.0667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Boussu",
+    "lat": 50.4331,
+    "lng": 3.7961,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Sint-Andries",
+    "lat": 51.1972,
+    "lng": 3.1803,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Poperinge",
+    "lat": 50.85,
+    "lng": 2.7333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Assebroek",
+    "lat": 51.1964,
+    "lng": 3.2536,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Schilde",
+    "lat": 51.2389,
+    "lng": 4.5815,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Eupen",
+    "lat": 50.6333,
+    "lng": 6.0333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Middelkerke",
+    "lat": 51.1833,
+    "lng": 2.8167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Gillis-Waas",
+    "lat": 51.2167,
+    "lng": 4.1167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lebbeke",
+    "lat": 51,
+    "lng": 4.1167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ranst",
+    "lat": 51.1896,
+    "lng": 4.5634,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Meise",
+    "lat": 50.9333,
+    "lng": 4.3333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Essen",
+    "lat": 51.4667,
+    "lng": 4.4667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Diepenbeek",
+    "lat": 50.9072,
+    "lng": 5.4175,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wervik",
+    "lat": 50.7833,
+    "lng": 3.0333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Morlanwelz-Mariemont",
+    "lat": 50.45,
+    "lng": 4.2333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Quaregnon",
+    "lat": 50.4417,
+    "lng": 3.867,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Zwijndrecht",
+    "lat": 51.2167,
+    "lng": 4.3333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kasterlee",
+    "lat": 51.2407,
+    "lng": 4.9669,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kalmthout",
+    "lat": 51.3833,
+    "lng": 4.4667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lede",
+    "lat": 50.9667,
+    "lng": 3.9833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Londerzeel",
+    "lat": 51,
+    "lng": 4.3,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Boom",
+    "lat": 51.0833,
+    "lng": 4.3667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lessines",
+    "lat": 50.7167,
+    "lng": 3.8333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Stabroek",
+    "lat": 51.3333,
+    "lng": 4.3667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Tessenderlo",
+    "lat": 51.0679,
+    "lng": 5.0891,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Haaltert",
+    "lat": 50.9,
+    "lng": 4,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Walcourt",
+    "lat": 50.2534,
+    "lng": 4.4347,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Stekene",
+    "lat": 51.2,
+    "lng": 4.0333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Genesius-Rode",
+    "lat": 50.75,
+    "lng": 4.35,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Beerse",
+    "lat": 51.3191,
+    "lng": 4.8555,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Destelbergen",
+    "lat": 51.05,
+    "lng": 3.8,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bredene",
+    "lat": 51.2333,
+    "lng": 2.9667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Fontaine-l’Évêque",
+    "lat": 50.4092,
+    "lng": 4.3242,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Visé",
+    "lat": 50.737,
+    "lng": 5.6958,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Herzele",
+    "lat": 50.8833,
+    "lng": 3.8833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Duffel",
+    "lat": 51.0957,
+    "lng": 4.5056,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Herve",
+    "lat": 50.6394,
+    "lng": 5.7942,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Neder-Over-Heembeek",
+    "lat": 50.9,
+    "lng": 4.3833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Putte",
+    "lat": 51.0566,
+    "lng": 4.6292,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Marche-en-Famenne",
+    "lat": 50.2266,
+    "lng": 5.3437,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Puurs",
+    "lat": 51.0761,
+    "lng": 4.2803,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Pont-à-Celles",
+    "lat": 50.5,
+    "lng": 4.35,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Mariakerke",
+    "lat": 51.0728,
+    "lng": 3.6761,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Neerpelt",
+    "lat": 51.2272,
+    "lng": 5.4317,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Péruwelz",
+    "lat": 50.5167,
+    "lng": 3.5833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Wondelgem",
+    "lat": 51.0889,
+    "lng": 3.7131,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Aubange",
+    "lat": 49.5667,
+    "lng": 5.805,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Soumagne",
+    "lat": 50.6124,
+    "lng": 5.7469,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Diksmuide",
+    "lat": 51.0333,
+    "lng": 2.865,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Dour",
+    "lat": 50.3979,
+    "lng": 3.7807,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Rotselaar",
+    "lat": 50.9511,
+    "lng": 4.7108,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Riemst",
+    "lat": 50.8089,
+    "lng": 5.6019,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kruibeke",
+    "lat": 51.1667,
+    "lng": 4.3,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lille",
+    "lat": 51.2383,
+    "lng": 4.8242,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ledeberg",
+    "lat": 51.0375,
+    "lng": 3.7425,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Fléron",
+    "lat": 50.6167,
+    "lng": 5.6833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Ciney",
+    "lat": 50.2963,
+    "lng": 5.1007,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Hannut",
+    "lat": 50.672,
+    "lng": 5.0781,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Peer",
+    "lat": 51.133,
+    "lng": 5.453,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wemmel",
+    "lat": 50.9078,
+    "lng": 4.3067,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bree",
+    "lat": 51.1414,
+    "lng": 5.598,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Merchtem",
+    "lat": 50.9667,
+    "lng": 4.2333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Éghezée",
+    "lat": 50.5925,
+    "lng": 4.9104,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Landen",
+    "lat": 50.7547,
+    "lng": 5.0814,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Gentbrugge",
+    "lat": 51.0314,
+    "lng": 3.7642,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bastogne",
+    "lat": 50.0042,
+    "lng": 5.72,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Sint-Kruis",
+    "lat": 51.2139,
+    "lng": 3.2503,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Zulte",
+    "lat": 50.9167,
+    "lng": 3.4333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Beernem",
+    "lat": 51.1333,
+    "lng": 3.3333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Leopoldsburg",
+    "lat": 51.1177,
+    "lng": 5.2541,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bissegem",
+    "lat": 50.8167,
+    "lng": 3.2167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ternat",
+    "lat": 50.8667,
+    "lng": 4.1833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Overpelt",
+    "lat": 51.2111,
+    "lng": 5.4256,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Machelen",
+    "lat": 50.9167,
+    "lng": 4.4333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Dison",
+    "lat": 50.6098,
+    "lng": 5.8543,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Genappe",
+    "lat": 50.6,
+    "lng": 4.45,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Waremme",
+    "lat": 50.6967,
+    "lng": 5.2569,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Rumst",
+    "lat": 51.0833,
+    "lng": 4.4167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bonheiden",
+    "lat": 51.0224,
+    "lng": 4.5479,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Chapelle-lez-Herlaimont",
+    "lat": 50.4667,
+    "lng": 4.2833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Ravels",
+    "lat": 51.3708,
+    "lng": 4.9926,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Berlare",
+    "lat": 51.025,
+    "lng": 4.0025,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Tremelo",
+    "lat": 50.9918,
+    "lng": 4.7039,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lummen",
+    "lat": 50.9862,
+    "lng": 5.1927,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Thuin",
+    "lat": 50.3398,
+    "lng": 4.2874,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Sprimont",
+    "lat": 50.5053,
+    "lng": 5.6618,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Anzegem",
+    "lat": 50.8333,
+    "lng": 3.4667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Herselt",
+    "lat": 51.0537,
+    "lng": 4.8828,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Buggenhout",
+    "lat": 51,
+    "lng": 4.2,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Haacht",
+    "lat": 50.977,
+    "lng": 4.6384,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Aartselaar",
+    "lat": 51.1333,
+    "lng": 4.3833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lubbeek",
+    "lat": 50.8817,
+    "lng": 4.8414,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Opwijk",
+    "lat": 50.9667,
+    "lng": 4.1833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Amay",
+    "lat": 50.5478,
+    "lng": 5.3192,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Wingene",
+    "lat": 51.05,
+    "lng": 3.2667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Assenede",
+    "lat": 51.2333,
+    "lng": 3.75,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Jodoigne",
+    "lat": 50.7276,
+    "lng": 4.8723,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Oostakker",
+    "lat": 51.1003,
+    "lng": 3.7633,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Beloeil",
+    "lat": 50.5333,
+    "lng": 3.7167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Wezembeek-Oppem",
+    "lat": 50.8442,
+    "lng": 4.4872,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Oud-Turnhout",
+    "lat": 51.318,
+    "lng": 4.9823,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ichtegem",
+    "lat": 51.0928,
+    "lng": 3.0106,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Jabbeke",
+    "lat": 51.15,
+    "lng": 3.2333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Couvin",
+    "lat": 50.0519,
+    "lng": 4.4961,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Enghien",
+    "lat": 50.6956,
+    "lng": 4.0411,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Kraainem",
+    "lat": 50.8667,
+    "lng": 4.4667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wanze",
+    "lat": 50.5353,
+    "lng": 5.2133,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Oosterzele",
+    "lat": 50.95,
+    "lng": 3.8,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Dinant",
+    "lat": 50.26,
+    "lng": 4.9101,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Boechout",
+    "lat": 51.1594,
+    "lng": 4.4923,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Grez-Doiceau",
+    "lat": 50.7333,
+    "lng": 4.7,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Kuurne",
+    "lat": 50.85,
+    "lng": 3.2833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Arendonk",
+    "lat": 51.3226,
+    "lng": 5.0845,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Blegny",
+    "lat": 50.6667,
+    "lng": 5.7333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Liedekerke",
+    "lat": 50.8667,
+    "lng": 4.0833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bocholt",
+    "lat": 51.1729,
+    "lng": 5.5792,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Drongen",
+    "lat": 51.0503,
+    "lng": 3.6628,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Mettet",
+    "lat": 50.3211,
+    "lng": 4.659,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Zandhoven",
+    "lat": 51.215,
+    "lng": 4.6608,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Gillis-bij-Dendermonde",
+    "lat": 51.0189,
+    "lng": 4.1058,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wommelgem",
+    "lat": 51.2031,
+    "lng": 4.5227,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Esneux",
+    "lat": 50.5333,
+    "lng": 5.5667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Gavere",
+    "lat": 50.9333,
+    "lng": 3.6667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Keerbergen",
+    "lat": 51.0031,
+    "lng": 4.6311,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Zelzate",
+    "lat": 51.2,
+    "lng": 3.8167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Herk-de-Stad",
+    "lat": 50.9406,
+    "lng": 5.1672,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Gerpinnes",
+    "lat": 50.3369,
+    "lng": 4.5283,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Malmédy",
+    "lat": 50.4261,
+    "lng": 6.0303,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "De Haan",
+    "lat": 51.2667,
+    "lng": 3.0333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kortemark",
+    "lat": 51.0333,
+    "lng": 3.0333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Olen",
+    "lat": 51.1439,
+    "lng": 4.8597,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Rochefort",
+    "lat": 50.159,
+    "lng": 5.2231,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Laarne",
+    "lat": 51.0167,
+    "lng": 3.85,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Zonnebeke",
+    "lat": 50.8667,
+    "lng": 2.9833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Michiels",
+    "lat": 51.1886,
+    "lng": 3.2117,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Aywaille",
+    "lat": 50.4724,
+    "lng": 5.6734,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Boortmeerbeek",
+    "lat": 50.9817,
+    "lng": 4.5718,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Veurne",
+    "lat": 51.0667,
+    "lng": 2.65,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Anderlues",
+    "lat": 50.4073,
+    "lng": 4.2698,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Kinrooi",
+    "lat": 51.1453,
+    "lng": 5.7409,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Profondeville",
+    "lat": 50.3777,
+    "lng": 4.8692,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Nevele",
+    "lat": 51.0333,
+    "lng": 3.55,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Gistel",
+    "lat": 51.15,
+    "lng": 2.9667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Steenokkerzeel",
+    "lat": 50.9188,
+    "lng": 4.5114,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Paal",
+    "lat": 51.0392,
+    "lng": 5.1728,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Theux",
+    "lat": 50.5352,
+    "lng": 5.8132,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Beyne-Heusay",
+    "lat": 50.6167,
+    "lng": 5.65,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Rijkevorsel",
+    "lat": 51.3489,
+    "lng": 4.7597,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kampenhout",
+    "lat": 50.9413,
+    "lng": 4.5496,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bernissart",
+    "lat": 50.4833,
+    "lng": 3.65,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Deerlijk",
+    "lat": 50.85,
+    "lng": 3.35,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Alken",
+    "lat": 50.8757,
+    "lng": 5.3079,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Chaumont-Gistoux",
+    "lat": 50.6839,
+    "lng": 4.6947,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Berlaar",
+    "lat": 51.1179,
+    "lng": 4.658,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Durbuy",
+    "lat": 50.3523,
+    "lng": 5.4568,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Hemiksem",
+    "lat": 51.15,
+    "lng": 4.35,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wichelen",
+    "lat": 51,
+    "lng": 3.9667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Nazareth",
+    "lat": 50.9667,
+    "lng": 3.6,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Melle",
+    "lat": 51,
+    "lng": 3.8,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Nieuwpoort",
+    "lat": 51.1167,
+    "lng": 2.75,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Strombeek-Bever",
+    "lat": 50.91,
+    "lng": 4.35,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Brussels-Capital Region"
+  },
+  {
+    "city": "Florennes",
+    "lat": 50.2514,
+    "lng": 4.6044,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Staden",
+    "lat": 50.9833,
+    "lng": 3.0167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Virton",
+    "lat": 49.5677,
+    "lng": 5.5323,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Seneffe",
+    "lat": 50.5167,
+    "lng": 4.25,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Farciennes",
+    "lat": 50.4314,
+    "lng": 4.5475,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Retie",
+    "lat": 51.2658,
+    "lng": 5.0828,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Hoeilaart",
+    "lat": 50.7667,
+    "lng": 4.4667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Grobbendonk",
+    "lat": 51.1919,
+    "lng": 4.7386,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Vosselaar",
+    "lat": 51.3081,
+    "lng": 4.8883,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Écaussinnes-Lalaing",
+    "lat": 50.5667,
+    "lng": 4.1833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "De Panne",
+    "lat": 51.1,
+    "lng": 2.5833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Oud-Heverlee",
+    "lat": 50.8371,
+    "lng": 4.6639,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Melsele",
+    "lat": 51.2209,
+    "lng": 4.2815,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Moorslede",
+    "lat": 50.8833,
+    "lng": 3.0667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "La Calamine",
+    "lat": 50.7161,
+    "lng": 6.0142,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "De Pinte",
+    "lat": 51,
+    "lng": 3.65,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Damme",
+    "lat": 51.25,
+    "lng": 3.2667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Borsbeek",
+    "lat": 51.1932,
+    "lng": 4.4879,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ingelmunster",
+    "lat": 50.9167,
+    "lng": 3.25,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Meulebeke",
+    "lat": 50.95,
+    "lng": 3.2833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Waasmunster",
+    "lat": 51.1097,
+    "lng": 4.0847,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Villers-la-Ville",
+    "lat": 50.5833,
+    "lng": 4.5333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Louvain-la-Neuve",
+    "lat": 50.6696,
+    "lng": 4.6112,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Raeren",
+    "lat": 50.6833,
+    "lng": 6.1167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Borgloon",
+    "lat": 50.8022,
+    "lng": 5.3433,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Niel",
+    "lat": 51.1167,
+    "lng": 4.3333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Heule",
+    "lat": 50.8333,
+    "lng": 3.2333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ertvelde",
+    "lat": 51.1783,
+    "lng": 3.7447,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Court-Saint-Étienne",
+    "lat": 50.6333,
+    "lng": 4.5667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Hulshout",
+    "lat": 51.075,
+    "lng": 4.7901,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Braine-le-Château",
+    "lat": 50.6833,
+    "lng": 4.2667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Estaimpuis",
+    "lat": 50.7,
+    "lng": 3.2667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Jurbise",
+    "lat": 50.5333,
+    "lng": 3.9333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Opglabbeek",
+    "lat": 51.0434,
+    "lng": 5.5835,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Plombières",
+    "lat": 50.7372,
+    "lng": 5.9596,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Spa",
+    "lat": 50.4924,
+    "lng": 5.8648,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Meerhout",
+    "lat": 51.132,
+    "lng": 5.0773,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Lievens-Houtem",
+    "lat": 50.9167,
+    "lng": 3.8667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Montignies-le-Tilleul",
+    "lat": 50.3794,
+    "lng": 4.379,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Avelgem",
+    "lat": 50.7667,
+    "lng": 3.4333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Begijnendijk",
+    "lat": 51.0191,
+    "lng": 4.7831,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Houthulst",
+    "lat": 50.9833,
+    "lng": 2.95,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bierbeek",
+    "lat": 50.8276,
+    "lng": 4.7585,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Cuesmes",
+    "lat": 50.4362,
+    "lng": 3.9207,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Bertem",
+    "lat": 50.8671,
+    "lng": 4.6361,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Hooglede",
+    "lat": 50.9833,
+    "lng": 3.0833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Erquelinnes",
+    "lat": 50.3099,
+    "lng": 4.1214,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Welkenraedt",
+    "lat": 50.6606,
+    "lng": 5.9714,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Holsbeek",
+    "lat": 50.9208,
+    "lng": 4.7569,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wilsele",
+    "lat": 50.8945,
+    "lng": 4.6982,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Huldenberg",
+    "lat": 50.7895,
+    "lng": 4.585,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Chimay",
+    "lat": 50.0479,
+    "lng": 4.3173,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Pepinster",
+    "lat": 50.5662,
+    "lng": 5.8038,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Oudenburg",
+    "lat": 51.1833,
+    "lng": 3,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ledegem",
+    "lat": 50.85,
+    "lng": 3.1167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wijnegem",
+    "lat": 51.2272,
+    "lng": 4.52,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lovendegem",
+    "lat": 51.1,
+    "lng": 3.6,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Hoeselt",
+    "lat": 50.85,
+    "lng": 5.4833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Saint-Vith",
+    "lat": 50.2797,
+    "lng": 6.1275,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Dessel",
+    "lat": 51.2396,
+    "lng": 5.1131,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Wielsbeke",
+    "lat": 50.9,
+    "lng": 3.3667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Halen",
+    "lat": 50.9481,
+    "lng": 5.1144,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Kapelle-op-den-Bos",
+    "lat": 51.0167,
+    "lng": 4.3667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Awans",
+    "lat": 50.6669,
+    "lng": 5.4633,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Perwez",
+    "lat": 50.6241,
+    "lng": 4.815,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Juprelle",
+    "lat": 50.7101,
+    "lng": 5.5304,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Gooik",
+    "lat": 50.8,
+    "lng": 4.1167,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Philippeville",
+    "lat": 50.1964,
+    "lng": 4.5436,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "La Bruyère",
+    "lat": 50.5,
+    "lng": 4.8,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Roux",
+    "lat": 50.4412,
+    "lng": 4.3926,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Yvoir",
+    "lat": 50.3264,
+    "lng": 4.8782,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Beauraing",
+    "lat": 50.1101,
+    "lng": 4.9564,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Herenthout",
+    "lat": 51.1395,
+    "lng": 4.7559,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Martens-Lennik",
+    "lat": 50.8,
+    "lng": 4.15,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Ardooie",
+    "lat": 50.9667,
+    "lng": 3.1833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bassenge",
+    "lat": 50.7583,
+    "lng": 5.6094,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Lichtervelde",
+    "lat": 51.0333,
+    "lng": 3.1333,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Koekelare",
+    "lat": 51.0833,
+    "lng": 2.9667,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Bertrix",
+    "lat": 49.8555,
+    "lng": 5.2566,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Galmaarden",
+    "lat": 50.75,
+    "lng": 3.99,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Heusden",
+    "lat": 51.0281,
+    "lng": 3.8,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Sint-Job-in-’t-Goor",
+    "lat": 51.3017,
+    "lng": 4.5691,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lint",
+    "lat": 51.1275,
+    "lng": 4.4962,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Jalhay",
+    "lat": 50.5572,
+    "lng": 5.9642,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Wallonia"
+  },
+  {
+    "city": "Merksplas",
+    "lat": 51.358,
+    "lng": 4.8634,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  },
+  {
+    "city": "Lint",
+    "lat": 51.1167,
+    "lng": 4.4833,
+    "country": "Belgium",
+    "iso2": "BE",
+    "name": "Flanders"
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "city": "San Juan",
+    "lat": 18.3985,
+    "lng": -66.061,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Aguadilla",
+    "lat": 18.4382,
+    "lng": -67.1537,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Bayamón",
+    "lat": 18.3794,
+    "lng": -66.1635,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Carolina",
+    "lat": 18.4054,
+    "lng": -65.9792,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Arecibo",
+    "lat": 18.4491,
+    "lng": -66.7387,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Ponce",
+    "lat": 18.0127,
+    "lng": -66.6212,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "San Germán",
+    "lat": 18.0827,
+    "lng": -67.046,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Mayagüez",
+    "lat": 18.2003,
+    "lng": -67.1397,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Caguas",
+    "lat": 18.2319,
+    "lng": -66.0388,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Guaynabo",
+    "lat": 18.3832,
+    "lng": -66.1134,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Fajardo",
+    "lat": 18.3331,
+    "lng": -65.6589,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Juana Díaz",
+    "lat": 18.0532,
+    "lng": -66.5044,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Trujillo Alto",
+    "lat": 18.3599,
+    "lng": -66.0096,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Cataño",
+    "lat": 18.4375,
+    "lng": -66.144,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Vega Baja",
+    "lat": 18.4406,
+    "lng": -66.3997,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Guayama",
+    "lat": 17.9743,
+    "lng": -66.1104,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Humacao",
+    "lat": 18.152,
+    "lng": -65.8204,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Yauco",
+    "lat": 18.0344,
+    "lng": -66.8615,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Cayey",
+    "lat": 18.115,
+    "lng": -66.163,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Candelaria",
+    "lat": 18.4042,
+    "lng": -66.2175,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Dorado",
+    "lat": 18.4657,
+    "lng": -66.2726,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Canóvanas",
+    "lat": 18.3693,
+    "lng": -65.9009,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Río Grande",
+    "lat": 18.3789,
+    "lng": -65.8388,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Caño Martin Peña",
+    "lat": 18.4309,
+    "lng": -66.0507,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Hormigueros",
+    "lat": 18.1437,
+    "lng": -67.1199,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Manatí",
+    "lat": 18.4283,
+    "lng": -66.4823,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Corozal",
+    "lat": 18.341,
+    "lng": -66.3124,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Isabela",
+    "lat": 18.4991,
+    "lng": -67.022,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Pájaros",
+    "lat": 18.361,
+    "lng": -66.2184,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Coamo",
+    "lat": 18.0765,
+    "lng": -66.3638,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Sabana Grande",
+    "lat": 18.0832,
+    "lng": -66.9645,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": 18.1875,
+    "lng": -65.968,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "San Sebastián",
+    "lat": 18.3356,
+    "lng": -66.9948,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Cabo Rojo",
+    "lat": 18.0867,
+    "lng": -67.1482,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Juncos",
+    "lat": 18.2256,
+    "lng": -65.9161,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Vega Alta",
+    "lat": 18.4151,
+    "lng": -66.3211,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  },
+  {
+    "city": "Aibonito",
+    "lat": 18.1398,
+    "lng": -66.2659,
+    "country": "Puerto Rico",
+    "iso2": "PR",
+    "name": "Puerto Rico"
+  }
+]

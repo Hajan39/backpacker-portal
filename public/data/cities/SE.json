@@ -1,0 +1,1202 @@
+[
+  {
+    "city": "Stockholm",
+    "lat": 59.3275,
+    "lng": 18.0547,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Gothenburg",
+    "lat": 57.7075,
+    "lng": 11.9675,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Malmö",
+    "lat": 55.5833,
+    "lng": 13.0333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Uppsala",
+    "lat": 59.8498,
+    "lng": 17.6389,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Uppsala"
+  },
+  {
+    "city": "Norrköping",
+    "lat": 58.5919,
+    "lng": 16.1856,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Östergötland"
+  },
+  {
+    "city": "Uppsala",
+    "lat": 59.8601,
+    "lng": 17.64,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Västerås",
+    "lat": 59.6173,
+    "lng": 16.5422,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västmanland"
+  },
+  {
+    "city": "Örebro",
+    "lat": 59.2669,
+    "lng": 15.1965,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Örebro"
+  },
+  {
+    "city": "Linköping",
+    "lat": 58.4094,
+    "lng": 15.6257,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Östergötland"
+  },
+  {
+    "city": "Helsingborg",
+    "lat": 56.0424,
+    "lng": 12.721,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Borås",
+    "lat": 57.7304,
+    "lng": 12.92,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Jönköping",
+    "lat": 57.7713,
+    "lng": 14.165,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jönköping"
+  },
+  {
+    "city": "Sundsvall",
+    "lat": 62.4001,
+    "lng": 17.3167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västernorrland"
+  },
+  {
+    "city": "Umeå",
+    "lat": 63.8285,
+    "lng": 20.2706,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västerbotten"
+  },
+  {
+    "city": "Gävle",
+    "lat": 60.6748,
+    "lng": 17.1444,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Gävleborg"
+  },
+  {
+    "city": "Skellefteå",
+    "lat": 64.65,
+    "lng": 20.85,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västerbotten"
+  },
+  {
+    "city": "Södertälje",
+    "lat": 59.1978,
+    "lng": 17.6272,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Halmstad",
+    "lat": 56.6718,
+    "lng": 12.8556,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Halland"
+  },
+  {
+    "city": "Eskilstuna",
+    "lat": 59.3674,
+    "lng": 16.516,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Södermanland"
+  },
+  {
+    "city": "Karlskrona",
+    "lat": 56.1611,
+    "lng": 15.5881,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Blekinge"
+  },
+  {
+    "city": "Växjö",
+    "lat": 56.8837,
+    "lng": 14.8167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Kronoberg"
+  },
+  {
+    "city": "Karlstad",
+    "lat": 59.3671,
+    "lng": 13.4999,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Värmland"
+  },
+  {
+    "city": "Täby",
+    "lat": 59.5,
+    "lng": 18.05,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Trollhättan",
+    "lat": 58.2671,
+    "lng": 12.3,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Östersund",
+    "lat": 63.1833,
+    "lng": 14.65,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jämtland"
+  },
+  {
+    "city": "Luleå",
+    "lat": 65.5838,
+    "lng": 22.1915,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Norrbotten"
+  },
+  {
+    "city": "Upplands Väsby",
+    "lat": 59.5167,
+    "lng": 17.9,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Lidingö",
+    "lat": 59.363,
+    "lng": 18.151,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Borlänge",
+    "lat": 60.4833,
+    "lng": 15.4167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Dalarna"
+  },
+  {
+    "city": "Trelleborg",
+    "lat": 55.3667,
+    "lng": 13.1667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Kalmar",
+    "lat": 56.6643,
+    "lng": 16.3656,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Kalmar"
+  },
+  {
+    "city": "Ängelholm",
+    "lat": 56.25,
+    "lng": 12.8667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Skövde",
+    "lat": 58.3995,
+    "lng": 13.8538,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Vänersborg",
+    "lat": 58.3833,
+    "lng": 12.3167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Lidköping",
+    "lat": 58.5,
+    "lng": 13.1667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Nyköping",
+    "lat": 58.7582,
+    "lng": 17.0185,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Södermanland"
+  },
+  {
+    "city": "Strängnäs",
+    "lat": 59.3833,
+    "lng": 17.0333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Södermanland"
+  },
+  {
+    "city": "Alingsås",
+    "lat": 57.9333,
+    "lng": 12.5167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Tumba",
+    "lat": 59.2,
+    "lng": 17.8167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Falun",
+    "lat": 60.613,
+    "lng": 15.647,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Dalarna"
+  },
+  {
+    "city": "Mölndal",
+    "lat": 57.6542,
+    "lng": 12.0139,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Västervik",
+    "lat": 57.75,
+    "lng": 16.6333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Kalmar"
+  },
+  {
+    "city": "Varberg",
+    "lat": 57.1086,
+    "lng": 12.2661,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Halland"
+  },
+  {
+    "city": "Uddevalla",
+    "lat": 58.3667,
+    "lng": 11.9333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Landskrona",
+    "lat": 55.8667,
+    "lng": 12.8333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Örnsköldsvik",
+    "lat": 63.294,
+    "lng": 18.7122,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västernorrland"
+  },
+  {
+    "city": "Kävlinge",
+    "lat": 55.8,
+    "lng": 13.1,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Kristianstad",
+    "lat": 56.0337,
+    "lng": 14.1333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Staffanstorp",
+    "lat": 55.6333,
+    "lng": 13.2167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Motala",
+    "lat": 58.55,
+    "lng": 15.05,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Östergötland"
+  },
+  {
+    "city": "Vallentuna",
+    "lat": 59.5333,
+    "lng": 18.0833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Ystad",
+    "lat": 55.4167,
+    "lng": 13.8167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Åkersberga",
+    "lat": 59.4833,
+    "lng": 18.3,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Karlskoga",
+    "lat": 59.3333,
+    "lng": 14.5167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Örebro"
+  },
+  {
+    "city": "Märsta",
+    "lat": 59.6167,
+    "lng": 17.85,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Kiruna",
+    "lat": 67.85,
+    "lng": 20.2166,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Norrbotten"
+  },
+  {
+    "city": "Visby",
+    "lat": 57.629,
+    "lng": 18.3071,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Gotland"
+  },
+  {
+    "city": "Katrineholm",
+    "lat": 59,
+    "lng": 16.2,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Södermanland"
+  },
+  {
+    "city": "Boo",
+    "lat": 59.3333,
+    "lng": 18.2833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Piteå",
+    "lat": 65.3333,
+    "lng": 21.5,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Norrbotten"
+  },
+  {
+    "city": "Kungsbacka",
+    "lat": 57.4833,
+    "lng": 12.0667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Halland"
+  },
+  {
+    "city": "Sandviken",
+    "lat": 60.6167,
+    "lng": 16.7667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Gävleborg"
+  },
+  {
+    "city": "Kungälv",
+    "lat": 57.8667,
+    "lng": 11.9667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Huskvarna",
+    "lat": 57.7919,
+    "lng": 14.2756,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jönköping"
+  },
+  {
+    "city": "Kumla",
+    "lat": 59.1333,
+    "lng": 15.1333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Örebro"
+  },
+  {
+    "city": "Enköping",
+    "lat": 59.6333,
+    "lng": 17.0667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Uppsala"
+  },
+  {
+    "city": "Sjöbo",
+    "lat": 55.6333,
+    "lng": 13.7,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Karlshamn",
+    "lat": 56.1697,
+    "lng": 14.8638,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Blekinge"
+  },
+  {
+    "city": "Skara",
+    "lat": 58.3667,
+    "lng": 13.4167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Hässleholm",
+    "lat": 56.1568,
+    "lng": 13.7702,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Härnösand",
+    "lat": 62.6323,
+    "lng": 17.9379,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västernorrland"
+  },
+  {
+    "city": "Falköping",
+    "lat": 58.1667,
+    "lng": 13.55,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Kristinehamn",
+    "lat": 59.3333,
+    "lng": 14.1167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Värmland"
+  },
+  {
+    "city": "Eslöv",
+    "lat": 55.8333,
+    "lng": 13.3333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Köping",
+    "lat": 59.5141,
+    "lng": 15.9915,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västmanland"
+  },
+  {
+    "city": "Norrtälje",
+    "lat": 59.7667,
+    "lng": 18.7,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Oskarshamn",
+    "lat": 57.2667,
+    "lng": 16.4333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Kalmar"
+  },
+  {
+    "city": "Lerum",
+    "lat": 57.7667,
+    "lng": 12.2667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Boden",
+    "lat": 65.8333,
+    "lng": 21.7,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Norrbotten"
+  },
+  {
+    "city": "Klippansbruk",
+    "lat": 56.1167,
+    "lng": 13.15,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Nässjö",
+    "lat": 57.65,
+    "lng": 14.6833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jönköping"
+  },
+  {
+    "city": "Mariestad",
+    "lat": 58.705,
+    "lng": 13.828,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Höganäs",
+    "lat": 56.196,
+    "lng": 12.5769,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Tullinge",
+    "lat": 59.2,
+    "lng": 17.8833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Mölnlycke",
+    "lat": 57.65,
+    "lng": 12.1333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Kinna",
+    "lat": 57.4954,
+    "lng": 12.6805,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Bunkeflostrand",
+    "lat": 55.5333,
+    "lng": 12.95,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Ljungby",
+    "lat": 56.8333,
+    "lng": 13.9333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Kronoberg"
+  },
+  {
+    "city": "Hallstahammar",
+    "lat": 59.6167,
+    "lng": 16.2167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västmanland"
+  },
+  {
+    "city": "Västerhaninge",
+    "lat": 59.1167,
+    "lng": 18.1,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Hudiksvall",
+    "lat": 61.729,
+    "lng": 17.1121,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Gävleborg"
+  },
+  {
+    "city": "Ludvika",
+    "lat": 60.15,
+    "lng": 15.1833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Dalarna"
+  },
+  {
+    "city": "Mjölby",
+    "lat": 58.3321,
+    "lng": 15.1312,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Östergötland"
+  },
+  {
+    "city": "Arvika",
+    "lat": 59.6667,
+    "lng": 12.5667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Värmland"
+  },
+  {
+    "city": "Tranås",
+    "lat": 58.05,
+    "lng": 14.9833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jönköping"
+  },
+  {
+    "city": "Arboga",
+    "lat": 59.4,
+    "lng": 15.8333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västmanland"
+  },
+  {
+    "city": "Lomma",
+    "lat": 55.6833,
+    "lng": 13.0833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Nybro",
+    "lat": 56.75,
+    "lng": 15.9,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Kalmar"
+  },
+  {
+    "city": "Nynäshamn",
+    "lat": 58.9044,
+    "lng": 17.9464,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Skoghall",
+    "lat": 59.3333,
+    "lng": 13.4333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Värmland"
+  },
+  {
+    "city": "Bålsta",
+    "lat": 59.5833,
+    "lng": 17.5,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Uppsala"
+  },
+  {
+    "city": "Vetlanda",
+    "lat": 57.4333,
+    "lng": 15.0667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jönköping"
+  },
+  {
+    "city": "Sunne",
+    "lat": 59.8333,
+    "lng": 13.15,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Värmland"
+  },
+  {
+    "city": "Höör",
+    "lat": 55.9333,
+    "lng": 13.5333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Mora",
+    "lat": 61.0096,
+    "lng": 14.5635,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Dalarna"
+  },
+  {
+    "city": "Finspång",
+    "lat": 58.7167,
+    "lng": 15.7833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Östergötland"
+  },
+  {
+    "city": "Bollnäs",
+    "lat": 61.352,
+    "lng": 16.3666,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Gävleborg"
+  },
+  {
+    "city": "Sala",
+    "lat": 59.9167,
+    "lng": 16.6,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västmanland"
+  },
+  {
+    "city": "Hagfors",
+    "lat": 60.0333,
+    "lng": 13.65,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Värmland"
+  },
+  {
+    "city": "Ronneby",
+    "lat": 56.2,
+    "lng": 15.3,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Blekinge"
+  },
+  {
+    "city": "Avesta",
+    "lat": 60.15,
+    "lng": 16.2,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Dalarna"
+  },
+  {
+    "city": "Ulricehamn",
+    "lat": 57.7917,
+    "lng": 13.4186,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Söderhamn",
+    "lat": 61.3,
+    "lng": 17.05,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Gävleborg"
+  },
+  {
+    "city": "Ekerö",
+    "lat": 59.2667,
+    "lng": 17.7333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Oxelösund",
+    "lat": 58.6667,
+    "lng": 17.1,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Södermanland"
+  },
+  {
+    "city": "Gustavsberg",
+    "lat": 59.3167,
+    "lng": 18.3833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Säter",
+    "lat": 60.35,
+    "lng": 15.75,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Dalarna"
+  },
+  {
+    "city": "Fagersta",
+    "lat": 60,
+    "lng": 15.7833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västmanland"
+  },
+  {
+    "city": "Lindome",
+    "lat": 57.5667,
+    "lng": 12.0833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Älmhult",
+    "lat": 56.55,
+    "lng": 14.1333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Kronoberg"
+  },
+  {
+    "city": "Vimmerby",
+    "lat": 57.6667,
+    "lng": 15.85,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Kalmar"
+  },
+  {
+    "city": "Filipstad",
+    "lat": 59.7167,
+    "lng": 14.1667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Värmland"
+  },
+  {
+    "city": "Svedala",
+    "lat": 55.5,
+    "lng": 13.2333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Höllviken",
+    "lat": 55.4167,
+    "lng": 12.95,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Timrå",
+    "lat": 62.4778,
+    "lng": 17.3069,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västernorrland"
+  },
+  {
+    "city": "Gagnef",
+    "lat": 60.5833,
+    "lng": 15.0667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Dalarna"
+  },
+  {
+    "city": "Örkelljunga",
+    "lat": 56.2833,
+    "lng": 13.2833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Jordbro",
+    "lat": 59.1497,
+    "lng": 18.1167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Billdal",
+    "lat": 57.5667,
+    "lng": 11.9333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Arlöv",
+    "lat": 55.6333,
+    "lng": 13.0667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Gislaved",
+    "lat": 57.3,
+    "lng": 13.5333,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jönköping"
+  },
+  {
+    "city": "Älta",
+    "lat": 59.2667,
+    "lng": 18.1833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Stenungsund",
+    "lat": 58.0833,
+    "lng": 11.8167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Nödinge-Nol",
+    "lat": 57.9,
+    "lng": 12.0667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Eksjö",
+    "lat": 57.6667,
+    "lng": 14.95,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jönköping"
+  },
+  {
+    "city": "Sigtuna",
+    "lat": 59.6167,
+    "lng": 17.7167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Sävja",
+    "lat": 59.8333,
+    "lng": 17.6833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Uppsala"
+  },
+  {
+    "city": "Lindesberg",
+    "lat": 59.6024,
+    "lng": 15.213,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Örebro"
+  },
+  {
+    "city": "Bjärred",
+    "lat": 55.7167,
+    "lng": 13.0167,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Habo",
+    "lat": 57.9066,
+    "lng": 14.0856,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Jönköping"
+  },
+  {
+    "city": "Saltsjöbaden",
+    "lat": 59.2833,
+    "lng": 18.3,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Åstorp",
+    "lat": 56.1333,
+    "lng": 12.95,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Åhus",
+    "lat": 55.9167,
+    "lng": 14.2833,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Skåne"
+  },
+  {
+    "city": "Kungsängen",
+    "lat": 59.4833,
+    "lng": 17.75,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Åmål",
+    "lat": 59.05,
+    "lng": 12.7,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Säffle",
+    "lat": 59.1333,
+    "lng": 12.9,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Värmland"
+  },
+  {
+    "city": "Brevik",
+    "lat": 59.35,
+    "lng": 18.2,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Stockholm"
+  },
+  {
+    "city": "Sollefteå",
+    "lat": 63.1667,
+    "lng": 17.2667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västernorrland"
+  },
+  {
+    "city": "Tibro",
+    "lat": 58.419,
+    "lng": 14.158,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västra Götaland"
+  },
+  {
+    "city": "Lycksele",
+    "lat": 64.6,
+    "lng": 18.6667,
+    "country": "Sweden",
+    "iso2": "SE",
+    "name": "Västerbotten"
+  }
+]

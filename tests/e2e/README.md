@@ -4,10 +4,22 @@
 
 Kompletní end-to-end testovací suite pro Backpacker Portal aplikaci. Testy pokrývají všechny hlavní funkcionality.
 
-## 🔑 Test Credentials
+## 🔑 Testovací účet
 
-- **Email**: fyebyrtijdfnslrctv@nesopf.com
-- **Heslo**: Test123
+Přihlašovací údaje nejsou v repozitáři. Nastavte je jako proměnné prostředí
+`E2E_TEST_EMAIL` a `E2E_TEST_PASSWORD` (vlastní testovací účet, nikdy ne
+produkční). Bez `E2E_TEST_EMAIL` se složka `integration/` vůbec nespouští.
+
+## 💨 Smoke testy s mockovaným backendem (běží v CI)
+
+```bash
+npm run e2e:smoke
+```
+
+Sestaví aplikaci, spustí `vite preview` na http://127.0.0.1:4174 a všechny
+požadavky na Supabase nahradí fixturami. Nepotřebuje žádné tajné údaje.
+Konfigurace je v `playwright.smoke.config.ts`; pro jiný lokální Chromium lze
+nastavit `PW_CHROMIUM_PATH`.
 
 ## 📂 Test Soubory
 
@@ -19,7 +31,7 @@ Kompletní end-to-end testovací suite pro Backpacker Portal aplikaci. Testy pok
   - Protected routes
   - Session persistence
 
-- `marketplace-complete.spec.ts` - **Marketplace (Jobs & Vehicles)**
+- `marketplace-complete.spec.ts` - **Marketplace (Jobs & Listings)**
   - Procházení listings
   - CRUD operace
   - Filtry a vyhledávání
@@ -80,19 +92,19 @@ npm run e2e:ui
 
 ```bash
 # Auth testy
-npx playwright test tests/e2e/auth-complete.spec.ts
+npx playwright test tests/e2e/integration/auth-complete.spec.ts
 
 # Marketplace testy
-npx playwright test tests/e2e/marketplace-complete.spec.ts
+npx playwright test tests/e2e/integration/marketplace-complete.spec.ts
 
 # Messages testy
-npx playwright test tests/e2e/messages-complete.spec.ts
+npx playwright test tests/e2e/integration/messages-complete.spec.ts
 
 # Travel testy
-npx playwright test tests/e2e/travel-complete.spec.ts
+npx playwright test tests/e2e/integration/travel-complete.spec.ts
 
 # User profile testy
-npx playwright test tests/e2e/user-profile-complete.spec.ts
+npx playwright test tests/e2e/integration/user-profile-complete.spec.ts
 ```
 
 ### Headed režim (viditelný browser)
@@ -116,7 +128,7 @@ npx playwright test -g "úspěšné přihlášení"
 ### Jen Complete test suites
 
 ```bash
-npx playwright test tests/e2e/*-complete.spec.ts
+npx playwright test tests/e2e/integration
 ```
 
 ## 📊 Test Report
@@ -131,7 +143,7 @@ npm run e2e:report
 
 Test konfigurace v `playwright.config.ts`:
 
-- **Base URL**: http://localhost:5173 (dev server)
+- **Base URL**: http://127.0.0.1:4173 (dev server spuštěný Playwrightem, lze přepsat `E2E_BASE_URL`)
 - **Timeout**: 30 sekund
 - **Retries**: 0 (lokálně), 2 (CI)
 - **Workers**: max (lokálně), 2 (CI)
@@ -226,27 +238,9 @@ Přidat `data-testid` do komponent pro stabilní selektory:
 
 ## 🔄 CI/CD Integration
 
-Pro GitHub Actions:
-
-```yaml
-- name: Install dependencies
-  run: npm ci
-
-- name: Install Playwright
-  run: npx playwright install --with-deps
-
-- name: Run E2E tests
-  run: npm run e2e
-  env:
-    E2E_BASE_URL: https://staging.example.com
-
-- name: Upload test results
-  if: failure()
-  uses: actions/upload-artifact@v3
-  with:
-    name: playwright-report
-    path: playwright-report/
-```
+CI (`.github/workflows/ci.yml`) spouští jen mockované smoke testy
+(`npm run e2e:smoke`). Ostatní sady potřebují živý Supabase projekt a spouští se
+ručně.
 
 ## 📈 Metriky
 
@@ -273,22 +267,14 @@ Bezpečnostní aspekty testované:
 Aktuálně testováno:
 
 - ✅ Chromium (Chrome, Edge)
-- ⏳ Firefox (připraveno v config)
-- ⏳ WebKit (Safari) (připraveno v config)
+- ⏳ Firefox (není v config)
+- ⏳ WebKit (Safari) (není v config)
 
 Pro spuštění na všech browserech:
 
 ```bash
 npx playwright test --project=chromium,firefox,webkit
 ```
-
-## 📞 Kontakt
-
-Pro problémy s testy nebo otázky:
-
-- Slack: #qa-testing
-- Email: qa@example.com
-- GitHub Issues: [backpacker-portal/issues](https://github.com/example/backpacker-portal/issues)
 
 ---
 

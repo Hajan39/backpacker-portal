@@ -1,0 +1,786 @@
+[
+  {
+    "city": "Sofia",
+    "lat": 42.6979,
+    "lng": 23.3217,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sofia-Grad"
+  },
+  {
+    "city": "Varna",
+    "lat": 43.2114,
+    "lng": 27.9111,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Varna"
+  },
+  {
+    "city": "Plovdiv",
+    "lat": 42.1434,
+    "lng": 24.751,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Plovdiv"
+  },
+  {
+    "city": "Burgas",
+    "lat": 42.503,
+    "lng": 27.4702,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Burgas"
+  },
+  {
+    "city": "Stara Zagora",
+    "lat": 42.4333,
+    "lng": 25.65,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Stara Zagora"
+  },
+  {
+    "city": "Ruse",
+    "lat": 43.8445,
+    "lng": 25.9539,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Ruse"
+  },
+  {
+    "city": "Pleven",
+    "lat": 43.4167,
+    "lng": 24.6167,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pleven"
+  },
+  {
+    "city": "Sliven",
+    "lat": 42.6833,
+    "lng": 26.3333,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sliven"
+  },
+  {
+    "city": "Pernik",
+    "lat": 42.6,
+    "lng": 23.033,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pernik"
+  },
+  {
+    "city": "Haskovo",
+    "lat": 41.933,
+    "lng": 25.567,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Haskovo"
+  },
+  {
+    "city": "Kazanlak",
+    "lat": 42.617,
+    "lng": 25.4,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Stara Zagora"
+  },
+  {
+    "city": "Dobrich",
+    "lat": 43.5667,
+    "lng": 27.8333,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Dobrich"
+  },
+  {
+    "city": "Yambol",
+    "lat": 42.4833,
+    "lng": 26.5,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Yambol"
+  },
+  {
+    "city": "Shumen",
+    "lat": 43.2746,
+    "lng": 26.9349,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Shumen"
+  },
+  {
+    "city": "Blagoevgrad",
+    "lat": 42.0227,
+    "lng": 23.0975,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Blagoevgrad"
+  },
+  {
+    "city": "Pazardzhik",
+    "lat": 42.1935,
+    "lng": 24.3328,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pazardzhik"
+  },
+  {
+    "city": "Veliko Tarnovo",
+    "lat": 43.0787,
+    "lng": 25.6283,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Veliko Tarnovo"
+  },
+  {
+    "city": "Asenovgrad",
+    "lat": 42.0167,
+    "lng": 24.8667,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Plovdiv"
+  },
+  {
+    "city": "Targovishte",
+    "lat": 43.25,
+    "lng": 26.583,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Targovishte"
+  },
+  {
+    "city": "Vratsa",
+    "lat": 43.2121,
+    "lng": 23.5444,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Vratsa"
+  },
+  {
+    "city": "Dimitrovgrad",
+    "lat": 42.05,
+    "lng": 25.6,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Haskovo"
+  },
+  {
+    "city": "Kardzhali",
+    "lat": 41.65,
+    "lng": 25.367,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Kardzhali"
+  },
+  {
+    "city": "Gabrovo",
+    "lat": 42.8742,
+    "lng": 25.3178,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Gabrovo"
+  },
+  {
+    "city": "Vidin",
+    "lat": 43.9931,
+    "lng": 22.8722,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Vidin"
+  },
+  {
+    "city": "Velingrad",
+    "lat": 42.0167,
+    "lng": 24,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pazardzhik"
+  },
+  {
+    "city": "Kyustendil",
+    "lat": 42.2797,
+    "lng": 22.687,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Kyustendil"
+  },
+  {
+    "city": "Montana",
+    "lat": 43.4086,
+    "lng": 23.2257,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Montana"
+  },
+  {
+    "city": "Samokov",
+    "lat": 42.33,
+    "lng": 23.55,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sofia"
+  },
+  {
+    "city": "Smolyan",
+    "lat": 41.583,
+    "lng": 24.7,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Smolyan"
+  },
+  {
+    "city": "Dupnitsa",
+    "lat": 42.265,
+    "lng": 23.1185,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Kyustendil"
+  },
+  {
+    "city": "Silistra",
+    "lat": 44.1092,
+    "lng": 27.2654,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Silistra"
+  },
+  {
+    "city": "Gotse Delchev",
+    "lat": 41.5667,
+    "lng": 23.7333,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Blagoevgrad"
+  },
+  {
+    "city": "Razgrad",
+    "lat": 43.5409,
+    "lng": 26.5288,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Razgrad"
+  },
+  {
+    "city": "Lovech",
+    "lat": 43.1348,
+    "lng": 24.7115,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Lovech"
+  },
+  {
+    "city": "Panagyurishte",
+    "lat": 42.5031,
+    "lng": 24.1839,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pazardzhik"
+  },
+  {
+    "city": "Petrich",
+    "lat": 41.3981,
+    "lng": 23.2069,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Blagoevgrad"
+  },
+  {
+    "city": "Gorna Oryahovitsa",
+    "lat": 43.1304,
+    "lng": 25.7041,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Veliko Tarnovo"
+  },
+  {
+    "city": "Aytos",
+    "lat": 42.7,
+    "lng": 27.25,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Burgas"
+  },
+  {
+    "city": "Sandanski",
+    "lat": 41.5681,
+    "lng": 23.2823,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Blagoevgrad"
+  },
+  {
+    "city": "Rakovski",
+    "lat": 42.3,
+    "lng": 24.9667,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Plovdiv"
+  },
+  {
+    "city": "Harmanli",
+    "lat": 41.9333,
+    "lng": 25.9,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Haskovo"
+  },
+  {
+    "city": "Peshtera",
+    "lat": 42.033,
+    "lng": 24.3,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pazardzhik"
+  },
+  {
+    "city": "Byala Slatina",
+    "lat": 43.467,
+    "lng": 23.933,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Vratsa"
+  },
+  {
+    "city": "Svishtov",
+    "lat": 43.6113,
+    "lng": 25.3569,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Veliko Tarnovo"
+  },
+  {
+    "city": "Karnobat",
+    "lat": 42.65,
+    "lng": 26.983,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Burgas"
+  },
+  {
+    "city": "Nova Zagora",
+    "lat": 42.483,
+    "lng": 26.017,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sliven"
+  },
+  {
+    "city": "Sevlievo",
+    "lat": 43.0207,
+    "lng": 25.0945,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Gabrovo"
+  },
+  {
+    "city": "Mezdra",
+    "lat": 43.15,
+    "lng": 23.7,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Vratsa"
+  },
+  {
+    "city": "Lom",
+    "lat": 43.8256,
+    "lng": 23.2375,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Montana"
+  },
+  {
+    "city": "Teteven",
+    "lat": 42.917,
+    "lng": 24.267,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Lovech"
+  },
+  {
+    "city": "Karlovo",
+    "lat": 42.642,
+    "lng": 24.8082,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Plovdiv"
+  },
+  {
+    "city": "Botevgrad",
+    "lat": 42.9,
+    "lng": 23.78,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sofia"
+  },
+  {
+    "city": "Troyan",
+    "lat": 42.8915,
+    "lng": 24.7105,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Lovech"
+  },
+  {
+    "city": "Svilengrad",
+    "lat": 41.767,
+    "lng": 26.2,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Haskovo"
+  },
+  {
+    "city": "Rakitovo",
+    "lat": 41.9898,
+    "lng": 24.0866,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pazardzhik"
+  },
+  {
+    "city": "Veliki Preslav",
+    "lat": 43.1667,
+    "lng": 26.8167,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Shumen"
+  },
+  {
+    "city": "Popovo",
+    "lat": 43.3496,
+    "lng": 26.227,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Targovishte"
+  },
+  {
+    "city": "Pomorie",
+    "lat": 42.5569,
+    "lng": 27.6405,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Burgas"
+  },
+  {
+    "city": "Chirpan",
+    "lat": 42.1981,
+    "lng": 25.3304,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Stara Zagora"
+  },
+  {
+    "city": "Nesebar",
+    "lat": 42.6595,
+    "lng": 27.7247,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Burgas"
+  },
+  {
+    "city": "Garmen",
+    "lat": 41.6,
+    "lng": 23.8167,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Blagoevgrad"
+  },
+  {
+    "city": "Ihtiman",
+    "lat": 42.433,
+    "lng": 23.817,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sofia"
+  },
+  {
+    "city": "Novi Iskar",
+    "lat": 42.8226,
+    "lng": 23.3538,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sofia-Grad"
+  },
+  {
+    "city": "Parvomay",
+    "lat": 42.1,
+    "lng": 25.2167,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Plovdiv"
+  },
+  {
+    "city": "Radomir",
+    "lat": 42.5457,
+    "lng": 22.9623,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pernik"
+  },
+  {
+    "city": "Straldzha",
+    "lat": 42.6,
+    "lng": 26.683,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Yambol"
+  },
+  {
+    "city": "Novi Pazar",
+    "lat": 43.35,
+    "lng": 27.2,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Shumen"
+  },
+  {
+    "city": "Berkovitsa",
+    "lat": 43.2371,
+    "lng": 23.1251,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Montana"
+  },
+  {
+    "city": "Sungurlare",
+    "lat": 42.7669,
+    "lng": 26.7831,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Burgas"
+  },
+  {
+    "city": "Balchik",
+    "lat": 43.4233,
+    "lng": 28.142,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Dobrich"
+  },
+  {
+    "city": "Razlog",
+    "lat": 41.8865,
+    "lng": 23.468,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Blagoevgrad"
+  },
+  {
+    "city": "Provadia",
+    "lat": 43.1694,
+    "lng": 27.4428,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Varna"
+  },
+  {
+    "city": "Bankya",
+    "lat": 42.7069,
+    "lng": 23.1472,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sofia-Grad"
+  },
+  {
+    "city": "Valchedram",
+    "lat": 43.7,
+    "lng": 23.45,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Montana"
+  },
+  {
+    "city": "Topolovgrad",
+    "lat": 42.085,
+    "lng": 26.337,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Haskovo"
+  },
+  {
+    "city": "Radnevo",
+    "lat": 42.3,
+    "lng": 25.933,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Stara Zagora"
+  },
+  {
+    "city": "Kostinbrod",
+    "lat": 42.817,
+    "lng": 23.217,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sofia"
+  },
+  {
+    "city": "Kozloduy",
+    "lat": 43.7833,
+    "lng": 23.7333,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Vratsa"
+  },
+  {
+    "city": "Stamboliyski",
+    "lat": 42.133,
+    "lng": 24.533,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Plovdiv"
+  },
+  {
+    "city": "Kavarna",
+    "lat": 43.4361,
+    "lng": 28.3394,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Dobrich"
+  },
+  {
+    "city": "Bratsigovo",
+    "lat": 42.017,
+    "lng": 24.367,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pazardzhik"
+  },
+  {
+    "city": "Dospat",
+    "lat": 41.6436,
+    "lng": 24.1597,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Smolyan"
+  },
+  {
+    "city": "Etropole",
+    "lat": 42.8333,
+    "lng": 24,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Sofia"
+  },
+  {
+    "city": "Knezha",
+    "lat": 43.4931,
+    "lng": 24.0806,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Vratsa"
+  },
+  {
+    "city": "Avren",
+    "lat": 43.1139,
+    "lng": 27.6693,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Varna"
+  },
+  {
+    "city": "Levski",
+    "lat": 43.3592,
+    "lng": 25.1358,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Pleven"
+  },
+  {
+    "city": "Tsarevo",
+    "lat": 42.1669,
+    "lng": 27.85,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Burgas"
+  },
+  {
+    "city": "Belitsa",
+    "lat": 41.95,
+    "lng": 23.5667,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Blagoevgrad"
+  },
+  {
+    "city": "Pavlikeni",
+    "lat": 43.2375,
+    "lng": 25.3074,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Veliko Tarnovo"
+  },
+  {
+    "city": "Elhovo",
+    "lat": 42.172,
+    "lng": 26.5694,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Yambol"
+  },
+  {
+    "city": "Momchilgrad",
+    "lat": 41.533,
+    "lng": 25.417,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Kardzhali"
+  },
+  {
+    "city": "Lukovit",
+    "lat": 43.2102,
+    "lng": 24.1629,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Lovech"
+  },
+  {
+    "city": "Bansko",
+    "lat": 41.8385,
+    "lng": 23.4888,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Blagoevgrad"
+  },
+  {
+    "city": "Krichim",
+    "lat": 42.05,
+    "lng": 24.4667,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Plovdiv"
+  },
+  {
+    "city": "Omurtag",
+    "lat": 43.1069,
+    "lng": 26.4198,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Targovishte"
+  },
+  {
+    "city": "Tutrakan",
+    "lat": 44.039,
+    "lng": 26.6194,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Silistra"
+  },
+  {
+    "city": "Devnya",
+    "lat": 43.218,
+    "lng": 27.558,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Varna"
+  },
+  {
+    "city": "Sredets",
+    "lat": 42.3475,
+    "lng": 27.1789,
+    "country": "Bulgaria",
+    "iso2": "BG",
+    "name": "Burgas"
+  }
+]

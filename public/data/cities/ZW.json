@@ -1,0 +1,314 @@
+[
+  {
+    "city": "Harare",
+    "lat": -17.8292,
+    "lng": 31.0522,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Harare"
+  },
+  {
+    "city": "Bulawayo",
+    "lat": -20.17,
+    "lng": 28.58,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Bulawayo"
+  },
+  {
+    "city": "Chitungwiza",
+    "lat": -17.9939,
+    "lng": 31.0481,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Harare"
+  },
+  {
+    "city": "Mutare",
+    "lat": -18.9667,
+    "lng": 32.6333,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Manicaland"
+  },
+  {
+    "city": "Gweru",
+    "lat": -19.4614,
+    "lng": 29.8022,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Midlands"
+  },
+  {
+    "city": "Kwekwe",
+    "lat": -18.9167,
+    "lng": 29.8167,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Midlands"
+  },
+  {
+    "city": "Kadoma",
+    "lat": -18.34,
+    "lng": 29.9,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland West"
+  },
+  {
+    "city": "Nkayi",
+    "lat": -19,
+    "lng": 28.9,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Matabeleland North"
+  },
+  {
+    "city": "Ruwa",
+    "lat": -17.8897,
+    "lng": 31.2447,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland East"
+  },
+  {
+    "city": "Chinhoyi",
+    "lat": -17.3497,
+    "lng": 30.1944,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland West"
+  },
+  {
+    "city": "Masvingo",
+    "lat": -20.0744,
+    "lng": 30.8328,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Masvingo"
+  },
+  {
+    "city": "Norton",
+    "lat": -17.8833,
+    "lng": 30.7,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland West"
+  },
+  {
+    "city": "Marondera",
+    "lat": -18.1897,
+    "lng": 31.5467,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland East"
+  },
+  {
+    "city": "Chegutu",
+    "lat": -18.14,
+    "lng": 30.15,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland West"
+  },
+  {
+    "city": "Zvishavane",
+    "lat": -20.3333,
+    "lng": 30.0333,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Masvingo"
+  },
+  {
+    "city": "Beitbridge",
+    "lat": -22.2167,
+    "lng": 30,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Matabeleland South"
+  },
+  {
+    "city": "Bindura",
+    "lat": -17.3,
+    "lng": 31.3333,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland Central"
+  },
+  {
+    "city": "Sakubva",
+    "lat": -18.9833,
+    "lng": 32.65,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Manicaland"
+  },
+  {
+    "city": "Redcliff",
+    "lat": -19.0333,
+    "lng": 29.7833,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Midlands"
+  },
+  {
+    "city": "Chiredzi",
+    "lat": -21.0389,
+    "lng": 31.6778,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Masvingo"
+  },
+  {
+    "city": "Rusape",
+    "lat": -18.5367,
+    "lng": 32.1247,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Manicaland"
+  },
+  {
+    "city": "Victoria Falls",
+    "lat": -17.9333,
+    "lng": 25.8333,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Matabeleland North"
+  },
+  {
+    "city": "Chipinge",
+    "lat": -20.2,
+    "lng": 32.62,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Manicaland"
+  },
+  {
+    "city": "Karoi",
+    "lat": -16.81,
+    "lng": 29.7,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland West"
+  },
+  {
+    "city": "Mukumbura",
+    "lat": -16.2,
+    "lng": 31.6833,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland Central"
+  },
+  {
+    "city": "Kariba",
+    "lat": -16.5167,
+    "lng": 28.8,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland West"
+  },
+  {
+    "city": "Gwanda",
+    "lat": -20.9389,
+    "lng": 29.0186,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Matabeleland South"
+  },
+  {
+    "city": "Shurugwi",
+    "lat": -19.6667,
+    "lng": 30,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Midlands"
+  },
+  {
+    "city": "Hwange",
+    "lat": -18.3647,
+    "lng": 26.5,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Matabeleland North"
+  },
+  {
+    "city": "Murehwa",
+    "lat": -17.65,
+    "lng": 31.7833,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland East"
+  },
+  {
+    "city": "Mvurwi",
+    "lat": -17.0167,
+    "lng": 30.85,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland Central"
+  },
+  {
+    "city": "Kezi",
+    "lat": -20.9167,
+    "lng": 28.4667,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Matabeleland South"
+  },
+  {
+    "city": "Plumtree",
+    "lat": -20.4781,
+    "lng": 27.7972,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Matabeleland South"
+  },
+  {
+    "city": "Mutoko",
+    "lat": -17.4,
+    "lng": 32.2167,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland East"
+  },
+  {
+    "city": "Mhangura",
+    "lat": -16.9,
+    "lng": 30.15,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland West"
+  },
+  {
+    "city": "Chivhu",
+    "lat": -19,
+    "lng": 30.9,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland East"
+  },
+  {
+    "city": "Mazoe",
+    "lat": -17.5167,
+    "lng": 30.9667,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland Central"
+  },
+  {
+    "city": "Shamva",
+    "lat": -17.3167,
+    "lng": 31.55,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Mashonaland Central"
+  },
+  {
+    "city": "Lupane",
+    "lat": -18.9315,
+    "lng": 27.807,
+    "country": "Zimbabwe",
+    "iso2": "ZW",
+    "name": "Matabeleland North"
+  }
+]

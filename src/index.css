@@ -247,13 +247,13 @@ body {
   h4,
   h5,
   h6 {
-    font-family: "Lora", "Georgia", "Times New Roman", serif;
+    font-family: "Lora Variable", "Georgia", "Times New Roman", serif;
   }
 }
 
 /* Serif italic accent used inside headings and for taglines */
 .font-accent {
-  font-family: "Lora", "Georgia", "Times New Roman", serif;
+  font-family: "Lora Variable", "Georgia", "Times New Roman", serif;
   font-style: italic;
   font-weight: 500;
 }
@@ -275,7 +275,7 @@ body {
 
 /* Utility class for decorative headings */
 .font-heading {
-  font-family: "Dancing Script", cursive;
+  font-family: "Lora Variable", "Georgia", "Times New Roman", serif;
 }
 
 /* Mobile-specific styles */

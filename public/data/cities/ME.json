@@ -1,0 +1,202 @@
+[
+  {
+    "city": "Podgorica",
+    "lat": 42.4414,
+    "lng": 19.2628,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Podgorica"
+  },
+  {
+    "city": "Nikšić",
+    "lat": 42.7778,
+    "lng": 18.95,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Nikšić"
+  },
+  {
+    "city": "Ulcinj",
+    "lat": 41.92,
+    "lng": 19.2,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Ulcinj"
+  },
+  {
+    "city": "Herceg Novi",
+    "lat": 42.453,
+    "lng": 18.5312,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Herceg Novi"
+  },
+  {
+    "city": "Pljevlja",
+    "lat": 43.3567,
+    "lng": 19.3583,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Pljevlja"
+  },
+  {
+    "city": "Budva",
+    "lat": 42.2881,
+    "lng": 18.8425,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Budva"
+  },
+  {
+    "city": "Bar",
+    "lat": 42.1,
+    "lng": 19.1,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Bar"
+  },
+  {
+    "city": "Plav",
+    "lat": 42.6,
+    "lng": 19.94,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Plav"
+  },
+  {
+    "city": "Rožaje",
+    "lat": 42.84,
+    "lng": 20.16,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Rožaje"
+  },
+  {
+    "city": "Kotor",
+    "lat": 42.43,
+    "lng": 18.77,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Kotor"
+  },
+  {
+    "city": "Bijelo Polje",
+    "lat": 43.04,
+    "lng": 19.75,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Bijelo Polje"
+  },
+  {
+    "city": "Cetinje",
+    "lat": 42.3894,
+    "lng": 18.9247,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Cetinje"
+  },
+  {
+    "city": "Berane",
+    "lat": 42.84,
+    "lng": 19.86,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Berane"
+  },
+  {
+    "city": "Tivat",
+    "lat": 42.43,
+    "lng": 18.7,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Tivat"
+  },
+  {
+    "city": "Petnjica",
+    "lat": 42.9089,
+    "lng": 19.9644,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Petnjica"
+  },
+  {
+    "city": "Danilovgrad",
+    "lat": 42.61,
+    "lng": 19.05,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Danilovgrad"
+  },
+  {
+    "city": "Tuzi",
+    "lat": 42.3656,
+    "lng": 19.3314,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Tuzi"
+  },
+  {
+    "city": "Mojkovac",
+    "lat": 42.96,
+    "lng": 19.58,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Mojkovac"
+  },
+  {
+    "city": "Golubovci",
+    "lat": 42.3344,
+    "lng": 19.2253,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Zeta"
+  },
+  {
+    "city": "Kolašin",
+    "lat": 42.8236,
+    "lng": 19.5225,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Kolašin"
+  },
+  {
+    "city": "Žabljak",
+    "lat": 43.155,
+    "lng": 19.1208,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Žabljak"
+  },
+  {
+    "city": "Gusinje",
+    "lat": 42.5619,
+    "lng": 19.8339,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Gusinje"
+  },
+  {
+    "city": "Plužine",
+    "lat": 43.15,
+    "lng": 18.83,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Plužine"
+  },
+  {
+    "city": "Andrijevica",
+    "lat": 42.73,
+    "lng": 19.79,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Andrijevica"
+  },
+  {
+    "city": "Šavnik",
+    "lat": 42.95,
+    "lng": 19.1,
+    "country": "Montenegro",
+    "iso2": "ME",
+    "name": "Šavnik"
+  }
+]

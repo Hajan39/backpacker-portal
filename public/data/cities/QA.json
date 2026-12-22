@@ -1,0 +1,98 @@
+[
+  {
+    "city": "Doha",
+    "lat": 25.2867,
+    "lng": 51.5333,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Ad Dawḩah"
+  },
+  {
+    "city": "Ar Rayyān",
+    "lat": 25.25,
+    "lng": 51.4,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Ar Rayyān"
+  },
+  {
+    "city": "Laqţah",
+    "lat": 25.4175,
+    "lng": 51.5075,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Ash Shīḩānīyah"
+  },
+  {
+    "city": "Ash Shīḩānīyah",
+    "lat": 25.3722,
+    "lng": 51.2047,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Ash Shīḩānīyah"
+  },
+  {
+    "city": "Al Wakrah",
+    "lat": 25.18,
+    "lng": 51.61,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Al Wakrah"
+  },
+  {
+    "city": "Al Khawr",
+    "lat": 25.69,
+    "lng": 51.51,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Al Khawr wa adh Dhakhīrah"
+  },
+  {
+    "city": "Umm Qurūn",
+    "lat": 25.25,
+    "lng": 51.3732,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Ar Rayyān"
+  },
+  {
+    "city": "Nu‘ayjah",
+    "lat": 25.2525,
+    "lng": 51.5592,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Ad Dawḩah"
+  },
+  {
+    "city": "Al Jumaylīyah",
+    "lat": 25.6208,
+    "lng": 51.0819,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Ash Shīḩānīyah"
+  },
+  {
+    "city": "Az̧ Z̧a‘āyin",
+    "lat": 25.5669,
+    "lng": 51.4847,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Az̧ Z̧a‘āyin"
+  },
+  {
+    "city": "Umm Şalāl ‘Alī",
+    "lat": 25.4697,
+    "lng": 51.3975,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Umm Şalāl"
+  },
+  {
+    "city": "Madīnat ash Shamāl",
+    "lat": 26.1167,
+    "lng": 51.2167,
+    "country": "Qatar",
+    "iso2": "QA",
+    "name": "Ash Shamāl"
+  }
+]

@@ -1,0 +1,826 @@
+[
+  {
+    "city": "Seoul",
+    "lat": 37.5667,
+    "lng": 126.9833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Seoul"
+  },
+  {
+    "city": "Busan",
+    "lat": 35.18,
+    "lng": 129.075,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Busan"
+  },
+  {
+    "city": "Incheon",
+    "lat": 37.4833,
+    "lng": 126.6333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Incheon"
+  },
+  {
+    "city": "Daegu",
+    "lat": 35.8717,
+    "lng": 128.6017,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Daegu"
+  },
+  {
+    "city": "Gwangju",
+    "lat": 35.1653,
+    "lng": 126.8486,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gwangju"
+  },
+  {
+    "city": "Daejeon",
+    "lat": 36.35,
+    "lng": 127.385,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Daejeon"
+  },
+  {
+    "city": "Suwon",
+    "lat": 37.2667,
+    "lng": 127.0167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Ulsan",
+    "lat": 35.55,
+    "lng": 129.3167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Ulsan"
+  },
+  {
+    "city": "Tongjin",
+    "lat": 37.2333,
+    "lng": 127.2,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Goyang",
+    "lat": 37.65,
+    "lng": 126.8,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Changwon",
+    "lat": 35.2708,
+    "lng": 128.6631,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongnam"
+  },
+  {
+    "city": "Hwasu-dong",
+    "lat": 37.1997,
+    "lng": 126.8314,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Sŏngnam",
+    "lat": 37.4333,
+    "lng": 127.15,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Cheongju",
+    "lat": 36.6333,
+    "lng": 127.4833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungbuk"
+  },
+  {
+    "city": "Bucheon",
+    "lat": 37.5,
+    "lng": 126.7833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Yanggok",
+    "lat": 37.6333,
+    "lng": 127.2167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Ch’ŏnan",
+    "lat": 36.81,
+    "lng": 127.1475,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  },
+  {
+    "city": "Ansan",
+    "lat": 37.3167,
+    "lng": 126.8333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Kimhae",
+    "lat": 35.2342,
+    "lng": 128.8811,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongnam"
+  },
+  {
+    "city": "Pohang",
+    "lat": 36.0322,
+    "lng": 129.365,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Pyeongtaek",
+    "lat": 36.9922,
+    "lng": 127.1128,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Jeju",
+    "lat": 33.513,
+    "lng": 126.523,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeju"
+  },
+  {
+    "city": "Sihŭng",
+    "lat": 37.3799,
+    "lng": 126.8029,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Uijeongbu",
+    "lat": 37.7486,
+    "lng": 127.0389,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Paju",
+    "lat": 37.8667,
+    "lng": 126.8,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Kumi",
+    "lat": 36.1195,
+    "lng": 128.3444,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Gwangju",
+    "lat": 37.3667,
+    "lng": 127.2833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Gimpo",
+    "lat": 37.7,
+    "lng": 126.6,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Jeonju",
+    "lat": 35.8167,
+    "lng": 127.15,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonbuk"
+  },
+  {
+    "city": "Chinju",
+    "lat": 35.2,
+    "lng": 128.0833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongnam"
+  },
+  {
+    "city": "Asan",
+    "lat": 36.7836,
+    "lng": 127.0042,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  },
+  {
+    "city": "Wŏnju",
+    "lat": 37.3417,
+    "lng": 127.9208,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gangwon"
+  },
+  {
+    "city": "Gwangmyeongni",
+    "lat": 37.476,
+    "lng": 126.866,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Yangsan",
+    "lat": 35.3333,
+    "lng": 129.0333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongnam"
+  },
+  {
+    "city": "Chuncheon",
+    "lat": 37.8667,
+    "lng": 127.7333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gangwon"
+  },
+  {
+    "city": "Gyeongsan",
+    "lat": 35.8167,
+    "lng": 128.7333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Kunsan",
+    "lat": 35.9833,
+    "lng": 126.7167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonbuk"
+  },
+  {
+    "city": "Yeosu",
+    "lat": 34.7607,
+    "lng": 127.6622,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonnam"
+  },
+  {
+    "city": "Iksan",
+    "lat": 35.9439,
+    "lng": 126.9544,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonbuk"
+  },
+  {
+    "city": "Kunp’o",
+    "lat": 37.35,
+    "lng": 126.95,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Yeosu",
+    "lat": 34.7333,
+    "lng": 127.7333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonnam"
+  },
+  {
+    "city": "Suncheon",
+    "lat": 34.9506,
+    "lng": 127.4875,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonnam"
+  },
+  {
+    "city": "Kyŏngju",
+    "lat": 35.85,
+    "lng": 129.2167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Anyang",
+    "lat": 37.3833,
+    "lng": 126.9333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Mokpo",
+    "lat": 34.7589,
+    "lng": 126.38,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonnam"
+  },
+  {
+    "city": "Osan",
+    "lat": 37.1498,
+    "lng": 127.0771,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Gangneung",
+    "lat": 37.75,
+    "lng": 128.9,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gangwon"
+  },
+  {
+    "city": "Ich’ŏn",
+    "lat": 37.2667,
+    "lng": 127.4333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Chungju",
+    "lat": 36.9667,
+    "lng": 127.95,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungbuk"
+  },
+  {
+    "city": "Sejong",
+    "lat": 36.487,
+    "lng": 127.2822,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Sejong"
+  },
+  {
+    "city": "Anseong",
+    "lat": 37.0078,
+    "lng": 127.2797,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Guri",
+    "lat": 37.6,
+    "lng": 127.15,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Masan",
+    "lat": 35.1833,
+    "lng": 128.55,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongnam"
+  },
+  {
+    "city": "Tangjin",
+    "lat": 36.8931,
+    "lng": 126.6281,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  },
+  {
+    "city": "Sŏsan",
+    "lat": 36.7817,
+    "lng": 126.4522,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  },
+  {
+    "city": "Pocheon",
+    "lat": 37.8947,
+    "lng": 127.2002,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Ŭiwang",
+    "lat": 37.3448,
+    "lng": 126.9683,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Hanam",
+    "lat": 37.5167,
+    "lng": 127.2,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Seogwipo",
+    "lat": 33.2497,
+    "lng": 126.56,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeju"
+  },
+  {
+    "city": "Andong",
+    "lat": 36.5592,
+    "lng": 128.7289,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Gwangyang",
+    "lat": 34.9333,
+    "lng": 127.6833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonnam"
+  },
+  {
+    "city": "Jicheon",
+    "lat": 36.1333,
+    "lng": 128.1,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Chech’ŏn",
+    "lat": 37.1333,
+    "lng": 128.2167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungbuk"
+  },
+  {
+    "city": "Ch’ungmu",
+    "lat": 34.8333,
+    "lng": 128.4167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongnam"
+  },
+  {
+    "city": "Noksan",
+    "lat": 36.2039,
+    "lng": 127.0847,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  },
+  {
+    "city": "Yŏju",
+    "lat": 37.3,
+    "lng": 127.6333,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Sa-ch’on",
+    "lat": 35.0667,
+    "lng": 128.0833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongnam"
+  },
+  {
+    "city": "Jeonghae",
+    "lat": 35.5667,
+    "lng": 126.85,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonbuk"
+  },
+  {
+    "city": "Yŏngju",
+    "lat": 36.8058,
+    "lng": 128.6239,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Hosan",
+    "lat": 36.2,
+    "lng": 127.0833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  },
+  {
+    "city": "Miryang",
+    "lat": 35.5,
+    "lng": 128.75,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongnam"
+  },
+  {
+    "city": "Sangju",
+    "lat": 36.44,
+    "lng": 128.17,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Boryeong",
+    "lat": 36.3333,
+    "lng": 126.6167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  },
+  {
+    "city": "Dongducheon",
+    "lat": 37.9167,
+    "lng": 127.0667,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Naju",
+    "lat": 35.0333,
+    "lng": 126.7167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonnam"
+  },
+  {
+    "city": "Tonghae",
+    "lat": 37.5248,
+    "lng": 129.1143,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gangwon"
+  },
+  {
+    "city": "Kimje",
+    "lat": 35.8017,
+    "lng": 126.8889,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonbuk"
+  },
+  {
+    "city": "Sokcho",
+    "lat": 38.2069,
+    "lng": 128.5919,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gangwon"
+  },
+  {
+    "city": "Mun’gyŏng",
+    "lat": 36.5939,
+    "lng": 128.2014,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Samch’ŏk",
+    "lat": 37.45,
+    "lng": 129.165,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gangwon"
+  },
+  {
+    "city": "Pongnam",
+    "lat": 37.22,
+    "lng": 126.9494,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Gwacheon",
+    "lat": 37.4333,
+    "lng": 127,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Haeryong",
+    "lat": 34.9131,
+    "lng": 127.5394,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonnam"
+  },
+  {
+    "city": "Taebaek",
+    "lat": 37.1667,
+    "lng": 128.9833,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gangwon"
+  },
+  {
+    "city": "Jeomchon",
+    "lat": 36.6028,
+    "lng": 127.3042,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungbuk"
+  },
+  {
+    "city": "Yeonil",
+    "lat": 36,
+    "lng": 129.35,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Heunghae",
+    "lat": 36.1167,
+    "lng": 129.35,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "An’gang",
+    "lat": 35.99,
+    "lng": 129.227,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Munsan",
+    "lat": 37.8529,
+    "lng": 126.7848,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeonggi"
+  },
+  {
+    "city": "Eonyang",
+    "lat": 35.5667,
+    "lng": 129.1167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Ulsan"
+  },
+  {
+    "city": "Hayang",
+    "lat": 35.9167,
+    "lng": 128.8167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Hallim",
+    "lat": 33.3729,
+    "lng": 126.2827,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeju"
+  },
+  {
+    "city": "Kujwa",
+    "lat": 33.5025,
+    "lng": 126.7944,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeju"
+  },
+  {
+    "city": "Ulchin",
+    "lat": 37.002,
+    "lng": 129.4003,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Daean",
+    "lat": 35.4038,
+    "lng": 129.2788,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Ulsan"
+  },
+  {
+    "city": "Seonsan",
+    "lat": 37.0333,
+    "lng": 127.5167,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungbuk"
+  },
+  {
+    "city": "Eumseong",
+    "lat": 36.9353,
+    "lng": 127.6897,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungbuk"
+  },
+  {
+    "city": "Sapkyo",
+    "lat": 36.6864,
+    "lng": 126.7367,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  },
+  {
+    "city": "P’yŏngch’ang",
+    "lat": 37.3675,
+    "lng": 128.3958,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gangwon"
+  },
+  {
+    "city": "Guryongpo",
+    "lat": 35.9833,
+    "lng": 129.55,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Gyeongbuk"
+  },
+  {
+    "city": "Seosaeng",
+    "lat": 35.3536,
+    "lng": 129.3303,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Ulsan"
+  },
+  {
+    "city": "Muan",
+    "lat": 34.9897,
+    "lng": 126.4714,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Jeonnam"
+  },
+  {
+    "city": "Hongseong",
+    "lat": 36.6009,
+    "lng": 126.665,
+    "country": "Korea, South",
+    "iso2": "KR",
+    "name": "Chungnam"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "city": "Kralendijk",
+    "lat": 12.1444,
+    "lng": -68.2656,
+    "country": "Bonaire, Sint Eustatius, and Saba",
+    "iso2": "BQ",
+    "name": "Bonaire"
+  },
+  {
+    "city": "Oranjestad",
+    "lat": 17.4833,
+    "lng": -62.9833,
+    "country": "Bonaire, Sint Eustatius, and Saba",
+    "iso2": "BQ",
+    "name": "Sint Eustatius"
+  },
+  {
+    "city": "The Bottom",
+    "lat": 17.6261,
+    "lng": -63.2492,
+    "country": "Bonaire, Sint Eustatius, and Saba",
+    "iso2": "BQ",
+    "name": "Saba"
+  }
+]

@@ -1,0 +1,570 @@
+[
+  {
+    "city": "Kabul",
+    "lat": 34.5253,
+    "lng": 69.1783,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kābul"
+  },
+  {
+    "city": "Āqchah",
+    "lat": 36.9114,
+    "lng": 66.1858,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Jowzjān"
+  },
+  {
+    "city": "Kandahār",
+    "lat": 31.62,
+    "lng": 65.7158,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kandahār"
+  },
+  {
+    "city": "Herāt",
+    "lat": 34.3419,
+    "lng": 62.2031,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Herāt"
+  },
+  {
+    "city": "Farāh",
+    "lat": 32.3436,
+    "lng": 62.1194,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Farāh"
+  },
+  {
+    "city": "Mazār-e Sharīf",
+    "lat": 36.7,
+    "lng": 67.1167,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Balkh"
+  },
+  {
+    "city": "Lashkar Gāh",
+    "lat": 31.5831,
+    "lng": 64.3692,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Helmand"
+  },
+  {
+    "city": "Kunduz",
+    "lat": 36.7286,
+    "lng": 68.8681,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kunduz"
+  },
+  {
+    "city": "Jalālābād",
+    "lat": 34.4342,
+    "lng": 70.4478,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Nangarhār"
+  },
+  {
+    "city": "Tāluqān",
+    "lat": 36.7167,
+    "lng": 69.5167,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Takhār"
+  },
+  {
+    "city": "Shibirghān",
+    "lat": 36.665,
+    "lng": 65.752,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Jowzjān"
+  },
+  {
+    "city": "Zaranj",
+    "lat": 30.96,
+    "lng": 61.86,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Nīmrōz"
+  },
+  {
+    "city": "Khōst",
+    "lat": 33.3331,
+    "lng": 69.9169,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Khōst"
+  },
+  {
+    "city": "Maīmanah",
+    "lat": 35.9333,
+    "lng": 64.75,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Fāryāb"
+  },
+  {
+    "city": "Mehtar Lām",
+    "lat": 34.6683,
+    "lng": 70.2089,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Laghmān"
+  },
+  {
+    "city": "Ghaznī",
+    "lat": 33.5492,
+    "lng": 68.4233,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Ghaznī"
+  },
+  {
+    "city": "Paghmān",
+    "lat": 34.5833,
+    "lng": 68.95,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kābul"
+  },
+  {
+    "city": "Pul-e Khumrī",
+    "lat": 35.95,
+    "lng": 68.7,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Baghlān"
+  },
+  {
+    "city": "Bāmyān",
+    "lat": 34.825,
+    "lng": 67.8333,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Bāmyān"
+  },
+  {
+    "city": "Chārīkār",
+    "lat": 35.0131,
+    "lng": 69.1689,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Parwān"
+  },
+  {
+    "city": "Baghlān",
+    "lat": 36.1328,
+    "lng": 68.7,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Baghlān"
+  },
+  {
+    "city": "Balkh",
+    "lat": 36.7581,
+    "lng": 66.8981,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Balkh"
+  },
+  {
+    "city": "Tarīn Kōṯ",
+    "lat": 32.6267,
+    "lng": 65.8733,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Uruzgān"
+  },
+  {
+    "city": "Gardēz",
+    "lat": 33.6,
+    "lng": 69.2169,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Paktiyā"
+  },
+  {
+    "city": "Bāzār-e Yakāwlang",
+    "lat": 34.7333,
+    "lng": 66.9667,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Bāmyān"
+  },
+  {
+    "city": "Faīẕābād",
+    "lat": 37.1166,
+    "lng": 70.58,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Badakhshān"
+  },
+  {
+    "city": "Qal‘ah-ye Now",
+    "lat": 34.9867,
+    "lng": 63.1292,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Bādghīs"
+  },
+  {
+    "city": "Ghōriyān",
+    "lat": 34.34,
+    "lng": 61.47,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Herāt"
+  },
+  {
+    "city": "Sar-e Pul",
+    "lat": 36.2214,
+    "lng": 65.9278,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Sar-e Pul"
+  },
+  {
+    "city": "Haskah Mēnah",
+    "lat": 34.1,
+    "lng": 70.4667,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Nangarhār"
+  },
+  {
+    "city": "Maḩmūd-e Rāqī",
+    "lat": 35.0206,
+    "lng": 69.3306,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kāpīsā"
+  },
+  {
+    "city": "Qalāt",
+    "lat": 32.1061,
+    "lng": 66.9069,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Zābul"
+  },
+  {
+    "city": "Andkhōy",
+    "lat": 36.95,
+    "lng": 65.1167,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Fāryāb"
+  },
+  {
+    "city": "Gūdārah",
+    "lat": 34.8169,
+    "lng": 69.0878,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kābul"
+  },
+  {
+    "city": "Aībak",
+    "lat": 36.2653,
+    "lng": 68.0167,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Samangān"
+  },
+  {
+    "city": "Kōṯah-ye ‘As̲h̲rō",
+    "lat": 34.4492,
+    "lng": 68.7939,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Wardak"
+  },
+  {
+    "city": "Maīdān Shahr",
+    "lat": 34.3972,
+    "lng": 68.8697,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Wardak"
+  },
+  {
+    "city": "Bagrāmī",
+    "lat": 34.4911,
+    "lng": 69.2756,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kābul"
+  },
+  {
+    "city": "Bālā Kōh",
+    "lat": 36.5753,
+    "lng": 66.8203,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Balkh"
+  },
+  {
+    "city": "Khulm",
+    "lat": 36.6833,
+    "lng": 67.6833,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Balkh"
+  },
+  {
+    "city": "Khānābād",
+    "lat": 36.6831,
+    "lng": 69.1636,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kunduz"
+  },
+  {
+    "city": "Ḩukūmatī Baghrān",
+    "lat": 33.0669,
+    "lng": 65.0917,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Helmand"
+  },
+  {
+    "city": "Bāzārak",
+    "lat": 35.3128,
+    "lng": 69.5158,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Panjshir"
+  },
+  {
+    "city": "Sheghnān",
+    "lat": 37.6167,
+    "lng": 71.45,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Badakhshān"
+  },
+  {
+    "city": "Pul-e ‘Alam",
+    "lat": 33.9808,
+    "lng": 69.035,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Lōgar"
+  },
+  {
+    "city": "Barakī Barak",
+    "lat": 33.9692,
+    "lng": 68.9447,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Lōgar"
+  },
+  {
+    "city": "Sangīn",
+    "lat": 32.0733,
+    "lng": 64.8339,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Helmand"
+  },
+  {
+    "city": "Qal‘ah-ye Zāl",
+    "lat": 37.015,
+    "lng": 68.4672,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kunduz"
+  },
+  {
+    "city": "Karukh",
+    "lat": 34.4922,
+    "lng": 62.5922,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Herāt"
+  },
+  {
+    "city": "Kushk",
+    "lat": 33.2956,
+    "lng": 61.9522,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Herāt"
+  },
+  {
+    "city": "Asadābād",
+    "lat": 34.8742,
+    "lng": 71.1528,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kunaṟ"
+  },
+  {
+    "city": "Qarqīn",
+    "lat": 37.4128,
+    "lng": 66.0472,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Jowzjān"
+  },
+  {
+    "city": "Islām Qal‘ah",
+    "lat": 34.6667,
+    "lng": 61.0667,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Herāt"
+  },
+  {
+    "city": "Zaṟah Sharan",
+    "lat": 33.13,
+    "lng": 68.78,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Paktīkā"
+  },
+  {
+    "city": "Fayrōz Kōh",
+    "lat": 34.5225,
+    "lng": 65.2517,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Ghōr"
+  },
+  {
+    "city": "Taywarah",
+    "lat": 33.51,
+    "lng": 64.42,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Ghōr"
+  },
+  {
+    "city": "Barakī",
+    "lat": 33.9333,
+    "lng": 68.9167,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Lōgar"
+  },
+  {
+    "city": "Zarghūn Shahr",
+    "lat": 32.85,
+    "lng": 68.4167,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Paktīkā"
+  },
+  {
+    "city": "Imām Şāḩib",
+    "lat": 37.1844,
+    "lng": 68.9144,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kunduz"
+  },
+  {
+    "city": "Kuhsān",
+    "lat": 34.65,
+    "lng": 61.1667,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Herāt"
+  },
+  {
+    "city": "Ishkāshim",
+    "lat": 36.7092,
+    "lng": 71.5739,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Badakhshān"
+  },
+  {
+    "city": "Ḩukūmatī Gīzāb",
+    "lat": 33.3813,
+    "lng": 66.2655,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Dāykundī"
+  },
+  {
+    "city": "Urgūn",
+    "lat": 32.9006,
+    "lng": 69.1569,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Paktīkā"
+  },
+  {
+    "city": "Tujg",
+    "lat": 32.0686,
+    "lng": 61.8058,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Farāh"
+  },
+  {
+    "city": "Panjāb",
+    "lat": 34.3833,
+    "lng": 67.0167,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Bāmyān"
+  },
+  {
+    "city": "Māmā Khēl",
+    "lat": 34.25,
+    "lng": 70.01,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Nangarhār"
+  },
+  {
+    "city": "Deh-e Shū",
+    "lat": 30.4344,
+    "lng": 63.3183,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Helmand"
+  },
+  {
+    "city": "Chīchkah",
+    "lat": 37.0706,
+    "lng": 69.2983,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Kunduz"
+  },
+  {
+    "city": "Pārūn",
+    "lat": 35.4167,
+    "lng": 70.9169,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Nūristān"
+  },
+  {
+    "city": "Sharan",
+    "lat": 33.1757,
+    "lng": 68.7304,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Paktīkā"
+  },
+  {
+    "city": "Nīlī",
+    "lat": 33.7218,
+    "lng": 66.1302,
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "name": "Dāykundī"
+  }
+]

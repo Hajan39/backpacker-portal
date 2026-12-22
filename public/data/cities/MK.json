@@ -1,0 +1,570 @@
+[
+  {
+    "city": "Skopje",
+    "lat": 41.9961,
+    "lng": 21.4317,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Skopje"
+  },
+  {
+    "city": "Kumanovo",
+    "lat": 42.1322,
+    "lng": 21.7144,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Kumanovo"
+  },
+  {
+    "city": "Bitola",
+    "lat": 41.0319,
+    "lng": 21.3347,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Bitola"
+  },
+  {
+    "city": "Prilep",
+    "lat": 41.3464,
+    "lng": 21.5542,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Prilep"
+  },
+  {
+    "city": "Tetovo",
+    "lat": 42.0103,
+    "lng": 20.9714,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Tetovo"
+  },
+  {
+    "city": "Štip",
+    "lat": 41.7358,
+    "lng": 22.1914,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Štip"
+  },
+  {
+    "city": "Veles",
+    "lat": 41.7153,
+    "lng": 21.7753,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Veles"
+  },
+  {
+    "city": "Ohrid",
+    "lat": 41.1169,
+    "lng": 20.8019,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Ohrid"
+  },
+  {
+    "city": "Strumica",
+    "lat": 41.4375,
+    "lng": 22.6431,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Strumica"
+  },
+  {
+    "city": "Gostivar",
+    "lat": 41.8,
+    "lng": 20.9167,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Gostivar"
+  },
+  {
+    "city": "Kočani",
+    "lat": 41.9167,
+    "lng": 22.4125,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Kočani"
+  },
+  {
+    "city": "Dračevo",
+    "lat": 41.9335,
+    "lng": 21.5247,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Skopje"
+  },
+  {
+    "city": "Struga",
+    "lat": 41.1775,
+    "lng": 20.6789,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Struga"
+  },
+  {
+    "city": "Debar",
+    "lat": 41.525,
+    "lng": 20.5272,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Debar"
+  },
+  {
+    "city": "Radoviš",
+    "lat": 41.6381,
+    "lng": 22.4644,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Radoviš"
+  },
+  {
+    "city": "Kriva Palanka",
+    "lat": 42.2017,
+    "lng": 22.3317,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Kriva Palanka"
+  },
+  {
+    "city": "Negotino",
+    "lat": 41.4839,
+    "lng": 22.0892,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Negotino"
+  },
+  {
+    "city": "Sveti Nikole",
+    "lat": 41.865,
+    "lng": 21.9425,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Sveti Nikole"
+  },
+  {
+    "city": "Probištip",
+    "lat": 41.9936,
+    "lng": 22.1767,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Probištip"
+  },
+  {
+    "city": "Delčevo",
+    "lat": 41.9661,
+    "lng": 22.7747,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Delčevo"
+  },
+  {
+    "city": "Vinica",
+    "lat": 41.8828,
+    "lng": 22.5092,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Vinica"
+  },
+  {
+    "city": "Aračinovo",
+    "lat": 42.0264,
+    "lng": 21.5617,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Aračinovo"
+  },
+  {
+    "city": "Kičevo",
+    "lat": 41.5142,
+    "lng": 20.9631,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Kičevo"
+  },
+  {
+    "city": "Kavadarci",
+    "lat": 41.4328,
+    "lng": 22.0117,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Kavadarci"
+  },
+  {
+    "city": "Berovo",
+    "lat": 41.7078,
+    "lng": 22.8564,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Berovo"
+  },
+  {
+    "city": "Kratovo",
+    "lat": 42.0783,
+    "lng": 22.175,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Kratovo"
+  },
+  {
+    "city": "Gevgelija",
+    "lat": 41.1392,
+    "lng": 22.5025,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Gevgelija"
+  },
+  {
+    "city": "Vrapčište",
+    "lat": 41.8337,
+    "lng": 20.8851,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Vrapčište"
+  },
+  {
+    "city": "Kruševo",
+    "lat": 41.37,
+    "lng": 21.2483,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Kruševo"
+  },
+  {
+    "city": "Makedonski Brod",
+    "lat": 41.5133,
+    "lng": 21.2153,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Makedonski Brod"
+  },
+  {
+    "city": "Demir Kapija",
+    "lat": 41.4114,
+    "lng": 22.2422,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Demir Kapija"
+  },
+  {
+    "city": "Tearce",
+    "lat": 42.0775,
+    "lng": 21.0519,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Tearce"
+  },
+  {
+    "city": "Bogdanci",
+    "lat": 41.2031,
+    "lng": 22.5728,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Bogdanci"
+  },
+  {
+    "city": "Rosoman",
+    "lat": 41.5161,
+    "lng": 21.9497,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Rosoman"
+  },
+  {
+    "city": "Demir Hisar",
+    "lat": 41.2208,
+    "lng": 21.2031,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Demir Hisar"
+  },
+  {
+    "city": "Vevčani",
+    "lat": 41.2403,
+    "lng": 20.5931,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Vevčani"
+  },
+  {
+    "city": "Gradsko",
+    "lat": 41.5775,
+    "lng": 21.9428,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Gradsko"
+  },
+  {
+    "city": "Valandovo",
+    "lat": 41.3169,
+    "lng": 22.5611,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Valandovo"
+  },
+  {
+    "city": "Krivogaštani",
+    "lat": 41.3358,
+    "lng": 21.3331,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Krivogaštani"
+  },
+  {
+    "city": "Pehčevo",
+    "lat": 41.7592,
+    "lng": 22.8906,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Pehčevo"
+  },
+  {
+    "city": "Plasnica",
+    "lat": 41.4667,
+    "lng": 21.1167,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Plasnica"
+  },
+  {
+    "city": "Zrnovci",
+    "lat": 41.8542,
+    "lng": 22.4442,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Zrnovci"
+  },
+  {
+    "city": "Novaci",
+    "lat": 41.0419,
+    "lng": 21.4561,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Novaci"
+  },
+  {
+    "city": "Bosilovo",
+    "lat": 41.4406,
+    "lng": 22.7278,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Bosilovo"
+  },
+  {
+    "city": "Mogila",
+    "lat": 41.1083,
+    "lng": 21.3786,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Mogila"
+  },
+  {
+    "city": "Novo Selo",
+    "lat": 41.4128,
+    "lng": 22.88,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Novo Selo"
+  },
+  {
+    "city": "Konče",
+    "lat": 41.4958,
+    "lng": 22.3825,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Konče"
+  },
+  {
+    "city": "Obleševo",
+    "lat": 41.8833,
+    "lng": 22.3339,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Češinovo-Obleševo"
+  },
+  {
+    "city": "Rostuša",
+    "lat": 41.61,
+    "lng": 20.6,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Mavrovo i Rostuše"
+  },
+  {
+    "city": "Jegunovce",
+    "lat": 42.0731,
+    "lng": 21.1231,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Jegunovce"
+  },
+  {
+    "city": "Rankovce",
+    "lat": 42.1719,
+    "lng": 22.1167,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Rankovce"
+  },
+  {
+    "city": "Sopište",
+    "lat": 41.95,
+    "lng": 21.4333,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Sopište"
+  },
+  {
+    "city": "Vasilevo",
+    "lat": 41.4758,
+    "lng": 22.6417,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Vasilevo"
+  },
+  {
+    "city": "Karbinci",
+    "lat": 41.8167,
+    "lng": 22.2375,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Karbinci"
+  },
+  {
+    "city": "Lozovo",
+    "lat": 41.7817,
+    "lng": 21.9025,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Lozovo"
+  },
+  {
+    "city": "Staro Nagoričane",
+    "lat": 42.2,
+    "lng": 21.83,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Staro Nagoričane"
+  },
+  {
+    "city": "Brvenica",
+    "lat": 41.9672,
+    "lng": 20.9808,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Brvenica"
+  },
+  {
+    "city": "Centar Župa",
+    "lat": 41.4775,
+    "lng": 20.5578,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Centar Župa"
+  },
+  {
+    "city": "Dolneni",
+    "lat": 41.4264,
+    "lng": 21.4536,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Dolneni"
+  },
+  {
+    "city": "Belčišta",
+    "lat": 41.3028,
+    "lng": 20.8303,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Debarca"
+  },
+  {
+    "city": "Čučer-Sandevo",
+    "lat": 42.0975,
+    "lng": 21.3877,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Čučer-Sandevo"
+  },
+  {
+    "city": "Zelenikovo",
+    "lat": 41.8867,
+    "lng": 21.5869,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Zelenikovo"
+  },
+  {
+    "city": "Petrovec",
+    "lat": 41.9389,
+    "lng": 21.615,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Petrovec"
+  },
+  {
+    "city": "Star Dojran",
+    "lat": 41.1865,
+    "lng": 22.7203,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Dojran"
+  },
+  {
+    "city": "Želino",
+    "lat": 41.9794,
+    "lng": 21.0619,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Želino"
+  },
+  {
+    "city": "Studeničani",
+    "lat": 41.9158,
+    "lng": 21.5306,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Studeničani"
+  },
+  {
+    "city": "Bogovinje",
+    "lat": 41.9233,
+    "lng": 20.9133,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Bogovinje"
+  },
+  {
+    "city": "Lipkovo",
+    "lat": 42.1553,
+    "lng": 21.5875,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Lipkovo"
+  },
+  {
+    "city": "Ilinden",
+    "lat": 41.9945,
+    "lng": 21.58,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Ilinden"
+  },
+  {
+    "city": "Resen",
+    "lat": 41.0893,
+    "lng": 21.0109,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Resen"
+  },
+  {
+    "city": "Makedonska Kamenica",
+    "lat": 42.0208,
+    "lng": 22.5876,
+    "country": "North Macedonia",
+    "iso2": "MK",
+    "name": "Makedonska Kamenica"
+  }
+]

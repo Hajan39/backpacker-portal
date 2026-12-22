@@ -1,0 +1,1362 @@
+[
+  {
+    "city": "Damascus",
+    "lat": 33.502,
+    "lng": 36.2981,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dimashq"
+  },
+  {
+    "city": "Aleppo",
+    "lat": 36.2319,
+    "lng": 37.1681,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Homs",
+    "lat": 34.7319,
+    "lng": 36.7181,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Latakia",
+    "lat": 35.54,
+    "lng": 35.78,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Lādhiqīyah"
+  },
+  {
+    "city": "Ḩamāh",
+    "lat": 35.1503,
+    "lng": 36.73,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Ar Raqqah",
+    "lat": 35.9304,
+    "lng": 39.02,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ar Raqqah"
+  },
+  {
+    "city": "Dayr az Zawr",
+    "lat": 35.3304,
+    "lng": 40.13,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Al Ḩasakah",
+    "lat": 36.4833,
+    "lng": 40.75,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Ḩasakah"
+  },
+  {
+    "city": "Al Qāmishlī",
+    "lat": 37.03,
+    "lng": 41.23,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Ḩasakah"
+  },
+  {
+    "city": "Idlib",
+    "lat": 35.9297,
+    "lng": 36.6317,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Qabr as Sitt",
+    "lat": 33.4466,
+    "lng": 36.3364,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Dūmā",
+    "lat": 33.5833,
+    "lng": 36.4,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Jaramānā",
+    "lat": 33.4862,
+    "lng": 36.3461,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "As Salamīyah",
+    "lat": 35.0113,
+    "lng": 37.0532,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "As Safīrah",
+    "lat": 36.077,
+    "lng": 37.3725,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Al Ḩajar al Aswad",
+    "lat": 33.4576,
+    "lng": 36.3042,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Ma‘arrat an Nu‘mān",
+    "lat": 35.6483,
+    "lng": 36.6769,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Ţarţūs",
+    "lat": 34.8846,
+    "lng": 35.8866,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ţarţūs"
+  },
+  {
+    "city": "Dārayyā",
+    "lat": 33.4583,
+    "lng": 36.2326,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Ath Thawrah",
+    "lat": 35.8367,
+    "lng": 38.5481,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ar Raqqah"
+  },
+  {
+    "city": "Manbij",
+    "lat": 36.5266,
+    "lng": 37.9563,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Jablah",
+    "lat": 35.3621,
+    "lng": 35.9276,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Lādhiqīyah"
+  },
+  {
+    "city": "Al Qurayyā",
+    "lat": 34.9563,
+    "lng": 40.5414,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "As Suwaydā’",
+    "lat": 32.7004,
+    "lng": 36.5666,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "As Suwaydā’"
+  },
+  {
+    "city": "Nawá",
+    "lat": 32.8865,
+    "lng": 36.039,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "At Tall",
+    "lat": 33.6103,
+    "lng": 36.3107,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Ar Rastan",
+    "lat": 34.9267,
+    "lng": 36.7324,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Khān Shaykhūn",
+    "lat": 35.4421,
+    "lng": 36.6509,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "An Nabk",
+    "lat": 34.017,
+    "lng": 36.7333,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Ālbū Kamāl",
+    "lat": 34.4504,
+    "lng": 40.9186,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Tadmur",
+    "lat": 34.5504,
+    "lng": 38.2833,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Babīlā",
+    "lat": 33.471,
+    "lng": 36.3308,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Al Mayādīn",
+    "lat": 35.0198,
+    "lng": 40.4515,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Ash Shaykh Badr",
+    "lat": 34.9917,
+    "lng": 36.0835,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ţarţūs"
+  },
+  {
+    "city": "‘Āmūdā",
+    "lat": 37.1042,
+    "lng": 40.93,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Ḩasakah"
+  },
+  {
+    "city": "Yabrūd",
+    "lat": 33.9692,
+    "lng": 36.6573,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Al Quşayr",
+    "lat": 34.5078,
+    "lng": 36.5803,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Ḩarastā",
+    "lat": 33.5587,
+    "lng": 36.3652,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Tallbīsah",
+    "lat": 34.8407,
+    "lng": 36.7309,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "‘Ayn al ‘Arab",
+    "lat": 36.891,
+    "lng": 38.3535,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Zamalkā",
+    "lat": 33.5261,
+    "lng": 36.3538,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Jisr ash Shughūr",
+    "lat": 35.8142,
+    "lng": 36.3198,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Al Kiswah",
+    "lat": 33.3581,
+    "lng": 36.2419,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Bāniyās",
+    "lat": 35.1819,
+    "lng": 35.9487,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ţarţūs"
+  },
+  {
+    "city": "Tādif",
+    "lat": 36.3481,
+    "lng": 37.5309,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Jayrūd",
+    "lat": 33.8071,
+    "lng": 36.7386,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Sarāqib",
+    "lat": 35.8645,
+    "lng": 36.8059,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Al Mālikīyah",
+    "lat": 37.177,
+    "lng": 42.1401,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Ḩasakah"
+  },
+  {
+    "city": "Al Ghizlānīyah",
+    "lat": 33.3967,
+    "lng": 36.4549,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Hajīn",
+    "lat": 34.6951,
+    "lng": 40.8314,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Al Qaryatayn",
+    "lat": 34.2296,
+    "lng": 37.2407,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Ma‘arratmişrīn",
+    "lat": 36.0115,
+    "lng": 36.6718,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Maşyāf",
+    "lat": 35.0653,
+    "lng": 36.3406,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "‘Afrīn",
+    "lat": 36.5119,
+    "lng": 36.8695,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Tallkalakh",
+    "lat": 34.6684,
+    "lng": 36.2599,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Dayr Ḩāfir",
+    "lat": 36.1569,
+    "lng": 37.7078,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Şalkhad",
+    "lat": 32.492,
+    "lng": 36.7111,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "As Suwaydā’"
+  },
+  {
+    "city": "Tall Salḩab",
+    "lat": 35.2588,
+    "lng": 36.3846,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Qadsayyā",
+    "lat": 33.5483,
+    "lng": 36.2156,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Ţafas",
+    "lat": 32.7371,
+    "lng": 36.0665,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Şāfītā",
+    "lat": 34.821,
+    "lng": 36.1177,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ţarţūs"
+  },
+  {
+    "city": "Jāsim",
+    "lat": 32.9912,
+    "lng": 36.0609,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "I‘zāz",
+    "lat": 36.5866,
+    "lng": 37.0463,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Inkhil",
+    "lat": 33.0181,
+    "lng": 36.1283,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Ar Ruḩaybah",
+    "lat": 33.7442,
+    "lng": 36.7039,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Kafr Nubl",
+    "lat": 35.6138,
+    "lng": 36.5645,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Ra’s al ‘Ayn",
+    "lat": 36.8503,
+    "lng": 40.0706,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Ḩasakah"
+  },
+  {
+    "city": "Şūrān",
+    "lat": 35.2919,
+    "lng": 36.7485,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Yaldā",
+    "lat": 33.464,
+    "lng": 36.3208,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Tall Rif‘at",
+    "lat": 36.4723,
+    "lng": 37.0947,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Al Quţayfah",
+    "lat": 33.7385,
+    "lng": 36.6007,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Az Zabadānī",
+    "lat": 33.7249,
+    "lng": 36.1005,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Aş Şanamayn",
+    "lat": 33.0719,
+    "lng": 36.1832,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Siqbā",
+    "lat": 33.5189,
+    "lng": 36.3831,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Şaydnāyā",
+    "lat": 33.6947,
+    "lng": 36.3715,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Tall Shihāb",
+    "lat": 32.6918,
+    "lng": 35.9745,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Ţayyibat al Imām",
+    "lat": 35.2659,
+    "lng": 36.7122,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Subaykhān",
+    "lat": 34.853,
+    "lng": 40.5999,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Salqīn",
+    "lat": 36.1387,
+    "lng": 36.4524,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Qaţanā",
+    "lat": 33.4376,
+    "lng": 36.0789,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Kafr Baţnā",
+    "lat": 33.5117,
+    "lng": 36.3727,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Ḩārim",
+    "lat": 36.2118,
+    "lng": 36.5208,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Binnish",
+    "lat": 35.9566,
+    "lng": 36.7138,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Nubl",
+    "lat": 36.3787,
+    "lng": 36.9929,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "‘Adrā",
+    "lat": 33.6041,
+    "lng": 36.5146,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Kafr Lāhā",
+    "lat": 34.8947,
+    "lng": 36.4958,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Buşrá ash Shām",
+    "lat": 32.5174,
+    "lng": 36.4816,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Izra‘",
+    "lat": 32.8671,
+    "lng": 36.2507,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Zākīyah",
+    "lat": 33.3341,
+    "lng": 36.1588,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Tall ‘Aran",
+    "lat": 36.1231,
+    "lng": 37.34,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Muḩradah",
+    "lat": 35.2479,
+    "lng": 36.5725,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Al ‘Ashārah",
+    "lat": 34.9213,
+    "lng": 40.5601,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Manīn",
+    "lat": 33.6406,
+    "lng": 36.2991,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "As Suqaylibīyah",
+    "lat": 35.3667,
+    "lng": 36.3936,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Al Ḩārah",
+    "lat": 33.0559,
+    "lng": 36.0046,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Kafr Zaytā",
+    "lat": 35.3743,
+    "lng": 36.6033,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Māri‘",
+    "lat": 36.4826,
+    "lng": 37.1971,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Shahbā",
+    "lat": 32.8524,
+    "lng": 36.6285,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "As Suwaydā’"
+  },
+  {
+    "city": "Al Laţāminah",
+    "lat": 35.3215,
+    "lng": 36.6229,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Khirbat Ghazālah",
+    "lat": 32.7338,
+    "lng": 36.2046,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "As Sukhnah",
+    "lat": 34.8853,
+    "lng": 38.8711,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Tasīl",
+    "lat": 32.8339,
+    "lng": 35.9697,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Ash Shaddādah",
+    "lat": 36.0576,
+    "lng": 40.7348,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Ḩasakah"
+  },
+  {
+    "city": "Al Mu‘abbadah",
+    "lat": 37.0214,
+    "lng": 41.9609,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Ḩasakah"
+  },
+  {
+    "city": "Bayt Saḩam",
+    "lat": 33.4736,
+    "lng": 36.3382,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Maskanah",
+    "lat": 35.9658,
+    "lng": 38.0416,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Kuljibrīn",
+    "lat": 36.5368,
+    "lng": 37.1171,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Sarmadā",
+    "lat": 36.1855,
+    "lng": 36.7223,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Tall Abyaḑ",
+    "lat": 36.6965,
+    "lng": 38.9538,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ar Raqqah"
+  },
+  {
+    "city": "Sarmīn",
+    "lat": 35.904,
+    "lng": 36.725,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Mūrak",
+    "lat": 35.3762,
+    "lng": 36.6897,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Al Mu‘aḑḑamīyah",
+    "lat": 33.7415,
+    "lng": 36.6422,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Şaḩnāyā",
+    "lat": 33.4253,
+    "lng": 36.2255,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Kanākir",
+    "lat": 33.2666,
+    "lng": 36.0963,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Jindayris",
+    "lat": 36.395,
+    "lng": 36.6889,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Dārat ‘Izzah",
+    "lat": 36.2825,
+    "lng": 36.8522,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Kafr Nabūdah",
+    "lat": 35.4317,
+    "lng": 36.4935,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Buşrá al Ḩarīr",
+    "lat": 32.8402,
+    "lng": 36.3418,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Ad Duraykīsh",
+    "lat": 34.8951,
+    "lng": 36.143,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ţarţūs"
+  },
+  {
+    "city": "Shīn",
+    "lat": 34.7786,
+    "lng": 36.4237,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Qal‘at al Maḑīq",
+    "lat": 35.4147,
+    "lng": 36.3908,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Al Muzayrīb",
+    "lat": 32.7108,
+    "lng": 36.0275,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Qārah",
+    "lat": 34.1556,
+    "lng": 36.7428,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Mi‘rabah",
+    "lat": 32.5447,
+    "lng": 36.4264,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Ḩawsh al Baḩdalīyah",
+    "lat": 33.4361,
+    "lng": 36.3567,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Kafr Rūmā",
+    "lat": 35.6366,
+    "lng": 36.6329,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Kafr Buhum",
+    "lat": 35.0596,
+    "lng": 36.6991,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Tall Dhahab",
+    "lat": 34.9114,
+    "lng": 36.4928,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "‘Anadān",
+    "lat": 36.2935,
+    "lng": 37.0447,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Ghabāghib",
+    "lat": 33.1824,
+    "lng": 36.2253,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Jarābulus",
+    "lat": 36.8175,
+    "lng": 38.0111,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Şaydā",
+    "lat": 32.6294,
+    "lng": 36.2263,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Mahīn",
+    "lat": 34.2417,
+    "lng": 37.0584,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩimş"
+  },
+  {
+    "city": "Dayr ‘Aţīyah",
+    "lat": 34.0954,
+    "lng": 36.7679,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Aş Şabbūrah",
+    "lat": 33.5149,
+    "lng": 36.125,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Khaţţāb",
+    "lat": 35.1975,
+    "lng": 36.6669,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩamāh"
+  },
+  {
+    "city": "Jarjanāz",
+    "lat": 35.6182,
+    "lng": 36.7828,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Bāghūz Fawqānī",
+    "lat": 34.461,
+    "lng": 40.949,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Al Atārib",
+    "lat": 36.1391,
+    "lng": 36.825,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "‘Utaybah",
+    "lat": 33.4851,
+    "lng": 36.6086,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Al Karak",
+    "lat": 32.6856,
+    "lng": 36.3492,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Al Musayfirah",
+    "lat": 32.6326,
+    "lng": 36.3398,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Turmānīn",
+    "lat": 36.2288,
+    "lng": 36.8156,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Bārah",
+    "lat": 35.686,
+    "lng": 36.5424,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Armanāz",
+    "lat": 36.0836,
+    "lng": 36.5031,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Ma‘rabā",
+    "lat": 33.5767,
+    "lng": 36.2976,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Miḩqan",
+    "lat": 34.978,
+    "lng": 40.4969,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Kafr Takhārīm",
+    "lat": 36.1168,
+    "lng": 36.5152,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Al Hāmah",
+    "lat": 33.5607,
+    "lng": 36.2206,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "An Nayrab",
+    "lat": 36.1756,
+    "lng": 37.228,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Ḩalab"
+  },
+  {
+    "city": "Maḩajjah",
+    "lat": 32.9563,
+    "lng": 36.2206,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Ghāriyah al Gharbīyah",
+    "lat": 32.6869,
+    "lng": 36.2253,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Ghabrah",
+    "lat": 34.5371,
+    "lng": 40.9111,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Ḩās",
+    "lat": 35.6161,
+    "lng": 36.5907,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Mūḩ Ḩasan",
+    "lat": 35.2335,
+    "lng": 40.3166,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Jisrayn",
+    "lat": 33.5105,
+    "lng": 36.3887,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Maḑāyā",
+    "lat": 33.6903,
+    "lng": 36.1035,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Abū Khashab",
+    "lat": 35.9481,
+    "lng": 40.022,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Dhībān",
+    "lat": 35.015,
+    "lng": 40.5103,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Al Yādūdah",
+    "lat": 32.6751,
+    "lng": 36.0565,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  },
+  {
+    "city": "Kafr Sajnah",
+    "lat": 35.5279,
+    "lng": 36.5896,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Al Buwayḑah",
+    "lat": 33.4259,
+    "lng": 36.3205,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Ḩīsh",
+    "lat": 35.5479,
+    "lng": 36.6436,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Al Qardāḩah",
+    "lat": 35.4564,
+    "lng": 36.0591,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Lādhiqīyah"
+  },
+  {
+    "city": "Abū Ḩardūb",
+    "lat": 34.8453,
+    "lng": 40.6285,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dayr az Zawr"
+  },
+  {
+    "city": "Ad Darbāsīyah",
+    "lat": 37.0728,
+    "lng": 40.652,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Ḩasakah"
+  },
+  {
+    "city": "Taftanāz",
+    "lat": 35.9983,
+    "lng": 36.7858,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Idlib"
+  },
+  {
+    "city": "Ra’s al Ma‘arrah",
+    "lat": 33.9996,
+    "lng": 36.5581,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Rīf Dimashq"
+  },
+  {
+    "city": "Al Qunayţirah",
+    "lat": 33.1257,
+    "lng": 35.8236,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Al Qunayţirah"
+  },
+  {
+    "city": "Dar‘ā",
+    "lat": 32.6189,
+    "lng": 36.1021,
+    "country": "Syria",
+    "iso2": "SY",
+    "name": "Dar‘ā"
+  }
+]

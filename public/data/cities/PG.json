@@ -1,0 +1,242 @@
+[
+  {
+    "city": "Port Moresby",
+    "lat": -9.4789,
+    "lng": 147.1494,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "National Capital"
+  },
+  {
+    "city": "Lae",
+    "lat": -6.7303,
+    "lng": 147.0008,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Morobe"
+  },
+  {
+    "city": "Popondetta",
+    "lat": -8.7656,
+    "lng": 148.2347,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Northern"
+  },
+  {
+    "city": "Mendi",
+    "lat": -6.1478,
+    "lng": 143.6572,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Southern Highlands"
+  },
+  {
+    "city": "Arawa",
+    "lat": -6.228,
+    "lng": 155.566,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Bougainville"
+  },
+  {
+    "city": "Mount Hagen",
+    "lat": -5.8667,
+    "lng": 144.2167,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Western Highlands"
+  },
+  {
+    "city": "Madang",
+    "lat": -5.2248,
+    "lng": 145.7853,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Madang"
+  },
+  {
+    "city": "Kimbe",
+    "lat": -5.55,
+    "lng": 150.143,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "West New Britain"
+  },
+  {
+    "city": "Wewak",
+    "lat": -3.55,
+    "lng": 143.6333,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "East Sepik"
+  },
+  {
+    "city": "Goroka",
+    "lat": -6.0833,
+    "lng": 145.3833,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Eastern Highlands"
+  },
+  {
+    "city": "Kokopo",
+    "lat": -4.35,
+    "lng": 152.2736,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "East New Britain"
+  },
+  {
+    "city": "Bulolo",
+    "lat": -7.2,
+    "lng": 146.65,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Morobe"
+  },
+  {
+    "city": "Kavieng",
+    "lat": -2.5667,
+    "lng": 150.8,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "New Ireland"
+  },
+  {
+    "city": "Alotau",
+    "lat": -10.3167,
+    "lng": 150.4333,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Milne Bay"
+  },
+  {
+    "city": "Tari",
+    "lat": -5.8489,
+    "lng": 142.9506,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Hela"
+  },
+  {
+    "city": "Daru",
+    "lat": -9.0833,
+    "lng": 143.2,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Western"
+  },
+  {
+    "city": "Vanimo",
+    "lat": -2.6667,
+    "lng": 141.2833,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "West Sepik"
+  },
+  {
+    "city": "Kundiawa",
+    "lat": -6.023,
+    "lng": 144.96,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Chimbu"
+  },
+  {
+    "city": "Tabubil",
+    "lat": -5.275,
+    "lng": 141.2264,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Western"
+  },
+  {
+    "city": "Wau",
+    "lat": -7.3389,
+    "lng": 146.7167,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Morobe"
+  },
+  {
+    "city": "Rabaul",
+    "lat": -4.1981,
+    "lng": 152.1681,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "East New Britain"
+  },
+  {
+    "city": "Kieta",
+    "lat": -6.2058,
+    "lng": 155.6227,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Bougainville"
+  },
+  {
+    "city": "Kerema",
+    "lat": -7.927,
+    "lng": 145.838,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Gulf"
+  },
+  {
+    "city": "Lorengau",
+    "lat": -2.0208,
+    "lng": 147.2667,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Manus"
+  },
+  {
+    "city": "Wabag",
+    "lat": -5.4833,
+    "lng": 143.7,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Enga"
+  },
+  {
+    "city": "Sohano",
+    "lat": -5.4297,
+    "lng": 154.6711,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Bougainville"
+  },
+  {
+    "city": "Hoskins",
+    "lat": -5.4746,
+    "lng": 150.41,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "West New Britain"
+  },
+  {
+    "city": "Amau",
+    "lat": -10.0426,
+    "lng": 148.565,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Central"
+  },
+  {
+    "city": "Kurumul",
+    "lat": -5.855,
+    "lng": 144.6311,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Jiwaka"
+  },
+  {
+    "city": "Buka",
+    "lat": -5.4219,
+    "lng": 154.6728,
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "name": "Bougainville"
+  }
+]

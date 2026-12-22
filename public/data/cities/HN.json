@@ -1,0 +1,522 @@
+[
+  {
+    "city": "Comayagüela",
+    "lat": 14.098,
+    "lng": -87.21,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Francisco Morazán"
+  },
+  {
+    "city": "Tegucigalpa",
+    "lat": 14.1057,
+    "lng": -87.204,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Francisco Morazán"
+  },
+  {
+    "city": "San Pedro Sula",
+    "lat": 15.5062,
+    "lng": -88.0249,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Cortés"
+  },
+  {
+    "city": "Choloma",
+    "lat": 15.6127,
+    "lng": -87.9507,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Cortés"
+  },
+  {
+    "city": "La Ceiba",
+    "lat": 15.7833,
+    "lng": -86.7918,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Atlántida"
+  },
+  {
+    "city": "El Progreso",
+    "lat": 15.4009,
+    "lng": -87.812,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Yoro"
+  },
+  {
+    "city": "Ciudad Choluteca",
+    "lat": 13.3014,
+    "lng": -87.1842,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Choluteca"
+  },
+  {
+    "city": "Villanueva",
+    "lat": 15.3157,
+    "lng": -87.9932,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Cortés"
+  },
+  {
+    "city": "Comayagua",
+    "lat": 14.4528,
+    "lng": -87.6379,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Comayagua"
+  },
+  {
+    "city": "Juticalpa",
+    "lat": 14.6672,
+    "lng": -86.2196,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Olancho"
+  },
+  {
+    "city": "Puerto Cortés",
+    "lat": 15.8833,
+    "lng": -87.95,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Cortés"
+  },
+  {
+    "city": "Catacamas",
+    "lat": 14.8484,
+    "lng": -85.8936,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Olancho"
+  },
+  {
+    "city": "Olanchito",
+    "lat": 15.4836,
+    "lng": -86.5725,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Yoro"
+  },
+  {
+    "city": "Tela",
+    "lat": 15.7825,
+    "lng": -87.4514,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Atlántida"
+  },
+  {
+    "city": "Siguatepeque",
+    "lat": 14.5978,
+    "lng": -87.8353,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Comayagua"
+  },
+  {
+    "city": "Danlí",
+    "lat": 14.0324,
+    "lng": -86.5683,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "El Paraíso"
+  },
+  {
+    "city": "Yoro",
+    "lat": 15.1379,
+    "lng": -87.1249,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Yoro"
+  },
+  {
+    "city": "Tocoa",
+    "lat": 15.6576,
+    "lng": -86.005,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Colón"
+  },
+  {
+    "city": "La Lima",
+    "lat": 15.4402,
+    "lng": -87.9278,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Cortés"
+  },
+  {
+    "city": "Santa Rosa de Copán",
+    "lat": 14.7675,
+    "lng": -88.7781,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Copán"
+  },
+  {
+    "city": "Trujillo",
+    "lat": 15.9179,
+    "lng": -85.953,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Colón"
+  },
+  {
+    "city": "Nacaome",
+    "lat": 13.5325,
+    "lng": -87.4881,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Valle"
+  },
+  {
+    "city": "Intibucá",
+    "lat": 14.3121,
+    "lng": -88.1781,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Intibucá"
+  },
+  {
+    "city": "San Manuel",
+    "lat": 15.3318,
+    "lng": -87.9194,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Cortés"
+  },
+  {
+    "city": "Gracias",
+    "lat": 14.589,
+    "lng": -88.5814,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Lempira"
+  },
+  {
+    "city": "Puerto Lempira",
+    "lat": 15.2664,
+    "lng": -83.7725,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Gracias a Dios"
+  },
+  {
+    "city": "La Paz",
+    "lat": 14.3234,
+    "lng": -87.6832,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "La Paz"
+  },
+  {
+    "city": "Sonaguera",
+    "lat": 15.6185,
+    "lng": -86.2712,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Colón"
+  },
+  {
+    "city": "Santa Bárbara",
+    "lat": 14.9216,
+    "lng": -88.2364,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Santa Bárbara"
+  },
+  {
+    "city": "Copán",
+    "lat": 14.8333,
+    "lng": -89.15,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Copán"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": 13.4213,
+    "lng": -87.4487,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Valle"
+  },
+  {
+    "city": "Talanga",
+    "lat": 14.4043,
+    "lng": -87.0811,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Francisco Morazán"
+  },
+  {
+    "city": "Santa Rita",
+    "lat": 14.868,
+    "lng": -89.0941,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Copán"
+  },
+  {
+    "city": "Bonito Oriental",
+    "lat": 15.7476,
+    "lng": -85.7314,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Colón"
+  },
+  {
+    "city": "Guaimaca",
+    "lat": 14.5488,
+    "lng": -86.8277,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Francisco Morazán"
+  },
+  {
+    "city": "Potrerillos",
+    "lat": 15.2333,
+    "lng": -87.9667,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Cortés"
+  },
+  {
+    "city": "Azacualpa",
+    "lat": 14.7167,
+    "lng": -88.1,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Santa Bárbara"
+  },
+  {
+    "city": "Cedros",
+    "lat": 14.5956,
+    "lng": -87.1186,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Francisco Morazán"
+  },
+  {
+    "city": "Iriona",
+    "lat": 15.9691,
+    "lng": -85.0933,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Colón"
+  },
+  {
+    "city": "Santa Rita",
+    "lat": 15.2001,
+    "lng": -87.8841,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Yoro"
+  },
+  {
+    "city": "Azacualpa",
+    "lat": 15.3441,
+    "lng": -88.5515,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Santa Bárbara"
+  },
+  {
+    "city": "San Marcos",
+    "lat": 14.4093,
+    "lng": -88.9545,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Ocotepeque"
+  },
+  {
+    "city": "El Paraíso",
+    "lat": 15.0253,
+    "lng": -88.9831,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Copán"
+  },
+  {
+    "city": "Campamento",
+    "lat": 14.5514,
+    "lng": -86.6646,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Olancho"
+  },
+  {
+    "city": "Cofradía",
+    "lat": 15.4168,
+    "lng": -88.1603,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Cortés"
+  },
+  {
+    "city": "Sulaco",
+    "lat": 14.9113,
+    "lng": -87.2622,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Yoro"
+  },
+  {
+    "city": "Santa Ana",
+    "lat": 13.9296,
+    "lng": -87.2733,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Francisco Morazán"
+  },
+  {
+    "city": "Yorito",
+    "lat": 15.06,
+    "lng": -87.29,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Yoro"
+  },
+  {
+    "city": "Guajiquiro",
+    "lat": 14.1209,
+    "lng": -87.8303,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "La Paz"
+  },
+  {
+    "city": "San Francisco",
+    "lat": 15.6715,
+    "lng": -87.0394,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Atlántida"
+  },
+  {
+    "city": "Yuscarán",
+    "lat": 13.9444,
+    "lng": -86.8526,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "El Paraíso"
+  },
+  {
+    "city": "La Entrada",
+    "lat": 15.0638,
+    "lng": -88.7464,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Copán"
+  },
+  {
+    "city": "San Rafael",
+    "lat": 14.728,
+    "lng": -88.4184,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Lempira"
+  },
+  {
+    "city": "San Juan",
+    "lat": 14.4067,
+    "lng": -88.4234,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Intibucá"
+  },
+  {
+    "city": "Brus Laguna",
+    "lat": 15.7711,
+    "lng": -84.5395,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Gracias a Dios"
+  },
+  {
+    "city": "Santa Elena",
+    "lat": 14.0942,
+    "lng": -88.1096,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "La Paz"
+  },
+  {
+    "city": "Santa Ana",
+    "lat": 14.0643,
+    "lng": -87.9534,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "La Paz"
+  },
+  {
+    "city": "La Esperanza",
+    "lat": 14.3081,
+    "lng": -88.1768,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Intibucá"
+  },
+  {
+    "city": "Gualcince",
+    "lat": 14.1237,
+    "lng": -88.5428,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Lempira"
+  },
+  {
+    "city": "La Jigua",
+    "lat": 15.0427,
+    "lng": -88.7974,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Copán"
+  },
+  {
+    "city": "Marale",
+    "lat": 14.8833,
+    "lng": -87.15,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Francisco Morazán"
+  },
+  {
+    "city": "San Francisco",
+    "lat": 14.1156,
+    "lng": -88.3707,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Lempira"
+  },
+  {
+    "city": "San Ignacio",
+    "lat": 14.6574,
+    "lng": -87.0367,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Francisco Morazán"
+  },
+  {
+    "city": "Nueva Ocotepeque",
+    "lat": 14.4355,
+    "lng": -89.1845,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Ocotepeque"
+  },
+  {
+    "city": "Roatán",
+    "lat": 16.33,
+    "lng": -86.519,
+    "country": "Honduras",
+    "iso2": "HN",
+    "name": "Islas de la Bahía"
+  }
+]

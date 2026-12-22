@@ -1,0 +1,218 @@
+[
+  {
+    "city": "Maseru",
+    "lat": -29.31,
+    "lng": 27.48,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Maseru"
+  },
+  {
+    "city": "Teyateyaneng",
+    "lat": -29.1511,
+    "lng": 27.7425,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Berea"
+  },
+  {
+    "city": "Mafeteng",
+    "lat": -29.8167,
+    "lng": 27.25,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Mafeteng"
+  },
+  {
+    "city": "Leribe",
+    "lat": -28.8734,
+    "lng": 28.0416,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Leribe"
+  },
+  {
+    "city": "Maputsoe",
+    "lat": -28.895,
+    "lng": 27.907,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Leribe"
+  },
+  {
+    "city": "Mazenod",
+    "lat": -29.4642,
+    "lng": 27.4969,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Maseru"
+  },
+  {
+    "city": "Ratau",
+    "lat": -29.3828,
+    "lng": 27.7892,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Maseru"
+  },
+  {
+    "city": "Mohale’s Hoek",
+    "lat": -30.15,
+    "lng": 27.4667,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Mohale’s Hoek"
+  },
+  {
+    "city": "Qiloane",
+    "lat": -29.3625,
+    "lng": 27.6319,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Maseru"
+  },
+  {
+    "city": "Mapoteng",
+    "lat": -29.1097,
+    "lng": 27.9739,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Berea"
+  },
+  {
+    "city": "Senekane",
+    "lat": -29.2525,
+    "lng": 27.7433,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Berea"
+  },
+  {
+    "city": "Kueneng",
+    "lat": -29.0161,
+    "lng": 27.9981,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Berea"
+  },
+  {
+    "city": "Maghalleen",
+    "lat": -30.0942,
+    "lng": 27.4189,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Mohale’s Hoek"
+  },
+  {
+    "city": "Pitseng",
+    "lat": -29.0097,
+    "lng": 28.2575,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Leribe"
+  },
+  {
+    "city": "Siloe",
+    "lat": -29.9836,
+    "lng": 27.2792,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Mohale’s Hoek"
+  },
+  {
+    "city": "Peka",
+    "lat": -28.9667,
+    "lng": 27.7667,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Leribe"
+  },
+  {
+    "city": "Quthing",
+    "lat": -30.4001,
+    "lng": 27.7002,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Quthing"
+  },
+  {
+    "city": "Nako",
+    "lat": -29.6481,
+    "lng": 27.7336,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Maseru"
+  },
+  {
+    "city": "Ramabitsa",
+    "lat": -29.7625,
+    "lng": 27.6139,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Maseru"
+  },
+  {
+    "city": "Nyakosoba",
+    "lat": -29.5047,
+    "lng": 27.8692,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Maseru"
+  },
+  {
+    "city": "Rasebetsane",
+    "lat": -29.8992,
+    "lng": 27.6628,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Mafeteng"
+  },
+  {
+    "city": "Butha-Buthe",
+    "lat": -28.7833,
+    "lng": 28.2333,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Butha-Buthe"
+  },
+  {
+    "city": "Mohlanapeng",
+    "lat": -29.6975,
+    "lng": 28.6947,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Thaba-Tseka"
+  },
+  {
+    "city": "Seforong",
+    "lat": -30.1028,
+    "lng": 28.1864,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Quthing"
+  },
+  {
+    "city": "Mokhotlong",
+    "lat": -29.2885,
+    "lng": 29.0656,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Mokhotlong"
+  },
+  {
+    "city": "Thaba-Tseka",
+    "lat": -29.5333,
+    "lng": 28.6,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Thaba-Tseka"
+  },
+  {
+    "city": "Qacha’s Nek",
+    "lat": -30.1167,
+    "lng": 28.6833,
+    "country": "Lesotho",
+    "iso2": "LS",
+    "name": "Qacha’s Nek"
+  }
+]

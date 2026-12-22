@@ -1,0 +1,9282 @@
+[
+  {
+    "city": "Paris",
+    "lat": 48.8567,
+    "lng": 2.3522,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bordeaux",
+    "lat": 44.84,
+    "lng": -0.58,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Marseille",
+    "lat": 43.2964,
+    "lng": 5.37,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Lyon",
+    "lat": 45.76,
+    "lng": 4.84,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Toulouse",
+    "lat": 43.6045,
+    "lng": 1.444,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Nice",
+    "lat": 43.7034,
+    "lng": 7.2663,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Nantes",
+    "lat": 47.2181,
+    "lng": -1.5528,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Montpellier",
+    "lat": 43.6119,
+    "lng": 3.8772,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Strasbourg",
+    "lat": 48.5833,
+    "lng": 7.7458,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Lille",
+    "lat": 50.6278,
+    "lng": 3.0583,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Rennes",
+    "lat": 48.1147,
+    "lng": -1.6794,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Toulon",
+    "lat": 43.1258,
+    "lng": 5.9306,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Reims",
+    "lat": 49.2628,
+    "lng": 4.0347,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Saint-Étienne",
+    "lat": 45.4347,
+    "lng": 4.3903,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Le Havre",
+    "lat": 49.49,
+    "lng": 0.1,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Villeurbanne",
+    "lat": 45.7667,
+    "lng": 4.8803,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Dijon",
+    "lat": 47.3167,
+    "lng": 5.0167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Angers",
+    "lat": 47.4736,
+    "lng": -0.5542,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Grenoble",
+    "lat": 45.1715,
+    "lng": 5.7224,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Nîmes",
+    "lat": 43.8383,
+    "lng": 4.3597,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Aix-en-Provence",
+    "lat": 43.5263,
+    "lng": 5.4454,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Clermont-Ferrand",
+    "lat": 45.7831,
+    "lng": 3.0824,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Le Mans",
+    "lat": 48.0077,
+    "lng": 0.1984,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Brest",
+    "lat": 48.39,
+    "lng": -4.49,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Tours",
+    "lat": 47.3936,
+    "lng": 0.6892,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Amiens",
+    "lat": 49.892,
+    "lng": 2.299,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Annecy",
+    "lat": 45.916,
+    "lng": 6.133,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Limoges",
+    "lat": 45.8353,
+    "lng": 1.2625,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Metz",
+    "lat": 49.1203,
+    "lng": 6.1778,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Perpignan",
+    "lat": 42.6986,
+    "lng": 2.8956,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Boulogne-Billancourt",
+    "lat": 48.8352,
+    "lng": 2.2409,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Besançon",
+    "lat": 47.24,
+    "lng": 6.02,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Orléans",
+    "lat": 47.9025,
+    "lng": 1.909,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Rouen",
+    "lat": 49.4428,
+    "lng": 1.0886,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Saint-Denis",
+    "lat": 48.9356,
+    "lng": 2.3539,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Montreuil",
+    "lat": 48.8611,
+    "lng": 2.4436,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Caen",
+    "lat": 49.1814,
+    "lng": -0.3636,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Argenteuil",
+    "lat": 48.9478,
+    "lng": 2.2489,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Mulhouse",
+    "lat": 47.75,
+    "lng": 7.34,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Nancy",
+    "lat": 48.6936,
+    "lng": 6.1846,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Roubaix",
+    "lat": 50.6901,
+    "lng": 3.1817,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Tourcoing",
+    "lat": 50.7239,
+    "lng": 3.1612,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Nanterre",
+    "lat": 48.8988,
+    "lng": 2.1969,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vitry-sur-Seine",
+    "lat": 48.7875,
+    "lng": 2.3928,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Créteil",
+    "lat": 48.7911,
+    "lng": 2.4628,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Avignon",
+    "lat": 43.95,
+    "lng": 4.8075,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Colombes",
+    "lat": 48.9236,
+    "lng": 2.2522,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Aubervilliers",
+    "lat": 48.9131,
+    "lng": 2.3831,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Poitiers",
+    "lat": 46.58,
+    "lng": 0.34,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Dunkerque",
+    "lat": 51.0383,
+    "lng": 2.3775,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Aulnay-sous-Bois",
+    "lat": 48.9386,
+    "lng": 2.4906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Versailles",
+    "lat": 48.805,
+    "lng": 2.135,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Courbevoic",
+    "lat": 48.8978,
+    "lng": 2.2531,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Rueil-Malmaison",
+    "lat": 48.876,
+    "lng": 2.181,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Béziers",
+    "lat": 43.3476,
+    "lng": 3.219,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "La Rochelle",
+    "lat": 46.16,
+    "lng": -1.15,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Pau",
+    "lat": 43.3,
+    "lng": -0.37,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Champigny-sur-Marne",
+    "lat": 48.8172,
+    "lng": 2.5156,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Mérignac",
+    "lat": 44.8386,
+    "lng": -0.6436,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Antibes",
+    "lat": 43.5808,
+    "lng": 7.1239,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Maur-des-Fossés",
+    "lat": 48.7994,
+    "lng": 2.4997,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Ajaccio",
+    "lat": 41.9267,
+    "lng": 8.7369,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Corsica"
+  },
+  {
+    "city": "Cannes",
+    "lat": 43.5513,
+    "lng": 7.0128,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Nazaire",
+    "lat": 47.2736,
+    "lng": -2.2139,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Noisy-le-Grand",
+    "lat": 48.8478,
+    "lng": 2.5528,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Drancy",
+    "lat": 48.93,
+    "lng": 2.45,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cergy",
+    "lat": 49.0361,
+    "lng": 2.0631,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Levallois-Perret",
+    "lat": 48.895,
+    "lng": 2.2872,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Issy-les-Moulineaux",
+    "lat": 48.8239,
+    "lng": 2.27,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Calais",
+    "lat": 50.9481,
+    "lng": 1.8564,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Colmar",
+    "lat": 48.0817,
+    "lng": 7.3556,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Pessac",
+    "lat": 44.8067,
+    "lng": -0.6311,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Vénissieux",
+    "lat": 45.6978,
+    "lng": 4.8867,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Clichy",
+    "lat": 48.9044,
+    "lng": 2.3064,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Quimper",
+    "lat": 47.9967,
+    "lng": -4.0964,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Ivry-sur-Seine",
+    "lat": 48.8078,
+    "lng": 2.3747,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Valence",
+    "lat": 44.9333,
+    "lng": 4.8917,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Bourges",
+    "lat": 47.0844,
+    "lng": 2.3964,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Antony",
+    "lat": 48.7539,
+    "lng": 2.2975,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "La Seyne-sur-Mer",
+    "lat": 43.1,
+    "lng": 5.883,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Montauban",
+    "lat": 44.0181,
+    "lng": 1.3558,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Troyes",
+    "lat": 48.2997,
+    "lng": 4.0792,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Pantin",
+    "lat": 48.8966,
+    "lng": 2.4017,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Chambéry",
+    "lat": 45.57,
+    "lng": 5.9118,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Niort",
+    "lat": 46.3258,
+    "lng": -0.4606,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Juan-les-Pins",
+    "lat": 43.5711,
+    "lng": 7.1094,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Le Blanc-Mesnil",
+    "lat": 48.9387,
+    "lng": 2.4614,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Neuilly-sur-Seine",
+    "lat": 48.8881,
+    "lng": 2.2686,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sarcelles",
+    "lat": 48.9956,
+    "lng": 2.3808,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Fréjus",
+    "lat": 43.433,
+    "lng": 6.737,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Lorient",
+    "lat": 47.75,
+    "lng": -3.36,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Villejuif",
+    "lat": 48.7919,
+    "lng": 2.3636,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bellevue",
+    "lat": 48.871,
+    "lng": 2.385,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Maisons-Alfort",
+    "lat": 48.8058,
+    "lng": 2.4378,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Clamart",
+    "lat": 48.8014,
+    "lng": 2.2628,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Narbonne",
+    "lat": 43.1836,
+    "lng": 3.0042,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Meaux",
+    "lat": 48.9603,
+    "lng": 2.8883,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Beauvais",
+    "lat": 49.4303,
+    "lng": 2.0952,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Hyères",
+    "lat": 43.1199,
+    "lng": 6.1316,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Bobigny",
+    "lat": 48.9106,
+    "lng": 2.4397,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vannes",
+    "lat": 47.6559,
+    "lng": -2.7603,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "La Roche-sur-Yon",
+    "lat": 46.6705,
+    "lng": -1.426,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Chelles",
+    "lat": 48.8833,
+    "lng": 2.6,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cholet",
+    "lat": 47.06,
+    "lng": -0.8783,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Corbeil-Essonnes",
+    "lat": 48.6139,
+    "lng": 2.482,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Évry",
+    "lat": 48.6238,
+    "lng": 2.4296,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Épinay-sur-Seine",
+    "lat": 48.9553,
+    "lng": 2.3092,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bayonne",
+    "lat": 43.49,
+    "lng": -1.48,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Saint-Ouen",
+    "lat": 48.9123,
+    "lng": 2.3342,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Quentin",
+    "lat": 49.8486,
+    "lng": 3.2864,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Cagnes-sur-Mer",
+    "lat": 43.6644,
+    "lng": 7.1489,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Fontenay-sous-Bois",
+    "lat": 48.8517,
+    "lng": 2.4772,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vaulx-en-Velin",
+    "lat": 45.7768,
+    "lng": 4.9186,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Sevran",
+    "lat": 48.9333,
+    "lng": 2.5333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sartrouville",
+    "lat": 48.9372,
+    "lng": 2.1644,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Arles",
+    "lat": 43.6767,
+    "lng": 4.6278,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Bondy",
+    "lat": 48.9022,
+    "lng": 2.4828,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Gennevilliers",
+    "lat": 48.9256,
+    "lng": 2.2944,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Albi",
+    "lat": 43.9289,
+    "lng": 2.1464,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Massy",
+    "lat": 48.7309,
+    "lng": 2.2713,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Herblain",
+    "lat": 47.2122,
+    "lng": -1.6497,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Laval",
+    "lat": 48.0733,
+    "lng": -0.7689,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Saint-Priest",
+    "lat": 45.6972,
+    "lng": 4.9447,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Suresnes",
+    "lat": 48.87,
+    "lng": 2.22,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Martigues",
+    "lat": 43.4053,
+    "lng": 5.0475,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Grasse",
+    "lat": 43.6667,
+    "lng": 6.9167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Vincennes",
+    "lat": 48.8478,
+    "lng": 2.4392,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Évreux",
+    "lat": 49.02,
+    "lng": 1.15,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Aubagne",
+    "lat": 43.2908,
+    "lng": 5.5708,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Bastia",
+    "lat": 42.7008,
+    "lng": 9.4503,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Corsica"
+  },
+  {
+    "city": "Saint-Malo",
+    "lat": 48.6494,
+    "lng": -2.0261,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Blois",
+    "lat": 47.5939,
+    "lng": 1.3281,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "La Courneuve",
+    "lat": 48.9322,
+    "lng": 2.3967,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Brive-la-Gaillarde",
+    "lat": 45.1583,
+    "lng": 1.5321,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Meudon",
+    "lat": 48.8123,
+    "lng": 2.2382,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Livry-Gargan",
+    "lat": 48.9192,
+    "lng": 2.5361,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Carcassonne",
+    "lat": 43.21,
+    "lng": 2.35,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Montrouge",
+    "lat": 48.8172,
+    "lng": 2.3219,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Choisy-le-Roi",
+    "lat": 48.763,
+    "lng": 2.409,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Rosny-sous-Bois",
+    "lat": 48.8667,
+    "lng": 2.4833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Noisy-le-Sec",
+    "lat": 48.8894,
+    "lng": 2.4503,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Talence",
+    "lat": 44.8,
+    "lng": -0.584,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Belfort",
+    "lat": 47.64,
+    "lng": 6.85,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Alfortville",
+    "lat": 48.805,
+    "lng": 2.4239,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sète",
+    "lat": 43.4053,
+    "lng": 3.6975,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Alès",
+    "lat": 44.1281,
+    "lng": 4.0817,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Saint-Brieuc",
+    "lat": 48.5136,
+    "lng": -2.7653,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Chalon-sur-Saône",
+    "lat": 46.7806,
+    "lng": 4.8528,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Salon-de-Provence",
+    "lat": 43.6406,
+    "lng": 5.0972,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Tarbes",
+    "lat": 43.23,
+    "lng": 0.07,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Mantes-la-Jolie",
+    "lat": 48.9908,
+    "lng": 1.7172,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Puteaux",
+    "lat": 48.885,
+    "lng": 2.2389,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Istres",
+    "lat": 43.5151,
+    "lng": 4.9895,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Melun",
+    "lat": 48.5406,
+    "lng": 2.66,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bagneux",
+    "lat": 48.7983,
+    "lng": 2.3137,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Caluire-et-Cuire",
+    "lat": 45.7953,
+    "lng": 4.8472,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Rezé",
+    "lat": 47.1917,
+    "lng": -1.5694,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Châlons-en-Champagne",
+    "lat": 48.9575,
+    "lng": 4.365,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Châteauroux",
+    "lat": 46.8103,
+    "lng": 1.6911,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Valenciennes",
+    "lat": 50.3581,
+    "lng": 3.5233,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Bron",
+    "lat": 45.7394,
+    "lng": 4.9139,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Thionville",
+    "lat": 49.3589,
+    "lng": 6.1692,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Castres",
+    "lat": 43.6,
+    "lng": 2.25,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Arras",
+    "lat": 50.292,
+    "lng": 2.78,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Garges-lès-Gonesse",
+    "lat": 48.9728,
+    "lng": 2.4008,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Anglet",
+    "lat": 43.485,
+    "lng": -1.5183,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Villenave-d’Ornon",
+    "lat": 44.7806,
+    "lng": -0.5658,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Bourg-en-Bresse",
+    "lat": 46.2056,
+    "lng": 5.2289,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Bagnolet",
+    "lat": 48.8692,
+    "lng": 2.4181,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Angoulême",
+    "lat": 45.65,
+    "lng": 0.16,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Boulogne-sur-Mer",
+    "lat": 50.7264,
+    "lng": 1.6147,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Colomiers",
+    "lat": 43.6139,
+    "lng": 1.3367,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Wattrelos",
+    "lat": 50.7,
+    "lng": 3.217,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Compiègne",
+    "lat": 49.4149,
+    "lng": 2.8231,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Germain-en-Laye",
+    "lat": 48.8989,
+    "lng": 2.0938,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Poissy",
+    "lat": 48.9294,
+    "lng": 2.0456,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Gagny",
+    "lat": 48.8833,
+    "lng": 2.5333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Draguignan",
+    "lat": 43.5403,
+    "lng": 6.4667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Gap",
+    "lat": 44.5594,
+    "lng": 6.0786,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Stains",
+    "lat": 48.95,
+    "lng": 2.3833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Montélimar",
+    "lat": 44.5581,
+    "lng": 4.7508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Le Cannet",
+    "lat": 43.5769,
+    "lng": 7.0194,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Marcq-en-Baroeul",
+    "lat": 50.6711,
+    "lng": 3.0972,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Douai",
+    "lat": 50.3714,
+    "lng": 3.08,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Villepinte",
+    "lat": 48.955,
+    "lng": 2.541,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Neuilly-sur-Marne",
+    "lat": 48.8537,
+    "lng": 2.549,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Joué-lés-Tours",
+    "lat": 47.3514,
+    "lng": 0.6625,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Franconville",
+    "lat": 48.9889,
+    "lng": 2.2314,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Martin-d’Hères",
+    "lat": 45.1672,
+    "lng": 5.7653,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Chartres",
+    "lat": 48.456,
+    "lng": 1.484,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Savigny-sur-Orge",
+    "lat": 48.6797,
+    "lng": 2.3457,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Thonon-les-Bains",
+    "lat": 46.3627,
+    "lng": 6.475,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "La Ciotat",
+    "lat": 43.1769,
+    "lng": 5.6086,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Annemasse",
+    "lat": 46.1958,
+    "lng": 6.2364,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Six-Fours-les-Plages",
+    "lat": 43.1009,
+    "lng": 5.82,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Échirolles",
+    "lat": 45.1436,
+    "lng": 5.7183,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Raphaël",
+    "lat": 43.4252,
+    "lng": 6.7684,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Vitrolles",
+    "lat": 43.46,
+    "lng": 5.2486,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Creil",
+    "lat": 49.2583,
+    "lng": 2.4833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Athis-Mons",
+    "lat": 48.7074,
+    "lng": 2.3889,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Meyzieu",
+    "lat": 45.7667,
+    "lng": 5.0036,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Conflans-Sainte-Honorine",
+    "lat": 48.9992,
+    "lng": 2.0983,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Châtillon",
+    "lat": 48.8,
+    "lng": 2.29,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Villefranche-sur-Saône",
+    "lat": 45.9833,
+    "lng": 4.7167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Villeneuve-Saint-Georges",
+    "lat": 48.7325,
+    "lng": 2.4497,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Haguenau",
+    "lat": 48.82,
+    "lng": 7.79,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Palaiseau",
+    "lat": 48.7145,
+    "lng": 2.2457,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sainte-Geneviève-des-Bois",
+    "lat": 48.6369,
+    "lng": 2.3403,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Chamond",
+    "lat": 45.4775,
+    "lng": 4.5153,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Châtenay-Malabry",
+    "lat": 48.7653,
+    "lng": 2.2781,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Roanne",
+    "lat": 46.0367,
+    "lng": 4.0689,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Romainville",
+    "lat": 48.884,
+    "lng": 2.435,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Auxerre",
+    "lat": 47.7986,
+    "lng": 3.5672,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Mâcon",
+    "lat": 46.3063,
+    "lng": 4.8313,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Le Perreux-Sur-Marne",
+    "lat": 48.8422,
+    "lng": 2.5036,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Schiltigheim",
+    "lat": 48.6078,
+    "lng": 7.75,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Bezons",
+    "lat": 48.9261,
+    "lng": 2.2178,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Trappes",
+    "lat": 48.7775,
+    "lng": 2.0025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Les Mureaux",
+    "lat": 48.9875,
+    "lng": 1.9172,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Pierrefitte-sur-Seine",
+    "lat": 48.9656,
+    "lng": 2.3614,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Houilles",
+    "lat": 48.9261,
+    "lng": 2.1892,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Montluçon",
+    "lat": 46.3408,
+    "lng": 2.6033,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Nevers",
+    "lat": 46.9933,
+    "lng": 3.1572,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Marignane",
+    "lat": 43.416,
+    "lng": 5.2145,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Romans-sur-Isère",
+    "lat": 45.0464,
+    "lng": 5.0517,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Nogent-sur-Marne",
+    "lat": 48.8375,
+    "lng": 2.4833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Médard-en-Jalles",
+    "lat": 44.8964,
+    "lng": -0.7164,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Lens",
+    "lat": 50.4322,
+    "lng": 2.8333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Villiers-sur-Marne",
+    "lat": 48.8275,
+    "lng": 2.5447,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Épinal",
+    "lat": 48.1744,
+    "lng": 6.4512,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Agen",
+    "lat": 44.2049,
+    "lng": 0.6212,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Aix-les-Bains",
+    "lat": 45.6885,
+    "lng": 5.9153,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Montigny-le-Bretonneux",
+    "lat": 48.7711,
+    "lng": 2.0333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Thiais",
+    "lat": 48.765,
+    "lng": 2.3923,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Plaisir",
+    "lat": 48.8183,
+    "lng": 1.9472,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Laurent-du-Var",
+    "lat": 43.668,
+    "lng": 7.188,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Pontoise",
+    "lat": 49.0516,
+    "lng": 2.1017,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cambrai",
+    "lat": 50.1767,
+    "lng": 3.2356,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Vienne",
+    "lat": 45.5242,
+    "lng": 4.8781,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Rillieux-la-Pape",
+    "lat": 45.8214,
+    "lng": 4.8983,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Mont-de-Marsan",
+    "lat": 43.89,
+    "lng": -0.5,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "L’Haÿ-les-Roses",
+    "lat": 48.78,
+    "lng": 2.3374,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vigneux-sur-Seine",
+    "lat": 48.7001,
+    "lng": 2.417,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Dreux",
+    "lat": 48.7372,
+    "lng": 1.3664,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Viry-Châtillon",
+    "lat": 48.6713,
+    "lng": 2.375,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Châtellerault",
+    "lat": 46.8178,
+    "lng": 0.5461,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Bègles",
+    "lat": 44.8086,
+    "lng": -0.5478,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Goussainville",
+    "lat": 49.0325,
+    "lng": 2.4747,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Carpentras",
+    "lat": 44.0558,
+    "lng": 5.0489,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Savigny-le-Temple",
+    "lat": 48.5841,
+    "lng": 2.5832,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cachan",
+    "lat": 48.7919,
+    "lng": 2.3319,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Menton",
+    "lat": 43.775,
+    "lng": 7.5,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Ris-Orangis",
+    "lat": 48.6537,
+    "lng": 2.4161,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Malakoff",
+    "lat": 48.8169,
+    "lng": 2.2944,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Liévin",
+    "lat": 50.4228,
+    "lng": 2.7786,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Chatou",
+    "lat": 48.8897,
+    "lng": 2.1573,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Villemomble",
+    "lat": 48.8833,
+    "lng": 2.5,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Décines-Charpieu",
+    "lat": 45.7694,
+    "lng": 4.9594,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Périgueux",
+    "lat": 45.1929,
+    "lng": 0.7217,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Saint-Cloud",
+    "lat": 48.84,
+    "lng": 2.22,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "La Garenne-Colombes",
+    "lat": 48.9056,
+    "lng": 2.2445,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Draveil",
+    "lat": 48.6852,
+    "lng": 2.408,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bourgoin-Jallieu",
+    "lat": 45.5861,
+    "lng": 5.2736,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Guyancourt",
+    "lat": 48.7714,
+    "lng": 2.0739,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Tournefeuille",
+    "lat": 43.5853,
+    "lng": 1.3442,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Vandœuvre-lès-Nancy",
+    "lat": 48.6567,
+    "lng": 6.1683,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Agde",
+    "lat": 43.3108,
+    "lng": 3.4758,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Clichy-sous-Bois",
+    "lat": 48.9102,
+    "lng": 2.5532,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bois-Colombes",
+    "lat": 48.9175,
+    "lng": 2.2683,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Orange",
+    "lat": 44.1383,
+    "lng": 4.8097,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Fresnes",
+    "lat": 48.755,
+    "lng": 2.3221,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Villiers-le-Bel",
+    "lat": 49.0094,
+    "lng": 2.3911,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Ermont",
+    "lat": 48.9922,
+    "lng": 2.2603,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sotteville-lès-Rouen",
+    "lat": 49.4092,
+    "lng": 1.09,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Le Plessis-Robinson",
+    "lat": 48.7811,
+    "lng": 2.2633,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Maubeuge",
+    "lat": 50.2775,
+    "lng": 3.9734,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Charenton-le-Pont",
+    "lat": 48.8265,
+    "lng": 2.405,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Soissons",
+    "lat": 49.3817,
+    "lng": 3.3236,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Étienne-du-Rouvray",
+    "lat": 49.3786,
+    "lng": 1.105,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Dieppe",
+    "lat": 49.925,
+    "lng": 1.075,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Vallauris",
+    "lat": 43.5805,
+    "lng": 7.0538,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Vanves",
+    "lat": 48.8208,
+    "lng": 2.2897,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Sébastien-sur-Loire",
+    "lat": 47.2081,
+    "lng": -1.5014,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Yerres",
+    "lat": 48.7171,
+    "lng": 2.4881,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Orvault",
+    "lat": 47.2717,
+    "lng": -1.6225,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Montfermeil",
+    "lat": 48.9,
+    "lng": 2.5667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Lomme",
+    "lat": 50.6358,
+    "lng": 3.0142,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Limeil-Brévannes",
+    "lat": 48.7464,
+    "lng": 2.4883,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Le Chesnay",
+    "lat": 48.8211,
+    "lng": 2.1311,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sucy-en-Brie",
+    "lat": 48.7697,
+    "lng": 2.5228,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Illkirch-Graffenstaden",
+    "lat": 48.53,
+    "lng": 7.72,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Blagnac",
+    "lat": 43.6364,
+    "lng": 1.3906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Sens",
+    "lat": 48.1975,
+    "lng": 3.2877,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Rambouillet",
+    "lat": 48.6444,
+    "lng": 1.8308,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "La Teste-de-Buch",
+    "lat": 44.62,
+    "lng": -1.1457,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Lambersart",
+    "lat": 50.65,
+    "lng": 3.025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Cormeilles-en-Parisis",
+    "lat": 48.9739,
+    "lng": 2.2014,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Taverny",
+    "lat": 49.0264,
+    "lng": 2.2275,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Oullins",
+    "lat": 45.715,
+    "lng": 4.8083,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Gonesse",
+    "lat": 48.9875,
+    "lng": 2.4494,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bergerac",
+    "lat": 44.85,
+    "lng": 0.48,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Villeparisis",
+    "lat": 48.9503,
+    "lng": 2.6025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cenon",
+    "lat": 44.8578,
+    "lng": -0.5317,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Sannois",
+    "lat": 48.9722,
+    "lng": 2.2578,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Champs-Sur-Marne",
+    "lat": 48.8529,
+    "lng": 2.6027,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Brétigny-sur-Orge",
+    "lat": 48.6114,
+    "lng": 2.3059,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Étampes",
+    "lat": 48.4343,
+    "lng": 2.1615,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Grigny",
+    "lat": 48.6562,
+    "lng": 2.3849,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Lunel",
+    "lat": 43.6778,
+    "lng": 4.1361,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Élancourt",
+    "lat": 48.7847,
+    "lng": 1.9589,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bussy-Saint-Georges",
+    "lat": 48.8422,
+    "lng": 2.6983,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "La Garde",
+    "lat": 43.1256,
+    "lng": 6.0108,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Aurillac",
+    "lat": 44.9261,
+    "lng": 2.4406,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Gradignan",
+    "lat": 44.7725,
+    "lng": -0.6156,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Armentières",
+    "lat": 50.6881,
+    "lng": 2.8811,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saumur",
+    "lat": 47.26,
+    "lng": -0.0769,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Vertou",
+    "lat": 47.1689,
+    "lng": -1.4697,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Le Grand-Quevilly",
+    "lat": 49.4072,
+    "lng": 1.0531,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Eaubonne",
+    "lat": 48.9922,
+    "lng": 2.2806,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Miramas",
+    "lat": 43.5822,
+    "lng": 5.0019,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Cavaillon",
+    "lat": 43.8375,
+    "lng": 5.0381,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Biarritz",
+    "lat": 43.48,
+    "lng": -1.56,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Brunoy",
+    "lat": 48.6979,
+    "lng": 2.5044,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Hénin-Beaumont",
+    "lat": 50.4217,
+    "lng": 2.9508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Vichy",
+    "lat": 46.1278,
+    "lng": 3.4267,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Alençon",
+    "lat": 48.4306,
+    "lng": 0.0931,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Muret",
+    "lat": 43.4611,
+    "lng": 1.3267,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Saint-Ouen-l’Aumône",
+    "lat": 49.0447,
+    "lng": 2.1111,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Villeneuve-la-Garenne",
+    "lat": 48.9372,
+    "lng": 2.3278,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Montbéliard",
+    "lat": 47.51,
+    "lng": 6.8,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Castelnau-le-Lez",
+    "lat": 43.6369,
+    "lng": 3.9019,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Cherbourg",
+    "lat": 49.63,
+    "lng": -1.62,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Béthune",
+    "lat": 50.5303,
+    "lng": 2.6408,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saintes",
+    "lat": 45.7464,
+    "lng": -0.6333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Vierzon",
+    "lat": 47.2225,
+    "lng": 2.0694,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Les Pavillons-sous-Bois",
+    "lat": 48.9,
+    "lng": 2.5,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vernon",
+    "lat": 49.09,
+    "lng": 1.49,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Libourne",
+    "lat": 44.92,
+    "lng": -0.24,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Charleville-Mézières",
+    "lat": 49.7719,
+    "lng": 4.7161,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Lormont",
+    "lat": 44.8792,
+    "lng": -0.5217,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Fontenay-aux-Roses",
+    "lat": 48.7893,
+    "lng": 2.2888,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Orly",
+    "lat": 48.7439,
+    "lng": 2.3928,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Eysines",
+    "lat": 44.8853,
+    "lng": -0.65,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Le Bouscat",
+    "lat": 44.8651,
+    "lng": -0.5996,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Rodez",
+    "lat": 44.3506,
+    "lng": 2.575,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Laon",
+    "lat": 49.5639,
+    "lng": 3.6244,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Montgeron",
+    "lat": 48.7039,
+    "lng": 2.4605,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Frontignan",
+    "lat": 43.4483,
+    "lng": 3.7561,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Dole",
+    "lat": 47.0931,
+    "lng": 5.4906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Le Kremlin-Bicêtre",
+    "lat": 48.81,
+    "lng": 2.3581,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "La Valette-du-Var",
+    "lat": 43.1383,
+    "lng": 5.9831,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Couëron",
+    "lat": 47.2156,
+    "lng": -1.7228,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Roissy-en-Brie",
+    "lat": 48.7906,
+    "lng": 2.6519,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Les Lilas",
+    "lat": 48.88,
+    "lng": 2.42,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Dammarie-lè-Lys",
+    "lat": 48.5177,
+    "lng": 2.6402,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Rochefort",
+    "lat": 45.9421,
+    "lng": -0.9588,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Lanester",
+    "lat": 47.7647,
+    "lng": -3.3422,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Olivet",
+    "lat": 47.8639,
+    "lng": 1.9006,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Loos",
+    "lat": 50.6128,
+    "lng": 3.0144,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Torcy",
+    "lat": 48.8502,
+    "lng": 2.6508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Deuil-la-Barre",
+    "lat": 48.9767,
+    "lng": 2.3272,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Challans",
+    "lat": 46.8467,
+    "lng": -1.8781,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Maisons-Laffitte",
+    "lat": 48.9469,
+    "lng": 2.1456,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Auch",
+    "lat": 43.6465,
+    "lng": 0.5855,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Tassin-la-Demi-Lune",
+    "lat": 45.764,
+    "lng": 4.78,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Dizier",
+    "lat": 48.6383,
+    "lng": 4.9497,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Manosque",
+    "lat": 43.8342,
+    "lng": 5.7839,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Sèvres",
+    "lat": 48.8239,
+    "lng": 2.2117,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Combs-la-Ville",
+    "lat": 48.67,
+    "lng": 2.56,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Gujan-Mestras",
+    "lat": 44.6364,
+    "lng": -1.0667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Gif-sur-Yvette",
+    "lat": 48.7018,
+    "lng": 2.1339,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Louis",
+    "lat": 47.59,
+    "lng": 7.57,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Vélizy-Villacoublay",
+    "lat": 48.7834,
+    "lng": 2.1834,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Hérouville-Saint-Clair",
+    "lat": 49.2044,
+    "lng": -0.3253,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Fontaine",
+    "lat": 45.1939,
+    "lng": 5.6856,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Les Pennes-Mirabeau",
+    "lat": 43.4106,
+    "lng": 5.3103,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Abbeville",
+    "lat": 50.1058,
+    "lng": 1.8358,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Montigny-lès-Cormeilles",
+    "lat": 48.9944,
+    "lng": 2.1958,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Oyonnax",
+    "lat": 46.2561,
+    "lng": 5.6556,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "La Madeleine",
+    "lat": 50.6558,
+    "lng": 3.071,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Jean-de-Braye",
+    "lat": 47.9128,
+    "lng": 1.9719,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Épernay",
+    "lat": 49.0403,
+    "lng": 3.96,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Villeneuve-sur-Lot",
+    "lat": 44.4081,
+    "lng": 0.705,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Le Petit-Quevilly",
+    "lat": 49.4311,
+    "lng": 1.0539,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Neuilly-Plaisance",
+    "lat": 48.8619,
+    "lng": 2.5064,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sainte-Foy-lès-Lyon",
+    "lat": 45.73,
+    "lng": 4.8,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Mantes-la-Ville",
+    "lat": 48.975,
+    "lng": 1.7117,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Montigny-lès-Metz",
+    "lat": 49.1006,
+    "lng": 6.1539,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Arcueil",
+    "lat": 48.8075,
+    "lng": 2.3361,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Millau",
+    "lat": 44.0986,
+    "lng": 3.0783,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Nogent-sur-Oise",
+    "lat": 49.2756,
+    "lng": 2.4683,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Montereau-faut-Yonne",
+    "lat": 48.3853,
+    "lng": 2.9508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Hazebrouck",
+    "lat": 50.725,
+    "lng": 2.5392,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Dax",
+    "lat": 43.71,
+    "lng": -1.05,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Montmorency",
+    "lat": 48.9906,
+    "lng": 2.3228,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Chantenay-sur-Loire",
+    "lat": 47.207,
+    "lng": -1.595,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Fleury-les-Aubrais",
+    "lat": 47.9312,
+    "lng": 1.921,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Achères",
+    "lat": 48.9602,
+    "lng": 2.0684,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Voiron",
+    "lat": 45.3642,
+    "lng": 5.5906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Seynod",
+    "lat": 45.8897,
+    "lng": 6.0967,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Michel-sur-Orge",
+    "lat": 48.6303,
+    "lng": 2.3025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Gardanne",
+    "lat": 43.4553,
+    "lng": 5.476,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Chaumont",
+    "lat": 48.1117,
+    "lng": 5.1389,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Allauch",
+    "lat": 43.3369,
+    "lng": 5.4828,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Annecy-le-Vieux",
+    "lat": 45.92,
+    "lng": 6.1428,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Mons-en-Baroeul",
+    "lat": 50.6369,
+    "lng": 3.1103,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Genis-Laval",
+    "lat": 45.696,
+    "lng": 4.793,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Gratien",
+    "lat": 48.9719,
+    "lng": 2.2828,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Mandé",
+    "lat": 48.8422,
+    "lng": 2.4186,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Mandelieu-la-Napoule",
+    "lat": 43.5464,
+    "lng": 6.9381,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Morsang-sur-Orge",
+    "lat": 48.6618,
+    "lng": 2.3461,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bourg-la-Reine",
+    "lat": 48.7796,
+    "lng": 2.3151,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Forbach",
+    "lat": 49.19,
+    "lng": 6.9,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Le Plessis-Trévise",
+    "lat": 48.8111,
+    "lng": 2.5717,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Ozoir-la-Ferrière",
+    "lat": 48.778,
+    "lng": 2.68,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Croix",
+    "lat": 50.6781,
+    "lng": 3.1508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Givors",
+    "lat": 45.5914,
+    "lng": 4.7694,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Villeneuve-le-Roi",
+    "lat": 48.7333,
+    "lng": 2.4167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Coudekerque-Branche",
+    "lat": 51.0253,
+    "lng": 2.3917,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Joinville-le-Pont",
+    "lat": 48.8214,
+    "lng": 2.4728,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sceaux",
+    "lat": 48.7786,
+    "lng": 2.2906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Halluin",
+    "lat": 50.7836,
+    "lng": 3.1256,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Lingolsheim",
+    "lat": 48.56,
+    "lng": 7.68,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Wasquehal",
+    "lat": 50.6694,
+    "lng": 3.1308,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Concarneau",
+    "lat": 47.8761,
+    "lng": -3.9178,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Denain",
+    "lat": 50.3294,
+    "lng": 3.3958,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Fougères",
+    "lat": 48.3525,
+    "lng": -1.1986,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Bouguenais",
+    "lat": 47.18,
+    "lng": -1.6236,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Le Creusot",
+    "lat": 46.8014,
+    "lng": 4.4411,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Carquefou",
+    "lat": 47.2975,
+    "lng": -1.4914,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Lannion",
+    "lat": 48.7333,
+    "lng": -3.4542,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "La Chapelle-sur-Erdre",
+    "lat": 47.2997,
+    "lng": -1.5517,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Saint-Pol-sur-Mer",
+    "lat": 51.0314,
+    "lng": 2.3439,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Plaisance-du-Touch",
+    "lat": 43.5667,
+    "lng": 1.2972,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Longjumeau",
+    "lat": 48.6943,
+    "lng": 2.2958,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Cyr-l’École",
+    "lat": 48.8008,
+    "lng": 2.0633,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "La Celle-Saint-Cloud",
+    "lat": 48.8411,
+    "lng": 2.1344,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Mitry-Mory",
+    "lat": 48.9833,
+    "lng": 2.6167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bruges",
+    "lat": 44.8836,
+    "lng": -0.6114,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Grande-Synthe",
+    "lat": 51.0139,
+    "lng": 2.3028,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Sarreguemines",
+    "lat": 49.11,
+    "lng": 7.07,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "L’Isle-sur-la-Sorgue",
+    "lat": 43.9199,
+    "lng": 5.0549,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Cugnaux",
+    "lat": 43.5386,
+    "lng": 1.3444,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Beaune",
+    "lat": 47.025,
+    "lng": 4.8397,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Chaville",
+    "lat": 48.8086,
+    "lng": 2.1886,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Mont-Saint-Aignan",
+    "lat": 49.463,
+    "lng": 1.0883,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Cournon-d’Auvergne",
+    "lat": 45.7422,
+    "lng": 3.1972,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Chilly-Mazarin",
+    "lat": 48.7025,
+    "lng": 2.3125,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Maurepas",
+    "lat": 48.76,
+    "lng": 1.95,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Carrières-sous-Poissy",
+    "lat": 48.9486,
+    "lng": 2.0394,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cahors",
+    "lat": 44.4483,
+    "lng": 1.4414,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Bourg-lès-Valence",
+    "lat": 44.9486,
+    "lng": 4.8961,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Bressuire",
+    "lat": 46.8408,
+    "lng": -0.4872,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Vence",
+    "lat": 43.7236,
+    "lng": 7.1142,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Chevilly-Larue",
+    "lat": 48.7663,
+    "lng": 2.3533,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Pertuis",
+    "lat": 43.695,
+    "lng": 5.5036,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Albertville",
+    "lat": 45.6767,
+    "lng": 6.3933,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Bruz",
+    "lat": 48.0256,
+    "lng": -1.7447,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Saint-Fons",
+    "lat": 45.709,
+    "lng": 4.853,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Lisieux",
+    "lat": 49.15,
+    "lng": 0.23,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Le Mée-sur-Seine",
+    "lat": 48.5333,
+    "lng": 2.6289,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Sélestat",
+    "lat": 48.2594,
+    "lng": 7.4542,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Mougins",
+    "lat": 43.6008,
+    "lng": 6.9956,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Ronchin",
+    "lat": 50.6053,
+    "lng": 3.0886,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "La Crau",
+    "lat": 43.1506,
+    "lng": 6.0747,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Lô",
+    "lat": 49.12,
+    "lng": -1.09,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Moulins",
+    "lat": 46.5653,
+    "lng": 3.3333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Dié-des-Vosges",
+    "lat": 48.28,
+    "lng": 6.95,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Royan",
+    "lat": 45.62,
+    "lng": -1.03,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Sorgues",
+    "lat": 44.0092,
+    "lng": 4.873,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Villefontaine",
+    "lat": 45.6142,
+    "lng": 5.1494,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Brie-Comte-Robert",
+    "lat": 48.6917,
+    "lng": 2.6083,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Le Puy-en-Velay",
+    "lat": 45.0444,
+    "lng": 3.8847,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Juvisy-sur-Orge",
+    "lat": 48.6889,
+    "lng": 2.3783,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vitré",
+    "lat": 48.1242,
+    "lng": -1.2081,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Gentilly",
+    "lat": 48.8133,
+    "lng": 2.3444,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Ploemeur",
+    "lat": 47.7372,
+    "lng": -3.4261,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Meylan",
+    "lat": 45.2092,
+    "lng": 5.78,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Éragny",
+    "lat": 49.0181,
+    "lng": 2.0922,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Riom",
+    "lat": 45.8944,
+    "lng": 3.1133,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Hem",
+    "lat": 50.6558,
+    "lng": 3.1886,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Moissy-Cramayel",
+    "lat": 48.6269,
+    "lng": 2.5931,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cognac",
+    "lat": 45.7,
+    "lng": -0.33,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Hellemmes-Lille",
+    "lat": 50.6167,
+    "lng": 3.1167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Pornic",
+    "lat": 47.1167,
+    "lng": -2.1,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Châteauneuf-les-Martigues",
+    "lat": 43.3838,
+    "lng": 5.165,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Louviers",
+    "lat": 49.22,
+    "lng": 1.17,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Bonneuil-sur-Marne",
+    "lat": 48.7742,
+    "lng": 2.4875,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cran-Gévrier",
+    "lat": 45.9097,
+    "lng": 6.1107,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Fâches-Thumesnil",
+    "lat": 50.5994,
+    "lng": 3.0744,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Chennevières-sur-Marne",
+    "lat": 48.7983,
+    "lng": 2.5339,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bischheim",
+    "lat": 48.6144,
+    "lng": 7.7528,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Rosendaël",
+    "lat": 51.0413,
+    "lng": 2.4037,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Bagnols-sur-Cèze",
+    "lat": 44.1623,
+    "lng": 4.6193,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Bry-sur-Marne",
+    "lat": 48.8411,
+    "lng": 2.5222,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cesson-Sévigné",
+    "lat": 48.1217,
+    "lng": -1.6025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Hendaye",
+    "lat": 43.36,
+    "lng": -1.77,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Soisy-sous-Montmorency",
+    "lat": 48.9886,
+    "lng": 2.3006,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Écully",
+    "lat": 45.7753,
+    "lng": 4.7783,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Le Pontet",
+    "lat": 43.965,
+    "lng": 4.8606,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Carvin",
+    "lat": 50.4939,
+    "lng": 2.9589,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Fécamp",
+    "lat": 49.76,
+    "lng": 0.38,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Floirac",
+    "lat": 44.8375,
+    "lng": -0.5247,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Sanary-sur-Mer",
+    "lat": 43.118,
+    "lng": 5.8014,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Égrève",
+    "lat": 45.2325,
+    "lng": 5.6836,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Pontarlier",
+    "lat": 46.9067,
+    "lng": 6.3556,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Lunéville",
+    "lat": 48.5894,
+    "lng": 6.5017,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Brignoles",
+    "lat": 43.4058,
+    "lng": 6.0615,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Garches",
+    "lat": 48.8461,
+    "lng": 2.1889,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Digne-les-Bains",
+    "lat": 44.0933,
+    "lng": 6.2364,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Maximin-la-Sainte-Baume",
+    "lat": 43.4532,
+    "lng": 5.8614,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Lattes",
+    "lat": 43.57,
+    "lng": 3.9094,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Chamalières",
+    "lat": 45.7744,
+    "lng": 3.0678,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Limay",
+    "lat": 48.9942,
+    "lng": 1.7367,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Avion",
+    "lat": 50.41,
+    "lng": 2.8336,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Yutz",
+    "lat": 49.3594,
+    "lng": 6.1892,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Osny",
+    "lat": 49.06,
+    "lng": 2.0633,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Balma",
+    "lat": 43.6111,
+    "lng": 1.4994,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Jouy-le-Moutier",
+    "lat": 49.0117,
+    "lng": 2.0397,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cluses",
+    "lat": 46.0611,
+    "lng": 6.5794,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Marmande",
+    "lat": 44.5,
+    "lng": 0.17,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Boissy-Saint-Léger",
+    "lat": 48.7511,
+    "lng": 2.5106,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Ambarès-et-Lagrave",
+    "lat": 44.9258,
+    "lng": -0.4853,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Annonay",
+    "lat": 45.2408,
+    "lng": 4.6714,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Firminy",
+    "lat": 45.3889,
+    "lng": 4.2878,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "L’Isle-d’Abeau",
+    "lat": 45.6233,
+    "lng": 5.2305,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Sallanches",
+    "lat": 45.9372,
+    "lng": 6.6328,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Octeville",
+    "lat": 49.6269,
+    "lng": -1.6431,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Montceau-les-Mines",
+    "lat": 46.6678,
+    "lng": 4.3697,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Viroflay",
+    "lat": 48.8,
+    "lng": 2.167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Lons-le-Saunier",
+    "lat": 46.6744,
+    "lng": 5.5539,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Les Clayes-sous-Bois",
+    "lat": 48.8167,
+    "lng": 1.9833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saran",
+    "lat": 47.9514,
+    "lng": 1.8747,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Blanquefort",
+    "lat": 44.9114,
+    "lng": -0.6364,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Saint-Cyr-sur-Loire",
+    "lat": 47.399,
+    "lng": 0.6673,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Cestas",
+    "lat": 44.7453,
+    "lng": -0.6811,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Le Pré-Saint-Gervais",
+    "lat": 48.8833,
+    "lng": 2.4,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Villeneuve-Loubet",
+    "lat": 43.6589,
+    "lng": 7.1222,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Sedan",
+    "lat": 49.7034,
+    "lng": 4.9388,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Guérande",
+    "lat": 47.32,
+    "lng": -2.42,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Châteaurenard",
+    "lat": 43.8833,
+    "lng": 4.8553,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Orsay",
+    "lat": 48.6993,
+    "lng": 2.1875,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Marly-le-Roi",
+    "lat": 48.8675,
+    "lng": 2.0947,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Escoublac",
+    "lat": 47.2867,
+    "lng": -2.3908,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Verdun",
+    "lat": 49.162,
+    "lng": 5.3876,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Saint-Jean-de-la-Ruelle",
+    "lat": 47.9139,
+    "lng": 1.8745,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Les Herbiers",
+    "lat": 46.87,
+    "lng": -1.01,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Pamiers",
+    "lat": 43.1175,
+    "lng": 1.6117,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Mauguio",
+    "lat": 43.6169,
+    "lng": 4.0083,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Landerneau",
+    "lat": 48.4517,
+    "lng": -4.2481,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Sainte-Luce-sur-Loire",
+    "lat": 47.2503,
+    "lng": -1.4856,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Bois-d’Arcy",
+    "lat": 48.8,
+    "lng": 2.03,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Port-de-Bouc",
+    "lat": 43.4058,
+    "lng": 4.9892,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Verneuil-sur-Seine",
+    "lat": 48.9806,
+    "lng": 1.9747,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Montbrison",
+    "lat": 45.6083,
+    "lng": 4.0658,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Rumilly",
+    "lat": 45.8758,
+    "lng": 5.9447,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Gaillac",
+    "lat": 43.9014,
+    "lng": 1.8992,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Vauréal",
+    "lat": 49.0353,
+    "lng": 2.0328,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Domont",
+    "lat": 49.0283,
+    "lng": 2.3275,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Mennecy",
+    "lat": 48.5661,
+    "lng": 2.4369,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Leu-la-Forêt",
+    "lat": 49.0175,
+    "lng": 2.2472,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Amand-les-Eaux",
+    "lat": 50.4486,
+    "lng": 3.4281,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Tourlaville",
+    "lat": 49.6417,
+    "lng": -1.5775,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Hayange",
+    "lat": 49.33,
+    "lng": 6.0628,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Noisiel",
+    "lat": 48.8547,
+    "lng": 2.6289,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Julien-en-Genevois",
+    "lat": 46.1436,
+    "lng": 6.0811,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Sin-le-Noble",
+    "lat": 50.363,
+    "lng": 3.113,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Petite-Synthe",
+    "lat": 51.0194,
+    "lng": 2.3467,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Le Pecq",
+    "lat": 48.8969,
+    "lng": 2.1069,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Hennebont",
+    "lat": 47.805,
+    "lng": -3.2775,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Fontainebleau",
+    "lat": 48.4097,
+    "lng": 2.7025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Elbeuf",
+    "lat": 49.29,
+    "lng": 1.01,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Wattignies",
+    "lat": 50.5856,
+    "lng": 3.0439,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Le Vésinet",
+    "lat": 48.8923,
+    "lng": 2.1331,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Pierre-des-Corps",
+    "lat": 47.3914,
+    "lng": 0.7289,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Coulommiers",
+    "lat": 48.8247,
+    "lng": 3.1068,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Beaucaire",
+    "lat": 43.8081,
+    "lng": 4.6442,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Fos-sur-Mer",
+    "lat": 43.4403,
+    "lng": 4.9486,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Montivilliers",
+    "lat": 49.5469,
+    "lng": 0.1889,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Francheville",
+    "lat": 45.7372,
+    "lng": 4.7642,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Lucé",
+    "lat": 48.4389,
+    "lng": 1.4658,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Trélazé",
+    "lat": 47.446,
+    "lng": -0.465,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Toul",
+    "lat": 48.675,
+    "lng": 5.8917,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Vendôme",
+    "lat": 47.7936,
+    "lng": 1.0664,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Ambérieu-en-Bugey",
+    "lat": 45.9631,
+    "lng": 5.3541,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Tarascon",
+    "lat": 43.8058,
+    "lng": 4.6603,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Longwy",
+    "lat": 49.52,
+    "lng": 5.7606,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Wittenheim",
+    "lat": 47.8081,
+    "lng": 7.3375,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Rive-de-Gier",
+    "lat": 45.5303,
+    "lng": 4.6178,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Rambert",
+    "lat": 45.5003,
+    "lng": 4.2406,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Biscarrosse",
+    "lat": 44.3942,
+    "lng": -1.1628,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Guipavas",
+    "lat": 48.4342,
+    "lng": -4.3994,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Bouc-Bel-Air",
+    "lat": 43.4553,
+    "lng": 5.415,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Vesoul",
+    "lat": 47.6231,
+    "lng": 6.1558,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Castanet-Tolosan",
+    "lat": 43.5164,
+    "lng": 1.4989,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Senlis",
+    "lat": 49.2081,
+    "lng": 2.5875,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Avrillé",
+    "lat": 47.5078,
+    "lng": -0.5878,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Morlaix",
+    "lat": 48.5783,
+    "lng": -3.8267,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Saint-Brice-sous-Forêt",
+    "lat": 48.9992,
+    "lng": 2.3578,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Ramonville-Saint-Agne",
+    "lat": 43.5434,
+    "lng": 1.4787,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Laxou",
+    "lat": 48.6864,
+    "lng": 6.1528,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Illzach",
+    "lat": 47.7831,
+    "lng": 7.3486,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "La Flèche",
+    "lat": 47.6959,
+    "lng": -0.0747,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Issoire",
+    "lat": 45.545,
+    "lng": 3.2497,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Avertin",
+    "lat": 47.3675,
+    "lng": 0.7278,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Château-Thierry",
+    "lat": 49.04,
+    "lng": 3.4,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Olonne-sur-Mer",
+    "lat": 46.5369,
+    "lng": -1.7717,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Le Bourget",
+    "lat": 48.9353,
+    "lng": 2.4256,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Roquebrune-sur-Argens",
+    "lat": 43.43,
+    "lng": 6.63,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Carrières-sur-Seine",
+    "lat": 48.9108,
+    "lng": 2.2889,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Dinan",
+    "lat": 48.4564,
+    "lng": -2.0489,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Saint-Servan-sur-Mer",
+    "lat": 48.6361,
+    "lng": -2.0147,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Villers-lès-Nancy",
+    "lat": 48.6731,
+    "lng": 6.1547,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Haubourdin",
+    "lat": 50.6097,
+    "lng": 2.9878,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Arnouville-lès-Gonesse",
+    "lat": 48.9878,
+    "lng": 2.4175,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Montévrain",
+    "lat": 48.875,
+    "lng": 2.7456,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Avold",
+    "lat": 49.1044,
+    "lng": 6.7067,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Montargis",
+    "lat": 47.9978,
+    "lng": 2.7333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Le Raincy",
+    "lat": 48.9,
+    "lng": 2.5167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Verrières-le-Buisson",
+    "lat": 48.7464,
+    "lng": 2.2674,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Fameck",
+    "lat": 49.3,
+    "lng": 6.11,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Romilly-sur-Seine",
+    "lat": 48.5167,
+    "lng": 3.7275,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Bailleul",
+    "lat": 50.7392,
+    "lng": 2.7333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Jean-de-Luz",
+    "lat": 43.39,
+    "lng": -1.66,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Lognes",
+    "lat": 48.836,
+    "lng": 2.6278,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Brevin-les-Pins",
+    "lat": 47.2486,
+    "lng": -2.1656,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Montmagny",
+    "lat": 48.9744,
+    "lng": 2.3467,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bar-le-Duc",
+    "lat": 48.7719,
+    "lng": 5.1603,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Montesson",
+    "lat": 48.9085,
+    "lng": 2.1496,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Genis-Pouilly",
+    "lat": 46.2437,
+    "lng": 6.025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Pontivy",
+    "lat": 48.0692,
+    "lng": -2.9614,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Les Sables-d’Olonne",
+    "lat": 46.4972,
+    "lng": -1.7833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Plérin",
+    "lat": 48.5353,
+    "lng": -2.7694,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Saint-Fargeau",
+    "lat": 48.5356,
+    "lng": 2.5241,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bois-Guillaume",
+    "lat": 49.4614,
+    "lng": 1.1092,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Valenton",
+    "lat": 48.745,
+    "lng": 2.4672,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Gilles",
+    "lat": 43.6786,
+    "lng": 4.4317,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Canteleu",
+    "lat": 49.4411,
+    "lng": 1.0261,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Auray",
+    "lat": 47.6686,
+    "lng": -2.9814,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Saint-Maurice",
+    "lat": 48.8156,
+    "lng": 2.4592,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Château-d’Olonne",
+    "lat": 46.505,
+    "lng": -1.7361,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Sainte-Maxime",
+    "lat": 43.309,
+    "lng": 6.635,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Woippy",
+    "lat": 49.1519,
+    "lng": 6.1522,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Pont-à-Mousson",
+    "lat": 48.9053,
+    "lng": 6.0547,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Saint-Omer",
+    "lat": 50.7461,
+    "lng": 2.2617,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Persan",
+    "lat": 49.1542,
+    "lng": 2.2719,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Castelsarrasin",
+    "lat": 44.0408,
+    "lng": 1.1078,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Ollioules",
+    "lat": 43.133,
+    "lng": 5.85,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Flers",
+    "lat": 48.7518,
+    "lng": -0.5605,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Chenôve",
+    "lat": 47.2917,
+    "lng": 5.0081,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Crépy-en-Valois",
+    "lat": 49.2358,
+    "lng": 2.89,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Orens-de-Gameville",
+    "lat": 43.5518,
+    "lng": 1.5338,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Hautmont",
+    "lat": 50.2486,
+    "lng": 3.9253,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Douarnenez",
+    "lat": 48.0928,
+    "lng": -4.3292,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Rixheim",
+    "lat": 47.7494,
+    "lng": 7.4053,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Saint-Paul-lès-Dax",
+    "lat": 43.7264,
+    "lng": -1.0517,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Lieusaint",
+    "lat": 48.6333,
+    "lng": 2.55,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Méru",
+    "lat": 49.2356,
+    "lng": 2.1339,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Billère",
+    "lat": 43.3031,
+    "lng": -0.3906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Caudry",
+    "lat": 50.1258,
+    "lng": 3.4125,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Audincourt",
+    "lat": 47.4836,
+    "lng": 6.8403,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Lys-lès-Lannoy",
+    "lat": 50.6722,
+    "lng": 3.2153,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Martin-de-Crau",
+    "lat": 43.6408,
+    "lng": 4.8133,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Thouars",
+    "lat": 46.9758,
+    "lng": -0.2142,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Montataire",
+    "lat": 49.2561,
+    "lng": 2.4392,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Berre-l’Étang",
+    "lat": 43.476,
+    "lng": 5.1686,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Pierrelatte",
+    "lat": 44.3783,
+    "lng": 4.6964,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Roncq",
+    "lat": 50.7544,
+    "lng": 3.1211,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Bollène",
+    "lat": 44.2811,
+    "lng": 4.7494,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Fleury-Mérogis",
+    "lat": 48.63,
+    "lng": 2.362,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Fontenay-le-Comte",
+    "lat": 46.466,
+    "lng": -0.8061,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Vaires-sur-Marne",
+    "lat": 48.8667,
+    "lng": 2.65,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Juvignac",
+    "lat": 43.6139,
+    "lng": 3.8106,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Morangis",
+    "lat": 48.7055,
+    "lng": 2.3326,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Carros",
+    "lat": 43.7933,
+    "lng": 7.1883,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Mions",
+    "lat": 45.6629,
+    "lng": 4.956,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Lons",
+    "lat": 43.3158,
+    "lng": -0.4094,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Andrésy",
+    "lat": 48.9817,
+    "lng": 2.0592,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Moissac",
+    "lat": 44.1056,
+    "lng": 1.0861,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Fontenay-le-Fleury",
+    "lat": 48.8144,
+    "lng": 2.0494,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Tulle",
+    "lat": 45.2678,
+    "lng": 1.7706,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Saint-Jacques-de-la-Lande",
+    "lat": 48.0656,
+    "lng": -1.7186,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Avon",
+    "lat": 48.4097,
+    "lng": 2.7161,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Argentan",
+    "lat": 48.75,
+    "lng": -0.02,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Ostwald",
+    "lat": 48.5425,
+    "lng": 7.7103,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Courcouronnes",
+    "lat": 48.6239,
+    "lng": 2.4294,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Gex",
+    "lat": 46.3333,
+    "lng": 6.0578,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Genas",
+    "lat": 45.7322,
+    "lng": 5.0028,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Plouzané",
+    "lat": 48.3831,
+    "lng": -4.6189,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Amilly",
+    "lat": 47.9742,
+    "lng": 2.7708,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Gien",
+    "lat": 47.6897,
+    "lng": 2.63,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Plougastel-Daoulas",
+    "lat": 48.3733,
+    "lng": -4.3694,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Anzin",
+    "lat": 50.3722,
+    "lng": 3.505,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Outreau",
+    "lat": 50.7044,
+    "lng": 1.5947,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Cusset",
+    "lat": 46.1353,
+    "lng": 3.4572,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Bonneville",
+    "lat": 46.0797,
+    "lng": 6.4014,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Jean-de-Védas",
+    "lat": 43.5772,
+    "lng": 3.8247,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Graulhet",
+    "lat": 43.7617,
+    "lng": 1.9892,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Lourdes",
+    "lat": 43.0942,
+    "lng": -0.0469,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Kingersheim",
+    "lat": 47.7922,
+    "lng": 7.3386,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Tergnier",
+    "lat": 49.6564,
+    "lng": 3.2883,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Mouvaux",
+    "lat": 50.7039,
+    "lng": 3.1414,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Monteux",
+    "lat": 44.0361,
+    "lng": 4.997,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Autun",
+    "lat": 46.9517,
+    "lng": 4.2994,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Amboise",
+    "lat": 47.4042,
+    "lng": 0.98,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Nemours",
+    "lat": 48.2674,
+    "lng": 2.697,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Fonsorbes",
+    "lat": 43.5369,
+    "lng": 1.2319,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Seclin",
+    "lat": 50.5489,
+    "lng": 3.0303,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Canet-en-Roussillon",
+    "lat": 42.7067,
+    "lng": 3.0078,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Auriol",
+    "lat": 43.3681,
+    "lng": 5.6361,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Berck-sur-Mer",
+    "lat": 50.4089,
+    "lng": 1.5933,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Châlette-sur-Loing",
+    "lat": 48.0125,
+    "lng": 2.7364,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Villeneuve-lès-Avignon",
+    "lat": 43.9672,
+    "lng": 4.7967,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Saint-Hilaire-de-Riez",
+    "lat": 46.7219,
+    "lng": -1.9442,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Saint-André",
+    "lat": 50.6608,
+    "lng": 3.045,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Tarnos",
+    "lat": 43.5411,
+    "lng": -1.46,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Châteaudun",
+    "lat": 48.0717,
+    "lng": 1.3387,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Les Ponts-de-Cé",
+    "lat": 47.4253,
+    "lng": -0.5242,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Mayenne",
+    "lat": 48.312,
+    "lng": -0.6183,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Cuers",
+    "lat": 43.2383,
+    "lng": 6.0717,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Guéret",
+    "lat": 46.1714,
+    "lng": 1.8692,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Noyon",
+    "lat": 49.5817,
+    "lng": 2.9997,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Granville",
+    "lat": 48.8374,
+    "lng": -1.5939,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Saint-André-de-Cubzac",
+    "lat": 44.9956,
+    "lng": -0.4447,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Betton",
+    "lat": 48.1833,
+    "lng": -1.6428,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Bayeux",
+    "lat": 49.2794,
+    "lng": -0.7028,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Vidauban",
+    "lat": 43.4262,
+    "lng": 6.4325,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Mèze",
+    "lat": 43.4278,
+    "lng": 3.6058,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Saint-André-les-Vergers",
+    "lat": 48.2806,
+    "lng": 4.0547,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Yzeure",
+    "lat": 46.5669,
+    "lng": 3.3553,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Comines",
+    "lat": 50.7616,
+    "lng": 3.0086,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Andernos-les-Bains",
+    "lat": 44.7433,
+    "lng": -1.0892,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "La Chapelle-Saint-Luc",
+    "lat": 48.3125,
+    "lng": 4.0453,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Lamballe",
+    "lat": 48.4694,
+    "lng": -2.5167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Aubergenville",
+    "lat": 48.959,
+    "lng": 1.855,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Pornichet",
+    "lat": 47.2775,
+    "lng": -2.3389,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Vernouillet",
+    "lat": 48.7217,
+    "lng": 1.3614,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Aubenas",
+    "lat": 44.6206,
+    "lng": 4.3911,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Quimperlé",
+    "lat": 47.8736,
+    "lng": -3.5486,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Beausoleil",
+    "lat": 43.7425,
+    "lng": 7.4244,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Pont-du-Château",
+    "lat": 45.7992,
+    "lng": 3.2492,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "L’Union",
+    "lat": 43.6575,
+    "lng": 1.4853,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Gisors",
+    "lat": 49.2811,
+    "lng": 1.7772,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Valbonne",
+    "lat": 43.6424,
+    "lng": 7.0095,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Creutzwald",
+    "lat": 49.2,
+    "lng": 6.6833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Triel-sur-Seine",
+    "lat": 48.9817,
+    "lng": 2.0069,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Claye-Souilly",
+    "lat": 48.95,
+    "lng": 2.7,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Pont-Sainte-Maxence",
+    "lat": 49.3019,
+    "lng": 2.6044,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Rognac",
+    "lat": 43.4886,
+    "lng": 5.2331,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Brignais",
+    "lat": 45.6747,
+    "lng": 4.755,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Mende",
+    "lat": 44.5194,
+    "lng": 3.5014,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Le Chambon-Feugerolles",
+    "lat": 45.3969,
+    "lng": 4.3258,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Obernai",
+    "lat": 48.46,
+    "lng": 7.48,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "L’Isle-Adam",
+    "lat": 49.1119,
+    "lng": 2.2236,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Oissel",
+    "lat": 49.3425,
+    "lng": 1.0922,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Sarrebourg",
+    "lat": 48.74,
+    "lng": 7.05,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Harnes",
+    "lat": 50.4458,
+    "lng": 2.9067,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Guidel",
+    "lat": 47.7914,
+    "lng": -3.4872,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Châteaubriant",
+    "lat": 47.7178,
+    "lng": -1.375,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Barentin",
+    "lat": 49.55,
+    "lng": 0.95,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Louvres",
+    "lat": 49.0447,
+    "lng": 2.5056,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Castelnaudary",
+    "lat": 43.3192,
+    "lng": 1.9544,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Bischwiller",
+    "lat": 48.7667,
+    "lng": 7.8575,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Solliès-Pont",
+    "lat": 43.1911,
+    "lng": 6.0417,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Sablé-sur-Sarthe",
+    "lat": 47.8505,
+    "lng": -0.3292,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Saint-Avé",
+    "lat": 47.6872,
+    "lng": -2.7333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Bully-les-Mines",
+    "lat": 50.4425,
+    "lng": 2.7253,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Craponne",
+    "lat": 45.74,
+    "lng": 4.72,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "La Motte-Servolex",
+    "lat": 45.5975,
+    "lng": 5.8783,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Riedisheim",
+    "lat": 47.7489,
+    "lng": 7.3675,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Raismes",
+    "lat": 50.3897,
+    "lng": 3.4867,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Cogolin",
+    "lat": 43.2526,
+    "lng": 6.53,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "La Queue-en-Brie",
+    "lat": 48.79,
+    "lng": 2.5775,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Saint-Pierre-du-Perray",
+    "lat": 48.6123,
+    "lng": 2.4952,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Onet Village",
+    "lat": 44.3664,
+    "lng": 2.5942,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Septèmes-les-Vallons",
+    "lat": 43.3992,
+    "lng": 5.3667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Cyprien",
+    "lat": 42.6189,
+    "lng": 3.0069,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Talant",
+    "lat": 47.3372,
+    "lng": 5.0064,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Marly",
+    "lat": 50.349,
+    "lng": 3.545,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Somain",
+    "lat": 50.3583,
+    "lng": 3.2811,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Florange",
+    "lat": 49.3222,
+    "lng": 6.1192,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Chambray-lès-Tours",
+    "lat": 47.3383,
+    "lng": 0.7144,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Saint-Gaudens",
+    "lat": 43.1089,
+    "lng": 0.7242,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Ifs",
+    "lat": 49.1389,
+    "lng": -0.3519,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Le Relecq-Kerhuon",
+    "lat": 48.4092,
+    "lng": -4.3956,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Provins",
+    "lat": 48.5604,
+    "lng": 3.299,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Pacé",
+    "lat": 48.1477,
+    "lng": -1.7739,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Château-Gontier",
+    "lat": 47.8286,
+    "lng": -0.7028,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Vedène",
+    "lat": 43.9783,
+    "lng": 4.9039,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Épinay-sous-Sénart",
+    "lat": 48.6948,
+    "lng": 2.5147,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vauvert",
+    "lat": 43.6942,
+    "lng": 4.2769,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Mios",
+    "lat": 44.6058,
+    "lng": -0.9356,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Cernay",
+    "lat": 47.81,
+    "lng": 7.18,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Maizières-lès-Metz",
+    "lat": 49.2125,
+    "lng": 6.1617,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Dugny",
+    "lat": 48.95,
+    "lng": 2.4167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Marquette-lès-Lille",
+    "lat": 50.6764,
+    "lng": 3.0667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Thiers",
+    "lat": 45.8572,
+    "lng": 3.5483,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Estève",
+    "lat": 42.7142,
+    "lng": 2.8428,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Saint-Cyr-sur-Mer",
+    "lat": 43.1789,
+    "lng": 5.7086,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Méricourt",
+    "lat": 50.4031,
+    "lng": 2.8667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Villecresnes",
+    "lat": 48.7214,
+    "lng": 2.5342,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Annappes",
+    "lat": 50.6264,
+    "lng": 3.1506,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Bolbec",
+    "lat": 49.57,
+    "lng": 0.47,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Enghien-les-Bains",
+    "lat": 48.9697,
+    "lng": 2.3081,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bruay-sur-l’Escaut",
+    "lat": 50.3989,
+    "lng": 3.5403,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Sassenage",
+    "lat": 45.2058,
+    "lng": 5.6656,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Germain-lès-Arpajon",
+    "lat": 48.5946,
+    "lng": 2.2558,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Villepreux",
+    "lat": 48.8308,
+    "lng": 2.0031,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Yvetot",
+    "lat": 49.62,
+    "lng": 0.75,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Porto-Vecchio",
+    "lat": 41.5917,
+    "lng": 9.2803,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Corsica"
+  },
+  {
+    "city": "Ferney-Voltaire",
+    "lat": 46.2558,
+    "lng": 6.1081,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Fourmies",
+    "lat": 50.0181,
+    "lng": 4.0539,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Dammartin-en-Goële",
+    "lat": 49.0538,
+    "lng": 2.6817,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Plan-de-Cuques",
+    "lat": 43.3478,
+    "lng": 5.4639,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Arpajon",
+    "lat": 48.5901,
+    "lng": 2.2476,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Villefranche-de-Rouergue",
+    "lat": 44.3533,
+    "lng": 2.035,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Le Haillan",
+    "lat": 44.8725,
+    "lng": -0.6758,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Chauny",
+    "lat": 49.6164,
+    "lng": 3.22,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Gravelines",
+    "lat": 50.9858,
+    "lng": 2.1283,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Bellegarde-sur-Valserine",
+    "lat": 46.1083,
+    "lng": 5.8267,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Hœnheim",
+    "lat": 48.625,
+    "lng": 7.7553,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Noeux-les-Mines",
+    "lat": 50.4803,
+    "lng": 2.6656,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Junien",
+    "lat": 45.8881,
+    "lng": 0.9019,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Vaux-le-Pénil",
+    "lat": 48.5257,
+    "lng": 2.6824,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vitry-le-François",
+    "lat": 48.7256,
+    "lng": 4.5853,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Ploufragan",
+    "lat": 48.49,
+    "lng": -2.794,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Saverne",
+    "lat": 48.74,
+    "lng": 7.36,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Biganos",
+    "lat": 44.645,
+    "lng": -0.9772,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Tournon-sur-Rhône",
+    "lat": 45.0681,
+    "lng": 4.8333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Montlouis-sur-Loire",
+    "lat": 47.3892,
+    "lng": 0.8281,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Pontchâteau",
+    "lat": 47.43,
+    "lng": -2.083,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Saint-Jean",
+    "lat": 43.6664,
+    "lng": 1.5058,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "La Roche-sur-Foron",
+    "lat": 46.0673,
+    "lng": 6.3113,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Chassieu",
+    "lat": 45.745,
+    "lng": 4.966,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Panazol",
+    "lat": 45.8397,
+    "lng": 1.3108,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Guilherand",
+    "lat": 44.9353,
+    "lng": 4.8756,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Corbas",
+    "lat": 45.66,
+    "lng": 4.9,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Pia",
+    "lat": 42.7458,
+    "lng": 2.9217,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Cesson",
+    "lat": 48.5633,
+    "lng": 2.6053,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Le Luc",
+    "lat": 43.3956,
+    "lng": 6.3133,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Saulve",
+    "lat": 50.37,
+    "lng": 3.555,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Guebwiller",
+    "lat": 47.9083,
+    "lng": 7.2108,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Erstein",
+    "lat": 48.42,
+    "lng": 7.66,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Dourdan",
+    "lat": 48.5289,
+    "lng": 2.0156,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Gaillard",
+    "lat": 46.1858,
+    "lng": 6.2083,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Stiring-Wendel",
+    "lat": 49.2,
+    "lng": 6.93,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Saint-Martin-Boulogne",
+    "lat": 50.7267,
+    "lng": 1.6328,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Riorges",
+    "lat": 46.0436,
+    "lng": 4.0414,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Castelginest",
+    "lat": 43.6947,
+    "lng": 1.4336,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "La Londe-les-Maures",
+    "lat": 43.1381,
+    "lng": 6.2344,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Maromme",
+    "lat": 49.4825,
+    "lng": 1.0428,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Wambrechies",
+    "lat": 50.6861,
+    "lng": 3.0494,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Le Taillan-Médoc",
+    "lat": 44.9053,
+    "lng": -0.6686,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Thouaré-sur-Loire",
+    "lat": 47.2683,
+    "lng": -1.4394,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Issoudun",
+    "lat": 46.9608,
+    "lng": 1.9944,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Mainvilliers",
+    "lat": 48.4539,
+    "lng": 1.4628,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Trets",
+    "lat": 43.4475,
+    "lng": 5.6836,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Fondettes",
+    "lat": 47.405,
+    "lng": 0.5997,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Chevigny-Saint-Sauveur",
+    "lat": 47.3025,
+    "lng": 5.1364,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Arcachon",
+    "lat": 44.65,
+    "lng": -1.17,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Annoeullin",
+    "lat": 50.53,
+    "lng": 2.9336,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Lavaur",
+    "lat": 43.6997,
+    "lng": 1.8197,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Tarare",
+    "lat": 45.8969,
+    "lng": 4.4339,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Ville-d’Avray",
+    "lat": 48.8261,
+    "lng": 2.1933,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Lézignan-Corbières",
+    "lat": 43.2014,
+    "lng": 2.7584,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Amnéville",
+    "lat": 49.2614,
+    "lng": 6.1425,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Passy",
+    "lat": 45.9244,
+    "lng": 6.6872,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Mouans-Sartoux",
+    "lat": 43.6211,
+    "lng": 6.9725,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Le Pont-de-Claix",
+    "lat": 45.1289,
+    "lng": 5.6989,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Orthez",
+    "lat": 43.49,
+    "lng": -0.77,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Bondoufle",
+    "lat": 48.6145,
+    "lng": 2.3807,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Pélissanne",
+    "lat": 43.6322,
+    "lng": 5.1511,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Chanteloup-les-Vignes",
+    "lat": 48.9792,
+    "lng": 2.0319,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Beaumont",
+    "lat": 45.7525,
+    "lng": 3.0836,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Argelès-sur-Mer",
+    "lat": 42.5449,
+    "lng": 3.0235,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Vire",
+    "lat": 48.84,
+    "lng": -0.89,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Pont-Saint-Esprit",
+    "lat": 44.2575,
+    "lng": 4.6492,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Briançon",
+    "lat": 44.8964,
+    "lng": 6.6356,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Allonnes",
+    "lat": 47.9686,
+    "lng": 0.1606,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Chantilly",
+    "lat": 49.2,
+    "lng": 2.4667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Voisins-le-Bretonneux",
+    "lat": 48.7592,
+    "lng": 2.0517,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Léognan",
+    "lat": 44.7294,
+    "lng": -0.5997,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Clermont",
+    "lat": 49.3797,
+    "lng": 2.4133,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Villeneuve-Tolosane",
+    "lat": 43.5247,
+    "lng": 1.3425,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Étaples",
+    "lat": 50.5186,
+    "lng": 1.6414,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Déville-lès-Rouen",
+    "lat": 49.47,
+    "lng": 1.05,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Tinqueux",
+    "lat": 49.2509,
+    "lng": 3.9918,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Oloron-Sainte-Marie",
+    "lat": 43.1947,
+    "lng": -0.6056,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Épinay-sur-Orge",
+    "lat": 48.6726,
+    "lng": 2.3239,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Valentigney",
+    "lat": 47.4633,
+    "lng": 6.8331,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Urrugne",
+    "lat": 43.3631,
+    "lng": -1.6989,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Ormesson-sur-Marne",
+    "lat": 48.7858,
+    "lng": 2.5383,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Le Pradet",
+    "lat": 43.1064,
+    "lng": 6.0239,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Croissy-sur-Seine",
+    "lat": 48.8783,
+    "lng": 2.1433,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Igny",
+    "lat": 48.7421,
+    "lng": 2.2261,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Flers-lez-Lille",
+    "lat": 50.6333,
+    "lng": 3.1333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Longuenesse",
+    "lat": 50.7364,
+    "lng": 2.2383,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Gély-du-Fesc",
+    "lat": 43.6931,
+    "lng": 3.8067,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Héricourt",
+    "lat": 47.5783,
+    "lng": 6.7622,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Pierre-Bénite",
+    "lat": 45.7044,
+    "lng": 4.825,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "La Chapelle-Saint-Mesmin",
+    "lat": 47.8906,
+    "lng": 1.8408,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "La Trinité",
+    "lat": 43.7417,
+    "lng": 7.3147,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Marck",
+    "lat": 50.9486,
+    "lng": 1.9508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Sainte-Savine",
+    "lat": 48.2956,
+    "lng": 4.0497,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Vieux-Condé",
+    "lat": 50.4603,
+    "lng": 3.5692,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Miribel",
+    "lat": 45.8253,
+    "lng": 4.9536,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Pernes-les-Fontaines",
+    "lat": 43.9986,
+    "lng": 5.0597,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Cabestany",
+    "lat": 42.6811,
+    "lng": 2.9433,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Treillières",
+    "lat": 47.3319,
+    "lng": -1.6256,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Caudebec-lès-Elbeuf",
+    "lat": 49.2817,
+    "lng": 1.0222,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Vétraz-Monthoux",
+    "lat": 46.1742,
+    "lng": 6.2581,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Parempuyre",
+    "lat": 44.95,
+    "lng": -0.6039,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Dinard",
+    "lat": 48.63,
+    "lng": -2.06,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Villeneuve-lès-Maguelone",
+    "lat": 43.5331,
+    "lng": 3.8617,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Thorigny-sur-Marne",
+    "lat": 48.8788,
+    "lng": 2.7075,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Chantepie",
+    "lat": 48.0892,
+    "lng": -1.6153,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Villers-Cotterêts",
+    "lat": 49.26,
+    "lng": 3.0906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Portes-lès-Valence",
+    "lat": 44.8742,
+    "lng": 4.8769,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Brumath",
+    "lat": 48.7328,
+    "lng": 7.7092,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Wittelsheim",
+    "lat": 47.8058,
+    "lng": 7.2383,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Villebon-sur-Yvette",
+    "lat": 48.7002,
+    "lng": 2.2277,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Blain",
+    "lat": 47.4769,
+    "lng": -1.7622,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "La Riche",
+    "lat": 47.39,
+    "lng": 0.6614,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Limoux",
+    "lat": 43.0578,
+    "lng": 2.2192,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Divonne-les-Bains",
+    "lat": 46.3567,
+    "lng": 6.1428,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Apt",
+    "lat": 43.8769,
+    "lng": 5.3969,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Auterive",
+    "lat": 43.3514,
+    "lng": 1.4753,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Mondeville",
+    "lat": 49.1747,
+    "lng": -0.3197,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Pfastatt",
+    "lat": 47.7697,
+    "lng": 7.3025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Aubière",
+    "lat": 45.7517,
+    "lng": 3.1117,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Jeumont",
+    "lat": 50.2953,
+    "lng": 4.1019,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Gerzat",
+    "lat": 45.8267,
+    "lng": 3.1456,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Oignies",
+    "lat": 50.47,
+    "lng": 2.9944,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Buxerolles",
+    "lat": 46.5983,
+    "lng": 0.35,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Fosses",
+    "lat": 49.0989,
+    "lng": 2.5075,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Fuveau",
+    "lat": 43.4528,
+    "lng": 5.5619,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Pierrelaye",
+    "lat": 49.0233,
+    "lng": 2.1508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Avranches",
+    "lat": 48.685,
+    "lng": -1.3556,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Aizenay",
+    "lat": 46.74,
+    "lng": -1.6083,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Fouesnant",
+    "lat": 47.8942,
+    "lng": -4.0108,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Lillers",
+    "lat": 50.5644,
+    "lng": 2.4831,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Biot",
+    "lat": 43.6294,
+    "lng": 7.0961,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Seysses",
+    "lat": 43.4989,
+    "lng": 1.3133,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Courrières",
+    "lat": 50.4586,
+    "lng": 2.9481,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Cabriès",
+    "lat": 43.4419,
+    "lng": 5.3803,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Neuville-en-Ferrain",
+    "lat": 50.7472,
+    "lng": 3.1589,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Auchel",
+    "lat": 50.5086,
+    "lng": 2.4744,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Mazamet",
+    "lat": 43.4928,
+    "lng": 2.3742,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Parthenay",
+    "lat": 46.6462,
+    "lng": -0.2478,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Douchy-les-Mines",
+    "lat": 50.3022,
+    "lng": 3.3939,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Borgo",
+    "lat": 42.5547,
+    "lng": 9.4281,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Corsica"
+  },
+  {
+    "city": "Saint-Max",
+    "lat": 48.7017,
+    "lng": 6.2072,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Le Beausset",
+    "lat": 43.1989,
+    "lng": 5.8033,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Eybens",
+    "lat": 45.1494,
+    "lng": 5.7508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Villerupt",
+    "lat": 49.4697,
+    "lng": 5.9286,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Saint-Loubès",
+    "lat": 44.9181,
+    "lng": -0.4269,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Soyaux",
+    "lat": 45.6414,
+    "lng": 0.1986,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Gignac-la-Nerthe",
+    "lat": 43.3932,
+    "lng": 5.2356,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Ploërmel",
+    "lat": 47.9325,
+    "lng": -2.3961,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Méry-sur-Oise",
+    "lat": 49.0644,
+    "lng": 2.1872,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Maxéville",
+    "lat": 48.7122,
+    "lng": 6.1639,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Couzeix",
+    "lat": 45.8769,
+    "lng": 1.2389,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "La Ferté-sous-Jouarre",
+    "lat": 48.9497,
+    "lng": 3.1303,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Aniche",
+    "lat": 50.3306,
+    "lng": 3.2519,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Pierre-du-Mont",
+    "lat": 43.8833,
+    "lng": -0.5183,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Saint-Grégoire",
+    "lat": 48.1517,
+    "lng": -1.685,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Serris",
+    "lat": 48.8456,
+    "lng": 2.7878,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vernouillet",
+    "lat": 48.9728,
+    "lng": 1.9842,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Lambesc",
+    "lat": 43.6547,
+    "lng": 5.2625,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Laurent-de-la-Salanque",
+    "lat": 42.7744,
+    "lng": 2.9914,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Marly",
+    "lat": 49.0599,
+    "lng": 6.154,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Beaumont-sur-Oise",
+    "lat": 49.1431,
+    "lng": 2.2872,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Carmaux",
+    "lat": 44.05,
+    "lng": 2.1589,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Chambly",
+    "lat": 49.1672,
+    "lng": 2.2489,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Le Muy",
+    "lat": 43.4736,
+    "lng": 6.5667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Loudéac",
+    "lat": 48.1778,
+    "lng": -2.7539,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Roche-la-Molière",
+    "lat": 45.4347,
+    "lng": 4.3244,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Grigny",
+    "lat": 45.6092,
+    "lng": 4.7906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Voreppe",
+    "lat": 45.2986,
+    "lng": 5.6375,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Ingré",
+    "lat": 47.9211,
+    "lng": 1.825,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Le Rheu",
+    "lat": 48.1028,
+    "lng": -1.7942,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Frouzins",
+    "lat": 43.5172,
+    "lng": 1.3256,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Lorgues",
+    "lat": 43.4949,
+    "lng": 6.3612,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Bernay",
+    "lat": 49.09,
+    "lng": 0.6,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Portet-sur-Garonne",
+    "lat": 43.5231,
+    "lng": 1.4067,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Ézanville",
+    "lat": 49.0286,
+    "lng": 2.3617,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Cosne sur Loire",
+    "lat": 47.4122,
+    "lng": 2.9275,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Bourg-de-Péage",
+    "lat": 45.0386,
+    "lng": 5.0508,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Lys",
+    "lat": 43.515,
+    "lng": 1.1783,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Aytré",
+    "lat": 46.1347,
+    "lng": -1.1133,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Figeac",
+    "lat": 44.6086,
+    "lng": 2.0317,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "La Farlède",
+    "lat": 43.1686,
+    "lng": 6.0436,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Foix",
+    "lat": 42.9664,
+    "lng": 1.6078,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Merville",
+    "lat": 50.6444,
+    "lng": 2.6411,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Feyzin",
+    "lat": 45.673,
+    "lng": 4.859,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Grand-Couronne",
+    "lat": 49.3583,
+    "lng": 1.0081,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Léguevin",
+    "lat": 43.5997,
+    "lng": 1.2339,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Saint-Jean-d’Illac",
+    "lat": 44.8106,
+    "lng": -0.7825,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Saint-Amand-Montrond",
+    "lat": 46.7,
+    "lng": 2.51,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Revel",
+    "lat": 43.4594,
+    "lng": 2.0047,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Saint-Sulpice-la-Pointe",
+    "lat": 43.775,
+    "lng": 1.6872,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Montigny-en-Gohelle",
+    "lat": 50.4286,
+    "lng": 2.9308,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Bondues",
+    "lat": 50.7022,
+    "lng": 3.0939,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Albert",
+    "lat": 50.0028,
+    "lng": 2.6528,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Darnétal",
+    "lat": 49.4453,
+    "lng": 1.1519,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Saint-Doulchard",
+    "lat": 47.1056,
+    "lng": 2.3575,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Sallaumines",
+    "lat": 50.4203,
+    "lng": 2.8631,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Lançon-Provence",
+    "lat": 43.593,
+    "lng": 5.1286,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Basse-Goulaine",
+    "lat": 47.2161,
+    "lng": -1.4642,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Neuville-lès-Dieppe",
+    "lat": 49.9267,
+    "lng": 1.1014,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Crosne",
+    "lat": 48.7164,
+    "lng": 2.458,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Aucamville",
+    "lat": 43.6697,
+    "lng": 1.4311,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Aire-sur-la-Lys",
+    "lat": 50.64,
+    "lng": 2.4,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Leers",
+    "lat": 50.6825,
+    "lng": 3.2447,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Audenge",
+    "lat": 44.6847,
+    "lng": -1.0119,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Saint-Rémy-de-Provence",
+    "lat": 43.79,
+    "lng": 4.8325,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Pérols",
+    "lat": 43.5658,
+    "lng": 3.9511,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Lescar",
+    "lat": 43.3336,
+    "lng": -0.4347,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Saint-Jean-le-Blanc",
+    "lat": 47.8928,
+    "lng": 1.9183,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Rombas",
+    "lat": 49.2503,
+    "lng": 6.095,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Dombasle-sur-Meurthe",
+    "lat": 48.6256,
+    "lng": 6.3506,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Arques",
+    "lat": 50.7361,
+    "lng": 2.3033,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Vallet",
+    "lat": 47.1622,
+    "lng": -1.2656,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Beauchamp",
+    "lat": 49.0144,
+    "lng": 2.1906,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "L’Isle-Jourdain",
+    "lat": 43.6144,
+    "lng": 1.0817,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Saint-Barthélemy-d’Anjou",
+    "lat": 47.468,
+    "lng": -0.493,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Quincy-sous-Sénart",
+    "lat": 48.6714,
+    "lng": 2.5407,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Bures-sur-Yvette",
+    "lat": 48.6969,
+    "lng": 2.1639,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Elne",
+    "lat": 42.5997,
+    "lng": 2.971,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Savenay",
+    "lat": 47.3619,
+    "lng": -1.9406,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Tonneins",
+    "lat": 44.3906,
+    "lng": 0.3092,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Luçon",
+    "lat": 46.4556,
+    "lng": -1.1647,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Nort-sur-Erdre",
+    "lat": 47.4403,
+    "lng": -1.4972,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Carqueiranne",
+    "lat": 43.0958,
+    "lng": 6.0742,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Philbert-de-Grand-Lieu",
+    "lat": 47.0358,
+    "lng": -1.6386,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Clermont-l’Hérault",
+    "lat": 43.6281,
+    "lng": 3.4331,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Jarville-la-Malgrange",
+    "lat": 48.67,
+    "lng": 6.2067,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Le Passage",
+    "lat": 44.2025,
+    "lng": 0.6042,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Lesquin",
+    "lat": 50.5906,
+    "lng": 3.1117,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Magny-les-Hameaux",
+    "lat": 48.7363,
+    "lng": 2.0877,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Redon",
+    "lat": 47.6522,
+    "lng": -2.0836,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Molsheim",
+    "lat": 48.54,
+    "lng": 7.49,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Nogent-le-Rotrou",
+    "lat": 48.3225,
+    "lng": 0.8225,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Hagondange",
+    "lat": 49.255,
+    "lng": 6.1686,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Condé-sur-l’Escaut",
+    "lat": 50.45,
+    "lng": 3.5914,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Valréas",
+    "lat": 44.385,
+    "lng": 4.9911,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Mont-Saint-Martin",
+    "lat": 49.5411,
+    "lng": 5.78,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Livron-sur-Drôme",
+    "lat": 44.7736,
+    "lng": 4.8439,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Belley",
+    "lat": 45.7667,
+    "lng": 5.6833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Le Crès",
+    "lat": 43.6481,
+    "lng": 3.9397,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Séné",
+    "lat": 47.6206,
+    "lng": -2.7358,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Ouistreham",
+    "lat": 49.28,
+    "lng": -0.26,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Paray-le-Monial",
+    "lat": 46.4519,
+    "lng": 4.1203,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Montlhéry",
+    "lat": 48.6392,
+    "lng": 2.2722,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Évian-les-Bains",
+    "lat": 46.3833,
+    "lng": 6.5833,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Capbreton",
+    "lat": 43.6431,
+    "lng": -1.4311,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Chaponost",
+    "lat": 45.7108,
+    "lng": 4.7425,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Launaguet",
+    "lat": 43.675,
+    "lng": 1.4578,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Le Teich",
+    "lat": 44.6347,
+    "lng": -1.0225,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Guichen",
+    "lat": 47.9681,
+    "lng": -1.7939,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Landivisiau",
+    "lat": 48.51,
+    "lng": -4.0669,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Ville-la-Grand",
+    "lat": 46.2031,
+    "lng": 6.2475,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Ussel",
+    "lat": 45.5489,
+    "lng": 2.31,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Les Sorinières",
+    "lat": 47.1472,
+    "lng": -1.5286,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "La Ravoire",
+    "lat": 45.56,
+    "lng": 5.96,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Rivesaltes",
+    "lat": 42.7697,
+    "lng": 2.8747,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Lamorlaye",
+    "lat": 49.1556,
+    "lng": 2.4417,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Bougival",
+    "lat": 48.8667,
+    "lng": 2.1333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Beuvry",
+    "lat": 50.5206,
+    "lng": 2.6803,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Scionzier",
+    "lat": 46.0581,
+    "lng": 6.5503,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Sarzeau",
+    "lat": 47.5281,
+    "lng": -2.7686,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Grabels",
+    "lat": 43.6486,
+    "lng": 3.8025,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Escaudain",
+    "lat": 50.335,
+    "lng": 3.343,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Magny-le-Hongre",
+    "lat": 48.8631,
+    "lng": 2.8133,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vert-Saint-Denis",
+    "lat": 48.565,
+    "lng": 2.6147,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Joigny",
+    "lat": 47.9831,
+    "lng": 3.3978,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Mohon",
+    "lat": 49.752,
+    "lng": 4.7315,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Tomblaine",
+    "lat": 48.6833,
+    "lng": 6.2167,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Grenade",
+    "lat": 43.7722,
+    "lng": 1.2936,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Poisy",
+    "lat": 45.9216,
+    "lng": 6.0622,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Fontaine-lès-Dijon",
+    "lat": 47.3433,
+    "lng": 5.0206,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Breuillet",
+    "lat": 48.5658,
+    "lng": 2.1706,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Morières-lès-Avignon",
+    "lat": 43.9425,
+    "lng": 4.9053,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Liffré",
+    "lat": 48.2142,
+    "lng": -1.5067,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Veauche",
+    "lat": 45.5628,
+    "lng": 4.2786,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Pithiviers",
+    "lat": 48.1725,
+    "lng": 2.2525,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Dardilly",
+    "lat": 45.8064,
+    "lng": 4.7536,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "La Fare-les-Oliviers",
+    "lat": 43.5525,
+    "lng": 5.195,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Cébazat",
+    "lat": 45.8322,
+    "lng": 3.1006,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Chécy",
+    "lat": 47.8942,
+    "lng": 2.0275,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Centre-Val de Loire"
+  },
+  {
+    "city": "Gonfreville-l’Orcher",
+    "lat": 49.5058,
+    "lng": 0.2342,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Boucau",
+    "lat": 43.5244,
+    "lng": -1.4853,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Gouvieux",
+    "lat": 49.1883,
+    "lng": 2.4169,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Irigny",
+    "lat": 45.674,
+    "lng": 4.823,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Quéven",
+    "lat": 47.7894,
+    "lng": -3.4139,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Bellerive-sur-Allier",
+    "lat": 46.1175,
+    "lng": 3.4044,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Quétigny",
+    "lat": 47.3153,
+    "lng": 5.1069,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Entraigues-sur-la-Sorgue",
+    "lat": 44.0036,
+    "lng": 4.9272,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Le Thor",
+    "lat": 43.93,
+    "lng": 4.995,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Nangis",
+    "lat": 48.5556,
+    "lng": 3.0153,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Monistrol-sur-Loire",
+    "lat": 45.2933,
+    "lng": 4.1728,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Pibrac",
+    "lat": 43.6175,
+    "lng": 1.2856,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Golbey",
+    "lat": 48.1967,
+    "lng": 6.4381,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Velaux",
+    "lat": 43.5286,
+    "lng": 5.2564,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Le Portel",
+    "lat": 50.7075,
+    "lng": 1.5744,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Roquevaire",
+    "lat": 43.35,
+    "lng": 5.6053,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Le Teil",
+    "lat": 44.5458,
+    "lng": 4.6831,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Paramé",
+    "lat": 48.6603,
+    "lng": -1.9792,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Saint-Jean-de-Monts",
+    "lat": 46.7936,
+    "lng": -2.0587,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Périgny",
+    "lat": 46.1533,
+    "lng": -1.0953,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Longvic",
+    "lat": 47.2886,
+    "lng": 5.0644,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Sarlat-la-Canéda",
+    "lat": 44.8928,
+    "lng": 1.2153,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "La Chapelle d’Armentières",
+    "lat": 50.6736,
+    "lng": 2.8961,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Saint-Paul-Trois-Châteaux",
+    "lat": 44.3497,
+    "lng": 4.769,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "La Ferté-Bernard",
+    "lat": 48.1875,
+    "lng": 0.6553,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Notre-Dame-de-Gravenchon",
+    "lat": 49.49,
+    "lng": 0.5719,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Le Petit-Couronne",
+    "lat": 49.3864,
+    "lng": 1.0283,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Wingles",
+    "lat": 50.4947,
+    "lng": 2.8561,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Essey-lès-Nancy",
+    "lat": 48.7067,
+    "lng": 6.2231,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Grand Est"
+  },
+  {
+    "city": "Crest",
+    "lat": 44.7292,
+    "lng": 5.0228,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Lillebonne",
+    "lat": 49.5189,
+    "lng": 0.5343,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Normandie"
+  },
+  {
+    "city": "Aigues-Mortes",
+    "lat": 43.5675,
+    "lng": 4.1933,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Margny-lès-Compiègne",
+    "lat": 49.4269,
+    "lng": 2.8217,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Coutras",
+    "lat": 45.0417,
+    "lng": -0.1272,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Les Angles",
+    "lat": 43.9553,
+    "lng": 4.7672,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "L’Île-Saint-Denis",
+    "lat": 48.9333,
+    "lng": 2.3333,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Gretz-Armainvilliers",
+    "lat": 48.7417,
+    "lng": 2.735,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Chartres-de-Bretagne",
+    "lat": 48.0403,
+    "lng": -1.7028,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Rouvroy",
+    "lat": 50.3942,
+    "lng": 2.9044,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Aulnoye-Aymeries",
+    "lat": 50.205,
+    "lng": 3.8364,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Chamonix-Mont-Blanc",
+    "lat": 45.9231,
+    "lng": 6.8697,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Chamas",
+    "lat": 43.5506,
+    "lng": 5.0347,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Domérat",
+    "lat": 46.3611,
+    "lng": 2.5353,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Isbergues",
+    "lat": 50.6242,
+    "lng": 2.4575,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Lempdes",
+    "lat": 45.7719,
+    "lng": 3.1944,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Le Poiré-sur-Vie",
+    "lat": 46.7682,
+    "lng": -1.5098,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Plabennec",
+    "lat": 48.5028,
+    "lng": -4.4247,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Thorigné-Fouillard",
+    "lat": 48.1603,
+    "lng": -1.5786,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Artigues-près-Bordeaux",
+    "lat": 44.8628,
+    "lng": -0.485,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Janzé",
+    "lat": 47.9614,
+    "lng": -1.4978,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Marcoussis",
+    "lat": 48.6424,
+    "lng": 2.2307,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Vendin-le-Vieil",
+    "lat": 50.4747,
+    "lng": 2.8667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Le Loroux-Bottereau",
+    "lat": 47.2389,
+    "lng": -1.3478,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Mauléon",
+    "lat": 46.9236,
+    "lng": -0.7483,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Nouvelle-Aquitaine"
+  },
+  {
+    "city": "Roussillon",
+    "lat": 45.3719,
+    "lng": 4.8272,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Ergué-Gabéric",
+    "lat": 47.9969,
+    "lng": -4.0208,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bretagne"
+  },
+  {
+    "city": "Cornebarrieu",
+    "lat": 43.65,
+    "lng": 1.3272,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Onnaing",
+    "lat": 50.3883,
+    "lng": 3.5989,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Hirson",
+    "lat": 49.9217,
+    "lng": 4.0839,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Hauts-de-France"
+  },
+  {
+    "city": "Vif",
+    "lat": 45.0561,
+    "lng": 5.6708,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Saint-Claude",
+    "lat": 46.3878,
+    "lng": 5.8639,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "Privas",
+    "lat": 44.7358,
+    "lng": 4.597,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "city": "Sautron",
+    "lat": 47.2644,
+    "lng": -1.6667,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Bessancourt",
+    "lat": 49.0386,
+    "lng": 2.2142,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  },
+  {
+    "city": "Chantonnay",
+    "lat": 46.6878,
+    "lng": -1.0494,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Pays de la Loire"
+  },
+  {
+    "city": "Le Grau-du-Roi",
+    "lat": 43.5381,
+    "lng": 4.1372,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Port-Saint-Louis-du-Rhône",
+    "lat": 43.3875,
+    "lng": 4.804,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Provence-Alpes-Côte d’Azur"
+  },
+  {
+    "city": "Saint-Vallier",
+    "lat": 46.6428,
+    "lng": 4.3719,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Bourgogne-Franche-Comté"
+  },
+  {
+    "city": "La Grande-Motte",
+    "lat": 43.5614,
+    "lng": 4.0858,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Occitanie"
+  },
+  {
+    "city": "Vaucresson",
+    "lat": 48.8392,
+    "lng": 2.1578,
+    "country": "France",
+    "iso2": "FR",
+    "name": "Île-de-France"
+  }
+]

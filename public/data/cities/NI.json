@@ -1,0 +1,962 @@
+[
+  {
+    "city": "Managua",
+    "lat": 12.1364,
+    "lng": -86.2514,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "León",
+    "lat": 12.4333,
+    "lng": -86.8867,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "Tipitapa",
+    "lat": 12.2,
+    "lng": -86.1,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "Masaya",
+    "lat": 11.9667,
+    "lng": -86.1,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Masaya"
+  },
+  {
+    "city": "Matagalpa",
+    "lat": 12.9167,
+    "lng": -85.9167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "Ciudad Sandino",
+    "lat": 12.1655,
+    "lng": -86.3579,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "Chinandega",
+    "lat": 12.6167,
+    "lng": -87.15,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "Estelí",
+    "lat": 13.0833,
+    "lng": -86.35,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Estelí"
+  },
+  {
+    "city": "Granada",
+    "lat": 11.9333,
+    "lng": -85.95,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Granada"
+  },
+  {
+    "city": "Jinotega",
+    "lat": 13.0884,
+    "lng": -85.9994,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Jinotega"
+  },
+  {
+    "city": "Bilwi",
+    "lat": 14.0281,
+    "lng": -83.3808,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Norte"
+  },
+  {
+    "city": "El Viejo",
+    "lat": 12.6667,
+    "lng": -87.1667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "Nueva Guinea",
+    "lat": 11.6833,
+    "lng": -84.45,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Siuna",
+    "lat": 13.7333,
+    "lng": -84.7667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Norte"
+  },
+  {
+    "city": "Mateare",
+    "lat": 12.2333,
+    "lng": -86.4333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "Diriamba",
+    "lat": 11.85,
+    "lng": -86.2333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Carazo"
+  },
+  {
+    "city": "Wiwilí de Jinotega",
+    "lat": 13.62,
+    "lng": -85.8182,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Jinotega"
+  },
+  {
+    "city": "Wiwilí",
+    "lat": 13.6167,
+    "lng": -85.8333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Nueva Segovia"
+  },
+  {
+    "city": "Bluefields",
+    "lat": 12,
+    "lng": -83.75,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Jalapa",
+    "lat": 13.9167,
+    "lng": -86.1333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Nueva Segovia"
+  },
+  {
+    "city": "Juigalpa",
+    "lat": 12.1,
+    "lng": -85.3667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chontales"
+  },
+  {
+    "city": "El Rama",
+    "lat": 12.3333,
+    "lng": -84.6667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Boaco",
+    "lat": 12.4667,
+    "lng": -85.6667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Boaco"
+  },
+  {
+    "city": "Mulukukú",
+    "lat": 13.1503,
+    "lng": -84.97,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Norte"
+  },
+  {
+    "city": "Ocotal",
+    "lat": 13.6333,
+    "lng": -86.4833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Nueva Segovia"
+  },
+  {
+    "city": "Waspán",
+    "lat": 14.7333,
+    "lng": -83.9667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Norte"
+  },
+  {
+    "city": "Prinzapolka",
+    "lat": 13.4,
+    "lng": -83.5667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Norte"
+  },
+  {
+    "city": "Chichigalpa",
+    "lat": 12.5667,
+    "lng": -87.0333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "El Cuá",
+    "lat": 13.3675,
+    "lng": -85.6733,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Jinotega"
+  },
+  {
+    "city": "San Rafael del Sur",
+    "lat": 11.85,
+    "lng": -86.45,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "Jinotepe",
+    "lat": 11.85,
+    "lng": -86.2,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Carazo"
+  },
+  {
+    "city": "San José de Bocay",
+    "lat": 13.5333,
+    "lng": -85.5333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Jinotega"
+  },
+  {
+    "city": "Matiguás",
+    "lat": 12.8333,
+    "lng": -85.4667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "Rivas",
+    "lat": 11.4393,
+    "lng": -85.827,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Rivas"
+  },
+  {
+    "city": "Ciudad Darío",
+    "lat": 12.7167,
+    "lng": -86.1167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "Nindirí",
+    "lat": 12.0047,
+    "lng": -86.1194,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Masaya"
+  },
+  {
+    "city": "San Carlos",
+    "lat": 11.1333,
+    "lng": -84.7833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Río San Juan"
+  },
+  {
+    "city": "Camoapa",
+    "lat": 12.3833,
+    "lng": -85.5167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Boaco"
+  },
+  {
+    "city": "Nandaime",
+    "lat": 11.75,
+    "lng": -86.05,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Granada"
+  },
+  {
+    "city": "Somoto",
+    "lat": 13.4833,
+    "lng": -86.5833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Madriz"
+  },
+  {
+    "city": "Nagarote",
+    "lat": 12.2667,
+    "lng": -86.5667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "Sébaco",
+    "lat": 12.85,
+    "lng": -86.1,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "La Concepción",
+    "lat": 11.9333,
+    "lng": -86.1833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Masaya"
+  },
+  {
+    "city": "Bocana de Paiwas",
+    "lat": 12.7861,
+    "lng": -85.1231,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Masatepe",
+    "lat": 11.9167,
+    "lng": -86.15,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Masaya"
+  },
+  {
+    "city": "Río Blanco",
+    "lat": 12.9333,
+    "lng": -85.2167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "San Ramón",
+    "lat": 12.9167,
+    "lng": -85.8333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "Waslala",
+    "lat": 13.2333,
+    "lng": -85.3833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Norte"
+  },
+  {
+    "city": "Somotillo",
+    "lat": 13.0333,
+    "lng": -86.9167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "San Marcos",
+    "lat": 11.9167,
+    "lng": -86.2,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Carazo"
+  },
+  {
+    "city": "Condega",
+    "lat": 13.35,
+    "lng": -86.4,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Estelí"
+  },
+  {
+    "city": "La Paz Centro",
+    "lat": 12.34,
+    "lng": -86.6753,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "El Sauce",
+    "lat": 12.8833,
+    "lng": -86.5333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "Larreynaga",
+    "lat": 12.6744,
+    "lng": -86.5708,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "Villa El Carmen",
+    "lat": 11.9833,
+    "lng": -86.5167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "Ticuantepe",
+    "lat": 12.0167,
+    "lng": -86.2,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "San Sebastián de Yalí",
+    "lat": 13.3,
+    "lng": -86.1833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Jinotega"
+  },
+  {
+    "city": "Quilalí",
+    "lat": 13.5667,
+    "lng": -86.0333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Nueva Segovia"
+  },
+  {
+    "city": "Teustepe",
+    "lat": 12.4167,
+    "lng": -85.8,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Boaco"
+  },
+  {
+    "city": "Rancho Grande",
+    "lat": 13.2536,
+    "lng": -85.5528,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "El Jícaro",
+    "lat": 13.7167,
+    "lng": -86.1333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Nueva Segovia"
+  },
+  {
+    "city": "Villanueva",
+    "lat": 12.9636,
+    "lng": -86.8147,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "San Lorenzo",
+    "lat": 12.3667,
+    "lng": -85.6667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Boaco"
+  },
+  {
+    "city": "La Cruz de Río Grande",
+    "lat": 13.1167,
+    "lng": -84.1833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Telica",
+    "lat": 12.5167,
+    "lng": -86.8667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "Rosita",
+    "lat": 13.8833,
+    "lng": -84.4,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Norte"
+  },
+  {
+    "city": "La Trinidad",
+    "lat": 12.5578,
+    "lng": -86.1835,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "Diriomo",
+    "lat": 11.8667,
+    "lng": -86.05,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Granada"
+  },
+  {
+    "city": "El Tortuguero",
+    "lat": 12.8167,
+    "lng": -84.2,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Muelle de los Bueyes",
+    "lat": 12.0667,
+    "lng": -84.5333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Tola",
+    "lat": 11.4333,
+    "lng": -85.9333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Rivas"
+  },
+  {
+    "city": "San Juan de Río Coco",
+    "lat": 13.55,
+    "lng": -86.1667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Madriz"
+  },
+  {
+    "city": "Pueblo Nuevo",
+    "lat": 13.3833,
+    "lng": -86.4833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Estelí"
+  },
+  {
+    "city": "La Trinidad",
+    "lat": 12.5578,
+    "lng": -86.1835,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Estelí"
+  },
+  {
+    "city": "Altagracia",
+    "lat": 11.5667,
+    "lng": -85.5833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Rivas"
+  },
+  {
+    "city": "El Castillo de La Concepción",
+    "lat": 11.0333,
+    "lng": -84.4667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Río San Juan"
+  },
+  {
+    "city": "Telpaneca",
+    "lat": 13.5333,
+    "lng": -86.2833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Madriz"
+  },
+  {
+    "city": "Bonanza",
+    "lat": 14.0167,
+    "lng": -84.5833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Norte"
+  },
+  {
+    "city": "Corinto",
+    "lat": 12.4833,
+    "lng": -87.1833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "San Rafael del Norte",
+    "lat": 13.2167,
+    "lng": -86.1167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Jinotega"
+  },
+  {
+    "city": "San Isidro",
+    "lat": 12.9319,
+    "lng": -86.1953,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "San Miguelito",
+    "lat": 11.4,
+    "lng": -84.9,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Río San Juan"
+  },
+  {
+    "city": "Acoyapa",
+    "lat": 11.9667,
+    "lng": -85.1667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chontales"
+  },
+  {
+    "city": "Santa Teresa",
+    "lat": 11.7333,
+    "lng": -86.2167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Carazo"
+  },
+  {
+    "city": "Posoltega",
+    "lat": 12.55,
+    "lng": -86.9833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "Belén",
+    "lat": 11.5,
+    "lng": -85.8833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Rivas"
+  },
+  {
+    "city": "San Dionisio",
+    "lat": 12.75,
+    "lng": -85.85,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "Esquipulas",
+    "lat": 12.6667,
+    "lng": -85.7833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "Niquinohomo",
+    "lat": 11.9,
+    "lng": -86.1,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Masaya"
+  },
+  {
+    "city": "San Juan del Sur",
+    "lat": 11.25,
+    "lng": -85.8667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Rivas"
+  },
+  {
+    "city": "Muy Muy",
+    "lat": 12.7667,
+    "lng": -85.6333,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "Murra",
+    "lat": 13.7667,
+    "lng": -86.0167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Nueva Segovia"
+  },
+  {
+    "city": "Achuapa",
+    "lat": 13.05,
+    "lng": -86.5833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "El Crucero",
+    "lat": 11.9833,
+    "lng": -86.3167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "San Juan de Limay",
+    "lat": 13.1667,
+    "lng": -86.6167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Estelí"
+  },
+  {
+    "city": "El Almendro",
+    "lat": 11.6833,
+    "lng": -84.7,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Río San Juan"
+  },
+  {
+    "city": "Puerto Morazán",
+    "lat": 12.85,
+    "lng": -87.1833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "Villa Sandino",
+    "lat": 12.05,
+    "lng": -84.9833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chontales"
+  },
+  {
+    "city": "San Lucas",
+    "lat": 13.4167,
+    "lng": -86.6,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Madriz"
+  },
+  {
+    "city": "Palacagüina",
+    "lat": 13.45,
+    "lng": -86.4,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Madriz"
+  },
+  {
+    "city": "Terrabona",
+    "lat": 12.7333,
+    "lng": -85.9667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Matagalpa"
+  },
+  {
+    "city": "El Ayote",
+    "lat": 12.1905,
+    "lng": -85.2874,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chontales"
+  },
+  {
+    "city": "El Ayote",
+    "lat": 12.5,
+    "lng": -84.8167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Santo Domingo",
+    "lat": 12.25,
+    "lng": -85.0667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chontales"
+  },
+  {
+    "city": "Totogalpa",
+    "lat": 13.5667,
+    "lng": -86.5,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Madriz"
+  },
+  {
+    "city": "Comalapa",
+    "lat": 12.2833,
+    "lng": -85.5,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chontales"
+  },
+  {
+    "city": "La Libertad",
+    "lat": 12.2167,
+    "lng": -85.1667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chontales"
+  },
+  {
+    "city": "Potosí",
+    "lat": 11.5,
+    "lng": -85.8833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Rivas"
+  },
+  {
+    "city": "Nandasmo",
+    "lat": 11.9333,
+    "lng": -86.1167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Masaya"
+  },
+  {
+    "city": "Tisma",
+    "lat": 12.0826,
+    "lng": -86.0178,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Masaya"
+  },
+  {
+    "city": "El Jicaral",
+    "lat": 12.7333,
+    "lng": -86.3833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "Moyogalpa",
+    "lat": 11.5333,
+    "lng": -85.7,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Rivas"
+  },
+  {
+    "city": "Yalagüina",
+    "lat": 13.4833,
+    "lng": -86.4833,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Madriz"
+  },
+  {
+    "city": "Santa Rosa del Peñón",
+    "lat": 12.8,
+    "lng": -86.3667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "San Francisco Libre",
+    "lat": 12.5,
+    "lng": -86.3,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Managua"
+  },
+  {
+    "city": "El Realejo",
+    "lat": 12.5333,
+    "lng": -87.1667,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Chinandega"
+  },
+  {
+    "city": "Kukrahill",
+    "lat": 12.25,
+    "lng": -83.75,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Costa Caribe Sur"
+  },
+  {
+    "city": "Quezalguaque",
+    "lat": 12.5061,
+    "lng": -86.9033,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "León"
+  },
+  {
+    "city": "San Fernando",
+    "lat": 13.6833,
+    "lng": -86.3167,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Nueva Segovia"
+  },
+  {
+    "city": "Greytown",
+    "lat": 10.9167,
+    "lng": -83.7,
+    "country": "Nicaragua",
+    "iso2": "NI",
+    "name": "Río San Juan"
+  }
+]

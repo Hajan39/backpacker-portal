@@ -1,0 +1,202 @@
+[
+  {
+    "city": "Tbilisi",
+    "lat": 41.7225,
+    "lng": 44.7925,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Tbilisi"
+  },
+  {
+    "city": "Batumi",
+    "lat": 41.6458,
+    "lng": 41.6417,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Ajaria"
+  },
+  {
+    "city": "Kutaisi",
+    "lat": 42.2717,
+    "lng": 42.7056,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Imereti"
+  },
+  {
+    "city": "Rustavi",
+    "lat": 41.5436,
+    "lng": 45.0117,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Kvemo Kartli"
+  },
+  {
+    "city": "Sokhumi",
+    "lat": 43,
+    "lng": 41.0167,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Abkhazia"
+  },
+  {
+    "city": "Iormughanlo",
+    "lat": 41.5999,
+    "lng": 45.5278,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "K’akheti"
+  },
+  {
+    "city": "Gori",
+    "lat": 41.9817,
+    "lng": 44.1124,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Shida Kartli"
+  },
+  {
+    "city": "Poti",
+    "lat": 42.15,
+    "lng": 41.6667,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Samegrelo-Zemo Svaneti"
+  },
+  {
+    "city": "Zugdidi",
+    "lat": 42.5081,
+    "lng": 41.8725,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Samegrelo-Zemo Svaneti"
+  },
+  {
+    "city": "Tskhinvali",
+    "lat": 42.2257,
+    "lng": 43.9701,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Shida Kartli"
+  },
+  {
+    "city": "Kobuleti",
+    "lat": 41.8214,
+    "lng": 41.7792,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Ajaria"
+  },
+  {
+    "city": "Marneuli",
+    "lat": 41.4872,
+    "lng": 44.7981,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Kvemo Kartli"
+  },
+  {
+    "city": "Khashuri",
+    "lat": 41.9975,
+    "lng": 43.5986,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Shida Kartli"
+  },
+  {
+    "city": "Samtredia",
+    "lat": 42.1625,
+    "lng": 42.3417,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Imereti"
+  },
+  {
+    "city": "Senaki",
+    "lat": 42.2689,
+    "lng": 42.0678,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Samegrelo-Zemo Svaneti"
+  },
+  {
+    "city": "Zest’aponi",
+    "lat": 42.1092,
+    "lng": 43.036,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Imereti"
+  },
+  {
+    "city": "Telavi",
+    "lat": 41.9169,
+    "lng": 45.4764,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "K’akheti"
+  },
+  {
+    "city": "Chiatura",
+    "lat": 42.2894,
+    "lng": 43.2836,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Imereti"
+  },
+  {
+    "city": "Kaspi",
+    "lat": 41.9244,
+    "lng": 44.4189,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Shida Kartli"
+  },
+  {
+    "city": "Borjomi",
+    "lat": 41.8417,
+    "lng": 43.3828,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Samtskhe-Javakheti"
+  },
+  {
+    "city": "Sagarejo",
+    "lat": 41.7369,
+    "lng": 45.3258,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "K’akheti"
+  },
+  {
+    "city": "Akhaltsikhe",
+    "lat": 41.6389,
+    "lng": 42.9861,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Samtskhe-Javakheti"
+  },
+  {
+    "city": "Mtskheta",
+    "lat": 41.8431,
+    "lng": 44.7194,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Mtskheta Mtianeti"
+  },
+  {
+    "city": "Ambrolauri",
+    "lat": 42.5194,
+    "lng": 43.15,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Rach’a-Lechkhumi da Kvemo Svaneti"
+  },
+  {
+    "city": "Ozurgeti",
+    "lat": 41.923,
+    "lng": 42.005,
+    "country": "Georgia",
+    "iso2": "GE",
+    "name": "Guria"
+  }
+]

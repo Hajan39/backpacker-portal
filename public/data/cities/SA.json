@@ -1,0 +1,578 @@
+[
+  {
+    "city": "Riyadh",
+    "lat": 24.65,
+    "lng": 46.71,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Jeddah",
+    "lat": 21.5428,
+    "lng": 39.1728,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Makkah al Mukarramah"
+  },
+  {
+    "city": "Mecca",
+    "lat": 21.4225,
+    "lng": 39.8261,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Makkah al Mukarramah"
+  },
+  {
+    "city": "Medina",
+    "lat": 24.47,
+    "lng": 39.61,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Madīnah al Munawwarah"
+  },
+  {
+    "city": "Ad Dammām",
+    "lat": 26.4333,
+    "lng": 50.1,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Tabūk",
+    "lat": 28.3972,
+    "lng": 36.5789,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Tabūk"
+  },
+  {
+    "city": "Al Hufūf",
+    "lat": 25.3608,
+    "lng": 49.5997,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al Qaţīf",
+    "lat": 26.5196,
+    "lng": 50.0115,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Aţ Ţā’if",
+    "lat": 21.2667,
+    "lng": 40.4167,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Makkah al Mukarramah"
+  },
+  {
+    "city": "Al Jubayl",
+    "lat": 27.0046,
+    "lng": 49.646,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Buraydah",
+    "lat": 26.3664,
+    "lng": 43.9628,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Qaşīm"
+  },
+  {
+    "city": "Ḩafr al Bāţin",
+    "lat": 28.4337,
+    "lng": 45.9601,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Yanbu‘",
+    "lat": 24.0523,
+    "lng": 38.1503,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Madīnah al Munawwarah"
+  },
+  {
+    "city": "Ḩā’il",
+    "lat": 27.5167,
+    "lng": 41.6833,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ḩā’il"
+  },
+  {
+    "city": "Al Qunfudhah",
+    "lat": 19.1264,
+    "lng": 41.0789,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Makkah al Mukarramah"
+  },
+  {
+    "city": "Al Mubarraz",
+    "lat": 25.4416,
+    "lng": 49.6642,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al Kharj",
+    "lat": 24.1483,
+    "lng": 47.305,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Sakākā",
+    "lat": 29.9697,
+    "lng": 40.2,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Jawf"
+  },
+  {
+    "city": "Abhā",
+    "lat": 18.2167,
+    "lng": 42.5,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "‘Asīr"
+  },
+  {
+    "city": "Şabyā",
+    "lat": 17.1495,
+    "lng": 42.6254,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Jāzān"
+  },
+  {
+    "city": "Al Khubar",
+    "lat": 26.3,
+    "lng": 50.2167,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Qal‘at Bīshah",
+    "lat": 20.0087,
+    "lng": 42.5987,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "‘Asīr"
+  },
+  {
+    "city": "‘Unayzah",
+    "lat": 26.086,
+    "lng": 43.997,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Qaşīm"
+  },
+  {
+    "city": "Al Qurayyāt",
+    "lat": 31.3167,
+    "lng": 37.3667,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Jawf"
+  },
+  {
+    "city": "Al Ḩawīyah",
+    "lat": 21.4411,
+    "lng": 40.4975,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Makkah al Mukarramah"
+  },
+  {
+    "city": "Jāzān",
+    "lat": 16.8892,
+    "lng": 42.5611,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Jāzān"
+  },
+  {
+    "city": "Az Zulfī",
+    "lat": 26.2994,
+    "lng": 44.8154,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Ar Rass",
+    "lat": 25.8694,
+    "lng": 43.4973,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Qaşīm"
+  },
+  {
+    "city": "Ḩaraḑ",
+    "lat": 24.1485,
+    "lng": 49.0577,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al Aḩad al Masāriḩah",
+    "lat": 16.7098,
+    "lng": 42.955,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Jāzān"
+  },
+  {
+    "city": "Khamīs Mushayţ",
+    "lat": 18.3,
+    "lng": 42.7333,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "‘Asīr"
+  },
+  {
+    "city": "Ţurayf",
+    "lat": 31.6775,
+    "lng": 38.6531,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Ḩudūd ash Shamālīyah"
+  },
+  {
+    "city": "Sharūrah",
+    "lat": 17.4908,
+    "lng": 47.1126,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Najrān"
+  },
+  {
+    "city": "Sayhāt",
+    "lat": 26.4834,
+    "lng": 50.0485,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Rafḩā",
+    "lat": 29.6202,
+    "lng": 43.4948,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Ḩudūd ash Shamālīyah"
+  },
+  {
+    "city": "Ra’s al Khafjī",
+    "lat": 28.4237,
+    "lng": 48.5091,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Najrān",
+    "lat": 17.4917,
+    "lng": 44.1322,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Najrān"
+  },
+  {
+    "city": "Al Līth",
+    "lat": 20.148,
+    "lng": 40.2722,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Makkah al Mukarramah"
+  },
+  {
+    "city": "Ad Darb",
+    "lat": 17.7229,
+    "lng": 42.2526,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Jāzān"
+  },
+  {
+    "city": "Badr Ḩunayn",
+    "lat": 23.7829,
+    "lng": 38.7905,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Madīnah al Munawwarah"
+  },
+  {
+    "city": "Khulayş",
+    "lat": 22.1555,
+    "lng": 39.3202,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Makkah al Mukarramah"
+  },
+  {
+    "city": "Ras Tanura",
+    "lat": 26.7074,
+    "lng": 50.0674,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "An Nimāş",
+    "lat": 19.1455,
+    "lng": 42.1201,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "‘Asīr"
+  },
+  {
+    "city": "Al Majāridah",
+    "lat": 19.1236,
+    "lng": 41.9111,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "‘Asīr"
+  },
+  {
+    "city": "Al Wajh",
+    "lat": 26.2324,
+    "lng": 36.4636,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Tabūk"
+  },
+  {
+    "city": "Al Majma‘ah",
+    "lat": 25.9039,
+    "lng": 45.3456,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Abqaiq",
+    "lat": 25.934,
+    "lng": 49.6688,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al Midhnab",
+    "lat": 25.8601,
+    "lng": 44.2223,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Qaşīm"
+  },
+  {
+    "city": "Ḑubā",
+    "lat": 27.3513,
+    "lng": 35.6901,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Tabūk"
+  },
+  {
+    "city": "Al ‘Aqīq",
+    "lat": 20.2736,
+    "lng": 41.6643,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Bāḩah"
+  },
+  {
+    "city": "Ḑulay‘ Rashīd",
+    "lat": 25.5098,
+    "lng": 42.8573,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Qaşīm"
+  },
+  {
+    "city": "Shaqrā’",
+    "lat": 25.2402,
+    "lng": 45.251,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Al Mindak",
+    "lat": 20.1588,
+    "lng": 41.2834,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Bāḩah"
+  },
+  {
+    "city": "Dhahran",
+    "lat": 26.2667,
+    "lng": 50.15,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al ‘Aydābī",
+    "lat": 17.2334,
+    "lng": 42.9419,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Jāzān"
+  },
+  {
+    "city": "Qārā",
+    "lat": 29.8833,
+    "lng": 40.2167,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Jawf"
+  },
+  {
+    "city": "Ash Shinān",
+    "lat": 27.1748,
+    "lng": 42.4449,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ḩā’il"
+  },
+  {
+    "city": "Ḩawţat Sudayr",
+    "lat": 25.5967,
+    "lng": 45.6274,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Arar",
+    "lat": 30.9753,
+    "lng": 41.0231,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Ḩudūd ash Shamālīyah"
+  },
+  {
+    "city": "Ḩaql",
+    "lat": 29.2833,
+    "lng": 34.9333,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Jawf"
+  },
+  {
+    "city": "Al ‘Awwāmīyah",
+    "lat": 26.5914,
+    "lng": 49.9795,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "As Sulayyil",
+    "lat": 20.4623,
+    "lng": 45.5722,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Dawmat al Jandal",
+    "lat": 29.8153,
+    "lng": 39.8664,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Jawf"
+  },
+  {
+    "city": "Al Bāḩah",
+    "lat": 20.0129,
+    "lng": 41.4677,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Al Bāḩah"
+  },
+  {
+    "city": "Ad Dir‘īyah",
+    "lat": 24.7333,
+    "lng": 46.5756,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Al Ghāţ",
+    "lat": 26.0289,
+    "lng": 44.9469,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Al Awjām",
+    "lat": 26.5632,
+    "lng": 49.9433,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ash Sharqīyah"
+  },
+  {
+    "city": "Al Ḩā’ir",
+    "lat": 25.7925,
+    "lng": 45.3802,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Ḩarmah",
+    "lat": 25.9262,
+    "lng": 45.3297,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Ḑurumā",
+    "lat": 24.6173,
+    "lng": 46.2256,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Al Quway‘īyah",
+    "lat": 24.0737,
+    "lng": 45.2806,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  },
+  {
+    "city": "Al Ḩillah",
+    "lat": 23.4895,
+    "lng": 46.7564,
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "name": "Ar Riyāḑ"
+  }
+]

@@ -1,0 +1,994 @@
+[
+  {
+    "city": "Baku",
+    "lat": 40.3667,
+    "lng": 49.8352,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Sumqayıt",
+    "lat": 40.5961,
+    "lng": 49.67,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Sumqayıt"
+  },
+  {
+    "city": "Gəncə",
+    "lat": 40.6828,
+    "lng": 46.3606,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Gəncə"
+  },
+  {
+    "city": "Mingəçevir",
+    "lat": 40.77,
+    "lng": 47.0489,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Mingəçevir"
+  },
+  {
+    "city": "Xırdalan",
+    "lat": 40.4486,
+    "lng": 49.7564,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Abşeron"
+  },
+  {
+    "city": "Naxçıvan",
+    "lat": 39.2089,
+    "lng": 45.4122,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Naxçıvan"
+  },
+  {
+    "city": "Şatrovka",
+    "lat": 39.829,
+    "lng": 48.9478,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Salyan"
+  },
+  {
+    "city": "Qaraçuxur",
+    "lat": 40.3969,
+    "lng": 49.9733,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Hövsan",
+    "lat": 40.3753,
+    "lng": 50.0839,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Bakıxanov",
+    "lat": 40.4217,
+    "lng": 49.9644,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Şirvan",
+    "lat": 39.9323,
+    "lng": 48.9203,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şirvan"
+  },
+  {
+    "city": "Şəki",
+    "lat": 41.1919,
+    "lng": 47.1706,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şəki"
+  },
+  {
+    "city": "Yevlax",
+    "lat": 40.6172,
+    "lng": 47.15,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Yevlax"
+  },
+  {
+    "city": "Binə",
+    "lat": 40.45,
+    "lng": 50.0833,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "M.Ə. Rəsulzadə",
+    "lat": 40.4344,
+    "lng": 49.8336,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Lənkəran",
+    "lat": 38.7536,
+    "lng": 48.8511,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Lənkəran"
+  },
+  {
+    "city": "Xankəndi",
+    "lat": 39.8153,
+    "lng": 46.7519,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Xankəndi"
+  },
+  {
+    "city": "Biləcəri",
+    "lat": 40.4444,
+    "lng": 49.8057,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Maştağa",
+    "lat": 40.5286,
+    "lng": 50.0103,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Ağcabədi",
+    "lat": 40.0489,
+    "lng": 47.4502,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ağcabədi"
+  },
+  {
+    "city": "Şəmkir",
+    "lat": 40.8297,
+    "lng": 46.0189,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şəmkir"
+  },
+  {
+    "city": "Xaçmaz",
+    "lat": 41.4681,
+    "lng": 48.8028,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Xaçmaz"
+  },
+  {
+    "city": "Şamaxı",
+    "lat": 40.6339,
+    "lng": 48.6392,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şamaxı"
+  },
+  {
+    "city": "Bərdə",
+    "lat": 40.3831,
+    "lng": 47.1186,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bərdə"
+  },
+  {
+    "city": "Quba",
+    "lat": 41.3611,
+    "lng": 48.5134,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Quba"
+  },
+  {
+    "city": "Göygöl",
+    "lat": 40.5858,
+    "lng": 46.3189,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Göygöl"
+  },
+  {
+    "city": "Binəqədi",
+    "lat": 40.4758,
+    "lng": 49.8222,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Göyçay",
+    "lat": 40.6553,
+    "lng": 47.7389,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Göyçay"
+  },
+  {
+    "city": "Lökbatan",
+    "lat": 40.3272,
+    "lng": 49.73,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Qazax",
+    "lat": 41.0933,
+    "lng": 45.3661,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Qazax"
+  },
+  {
+    "city": "Mərdəkan",
+    "lat": 40.4918,
+    "lng": 50.1429,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Buzovna",
+    "lat": 40.5167,
+    "lng": 50.1167,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "İmişli",
+    "lat": 39.8697,
+    "lng": 48.06,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "İmişli"
+  },
+  {
+    "city": "Zaqatala",
+    "lat": 41.6336,
+    "lng": 46.6433,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Zaqatala"
+  },
+  {
+    "city": "Sabirabad",
+    "lat": 40.0053,
+    "lng": 48.4719,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Sabirabad"
+  },
+  {
+    "city": "Salyan",
+    "lat": 39.5961,
+    "lng": 48.9847,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Salyan"
+  },
+  {
+    "city": "Ağdaş",
+    "lat": 40.65,
+    "lng": 47.4833,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ağdaş"
+  },
+  {
+    "city": "Əmircan",
+    "lat": 40.4264,
+    "lng": 49.9836,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Hacıqabul",
+    "lat": 40.0387,
+    "lng": 48.9429,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Hacıqabul"
+  },
+  {
+    "city": "Cəlilabad",
+    "lat": 39.2042,
+    "lng": 48.4958,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Cəlilabad"
+  },
+  {
+    "city": "Keşlə",
+    "lat": 40.3978,
+    "lng": 49.8986,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Zabrat",
+    "lat": 40.4775,
+    "lng": 49.9417,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Sabunçu",
+    "lat": 40.4425,
+    "lng": 49.9481,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Sahil",
+    "lat": 40.2239,
+    "lng": 49.576,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Hacı Zeynalabdin",
+    "lat": 40.6242,
+    "lng": 49.5575,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Sumqayıt"
+  },
+  {
+    "city": "İsmayıllı",
+    "lat": 40.7847,
+    "lng": 48.1514,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "İsmayıllı"
+  },
+  {
+    "city": "Ağsu",
+    "lat": 40.5703,
+    "lng": 48.4009,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ağsu"
+  },
+  {
+    "city": "Ağstafa",
+    "lat": 41.1189,
+    "lng": 45.4539,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ağstafa"
+  },
+  {
+    "city": "Biləsuvar",
+    "lat": 39.4553,
+    "lng": 48.5458,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Biləsuvar"
+  },
+  {
+    "city": "Siyəzən",
+    "lat": 41.0783,
+    "lng": 49.1061,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Siyəzən"
+  },
+  {
+    "city": "Saatlı",
+    "lat": 39.9311,
+    "lng": 48.3697,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Saatlı"
+  },
+  {
+    "city": "Bülbülə",
+    "lat": 40.4364,
+    "lng": 49.9731,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Hindarx",
+    "lat": 40.0675,
+    "lng": 47.2058,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ağcabədi"
+  },
+  {
+    "city": "Astara",
+    "lat": 38.44,
+    "lng": 48.875,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Astara"
+  },
+  {
+    "city": "Qusar",
+    "lat": 41.4219,
+    "lng": 48.4214,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Qusar"
+  },
+  {
+    "city": "Yeni Suraxanı",
+    "lat": 40.4303,
+    "lng": 50.036,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Qazyan",
+    "lat": 40.4302,
+    "lng": 47.6779,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ucar"
+  },
+  {
+    "city": "Ərkivan",
+    "lat": 39.0171,
+    "lng": 48.6431,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Masallı"
+  },
+  {
+    "city": "Kürdəmir",
+    "lat": 40.3383,
+    "lng": 48.1608,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Kürdəmir"
+  },
+  {
+    "city": "Şüvəlan",
+    "lat": 40.4843,
+    "lng": 50.184,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Masallı",
+    "lat": 39.0324,
+    "lng": 48.6722,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Masallı"
+  },
+  {
+    "city": "Qobustan",
+    "lat": 40.0824,
+    "lng": 49.412,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Ucar",
+    "lat": 40.5183,
+    "lng": 47.6542,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ucar"
+  },
+  {
+    "city": "Neftçala",
+    "lat": 39.3791,
+    "lng": 49.2486,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Neftçala"
+  },
+  {
+    "city": "Nehrəm",
+    "lat": 39.116,
+    "lng": 45.4617,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Babək"
+  },
+  {
+    "city": "Pirallahı",
+    "lat": 40.4708,
+    "lng": 50.3217,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Tovuz",
+    "lat": 40.9924,
+    "lng": 45.6167,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Tovuz"
+  },
+  {
+    "city": "Baş Göynük",
+    "lat": 41.3258,
+    "lng": 47.1136,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şəki"
+  },
+  {
+    "city": "Quzanlı",
+    "lat": 40.1591,
+    "lng": 47.1653,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ağdam"
+  },
+  {
+    "city": "Corat",
+    "lat": 40.5739,
+    "lng": 49.7036,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Sumqayıt"
+  },
+  {
+    "city": "Qazmalar",
+    "lat": 40.9814,
+    "lng": 47.8458,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Qəbələ"
+  },
+  {
+    "city": "Ələt",
+    "lat": 39.9483,
+    "lng": 49.4067,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Tərtər",
+    "lat": 40.3353,
+    "lng": 46.9303,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Tərtər"
+  },
+  {
+    "city": "Culfa",
+    "lat": 38.9558,
+    "lng": 45.6308,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Culfa"
+  },
+  {
+    "city": "Beyləqan",
+    "lat": 39.7692,
+    "lng": 47.6156,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Beyləqan"
+  },
+  {
+    "city": "Badamdar",
+    "lat": 40.3394,
+    "lng": 49.8039,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Balaxanı",
+    "lat": 40.4625,
+    "lng": 49.9189,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Liman",
+    "lat": 38.8733,
+    "lng": 48.8139,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Lənkəran"
+  },
+  {
+    "city": "Qax",
+    "lat": 41.4194,
+    "lng": 46.9181,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Qax"
+  },
+  {
+    "city": "Zirə",
+    "lat": 40.3661,
+    "lng": 50.292,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Əhmədli",
+    "lat": 40.3839,
+    "lng": 49.9475,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Xudat",
+    "lat": 41.6339,
+    "lng": 48.6772,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Xaçmaz"
+  },
+  {
+    "city": "Əliabad",
+    "lat": 41.4829,
+    "lng": 46.6348,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Zaqatala"
+  },
+  {
+    "city": "Saray",
+    "lat": 40.533,
+    "lng": 49.7168,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Abşeron"
+  },
+  {
+    "city": "Daşkəsən",
+    "lat": 40.5209,
+    "lng": 46.0814,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Daşkəsən"
+  },
+  {
+    "city": "Ordubad",
+    "lat": 38.9047,
+    "lng": 46.0231,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ordubad"
+  },
+  {
+    "city": "Samux",
+    "lat": 40.7642,
+    "lng": 46.4083,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Samux"
+  },
+  {
+    "city": "Qovlar",
+    "lat": 40.9419,
+    "lng": 45.7358,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Tovuz"
+  },
+  {
+    "city": "Türkan",
+    "lat": 40.3646,
+    "lng": 50.2208,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Bakı"
+  },
+  {
+    "city": "Naftalan",
+    "lat": 40.5058,
+    "lng": 46.8192,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Naftalan"
+  },
+  {
+    "city": "Göytəpə",
+    "lat": 39.1167,
+    "lng": 48.5953,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Cəlilabad"
+  },
+  {
+    "city": "Boladı",
+    "lat": 38.8904,
+    "lng": 48.7658,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Lənkəran"
+  },
+  {
+    "city": "Aşağı Ayıblı",
+    "lat": 40.9347,
+    "lng": 45.8261,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Tovuz"
+  },
+  {
+    "city": "Vəndam",
+    "lat": 40.946,
+    "lng": 47.9436,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Qəbələ"
+  },
+  {
+    "city": "Əliabad",
+    "lat": 39.2286,
+    "lng": 45.3982,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Naxçıvan"
+  },
+  {
+    "city": "Sədərək",
+    "lat": 39.7143,
+    "lng": 44.8846,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Sədərək"
+  },
+  {
+    "city": "Gədəbəy",
+    "lat": 40.5706,
+    "lng": 45.8123,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Gədəbəy"
+  },
+  {
+    "city": "Qızılhacılı",
+    "lat": 40.5772,
+    "lng": 46.8578,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Goranboy"
+  },
+  {
+    "city": "Aşağı Quşçu",
+    "lat": 40.9571,
+    "lng": 45.6804,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Tovuz"
+  },
+  {
+    "city": "Zərdab",
+    "lat": 40.2199,
+    "lng": 47.71,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Zərdab"
+  },
+  {
+    "city": "Yardımlı",
+    "lat": 38.9078,
+    "lng": 48.2406,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Yardımlı"
+  },
+  {
+    "city": "Goranboy",
+    "lat": 40.61,
+    "lng": 46.7872,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Goranboy"
+  },
+  {
+    "city": "Lerik",
+    "lat": 38.7753,
+    "lng": 48.4153,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Lerik"
+  },
+  {
+    "city": "Oğuz",
+    "lat": 41.0708,
+    "lng": 47.4583,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Oğuz"
+  },
+  {
+    "city": "Cəbrayıl",
+    "lat": 39.4,
+    "lng": 47.0261,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Cəbrayıl"
+  },
+  {
+    "city": "Xocavənd",
+    "lat": 39.795,
+    "lng": 47.1117,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Xocavənd"
+  },
+  {
+    "city": "Babək",
+    "lat": 39.1519,
+    "lng": 45.4417,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Babək"
+  },
+  {
+    "city": "Şuşa",
+    "lat": 39.7602,
+    "lng": 46.7504,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şuşa"
+  },
+  {
+    "city": "Qıvraq",
+    "lat": 39.3994,
+    "lng": 45.1151,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Kəngərli"
+  },
+  {
+    "city": "Qobustan",
+    "lat": 40.5336,
+    "lng": 48.9282,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Qobustan"
+  },
+  {
+    "city": "Ağdam",
+    "lat": 39.9833,
+    "lng": 46.9167,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Ağdam"
+  },
+  {
+    "city": "Füzuli",
+    "lat": 39.6003,
+    "lng": 47.1431,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Füzuli"
+  },
+  {
+    "city": "Şahbuz",
+    "lat": 39.4073,
+    "lng": 45.5733,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şahbuz"
+  },
+  {
+    "city": "Laçın",
+    "lat": 39.6408,
+    "lng": 46.5469,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Laçın"
+  },
+  {
+    "city": "Heydərabad",
+    "lat": 39.7229,
+    "lng": 44.8485,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Sədərək"
+  },
+  {
+    "city": "Balakən",
+    "lat": 41.7186,
+    "lng": 46.4165,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Balakən"
+  },
+  {
+    "city": "Xızı",
+    "lat": 40.9111,
+    "lng": 49.0694,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Xızı"
+  },
+  {
+    "city": "Xocalı",
+    "lat": 39.9131,
+    "lng": 46.7903,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Xocalı"
+  },
+  {
+    "city": "Ağdam",
+    "lat": 40.9053,
+    "lng": 45.5564,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Tovuz"
+  },
+  {
+    "city": "Qubadlı",
+    "lat": 39.3439,
+    "lng": 46.5797,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Qubadlı"
+  },
+  {
+    "city": "Kəlbəcər",
+    "lat": 40.1098,
+    "lng": 46.0445,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Kəlbəcər"
+  },
+  {
+    "city": "Dəvəçi",
+    "lat": 41.2012,
+    "lng": 48.9871,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şabran"
+  },
+  {
+    "city": "Şərur",
+    "lat": 39.5544,
+    "lng": 44.9826,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Şərur"
+  },
+  {
+    "city": "Qəbələ",
+    "lat": 40.9825,
+    "lng": 47.8491,
+    "country": "Azerbaijan",
+    "iso2": "AZ",
+    "name": "Qəbələ"
+  }
+]

@@ -1,0 +1,834 @@
+[
+  {
+    "city": "Dhaka",
+    "lat": 23.7289,
+    "lng": 90.3944,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Gāzipura",
+    "lat": 23.9234,
+    "lng": 90.3959,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Chattogram",
+    "lat": 22.335,
+    "lng": 91.8325,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Rangapukur",
+    "lat": 25.5206,
+    "lng": 89.2147,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rangpur"
+  },
+  {
+    "city": "Nārāyanganj",
+    "lat": 23.6167,
+    "lng": 90.5,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Khulna",
+    "lat": 22.8167,
+    "lng": 89.55,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Mymensingh",
+    "lat": 24.7504,
+    "lng": 90.38,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Mymensingh"
+  },
+  {
+    "city": "Sylhet",
+    "lat": 24.9,
+    "lng": 91.8667,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Sylhet"
+  },
+  {
+    "city": "Sirājganj",
+    "lat": 24.45,
+    "lng": 89.7167,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Rājshāhi",
+    "lat": 24.3667,
+    "lng": 88.6,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Chauddagram",
+    "lat": 23.2244,
+    "lng": 91.3731,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Kushtia",
+    "lat": 23.9,
+    "lng": 89.12,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Barura",
+    "lat": 23.3683,
+    "lng": 91.0484,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Bogra",
+    "lat": 24.851,
+    "lng": 89.3711,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Tāngāil",
+    "lat": 24.25,
+    "lng": 89.92,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Savar",
+    "lat": 23.8482,
+    "lng": 90.2577,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Tungi",
+    "lat": 23.8915,
+    "lng": 90.4023,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Comilla",
+    "lat": 23.45,
+    "lng": 91.2,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Rangpur",
+    "lat": 25.75,
+    "lng": 89.2444,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rangpur"
+  },
+  {
+    "city": "Brāhmanbāria",
+    "lat": 23.9723,
+    "lng": 91.1099,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Feni",
+    "lat": 23.015,
+    "lng": 91.3967,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Siddhirganj",
+    "lat": 23.6913,
+    "lng": 90.5149,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Jhenida",
+    "lat": 23.5425,
+    "lng": 89.1749,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Companiganj",
+    "lat": 22.873,
+    "lng": 91.2782,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Jessore",
+    "lat": 23.1704,
+    "lng": 89.2,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Bānchpār",
+    "lat": 23.2081,
+    "lng": 90.7979,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Nazipur",
+    "lat": 25.0455,
+    "lng": 88.7609,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Barishal",
+    "lat": 22.7,
+    "lng": 90.3667,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Chuādānga",
+    "lat": 23.6418,
+    "lng": 88.8577,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Cox’s Bāzār",
+    "lat": 21.4539,
+    "lng": 91.9677,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Dinājpur",
+    "lat": 25.63,
+    "lng": 88.65,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rangpur"
+  },
+  {
+    "city": "Brahmanpara",
+    "lat": 23.6165,
+    "lng": 91.0679,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Pābna",
+    "lat": 24.0004,
+    "lng": 89.25,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Narsingdi",
+    "lat": 23.9,
+    "lng": 90.7167,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Jamālpur",
+    "lat": 24.9004,
+    "lng": 89.95,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Mymensingh"
+  },
+  {
+    "city": "Naogaon",
+    "lat": 24.8118,
+    "lng": 88.947,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Bhāndāria",
+    "lat": 22.489,
+    "lng": 90.0627,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Nawābganj",
+    "lat": 24.6,
+    "lng": 88.2667,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Srīpur",
+    "lat": 24.2,
+    "lng": 90.4731,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Maijdi",
+    "lat": 22.8667,
+    "lng": 91.1,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Saidpur",
+    "lat": 25.7833,
+    "lng": 88.9,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rangpur"
+  },
+  {
+    "city": "Farīdpur",
+    "lat": 23.5986,
+    "lng": 89.8353,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Fulgāzi",
+    "lat": 23.1461,
+    "lng": 91.4409,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Sātkhira",
+    "lat": 22.7082,
+    "lng": 89.0718,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Netrakona",
+    "lat": 24.8835,
+    "lng": 90.729,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Mymensingh"
+  },
+  {
+    "city": "Goalundo Ghāt",
+    "lat": 23.7241,
+    "lng": 89.765,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Bhola",
+    "lat": 22.6833,
+    "lng": 90.65,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Habiganj",
+    "lat": 24.3804,
+    "lng": 91.413,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Sylhet"
+  },
+  {
+    "city": "Lakshmīpur",
+    "lat": 22.9443,
+    "lng": 90.8301,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Mānikganj",
+    "lat": 23.8614,
+    "lng": 90.0003,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Kaukhāli",
+    "lat": 22.6333,
+    "lng": 90.0667,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Patuakhāli",
+    "lat": 22.2591,
+    "lng": 90.3184,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Panchari Bazar",
+    "lat": 23.2867,
+    "lng": 91.9027,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Nakhyaungcharīpāra",
+    "lat": 21.4281,
+    "lng": 92.1779,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Lalmanirhat",
+    "lat": 25.9172,
+    "lng": 89.4459,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rangpur"
+  },
+  {
+    "city": "Pirojpur",
+    "lat": 22.5796,
+    "lng": 89.9752,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Arankhola",
+    "lat": 24.6928,
+    "lng": 90.0806,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Gaibandha",
+    "lat": 25.329,
+    "lng": 89.5415,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rangpur"
+  },
+  {
+    "city": "Raharpur",
+    "lat": 24.8194,
+    "lng": 88.325,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Elenga",
+    "lat": 24.3386,
+    "lng": 89.9219,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Jālākāti",
+    "lat": 22.6409,
+    "lng": 90.1988,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Sherpur",
+    "lat": 24.6765,
+    "lng": 89.4159,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Gopālganj",
+    "lat": 23,
+    "lng": 89.8167,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Sunāmganj",
+    "lat": 25.0667,
+    "lng": 91.4,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Sylhet"
+  },
+  {
+    "city": "Gopālpur",
+    "lat": 24.5601,
+    "lng": 89.9218,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Muktāgācha",
+    "lat": 24.7668,
+    "lng": 90.2573,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Mymensingh"
+  },
+  {
+    "city": "Chhāgalnāiya",
+    "lat": 23.0248,
+    "lng": 91.5109,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Bhārella",
+    "lat": 23.5653,
+    "lng": 91.0889,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Char Fasson",
+    "lat": 22.1865,
+    "lng": 90.761,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Maulavi Bāzār",
+    "lat": 24.4889,
+    "lng": 91.7708,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Sylhet"
+  },
+  {
+    "city": "Dohazāri",
+    "lat": 22.1639,
+    "lng": 92.0733,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Kālihāti",
+    "lat": 24.3833,
+    "lng": 89.9833,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Sītākund",
+    "lat": 22.6216,
+    "lng": 91.6594,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Benāpol",
+    "lat": 23.0419,
+    "lng": 88.8956,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Kishmat Dhanbāri",
+    "lat": 24.6167,
+    "lng": 90.025,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Chandanais",
+    "lat": 22.2113,
+    "lng": 92.0111,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Hatibanda",
+    "lat": 24.2155,
+    "lng": 90.16,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Dāganbhuiya",
+    "lat": 22.9366,
+    "lng": 91.3036,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Barguna",
+    "lat": 22.1567,
+    "lng": 90.1176,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Nagdha Simla",
+    "lat": 24.6071,
+    "lng": 89.9151,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Lohāgāra",
+    "lat": 22.0112,
+    "lng": 92.1009,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Nālchiti",
+    "lat": 22.637,
+    "lng": 90.2719,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Majidpur",
+    "lat": 23.5797,
+    "lng": 90.7684,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Parsuram",
+    "lat": 23.2114,
+    "lng": 91.4686,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Mathba",
+    "lat": 22.2862,
+    "lng": 89.9588,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Mirzāpur",
+    "lat": 24.1029,
+    "lng": 90.0984,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Daulatkhān",
+    "lat": 22.5998,
+    "lng": 90.7414,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Duptiair",
+    "lat": 23.9925,
+    "lng": 89.7973,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Lakshmīcharīpāra",
+    "lat": 22.7937,
+    "lng": 91.916,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Phulpur",
+    "lat": 24.9487,
+    "lng": 90.2495,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Mymensingh"
+  },
+  {
+    "city": "Sakhipur",
+    "lat": 24.3199,
+    "lng": 90.1694,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Mundamāla",
+    "lat": 24.6081,
+    "lng": 88.4728,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rājshāhi"
+  },
+  {
+    "city": "Amtali",
+    "lat": 22.1189,
+    "lng": 90.221,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Shāhbāzpur",
+    "lat": 24.0517,
+    "lng": 91.1733,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Sonāgāzi",
+    "lat": 22.8518,
+    "lng": 91.3916,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Jagatpur",
+    "lat": 23.6075,
+    "lng": 90.766,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Harinākunda",
+    "lat": 23.65,
+    "lng": 89.0333,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Khulna"
+  },
+  {
+    "city": "Latifpur",
+    "lat": 24.1283,
+    "lng": 90.1398,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Bāisāri",
+    "lat": 22.7959,
+    "lng": 90.1259,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Barishal"
+  },
+  {
+    "city": "Dhubaria",
+    "lat": 24.0104,
+    "lng": 89.8404,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Dhaka"
+  },
+  {
+    "city": "Faradābād",
+    "lat": 23.7445,
+    "lng": 90.8772,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Fatikchari",
+    "lat": 22.6877,
+    "lng": 91.7812,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Latifpur",
+    "lat": 22.4067,
+    "lng": 91.7464,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Chattogram"
+  },
+  {
+    "city": "Saidpur",
+    "lat": 25.8004,
+    "lng": 89,
+    "country": "Bangladesh",
+    "iso2": "BD",
+    "name": "Rangpur"
+  }
+]

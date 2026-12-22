@@ -1,0 +1,330 @@
+[
+  {
+    "city": "Prizren",
+    "lat": 42.2139,
+    "lng": 20.7397,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Prizren"
+  },
+  {
+    "city": "Pristina",
+    "lat": 42.6666,
+    "lng": 21.1724,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Prishtinë"
+  },
+  {
+    "city": "Ferizaj",
+    "lat": 42.3706,
+    "lng": 21.1553,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Ferizaj"
+  },
+  {
+    "city": "Pejë",
+    "lat": 42.66,
+    "lng": 20.2922,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Pejë"
+  },
+  {
+    "city": "Gjakovë",
+    "lat": 42.3803,
+    "lng": 20.4308,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Gjakovë"
+  },
+  {
+    "city": "Gjilan",
+    "lat": 42.4689,
+    "lng": 21.4633,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Gjilan"
+  },
+  {
+    "city": "Podujevë",
+    "lat": 42.9111,
+    "lng": 21.1899,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Podujevë"
+  },
+  {
+    "city": "Mitrovicë",
+    "lat": 42.8833,
+    "lng": 20.8667,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": ""
+  },
+  {
+    "city": "Lipjan",
+    "lat": 42.5217,
+    "lng": 21.1258,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Lipjan"
+  },
+  {
+    "city": "Vushtrri",
+    "lat": 42.8231,
+    "lng": 20.9675,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Vushtrri"
+  },
+  {
+    "city": "Suharekë",
+    "lat": 42.3586,
+    "lng": 20.825,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Suharekë"
+  },
+  {
+    "city": "Gllogovc",
+    "lat": 42.6283,
+    "lng": 20.8939,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Gllogovc"
+  },
+  {
+    "city": "Rahovec",
+    "lat": 42.3994,
+    "lng": 20.6547,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Rahovec"
+  },
+  {
+    "city": "Skenderaj",
+    "lat": 42.7467,
+    "lng": 20.7886,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Skenderaj"
+  },
+  {
+    "city": "Viti",
+    "lat": 42.3214,
+    "lng": 21.3583,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Viti"
+  },
+  {
+    "city": "Fushë Kosovë",
+    "lat": 42.6639,
+    "lng": 21.0961,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Fushë Kosovë"
+  },
+  {
+    "city": "Istog",
+    "lat": 42.7808,
+    "lng": 20.4875,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Istog"
+  },
+  {
+    "city": "Klinë",
+    "lat": 42.6217,
+    "lng": 20.5778,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Klinë"
+  },
+  {
+    "city": "Kamenicë",
+    "lat": 42.5781,
+    "lng": 21.5803,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Kamenicë"
+  },
+  {
+    "city": "Dragash",
+    "lat": 42.0265,
+    "lng": 20.6533,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Dragash"
+  },
+  {
+    "city": "Kaçanik",
+    "lat": 42.2319,
+    "lng": 21.2594,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Kaçanik"
+  },
+  {
+    "city": "Shtime",
+    "lat": 42.4331,
+    "lng": 21.0397,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Shtime"
+  },
+  {
+    "city": "Leposaviq",
+    "lat": 43.1039,
+    "lng": 20.8028,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Leposaviq"
+  },
+  {
+    "city": "Zveçan",
+    "lat": 42.9075,
+    "lng": 20.8403,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Zveçan"
+  },
+  {
+    "city": "Zubin Potok",
+    "lat": 42.9144,
+    "lng": 20.6897,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Zubin Potok"
+  },
+  {
+    "city": "Vitomiricë",
+    "lat": 42.695,
+    "lng": 20.3386,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Pejë"
+  },
+  {
+    "city": "Matiçan",
+    "lat": 42.6456,
+    "lng": 21.1983,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Prishtinë"
+  },
+  {
+    "city": "Shtërpcë",
+    "lat": 42.2394,
+    "lng": 21.0272,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Shtërpcë"
+  },
+  {
+    "city": "Graçanicë",
+    "lat": 42.6011,
+    "lng": 21.1958,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Graçanicë"
+  },
+  {
+    "city": "Hani i Elezit",
+    "lat": 42.15,
+    "lng": 21.2967,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Hani i Elezit"
+  },
+  {
+    "city": "Dushanovë",
+    "lat": 42.2317,
+    "lng": 20.7197,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Prizren"
+  },
+  {
+    "city": "Zhur",
+    "lat": 42.1639,
+    "lng": 20.6211,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Prizren"
+  },
+  {
+    "city": "Novobërdë",
+    "lat": 42.6178,
+    "lng": 21.4197,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Novobërdë"
+  },
+  {
+    "city": "Obiliq",
+    "lat": 42.6869,
+    "lng": 21.0703,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Obiliq"
+  },
+  {
+    "city": "Junik",
+    "lat": 42.4758,
+    "lng": 20.2772,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Junik"
+  },
+  {
+    "city": "Ranillug",
+    "lat": 42.4922,
+    "lng": 21.5989,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Ranillug"
+  },
+  {
+    "city": "Mamushë",
+    "lat": 42.3308,
+    "lng": 20.7269,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Mamushë"
+  },
+  {
+    "city": "Deçan",
+    "lat": 42.5378,
+    "lng": 20.2911,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Deçan"
+  },
+  {
+    "city": "Malishevë",
+    "lat": 42.4822,
+    "lng": 20.7458,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Malishevë"
+  },
+  {
+    "city": "Kllokot",
+    "lat": 42.3714,
+    "lng": 21.3744,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Kllokot"
+  },
+  {
+    "city": "Partesh",
+    "lat": 42.4019,
+    "lng": 21.4336,
+    "country": "Kosovo",
+    "iso2": "XK",
+    "name": "Partesh"
+  }
+]

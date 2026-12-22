@@ -1,0 +1,114 @@
+[
+  {
+    "city": "Paramaribo",
+    "lat": 5.8522,
+    "lng": -55.2039,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Paramaribo"
+  },
+  {
+    "city": "Cottica",
+    "lat": 3.8542,
+    "lng": -54.2281,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Sipaliwini"
+  },
+  {
+    "city": "Koewarasan",
+    "lat": 5.7697,
+    "lng": -55.2922,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Wanica"
+  },
+  {
+    "city": "Lelydorp",
+    "lat": 5.6967,
+    "lng": -55.2167,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Wanica"
+  },
+  {
+    "city": "Nieuw Nickerie",
+    "lat": 5.9333,
+    "lng": -56.9833,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Nickerie"
+  },
+  {
+    "city": "Meerzorg",
+    "lat": 5.8072,
+    "lng": -55.1469,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Commewijne"
+  },
+  {
+    "city": "Moengo",
+    "lat": 5.6167,
+    "lng": -54.4,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Marowijne"
+  },
+  {
+    "city": "Nieuw Amsterdam",
+    "lat": 5.8833,
+    "lng": -55.0833,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Commewijne"
+  },
+  {
+    "city": "Albina",
+    "lat": 5.5,
+    "lng": -54.05,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Marowijne"
+  },
+  {
+    "city": "Brownsweg",
+    "lat": 5.0164,
+    "lng": -55.1669,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Brokopondo"
+  },
+  {
+    "city": "Groningen",
+    "lat": 5.8,
+    "lng": -55.4667,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Saramacca"
+  },
+  {
+    "city": "Brokopondo",
+    "lat": 5.0667,
+    "lng": -54.9667,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Brokopondo"
+  },
+  {
+    "city": "Onverwacht",
+    "lat": 5.5931,
+    "lng": -55.1939,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Para"
+  },
+  {
+    "city": "Totness",
+    "lat": 5.8775,
+    "lng": -56.3292,
+    "country": "Suriname",
+    "iso2": "SR",
+    "name": "Coronie"
+  }
+]

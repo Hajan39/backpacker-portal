@@ -1,0 +1,98 @@
+[
+  {
+    "city": "Reykjavík",
+    "lat": 64.1458,
+    "lng": -21.9425,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Reykjavík"
+  },
+  {
+    "city": "Kópavogur",
+    "lat": 64.1108,
+    "lng": -21.9094,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Kópavogur"
+  },
+  {
+    "city": "Hafnarfjörður",
+    "lat": 64.02,
+    "lng": -21.97,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Hafnarfjörður"
+  },
+  {
+    "city": "Keflavík",
+    "lat": 64.0167,
+    "lng": -22.5667,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Reykjanesbær"
+  },
+  {
+    "city": "Akureyri",
+    "lat": 65.6833,
+    "lng": -18.1,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Akureyri"
+  },
+  {
+    "city": "Garðabær",
+    "lat": 64.0902,
+    "lng": -21.9264,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Garðabær"
+  },
+  {
+    "city": "Selfoss",
+    "lat": 63.9333,
+    "lng": -21,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Sveitarfélagið Árborg"
+  },
+  {
+    "city": "Ísafjörður",
+    "lat": 66.0758,
+    "lng": -23.1267,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Ísafjarðarbær"
+  },
+  {
+    "city": "Sauðárkrókur",
+    "lat": 65.7461,
+    "lng": -19.6394,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Skagafjörður"
+  },
+  {
+    "city": "Egilsstaðir",
+    "lat": 65.2667,
+    "lng": -14.4,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Múlaþing"
+  },
+  {
+    "city": "Höfn",
+    "lat": 64.25,
+    "lng": -15.2167,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Sveitarfélagið Hornafjörður"
+  },
+  {
+    "city": "Borgarnes",
+    "lat": 64.5333,
+    "lng": -21.9167,
+    "country": "Iceland",
+    "iso2": "IS",
+    "name": "Borgarbyggð"
+  }
+]

@@ -1,0 +1,586 @@
+[
+  {
+    "city": "Kathmandu",
+    "lat": 27.71,
+    "lng": 85.32,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bharatpur",
+    "lat": 27.6833,
+    "lng": 84.4333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Pokhara",
+    "lat": 28.2097,
+    "lng": 83.9853,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Gaṇḍakī"
+  },
+  {
+    "city": "Birāṭnagar",
+    "lat": 26.4833,
+    "lng": 87.2833,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Province Number One"
+  },
+  {
+    "city": "Buḍhānilkanṭha",
+    "lat": 27.7758,
+    "lng": 85.3619,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Ghorāhī",
+    "lat": 28.0408,
+    "lng": 82.4861,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Lumbinī"
+  },
+  {
+    "city": "Birgañj",
+    "lat": 27,
+    "lng": 84.8667,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Tokha",
+    "lat": 27.75,
+    "lng": 85.3333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Butwāl",
+    "lat": 27.7,
+    "lng": 83.45,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Lumbinī"
+  },
+  {
+    "city": "Dharān",
+    "lat": 26.8167,
+    "lng": 87.2667,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Lahān",
+    "lat": 26.7167,
+    "lng": 86.4833,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Dhangaḍhi̇̄",
+    "lat": 28.7056,
+    "lng": 80.575,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Janakpur",
+    "lat": 26.7122,
+    "lng": 85.9217,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Madhesh"
+  },
+  {
+    "city": "Heṭauḍā",
+    "lat": 27.4167,
+    "lng": 85.0333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Bāgmatī"
+  },
+  {
+    "city": "Bhaktapur",
+    "lat": 27.6722,
+    "lng": 85.4278,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Godāwari̇̄",
+    "lat": 28.91,
+    "lng": 80.59,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Sudūrpashchim"
+  },
+  {
+    "city": "Īṭahari̇̄",
+    "lat": 26.6667,
+    "lng": 87.2833,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Sanwal",
+    "lat": 27.63,
+    "lng": 83.65,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Lumbinī"
+  },
+  {
+    "city": "Nepālgañj",
+    "lat": 28.05,
+    "lng": 81.6167,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Ratnanagar",
+    "lat": 27.5833,
+    "lng": 84.5,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bardi̇̄bās",
+    "lat": 26.9917,
+    "lng": 85.8917,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Banepā",
+    "lat": 27.6333,
+    "lng": 85.5167,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Kirtipur",
+    "lat": 27.6667,
+    "lng": 85.2833,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bhairāhawā",
+    "lat": 27.5,
+    "lng": 83.45,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Lumbinī"
+  },
+  {
+    "city": "Tilakpur",
+    "lat": 28.5278,
+    "lng": 81.1189,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Gulariyā",
+    "lat": 28.2056,
+    "lng": 81.3472,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Gorkhā",
+    "lat": 28,
+    "lng": 84.6333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Karṇālī"
+  },
+  {
+    "city": "Bhajani",
+    "lat": 28.4924,
+    "lng": 80.9753,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Tulsīpur",
+    "lat": 28.1278,
+    "lng": 82.2956,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Lumbinī"
+  },
+  {
+    "city": "Wāliṅ",
+    "lat": 27.9889,
+    "lng": 83.7675,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Simraungaḍh",
+    "lat": 26.8893,
+    "lng": 85.1168,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Birendranagar",
+    "lat": 28.6,
+    "lng": 81.6333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Karṇālī"
+  },
+  {
+    "city": "Kalaiyā",
+    "lat": 27.0333,
+    "lng": 85,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Pā̃chkhāl",
+    "lat": 27.65,
+    "lng": 85.6167,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Tinpiple",
+    "lat": 27.6283,
+    "lng": 85.6136,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Galkot",
+    "lat": 28.25,
+    "lng": 83.42,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Shambhunāth",
+    "lat": 26.6316,
+    "lng": 86.6951,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Madhesh"
+  },
+  {
+    "city": "Hanumānnagar",
+    "lat": 26.5394,
+    "lng": 86.7483,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Ratnapur",
+    "lat": 27.85,
+    "lng": 83.8667,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Gaur",
+    "lat": 26.7644,
+    "lng": 85.2783,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bārhadashi̇̄",
+    "lat": 26.55,
+    "lng": 87.92,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Musikoṭ-Khalaṅgā",
+    "lat": 28.6291,
+    "lng": 82.4554,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Udaypur Gaḍhi̇̄",
+    "lat": 26.9333,
+    "lng": 86.5167,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bāglung",
+    "lat": 28.2667,
+    "lng": 83.6,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Gaṇḍakī"
+  },
+  {
+    "city": "Shikharpur",
+    "lat": 27.7467,
+    "lng": 85.5097,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Pālpā",
+    "lat": 27.8667,
+    "lng": 83.55,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Siraha",
+    "lat": 26.6528,
+    "lng": 86.2069,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Panauti",
+    "lat": 27.5844,
+    "lng": 85.5147,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bidur",
+    "lat": 27.8961,
+    "lng": 85.1456,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Khā̃dbāri̇̄",
+    "lat": 27.3667,
+    "lng": 87.2167,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Malaṅgawā",
+    "lat": 26.8667,
+    "lng": 85.5667,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Dakṣiṇkāli̇̄",
+    "lat": 27.6089,
+    "lng": 85.2672,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Jaleshwar",
+    "lat": 26.65,
+    "lng": 85.8,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bhairi̇̄",
+    "lat": 28.93,
+    "lng": 81.63,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Dadeldhurā",
+    "lat": 29.3,
+    "lng": 80.6,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Sudūrpashchim"
+  },
+  {
+    "city": "Bhadrapur",
+    "lat": 26.5419,
+    "lng": 88.0944,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Barīkot",
+    "lat": 29.04,
+    "lng": 82.33,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Karṇālī"
+  },
+  {
+    "city": "Īlām",
+    "lat": 26.908,
+    "lng": 87.926,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Rājgaḍh",
+    "lat": 26.5,
+    "lng": 87.9333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Rāmechhāp",
+    "lat": 27.326,
+    "lng": 86.087,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bhimphedi",
+    "lat": 27.551,
+    "lng": 85.13,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Salyan",
+    "lat": 28.35,
+    "lng": 82.1833,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Iṭaharā",
+    "lat": 26.55,
+    "lng": 87.62,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Bandipur",
+    "lat": 27.9381,
+    "lng": 84.4069,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Pragatinagar",
+    "lat": 27.6667,
+    "lng": 84.1833,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Libānggaon",
+    "lat": 28.3,
+    "lng": 82.6333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Lumbinī"
+  },
+  {
+    "city": "Manahari",
+    "lat": 27.55,
+    "lng": 84.79,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Sarkeghāṭ",
+    "lat": 29.7833,
+    "lng": 81.9333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Karṇālī"
+  },
+  {
+    "city": "Haraiyā",
+    "lat": 27.09,
+    "lng": 85.09,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Amritpur",
+    "lat": 28.1196,
+    "lng": 81.5965,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Jumlā",
+    "lat": 29.25,
+    "lng": 82.2167,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  },
+  {
+    "city": "Kalaun",
+    "lat": 29.84,
+    "lng": 80.54,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": "Sudūrpashchim"
+  },
+  {
+    "city": "Jitpur",
+    "lat": 27.6666,
+    "lng": 85.3333,
+    "country": "Nepal",
+    "iso2": "NP",
+    "name": ""
+  }
+]

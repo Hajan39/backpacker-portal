@@ -1,0 +1,138 @@
+[
+  {
+    "city": "Port Louis",
+    "lat": -20.1644,
+    "lng": 57.5042,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Port Louis"
+  },
+  {
+    "city": "Curepipe",
+    "lat": -20.3188,
+    "lng": 57.5263,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Plaines Wilhems"
+  },
+  {
+    "city": "Quatre Bornes",
+    "lat": -20.2654,
+    "lng": 57.4791,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Plaines Wilhems"
+  },
+  {
+    "city": "Quartier Militaire",
+    "lat": -20.25,
+    "lng": 57.55,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Moka"
+  },
+  {
+    "city": "Goodlands",
+    "lat": -20.035,
+    "lng": 57.6431,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Rivière du Rempart"
+  },
+  {
+    "city": "Triolet",
+    "lat": -20.05,
+    "lng": 57.55,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Pamplemousses"
+  },
+  {
+    "city": "Bel Air",
+    "lat": -20.2582,
+    "lng": 57.7545,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Flacq"
+  },
+  {
+    "city": "Centre de Flacq",
+    "lat": -20.2002,
+    "lng": 57.7177,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Flacq"
+  },
+  {
+    "city": "Bambous",
+    "lat": -20.26,
+    "lng": 57.4148,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Black River"
+  },
+  {
+    "city": "Le Hochet",
+    "lat": -20.135,
+    "lng": 57.5211,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Pamplemousses"
+  },
+  {
+    "city": "Baie du Tombeau",
+    "lat": -20.1138,
+    "lng": 57.5066,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Pamplemousses"
+  },
+  {
+    "city": "Rose Belle",
+    "lat": -20.4025,
+    "lng": 57.6061,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Grand Port"
+  },
+  {
+    "city": "Grand Baie",
+    "lat": -20.0131,
+    "lng": 57.5844,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Rivière du Rempart"
+  },
+  {
+    "city": "Lalmatie",
+    "lat": -20.0184,
+    "lng": 57.5802,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Flacq"
+  },
+  {
+    "city": "Surinam",
+    "lat": -20.5139,
+    "lng": 57.5111,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Savanne"
+  },
+  {
+    "city": "Plaine Magnien",
+    "lat": -20.4286,
+    "lng": 57.6531,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Grand Port"
+  },
+  {
+    "city": "Moka",
+    "lat": -20.219,
+    "lng": 57.496,
+    "country": "Mauritius",
+    "iso2": "MU",
+    "name": "Moka"
+  }
+]

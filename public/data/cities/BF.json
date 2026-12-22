@@ -1,0 +1,618 @@
+[
+  {
+    "city": "Ouagadougou",
+    "lat": 12.3686,
+    "lng": -1.5275,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre"
+  },
+  {
+    "city": "Bobo-Dioulasso",
+    "lat": 11.1833,
+    "lng": -4.2833,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Hauts-Bassins"
+  },
+  {
+    "city": "Koudougou",
+    "lat": 12.25,
+    "lng": -2.3667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Ouahigouya",
+    "lat": 13.5833,
+    "lng": -2.4167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Nord"
+  },
+  {
+    "city": "Kaya",
+    "lat": 13.0833,
+    "lng": -1.0833,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Nord"
+  },
+  {
+    "city": "Banfora",
+    "lat": 10.6308,
+    "lng": -4.7589,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Cascades"
+  },
+  {
+    "city": "Pouytenga",
+    "lat": 12.25,
+    "lng": -0.4333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Houndé",
+    "lat": 11.5,
+    "lng": -3.5167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Hauts-Bassins"
+  },
+  {
+    "city": "Fada Ngourma",
+    "lat": 12.05,
+    "lng": 0.3667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Est"
+  },
+  {
+    "city": "Dédougou",
+    "lat": 12.4667,
+    "lng": -3.4667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Djibo",
+    "lat": 14.1011,
+    "lng": -1.6306,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sahel"
+  },
+  {
+    "city": "Tenkodogo",
+    "lat": 11.7833,
+    "lng": -0.3667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Kongoussi",
+    "lat": 13.3333,
+    "lng": -1.5333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Nord"
+  },
+  {
+    "city": "Titao",
+    "lat": 13.25,
+    "lng": -2.05,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Nord"
+  },
+  {
+    "city": "Dori",
+    "lat": 14.03,
+    "lng": -0.03,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sahel"
+  },
+  {
+    "city": "Koupéla",
+    "lat": 12.1794,
+    "lng": -0.3517,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Aribinda",
+    "lat": 14.2292,
+    "lng": -0.8633,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sahel"
+  },
+  {
+    "city": "Gaoua",
+    "lat": 10.3167,
+    "lng": -3.1667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sud-Ouest"
+  },
+  {
+    "city": "Gaoua",
+    "lat": 10.3167,
+    "lng": -3.1667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sud-Ouest"
+  },
+  {
+    "city": "Garango",
+    "lat": 11.8,
+    "lng": -0.55,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Tanghin-Dassouri",
+    "lat": 12.2667,
+    "lng": -1.7167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre"
+  },
+  {
+    "city": "Gourcy",
+    "lat": 13.2167,
+    "lng": -2.35,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Nord"
+  },
+  {
+    "city": "Yako",
+    "lat": 12.9667,
+    "lng": -2.2667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Nord"
+  },
+  {
+    "city": "Bindé",
+    "lat": 11.75,
+    "lng": -1.1,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Sud"
+  },
+  {
+    "city": "Zorgo",
+    "lat": 12.25,
+    "lng": -0.6167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Plateau-Central"
+  },
+  {
+    "city": "Réo",
+    "lat": 12.3167,
+    "lng": -2.4667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Léo",
+    "lat": 11.1,
+    "lng": -2.1,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Niangoloko",
+    "lat": 10.2833,
+    "lng": -4.9167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Cascades"
+  },
+  {
+    "city": "Orodara",
+    "lat": 10.98,
+    "lng": -4.91,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Hauts-Bassins"
+  },
+  {
+    "city": "Ziniaré",
+    "lat": 12.5833,
+    "lng": -1.3,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Plateau-Central"
+  },
+  {
+    "city": "Nouna",
+    "lat": 12.7333,
+    "lng": -3.8667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Kindi",
+    "lat": 12.4333,
+    "lng": -2.0167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": ""
+  },
+  {
+    "city": "Bittou",
+    "lat": 11.2575,
+    "lng": -0.3039,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Kombissiri",
+    "lat": 12.0667,
+    "lng": -1.3333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Sud"
+  },
+  {
+    "city": "Manga",
+    "lat": 11.6667,
+    "lng": -1.0667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Sud"
+  },
+  {
+    "city": "Pô",
+    "lat": 11.1667,
+    "lng": -1.15,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Sud"
+  },
+  {
+    "city": "Bourzanga",
+    "lat": 13.6781,
+    "lng": -1.5461,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Nord"
+  },
+  {
+    "city": "Tougan",
+    "lat": 13.0667,
+    "lng": -3.0667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Sapouy",
+    "lat": 11.5544,
+    "lng": -1.7736,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Dano",
+    "lat": 11.1436,
+    "lng": -3.0628,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sud-Ouest"
+  },
+  {
+    "city": "Mogtédo",
+    "lat": 12.2833,
+    "lng": -0.8333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Plateau-Central"
+  },
+  {
+    "city": "Diébougou",
+    "lat": 10.9667,
+    "lng": -3.25,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sud-Ouest"
+  },
+  {
+    "city": "Boussé",
+    "lat": 12.6667,
+    "lng": -1.8975,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Plateau-Central"
+  },
+  {
+    "city": "Salanso",
+    "lat": 12.1833,
+    "lng": -4.0833,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Boulsa",
+    "lat": 12.6667,
+    "lng": -0.5833,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Nord"
+  },
+  {
+    "city": "Pissila",
+    "lat": 13.1667,
+    "lng": -0.8167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Nord"
+  },
+  {
+    "city": "Béguédo",
+    "lat": 11.7833,
+    "lng": -0.7333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Zabré",
+    "lat": 11.1833,
+    "lng": -0.6333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Bogandé",
+    "lat": 12.9667,
+    "lng": -0.15,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Est"
+  },
+  {
+    "city": "Saponé",
+    "lat": 12.0528,
+    "lng": -1.6036,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Sud"
+  },
+  {
+    "city": "Vili",
+    "lat": 12.2833,
+    "lng": -2.2167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Fara",
+    "lat": 11.5333,
+    "lng": -2.7667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Boromo",
+    "lat": 11.75,
+    "lng": -2.9333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Korsimoro",
+    "lat": 12.825,
+    "lng": -1.0672,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Nord"
+  },
+  {
+    "city": "Batié",
+    "lat": 9.8833,
+    "lng": -2.9167,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sud-Ouest"
+  },
+  {
+    "city": "Kouka",
+    "lat": 11.9,
+    "lng": -4.3333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Toma",
+    "lat": 12.7667,
+    "lng": -2.8833,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Diapaga",
+    "lat": 12.0667,
+    "lng": 1.7833,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Est"
+  },
+  {
+    "city": "Gomboussougou",
+    "lat": 11.4333,
+    "lng": -0.7667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Sud"
+  },
+  {
+    "city": "Gayéri",
+    "lat": 12.65,
+    "lng": 0.5,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Est"
+  },
+  {
+    "city": "Pâ",
+    "lat": 11.55,
+    "lng": -3.26,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Mani",
+    "lat": 13.26,
+    "lng": -0.2094,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Est"
+  },
+  {
+    "city": "Sabou",
+    "lat": 12.0667,
+    "lng": -2.2333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Pama",
+    "lat": 11.25,
+    "lng": 0.7,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Est"
+  },
+  {
+    "city": "Niaogho",
+    "lat": 11.7667,
+    "lng": -0.7667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Ouargaye",
+    "lat": 11.5,
+    "lng": 0.05,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Imassogo",
+    "lat": 12.4393,
+    "lng": -2.3331,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Béna",
+    "lat": 12.0804,
+    "lng": -4.189,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Boucle du Mouhoun"
+  },
+  {
+    "city": "Sidéradougou",
+    "lat": 10.6876,
+    "lng": -4.2627,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Cascades"
+  },
+  {
+    "city": "Sebba",
+    "lat": 13.4333,
+    "lng": 0.5333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sahel"
+  },
+  {
+    "city": "Nandiala",
+    "lat": 12.3333,
+    "lng": -2.1667,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Gorom-Gorom",
+    "lat": 14.45,
+    "lng": -0.2333,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Sahel"
+  },
+  {
+    "city": "Kokologo",
+    "lat": 12.1833,
+    "lng": -1.8833,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  },
+  {
+    "city": "Soubakaniédougou",
+    "lat": 10.4824,
+    "lng": -5.0098,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Cascades"
+  },
+  {
+    "city": "Ouarégou",
+    "lat": 11.8,
+    "lng": -0.7,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Est"
+  },
+  {
+    "city": "Bérégadougou",
+    "lat": 10.7667,
+    "lng": -4.75,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Cascades"
+  },
+  {
+    "city": "Tiou",
+    "lat": 11.95,
+    "lng": -2.2,
+    "country": "Burkina Faso",
+    "iso2": "BF",
+    "name": "Centre-Ouest"
+  }
+]

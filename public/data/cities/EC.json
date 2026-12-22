@@ -1,0 +1,882 @@
+[
+  {
+    "city": "Guayaquil",
+    "lat": -2.19,
+    "lng": -79.8875,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Quito",
+    "lat": -0.22,
+    "lng": -78.5125,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Pichincha"
+  },
+  {
+    "city": "Cuenca",
+    "lat": -2.8974,
+    "lng": -79.0045,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Azuay"
+  },
+  {
+    "city": "Santo Domingo de los Colorados",
+    "lat": -0.2542,
+    "lng": -79.1719,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Santo Domingo de los Tsáchilas"
+  },
+  {
+    "city": "Eloy Alfaro",
+    "lat": -2.1733,
+    "lng": -79.8311,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Machala",
+    "lat": -3.2667,
+    "lng": -79.9667,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "El Oro"
+  },
+  {
+    "city": "Manta",
+    "lat": -0.95,
+    "lng": -80.7162,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Portoviejo",
+    "lat": -1.0561,
+    "lng": -80.4553,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Loja",
+    "lat": -3.9833,
+    "lng": -79.2,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Loja"
+  },
+  {
+    "city": "Quevedo",
+    "lat": -1.0333,
+    "lng": -79.45,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Ambato",
+    "lat": -1.2422,
+    "lng": -78.6289,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Tungurahua"
+  },
+  {
+    "city": "Riobamba",
+    "lat": -1.6731,
+    "lng": -78.6483,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Chimborazo"
+  },
+  {
+    "city": "Daule",
+    "lat": -1.8667,
+    "lng": -79.9833,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Milagro",
+    "lat": -2.1347,
+    "lng": -79.5872,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Esmeraldas",
+    "lat": 0.9667,
+    "lng": -79.6528,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Esmeraldas"
+  },
+  {
+    "city": "Ibarra",
+    "lat": 0.3627,
+    "lng": -78.1307,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Imbabura"
+  },
+  {
+    "city": "La Libertad",
+    "lat": -2.2333,
+    "lng": -80.9,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Babahoyo",
+    "lat": -1.8167,
+    "lng": -79.5167,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Sangolquí",
+    "lat": -0.3344,
+    "lng": -78.4475,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Pichincha"
+  },
+  {
+    "city": "Latacunga",
+    "lat": -0.9319,
+    "lng": -78.6161,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Cotopaxi"
+  },
+  {
+    "city": "Samborondón",
+    "lat": -2.1833,
+    "lng": -79.8833,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Montecristi",
+    "lat": -1.05,
+    "lng": -80.6667,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Pasaje",
+    "lat": -3.3269,
+    "lng": -79.8049,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "El Oro"
+  },
+  {
+    "city": "Santa Rosa",
+    "lat": -3.4522,
+    "lng": -79.9617,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "El Oro"
+  },
+  {
+    "city": "Tulcán",
+    "lat": 0.8117,
+    "lng": -77.7186,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Carchi"
+  },
+  {
+    "city": "Huaquillas",
+    "lat": -3.4814,
+    "lng": -80.2432,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "El Oro"
+  },
+  {
+    "city": "Nueva Loja",
+    "lat": 0.0847,
+    "lng": -76.8828,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Sucumbíos"
+  },
+  {
+    "city": "Chone",
+    "lat": -0.6833,
+    "lng": -80.1,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Santa Elena",
+    "lat": -2.2267,
+    "lng": -80.8583,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Santa Elena"
+  },
+  {
+    "city": "El Carmen",
+    "lat": -0.2736,
+    "lng": -79.4597,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Puerto Francisco de Orellana",
+    "lat": -0.4625,
+    "lng": -76.9842,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Orellana"
+  },
+  {
+    "city": "Playas",
+    "lat": -2.63,
+    "lng": -80.39,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "San Jacinto de Buena Fe",
+    "lat": -0.8986,
+    "lng": -79.4889,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Jipijapa",
+    "lat": -1.3486,
+    "lng": -80.5786,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Cayambe",
+    "lat": 0.0439,
+    "lng": -78.1561,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Pichincha"
+  },
+  {
+    "city": "Velasco Ibarra",
+    "lat": -1.0439,
+    "lng": -79.6383,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Otavalo",
+    "lat": 0.2303,
+    "lng": -78.2625,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Imbabura"
+  },
+  {
+    "city": "Ventanas",
+    "lat": -1.45,
+    "lng": -79.47,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "La Troncal",
+    "lat": -2.4,
+    "lng": -79.33,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Cañar"
+  },
+  {
+    "city": "Naranjal",
+    "lat": -2.6736,
+    "lng": -79.6183,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Azogues",
+    "lat": -2.7333,
+    "lng": -78.8333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Cañar"
+  },
+  {
+    "city": "La Concordia",
+    "lat": -0.0067,
+    "lng": -79.3958,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Santo Domingo de los Tsáchilas"
+  },
+  {
+    "city": "Salinas",
+    "lat": -2.2167,
+    "lng": -80.9501,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Vinces",
+    "lat": -1.55,
+    "lng": -79.7333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Naranjito",
+    "lat": -2.1667,
+    "lng": -79.4653,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Puyo",
+    "lat": -1.4861,
+    "lng": -78.0028,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Pastaza"
+  },
+  {
+    "city": "Balzar",
+    "lat": -1.36,
+    "lng": -79.9,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "La Maná",
+    "lat": -0.93,
+    "lng": -79.22,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Cotopaxi"
+  },
+  {
+    "city": "Rosa Zarate",
+    "lat": 0.33,
+    "lng": -79.48,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Esmeraldas"
+  },
+  {
+    "city": "Guaranda",
+    "lat": -1.6,
+    "lng": -79,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Bolívar"
+  },
+  {
+    "city": "Tena",
+    "lat": -0.989,
+    "lng": -77.8159,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Napo"
+  },
+  {
+    "city": "San Lorenzo de Esmeraldas",
+    "lat": 1.2864,
+    "lng": -78.8353,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Esmeraldas"
+  },
+  {
+    "city": "Jaramijó",
+    "lat": -0.9487,
+    "lng": -80.6363,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Pedernales",
+    "lat": 0.07,
+    "lng": -80.055,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Catamayo",
+    "lat": -3.9833,
+    "lng": -79.35,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Loja"
+  },
+  {
+    "city": "Atuntaqui",
+    "lat": 0.3317,
+    "lng": -78.2189,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Imbabura"
+  },
+  {
+    "city": "Pedro Carbo",
+    "lat": -1.8179,
+    "lng": -80.233,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Machachi",
+    "lat": -0.51,
+    "lng": -78.57,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Pichincha"
+  },
+  {
+    "city": "Valencia",
+    "lat": -0.9525,
+    "lng": -79.3531,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Yaguachi Nuevo",
+    "lat": -2.12,
+    "lng": -79.69,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Camilo Ponce Enríquez",
+    "lat": -3.05,
+    "lng": -79.7333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Azuay"
+  },
+  {
+    "city": "Macas",
+    "lat": -2.3667,
+    "lng": -78.1333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Morona-Santiago"
+  },
+  {
+    "city": "Bahía de Caráquez",
+    "lat": -0.5995,
+    "lng": -80.4245,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Guabo",
+    "lat": -3.2388,
+    "lng": -79.8292,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "El Oro"
+  },
+  {
+    "city": "Puerto Quito",
+    "lat": 0.1272,
+    "lng": -79.2531,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Pichincha"
+  },
+  {
+    "city": "Calceta",
+    "lat": -0.84,
+    "lng": -80.17,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Atacames",
+    "lat": 0.8667,
+    "lng": -79.8333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Esmeraldas"
+  },
+  {
+    "city": "Valle",
+    "lat": -2.95,
+    "lng": -78.9833,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Azuay"
+  },
+  {
+    "city": "Piñas",
+    "lat": -3.6806,
+    "lng": -79.6806,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "El Oro"
+  },
+  {
+    "city": "Zamora",
+    "lat": -4.0692,
+    "lng": -78.9567,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Zamora-Chinchipe"
+  },
+  {
+    "city": "San Antonio de Ibarra",
+    "lat": 0.3627,
+    "lng": -78.1307,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Imbabura"
+  },
+  {
+    "city": "San Miguel de Salcedo",
+    "lat": -1.05,
+    "lng": -78.5833,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Cotopaxi"
+  },
+  {
+    "city": "Lomas de Sargentillo",
+    "lat": -1.8833,
+    "lng": -80.0833,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Montalvo",
+    "lat": -1.79,
+    "lng": -79.2875,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Los Ríos"
+  },
+  {
+    "city": "Pujilí",
+    "lat": -0.95,
+    "lng": -78.69,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Cotopaxi"
+  },
+  {
+    "city": "San Gabriel",
+    "lat": 0.5983,
+    "lng": -77.8353,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Carchi"
+  },
+  {
+    "city": "Baños",
+    "lat": -1.3964,
+    "lng": -78.4247,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Tungurahua"
+  },
+  {
+    "city": "Ricaurte",
+    "lat": -2.8667,
+    "lng": -78.9333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Azuay"
+  },
+  {
+    "city": "Yantzaza",
+    "lat": -3.85,
+    "lng": -78.75,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Zamora-Chinchipe"
+  },
+  {
+    "city": "Cariamanga",
+    "lat": -4.32,
+    "lng": -79.56,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Loja"
+  },
+  {
+    "city": "Baláo",
+    "lat": -2.91,
+    "lng": -79.81,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Puerto Ayora",
+    "lat": -0.75,
+    "lng": -90.3167,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Galápagos"
+  },
+  {
+    "city": "Sinincay",
+    "lat": -2.8333,
+    "lng": -79,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Azuay"
+  },
+  {
+    "city": "Puerto López",
+    "lat": -1.5589,
+    "lng": -80.8106,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Macará",
+    "lat": -4.3833,
+    "lng": -79.95,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Loja"
+  },
+  {
+    "city": "Baños",
+    "lat": -2.9,
+    "lng": -79.0667,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Azuay"
+  },
+  {
+    "city": "Zumbagua",
+    "lat": -0.9558,
+    "lng": -78.9017,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Cotopaxi"
+  },
+  {
+    "city": "Cumandá",
+    "lat": -2.2058,
+    "lng": -79.1339,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Chimborazo"
+  },
+  {
+    "city": "Pelileo",
+    "lat": -1.3306,
+    "lng": -78.5428,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Tungurahua"
+  },
+  {
+    "city": "Tosagua",
+    "lat": -0.78,
+    "lng": -80.26,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Santa Cruz",
+    "lat": -0.5333,
+    "lng": -90.35,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Galápagos"
+  },
+  {
+    "city": "Sucúa",
+    "lat": -2.46,
+    "lng": -78.17,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Morona-Santiago"
+  },
+  {
+    "city": "Rocafuerte",
+    "lat": -0.9236,
+    "lng": -80.4495,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Cotacachi",
+    "lat": 0.3,
+    "lng": -78.2667,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Imbabura"
+  },
+  {
+    "city": "San Vicente",
+    "lat": -0.591,
+    "lng": -80.4094,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Manabí"
+  },
+  {
+    "city": "Palestina",
+    "lat": -1.6263,
+    "lng": -79.977,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Piedrahita",
+    "lat": -1.9167,
+    "lng": -80.0115,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Zaruma",
+    "lat": -3.6833,
+    "lng": -79.6,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "El Oro"
+  },
+  {
+    "city": "San Vicente",
+    "lat": -1.9082,
+    "lng": -79.2486,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Bolívar"
+  },
+  {
+    "city": "Píllaro",
+    "lat": -1.1667,
+    "lng": -78.5333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Tungurahua"
+  },
+  {
+    "city": "Gualaquiza",
+    "lat": -3.38,
+    "lng": -78.58,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Morona-Santiago"
+  },
+  {
+    "city": "Guano",
+    "lat": -1.5833,
+    "lng": -78.6333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Chimborazo"
+  },
+  {
+    "city": "San Miguel",
+    "lat": -1.7,
+    "lng": -79.0333,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Bolívar"
+  },
+  {
+    "city": "Simón Bolívar",
+    "lat": -2.0025,
+    "lng": -79.4856,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Guayas"
+  },
+  {
+    "city": "Puerto Baquerizo Moreno",
+    "lat": -0.9025,
+    "lng": -89.6092,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Galápagos"
+  },
+  {
+    "city": "Alausí",
+    "lat": -2.19,
+    "lng": -78.85,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Chimborazo"
+  },
+  {
+    "city": "Muisne",
+    "lat": 0.6108,
+    "lng": -80.0186,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Esmeraldas"
+  },
+  {
+    "city": "Valdez",
+    "lat": 1.25,
+    "lng": -79,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Esmeraldas"
+  },
+  {
+    "city": "Puerto Villamil",
+    "lat": -0.9568,
+    "lng": -90.9672,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Galápagos"
+  },
+  {
+    "city": "Yaupi",
+    "lat": -2.8379,
+    "lng": -77.9357,
+    "country": "Ecuador",
+    "iso2": "EC",
+    "name": "Morona-Santiago"
+  }
+]

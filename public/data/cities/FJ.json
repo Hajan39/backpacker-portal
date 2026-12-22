@@ -1,0 +1,74 @@
+[
+  {
+    "city": "Suva",
+    "lat": -18.1333,
+    "lng": 178.4333,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Rewa"
+  },
+  {
+    "city": "Nadi",
+    "lat": -17.8,
+    "lng": 177.4167,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Ba"
+  },
+  {
+    "city": "Nausori",
+    "lat": -18.0244,
+    "lng": 178.5454,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Tailevu"
+  },
+  {
+    "city": "Lautoka",
+    "lat": -17.6242,
+    "lng": 177.4528,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Ba"
+  },
+  {
+    "city": "Labasa",
+    "lat": -16.4333,
+    "lng": 179.3667,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Macuata"
+  },
+  {
+    "city": "Lami",
+    "lat": -18.1167,
+    "lng": 178.4167,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Rewa"
+  },
+  {
+    "city": "Nakasi",
+    "lat": -18.0708,
+    "lng": 178.5214,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Naitasiri"
+  },
+  {
+    "city": "Ba",
+    "lat": -17.5333,
+    "lng": 177.6833,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Ba"
+  },
+  {
+    "city": "Sigatoka",
+    "lat": -18.15,
+    "lng": 177.5,
+    "country": "Fiji",
+    "iso2": "FJ",
+    "name": "Nadroga and Navosa"
+  }
+]

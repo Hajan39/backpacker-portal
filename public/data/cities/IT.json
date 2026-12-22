@@ -1,0 +1,10858 @@
+[
+  {
+    "city": "Rome",
+    "lat": 41.8931,
+    "lng": 12.4828,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Milan",
+    "lat": 45.4669,
+    "lng": 9.19,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Naples",
+    "lat": 40.8358,
+    "lng": 14.2486,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Turin",
+    "lat": 45.0792,
+    "lng": 7.6761,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Palermo",
+    "lat": 38.1157,
+    "lng": 13.3613,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Genoa",
+    "lat": 44.4072,
+    "lng": 8.934,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Bologna",
+    "lat": 44.4939,
+    "lng": 11.3428,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Florence",
+    "lat": 43.7714,
+    "lng": 11.2542,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Bari",
+    "lat": 41.1253,
+    "lng": 16.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Catania",
+    "lat": 37.5027,
+    "lng": 15.0873,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Verona",
+    "lat": 45.4386,
+    "lng": 10.9928,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Venice",
+    "lat": 45.4397,
+    "lng": 12.3319,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Messina",
+    "lat": 38.1936,
+    "lng": 15.5542,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Padova",
+    "lat": 45.4064,
+    "lng": 11.8778,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Trieste",
+    "lat": 45.6503,
+    "lng": 13.7703,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Parma",
+    "lat": 44.8015,
+    "lng": 10.328,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Brescia",
+    "lat": 45.5389,
+    "lng": 10.2203,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Prato",
+    "lat": 43.8808,
+    "lng": 11.0966,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Taranto",
+    "lat": 40.4711,
+    "lng": 17.2431,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Modena",
+    "lat": 44.6458,
+    "lng": 10.9257,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Reggio di Calabria",
+    "lat": 38.1144,
+    "lng": 15.65,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Reggio Emilia",
+    "lat": 44.7,
+    "lng": 10.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Perugia",
+    "lat": 43.1121,
+    "lng": 12.3888,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Ravenna",
+    "lat": 44.4161,
+    "lng": 12.2017,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Livorno",
+    "lat": 43.55,
+    "lng": 10.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Rimini",
+    "lat": 44.0594,
+    "lng": 12.5683,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Cagliari",
+    "lat": 39.2167,
+    "lng": 9.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Foggia",
+    "lat": 41.4584,
+    "lng": 15.5519,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Ferrara",
+    "lat": 44.8353,
+    "lng": 11.6199,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Latina",
+    "lat": 41.4672,
+    "lng": 12.9036,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Salerno",
+    "lat": 40.6806,
+    "lng": 14.7594,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Giugliano in Campania",
+    "lat": 40.9283,
+    "lng": 14.2011,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Monza",
+    "lat": 45.5836,
+    "lng": 9.2736,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Sassari",
+    "lat": 40.7267,
+    "lng": 8.5592,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Bergamo",
+    "lat": 45.695,
+    "lng": 9.67,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pescara",
+    "lat": 42.4643,
+    "lng": 14.2142,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Trento",
+    "lat": 46.0667,
+    "lng": 11.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Forlì",
+    "lat": 44.2225,
+    "lng": 12.0408,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Siracusa",
+    "lat": 37.0692,
+    "lng": 15.2875,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Vicenza",
+    "lat": 45.55,
+    "lng": 11.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Terni",
+    "lat": 42.5667,
+    "lng": 12.65,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Bolzano",
+    "lat": 46.4981,
+    "lng": 11.3548,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Roncaglia",
+    "lat": 45.0437,
+    "lng": 9.7957,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Piacenza",
+    "lat": 45.05,
+    "lng": 9.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Novara",
+    "lat": 45.45,
+    "lng": 8.62,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Ancona",
+    "lat": 43.6167,
+    "lng": 13.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Udine",
+    "lat": 46.0667,
+    "lng": 13.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Andria",
+    "lat": 41.2317,
+    "lng": 16.3083,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Arezzo",
+    "lat": 43.4631,
+    "lng": 11.8781,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Cesena",
+    "lat": 44.1333,
+    "lng": 12.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Pesaro",
+    "lat": 43.9102,
+    "lng": 12.9133,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Lecce",
+    "lat": 40.352,
+    "lng": 18.1691,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Barletta",
+    "lat": 41.3167,
+    "lng": 16.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "La Spezia",
+    "lat": 44.108,
+    "lng": 9.8289,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Alessandria",
+    "lat": 44.9133,
+    "lng": 8.62,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Mestre",
+    "lat": 45.4906,
+    "lng": 12.2381,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Pistoia",
+    "lat": 43.9333,
+    "lng": 10.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Lucca",
+    "lat": 43.85,
+    "lng": 10.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Pisa",
+    "lat": 43.7167,
+    "lng": 10.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Catanzaro",
+    "lat": 38.91,
+    "lng": 16.5875,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Treviso",
+    "lat": 45.6722,
+    "lng": 12.2422,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Como",
+    "lat": 45.8103,
+    "lng": 9.0861,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Busto Arsizio",
+    "lat": 45.612,
+    "lng": 8.8518,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Brindisi",
+    "lat": 40.6383,
+    "lng": 17.9458,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Fiumicino",
+    "lat": 41.7667,
+    "lng": 12.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Grosseto",
+    "lat": 42.7722,
+    "lng": 11.1089,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Torre del Greco",
+    "lat": 40.7853,
+    "lng": 14.3953,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Marsala",
+    "lat": 37.7981,
+    "lng": 12.4342,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Sesto San Giovanni",
+    "lat": 45.5333,
+    "lng": 9.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Varese",
+    "lat": 45.8167,
+    "lng": 8.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pozzuoli",
+    "lat": 40.8231,
+    "lng": 14.1222,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Cinisello Balsamo",
+    "lat": 45.55,
+    "lng": 9.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Aprilia",
+    "lat": 41.5833,
+    "lng": 12.65,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Casoria",
+    "lat": 40.9,
+    "lng": 14.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Asti",
+    "lat": 44.9,
+    "lng": 8.2069,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Ragusa",
+    "lat": 36.925,
+    "lng": 14.7306,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Caserta",
+    "lat": 41.0667,
+    "lng": 14.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Carpi",
+    "lat": 44.7833,
+    "lng": 10.885,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Gela",
+    "lat": 37.0667,
+    "lng": 14.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Cremona",
+    "lat": 45.1333,
+    "lng": 10.0247,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pavia",
+    "lat": 45.1853,
+    "lng": 9.155,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Altamura",
+    "lat": 40.8167,
+    "lng": 16.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "L’Aquila",
+    "lat": 42.354,
+    "lng": 13.392,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Imola",
+    "lat": 44.3531,
+    "lng": 11.7147,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Quartu Sant’Elena",
+    "lat": 39.2413,
+    "lng": 9.1839,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Sant’Eufemia Lamezia",
+    "lat": 38.9198,
+    "lng": 16.2522,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Acilia",
+    "lat": 41.7833,
+    "lng": 12.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Calimera",
+    "lat": 40.25,
+    "lng": 18.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Massa",
+    "lat": 44.0333,
+    "lng": 10.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Viterbo",
+    "lat": 42.4186,
+    "lng": 12.1042,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Potenza",
+    "lat": 40.6333,
+    "lng": 15.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Pomezia",
+    "lat": 41.6693,
+    "lng": 12.5021,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Cosenza",
+    "lat": 39.3,
+    "lng": 16.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Vittoria",
+    "lat": 36.95,
+    "lng": 14.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Marina di Carrara",
+    "lat": 44.0381,
+    "lng": 10.0456,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Castellammare di Stabia",
+    "lat": 40.6947,
+    "lng": 14.4803,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Vigevano",
+    "lat": 45.3167,
+    "lng": 8.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Afragola",
+    "lat": 40.9167,
+    "lng": 14.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Olbia",
+    "lat": 40.9167,
+    "lng": 9.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Viareggio",
+    "lat": 43.8672,
+    "lng": 10.2506,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Legnano",
+    "lat": 45.5958,
+    "lng": 8.906,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Carrara",
+    "lat": 44.0833,
+    "lng": 10.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Fano",
+    "lat": 43.8425,
+    "lng": 13.0136,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Matera",
+    "lat": 40.6667,
+    "lng": 16.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Anzio",
+    "lat": 41.4472,
+    "lng": 12.6283,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Faenza",
+    "lat": 44.2856,
+    "lng": 11.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Caltanissetta",
+    "lat": 37.4915,
+    "lng": 14.0624,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Crotone",
+    "lat": 39.0833,
+    "lng": 17.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Benevento",
+    "lat": 41.1256,
+    "lng": 14.7811,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Acerra",
+    "lat": 40.95,
+    "lng": 14.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Savona",
+    "lat": 44.3081,
+    "lng": 8.4811,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Marano di Napoli",
+    "lat": 40.9,
+    "lng": 14.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Molfetta",
+    "lat": 41.2,
+    "lng": 16.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Cerignola",
+    "lat": 41.2667,
+    "lng": 15.9,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Moncalieri",
+    "lat": 45.0005,
+    "lng": 7.6848,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Cuneo",
+    "lat": 44.3833,
+    "lng": 7.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Trapani",
+    "lat": 38.0175,
+    "lng": 12.515,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Agrigento",
+    "lat": 37.3107,
+    "lng": 13.5766,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Foligno",
+    "lat": 42.9561,
+    "lng": 12.7033,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Trani",
+    "lat": 41.2667,
+    "lng": 16.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Tivoli",
+    "lat": 41.9667,
+    "lng": 12.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Manfredonia",
+    "lat": 41.6333,
+    "lng": 15.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Bisceglie",
+    "lat": 41.2409,
+    "lng": 16.5021,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Modica",
+    "lat": 36.8672,
+    "lng": 14.7614,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Montesilvano",
+    "lat": 42.5119,
+    "lng": 14.1373,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Bitonto",
+    "lat": 41.1083,
+    "lng": 16.6917,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Bagheria",
+    "lat": 38.0833,
+    "lng": 13.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Siena",
+    "lat": 43.3183,
+    "lng": 11.3314,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Gallarate",
+    "lat": 45.6649,
+    "lng": 8.7914,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Remo",
+    "lat": 43.8175,
+    "lng": 7.775,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Velletri",
+    "lat": 41.6667,
+    "lng": 12.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Avellino",
+    "lat": 40.9153,
+    "lng": 14.7897,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Portici",
+    "lat": 40.8197,
+    "lng": 14.3411,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Pordenone",
+    "lat": 45.9626,
+    "lng": 12.6563,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Civitavecchia",
+    "lat": 42.1,
+    "lng": 11.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Teramo",
+    "lat": 42.6589,
+    "lng": 13.7039,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Cava de’ Tirreni",
+    "lat": 40.7008,
+    "lng": 14.7056,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Acireale",
+    "lat": 37.6125,
+    "lng": 15.1656,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Rho",
+    "lat": 45.5333,
+    "lng": 9.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Ercolano",
+    "lat": 40.8068,
+    "lng": 14.3526,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Mazara del Vallo",
+    "lat": 37.6517,
+    "lng": 12.5875,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Rovigo",
+    "lat": 45.0809,
+    "lng": 11.794,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Aversa",
+    "lat": 40.973,
+    "lng": 14.2065,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Battipaglia",
+    "lat": 40.6167,
+    "lng": 14.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Scandicci",
+    "lat": 43.7544,
+    "lng": 11.1894,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "San Severo",
+    "lat": 41.6951,
+    "lng": 15.3793,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Ardea",
+    "lat": 41.6167,
+    "lng": 12.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Misterbianco",
+    "lat": 37.5183,
+    "lng": 15.0069,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Empoli",
+    "lat": 43.7167,
+    "lng": 10.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Sesto Fiorentino",
+    "lat": 43.8333,
+    "lng": 11.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Mantova",
+    "lat": 45.1564,
+    "lng": 10.7911,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Chieti",
+    "lat": 42.3511,
+    "lng": 14.1674,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Collegno",
+    "lat": 45.0775,
+    "lng": 7.5724,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Scafati",
+    "lat": 40.7536,
+    "lng": 14.5253,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Nettuno",
+    "lat": 41.4667,
+    "lng": 12.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Monopoli",
+    "lat": 40.95,
+    "lng": 17.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Chioggia",
+    "lat": 45.2189,
+    "lng": 12.2785,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Campi Bisenzio",
+    "lat": 43.8256,
+    "lng": 11.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Rivoli",
+    "lat": 45.0697,
+    "lng": 7.5177,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Paderno Dugnano",
+    "lat": 45.5719,
+    "lng": 9.1692,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Campobasso",
+    "lat": 41.561,
+    "lng": 14.6684,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Molise"
+  },
+  {
+    "city": "Corato",
+    "lat": 41.15,
+    "lng": 16.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Casalnuovo di Napoli",
+    "lat": 40.9167,
+    "lng": 14.35,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "San Benedetto del Tronto",
+    "lat": 42.9438,
+    "lng": 13.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Martina Franca",
+    "lat": 40.7,
+    "lng": 17.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Lecco",
+    "lat": 45.8533,
+    "lng": 9.3905,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cologno Monzese",
+    "lat": 45.5286,
+    "lng": 9.2783,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Lissone",
+    "lat": 45.6167,
+    "lng": 9.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Marino",
+    "lat": 41.7667,
+    "lng": 12.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Capannori",
+    "lat": 43.8756,
+    "lng": 10.5736,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Nichelino",
+    "lat": 44.9955,
+    "lng": 7.6466,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Settimo Torinese",
+    "lat": 45.1333,
+    "lng": 7.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Ascoli Piceno",
+    "lat": 42.8547,
+    "lng": 13.5753,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Rieti",
+    "lat": 42.4044,
+    "lng": 12.8567,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Vercelli",
+    "lat": 45.3256,
+    "lng": 8.4231,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Paterno",
+    "lat": 37.5667,
+    "lng": 14.9025,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Seregno",
+    "lat": 45.65,
+    "lng": 9.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cascina",
+    "lat": 43.68,
+    "lng": 10.5003,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Terracina",
+    "lat": 41.2833,
+    "lng": 13.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Lodi",
+    "lat": 45.3167,
+    "lng": 9.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Alcamo",
+    "lat": 37.9667,
+    "lng": 12.9667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Nocera Inferiore",
+    "lat": 40.75,
+    "lng": 14.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Senigallia",
+    "lat": 43.7131,
+    "lng": 13.2183,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Frosinone",
+    "lat": 41.6333,
+    "lng": 13.35,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Gravina in Puglia",
+    "lat": 40.8206,
+    "lng": 16.4233,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Biella",
+    "lat": 45.5664,
+    "lng": 8.0533,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "San Giorgio a Cremano",
+    "lat": 40.8333,
+    "lng": 14.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Bassano del Grappa",
+    "lat": 45.7667,
+    "lng": 11.7342,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Alghero",
+    "lat": 40.56,
+    "lng": 8.315,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Imperia",
+    "lat": 43.8865,
+    "lng": 8.0297,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Civitanova Marche",
+    "lat": 43.3068,
+    "lng": 13.7286,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "San Donà di Piave",
+    "lat": 45.6298,
+    "lng": 12.5641,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Desio",
+    "lat": 45.6167,
+    "lng": 9.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Rozzano",
+    "lat": 45.3833,
+    "lng": 9.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Merano",
+    "lat": 46.6696,
+    "lng": 11.1594,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Monterotondo",
+    "lat": 42.05,
+    "lng": 12.6167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Sassuolo",
+    "lat": 44.5517,
+    "lng": 10.7856,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Vasto",
+    "lat": 42.1115,
+    "lng": 14.7065,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Avezzano",
+    "lat": 42.031,
+    "lng": 13.4264,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Ladispoli",
+    "lat": 41.9544,
+    "lng": 12.0742,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Macerata",
+    "lat": 43.3003,
+    "lng": 13.4533,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Corigliano Calabro",
+    "lat": 39.6,
+    "lng": 16.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Torre Annunziata",
+    "lat": 40.7569,
+    "lng": 14.4444,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Nicastro",
+    "lat": 38.9833,
+    "lng": 16.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Barcellona-Pozzo di Gotto",
+    "lat": 38.1477,
+    "lng": 15.2147,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Rovereto",
+    "lat": 45.8833,
+    "lng": 11.0342,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Carini",
+    "lat": 38.1333,
+    "lng": 13.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Albano Laziale",
+    "lat": 41.7333,
+    "lng": 12.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Cantù",
+    "lat": 45.7333,
+    "lng": 9.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pomigliano d’Arco",
+    "lat": 40.9167,
+    "lng": 14.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Fondi",
+    "lat": 41.35,
+    "lng": 13.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "San Giuliano Milanese",
+    "lat": 45.4,
+    "lng": 9.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cesano Maderno",
+    "lat": 45.6307,
+    "lng": 9.1456,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Iesi",
+    "lat": 43.5228,
+    "lng": 13.2439,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Sciacca",
+    "lat": 37.5092,
+    "lng": 13.0889,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Fasano",
+    "lat": 40.8333,
+    "lng": 17.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Monreale",
+    "lat": 38.0817,
+    "lng": 13.2889,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Voghera",
+    "lat": 44.9925,
+    "lng": 9.0092,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Ciampino",
+    "lat": 41.8,
+    "lng": 12.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Schio",
+    "lat": 45.7111,
+    "lng": 11.3556,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Saronno",
+    "lat": 45.6255,
+    "lng": 9.037,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Marcianise",
+    "lat": 41.0333,
+    "lng": 14.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Azzano",
+    "lat": 42.8167,
+    "lng": 12.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Città di Castello",
+    "lat": 43.4574,
+    "lng": 12.2403,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Cerveteri",
+    "lat": 42.0075,
+    "lng": 12.105,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Mira",
+    "lat": 45.4375,
+    "lng": 12.1329,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Eboli",
+    "lat": 40.6169,
+    "lng": 15.0564,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Formia",
+    "lat": 41.2564,
+    "lng": 13.6069,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Segrate",
+    "lat": 45.49,
+    "lng": 9.2953,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Grugliasco",
+    "lat": 45.068,
+    "lng": 7.5776,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Maddaloni",
+    "lat": 41.0333,
+    "lng": 14.3833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Rossano",
+    "lat": 39.5667,
+    "lng": 16.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Rende",
+    "lat": 39.3333,
+    "lng": 16.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Spoleto",
+    "lat": 42.7333,
+    "lng": 12.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Melito di Napoli",
+    "lat": 40.9167,
+    "lng": 14.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Cisterna di Latina",
+    "lat": 41.5889,
+    "lng": 12.8306,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Modugno",
+    "lat": 41.0833,
+    "lng": 16.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Bollate",
+    "lat": 45.55,
+    "lng": 9.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pioltello",
+    "lat": 45.5,
+    "lng": 9.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Chieri",
+    "lat": 45.0139,
+    "lng": 7.8224,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Caivano",
+    "lat": 40.95,
+    "lng": 14.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Fermo",
+    "lat": 43.1604,
+    "lng": 13.7181,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Caltagirone",
+    "lat": 37.2333,
+    "lng": 14.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Belluno",
+    "lat": 46.1408,
+    "lng": 12.2156,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Pinerolo",
+    "lat": 44.8873,
+    "lng": 7.3319,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Casalecchio di Reno",
+    "lat": 44.4833,
+    "lng": 11.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Cento",
+    "lat": 44.7333,
+    "lng": 11.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Cassino",
+    "lat": 41.4917,
+    "lng": 13.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Brugherio",
+    "lat": 45.5508,
+    "lng": 9.3011,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Francavilla Fontana",
+    "lat": 40.5314,
+    "lng": 17.5858,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Cernusco sul Naviglio",
+    "lat": 45.5167,
+    "lng": 9.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Limbiate",
+    "lat": 45.5972,
+    "lng": 9.13,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Osimo",
+    "lat": 43.4861,
+    "lng": 13.4821,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Augusta",
+    "lat": 37.2303,
+    "lng": 15.2194,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Mugnano di Napoli",
+    "lat": 40.9094,
+    "lng": 14.2098,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Nola",
+    "lat": 40.9261,
+    "lng": 14.5282,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Formigine",
+    "lat": 44.5739,
+    "lng": 10.8478,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Canicattì",
+    "lat": 37.36,
+    "lng": 13.8511,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Riccione Marina",
+    "lat": 44,
+    "lng": 12.65,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Corsico",
+    "lat": 45.4333,
+    "lng": 9.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Conegliano",
+    "lat": 45.8872,
+    "lng": 12.2969,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Licata",
+    "lat": 37.1083,
+    "lng": 13.9469,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Pagani",
+    "lat": 40.7417,
+    "lng": 14.6167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Angri",
+    "lat": 40.7431,
+    "lng": 14.5694,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Lanciano",
+    "lat": 42.2312,
+    "lng": 14.3905,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Adrano",
+    "lat": 37.6625,
+    "lng": 14.8356,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Nuoro",
+    "lat": 40.3201,
+    "lng": 9.3281,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Crema",
+    "lat": 45.3667,
+    "lng": 9.6833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Somma Vesuviana",
+    "lat": 40.8725,
+    "lng": 14.4369,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Gorizia",
+    "lat": 45.9352,
+    "lng": 13.6193,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Aosta",
+    "lat": 45.7372,
+    "lng": 7.3206,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Valle d’Aosta"
+  },
+  {
+    "city": "Castelfranco Emilia",
+    "lat": 44.5967,
+    "lng": 11.0528,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Villafranca di Verona",
+    "lat": 45.35,
+    "lng": 10.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Castelfranco Veneto",
+    "lat": 45.6667,
+    "lng": 11.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Lazzaro di Savena",
+    "lat": 44.4716,
+    "lng": 11.4049,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Abbiategrasso",
+    "lat": 45.4009,
+    "lng": 8.9185,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Lugo",
+    "lat": 44.4214,
+    "lng": 11.9109,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Sant’Antimo",
+    "lat": 40.9431,
+    "lng": 14.2368,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Venaria Reale",
+    "lat": 45.1167,
+    "lng": 7.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Termoli",
+    "lat": 42.0028,
+    "lng": 14.9947,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Molise"
+  },
+  {
+    "city": "Casale Monferrato",
+    "lat": 45.1342,
+    "lng": 8.4583,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Piombino",
+    "lat": 42.9348,
+    "lng": 10.5221,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "San Donato Milanese",
+    "lat": 45.4167,
+    "lng": 9.2667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Arzano",
+    "lat": 40.9153,
+    "lng": 14.2681,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Mascalucia",
+    "lat": 37.5737,
+    "lng": 15.0518,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Massafra",
+    "lat": 40.5833,
+    "lng": 17.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Santa Maria Capua Vetere",
+    "lat": 41.0833,
+    "lng": 14.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Favara",
+    "lat": 37.3186,
+    "lng": 13.6631,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Villaricca",
+    "lat": 40.9167,
+    "lng": 14.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Alba",
+    "lat": 44.6915,
+    "lng": 8.0256,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Montebelluna",
+    "lat": 45.7753,
+    "lng": 12.0389,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Vibo Valentia",
+    "lat": 38.6753,
+    "lng": 16.0959,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Lucera",
+    "lat": 41.5,
+    "lng": 15.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Nardò",
+    "lat": 40.1797,
+    "lng": 18.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Treviglio",
+    "lat": 45.5214,
+    "lng": 9.5928,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Partinico",
+    "lat": 38.05,
+    "lng": 13.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "San Giuliano Terme",
+    "lat": 43.7625,
+    "lng": 10.4414,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Grottaglie",
+    "lat": 40.5333,
+    "lng": 17.4333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Sarno",
+    "lat": 40.8167,
+    "lng": 14.6167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Gubbio",
+    "lat": 43.3518,
+    "lng": 12.5773,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Avola",
+    "lat": 36.9167,
+    "lng": 15.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Oristano",
+    "lat": 39.9058,
+    "lng": 8.5916,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Ostuni",
+    "lat": 40.7322,
+    "lng": 17.5778,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "San Giuseppe Vesuviano",
+    "lat": 40.8333,
+    "lng": 14.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Rosignano Marittimo",
+    "lat": 43.4,
+    "lng": 10.4667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Milazzo",
+    "lat": 38.217,
+    "lng": 15.237,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Comiso",
+    "lat": 36.95,
+    "lng": 14.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Verbania",
+    "lat": 45.9228,
+    "lng": 8.5519,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Manduria",
+    "lat": 40.4028,
+    "lng": 17.6342,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Monfalcone",
+    "lat": 45.8046,
+    "lng": 13.5329,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Bra",
+    "lat": 44.7,
+    "lng": 7.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Pontedera",
+    "lat": 43.6625,
+    "lng": 10.6328,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Castelvetrano",
+    "lat": 37.6786,
+    "lng": 12.7917,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Desenzano del Garda",
+    "lat": 45.4689,
+    "lng": 10.535,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Rapallo",
+    "lat": 44.35,
+    "lng": 9.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Marigliano",
+    "lat": 40.9333,
+    "lng": 14.45,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Pirri",
+    "lat": 39.2458,
+    "lng": 9.1288,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Cervia",
+    "lat": 44.25,
+    "lng": 12.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Fabriano",
+    "lat": 43.3386,
+    "lng": 12.9085,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Misilmeri",
+    "lat": 38.0333,
+    "lng": 13.45,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Mondragone",
+    "lat": 41.1,
+    "lng": 13.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Frattamaggiore",
+    "lat": 40.9417,
+    "lng": 14.2722,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Selargius",
+    "lat": 39.2537,
+    "lng": 9.1606,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Castel Volturno",
+    "lat": 41.05,
+    "lng": 13.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Poggibonsi",
+    "lat": 43.4667,
+    "lng": 11.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Carmagnola",
+    "lat": 44.8469,
+    "lng": 7.7179,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Belpasso",
+    "lat": 37.5861,
+    "lng": 14.9772,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Gragnano",
+    "lat": 40.6957,
+    "lng": 14.5154,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Canosa di Puglia",
+    "lat": 41.2167,
+    "lng": 16.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Cecina",
+    "lat": 43.3139,
+    "lng": 10.525,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Aci Catena",
+    "lat": 37.5917,
+    "lng": 15.1451,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Parabiago",
+    "lat": 45.554,
+    "lng": 8.9484,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Mogliano Veneto",
+    "lat": 45.5619,
+    "lng": 12.2364,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Giovanni in Persiceto",
+    "lat": 44.6408,
+    "lng": 11.185,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "San Miniato",
+    "lat": 43.6833,
+    "lng": 10.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Spinea",
+    "lat": 45.4931,
+    "lng": 12.1606,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Alatri",
+    "lat": 41.7264,
+    "lng": 13.3422,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Assisi",
+    "lat": 43.07,
+    "lng": 12.6175,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Chiavari",
+    "lat": 44.3164,
+    "lng": 9.3237,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Novi Ligure",
+    "lat": 44.7592,
+    "lng": 8.7856,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Mirano",
+    "lat": 45.4928,
+    "lng": 12.1099,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Vittorio Veneto",
+    "lat": 45.9833,
+    "lng": 12.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Fidenza",
+    "lat": 44.8664,
+    "lng": 10.0611,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Albignasego",
+    "lat": 45.35,
+    "lng": 11.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Scicli",
+    "lat": 36.7914,
+    "lng": 14.7025,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Garbagnate Milanese",
+    "lat": 45.5771,
+    "lng": 9.0814,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Quarrata",
+    "lat": 43.8475,
+    "lng": 10.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Gioia del Colle",
+    "lat": 40.8,
+    "lng": 16.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Iesolo",
+    "lat": 45.5331,
+    "lng": 12.6448,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Giarre",
+    "lat": 37.7297,
+    "lng": 15.1844,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Lido di Iesolo",
+    "lat": 45.502,
+    "lng": 12.6325,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Tortona",
+    "lat": 44.8942,
+    "lng": 8.8656,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Carbonia",
+    "lat": 39.1668,
+    "lng": 8.522,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "San Giovanni Rotondo",
+    "lat": 41.7,
+    "lng": 15.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Lainate",
+    "lat": 45.5667,
+    "lng": 9.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Chivasso",
+    "lat": 45.191,
+    "lng": 7.8872,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Sant’Anastasia",
+    "lat": 40.8667,
+    "lng": 14.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Mesagne",
+    "lat": 40.5667,
+    "lng": 17.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Montichiari",
+    "lat": 45.4161,
+    "lng": 10.3917,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Terlizzi",
+    "lat": 41.1333,
+    "lng": 16.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Erice",
+    "lat": 38.0375,
+    "lng": 12.5875,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Bresso",
+    "lat": 45.5333,
+    "lng": 9.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Giussano",
+    "lat": 45.7,
+    "lng": 9.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Boscoreale",
+    "lat": 40.775,
+    "lng": 14.475,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Putignano",
+    "lat": 40.8492,
+    "lng": 17.1225,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Cesenatico",
+    "lat": 44.2012,
+    "lng": 12.4007,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Noicattaro",
+    "lat": 41.0333,
+    "lng": 16.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Galatina",
+    "lat": 40.1667,
+    "lng": 18.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Vimercate",
+    "lat": 45.6167,
+    "lng": 9.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Triggiano",
+    "lat": 41.0667,
+    "lng": 16.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Assèmini",
+    "lat": 39.2897,
+    "lng": 9.0048,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Vignola",
+    "lat": 44.4808,
+    "lng": 11.0022,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Conversano",
+    "lat": 40.9667,
+    "lng": 17.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Santeramo in Colle",
+    "lat": 40.8,
+    "lng": 16.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Scandiano",
+    "lat": 44.5925,
+    "lng": 10.6878,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Francavilla al Mare",
+    "lat": 42.4181,
+    "lng": 14.2919,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Valdagno",
+    "lat": 45.65,
+    "lng": 11.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Porto Sant’Elpidio",
+    "lat": 43.2586,
+    "lng": 13.7585,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Falconara Marittima",
+    "lat": 43.6296,
+    "lng": 13.3968,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Enna",
+    "lat": 37.5667,
+    "lng": 14.2667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Roseto degli Abruzzi",
+    "lat": 42.6833,
+    "lng": 14.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Legnago",
+    "lat": 45.1929,
+    "lng": 11.3115,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Giovanni Lupatoto",
+    "lat": 45.3833,
+    "lng": 11.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Arzignano",
+    "lat": 45.5203,
+    "lng": 11.3397,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Seriate",
+    "lat": 45.6847,
+    "lng": 9.7178,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Mariano Comense",
+    "lat": 45.7,
+    "lng": 9.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Bacoli",
+    "lat": 40.8,
+    "lng": 14.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Bagno a Ripoli",
+    "lat": 43.75,
+    "lng": 11.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Iglesias",
+    "lat": 39.3103,
+    "lng": 8.5372,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Correggio",
+    "lat": 44.7717,
+    "lng": 10.7806,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Niscemi",
+    "lat": 37.15,
+    "lng": 14.3833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Termini Imerese",
+    "lat": 37.9833,
+    "lng": 13.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Sora",
+    "lat": 41.7167,
+    "lng": 13.6167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Qualiano",
+    "lat": 40.9167,
+    "lng": 14.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Mola di Bari",
+    "lat": 41.0667,
+    "lng": 17.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Ruvo di Puglia",
+    "lat": 41.1173,
+    "lng": 16.4837,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Portogruaro",
+    "lat": 45.7833,
+    "lng": 12.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Noto",
+    "lat": 36.8833,
+    "lng": 15.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Fossano",
+    "lat": 44.55,
+    "lng": 7.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Magenta",
+    "lat": 45.4603,
+    "lng": 8.8766,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Mirandola",
+    "lat": 44.8873,
+    "lng": 11.066,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Montevarchi",
+    "lat": 43.5234,
+    "lng": 11.5679,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Pompei",
+    "lat": 40.75,
+    "lng": 14.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Seveso",
+    "lat": 45.6434,
+    "lng": 9.1374,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Thiene",
+    "lat": 45.7072,
+    "lng": 11.4786,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Nocera Superiore",
+    "lat": 40.7417,
+    "lng": 14.6722,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "San Giovanni la Punta",
+    "lat": 37.5833,
+    "lng": 15.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Sezze",
+    "lat": 41.5,
+    "lng": 13.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Castiglione delle Stiviere",
+    "lat": 45.4,
+    "lng": 10.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Muggiò",
+    "lat": 45.5864,
+    "lng": 9.2259,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Meda",
+    "lat": 45.6667,
+    "lng": 9.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Albenga",
+    "lat": 44.0491,
+    "lng": 8.213,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Giulianova",
+    "lat": 42.7525,
+    "lng": 13.9567,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Montecchio Maggiore",
+    "lat": 45.5037,
+    "lng": 11.412,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Dalmine",
+    "lat": 45.65,
+    "lng": 9.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Capoterra",
+    "lat": 39.1752,
+    "lng": 8.9709,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Ottaviano",
+    "lat": 40.85,
+    "lng": 14.4775,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Vigonza",
+    "lat": 45.45,
+    "lng": 11.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Orbassano",
+    "lat": 45.0073,
+    "lng": 7.5369,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Copertino",
+    "lat": 40.2667,
+    "lng": 18.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Nova Milanese",
+    "lat": 45.5833,
+    "lng": 9.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Biancavilla",
+    "lat": 37.6453,
+    "lng": 14.8636,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Pietrasanta",
+    "lat": 43.9452,
+    "lng": 10.2183,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Genzano di Roma",
+    "lat": 41.7022,
+    "lng": 12.6925,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Ventimiglia",
+    "lat": 43.7903,
+    "lng": 7.6083,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Selvazzano Dentro",
+    "lat": 45.3898,
+    "lng": 11.7859,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Bressanone",
+    "lat": 46.7165,
+    "lng": 11.6579,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Frascati",
+    "lat": 41.8167,
+    "lng": 12.6833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Fucecchio",
+    "lat": 43.7333,
+    "lng": 10.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Mentana",
+    "lat": 42.0337,
+    "lng": 12.6444,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Ivrea",
+    "lat": 45.4674,
+    "lng": 7.8748,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Ceccano",
+    "lat": 41.5667,
+    "lng": 13.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Poggiomarino",
+    "lat": 40.8,
+    "lng": 14.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Ortona",
+    "lat": 42.3557,
+    "lng": 14.4036,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Sulmona",
+    "lat": 42.048,
+    "lng": 13.9262,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Sant’Arcangelo di Romagna",
+    "lat": 44.0633,
+    "lng": 12.4466,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Palestrina",
+    "lat": 41.8333,
+    "lng": 12.9,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Mondovì",
+    "lat": 44.3833,
+    "lng": 7.8167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Comacchio",
+    "lat": 44.7,
+    "lng": 12.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Paese",
+    "lat": 45.6667,
+    "lng": 12.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Ginosa",
+    "lat": 40.5,
+    "lng": 16.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Massarosa",
+    "lat": 43.8667,
+    "lng": 10.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Pachino",
+    "lat": 36.7167,
+    "lng": 15.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Sarzana",
+    "lat": 44.1136,
+    "lng": 9.96,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Lentini",
+    "lat": 37.2833,
+    "lng": 15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Mercato San Severino",
+    "lat": 40.7831,
+    "lng": 14.7348,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Savigliano",
+    "lat": 44.65,
+    "lng": 7.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Pergine Valsugana",
+    "lat": 46.0667,
+    "lng": 11.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Colle di Val d’Elsa",
+    "lat": 43.4225,
+    "lng": 11.1267,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Corciano",
+    "lat": 43.129,
+    "lng": 12.2877,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Cardito",
+    "lat": 40.9362,
+    "lng": 14.2993,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Trezzano sul Naviglio",
+    "lat": 45.4333,
+    "lng": 9.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Bonifacio",
+    "lat": 45.4,
+    "lng": 11.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Palma di Montechiaro",
+    "lat": 37.1936,
+    "lng": 13.7658,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Senago",
+    "lat": 45.5833,
+    "lng": 9.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Casal di Principe",
+    "lat": 41.0108,
+    "lng": 14.1319,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Agropoli",
+    "lat": 40.3469,
+    "lng": 14.9965,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Gorgonzola",
+    "lat": 45.5333,
+    "lng": 9.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Borgomanero",
+    "lat": 45.7,
+    "lng": 8.4667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Floridia",
+    "lat": 37.0833,
+    "lng": 15.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Cortona",
+    "lat": 43.2756,
+    "lng": 11.9881,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Martellago",
+    "lat": 45.5467,
+    "lng": 12.1575,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Sondrio",
+    "lat": 46.1697,
+    "lng": 9.87,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Porto Torres",
+    "lat": 40.8369,
+    "lng": 8.4014,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Ariano Irpino",
+    "lat": 41.1528,
+    "lng": 15.0889,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Suzzara",
+    "lat": 44.9927,
+    "lng": 10.7494,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Cataldo",
+    "lat": 37.4833,
+    "lng": 13.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Argenta",
+    "lat": 44.6148,
+    "lng": 11.8368,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Castrovillari",
+    "lat": 39.8167,
+    "lng": 16.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Sestu",
+    "lat": 39.2994,
+    "lng": 9.0918,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Castel San Pietro Terme",
+    "lat": 44.3978,
+    "lng": 11.5894,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Anagni",
+    "lat": 41.75,
+    "lng": 13.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Monsummano",
+    "lat": 43.8667,
+    "lng": 10.8167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Montecatini Terme",
+    "lat": 43.8828,
+    "lng": 10.7711,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Bussolengo",
+    "lat": 45.4667,
+    "lng": 10.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Recanati",
+    "lat": 43.3986,
+    "lng": 13.5525,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Cornaredo",
+    "lat": 45.4882,
+    "lng": 9.0247,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Piazza Armerina",
+    "lat": 37.3833,
+    "lng": 14.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Isernia",
+    "lat": 41.6028,
+    "lng": 14.2397,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Molise"
+  },
+  {
+    "city": "Rosolini",
+    "lat": 36.8167,
+    "lng": 14.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Palo del Colle",
+    "lat": 41.05,
+    "lng": 16.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Romano di Lombardia",
+    "lat": 45.5167,
+    "lng": 9.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Colleferro",
+    "lat": 41.7287,
+    "lng": 13.0031,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Trecate",
+    "lat": 45.4333,
+    "lng": 8.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Grottaferrata",
+    "lat": 41.8,
+    "lng": 12.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Follonica",
+    "lat": 42.9189,
+    "lng": 10.7614,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Feltre",
+    "lat": 46.0167,
+    "lng": 11.9,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Cormano",
+    "lat": 45.55,
+    "lng": 9.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Trentola",
+    "lat": 40.9762,
+    "lng": 14.1773,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Minturno",
+    "lat": 41.2667,
+    "lng": 13.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Vico Equense",
+    "lat": 40.6667,
+    "lng": 14.4333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Abano Terme",
+    "lat": 45.3619,
+    "lng": 11.7924,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Sessa Aurunca",
+    "lat": 41.2333,
+    "lng": 13.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Rivalta di Torino",
+    "lat": 45.034,
+    "lng": 7.5184,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Pontassieve",
+    "lat": 43.775,
+    "lng": 11.4375,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Pallazzolo sull’Oglio",
+    "lat": 45.6,
+    "lng": 9.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Montalto Uffugo",
+    "lat": 39.4,
+    "lng": 16.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Ferentino",
+    "lat": 41.6833,
+    "lng": 13.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Cittadella",
+    "lat": 45.6486,
+    "lng": 11.7836,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Oderzo",
+    "lat": 45.7808,
+    "lng": 12.4928,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Piove di Sacco",
+    "lat": 45.2977,
+    "lng": 12.0368,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Salsomaggiore Terme",
+    "lat": 44.8156,
+    "lng": 9.9783,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Acquaviva delle Fonti",
+    "lat": 40.9,
+    "lng": 16.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Novate Milanese",
+    "lat": 45.5333,
+    "lng": 9.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Sacile",
+    "lat": 45.9541,
+    "lng": 12.5027,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Viadana",
+    "lat": 44.9267,
+    "lng": 10.52,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Salvo",
+    "lat": 42.0455,
+    "lng": 14.7315,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Villabate",
+    "lat": 38.0833,
+    "lng": 13.45,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Veroli",
+    "lat": 41.6833,
+    "lng": 13.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Ischia",
+    "lat": 40.7333,
+    "lng": 13.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Lastra a Signa",
+    "lat": 43.7667,
+    "lng": 11.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Gallipoli",
+    "lat": 40.0556,
+    "lng": 17.9917,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Arese",
+    "lat": 45.55,
+    "lng": 9.0783,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Castellana Grotte",
+    "lat": 40.8838,
+    "lng": 17.1679,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Orvieto",
+    "lat": 42.7167,
+    "lng": 12.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Sabaudia",
+    "lat": 41.2998,
+    "lng": 13.0248,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Gaeta",
+    "lat": 41.2167,
+    "lng": 13.5667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Casarano",
+    "lat": 40.0167,
+    "lng": 18.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Giovinazzo",
+    "lat": 41.1833,
+    "lng": 16.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Casamassima",
+    "lat": 40.95,
+    "lng": 16.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Rovato",
+    "lat": 45.567,
+    "lng": 9.9986,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cassano d’Adda",
+    "lat": 45.5333,
+    "lng": 9.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pescia",
+    "lat": 43.9017,
+    "lng": 10.6898,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Vigna di Valle",
+    "lat": 42.1,
+    "lng": 12.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Zola Predosa",
+    "lat": 44.4883,
+    "lng": 11.2181,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Gioia Tauro",
+    "lat": 38.4333,
+    "lng": 15.9,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Chiari",
+    "lat": 45.5272,
+    "lng": 9.9174,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Montemurlo",
+    "lat": 43.9278,
+    "lng": 11.04,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Anguillara Sabazia",
+    "lat": 42.0883,
+    "lng": 12.2775,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Sant’Antonio Abate",
+    "lat": 40.7218,
+    "lng": 14.5436,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Spoltore",
+    "lat": 42.455,
+    "lng": 14.1399,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Scorzè",
+    "lat": 45.5719,
+    "lng": 12.1089,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Acqui Terme",
+    "lat": 44.6761,
+    "lng": 8.4686,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Casalgrande",
+    "lat": 44.5898,
+    "lng": 10.7394,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Monserrato",
+    "lat": 39.2568,
+    "lng": 9.1387,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Pozzallo",
+    "lat": 36.7303,
+    "lng": 14.8467,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Signa",
+    "lat": 43.7833,
+    "lng": 11.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Acri",
+    "lat": 39.5,
+    "lng": 16.3833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Tradate",
+    "lat": 45.7,
+    "lng": 8.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cusano Milanino",
+    "lat": 45.55,
+    "lng": 9.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Corbetta",
+    "lat": 45.4667,
+    "lng": 8.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Ceglie Messapico",
+    "lat": 40.65,
+    "lng": 17.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Adria",
+    "lat": 45.05,
+    "lng": 12.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Mauro Torinese",
+    "lat": 45.1039,
+    "lng": 7.7536,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Ghedi",
+    "lat": 45.402,
+    "lng": 10.2803,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Zagarolo",
+    "lat": 41.8333,
+    "lng": 12.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Castel Maggiore",
+    "lat": 44.5778,
+    "lng": 11.3617,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Castelfidardo",
+    "lat": 43.4642,
+    "lng": 13.5461,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Santa Marinella",
+    "lat": 42.0333,
+    "lng": 11.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Bracciano",
+    "lat": 42.1,
+    "lng": 12.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Noci",
+    "lat": 40.8,
+    "lng": 17.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Melzo",
+    "lat": 45.5,
+    "lng": 9.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Rutigliano",
+    "lat": 40.9969,
+    "lng": 17.0069,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Budrio",
+    "lat": 44.5374,
+    "lng": 11.5344,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Bronte",
+    "lat": 37.8,
+    "lng": 14.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Laives",
+    "lat": 46.4228,
+    "lng": 11.3348,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Ciriè",
+    "lat": 45.2353,
+    "lng": 7.6003,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Pavullo nel Frignano",
+    "lat": 44.3327,
+    "lng": 10.8331,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "San Vito dei Normanni",
+    "lat": 40.6556,
+    "lng": 17.7036,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Borgo San Lorenzo",
+    "lat": 43.9555,
+    "lng": 11.3856,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Calenzano",
+    "lat": 43.8567,
+    "lng": 11.1636,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Valenza",
+    "lat": 45.014,
+    "lng": 8.6458,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Piossasco",
+    "lat": 44.9906,
+    "lng": 7.4637,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Marsciano",
+    "lat": 42.9167,
+    "lng": 12.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Aci Sant’Antonio",
+    "lat": 37.6059,
+    "lng": 15.126,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Ariccia",
+    "lat": 41.7167,
+    "lng": 12.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Melegnano",
+    "lat": 45.3588,
+    "lng": 9.3238,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Agliana",
+    "lat": 43.9,
+    "lng": 11,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Palmi",
+    "lat": 38.3667,
+    "lng": 15.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Narni",
+    "lat": 42.5167,
+    "lng": 12.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Tolentino",
+    "lat": 43.2086,
+    "lng": 13.2841,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Aci Castello",
+    "lat": 37.55,
+    "lng": 15.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Savignano sul Rubicone",
+    "lat": 44.0881,
+    "lng": 12.3933,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Ribera",
+    "lat": 37.4994,
+    "lng": 13.265,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Policoro",
+    "lat": 40.2,
+    "lng": 16.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Arcore",
+    "lat": 45.6333,
+    "lng": 9.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Carate Brianza",
+    "lat": 45.6833,
+    "lng": 9.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cordenons",
+    "lat": 45.9833,
+    "lng": 12.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Somma Lombardo",
+    "lat": 45.6833,
+    "lng": 8.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Arco",
+    "lat": 45.9167,
+    "lng": 10.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Domodossola",
+    "lat": 46.1161,
+    "lng": 8.2911,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Pianoro",
+    "lat": 44.3833,
+    "lng": 11.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Capua",
+    "lat": 41.1056,
+    "lng": 14.2139,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Siderno Marina",
+    "lat": 38.2667,
+    "lng": 16.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Marcon",
+    "lat": 45.5543,
+    "lng": 12.2994,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Sona",
+    "lat": 45.4333,
+    "lng": 10.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Polignano a Mare",
+    "lat": 40.9961,
+    "lng": 17.2203,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Villorba",
+    "lat": 45.7333,
+    "lng": 12.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Rocca di Papa",
+    "lat": 41.762,
+    "lng": 12.7069,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Saluzzo",
+    "lat": 44.6453,
+    "lng": 7.4906,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Albino",
+    "lat": 45.7606,
+    "lng": 9.7969,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Forio",
+    "lat": 40.7333,
+    "lng": 13.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Pescantina",
+    "lat": 45.4833,
+    "lng": 10.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Isola Capo Rizzuto",
+    "lat": 38.9667,
+    "lng": 17.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Beinasco",
+    "lat": 45.0221,
+    "lng": 7.5794,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Santa Maria di Sala",
+    "lat": 45.5089,
+    "lng": 12.0363,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Sestri Levante",
+    "lat": 44.2733,
+    "lng": 9.3932,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Valenzano",
+    "lat": 41.05,
+    "lng": 16.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Riva del Garda",
+    "lat": 45.8858,
+    "lng": 10.8412,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Maranello",
+    "lat": 44.5264,
+    "lng": 10.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Monselice",
+    "lat": 45.2333,
+    "lng": 11.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Castelfiorentino",
+    "lat": 43.6108,
+    "lng": 10.97,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Bareggio",
+    "lat": 45.478,
+    "lng": 8.9984,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Terzigno",
+    "lat": 40.8,
+    "lng": 14.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Sìnnai",
+    "lat": 39.3026,
+    "lng": 9.2031,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Grumo Nevano",
+    "lat": 40.9357,
+    "lng": 14.2604,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Tricase",
+    "lat": 39.9333,
+    "lng": 18.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Figline Valdarno",
+    "lat": 43.6167,
+    "lng": 11.4667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Melfi",
+    "lat": 40.9964,
+    "lng": 15.6558,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Carlentini",
+    "lat": 37.2758,
+    "lng": 15.0145,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Brunico",
+    "lat": 46.7963,
+    "lng": 11.9355,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Cercola",
+    "lat": 40.8667,
+    "lng": 14.35,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Carovigno",
+    "lat": 40.7072,
+    "lng": 17.6594,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Nerviano",
+    "lat": 45.55,
+    "lng": 8.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Rubano",
+    "lat": 45.4333,
+    "lng": 11.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Fiorano Modenese",
+    "lat": 44.5392,
+    "lng": 10.8117,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Baronissi",
+    "lat": 40.75,
+    "lng": 14.78,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Cerea",
+    "lat": 45.1894,
+    "lng": 11.2166,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Orta Nova",
+    "lat": 41.3308,
+    "lng": 15.7114,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Bovisio Masciago",
+    "lat": 45.611,
+    "lng": 9.1478,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Vimodrone",
+    "lat": 45.5139,
+    "lng": 9.2844,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Preganziol",
+    "lat": 45.6,
+    "lng": 12.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Pisticci",
+    "lat": 40.3833,
+    "lng": 16.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Campagna",
+    "lat": 40.6666,
+    "lng": 15.1064,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Medicina",
+    "lat": 44.4833,
+    "lng": 11.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "San Giovanni Valdarno",
+    "lat": 43.5644,
+    "lng": 11.5328,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Cattolica",
+    "lat": 43.9584,
+    "lng": 12.7386,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Gussago",
+    "lat": 45.6,
+    "lng": 10.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Torre Maggiore",
+    "lat": 41.6833,
+    "lng": 15.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Cassano al Ionio",
+    "lat": 39.7839,
+    "lng": 16.3189,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Sant’Elpidio a Mare",
+    "lat": 43.2295,
+    "lng": 13.6861,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Alpignano",
+    "lat": 45.0957,
+    "lng": 7.5254,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Adelfia",
+    "lat": 41,
+    "lng": 16.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Reggello",
+    "lat": 43.6833,
+    "lng": 11.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "San Casciano in Val di Pesa",
+    "lat": 43.6569,
+    "lng": 11.1858,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Vedelago",
+    "lat": 45.6833,
+    "lng": 12.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Malnate",
+    "lat": 45.8,
+    "lng": 8.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Erba",
+    "lat": 45.8067,
+    "lng": 9.2269,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Bagnacavallo",
+    "lat": 44.4169,
+    "lng": 11.9761,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Leinì",
+    "lat": 45.1846,
+    "lng": 7.7133,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Umbertide",
+    "lat": 43.3056,
+    "lng": 12.3366,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Colle Salvetti",
+    "lat": 43.6,
+    "lng": 10.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Martinsicuro",
+    "lat": 42.8851,
+    "lng": 13.916,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Ispica",
+    "lat": 36.7833,
+    "lng": 14.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Fiano Romano",
+    "lat": 42.1667,
+    "lng": 12.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "San Martino Buon Albergo",
+    "lat": 45.4167,
+    "lng": 11.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Giaveno",
+    "lat": 45.042,
+    "lng": 7.352,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Palma Campania",
+    "lat": 40.8667,
+    "lng": 14.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Castellaneta",
+    "lat": 40.6333,
+    "lng": 16.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Castenaso",
+    "lat": 44.5097,
+    "lng": 11.4706,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Caravaggio",
+    "lat": 45.4978,
+    "lng": 9.6431,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Noale",
+    "lat": 45.5501,
+    "lng": 12.0709,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Nonantola",
+    "lat": 44.6777,
+    "lng": 11.043,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Bovolone",
+    "lat": 45.25,
+    "lng": 11.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Scordia",
+    "lat": 37.3,
+    "lng": 14.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Samarate",
+    "lat": 45.6167,
+    "lng": 8.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Cesareo",
+    "lat": 41.8167,
+    "lng": 12.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Este",
+    "lat": 45.2333,
+    "lng": 11.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Valeggio sul Mincio",
+    "lat": 45.35,
+    "lng": 10.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Tarquinia",
+    "lat": 42.2492,
+    "lng": 11.7561,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "San Giovanni in Fiore",
+    "lat": 39.2642,
+    "lng": 16.7003,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Concorezzo",
+    "lat": 45.5897,
+    "lng": 9.3359,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Brusciano",
+    "lat": 40.9224,
+    "lng": 14.4239,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Codroipo",
+    "lat": 45.9614,
+    "lng": 12.9774,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Lonigo",
+    "lat": 45.3833,
+    "lng": 11.3833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Grottammare",
+    "lat": 42.9891,
+    "lng": 13.8681,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Saviano",
+    "lat": 40.9167,
+    "lng": 14.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Cadoneghe",
+    "lat": 45.45,
+    "lng": 11.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Lentate sul Seveso",
+    "lat": 45.6784,
+    "lng": 9.1219,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Palagiano",
+    "lat": 40.5833,
+    "lng": 17.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Palagonia",
+    "lat": 37.3333,
+    "lng": 14.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Altopascio",
+    "lat": 43.8167,
+    "lng": 10.6747,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Carugate",
+    "lat": 45.55,
+    "lng": 9.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Todi",
+    "lat": 42.7833,
+    "lng": 12.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Azzano Decimo",
+    "lat": 45.8833,
+    "lng": 12.7167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Copparo",
+    "lat": 44.9,
+    "lng": 11.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Valmontone",
+    "lat": 41.7833,
+    "lng": 12.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Molinella",
+    "lat": 44.6167,
+    "lng": 11.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Porto San Giorgio",
+    "lat": 43.1848,
+    "lng": 13.7955,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Porto Empedocle",
+    "lat": 37.2944,
+    "lng": 13.5272,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Ponsacco",
+    "lat": 43.6167,
+    "lng": 10.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Crusinallo",
+    "lat": 45.89,
+    "lng": 8.4081,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Galliate",
+    "lat": 45.4833,
+    "lng": 8.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Zevio",
+    "lat": 45.3728,
+    "lng": 11.1303,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Agrate Brianza",
+    "lat": 45.5783,
+    "lng": 9.3522,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Codogno",
+    "lat": 45.16,
+    "lng": 9.705,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Certaldo",
+    "lat": 43.5478,
+    "lng": 11.0411,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Casalpusterlengo",
+    "lat": 45.1778,
+    "lng": 9.65,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pianezza",
+    "lat": 45.1058,
+    "lng": 7.5434,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Soliera",
+    "lat": 44.7381,
+    "lng": 10.9245,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Sorrento",
+    "lat": 40.6278,
+    "lng": 14.3736,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Potenza Picena",
+    "lat": 43.3663,
+    "lng": 13.6203,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Besana in Brianza",
+    "lat": 45.7,
+    "lng": 9.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Silvi Paese",
+    "lat": 42.55,
+    "lng": 14.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Mortara",
+    "lat": 45.25,
+    "lng": 8.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Frattaminore",
+    "lat": 40.9556,
+    "lng": 14.2708,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Sava",
+    "lat": 40.4003,
+    "lng": 17.5667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Mottola",
+    "lat": 40.6333,
+    "lng": 17.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Civita Castellana",
+    "lat": 42.2961,
+    "lng": 12.41,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Volpiano",
+    "lat": 45.2,
+    "lng": 7.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Castellarano",
+    "lat": 44.5139,
+    "lng": 10.7339,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Capurso",
+    "lat": 41.05,
+    "lng": 16.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "San Vito al Tagliamento",
+    "lat": 45.9153,
+    "lng": 12.8556,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Castiglione del Lago",
+    "lat": 43.1271,
+    "lng": 12.0452,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Sansepolcro",
+    "lat": 43.5756,
+    "lng": 12.1439,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Galatone",
+    "lat": 40.15,
+    "lng": 18.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Campodarsego",
+    "lat": 45.5,
+    "lng": 11.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Pedara",
+    "lat": 37.6167,
+    "lng": 15.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Pontinia",
+    "lat": 41.4083,
+    "lng": 13.0443,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Cassano delle Murge",
+    "lat": 40.8833,
+    "lng": 16.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Sant’Arpino",
+    "lat": 40.9575,
+    "lng": 14.2492,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Casalmaggiore",
+    "lat": 44.9858,
+    "lng": 10.4147,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Porcia",
+    "lat": 45.9667,
+    "lng": 12.6167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Castelnuovo Rangone",
+    "lat": 44.5519,
+    "lng": 10.9358,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Dolo",
+    "lat": 45.4249,
+    "lng": 12.0758,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Finale Emilia",
+    "lat": 44.8319,
+    "lng": 11.2957,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Cerro Maggiore",
+    "lat": 45.6,
+    "lng": 8.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Fiorenzuola d’Arda",
+    "lat": 44.9333,
+    "lng": 9.9,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Taurianova",
+    "lat": 38.35,
+    "lng": 16.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Merate",
+    "lat": 45.7,
+    "lng": 9.4243,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Città Sant’Angelo",
+    "lat": 42.5167,
+    "lng": 14.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Laterza",
+    "lat": 40.6333,
+    "lng": 16.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Sasso Marconi",
+    "lat": 44.4,
+    "lng": 11.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Paola",
+    "lat": 39.3667,
+    "lng": 16.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Santa Croce sull’ Arno",
+    "lat": 43.7202,
+    "lng": 10.7727,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Surbo",
+    "lat": 40.4,
+    "lng": 18.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Ospitaletto",
+    "lat": 45.5553,
+    "lng": 10.0733,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Collecchio",
+    "lat": 44.7527,
+    "lng": 10.2157,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Rubiera",
+    "lat": 44.65,
+    "lng": 10.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Corridonia",
+    "lat": 43.2482,
+    "lng": 13.5075,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Malo",
+    "lat": 45.6582,
+    "lng": 11.4047,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Rosà",
+    "lat": 45.7167,
+    "lng": 11.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Magione",
+    "lat": 43.15,
+    "lng": 12.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Roncade",
+    "lat": 45.6246,
+    "lng": 12.3766,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Castellammare del Golfo",
+    "lat": 38.0264,
+    "lng": 12.8806,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Carmignano",
+    "lat": 43.8103,
+    "lng": 11.0149,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Guastalla",
+    "lat": 44.9214,
+    "lng": 10.6542,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Pineto",
+    "lat": 42.6167,
+    "lng": 14.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Oria",
+    "lat": 40.5,
+    "lng": 17.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Sommacampagna",
+    "lat": 45.4,
+    "lng": 10.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Tavagnacco",
+    "lat": 46.1265,
+    "lng": 13.2152,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Vinci",
+    "lat": 43.7833,
+    "lng": 10.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Sorso",
+    "lat": 40.7983,
+    "lng": 8.5772,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Impruneta",
+    "lat": 43.6854,
+    "lng": 11.2544,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Rosarno",
+    "lat": 38.485,
+    "lng": 15.9797,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Leno",
+    "lat": 45.3703,
+    "lng": 10.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Mascali",
+    "lat": 37.7578,
+    "lng": 15.1958,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Omegna",
+    "lat": 45.8781,
+    "lng": 8.4069,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Orbetello",
+    "lat": 42.4394,
+    "lng": 11.2125,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Chiaravalle",
+    "lat": 43.5997,
+    "lng": 13.3257,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Gualdo Tadino",
+    "lat": 43.2333,
+    "lng": 12.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Santa Maria a Vico",
+    "lat": 41.0333,
+    "lng": 14.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Mondolfo",
+    "lat": 43.7517,
+    "lng": 13.0956,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Opera",
+    "lat": 45.3833,
+    "lng": 9.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Giorgio Ionico",
+    "lat": 40.45,
+    "lng": 17.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Oleggio",
+    "lat": 45.6,
+    "lng": 8.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Rescaldina",
+    "lat": 45.6167,
+    "lng": 8.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Montelupo Fiorentino",
+    "lat": 43.7333,
+    "lng": 11.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Massalubrense",
+    "lat": 40.6167,
+    "lng": 14.35,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Villasanta",
+    "lat": 45.6053,
+    "lng": 9.3033,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Luino",
+    "lat": 46,
+    "lng": 8.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Trepuzzi",
+    "lat": 40.4,
+    "lng": 18.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Castel San Giovanni",
+    "lat": 45.0591,
+    "lng": 9.4342,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Fisciano",
+    "lat": 40.7667,
+    "lng": 14.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Cirò Marina",
+    "lat": 39.3667,
+    "lng": 17.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Riposto",
+    "lat": 37.7318,
+    "lng": 15.2058,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Busto Garolfo",
+    "lat": 45.5478,
+    "lng": 8.8867,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cassina de’ Pecchi",
+    "lat": 45.5167,
+    "lng": 9.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Misano Adriatico",
+    "lat": 43.9667,
+    "lng": 12.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Marostica",
+    "lat": 45.7456,
+    "lng": 11.6553,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Castellanza",
+    "lat": 45.6167,
+    "lng": 8.9,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Locorotondo",
+    "lat": 40.75,
+    "lng": 17.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Cossato",
+    "lat": 45.5604,
+    "lng": 8.1852,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Cefalù",
+    "lat": 38.0395,
+    "lng": 14.0221,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Caselle Torinese",
+    "lat": 45.1775,
+    "lng": 7.6464,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Solaro",
+    "lat": 45.615,
+    "lng": 9.0839,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Amantea",
+    "lat": 39.1332,
+    "lng": 16.0745,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Trinitapoli",
+    "lat": 41.35,
+    "lng": 16.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Fara in Sabina",
+    "lat": 42.1902,
+    "lng": 12.6962,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Strada",
+    "lat": 43.659,
+    "lng": 11.2964,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Sannicandro Garganico",
+    "lat": 41.8333,
+    "lng": 15.5667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Varedo",
+    "lat": 45.6,
+    "lng": 9.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Leverano",
+    "lat": 40.2833,
+    "lng": 18.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Taggia",
+    "lat": 43.8439,
+    "lng": 7.8509,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Travagliato",
+    "lat": 45.524,
+    "lng": 10.0797,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Bondeno",
+    "lat": 44.8894,
+    "lng": 11.4154,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Priverno",
+    "lat": 41.4667,
+    "lng": 13.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Urbino",
+    "lat": 43.7252,
+    "lng": 12.6372,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Taglio",
+    "lat": 45.0167,
+    "lng": 12.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Crevalcore",
+    "lat": 44.7167,
+    "lng": 11.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Arona",
+    "lat": 45.7569,
+    "lng": 8.56,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Castel San Giorgio",
+    "lat": 40.7833,
+    "lng": 14.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "San Ferdinando di Puglia",
+    "lat": 41.3,
+    "lng": 16.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Fiesole",
+    "lat": 43.8,
+    "lng": 11.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Maglie",
+    "lat": 40.1167,
+    "lng": 18.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Artena",
+    "lat": 41.7333,
+    "lng": 12.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Formello",
+    "lat": 42.0833,
+    "lng": 12.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Dueville",
+    "lat": 45.6333,
+    "lng": 11.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Cervignano del Friuli",
+    "lat": 45.8231,
+    "lng": 13.335,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Latiano",
+    "lat": 40.5739,
+    "lng": 17.7145,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Castelfranco di Sotto",
+    "lat": 43.7,
+    "lng": 10.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Calolziocorte",
+    "lat": 45.8,
+    "lng": 9.4333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Calderara di Reno",
+    "lat": 44.5639,
+    "lng": 11.2719,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Stezzano",
+    "lat": 45.6508,
+    "lng": 9.6528,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Squinzano",
+    "lat": 40.4333,
+    "lng": 18.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Monteroni di Lecce",
+    "lat": 40.3333,
+    "lng": 18.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Veglie",
+    "lat": 40.3333,
+    "lng": 17.9667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Vieste",
+    "lat": 41.8833,
+    "lng": 16.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Arzachena",
+    "lat": 41.0801,
+    "lng": 9.388,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Rezzato",
+    "lat": 45.515,
+    "lng": 10.3175,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Alzano Lombardo",
+    "lat": 45.7317,
+    "lng": 9.7283,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Sant’Angelo Lodigiano",
+    "lat": 45.2389,
+    "lng": 9.4097,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Santa Maria a Monte",
+    "lat": 43.7,
+    "lng": 10.6833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Manerbio",
+    "lat": 45.3667,
+    "lng": 10.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Ponte San Giovanni",
+    "lat": 43.0897,
+    "lng": 12.4456,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Vetralla",
+    "lat": 42.3106,
+    "lng": 12.0792,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Montepulciano",
+    "lat": 43.1,
+    "lng": 11.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Montespertoli",
+    "lat": 43.65,
+    "lng": 11.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Casandrino",
+    "lat": 40.9333,
+    "lng": 14.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Casatenovo",
+    "lat": 45.6983,
+    "lng": 9.3117,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Lariano",
+    "lat": 41.7333,
+    "lng": 12.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "San Martino di Lupari",
+    "lat": 45.6557,
+    "lng": 11.8594,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Novellara",
+    "lat": 44.85,
+    "lng": 10.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Noceto",
+    "lat": 44.8098,
+    "lng": 10.1773,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Tempio Pausania",
+    "lat": 40.9015,
+    "lng": 9.1044,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Villacidro",
+    "lat": 39.4578,
+    "lng": 8.7424,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Castelnuovo di Verona",
+    "lat": 45.4333,
+    "lng": 10.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Melilli",
+    "lat": 37.1833,
+    "lng": 15.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Casale sul Sile",
+    "lat": 45.5988,
+    "lng": 12.3243,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Vigodarzere",
+    "lat": 45.4814,
+    "lng": 11.8738,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Crispiano",
+    "lat": 40.6,
+    "lng": 17.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Latisana",
+    "lat": 45.7833,
+    "lng": 13,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Sarezzo",
+    "lat": 45.65,
+    "lng": 10.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Quattro Castella",
+    "lat": 44.6333,
+    "lng": 10.4667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Pavona",
+    "lat": 41.7167,
+    "lng": 12.6167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Forlimpopoli",
+    "lat": 44.1833,
+    "lng": 12.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Capo d’Orlando",
+    "lat": 38.15,
+    "lng": 14.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "San Pietro Vernotico",
+    "lat": 40.5116,
+    "lng": 18.0143,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Lavello",
+    "lat": 41.05,
+    "lng": 15.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Ficarazzi",
+    "lat": 38.0923,
+    "lng": 13.4639,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Turi",
+    "lat": 40.9167,
+    "lng": 17.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Montesarchio",
+    "lat": 41.0667,
+    "lng": 14.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Montefiascone",
+    "lat": 42.5333,
+    "lng": 12.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Carpenedolo",
+    "lat": 45.3654,
+    "lng": 10.4323,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Camponogara",
+    "lat": 45.3833,
+    "lng": 12.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Trebaseleghe",
+    "lat": 45.5833,
+    "lng": 12.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Tezze sul Brenta",
+    "lat": 45.6862,
+    "lng": 11.7042,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Castiglion Fiorentino",
+    "lat": 43.3439,
+    "lng": 11.9189,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Statte",
+    "lat": 40.5667,
+    "lng": 17.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Loreto",
+    "lat": 43.4403,
+    "lng": 13.6074,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Monteprandone",
+    "lat": 42.9203,
+    "lng": 13.8355,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Palombara Sabina",
+    "lat": 42.0667,
+    "lng": 12.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Múggia",
+    "lat": 45.6,
+    "lng": 13.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Calcinato",
+    "lat": 45.4581,
+    "lng": 10.4146,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Lanuvio",
+    "lat": 41.6833,
+    "lng": 12.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Cavallino",
+    "lat": 40.3102,
+    "lng": 18.2022,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "San Pietro in Casale",
+    "lat": 44.7,
+    "lng": 11.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Terrasini Favarotta",
+    "lat": 38.15,
+    "lng": 13.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Quartucciu",
+    "lat": 39.2529,
+    "lng": 9.1762,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Spilamberto",
+    "lat": 44.5333,
+    "lng": 11.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Fontanafredda",
+    "lat": 45.9667,
+    "lng": 12.5667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Salzano",
+    "lat": 45.5333,
+    "lng": 12.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Sedriano",
+    "lat": 45.4833,
+    "lng": 8.9667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Granarolo del l’Emilia",
+    "lat": 44.5542,
+    "lng": 11.4439,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Villa San Giovanni",
+    "lat": 38.2167,
+    "lng": 15.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Cavarzere",
+    "lat": 45.137,
+    "lng": 12.0817,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Calcinaia",
+    "lat": 43.6835,
+    "lng": 10.6165,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Patti",
+    "lat": 38.1389,
+    "lng": 14.9648,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Gricignano d’Aversa",
+    "lat": 40.9833,
+    "lng": 14.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Nicosia",
+    "lat": 37.75,
+    "lng": 14.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Olgiate Olona",
+    "lat": 45.6333,
+    "lng": 8.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cairo Montenotte",
+    "lat": 44.3979,
+    "lng": 8.2778,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Santo Stino di Livenza",
+    "lat": 45.7333,
+    "lng": 12.6833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Biagio di Callalta",
+    "lat": 45.6867,
+    "lng": 12.3815,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Marco in Lamis",
+    "lat": 41.7117,
+    "lng": 15.635,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Castel Goffredo",
+    "lat": 45.2981,
+    "lng": 10.475,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Apricena",
+    "lat": 41.7846,
+    "lng": 15.4436,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Lipari",
+    "lat": 38.4673,
+    "lng": 14.9554,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Varazze",
+    "lat": 44.36,
+    "lng": 8.5766,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Chiampo",
+    "lat": 45.55,
+    "lng": 11.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Montegranaro",
+    "lat": 43.2332,
+    "lng": 13.6322,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Borgo San Dalmazzo",
+    "lat": 44.3333,
+    "lng": 7.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Rionero in Vulture",
+    "lat": 40.9167,
+    "lng": 15.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Canegrate",
+    "lat": 45.5667,
+    "lng": 8.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Lana",
+    "lat": 46.616,
+    "lng": 11.1449,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Fagnano Olona",
+    "lat": 45.6667,
+    "lng": 8.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Bagnolo Mella",
+    "lat": 45.43,
+    "lng": 10.1854,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Villa Literno",
+    "lat": 41.0096,
+    "lng": 14.0741,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Campiglia Marittima",
+    "lat": 43.0667,
+    "lng": 10.6167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Grammichele",
+    "lat": 37.2167,
+    "lng": 14.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Calvizzano",
+    "lat": 40.909,
+    "lng": 14.1751,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Orzinuovi",
+    "lat": 45.4,
+    "lng": 9.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Anzola dell’Emilia",
+    "lat": 44.5472,
+    "lng": 11.1956,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Avigliana",
+    "lat": 45.0779,
+    "lng": 7.3984,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Seravezza",
+    "lat": 44,
+    "lng": 10.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Porto Recanati",
+    "lat": 43.4299,
+    "lng": 13.6649,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Piano di Sorrento",
+    "lat": 40.6333,
+    "lng": 14.4111,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Arluno",
+    "lat": 45.5,
+    "lng": 8.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pontecorvo",
+    "lat": 41.4626,
+    "lng": 13.6676,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Leonforte",
+    "lat": 37.65,
+    "lng": 14.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Biassono",
+    "lat": 45.6306,
+    "lng": 9.2744,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Lavagna",
+    "lat": 44.3122,
+    "lng": 9.3417,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Rivarolo Canavese",
+    "lat": 45.3312,
+    "lng": 7.7171,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Cicciano",
+    "lat": 40.9667,
+    "lng": 14.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Gavardo",
+    "lat": 45.5875,
+    "lng": 10.4389,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Spresiano",
+    "lat": 45.7833,
+    "lng": 12.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Sala Consilina",
+    "lat": 40.4,
+    "lng": 15.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Morbegno",
+    "lat": 46.1333,
+    "lng": 9.5667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Rottofreno",
+    "lat": 45.0579,
+    "lng": 9.5489,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Montecorvino Rovella",
+    "lat": 40.7,
+    "lng": 14.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Russi",
+    "lat": 44.3764,
+    "lng": 12.0334,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "San Mauro Pascoli",
+    "lat": 44.1,
+    "lng": 12.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Pianiga",
+    "lat": 45.4561,
+    "lng": 12.0302,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Grumo Appula",
+    "lat": 41.0167,
+    "lng": 16.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "San Prisco",
+    "lat": 41.0991,
+    "lng": 14.2766,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Motta Sant’Anastasia",
+    "lat": 37.5,
+    "lng": 14.9667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Borgosesia",
+    "lat": 45.7169,
+    "lng": 8.2764,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Ugento",
+    "lat": 39.9333,
+    "lng": 18.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Sinalunga",
+    "lat": 43.2167,
+    "lng": 11.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Solofra",
+    "lat": 40.8333,
+    "lng": 14.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Rocca Priora",
+    "lat": 41.7833,
+    "lng": 12.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Occhiobello",
+    "lat": 44.9216,
+    "lng": 11.5812,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Monte San Giovanni Campano",
+    "lat": 41.6333,
+    "lng": 13.5167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Raffadali",
+    "lat": 37.4047,
+    "lng": 13.5339,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "San Gennaro Vesuviano",
+    "lat": 40.8667,
+    "lng": 14.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Cecchina",
+    "lat": 41.7016,
+    "lng": 12.6497,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Eraclea",
+    "lat": 45.5833,
+    "lng": 12.6833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Bernalda",
+    "lat": 40.4167,
+    "lng": 16.6833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Terranuova Bracciolini",
+    "lat": 43.5531,
+    "lng": 11.5894,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Trezzo sull’Adda",
+    "lat": 45.6089,
+    "lng": 9.52,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cinisi",
+    "lat": 38.1667,
+    "lng": 13.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Lauria Inferiore",
+    "lat": 40.0472,
+    "lng": 15.8358,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "San Severino Marche",
+    "lat": 43.2289,
+    "lng": 13.1771,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Altavilla Vicentina",
+    "lat": 45.5164,
+    "lng": 11.4597,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Sant’Agata di Militello",
+    "lat": 38.068,
+    "lng": 14.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Olgiate Comasco",
+    "lat": 45.7833,
+    "lng": 8.9667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Monte Compatri",
+    "lat": 41.8081,
+    "lng": 12.7372,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Sant’Ambrogio di Valpolicella",
+    "lat": 45.5209,
+    "lng": 10.8362,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Monte di Procida",
+    "lat": 40.8,
+    "lng": 14.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Lizzanello",
+    "lat": 40.3047,
+    "lng": 18.2228,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Locri",
+    "lat": 38.2333,
+    "lng": 16.2667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Spilimbergo",
+    "lat": 46.1114,
+    "lng": 12.9017,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Bibbiena",
+    "lat": 43.6975,
+    "lng": 11.8144,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Vecchiano",
+    "lat": 43.7833,
+    "lng": 10.3833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Baranzate",
+    "lat": 45.5167,
+    "lng": 9.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Camposampiero",
+    "lat": 45.5667,
+    "lng": 11.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Menfi",
+    "lat": 37.6078,
+    "lng": 12.9686,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Barrafranca",
+    "lat": 37.3667,
+    "lng": 14.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Portoferraio",
+    "lat": 42.8167,
+    "lng": 10.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Susegana",
+    "lat": 45.85,
+    "lng": 12.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Tortoreto",
+    "lat": 42.8,
+    "lng": 13.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Portomaggiore",
+    "lat": 44.7,
+    "lng": 11.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Ronchi dei Legionari",
+    "lat": 45.8333,
+    "lng": 13.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Fiume Veneto",
+    "lat": 45.9333,
+    "lng": 12.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Borgaro Torinese",
+    "lat": 45.1521,
+    "lng": 7.658,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Bitetto",
+    "lat": 41.0333,
+    "lng": 16.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Francofonte",
+    "lat": 37.2333,
+    "lng": 14.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Serravalle Pistoiese",
+    "lat": 43.9,
+    "lng": 10.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Mestrino",
+    "lat": 45.4522,
+    "lng": 11.7447,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Carmiano",
+    "lat": 40.3461,
+    "lng": 18.0461,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Torri di Quartesolo",
+    "lat": 45.5167,
+    "lng": 11.6167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Cornedo Vicentino",
+    "lat": 45.6167,
+    "lng": 11.35,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Ponte San Pietro",
+    "lat": 45.6978,
+    "lng": 9.5881,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Marotta",
+    "lat": 43.7697,
+    "lng": 13.1369,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Zero Branco",
+    "lat": 45.6,
+    "lng": 12.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Casteldaccia",
+    "lat": 38.05,
+    "lng": 13.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Castenedolo",
+    "lat": 45.4704,
+    "lng": 10.2967,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Isola della Scala",
+    "lat": 45.2692,
+    "lng": 11.0107,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Amelia",
+    "lat": 42.5535,
+    "lng": 12.4168,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Pieve di Soligo",
+    "lat": 45.8833,
+    "lng": 12.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Maniago",
+    "lat": 46.1667,
+    "lng": 12.7167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Giffoni Valle Piana",
+    "lat": 40.7167,
+    "lng": 14.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Taviano",
+    "lat": 39.9833,
+    "lng": 18.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Mercogliano",
+    "lat": 40.9231,
+    "lng": 14.7428,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "San Gregorio di Catania",
+    "lat": 37.5651,
+    "lng": 15.1116,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Alfonsine",
+    "lat": 44.5061,
+    "lng": 12.0411,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Lendinara",
+    "lat": 45.085,
+    "lng": 11.6006,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Stradella",
+    "lat": 45.0833,
+    "lng": 9.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Casièr",
+    "lat": 45.6436,
+    "lng": 12.2953,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Michele al Tagliamento",
+    "lat": 45.7636,
+    "lng": 12.9953,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Montegrotto Terme",
+    "lat": 45.3333,
+    "lng": 11.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Campobello di Mazara",
+    "lat": 37.6333,
+    "lng": 12.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Musile di Piave",
+    "lat": 45.6178,
+    "lng": 12.565,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Lonate Pozzolo",
+    "lat": 45.6,
+    "lng": 8.75,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Gardone Val Trompia",
+    "lat": 45.6833,
+    "lng": 10.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Monte Sant’Angelo",
+    "lat": 41.7,
+    "lng": 15.9667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Taurisano",
+    "lat": 39.9568,
+    "lng": 18.22,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Capaci",
+    "lat": 38.1667,
+    "lng": 13.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Bitritto",
+    "lat": 41.05,
+    "lng": 16.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Caldogno",
+    "lat": 45.6118,
+    "lng": 11.5076,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Teano",
+    "lat": 41.25,
+    "lng": 14.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Trecastagni",
+    "lat": 37.6167,
+    "lng": 15.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Sant’Ilario d’Enza",
+    "lat": 44.7519,
+    "lng": 10.4714,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Priolo Gargallo",
+    "lat": 37.1667,
+    "lng": 15.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Scalea",
+    "lat": 39.8049,
+    "lng": 15.7969,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Inzago",
+    "lat": 45.5333,
+    "lng": 9.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Monteforte Irpino",
+    "lat": 40.8928,
+    "lng": 14.7194,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Montechiarugolo",
+    "lat": 44.6934,
+    "lng": 10.4224,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Nembro",
+    "lat": 45.7439,
+    "lng": 9.7594,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Carbonera",
+    "lat": 45.6833,
+    "lng": 12.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Siniscola",
+    "lat": 40.5743,
+    "lng": 9.6963,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Montopoli in Val d’Arno",
+    "lat": 43.6744,
+    "lng": 10.7503,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Penne",
+    "lat": 42.45,
+    "lng": 13.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Margherita di Savoia",
+    "lat": 41.3667,
+    "lng": 16.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Creazzo",
+    "lat": 45.5333,
+    "lng": 11.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Finale Ligure",
+    "lat": 44.1691,
+    "lng": 8.3435,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Pulsano",
+    "lat": 40.3842,
+    "lng": 17.3547,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Cerese",
+    "lat": 45.1167,
+    "lng": 10.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cisternino",
+    "lat": 40.75,
+    "lng": 17.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Valmadrera",
+    "lat": 45.8463,
+    "lng": 9.3582,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Camisano Vicentino",
+    "lat": 45.5167,
+    "lng": 11.7167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Caorle",
+    "lat": 45.6003,
+    "lng": 12.8876,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Castelvetro di Modena",
+    "lat": 44.5067,
+    "lng": 10.9472,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Paullo",
+    "lat": 45.4167,
+    "lng": 9.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Piazzola sul Brenta",
+    "lat": 45.5333,
+    "lng": 11.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Arenzano",
+    "lat": 44.4035,
+    "lng": 8.6827,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Codigoro",
+    "lat": 44.8333,
+    "lng": 12.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Cologno al Serio",
+    "lat": 45.5833,
+    "lng": 9.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Giustino",
+    "lat": 43.55,
+    "lng": 12.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Bertinoro",
+    "lat": 44.15,
+    "lng": 12.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Santa Flavia",
+    "lat": 38.0833,
+    "lng": 13.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Matino",
+    "lat": 40.0333,
+    "lng": 18.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Guspini",
+    "lat": 39.54,
+    "lng": 8.6267,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Santa Croce Camerina",
+    "lat": 36.8272,
+    "lng": 14.5239,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Sesto Calende",
+    "lat": 45.7333,
+    "lng": 8.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Campagnano di Roma",
+    "lat": 42.1333,
+    "lng": 12.3833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Peschiera del Garda",
+    "lat": 45.4386,
+    "lng": 10.6886,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Tortolì",
+    "lat": 39.9333,
+    "lng": 9.65,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Cepagatti",
+    "lat": 42.3658,
+    "lng": 14.0767,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Mazzarino",
+    "lat": 37.3,
+    "lng": 14.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Pellezzano",
+    "lat": 40.7333,
+    "lng": 14.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Barberino di Mugello",
+    "lat": 44,
+    "lng": 11.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Venosa",
+    "lat": 40.9667,
+    "lng": 15.8167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Castel Mella",
+    "lat": 45.5,
+    "lng": 10.15,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Belmonte Mezzagno",
+    "lat": 38.05,
+    "lng": 13.3833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Venafro",
+    "lat": 41.4833,
+    "lng": 14.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Molise"
+  },
+  {
+    "city": "Cividale del Friuli",
+    "lat": 46.0905,
+    "lng": 13.435,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "San Valentino Torio",
+    "lat": 40.7911,
+    "lng": 14.6033,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Castano Primo",
+    "lat": 45.55,
+    "lng": 8.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Capena",
+    "lat": 42.1403,
+    "lng": 12.5403,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Cornate d’Adda",
+    "lat": 45.65,
+    "lng": 9.4667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Paceco",
+    "lat": 37.9788,
+    "lng": 12.5603,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Ovada",
+    "lat": 44.6392,
+    "lng": 8.6464,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Cave",
+    "lat": 41.8167,
+    "lng": 12.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Langhirano",
+    "lat": 44.6145,
+    "lng": 10.2662,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Racale",
+    "lat": 39.9667,
+    "lng": 18.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Isola del Liri",
+    "lat": 41.6833,
+    "lng": 13.5667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Martinengo",
+    "lat": 45.5704,
+    "lng": 9.7674,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Motta di Livenza",
+    "lat": 45.7797,
+    "lng": 12.6086,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Monte San Pietro",
+    "lat": 44.4578,
+    "lng": 11.199,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Grezzana",
+    "lat": 45.5167,
+    "lng": 11.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Campolongo Maggiore",
+    "lat": 45.3305,
+    "lng": 12.0483,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Botticino Sera",
+    "lat": 45.5333,
+    "lng": 10.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Loano",
+    "lat": 44.129,
+    "lng": 8.2598,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "San Felice sul Panaro",
+    "lat": 44.8393,
+    "lng": 11.1413,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Trevignano",
+    "lat": 45.7335,
+    "lng": 12.094,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Medesano",
+    "lat": 44.7568,
+    "lng": 10.1403,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Gambettola",
+    "lat": 44.1167,
+    "lng": 12.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Cerreto Guidi",
+    "lat": 43.7617,
+    "lng": 10.8771,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Cazzago San Martino",
+    "lat": 45.5817,
+    "lng": 10.0258,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cameri",
+    "lat": 45.5,
+    "lng": 8.65,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Aulla",
+    "lat": 44.2167,
+    "lng": 9.9667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Sant’Antìoco",
+    "lat": 39.0664,
+    "lng": 8.4545,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Avigliano",
+    "lat": 40.7333,
+    "lng": 15.7167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Cadelbosco di Sopra",
+    "lat": 44.7667,
+    "lng": 10.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Massa Lombarda",
+    "lat": 44.45,
+    "lng": 11.8167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "La Maddalena",
+    "lat": 41.2142,
+    "lng": 9.4083,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Trofarello",
+    "lat": 44.9771,
+    "lng": 7.7438,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Acate",
+    "lat": 37.0253,
+    "lng": 14.4925,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Trabia",
+    "lat": 38,
+    "lng": 13.65,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Nave",
+    "lat": 45.585,
+    "lng": 10.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Usmate Velate",
+    "lat": 45.65,
+    "lng": 9.35,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Montale",
+    "lat": 43.9333,
+    "lng": 11.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Riesi",
+    "lat": 37.2833,
+    "lng": 14.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Taormina",
+    "lat": 37.8518,
+    "lng": 15.2857,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Gemona del Friuli",
+    "lat": 46.2741,
+    "lng": 13.1224,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Melito di Porto Salvo",
+    "lat": 37.9167,
+    "lng": 15.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Coriano",
+    "lat": 43.9691,
+    "lng": 12.6006,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Salò",
+    "lat": 45.6,
+    "lng": 10.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cislago",
+    "lat": 45.65,
+    "lng": 8.9667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Montecchio Emilia",
+    "lat": 44.6986,
+    "lng": 10.4486,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Atripalda",
+    "lat": 40.9167,
+    "lng": 14.8256,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Cori",
+    "lat": 41.65,
+    "lng": 12.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Corleone",
+    "lat": 37.8167,
+    "lng": 13.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Itri",
+    "lat": 41.2833,
+    "lng": 13.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Bonate di Sopra",
+    "lat": 45.6819,
+    "lng": 9.5586,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Ravanusa",
+    "lat": 37.2678,
+    "lng": 13.9697,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Silea",
+    "lat": 45.6547,
+    "lng": 12.2967,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Atessa",
+    "lat": 42.0667,
+    "lng": 14.45,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Riano",
+    "lat": 42.0911,
+    "lng": 12.5228,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Locate di Triulzi",
+    "lat": 45.35,
+    "lng": 9.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Castelli Calepio",
+    "lat": 45.6333,
+    "lng": 9.9,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Castelnovo ne’ Monti",
+    "lat": 44.4333,
+    "lng": 10.4,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Sant’Agata de’ Goti",
+    "lat": 41.0893,
+    "lng": 14.4974,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Oppeano",
+    "lat": 45.3,
+    "lng": 11.1833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Maurizio Canavese",
+    "lat": 45.2171,
+    "lng": 7.6305,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Alberobello",
+    "lat": 40.7841,
+    "lng": 17.2375,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Induno Olona",
+    "lat": 45.85,
+    "lng": 8.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Marzano sul Sarno",
+    "lat": 40.7697,
+    "lng": 14.5947,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Vigasio",
+    "lat": 45.3167,
+    "lng": 10.9333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Concordia Sagittaria",
+    "lat": 45.7217,
+    "lng": 12.8378,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Isola Vicentina",
+    "lat": 45.6333,
+    "lng": 11.45,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Ramacca",
+    "lat": 37.3833,
+    "lng": 14.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Celano",
+    "lat": 42.0843,
+    "lng": 13.5478,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Randazzo",
+    "lat": 37.8774,
+    "lng": 14.9501,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Poirino",
+    "lat": 44.9208,
+    "lng": 7.8469,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Bomporto",
+    "lat": 44.7333,
+    "lng": 11.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Crespellano",
+    "lat": 44.5114,
+    "lng": 11.1314,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Bordighera",
+    "lat": 43.7789,
+    "lng": 7.6721,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Piedimonte d’Alife",
+    "lat": 41.3669,
+    "lng": 14.3967,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Arcola",
+    "lat": 44.1146,
+    "lng": 9.9059,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Busca",
+    "lat": 44.5167,
+    "lng": 7.4667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Bibbiano",
+    "lat": 44.6629,
+    "lng": 10.4739,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "San Felice Circeo",
+    "lat": 41.2353,
+    "lng": 13.0956,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Rignano Flaminio",
+    "lat": 42.2,
+    "lng": 12.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Sedico",
+    "lat": 46.1167,
+    "lng": 12.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Torre Santa Susanna",
+    "lat": 40.4667,
+    "lng": 17.7333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Mori",
+    "lat": 45.8513,
+    "lng": 10.9817,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Nizza Monferrato",
+    "lat": 44.7747,
+    "lng": 8.355,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Procida",
+    "lat": 40.7611,
+    "lng": 14.0193,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Fiuggi",
+    "lat": 41.8,
+    "lng": 13.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Novi di Modena",
+    "lat": 44.8934,
+    "lng": 10.901,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Badia Polesine",
+    "lat": 45.094,
+    "lng": 11.4934,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Alassio",
+    "lat": 44.0079,
+    "lng": 8.173,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Macerata Campania",
+    "lat": 41.0667,
+    "lng": 14.2667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Verucchio",
+    "lat": 43.9833,
+    "lng": 12.4215,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Sermoneta",
+    "lat": 41.55,
+    "lng": 12.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Volpago del Montello",
+    "lat": 45.7833,
+    "lng": 12.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Canelli",
+    "lat": 44.7208,
+    "lng": 8.2928,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Goito",
+    "lat": 45.25,
+    "lng": 10.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Montignoso",
+    "lat": 44.0167,
+    "lng": 10.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Capodrise",
+    "lat": 41.0446,
+    "lng": 14.3023,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Atri",
+    "lat": 42.5833,
+    "lng": 13.9833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Melendugno",
+    "lat": 40.2667,
+    "lng": 18.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Monteriggioni",
+    "lat": 43.367,
+    "lng": 11.218,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Salemi",
+    "lat": 37.8167,
+    "lng": 12.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Valdobbiadene",
+    "lat": 45.9163,
+    "lng": 12.0142,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Quinto di Treviso",
+    "lat": 45.65,
+    "lng": 12.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Barano d’Ischia",
+    "lat": 40.7167,
+    "lng": 13.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Conselve",
+    "lat": 45.2333,
+    "lng": 11.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Fino Mornasco",
+    "lat": 45.7421,
+    "lng": 9.0555,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Bucine",
+    "lat": 43.4775,
+    "lng": 11.6158,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Mussomeli",
+    "lat": 37.5794,
+    "lng": 13.7525,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Mandello del Lario",
+    "lat": 45.9167,
+    "lng": 9.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Polistena",
+    "lat": 38.4,
+    "lng": 16.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Vaiano",
+    "lat": 43.9667,
+    "lng": 11.1167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Lomazzo",
+    "lat": 45.7,
+    "lng": 9.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Asola",
+    "lat": 45.2167,
+    "lng": 10.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Urgnano",
+    "lat": 45.5972,
+    "lng": 9.695,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Campi Salentina",
+    "lat": 40.4,
+    "lng": 18.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Meldola",
+    "lat": 44.1333,
+    "lng": 12.0667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Poggio a Caiano",
+    "lat": 43.8155,
+    "lng": 11.044,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Sovicille",
+    "lat": 43.2833,
+    "lng": 11.2333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Santo Stefano di Magra",
+    "lat": 44.1625,
+    "lng": 9.9151,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Altofonte",
+    "lat": 38.0447,
+    "lng": 13.2986,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Cavriago",
+    "lat": 44.6956,
+    "lng": 10.5274,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Partanna",
+    "lat": 37.7289,
+    "lng": 12.8894,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Ozieri",
+    "lat": 40.5849,
+    "lng": 9.0033,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Vigonovo",
+    "lat": 45.3852,
+    "lng": 12.0074,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Tolmezzo",
+    "lat": 46.4,
+    "lng": 13.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Castelletto sopra Ticino",
+    "lat": 45.7167,
+    "lng": 8.6333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Morrovalle",
+    "lat": 43.3146,
+    "lng": 13.5806,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "San Vendemiano",
+    "lat": 45.8914,
+    "lng": 12.3389,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Boscotrecase",
+    "lat": 40.7833,
+    "lng": 14.4667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Trescore Balneario",
+    "lat": 45.7,
+    "lng": 9.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Bagnolo in Piano",
+    "lat": 44.7644,
+    "lng": 10.6736,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Cittanova",
+    "lat": 38.35,
+    "lng": 16.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Montemarciano",
+    "lat": 43.6399,
+    "lng": 13.3104,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Sant’Egidio alla Vibrata",
+    "lat": 42.8333,
+    "lng": 13.7167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Gambolò",
+    "lat": 45.2586,
+    "lng": 8.8647,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Giorgio del Sannio",
+    "lat": 41.0667,
+    "lng": 14.85,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Terralba",
+    "lat": 39.7197,
+    "lng": 8.6363,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Poggio Renatico",
+    "lat": 44.765,
+    "lng": 11.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Crosia",
+    "lat": 39.5667,
+    "lng": 16.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Lurate Caccivio",
+    "lat": 45.7667,
+    "lng": 9,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Castellamonte",
+    "lat": 45.382,
+    "lng": 7.7121,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "San Lorenzo della Costa",
+    "lat": 44.3389,
+    "lng": 9.1866,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Broni",
+    "lat": 45.0619,
+    "lng": 9.2611,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Argelato",
+    "lat": 44.6425,
+    "lng": 11.3486,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Racconigi",
+    "lat": 44.7667,
+    "lng": 7.6833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Boves",
+    "lat": 44.3333,
+    "lng": 7.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Sannicandro di Bari",
+    "lat": 41,
+    "lng": 16.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Casaluce",
+    "lat": 41.002,
+    "lng": 14.1983,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Cingoli",
+    "lat": 43.3742,
+    "lng": 13.2164,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Lizzano",
+    "lat": 40.3919,
+    "lng": 17.4483,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Cesa",
+    "lat": 40.9603,
+    "lng": 14.2301,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Savignano sul Panaro",
+    "lat": 44.4833,
+    "lng": 11.0333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Sorbolo",
+    "lat": 44.8463,
+    "lng": 10.4486,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Traversetolo",
+    "lat": 44.6399,
+    "lng": 10.3818,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Conselice",
+    "lat": 44.5167,
+    "lng": 11.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Volterra",
+    "lat": 43.4,
+    "lng": 10.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Castel Bolognese",
+    "lat": 44.3167,
+    "lng": 11.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Cuorgnè",
+    "lat": 45.3897,
+    "lng": 7.6498,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Castelfranco di Sopra",
+    "lat": 43.6236,
+    "lng": 11.5583,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Vaprio d’Adda",
+    "lat": 45.5767,
+    "lng": 9.5297,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Garlasco",
+    "lat": 45.2,
+    "lng": 8.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Bisignano",
+    "lat": 39.5073,
+    "lng": 16.2811,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Cherasco",
+    "lat": 44.65,
+    "lng": 7.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Legnaro",
+    "lat": 45.3456,
+    "lng": 11.9639,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Mareno di Piave",
+    "lat": 45.8409,
+    "lng": 12.352,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Dolianova",
+    "lat": 39.3785,
+    "lng": 9.1784,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Deruta",
+    "lat": 42.9833,
+    "lng": 12.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Umbria"
+  },
+  {
+    "city": "Lerici",
+    "lat": 44.0763,
+    "lng": 9.9111,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Barga",
+    "lat": 44.075,
+    "lng": 10.4817,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Cavriglia",
+    "lat": 43.5216,
+    "lng": 11.4864,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "San Giovanni in Marignano",
+    "lat": 43.9393,
+    "lng": 12.7137,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Siano",
+    "lat": 40.8025,
+    "lng": 14.6944,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Bellinzago Novarese",
+    "lat": 45.5507,
+    "lng": 8.6498,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Elmas",
+    "lat": 39.2679,
+    "lng": 9.05,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Recco",
+    "lat": 44.3621,
+    "lng": 9.1435,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Piombino Dese",
+    "lat": 45.6067,
+    "lng": 11.9979,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Resana",
+    "lat": 45.6333,
+    "lng": 11.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Magnago",
+    "lat": 45.5792,
+    "lng": 8.8025,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cetraro",
+    "lat": 39.5,
+    "lng": 15.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Capriolo",
+    "lat": 45.6373,
+    "lng": 9.9336,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Cutro",
+    "lat": 39.0342,
+    "lng": 16.9819,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Nepi",
+    "lat": 42.2436,
+    "lng": 12.3464,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Cermenate",
+    "lat": 45.7,
+    "lng": 9.0833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "San Giorgio di Piano",
+    "lat": 44.65,
+    "lng": 11.3833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Ruffano",
+    "lat": 39.9833,
+    "lng": 18.25,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Santa Teresa di Riva",
+    "lat": 37.94,
+    "lng": 15.3625,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Macomer",
+    "lat": 40.2644,
+    "lng": 8.7751,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Vanzago",
+    "lat": 45.5268,
+    "lng": 8.9947,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Gatteo",
+    "lat": 44.1371,
+    "lng": 12.4043,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Zafferana Etnea",
+    "lat": 37.6833,
+    "lng": 15.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Gassino Torinese",
+    "lat": 45.1271,
+    "lng": 7.8248,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Marano Vicentino",
+    "lat": 45.7,
+    "lng": 11.4333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "San Pancrazio Salentino",
+    "lat": 40.4167,
+    "lng": 17.8333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Bagnara Calabra",
+    "lat": 38.2833,
+    "lng": 15.8167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Gaggiano",
+    "lat": 45.4048,
+    "lng": 9.0349,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Pasian di Prato",
+    "lat": 46.05,
+    "lng": 13.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Vittuone",
+    "lat": 45.4833,
+    "lng": 8.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Loria",
+    "lat": 45.7333,
+    "lng": 11.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Montescaglioso",
+    "lat": 40.55,
+    "lng": 16.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Basilicata"
+  },
+  {
+    "city": "Giardini",
+    "lat": 37.8333,
+    "lng": 15.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Brugnera",
+    "lat": 45.9,
+    "lng": 12.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Castelleone",
+    "lat": 45.2958,
+    "lng": 9.7609,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Inverigo",
+    "lat": 45.7333,
+    "lng": 9.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Castrolibero",
+    "lat": 39.3167,
+    "lng": 16.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Vignate",
+    "lat": 45.5,
+    "lng": 9.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Matelica",
+    "lat": 43.2566,
+    "lng": 13.0096,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Reggiolo",
+    "lat": 44.9167,
+    "lng": 10.8167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Felino",
+    "lat": 44.6953,
+    "lng": 10.2416,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Lavis",
+    "lat": 46.139,
+    "lng": 11.1123,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Maserada sul Piave",
+    "lat": 45.75,
+    "lng": 12.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Santa Lucia di Piave",
+    "lat": 45.85,
+    "lng": 12.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Gavirate",
+    "lat": 45.85,
+    "lng": 8.7167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Malalbergo",
+    "lat": 44.7194,
+    "lng": 11.5331,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Maserà di Padova",
+    "lat": 45.3167,
+    "lng": 11.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Istrana",
+    "lat": 45.6833,
+    "lng": 12.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Carignano",
+    "lat": 44.9069,
+    "lng": 7.6732,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Mendicino",
+    "lat": 39.2628,
+    "lng": 16.1945,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Fiumefreddo di Sicilia",
+    "lat": 37.7915,
+    "lng": 15.2092,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Mosciano Sant’Angelo",
+    "lat": 42.75,
+    "lng": 13.8833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Abruzzo"
+  },
+  {
+    "city": "Orte",
+    "lat": 42.4603,
+    "lng": 12.3861,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Oggiono",
+    "lat": 45.7833,
+    "lng": 9.35,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Campobello di Licata",
+    "lat": 37.2594,
+    "lng": 13.9192,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Lacchiarella",
+    "lat": 45.325,
+    "lng": 9.14,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Borgosatollo",
+    "lat": 45.4761,
+    "lng": 10.24,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Fossombrone",
+    "lat": 43.689,
+    "lng": 12.8061,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Podenzano",
+    "lat": 44.95,
+    "lng": 9.6833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Monteroni d’Arbia",
+    "lat": 43.2333,
+    "lng": 11.4167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Villa Castelli",
+    "lat": 40.5833,
+    "lng": 17.4833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Porto Tolle",
+    "lat": 44.95,
+    "lng": 12.3167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Monticello Conte Otto",
+    "lat": 45.6,
+    "lng": 11.5833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Foiano della Chiana",
+    "lat": 43.2567,
+    "lng": 11.8164,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Treia",
+    "lat": 43.3114,
+    "lng": 13.3131,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Venturina",
+    "lat": 43.0333,
+    "lng": 10.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Druento",
+    "lat": 45.1347,
+    "lng": 7.5766,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Iseo",
+    "lat": 45.6586,
+    "lng": 10.0536,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Borgoricco",
+    "lat": 45.5336,
+    "lng": 11.9659,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Segni",
+    "lat": 41.6833,
+    "lng": 13.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Noventa Vicentina",
+    "lat": 45.2833,
+    "lng": 11.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Aviano",
+    "lat": 46.0667,
+    "lng": 12.5833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Colorno",
+    "lat": 44.93,
+    "lng": 10.3758,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Montagnana",
+    "lat": 45.2333,
+    "lng": 11.4658,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Monteforte d’Alpone",
+    "lat": 45.4167,
+    "lng": 11.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Castelnuovo Berardenga",
+    "lat": 43.3472,
+    "lng": 11.5042,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Filottrano",
+    "lat": 43.4344,
+    "lng": 13.3503,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Asolo",
+    "lat": 45.8,
+    "lng": 11.9167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Belvedere Marittimo",
+    "lat": 39.6167,
+    "lng": 15.8667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "San Marzano di San Giuseppe",
+    "lat": 40.45,
+    "lng": 17.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Tarcento",
+    "lat": 46.2167,
+    "lng": 13.2167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Minerbio",
+    "lat": 44.6175,
+    "lng": 11.4717,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Teolo",
+    "lat": 45.35,
+    "lng": 11.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Sorisole",
+    "lat": 45.7375,
+    "lng": 9.6564,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Viagrande",
+    "lat": 37.6167,
+    "lng": 15.1,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Striano",
+    "lat": 40.8167,
+    "lng": 14.5667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Pandino",
+    "lat": 45.4,
+    "lng": 9.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Aradeo",
+    "lat": 40.1333,
+    "lng": 18.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Casorate Primo",
+    "lat": 45.3167,
+    "lng": 9.0167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Tirano",
+    "lat": 46.2164,
+    "lng": 10.1689,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Missaglia",
+    "lat": 45.7,
+    "lng": 9.3333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Albinea",
+    "lat": 44.6167,
+    "lng": 10.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Soresina",
+    "lat": 45.2865,
+    "lng": 9.857,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Porto Santo Stefano",
+    "lat": 42.4353,
+    "lng": 11.1175,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Ala",
+    "lat": 45.7607,
+    "lng": 11.0046,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Trentino-Alto Adige"
+  },
+  {
+    "city": "Uta",
+    "lat": 39.2883,
+    "lng": 8.9576,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Porcari",
+    "lat": 43.8415,
+    "lng": 10.6163,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "La Loggia",
+    "lat": 44.9577,
+    "lng": 7.6673,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Costa Volpino",
+    "lat": 45.8306,
+    "lng": 10.0992,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Gessate",
+    "lat": 45.55,
+    "lng": 9.4333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Luzzi",
+    "lat": 39.45,
+    "lng": 16.2833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Aragona",
+    "lat": 37.4074,
+    "lng": 13.6189,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Pizzo",
+    "lat": 38.7333,
+    "lng": 16.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Borgo a Buggiano",
+    "lat": 43.8798,
+    "lng": 10.7284,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Sant’Angelo in Lizzola",
+    "lat": 43.827,
+    "lng": 12.8025,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Mozzate",
+    "lat": 45.6806,
+    "lng": 8.9494,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Coccaglio",
+    "lat": 45.5633,
+    "lng": 9.9783,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Castagneto Carducci",
+    "lat": 43.1667,
+    "lng": 10.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Civitella in Val di Chiana",
+    "lat": 43.4053,
+    "lng": 11.7706,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Roccastrada",
+    "lat": 43.0097,
+    "lng": 11.1683,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Parabita",
+    "lat": 40.05,
+    "lng": 18.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Lari",
+    "lat": 43.5689,
+    "lng": 10.5933,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Folignano",
+    "lat": 42.821,
+    "lng": 13.6329,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Marche"
+  },
+  {
+    "city": "Càbras",
+    "lat": 39.9306,
+    "lng": 8.5303,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Montalto di Castro",
+    "lat": 42.3514,
+    "lng": 11.6078,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Cutrofiano",
+    "lat": 40.1333,
+    "lng": 18.2,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Ponte Buggianese",
+    "lat": 43.8408,
+    "lng": 10.7475,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Besozzo",
+    "lat": 45.85,
+    "lng": 8.6667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Roccapiemonte",
+    "lat": 40.7617,
+    "lng": 14.6933,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Flero",
+    "lat": 45.4835,
+    "lng": 10.1745,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Caprino Veronese",
+    "lat": 45.6,
+    "lng": 10.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Gonzaga",
+    "lat": 44.95,
+    "lng": 10.8167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Roverbella",
+    "lat": 45.2667,
+    "lng": 10.7667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Torre Boldone",
+    "lat": 45.7167,
+    "lng": 9.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Lequile",
+    "lat": 40.3,
+    "lng": 18.1333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Zanica",
+    "lat": 45.6394,
+    "lng": 9.6842,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Brandizzo",
+    "lat": 45.1766,
+    "lng": 7.838,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Piedmont"
+  },
+  {
+    "city": "Castellabate",
+    "lat": 40.2789,
+    "lng": 14.9528,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Triuggio",
+    "lat": 45.6667,
+    "lng": 9.2667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Altavilla Milicia",
+    "lat": 38.0422,
+    "lng": 13.5503,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "San Sebastiano al Vesuvio",
+    "lat": 40.8412,
+    "lng": 14.3708,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Serramazzoni",
+    "lat": 44.4167,
+    "lng": 10.8,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Bovalino Marina",
+    "lat": 38.15,
+    "lng": 16.1667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Vergiate",
+    "lat": 45.7167,
+    "lng": 8.7,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Sant’Agnello",
+    "lat": 40.6294,
+    "lng": 14.3996,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Campania"
+  },
+  {
+    "city": "Martano",
+    "lat": 40.2,
+    "lng": 18.3,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Puglia"
+  },
+  {
+    "city": "Trissino",
+    "lat": 45.5667,
+    "lng": 11.3667,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Veneto"
+  },
+  {
+    "city": "Soverato Marina",
+    "lat": 38.6833,
+    "lng": 16.55,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Petilia Policastro",
+    "lat": 39.1167,
+    "lng": 16.7833,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Aurisina",
+    "lat": 45.7504,
+    "lng": 13.6746,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Friuli Venezia Giulia"
+  },
+  {
+    "city": "Bientina",
+    "lat": 43.7072,
+    "lng": 10.6206,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Serramanna",
+    "lat": 39.4228,
+    "lng": 8.9217,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sardegna"
+  },
+  {
+    "city": "Monte Porzio Catone",
+    "lat": 41.8167,
+    "lng": 12.7167,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Trebisacce",
+    "lat": 39.8667,
+    "lng": 16.5333,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Calabria"
+  },
+  {
+    "city": "Castelnuovo di Porto",
+    "lat": 42.1278,
+    "lng": 12.5,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Castel Gandolfo",
+    "lat": 41.7469,
+    "lng": 12.6519,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lazio"
+  },
+  {
+    "city": "Vicopisano",
+    "lat": 43.6991,
+    "lng": 10.5831,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Brembate",
+    "lat": 45.6038,
+    "lng": 9.5555,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Troina",
+    "lat": 37.7833,
+    "lng": 14.6,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Sicilia"
+  },
+  {
+    "city": "Monte San Savino",
+    "lat": 43.3303,
+    "lng": 11.7308,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  },
+  {
+    "city": "Zogno",
+    "lat": 45.7939,
+    "lng": 9.6656,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Clusone",
+    "lat": 45.8833,
+    "lng": 9.95,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Lombardy"
+  },
+  {
+    "city": "Santa Margherita Ligure",
+    "lat": 44.3349,
+    "lng": 9.2101,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Liguria"
+  },
+  {
+    "city": "Campogalliano",
+    "lat": 44.6904,
+    "lng": 10.8389,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Emilia-Romagna"
+  },
+  {
+    "city": "Rignano sull’Arno",
+    "lat": 43.7237,
+    "lng": 11.4507,
+    "country": "Italy",
+    "iso2": "IT",
+    "name": "Tuscany"
+  }
+]

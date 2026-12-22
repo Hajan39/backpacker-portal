@@ -1,0 +1,378 @@
+[
+  {
+    "city": "Sanaa",
+    "lat": 15.3483,
+    "lng": 44.2064,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Amānat al ‘Āşimah"
+  },
+  {
+    "city": "Aden",
+    "lat": 12.8,
+    "lng": 45.0333,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "‘Adan"
+  },
+  {
+    "city": "Al Mukallā",
+    "lat": 14.5333,
+    "lng": 49.1333,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ḩaḑramawt"
+  },
+  {
+    "city": "Ta‘izz",
+    "lat": 13.5789,
+    "lng": 44.0219,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ta‘izz"
+  },
+  {
+    "city": "Al Ḩudaydah",
+    "lat": 14.8022,
+    "lng": 42.9511,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Ḩudaydah"
+  },
+  {
+    "city": "Ibb",
+    "lat": 13.9759,
+    "lng": 44.1709,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ibb"
+  },
+  {
+    "city": "Ibb",
+    "lat": 13.9667,
+    "lng": 44.1667,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ibb"
+  },
+  {
+    "city": "Dhamār",
+    "lat": 14.55,
+    "lng": 44.4017,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Dhamār"
+  },
+  {
+    "city": "Al Manşūrah",
+    "lat": 12.8531,
+    "lng": 44.9722,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "‘Adan"
+  },
+  {
+    "city": "Al Misrākh",
+    "lat": 13.47,
+    "lng": 44.0375,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ta‘izz"
+  },
+  {
+    "city": "Ash Shaykh ‘Uthmān",
+    "lat": 12.8864,
+    "lng": 45.0156,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "‘Adan"
+  },
+  {
+    "city": "Say’ūn",
+    "lat": 15.943,
+    "lng": 48.7873,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ḩaḑramawt"
+  },
+  {
+    "city": "Ash Shiḩr",
+    "lat": 14.7608,
+    "lng": 49.6069,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ḩaḑramawt"
+  },
+  {
+    "city": "Tarīm",
+    "lat": 16.05,
+    "lng": 49,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ḩaḑramawt"
+  },
+  {
+    "city": "Ḩajjah",
+    "lat": 15.695,
+    "lng": 43.5975,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ḩajjah"
+  },
+  {
+    "city": "At Tawāhī",
+    "lat": 12.7833,
+    "lng": 44.9833,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "‘Adan"
+  },
+  {
+    "city": "Şa‘dah",
+    "lat": 16.94,
+    "lng": 43.7592,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Şa‘dah"
+  },
+  {
+    "city": "Zabīd",
+    "lat": 14.2,
+    "lng": 43.3167,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Ḩudaydah"
+  },
+  {
+    "city": "Al Ma‘allā’",
+    "lat": 12.7897,
+    "lng": 45.0064,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "‘Adan"
+  },
+  {
+    "city": "Yarīm",
+    "lat": 14.2972,
+    "lng": 44.3803,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ibb"
+  },
+  {
+    "city": "Bājil",
+    "lat": 15.059,
+    "lng": 43.2873,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Ḩudaydah"
+  },
+  {
+    "city": "Radā‘",
+    "lat": 14.4151,
+    "lng": 44.8371,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Bayḑā’"
+  },
+  {
+    "city": "Bayt al Faqīh",
+    "lat": 14.5161,
+    "lng": 43.3244,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Ḩudaydah"
+  },
+  {
+    "city": "Al Qā‘idah",
+    "lat": 13.7555,
+    "lng": 44.132,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ibb"
+  },
+  {
+    "city": "Al Bayḑā’",
+    "lat": 13.979,
+    "lng": 45.574,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Bayḑā’"
+  },
+  {
+    "city": "Ataq",
+    "lat": 14.5364,
+    "lng": 46.8331,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Shabwah"
+  },
+  {
+    "city": "Laḩij",
+    "lat": 13.05,
+    "lng": 44.8833,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Laḩij"
+  },
+  {
+    "city": "Al Madad",
+    "lat": 13.7167,
+    "lng": 44.7333,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Aḑ Ḑāli‘"
+  },
+  {
+    "city": "Ja‘ār",
+    "lat": 13.2231,
+    "lng": 45.3056,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Abyan"
+  },
+  {
+    "city": "Ma‘bar",
+    "lat": 14.794,
+    "lng": 44.2935,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Dhamār"
+  },
+  {
+    "city": "Aḑ Ḑabyah",
+    "lat": 13.6967,
+    "lng": 44.7308,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Aḑ Ḑāli‘"
+  },
+  {
+    "city": "Aḑ Ḑāli‘",
+    "lat": 13.6957,
+    "lng": 44.7314,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Aḑ Ḑāli‘"
+  },
+  {
+    "city": "Zinjibār",
+    "lat": 13.1283,
+    "lng": 45.3803,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Abyan"
+  },
+  {
+    "city": "Khamir",
+    "lat": 15.9889,
+    "lng": 43.9589,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "‘Amrān"
+  },
+  {
+    "city": "Marib",
+    "lat": 15.4606,
+    "lng": 45.3261,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ma’rib"
+  },
+  {
+    "city": "Mocha",
+    "lat": 13.3203,
+    "lng": 43.25,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ta‘izz"
+  },
+  {
+    "city": "Ad Dīs",
+    "lat": 14.8833,
+    "lng": 49.8667,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ḩaḑramawt"
+  },
+  {
+    "city": "Al Maḩwīt",
+    "lat": 15.4694,
+    "lng": 43.5453,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Maḩwīt"
+  },
+  {
+    "city": "Az Zaydīyah",
+    "lat": 15.3292,
+    "lng": 43.0094,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Ḩudaydah"
+  },
+  {
+    "city": "Al Ḩazm",
+    "lat": 16.1642,
+    "lng": 44.7767,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Jawf"
+  },
+  {
+    "city": "Dammāj",
+    "lat": 16.8939,
+    "lng": 43.8022,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Şa‘dah"
+  },
+  {
+    "city": "Jiblah",
+    "lat": 13.9167,
+    "lng": 44.15,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Ibb"
+  },
+  {
+    "city": "Raydah",
+    "lat": 15.8233,
+    "lng": 44.0386,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "‘Amrān"
+  },
+  {
+    "city": "Al Ghayz̧ah",
+    "lat": 16.2106,
+    "lng": 52.1711,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Al Mahrah"
+  },
+  {
+    "city": "Ḩadībū",
+    "lat": 12.65,
+    "lng": 54.0167,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Arkhabīl Suquţrá"
+  },
+  {
+    "city": "‘Amrān",
+    "lat": 15.6594,
+    "lng": 43.9439,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "‘Amrān"
+  },
+  {
+    "city": "Al Jabīn",
+    "lat": 14.704,
+    "lng": 43.599,
+    "country": "Yemen",
+    "iso2": "YE",
+    "name": "Raymah"
+  }
+]

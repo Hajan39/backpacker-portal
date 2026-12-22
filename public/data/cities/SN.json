@@ -1,0 +1,466 @@
+[
+  {
+    "city": "Dakar",
+    "lat": 14.6726,
+    "lng": -17.432,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Dakar"
+  },
+  {
+    "city": "Pikine",
+    "lat": 14.744,
+    "lng": -17.4021,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Dakar"
+  },
+  {
+    "city": "Touba",
+    "lat": 14.8667,
+    "lng": -15.8833,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Diourbel"
+  },
+  {
+    "city": "Guédiawaye",
+    "lat": 14.7724,
+    "lng": -17.3884,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Dakar"
+  },
+  {
+    "city": "Rufisque",
+    "lat": 14.714,
+    "lng": -17.2723,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Dakar"
+  },
+  {
+    "city": "Mbour",
+    "lat": 14.4104,
+    "lng": -16.9649,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Kaolack",
+    "lat": 14.1389,
+    "lng": -16.0764,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kaolack"
+  },
+  {
+    "city": "Saint-Louis",
+    "lat": 16.0333,
+    "lng": -16.5,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Saint-Louis"
+  },
+  {
+    "city": "Thiès",
+    "lat": 14.7916,
+    "lng": -16.9249,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Diourbel",
+    "lat": 14.655,
+    "lng": -16.2314,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Diourbel"
+  },
+  {
+    "city": "Richard-Toll",
+    "lat": 16.4661,
+    "lng": -15.6933,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Saint-Louis"
+  },
+  {
+    "city": "Louga",
+    "lat": 15.6167,
+    "lng": -16.2167,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Louga"
+  },
+  {
+    "city": "Tambacounda",
+    "lat": 13.7689,
+    "lng": -13.6672,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Tambacounda"
+  },
+  {
+    "city": "Ziguinchor",
+    "lat": 12.5861,
+    "lng": -16.2707,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Ziguinchor"
+  },
+  {
+    "city": "Tivaouane",
+    "lat": 14.9543,
+    "lng": -16.8132,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Mbaké",
+    "lat": 14.7903,
+    "lng": -15.9078,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Diourbel"
+  },
+  {
+    "city": "Kolda",
+    "lat": 12.8958,
+    "lng": -14.9408,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kolda"
+  },
+  {
+    "city": "Malikounda",
+    "lat": 14.4724,
+    "lng": -16.9459,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Joal-Fadiout",
+    "lat": 14.1531,
+    "lng": -16.8316,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Paoskoto",
+    "lat": 13.7833,
+    "lng": -15.8167,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kaolack"
+  },
+  {
+    "city": "Kaffrine",
+    "lat": 14.1016,
+    "lng": -15.5467,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kaffrine"
+  },
+  {
+    "city": "Bargny",
+    "lat": 14.6944,
+    "lng": -17.2306,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Dakar"
+  },
+  {
+    "city": "Dara",
+    "lat": 15.3508,
+    "lng": -15.4783,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Louga"
+  },
+  {
+    "city": "Malème Hodar",
+    "lat": 14.0883,
+    "lng": -15.2944,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kaffrine"
+  },
+  {
+    "city": "Nguékhokh",
+    "lat": 14.5088,
+    "lng": -17.0027,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Sali",
+    "lat": 14.4425,
+    "lng": -17.0165,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Vélingara",
+    "lat": 13.15,
+    "lng": -14.1167,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kolda"
+  },
+  {
+    "city": "Mékhé",
+    "lat": 15.1135,
+    "lng": -16.6316,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Bignona",
+    "lat": 12.8096,
+    "lng": -16.2301,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Ziguinchor"
+  },
+  {
+    "city": "Salémata",
+    "lat": 12.6333,
+    "lng": -12.8167,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kédougou"
+  },
+  {
+    "city": "Kobilo",
+    "lat": 15.9251,
+    "lng": -13.5242,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Matam"
+  },
+  {
+    "city": "Kébémer",
+    "lat": 15.3667,
+    "lng": -16.4333,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Louga"
+  },
+  {
+    "city": "Sébikhotane",
+    "lat": 14.7428,
+    "lng": -17.1419,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Dakar"
+  },
+  {
+    "city": "Fatick",
+    "lat": 14.3167,
+    "lng": -16.4167,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Fatick"
+  },
+  {
+    "city": "Dagana",
+    "lat": 16.4833,
+    "lng": -15.6,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Saint-Louis"
+  },
+  {
+    "city": "Matam",
+    "lat": 15.6167,
+    "lng": -13.3333,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Matam"
+  },
+  {
+    "city": "Nioro du Rip",
+    "lat": 13.745,
+    "lng": -15.7746,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kaolack"
+  },
+  {
+    "city": "Guinguinéo",
+    "lat": 14.2667,
+    "lng": -15.95,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Fatick"
+  },
+  {
+    "city": "Khombole",
+    "lat": 14.7629,
+    "lng": -16.6909,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Linguère",
+    "lat": 15.3833,
+    "lng": -15.2167,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Louga"
+  },
+  {
+    "city": "Koungheul",
+    "lat": 13.9667,
+    "lng": -14.8053,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kaffrine"
+  },
+  {
+    "city": "Bakel",
+    "lat": 14.9042,
+    "lng": -12.4583,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Tambacounda"
+  },
+  {
+    "city": "Tiadiaye",
+    "lat": 14.4209,
+    "lng": -16.7061,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Sokone",
+    "lat": 13.878,
+    "lng": -16.37,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Fatick"
+  },
+  {
+    "city": "Goudomp",
+    "lat": 12.5778,
+    "lng": -15.8722,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Sédhiou"
+  },
+  {
+    "city": "Kanel",
+    "lat": 15.4833,
+    "lng": -13.1667,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Matam"
+  },
+  {
+    "city": "Mboro",
+    "lat": 15.1327,
+    "lng": -16.8768,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Ross-Bétio",
+    "lat": 16.2793,
+    "lng": -16.1398,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Saint-Louis"
+  },
+  {
+    "city": "Kédougou",
+    "lat": 12.5556,
+    "lng": -12.1807,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Kédougou"
+  },
+  {
+    "city": "Guéoul",
+    "lat": 15.4833,
+    "lng": -16.35,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Louga"
+  },
+  {
+    "city": "Diamniadio",
+    "lat": 14.7199,
+    "lng": -17.1842,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Dakar"
+  },
+  {
+    "city": "Thilogne",
+    "lat": 15.9659,
+    "lng": -13.5916,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Matam"
+  },
+  {
+    "city": "Kidira",
+    "lat": 14.4574,
+    "lng": -12.2106,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Tambacounda"
+  },
+  {
+    "city": "Diabougou",
+    "lat": 14.5431,
+    "lng": -12.2186,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Tambacounda"
+  },
+  {
+    "city": "Koumpentoum",
+    "lat": 13.9833,
+    "lng": -14.5667,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Tambacounda"
+  },
+  {
+    "city": "Ngaparou",
+    "lat": 14.4642,
+    "lng": -17.0562,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Thiès"
+  },
+  {
+    "city": "Tionk Essil",
+    "lat": 12.7856,
+    "lng": -16.5217,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Ziguinchor"
+  },
+  {
+    "city": "Sédhiou",
+    "lat": 12.7081,
+    "lng": -15.5569,
+    "country": "Senegal",
+    "iso2": "SN",
+    "name": "Sédhiou"
+  }
+]

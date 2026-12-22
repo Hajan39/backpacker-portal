@@ -1,0 +1,746 @@
+[
+  {
+    "city": "Dar es Salaam",
+    "lat": -6.8161,
+    "lng": 39.2803,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Dar es Salaam"
+  },
+  {
+    "city": "Mwanza",
+    "lat": -2.5167,
+    "lng": 32.9,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mwanza"
+  },
+  {
+    "city": "Ubungo",
+    "lat": -6.7889,
+    "lng": 39.2056,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Dar es Salaam"
+  },
+  {
+    "city": "Dodoma",
+    "lat": -6.1731,
+    "lng": 35.7419,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Dodoma"
+  },
+  {
+    "city": "Arusha",
+    "lat": -3.3667,
+    "lng": 36.6833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Arusha"
+  },
+  {
+    "city": "Mbeya",
+    "lat": -8.9,
+    "lng": 33.45,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mbeya"
+  },
+  {
+    "city": "Morogoro",
+    "lat": -6.8242,
+    "lng": 37.6633,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Morogoro"
+  },
+  {
+    "city": "Kahama",
+    "lat": -3.8375,
+    "lng": 32.6,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Shinyanga"
+  },
+  {
+    "city": "Tanga",
+    "lat": -5.0742,
+    "lng": 39.0992,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tanga"
+  },
+  {
+    "city": "Uvinza",
+    "lat": -5.1069,
+    "lng": 30.3839,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kigoma"
+  },
+  {
+    "city": "Geita",
+    "lat": -2.8714,
+    "lng": 32.2294,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Geita"
+  },
+  {
+    "city": "Tabora",
+    "lat": -5.0167,
+    "lng": 32.8,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tabora"
+  },
+  {
+    "city": "Sumbawanga",
+    "lat": -7.9667,
+    "lng": 31.6167,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Rukwa"
+  },
+  {
+    "city": "Songea",
+    "lat": -10.6833,
+    "lng": 35.65,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Ruvuma"
+  },
+  {
+    "city": "Kibaha",
+    "lat": -6.7667,
+    "lng": 38.9167,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Coast"
+  },
+  {
+    "city": "Bariadi",
+    "lat": -2.7919,
+    "lng": 33.9894,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Simiyu"
+  },
+  {
+    "city": "Kasulu",
+    "lat": -4.58,
+    "lng": 30.1,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kigoma"
+  },
+  {
+    "city": "Singida",
+    "lat": -4.8167,
+    "lng": 34.75,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Singida"
+  },
+  {
+    "city": "Kigoma",
+    "lat": -4.8833,
+    "lng": 29.6333,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kigoma"
+  },
+  {
+    "city": "Zanzibar",
+    "lat": -6.165,
+    "lng": 39.199,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Zanzibar Urban/West"
+  },
+  {
+    "city": "Ifakara",
+    "lat": -8.1,
+    "lng": 36.6833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Morogoro"
+  },
+  {
+    "city": "Mpanda",
+    "lat": -6.35,
+    "lng": 31.0667,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Katavi"
+  },
+  {
+    "city": "Iringa",
+    "lat": -7.77,
+    "lng": 35.69,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Iringa"
+  },
+  {
+    "city": "Moshi",
+    "lat": -3.3349,
+    "lng": 37.3404,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kilimanjaro"
+  },
+  {
+    "city": "Musoma",
+    "lat": -1.5,
+    "lng": 33.8,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mara"
+  },
+  {
+    "city": "Kisarawe",
+    "lat": -7.2622,
+    "lng": 38.7367,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Coast"
+  },
+  {
+    "city": "Bukoba",
+    "lat": -1.3333,
+    "lng": 31.8167,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kagera"
+  },
+  {
+    "city": "Mtwara",
+    "lat": -10.2736,
+    "lng": 40.1828,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mtwara"
+  },
+  {
+    "city": "Shinyanga",
+    "lat": -3.6619,
+    "lng": 33.4231,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Shinyanga"
+  },
+  {
+    "city": "Tarime",
+    "lat": -1.35,
+    "lng": 34.3833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mara"
+  },
+  {
+    "city": "Nzega",
+    "lat": -4.2169,
+    "lng": 33.1864,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tabora"
+  },
+  {
+    "city": "Handeni",
+    "lat": -5.4242,
+    "lng": 38.0194,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tanga"
+  },
+  {
+    "city": "Lindi",
+    "lat": -9.9969,
+    "lng": 39.7144,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Lindi"
+  },
+  {
+    "city": "Bagamoyo",
+    "lat": -6.4444,
+    "lng": 38.9028,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Coast"
+  },
+  {
+    "city": "Babati",
+    "lat": -4.2167,
+    "lng": 35.75,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Manyara"
+  },
+  {
+    "city": "Korogwe",
+    "lat": -5.1558,
+    "lng": 38.4503,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tanga"
+  },
+  {
+    "city": "Tukuyu",
+    "lat": -9.25,
+    "lng": 33.65,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mbeya"
+  },
+  {
+    "city": "Chake Chake",
+    "lat": -5.2395,
+    "lng": 39.77,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Pemba South"
+  },
+  {
+    "city": "Tunduru",
+    "lat": -11.0667,
+    "lng": 37.35,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Ruvuma"
+  },
+  {
+    "city": "Mbulu",
+    "lat": -3.85,
+    "lng": 35.55,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Manyara"
+  },
+  {
+    "city": "Kilosa",
+    "lat": -6.83,
+    "lng": 36.9875,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Morogoro"
+  },
+  {
+    "city": "Njombe",
+    "lat": -9.3333,
+    "lng": 34.7667,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Njombe"
+  },
+  {
+    "city": "Tunduma",
+    "lat": -9.3,
+    "lng": 32.7667,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mbeya"
+  },
+  {
+    "city": "Masasi",
+    "lat": -10.7296,
+    "lng": 38.7999,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mtwara"
+  },
+  {
+    "city": "Mugumu",
+    "lat": -1.8333,
+    "lng": 34.6667,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mara"
+  },
+  {
+    "city": "Magu",
+    "lat": -2.5833,
+    "lng": 33.4333,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mwanza"
+  },
+  {
+    "city": "Mlimba",
+    "lat": -8.7786,
+    "lng": 35.8111,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Morogoro"
+  },
+  {
+    "city": "Misungwi",
+    "lat": -2.85,
+    "lng": 33.0833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mwanza"
+  },
+  {
+    "city": "Same",
+    "lat": -4.0667,
+    "lng": 37.7833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kilimanjaro"
+  },
+  {
+    "city": "Lushoto",
+    "lat": -4.7928,
+    "lng": 38.2911,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tanga"
+  },
+  {
+    "city": "Geiro",
+    "lat": -6.1428,
+    "lng": 36.8694,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Morogoro"
+  },
+  {
+    "city": "Ngudu",
+    "lat": -2.9667,
+    "lng": 33.3333,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mwanza"
+  },
+  {
+    "city": "Kibiti",
+    "lat": -7.7296,
+    "lng": 38.95,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Coast"
+  },
+  {
+    "city": "Mpwapwa",
+    "lat": -6.35,
+    "lng": 36.4833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Dodoma"
+  },
+  {
+    "city": "Masanwa",
+    "lat": -3.1833,
+    "lng": 33.7833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Simiyu"
+  },
+  {
+    "city": "Chato",
+    "lat": -2.6378,
+    "lng": 31.7669,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Geita"
+  },
+  {
+    "city": "Sikonge",
+    "lat": -5.6333,
+    "lng": 32.7667,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tabora"
+  },
+  {
+    "city": "Wete",
+    "lat": -5.0567,
+    "lng": 39.7281,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Pemba North"
+  },
+  {
+    "city": "Manyoni",
+    "lat": -5.75,
+    "lng": 34.8333,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Singida"
+  },
+  {
+    "city": "Kabanga",
+    "lat": -2.9022,
+    "lng": 30.4986,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kigoma"
+  },
+  {
+    "city": "Kakonko",
+    "lat": -3.2796,
+    "lng": 30.96,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kigoma"
+  },
+  {
+    "city": "Biharamulo",
+    "lat": -2.6333,
+    "lng": 31.3167,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kagera"
+  },
+  {
+    "city": "Itigi",
+    "lat": -5.7,
+    "lng": 34.4833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Singida"
+  },
+  {
+    "city": "Kilindoni",
+    "lat": -7.9167,
+    "lng": 39.65,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Coast"
+  },
+  {
+    "city": "Mikumi",
+    "lat": -7.4072,
+    "lng": 36.9722,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Morogoro"
+  },
+  {
+    "city": "Muheza",
+    "lat": -5.1739,
+    "lng": 38.7875,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tanga"
+  },
+  {
+    "city": "Sirari",
+    "lat": -1.2244,
+    "lng": 34.4383,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mara"
+  },
+  {
+    "city": "Rubeho",
+    "lat": -6.2578,
+    "lng": 36.8653,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Morogoro"
+  },
+  {
+    "city": "Ngara",
+    "lat": -2.5122,
+    "lng": 30.6558,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kagera"
+  },
+  {
+    "city": "Karema",
+    "lat": -6.8205,
+    "lng": 30.4389,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Katavi"
+  },
+  {
+    "city": "Nyahanga",
+    "lat": -2.3829,
+    "lng": 33.55,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Simiyu"
+  },
+  {
+    "city": "Bububu",
+    "lat": -6.1,
+    "lng": 39.2167,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Zanzibar Urban/West"
+  },
+  {
+    "city": "Butiama",
+    "lat": -1.7667,
+    "lng": 33.9667,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mara"
+  },
+  {
+    "city": "Msata",
+    "lat": -6.3362,
+    "lng": 38.385,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Coast"
+  },
+  {
+    "city": "Mazinde",
+    "lat": -4.8073,
+    "lng": 38.2118,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Tanga"
+  },
+  {
+    "city": "Kashasha",
+    "lat": -1.7578,
+    "lng": 31.6158,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kagera"
+  },
+  {
+    "city": "Ngerengere",
+    "lat": -6.75,
+    "lng": 38.1167,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Morogoro"
+  },
+  {
+    "city": "Ihumwa",
+    "lat": -6.1667,
+    "lng": 35.8833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Dodoma"
+  },
+  {
+    "city": "Ngorongoro",
+    "lat": -3.2496,
+    "lng": 35.52,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Arusha"
+  },
+  {
+    "city": "Keza",
+    "lat": -2.754,
+    "lng": 30.682,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kagera"
+  },
+  {
+    "city": "Mwaya",
+    "lat": -9.4917,
+    "lng": 34.0333,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mbeya"
+  },
+  {
+    "city": "Msoga",
+    "lat": -6.5667,
+    "lng": 38.3,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Coast"
+  },
+  {
+    "city": "Mbamba Bay",
+    "lat": -11.2833,
+    "lng": 34.7717,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Ruvuma"
+  },
+  {
+    "city": "Kibaya",
+    "lat": -5.3014,
+    "lng": 36.5825,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Manyara"
+  },
+  {
+    "city": "Rudewa",
+    "lat": -10.1008,
+    "lng": 34.6836,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Njombe"
+  },
+  {
+    "city": "Nansio",
+    "lat": -2.1078,
+    "lng": 33.0864,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Mara"
+  },
+  {
+    "city": "Oldeani",
+    "lat": -3.3496,
+    "lng": 35.55,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Arusha"
+  },
+  {
+    "city": "Mkokotoni",
+    "lat": -5.88,
+    "lng": 39.2731,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Zanzibar North"
+  },
+  {
+    "city": "Kipili",
+    "lat": -7.4329,
+    "lng": 30.6,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Rukwa"
+  },
+  {
+    "city": "Kanyato",
+    "lat": -4.4565,
+    "lng": 30.2614,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Kigoma"
+  },
+  {
+    "city": "Mahonda",
+    "lat": -5.9897,
+    "lng": 39.2519,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Zanzibar North"
+  },
+  {
+    "city": "Vwawa",
+    "lat": -9.1081,
+    "lng": 32.9347,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Songwe"
+  },
+  {
+    "city": "Koani",
+    "lat": -6.1333,
+    "lng": 39.2833,
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "name": "Zanzibar Central/South"
+  }
+]

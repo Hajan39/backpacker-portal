@@ -17,9 +17,23 @@ export type Country = {
   flag: string;
 };
 
+// Cities are split into one static file per country (public/data/cities), so
+// picking a location downloads kilobytes instead of the whole world.
+const CITIES_PATH = `${import.meta.env.BASE_URL}data/cities`;
+const ISO2_REGEX = /^[A-Z]{2}$/;
+
 // Lazy loading cache
 let countriesCache: Record<string, Country> | null = null;
 let citiesCache: Record<string, City[]> | null = null;
+const citiesByCountryCache = new Map<string, Promise<City[]>>();
+
+async function fetchJson<T>(file: string): Promise<T> {
+  const response = await fetch(`${CITIES_PATH}/${file}.json`);
+  if (!response.ok) {
+    throw new Error(`Failed to load city data (${response.status})`);
+  }
+  return (await response.json()) as T;
+}
 
 // Lazy load countries
 export async function getCountries(): Promise<Record<string, Country>> {
@@ -33,22 +47,37 @@ export async function getCountries(): Promise<Record<string, Country>> {
   return countriesCache;
 }
 
-// Lazy load cities
+// Load every country's cities. This requests one file per country, so prefer
+// getCitiesByCountry wherever the country is known.
 export async function getCities(): Promise<Record<string, City[]>> {
   if (citiesCache) {
     return citiesCache;
   }
 
-  // Vite handles JSON imports automatically - use dynamic import for code splitting
-  const module = await import("./cities.json");
-  citiesCache = module.default as Record<string, City[]>;
+  const codes = await fetchJson<string[]>("index");
+  const entries = await Promise.all(
+    codes.map(async (code) => [code, await getCitiesByCountry(code)] as const)
+  );
+  citiesCache = Object.fromEntries(entries);
   return citiesCache;
 }
 
 // Get cities for a specific country (lazy loads only if needed)
-export async function getCitiesByCountry(iso2: string): Promise<City[]> {
-  const cities = await getCities();
-  return cities[iso2] || [];
+export function getCitiesByCountry(iso2: string): Promise<City[]> {
+  if (!ISO2_REGEX.test(iso2)) {
+    return Promise.resolve([]);
+  }
+
+  let request = citiesByCountryCache.get(iso2);
+  if (!request) {
+    request = fetchJson<City[]>(iso2).catch((error: unknown) => {
+      // Do not cache failures, so the next attempt can succeed.
+      citiesByCountryCache.delete(iso2);
+      throw error;
+    });
+    citiesByCountryCache.set(iso2, request);
+  }
+  return request;
 }
 
 // Get country by ISO2

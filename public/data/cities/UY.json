@@ -1,0 +1,442 @@
+[
+  {
+    "city": "Montevideo",
+    "lat": -34.9056,
+    "lng": -56.1842,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Montevideo"
+  },
+  {
+    "city": "Maldonado",
+    "lat": -34.9,
+    "lng": -54.95,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Maldonado"
+  },
+  {
+    "city": "Ciudad de la Costa",
+    "lat": -34.8167,
+    "lng": -55.95,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Salto",
+    "lat": -31.3833,
+    "lng": -57.95,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Salto"
+  },
+  {
+    "city": "Paysandú",
+    "lat": -32.3214,
+    "lng": -58.0756,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Paysandú"
+  },
+  {
+    "city": "Las Piedras",
+    "lat": -34.7167,
+    "lng": -56.2167,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Rivera",
+    "lat": -30.9025,
+    "lng": -55.5506,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Rivera"
+  },
+  {
+    "city": "Tacuarembó",
+    "lat": -31.7333,
+    "lng": -55.9833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Tacuarembó"
+  },
+  {
+    "city": "Melo",
+    "lat": -32.3667,
+    "lng": -54.1833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Cerro Largo"
+  },
+  {
+    "city": "Mercedes",
+    "lat": -33.25,
+    "lng": -58.0333,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Soriano"
+  },
+  {
+    "city": "Artigas",
+    "lat": -30.4667,
+    "lng": -56.4667,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Artigas"
+  },
+  {
+    "city": "Minas",
+    "lat": -34.3667,
+    "lng": -55.2333,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Lavalleja"
+  },
+  {
+    "city": "Ciudad del Plata",
+    "lat": -34.7667,
+    "lng": -56.3806,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "San José"
+  },
+  {
+    "city": "San José",
+    "lat": -34.3333,
+    "lng": -56.7167,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "San José"
+  },
+  {
+    "city": "Durazno",
+    "lat": -33.3667,
+    "lng": -56.5167,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Durazno"
+  },
+  {
+    "city": "Florida",
+    "lat": -34.1,
+    "lng": -56.2167,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Florida"
+  },
+  {
+    "city": "Barros Blancos",
+    "lat": -34.7542,
+    "lng": -56.0042,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "San Carlos",
+    "lat": -34.8,
+    "lng": -54.9167,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Maldonado"
+  },
+  {
+    "city": "Colonia del Sacramento",
+    "lat": -34.4714,
+    "lng": -57.8442,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Colonia"
+  },
+  {
+    "city": "Pando",
+    "lat": -34.7167,
+    "lng": -55.9583,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Treinta y Tres",
+    "lat": -33.2333,
+    "lng": -54.3833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Treinta y Tres"
+  },
+  {
+    "city": "Rocha",
+    "lat": -34.4833,
+    "lng": -54.35,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Rocha"
+  },
+  {
+    "city": "Fray Bentos",
+    "lat": -33.1333,
+    "lng": -58.3,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Trinidad",
+    "lat": -33.5333,
+    "lng": -56.8833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Flores"
+  },
+  {
+    "city": "El Pinar",
+    "lat": -34.7972,
+    "lng": -55.9097,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "La Paz",
+    "lat": -34.7617,
+    "lng": -56.2233,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Canelones",
+    "lat": -34.5167,
+    "lng": -56.2833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Carmelo",
+    "lat": -34,
+    "lng": -58.2833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Colonia"
+  },
+  {
+    "city": "Dolores",
+    "lat": -33.5333,
+    "lng": -58.2167,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Soriano"
+  },
+  {
+    "city": "Young",
+    "lat": -32.7,
+    "lng": -57.6333,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Río Negro"
+  },
+  {
+    "city": "Santa Lucía",
+    "lat": -34.4525,
+    "lng": -56.3964,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Progreso",
+    "lat": -34.665,
+    "lng": -56.2194,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Paso de Carrasco",
+    "lat": -34.8714,
+    "lng": -56.0272,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Río Branco",
+    "lat": -32.5972,
+    "lng": -53.3833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Cerro Largo"
+  },
+  {
+    "city": "Paso de los Toros",
+    "lat": -32.8112,
+    "lng": -56.5086,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Durazno"
+  },
+  {
+    "city": "Juan L. Lacaze",
+    "lat": -34.4311,
+    "lng": -57.4483,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Colonia"
+  },
+  {
+    "city": "Punta del Este",
+    "lat": -34.9667,
+    "lng": -54.95,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Maldonado"
+  },
+  {
+    "city": "Bella Unión",
+    "lat": -30.25,
+    "lng": -57.5833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Artigas"
+  },
+  {
+    "city": "Nueva Helvecia",
+    "lat": -34.2833,
+    "lng": -57.2,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Colonia"
+  },
+  {
+    "city": "Libertad",
+    "lat": -34.6333,
+    "lng": -56.6192,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "San José"
+  },
+  {
+    "city": "Rosario",
+    "lat": -34.3139,
+    "lng": -57.3525,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Colonia"
+  },
+  {
+    "city": "Nueva Palmira",
+    "lat": -33.8833,
+    "lng": -58.4167,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Colonia"
+  },
+  {
+    "city": "Chuy",
+    "lat": -33.6964,
+    "lng": -53.46,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Rocha"
+  },
+  {
+    "city": "Colonia Nicolich",
+    "lat": -34.8167,
+    "lng": -56.0167,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Piriápolis",
+    "lat": -34.9,
+    "lng": -55.2833,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Maldonado"
+  },
+  {
+    "city": "Salinas",
+    "lat": -34.7833,
+    "lng": -55.8333,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Canelones"
+  },
+  {
+    "city": "Nuevo Paysandú",
+    "lat": -32.2667,
+    "lng": -58.0667,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Paysandú"
+  },
+  {
+    "city": "Lascano",
+    "lat": -33.6739,
+    "lng": -54.2075,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Rocha"
+  },
+  {
+    "city": "Castillos",
+    "lat": -34.1989,
+    "lng": -53.8575,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Rocha"
+  },
+  {
+    "city": "Tranqueras",
+    "lat": -31.1833,
+    "lng": -55.7667,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Rivera"
+  },
+  {
+    "city": "Vergara",
+    "lat": -32.95,
+    "lng": -53.9333,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Treinta y Tres"
+  },
+  {
+    "city": "La Paloma",
+    "lat": -34.65,
+    "lng": -54.1667,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Rocha"
+  },
+  {
+    "city": "Baltasar Brum",
+    "lat": -30.7167,
+    "lng": -57.3333,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Artigas"
+  },
+  {
+    "city": "Aiguá",
+    "lat": -34.2,
+    "lng": -54.75,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Maldonado"
+  },
+  {
+    "city": "José Batlle y Ordóñez",
+    "lat": -33.4667,
+    "lng": -55.15,
+    "country": "Uruguay",
+    "iso2": "UY",
+    "name": "Lavalleja"
+  }
+]

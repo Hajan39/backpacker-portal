@@ -1,0 +1,186 @@
+[
+  {
+    "city": "Hong Kong",
+    "lat": 22.3,
+    "lng": 114.2,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Kowloon",
+    "lat": 22.3167,
+    "lng": 114.1833,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Sha Tin",
+    "lat": 22.3802,
+    "lng": 114.1898,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Kowloon City",
+    "lat": 22.3282,
+    "lng": 114.1916,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Sham Shui Po",
+    "lat": 22.3307,
+    "lng": 114.1622,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Tin Shui Wai",
+    "lat": 22.46,
+    "lng": 114.002,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Central District",
+    "lat": 22.2867,
+    "lng": 114.155,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Tsing Yi Town",
+    "lat": 22.3456,
+    "lng": 114.1,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Lam Tin",
+    "lat": 22.3094,
+    "lng": 114.2361,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "San Tung Chung Hang",
+    "lat": 22.2869,
+    "lng": 113.9436,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Kennedy Town",
+    "lat": 22.28,
+    "lng": 114.125,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Kwai Chung",
+    "lat": 22.3674,
+    "lng": 114.1273,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Pak Tin Pa",
+    "lat": 22.3364,
+    "lng": 114.1667,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Cheung Chau",
+    "lat": 22.2106,
+    "lng": 114.0289,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Choi Hung",
+    "lat": 22.335,
+    "lng": 114.2067,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Shek Tong Tsui",
+    "lat": 22.2871,
+    "lng": 114.1357,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Wang Tau Hom",
+    "lat": 22.3408,
+    "lng": 114.1871,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Shek Wai Kok",
+    "lat": 22.3753,
+    "lng": 114.1237,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Tung Tau Tsuen",
+    "lat": 22.3334,
+    "lng": 114.1924,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Sha Kok Mei",
+    "lat": 22.3784,
+    "lng": 114.1941,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Sai Wan Ho",
+    "lat": 22.2877,
+    "lng": 114.1365,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Sai Kung Tuk",
+    "lat": 22.3814,
+    "lng": 114.2733,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  },
+  {
+    "city": "Wan Tau Tong",
+    "lat": 22.4423,
+    "lng": 114.167,
+    "country": "Hong Kong",
+    "iso2": "HK",
+    "name": ""
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "city": "Pyongyang",
+    "lat": 39.0167,
+    "lng": 125.7475,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngyang"
+  },
+  {
+    "city": "Hamhŭng",
+    "lat": 39.9167,
+    "lng": 127.5333,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hamnam"
+  },
+  {
+    "city": "Nampo",
+    "lat": 38.7356,
+    "lng": 125.4089,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Namp’o"
+  },
+  {
+    "city": "Ch’ŏngjin",
+    "lat": 41.7833,
+    "lng": 129.7667,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hambuk"
+  },
+  {
+    "city": "Sunch’ŏn",
+    "lat": 39.4167,
+    "lng": 125.9333,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngnam"
+  },
+  {
+    "city": "Wŏnsan",
+    "lat": 39.1475,
+    "lng": 127.4461,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Kangwŏn"
+  },
+  {
+    "city": "Sinŭiju",
+    "lat": 40.1,
+    "lng": 124.4,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngbuk"
+  },
+  {
+    "city": "Tanch’ŏn",
+    "lat": 40.458,
+    "lng": 128.911,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hamnam"
+  },
+  {
+    "city": "Kaech’ŏn",
+    "lat": 39.6986,
+    "lng": 125.9061,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngnam"
+  },
+  {
+    "city": "Sariwŏn",
+    "lat": 38.5064,
+    "lng": 125.7597,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hwangbuk"
+  },
+  {
+    "city": "Kanggye",
+    "lat": 40.9667,
+    "lng": 126.6,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Chagang"
+  },
+  {
+    "city": "Haeju",
+    "lat": 38.0333,
+    "lng": 125.7167,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hwangnam"
+  },
+  {
+    "city": "Anju",
+    "lat": 39.62,
+    "lng": 125.66,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngnam"
+  },
+  {
+    "city": "P’yŏngsŏng-si",
+    "lat": 39.2605,
+    "lng": 125.8618,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngnam"
+  },
+  {
+    "city": "Rajin",
+    "lat": 42.3444,
+    "lng": 130.3844,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Rasŏn"
+  },
+  {
+    "city": "Kusŏng",
+    "lat": 39.9667,
+    "lng": 125.1667,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngbuk"
+  },
+  {
+    "city": "Hyesan",
+    "lat": 41.4,
+    "lng": 128.1833,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Ryanggang"
+  },
+  {
+    "city": "Kaesŏng",
+    "lat": 37.9667,
+    "lng": 126.55,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Kaesŏng"
+  },
+  {
+    "city": "Chŏngju",
+    "lat": 39.65,
+    "lng": 125.3333,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngbuk"
+  },
+  {
+    "city": "Hŭich’ŏn",
+    "lat": 40.1707,
+    "lng": 126.2761,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Chagang"
+  },
+  {
+    "city": "Hoeryŏng",
+    "lat": 42.4333,
+    "lng": 129.75,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hambuk"
+  },
+  {
+    "city": "Sinpo",
+    "lat": 40.0347,
+    "lng": 128.1856,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hamnam"
+  },
+  {
+    "city": "Songnim",
+    "lat": 38.7542,
+    "lng": 125.645,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hwangbuk"
+  },
+  {
+    "city": "Munch’ŏn",
+    "lat": 39.259,
+    "lng": 127.356,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Kangwŏn"
+  },
+  {
+    "city": "Manpo",
+    "lat": 41.157,
+    "lng": 126.29,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Chagang"
+  },
+  {
+    "city": "Namsan",
+    "lat": 42.2275,
+    "lng": 129.2541,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hambuk"
+  },
+  {
+    "city": "Ongjang",
+    "lat": 37.9371,
+    "lng": 125.3571,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hwangnam"
+  },
+  {
+    "city": "Changyŏn",
+    "lat": 38.2517,
+    "lng": 125.1021,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Hwangnam"
+  },
+  {
+    "city": "Sejiyŏn",
+    "lat": 41.8,
+    "lng": 128.3167,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Ryanggang"
+  },
+  {
+    "city": "Ch’osan-ŭp",
+    "lat": 40.8255,
+    "lng": 125.8008,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Chagang"
+  },
+  {
+    "city": "P’ungsan",
+    "lat": 40.8175,
+    "lng": 128.1553,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Ryanggang"
+  },
+  {
+    "city": "Taedong",
+    "lat": 40.6171,
+    "lng": 125.4501,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngbuk"
+  },
+  {
+    "city": "Munha-dong",
+    "lat": 39.3813,
+    "lng": 127.2517,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "Kangwŏn"
+  },
+  {
+    "city": "Sil-li",
+    "lat": 39.488,
+    "lng": 125.464,
+    "country": "Korea, North",
+    "iso2": "KP",
+    "name": "P’yŏngnam"
+  }
+]

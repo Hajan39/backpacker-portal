@@ -1,0 +1,50 @@
+[
+  {
+    "city": "Djibouti",
+    "lat": 11.5944,
+    "lng": 43.1481,
+    "country": "Djibouti",
+    "iso2": "DJ",
+    "name": "Djibouti"
+  },
+  {
+    "city": "Ali Sabieh",
+    "lat": 11.15,
+    "lng": 42.7167,
+    "country": "Djibouti",
+    "iso2": "DJ",
+    "name": "Ali Sabieh"
+  },
+  {
+    "city": "Dikhil",
+    "lat": 11.1167,
+    "lng": 42.3667,
+    "country": "Djibouti",
+    "iso2": "DJ",
+    "name": "Dikhil"
+  },
+  {
+    "city": "Obock",
+    "lat": 11.9667,
+    "lng": 43.2833,
+    "country": "Djibouti",
+    "iso2": "DJ",
+    "name": "Obock"
+  },
+  {
+    "city": "Tadjourah",
+    "lat": 11.7833,
+    "lng": 42.8833,
+    "country": "Djibouti",
+    "iso2": "DJ",
+    "name": "Tadjourah"
+  },
+  {
+    "city": "Arta",
+    "lat": 11.5236,
+    "lng": 42.8472,
+    "country": "Djibouti",
+    "iso2": "DJ",
+    "name": "Arta"
+  }
+]

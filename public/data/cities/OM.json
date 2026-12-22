@@ -1,0 +1,242 @@
+[
+  {
+    "city": "Masqaţ",
+    "lat": 23.614,
+    "lng": 58.5911,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Masqaţ"
+  },
+  {
+    "city": "Muscat",
+    "lat": 23.6139,
+    "lng": 58.5922,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Masqaţ"
+  },
+  {
+    "city": "Bawshar",
+    "lat": 23.5777,
+    "lng": 58.3998,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Masqaţ"
+  },
+  {
+    "city": "Şalālah",
+    "lat": 17.0197,
+    "lng": 54.0897,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Z̧ufār"
+  },
+  {
+    "city": "Maţraḩ",
+    "lat": 23.6167,
+    "lng": 58.5667,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Masqaţ"
+  },
+  {
+    "city": "As Suwayq",
+    "lat": 23.8494,
+    "lng": 57.4386,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Shamāl al Bāţinah"
+  },
+  {
+    "city": "Ar Rustāq",
+    "lat": 23.3908,
+    "lng": 57.4244,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Janūb al Bāţinah"
+  },
+  {
+    "city": "Al Muḑaybī",
+    "lat": 22.5703,
+    "lng": 58.1211,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Shamāl ash Sharqīyah"
+  },
+  {
+    "city": "Bahlā’",
+    "lat": 22.9789,
+    "lng": 57.3047,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Ad Dākhilīyah"
+  },
+  {
+    "city": "Nizwá",
+    "lat": 22.9333,
+    "lng": 57.5333,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Ad Dākhilīyah"
+  },
+  {
+    "city": "Samā’il",
+    "lat": 23.2984,
+    "lng": 57.9531,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Ad Dākhilīyah"
+  },
+  {
+    "city": "Al ‘Āmirāt",
+    "lat": 23.5224,
+    "lng": 58.4987,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Masqaţ"
+  },
+  {
+    "city": "Al Buraymī",
+    "lat": 24.2558,
+    "lng": 55.8025,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Al Buraymī"
+  },
+  {
+    "city": "Qurayyāt",
+    "lat": 23.2652,
+    "lng": 58.9034,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Masqaţ"
+  },
+  {
+    "city": "Al Madrah Samā’il",
+    "lat": 23.3103,
+    "lng": 57.9455,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Ad Dākhilīyah"
+  },
+  {
+    "city": "Shināş",
+    "lat": 24.7426,
+    "lng": 56.467,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Shamāl al Bāţinah"
+  },
+  {
+    "city": "Izkī",
+    "lat": 22.9339,
+    "lng": 57.775,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Ad Dākhilīyah"
+  },
+  {
+    "city": "Ibrā’",
+    "lat": 22.6906,
+    "lng": 58.5334,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Shamāl ash Sharqīyah"
+  },
+  {
+    "city": "Nakhal",
+    "lat": 23.3985,
+    "lng": 57.8218,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Janūb al Bāţinah"
+  },
+  {
+    "city": "Ḑank",
+    "lat": 23.5505,
+    "lng": 56.2573,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Az̧ Z̧āhirah"
+  },
+  {
+    "city": "Ţāqah",
+    "lat": 17.0483,
+    "lng": 54.3906,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Z̧ufār"
+  },
+  {
+    "city": "Khaşab",
+    "lat": 26.1833,
+    "lng": 56.25,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Musandam"
+  },
+  {
+    "city": "Fanjā’",
+    "lat": 23.4579,
+    "lng": 58.0986,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Ad Dākhilīyah"
+  },
+  {
+    "city": "Al Mazyūnah",
+    "lat": 17.8486,
+    "lng": 52.62,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Z̧ufār"
+  },
+  {
+    "city": "Mirbāţ",
+    "lat": 16.9924,
+    "lng": 54.6918,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Z̧ufār"
+  },
+  {
+    "city": "Şūr",
+    "lat": 22.5667,
+    "lng": 59.5289,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Janūb ash Sharqīyah"
+  },
+  {
+    "city": "Haymā’",
+    "lat": 19.9333,
+    "lng": 56.3167,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Al Wusţá"
+  },
+  {
+    "city": "Şuḩār",
+    "lat": 24.342,
+    "lng": 56.7299,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Shamāl al Bāţinah"
+  },
+  {
+    "city": "‘Ibrī",
+    "lat": 23.2325,
+    "lng": 56.4973,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Az̧ Z̧āhirah"
+  },
+  {
+    "city": "Aş Şuwayḩirah as Sāḩil",
+    "lat": 24.362,
+    "lng": 56.7344,
+    "country": "Oman",
+    "iso2": "OM",
+    "name": "Shamāl al Bāţinah"
+  }
+]

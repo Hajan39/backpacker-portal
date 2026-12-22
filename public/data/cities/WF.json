@@ -1,0 +1,18 @@
+[
+  {
+    "city": "Mata-Utu",
+    "lat": -13.2825,
+    "lng": -176.1736,
+    "country": "Wallis and Futuna",
+    "iso2": "WF",
+    "name": "Uvea"
+  },
+  {
+    "city": "Leava",
+    "lat": -14.2933,
+    "lng": -178.1583,
+    "country": "Wallis and Futuna",
+    "iso2": "WF",
+    "name": "Sigave"
+  }
+]

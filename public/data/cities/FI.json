@@ -1,0 +1,1058 @@
+[
+  {
+    "city": "Helsinki",
+    "lat": 60.1708,
+    "lng": 24.9375,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Tampere",
+    "lat": 61.4981,
+    "lng": 23.76,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Espoo",
+    "lat": 60.2056,
+    "lng": 24.6556,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Vantaa",
+    "lat": 60.2944,
+    "lng": 25.0403,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Oulu",
+    "lat": 65.0142,
+    "lng": 25.4719,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Turku",
+    "lat": 60.4517,
+    "lng": 22.2669,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Jyväskylä",
+    "lat": 62.2417,
+    "lng": 25.7417,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Suomi"
+  },
+  {
+    "city": "Kuopio",
+    "lat": 62.8925,
+    "lng": 27.6783,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Savo"
+  },
+  {
+    "city": "Lahti",
+    "lat": 60.9833,
+    "lng": 25.65,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Päijät-Häme"
+  },
+  {
+    "city": "Pori",
+    "lat": 61.4833,
+    "lng": 21.8,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Satakunta"
+  },
+  {
+    "city": "Kouvola",
+    "lat": 60.8681,
+    "lng": 26.7042,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kymenlaakso"
+  },
+  {
+    "city": "Joensuu",
+    "lat": 62.6,
+    "lng": 29.75,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Karjala"
+  },
+  {
+    "city": "Lappeenranta",
+    "lat": 61.0667,
+    "lng": 28.1833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Karjala"
+  },
+  {
+    "city": "Vaasa",
+    "lat": 63.1,
+    "lng": 21.6167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjanmaa"
+  },
+  {
+    "city": "Hämeenlinna",
+    "lat": 60.9944,
+    "lng": 24.4667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kanta-Häme"
+  },
+  {
+    "city": "Seinäjoki",
+    "lat": 62.7917,
+    "lng": 22.8417,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Rovaniemi",
+    "lat": 66.5,
+    "lng": 25.7333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Lappi"
+  },
+  {
+    "city": "Mikkeli",
+    "lat": 61.689,
+    "lng": 27.272,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Savo"
+  },
+  {
+    "city": "Porvoo",
+    "lat": 60.3944,
+    "lng": 25.6639,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Salo",
+    "lat": 60.3861,
+    "lng": 23.125,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Kotka",
+    "lat": 60.4667,
+    "lng": 26.9417,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kymenlaakso"
+  },
+  {
+    "city": "Kokkola",
+    "lat": 63.8367,
+    "lng": 23.1333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Pohjanmaa"
+  },
+  {
+    "city": "Hyvinkää",
+    "lat": 60.6333,
+    "lng": 24.85,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Järvenpää",
+    "lat": 60.475,
+    "lng": 25.0917,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Lohja",
+    "lat": 60.25,
+    "lng": 24.0667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Nurmijärvi",
+    "lat": 60.4667,
+    "lng": 24.8083,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Tuusula",
+    "lat": 60.4333,
+    "lng": 25.05,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Kirkkonummi",
+    "lat": 60.1167,
+    "lng": 24.4333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Rauma",
+    "lat": 61.1333,
+    "lng": 21.5,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Satakunta"
+  },
+  {
+    "city": "Kerava",
+    "lat": 60.4,
+    "lng": 25.1,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Kajaani",
+    "lat": 64.2311,
+    "lng": 27.7194,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kainuu"
+  },
+  {
+    "city": "Kaarina",
+    "lat": 60.4,
+    "lng": 22.3667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Nokia",
+    "lat": 61.4767,
+    "lng": 23.5053,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Ylöjärvi",
+    "lat": 61.55,
+    "lng": 23.5833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Kangasala",
+    "lat": 61.4667,
+    "lng": 24.0667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Jyväskylän Maalaiskunta",
+    "lat": 62.2889,
+    "lng": 25.7417,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Suomi"
+  },
+  {
+    "city": "Savonlinna",
+    "lat": 61.8681,
+    "lng": 28.8861,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Savo"
+  },
+  {
+    "city": "Vihti",
+    "lat": 60.4167,
+    "lng": 24.3167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Riihimäki",
+    "lat": 60.7333,
+    "lng": 24.7667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kanta-Häme"
+  },
+  {
+    "city": "Raseborg",
+    "lat": 59.975,
+    "lng": 23.4333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Raisio",
+    "lat": 60.4858,
+    "lng": 22.1692,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Imatra",
+    "lat": 61.1833,
+    "lng": 28.7667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Karjala"
+  },
+  {
+    "city": "Lempäälä",
+    "lat": 61.3167,
+    "lng": 23.75,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Raahe",
+    "lat": 64.6833,
+    "lng": 24.4667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Sastamala",
+    "lat": 61.3417,
+    "lng": 22.9083,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Hollola",
+    "lat": 60.9867,
+    "lng": 25.5167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Päijät-Häme"
+  },
+  {
+    "city": "Sipoo",
+    "lat": 60.375,
+    "lng": 25.2667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Siilinjärvi",
+    "lat": 63.075,
+    "lng": 27.66,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Savo"
+  },
+  {
+    "city": "Klaukkala",
+    "lat": 60.382,
+    "lng": 24.7492,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Tornio",
+    "lat": 65.85,
+    "lng": 24.15,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Lappi"
+  },
+  {
+    "city": "Mäntsälä",
+    "lat": 60.6361,
+    "lng": 25.3194,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Pirkkala",
+    "lat": 61.4667,
+    "lng": 23.65,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Valkeakoski",
+    "lat": 61.2667,
+    "lng": 24.0333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Lieto",
+    "lat": 60.505,
+    "lng": 22.4583,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Iisalmi",
+    "lat": 63.5567,
+    "lng": 27.1883,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Savo"
+  },
+  {
+    "city": "Naantali",
+    "lat": 60.4667,
+    "lng": 22.0333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Kuusankoski",
+    "lat": 60.9083,
+    "lng": 26.6236,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kymenlaakso"
+  },
+  {
+    "city": "Korsholm",
+    "lat": 63.1125,
+    "lng": 21.6778,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjanmaa"
+  },
+  {
+    "city": "Kurikka",
+    "lat": 62.6167,
+    "lng": 22.4,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Varkaus",
+    "lat": 62.3167,
+    "lng": 27.8917,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Savo"
+  },
+  {
+    "city": "Hamina",
+    "lat": 60.5667,
+    "lng": 27.2,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kymenlaakso"
+  },
+  {
+    "city": "Kempele",
+    "lat": 64.9125,
+    "lng": 25.5083,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Jakobstad",
+    "lat": 63.6667,
+    "lng": 22.7,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjanmaa"
+  },
+  {
+    "city": "Kemi",
+    "lat": 65.7361,
+    "lng": 24.5636,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Lappi"
+  },
+  {
+    "city": "Jämsä",
+    "lat": 61.8667,
+    "lng": 25.1833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Suomi"
+  },
+  {
+    "city": "Haukipudas",
+    "lat": 65.1833,
+    "lng": 25.35,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Laukaa",
+    "lat": 62.4167,
+    "lng": 25.95,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Suomi"
+  },
+  {
+    "city": "Äänekoski",
+    "lat": 62.6,
+    "lng": 25.725,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Suomi"
+  },
+  {
+    "city": "Heinola",
+    "lat": 61.2,
+    "lng": 26.0333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Päijät-Häme"
+  },
+  {
+    "city": "Pieksämäki",
+    "lat": 62.3003,
+    "lng": 27.1642,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Savo"
+  },
+  {
+    "city": "Vammala",
+    "lat": 61.3417,
+    "lng": 22.9083,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Forssa",
+    "lat": 60.8167,
+    "lng": 23.625,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kanta-Häme"
+  },
+  {
+    "city": "Pielisjärvi",
+    "lat": 63.3,
+    "lng": 30.05,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Karjala"
+  },
+  {
+    "city": "Janakkala",
+    "lat": 60.9167,
+    "lng": 24.65,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kanta-Häme"
+  },
+  {
+    "city": "Orimattila",
+    "lat": 60.8042,
+    "lng": 25.7333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Päijät-Häme"
+  },
+  {
+    "city": "Loimaa",
+    "lat": 60.85,
+    "lng": 23.0583,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Ylivieska",
+    "lat": 64.075,
+    "lng": 24.5333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Sippola",
+    "lat": 60.7392,
+    "lng": 27.0003,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kymenlaakso"
+  },
+  {
+    "city": "Kauhava",
+    "lat": 63.1,
+    "lng": 23.0667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Kontiolahti",
+    "lat": 62.7667,
+    "lng": 29.85,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Karjala"
+  },
+  {
+    "city": "Kuusamo",
+    "lat": 65.9667,
+    "lng": 29.1833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Uusikaupunki",
+    "lat": 60.8,
+    "lng": 21.4167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Nastola",
+    "lat": 60.95,
+    "lng": 25.9333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Päijät-Häme"
+  },
+  {
+    "city": "Loviisa",
+    "lat": 60.4583,
+    "lng": 26.2333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Lapua",
+    "lat": 62.97,
+    "lng": 23.0083,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Kiiminki",
+    "lat": 65.1333,
+    "lng": 25.775,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Kauhajoki",
+    "lat": 62.4319,
+    "lng": 22.1794,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Ulvila",
+    "lat": 61.4325,
+    "lng": 21.8825,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Satakunta"
+  },
+  {
+    "city": "Kankaanpää",
+    "lat": 61.8,
+    "lng": 22.4,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Satakunta"
+  },
+  {
+    "city": "Kalajoki",
+    "lat": 64.2667,
+    "lng": 23.95,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Ilmajoki",
+    "lat": 62.7333,
+    "lng": 22.5833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Pargas",
+    "lat": 60.3,
+    "lng": 22.3,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Mikkelin Maalaiskunta",
+    "lat": 61.6776,
+    "lng": 27.2021,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Savo"
+  },
+  {
+    "city": "Liperi",
+    "lat": 62.5333,
+    "lng": 29.3833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Karjala"
+  },
+  {
+    "city": "Vehkalahti",
+    "lat": 60.5756,
+    "lng": 27.1439,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kymenlaakso"
+  },
+  {
+    "city": "Mariehamn",
+    "lat": 60.1,
+    "lng": 19.9333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Åland"
+  },
+  {
+    "city": "Sääminki",
+    "lat": 61.8675,
+    "lng": 28.8786,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Savo"
+  },
+  {
+    "city": "Paimio",
+    "lat": 60.45,
+    "lng": 22.7,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Pedersöre",
+    "lat": 63.6642,
+    "lng": 22.7006,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjanmaa"
+  },
+  {
+    "city": "Valkeala",
+    "lat": 60.9389,
+    "lng": 26.7972,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kymenlaakso"
+  },
+  {
+    "city": "Eura",
+    "lat": 61.1333,
+    "lng": 22.1333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Satakunta"
+  },
+  {
+    "city": "Alavus",
+    "lat": 62.5917,
+    "lng": 23.6167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Nurmo",
+    "lat": 62.8278,
+    "lng": 22.9083,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Kivistö",
+    "lat": 60.3236,
+    "lng": 24.8453,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Joutseno",
+    "lat": 61.123,
+    "lng": 28.5015,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Karjala"
+  },
+  {
+    "city": "Muurame",
+    "lat": 62.1333,
+    "lng": 25.675,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Suomi"
+  },
+  {
+    "city": "Nivala",
+    "lat": 63.925,
+    "lng": 24.975,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Hämeenkyrö",
+    "lat": 61.6333,
+    "lng": 23.2,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Sotkamo",
+    "lat": 64.1333,
+    "lng": 28.3833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Kainuu"
+  },
+  {
+    "city": "Kauniainen",
+    "lat": 60.2167,
+    "lng": 24.7333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Liminka",
+    "lat": 64.8083,
+    "lng": 25.4167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Lieksa",
+    "lat": 63.3167,
+    "lng": 30.0167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Karjala"
+  },
+  {
+    "city": "Oulunsalo",
+    "lat": 64.9333,
+    "lng": 25.4167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Ii",
+    "lat": 65.3167,
+    "lng": 25.3667,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Kitee",
+    "lat": 62.1,
+    "lng": 30.1333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Karjala"
+  },
+  {
+    "city": "Huittinen",
+    "lat": 61.175,
+    "lng": 22.7,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Satakunta"
+  },
+  {
+    "city": "Närpes",
+    "lat": 62.4667,
+    "lng": 21.3333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjanmaa"
+  },
+  {
+    "city": "Masku",
+    "lat": 60.5667,
+    "lng": 22.1,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Keuruu",
+    "lat": 62.2583,
+    "lng": 24.7083,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Suomi"
+  },
+  {
+    "city": "Karis",
+    "lat": 60.0708,
+    "lng": 23.6625,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Eurajoki",
+    "lat": 61.2,
+    "lng": 21.7333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Satakunta"
+  },
+  {
+    "city": "Nurmes",
+    "lat": 63.545,
+    "lng": 29.1333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Karjala"
+  },
+  {
+    "city": "Alajärvi",
+    "lat": 63,
+    "lng": 23.8167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Etelä-Pohjanmaa"
+  },
+  {
+    "city": "Leppävirta",
+    "lat": 62.5,
+    "lng": 27.7833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Savo"
+  },
+  {
+    "city": "Lapinlahti",
+    "lat": 63.3667,
+    "lng": 27.3833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Savo"
+  },
+  {
+    "city": "Halikko",
+    "lat": 60.3972,
+    "lng": 23.0778,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Varsinais-Suomi"
+  },
+  {
+    "city": "Saarijärvi",
+    "lat": 62.705,
+    "lng": 25.2583,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Keski-Suomi"
+  },
+  {
+    "city": "Orivesi",
+    "lat": 61.675,
+    "lng": 24.3583,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pirkanmaa"
+  },
+  {
+    "city": "Muhos",
+    "lat": 64.8,
+    "lng": 26,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Pohjois-Pohjanmaa"
+  },
+  {
+    "city": "Karkkila",
+    "lat": 60.5333,
+    "lng": 24.2167,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Uusimaa"
+  },
+  {
+    "city": "Sodankylä",
+    "lat": 67.4167,
+    "lng": 26.5833,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Lappi"
+  },
+  {
+    "city": "Kemijärvi",
+    "lat": 66.7167,
+    "lng": 27.4333,
+    "country": "Finland",
+    "iso2": "FI",
+    "name": "Lappi"
+  }
+]

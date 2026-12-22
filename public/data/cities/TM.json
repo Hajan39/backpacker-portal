@@ -1,0 +1,250 @@
+[
+  {
+    "city": "Ashgabat",
+    "lat": 37.9375,
+    "lng": 58.38,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Aşgabat"
+  },
+  {
+    "city": "Türkmenabat",
+    "lat": 39.0833,
+    "lng": 63.5667,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Lebap"
+  },
+  {
+    "city": "Daşoguz",
+    "lat": 41.8333,
+    "lng": 59.9667,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Daşoguz"
+  },
+  {
+    "city": "Balkanabat",
+    "lat": 39.5167,
+    "lng": 54.3667,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Balkan"
+  },
+  {
+    "city": "Mary",
+    "lat": 37.6069,
+    "lng": 61.8344,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Mary"
+  },
+  {
+    "city": "Koytendag",
+    "lat": 37.5,
+    "lng": 66,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Lebap"
+  },
+  {
+    "city": "Atamyrat",
+    "lat": 37.8531,
+    "lng": 65.2369,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Lebap"
+  },
+  {
+    "city": "Türkmenbaşy",
+    "lat": 40.0167,
+    "lng": 52.9667,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Balkan"
+  },
+  {
+    "city": "Serdar",
+    "lat": 38.9833,
+    "lng": 56.2833,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Balkan"
+  },
+  {
+    "city": "Bayramaly",
+    "lat": 37.6167,
+    "lng": 62.15,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Mary"
+  },
+  {
+    "city": "Tejen",
+    "lat": 37.3833,
+    "lng": 60.5,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Ahal"
+  },
+  {
+    "city": "Abadan",
+    "lat": 38.0517,
+    "lng": 58.21,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Ahal"
+  },
+  {
+    "city": "Kaka",
+    "lat": 37.35,
+    "lng": 59.6,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Ahal"
+  },
+  {
+    "city": "Yolöten",
+    "lat": 37.3,
+    "lng": 62.35,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Mary"
+  },
+  {
+    "city": "Köneürgench",
+    "lat": 42.3333,
+    "lng": 59.15,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Daşoguz"
+  },
+  {
+    "city": "Gumdag",
+    "lat": 39.2061,
+    "lng": 54.5906,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Balkan"
+  },
+  {
+    "city": "Gyzylgaya",
+    "lat": 40.6219,
+    "lng": 55.4656,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Balkan"
+  },
+  {
+    "city": "Änew",
+    "lat": 37.8833,
+    "lng": 58.5333,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Ahal"
+  },
+  {
+    "city": "Hazar",
+    "lat": 39.445,
+    "lng": 53.115,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Balkan"
+  },
+  {
+    "city": "Bereket",
+    "lat": 39.2431,
+    "lng": 55.5169,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Balkan"
+  },
+  {
+    "city": "Baharly",
+    "lat": 38.4303,
+    "lng": 57.4369,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Ahal"
+  },
+  {
+    "city": "Gazojak",
+    "lat": 41.1833,
+    "lng": 61.4,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Lebap"
+  },
+  {
+    "city": "Darganata",
+    "lat": 40.4833,
+    "lng": 62.1667,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Lebap"
+  },
+  {
+    "city": "Hojambaz",
+    "lat": 38.1167,
+    "lng": 65,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Lebap"
+  },
+  {
+    "city": "Gökdepe",
+    "lat": 38.1578,
+    "lng": 57.9664,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Ahal"
+  },
+  {
+    "city": "Seydi",
+    "lat": 39.4167,
+    "lng": 62.9,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Lebap"
+  },
+  {
+    "city": "Akdepe",
+    "lat": 42.05,
+    "lng": 59.4,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Daşoguz"
+  },
+  {
+    "city": "Farap",
+    "lat": 39.1667,
+    "lng": 63.6,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Lebap"
+  },
+  {
+    "city": "Murgap",
+    "lat": 37.4964,
+    "lng": 61.9739,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Mary"
+  },
+  {
+    "city": "Sarahs",
+    "lat": 36.5333,
+    "lng": 61.2167,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Ahal"
+  },
+  {
+    "city": "Çeleken",
+    "lat": 39.4362,
+    "lng": 53.1226,
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "name": "Balkan"
+  }
+]

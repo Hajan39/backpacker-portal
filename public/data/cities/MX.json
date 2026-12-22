@@ -1,0 +1,8114 @@
+[
+  {
+    "city": "Mexico City",
+    "lat": 19.4333,
+    "lng": -99.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Ciudad de México"
+  },
+  {
+    "city": "Guadalajara",
+    "lat": 20.6767,
+    "lng": -103.3475,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Monterrey",
+    "lat": 25.6844,
+    "lng": -100.3181,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Toluca",
+    "lat": 19.2925,
+    "lng": -99.6569,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tijuana",
+    "lat": 32.525,
+    "lng": -117.0333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Ecatepec",
+    "lat": 19.6097,
+    "lng": -99.06,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "León de los Aldama",
+    "lat": 21.1167,
+    "lng": -101.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Puebla",
+    "lat": 19.0333,
+    "lng": -98.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Zapopan",
+    "lat": 20.7167,
+    "lng": -103.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Juárez",
+    "lat": 31.745,
+    "lng": -106.485,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Mexicali",
+    "lat": 32.6633,
+    "lng": -115.4678,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Nezahualcóyotl",
+    "lat": 19.4081,
+    "lng": -99.0186,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Ciudad Nezahualcóyotl",
+    "lat": 19.4006,
+    "lng": -99.0148,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Morelia",
+    "lat": 19.7683,
+    "lng": -101.1894,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Aguascalientes",
+    "lat": 21.876,
+    "lng": -102.296,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Aguascalientes"
+  },
+  {
+    "city": "Chihuahua",
+    "lat": 28.6369,
+    "lng": -106.0769,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Naucalpan de Juárez",
+    "lat": 19.4753,
+    "lng": -99.2378,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Mérida",
+    "lat": 20.9667,
+    "lng": -89.6167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Cancún",
+    "lat": 21.1606,
+    "lng": -86.8475,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "Saltillo",
+    "lat": 25.4231,
+    "lng": -100.9919,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Hermosillo",
+    "lat": 29.0989,
+    "lng": -110.9542,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Culiacán",
+    "lat": 24.8069,
+    "lng": -107.3939,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Querétaro",
+    "lat": 20.5875,
+    "lng": -100.3928,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "San Luis Potosí",
+    "lat": 22.1511,
+    "lng": -100.9761,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Guadalupe",
+    "lat": 25.6775,
+    "lng": -100.2597,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Acapulco de Juárez",
+    "lat": 16.8636,
+    "lng": -99.8825,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Tlaquepaque",
+    "lat": 20.6167,
+    "lng": -103.3167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Durango",
+    "lat": 24.025,
+    "lng": -104.6675,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Tlalnepantla",
+    "lat": 19.5367,
+    "lng": -99.1947,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Chimalhuacán",
+    "lat": 19.4131,
+    "lng": -98.9839,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Irapuato",
+    "lat": 20.6667,
+    "lng": -101.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Reynosa",
+    "lat": 26.0922,
+    "lng": -98.2778,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Tuxtla",
+    "lat": 16.7528,
+    "lng": -93.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Tonalá",
+    "lat": 20.6167,
+    "lng": -103.2333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Ensenada",
+    "lat": 31.8578,
+    "lng": -116.6058,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Ixtapaluca",
+    "lat": 19.3186,
+    "lng": -98.8822,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Heroica Matamoros",
+    "lat": 25.8797,
+    "lng": -97.5042,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Ciudad Apodaca",
+    "lat": 25.7817,
+    "lng": -100.1886,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Tultitlán de Mariano Escobedo",
+    "lat": 19.645,
+    "lng": -99.1694,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Mazatlán",
+    "lat": 23.2167,
+    "lng": -106.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Ciudad López Mateos",
+    "lat": 19.55,
+    "lng": -99.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Ciudad General Escobedo",
+    "lat": 25.7933,
+    "lng": -100.1583,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "San Nicolás de los Garza",
+    "lat": 25.75,
+    "lng": -100.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Veracruz",
+    "lat": 19.1903,
+    "lng": -96.1533,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tepic",
+    "lat": 21.5083,
+    "lng": -104.8931,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nayarit"
+  },
+  {
+    "city": "Xalapa",
+    "lat": 19.54,
+    "lng": -96.9275,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Nuevo Laredo",
+    "lat": 27.4861,
+    "lng": -99.5069,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Celaya",
+    "lat": 20.5222,
+    "lng": -100.8122,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Nicolás Romero",
+    "lat": 19.5833,
+    "lng": -99.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tecámac",
+    "lat": 19.7131,
+    "lng": -98.9683,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Minatitlán",
+    "lat": 17.9833,
+    "lng": -94.55,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Villahermosa",
+    "lat": 17.9892,
+    "lng": -92.9281,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Cuernavaca",
+    "lat": 18.9186,
+    "lng": -99.2342,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Uruapan",
+    "lat": 19.4208,
+    "lng": -102.0628,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Soledad de Graciano Sánchez",
+    "lat": 22.1833,
+    "lng": -100.9333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Ciudad Obregón",
+    "lat": 27.4939,
+    "lng": -109.9389,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Gómez Palacio",
+    "lat": 25.5611,
+    "lng": -103.4983,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Salamanca",
+    "lat": 20.5703,
+    "lng": -101.1972,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Guasavito",
+    "lat": 25.5744,
+    "lng": -108.4706,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Tehuacán",
+    "lat": 18.4617,
+    "lng": -97.3928,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Coatzacoalcos",
+    "lat": 18.1414,
+    "lng": -94.4344,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Chalco",
+    "lat": 19.2647,
+    "lng": -98.8975,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Ciudad Benito Juárez",
+    "lat": 25.65,
+    "lng": -100.0833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Ciudad Santa Catarina",
+    "lat": 25.6833,
+    "lng": -100.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Ciudad Victoria",
+    "lat": 23.7389,
+    "lng": -99.1431,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Playa del Carmen",
+    "lat": 20.6281,
+    "lng": -87.0755,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "La Peña",
+    "lat": 19.3606,
+    "lng": -98.9417,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "San Juan del Río",
+    "lat": 20.3833,
+    "lng": -99.9833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Oaxaca",
+    "lat": 17.0606,
+    "lng": -96.7253,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Los Mochis",
+    "lat": 25.7835,
+    "lng": -108.9937,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Pachuca",
+    "lat": 20.1,
+    "lng": -98.75,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Tampico",
+    "lat": 22.2553,
+    "lng": -97.8686,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Coacalco",
+    "lat": 19.6333,
+    "lng": -99.0931,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Huixquilucan",
+    "lat": 19.3611,
+    "lng": -99.3508,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Nogales",
+    "lat": 31.3,
+    "lng": -110.9333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Heroica Nogales",
+    "lat": 31.3186,
+    "lng": -110.9458,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "La Paz",
+    "lat": 24.1422,
+    "lng": -110.3108,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Campeche",
+    "lat": 19.85,
+    "lng": -90.5306,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Carmen",
+    "lat": 18.6431,
+    "lng": -91.8306,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Monclova",
+    "lat": 26.9103,
+    "lng": -101.4222,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "García",
+    "lat": 25.8167,
+    "lng": -100.5833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Fresnillo",
+    "lat": 23.175,
+    "lng": -102.8675,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Chilpancingo",
+    "lat": 17.55,
+    "lng": -99.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Puerto Vallarta",
+    "lat": 20.6458,
+    "lng": -105.2222,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tapachula",
+    "lat": 14.9,
+    "lng": -92.2667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Jiutepec",
+    "lat": 18.8833,
+    "lng": -99.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Comalcalco",
+    "lat": 18.2801,
+    "lng": -93.2018,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Zamora",
+    "lat": 19.9833,
+    "lng": -102.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Córdoba",
+    "lat": 18.8942,
+    "lng": -96.9347,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cabo San Lucas",
+    "lat": 22.8897,
+    "lng": -109.9156,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "El Tezal",
+    "lat": 22.8897,
+    "lng": -109.9156,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Ciudad Madero",
+    "lat": 22.2475,
+    "lng": -97.8375,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Cuautla",
+    "lat": 18.8167,
+    "lng": -98.95,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Guanajuato",
+    "lat": 21.0178,
+    "lng": -101.2567,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Cholula de Rivadabia",
+    "lat": 19.0633,
+    "lng": -98.3064,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Ciudad del Carmen",
+    "lat": 18.6333,
+    "lng": -91.8333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Manzanillo",
+    "lat": 19.0522,
+    "lng": -104.3158,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Colima"
+  },
+  {
+    "city": "Poza Rica de Hidalgo",
+    "lat": 20.5333,
+    "lng": -97.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Cristóbal",
+    "lat": 16.7367,
+    "lng": -92.6383,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Cuauhtémoc",
+    "lat": 28.405,
+    "lng": -106.8667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Cuautitlán",
+    "lat": 19.6833,
+    "lng": -99.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Ciudad Valles",
+    "lat": 21.9833,
+    "lng": -99.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "San Luis Río Colorado",
+    "lat": 32.4767,
+    "lng": -114.7625,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Santa María Texmelucan",
+    "lat": 19.2833,
+    "lng": -98.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Chicoloapan",
+    "lat": 19.4167,
+    "lng": -98.9,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Piedras Negras",
+    "lat": 28.7,
+    "lng": -100.5231,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Lagos de Moreno",
+    "lat": 21.35,
+    "lng": -101.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Guadalupe",
+    "lat": 22.7528,
+    "lng": -102.5078,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Chetumal",
+    "lat": 18.5036,
+    "lng": -88.3053,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "San Martin Texmelucan de Labastida",
+    "lat": 19.2833,
+    "lng": -98.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tuxtepec",
+    "lat": 18.1,
+    "lng": -96.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "San Andrés Tuxtla",
+    "lat": 18.4483,
+    "lng": -95.2122,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Papantla de Olarte",
+    "lat": 20.4478,
+    "lng": -97.32,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Ciudad Acuña",
+    "lat": 29.3242,
+    "lng": -100.9317,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Macuspana",
+    "lat": 17.7667,
+    "lng": -92.6,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Guaymas",
+    "lat": 27.9183,
+    "lng": -110.8933,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Ixtlahuaca",
+    "lat": 19.5689,
+    "lng": -99.7669,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tulancingo",
+    "lat": 20.0833,
+    "lng": -98.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Delicias",
+    "lat": 28.1931,
+    "lng": -105.4717,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Valle de Santiago",
+    "lat": 20.39,
+    "lng": -101.26,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Pénjamo",
+    "lat": 20.4311,
+    "lng": -101.7222,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Villa de Álvarez",
+    "lat": 19.25,
+    "lng": -103.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Colima"
+  },
+  {
+    "city": "Zacatecas",
+    "lat": 22.7736,
+    "lng": -102.5736,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Pesquería",
+    "lat": 25.785,
+    "lng": -100.0511,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Colima",
+    "lat": 19.2433,
+    "lng": -103.7247,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Colima"
+  },
+  {
+    "city": "Tepatitlán de Morelos",
+    "lat": 20.8139,
+    "lng": -102.7639,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Las Maravillas",
+    "lat": 16.3667,
+    "lng": -91.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Cuautitlán Izcalli",
+    "lat": 19.65,
+    "lng": -99.25,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Kanasín",
+    "lat": 20.9344,
+    "lng": -89.5578,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Cunduacán",
+    "lat": 18.0667,
+    "lng": -93.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "San José del Cabo",
+    "lat": 23.0614,
+    "lng": -109.7081,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Zinacantepec",
+    "lat": 19.2833,
+    "lng": -99.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tultepec",
+    "lat": 19.685,
+    "lng": -99.1281,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Apatzingan de la Constitucion",
+    "lat": 19.0886,
+    "lng": -102.3508,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Orizaba",
+    "lat": 18.85,
+    "lng": -97.1,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Pedro Garza García",
+    "lat": 25.6667,
+    "lng": -100.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Ciudad Hidalgo",
+    "lat": 19.6917,
+    "lng": -100.5536,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Navojoa",
+    "lat": 27.0813,
+    "lng": -109.4461,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Chilapa de Álvarez",
+    "lat": 17.5944,
+    "lng": -99.1778,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Tizayuca",
+    "lat": 19.8333,
+    "lng": -98.9833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Miramar",
+    "lat": 22.3375,
+    "lng": -97.8694,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Iguala de la Independencia",
+    "lat": 18.345,
+    "lng": -99.5383,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Matamoros",
+    "lat": 25.533,
+    "lng": -103.25,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Heroica Guaymas",
+    "lat": 27.9183,
+    "lng": -110.8989,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Tecomán",
+    "lat": 18.9089,
+    "lng": -103.8747,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Colima"
+  },
+  {
+    "city": "Temixco",
+    "lat": 18.85,
+    "lng": -99.2333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "El Pueblito",
+    "lat": 20.5397,
+    "lng": -100.4414,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Ciudad Guzmán",
+    "lat": 19.7,
+    "lng": -103.4667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tlapacoyan",
+    "lat": 19.9617,
+    "lng": -97.2108,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Comitán",
+    "lat": 16.25,
+    "lng": -92.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Chilón",
+    "lat": 17.2333,
+    "lng": -92.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "San Antonio la Isla",
+    "lat": 19.1677,
+    "lng": -99.5542,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "San Antonio Enchisi",
+    "lat": 19.7072,
+    "lng": -99.7867,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Martínez de la Torre",
+    "lat": 20.0667,
+    "lng": -97.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Francisco de la Piedad",
+    "lat": 20.0325,
+    "lng": -100.7214,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Ocotlán",
+    "lat": 20.3467,
+    "lng": -102.7744,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Temoaya",
+    "lat": 19.4686,
+    "lng": -99.5933,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Lerma",
+    "lat": 19.2847,
+    "lng": -99.5119,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Texcoco",
+    "lat": 19.52,
+    "lng": -98.88,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Parral",
+    "lat": 26.9333,
+    "lng": -105.6667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Tenancingo",
+    "lat": 18.9608,
+    "lng": -99.5906,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tula de Allende",
+    "lat": 20.05,
+    "lng": -99.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Tepexpan",
+    "lat": 19.6192,
+    "lng": -98.9353,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Matehuala",
+    "lat": 23.6528,
+    "lng": -100.6444,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Ciudad Río Bravo",
+    "lat": 25.9861,
+    "lng": -98.0889,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Playas de Rosarito",
+    "lat": 32.3422,
+    "lng": -117.0561,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "San Felipe del Progreso",
+    "lat": 19.7125,
+    "lng": -99.9511,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Ixmiquilpan",
+    "lat": 20.4819,
+    "lng": -99.2181,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Pátzcuaro",
+    "lat": 19.5164,
+    "lng": -101.6097,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Tamazunchale",
+    "lat": 21.2667,
+    "lng": -98.7833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Paraíso",
+    "lat": 18.3961,
+    "lng": -93.2128,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Rincón de Romos",
+    "lat": 22.2333,
+    "lng": -102.3167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Aguascalientes"
+  },
+  {
+    "city": "Santa Cruz Xoxocotlán",
+    "lat": 17.0264,
+    "lng": -96.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Teziutlan",
+    "lat": 19.8178,
+    "lng": -97.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Coatepec",
+    "lat": 19.4522,
+    "lng": -96.9614,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San José del Rincón Centro",
+    "lat": 19.6606,
+    "lng": -100.1525,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Agua Prieta",
+    "lat": 31.3258,
+    "lng": -109.5489,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Ciudad de Atlixco",
+    "lat": 18.9,
+    "lng": -98.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "San Francisco",
+    "lat": 30.7841,
+    "lng": -112.518,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Jilotepec",
+    "lat": 19.9519,
+    "lng": -99.5328,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Salinas Victoria",
+    "lat": 25.9667,
+    "lng": -100.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Santa Rosa Jauregui",
+    "lat": 20.7418,
+    "lng": -100.4473,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Guasave",
+    "lat": 25.5655,
+    "lng": -108.4718,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Apaseo el Grande",
+    "lat": 20.5531,
+    "lng": -100.6347,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Ciudad Mante",
+    "lat": 22.7333,
+    "lng": -98.95,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Túxpam de Rodríguez Cano",
+    "lat": 20.95,
+    "lng": -97.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Acayucan",
+    "lat": 17.9422,
+    "lng": -94.9103,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "La Piedad",
+    "lat": 20.3333,
+    "lng": -102.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "La Trinidad",
+    "lat": 15.9833,
+    "lng": -91.8667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Villa Vicente Guerrero",
+    "lat": 19.119,
+    "lng": -98.17,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "Comonfort",
+    "lat": 20.7167,
+    "lng": -100.7667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Apizaco",
+    "lat": 19.4167,
+    "lng": -98.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "Xicotepec de Juárez",
+    "lat": 20.3,
+    "lng": -97.9667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Salina Cruz",
+    "lat": 16.1833,
+    "lng": -95.2083,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Tecate",
+    "lat": 32.5722,
+    "lng": -116.6403,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Tala",
+    "lat": 20.6667,
+    "lng": -103.7,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Maravatío de Ocampo",
+    "lat": 19.8976,
+    "lng": -100.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Andrés Cholula",
+    "lat": 19.05,
+    "lng": -98.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Ciudad Lerdo",
+    "lat": 25.55,
+    "lng": -103.5167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Ciudad Lázaro Cárdenas",
+    "lat": 17.9561,
+    "lng": -102.1922,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Sahuayo de Morelos",
+    "lat": 20.05,
+    "lng": -102.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Villa Victoria",
+    "lat": 19.4333,
+    "lng": -100,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Huebampo",
+    "lat": 26.7228,
+    "lng": -109.4856,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Perote",
+    "lat": 19.5619,
+    "lng": -97.2419,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cozumel",
+    "lat": 20.5104,
+    "lng": -86.9493,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "Tecamachalco",
+    "lat": 18.8667,
+    "lng": -97.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tacámbaro de Codallos",
+    "lat": 19.2356,
+    "lng": -101.4569,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Cadereyta Jiménez",
+    "lat": 25.6,
+    "lng": -100,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Frontera",
+    "lat": 26.926,
+    "lng": -101.449,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Juchitán de Zaragoza",
+    "lat": 16.4333,
+    "lng": -95.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Silao",
+    "lat": 20.9478,
+    "lng": -101.4281,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "San Francisco del Rincón",
+    "lat": 21.0228,
+    "lng": -101.86,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Tejupilco",
+    "lat": 18.9058,
+    "lng": -100.1528,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Linares",
+    "lat": 24.8597,
+    "lng": -99.5647,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "San Miguel de Allende",
+    "lat": 20.9142,
+    "lng": -100.7436,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "San Juan de los Lagos",
+    "lat": 21.2458,
+    "lng": -102.3308,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Los Reyes de Salgado",
+    "lat": 19.5833,
+    "lng": -102.4667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Rioverde",
+    "lat": 21.93,
+    "lng": -99.98,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Izúcar de Matamoros",
+    "lat": 18.6,
+    "lng": -98.4667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Ixtaczoquitlán",
+    "lat": 18.85,
+    "lng": -97.0667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Purísima de Bustos",
+    "lat": 21.0333,
+    "lng": -101.8667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Jacona de Plancarte",
+    "lat": 19.9333,
+    "lng": -102.3167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Yuriria",
+    "lat": 20.2,
+    "lng": -101.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Mineral de la Reforma",
+    "lat": 20.15,
+    "lng": -98.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Valle Hermoso",
+    "lat": 25.6736,
+    "lng": -97.8144,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Zapotlanejo",
+    "lat": 20.6228,
+    "lng": -103.0689,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Ixtlahuacán de los Membrillos",
+    "lat": 20.35,
+    "lng": -103.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "La Barca",
+    "lat": 20.2833,
+    "lng": -102.5667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tepotzotlán",
+    "lat": 19.7161,
+    "lng": -99.2236,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Santa Catarina Otzolotepec",
+    "lat": 18.5667,
+    "lng": -97.25,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Heroica Caborca",
+    "lat": 30.7167,
+    "lng": -112.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Zihuatanejo",
+    "lat": 17.6444,
+    "lng": -101.5511,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Dolores Hidalgo Cuna de la Independencia Nacional",
+    "lat": 21.1516,
+    "lng": -100.9369,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "San Mateo Atenco",
+    "lat": 19.2667,
+    "lng": -99.5333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Ramos Arizpe",
+    "lat": 25.55,
+    "lng": -100.9667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Chignahuapan",
+    "lat": 19.8333,
+    "lng": -98.0333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Ocoyoacac",
+    "lat": 19.2739,
+    "lng": -99.4606,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Torreón",
+    "lat": 25.5419,
+    "lng": -103.4083,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Romita",
+    "lat": 20.8708,
+    "lng": -101.5169,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Jocotitlán",
+    "lat": 19.7072,
+    "lng": -99.7867,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Autlán de Navarro",
+    "lat": 19.7667,
+    "lng": -104.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Coyula",
+    "lat": 20.6586,
+    "lng": -103.2264,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Sabinas",
+    "lat": 27.9167,
+    "lng": -101.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Santo Domingo Tehuantepec",
+    "lat": 16.3244,
+    "lng": -95.2389,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Apaseo el Alto",
+    "lat": 20.45,
+    "lng": -100.6167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Santiago Tianguistenco",
+    "lat": 19.1797,
+    "lng": -99.4706,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Misantla",
+    "lat": 19.9333,
+    "lng": -96.85,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Atotonilco el Alto",
+    "lat": 20.5333,
+    "lng": -102.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Guamúchil",
+    "lat": 25.4639,
+    "lng": -108.0794,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Teoloyucan",
+    "lat": 19.7442,
+    "lng": -99.1811,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Puerto Peñasco",
+    "lat": 31.3167,
+    "lng": -113.5369,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "San Francisco de los Romo",
+    "lat": 22.0833,
+    "lng": -102.2667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Aguascalientes"
+  },
+  {
+    "city": "Cortazar",
+    "lat": 20.4828,
+    "lng": -100.9611,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Valle de Bravo",
+    "lat": 19.1925,
+    "lng": -100.1306,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Huatusco",
+    "lat": 19.1489,
+    "lng": -96.9661,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Huejotzingo",
+    "lat": 19.1619,
+    "lng": -98.4064,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Huehuetoca",
+    "lat": 19.8342,
+    "lng": -99.2033,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Altamira",
+    "lat": 22.3375,
+    "lng": -97.8694,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Huauchinango",
+    "lat": 20.1767,
+    "lng": -98.0528,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Balancán",
+    "lat": 17.8,
+    "lng": -91.5333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Mexquitic de Carmona",
+    "lat": 22.2667,
+    "lng": -101.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Temascalcingo",
+    "lat": 19.9147,
+    "lng": -100.0036,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Zempoala",
+    "lat": 19.9153,
+    "lng": -98.6689,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Anahuac",
+    "lat": 22.1833,
+    "lng": -97.9333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Jerez de García Salinas",
+    "lat": 22.6481,
+    "lng": -102.9903,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Santiago Tuxtla",
+    "lat": 18.4653,
+    "lng": -95.3025,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cosamaloapan",
+    "lat": 18.3676,
+    "lng": -95.7986,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Alvarado",
+    "lat": 18.7811,
+    "lng": -95.7572,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tezonapa",
+    "lat": 18.6,
+    "lng": -96.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Acambay",
+    "lat": 19.9539,
+    "lng": -99.8431,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Acámbaro",
+    "lat": 20.0361,
+    "lng": -100.7314,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Uman",
+    "lat": 20.8833,
+    "lng": -89.75,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Chiapa de Corzo",
+    "lat": 16.7069,
+    "lng": -93.0139,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Nuevo Casas Grandes",
+    "lat": 30.4167,
+    "lng": -107.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Oxchuc",
+    "lat": 16.7833,
+    "lng": -92.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Ixhuatlán de Madero",
+    "lat": 20.6833,
+    "lng": -98.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Pinotepa",
+    "lat": 16.3401,
+    "lng": -98.053,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Simojovel de Allende",
+    "lat": 17.15,
+    "lng": -92.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "San José Villa de Allende",
+    "lat": 19.3747,
+    "lng": -100.1475,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tizimín",
+    "lat": 21.1425,
+    "lng": -88.1647,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Tlacotepec",
+    "lat": 18.6882,
+    "lng": -97.6489,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Taxco de Alarcón",
+    "lat": 18.5564,
+    "lng": -99.605,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Uriangato",
+    "lat": 20.1333,
+    "lng": -101.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Acatzingo",
+    "lat": 18.9817,
+    "lng": -97.7822,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Huamantla",
+    "lat": 19.3133,
+    "lng": -97.9228,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "San Luis de la Paz",
+    "lat": 21.3,
+    "lng": -100.5167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Palenque",
+    "lat": 17.4333,
+    "lng": -91.8,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Encarnación de Díaz",
+    "lat": 21.5167,
+    "lng": -102.2333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Umán",
+    "lat": 20.8833,
+    "lng": -89.75,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Zumpango",
+    "lat": 19.7969,
+    "lng": -99.0992,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Francisco I. Madero",
+    "lat": 25.7753,
+    "lng": -103.2731,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Tepeapulco",
+    "lat": 19.7856,
+    "lng": -98.5517,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "San Pedro",
+    "lat": 24.726,
+    "lng": -102.984,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Santa Lucía del Camino",
+    "lat": 17.0667,
+    "lng": -96.7,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Catemaco",
+    "lat": 18.4167,
+    "lng": -95.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cintalapa de Figueroa",
+    "lat": 16.6978,
+    "lng": -93.7203,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Valladolid",
+    "lat": 20.6894,
+    "lng": -88.2017,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Jiménez",
+    "lat": 27.13,
+    "lng": -104.9067,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "San Pedro Mixtepec",
+    "lat": 16,
+    "lng": -97.1169,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ciudad Fernández",
+    "lat": 21.95,
+    "lng": -100,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Colonia del Sol",
+    "lat": 22.9125,
+    "lng": -109.9208,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Cuetzalan",
+    "lat": 20.0333,
+    "lng": -97.5167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Ocosingo",
+    "lat": 16.9072,
+    "lng": -92.0961,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Pabellón de Arteaga",
+    "lat": 22.15,
+    "lng": -102.2667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Aguascalientes"
+  },
+  {
+    "city": "Buena Vista Tomatlán",
+    "lat": 19.2102,
+    "lng": -102.5869,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Huichapan",
+    "lat": 20.3733,
+    "lng": -99.6489,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Chenalhó",
+    "lat": 16.9333,
+    "lng": -92.5667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Calimaya",
+    "lat": 19.1608,
+    "lng": -99.6172,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Santiago",
+    "lat": 25.4333,
+    "lng": -100.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Teotihuacan",
+    "lat": 19.6897,
+    "lng": -98.8608,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Santa Ana Chiautempan",
+    "lat": 19.3167,
+    "lng": -98.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "El Dorado",
+    "lat": 24.3231,
+    "lng": -107.3631,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "La Independencia",
+    "lat": 16.2526,
+    "lng": -92.0237,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Tlalmanalco",
+    "lat": 19.2044,
+    "lng": -98.8025,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Acaxochitlán",
+    "lat": 20.1667,
+    "lng": -98.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Santa María Huatulco",
+    "lat": 15.85,
+    "lng": -96.3333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Guacharachi",
+    "lat": 27.15,
+    "lng": -107.3167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Cuautepec de Hinojosa",
+    "lat": 20.15,
+    "lng": -98.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Ciudad de Huajuapam de León",
+    "lat": 17.8,
+    "lng": -97.7667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Montemorelos",
+    "lat": 25.1872,
+    "lng": -99.8267,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Tres Valles",
+    "lat": 18.1667,
+    "lng": -96.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Jalacingo",
+    "lat": 19.6,
+    "lng": -97.2167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Petatlán",
+    "lat": 17.5383,
+    "lng": -101.2739,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Tlajomulco de Zúñiga",
+    "lat": 20.4736,
+    "lng": -103.4431,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Zongolica",
+    "lat": 18.6667,
+    "lng": -97,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Ciudad Constitución",
+    "lat": 25.0322,
+    "lng": -111.6703,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Pedro Celestino Negrete",
+    "lat": 24.6113,
+    "lng": -103.0944,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Loreto",
+    "lat": 22.2667,
+    "lng": -101.9833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Actopan",
+    "lat": 19.5036,
+    "lng": -96.6192,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Isla",
+    "lat": 18.0333,
+    "lng": -95.5333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Hueyapan de Ocampo",
+    "lat": 18.15,
+    "lng": -95.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Ocozocoautla de Espinosa",
+    "lat": 16.75,
+    "lng": -93.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Jesús María",
+    "lat": 21.9667,
+    "lng": -102.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Aguascalientes"
+  },
+  {
+    "city": "Tepalcatepec",
+    "lat": 19.1833,
+    "lng": -102.85,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Atenco",
+    "lat": 19.5167,
+    "lng": -98.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tecoanapa",
+    "lat": 16.8,
+    "lng": -99.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Acatlán de Pérez Figueroa",
+    "lat": 18.5333,
+    "lng": -96.6,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Juventino Rosas",
+    "lat": 20.65,
+    "lng": -101,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Jocotepec",
+    "lat": 20.2863,
+    "lng": -103.4304,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Coyuca de Catalán",
+    "lat": 18.3256,
+    "lng": -100.6992,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Santa María Atzompa",
+    "lat": 17.1014,
+    "lng": -96.7778,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Moroleón",
+    "lat": 20.1333,
+    "lng": -101.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "San Luis Acatlán",
+    "lat": 16.5333,
+    "lng": -98.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Coyotepec",
+    "lat": 19.75,
+    "lng": -99.1711,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Jáltipan de Morelos",
+    "lat": 17.9703,
+    "lng": -94.7144,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tezoyuca",
+    "lat": 19.75,
+    "lng": -99.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Yajalón",
+    "lat": 17.1833,
+    "lng": -92.3167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Camargo",
+    "lat": 27.667,
+    "lng": -105.167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Cihuatlán",
+    "lat": 19.25,
+    "lng": -104.5667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Heroica Ciudad de Tlaxiaco",
+    "lat": 17.2077,
+    "lng": -97.6798,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Huejutla de Reyes",
+    "lat": 21.1333,
+    "lng": -98.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Zimapan",
+    "lat": 20.7333,
+    "lng": -99.3833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Yecapixtla",
+    "lat": 18.8833,
+    "lng": -98.865,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Matías Romero",
+    "lat": 16.8769,
+    "lng": -95.0411,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Temascal",
+    "lat": 18.2394,
+    "lng": -96.4031,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Villa del Carbón",
+    "lat": 19.7272,
+    "lng": -99.5417,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Apan",
+    "lat": 19.7,
+    "lng": -98.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Playa Vicente",
+    "lat": 17.8333,
+    "lng": -95.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Axochiapan",
+    "lat": 18.5,
+    "lng": -98.75,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Nueva Rosita",
+    "lat": 27.9372,
+    "lng": -101.2172,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Ciudad Melchor Múzquiz",
+    "lat": 27.8667,
+    "lng": -101.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Galeana",
+    "lat": 24.8333,
+    "lng": -100.0667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Juan Rodríguez Clara",
+    "lat": 18,
+    "lng": -95.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Empalme",
+    "lat": 27.9617,
+    "lng": -110.8125,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Zacatelco",
+    "lat": 19.2167,
+    "lng": -98.2333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "Santa Clara del Cobre",
+    "lat": 19.405,
+    "lng": -101.638,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Felipe Orizatlán",
+    "lat": 21.1719,
+    "lng": -98.6064,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Xico",
+    "lat": 19.417,
+    "lng": -97,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Zacualtipán",
+    "lat": 20.65,
+    "lng": -98.65,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Cananea",
+    "lat": 30.9819,
+    "lng": -110.3006,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Tlapa de Comonfort",
+    "lat": 17.5461,
+    "lng": -98.5764,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "San Juan Cancuc",
+    "lat": 16.9333,
+    "lng": -92.3833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Ameca",
+    "lat": 20.5486,
+    "lng": -104.0431,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tlalixcoyan",
+    "lat": 18.8031,
+    "lng": -96.0611,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Jalapa",
+    "lat": 17.7,
+    "lng": -92.8,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Mixquiahuala de Juarez",
+    "lat": 20.2311,
+    "lng": -99.2131,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Melchor Ocampo",
+    "lat": 19.7083,
+    "lng": -99.1444,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Villaflores",
+    "lat": 16.2355,
+    "lng": -93.2677,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Tuxpan",
+    "lat": 19.5539,
+    "lng": -103.3756,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Paracho de Verduzco",
+    "lat": 19.65,
+    "lng": -102.0667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Progreso",
+    "lat": 21.28,
+    "lng": -89.67,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Mariano Escobedo",
+    "lat": 18.9167,
+    "lng": -97.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Salvatierra",
+    "lat": 20.2156,
+    "lng": -100.8961,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Ciudad Manuel Doblado",
+    "lat": 20.7303,
+    "lng": -101.9533,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Sayula",
+    "lat": 19.8667,
+    "lng": -103.6167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Jaral del Progreso",
+    "lat": 20.3667,
+    "lng": -101.0667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Tomatlán",
+    "lat": 19.9369,
+    "lng": -105.25,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Coatepec Harinas",
+    "lat": 18.9,
+    "lng": -99.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Zacatepec",
+    "lat": 18.6833,
+    "lng": -99.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Berriozábal",
+    "lat": 16.8003,
+    "lng": -93.2733,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Miahuatlán de Porfirio Díaz",
+    "lat": 16.3167,
+    "lng": -96.5833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Tamuín",
+    "lat": 22,
+    "lng": -98.7833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Tonalá",
+    "lat": 16.0914,
+    "lng": -93.7518,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Ciudad de Allende",
+    "lat": 25.2833,
+    "lng": -100.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Tangancícuaro de Arista",
+    "lat": 19.887,
+    "lng": -102.208,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Soteapan",
+    "lat": 18.2333,
+    "lng": -94.8667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Río Grande",
+    "lat": 23.8225,
+    "lng": -103.0361,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Tenosique",
+    "lat": 17.4756,
+    "lng": -91.4225,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Ocuilan de Arteaga",
+    "lat": 19,
+    "lng": -99.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Santa Ana Nextlalpan",
+    "lat": 19.7167,
+    "lng": -99.0667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "La Huacana",
+    "lat": 18.9625,
+    "lng": -101.8069,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Tepeji del Río de Ocampo",
+    "lat": 19.9039,
+    "lng": -99.3414,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Acatlán de Osorio",
+    "lat": 18.2086,
+    "lng": -98.0575,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "San Juan Evangelista",
+    "lat": 17.8833,
+    "lng": -95.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Parras de la Fuente",
+    "lat": 25.4403,
+    "lng": -102.1792,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Zacatlán",
+    "lat": 19.9319,
+    "lng": -97.96,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Zapotiltic",
+    "lat": 19.627,
+    "lng": -103.417,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tlanchinol",
+    "lat": 19.9892,
+    "lng": -98.6786,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Ixtapan de la Sal",
+    "lat": 18.8333,
+    "lng": -99.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Santiago Juxtlahuaca",
+    "lat": 17.3333,
+    "lng": -98.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Paso de Ovejas",
+    "lat": 19.285,
+    "lng": -96.44,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tulum",
+    "lat": 20.2119,
+    "lng": -87.4658,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "Calpulalpan",
+    "lat": 19.5869,
+    "lng": -98.5683,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "Pánuco",
+    "lat": 22.05,
+    "lng": -98.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Temascalapa",
+    "lat": 19.8,
+    "lng": -98.9,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Villanueva",
+    "lat": 22.3536,
+    "lng": -102.8831,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "San Felipe",
+    "lat": 21.4833,
+    "lng": -101.2167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Ticul",
+    "lat": 20.3953,
+    "lng": -89.5339,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Sayula de Alemán",
+    "lat": 17.8833,
+    "lng": -94.95,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Putla Villa de Guerrero",
+    "lat": 17.0167,
+    "lng": -97.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Nueva Italia de Ruiz",
+    "lat": 19.0194,
+    "lng": -102.1089,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Huixtla",
+    "lat": 15.1386,
+    "lng": -92.4647,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Ciudad Sabinas Hidalgo",
+    "lat": 26.5,
+    "lng": -100.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Atlautla",
+    "lat": 19.0279,
+    "lng": -98.7814,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Paso del Macho",
+    "lat": 18.9667,
+    "lng": -96.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Turicato",
+    "lat": 19.05,
+    "lng": -101.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "El Oro de Hidalgo",
+    "lat": 19.8008,
+    "lng": -100.1314,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Chapa de Mota",
+    "lat": 19.8144,
+    "lng": -99.5269,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Amatenango de la Frontera",
+    "lat": 15.5333,
+    "lng": -92.0833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Amecameca de Juárez",
+    "lat": 19.75,
+    "lng": -99.1711,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tecozautla",
+    "lat": 20.5333,
+    "lng": -99.6333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Cuauhtémoc",
+    "lat": 19.3281,
+    "lng": -103.6028,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Colima"
+  },
+  {
+    "city": "Tequila",
+    "lat": 20.8828,
+    "lng": -103.8367,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tancítaro",
+    "lat": 19.3378,
+    "lng": -102.3625,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Atotonilco de Tula",
+    "lat": 20.05,
+    "lng": -99.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Rodolfo Sánchez Taboada",
+    "lat": 31.7958,
+    "lng": -116.5911,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Escuintla",
+    "lat": 15.3333,
+    "lng": -92.6333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Champotón",
+    "lat": 19.35,
+    "lng": -90.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Juanacatlán",
+    "lat": 20.5,
+    "lng": -103.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Capulhuac",
+    "lat": 19.2,
+    "lng": -99.4667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Jonuta",
+    "lat": 18.0833,
+    "lng": -92.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Escuinapa",
+    "lat": 22.835,
+    "lng": -105.778,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Tepetlaoxtoc",
+    "lat": 19.5731,
+    "lng": -98.8203,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Magdalena de Kino",
+    "lat": 30.6167,
+    "lng": -111.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Temascaltepec de González",
+    "lat": 19.0433,
+    "lng": -100.0414,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Huatabampo",
+    "lat": 27.05,
+    "lng": -109.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "San Salvador El Seco",
+    "lat": 19.1333,
+    "lng": -97.65,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Ometepec",
+    "lat": 16.6833,
+    "lng": -98.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Nanchital de Lázaro Cárdenas del Río",
+    "lat": 18.0667,
+    "lng": -94.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tequisquiapan",
+    "lat": 20.5206,
+    "lng": -99.8958,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Villa Donato Guerra",
+    "lat": 19.3083,
+    "lng": -100.1422,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Xalatlaco",
+    "lat": 19.1811,
+    "lng": -99.4164,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Escárcega",
+    "lat": 18.6067,
+    "lng": -90.7344,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Juchitepec",
+    "lat": 19.0997,
+    "lng": -98.8792,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "San Rafael",
+    "lat": 20.1889,
+    "lng": -96.8658,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cocula",
+    "lat": 20.39,
+    "lng": -103.82,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Actopan",
+    "lat": 20.2681,
+    "lng": -98.9442,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "San Fernando",
+    "lat": 24.8504,
+    "lng": -98.16,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Ozumba",
+    "lat": 19.0392,
+    "lng": -98.7936,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Teapa",
+    "lat": 17.5483,
+    "lng": -92.953,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Reforma",
+    "lat": 17.8658,
+    "lng": -93.1472,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Úrsulo Galván",
+    "lat": 19.4,
+    "lng": -96.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Abasolo",
+    "lat": 20.45,
+    "lng": -101.517,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Las Rosas",
+    "lat": 16.3667,
+    "lng": -92.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Navolato",
+    "lat": 24.7656,
+    "lng": -107.7019,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "San Salvador",
+    "lat": 20.2833,
+    "lng": -99.0153,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Ciudad Ixtepec",
+    "lat": 16.5628,
+    "lng": -95.1,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ciudad Sahagun",
+    "lat": 19.7714,
+    "lng": -98.5803,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Cuitzeo del Porvenir",
+    "lat": 19.9686,
+    "lng": -101.1394,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Zacoalco de Torres",
+    "lat": 20.2333,
+    "lng": -103.5833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Metepec",
+    "lat": 19.2511,
+    "lng": -99.6047,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tetela de Ocampo",
+    "lat": 19.8167,
+    "lng": -97.8,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Xochistlahuaca",
+    "lat": 16.7914,
+    "lng": -98.2419,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Villa de Zaachila",
+    "lat": 16.9508,
+    "lng": -96.7492,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "San Felipe Jalapa de Díaz",
+    "lat": 18.0667,
+    "lng": -96.5333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Nochistlán de Mejía",
+    "lat": 21.3642,
+    "lng": -102.8464,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Quiroga",
+    "lat": 19.6667,
+    "lng": -101.5333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Villa Luvianos",
+    "lat": 18.92,
+    "lng": -100.2983,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Motozintla",
+    "lat": 15.3632,
+    "lng": -92.2477,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Tlalpujahua de Rayón",
+    "lat": 19.805,
+    "lng": -100.1744,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Soledad de Doblado",
+    "lat": 19.05,
+    "lng": -96.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Juan Guichicovi",
+    "lat": 16.9667,
+    "lng": -95.0833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Contla",
+    "lat": 19.3333,
+    "lng": -98.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "Apaxco de Ocampo",
+    "lat": 19.98,
+    "lng": -99.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Los Reyes de Juárez",
+    "lat": 18.9458,
+    "lng": -97.8058,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tuxpan",
+    "lat": 19.5661,
+    "lng": -100.4625,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Jalpan",
+    "lat": 21.2167,
+    "lng": -99.4725,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Castaños",
+    "lat": 26.7833,
+    "lng": -101.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Cuerámaro",
+    "lat": 20.6258,
+    "lng": -101.6739,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Tepehuacán de Guerrero",
+    "lat": 21.0131,
+    "lng": -98.8442,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Nahuatzén",
+    "lat": 19.6536,
+    "lng": -101.9158,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Agustín Tlaxiaca",
+    "lat": 20.1144,
+    "lng": -98.8867,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Villagrán",
+    "lat": 20.517,
+    "lng": -100.983,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Amatepec",
+    "lat": 18.65,
+    "lng": -100.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Nava",
+    "lat": 28.4214,
+    "lng": -100.7675,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Atitalaquia",
+    "lat": 20.0583,
+    "lng": -99.2208,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Acapetahua",
+    "lat": 15.2333,
+    "lng": -92.7667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Paracuaro",
+    "lat": 19.1467,
+    "lng": -102.2194,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Tlaxcoapan",
+    "lat": 20.0953,
+    "lng": -99.22,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Miacatlán",
+    "lat": 18.7722,
+    "lng": -99.3547,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Cuajinicuilapa",
+    "lat": 16.4717,
+    "lng": -98.4153,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Tecolutla",
+    "lat": 20.4797,
+    "lng": -97.01,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Jaltenco",
+    "lat": 19.7511,
+    "lng": -99.0931,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tehuipango",
+    "lat": 18.5167,
+    "lng": -97.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Santiago Papasquiaro",
+    "lat": 25.0439,
+    "lng": -105.4192,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Tuxpan",
+    "lat": 21.8667,
+    "lng": -105.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nayarit"
+  },
+  {
+    "city": "Huaquechula",
+    "lat": 18.7667,
+    "lng": -98.55,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "El Grullo",
+    "lat": 19.8,
+    "lng": -104.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Puerto Escondido",
+    "lat": 15.8619,
+    "lng": -97.0672,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ciudad Altamirano",
+    "lat": 18.3472,
+    "lng": -100.6531,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Tecax",
+    "lat": 20.2019,
+    "lng": -89.2881,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Felipe Carrillo Puerto",
+    "lat": 19.5786,
+    "lng": -88.0453,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "Arriaga",
+    "lat": 16.2361,
+    "lng": -93.8995,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Pinal de Amoles",
+    "lat": 21.1342,
+    "lng": -99.4586,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Acatlán",
+    "lat": 20.2333,
+    "lng": -103.5333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Atlatlahucan",
+    "lat": 18.935,
+    "lng": -98.9,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Miahuatlán",
+    "lat": 18.5667,
+    "lng": -97.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Álamo",
+    "lat": 20.9167,
+    "lng": -97.675,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Santa María Tonameca",
+    "lat": 15.7458,
+    "lng": -96.5472,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Sultepec",
+    "lat": 18.8667,
+    "lng": -99.95,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Hunucmá",
+    "lat": 21.0153,
+    "lng": -89.8744,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Ixhuatlancillo",
+    "lat": 18.9,
+    "lng": -97.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Jamay",
+    "lat": 20.29,
+    "lng": -102.71,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Zumpango del Río",
+    "lat": 17.65,
+    "lng": -99.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Jiquílpan de Juárez",
+    "lat": 19.59,
+    "lng": -102.43,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Carlos A. Carrillo",
+    "lat": 18.3748,
+    "lng": -95.7544,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Amatán",
+    "lat": 17.3667,
+    "lng": -92.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "San Agustín Loxicha",
+    "lat": 16.0167,
+    "lng": -96.6167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Cazones de Herrera",
+    "lat": 20.7044,
+    "lng": -97.3106,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Las Margaritas",
+    "lat": 16.3153,
+    "lng": -91.9817,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "El Salto",
+    "lat": 23.7823,
+    "lng": -105.3585,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Santa María Colotepec",
+    "lat": 15.8833,
+    "lng": -96.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Maxcanú",
+    "lat": 20.5833,
+    "lng": -89.9833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Manlio Fabio Altamirano",
+    "lat": 19.1003,
+    "lng": -96.3411,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tantoyuca",
+    "lat": 21.35,
+    "lng": -98.2333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Miguel Ocotenco",
+    "lat": 19.0666,
+    "lng": -97.4525,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Ciudad Serdán",
+    "lat": 18.9833,
+    "lng": -97.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Atotonilco el Grande",
+    "lat": 20.6667,
+    "lng": -98.6667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "San Juan Otzolotepec",
+    "lat": 17.2984,
+    "lng": -95.4918,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ahualulco de Mercado",
+    "lat": 20.6167,
+    "lng": -103.8667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tecali",
+    "lat": 18.9,
+    "lng": -97.9667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "San Martín Totolán",
+    "lat": 19.9852,
+    "lng": -102.6802,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Cerro Azul",
+    "lat": 21.192,
+    "lng": -97.7409,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "General Pánfilo Natera",
+    "lat": 22.665,
+    "lng": -102.1097,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "San Buenaventura",
+    "lat": 27.0625,
+    "lng": -101.5467,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "La Higuerita",
+    "lat": 19.4833,
+    "lng": -104.65,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "La Huerta",
+    "lat": 19.4844,
+    "lng": -104.6438,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Motul",
+    "lat": 21.1667,
+    "lng": -89.4667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Tototlán",
+    "lat": 20.0833,
+    "lng": -102.65,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Soledad Atzompa",
+    "lat": 18.75,
+    "lng": -97.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tamiahua",
+    "lat": 21.2788,
+    "lng": -97.4462,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Rafael Delgado",
+    "lat": 18.8167,
+    "lng": -97.0667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Oxkutzkab",
+    "lat": 20.3056,
+    "lng": -89.4183,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Frontera",
+    "lat": 18.5336,
+    "lng": -92.6469,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Malinalco",
+    "lat": 18.9483,
+    "lng": -99.4947,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Naolinco de Victoria",
+    "lat": 19.6367,
+    "lng": -96.8525,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Miguel de Papasquiaro",
+    "lat": 24.8304,
+    "lng": -105.34,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Ojinaga",
+    "lat": 29.5644,
+    "lng": -104.4164,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Tequixquiac",
+    "lat": 19.9097,
+    "lng": -99.1417,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Yahualica de González Gallo",
+    "lat": 21.1781,
+    "lng": -102.886,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Meoqui",
+    "lat": 28.2722,
+    "lng": -105.4819,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Huautla",
+    "lat": 21.0308,
+    "lng": -98.285,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "San Juan Cotzocón",
+    "lat": 17.1667,
+    "lng": -95.7833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Emiliano Zapata",
+    "lat": 17.7446,
+    "lng": -91.7651,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Puente Nacional",
+    "lat": 19.3302,
+    "lng": -96.4837,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Acatlán",
+    "lat": 20.1444,
+    "lng": -98.4383,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Yahualica",
+    "lat": 20.9531,
+    "lng": -98.38,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Huejúcar",
+    "lat": 22.3591,
+    "lng": -103.2108,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Ocatlán",
+    "lat": 19.3167,
+    "lng": -98.2283,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "Chalchihuitán",
+    "lat": 17.0333,
+    "lng": -92.6167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Axapusco",
+    "lat": 19.7194,
+    "lng": -98.7972,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Pueblo Juárez",
+    "lat": 17.7,
+    "lng": -93.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Charo",
+    "lat": 19.75,
+    "lng": -101.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Magdalena",
+    "lat": 20.9167,
+    "lng": -103.95,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Comalapa",
+    "lat": 15.65,
+    "lng": -92.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Tixtla de Guerrero",
+    "lat": 17.5667,
+    "lng": -99.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Sombrerete",
+    "lat": 23.6333,
+    "lng": -103.6397,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Ocotlán de Morelos",
+    "lat": 16.7914,
+    "lng": -96.675,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Tlaltenango de Sánchez Román",
+    "lat": 21.7815,
+    "lng": -103.3059,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Cuilapan de Guerrero",
+    "lat": 16.9972,
+    "lng": -96.7817,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Chapala",
+    "lat": 20.2961,
+    "lng": -103.1911,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Acatic",
+    "lat": 20.7803,
+    "lng": -102.91,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "San Martín de las Pirámides",
+    "lat": 19.7333,
+    "lng": -98.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Allende",
+    "lat": 28.3333,
+    "lng": -100.8333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Fortín de las Flores",
+    "lat": 18.9,
+    "lng": -97,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Degollado",
+    "lat": 20.4667,
+    "lng": -102.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Valle Nacional",
+    "lat": 17.7667,
+    "lng": -96.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Nogales",
+    "lat": 18.8167,
+    "lng": -97.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Chocamán",
+    "lat": 19.0167,
+    "lng": -97.0333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Altepexi",
+    "lat": 18.35,
+    "lng": -97.3167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Xoxocotla",
+    "lat": 18.685,
+    "lng": -99.2439,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Texistepec",
+    "lat": 17.9,
+    "lng": -94.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Chachahuantla",
+    "lat": 20.2756,
+    "lng": -98.1503,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Pahuatlán de Valle",
+    "lat": 20.2756,
+    "lng": -98.1503,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tepexi de Rodríguez",
+    "lat": 18.5833,
+    "lng": -97.9333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Chapulhuacán",
+    "lat": 21.1547,
+    "lng": -98.9039,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "La Resolana",
+    "lat": 19.3425,
+    "lng": -104.2878,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Atoyac de Álvarez",
+    "lat": 17.2,
+    "lng": -100.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Colonia General Felipe Ángeles",
+    "lat": 23.9167,
+    "lng": -104.6,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Santa María Chilchotla",
+    "lat": 18.2333,
+    "lng": -96.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Las Vigas de Ramírez",
+    "lat": 19.6369,
+    "lng": -97.1,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Vega de Alatorre",
+    "lat": 19.9833,
+    "lng": -96.675,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cruz Grande",
+    "lat": 16.7333,
+    "lng": -99.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Huanímaro",
+    "lat": 20.3675,
+    "lng": -101.4969,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Villa Hidalgo",
+    "lat": 21.6667,
+    "lng": -102.6,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Naranjos",
+    "lat": 21.3509,
+    "lng": -97.6866,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Teopisca",
+    "lat": 16.55,
+    "lng": -92.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Etzatlán",
+    "lat": 20.7667,
+    "lng": -104.0833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Cárdenas",
+    "lat": 22.01,
+    "lng": -99.652,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Ciudad Miguel Alemán",
+    "lat": 26.4003,
+    "lng": -99.0253,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "El Arenal",
+    "lat": 20.7,
+    "lng": -103.6167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Comapa",
+    "lat": 19.165,
+    "lng": -96.8856,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Zimatlán de Álvarez",
+    "lat": 16.8667,
+    "lng": -96.7833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Tepetlixpa",
+    "lat": 19.0006,
+    "lng": -98.8178,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Peto",
+    "lat": 20.1256,
+    "lng": -88.9214,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Atlapexco",
+    "lat": 21.0221,
+    "lng": -98.3543,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Calvillo",
+    "lat": 21.85,
+    "lng": -102.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Aguascalientes"
+  },
+  {
+    "city": "Colotlán",
+    "lat": 22.2,
+    "lng": -103.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Chiconcuac",
+    "lat": 19.55,
+    "lng": -98.9,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Lerdo de Tejada",
+    "lat": 18.6239,
+    "lng": -95.5142,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Juan Zitlaltepec",
+    "lat": 19.7167,
+    "lng": -99.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Hidalgotitlán",
+    "lat": 17.7833,
+    "lng": -94.6333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Suchiapa",
+    "lat": 16.6181,
+    "lng": -93.0942,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Jesús María",
+    "lat": 20.6078,
+    "lng": -102.2242,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Cardonal",
+    "lat": 20.6167,
+    "lng": -99.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "José Cardel",
+    "lat": 19.3667,
+    "lng": -96.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Mapastepec",
+    "lat": 15.4411,
+    "lng": -92.8916,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Texcaltitlán",
+    "lat": 18.9297,
+    "lng": -99.9372,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Puerto Morelos",
+    "lat": 20.8536,
+    "lng": -86.8753,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "Jamiltepec",
+    "lat": 16.2833,
+    "lng": -97.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Senguio",
+    "lat": 19.7328,
+    "lng": -100.3522,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Cacahoatán",
+    "lat": 17.1667,
+    "lng": -92.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Cherán",
+    "lat": 19.6833,
+    "lng": -101.95,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Ixtlahuacán del Río",
+    "lat": 20.8667,
+    "lng": -103.25,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Cotija de la Paz",
+    "lat": 19.8167,
+    "lng": -102.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Santa Ana Jilotzingo",
+    "lat": 19.4,
+    "lng": -99.2333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Vista Hermosa de Negrete",
+    "lat": 20.2717,
+    "lng": -102.4749,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Ignacio Cerro Gordo",
+    "lat": 20.7333,
+    "lng": -102.5167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Ajacuba",
+    "lat": 20.0833,
+    "lng": -99.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Huehuetla",
+    "lat": 20.1075,
+    "lng": -97.6233,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tlalnelhuayocan",
+    "lat": 19.5667,
+    "lng": -96.9667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Aldama",
+    "lat": 28.8386,
+    "lng": -105.9111,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Asunción Nochixtlán",
+    "lat": 17.45,
+    "lng": -97.2167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Santa Cruz Zenzontepec",
+    "lat": 16.5333,
+    "lng": -97.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Coalcomán de Vásquez Pallares Uno",
+    "lat": 18.6442,
+    "lng": -103.1267,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Coalcomán de Vázquez Pallares",
+    "lat": 18.7833,
+    "lng": -103.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Blas Atempa",
+    "lat": 16.3167,
+    "lng": -95.2167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Cuautitlán",
+    "lat": 19.4522,
+    "lng": -104.3583,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Filomeno Mata",
+    "lat": 20.2,
+    "lng": -97.7,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Santiago Ixcuintla",
+    "lat": 21.811,
+    "lng": -105.2079,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nayarit"
+  },
+  {
+    "city": "San José Tenango",
+    "lat": 18.15,
+    "lng": -96.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Pijijiapan",
+    "lat": 15.6833,
+    "lng": -93.2167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Xochiatipan de Castillo",
+    "lat": 20.8333,
+    "lng": -98.285,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Tlacoachistlahuaca",
+    "lat": 16.7833,
+    "lng": -98.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Cuquío",
+    "lat": 20.929,
+    "lng": -103.0229,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Unión de San Antonio",
+    "lat": 21.128,
+    "lng": -102.006,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Zapotlán del Rey",
+    "lat": 20.4674,
+    "lng": -102.9248,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "San Bartolo Tutotepec",
+    "lat": 20.4,
+    "lng": -98.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Villa Corona",
+    "lat": 20.2417,
+    "lng": -103.6167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Mazapil",
+    "lat": 24.6383,
+    "lng": -101.5553,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Benito Juárez",
+    "lat": 20.8833,
+    "lng": -98.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Amacuzac",
+    "lat": 18.6,
+    "lng": -99.37,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Palau",
+    "lat": 27.9167,
+    "lng": -101.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Santos Reyes Nopala",
+    "lat": 16.1,
+    "lng": -97.15,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Compostela",
+    "lat": 21.2389,
+    "lng": -104.9,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nayarit"
+  },
+  {
+    "city": "Moloacán",
+    "lat": 17.9833,
+    "lng": -94.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tenango de Doria",
+    "lat": 20.3356,
+    "lng": -98.2267,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Ciudad Hidalgo",
+    "lat": 14.6792,
+    "lng": -92.1497,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Pajapan",
+    "lat": 18.2667,
+    "lng": -94.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tepatlaxco",
+    "lat": 19.0667,
+    "lng": -97.9667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tasquillo",
+    "lat": 20.6167,
+    "lng": -99.25,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Totutla",
+    "lat": 19.2167,
+    "lng": -96.9667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Ziracuaretiro",
+    "lat": 19.4333,
+    "lng": -101.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Ignacio de la Llave",
+    "lat": 18.6618,
+    "lng": -95.9721,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Mecayapan",
+    "lat": 18.2167,
+    "lng": -94.8333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Ejutla de Crespo",
+    "lat": 16.5672,
+    "lng": -96.7308,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Pisaflores",
+    "lat": 21.1933,
+    "lng": -99.005,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Calnali",
+    "lat": 20.9,
+    "lng": -98.5833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Tlahuelilpan",
+    "lat": 20.1297,
+    "lng": -99.2286,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "San Felipe",
+    "lat": 31.0275,
+    "lng": -114.8353,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Peñamiller",
+    "lat": 21.0519,
+    "lng": -99.815,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Dzitbalché",
+    "lat": 20.3167,
+    "lng": -90.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "San Juan Lalana",
+    "lat": 17.4667,
+    "lng": -95.8833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Teocelo",
+    "lat": 19.3833,
+    "lng": -96.9667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Zinapécuaro",
+    "lat": 19.8603,
+    "lng": -100.8275,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Alfajayucan",
+    "lat": 20.4,
+    "lng": -99.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Salinas de Hidalgo",
+    "lat": 22.628,
+    "lng": -101.7156,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Nuevo San Juan Parangaricutiro",
+    "lat": 19.4,
+    "lng": -102.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Chinampa de Gorostiza",
+    "lat": 21.3667,
+    "lng": -97.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Jilotepec",
+    "lat": 19.6097,
+    "lng": -96.9511,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Jalpa de Méndez",
+    "lat": 18.1764,
+    "lng": -93.0631,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Epitacio Huerta",
+    "lat": 20.1348,
+    "lng": -100.2934,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Tecolotlán",
+    "lat": 20.1,
+    "lng": -103.8333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "San Gabriel",
+    "lat": 19.7,
+    "lng": -103.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tlacolula de Matamoros",
+    "lat": 16.9542,
+    "lng": -96.4792,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ciudad Guadalupe Victoria",
+    "lat": 24.4497,
+    "lng": -104.1225,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Zapotlán de Juárez",
+    "lat": 19.9667,
+    "lng": -98.85,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Juchique de Ferrer",
+    "lat": 19.8333,
+    "lng": -96.7,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cosautlán",
+    "lat": 19.3333,
+    "lng": -96.9833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Noria de Ángeles",
+    "lat": 22.4433,
+    "lng": -101.9097,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "San Sebastián Tutla",
+    "lat": 17.0667,
+    "lng": -96.6667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Oteapan",
+    "lat": 18,
+    "lng": -94.6667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Santa Anita",
+    "lat": 30.5118,
+    "lng": -111.1234,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Izamal",
+    "lat": 20.9314,
+    "lng": -89.0178,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Venustiano Carranza",
+    "lat": 16.3294,
+    "lng": -92.5625,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Santiago Tulantepec",
+    "lat": 20.0397,
+    "lng": -98.3575,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Ciudad de Huitzuco",
+    "lat": 18.3,
+    "lng": -99.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "El Rosario",
+    "lat": 22.9922,
+    "lng": -105.8572,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Santa Catarina Juquila",
+    "lat": 16.2364,
+    "lng": -97.2919,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Vicente Guerrero",
+    "lat": 23.75,
+    "lng": -103.9833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "San Julián",
+    "lat": 21.0167,
+    "lng": -102.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tlaltetela",
+    "lat": 19.3167,
+    "lng": -96.9,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Ixhuatlán del Sureste",
+    "lat": 18.017,
+    "lng": -94.38,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Jacinto Amilpas",
+    "lat": 17.1,
+    "lng": -96.7667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "La Cruz",
+    "lat": 23.9214,
+    "lng": -106.8919,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Capilla de Guadalupe",
+    "lat": 20.65,
+    "lng": -102.8,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tatahuicapan",
+    "lat": 18.25,
+    "lng": -94.7667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cosío",
+    "lat": 22.3667,
+    "lng": -102.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Aguascalientes"
+  },
+  {
+    "city": "Cochoapa el Grande",
+    "lat": 17.2,
+    "lng": -98.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Madera",
+    "lat": 29.19,
+    "lng": -108.1414,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Santa María Petapa",
+    "lat": 16.8167,
+    "lng": -95.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ayutla de los Libres",
+    "lat": 16.9,
+    "lng": -99.2167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Amatitán",
+    "lat": 20.835,
+    "lng": -103.731,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Erongarícuaro",
+    "lat": 19.5833,
+    "lng": -101.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Chilcuautla",
+    "lat": 20.3333,
+    "lng": -99.2333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Puréparo de Echaíz",
+    "lat": 19.9,
+    "lng": -102.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Pichucalco",
+    "lat": 17.5,
+    "lng": -93.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Huasca de Ocampo",
+    "lat": 20.2028,
+    "lng": -98.5758,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Tanhuato de Guerrero",
+    "lat": 20.2819,
+    "lng": -102.3319,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Pedro Tapanatepec",
+    "lat": 16.3667,
+    "lng": -94.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Zacualpan",
+    "lat": 18.7197,
+    "lng": -99.78,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Nopala de Villagran",
+    "lat": 20.2528,
+    "lng": -99.6433,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Huitzilan",
+    "lat": 19.9667,
+    "lng": -97.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "La Magdalena Tlaltelulco",
+    "lat": 19.2667,
+    "lng": -98.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "Guadalupe Victoria",
+    "lat": 19.2833,
+    "lng": -97.3333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "El Arenal",
+    "lat": 20.2167,
+    "lng": -98.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Acala",
+    "lat": 16.5533,
+    "lng": -92.8069,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Talpa de Allende",
+    "lat": 20.3806,
+    "lng": -104.8222,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Calkiní",
+    "lat": 20.3667,
+    "lng": -90.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Tecuala",
+    "lat": 22.4004,
+    "lng": -105.46,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nayarit"
+  },
+  {
+    "city": "Coquimatlán",
+    "lat": 19.2038,
+    "lng": -103.8086,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Colima"
+  },
+  {
+    "city": "Chemax",
+    "lat": 20.655,
+    "lng": -87.9372,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "San Mateo del Mar",
+    "lat": 16.2105,
+    "lng": -94.9822,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Cerritos",
+    "lat": 22.4275,
+    "lng": -100.2783,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Tepetzintla",
+    "lat": 21.1658,
+    "lng": -97.8511,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Loreto",
+    "lat": 26.0128,
+    "lng": -111.3433,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Tlaxcala",
+    "lat": 19.3125,
+    "lng": -98.24,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tlaxcala"
+  },
+  {
+    "city": "Mineral del Monte",
+    "lat": 20.1333,
+    "lng": -98.6667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Técpan de Galeana",
+    "lat": 17.25,
+    "lng": -100.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Zontecomatlán de López y Fuentes",
+    "lat": 20.7667,
+    "lng": -98.3333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Guachochi",
+    "lat": 26.8194,
+    "lng": -107.07,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Tlayacapan",
+    "lat": 18.9556,
+    "lng": -98.9811,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Chiconquiaco",
+    "lat": 19.75,
+    "lng": -96.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Nacozari Viejo",
+    "lat": 30.3833,
+    "lng": -109.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Churumuco de Morelos",
+    "lat": 18.6167,
+    "lng": -101.6333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Santa Rosalía",
+    "lat": 27.3389,
+    "lng": -112.2669,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Tianguistengo",
+    "lat": 20.7278,
+    "lng": -98.6289,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "San Andrés Timilpan",
+    "lat": 19.8667,
+    "lng": -99.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "El Barrio de la Soledad",
+    "lat": 16.8,
+    "lng": -95.1167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ciénega de Flores",
+    "lat": 25.95,
+    "lng": -100.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "Zozocolco de Hidalgo",
+    "lat": 20.1333,
+    "lng": -97.5833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Bochil",
+    "lat": 16.9833,
+    "lng": -92.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Almoloya de Alquisiras",
+    "lat": 18.85,
+    "lng": -99.85,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Juan Aldama",
+    "lat": 24.2911,
+    "lng": -103.3939,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Grajales",
+    "lat": 19.2275,
+    "lng": -97.8039,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Santiago Jocotepec",
+    "lat": 17.5833,
+    "lng": -95.8833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Tepoztlán",
+    "lat": 18.9853,
+    "lng": -99.0997,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Charcas",
+    "lat": 23.1261,
+    "lng": -101.1128,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Santiago de Anaya",
+    "lat": 20.3844,
+    "lng": -98.9647,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Ezequiel Montes",
+    "lat": 20.6667,
+    "lng": -99.8833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Mazamitla",
+    "lat": 19.9153,
+    "lng": -103.0208,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Polotitlán de la Ilustración",
+    "lat": 20.2253,
+    "lng": -99.8154,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Unión de Tula",
+    "lat": 19.957,
+    "lng": -104.268,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tampamolón Corona",
+    "lat": 21.5667,
+    "lng": -98.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "San Gabriel Chilac",
+    "lat": 18.3167,
+    "lng": -97.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "San Pedro Pochutla",
+    "lat": 15.7476,
+    "lng": -96.4666,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Aldama",
+    "lat": 22.9194,
+    "lng": -98.0736,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Guerrero Negro",
+    "lat": 27.9589,
+    "lng": -114.0561,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Tapilula",
+    "lat": 17.25,
+    "lng": -93.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Ixcatepec",
+    "lat": 21.2333,
+    "lng": -98,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Chalma",
+    "lat": 21.2167,
+    "lng": -98.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Ilamatlán",
+    "lat": 20.7833,
+    "lng": -98.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Ascensión",
+    "lat": 31.0928,
+    "lng": -107.9964,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Villa Unión",
+    "lat": 23.1883,
+    "lng": -106.2158,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Cadereyta",
+    "lat": 20.691,
+    "lng": -99.819,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Querétaro"
+  },
+  {
+    "city": "Soyaniquilpan",
+    "lat": 19.9892,
+    "lng": -99.4361,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Villa González Ortega",
+    "lat": 22.5136,
+    "lng": -101.9189,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Miahuatlán",
+    "lat": 18.2833,
+    "lng": -97.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Villa Juárez",
+    "lat": 27.1278,
+    "lng": -109.8426,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Santa María Jalapa del Marqués",
+    "lat": 16.4401,
+    "lng": -95.4434,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Singuilucan",
+    "lat": 19.9675,
+    "lng": -98.5178,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Mazatlán Villa de Flores",
+    "lat": 18.0167,
+    "lng": -96.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "La Crucecita",
+    "lat": 15.7753,
+    "lng": -96.1425,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Tezontepec",
+    "lat": 19.8833,
+    "lng": -98.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Nacozari de García",
+    "lat": 30.3833,
+    "lng": -109.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Santa Cruz Atizapán",
+    "lat": 19.1756,
+    "lng": -99.4886,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Chapantongo",
+    "lat": 20.2833,
+    "lng": -99.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Valparaíso",
+    "lat": 22.7667,
+    "lng": -103.5667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Ayutla",
+    "lat": 20.8167,
+    "lng": -104.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Nuevo Ideal",
+    "lat": 24.8875,
+    "lng": -105.0728,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Vicente Guerrero",
+    "lat": 30.7264,
+    "lng": -115.9903,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Santa Cruz Amilpas",
+    "lat": 17.0667,
+    "lng": -96.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Pueblo Nuevo",
+    "lat": 17.15,
+    "lng": -92.9,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Huazalingo",
+    "lat": 21.8156,
+    "lng": -98.5078,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Valtierrilla",
+    "lat": 20,
+    "lng": 31,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Santiago Amoltepec",
+    "lat": 16.6167,
+    "lng": -97.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Isla Mujeres",
+    "lat": 21.2333,
+    "lng": -86.7333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "Xalpatlahuac",
+    "lat": 17.3333,
+    "lng": -98.65,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "El Fuerte",
+    "lat": 26.4214,
+    "lng": -108.62,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Progreso",
+    "lat": 32.5842,
+    "lng": -115.5842,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Bacalar",
+    "lat": 18.6769,
+    "lng": -88.3953,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "Villa Sola de Vega",
+    "lat": 16.5125,
+    "lng": -96.9806,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Eloxochitlán",
+    "lat": 18.5088,
+    "lng": -96.9227,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Santa Ana Maya",
+    "lat": 20,
+    "lng": -101.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Pedro Jicayán",
+    "lat": 16.4167,
+    "lng": -97.9833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Santa Ana",
+    "lat": 30.5406,
+    "lng": -111.1205,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "San Miguel Xoxtla",
+    "lat": 19.1833,
+    "lng": -98.3,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Mecatlán",
+    "lat": 20.2167,
+    "lng": -97.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Emiliano Zapata",
+    "lat": 19.65,
+    "lng": -98.55,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Pantepec",
+    "lat": 17.1833,
+    "lng": -93.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Tzintzuntzán",
+    "lat": 19.6283,
+    "lng": -101.5789,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Juchipila",
+    "lat": 21.4103,
+    "lng": -103.1175,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Cuichapa",
+    "lat": 18.76,
+    "lng": -96.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tempoal de Sánchez",
+    "lat": 21.5167,
+    "lng": -98.3833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "La Magdalena Chichicaspa",
+    "lat": 19.4181,
+    "lng": -99.3228,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Huixcolotla",
+    "lat": 18.9147,
+    "lng": -97.7736,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Cocotitlán",
+    "lat": 19.2167,
+    "lng": -98.85,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Citlaltépec",
+    "lat": 21.3297,
+    "lng": -97.8789,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Yecuatla",
+    "lat": 19.8667,
+    "lng": -96.7833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Bartolo Yautepec",
+    "lat": 16.42,
+    "lng": -95.91,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Abasolo",
+    "lat": 24.0559,
+    "lng": -98.3733,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Jacala",
+    "lat": 21.0053,
+    "lng": -99.1719,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "San Marcos",
+    "lat": 16.7958,
+    "lng": -99.3833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "El Parral",
+    "lat": 16.3662,
+    "lng": -93.0067,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Pánuco de Coronado",
+    "lat": 24.5392,
+    "lng": -104.3253,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Ojuelos de Jalisco",
+    "lat": 21.8667,
+    "lng": -101.5833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Jaltenango",
+    "lat": 15.8725,
+    "lng": -92.725,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "San Fernando",
+    "lat": 16.8717,
+    "lng": -93.2063,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "San Juan del Rio del Centauro del Norte",
+    "lat": 24.7667,
+    "lng": -104.4667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Chiautla de Tapia",
+    "lat": 18.3015,
+    "lng": -98.6034,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "José María Morelos",
+    "lat": 19.75,
+    "lng": -88.7,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Quintana Roo"
+  },
+  {
+    "city": "Tolcayuca",
+    "lat": 19.95,
+    "lng": -98.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "San Nicolás de los Ranchos",
+    "lat": 19.0667,
+    "lng": -98.4833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Ángel R. Cabada",
+    "lat": 18.5969,
+    "lng": -95.4453,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Pedro Ixcatlán",
+    "lat": 18.15,
+    "lng": -96.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Mixtla de Altamirano",
+    "lat": 18.6,
+    "lng": -97,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tlachichilco",
+    "lat": 20.6217,
+    "lng": -98.1994,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Tepetzintla",
+    "lat": 19.9667,
+    "lng": -97.8333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Jiquipilas",
+    "lat": 16.6683,
+    "lng": -93.6444,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Huandacareo",
+    "lat": 19.9906,
+    "lng": -101.275,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Espita",
+    "lat": 21.0128,
+    "lng": -88.3047,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Epazoyucan",
+    "lat": 20.0177,
+    "lng": -98.6361,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Olintla",
+    "lat": 20.1,
+    "lng": -97.6833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Santa Isabel Cholula",
+    "lat": 19,
+    "lng": -98.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Muna",
+    "lat": 20.48,
+    "lng": -89.72,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Sonoita",
+    "lat": 31.8614,
+    "lng": -112.8544,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Ajijic",
+    "lat": 20.3,
+    "lng": -103.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tlacolulan",
+    "lat": 19.6667,
+    "lng": -97,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Pihuamo",
+    "lat": 18.95,
+    "lng": -103.167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Villa Purificación",
+    "lat": 19.5667,
+    "lng": -104.3833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Amatenango del Valle",
+    "lat": 16.5167,
+    "lng": -92.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "San Pablo Atlazalpan",
+    "lat": 19.2172,
+    "lng": -98.909,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Anenecuilco",
+    "lat": 18.7781,
+    "lng": -98.985,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Tolimán",
+    "lat": 19.5333,
+    "lng": -103.9,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "González",
+    "lat": 22.8281,
+    "lng": -98.4306,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Temamatla",
+    "lat": 19.2028,
+    "lng": -98.87,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Zaragoza",
+    "lat": 28.4869,
+    "lng": -100.9175,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Jamapa",
+    "lat": 19.0411,
+    "lng": -96.2411,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Candelaria",
+    "lat": 18.1835,
+    "lng": -91.0463,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "San Luis de La Loma",
+    "lat": 17.2714,
+    "lng": -100.8911,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "La Trinitaria",
+    "lat": 16.1203,
+    "lng": -92.0408,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Joquicingo",
+    "lat": 19.0556,
+    "lng": -99.5467,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Tezoatlán de Segura y Luna",
+    "lat": 17.65,
+    "lng": -97.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Saucillo",
+    "lat": 28.0333,
+    "lng": -105.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Tixkokob",
+    "lat": 21.0022,
+    "lng": -89.3936,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Acanceh",
+    "lat": 20.8133,
+    "lng": -89.4524,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Álamos",
+    "lat": 27.0275,
+    "lng": -108.94,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Nacajuca",
+    "lat": 18.1692,
+    "lng": -93.0197,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Texcatepec",
+    "lat": 20.5833,
+    "lng": -98.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Mineral de Angangueo",
+    "lat": 19.6167,
+    "lng": -100.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Soyaló",
+    "lat": 16.9333,
+    "lng": -92.9833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Villa Corzo",
+    "lat": 16.1848,
+    "lng": -93.2677,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Totolapan",
+    "lat": 18.9869,
+    "lng": -98.9197,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Emiliano Zapata",
+    "lat": 16.5392,
+    "lng": -92.8967,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Villa Unión",
+    "lat": 23.9667,
+    "lng": -104.0333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Tezontepec de Aldama",
+    "lat": 19.8833,
+    "lng": -98.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Santa Bárbara",
+    "lat": 26.8133,
+    "lng": -105.8203,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Zaragoza",
+    "lat": 17.9531,
+    "lng": -94.6414,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Santa Catarina Ayotzingo",
+    "lat": 19.2647,
+    "lng": -98.8975,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Almoloya",
+    "lat": 19.7,
+    "lng": -98.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Altamirano",
+    "lat": 16.7361,
+    "lng": -92.0389,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "San Ignacio Cohuirimpo",
+    "lat": 27.05,
+    "lng": -109.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Tenango del Aire",
+    "lat": 19.1575,
+    "lng": -98.8581,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "San Juanito",
+    "lat": 27.97,
+    "lng": -107.6003,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Tierra Colorada",
+    "lat": 17.1656,
+    "lng": -99.5264,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Candelaria Loxicha",
+    "lat": 15.9167,
+    "lng": -96.4833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Coacoatzintla",
+    "lat": 19.65,
+    "lng": -96.9333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Las Veredas",
+    "lat": 23.1503,
+    "lng": -109.7061,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Santiago Tangamandapio",
+    "lat": 19.95,
+    "lng": -102.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Teotlaltzingo",
+    "lat": 19.2333,
+    "lng": -98.4833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Santiago Suchilquitongo",
+    "lat": 17.25,
+    "lng": -96.8833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Cuatro Ciénegas de Carranza",
+    "lat": 26.9861,
+    "lng": -102.0664,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Coahuila"
+  },
+  {
+    "city": "Molango",
+    "lat": 20.7844,
+    "lng": -98.7175,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Coroneo",
+    "lat": 20.1333,
+    "lng": -100.3333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guanajuato"
+  },
+  {
+    "city": "Canatlán",
+    "lat": 24.52,
+    "lng": -104.78,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Teocuitatlán de Corona",
+    "lat": 20.0167,
+    "lng": -103.1833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Agua Blanca Iturbide",
+    "lat": 20.35,
+    "lng": -98.35,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Hecelchakán",
+    "lat": 20.1667,
+    "lng": -90.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Jaltocan",
+    "lat": 21.1333,
+    "lng": -98.5383,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Chavinda",
+    "lat": 20.0167,
+    "lng": -102.45,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Minatitlán",
+    "lat": 19.3833,
+    "lng": -104.05,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Colima"
+  },
+  {
+    "city": "Tlalixtac de Cabrera",
+    "lat": 17.0667,
+    "lng": -96.65,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Tetela del Volcán",
+    "lat": 18.9633,
+    "lng": -99.2533,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "San Blas",
+    "lat": 21.5397,
+    "lng": -105.2856,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nayarit"
+  },
+  {
+    "city": "Akil",
+    "lat": 20.2656,
+    "lng": -89.3478,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Mexicaltzingo",
+    "lat": 19.2092,
+    "lng": -99.5858,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Cuapiaxtla de Madero",
+    "lat": 18.9167,
+    "lng": -97.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "La Misión",
+    "lat": 21.1,
+    "lng": -99.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Chichihualco",
+    "lat": 17.655,
+    "lng": -99.674,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Ciudad Tula",
+    "lat": 23,
+    "lng": -99.72,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Iliatenco",
+    "lat": 18.2167,
+    "lng": -99.4833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Parilla",
+    "lat": 17.9119,
+    "lng": -92.9175,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tabasco"
+  },
+  {
+    "city": "Benemérito",
+    "lat": 16.5172,
+    "lng": -90.6531,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Huejuquilla el Alto",
+    "lat": 22.6256,
+    "lng": -103.8964,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Pajacuarán",
+    "lat": 20.1178,
+    "lng": -102.5667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Pedro Huamelula",
+    "lat": 16.0167,
+    "lng": -95.6667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Platón Sánchez",
+    "lat": 21.2833,
+    "lng": -98.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "China",
+    "lat": 25.7033,
+    "lng": -99.2365,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "San Nicolas Buenos Aires",
+    "lat": 19.1667,
+    "lng": -97.55,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tzucacab",
+    "lat": 20.0708,
+    "lng": -89.0506,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Anáhuac",
+    "lat": 28.48,
+    "lng": -106.7442,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Boca del Rio",
+    "lat": 19.1056,
+    "lng": -96.1078,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cuicatlan",
+    "lat": 17.8,
+    "lng": -96.95,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Coycoyan de las Flores",
+    "lat": 17.2667,
+    "lng": -98.2667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "San Carlos Yautepec",
+    "lat": 16.5,
+    "lng": -96.1,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Cuencamé de Ceniceros",
+    "lat": 24.8667,
+    "lng": -103.7,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Tekit",
+    "lat": 20.5322,
+    "lng": -89.3314,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Etchojoa",
+    "lat": 26.8667,
+    "lng": -109.65,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Ciudad Cuauhtémoc",
+    "lat": 21.2833,
+    "lng": -98.3667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Santo Tomás de los Plátanos",
+    "lat": 19.1817,
+    "lng": -100.2589,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Pueblo Viejo",
+    "lat": 19.179,
+    "lng": -100.2984,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "San Gregorio Atzompa",
+    "lat": 19.0224,
+    "lng": -98.3445,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tepetlán",
+    "lat": 19.6667,
+    "lng": -96.8,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Comala",
+    "lat": 19.3208,
+    "lng": -103.7603,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Colima"
+  },
+  {
+    "city": "Tila",
+    "lat": 17.3,
+    "lng": -92.4333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Xicoténcatl",
+    "lat": 22.9958,
+    "lng": -98.9447,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Tamaulipas"
+  },
+  {
+    "city": "Villa Aldama",
+    "lat": 19.65,
+    "lng": -97.2333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Cuervos",
+    "lat": 32.6308,
+    "lng": -114.8569,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Lototla",
+    "lat": 20.8392,
+    "lng": -98.7178,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Chanal",
+    "lat": 16.6489,
+    "lng": -92.2214,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Tlahualilo de Zaragoza",
+    "lat": 26.1083,
+    "lng": -103.4431,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Durango"
+  },
+  {
+    "city": "Seybaplaya",
+    "lat": 19.6394,
+    "lng": -90.6883,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Santa María Jacatepec",
+    "lat": 17.85,
+    "lng": -96.2,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "San Juanito de Escobedo",
+    "lat": 20.8,
+    "lng": -104,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Halachó",
+    "lat": 20.4764,
+    "lng": -90.0819,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Zacualpan de Amilpas",
+    "lat": 18.7836,
+    "lng": -98.7594,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "Ecatzingo",
+    "lat": 18.95,
+    "lng": -98.75,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "San Agustín de las Juntas",
+    "lat": 17,
+    "lng": -96.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Doctor Arroyo",
+    "lat": 23.6667,
+    "lng": -100.1667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Nuevo León"
+  },
+  {
+    "city": "San Pablo Huixtepec",
+    "lat": 16.8167,
+    "lng": -96.7833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Choix",
+    "lat": 26.7086,
+    "lng": -108.3253,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Villa de Guadalupe",
+    "lat": 23.3667,
+    "lng": -100.75,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "San Luis Potosí"
+  },
+  {
+    "city": "Mascota",
+    "lat": 20.5235,
+    "lng": -104.7886,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Tlahuiltepa",
+    "lat": 20.9233,
+    "lng": -98.9497,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Otumba",
+    "lat": 19.6989,
+    "lng": -98.7572,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Carácuaro",
+    "lat": 19.0167,
+    "lng": -101.1261,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "Santa María Ajoloapan",
+    "lat": 19.9692,
+    "lng": -99.0353,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Cuetzala del Progreso",
+    "lat": 18.2833,
+    "lng": -99.8333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Zacapoaxtla",
+    "lat": 19.8833,
+    "lng": -97.5833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Tecoh",
+    "lat": 20.7419,
+    "lng": -89.4744,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Yucatán"
+  },
+  {
+    "city": "Ciudad Insurgentes",
+    "lat": 25.2617,
+    "lng": -111.7744,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California Sur"
+  },
+  {
+    "city": "Amatlán de los Reyes",
+    "lat": 18.8457,
+    "lng": -96.9149,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Coatetelco",
+    "lat": 18.7294,
+    "lng": -99.3256,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Morelos"
+  },
+  {
+    "city": "San Pedro Atocpan",
+    "lat": 19.2006,
+    "lng": -99.0492,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Ciudad de México"
+  },
+  {
+    "city": "Ixtapa Zihuatanejo",
+    "lat": 17.6367,
+    "lng": -101.5514,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Guerrero"
+  },
+  {
+    "city": "Chilón",
+    "lat": 17.1167,
+    "lng": -92.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "San Francisco Ixhuatan",
+    "lat": 16.35,
+    "lng": -94.4833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Higuera de Zaragoza",
+    "lat": 25.95,
+    "lng": -109.2833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Tepechitlán",
+    "lat": 21.6667,
+    "lng": -103.3333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Lerma",
+    "lat": 19.8,
+    "lng": -90.6,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Campeche"
+  },
+  {
+    "city": "Tzitzio",
+    "lat": 19.5856,
+    "lng": -100.9231,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Michoacán"
+  },
+  {
+    "city": "San Francisco Chimalpa",
+    "lat": 19.4419,
+    "lng": -99.3419,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Almoloya del Río",
+    "lat": 19.1586,
+    "lng": -99.4886,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "La Junta",
+    "lat": 28.4778,
+    "lng": -107.3317,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Tlahuitoltepec",
+    "lat": 17.1,
+    "lng": -96.0667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Santa María del Tule",
+    "lat": 17.0465,
+    "lng": -96.6363,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "San José de Gracia",
+    "lat": 22.15,
+    "lng": -102.4167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Aguascalientes"
+  },
+  {
+    "city": "Tepetitlan",
+    "lat": 20.1842,
+    "lng": -99.3808,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Hidalgo"
+  },
+  {
+    "city": "Tataltepec de Valdés",
+    "lat": 16.3064,
+    "lng": -97.5461,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ayapango",
+    "lat": 19.1264,
+    "lng": -98.8028,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Santa María Xadani",
+    "lat": 16.3667,
+    "lng": -95.0167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "San Juan Ixcaquixtla",
+    "lat": 18.45,
+    "lng": -97.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Hostotipaquillo",
+    "lat": 21.2167,
+    "lng": -103.85,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Jalisco"
+  },
+  {
+    "city": "Lázaro Cárdenas",
+    "lat": 28.3897,
+    "lng": -105.6236,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Monte Escobedo",
+    "lat": 22.3,
+    "lng": -103.5667,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Zacatecas"
+  },
+  {
+    "city": "Teotitlán",
+    "lat": 18.1333,
+    "lng": -97.0833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Pantelhó",
+    "lat": 17,
+    "lng": -92.4833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chiapas"
+  },
+  {
+    "city": "Rayón",
+    "lat": 19.1481,
+    "lng": -99.58,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "México"
+  },
+  {
+    "city": "Vícam Pueblo",
+    "lat": 27.6422,
+    "lng": -110.2897,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "El Espinal",
+    "lat": 16.4906,
+    "lng": -95.0444,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ahumada",
+    "lat": 30.6186,
+    "lng": -106.5122,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  },
+  {
+    "city": "Coahuitlán",
+    "lat": 20.2667,
+    "lng": -97.7167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "San Pedro Ixtlahuaca",
+    "lat": 17.05,
+    "lng": -96.8167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "Ayotoxco de Guerrero",
+    "lat": 20.1,
+    "lng": -97.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "Bacobampo",
+    "lat": 26.9889,
+    "lng": -109.65,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Hueyotlipan",
+    "lat": 18.9,
+    "lng": -97.85,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Puebla"
+  },
+  {
+    "city": "San Pablo Villa de Mitla",
+    "lat": 16.917,
+    "lng": -96.4,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Oaxaca"
+  },
+  {
+    "city": "San Quintín",
+    "lat": 30.4837,
+    "lng": -115.95,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Esperanza",
+    "lat": 27.58,
+    "lng": -109.9298,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Nautla",
+    "lat": 20.2167,
+    "lng": -96.7833,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Veracruz"
+  },
+  {
+    "city": "Altata",
+    "lat": 24.6333,
+    "lng": -107.9167,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sinaloa"
+  },
+  {
+    "city": "Mazatán",
+    "lat": 29.0167,
+    "lng": -110.1333,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Sonora"
+  },
+  {
+    "city": "Punta Prieta",
+    "lat": 28.9289,
+    "lng": -114.1556,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Baja California"
+  },
+  {
+    "city": "Las Delicias",
+    "lat": 28.2,
+    "lng": -105.5,
+    "country": "Mexico",
+    "iso2": "MX",
+    "name": "Chihuahua"
+  }
+]

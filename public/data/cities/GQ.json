@@ -1,0 +1,130 @@
+[
+  {
+    "city": "Malabo",
+    "lat": 3.7456,
+    "lng": 8.7744,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Bioko Norte"
+  },
+  {
+    "city": "Bata",
+    "lat": 1.865,
+    "lng": 9.77,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Litoral"
+  },
+  {
+    "city": "Sevilla de Niefang",
+    "lat": 1.85,
+    "lng": 10.25,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Centro Sur"
+  },
+  {
+    "city": "Ebebiyín",
+    "lat": 2.15,
+    "lng": 11.3167,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Kié-Ntem"
+  },
+  {
+    "city": "Santiago de Baney",
+    "lat": 3.7,
+    "lng": 8.9167,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Bioko Norte"
+  },
+  {
+    "city": "Añisoc",
+    "lat": 1.85,
+    "lng": 10.7667,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Wele-Nzas"
+  },
+  {
+    "city": "Bengonbeyene",
+    "lat": 1.6931,
+    "lng": 11.0342,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Wele-Nzas"
+  },
+  {
+    "city": "Mbini",
+    "lat": 1.5833,
+    "lng": 9.6167,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Litoral"
+  },
+  {
+    "city": "Aconibe",
+    "lat": 1.3,
+    "lng": 10.9333,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Wele-Nzas"
+  },
+  {
+    "city": "Rebola",
+    "lat": 3.7192,
+    "lng": 8.8531,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Bioko Norte"
+  },
+  {
+    "city": "Luba",
+    "lat": 3.45,
+    "lng": 8.55,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Bioko Sur"
+  },
+  {
+    "city": "Mongomo",
+    "lat": 1.6287,
+    "lng": 11.3168,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Wele-Nzas"
+  },
+  {
+    "city": "Palé",
+    "lat": -1.4069,
+    "lng": 5.6322,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Annobón"
+  },
+  {
+    "city": "Evinayong",
+    "lat": 1.45,
+    "lng": 10.5667,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Centro Sur"
+  },
+  {
+    "city": "Djibloho",
+    "lat": 1.5889,
+    "lng": 10.8225,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Djibloho"
+  },
+  {
+    "city": "Calatrava",
+    "lat": 1.1164,
+    "lng": 9.4186,
+    "country": "Equatorial Guinea",
+    "iso2": "GQ",
+    "name": "Litoral"
+  }
+]

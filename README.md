@@ -1,30 +1,161 @@
-# React + TypeScript + Vite
+# Backpacker Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A travel job board, marketplace and community for backpackers: seasonal,
+working-holiday and remote jobs (imported daily and posted by members), buy/sell
+listings (vehicles and gear), travel plans, travel logs and in-app messaging.
+Production: <https://www.backpackerportal.com>.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **SPA**: React 19, Vite 7, TanStack Router and Query, Tailwind v4, i18next.
+- **Data**: the SPA talks to Supabase (Postgres, Auth, Storage, Realtime)
+  directly. Row level security is the access boundary.
+- **Vercel edge functions** (`api/`): meta tags for detail pages
+  (`render.ts`), SEO landing pages (`jobs-landing.ts`), email and job alerts,
+  unsubscribe, health and keep-alive.
+- **GitHub Actions**: job import, cleanup, sitemap, database migrations, schema
+  backup and CI.
+- **Static data**: city lists per country in `public/data/cities/`.
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- Node.js 22 or newer (see `.nvmrc`) and npm
+- A Supabase project (URL and anon key) for local development
 
-- Configure the top-level `parserOptions` property like this:
+## Setup
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json', './tsconfig.app.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+npm ci
+cp env.production.example .env.local   # then fill in the values
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+Never commit real secrets. Anything prefixed `VITE_` is compiled into the public
+JavaScript bundle, so it must never hold a secret.
+
+### Environment variables
+
+**Browser build** (`.env.local` locally, Vercel project settings in production):
+
+| Name | Purpose |
+| --- | --- |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Required. Also read by the edge functions. |
+| `VITE_SENTRY_DSN` | Error reporting; off when unset. |
+| `VITE_APP_ENV`, `VITE_APP_VERSION` | Sentry environment and fallback release. |
+| `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
+| `VITE_ENABLE_MALWARE_SCAN` | Upload scanning flag. |
+
+**Edge functions only** (Vercel project settings, secret):
+`SUPABASE_SERVICE_ROLE_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`,
+`BREVO_SENDER_NAME`, `ADMIN_EMAIL`, `CRON_SECRET`.
+
+`VERCEL_GIT_COMMIT_SHA` is provided by Vercel and becomes the Sentry release.
+
+**GitHub Actions secrets**: `SUPABASE_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
+`IMPORT_AUTHOR_ID`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `VITE_SUPABASE_URL`,
+`VITE_SUPABASE_ANON_KEY`. The workflows set `SUPABASE_URL` and `SITE_URL`
+themselves.
+
+**Scripts** (`scripts/`): `SUPABASE_URL` (or `VITE_SUPABASE_URL`),
+`SUPABASE_SERVICE_ROLE_KEY`, `IMPORT_AUTHOR_ID`, `SITE_URL`, `ADZUNA_APP_ID`,
+`ADZUNA_APP_KEY`.
+
+**Local tooling**: `ANALYZE`, `E2E_BASE_URL`, `E2E_TEST_EMAIL`,
+`E2E_TEST_PASSWORD`, `PW_CHROMIUM_PATH`, `CI`.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Type-check and production build into `dist/` |
+| `npm run preview` | Serve the built app |
+| `ANALYZE=1 npm run build` | Also write `node_modules/.cache/bundle-stats.html` |
+| `npx biome check .` | Lint and format check (`npm run format` fixes) |
+| `npm run tsc` / `npm run tsc:api` | Type-check `src/` / `api/` |
+| `npm run test:run` | Unit tests (Vitest) |
+| `npm run e2e:smoke` | Browser smoke tests on the build, backend mocked |
+| `npm run e2e` | Browser tests against the dev server (see `tests/e2e/README.md`) |
+
+`scripts/` has its own `package.json` per tool and is not covered by the root
+type-check.
+
+## Deployment
+
+- Pushing to `main` deploys to Vercel (`vercel.json`: rewrites, headers, crons).
+- Pushing a change under `supabase/migrations/**` to `main` runs
+  `db-migrate.yml`. Each migration and its entry in `_migrations.applied` commit
+  in one transaction. Use a new, timestamped file name for every change.
+  Statements that cannot run in a transaction (for example
+  `CREATE INDEX CONCURRENTLY`) must be applied by hand.
+- If the ledger table is missing, the workflow stops. Run it manually with
+  `baseline_through` set to the last file already present in the database, then
+  run it again.
+
+The two deployments are independent, so keep schema changes compatible with the
+previous app version.
+
+## Scheduled jobs (UTC)
+
+| Schedule | Job | Where |
+| --- | --- | --- |
+| daily 03:00 | Import jobs | `scrape-jobs.yml` |
+| daily 04:00 | Delete expired and stale imported jobs | `cleanup-jobs.yml` |
+| daily 04:00 | Regenerate sitemaps | `generate-sitemap.yml` |
+| Sunday 02:17 | Schema backup | `db-backup.yml` |
+| daily 08:00 | Database keep-alive | Vercel cron `/api/keep-alive` |
+| Monday 09:00 | Job alert emails | Vercel cron `/api/send-job-alerts` |
+
+## Operations
+
+- **Health**: `GET /health` returns 200 `{"ok":true}` when the database answers
+  a query and 503 `{"ok":false}` otherwise. Point an uptime monitor at it.
+- **Errors**: browser errors go to Sentry. Edge function logs are in Vercel,
+  job logs in GitHub Actions.
+- **Roll back the app**: use Instant Rollback on a previous deployment in the
+  Vercel dashboard.
+- **Roll back the database**: migrations are forward-only. Write a new migration
+  that reverses the change, or restore from a backup.
+
+## Backup and restore
+
+**This repository does not back up any data.** `db-backup.yml` stores only the
+`public` schema, as a 30-day artifact. It deliberately uploads no rows: artifacts
+of a public repository can be downloaded by any signed-in GitHub user.
+
+The project owner must confirm in the Supabase dashboard which backups the plan
+includes (daily backups or point-in-time recovery, and their retention), or set
+up a scheduled dump to a private, access-controlled destination.
+
+### Manual dump
+
+Use PostgreSQL client tools at least as new as the server. Provide the
+connection string (the value of the `SUPABASE_DB_URL` secret) through the
+environment from your password manager; do not paste it into files or chat.
+Dumps contain personal data: keep them encrypted and private.
+
+```bash
+# schema only
+pg_dump "$SUPABASE_DB_URL" --schema-only --schema=public --no-owner -Fc -f schema.dump
+# application schema and data
+pg_dump "$SUPABASE_DB_URL" --schema=public --no-owner -Fc -f public.dump
+# accounts (public tables reference them)
+pg_dump "$SUPABASE_DB_URL" --data-only -t auth.users -t auth.identities -Fc -f auth.dump
+```
+
+Files in Supabase Storage are not part of any database dump.
+
+### Restore drill
+
+Run this periodically against a **new, empty** Supabase project or a local
+`supabase start`, never against production. `TARGET_DB_URL` is that database.
+
+1. Restore the schema:
+   `pg_restore --no-owner --section=pre-data -d "$TARGET_DB_URL" public.dump`
+2. Restore accounts:
+   `pg_restore --data-only -d "$TARGET_DB_URL" auth.dump`
+3. Restore rows, then indexes, constraints and policies:
+   `pg_restore --no-owner --section=data --section=post-data -d "$TARGET_DB_URL" public.dump`
+4. Review every reported error, compare row counts with production, and check
+   sign-in and the job list with the app pointed at the target.
+5. Record the date, duration and problems, then delete the target and dumps.

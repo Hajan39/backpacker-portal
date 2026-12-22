@@ -2,11 +2,16 @@ import { expect, test } from "@playwright/test";
 
 /**
  * KOMPLETNÍ MARKETPLACE TESTY - Jobs & Vehicles
- * Test credentials: fyebyrtijdfnslrctv@nesopf.com / Test123
+ * Credentials come from E2E_TEST_EMAIL / E2E_TEST_PASSWORD.
  */
 
-const TEST_EMAIL = "fyebyrtijdfnslrctv@nesopf.com";
-const TEST_PASSWORD = "Test123";
+const TEST_EMAIL = process.env.E2E_TEST_EMAIL ?? "";
+const TEST_PASSWORD = process.env.E2E_TEST_PASSWORD ?? "";
+
+test.skip(
+  !(TEST_EMAIL && TEST_PASSWORD),
+  "Set E2E_TEST_EMAIL and E2E_TEST_PASSWORD to run authenticated tests"
+);
 
 // Helper function pro přihlášení
 async function login(page) {
@@ -266,11 +271,11 @@ test.describe("Marketplace - Jobs CRUD (authenticated)", () => {
 
 test.describe("Marketplace - Vehicles", () => {
   test("4.1 - Procházení seznamu vehicles", async ({ page }) => {
-    await page.goto("/marketplace/vehicles");
+    await page.goto("/marketplace/listings");
     await page.waitForTimeout(2000);
 
     // Ověřit URL
-    expect(page.url()).toContain("/marketplace/vehicles");
+    expect(page.url()).toContain("/marketplace/listings");
 
     // Ověřit zobrazení nadpisu
     const heading = page.getByRole("heading", { level: 1 });
@@ -286,7 +291,7 @@ test.describe("Marketplace - Vehicles", () => {
   });
 
   test("4.2 - Zobrazení vehicle detailu", async ({ page }) => {
-    await page.goto("/marketplace/vehicles");
+    await page.goto("/marketplace/listings");
     await page.waitForTimeout(2000);
 
     // Kliknout na první vehicle
@@ -307,7 +312,7 @@ test.describe("Marketplace - Vehicles", () => {
   });
 
   test("4.3 - Filtry v vehicles", async ({ page }) => {
-    await page.goto("/marketplace/vehicles");
+    await page.goto("/marketplace/listings");
     await page.waitForTimeout(2000);
 
     // Zkusit najít filter controls
@@ -331,11 +336,11 @@ test.describe("Marketplace - Vehicles CRUD (authenticated)", () => {
   });
 
   test("5.1 - Vytvoření nového vehicle listing", async ({ page }) => {
-    await page.goto("/marketplace/vehicles/create");
+    await page.goto("/me/listings/create");
     await page.waitForTimeout(2000);
 
     // Ověřit, že jsme na create stránce
-    expect(page.url()).toContain("/marketplace/vehicles/create");
+    expect(page.url()).toContain("/me/listings/create");
 
     // Vyplnit formulář
     const timestamp = Date.now();
@@ -406,8 +411,8 @@ test.describe("Marketplace - Vehicles CRUD (authenticated)", () => {
 
         // Ověřit success
         const isSuccess =
-          page.url().includes("/marketplace/vehicles/") ||
-          page.url().includes("/me/vehicles") ||
+          page.url().includes("/marketplace/listings/") ||
+          page.url().includes("/me/listings") ||
           (await page.locator("text=/success|úspěš|created/i").count()) > 0;
 
         expect(isSuccess).toBeTruthy();
@@ -416,14 +421,10 @@ test.describe("Marketplace - Vehicles CRUD (authenticated)", () => {
   });
 
   test("5.2 - Zobrazení My Vehicles", async ({ page }) => {
-    await page.goto("/me/vehicles");
+    await page.goto("/me/listings");
     await page.waitForTimeout(2000);
 
-    // Ověřit URL (může být /me/listings nebo /me/vehicles)
-    const urlOk =
-      page.url().includes("/me/vehicles") ||
-      page.url().includes("/me/listings");
-    expect(urlOk).toBeTruthy();
+    expect(page.url()).toContain("/me/listings");
 
     // Ověřit zobrazení nadpisu
     const heading = page.getByRole("heading", { level: 1 });
@@ -431,7 +432,7 @@ test.describe("Marketplace - Vehicles CRUD (authenticated)", () => {
   });
 
   test("5.3 - Kontaktování prodejce (vehicle detail)", async ({ page }) => {
-    await page.goto("/marketplace/vehicles");
+    await page.goto("/marketplace/listings");
     await page.waitForTimeout(2000);
 
     const vehicleCard = page

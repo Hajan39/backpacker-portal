@@ -1,0 +1,186 @@
+[
+  {
+    "city": "Monrovia",
+    "lat": 6.3133,
+    "lng": -10.8014,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Montserrado"
+  },
+  {
+    "city": "Yeebo Town",
+    "lat": 5.25,
+    "lng": -7.9167,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "River Gee"
+  },
+  {
+    "city": "New Kru Town",
+    "lat": 6.3733,
+    "lng": -10.7928,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Montserrado"
+  },
+  {
+    "city": "Upper Buchanan",
+    "lat": 5.9161,
+    "lng": -10.0525,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Grand Bassa"
+  },
+  {
+    "city": "Ganta",
+    "lat": 7.2375,
+    "lng": -8.9814,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Nimba"
+  },
+  {
+    "city": "Buchanan",
+    "lat": 5.8808,
+    "lng": -10.0467,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Grand Bassa"
+  },
+  {
+    "city": "Gbarnga",
+    "lat": 6.998,
+    "lng": -9.473,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Bong"
+  },
+  {
+    "city": "Kakata",
+    "lat": 6.53,
+    "lng": -10.3517,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Margibi"
+  },
+  {
+    "city": "Voinjama",
+    "lat": 8.4167,
+    "lng": -9.75,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Lofa"
+  },
+  {
+    "city": "Harbel",
+    "lat": 6.2833,
+    "lng": -10.35,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Margibi"
+  },
+  {
+    "city": "Zwedru",
+    "lat": 6.0667,
+    "lng": -8.1333,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Grand Gedeh"
+  },
+  {
+    "city": "Foya Tangia",
+    "lat": 8.2713,
+    "lng": -10.2283,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Lofa"
+  },
+  {
+    "city": "Harper",
+    "lat": 4.3667,
+    "lng": -7.7167,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Maryland"
+  },
+  {
+    "city": "Greenville",
+    "lat": 5.0167,
+    "lng": -9.0333,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Sinoe"
+  },
+  {
+    "city": "Tubmanburg",
+    "lat": 6.8667,
+    "lng": -10.8167,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Bomi"
+  },
+  {
+    "city": "Saclepea",
+    "lat": 7.1167,
+    "lng": -8.8333,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Nimba"
+  },
+  {
+    "city": "Sanniquellie",
+    "lat": 7.3622,
+    "lng": -8.7061,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Nimba"
+  },
+  {
+    "city": "Bensonville",
+    "lat": 6.4456,
+    "lng": -10.6097,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Montserrado"
+  },
+  {
+    "city": "Robertsport",
+    "lat": 6.75,
+    "lng": -11.3667,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Grand Cape Mount"
+  },
+  {
+    "city": "Fish Town",
+    "lat": 5.1964,
+    "lng": -7.8756,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "River Gee"
+  },
+  {
+    "city": "Bopolu",
+    "lat": 7.0667,
+    "lng": -10.4875,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Gbarpolu"
+  },
+  {
+    "city": "Barclayville",
+    "lat": 4.6797,
+    "lng": -8.2339,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "Grand Kru"
+  },
+  {
+    "city": "Cestos City",
+    "lat": 5.4667,
+    "lng": -9.5833,
+    "country": "Liberia",
+    "iso2": "LR",
+    "name": "River Cess"
+  }
+]

@@ -1,0 +1,530 @@
+[
+  {
+    "city": "Abidjan",
+    "lat": 5.3364,
+    "lng": -4.0267,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "Yopougon",
+    "lat": 5.3748,
+    "lng": -4.0867,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "Bouaké",
+    "lat": 7.6833,
+    "lng": -5.0331,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Vallée du Bandama"
+  },
+  {
+    "city": "Cocody",
+    "lat": 5.3351,
+    "lng": -4.0039,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "Port-Bouët",
+    "lat": 5.2568,
+    "lng": -3.963,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "Korhogo",
+    "lat": 9.4578,
+    "lng": -5.6294,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Savanes"
+  },
+  {
+    "city": "Daloa",
+    "lat": 6.89,
+    "lng": -6.45,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Sassandra-Marahoué"
+  },
+  {
+    "city": "Koumassi",
+    "lat": 5.2972,
+    "lng": -3.9675,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "San-Pédro",
+    "lat": 4.7704,
+    "lng": -6.64,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Bas-Sassandra"
+  },
+  {
+    "city": "Yamoussoukro",
+    "lat": 6.8161,
+    "lng": -5.2742,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Yamoussoukro"
+  },
+  {
+    "city": "Attiecoubé",
+    "lat": 5.3453,
+    "lng": -4.035,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "Divo",
+    "lat": 5.8372,
+    "lng": -5.3572,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Gôh-Djiboua"
+  },
+  {
+    "city": "Gagnoa",
+    "lat": 6.1333,
+    "lng": -5.9333,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Gôh-Djiboua"
+  },
+  {
+    "city": "Soubré",
+    "lat": 5.7836,
+    "lng": -6.5939,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Bas-Sassandra"
+  },
+  {
+    "city": "Man",
+    "lat": 7.4004,
+    "lng": -7.55,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Montagnes"
+  },
+  {
+    "city": "Duekoué",
+    "lat": 6.7419,
+    "lng": -7.3492,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Montagnes"
+  },
+  {
+    "city": "Marcory",
+    "lat": 5.312,
+    "lng": -3.9936,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "Bouaflé",
+    "lat": 6.9903,
+    "lng": -5.7442,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Sassandra-Marahoué"
+  },
+  {
+    "city": "Bingerville",
+    "lat": 5.35,
+    "lng": -3.9,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "Guiglo",
+    "lat": 6.5436,
+    "lng": -7.4933,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Montagnes"
+  },
+  {
+    "city": "Abengourou",
+    "lat": 6.7297,
+    "lng": -3.4964,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Comoé"
+  },
+  {
+    "city": "Ferkessédougou",
+    "lat": 9.5928,
+    "lng": -5.1944,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Savanes"
+  },
+  {
+    "city": "Adzopé",
+    "lat": 6.1035,
+    "lng": -3.8648,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lagunes"
+  },
+  {
+    "city": "Bondoukou",
+    "lat": 8.0304,
+    "lng": -2.8,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Zanzan"
+  },
+  {
+    "city": "Dabou",
+    "lat": 5.3256,
+    "lng": -4.3767,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lagunes"
+  },
+  {
+    "city": "Sinfra",
+    "lat": 6.621,
+    "lng": -5.9114,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Sassandra-Marahoué"
+  },
+  {
+    "city": "Agboville",
+    "lat": 5.9333,
+    "lng": -4.2167,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lagunes"
+  },
+  {
+    "city": "Oumé",
+    "lat": 6.3833,
+    "lng": -5.4167,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Gôh-Djiboua"
+  },
+  {
+    "city": "Grand-Bassam",
+    "lat": 5.2,
+    "lng": -3.7333,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Comoé"
+  },
+  {
+    "city": "Séguéla",
+    "lat": 7.9611,
+    "lng": -6.6731,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Woroba"
+  },
+  {
+    "city": "Daoukro",
+    "lat": 7.0586,
+    "lng": -3.9646,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lacs"
+  },
+  {
+    "city": "Aboisso",
+    "lat": 5.4667,
+    "lng": -3.2,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Comoé"
+  },
+  {
+    "city": "Bouna",
+    "lat": 9.2667,
+    "lng": -3,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Zanzan"
+  },
+  {
+    "city": "Boundiali",
+    "lat": 9.5167,
+    "lng": -6.4833,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Savanes"
+  },
+  {
+    "city": "Katiola",
+    "lat": 8.1333,
+    "lng": -5.1,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Vallée du Bandama"
+  },
+  {
+    "city": "Sassandra",
+    "lat": 4.9504,
+    "lng": -6.0833,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Bas-Sassandra"
+  },
+  {
+    "city": "Odienné",
+    "lat": 9.5,
+    "lng": -7.5667,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Denguélé"
+  },
+  {
+    "city": "Dabakala",
+    "lat": 8.3667,
+    "lng": -4.4333,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Vallée du Bandama"
+  },
+  {
+    "city": "Bongouanou",
+    "lat": 6.6517,
+    "lng": -4.2041,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Comoé"
+  },
+  {
+    "city": "Mankono",
+    "lat": 8.0586,
+    "lng": -6.1897,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Woroba"
+  },
+  {
+    "city": "Biankouma",
+    "lat": 7.7333,
+    "lng": -7.6167,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Montagnes"
+  },
+  {
+    "city": "Dimbokro",
+    "lat": 6.6505,
+    "lng": -4.71,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lacs"
+  },
+  {
+    "city": "Touba",
+    "lat": 8.2833,
+    "lng": -7.6833,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Woroba"
+  },
+  {
+    "city": "Jacqueville",
+    "lat": 5.2,
+    "lng": -4.4167,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lagunes"
+  },
+  {
+    "city": "Toumodi",
+    "lat": 6.552,
+    "lng": -5.019,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lacs"
+  },
+  {
+    "city": "Toumoukro",
+    "lat": 10.3833,
+    "lng": -5.75,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Savanes"
+  },
+  {
+    "city": "Kong",
+    "lat": 9.1506,
+    "lng": -4.6103,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Savanes"
+  },
+  {
+    "city": "Rubino",
+    "lat": 6.0692,
+    "lng": -4.3086,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lagunes"
+  },
+  {
+    "city": "Bin-Houyé",
+    "lat": 6.7825,
+    "lng": -8.3163,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Montagnes"
+  },
+  {
+    "city": "Grand-Lahou",
+    "lat": 5.1333,
+    "lng": -5.0167,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Lagunes"
+  },
+  {
+    "city": "Noé",
+    "lat": 5.2833,
+    "lng": -2.8,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Comoé"
+  },
+  {
+    "city": "Bonoufla",
+    "lat": 7.1291,
+    "lng": -6.4742,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Sassandra-Marahoué"
+  },
+  {
+    "city": "Sipilou",
+    "lat": 7.8667,
+    "lng": -8.1,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Montagnes"
+  },
+  {
+    "city": "Zaliohouan",
+    "lat": 6.7952,
+    "lng": -6.2355,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Sassandra-Marahoué"
+  },
+  {
+    "city": "Yabayo",
+    "lat": 5.9388,
+    "lng": -6.5983,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Bas-Sassandra"
+  },
+  {
+    "city": "Luénoufla",
+    "lat": 7.0724,
+    "lng": -6.2413,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Sassandra-Marahoué"
+  },
+  {
+    "city": "Mabéhiri",
+    "lat": 5.6667,
+    "lng": -6.4167,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Bas-Sassandra"
+  },
+  {
+    "city": "Para",
+    "lat": 5.5196,
+    "lng": -7.3275,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Bas-Sassandra"
+  },
+  {
+    "city": "Bédigoazon",
+    "lat": 6.5663,
+    "lng": -7.7204,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Montagnes"
+  },
+  {
+    "city": "Brofodoumé",
+    "lat": 5.5136,
+    "lng": -3.9307,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Abidjan"
+  },
+  {
+    "city": "Ahigbé Koffikro",
+    "lat": 5.4075,
+    "lng": -3.3802,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Comoé"
+  },
+  {
+    "city": "Doukouya",
+    "lat": 6.4262,
+    "lng": -5.5592,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Gôh-Djiboua"
+  },
+  {
+    "city": "Minignan",
+    "lat": 9.9974,
+    "lng": -7.8359,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Denguélé"
+  },
+  {
+    "city": "Pélézi",
+    "lat": 7.2817,
+    "lng": -6.8145,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Sassandra-Marahoué"
+  },
+  {
+    "city": "Mignouré",
+    "lat": 7.4875,
+    "lng": -6.7882,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Sassandra-Marahoué"
+  },
+  {
+    "city": "Papara",
+    "lat": 10.6167,
+    "lng": -6.25,
+    "country": "Côte d’Ivoire",
+    "iso2": "CI",
+    "name": "Savanes"
+  }
+]

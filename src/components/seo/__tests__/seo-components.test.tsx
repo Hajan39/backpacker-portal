@@ -60,6 +60,30 @@ describe('SEO Components', () => {
     });
   });
 
+  describe('SEOHead canonical and robots', () => {
+    const canonical = () =>
+      document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    const robots = () =>
+      document.querySelector('meta[name="robots"]')?.getAttribute('content');
+
+    it('defaults to the production host and path without query or trailing slash', () => {
+      window.history.pushState({}, '', '/marketplace/jobs/?q=farm');
+      render(<SEOHead description="d" title="t" />);
+
+      expect(canonical()).toBe('https://www.backpackerportal.com/marketplace/jobs');
+      expect(robots()).toBe('index, follow');
+      window.history.pushState({}, '', '/');
+    });
+
+    it('keeps private areas out of the index', () => {
+      window.history.pushState({}, '', '/me/settings');
+      render(<SEOHead description="d" title="t" />);
+
+      expect(robots()).toBe('noindex, follow');
+      window.history.pushState({}, '', '/');
+    });
+  });
+
   describe('OrganizationStructuredData', () => {
     it('renders organization schema', () => {
       render(<OrganizationStructuredData />);

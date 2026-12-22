@@ -1,0 +1,6658 @@
+[
+  {
+    "city": "Antananarivo",
+    "lat": -18.91,
+    "lng": 47.525,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Betsiboka",
+    "lat": -16.8667,
+    "lng": 46.95,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antsirabe",
+    "lat": -19.8667,
+    "lng": 47.0333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mahajanga",
+    "lat": -15.67,
+    "lng": 46.345,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Toamasina",
+    "lat": -18.155,
+    "lng": 49.41,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Fianarantsoa",
+    "lat": -21.4333,
+    "lng": 47.0833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Toliara",
+    "lat": -23.35,
+    "lng": 43.6667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Antsiranana",
+    "lat": -12.2765,
+    "lng": 49.3115,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambovombe",
+    "lat": -25.1754,
+    "lng": 46.0882,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambohimangakely",
+    "lat": -18.8998,
+    "lng": 47.5931,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Sambava",
+    "lat": -14.2662,
+    "lng": 50.1666,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Antehiroka",
+    "lat": -18.8492,
+    "lng": 47.4828,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Belo Tsiribihina",
+    "lat": -19.7016,
+    "lng": 44.5465,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Imerintsiatosika",
+    "lat": -18.9804,
+    "lng": 47.3285,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antalaha",
+    "lat": -14.8833,
+    "lng": 50.2833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ankazoabokely",
+    "lat": -21.5031,
+    "lng": 45.2112,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Tôlan̈aro",
+    "lat": -25.0325,
+    "lng": 46.9833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Madirovalo",
+    "lat": -16.4416,
+    "lng": 46.5456,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambilobe",
+    "lat": -13.1873,
+    "lng": 49.0524,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Analavory",
+    "lat": -18.9741,
+    "lng": 46.719,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambanja",
+    "lat": -13.6786,
+    "lng": 48.4522,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Andoharanofotsy",
+    "lat": -18.9851,
+    "lng": 47.5364,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antsalova",
+    "lat": -18.6764,
+    "lng": 44.6227,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambahikily",
+    "lat": -21.605,
+    "lng": 43.6748,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Antsinanantsena",
+    "lat": -18.836,
+    "lng": 47.5564,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Moramanga",
+    "lat": -18.948,
+    "lng": 48.2297,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Antanifotsy",
+    "lat": -19.6641,
+    "lng": 47.3207,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankadinondry-Sakay",
+    "lat": -18.9667,
+    "lng": 46.45,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Morondava",
+    "lat": -20.2833,
+    "lng": 44.2833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ampanihy",
+    "lat": -24.6888,
+    "lng": 44.7483,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambohibary",
+    "lat": -19.6176,
+    "lng": 47.1398,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tanjombato",
+    "lat": -18.9603,
+    "lng": 47.5332,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ampitatafika",
+    "lat": -18.9388,
+    "lng": 47.4773,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ejeda",
+    "lat": -24.3415,
+    "lng": 44.5178,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambatondrazaka",
+    "lat": -17.8329,
+    "lng": 48.4167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Saranambana",
+    "lat": -17.273,
+    "lng": 49.1696,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Faratsiho",
+    "lat": -19.4064,
+    "lng": 46.9519,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Amboasary",
+    "lat": -25.0364,
+    "lng": 46.3843,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Tsiroanomandidy",
+    "lat": -18.7698,
+    "lng": 46.05,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Manakara",
+    "lat": -22.1455,
+    "lng": 48.008,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Talata-maty",
+    "lat": -18.8402,
+    "lng": 47.4635,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Maroantsetra",
+    "lat": -15.4333,
+    "lng": 49.7333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Morarano Chrome",
+    "lat": -17.7613,
+    "lng": 48.1655,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Fenoarivo Atsinanana",
+    "lat": -17.3819,
+    "lng": 49.409,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambohitrimanjaka",
+    "lat": -18.8589,
+    "lng": 47.4422,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambositra",
+    "lat": -20.5294,
+    "lng": 47.2425,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Soavinandriana",
+    "lat": -19.1693,
+    "lng": 46.7401,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Matsoandakana",
+    "lat": -15.0352,
+    "lng": 49.322,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Benenitra",
+    "lat": -23.4522,
+    "lng": 45.0808,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ihosy",
+    "lat": -22.3996,
+    "lng": 46.1167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Marovoay",
+    "lat": -16.0995,
+    "lng": 46.6333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Androka",
+    "lat": -25.1302,
+    "lng": 44.4545,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambatomainty",
+    "lat": -17.6768,
+    "lng": 48.2166,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vangaindrano",
+    "lat": -23.3498,
+    "lng": 47.6047,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antsohihy",
+    "lat": -14.8661,
+    "lng": 47.9834,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Mahanoro",
+    "lat": -19.899,
+    "lng": 48.8113,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambatofinandrahana",
+    "lat": -20.5509,
+    "lng": 46.803,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andilamena",
+    "lat": -17.0131,
+    "lng": 48.572,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mandoto",
+    "lat": -19.5746,
+    "lng": 46.2888,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Manazary",
+    "lat": -19.0482,
+    "lng": 46.8684,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Anosiala",
+    "lat": -18.7833,
+    "lng": 47.4167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ikongo",
+    "lat": -21.8789,
+    "lng": 47.435,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vohipeno",
+    "lat": -17.1648,
+    "lng": 49.2943,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ampasina-Maningory",
+    "lat": -17.2166,
+    "lng": 49.4064,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambohibary",
+    "lat": -18.9075,
+    "lng": 48.2295,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vavatenina",
+    "lat": -17.4668,
+    "lng": 49.1963,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mahabo",
+    "lat": -20.3807,
+    "lng": 44.6654,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Mahasolo",
+    "lat": -19.1205,
+    "lng": 46.3644,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mananara Avaratra",
+    "lat": -16.1684,
+    "lng": 49.7654,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ikalamavony",
+    "lat": -21.1617,
+    "lng": 46.5952,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Firavahana",
+    "lat": -18.646,
+    "lng": 46.8599,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Fotadrevo",
+    "lat": -24.0571,
+    "lng": 45.0191,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Farafangana",
+    "lat": -22.8166,
+    "lng": 47.8332,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andapa",
+    "lat": -14.6622,
+    "lng": 49.6528,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Betafo",
+    "lat": -19.8383,
+    "lng": 46.8558,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankazomiriotra",
+    "lat": -19.6604,
+    "lng": 46.5348,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Maromandia",
+    "lat": -14.204,
+    "lng": 48.0828,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Mahasoabe",
+    "lat": -21.5895,
+    "lng": 47.2204,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Amparafaravola",
+    "lat": -17.5858,
+    "lng": 48.2229,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Didy",
+    "lat": -18.12,
+    "lng": 48.5515,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambodimanga II",
+    "lat": -17.2667,
+    "lng": 49.1667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vohitromby",
+    "lat": -23.3085,
+    "lng": 47.5316,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Kiranomena",
+    "lat": -18.2955,
+    "lng": 46.0521,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antsohimbondrona",
+    "lat": -13.091,
+    "lng": 48.8442,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Andriba",
+    "lat": -17.5977,
+    "lng": 46.9308,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Bekoratsaka",
+    "lat": -16.1083,
+    "lng": 47.4914,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Vohilava",
+    "lat": -21.0776,
+    "lng": 48.0092,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Itampolo",
+    "lat": -24.6829,
+    "lng": 43.9512,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambano",
+    "lat": -19.7968,
+    "lng": 47.049,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Sakaraha",
+    "lat": -22.9075,
+    "lng": 44.5303,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambatomiady",
+    "lat": -19.6939,
+    "lng": 47.4143,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Manaratsandry",
+    "lat": -16.188,
+    "lng": 46.5078,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Vohitrandriana",
+    "lat": -20.7601,
+    "lng": 48.2652,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andranovory",
+    "lat": -23.1431,
+    "lng": 44.152,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Andranomanelatra",
+    "lat": -19.7859,
+    "lng": 47.1043,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tsitondroina",
+    "lat": -21.3134,
+    "lng": 45.994,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambinanitelo",
+    "lat": -15.3495,
+    "lng": 49.5805,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambalavao",
+    "lat": -21.8295,
+    "lng": 46.9402,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antsampandrano",
+    "lat": -19.92,
+    "lng": 47.5705,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mananasy-Tsitakondaza",
+    "lat": -19.1481,
+    "lng": 46.6495,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antsahalava",
+    "lat": -19.5835,
+    "lng": 47.4685,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Fandriana",
+    "lat": -20.2296,
+    "lng": 47.3745,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andoharanomaitso",
+    "lat": -21.4738,
+    "lng": 46.9628,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fenoarivobe",
+    "lat": -18.4517,
+    "lng": 46.564,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mampikony",
+    "lat": -16.0925,
+    "lng": 47.646,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambatolampy",
+    "lat": -19.3796,
+    "lng": 47.4335,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Arivonimamo",
+    "lat": -19.006,
+    "lng": 47.1802,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tsinjoarivo",
+    "lat": -19.6323,
+    "lng": 47.6828,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Sahavato",
+    "lat": -20.5968,
+    "lng": 48.3245,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Imito",
+    "lat": -20.417,
+    "lng": 47.3181,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Sandrandahy",
+    "lat": -20.3432,
+    "lng": 47.2976,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohijanahary",
+    "lat": -17.4041,
+    "lng": 48.3821,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Tsinjoarivo",
+    "lat": -18.9337,
+    "lng": 46.3102,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambohitompoina",
+    "lat": -19.7569,
+    "lng": 47.5722,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ampasimanolotra",
+    "lat": -18.8178,
+    "lng": 49.0726,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambodibonara",
+    "lat": -20.3137,
+    "lng": 48.5208,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Marolambo",
+    "lat": -20.0506,
+    "lng": 48.1335,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Behara",
+    "lat": -24.956,
+    "lng": 46.3897,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambohijanaka",
+    "lat": -18.9981,
+    "lng": 47.5617,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Vohipaho",
+    "lat": -23.5521,
+    "lng": 47.5093,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tsaravary",
+    "lat": -21.2455,
+    "lng": 48.2982,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Miandrarivo",
+    "lat": -19.4392,
+    "lng": 46.7538,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mandabe",
+    "lat": -21.0489,
+    "lng": 44.9392,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Andranomavo",
+    "lat": -16.5757,
+    "lng": 45.5647,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antsiatsiaka",
+    "lat": -17.0458,
+    "lng": 49.3727,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Alakamisy Itenina",
+    "lat": -21.6425,
+    "lng": 47.1598,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambinanisakana",
+    "lat": -16.9884,
+    "lng": 49.4786,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Soanierana Ivongo",
+    "lat": -16.9216,
+    "lng": 49.5857,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambodiangezoka",
+    "lat": -14.5969,
+    "lng": 49.5103,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Beramanja",
+    "lat": -13.343,
+    "lng": 48.8767,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Anosipatrana",
+    "lat": -18.9258,
+    "lng": 47.4999,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mahitsy",
+    "lat": -18.7464,
+    "lng": 47.3439,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambatomborona",
+    "lat": -19.3011,
+    "lng": 47.1573,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Malaimbandy",
+    "lat": -20.3463,
+    "lng": 45.5964,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Mahambo",
+    "lat": -17.4914,
+    "lng": 49.4498,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambatofotsy",
+    "lat": -21.762,
+    "lng": 47.4894,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tsarazaza",
+    "lat": -20.1333,
+    "lng": 47.2333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Maevatanana",
+    "lat": -16.947,
+    "lng": 46.8292,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Andasibe",
+    "lat": -17.3589,
+    "lng": 49.0781,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Maintirano",
+    "lat": -18.0666,
+    "lng": 44.0167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Fenoarivo",
+    "lat": -18.9344,
+    "lng": 47.4346,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mananjary",
+    "lat": -21.2167,
+    "lng": 48.3333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ampahana",
+    "lat": -14.7617,
+    "lng": 50.2208,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Fidirana",
+    "lat": -19.5095,
+    "lng": 46.5655,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mahatalaky",
+    "lat": -24.7908,
+    "lng": 47.0787,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ankazomborona",
+    "lat": -16.1163,
+    "lng": 46.7539,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antsirabe Avaratra",
+    "lat": -13.9746,
+    "lng": 49.9724,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Tsaratanana",
+    "lat": -16.7978,
+    "lng": 47.6509,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Sahasoa",
+    "lat": -21.948,
+    "lng": 45.9891,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Anivorano Avaratra",
+    "lat": -12.741,
+    "lng": 49.2332,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambohimasina",
+    "lat": -19.6506,
+    "lng": 46.7341,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mahaiza",
+    "lat": -19.9016,
+    "lng": 46.806,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambalamanasy II",
+    "lat": -14.5255,
+    "lng": 49.5885,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Anjozorobe",
+    "lat": -18.3952,
+    "lng": 47.8834,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Soamanandrariny",
+    "lat": -19.651,
+    "lng": 47.2792,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambatotsipihina",
+    "lat": -19.6514,
+    "lng": 47.7505,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambohimandroso",
+    "lat": -19.5239,
+    "lng": 47.432,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Lopary",
+    "lat": -23.1973,
+    "lng": 47.6714,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antanimieva",
+    "lat": -22.2457,
+    "lng": 43.7711,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Miarinarivo",
+    "lat": -17.6447,
+    "lng": 49.1723,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Tsiatosika",
+    "lat": -21.2021,
+    "lng": 48.2257,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antonibe",
+    "lat": -15.1195,
+    "lng": 47.3928,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohimahamasina",
+    "lat": -21.9339,
+    "lng": 47.1858,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Miantso",
+    "lat": -18.7169,
+    "lng": 47.1323,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antanimasaka",
+    "lat": -16.2355,
+    "lng": 46.5121,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohimiadana",
+    "lat": -19.2438,
+    "lng": 47.7758,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tsaratanana",
+    "lat": -21.1788,
+    "lng": 47.6384,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Mangidy",
+    "lat": -21.2569,
+    "lng": 46.7952,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohitrarivo",
+    "lat": -17.4772,
+    "lng": 48.3541,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mahela",
+    "lat": -20.9687,
+    "lng": 48.4412,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Marovato",
+    "lat": -15.783,
+    "lng": 48.0861,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Farahalana",
+    "lat": -14.4272,
+    "lng": 50.1521,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Analamisampy",
+    "lat": -22.4767,
+    "lng": 43.6617,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambohitoaka",
+    "lat": -16.0053,
+    "lng": 47.6498,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Miantsoarivo",
+    "lat": -19.1964,
+    "lng": 47.4109,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankaramy",
+    "lat": -13.9809,
+    "lng": 48.1804,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ankilizato",
+    "lat": -20.4088,
+    "lng": 45.0463,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Andalatanosy",
+    "lat": -24.6713,
+    "lng": 45.5976,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ivato",
+    "lat": -20.6332,
+    "lng": 47.1981,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andoany",
+    "lat": -13.4,
+    "lng": 48.2666,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Morombe",
+    "lat": -21.7391,
+    "lng": 43.3657,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Boriziny",
+    "lat": -15.5602,
+    "lng": 47.6691,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Betsizaraina",
+    "lat": -19.9591,
+    "lng": 48.7554,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ampasimanjeva",
+    "lat": -21.7368,
+    "lng": 48.0384,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Manakambahiny",
+    "lat": -17.8593,
+    "lng": 48.2947,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambodimotso Atsimo",
+    "lat": -15.3803,
+    "lng": 48.5889,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Iarintsena",
+    "lat": -21.8279,
+    "lng": 46.8813,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andranovorivato",
+    "lat": -21.6293,
+    "lng": 46.9897,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bemanonga",
+    "lat": -20.292,
+    "lng": 44.3513,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Vohimasina",
+    "lat": -21.7766,
+    "lng": 48.1187,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andilanatoby",
+    "lat": -17.9335,
+    "lng": 48.2366,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Alakamisy-Ambohimaha",
+    "lat": -21.3211,
+    "lng": 47.224,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambalaroka",
+    "lat": -22.1522,
+    "lng": 47.7293,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Jafaro",
+    "lat": -24.9253,
+    "lng": 45.5191,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ankiabe-Salohy",
+    "lat": -15.605,
+    "lng": 48.7201,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antsakabary",
+    "lat": -15.0429,
+    "lng": 48.9283,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ampanotokana",
+    "lat": -18.7193,
+    "lng": 47.3079,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambatomanoina",
+    "lat": -18.311,
+    "lng": 47.6253,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Lakato",
+    "lat": -19.1775,
+    "lng": 48.4408,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambohitromby",
+    "lat": -19.0439,
+    "lng": 46.4287,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambinanindrano",
+    "lat": -20.6791,
+    "lng": 47.5671,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fierenana",
+    "lat": -18.5428,
+    "lng": 45.8463,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Morafeno",
+    "lat": -15.4902,
+    "lng": 48.2067,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Sitampiky",
+    "lat": -16.6758,
+    "lng": 46.1094,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambalavato",
+    "lat": -22.9693,
+    "lng": 47.4773,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tongobory",
+    "lat": -23.5317,
+    "lng": 44.3231,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Tsarasaotra",
+    "lat": -20.4394,
+    "lng": 47.2187,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohipandrano",
+    "lat": -19.1451,
+    "lng": 47.3471,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Andolofotsy",
+    "lat": -18.7493,
+    "lng": 46.6373,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Soanindrariny",
+    "lat": -19.9069,
+    "lng": 47.2352,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankililoaka",
+    "lat": -22.7674,
+    "lng": 43.6159,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Tsiamalao",
+    "lat": -15.0346,
+    "lng": 48.4477,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Fiadanana",
+    "lat": -20.4377,
+    "lng": 48.3807,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antanambao",
+    "lat": -19.6773,
+    "lng": 47.3391,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Sahamadio",
+    "lat": -22.5208,
+    "lng": 47.5766,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Miorimivalana",
+    "lat": -17.2219,
+    "lng": 49.205,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambohimanambola",
+    "lat": -19.8049,
+    "lng": 46.6112,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ampasimatera",
+    "lat": -15.9339,
+    "lng": 47.7362,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Karianga",
+    "lat": -22.4291,
+    "lng": 47.372,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Matanga",
+    "lat": -23.5238,
+    "lng": 47.5525,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ankaraobato",
+    "lat": -19,
+    "lng": 47.5333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambohimanga",
+    "lat": -18.7333,
+    "lng": 47.5667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Vinany",
+    "lat": -19.6139,
+    "lng": 46.486,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambondro",
+    "lat": -25.25,
+    "lng": 45.8333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Miandrivazo",
+    "lat": -19.5239,
+    "lng": 45.4573,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Beforona",
+    "lat": -18.9719,
+    "lng": 48.5759,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Alatsinainy-Bakaro",
+    "lat": -19.323,
+    "lng": 47.6813,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mahaditra",
+    "lat": -21.75,
+    "lng": 47.1,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ampasimena",
+    "lat": -24.3687,
+    "lng": 47.163,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Mandrosohasina",
+    "lat": -19.5817,
+    "lng": 47.1709,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambalakirajy",
+    "lat": -15.7464,
+    "lng": 48.5184,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Rantabe",
+    "lat": -15.7023,
+    "lng": 49.6391,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mandiavato",
+    "lat": -19.0925,
+    "lng": 47.0233,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambatosoratra",
+    "lat": -17.6134,
+    "lng": 48.514,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Antsampandrano",
+    "lat": -19.544,
+    "lng": 47.5921,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tsararafa",
+    "lat": -22.7196,
+    "lng": 47.7996,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Analapatsy",
+    "lat": -24.2547,
+    "lng": 47.2061,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Tsarabaria",
+    "lat": -13.7584,
+    "lng": 49.9466,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Soavina Antanety",
+    "lat": -19.7983,
+    "lng": 46.7362,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Bekatra Maromiandra",
+    "lat": -22.0994,
+    "lng": 47.7187,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vasiana",
+    "lat": -19.6376,
+    "lng": 46.2352,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ampefy",
+    "lat": -19.0429,
+    "lng": 46.7344,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Doany",
+    "lat": -14.374,
+    "lng": 49.5196,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Nosy Varika",
+    "lat": -20.5877,
+    "lng": 48.5354,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andaingo Gara",
+    "lat": -18.2177,
+    "lng": 48.2687,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Gogogogo",
+    "lat": -24.2659,
+    "lng": 44.8069,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Amboanana",
+    "lat": -19.1336,
+    "lng": 47.1717,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambatomirahavavy",
+    "lat": -18.9326,
+    "lng": 47.3818,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ampanety",
+    "lat": -18.9667,
+    "lng": 47.4833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Itaosy",
+    "lat": -18.9138,
+    "lng": 47.4712,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Befandriana Atsimo",
+    "lat": -22.1033,
+    "lng": 43.8927,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ampataka",
+    "lat": -23.3527,
+    "lng": 47.465,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Anjahabe",
+    "lat": -16.3883,
+    "lng": 46.6318,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambalanirana",
+    "lat": -18.7598,
+    "lng": 46.5139,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambatomena",
+    "lat": -19.8508,
+    "lng": 47.2534,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mitsinjo",
+    "lat": -16.0099,
+    "lng": 45.8703,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Belamoty",
+    "lat": -23.5585,
+    "lng": 44.8091,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Vohimasy",
+    "lat": -22.1067,
+    "lng": 47.7938,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ifanirea",
+    "lat": -22.1924,
+    "lng": 47.4741,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tanambe",
+    "lat": -17.385,
+    "lng": 48.4523,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambodinonoka",
+    "lat": -20.9789,
+    "lng": 47.8864,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Miarinavaratra",
+    "lat": -20.2173,
+    "lng": 47.502,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambatosia",
+    "lat": -14.6764,
+    "lng": 48.6592,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Mahazoarivo",
+    "lat": -22.3254,
+    "lng": 47.5691,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Manantenina",
+    "lat": -24.2815,
+    "lng": 47.3178,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Bezaha",
+    "lat": -23.5007,
+    "lng": 44.5007,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ranomena",
+    "lat": -23.4259,
+    "lng": 47.2817,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fihaonana",
+    "lat": -18.6061,
+    "lng": 47.2092,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antotohazo",
+    "lat": -18.46,
+    "lng": 47.08,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tsivory",
+    "lat": -24.0727,
+    "lng": 46.0793,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Antombana",
+    "lat": -14.9927,
+    "lng": 50.1695,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Talata-Volonondry",
+    "lat": -18.7501,
+    "lng": 47.6435,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antanambao",
+    "lat": -15.1669,
+    "lng": 50.3612,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Kiangara",
+    "lat": -17.9717,
+    "lng": 47.0299,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antsampanimahazo",
+    "lat": -19.6836,
+    "lng": 47.1656,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antanambe",
+    "lat": -16.4326,
+    "lng": 49.8482,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Manampatrana",
+    "lat": -21.65,
+    "lng": 47.5833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Alakamisy",
+    "lat": -20.2102,
+    "lng": 47.308,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Maroteza",
+    "lat": -22.2863,
+    "lng": 47.1904,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bemahatazana-Belobaka",
+    "lat": -19.3442,
+    "lng": 45.9972,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Vohilengo",
+    "lat": -17.3,
+    "lng": 49.4167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Amboahangibe",
+    "lat": -14.1441,
+    "lng": 49.8115,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Mahazoma",
+    "lat": -17.1689,
+    "lng": 46.5669,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambongo",
+    "lat": -23.4642,
+    "lng": 47.2795,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Alatsinainy Ialamarina",
+    "lat": -21.5296,
+    "lng": 47.3046,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Analaiva",
+    "lat": -20.3283,
+    "lng": 44.4983,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Maroaloka",
+    "lat": -25.1984,
+    "lng": 46.1902,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Belobaka",
+    "lat": -18.995,
+    "lng": 45.6917,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankofa",
+    "lat": -15.3947,
+    "lng": 49.6462,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Matsakabanja",
+    "lat": -15.9152,
+    "lng": 45.8357,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambovombe Afovoany",
+    "lat": -20.777,
+    "lng": 47.0749,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tsianisiha",
+    "lat": -22.9,
+    "lng": 43.5833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Beantake",
+    "lat": -23.8003,
+    "lng": 44.3078,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Behenjy",
+    "lat": -19.2127,
+    "lng": 47.4909,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tranoroa",
+    "lat": -24.6897,
+    "lng": 45.0419,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Manambaro",
+    "lat": -25.0349,
+    "lng": 46.8087,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambohitralanana",
+    "lat": -15.2431,
+    "lng": 50.4455,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Fanandrana",
+    "lat": -18.2585,
+    "lng": 49.2687,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambolomadinika",
+    "lat": -21.9645,
+    "lng": 47.4405,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Morarano-Gara",
+    "lat": -18.6955,
+    "lng": 48.272,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambatolahy",
+    "lat": -20.0082,
+    "lng": 45.5385,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Anosiarivo",
+    "lat": -19.9202,
+    "lng": 47.0389,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Betroka",
+    "lat": -23.2684,
+    "lng": 46.0963,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ilaka Atsinanana",
+    "lat": -19.5503,
+    "lng": 48.8371,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Tsararivotra",
+    "lat": -19.0688,
+    "lng": 47.5509,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Marosangy",
+    "lat": -21.0045,
+    "lng": 48.2867,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tolongoina",
+    "lat": -21.5595,
+    "lng": 47.5127,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Etrotroka",
+    "lat": -22.8885,
+    "lng": 47.588,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ilakatra",
+    "lat": -22.3495,
+    "lng": 47.6696,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambila",
+    "lat": -22.0029,
+    "lng": 47.9721,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Marofoty",
+    "lat": -22.9348,
+    "lng": 43.5408,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambohitrolomahitsy",
+    "lat": -18.7068,
+    "lng": 47.6821,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Lazarivo",
+    "lat": -23.8987,
+    "lng": 44.9567,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Milanoa",
+    "lat": -13.5833,
+    "lng": 49.7833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Isoanala",
+    "lat": -23.8353,
+    "lng": 45.7145,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Amboanjo",
+    "lat": -22.0041,
+    "lng": 47.8564,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Befotaka",
+    "lat": -14.5306,
+    "lng": 48.0241,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Tsarahonenana",
+    "lat": -15.4785,
+    "lng": 48.4727,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antanimora Atsinanana",
+    "lat": -24.8152,
+    "lng": 45.6613,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ankarongana",
+    "lat": -15.4124,
+    "lng": 48.9152,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambondromisotra",
+    "lat": -20.335,
+    "lng": 46.9099,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohitsimanova",
+    "lat": -19.957,
+    "lng": 47.1144,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Anosivelo",
+    "lat": -22.7371,
+    "lng": 47.7803,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Manombo Atsimo",
+    "lat": -22.9524,
+    "lng": 43.4748,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Sahamadio",
+    "lat": -20.3,
+    "lng": 47.4,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Anosibe-Ifanja",
+    "lat": -18.8831,
+    "lng": 46.7518,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Beahitse",
+    "lat": -24.1673,
+    "lng": 44.4421,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Antsahavaribe",
+    "lat": -14.0284,
+    "lng": 49.6664,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambohipihaonana",
+    "lat": -19.4333,
+    "lng": 47.4167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mandritsara",
+    "lat": -15.8328,
+    "lng": 48.8166,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambolidibe Atsinanana",
+    "lat": -15.098,
+    "lng": 48.7898,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Sadabe",
+    "lat": -18.6164,
+    "lng": 47.7098,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Analanampotsy",
+    "lat": -17.1667,
+    "lng": 49.4833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Andranofasika",
+    "lat": -16.3351,
+    "lng": 46.8433,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Fetromby",
+    "lat": -18.6333,
+    "lng": 48.9,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Antanambao Mahatsara",
+    "lat": -19.3134,
+    "lng": 48.7997,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Sabotsy",
+    "lat": -19.2285,
+    "lng": 47.6014,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambohimanambola",
+    "lat": -18.949,
+    "lng": 47.6187,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Sahatavy",
+    "lat": -17.4514,
+    "lng": 48.9984,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Antsahanoro",
+    "lat": -14.8369,
+    "lng": 50.1389,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambalabe",
+    "lat": -15.1644,
+    "lng": 50.4205,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ampahimanga",
+    "lat": -19.1046,
+    "lng": 47.2004,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambarakaraka",
+    "lat": -13.5088,
+    "lng": 48.8484,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ranohira",
+    "lat": -22.4842,
+    "lng": 45.3942,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Mahavelona",
+    "lat": -18.5138,
+    "lng": 47.2546,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tsiningia",
+    "lat": -15.4784,
+    "lng": 47.4553,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antindra",
+    "lat": -14.1337,
+    "lng": 49.8131,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Andapafito",
+    "lat": -16.9147,
+    "lng": 49.3762,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vohilengo",
+    "lat": -22.5438,
+    "lng": 47.6944,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Manompana",
+    "lat": -16.6871,
+    "lng": 49.7385,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Bevonotra",
+    "lat": -14.073,
+    "lng": 49.6093,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Betanty",
+    "lat": -25.5666,
+    "lng": 45.5272,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Mandrosonoro",
+    "lat": -20.5879,
+    "lng": 45.9832,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ankazondandy",
+    "lat": -18.6975,
+    "lng": 47.7966,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Androrangavola",
+    "lat": -20.5292,
+    "lng": 48.2371,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fiadanana",
+    "lat": -20.874,
+    "lng": 47.1767,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Alarobia",
+    "lat": -18.9684,
+    "lng": 47.7352,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Inanantonana",
+    "lat": -19.6489,
+    "lng": 46.6193,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambalatany",
+    "lat": -22.5364,
+    "lng": 47.5881,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andemaka",
+    "lat": -22.2779,
+    "lng": 47.7522,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vohiposa",
+    "lat": -20.9925,
+    "lng": 47.1623,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Anjangoveratra",
+    "lat": -14.1378,
+    "lng": 50.0583,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Leanja",
+    "lat": -15.543,
+    "lng": 47.9186,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Fenoarivo",
+    "lat": -23.1246,
+    "lng": 47.5686,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fenoarivo",
+    "lat": -20.8688,
+    "lng": 46.8754,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bekitro",
+    "lat": -24.5503,
+    "lng": 45.2991,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambohibe",
+    "lat": -17.4346,
+    "lng": 49.1069,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Tangainony",
+    "lat": -22.6945,
+    "lng": 47.7444,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antsenavolo",
+    "lat": -21.3904,
+    "lng": 48.0465,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Analila",
+    "lat": -14.454,
+    "lng": 49.0474,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Mangabe",
+    "lat": -16.7167,
+    "lng": 46.8167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohimalaza",
+    "lat": -18.8667,
+    "lng": 47.5833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antadinga",
+    "lat": -22.1469,
+    "lng": 47.4276,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohidrapeto",
+    "lat": -18.8971,
+    "lng": 47.4804,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Androy",
+    "lat": -21.335,
+    "lng": 47.2719,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Sahambala",
+    "lat": -17.9199,
+    "lng": 49.1574,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vatomandry",
+    "lat": -19.3279,
+    "lng": 48.9815,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mandialaza",
+    "lat": -18.6056,
+    "lng": 48.031,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ifanadiana",
+    "lat": -21.3036,
+    "lng": 47.6387,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Soavina",
+    "lat": -18.9625,
+    "lng": 47.501,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Marivorahona",
+    "lat": -13.0863,
+    "lng": 49.1041,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Isorana",
+    "lat": -21.3239,
+    "lng": 46.9361,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Amboavory",
+    "lat": -17.3135,
+    "lng": 48.5061,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Manohisoa",
+    "lat": -19.7867,
+    "lng": 46.7924,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Andrakata",
+    "lat": -14.6279,
+    "lng": 49.7177,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambongamarina",
+    "lat": -18.3157,
+    "lng": 47.9439,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Anosy Avaratra",
+    "lat": -18.8167,
+    "lng": 47.55,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mahaly",
+    "lat": -24.1733,
+    "lng": 46.3495,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Imerimandroso",
+    "lat": -17.4299,
+    "lng": 48.5901,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambohimierambe-Andranofito",
+    "lat": -19.7909,
+    "lng": 47.4258,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Andondabe",
+    "lat": -17.7665,
+    "lng": 49.3793,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Manambondro",
+    "lat": -23.7998,
+    "lng": 47.545,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Milenaka",
+    "lat": -22.8386,
+    "lng": 43.5849,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Soalala",
+    "lat": -16.1025,
+    "lng": 45.3267,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambodiriana",
+    "lat": -19.5888,
+    "lng": 47.5319,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Befasy",
+    "lat": -20.5779,
+    "lng": 44.36,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Kopoky",
+    "lat": -25.2122,
+    "lng": 45.2095,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ramainandro",
+    "lat": -19.2969,
+    "lng": 47.004,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambinanindrano",
+    "lat": -20.6804,
+    "lng": 47.8027,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Analamary",
+    "lat": -24.2455,
+    "lng": 47.2196,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambatomanjaka",
+    "lat": -18.8761,
+    "lng": 46.8658,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Andranovelona",
+    "lat": -19.6295,
+    "lng": 47.6204,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ianantsony",
+    "lat": -23.5523,
+    "lng": 43.7603,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Imanombo",
+    "lat": -24.4363,
+    "lng": 45.8257,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Beroy Atsimo",
+    "lat": -24.0044,
+    "lng": 44.6642,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Alarobia Bemaha",
+    "lat": -20.2109,
+    "lng": 46.8881,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Talata Ampano",
+    "lat": -21.5512,
+    "lng": 47.034,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambatoharanana",
+    "lat": -17.3424,
+    "lng": 49.1186,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Sahave",
+    "lat": -21.0793,
+    "lng": 47.1126,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bevoay",
+    "lat": -24.4833,
+    "lng": 47.0167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Anahidrano",
+    "lat": -15.0162,
+    "lng": 47.8912,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambahive",
+    "lat": -22.2,
+    "lng": 47.7167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ifatsy",
+    "lat": -22.3902,
+    "lng": 47.7359,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ankisabe",
+    "lat": -19.2951,
+    "lng": 46.4812,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Anjoma-Ramartina",
+    "lat": -19.6397,
+    "lng": 45.9543,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Lokomby",
+    "lat": -22.1826,
+    "lng": 47.7463,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Behisatse",
+    "lat": -21.8062,
+    "lng": 45.1226,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Iharan̈a",
+    "lat": -13.375,
+    "lng": 50.01,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Manandona",
+    "lat": -20.0553,
+    "lng": 47.0556,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antanimenabaka",
+    "lat": -16.9373,
+    "lng": 48.4913,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Marofototra",
+    "lat": -20.8525,
+    "lng": 48.1546,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tsiatajavona-Ankaratra",
+    "lat": -19.3777,
+    "lng": 47.3319,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antsoso",
+    "lat": -19.8167,
+    "lng": 46.8667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambesisika",
+    "lat": -16.5205,
+    "lng": 46.8544,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ankilimivory",
+    "lat": -24.4724,
+    "lng": 44.9772,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Antanifotsy",
+    "lat": -16.8667,
+    "lng": 49.6333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Anororo",
+    "lat": -17.5149,
+    "lng": 48.4353,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vinanivao",
+    "lat": -15.8832,
+    "lng": 50.2746,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Sahakevo",
+    "lat": -20.2703,
+    "lng": 47.8502,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Fiadanana",
+    "lat": -18.225,
+    "lng": 46.8844,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Vohipeno",
+    "lat": -22.3569,
+    "lng": 47.8407,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Androrangavola",
+    "lat": -21.5037,
+    "lng": 47.7174,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ankadinandriana",
+    "lat": -19.0586,
+    "lng": 47.6633,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mahatsinjo",
+    "lat": -17.7487,
+    "lng": 47.0172,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ranomafana",
+    "lat": -18.9598,
+    "lng": 48.846,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mangamila",
+    "lat": -18.5667,
+    "lng": 47.8667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Solila",
+    "lat": -21.4166,
+    "lng": 46.6174,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Iakora",
+    "lat": -23.1039,
+    "lng": 46.6566,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Marofinaritra",
+    "lat": -15.0384,
+    "lng": 50.1171,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Merimandroso",
+    "lat": -18.7517,
+    "lng": 47.5162,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankaramena",
+    "lat": -25.0284,
+    "lng": 46.7572,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ampohibe",
+    "lat": -15.0344,
+    "lng": 50.2969,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Mantaly",
+    "lat": -13.1662,
+    "lng": 48.9647,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Belazao",
+    "lat": -19.8933,
+    "lng": 46.9659,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambohimanga Atsimo",
+    "lat": -20.8783,
+    "lng": 47.5928,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Mahavanona",
+    "lat": -12.4643,
+    "lng": 49.3804,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Beronono",
+    "lat": -18.1884,
+    "lng": 47.5163,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Zazafotsy",
+    "lat": -22.2056,
+    "lng": 46.3611,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antohobe",
+    "lat": -19.7667,
+    "lng": 46.1833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Beraketa",
+    "lat": -24.1835,
+    "lng": 45.6861,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambahita",
+    "lat": -24.0095,
+    "lng": 45.2604,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Mahavelona",
+    "lat": -19.1699,
+    "lng": 46.5235,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Marotsiraka",
+    "lat": -24.2796,
+    "lng": 45.985,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Mahajamba",
+    "lat": -15.7115,
+    "lng": 47.111,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambatomarina",
+    "lat": -20.5702,
+    "lng": 47.0175,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antanambaobe",
+    "lat": -16.25,
+    "lng": 49.6667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Kalandy",
+    "lat": -15.7454,
+    "lng": 48.7154,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Bekipay",
+    "lat": -16.2564,
+    "lng": 46.1252,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Marokarima",
+    "lat": -21.221,
+    "lng": 48.1405,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fiadanana",
+    "lat": -20.3299,
+    "lng": 47.4016,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Mahatsinjony",
+    "lat": -21.4196,
+    "lng": 47.2035,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vanono",
+    "lat": -16.0397,
+    "lng": 49.4607,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Talata-Vohimena",
+    "lat": -20.8609,
+    "lng": 46.9681,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vatolatsaka",
+    "lat": -23.318,
+    "lng": 44.3052,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Belambo",
+    "lat": -19.407,
+    "lng": 47.5213,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Miarinarivo",
+    "lat": -16.62,
+    "lng": 48.2446,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Beharona",
+    "lat": -21.5214,
+    "lng": 44.3046,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambohimitombo",
+    "lat": -20.7173,
+    "lng": 47.4302,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tsarahasina",
+    "lat": -15.7719,
+    "lng": 47.5806,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Bevato",
+    "lat": -18.6913,
+    "lng": 46.2585,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankiliabo",
+    "lat": -21.713,
+    "lng": 43.8931,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Amborondra",
+    "lat": -21.918,
+    "lng": 47.7726,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bealanana",
+    "lat": -14.5451,
+    "lng": 48.7372,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Sahalanona",
+    "lat": -22.0551,
+    "lng": 47.6175,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambodihara",
+    "lat": -14.8099,
+    "lng": 48.9244,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohimiera",
+    "lat": -21.0551,
+    "lng": 47.5059,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ampasinambo",
+    "lat": -20.5235,
+    "lng": 47.9923,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Amboasary-Gara",
+    "lat": -18.4436,
+    "lng": 48.2629,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Andasibe",
+    "lat": -18.9252,
+    "lng": 48.4187,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambodilazana",
+    "lat": -18.1,
+    "lng": 49.1667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambohidronono",
+    "lat": -18.7611,
+    "lng": 48.0264,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mahaboboka",
+    "lat": -22.8982,
+    "lng": 44.343,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Betatao",
+    "lat": -18.2026,
+    "lng": 47.8886,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Miarinarivo",
+    "lat": -18.9608,
+    "lng": 46.9036,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ampanavoana",
+    "lat": -15.6878,
+    "lng": 50.3604,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambararata",
+    "lat": -15.0408,
+    "lng": 48.5492,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Marovandrika",
+    "lat": -22.5191,
+    "lng": 47.6665,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Morafeno",
+    "lat": -21.0974,
+    "lng": 48.1779,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andreba",
+    "lat": -14.5971,
+    "lng": 48.1881,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Marovato",
+    "lat": -25.529,
+    "lng": 45.2769,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ampitasimo",
+    "lat": -17.7833,
+    "lng": 48.3833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambohimahavelona",
+    "lat": -23.4456,
+    "lng": 43.8966,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Isaka-Ivondro",
+    "lat": -24.7986,
+    "lng": 46.8647,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambodiampana",
+    "lat": -14.528,
+    "lng": 49.8533,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Andranomamy",
+    "lat": -16.5357,
+    "lng": 47.1242,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ihorombe",
+    "lat": -23.0083,
+    "lng": 47.5315,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Mahatsinjo",
+    "lat": -22.8125,
+    "lng": 47.4513,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antongomena-Bevary",
+    "lat": -15.9549,
+    "lng": 45.9403,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antsirabe Afovoany",
+    "lat": -15.9574,
+    "lng": 48.9666,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Sahavalanina-Antenina",
+    "lat": -16.5705,
+    "lng": 49.2493,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Belemoka",
+    "lat": -21.7823,
+    "lng": 47.606,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Mavorano",
+    "lat": -21.7912,
+    "lng": 47.9456,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Evato",
+    "lat": -22.6,
+    "lng": 47.6833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tranovaho",
+    "lat": -25.3054,
+    "lng": 44.9762,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Amborompotsy",
+    "lat": -24.6791,
+    "lng": 44.9507,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambalakindresy",
+    "lat": -21.1664,
+    "lng": 47.3352,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambahoabe",
+    "lat": -16.7828,
+    "lng": 49.5207,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vohitrindry",
+    "lat": -22.3751,
+    "lng": 47.8362,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Befandriana",
+    "lat": -15.2542,
+    "lng": 48.5425,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ampanefena",
+    "lat": -13.8588,
+    "lng": 49.9449,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ankilivalo",
+    "lat": -20.2984,
+    "lng": 44.6361,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Anjiajia",
+    "lat": -16.4644,
+    "lng": 46.9572,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambatondrakalavao",
+    "lat": -19.4481,
+    "lng": 47.5078,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Kirano",
+    "lat": -21.8333,
+    "lng": 47.05,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Sakoabe",
+    "lat": -22.1937,
+    "lng": 47.8396,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Maroviro",
+    "lat": -21.2283,
+    "lng": 44.7418,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambakireny",
+    "lat": -17.6232,
+    "lng": 47.8439,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Tsiately",
+    "lat": -23.3309,
+    "lng": 47.6101,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohitsilaozana",
+    "lat": -17.6994,
+    "lng": 48.4687,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambazoa",
+    "lat": -25.3147,
+    "lng": 45.896,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambodisakoana",
+    "lat": -15.4058,
+    "lng": 47.9597,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Bemanevika",
+    "lat": -14.1403,
+    "lng": 50.1244,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambondrona",
+    "lat": -21.2683,
+    "lng": 46.9937,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambatolampy",
+    "lat": -18.9,
+    "lng": 46.1167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Bejofo",
+    "lat": -17.8362,
+    "lng": 48.2185,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Manambolo",
+    "lat": -15.284,
+    "lng": 49.7099,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mangindrano",
+    "lat": -14.2687,
+    "lng": 48.9592,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ankilimalinika",
+    "lat": -22.9569,
+    "lng": 43.5642,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Sandrakatsy",
+    "lat": -16.3397,
+    "lng": 49.6131,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Marojala",
+    "lat": -14.468,
+    "lng": 50.032,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ilafy",
+    "lat": -17.8919,
+    "lng": 48.4145,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Morarano",
+    "lat": -18.912,
+    "lng": 47.3032,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mandritsara",
+    "lat": -19.55,
+    "lng": 47.05,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Befeta",
+    "lat": -21.2304,
+    "lng": 47.0495,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Amboaboa",
+    "lat": -15.9448,
+    "lng": 48.7186,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Manambidala",
+    "lat": -22.75,
+    "lng": 47.2667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andohajango",
+    "lat": -15.9098,
+    "lng": 48.497,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Manalalondo",
+    "lat": -19.2544,
+    "lng": 47.1138,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Isalo",
+    "lat": -19.737,
+    "lng": 45.4392,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambalarondra",
+    "lat": -18.4686,
+    "lng": 49.0013,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Sarahandrano",
+    "lat": -14.8257,
+    "lng": 50.0235,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Antanandava",
+    "lat": -19.0926,
+    "lng": 47.9593,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vohimarina",
+    "lat": -21.6321,
+    "lng": 46.9045,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Miary",
+    "lat": -23.3061,
+    "lng": 43.7288,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Anjahambe",
+    "lat": -17.3798,
+    "lng": 49.1433,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambatomainty",
+    "lat": -20.8984,
+    "lng": 46.4476,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambinanynony",
+    "lat": -18.5926,
+    "lng": 49.1181,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ampasimbe",
+    "lat": -16.822,
+    "lng": 49.0029,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambolomoty",
+    "lat": -16.1613,
+    "lng": 46.699,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Fanambana",
+    "lat": -13.553,
+    "lng": 49.989,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ivoamba",
+    "lat": -21.3932,
+    "lng": 47.1554,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ankafina Tsarafidy",
+    "lat": -21.2,
+    "lng": 47.25,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohimandroso",
+    "lat": -21.8886,
+    "lng": 46.9604,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Belobaka",
+    "lat": -15.6906,
+    "lng": 46.419,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Andonabe",
+    "lat": -21.4619,
+    "lng": 47.9509,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Sorombo",
+    "lat": -22.1,
+    "lng": 47.9167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Itondy",
+    "lat": -19.0625,
+    "lng": 45.3477,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Iarinarivo",
+    "lat": -18.9167,
+    "lng": 47.4,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Saharefo",
+    "lat": -21.6713,
+    "lng": 47.6888,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vohindava",
+    "lat": -22.4139,
+    "lng": 47.8634,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Beandrarezona",
+    "lat": -14.4847,
+    "lng": 48.6802,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Andranovao",
+    "lat": -17.618,
+    "lng": 44.0616,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Sendrisoa",
+    "lat": -22.003,
+    "lng": 46.9529,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Maromiandra",
+    "lat": -21.7038,
+    "lng": 47.5196,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambalavero",
+    "lat": -21.8115,
+    "lng": 47.7827,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bekapaika",
+    "lat": -16.7477,
+    "lng": 47.5571,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Anorombato",
+    "lat": -22.0143,
+    "lng": 47.7915,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambaliha",
+    "lat": -14.5342,
+    "lng": 48.2196,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohinamboarina",
+    "lat": -21.0309,
+    "lng": 47.0501,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Anjanazana",
+    "lat": -15.3845,
+    "lng": 49.7531,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Andrembesoa",
+    "lat": -20.1484,
+    "lng": 46.6602,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mahazoarivo",
+    "lat": -21.3732,
+    "lng": 46.8228,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Anjiamangirana I",
+    "lat": -15.1669,
+    "lng": 47.7786,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Nosiarina",
+    "lat": -14.2109,
+    "lng": 50.0438,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Antanamalaza",
+    "lat": -19.4086,
+    "lng": 47.6452,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Andramy",
+    "lat": -17.9645,
+    "lng": 44.7851,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Basibasy",
+    "lat": -22.1767,
+    "lng": 43.6595,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ampondra",
+    "lat": -13.4281,
+    "lng": 49.9666,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Antaritarika",
+    "lat": -25.3968,
+    "lng": 45.7581,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Befody",
+    "lat": -20.7798,
+    "lng": 47.9367,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Maromby",
+    "lat": -24.3531,
+    "lng": 46.5765,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Belampona",
+    "lat": -14.6551,
+    "lng": 49.5652,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Mahazoarivo",
+    "lat": -20.3957,
+    "lng": 47.4101,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Befandefa",
+    "lat": -22.146,
+    "lng": 43.3035,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambatofisaka II",
+    "lat": -20.0867,
+    "lng": 47.8967,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Soalandy",
+    "lat": -18.9997,
+    "lng": 47.4984,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Befotaka",
+    "lat": -17.0833,
+    "lng": 48.9667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Isaka",
+    "lat": -21.1401,
+    "lng": 47.0172,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohimahasoa",
+    "lat": -21.1063,
+    "lng": 47.2146,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Mangabe",
+    "lat": -16.9202,
+    "lng": 49.4476,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Lamosina",
+    "lat": -21.633,
+    "lng": 46.8056,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vohilava",
+    "lat": -20.7011,
+    "lng": 48.3428,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ramena",
+    "lat": -12.2421,
+    "lng": 49.3453,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Besalampy",
+    "lat": -16.7495,
+    "lng": 44.4833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Langarivo",
+    "lat": -14.6034,
+    "lng": 50.0552,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Antsambalahy",
+    "lat": -14.7709,
+    "lng": 49.9586,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Begogo",
+    "lat": -23.4866,
+    "lng": 46.7147,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambinanin’i Sakaleona",
+    "lat": -20.5399,
+    "lng": 48.5487,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antanandava",
+    "lat": -17.4536,
+    "lng": 48.6707,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Morafeno",
+    "lat": -19.0911,
+    "lng": 47.0972,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambotaka",
+    "lat": -21.752,
+    "lng": 48.0513,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Kalafotsy",
+    "lat": -22.2912,
+    "lng": 47.3149,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antsoha",
+    "lat": -15.8093,
+    "lng": 48.8245,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Maroambihy",
+    "lat": -14.5036,
+    "lng": 49.8593,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Voloina",
+    "lat": -15.568,
+    "lng": 49.6059,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambatomasina",
+    "lat": -18.7167,
+    "lng": 47.45,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambodiampana",
+    "lat": -16.8213,
+    "lng": 49.5617,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Antsakanalabe",
+    "lat": -15.4019,
+    "lng": 48.2846,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antsahabe",
+    "lat": -14.807,
+    "lng": 48.3812,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antakotako",
+    "lat": -15.331,
+    "lng": 49.8014,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Tsararano",
+    "lat": -16.179,
+    "lng": 46.6763,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Mahazony",
+    "lat": -21.9942,
+    "lng": 47.0146,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fotsialanana",
+    "lat": -16.9218,
+    "lng": 49.4823,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambinanindovoka",
+    "lat": -21.9167,
+    "lng": 47.1,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ranomafana",
+    "lat": -24.573,
+    "lng": 46.9643,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ankavandra",
+    "lat": -18.7717,
+    "lng": 45.2935,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Manambolosy",
+    "lat": -16.0435,
+    "lng": 49.6728,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Marotandrano",
+    "lat": -16.1795,
+    "lng": 48.8395,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohidranandriana",
+    "lat": -19.8983,
+    "lng": 47.159,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tsinjomitondraka",
+    "lat": -15.6591,
+    "lng": 47.1205,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Amporoforo",
+    "lat": -22.4884,
+    "lng": 47.7925,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambodimangavolo",
+    "lat": -17.5255,
+    "lng": 48.9641,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Analamitsivalana",
+    "lat": -20.316,
+    "lng": 44.6899,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Bevata",
+    "lat": -23.2833,
+    "lng": 47.2833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antsambahara",
+    "lat": -14.5041,
+    "lng": 49.9559,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Androndrona Anava",
+    "lat": -15.7632,
+    "lng": 49.1979,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Sampona",
+    "lat": -25.1494,
+    "lng": 46.3086,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Marolinta",
+    "lat": -25.1109,
+    "lng": 44.6286,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Andranomeva",
+    "lat": -15.7987,
+    "lng": 47.7667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Miandrarivo",
+    "lat": -18.9429,
+    "lng": 45.9852,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambodimanary",
+    "lat": -15.2334,
+    "lng": 48.0037,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Maroamalona",
+    "lat": -15.369,
+    "lng": 48.6747,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Marovantaza",
+    "lat": -15.3831,
+    "lng": 47.6534,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antanandava",
+    "lat": -15.8639,
+    "lng": 48.8282,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Efatsy-Anandroza",
+    "lat": -23.1146,
+    "lng": 47.6073,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Manandroy",
+    "lat": -21.1333,
+    "lng": 47.262,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tranomaro",
+    "lat": -24.5999,
+    "lng": 46.4746,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Vinaninkarena",
+    "lat": -19.9534,
+    "lng": 47.0428,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Soaserana",
+    "lat": -21.1035,
+    "lng": 44.2226,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Soamanova",
+    "lat": -23.2833,
+    "lng": 47.6,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ankasakasabe",
+    "lat": -16.3491,
+    "lng": 44.853,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohidanerana",
+    "lat": -19.2028,
+    "lng": 46.7785,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antanandehibe",
+    "lat": -19.6774,
+    "lng": 48.3511,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Alakamisy Anativato",
+    "lat": -19.8788,
+    "lng": 46.9007,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Kelilalina",
+    "lat": -21.2843,
+    "lng": 47.5546,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andovoranto",
+    "lat": -18.9544,
+    "lng": 49.1094,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ankarabato",
+    "lat": -16.186,
+    "lng": 46.187,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohinihaonana",
+    "lat": -21.1965,
+    "lng": 47.9094,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Lohariandava",
+    "lat": -18.7844,
+    "lng": 48.6772,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Anoviara",
+    "lat": -14.7408,
+    "lng": 49.8324,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Betsiaka",
+    "lat": -13.1553,
+    "lng": 49.235,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Antsaravibe",
+    "lat": -13.0517,
+    "lng": 49.0189,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambato",
+    "lat": -18.597,
+    "lng": 47.4962,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Mantasoa",
+    "lat": -19.0129,
+    "lng": 47.8342,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambohitromby",
+    "lat": -18.4333,
+    "lng": 47.15,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambolotarakely",
+    "lat": -18.2684,
+    "lng": 47.4147,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Marotaolana",
+    "lat": -14.0256,
+    "lng": 48.6143,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Antenetibe",
+    "lat": -18.748,
+    "lng": 47.3261,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Andonabe Atsimo",
+    "lat": -19.924,
+    "lng": 48.1971,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambahy",
+    "lat": -20.773,
+    "lng": 48.4768,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Manakana",
+    "lat": -19.7655,
+    "lng": 48.3626,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Antsahadinta",
+    "lat": -19.019,
+    "lng": 47.4481,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Fasintsara",
+    "lat": -20.7165,
+    "lng": 47.6908,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambalavao",
+    "lat": -19.098,
+    "lng": 47.5284,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankily",
+    "lat": -22.3837,
+    "lng": 46.0956,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Marondry",
+    "lat": -18.4167,
+    "lng": 47,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antanananivo",
+    "lat": -16.2831,
+    "lng": 49.7182,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Namorona",
+    "lat": -21.6427,
+    "lng": 48.1853,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Soahany",
+    "lat": -18.6757,
+    "lng": 44.2131,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Belavabary",
+    "lat": -18.82,
+    "lng": 48.0081,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Mahabako",
+    "lat": -21.749,
+    "lng": 47.7141,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Boanamary",
+    "lat": -15.8325,
+    "lng": 46.3205,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Morafeno",
+    "lat": -21.2033,
+    "lng": 47.2881,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Esira",
+    "lat": -24.3311,
+    "lng": 46.7066,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Sandravinany",
+    "lat": -24.0406,
+    "lng": 47.4416,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bedidy",
+    "lat": -17.4701,
+    "lng": 48.0232,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Vohitrafeno",
+    "lat": -21.6667,
+    "lng": 47.2167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Daraina",
+    "lat": -13.2048,
+    "lng": 49.6617,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Masiaboay",
+    "lat": -23.9002,
+    "lng": 44.4638,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambatomivary",
+    "lat": -23.8414,
+    "lng": 45.5703,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambodisikidy",
+    "lat": -14.2486,
+    "lng": 48.4804,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambohimiarivo",
+    "lat": -19.8535,
+    "lng": 47.1574,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Bekodoka",
+    "lat": -16.9695,
+    "lng": 45.1045,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Maroharatra",
+    "lat": -20.7306,
+    "lng": 47.7681,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambararatabe",
+    "lat": -18.9865,
+    "lng": 46.1909,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambatomifanongoa",
+    "lat": -20.2612,
+    "lng": 46.9326,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambohitrambo",
+    "lat": -18.9167,
+    "lng": 47.1833,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ebelo",
+    "lat": -24.4825,
+    "lng": 46.0284,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Tsararano",
+    "lat": -17.3443,
+    "lng": 46.3513,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Analalava",
+    "lat": -14.6333,
+    "lng": 47.75,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Lohafary",
+    "lat": -23.2552,
+    "lng": 47.4276,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vatana",
+    "lat": -22.2323,
+    "lng": 47.7464,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antsoantany",
+    "lat": -19.7221,
+    "lng": 47.1657,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambovonomby",
+    "lat": -14.4132,
+    "lng": 49.0156,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Isahara",
+    "lat": -23.72,
+    "lng": 47.3554,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambodivoara",
+    "lat": -14.3394,
+    "lng": 49.9794,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Vodiriana",
+    "lat": -19.1832,
+    "lng": 48.5711,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambohimahazo",
+    "lat": -20.6878,
+    "lng": 47.0695,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambodimadiro",
+    "lat": -14.5298,
+    "lng": 48.0013,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Andranambolava",
+    "lat": -20.9082,
+    "lng": 48.2756,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Marosakoa",
+    "lat": -16.1742,
+    "lng": 46.7525,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Amborompotsy",
+    "lat": -20.6067,
+    "lng": 46.2462,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Soavimbahoaka",
+    "lat": -18.6796,
+    "lng": 46.1006,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Erada",
+    "lat": -25.2858,
+    "lng": 45.9479,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Mahabe",
+    "lat": -17.0844,
+    "lng": 45.3234,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Mahabo-Mananivo",
+    "lat": -23.1852,
+    "lng": 47.6787,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Miary-Taheza",
+    "lat": -23.136,
+    "lng": 44.6272,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ankadindambo",
+    "lat": -21.3767,
+    "lng": 47.1247,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Antaretra",
+    "lat": -21.0792,
+    "lng": 47.8503,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Betrandraka",
+    "lat": -17.0365,
+    "lng": 47.5524,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Amparihy",
+    "lat": -15.6745,
+    "lng": 47.1245,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Tanamarina",
+    "lat": -21.5717,
+    "lng": 45.9365,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Sahanivotry-Manandona",
+    "lat": -20.121,
+    "lng": 47.0778,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Andranomenatsa",
+    "lat": -23.25,
+    "lng": 44.6167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambodimandresy",
+    "lat": -14.7853,
+    "lng": 48.0976,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Anontsibe-Sakalava",
+    "lat": -21.3765,
+    "lng": 44.4679,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Amparihitsokatra",
+    "lat": -17.5286,
+    "lng": 48.5728,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambatolava",
+    "lat": -23.5667,
+    "lng": 47.3,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ankerana",
+    "lat": -21.031,
+    "lng": 47.1276,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Sihanamaro",
+    "lat": -25.1789,
+    "lng": 45.7733,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Vinanitelo",
+    "lat": -21.7167,
+    "lng": 47.2667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vinanitelo",
+    "lat": -22.0142,
+    "lng": 47.739,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ifarantsa",
+    "lat": -24.9329,
+    "lng": 46.863,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Miarinarivo",
+    "lat": -22.0877,
+    "lng": 47.0576,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ampasimazava",
+    "lat": -17.6806,
+    "lng": 49.1375,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Vohitany",
+    "lat": -24.1441,
+    "lng": 44.7602,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Vohitsaoka",
+    "lat": -22.0357,
+    "lng": 46.7262,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Andranopasy",
+    "lat": -21.2799,
+    "lng": 43.7354,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Beheloka",
+    "lat": -23.9122,
+    "lng": 43.6689,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ankirondro",
+    "lat": -19.6453,
+    "lng": 44.593,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Tamponala",
+    "lat": -19.3042,
+    "lng": 46.4078,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambatolahy",
+    "lat": -22.5268,
+    "lng": 46.0083,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Katsepy",
+    "lat": -15.7617,
+    "lng": 46.2442,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Vondrozo",
+    "lat": -22.8208,
+    "lng": 47.3198,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tanambao-Daoud",
+    "lat": -13.9862,
+    "lng": 50.1129,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Sahatona-Tamboharivo",
+    "lat": -20.9623,
+    "lng": 47.0988,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Beanana",
+    "lat": -17.373,
+    "lng": 48.4315,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Soatanana",
+    "lat": -21.3833,
+    "lng": 46.9167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ampitahana",
+    "lat": -21.0452,
+    "lng": 47.1844,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Anosimparihy",
+    "lat": -21.5061,
+    "lng": 47.9925,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambalanjanakomby",
+    "lat": -16.6981,
+    "lng": 47.07,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Zoma-Bealoka",
+    "lat": -18.8523,
+    "lng": 47.0575,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Jangany",
+    "lat": -22.8611,
+    "lng": 45.7922,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ianapera",
+    "lat": -23.6208,
+    "lng": 45.1427,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambahatrazo",
+    "lat": -21.8586,
+    "lng": 47.9047,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fanjakana",
+    "lat": -21.1814,
+    "lng": 46.8898,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Miadanandriana",
+    "lat": -19.0361,
+    "lng": 47.7923,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankazotsifantatra",
+    "lat": -19.9862,
+    "lng": 48.5011,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambodiriana",
+    "lat": -17.9372,
+    "lng": 49.2735,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Anjahamana",
+    "lat": -18.3495,
+    "lng": 48.9718,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Djangoa",
+    "lat": -13.7981,
+    "lng": 48.3365,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ambinanintromby",
+    "lat": -21.6729,
+    "lng": 47.524,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tsaramasoandro",
+    "lat": -17.9606,
+    "lng": 47.2147,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Andrainjato",
+    "lat": -21.4683,
+    "lng": 47.1153,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fandrandava",
+    "lat": -21.521,
+    "lng": 47.244,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ranomafana",
+    "lat": -21.2592,
+    "lng": 47.4544,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Fitampito",
+    "lat": -20.9626,
+    "lng": 46.3075,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ankadimanga",
+    "lat": -18.9856,
+    "lng": 47.7568,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Analaroa",
+    "lat": -18.408,
+    "lng": 47.7074,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Talata-Angavo",
+    "lat": -18.2064,
+    "lng": 47.0977,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Tanamarina-Sakay",
+    "lat": -21.4689,
+    "lng": 46.605,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bemarivo",
+    "lat": -17.806,
+    "lng": 44.7076,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Andilana Avaratra",
+    "lat": -17.3576,
+    "lng": 48.5446,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ampasimpotsy-Gara",
+    "lat": -18.9618,
+    "lng": 48.3403,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Maropaika",
+    "lat": -22.7088,
+    "lng": 46.9758,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Morafeno",
+    "lat": -14.3695,
+    "lng": 50.045,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Soamahamanina",
+    "lat": -18.9885,
+    "lng": 47.0163,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambodivoanio",
+    "lat": -16.1834,
+    "lng": 49.6574,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Tsimafana",
+    "lat": -19.7219,
+    "lng": 44.5841,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Sahatsiho-Ambohimanjaka",
+    "lat": -20.202,
+    "lng": 47.0907,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ranopiso",
+    "lat": -25.0548,
+    "lng": 46.6846,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ivandrika",
+    "lat": -22.8738,
+    "lng": 47.7259,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Marotolana",
+    "lat": -14.6086,
+    "lng": 49.0275,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambatoria",
+    "lat": -14.4611,
+    "lng": 48.9523,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Lanivo",
+    "lat": -22.294,
+    "lng": 47.8148,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Sarasambo",
+    "lat": -25.1081,
+    "lng": 46.7884,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Antambohobe",
+    "lat": -22.3119,
+    "lng": 46.7751,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ambalajia",
+    "lat": -17.4965,
+    "lng": 46.1206,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Nato",
+    "lat": -22.3089,
+    "lng": 47.8296,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Mahamaibe",
+    "lat": -21.7551,
+    "lng": 47.8857,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Mitanty",
+    "lat": -21.7284,
+    "lng": 47.9989,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Salobe",
+    "lat": -23.5333,
+    "lng": 44.7167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambariokorano",
+    "lat": -15.8964,
+    "lng": 48.9716,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Vohilava",
+    "lat": -21.7661,
+    "lng": 47.9104,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Vatananto",
+    "lat": -23.7,
+    "lng": 47.2167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Iara",
+    "lat": -23.0835,
+    "lng": 47.4372,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Ampary",
+    "lat": -19.1911,
+    "lng": 46.5895,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ambalaromba",
+    "lat": -14.6731,
+    "lng": 49.3363,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambatoharanana",
+    "lat": -16.4252,
+    "lng": 49.582,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Befotaka",
+    "lat": -20.8333,
+    "lng": 45.6667,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Soamanonga",
+    "lat": -23.8786,
+    "lng": 44.7906,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bemaharivo",
+    "lat": -16.1416,
+    "lng": 46.3934,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Anteza",
+    "lat": -21.6717,
+    "lng": 47.8446,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Bekopaka",
+    "lat": -19.146,
+    "lng": 44.7931,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antaly",
+    "lat": -24.3833,
+    "lng": 44.4,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Anjialava",
+    "lat": -14.0802,
+    "lng": 49.7271,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Ankarana-Miraihina",
+    "lat": -23.0849,
+    "lng": 47.6302,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Tsaratanana",
+    "lat": -15.6417,
+    "lng": 47.8491,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antsaidoha-Bebao",
+    "lat": -17.362,
+    "lng": 44.5452,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Nosibe",
+    "lat": -13.1577,
+    "lng": 49.7934,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Soanierana",
+    "lat": -25.0049,
+    "lng": 46.8906,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambatolahy",
+    "lat": -19.7397,
+    "lng": 47.2847,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Soanenga",
+    "lat": -16.5044,
+    "lng": 44.6111,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Mahabo",
+    "lat": -24.2898,
+    "lng": 45.223,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Manampaneva",
+    "lat": -16.0502,
+    "lng": 48.6817,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Manja",
+    "lat": -21.4329,
+    "lng": 44.3333,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ambinanin’ Andravory",
+    "lat": -13.7728,
+    "lng": 49.7519,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Belinta",
+    "lat": -19.9537,
+    "lng": 45.1167,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Marovatolena",
+    "lat": -15.189,
+    "lng": 47.6445,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Morarano",
+    "lat": -19.428,
+    "lng": 47.4873,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Antsahavaribe",
+    "lat": -13.8564,
+    "lng": 49.8639,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Antseza",
+    "lat": -16.2142,
+    "lng": 45.8605,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Andribavontsona",
+    "lat": -15.386,
+    "lng": 47.5011,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ankiliabo",
+    "lat": -24.6843,
+    "lng": 44.7233,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Antanankambano",
+    "lat": -22.0606,
+    "lng": 47.4764,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Alakamisy-Ambohimahazo",
+    "lat": -20.4082,
+    "lng": 47.3566,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Fianarantsoa"
+  },
+  {
+    "city": "Benato-Toby",
+    "lat": -23.0853,
+    "lng": 45.8581,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Ankirihitra",
+    "lat": -16.7715,
+    "lng": 46.4422,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Antsatramidola",
+    "lat": -15.6334,
+    "lng": 48.9686,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Amboronabo",
+    "lat": -22.6759,
+    "lng": 44.388,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Manevy",
+    "lat": -24.3901,
+    "lng": 46.8045,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Beparasy",
+    "lat": -19.1687,
+    "lng": 48.0338,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Tandrano",
+    "lat": -22.0843,
+    "lng": 44.6385,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Fierenana",
+    "lat": -18.4833,
+    "lng": 48.4,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Ambarimaninga",
+    "lat": -16.4941,
+    "lng": 46.0036,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Ambodimahabibo",
+    "lat": -15.732,
+    "lng": 48.1278,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Mahajanga"
+  },
+  {
+    "city": "Mahela",
+    "lat": -19.4944,
+    "lng": 48.4866,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Amberomanga",
+    "lat": -19.2389,
+    "lng": 46.6152,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antananarivo"
+  },
+  {
+    "city": "Ankatafa",
+    "lat": -13.6388,
+    "lng": 48.3704,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Antsiranana"
+  },
+  {
+    "city": "Anjahamarina",
+    "lat": -18.051,
+    "lng": 49.2341,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toamasina"
+  },
+  {
+    "city": "Bekily",
+    "lat": -24.2162,
+    "lng": 45.3166,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  },
+  {
+    "city": "Androka",
+    "lat": -25.0219,
+    "lng": 44.0749,
+    "country": "Madagascar",
+    "iso2": "MG",
+    "name": "Toliara"
+  }
+]

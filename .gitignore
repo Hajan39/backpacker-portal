@@ -25,7 +25,10 @@ dist-ssr
 
 .tanstack
 playwright-report
-test-results
+test-results/
+coverage/
+.playwright-mcp/
+supabase/.temp/
 
 # Environment files
 .env

@@ -1,0 +1,178 @@
+[
+  {
+    "city": "Vientiane",
+    "lat": 17.98,
+    "lng": 102.63,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Viangchan"
+  },
+  {
+    "city": "Xiangkhoang",
+    "lat": 19.4167,
+    "lng": 103.5,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Xiangkhouang"
+  },
+  {
+    "city": "Savannakhet",
+    "lat": 16.55,
+    "lng": 104.75,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Savannakhét"
+  },
+  {
+    "city": "Salavan",
+    "lat": 15.7167,
+    "lng": 106.4167,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Salavan"
+  },
+  {
+    "city": "Xai",
+    "lat": 20.6914,
+    "lng": 101.9861,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Oudômxai"
+  },
+  {
+    "city": "Pakxé",
+    "lat": 15.1167,
+    "lng": 105.7833,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Champasak"
+  },
+  {
+    "city": "Xaignabouli",
+    "lat": 19.25,
+    "lng": 101.75,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Xaignabouli"
+  },
+  {
+    "city": "Thakhèk",
+    "lat": 17.4,
+    "lng": 104.8,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Khammouan"
+  },
+  {
+    "city": "Champasak",
+    "lat": 14.84,
+    "lng": 105.75,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Champasak"
+  },
+  {
+    "city": "Xam Nua",
+    "lat": 20.415,
+    "lng": 104.048,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Houaphan"
+  },
+  {
+    "city": "Louang Namtha",
+    "lat": 20.95,
+    "lng": 101.4,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Louangnamtha"
+  },
+  {
+    "city": "Louangphabang",
+    "lat": 19.89,
+    "lng": 102.1347,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Louangphabang"
+  },
+  {
+    "city": "Pakxan",
+    "lat": 18.3964,
+    "lng": 103.6558,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Bolikhamxai"
+  },
+  {
+    "city": "Phônsavan",
+    "lat": 19.46,
+    "lng": 103.18,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Xiangkhouang"
+  },
+  {
+    "city": "Vangviang",
+    "lat": 18.9267,
+    "lng": 102.4494,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Viangchan"
+  },
+  {
+    "city": "Muang Sing",
+    "lat": 21.2,
+    "lng": 101.15,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Louangnamtha"
+  },
+  {
+    "city": "Attapu",
+    "lat": 14.8,
+    "lng": 106.8333,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Attapu"
+  },
+  {
+    "city": "Ban Houayxay",
+    "lat": 20.2631,
+    "lng": 100.4336,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Bokèo"
+  },
+  {
+    "city": "Phôngsali",
+    "lat": 21.6833,
+    "lng": 102.1,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Phôngsali"
+  },
+  {
+    "city": "Anouvông",
+    "lat": 18.8989,
+    "lng": 103.0919,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Xaisômboun"
+  },
+  {
+    "city": "Xékong",
+    "lat": 15.3503,
+    "lng": 106.7286,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Xékong"
+  },
+  {
+    "city": "Phôn-Hông",
+    "lat": 18.4953,
+    "lng": 102.4153,
+    "country": "Laos",
+    "iso2": "LA",
+    "name": "Viangchan"
+  }
+]

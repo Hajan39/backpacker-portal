@@ -1,0 +1,298 @@
+[
+  {
+    "city": "Bangui",
+    "lat": 4.3733,
+    "lng": 18.5628,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Bangui"
+  },
+  {
+    "city": "Mambéré",
+    "lat": 5.5,
+    "lng": 15.5,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Nana-Mambéré"
+  },
+  {
+    "city": "Bimbo",
+    "lat": 4.2558,
+    "lng": 18.4042,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ombella-Mpoko"
+  },
+  {
+    "city": "Berbérati",
+    "lat": 4.2614,
+    "lng": 15.7894,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Mambéré-Kadéï"
+  },
+  {
+    "city": "Bocaranga",
+    "lat": 6.9844,
+    "lng": 15.6408,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouham-Pendé"
+  },
+  {
+    "city": "Carnot",
+    "lat": 4.94,
+    "lng": 15.87,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Mambéré-Kadéï"
+  },
+  {
+    "city": "Bambari",
+    "lat": 5.7653,
+    "lng": 20.6742,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouaka"
+  },
+  {
+    "city": "Bouar",
+    "lat": 5.95,
+    "lng": 15.6,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Nana-Mambéré"
+  },
+  {
+    "city": "Bossangoa",
+    "lat": 6.4833,
+    "lng": 17.45,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouham"
+  },
+  {
+    "city": "Bria",
+    "lat": 6.5369,
+    "lng": 21.9919,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Haute-Kotto"
+  },
+  {
+    "city": "Bangassou",
+    "lat": 4.7374,
+    "lng": 22.8195,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Mbomou"
+  },
+  {
+    "city": "Nola",
+    "lat": 3.5333,
+    "lng": 16.0667,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Sangha-Mbaéré"
+  },
+  {
+    "city": "Kaga Bandoro",
+    "lat": 7,
+    "lng": 19.1833,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Nana-Grébizi"
+  },
+  {
+    "city": "Sibut",
+    "lat": 5.7333,
+    "lng": 19.0833,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Kémo"
+  },
+  {
+    "city": "Mbaïki",
+    "lat": 3.8833,
+    "lng": 18,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Lobaye"
+  },
+  {
+    "city": "Bozoum",
+    "lat": 6.3172,
+    "lng": 16.3783,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouham-Pendé"
+  },
+  {
+    "city": "Zemio",
+    "lat": 5.0333,
+    "lng": 25.1333,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Haut-Mbomou"
+  },
+  {
+    "city": "Bakouma",
+    "lat": 5.6986,
+    "lng": 22.7833,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Mbomou"
+  },
+  {
+    "city": "Paoua",
+    "lat": 7.25,
+    "lng": 16.4333,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouham-Pendé"
+  },
+  {
+    "city": "Ippy",
+    "lat": 6.25,
+    "lng": 21.2,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouaka"
+  },
+  {
+    "city": "Grimari",
+    "lat": 5.7167,
+    "lng": 20.05,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouaka"
+  },
+  {
+    "city": "Bobangui",
+    "lat": 4.05,
+    "lng": 18.1167,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Lobaye"
+  },
+  {
+    "city": "Batangafo",
+    "lat": 7.3,
+    "lng": 18.3,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouham"
+  },
+  {
+    "city": "Kabo",
+    "lat": 7.6994,
+    "lng": 18.6292,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouham"
+  },
+  {
+    "city": "Alindao",
+    "lat": 5.0333,
+    "lng": 21.2167,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Basse-Kotto"
+  },
+  {
+    "city": "Rafaï",
+    "lat": 4.9731,
+    "lng": 23.9319,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Mbomou"
+  },
+  {
+    "city": "Ndélé",
+    "lat": 8.4092,
+    "lng": 20.6531,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Bamingui-Bangoran"
+  },
+  {
+    "city": "Gamboula",
+    "lat": 4.1333,
+    "lng": 15.15,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Mambéré-Kadéï"
+  },
+  {
+    "city": "Bouca",
+    "lat": 6.5,
+    "lng": 18.2833,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ouham"
+  },
+  {
+    "city": "Birao",
+    "lat": 10.294,
+    "lng": 22.782,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Vakaga"
+  },
+  {
+    "city": "Mboki",
+    "lat": 5.316,
+    "lng": 25.9571,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Haut-Mbomou"
+  },
+  {
+    "city": "Boali",
+    "lat": 4.8,
+    "lng": 18.1167,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ombella-Mpoko"
+  },
+  {
+    "city": "Bossembele",
+    "lat": 5.2667,
+    "lng": 17.65,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Ombella-Mpoko"
+  },
+  {
+    "city": "Obo",
+    "lat": 5.4,
+    "lng": 26.5,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Haut-Mbomou"
+  },
+  {
+    "city": "Mobaye",
+    "lat": 4.3254,
+    "lng": 21.1778,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Basse-Kotto"
+  },
+  {
+    "city": "Ouadda",
+    "lat": 8.0667,
+    "lng": 22.4,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Haute-Kotto"
+  },
+  {
+    "city": "Yakossi",
+    "lat": 5.617,
+    "lng": 23.3167,
+    "country": "Central African Republic",
+    "iso2": "CF",
+    "name": "Mbomou"
+  }
+]

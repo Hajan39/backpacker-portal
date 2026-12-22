@@ -2,10 +2,24 @@ name: DB Migrations
 
 on:
   workflow_dispatch:
+    inputs:
+      baseline_through:
+        description: "Only for a database without a ledger: mark migrations up to and including this file name as applied, without running them"
+        required: false
+        default: ""
+        type: string
   push:
     branches: [main]
     paths:
       - supabase/migrations/**
+
+permissions:
+  contents: read
+
+# Never run two migrations at once, and never cancel one half-way.
+concurrency:
+  group: db-migrate
+  cancel-in-progress: false
 
 jobs:
   migrate:
@@ -16,36 +30,64 @@ jobs:
 
       - name: Apply pending migrations
         run: |
+          set -euo pipefail
           DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
 
-          psql "$DB_URL" -c "CREATE SCHEMA IF NOT EXISTS _migrations;"
-          psql "$DB_URL" -c "CREATE TABLE IF NOT EXISTS _migrations.applied (filename text PRIMARY KEY, applied_at timestamptz DEFAULT now());"
+          query() { psql "$DB_URL" -X -v ON_ERROR_STOP=1 -tAc "$1"; }
 
-          # First run: pre-mark migrations that already exist in the DB
-          # (anything not from this month — the new migrations start with 202606)
-          if [ "$(psql "$DB_URL" -tAc "SELECT COUNT(*) FROM _migrations.applied")" = "0" ]; then
-            echo "Bootstrap: marking pre-existing migrations..."
-            for f in $(ls supabase/migrations/*.sql | sort); do
-              name=$(basename "$f")
-              if [[ ! "$name" =~ ^202606 ]]; then
-                psql "$DB_URL" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name') ON CONFLICT DO NOTHING;"
-                echo "bootstrapped $name"
-              fi
+          # Lexical order, independent of the runner's locale.
+          mapfile -t files < <(find supabase/migrations -maxdepth 1 -name '*.sql' -printf '%f\n' | LC_ALL=C sort)
+
+          # File names are interpolated into SQL below.
+          for name in "${files[@]}"; do
+            if [[ ! "$name" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+              echo "::error::Unsupported migration file name: $name"
+              exit 1
+            fi
+          done
+
+          ledger=$(query "SELECT to_regclass('_migrations.applied') IS NOT NULL")
+
+          if [ -n "$BASELINE_THROUGH" ]; then
+            if ! printf '%s\n' "${files[@]}" | grep -Fxq -- "$BASELINE_THROUGH"; then
+              echo "::error::baseline_through does not match a file in supabase/migrations"
+              exit 1
+            fi
+            if [ "$ledger" = "t" ] && [ "$(query 'SELECT count(*) FROM _migrations.applied')" != "0" ]; then
+              echo "::error::The ledger already has entries; baselining is only for a new ledger. Run again without baseline_through."
+              exit 1
+            fi
+            sql="CREATE SCHEMA IF NOT EXISTS _migrations; CREATE TABLE IF NOT EXISTS _migrations.applied (filename text PRIMARY KEY, applied_at timestamptz DEFAULT now());"
+            for name in "${files[@]}"; do
+              sql+=" INSERT INTO _migrations.applied (filename) VALUES ('$name') ON CONFLICT DO NOTHING;"
+              echo "baseline $name"
+              [ "$name" = "$BASELINE_THROUGH" ] && break
             done
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 --single-transaction -c "$sql"
+            echo "Baseline recorded. Run the workflow again without baseline_through to apply the rest."
+            exit 0
           fi
 
-          # Apply any migration not yet recorded
-          for f in $(ls supabase/migrations/*.sql | sort); do
-            name=$(basename "$f")
-            if psql "$DB_URL" -tAc "SELECT 1 FROM _migrations.applied WHERE filename='$name'" | grep -q 1; then
+          if [ "$ledger" != "t" ]; then
+            echo "::error::The migration ledger _migrations.applied does not exist. Refusing to guess what is already applied. Run this workflow manually with baseline_through set to the last migration file that is already in the database."
+            exit 1
+          fi
+
+          applied=$(query "SELECT filename FROM _migrations.applied")
+
+          for name in "${files[@]}"; do
+            if grep -Fxq -- "$name" <<<"$applied"; then
               echo "skip  $name"
-            else
-              echo "apply $name"
-              psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$f"
-              psql "$DB_URL" -c "INSERT INTO _migrations.applied (filename) VALUES ('$name');"
-              echo "done  $name"
+              continue
             fi
+            echo "apply $name"
+            # The migration and its ledger entry commit or roll back together.
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 --single-transaction \
+              -f "supabase/migrations/$name" \
+              -c "INSERT INTO _migrations.applied (filename) VALUES ('$name');"
+            echo "done  $name"
           done
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BASELINE_THROUGH: ${{ inputs.baseline_through }}
           PGSSLMODE: require

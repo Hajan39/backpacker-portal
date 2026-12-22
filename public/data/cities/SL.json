@@ -1,0 +1,234 @@
+[
+  {
+    "city": "Freetown",
+    "lat": 8.4833,
+    "lng": -13.2331,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Western Area"
+  },
+  {
+    "city": "Bo",
+    "lat": 7.9564,
+    "lng": -11.74,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Southern"
+  },
+  {
+    "city": "Kenema",
+    "lat": 7.8833,
+    "lng": -11.1833,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Koidu",
+    "lat": 8.6439,
+    "lng": -10.9717,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Koidu-Bulma",
+    "lat": 8.4405,
+    "lng": -10.85,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Port Loko",
+    "lat": 8.7667,
+    "lng": -12.7833,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "North Western"
+  },
+  {
+    "city": "Tongoma",
+    "lat": 8.6598,
+    "lng": -11.0588,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Magburaka",
+    "lat": 8.7211,
+    "lng": -11.9494,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Northern"
+  },
+  {
+    "city": "Kambia",
+    "lat": 9.1239,
+    "lng": -12.9181,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Northern"
+  },
+  {
+    "city": "Kambia",
+    "lat": 9.1167,
+    "lng": -12.9167,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Northern"
+  },
+  {
+    "city": "Lunsar",
+    "lat": 8.6844,
+    "lng": -12.535,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Northern"
+  },
+  {
+    "city": "Newton",
+    "lat": 8.3388,
+    "lng": -13.0048,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Western Area"
+  },
+  {
+    "city": "Motema",
+    "lat": 8.6884,
+    "lng": -11.1805,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Kailahun",
+    "lat": 8.2794,
+    "lng": -10.5733,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Benguema",
+    "lat": 8.3215,
+    "lng": -13.0724,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Western Area"
+  },
+  {
+    "city": "Pendembu",
+    "lat": 8.0981,
+    "lng": -10.6943,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Pujehun",
+    "lat": 7.3506,
+    "lng": -11.7181,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Southern"
+  },
+  {
+    "city": "Kabala",
+    "lat": 9.5878,
+    "lng": -11.5517,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Northern"
+  },
+  {
+    "city": "Leicester",
+    "lat": 8.4604,
+    "lng": -13.2192,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Western Area"
+  },
+  {
+    "city": "Segbwema",
+    "lat": 7.9947,
+    "lng": -10.9502,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Bumpe",
+    "lat": 7.8921,
+    "lng": -11.9054,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Southern"
+  },
+  {
+    "city": "Mongeri",
+    "lat": 8.3207,
+    "lng": -11.7343,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Southern"
+  },
+  {
+    "city": "Binkolo",
+    "lat": 8.9522,
+    "lng": -11.9803,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Northern"
+  },
+  {
+    "city": "Yengema",
+    "lat": 8.7144,
+    "lng": -11.1706,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Eastern"
+  },
+  {
+    "city": "Rokupr",
+    "lat": 9.0109,
+    "lng": -12.9489,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Northern"
+  },
+  {
+    "city": "Makeni",
+    "lat": 8.8817,
+    "lng": -12.0442,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Northern"
+  },
+  {
+    "city": "Gandorhun",
+    "lat": 7.555,
+    "lng": -11.6926,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Southern"
+  },
+  {
+    "city": "Moyamba",
+    "lat": 8.1606,
+    "lng": -12.4333,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Southern"
+  },
+  {
+    "city": "Bonthe",
+    "lat": 7.5264,
+    "lng": -12.505,
+    "country": "Sierra Leone",
+    "iso2": "SL",
+    "name": "Southern"
+  }
+]
