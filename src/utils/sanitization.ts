@@ -25,7 +25,6 @@ const HTML_TAG_REGEX = /<[^>]*>/g;
 const URL_REGEX = /https?:\/\/[^\s]+/g;
 const WWW_REGEX = /www\.[^\s]+/g;
 const EMAIL_REGEX = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-const HTTPS_PROTOCOL_REGEX = /^https?:\/\//;
 const FILE_SYSTEM_CHARS_REGEX = /[<>:"/\\|?*]/g;
 const OBJECT_TAG_REGEX = /<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/i;
 const EMBED_TAG_REGEX = /<embed\b[^<]*(?:(?!<\/embed>)<[^<]*)*<\/embed>/i;
@@ -169,23 +168,31 @@ export function sanitizeUrl(url: string): string {
     return "";
   }
 
-  let sanitized = url.trim();
-
-  // Ensure protocol
-  if (!sanitized.match(HTTPS_PROTOCOL_REGEX)) {
-    sanitized = `https://${sanitized}`;
+  const input = url.trim();
+  if (!input || /[\\u0000-\\u0020\\u007f]/.test(input) || input.startsWith("//")) {
+    return "";
   }
 
-  // Remove dangerous protocols
-  sanitized = sanitized.replace(/^(javascript|data|vbscript):/gi, "");
+  // Treat protocol-less input as HTTPS, but never repair a dangerous or
+  // malformed explicit scheme into a seemingly safe URL.
+  const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(input);
+  const candidate = hasScheme ? input : `https://${input}`;
 
-  // Remove script tags
-  sanitized = sanitized.replace(
-    /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,
-    ""
-  );
+  try {
+    const parsed = new URL(candidate);
+    if (
+      (parsed.protocol !== "https:" && parsed.protocol !== "http:") ||
+      !parsed.hostname ||
+      parsed.username ||
+      parsed.password
+    ) {
+      return "";
+    }
 
-  return sanitized;
+    return parsed.href;
+  } catch {
+    return "";
+  }
 }
 
 /**
