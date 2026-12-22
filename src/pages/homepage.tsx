@@ -32,6 +32,18 @@ const HomePage: React.FC = () => {
     navigate({ to: "/marketplace/jobs" });
   }, [navigate]);
 
+  const handleJobSearch = useCallback(
+    (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      const q = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+      navigate({
+        to: "/marketplace/jobs",
+        search: (q ? { q } : {}) as never,
+      });
+    },
+    [navigate]
+  );
+
   const handleRegister = useCallback(() => {
     const registerButton = document.querySelector('[data-auth="register"]');
     if (registerButton instanceof HTMLElement) {
@@ -180,27 +192,36 @@ const HomePage: React.FC = () => {
         {/* Hero Section */}
         <DarkHeroSection
           actions={
-            <div className="flex flex-col gap-3 sm:flex-row">
-              {!currentUser && (
-                <Button
-                  className="transition-all hover:scale-105"
-                  onClick={handleRegister}
-                  size="lg"
-                  variant="amber"
-                >
-                  <UserPlus className="mr-2 h-5 w-5" />
-                  {t("homepage.hero.joinButton")}
-                </Button>
-              )}
-              <Button
-                className="transition-all hover:scale-105"
-                onClick={handleExploreListings}
-                size="lg"
-                variant="transparent"
+            <div className="flex w-full flex-col items-center gap-4">
+              <form
+                className="flex w-full max-w-xl items-center gap-2 rounded-2xl bg-white p-2 shadow-xl"
+                onSubmit={handleJobSearch}
               >
-                <Search className="mr-2 h-5 w-5" />
-                {t("homepage.hero.exploreJobs")}
-              </Button>
+                <Search className="ml-2 h-5 w-5 shrink-0 text-slate-400" />
+                <input
+                  aria-label={t("homepage.hero.searchLabel", "Search jobs")}
+                  className="min-w-0 flex-1 bg-transparent py-2 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                  name="q"
+                  placeholder={t(
+                    "homepage.hero.searchPlaceholder",
+                    "Job title, city or country"
+                  )}
+                  type="search"
+                />
+                <Button size="lg" type="submit" variant="amber">
+                  {t("homepage.hero.searchButton", "Search jobs")}
+                </Button>
+              </form>
+              {!currentUser && (
+                <button
+                  className="text-slate-200 text-sm underline-offset-4 hover:text-white hover:underline"
+                  onClick={handleRegister}
+                  type="button"
+                >
+                  <UserPlus className="mr-1.5 inline h-4 w-4" />
+                  {t("homepage.hero.joinButton")}
+                </button>
+              )}
             </div>
           }
           animatedIcons={[

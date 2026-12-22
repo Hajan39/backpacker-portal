@@ -31,7 +31,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
 
   return (
     <Link
-      className="group block cursor-pointer border-gray-200 border-b py-4 transition-colors hover:bg-gray-50"
+      className="group hover:-translate-y-0.5 block cursor-pointer rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm transition duration-200 hover:border-primary-200 hover:shadow-lg sm:p-5"
       data-testid="job-card"
       params={{ jobId: job.id }}
       to="/marketplace/jobs/$jobId"
@@ -41,7 +41,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
         <div className="min-w-0 flex-1">
           {/* Company avatar */}
           <div className="mb-2 flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 text-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-900 font-semibold text-sm text-white">
               {job.company?.charAt(0)?.toUpperCase() || "?"}
             </div>
             <p className="truncate font-medium text-gray-600 text-sm">
@@ -53,7 +53,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
               {job.title}
             </h3>
             {isNewJob && (
-              <span className="rounded bg-primary-600 px-1.5 py-0.5 font-medium text-white text-xs">
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-700 text-xs">
                 {t("jobs.badge.new", "NEW")}
               </span>
             )}

@@ -852,11 +852,14 @@
       "getStarted": "Find Jobs",
       "guestPrompt": "Want more options?",
       "guestSignUp": "Sign up for free",
-      "joinButton": "Join the Community",
+      "joinButton": "Create a free account",
       "learnMore": "Buy Vehicles",
-      "note": "Browse everything without registration. Contact others after signing in.",
-      "subtitle": "A community of travelers sharing work, equipment, and experiences. Discover seasonal jobs worldwide, buy and sell equipment between travelers, and connect with people on the road.",
-      "title": "Backpacker Portal"
+      "note": "Free to browse. No account needed.",
+      "subtitle": "Seasonal, working-holiday and remote jobs for people on the road. Thousands of openings worldwide, refreshed every day.",
+      "title": "Backpacker Portal",
+      "searchLabel": "Search jobs",
+      "searchPlaceholder": "Job title, city or country",
+      "searchButton": "Search jobs"
     },
     "howItWorks": {
       "example": {

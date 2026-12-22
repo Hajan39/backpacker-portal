@@ -29,6 +29,34 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
   actions,
   compact = false,
 }) => {
+  if (compact) {
+    // List pages: a light, quiet header so the results are the first thing
+    // people see. The dark photo hero stays for landing-style pages.
+    return (
+      <section>
+        <div className="mx-auto max-w-7xl px-4 pt-10 pb-2 sm:px-6 sm:pt-12 lg:px-8">
+          {badge && (
+            <span className="mb-3 inline-block rounded-full bg-primary-100 px-3 py-1 font-semibold text-primary-800 text-xs uppercase tracking-wide">
+              {badge}
+            </span>
+          )}
+          <h1 className="font-bold text-3xl text-slate-900 tracking-tight sm:text-4xl">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-2 max-w-2xl font-accent text-lg text-primary-700 sm:text-xl">
+              {description}
+            </p>
+          )}
+          {actions && (
+            <div className="mt-4 flex flex-wrap gap-3">{actions}</div>
+          )}
+          {children}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="relative overflow-hidden bg-slate-800">
       {/* Background image with overlay */}
@@ -60,13 +88,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
       )}
 
       {/* Content */}
-      <div
-        className={
-          compact
-            ? "relative z-20 px-4 py-8 sm:py-10 md:py-12"
-            : "relative z-20 px-4 py-12 sm:py-16 md:py-24"
-        }
-      >
+      <div className="relative z-20 px-4 py-12 sm:py-16 md:py-24">
         <div className="container mx-auto max-w-4xl text-center">
           {badge && (
             <div className="mb-4 inline-block rounded-full bg-amber-500/20 px-4 py-1.5 backdrop-blur-sm sm:mb-6 sm:px-6 sm:py-2">
@@ -76,13 +98,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
             </div>
           )}
 
-          <h1
-            className={
-              compact
-                ? "mb-3 font-bold text-3xl text-white sm:text-4xl md:text-5xl"
-                : "mb-4 font-bold text-3xl text-white sm:mb-6 sm:text-4xl md:text-5xl lg:text-7xl"
-            }
-          >
+          <h1 className="mb-4 font-bold text-3xl text-white sm:mb-6 sm:text-4xl md:text-5xl lg:text-7xl">
             {title}
           </h1>
 
@@ -93,13 +109,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
           )}
 
           {description && (
-            <p
-              className={
-                compact
-                  ? "mx-auto max-w-2xl text-slate-200 text-sm leading-relaxed sm:text-lg"
-                  : "mx-auto mb-6 max-w-2xl text-slate-200 text-sm leading-relaxed sm:mb-8 sm:text-lg md:text-xl"
-              }
-            >
+            <p className="mx-auto mb-6 max-w-2xl text-slate-200 text-sm leading-relaxed sm:mb-8 sm:text-lg md:text-xl">
               {description}
             </p>
           )}

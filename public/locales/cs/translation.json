@@ -1031,11 +1031,14 @@
       "getStarted": "Najít práci",
       "guestPrompt": "Chcete více možností?",
       "guestSignUp": "Registrovat se zdarma",
-      "joinButton": "Přidat se ke komunitě",
+      "joinButton": "Vytvořit účet zdarma",
       "learnMore": "Nakupovat vozidla",
-      "note": "Vidíš vše i bez registrace. Oslovovat můžeš po přihlášení.",
-      "subtitle": "Komunita cestovatelů, kteří sdílí práci, vybavení i zážitky. Objev sezónní práce po světě, kup a prodávej vybavení mezi cestovateli a propojuj se s lidmi na cestách.",
-      "title": "Backpacker Portal"
+      "note": "Prohlížení je zdarma a bez registrace.",
+      "subtitle": "Sezónní práce, working holiday a práce na dálku pro lidi na cestách. Tisíce nabídek z celého světa, každý den aktualizované.",
+      "title": "Backpacker Portal",
+      "searchLabel": "Hledat práci",
+      "searchPlaceholder": "Pozice, město nebo země",
+      "searchButton": "Hledat práci"
     },
     "howItWorks": {
       "example": {

@@ -174,5 +174,5 @@ export function InfiniteScrollList({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={`space-y-4 ${className}`}>{children}</div>;
+  return <div className={`space-y-3 ${className}`}>{children}</div>;
 }

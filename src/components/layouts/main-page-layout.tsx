@@ -97,8 +97,8 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
   const { t } = useTranslation();
 
   const content = (
-    <>
-      {/* Dark Hero Header - when useHeroMode is enabled */}
+    <div className={useHeroMode ? "bg-page-wash" : undefined}>
+      {/* Hero header - when useHeroMode is enabled */}
       {useHeroMode && (
         <DarkHeroSection
           animatedIcons={heroAnimatedIcons}
@@ -113,7 +113,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
         className={
           usePageLayout
             ? `py-8 ${className}`
-            : `min-h-screen bg-gray-50 py-8 ${className}`
+            : `min-h-screen py-6 ${useHeroMode ? "" : "bg-page-wash"} ${className}`
         }
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -165,7 +165,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
               <div className="flex gap-3">
                 {onToggleFilters && (
                   <button
-                    className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 text-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-medium text-slate-700 text-sm shadow-sm transition hover:border-slate-300 hover:shadow focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
                     onClick={onToggleFilters}
                     type="button"
                   >
@@ -198,7 +198,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Filters */}
           {showFilters && filtersContent && (
-            <div className="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+            <div className="mb-6 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="font-medium text-gray-900">
                   {t("common.filters.title", "Filters")}
@@ -266,7 +266,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
           {afterContent}
         </div>
       </div>
-    </>
+    </div>
   );
 
   if (usePageLayout) {

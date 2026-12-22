@@ -83,7 +83,10 @@
 }
 
 :root {
-  font-family: "Lora", "Georgia", "Times New Roman", serif;
+  /* Body copy is a clean system sans; Lora is kept for headings and accents. */
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
   font-weight: 400;
   width: 100%;
@@ -233,7 +236,9 @@ body {
   }
   body {
     @apply bg-background text-foreground;
-    font-family: "Lora", "Georgia", "Times New Roman", serif;
+    font-family:
+      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
   }
   /* Default headings use body font, but can be overridden with font-heading class */
   h1,
@@ -244,6 +249,28 @@ body {
   h6 {
     font-family: "Lora", "Georgia", "Times New Roman", serif;
   }
+}
+
+/* Serif italic accent used inside headings and for taglines */
+.font-accent {
+  font-family: "Lora", "Georgia", "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Soft page wash behind list pages: light with a hint of blue and violet */
+.bg-page-wash {
+  background:
+    radial-gradient(
+      60rem 30rem at 100% 0%,
+      rgb(221 214 254 / 0.35),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 28rem at 0% 10%,
+      rgb(191 219 254 / 0.4),
+      transparent 60%
+    ), #f6f8fc;
 }
 
 /* Utility class for decorative headings */
