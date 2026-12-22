@@ -271,7 +271,7 @@ export function buildJobParams(query: JobQuery): URLSearchParams {
   return params;
 }
 
-function restRequest(path: string): Promise<Response> {
+export function restRequest(path: string): Promise<Response> {
   const url = process.env.VITE_SUPABASE_URL;
   const key = process.env.VITE_SUPABASE_ANON_KEY;
   if (!(url && key)) {

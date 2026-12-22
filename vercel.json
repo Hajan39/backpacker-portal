@@ -56,6 +56,11 @@
       "destination": "/api/jobs-landing?type=country&value=:country"
     },
     { "source": "/health", "destination": "/api/health" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    {
+      "source": "/sitemap-:part(static|landing|jobs|listings|travel).xml",
+      "destination": "/api/sitemap?part=:part"
+    },
     { "source": "/guides", "destination": "/api/guides" },
     { "source": "/guides/:slug", "destination": "/api/guides?slug=:slug" },
     {

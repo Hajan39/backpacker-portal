@@ -13,7 +13,7 @@ Production: <https://www.backpackerportal.com>.
 - **Vercel edge functions** (`api/`): meta tags for detail pages
   (`render.ts`), SEO landing pages (`jobs-landing.ts`), email and job alerts,
   unsubscribe, health and keep-alive.
-- **GitHub Actions**: job import, cleanup, sitemap, database migrations, schema
+- **GitHub Actions**: job import, cleanup, database migrations, schema
   backup and CI.
 - **Static data**: city lists per country in `public/data/cities/`.
 
@@ -101,7 +101,6 @@ previous app version.
 | --- | --- | --- |
 | daily 03:00 | Import jobs | `scrape-jobs.yml` |
 | daily 04:00 | Delete expired and stale imported jobs | `cleanup-jobs.yml` |
-| daily 04:00 | Regenerate sitemaps | `generate-sitemap.yml` |
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
 | daily 08:00 | Database keep-alive | Vercel cron `/api/keep-alive` |
 | Monday 09:00 | Job alert emails | Vercel cron `/api/send-job-alerts` |
