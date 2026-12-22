@@ -24,8 +24,8 @@ export const CONTACT_CONFIG = {
 
   // Phone Numbers
   phone: {
-    main: "+420 123 456 789",
-    support: "+420 123 456 789",
+    main: "+420 734 839 007",
+    support: "+420 734 839 007",
   },
 
   // Physical Address
