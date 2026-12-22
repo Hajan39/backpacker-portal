@@ -1,6 +1,8 @@
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
+import "@fontsource-variable/lora/wght.css";
+import "@fontsource-variable/lora/wght-italic.css";
 import "./index.css";
 import "./settings/i18n.ts";
 import { initSentry } from "@/settings/sentry";
