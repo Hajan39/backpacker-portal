@@ -7,9 +7,8 @@ export const CONTACT_CONFIG = {
   // Company Information
   company: {
     name: "BackpackerPortal",
-    legalName: "Backpacker Portal s.r.o.",
-    registrationNumber: "123456789", // IČO
-    vatNumber: "CZ123456789", // DIČ
+    legalName: "Jan Hanč",
+    registrationNumber: "06328229", // IČO
   },
 
   // Email Addresses
@@ -30,22 +29,22 @@ export const CONTACT_CONFIG = {
 
   // Physical Address
   address: {
-    street: "Example Street 123",
-    city: "Prague",
-    postalCode: "110 00",
+    street: "Ústecká 94/9",
+    city: "Povrly",
+    postalCode: "403 32",
     country: "Czech Republic",
     countryCode: "CZ",
     // Localized versions
     cs: {
-      street: "Příkladová ulice 123",
-      city: "Praha",
-      postalCode: "110 00",
+      street: "Ústecká 94/9",
+      city: "Povrly",
+      postalCode: "403 32",
       country: "Česká republika",
     },
     es: {
-      street: "Calle Ejemplo 123",
-      city: "Praga",
-      postalCode: "110 00",
+      street: "Ústecká 94/9",
+      city: "Povrly",
+      postalCode: "403 32",
       country: "República Checa",
     },
   },
@@ -80,7 +79,7 @@ export const CONTACT_CONFIG = {
     latitude: 50.0755,
     longitude: 14.4378,
     zoom: 12,
-    city: "Prague",
+    city: "Povrly",
   },
 } as const;
 

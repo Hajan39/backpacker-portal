@@ -413,7 +413,7 @@
       "address": {
         "description": "Hlavní kancelář",
         "title": "Adresa",
-        "value": "Praha, Česká republika"
+        "value": "Povrly, Česká republika"
       },
       "email": {
         "description": "Napište nám kdykoliv",
@@ -1801,7 +1801,7 @@
   "privacy": {
     "contact": {
       "address": "Adresa",
-      "addressValue": "Praha, Česká republika",
+      "addressValue": "Povrly, Česká republika",
       "description": "Máte-li jakékoliv otázky ohledně této politiky ochrany osobních údajů nebo chcete uplatnit svá práva, neváhejte nás kontaktovat:",
       "email": "Email",
       "emailValue": "privacy@backpackerportal.com",

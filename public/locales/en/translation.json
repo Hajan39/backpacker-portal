@@ -280,7 +280,7 @@
       "address": {
         "description": "Main office",
         "title": "Address",
-        "value": "Prague, Czech Republic"
+        "value": "Povrly, Czech Republic"
       },
       "email": {
         "description": "Write to us anytime",
@@ -1609,7 +1609,7 @@
   "privacy": {
     "contact": {
       "address": "Address",
-      "addressValue": "Prague, Czech Republic",
+      "addressValue": "Povrly, Czech Republic",
       "description": "Have questions about privacy? Contact us:",
       "email": "Email",
       "emailValue": "privacy@backpackerportal.com",
