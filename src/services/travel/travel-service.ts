@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/settings/supabase";
+import type { TablesUpdate } from "@/types/database.types";
 import type {
   CreateTravelPlanData,
   TravelPlan,
@@ -142,7 +143,7 @@ export const TravelService = {
 
     const { data: updated, error } = await supabase
       .from("travel_plans")
-      .update(updateData)
+      .update(updateData as TablesUpdate<"travel_plans">)
       .eq("id", id)
       .select()
       .single();

@@ -1,6 +1,7 @@
 import type { User } from "@supabase/supabase-js";
 import { geocodeLocation } from "@/services/geocoding/geocoding-service";
 import { supabase } from "@/settings/supabase";
+import type { TablesUpdate } from "@/types/database.types";
 import type {
   Application,
   ApplicationWithDetails,
@@ -245,7 +246,7 @@ export const JobsService = {
 
       const { data, error } = await supabase
         .from("jobs")
-        .update(supabaseUpdateData)
+        .update(supabaseUpdateData as TablesUpdate<"jobs">)
         .eq("id", jobId)
         .select()
         .single();

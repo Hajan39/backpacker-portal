@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 // Build the mock Supabase chain before importing the service.
 // The listings service has a deep call chain; keep the shared mocks
@@ -7,7 +7,7 @@ const mockSingle = vi.fn();
 const mockMaybeSingle = vi.fn();
 
 // Forward declarations so callbacks can reference each other
-let mockFrom: ReturnType<typeof vi.fn>;
+let mockFrom: Mock<(...args: unknown[]) => unknown>;
 
 // A chainable builder that always returns itself (or terminal results)
 // so any sequence of .eq().eq().order().limit().single() etc. works.

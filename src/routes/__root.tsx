@@ -3,7 +3,7 @@ import { MessagesProvider } from "@contexts/messages/messages-context";
 import { UserProvider } from "@contexts/user/user-context";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/router-devtools";
+import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { Toaster } from "sonner";
 import CookieBanner from "../components/banners/cookie-banner";
 import { CommandPalette } from "../components/common/command-palette";

@@ -14,7 +14,7 @@ export async function fetchOne<T>(
   const { data, error } = await supabase
     .from(table)
     .select(select)
-    .eq("id", id)
+    .eq("id" as never, id)
     .single();
 
   if (error) {

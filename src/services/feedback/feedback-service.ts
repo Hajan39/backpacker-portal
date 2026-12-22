@@ -1,4 +1,5 @@
 import { supabase } from "@/settings/supabase";
+import type { TablesUpdate } from "@/types/database.types";
 import type {
   Feedback,
   FeedbackCategory,
@@ -112,7 +113,7 @@ export class FeedbackService {
 
     const { error } = await supabase
       .from("feedback")
-      .update(updateData)
+      .update(updateData as TablesUpdate<"feedback">)
       .eq("id", id);
 
     if (error) {

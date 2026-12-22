@@ -1,8 +1,8 @@
 import { useRouter } from "@tanstack/react-router";
 
 type RouteErrorComponentProps = {
-  error: Error;
-  reset: () => void;
+  error: unknown;
+  reset?: () => void;
 };
 
 export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
@@ -43,7 +43,7 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
                 Detaily chyby (vývoj)
               </summary>
               <div className="overflow-auto rounded bg-gray-100 p-3 font-mono text-gray-800 text-xs">
-                {error.toString()}
+                {String(error)}
               </div>
             </details>
           )}

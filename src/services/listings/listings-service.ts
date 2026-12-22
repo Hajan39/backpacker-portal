@@ -1,3 +1,4 @@
+import type { TablesUpdate } from "@/types/database.types";
 import { supabase } from "../../settings/supabase";
 import type {
   CreateListingData,
@@ -469,7 +470,7 @@ export async function updateListing(
 
   const { error: listingError } = await supabase
     .from("listings")
-    .update(listingData)
+    .update(listingData as TablesUpdate<"listings">)
     .eq("id", listingId);
 
   if (listingError) {
