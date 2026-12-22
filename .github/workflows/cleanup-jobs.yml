@@ -31,8 +31,10 @@ jobs:
             SELECT id, title, company, location, created_at, valid_until
             FROM public.jobs
             WHERE
-              -- Older than 30 days with no expiry set
-              (valid_until IS NULL AND created_at < now() - interval '30 days')
+              -- Imported, older than 30 days, no expiry set. Jobs posted by members
+              -- are never removed by age, only by their own expiry date.
+              (valid_until IS NULL AND created_at < now() - interval '30 days'
+               AND EXISTS (SELECT 1 FROM public.imported_jobs i WHERE i.job_id = jobs.id))
               OR
               -- Expiry date is in the past
               (valid_until IS NOT NULL AND valid_until < current_date)
@@ -47,7 +49,8 @@ jobs:
           psql "$DB_URL" -c "
             DELETE FROM public.jobs
             WHERE
-              (valid_until IS NULL AND created_at < now() - interval '30 days')
+              (valid_until IS NULL AND created_at < now() - interval '30 days'
+               AND EXISTS (SELECT 1 FROM public.imported_jobs i WHERE i.job_id = jobs.id))
               OR
               (valid_until IS NOT NULL AND valid_until < current_date);
           "

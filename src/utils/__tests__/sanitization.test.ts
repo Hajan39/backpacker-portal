@@ -10,6 +10,18 @@ import {
 } from "../sanitization";
 
 describe("Sanitization Utils", () => {
+  describe("non-ASCII text", () => {
+    it("keeps accented letters, other scripts, currency signs and emoji", () => {
+      expect(sanitizeText("Jiří Šťastný")).toBe("Jiří Šťastný");
+      expect(sanitizeText("Привет 你好 €25 🏕️")).toBe("Привет 你好 €25 🏕️");
+    });
+
+    it("still removes control characters", () => {
+      expect(sanitizeText("a\u0000b\u0007c\u0085d")).toBe("abcd");
+      expect(sanitizeText("line1\nline2\tend")).toBe("line1\nline2\tend");
+    });
+  });
+
   describe("escapeHtml", () => {
     it("escapes HTML entities", () => {
       expect(escapeHtml("<script>alert('xss')</script>")).toBe(

@@ -56,8 +56,15 @@ const EditListingPage: React.FC = () => {
     }
 
     // Convert CreateListingData to UpdateListingData by adding listing_id to locations
+    // The form only knows "owned" and "for sale". A listing that is mid-transfer
+    // or sold keeps its status, otherwise saving any edit would undo the sale.
+    const statusIsEditable =
+      listing.status === "owned" || listing.status === "for_sale";
     const updateData = {
       ...data,
+      status: statusIsEditable
+        ? data.status
+        : (listing.status as CreateListingData["status"]),
       locations: data.locations?.map((loc) => ({
         ...loc,
         listing_id: id,
@@ -68,6 +75,10 @@ const EditListingPage: React.FC = () => {
 
     // Handle sale status change
     const isForSale = data.status === "for_sale";
+    if (!statusIsEditable) {
+      navigate({ to: "/me/listings" });
+      return;
+    }
     if (isForSale && listing.status !== "for_sale") {
       await publishListing(id, {
         price: data.sale?.price || 0,

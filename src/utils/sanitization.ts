@@ -7,8 +7,9 @@
 // Note: Control character removal is handled by a dedicated function to avoid regex issues
 
 // Character code constants
-const PRINTABLE_CHAR_START = 32;
-const PRINTABLE_CHAR_END = 126;
+const FIRST_PRINTABLE_CHAR = 32;
+const DELETE_CHAR = 127;
+const LAST_C1_CONTROL_CHAR = 159;
 const TAB_CHAR = 9;
 const NEWLINE_CHAR = 10;
 const CARRIAGE_RETURN_CHAR = 13;
@@ -30,19 +31,21 @@ const OBJECT_TAG_REGEX = /<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/i;
 const EMBED_TAG_REGEX = /<embed\b[^<]*(?:(?!<\/embed>)<[^<]*)*<\/embed>/i;
 
 /**
- * Remove control characters from a string to avoid regex issues
+ * Remove control characters (C0, DEL and C1) while keeping every printable
+ * character, including accented letters, non-Latin scripts and emoji.
  */
 function removeControlCharacters(input: string): string {
   let result = "";
   for (let i = 0; i < input.length; i++) {
     const charCode = input.charCodeAt(i);
-    // Allow printable characters (32-126) and some safe whitespace
-    if (
-      (charCode >= PRINTABLE_CHAR_START && charCode <= PRINTABLE_CHAR_END) ||
-      charCode === TAB_CHAR || // tab
-      charCode === NEWLINE_CHAR || // newline
-      charCode === CARRIAGE_RETURN_CHAR // carriage return
-    ) {
+    const isSafeWhitespace =
+      charCode === TAB_CHAR ||
+      charCode === NEWLINE_CHAR ||
+      charCode === CARRIAGE_RETURN_CHAR;
+    const isControl =
+      charCode < FIRST_PRINTABLE_CHAR ||
+      (charCode >= DELETE_CHAR && charCode <= LAST_C1_CONTROL_CHAR);
+    if (isSafeWhitespace || !isControl) {
       result += input[i];
     }
   }
