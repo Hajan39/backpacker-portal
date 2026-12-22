@@ -15,14 +15,14 @@ Sentry je už nakonfigurovaný v `src/settings/sentry.ts` a aktivuje se automati
 - ✅ Error tracking s kontextem
 - ✅ Performance monitoring (10% vzorkování)
 - ✅ User tracking a breadcrumbs
-- ✅ Error filtering (Firebase, network errors)
+- ✅ Error filtering (rozšíření prohlížeče, síťové chyby v offline režimu)
 
 ## 📊 Uptime Monitoring
 
 ### Health Check Endpoint
 - URL: `https://www.backpackerportal.com/health`
 - Metoda: GET
-- Očekávaná odpověď: `OK`
+- Očekávaná odpověď: HTTP 200 a `{"ok":true,...}`; při nedostupné databázi HTTP 503 a `{"ok":false,...}`
 - Frekvence kontroly: každých 5 minut
 
 ### Doporučené služby:
