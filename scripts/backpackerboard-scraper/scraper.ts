@@ -217,7 +217,8 @@ export class BackpackerBoardScraper {
               for (var be = 0; be < allEls.length; be++) {
                 var el = allEls[be];
                 var tagName = el.tagName.toLowerCase();
-                var className = (el.className || "").toLowerCase();
+                // SVG elements expose className as an object, not a string.
+                var className = String(el.getAttribute("class") || "").toLowerCase();
                 var elId = (el.id || "").toLowerCase();
                 var isBoilerplate = boilerplateTags.indexOf(tagName) >= 0;
                 if (!isBoilerplate) {
