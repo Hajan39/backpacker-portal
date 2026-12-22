@@ -1,6 +1,6 @@
 ﻿import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
-import { Cookie, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -91,63 +91,53 @@ const CookieBanner: React.FC = () => {
 
   return (
     <div
-      className="fixed right-0 bottom-24 left-0 z-50 border-primary-200 border-t bg-white shadow-lg sm:right-6 sm:bottom-6 sm:left-auto sm:w-full sm:max-w-md sm:rounded-lg sm:border sm:border-gray-200 sm:shadow-xl lg:bottom-6"
+      className="fixed inset-x-2 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom)+0.5rem)] z-50 rounded-2xl border border-slate-200/70 bg-white p-3 shadow-lg sm:right-6 sm:left-auto sm:w-96 sm:p-4 lg:bottom-6"
       data-cookie-banner
     >
-      <div className="p-4 sm:p-5">
-        <div className="mb-3 flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-primary-600" />
-            <div className="flex-1">
-              <h3 className="mb-1.5 font-semibold text-base text-gray-900">
-                {t(
-                  "gdpr.cookieBanner.title",
-                  "We use cookies to enhance your experience"
-                )}
-              </h3>
-              <p className="mb-3 text-gray-600 text-sm leading-relaxed">
-                {t(
-                  "gdpr.cookieBanner.description",
-                  'We use cookies to help personalize content and provide a better experience. By clicking "Accept All", you consent to our use of cookies.'
-                )}{" "}
-                <Link
-                  className="text-primary-600 underline hover:text-primary-700"
-                  to="/legal/privacy-policy"
-                >
-                  {t("gdpr.cookieBanner.privacyPolicy", "Privacy Policy")}
-                </Link>
-              </p>
-            </div>
-          </div>
-          <button
-            aria-label="Dismiss cookie banner"
-            className="shrink-0 touch-manipulation rounded-md p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
-            onClick={handleDismiss}
-            type="button"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <div className="flex flex-row items-center gap-2">
-          <Button className="flex-1" onClick={handleAcceptAll} size="sm">
-            {t("gdpr.cookieBanner.acceptAll", "Accept All")}
-          </Button>
-          <Button
-            className="flex-1"
-            onClick={handleAcceptEssential}
-            size="sm"
-            variant="outline"
-          >
-            {t("gdpr.cookieBanner.acceptEssential", "Essential Only")}
-          </Button>
-          <button
-            className="shrink-0 text-primary-600 text-xs hover:text-primary-700 hover:underline"
-            onClick={handleCustomize}
-            type="button"
-          >
-            {t("gdpr.cookieBanner.customize", "Customize")}
-          </button>
-        </div>
+      <button
+        aria-label="Dismiss cookie banner"
+        className="absolute top-1 right-1 touch-manipulation rounded-full p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+        onClick={handleDismiss}
+        type="button"
+      >
+        <X className="h-4 w-4" />
+      </button>
+      <p className="mb-2.5 pr-7 text-slate-600 text-xs leading-5 sm:text-sm">
+        {t(
+          "gdpr.cookieBanner.shortDescription",
+          "We use cookies to improve your experience."
+        )}{" "}
+        <Link
+          className="whitespace-nowrap text-slate-500 underline hover:text-primary-900"
+          to="/legal/privacy-policy"
+        >
+          {t("gdpr.cookieBanner.privacyPolicy", "Privacy Policy")}
+        </Link>
+        {" · "}
+        <button
+          className="whitespace-nowrap font-medium text-primary-900 underline hover:text-primary-700"
+          onClick={handleCustomize}
+          type="button"
+        >
+          {t("gdpr.cookieBanner.customize", "Customize")}
+        </button>
+      </p>
+      <div className="grid grid-cols-2 gap-2">
+        <Button
+          className="h-10 rounded-xl bg-primary-900 hover:bg-primary-950"
+          onClick={handleAcceptAll}
+          size="sm"
+        >
+          {t("gdpr.cookieBanner.acceptAll", "Accept all")}
+        </Button>
+        <Button
+          className="h-10 rounded-xl"
+          onClick={handleAcceptEssential}
+          size="sm"
+          variant="outline"
+        >
+          {t("gdpr.cookieBanner.acceptEssential", "Essential only")}
+        </Button>
       </div>
     </div>
   );

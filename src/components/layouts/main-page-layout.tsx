@@ -150,7 +150,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Search and Actions Bar */}
           {(onSearchChange || onToggleFilters || createButton) && (
-            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-6 flex flex-wrap items-center gap-2 sm:gap-3">
               {/* Search Bar */}
               {onSearchChange && (
                 <SearchBar
@@ -162,27 +162,28 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
               )}
 
               {/* Action Buttons */}
-              <div className="flex gap-3">
-                {onToggleFilters && (
-                  <button
-                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-medium text-slate-700 text-sm shadow-sm transition hover:border-slate-300 hover:shadow focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-                    onClick={onToggleFilters}
-                    type="button"
-                  >
-                    <FilterIcon className="h-4 w-4" />
+              {onToggleFilters && (
+                <button
+                  aria-expanded={showFilters}
+                  className="flex size-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 text-sm shadow-sm transition hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500 sm:ml-auto sm:w-auto sm:px-4"
+                  onClick={onToggleFilters}
+                  type="button"
+                >
+                  <FilterIcon className="h-4 w-4" />
+                  <span className="sr-only sm:not-sr-only">
                     {t("common.filters.title", "Filters")}
-                  </button>
-                )}
-                {createButton && (
-                  <Button
-                    className="flex items-center gap-2"
-                    onClick={createButton.onClick}
-                  >
-                    <Plus className="h-4 w-4" />
-                    {createButton.label}
-                  </Button>
-                )}
-              </div>
+                  </span>
+                </button>
+              )}
+              {createButton && (
+                <Button
+                  className="flex h-11 w-full items-center gap-2 rounded-xl sm:w-auto"
+                  onClick={createButton.onClick}
+                >
+                  <Plus className="h-4 w-4" />
+                  {createButton.label}
+                </Button>
+              )}
             </div>
           )}
 
@@ -198,14 +199,14 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Filters */}
           {showFilters && filtersContent && (
-            <div className="mb-6 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm">
+            <div className="mb-6 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm sm:p-5 max-sm:[&_input:not([type=checkbox],[type=radio])]:min-h-11 max-sm:[&_input:not([type=checkbox],[type=radio])]:w-full max-sm:[&_input]:text-base max-sm:[&_select]:min-h-11 max-sm:[&_select]:w-full max-sm:[&_select]:text-base">
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-medium text-gray-900">
+                <h3 className="font-sans font-semibold text-slate-900">
                   {t("common.filters.title", "Filters")}
                 </h3>
                 {hasActiveFilters && onClearFilters && (
                   <button
-                    className="text-primary-600 text-sm hover:text-primary-700"
+                    className="-my-2 min-h-11 px-2 text-primary-700 text-sm hover:text-primary-900"
                     onClick={onClearFilters}
                     type="button"
                   >

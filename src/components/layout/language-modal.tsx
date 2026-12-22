@@ -200,11 +200,11 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+    <div className="fixed inset-0 z-100 flex items-center justify-center bg-slate-900/50 p-4">
       <div
         aria-labelledby="language-modal-title"
         aria-modal="true"
-        className="flex w-full max-w-2xl flex-col rounded-lg bg-white shadow-xl"
+        className="flex w-full max-w-2xl flex-col rounded-2xl bg-white shadow-xl"
         ref={modalRef}
         role="dialog"
       >
@@ -218,7 +218,7 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
           </h2>
           <Button
             aria-label={t("ui.modal.close", "Close modal")}
-            className="h-8 w-8 p-0"
+            className="size-11 p-0"
             onClick={onClose}
             size="sm"
             variant="ghost"
@@ -228,7 +228,7 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
         </div>
 
         {/* Language Grid — scrollable */}
-        <div className="max-h-[60vh] overflow-y-auto px-6">
+        <div className="max-h-[60dvh] overflow-y-auto px-6">
           <div className={`grid gap-4 pb-2 ${getGridClass()}`}>
             {languages.map((language) => (
               <button

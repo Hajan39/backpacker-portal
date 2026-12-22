@@ -410,3 +410,13 @@ body {
     transition: none;
   }
 }
+
+/* App shell: height of the mobile bottom navigation (without safe area) */
+:root {
+  --bottom-nav-height: 3.75rem;
+}
+
+/* A page-level breadcrumb row hides any duplicate breadcrumb in the content */
+[data-page-breadcrumbs] ~ * [data-breadcrumbs] {
+  display: none;
+}

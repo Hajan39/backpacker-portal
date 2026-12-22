@@ -69,12 +69,10 @@ export const Route = createRootRoute({
                 <ConnectionStatusBanner />
                 <div className="min-h-screen bg-linear-to-br from-gray-50 via-primary-50 to-teal-50">
                   <Header />
-                  <main className="pb-20 md:pb-0">
+                  <main>
                     <Outlet />
                   </main>
-                  <div className="hidden md:block">
-                    <Footer />
-                  </div>
+                  <Footer />
                   <CookieBanner />
                   <MobileBottomNav />
                   <CommandPalette />

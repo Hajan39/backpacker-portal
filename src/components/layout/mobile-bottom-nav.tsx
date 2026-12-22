@@ -11,28 +11,28 @@ export const MobileBottomNav: React.FC = () => {
   const navItems = [
     {
       to: "/marketplace/jobs",
-      label: t("navigation.jobs", "Jobs"),
+      label: t("nav.mobile.jobs", "Jobs"),
       icon: Briefcase,
       exact: false,
       badge: undefined,
     },
     {
       to: "/marketplace/listings",
-      label: t("navigation.listings", "Listings"),
+      label: t("nav.mobile.marketplace", "Marketplace"),
       icon: Store,
       exact: false,
       badge: undefined,
     },
     {
       to: "/travel",
-      label: t("navigation.travelPlans", "Travel"),
+      label: t("nav.mobile.travel", "Travel"),
       icon: MapPin,
       exact: false,
       badge: undefined,
     },
     {
       to: "/community",
-      label: t("navigation.community", "Community"),
+      label: t("nav.mobile.community", "Community"),
       icon: Users,
       exact: false,
       badge: undefined,
@@ -61,7 +61,7 @@ export const MobileBottomNav: React.FC = () => {
   const actionItems = [
     {
       to: "/me/settings",
-      label: t("navigation.settings", "Settings"),
+      label: t("nav.mobile.settings", "Settings"),
       icon: Settings,
       exact: false,
       badge: undefined,
@@ -72,8 +72,8 @@ export const MobileBottomNav: React.FC = () => {
   const allNavItems = [...navItems, ...actionItems];
 
   return (
-    <nav className="mobile-bottom-nav fixed right-0 bottom-0 left-0 z-50 border-gray-200 border-t bg-white shadow-lg lg:hidden">
-      <div className="flex items-center justify-around px-2 py-1">
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-slate-200/70 border-t bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden">
+      <div className="mx-auto flex h-(--bottom-nav-height) max-w-xl items-stretch">
         {/* All Navigation Items */}
         {allNavItems.map((item) => {
           const Icon = item.icon;
@@ -83,27 +83,33 @@ export const MobileBottomNav: React.FC = () => {
 
           return (
             <Link
-              className={`relative flex min-h-[48px] min-w-[48px] touch-manipulation flex-col items-center justify-center rounded-lg p-1.5 transition-colors ${
+              className={`relative flex min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-1 px-0.5 transition-colors ${
                 active
-                  ? "bg-primary-100 text-primary-700"
-                  : "text-gray-600 hover:bg-gray-50 hover:text-primary-600"
+                  ? "text-primary-900"
+                  : "text-slate-500 hover:text-primary-900"
               }`}
               key={item.to}
               to={item.to}
             >
-              <div className="relative flex flex-col items-center justify-center gap-0.5">
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 h-0.5 w-8 rounded-full bg-primary-900"
+                />
+              )}
+              <div className="relative">
                 <Icon
-                  className={`h-6 w-6 ${
-                    active ? "stroke-[2.5px]" : "stroke-[1.5px]"
-                  }`}
+                  className={`h-5 w-5 ${active ? "stroke-[2.25px]" : "stroke-[1.75px]"}`}
                 />
                 {item.badge && (
-                  <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                  <span className="-right-2 -top-1 absolute inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 font-bold text-[10px] text-white">
                     {item.badge > 99 ? "99+" : item.badge}
                   </span>
                 )}
               </div>
-              <span className="line-clamp-2 text-center font-medium text-xs leading-tight">
+              <span
+                className={`max-w-full truncate text-[11px] leading-none ${active ? "font-semibold" : "font-medium"}`}
+              >
                 {item.label}
               </span>
             </Link>

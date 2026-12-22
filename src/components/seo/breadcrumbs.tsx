@@ -35,25 +35,20 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
     : items;
 
   return (
-    <div
-      className={`absolute top-16 left-0 z-50 hidden bg-white/80 px-4 py-2 backdrop-blur-sm sm:block ${className}`}
-    >
-      <nav
-        aria-label={t("ui.navigation.breadcrumb", "Breadcrumb")}
-        className="flex items-center space-x-2 text-sm"
-      >
-        <ol className="flex items-center space-x-2">
+    <div className={`hidden text-sm sm:block ${className}`} data-breadcrumbs>
+      <nav aria-label={t("ui.navigation.breadcrumb", "Breadcrumb")}>
+        <ol className="flex min-w-0 flex-wrap items-center">
           {allItems.map((item, index) => (
             <li className="flex items-center" key={`${item.url}-${index}`}>
               {index > 0 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="mx-2 h-4 w-4 shrink-0 text-gray-400"
+                  className="mx-1.5 h-3.5 w-3.5 shrink-0 text-slate-300"
                 />
               )}
 
               {item.isCurrentPage ? (
-                <span aria-current="page" className="font-medium text-gray-900">
+                <span aria-current="page" className="text-slate-500">
                   {index === 0 && showHome ? (
                     <Home aria-hidden="true" className="mr-1 inline h-4 w-4" />
                   ) : null}
@@ -61,7 +56,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                 </span>
               ) : (
                 <button
-                  className="flex items-center text-gray-600 transition-colors hover:text-gray-900 hover:underline"
+                  className="flex items-center text-slate-500 transition-colors hover:text-primary-900 hover:underline"
                   onClick={(e) => {
                     e.preventDefault();
                     navigate({ to: item.url as string });

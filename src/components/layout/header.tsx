@@ -12,6 +12,7 @@ import {
   Globe,
   Heart,
   LogIn,
+  LogOut,
   Menu,
   MessageCircle,
   Search,
@@ -129,7 +130,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-gray-200 border-b bg-white shadow-md backdrop-blur-sm">
+      <header className="sticky top-0 z-50 border-slate-200/70 border-b bg-white/95 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Left: Logo and Brand */}
@@ -137,15 +138,12 @@ const Header: React.FC = () => {
               <Link className="group flex items-center gap-2 sm:gap-3" to="/">
                 <img
                   alt="BackpackerPortal logo"
-                  className="h-8 w-8 rounded-md shadow-lg transition-transform group-hover:scale-110 sm:h-9 sm:w-9"
+                  className="h-8 w-8 rounded-lg"
                   height={32}
                   src="/favicon.png"
                   width={32}
                 />
-                <span
-                  className="bg-gradient-to-r from-primary-600 via-primary-700 to-primary-900 bg-clip-text font-bold text-lg text-transparent sm:text-xl"
-                  style={{ fontFamily: "'Dancing Script', cursive" }}
-                >
+                <span className="whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg md:hidden lg:inline">
                   {t("brand.name")}
                 </span>
               </Link>
@@ -157,27 +155,27 @@ const Header: React.FC = () => {
             </div>
 
             {/* Global Search - Desktop */}
-            <GlobalSearch className="hidden w-64 md:flex" />
+            <GlobalSearch className="hidden w-56 xl:flex" />
 
             {/* Right: Desktop Notifications, Messages, Auth and Language + Mobile Messages & Menu Button */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center gap-1 md:gap-3">
               {/* Mobile Only: open command palette (search + quick nav) */}
               <button
                 aria-label={t("commandPalette.open", "Search")}
-                className="inline-flex items-center rounded-md p-2 hover:bg-gray-100 md:hidden"
+                className="inline-flex size-11 items-center justify-center rounded-full hover:bg-slate-100 xl:hidden"
                 onClick={() =>
                   window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))
                 }
                 type="button"
               >
-                <Search className="h-6 w-6 text-gray-600 transition-colors hover:text-blue-600" />
+                <Search className="h-5 w-5 text-slate-600" />
               </button>
 
               {/* Mobile Only: Messages */}
               {currentUser && canAccessMessenger(currentUser) && (
                 <button
                   aria-label="Messages"
-                  className="relative inline-flex items-center rounded-md p-2 hover:bg-gray-100 md:hidden"
+                  className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-slate-100 md:hidden"
                   onClick={() => {
                     navigate({
                       to: "/me/messages",
@@ -187,7 +185,7 @@ const Header: React.FC = () => {
                   }}
                   type="button"
                 >
-                  <MessageCircle className="h-6 w-6 text-gray-600 transition-colors hover:text-blue-600" />
+                  <MessageCircle className="h-5 w-5 text-slate-600" />
                   {unreadCount > 0 && (
                     <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
                       {unreadCount > 99 ? "99+" : unreadCount}
@@ -212,7 +210,7 @@ const Header: React.FC = () => {
                     }}
                     type="button"
                   >
-                    <MessageCircle className="h-6 w-6 text-gray-600 transition-colors hover:text-blue-600" />
+                    <MessageCircle className="h-5 w-5 text-slate-600" />
                     {unreadCount > 0 && (
                       <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
                         {unreadCount > 99 ? "99+" : unreadCount}
@@ -223,7 +221,7 @@ const Header: React.FC = () => {
                 {/* Language Switcher */}
                 <button
                   aria-label="Language selector"
-                  className="group relative flex items-center space-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  className="group relative flex items-center space-x-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   onClick={() => setShowLanguageModal(true)}
                   type="button"
                 >
@@ -497,7 +495,7 @@ const Header: React.FC = () => {
               <div className="md:hidden">
                 <button
                   aria-label="Toggle menu"
-                  className="relative z-10 rounded-md p-3 text-gray-600 hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="relative z-10 inline-flex size-11 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                   type="button"
                 >
@@ -517,7 +515,7 @@ const Header: React.FC = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-100 md:hidden">
           {/* Backdrop - full overlay */}
-          <div className="fixed inset-0 bg-black" />
+          <div className="fixed inset-0 bg-slate-900/50" />
           <button
             aria-label="Close menu"
             className="fixed inset-0 z-10"
@@ -525,16 +523,16 @@ const Header: React.FC = () => {
             type="button"
           />
           {/* Menu Panel */}
-          <div className="safe-area-top fixed top-0 right-0 z-20 h-full w-80 max-w-[85vw] transform bg-white shadow-2xl transition-transform duration-300 ease-in-out">
+          <div className="fixed top-0 right-0 z-20 h-full w-80 max-w-[85vw] bg-white shadow-xl">
             <div className="flex h-full flex-col">
               {/* Header */}
-              <div className="safe-area-top flex items-center justify-between border-gray-200 border-b bg-gray-50 px-4 py-3">
+              <div className="safe-area-top flex items-center justify-between border-slate-200/70 border-b px-4 py-2">
                 <h2 className="font-semibold text-gray-900 text-lg">
                   {t("navigation.menu", "Menu")}
                 </h2>
                 <button
                   aria-label="Close menu"
-                  className="rounded-md p-2 text-gray-500 hover:bg-gray-200 hover:text-gray-700"
+                  className="inline-flex size-11 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
                   onClick={() => setIsMobileMenuOpen(false)}
                   type="button"
                 >
@@ -543,7 +541,7 @@ const Header: React.FC = () => {
               </div>
 
               {/* Menu Content */}
-              <div className="safe-area-bottom min-h-[80vh] flex-1 overflow-y-auto bg-white px-4 py-6">
+              <div className="safe-area-bottom min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
                 {/* User Section / Moje */}
                 {(() => {
                   if (loading) {
@@ -559,74 +557,64 @@ const Header: React.FC = () => {
                   if (isAuthenticated) {
                     return (
                       <div className="mb-6">
-                        <h3 className="mb-4 font-bold text-gray-900 text-lg">
+                        <h3 className="mb-2 px-3 font-sans font-semibold text-slate-500 text-xs uppercase tracking-wide">
                           {t("navigation.mySection", "Moje")}
                         </h3>
                         <div className="space-y-1">
                           <Link
-                            className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-linear-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
                             onClick={() => setIsMobileMenuOpen(false)}
                             to="/me/profile"
                           >
-                            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-100">
-                              <User className="h-5 w-5 text-blue-600" />
-                            </div>
+                            <User className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
                               {t("navigation.profile", "Profil")}
                             </span>
                           </Link>
                           <Link
-                            className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-linear-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
                             onClick={() => setIsMobileMenuOpen(false)}
                             to="/me/jobs"
                           >
-                            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-purple-100">
-                              <Briefcase className="h-5 w-5 text-purple-600" />
-                            </div>
+                            <Briefcase className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
                               {t("jobs.my.menu", "Moje nabídky práce")}
                             </span>
                           </Link>
                           <Link
-                            className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-linear-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
                             onClick={() => setIsMobileMenuOpen(false)}
                             to="/me/listings"
                           >
-                            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100">
-                              <ShoppingBag className="h-5 w-5 text-orange-600" />
-                            </div>
+                            <ShoppingBag className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
                               {t("navigation.myListings", "Moje inzeráty")}
                             </span>
                           </Link>
                           <Link
-                            className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-linear-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
                             onClick={() => setIsMobileMenuOpen(false)}
                             to="/me/favorites"
                           >
-                            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
-                              <Heart className="h-5 w-5 text-red-500" />
-                            </div>
+                            <Heart className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
                               {t("navigation.favorites", "Oblíbené")}
                             </span>
                           </Link>
                           <Link
-                            className="flex items-center rounded-lg px-4 py-3 text-gray-700 transition-all hover:bg-linear-to-r hover:from-blue-50 hover:to-teal-50 hover:text-gray-900"
+                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100"
                             onClick={() => setIsMobileMenuOpen(false)}
                             to="/me/settings"
                           >
-                            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100">
-                              <Settings className="h-5 w-5 text-gray-600" />
-                            </div>
+                            <Settings className="h-5 w-5 text-slate-500" />
                             <span className="font-medium">
                               {t("navigation.settings", "Nastavení")}
                             </span>
                           </Link>
 
-                          <div className="mt-4 border-gray-200 border-t pt-4">
+                          <div className="mt-2 border-slate-200/70 border-t pt-2">
                             <button
-                              className="flex w-full items-center rounded-lg px-4 py-3 text-left text-red-600 transition-all hover:bg-red-50"
+                              className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-red-600 hover:bg-red-50"
                               data-testid="logout-button-mobile"
                               onClick={() => {
                                 setIsMobileMenuOpen(false);
@@ -634,22 +622,7 @@ const Header: React.FC = () => {
                               }}
                               type="button"
                             >
-                              <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
-                                <svg
-                                  className="h-5 w-5"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  viewBox="0 0 24 24"
-                                >
-                                  <title>Sign out</title>
-                                  <path
-                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                  />
-                                </svg>
-                              </div>
+                              <LogOut className="h-5 w-5" />
                               <span className="font-medium">
                                 {t("auth.signOut", "Odhlásit se")}
                               </span>
@@ -662,25 +635,18 @@ const Header: React.FC = () => {
 
                   return (
                     <div className="mb-6">
-                      <div className="mb-6 text-center">
-                        <div className="mb-4">
-                          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br from-blue-100 to-teal-100">
-                            <User className="h-10 w-10 text-blue-600" />
-                          </div>
-                        </div>
-                        <h3 className="mb-2 font-bold text-gray-900 text-lg">
-                          {t("navigation.welcomeGuest", "Vítej v komunitě!")}
-                        </h3>
-                        <p className="mb-6 text-gray-600 text-sm">
-                          {t(
-                            "navigation.guestPrompt",
-                            "Přihlas se a získej přístup ke všem funkcím"
-                          )}
-                        </p>
-                      </div>
+                      <h3 className="mb-1 font-bold font-sans text-lg text-slate-900 tracking-tight">
+                        {t("navigation.welcomeGuest", "Vítej v komunitě!")}
+                      </h3>
+                      <p className="mb-4 text-slate-600 text-sm">
+                        {t(
+                          "navigation.guestPrompt",
+                          "Přihlas se a získej přístup ke všem funkcím"
+                        )}
+                      </p>
                       <div className="space-y-3">
                         <Button
-                          className="w-full bg-linear-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                          className="h-11 w-full rounded-xl bg-primary-900 hover:bg-primary-950"
                           data-auth="register"
                           onClick={() => {
                             setIsMobileMenuOpen(false);
@@ -692,7 +658,7 @@ const Header: React.FC = () => {
                           {t("auth.register", "Registrovat se")}
                         </Button>
                         <Button
-                          className="w-full"
+                          className="h-11 w-full rounded-xl"
                           data-auth="login"
                           onClick={() => {
                             setIsMobileMenuOpen(false);
@@ -710,9 +676,9 @@ const Header: React.FC = () => {
                 })()}
 
                 {/* Language Switcher */}
-                <div className="mb-4 border-gray-200 border-t pt-6">
+                <div className="border-slate-200/70 border-t pt-4">
                   <button
-                    className="group w-full rounded-lg border-2 border-gray-200 bg-white px-4 py-4 text-left transition-all duration-200 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="group w-full rounded-2xl border border-slate-200/70 bg-white px-4 py-3 text-left shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
                     onClick={() => {
                       setShowLanguageModal(true);
                       setIsMobileMenuOpen(false);
@@ -746,8 +712,8 @@ const Header: React.FC = () => {
 
       {/* Auth Modal */}
       {showAuthModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-600 bg-opacity-50 p-4">
-          <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-100 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="max-h-full w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
             <div className="mb-4 flex justify-end">
               <button
                 className="text-gray-400 hover:text-gray-600"

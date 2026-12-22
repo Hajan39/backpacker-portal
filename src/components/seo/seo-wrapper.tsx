@@ -41,7 +41,10 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
 
       {/* Breadcrumbs navigation + structured data */}
       {breadcrumbs && breadcrumbs.length > 0 && (
-        <div className={`${className}`}>
+        <div
+          className={`hidden border-slate-200/70 border-b bg-white sm:block ${className}`}
+          data-page-breadcrumbs={true}
+        >
           <BreadcrumbStructuredData
             items={breadcrumbs
               .filter((b) => b.url && b.url !== "#")
@@ -52,7 +55,10 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
                   : `${SITE_ORIGIN}${b.url}`,
               }))}
           />
-          <Breadcrumbs items={breadcrumbs} />
+          <Breadcrumbs
+            className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6 lg:px-8"
+            items={breadcrumbs}
+          />
         </div>
       )}
 

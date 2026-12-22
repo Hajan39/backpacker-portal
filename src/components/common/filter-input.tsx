@@ -27,7 +27,7 @@ export const FilterInput: React.FC<FilterInputProps> = ({
       {label}
     </label>
     <input
-      className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+      className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-base focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 sm:text-sm"
       id={id}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}

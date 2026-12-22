@@ -4,6 +4,15 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { canAccessCommunity } from "@/utils/auth-utils";
 
+const LINK_CLASS = "rounded-full px-3 py-1.5 text-sm transition-colors lg:px-4";
+const ACTIVE_PROPS = {
+  className: "bg-slate-100 font-semibold text-primary-900",
+};
+const INACTIVE_PROPS = {
+  className:
+    "font-medium text-slate-600 hover:bg-slate-50 hover:text-primary-900",
+};
+
 type NavigationProps = {
   className?: string;
 };
@@ -13,13 +22,11 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
   const { currentUser } = useAuth();
 
   return (
-    <nav className={`flex items-center gap-2 ${className}`}>
+    <nav className={`flex items-center gap-1 ${className}`}>
       <Link
-        activeProps={{
-          className:
-            "font-semibold text-primary-800 bg-gradient-to-r from-primary-50 to-primary-100 rounded-lg shadow-md border border-primary-300",
-        }}
-        className="rounded-lg px-4 py-2 font-medium text-primary-700 transition-all hover:bg-gradient-to-r hover:from-primary-50 hover:to-primary-100 hover:text-primary-800 hover:shadow-sm"
+        activeProps={ACTIVE_PROPS}
+        className={LINK_CLASS}
+        inactiveProps={INACTIVE_PROPS}
         to="/marketplace/jobs"
       >
         {t("navigation.jobs")}
@@ -27,22 +34,18 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
 
       <Link
         activeOptions={{ exact: true }}
-        activeProps={{
-          className:
-            "font-semibold text-primary-800 bg-gradient-to-r from-primary-50 to-primary-100 rounded-lg shadow-md border border-primary-300",
-        }}
-        className="rounded-lg px-4 py-2 font-medium text-primary-700 transition-all hover:bg-gradient-to-r hover:from-primary-50 hover:to-primary-100 hover:text-primary-800 hover:shadow-sm"
+        activeProps={ACTIVE_PROPS}
+        className={LINK_CLASS}
+        inactiveProps={INACTIVE_PROPS}
         to="/marketplace/listings"
       >
         {t("navigation.listings", "Listings")}
       </Link>
 
       <Link
-        activeProps={{
-          className:
-            "font-semibold text-primary-800 bg-gradient-to-r from-primary-50 to-primary-100 rounded-lg shadow-md border border-primary-300",
-        }}
-        className="rounded-lg px-4 py-2 font-medium text-primary-700 transition-all hover:bg-gradient-to-r hover:from-primary-50 hover:to-primary-100 hover:text-primary-800 hover:shadow-sm"
+        activeProps={ACTIVE_PROPS}
+        className={LINK_CLASS}
+        inactiveProps={INACTIVE_PROPS}
         to="/travel"
       >
         {t("navigation.travel", "Travel")}
@@ -50,11 +53,9 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
 
       {canAccessCommunity(currentUser) && (
         <Link
-          activeProps={{
-            className:
-              "font-semibold text-primary-800 bg-gradient-to-r from-primary-50 to-primary-100 rounded-lg shadow-md border border-primary-300",
-          }}
-          className="rounded-lg px-4 py-2 font-medium text-primary-700 transition-all hover:bg-gradient-to-r hover:from-primary-50 hover:to-primary-100 hover:text-primary-800 hover:shadow-sm"
+          activeProps={ACTIVE_PROPS}
+          className={LINK_CLASS}
+          inactiveProps={INACTIVE_PROPS}
           to="/community"
         >
           {t("navigation.community", "Komunita")}

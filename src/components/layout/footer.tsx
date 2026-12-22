@@ -18,21 +18,30 @@ const Footer: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
 
+  const mobileLinks = [
+    { to: "/info/about", label: t("footer.about.aboutUs") },
+    { to: "/info/contact", label: t("footer.about.contact") },
+    { to: "/info/help", label: t("footer.about.help") },
+    { to: "/legal/privacy-policy", label: t("footer.legal.privacy") },
+    { to: "/legal/terms-of-service", label: t("footer.legal.terms") },
+    { to: "/legal/cookies", label: t("footer.legal.cookies") },
+  ] as const;
+
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-4">
+    <footer className="bg-slate-900 pb-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] text-white lg:pb-0">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10 lg:px-8">
+        <div className="hidden gap-8 md:grid md:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-white">
+            <h3 className="font-sans font-semibold text-sm text-white">
               {t("footer.company.title")}
             </h3>
-            <p className="text-gray-300 text-sm">
+            <p className="text-slate-300 text-sm">
               {t("footer.company.description")}
             </p>
             <div className="flex space-x-4">
               <a
-                className="text-gray-400 transition-colors hover:text-white"
+                className="text-slate-400 transition-colors hover:text-white"
                 href="https://instagram.com/backpackerportal"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -40,7 +49,7 @@ const Footer: React.FC = () => {
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                className="text-gray-400 transition-colors hover:text-white"
+                className="text-slate-400 transition-colors hover:text-white"
                 href="https://facebook.com/backpackerportal"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -48,7 +57,7 @@ const Footer: React.FC = () => {
                 <Facebook className="h-5 w-5" />
               </a>
               <a
-                className="text-gray-400 transition-colors hover:text-white"
+                className="text-slate-400 transition-colors hover:text-white"
                 href="https://linkedin.com/company/backpackerportal"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -60,13 +69,13 @@ const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-white">
+            <h3 className="font-sans font-semibold text-sm text-white">
               {t("footer.quickLinks.title")}
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
+                  className="flex items-center gap-2 text-slate-300 transition-colors hover:text-white"
                   to="/marketplace/jobs"
                 >
                   <Briefcase className="h-4 w-4" />
@@ -75,7 +84,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
+                  className="flex items-center gap-2 text-slate-300 transition-colors hover:text-white"
                   to="/marketplace/listings"
                 >
                   <ShoppingBag className="h-4 w-4" />
@@ -85,7 +94,7 @@ const Footer: React.FC = () => {
               {canAccessCommunity(currentUser) && (
                 <li>
                   <Link
-                    className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
+                    className="flex items-center gap-2 text-slate-300 transition-colors hover:text-white"
                     to="/community"
                   >
                     <Users className="h-4 w-4" />
@@ -96,7 +105,7 @@ const Footer: React.FC = () => {
               {canSubmitFeedback(currentUser) && (
                 <li>
                   <Link
-                    className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
+                    className="flex items-center gap-2 text-slate-300 transition-colors hover:text-white"
                     to="/feedback"
                   >
                     <MessageSquare className="h-4 w-4" />
@@ -109,13 +118,13 @@ const Footer: React.FC = () => {
 
           {/* About & Legal */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-white">
+            <h3 className="font-sans font-semibold text-sm text-white">
               {t("footer.about.title")}
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  className="text-gray-300 transition-colors hover:text-white"
+                  className="text-slate-300 transition-colors hover:text-white"
                   to="/info/about"
                 >
                   {t("footer.about.aboutUs")}
@@ -123,7 +132,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  className="text-gray-300 transition-colors hover:text-white"
+                  className="text-slate-300 transition-colors hover:text-white"
                   to="/info/contact"
                 >
                   {t("footer.about.contact")}
@@ -131,7 +140,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  className="text-gray-300 transition-colors hover:text-white"
+                  className="text-slate-300 transition-colors hover:text-white"
                   to="/info/help"
                 >
                   {t("footer.about.help")}
@@ -142,13 +151,13 @@ const Footer: React.FC = () => {
 
           {/* Legal */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-white">
+            <h3 className="font-sans font-semibold text-sm text-white">
               {t("footer.legal.title")}
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  className="text-gray-300 transition-colors hover:text-white"
+                  className="text-slate-300 transition-colors hover:text-white"
                   to="/legal/privacy-policy"
                 >
                   {t("footer.legal.privacy")}
@@ -156,7 +165,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  className="text-gray-300 transition-colors hover:text-white"
+                  className="text-slate-300 transition-colors hover:text-white"
                   to="/legal/terms-of-service"
                 >
                   {t("footer.legal.terms")}
@@ -164,7 +173,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  className="text-gray-300 transition-colors hover:text-white"
+                  className="text-slate-300 transition-colors hover:text-white"
                   to="/legal/cookies"
                 >
                   {t("footer.legal.cookies")}
@@ -177,14 +186,28 @@ const Footer: React.FC = () => {
         {/* Newsletter / job alerts email capture */}
         <NewsletterSignup />
 
+        {/* Compact link row on phones */}
+        <ul className="mt-4 flex flex-wrap gap-x-4 border-slate-800 border-t pt-2 text-sm md:hidden">
+          {mobileLinks.map((link) => (
+            <li key={link.to}>
+              <Link
+                className="inline-flex min-h-11 items-center text-slate-300 hover:text-white"
+                to={link.to}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
         {/* Bottom Bar */}
-        <div className="mt-12 border-gray-800 border-t pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 text-center text-gray-400 text-sm md:flex-row">
+        <div className="mt-2 text-slate-400 md:mt-8 md:border-slate-800 md:border-t md:pt-6">
+          <div className="flex flex-col items-start justify-between gap-1 text-xs md:flex-row md:items-center md:text-sm">
             <p>
               © {new Date().getFullYear()} BackpackerPortal.{" "}
               {t("footer.copyright")}
             </p>
-            <p>
+            <p className="hidden md:block">
               {t("footer.madeWith")} ❤️ {t("footer.forTravelers")}
             </p>
           </div>
