@@ -8,6 +8,10 @@ type Level = "fatal" | "error" | "warning" | "log" | "info" | "debug";
 const EXTENSION_CONTEXT_REGEX = /Extension context invalidated/;
 const REACT_DEVTOOLS_REGEX = /__REACT_DEVTOOLS_GLOBAL_HOOK__/;
 const SERVICE_WORKER_REGEX = /ServiceWorker/;
+// Messages browsers use for a failed request. Chunk-loading failures ("Failed to
+// fetch dynamically imported module") are real signal and must not match.
+const NETWORK_ERROR_REGEX =
+  /^(?:Failed to fetch(?! dynamically)|Load failed|NetworkError)/;
 
 const MAX_QUEUE = 50;
 const LOAD_DELAY_MS = 2000;
@@ -39,28 +43,24 @@ async function loadSentry(): Promise<void> {
     // Performance monitoring
     tracesSampleRate: 0.1, // 10% of transactions
 
-    // Error sampling
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1.0,
-
     // Environment
     environment: import.meta.env.VITE_APP_ENV || "development",
-    release: import.meta.env.VITE_APP_VERSION || "1.0.0",
+    release:
+      import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA ||
+      import.meta.env.VITE_APP_VERSION ||
+      "1.0.0",
 
     // Debug mode
     debug: import.meta.env.DEV,
 
     // Before send hook for error filtering
     beforeSend(event) {
-      // Filter Firebase auth errors (not relevant for Sentry)
-      if (event.exception?.values?.[0]?.type === "FirebaseError") {
-        return null;
-      }
-
-      // Filter network errors (may be false positive)
+      // A request that failed because the device is offline is not a bug.
+      const exception = event.exception?.values?.[0];
       if (
-        event.exception?.values?.[0]?.type === "TypeError" &&
-        event.exception?.values?.[0]?.value?.includes("fetch")
+        !navigator.onLine &&
+        exception?.type === "TypeError" &&
+        NETWORK_ERROR_REGEX.test(exception.value ?? "")
       ) {
         return null;
       }
