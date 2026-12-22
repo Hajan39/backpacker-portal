@@ -28,8 +28,8 @@ const MarketplaceIndexPage: React.FC = () => {
         "Buy, sell, or rent vehicles for your travels"
       ),
       icon: Car,
-      to: "/marketplace/vehicles",
-      createTo: "/marketplace/vehicles/create",
+      to: "/marketplace/listings",
+      createTo: "/me/listings/create",
       color: "text-green-600",
       bgColor: "bg-green-50",
     },

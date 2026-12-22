@@ -12,7 +12,6 @@ import {
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { FeatureGrid } from "@/components/common/feature-card";
-import { StatsSection } from "@/components/common/stats-section";
 import { AboutPageSEO } from "../../components/seo/seo-wrapper";
 
 const AboutPage: React.FC = () => {
@@ -38,29 +37,6 @@ const AboutPage: React.FC = () => {
       icon: <Shield className="h-8 w-8" />,
       title: t("about.features.safety.title"),
       description: t("about.features.safety.description"),
-    },
-  ];
-
-  const stats = [
-    {
-      icon: <Globe className="h-6 w-6" />,
-      value: "50+",
-      label: t("about.stats.countries"),
-    },
-    {
-      icon: <Users className="h-6 w-6" />,
-      value: "10,000+",
-      label: t("about.stats.users"),
-    },
-    {
-      icon: <Briefcase className="h-6 w-6" />,
-      value: "5,000+",
-      label: t("about.stats.jobs"),
-    },
-    {
-      icon: <Car className="h-6 w-6" />,
-      value: "2,000+",
-      label: t("about.stats.vehicles"),
     },
   ];
 
@@ -117,13 +93,6 @@ const AboutPage: React.FC = () => {
           features={features}
           subtitle={t("about.mission.description")}
           title={t("about.mission.title")}
-        />
-
-        {/* Stats Section */}
-        <StatsSection
-          backgroundColor="bg-white"
-          stats={stats}
-          title={t("about.stats.title")}
         />
 
         {/* Values Section */}

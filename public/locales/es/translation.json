@@ -27,7 +27,7 @@
     "refreshStatus": "Actualizar estado",
     "register": "Registrarse",
     "registrationInfo": "El registro es gratuito y solo toma unos minutos",
-    "remainingAttempts": "Intentos restantes: {count}",
+    "remainingAttempts": "Intentos restantes: {{count}}",
     "required": "Autenticación requerida",
     "resendVerificationEmail": "Reenviar correo",
     "sendResetEmail": "Enviar correo de restablecimiento",

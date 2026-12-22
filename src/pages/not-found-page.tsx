@@ -27,7 +27,7 @@ const NotFoundPage: React.FC = () => {
     },
     {
       title: t("nav.vehicles", "Vehicles"),
-      path: "/marketplace/vehicles",
+      path: "/marketplace/listings",
       icon: <Truck className="h-5 w-5" />,
       description: t("nav.vehiclesDesc", "Buy and sell vehicles"),
     },

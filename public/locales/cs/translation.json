@@ -251,7 +251,7 @@
     "refreshStatus": "Obnovit stav",
     "register": "Registrace",
     "registrationInfo": "Registrace je zdarma a trvá jen pár minut",
-    "remainingAttempts": "Zbývající pokusy: {count}",
+    "remainingAttempts": "Zbývající pokusy: {{count}}",
     "required": "Přihlášení vyžadováno",
     "resendVerificationEmail": "Znovu odeslat email",
     "sendResetEmail": "Poslat email pro obnovení",

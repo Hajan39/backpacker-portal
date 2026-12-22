@@ -118,7 +118,7 @@
     "refreshStatus": "Refresh Status",
     "register": "Register",
     "registrationInfo": "Registration is free and takes just a few minutes",
-    "remainingAttempts": "Remaining attempts: {count}",
+    "remainingAttempts": "Remaining attempts: {{count}}",
     "required": "Authentication required",
     "resendVerificationEmail": "Resend Email",
     "sendResetEmail": "Send Reset Email",

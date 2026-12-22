@@ -52,6 +52,8 @@ export type CommandActionItem = {
   label: string;
   icon: LucideIcon;
   to?: string;
+  /** Opens the sign-in or sign-up dialog in the header instead of navigating. */
+  authAction?: "login" | "register";
   action?: "logout";
   keywords?: string[];
 };
@@ -190,13 +192,13 @@ export function getCommandGroups(
           id: "login",
           label: t("commandPalette.signIn", "Sign in"),
           icon: LogIn,
-          to: "/auth/login",
+          authAction: "login",
         },
         {
           id: "register",
           label: t("commandPalette.signUp", "Sign up"),
           icon: UserPlus,
-          to: "/auth/register",
+          authAction: "register",
         },
       ],
     });
@@ -305,6 +307,11 @@ export function CommandPalette() {
     if (item.action === "logout") {
       logout();
       return;
+    }
+    if (item.authAction) {
+      document
+        .querySelector<HTMLElement>(`[data-auth="${item.authAction}"]`)
+        ?.click();
     }
     if (item.to) {
       navigate({ to: item.to as never });

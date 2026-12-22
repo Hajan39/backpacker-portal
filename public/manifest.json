@@ -51,7 +51,7 @@
       "name": "Vehicles",
       "short_name": "Vehicles",
       "description": "Browse vehicles for sale",
-      "url": "/marketplace/vehicles",
+      "url": "/marketplace/listings",
       "icons": [
         {
           "src": "/images/camper.webp",
