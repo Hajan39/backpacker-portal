@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { MemberRating } from "@/components/reviews/member-rating";
 import {
   getReferralCountRpc,
   referralProgress,
@@ -214,13 +215,15 @@ const UserPublicProfilePage: React.FC = () => {
                       }}
                     >
                       <MessageSquare className="h-4 w-4" />
-                      Send Message
+                      {t("listings.message", "Message")}
                     </Button>
                   )}
                 </div>
               </div>
             </CardContent>
           </Card>
+
+          <MemberRating userId={uid} />
 
           {/* Quick Info Cards */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

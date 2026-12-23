@@ -1880,7 +1880,13 @@
       "publicDesc": "Tento plán může najít a zobrazit kdokoli",
       "public": "Veřejné"
     },
-    "publicPlans": "Veřejné cestovní plány"
+    "publicPlans": "Veřejné cestovní plány",
+    "participantSearch": {
+      "label": "Přidat člena podle jména",
+      "none": "Nikdo nenalezen",
+      "empty": "Zatím žádní účastníci",
+      "remove": "Odebrat"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "Zpět na mé příběhy",
@@ -2101,6 +2107,16 @@
       "description": "Dej si poslat upozornění, když ti někdo pošle nabídku nebo zprávu, i když máš web zavřený.",
       "blocked": "Upozornění jsou zakázaná v nastavení prohlížeče.",
       "iosHint": "Na iPhonu si web nejdřív přidej na plochu."
-    }
+    },
+    "plan_shared": "Máš přístup k cestovnímu plánu {{title}}"
+  },
+  "reviews": {
+    "rate": "Jaký byl obchod s {{name}}?",
+    "rateHint": "Hodnocení je veřejné a pomůže ostatním s rozhodnutím.",
+    "stars": "{{rating}} z 5 hvězdiček",
+    "comment": "Komentář (nepovinný)",
+    "send": "Odeslat hodnocení",
+    "title": "Hodnocení od ostatních",
+    "average": "{{rating}} ★, počet hodnocení: {{total}}"
   }
 }

@@ -297,6 +297,9 @@ export function ListingForm({
           t,
           "listings"
         );
+        if (uploadedFiles.length < photoFiles.length) {
+          throw new Error("Some photos were not uploaded");
+        }
         const newUrls = uploadedFiles.map((file) => file.url);
         uploadedPhotoUrls = [...uploadedPhotoUrls, ...newUrls];
       } catch (error) {
@@ -594,8 +597,11 @@ export function ListingForm({
                   <form.AppField name="vehicleDetails.year">
                     {(field) => (
                       <div className="space-y-2">
-                        <Label>{t("listings.form.year", "Year")}</Label>
+                        <Label htmlFor="vehicle-year">
+                          {t("listings.form.year", "Year")}
+                        </Label>
                         <Input
+                          id="vehicle-year"
                           onChange={(e) =>
                             field.handleChange(Number(e.target.value))
                           }
@@ -610,10 +616,11 @@ export function ListingForm({
                   <form.AppField name="vehicleDetails.mileage_km">
                     {(field) => (
                       <div className="space-y-2">
-                        <Label>
+                        <Label htmlFor="vehicle-mileage">
                           {t("listings.form.mileage", "Mileage (km)")}
                         </Label>
                         <Input
+                          id="vehicle-mileage"
                           onChange={(e) =>
                             field.handleChange(Number(e.target.value))
                           }
@@ -884,8 +891,11 @@ export function ListingForm({
                     <form.AppField name="price">
                       {(field) => (
                         <div className="space-y-2">
-                          <Label>{t("listings.form.price", "Price")}</Label>
+                          <Label htmlFor="listing-price">
+                            {t("listings.form.price", "Price")}
+                          </Label>
                           <Input
+                            id="listing-price"
                             onChange={(e) =>
                               field.handleChange(Number(e.target.value))
                             }

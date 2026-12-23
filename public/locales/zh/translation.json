@@ -1575,7 +1575,13 @@
       "publicDesc": "任何人都能发现并查看这个计划",
       "public": "公开"
     },
-    "publicPlans": "公开的旅行计划"
+    "publicPlans": "公开的旅行计划",
+    "participantSearch": {
+      "label": "按姓名添加成员",
+      "none": "没有找到",
+      "empty": "还没有参与者",
+      "remove": "移除"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "返回我的旅行日志",
@@ -1796,6 +1802,16 @@
       "description": "有人向你出价或发消息时通知你，即使网站已关闭。",
       "blocked": "通知已在浏览器设置中被屏蔽。",
       "iosHint": "在 iPhone 上，请先将网站添加到主屏幕。"
-    }
+    },
+    "plan_shared": "你已被加入旅行计划“{{title}}”"
+  },
+  "reviews": {
+    "rate": "与 {{name}} 的交易怎么样？",
+    "rateHint": "你的评价是公开的，可帮助他人做决定。",
+    "stars": "{{rating}} 星（满分 5 星）",
+    "comment": "评论（可选）",
+    "send": "发送评价",
+    "title": "其他成员的评价",
+    "average": "{{rating}} ★，共 {{total}} 条评价"
   }
 }

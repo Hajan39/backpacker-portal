@@ -1575,7 +1575,13 @@
       "publicDesc": "Iedereen kan dit plan vinden en bekijken",
       "public": "Openbaar"
     },
-    "publicPlans": "Openbare reisplannen"
+    "publicPlans": "Openbare reisplannen",
+    "participantSearch": {
+      "label": "Lid toevoegen op naam",
+      "none": "Niemand gevonden",
+      "empty": "Nog geen deelnemers",
+      "remove": "Verwijderen"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "Terug naar mijn reisverslagen",
@@ -1796,6 +1802,16 @@
       "description": "Krijg een melding als iemand een bod doet of je een bericht stuurt, ook als de site dicht is.",
       "blocked": "Meldingen zijn geblokkeerd in je browserinstellingen.",
       "iosHint": "Zet op een iPhone eerst de site op je beginscherm."
-    }
+    },
+    "plan_shared": "Je bent toegevoegd aan het reisplan {{title}}"
+  },
+  "reviews": {
+    "rate": "Hoe ging het met {{name}}?",
+    "rateHint": "Je beoordeling is openbaar en helpt anderen kiezen.",
+    "stars": "{{rating}} van 5 sterren",
+    "comment": "Opmerking (optioneel)",
+    "send": "Beoordeling versturen",
+    "title": "Beoordelingen van andere leden",
+    "average": "{{rating}} ★ uit {{total}} beoordelingen"
   }
 }

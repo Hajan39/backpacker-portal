@@ -1577,7 +1577,13 @@
       "publicDesc": "Chiunque può scoprire e vedere questo piano",
       "public": "Pubblico"
     },
-    "publicPlans": "Piani di viaggio pubblici"
+    "publicPlans": "Piani di viaggio pubblici",
+    "participantSearch": {
+      "label": "Aggiungi un membro per nome",
+      "none": "Nessun risultato",
+      "empty": "Ancora nessun partecipante",
+      "remove": "Rimuovi"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "Torna ai miei diari",
@@ -1798,6 +1804,16 @@
       "description": "Ricevi una notifica quando qualcuno ti fa un'offerta o ti scrive, anche se il sito è chiuso.",
       "blocked": "Le notifiche sono bloccate nelle impostazioni del browser.",
       "iosHint": "Su iPhone, aggiungi prima il sito alla schermata Home."
-    }
+    },
+    "plan_shared": "Hai accesso al piano di viaggio {{title}}"
+  },
+  "reviews": {
+    "rate": "Com’è andata con {{name}}?",
+    "rateHint": "La tua valutazione è pubblica e aiuta gli altri a decidere.",
+    "stars": "{{rating}} stelle su 5",
+    "comment": "Commento (facoltativo)",
+    "send": "Invia valutazione",
+    "title": "Valutazioni degli altri membri",
+    "average": "{{rating}} ★ su {{total}} valutazioni"
   }
 }

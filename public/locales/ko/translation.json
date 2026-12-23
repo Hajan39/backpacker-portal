@@ -1575,7 +1575,13 @@
       "publicDesc": "누구나 이 계획을 찾아서 볼 수 있어요",
       "public": "공개"
     },
-    "publicPlans": "공개 여행 계획"
+    "publicPlans": "공개 여행 계획",
+    "participantSearch": {
+      "label": "이름으로 회원 추가",
+      "none": "찾을 수 없어요",
+      "empty": "아직 참가자가 없어요",
+      "remove": "삭제"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "내 여행 일지로 돌아가기",
@@ -1796,6 +1802,16 @@
       "description": "사이트를 닫아 두어도 누군가 제안하거나 메시지를 보내면 알려 드려요.",
       "blocked": "브라우저 설정에서 알림이 차단되어 있어요.",
       "iosHint": "iPhone에서는 먼저 사이트를 홈 화면에 추가해 주세요."
-    }
+    },
+    "plan_shared": "여행 계획 '{{title}}'에 추가되었어요"
+  },
+  "reviews": {
+    "rate": "{{name}} 님과의 거래는 어땠나요?",
+    "rateHint": "평가는 공개되며 다른 사람의 결정에 도움이 돼요.",
+    "stars": "별 5개 중 {{rating}}개",
+    "comment": "의견 (선택)",
+    "send": "평가 보내기",
+    "title": "다른 회원의 평가",
+    "average": "{{rating}} ★ (평가 {{total}}개)"
   }
 }

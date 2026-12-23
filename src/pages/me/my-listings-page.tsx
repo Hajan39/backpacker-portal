@@ -6,6 +6,7 @@ import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { ListingsList } from "@/components/listings/listings-list";
 import { MyOffersList } from "@/components/listings/my-offers-list";
+import { RateDeals } from "@/components/reviews/rate-deals";
 import { SEOHead } from "@/components/seo/seo-head";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -150,6 +151,7 @@ const MyListingsPage: React.FC = () => {
         noIndex={true}
         title="My Listings"
       />
+      <RateDeals />
       {/* Tabs */}
       <Tabs onValueChange={handleTabChange} value={activeTab}>
         <TabsList className="mb-6 grid w-full grid-cols-2">

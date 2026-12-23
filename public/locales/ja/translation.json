@@ -1575,7 +1575,13 @@
       "publicDesc": "誰でもこのプランを見つけて閲覧できます",
       "public": "公開"
     },
-    "publicPlans": "公開中の旅行プラン"
+    "publicPlans": "公開中の旅行プラン",
+    "participantSearch": {
+      "label": "名前でメンバーを追加",
+      "none": "見つかりませんでした",
+      "empty": "参加者はまだいません",
+      "remove": "削除"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "自分の旅行記に戻る",
@@ -1796,6 +1802,16 @@
       "description": "サイトを閉じていても、オファーやメッセージが届くと通知でお知らせします。",
       "blocked": "ブラウザの設定で通知がブロックされています。",
       "iosHint": "iPhoneでは、先にサイトをホーム画面に追加してください。"
-    }
+    },
+    "plan_shared": "旅行プラン「{{title}}」に追加されました"
+  },
+  "reviews": {
+    "rate": "{{name}}さんとの取引はいかがでしたか？",
+    "rateHint": "評価は公開され、ほかの人の参考になります。",
+    "stars": "5つ星中{{rating}}",
+    "comment": "コメント（任意）",
+    "send": "評価を送信",
+    "title": "ほかのメンバーからの評価",
+    "average": "{{rating}} ★（{{total}}件の評価）"
   }
 }

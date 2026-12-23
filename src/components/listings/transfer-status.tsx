@@ -50,6 +50,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
       queryClient.invalidateQueries({ queryKey: ["transfer", listingId] });
       queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
       queryClient.invalidateQueries({ queryKey: ["myListings"] });
+      queryClient.invalidateQueries({ queryKey: ["deals-to-rate"] });
       queryClient.invalidateQueries({ queryKey: ["my-offer", listingId] });
     },
   });
@@ -60,6 +61,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
       queryClient.invalidateQueries({ queryKey: ["transfer", listingId] });
       queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
       queryClient.invalidateQueries({ queryKey: ["myListings"] });
+      queryClient.invalidateQueries({ queryKey: ["deals-to-rate"] });
       queryClient.invalidateQueries({ queryKey: ["my-offer", listingId] });
     },
   });

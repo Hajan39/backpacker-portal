@@ -1575,7 +1575,13 @@
       "publicDesc": "Herkes bu planı keşfedip görebilir",
       "public": "Herkese açık"
     },
-    "publicPlans": "Herkese açık seyahat planları"
+    "publicPlans": "Herkese açık seyahat planları",
+    "participantSearch": {
+      "label": "Ada göre üye ekle",
+      "none": "Kimse bulunamadı",
+      "empty": "Henüz katılımcı yok",
+      "remove": "Kaldır"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "Seyahat günlüklerime dön",
@@ -1796,6 +1802,16 @@
       "description": "Biri sana teklif verdiğinde veya yazdığında, site kapalıyken bile bildirim al.",
       "blocked": "Bildirimler tarayıcı ayarlarında engellenmiş.",
       "iosHint": "iPhone'da önce siteyi ana ekrana ekle."
-    }
+    },
+    "plan_shared": "Seyahat planına eklendin: {{title}}"
+  },
+  "reviews": {
+    "rate": "{{name}} ile nasıl geçti?",
+    "rateHint": "Puanın herkese açıktır ve başkalarının karar vermesine yardımcı olur.",
+    "stars": "5 üzerinden {{rating}} yıldız",
+    "comment": "Yorum (isteğe bağlı)",
+    "send": "Puanı gönder",
+    "title": "Diğer üyelerin puanları",
+    "average": "{{rating}} ★, {{total}} puan"
   }
 }

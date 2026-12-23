@@ -20,6 +20,8 @@ import { ShareButton } from "@/components/common/share-button";
 import { MyPendingOffer } from "@/components/listings/counter-offer";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { TransferStatus } from "@/components/listings/transfer-status";
+import { MemberRating } from "@/components/reviews/member-rating";
+import { RateDeals } from "@/components/reviews/rate-deals";
 import { ListingDetailSEO } from "@/components/seo/seo-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -470,6 +472,8 @@ const ListingDetailPage: React.FC = () => {
               </div>
             )}
 
+            <RateDeals listingId={listing.id} />
+
             {/* Seller Info & Actions */}
             <div className="border-t pt-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -486,6 +490,9 @@ const ListingDetailPage: React.FC = () => {
                       >
                         {listing.owner.name}
                       </Link>
+                      <div>
+                        <MemberRating summary userId={listing.owner_id} />
+                      </div>
                     </>
                   )}
                 </div>

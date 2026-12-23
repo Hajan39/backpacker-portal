@@ -20,6 +20,7 @@ import {
   isImageFile,
   validateFiles,
 } from "@/utils/file-validation";
+import { storagePath } from "@/utils/storage-path";
 
 export class FileUploadService {
   private config: FileUploadConfig;
@@ -103,8 +104,7 @@ export class FileUploadService {
     const hash = await generateFileHash(processedFile);
 
     // Vytvoření unikátního názvu souboru
-    const timestamp = Date.now();
-    const fileName = `${userId}/${timestamp}_${processedFile.name}`;
+    const fileName = storagePath(userId, processedFile.name);
     const bucket = folder === "vehicles" ? "listings" : "profiles";
 
     // Vytvoření AbortController pro možnost zrušení
@@ -427,8 +427,7 @@ export class FileUploadService {
     const hash = await generateFileHash(processedFile);
 
     // Vytvoření unikátního názvu souboru
-    const timestamp = Date.now();
-    const fileName = `${userId}/${timestamp}_${processedFile.name}`;
+    const fileName = storagePath(userId, processedFile.name);
     const bucket = "listings";
 
     // Vytvoření AbortController

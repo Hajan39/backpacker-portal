@@ -17,6 +17,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "Máš novou zprávu",
     application_new: "Nová odpověď na inzerát {{title}}",
     application_status: "Tvoje odpověď na {{title}} má nový stav",
+    plan_shared: "Máš přístup k cestovnímu plánu {{title}}",
     open: "Otevřít",
     reason:
       "Tento e-mail ti přišel, protože na tebe někdo na Backpacker Portalu reagoval.",
@@ -38,6 +39,7 @@ export const notificationTexts: Record<string, Texts> = {
     application_new: "Neue Bewerbung für „{{title}}“",
     application_status:
       "Deine Bewerbung für „{{title}}“ hat einen neuen Status",
+    plan_shared: "Du wurdest zum Reiseplan {{title}} hinzugefügt",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -58,6 +60,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "You have a new message",
     application_new: "New application for {{title}}",
     application_status: "Your application for {{title}} has a new status",
+    plan_shared: "You were added to the travel plan {{title}}",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -77,6 +80,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "Tienes un mensaje nuevo",
     application_new: "Nueva solicitud para «{{title}}»",
     application_status: "Tu solicitud para «{{title}}» tiene un nuevo estado",
+    plan_shared: "Te han añadido al plan de viaje {{title}}",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -97,6 +101,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "Tu as un nouveau message",
     application_new: "Nouvelle candidature pour « {{title}} »",
     application_status: "Ta candidature pour « {{title}} » a un nouveau statut",
+    plan_shared: "Tu as accès au projet de voyage {{title}}",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -118,6 +123,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "Hai un nuovo messaggio",
     application_new: "Nuova candidatura per «{{title}}»",
     application_status: "La tua candidatura per «{{title}}» ha un nuovo stato",
+    plan_shared: "Hai accesso al piano di viaggio {{title}}",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -139,6 +145,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "新しいメッセージがあります",
     application_new: "「{{title}}」に新しい応募があります",
     application_status: "「{{title}}」への応募のステータスが更新されました",
+    plan_shared: "旅行プラン「{{title}}」に追加されました",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -159,6 +166,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "새 메시지가 있어요",
     application_new: "‘{{title}}’에 새 지원이 들어왔어요",
     application_status: "‘{{title}}’ 지원 상태가 바뀌었어요",
+    plan_shared: "여행 계획 '{{title}}'에 추가되었어요",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -180,6 +188,7 @@ export const notificationTexts: Record<string, Texts> = {
     application_new: "Nieuwe sollicitatie voor ‘{{title}}’",
     application_status:
       "Je sollicitatie voor ‘{{title}}’ heeft een nieuwe status",
+    plan_shared: "Je bent toegevoegd aan het reisplan {{title}}",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -200,6 +209,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "Masz nową wiadomość",
     application_new: "Nowa aplikacja na „{{title}}”",
     application_status: "Twoja aplikacja na „{{title}}” ma nowy status",
+    plan_shared: "Masz dostęp do planu podróży: {{title}}",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -220,6 +230,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "Você tem uma nova mensagem",
     application_new: "Nova candidatura para “{{title}}”",
     application_status: "Sua candidatura para “{{title}}” tem um novo status",
+    plan_shared: "Você tem acesso ao plano de viagem {{title}}",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -241,6 +252,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "У тебя новое сообщение",
     application_new: "Новый отклик на «{{title}}»",
     application_status: "У твоего отклика на «{{title}}» новый статус",
+    plan_shared: "У тебя есть доступ к плану поездки: {{title}}",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -260,6 +272,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "คุณมีข้อความใหม่",
     application_new: 'มีใบสมัครใหม่สำหรับ "{{title}}"',
     application_status: 'ใบสมัครของคุณสำหรับ "{{title}}" มีสถานะใหม่',
+    plan_shared: "คุณถูกเพิ่มในแผนการเดินทาง {{title}}",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -279,6 +292,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "Yeni bir mesajın var",
     application_new: "“{{title}}” için yeni başvuru",
     application_status: "“{{title}}” başvurunun durumu değişti",
+    plan_shared: "Seyahat planına eklendin: {{title}}",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -301,6 +315,7 @@ export const notificationTexts: Record<string, Texts> = {
     application_new: "Có đơn ứng tuyển mới cho “{{title}}”",
     application_status:
       "Đơn ứng tuyển của bạn cho “{{title}}” có trạng thái mới",
+    plan_shared: "Bạn đã được thêm vào kế hoạch du lịch {{title}}",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -320,6 +335,7 @@ export const notificationTexts: Record<string, Texts> = {
     message_new: "你有一条新消息",
     application_new: "“{{title}}”收到了新申请",
     application_status: "你对“{{title}}”的申请状态有更新",
+    plan_shared: "你已被加入旅行计划“{{title}}”",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",

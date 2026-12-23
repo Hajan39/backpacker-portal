@@ -309,7 +309,57 @@ test("sells an item: offer, acceptance, both confirmations, new owner", async ({
   await pressAndConfirm(buyerPage, "Confirm Receipt");
 
   await expect.poll(() => ownerOf(buyer, listing)).toBe(buyer.id);
+
+  // Both sides are asked how it went; others see the answer.
+  await expect(buyerPage.getByText("How did it go with Seller?")).toBeVisible();
+  await buyerPage.getByRole("button", { name: "5 out of 5 stars" }).click();
+  await buyerPage.getByLabel("Comment (optional)").fill("Quick and friendly");
+  await buyerPage.getByRole("button", { name: "Send rating" }).click();
+  await expect(buyerPage.getByText("How did it go with Seller?")).toHaveCount(
+    0
+  );
+  await buyerPage.goto(`/users/${seller.id}`);
+  await expect(buyerPage.getByText("Quick and friendly")).toBeVisible();
+  await sellerPage.goto("/me/listings");
+  await expect(sellerPage.getByText("How did it go with Buyer?")).toBeVisible();
+
+  // Without a deal there is nothing to rate.
+  const { error } = await seller.db.from("reviews").insert({
+    reviewer_id: seller.id,
+    reviewed_id: buyer.id,
+    rating: 1,
+    context_type: "OTHER",
+  });
+  expect(error?.message).toContain("made a deal with");
   expectClean(sellerPage, buyerPage);
+});
+
+test("shares a travel plan with another member", async ({ browser }) => {
+  const friendName = `Friend ${randomUUID().slice(0, 8)}`;
+  const [owner, friend] = await Promise.all([
+    newMember("Planner"),
+    newMember(friendName),
+  ]);
+  const [ownerPage, friendPage] = await Promise.all([
+    signIn(browser, owner),
+    signIn(browser, friend),
+  ]);
+  await ownerPage.goto("/me/travel/create");
+  await ownerPage.locator('input[name="title"]').fill("Iceland in June");
+  await ownerPage.getByLabel("Add a member by name").fill(friendName);
+  await ownerPage.getByRole("button", { name: friendName }).click();
+  await ownerPage.getByRole("button", { name: "Create Plan" }).click();
+  await expect(ownerPage).toHaveURL(/\/travel\/[0-9a-f-]{36}$/);
+
+  // The plan is private, yet the friend is told about it and can open it.
+  await friendPage
+    .getByRole("button", { name: "Notifications (1)" })
+    .click({ timeout: 15_000 });
+  await friendPage
+    .getByRole("button", { name: /travel plan Iceland in June/ })
+    .click();
+  await expect(friendPage.getByText("Iceland in June").first()).toBeVisible();
+  expectClean(ownerPage, friendPage);
 });
 
 test("haggles over a car: other price, cancelled handover, second try", async ({

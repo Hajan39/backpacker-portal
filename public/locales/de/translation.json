@@ -1587,7 +1587,13 @@
       "publicDesc": "Alle können diesen Plan finden und ansehen",
       "public": "Öffentlich"
     },
-    "publicPlans": "Öffentliche Reisepläne"
+    "publicPlans": "Öffentliche Reisepläne",
+    "participantSearch": {
+      "label": "Mitglied nach Namen hinzufügen",
+      "none": "Niemand gefunden",
+      "empty": "Noch keine Teilnehmenden",
+      "remove": "Entfernen"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "Zurück zu meinen Reisetagebüchern",
@@ -1808,6 +1814,16 @@
       "description": "Lass dich benachrichtigen, wenn dir jemand ein Angebot macht oder schreibt, auch wenn die Seite geschlossen ist.",
       "blocked": "Benachrichtigungen sind in deinen Browser-Einstellungen blockiert.",
       "iosHint": "Auf dem iPhone füge die Seite zuerst zum Home-Bildschirm hinzu."
-    }
+    },
+    "plan_shared": "Du wurdest zum Reiseplan {{title}} hinzugefügt"
+  },
+  "reviews": {
+    "rate": "Wie lief es mit {{name}}?",
+    "rateHint": "Deine Bewertung ist öffentlich und hilft anderen bei der Entscheidung.",
+    "stars": "{{rating}} von 5 Sternen",
+    "comment": "Kommentar (optional)",
+    "send": "Bewertung senden",
+    "title": "Bewertungen von anderen Mitgliedern",
+    "average": "{{rating}} ★ aus {{total}} Bewertungen"
   }
 }

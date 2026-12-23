@@ -1575,7 +1575,13 @@
       "publicDesc": "Ai cũng có thể tìm thấy và xem kế hoạch này",
       "public": "Công khai"
     },
-    "publicPlans": "Kế hoạch du lịch công khai"
+    "publicPlans": "Kế hoạch du lịch công khai",
+    "participantSearch": {
+      "label": "Thêm thành viên theo tên",
+      "none": "Không tìm thấy ai",
+      "empty": "Chưa có người tham gia",
+      "remove": "Xóa"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "Quay lại nhật ký của tôi",
@@ -1796,6 +1802,16 @@
       "description": "Nhận thông báo khi có người trả giá hoặc nhắn tin cho bạn, kể cả khi đã đóng trang web.",
       "blocked": "Thông báo đang bị chặn trong cài đặt trình duyệt của bạn.",
       "iosHint": "Trên iPhone, trước tiên hãy thêm trang web vào màn hình chính."
-    }
+    },
+    "plan_shared": "Bạn đã được thêm vào kế hoạch du lịch {{title}}"
+  },
+  "reviews": {
+    "rate": "Giao dịch với {{name}} thế nào?",
+    "rateHint": "Đánh giá của bạn được công khai và giúp người khác quyết định.",
+    "stars": "{{rating}} trên 5 sao",
+    "comment": "Nhận xét (không bắt buộc)",
+    "send": "Gửi đánh giá",
+    "title": "Đánh giá từ thành viên khác",
+    "average": "{{rating}} ★ từ {{total}} đánh giá"
   }
 }

@@ -13,6 +13,7 @@ import {
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppForm } from "@/components/forms/form-context";
+import { PlanParticipants } from "@/components/travel/plan-participants";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -78,7 +79,6 @@ export function TravelPlanForm({
   const { t } = useTranslation();
   const [dateError, setDateError] = useState<string | null>(null);
   const [destinationInput, setDestinationInput] = useState("");
-  const [participantEmail, setParticipantEmail] = useState("");
   const [itineraryItem, setItineraryItem] = useState({
     date: "",
     title: "",
@@ -126,8 +126,7 @@ export function TravelPlanForm({
         end_date: value.end_date || undefined,
         notes: value.notes || undefined,
         visibility: value.visibility,
-        participant_ids:
-          value.participant_ids.length > 0 ? value.participant_ids : undefined,
+        participant_ids: value.participant_ids,
         itinerary:
           value.itinerary.length > 0
             ? (value.itinerary as unknown as typeof value.itinerary)
@@ -476,83 +475,14 @@ export function TravelPlanForm({
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex gap-2">
-            <Input
-              onChange={(e) => setParticipantEmail(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && participantEmail.trim()) {
-                  e.preventDefault();
-                  const current = form.state.values.participant_ids || [];
-                  if (!current.includes(participantEmail.trim())) {
-                    form.setFieldValue("participant_ids", [
-                      ...current,
-                      participantEmail.trim(),
-                    ]);
-                  }
-                  setParticipantEmail("");
-                }
-              }}
-              placeholder={t(
-                "travel.create.participantPlaceholder",
-                "Add participant email..."
-              )}
-              type="email"
-              value={participantEmail}
-            />
-            <Button
-              className="flex items-center gap-2"
-              onClick={() => {
-                if (participantEmail.trim()) {
-                  const current = form.state.values.participant_ids || [];
-                  if (!current.includes(participantEmail.trim())) {
-                    form.setFieldValue("participant_ids", [
-                      ...current,
-                      participantEmail.trim(),
-                    ]);
-                  }
-                  setParticipantEmail("");
-                }
-              }}
-              type="button"
-              variant="outline"
-            >
-              <Plus className="h-4 w-4" />
-              {t("travel.create.add", "Add")}
-            </Button>
-          </div>
-
-          {/* Participants List */}
-          {form.state.values.participant_ids &&
-            form.state.values.participant_ids.length > 0 && (
-              <div className="space-y-2">
-                {form.state.values.participant_ids.map((participant, index) => (
-                  <div
-                    className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2"
-                    key={participant}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Users className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm">{participant}</span>
-                    </div>
-                    <Button
-                      className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
-                      onClick={() => {
-                        const current = form.state.values.participant_ids || [];
-                        form.setFieldValue(
-                          "participant_ids",
-                          current.filter((_, i) => i !== index)
-                        );
-                      }}
-                      size="sm"
-                      type="button"
-                      variant="ghost"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                ))}
-              </div>
+          <form.AppField name="participant_ids">
+            {(field) => (
+              <PlanParticipants
+                ids={field.state.value}
+                onChange={(ids) => field.handleChange(ids)}
+              />
             )}
+          </form.AppField>
         </CardContent>
       </Card>
 

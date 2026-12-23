@@ -15,6 +15,7 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
+import { storagePath } from "@/utils/storage-path";
 import { showToast } from "@/utils/toast";
 import { useAppForm } from "../form-context";
 import { LocationSelect } from "./location-select";
@@ -169,8 +170,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
     setUploadingImage(true);
     try {
       // Upload do Supabase Storage
-      const timestamp = Date.now();
-      const fileName = `${currentUser.id}/${timestamp}_${file.name}`;
+      const fileName = storagePath(currentUser.id, file.name);
 
       const { supabase } = await import("@/settings/supabase");
       const { error: uploadError } = await supabase.storage

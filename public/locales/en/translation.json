@@ -1877,7 +1877,13 @@
       "publicDesc": "Anyone can discover and view this plan",
       "public": "Public"
     },
-    "publicPlans": "Public travel plans"
+    "publicPlans": "Public travel plans",
+    "participantSearch": {
+      "label": "Add a member by name",
+      "none": "Nobody found",
+      "empty": "No participants yet",
+      "remove": "Remove"
+    }
   },
   "travelLogs": {
     "backToMyLogs": "Back to My Travel Logs",
@@ -2098,6 +2104,16 @@
       "description": "Get a notification when someone makes an offer or writes to you, even when the site is closed.",
       "blocked": "Notifications are blocked in your browser settings.",
       "iosHint": "On an iPhone, first add the site to your home screen."
-    }
+    },
+    "plan_shared": "You were added to the travel plan {{title}}"
+  },
+  "reviews": {
+    "rate": "How did it go with {{name}}?",
+    "rateHint": "Your rating is public and helps others decide.",
+    "stars": "{{rating}} out of 5 stars",
+    "comment": "Comment (optional)",
+    "send": "Send rating",
+    "title": "Ratings from other members",
+    "average": "{{rating}} ★ from {{total}} ratings"
   }
 }

@@ -1,4 +1,5 @@
 import type { User } from "@supabase/supabase-js";
+import { deliverNotifications } from "@/services/notifications/notifications-service";
 import { supabase } from "@/settings/supabase";
 import type { TablesUpdate } from "@/types/database.types";
 import type {
@@ -111,6 +112,7 @@ export const TravelService = {
       throw new Error(`Failed to create travel plan: ${error.message}`);
     }
 
+    void deliverNotifications();
     return travelPlan as TravelPlan;
   },
 
@@ -152,6 +154,9 @@ export const TravelService = {
       throw new Error(`Failed to update travel plan: ${error.message}`);
     }
 
+    if (data.participant_ids) {
+      void deliverNotifications();
+    }
     return updated as TravelPlan;
   },
 
