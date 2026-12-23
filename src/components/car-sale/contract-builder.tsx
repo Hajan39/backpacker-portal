@@ -1,0 +1,180 @@
+import { useState } from "react";
+import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  type Contract,
+  type ContractField,
+  EMPTY_CONTRACT,
+  type Prefill,
+} from "./contract";
+import { ContractSheet } from "./contract-sheet";
+
+// Only the copy attached to <body> is printed, without the rest of the site.
+const PRINT_CSS = `
+.car-sale-print { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; }
+  body > :not(.car-sale-print) { display: none !important; }
+  .car-sale-print { display: block; }
+}`;
+
+type FieldOptions = {
+  type?: "date" | "time";
+  inputMode?: "numeric" | "decimal";
+  maxLength?: number;
+};
+
+const GROUPS: {
+  title: string;
+  fields: [ContractField, string, FieldOptions?][];
+}[] = [
+  ...(["seller", "buyer"] as const).map((party) => ({
+    title: party,
+    fields: [
+      [`${party}Name`, "name"],
+      [`${party}Address`, "address", { maxLength: 120 }],
+      [`${party}Contact`, "contact"],
+    ] as [ContractField, string, FieldOptions?][],
+  })),
+  {
+    title: "vehicle",
+    fields: [
+      ["make", "make"],
+      ["model", "model"],
+      ["year", "year", { inputMode: "numeric" }],
+      ["vin", "vin"],
+      ["registration", "registration"],
+      ["odometer", "odometer", { inputMode: "numeric" }],
+    ],
+  },
+  {
+    title: "sale",
+    fields: [
+      ["price", "price", { inputMode: "decimal" }],
+      ["currency", "currency", { maxLength: 3 }],
+      ["date", "date", { type: "date" }],
+      ["time", "time", { type: "time" }],
+    ],
+  },
+];
+
+export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
+  prefill,
+}) => {
+  const { t, i18n } = useTranslation("carsale");
+  const [contract, setContract] = useState<Contract>({
+    ...EMPTY_CONTRACT,
+    ...prefill,
+  });
+  const [addEnglish, setAddEnglish] = useState(true);
+  const isEnglish = i18n.resolvedLanguage === "en";
+  const bilingual = addEnglish && !isEnglish;
+
+  const set = (field: ContractField, value: string) =>
+    setContract((current) => ({ ...current, [field]: value }));
+
+  return (
+    <div className="space-y-4">
+      <p className="text-slate-700 text-sm">{t("form.privacy")}</p>
+      <Card>
+        <CardContent className="pt-6">
+          <form
+            autoComplete="off"
+            className="space-y-6"
+            onSubmit={(event) => {
+              event.preventDefault();
+              window.print();
+            }}
+          >
+            {GROUPS.map((group) => (
+              <fieldset key={group.title}>
+                <legend className="mb-2 font-semibold text-lg">
+                  {t(`form.${group.title}`)}
+                </legend>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {group.fields.map(([field, name, options]) => (
+                    <div className="space-y-1" key={field}>
+                      <Label htmlFor={`car-sale-${field}`}>
+                        {t(`form.${name}`)}
+                      </Label>
+                      <div className="flex gap-2">
+                        <Input
+                          className="h-11"
+                          id={`car-sale-${field}`}
+                          maxLength={80}
+                          onChange={(e) => set(field, e.target.value)}
+                          value={contract[field]}
+                          {...options}
+                        />
+                        {field === "odometer" && (
+                          <select
+                            aria-label={t("form.unit")}
+                            className="h-11 rounded-md border border-input bg-white px-2"
+                            onChange={(e) => set("unit", e.target.value)}
+                            value={contract.unit}
+                          >
+                            <option value="km">km</option>
+                            <option value="mi">mi</option>
+                          </select>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+            {(["defects", "included"] as const).map((field) => (
+              <div className="space-y-1" key={field}>
+                <Label htmlFor={`car-sale-${field}`}>
+                  {t(`form.${field}`)}
+                </Label>
+                <Textarea
+                  id={`car-sale-${field}`}
+                  maxLength={600}
+                  onChange={(e) => set(field, e.target.value)}
+                  rows={4}
+                  value={contract[field]}
+                />
+              </div>
+            ))}
+            {!isEnglish && (
+              <label className="flex min-h-11 items-center gap-3">
+                <input
+                  checked={addEnglish}
+                  className="size-5"
+                  onChange={(e) => setAddEnglish(e.target.checked)}
+                  type="checkbox"
+                />
+                {t("form.bilingual")}
+              </label>
+            )}
+            <Button className="min-h-11 w-full sm:w-auto" type="submit">
+              {t("form.print")}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      <h3 className="font-semibold text-lg">{t("form.preview")}</h3>
+      <div
+        className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"
+        data-testid="car-sale-preview"
+      >
+        <ContractSheet bilingual={bilingual} contract={contract} />
+      </div>
+      {createPortal(
+        <div className="car-sale-print">
+          <style>{PRINT_CSS}</style>
+          <ContractSheet bilingual={bilingual} contract={contract} />
+        </div>,
+        document.body
+      )}
+    </div>
+  );
+};
