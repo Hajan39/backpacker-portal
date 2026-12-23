@@ -1,0 +1,36 @@
+{
+  "title": "Kdo je poblízku",
+  "subtitle": "Napište, kde budete, a uvidíte, kdo bude ve stejném městě ve stejnou dobu.",
+  "signedOut": "Po přihlášení můžete uvést, kde budete, a uvidíte, kdo tam bude také. Váš pobyt uvidí jen členové, jejichž vlastní pobyt se s ním překrývá.",
+  "signIn": "Přihlásit se",
+  "add": "Přidat pobyt",
+  "town": "Město",
+  "country": "Země",
+  "chooseCountry": "Vyberte zemi",
+  "from": "Od",
+  "to": "Do",
+  "note": "Poznámka (nepovinná)",
+  "privacyHint": "Uveďte jen město. Nepište, kde přesně spíte: žádnou adresu ani název hostelu.",
+  "safety": "Poprvé se sejděte na veřejném místě a někomu řekněte, kam jdete a s kým.",
+  "hidden": "Váš profil je před komunitou skrytý, takže vás tu ostatní neuvidí.",
+  "hiddenLink": "Změnit v nastavení",
+  "empty": {
+    "title": "Zatím žádný pobyt",
+    "text": "Přidejte město, kde budete, a uvidíte, kdo tam bude také."
+  },
+  "people": "Také tam budou",
+  "nobody": "Zatím tu pro tyto dny nikdo jiný pobyt nesdílí.",
+  "over": "Tento pobyt už skončil.",
+  "loadError": "Nepodařilo se načíst.",
+  "deleteConfirm": {
+    "title": "Smazat tento pobyt?",
+    "text": "Ostatní vás pro tyto dny už neuvidí."
+  },
+  "errors": {
+    "stay_past": "Datum konce už uplynulo.",
+    "stay_limit": "Můžete mít nejvýše 5 aktuálních pobytů.",
+    "stay_rate": "Dnes jste pobyty měnili příliš často. Zkuste to znovu zítra.",
+    "already": "Tohle už existuje.",
+    "generic": "Nepodařilo se to. Zkuste to znovu."
+  }
+}

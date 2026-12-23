@@ -1095,6 +1095,39 @@ export type Database = {
         Update: { read_at?: string | null };
         Relationships: [];
       };
+      member_stays: {
+        Row: {
+          id: string;
+          member_id: string;
+          town: string;
+          country_code: string;
+          from_date: string;
+          to_date: string;
+          note: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          member_id: string;
+          town: string;
+          country_code: string;
+          from_date: string;
+          to_date: string;
+          note?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          member_id?: string;
+          town?: string;
+          country_code?: string;
+          from_date?: string;
+          to_date?: string;
+          note?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       messages: {
         Row: {
           attachments: Json | null;
@@ -1259,6 +1292,95 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      ride_requests: {
+        Row: {
+          id: string;
+          ride_id: string;
+          member_id: string;
+          seats: number;
+          message: string | null;
+          status: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          ride_id: string;
+          member_id: string;
+          seats: number;
+          message?: string | null;
+          status?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          ride_id?: string;
+          member_id?: string;
+          seats?: number;
+          message?: string | null;
+          status?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ride_requests_ride_id_fkey";
+            columns: ["ride_id"];
+            isOneToOne: false;
+            referencedRelation: "rides";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      rides: {
+        Row: {
+          id: string;
+          driver_id: string;
+          from_town: string;
+          to_town: string;
+          country_code: string;
+          departure_date: string;
+          departure_time: string;
+          seats: number;
+          seats_taken: number;
+          contribution: number | null;
+          currency: string | null;
+          note: string | null;
+          cancelled_at: string | null;
+          created_at: string;
+          from_key: string;
+          to_key: string;
+        };
+        Insert: {
+          id?: string;
+          driver_id: string;
+          from_town: string;
+          to_town: string;
+          country_code: string;
+          departure_date: string;
+          departure_time: string;
+          seats: number;
+          contribution?: number | null;
+          currency?: string | null;
+          note?: string | null;
+          cancelled_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          driver_id?: string;
+          from_town?: string;
+          to_town?: string;
+          country_code?: string;
+          departure_date?: string;
+          departure_time?: string;
+          seats?: number;
+          contribution?: number | null;
+          currency?: string | null;
+          note?: string | null;
+          cancelled_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
       };
       travel_log_reactions: {
         Row: {
@@ -1614,6 +1736,40 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      answer_ride_request: {
+        Args: { p_accept: boolean; p_request_id: string };
+        Returns: undefined;
+      };
+      people_nearby: {
+        Args: {
+          p_country: string;
+          p_from: string;
+          p_to: string;
+          p_town: string;
+        };
+        Returns: {
+          from_date: string;
+          member_id: string;
+          name: string;
+          note: string | null;
+          picture: string | null;
+          stay_id: string;
+          to_date: string;
+        }[];
+      };
+      ride_people: {
+        Args: { p_ride_ids: string[] };
+        Returns: {
+          member_id: string;
+          name: string;
+          picture: string | null;
+          ride_id: string;
+        }[];
+      };
+      withdraw_ride_request: {
+        Args: { p_request_id: string };
+        Returns: undefined;
+      };
       accept_offer: {
         Args: { p_currency?: string; p_offer_id: string; p_price: number };
         Returns: string;

@@ -1,0 +1,36 @@
+{
+  "title": "Ai đang ở gần",
+  "subtitle": "Cho biết bạn sẽ ở đâu và xem ai ở cùng thị trấn vào cùng thời gian.",
+  "signedOut": "Đăng nhập để cho biết bạn sẽ ở đâu và xem còn ai ở đó. Chỉ những thành viên có đợt lưu trú trùng thời gian với bạn mới thấy được.",
+  "signIn": "Đăng nhập",
+  "add": "Thêm đợt lưu trú",
+  "town": "Thị trấn",
+  "country": "Quốc gia",
+  "chooseCountry": "Chọn quốc gia",
+  "from": "Từ ngày",
+  "to": "Đến ngày",
+  "note": "Ghi chú (không bắt buộc)",
+  "privacyHint": "Chỉ ghi tên thị trấn. Đừng viết chính xác nơi bạn ngủ: không địa chỉ, không tên nhà nghỉ.",
+  "safety": "Hãy gặp ở nơi công cộng trước và báo cho ai đó biết bạn đi đâu, đi với ai.",
+  "hidden": "Hồ sơ của bạn đang ẩn với cộng đồng nên người khác sẽ không thấy bạn ở đây.",
+  "hiddenLink": "Thay đổi trong phần cài đặt",
+  "empty": {
+    "title": "Chưa có đợt lưu trú nào",
+    "text": "Thêm thị trấn bạn sẽ ở để xem còn ai ở đó."
+  },
+  "people": "Cũng ở đó",
+  "nobody": "Chưa có ai khác chia sẻ đợt lưu trú ở đây trong những ngày này.",
+  "over": "Đợt lưu trú này đã kết thúc.",
+  "loadError": "Không tải được.",
+  "deleteConfirm": {
+    "title": "Xóa đợt lưu trú này?",
+    "text": "Người khác sẽ không còn thấy bạn trong những ngày này."
+  },
+  "errors": {
+    "stay_past": "Ngày kết thúc đã qua.",
+    "stay_limit": "Bạn chỉ có thể có tối đa 5 đợt lưu trú hiện tại.",
+    "stay_rate": "Hôm nay bạn đã thay đổi quá nhiều lần. Vui lòng thử lại vào ngày mai.",
+    "already": "Mục này đã tồn tại.",
+    "generic": "Không thành công. Vui lòng thử lại."
+  }
+}

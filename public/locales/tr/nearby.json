@@ -1,0 +1,36 @@
+{
+  "title": "Yakınlarda kim var",
+  "subtitle": "Nerede olacağını yaz, aynı zamanda aynı şehirde kimlerin olacağını gör.",
+  "signedOut": "Nerede olacağını belirtmek ve başka kimlerin orada olacağını görmek için giriş yap. Konaklamanı yalnızca tarihleri seninkiyle çakışan üyeler görür.",
+  "signIn": "Giriş yap",
+  "add": "Konaklama ekle",
+  "town": "Şehir",
+  "country": "Ülke",
+  "chooseCountry": "Ülke seç",
+  "from": "Başlangıç",
+  "to": "Bitiş",
+  "note": "Not (isteğe bağlı)",
+  "privacyHint": "Yalnızca şehri yaz. Tam olarak nerede uyuduğunu yazma: adres ya da hostel adı olmasın.",
+  "safety": "Önce herkese açık bir yerde buluşun ve birine nereye, kiminle gittiğini söyle.",
+  "hidden": "Profilin topluluktan gizli, bu yüzden başkaları seni burada görmez.",
+  "hiddenLink": "Ayarlardan değiştir",
+  "empty": {
+    "title": "Henüz konaklama yok",
+    "text": "Başka kimlerin orada olacağını görmek için bulunacağın şehri ekle."
+  },
+  "people": "Orada olacaklar",
+  "nobody": "Bu tarihler için burada henüz başka kimse konaklama paylaşmadı.",
+  "over": "Bu konaklama sona erdi.",
+  "loadError": "Yüklenemedi.",
+  "deleteConfirm": {
+    "title": "Bu konaklama silinsin mi?",
+    "text": "Başkaları bu tarihlerde artık seni görmeyecek."
+  },
+  "errors": {
+    "stay_past": "Bitiş tarihi geçmiş.",
+    "stay_limit": "En fazla 5 güncel konaklaman olabilir.",
+    "stay_rate": "Bugün konaklamalarını çok sık değiştirdin. Yarın tekrar dene.",
+    "already": "Bu zaten var.",
+    "generic": "İşlem başarısız oldu. Lütfen tekrar dene."
+  }
+}

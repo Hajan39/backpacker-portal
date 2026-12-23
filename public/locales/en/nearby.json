@@ -1,0 +1,36 @@
+{
+  "title": "Who is nearby",
+  "subtitle": "Say where you will be and see who is in the same town at the same time.",
+  "signedOut": "Sign in to say where you will be and to see who else will be there. Only members whose own stay overlaps with yours can see it.",
+  "signIn": "Sign in",
+  "add": "Add a stay",
+  "town": "Town",
+  "country": "Country",
+  "chooseCountry": "Choose a country",
+  "from": "From",
+  "to": "To",
+  "note": "Note (optional)",
+  "privacyHint": "Name only the town. Do not write where exactly you sleep: no address and no hostel name.",
+  "safety": "Meet in a public place first and tell somebody where you are going and with whom.",
+  "hidden": "Your profile is hidden from the community, so others will not see you here.",
+  "hiddenLink": "Change this in the settings",
+  "empty": {
+    "title": "No stays yet",
+    "text": "Add the town you will be in to see who else will be there."
+  },
+  "people": "Also there",
+  "nobody": "Nobody else has shared a stay here for these dates yet.",
+  "over": "This stay is over.",
+  "loadError": "This could not be loaded.",
+  "deleteConfirm": {
+    "title": "Delete this stay?",
+    "text": "Others will no longer see you for these dates."
+  },
+  "errors": {
+    "stay_past": "The end date is already past.",
+    "stay_limit": "You can have at most 5 current stays.",
+    "stay_rate": "You have changed your stays too often today. Please try again tomorrow.",
+    "already": "This already exists.",
+    "generic": "That did not work. Please try again."
+  }
+}

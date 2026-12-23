@@ -1,0 +1,36 @@
+{
+  "title": "Quién está cerca",
+  "subtitle": "Di dónde vas a estar y mira quién estará en la misma ciudad al mismo tiempo.",
+  "signedOut": "Inicia sesión para indicar dónde vas a estar y ver quién más estará allí. Tu estancia solo la ven los miembros cuya propia estancia coincide con la tuya.",
+  "signIn": "Iniciar sesión",
+  "add": "Añadir estancia",
+  "town": "Ciudad",
+  "country": "País",
+  "chooseCountry": "Elige un país",
+  "from": "Desde",
+  "to": "Hasta",
+  "note": "Nota (opcional)",
+  "privacyHint": "Indica solo la ciudad. No escribas dónde duermes exactamente: ni la dirección ni el nombre del hostel.",
+  "safety": "Quedad primero en un lugar público y dile a alguien adónde vas y con quién.",
+  "hidden": "Tu perfil está oculto para la comunidad, así que los demás no te verán aquí.",
+  "hiddenLink": "Cámbialo en los ajustes",
+  "empty": {
+    "title": "Aún no hay estancias",
+    "text": "Añade la ciudad en la que estarás para ver quién más estará allí."
+  },
+  "people": "También allí",
+  "nobody": "Nadie más ha compartido todavía una estancia aquí en estas fechas.",
+  "over": "Esta estancia ya ha terminado.",
+  "loadError": "No se ha podido cargar.",
+  "deleteConfirm": {
+    "title": "¿Eliminar esta estancia?",
+    "text": "Los demás dejarán de verte en estas fechas."
+  },
+  "errors": {
+    "stay_past": "La fecha final ya ha pasado.",
+    "stay_limit": "Puedes tener como máximo 5 estancias actuales.",
+    "stay_rate": "Has cambiado tus estancias demasiadas veces hoy. Inténtalo de nuevo mañana.",
+    "already": "Esto ya existe.",
+    "generic": "No ha funcionado. Inténtalo de nuevo."
+  }
+}

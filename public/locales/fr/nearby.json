@@ -1,0 +1,36 @@
+{
+  "title": "Qui est dans le coin",
+  "subtitle": "Indiquez où vous serez et voyez qui sera dans la même ville au même moment.",
+  "signedOut": "Connectez-vous pour indiquer où vous serez et voir qui d'autre y sera. Seuls les membres dont le séjour chevauche le vôtre peuvent le voir.",
+  "signIn": "Se connecter",
+  "add": "Ajouter un séjour",
+  "town": "Ville",
+  "country": "Pays",
+  "chooseCountry": "Choisissez un pays",
+  "from": "Du",
+  "to": "Au",
+  "note": "Note (facultative)",
+  "privacyHint": "Indiquez seulement la ville. N'écrivez pas où vous dormez exactement : ni adresse ni nom d'auberge.",
+  "safety": "Rencontrez-vous d'abord dans un lieu public et dites à quelqu'un où vous allez et avec qui.",
+  "hidden": "Votre profil est masqué pour la communauté : les autres ne vous verront pas ici.",
+  "hiddenLink": "Modifier dans les paramètres",
+  "empty": {
+    "title": "Aucun séjour pour l'instant",
+    "text": "Ajoutez la ville où vous serez pour voir qui d'autre y sera."
+  },
+  "people": "Également sur place",
+  "nobody": "Personne d'autre n'a encore partagé de séjour ici à ces dates.",
+  "over": "Ce séjour est terminé.",
+  "loadError": "Le chargement a échoué.",
+  "deleteConfirm": {
+    "title": "Supprimer ce séjour ?",
+    "text": "Les autres ne vous verront plus pour ces dates."
+  },
+  "errors": {
+    "stay_past": "La date de fin est déjà passée.",
+    "stay_limit": "Vous pouvez avoir au maximum 5 séjours en cours.",
+    "stay_rate": "Vous avez modifié vos séjours trop souvent aujourd'hui. Réessayez demain.",
+    "already": "Cela existe déjà.",
+    "generic": "Cela n'a pas fonctionné. Veuillez réessayer."
+  }
+}
