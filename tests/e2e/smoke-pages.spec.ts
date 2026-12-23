@@ -102,10 +102,12 @@ const openLogin = async (page: Page) => {
 test("signing in needs an e-mail and says when the password is wrong", async ({
   page,
 }) => {
-  const asked: string[] = [];
+  const asked: unknown[] = [];
   page.on("request", (request) => {
+    // The build has no captcha key, so Cloudflare is never contacted.
+    expect(request.url()).not.toContain("cloudflare");
     if (request.url().includes("/auth/v1/token")) {
-      asked.push(request.url());
+      asked.push(request.postDataJSON().gotrue_meta_security);
     }
   });
   const form = await openLogin(page);
@@ -120,7 +122,7 @@ test("signing in needs an e-mail and says when the password is wrong", async ({
   await form.locator('input[type="email"]').fill("me@example.test");
   await page.getByTestId("login-submit").click();
   await expect(page.getByText("Incorrect email or password.")).toBeVisible();
-  expect(asked).toHaveLength(1);
+  expect(asked).toEqual([{}]);
 });
 
 test("the chosen language survives a reload", async ({ page }) => {

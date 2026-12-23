@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Please confirm your email address before signing in.",
       "userAlreadyRegistered": "An account with this email already exists.",
       "rateLimit": "Too many requests. Please wait a moment and try again.",
-      "weakPassword": "This password is too weak. Use at least 8 characters."
+      "weakPassword": "This password is too weak. Use at least 8 characters.",
+      "captchaFailed": "We could not verify that you are not a robot. Please try again, or turn off your ad blocker."
     },
     "forgotPassword": "Forgot Password?",
     "forgotPasswordDescription": "Enter your email address and we'll send you a link to reset your password.",
@@ -1657,7 +1658,13 @@
         "purpose": "Purpose",
         "safeguards": "Safeguards"
       },
-      "title": "Data Sharing"
+      "title": "Data Sharing",
+      "captcha": {
+        "title": "Cloudflare (Turnstile)",
+        "purpose": "To tell people from robots when signing in, registering or resetting a password",
+        "data": "IP address, technical data about the browser and device",
+        "safeguards": "Loaded only when one of these forms is sent"
+      }
     }
   },
   "profile": {

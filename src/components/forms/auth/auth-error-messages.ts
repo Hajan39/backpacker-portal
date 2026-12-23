@@ -28,6 +28,13 @@ const KNOWN_ERRORS = [
     fallback: "Too many requests. Please wait a moment and try again.",
   },
   {
+    codes: ["captcha_failed"],
+    pattern: /captcha/i,
+    key: "auth.errors.captchaFailed",
+    fallback:
+      "We could not verify that you are not a robot. Please try again, or turn off your ad blocker.",
+  },
+  {
     codes: ["weak_password"],
     pattern: /password should|weak password/i,
     key: "auth.errors.weakPassword",

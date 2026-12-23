@@ -5,6 +5,7 @@ import { useTranslation } from "@/utils/i18n-helpers";
 import { useAppForm } from "../form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
+import { CaptchaSlot } from "./captcha-slot";
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -214,6 +215,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
             />
           )}
         </form.AppField>
+
+        <CaptchaSlot />
 
         <form.SubmitButton
           className="w-full"

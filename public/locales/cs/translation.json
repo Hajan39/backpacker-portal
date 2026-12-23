@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Před přihlášením potvrďte svou e-mailovou adresu.",
       "userAlreadyRegistered": "Účet s tímto e-mailem už existuje.",
       "rateLimit": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
-      "weakPassword": "Heslo je příliš slabé. Použijte alespoň 8 znaků."
+      "weakPassword": "Heslo je příliš slabé. Použijte alespoň 8 znaků.",
+      "captchaFailed": "Nepodařilo se ověřit, že nejste robot. Zkuste to znovu, případně vypněte blokování reklam."
     },
     "forgotPassword": "Zapomněli jste heslo?",
     "forgotPasswordDescription": "Zadejte svůj email a pošleme vám odkaz pro obnovení hesla.",
@@ -1660,7 +1661,13 @@
         "purpose": "Účel",
         "safeguards": "Ochranná opatření"
       },
-      "title": "Sdílení dat"
+      "title": "Sdílení dat",
+      "captcha": {
+        "title": "Cloudflare (Turnstile)",
+        "purpose": "Pro rozlišení lidí od robotů při přihlášení, registraci a obnově hesla",
+        "data": "IP adresa, technické údaje o prohlížeči a zařízení",
+        "safeguards": "Načítá se jen při odeslání některého z těchto formulářů"
+      }
     }
   },
   "profile": {

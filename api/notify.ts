@@ -40,7 +40,8 @@ type Notification = {
 type Env = {
   supabaseUrl: string;
   serviceRoleKey: string;
-  brevoApiKey: string;
+  /** Without it members are told in the app and by push only. */
+  brevoApiKey: string | undefined;
   sender: { name: string; email: string };
   vapid: Vapid | null;
 };
@@ -49,7 +50,7 @@ function readEnv(): Env | null {
   const supabaseUrl = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const brevoApiKey = process.env.BREVO_API_KEY;
-  if (!(supabaseUrl && serviceRoleKey && brevoApiKey)) {
+  if (!(supabaseUrl && serviceRoleKey)) {
     return null;
   }
   const publicKey = process.env.VITE_VAPID_PUBLIC_KEY;
@@ -134,7 +135,7 @@ const unsubscribeUrl = (item: Notification): string =>
   `${SITE}/api/unsubscribe?member=${item.unsubscribe_token}`;
 
 async function sendMail(
-  env: Env,
+  env: Env & { brevoApiKey: string },
   texts: Texts,
   item: Notification
 ): Promise<boolean> {
@@ -192,11 +193,14 @@ export async function deliver(env: Env) {
   await Promise.all(
     items.map(async (item) => {
       counts.pushed += await pushAll(env, item).catch(() => 0);
-      if (!item.email) {
+      const { brevoApiKey } = env;
+      if (!(item.email && brevoApiKey)) {
         return;
       }
       const texts = notificationTexts[item.language] ?? notificationTexts.en;
-      const sent = await sendMail(env, texts, item).catch(() => false);
+      const sent = await sendMail({ ...env, brevoApiKey }, texts, item).catch(
+        () => false
+      );
       if (sent) {
         counts.mailed += 1;
         return;

@@ -1,6 +1,7 @@
 import { Database, Eye, Globe, Lock, Shield, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { isCaptchaOn } from "@/services/auth/captcha";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
 import { PrivacyPolicyPageSEO } from "../../components/seo/seo-wrapper";
@@ -114,6 +115,17 @@ const PrivacyPolicyPage: React.FC = () => {
       data: t("privacy.sharing.analytics.data"),
       safeguards: t("privacy.sharing.analytics.safeguards"),
     },
+    // Only while it is in use.
+    ...(isCaptchaOn
+      ? [
+          {
+            partner: t("privacy.sharing.captcha.title"),
+            purpose: t("privacy.sharing.captcha.purpose"),
+            data: t("privacy.sharing.captcha.data"),
+            safeguards: t("privacy.sharing.captcha.safeguards"),
+          },
+        ]
+      : []),
     {
       partner: t("privacy.sharing.legal.title"),
       purpose: t("privacy.sharing.legal.purpose"),

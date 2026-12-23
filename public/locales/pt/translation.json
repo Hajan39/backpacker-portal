@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Confirme seu e-mail antes de entrar.",
       "userAlreadyRegistered": "Já existe uma conta com este e-mail.",
       "rateLimit": "Muitas solicitações. Aguarde um momento e tente novamente.",
-      "weakPassword": "Esta senha é muito fraca. Use pelo menos 8 caracteres."
+      "weakPassword": "Esta senha é muito fraca. Use pelo menos 8 caracteres.",
+      "captchaFailed": "Não foi possível confirmar que não é um robô. Tente novamente ou desative o bloqueador de anúncios."
     },
     "forgotPassword": "Esqueceu a senha?",
     "forgotPasswordDescription": "Digite seu e-mail e enviaremos um link para redefinir sua senha.",

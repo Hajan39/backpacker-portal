@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Bevestig je e-mailadres voordat je inlogt.",
       "userAlreadyRegistered": "Er bestaat al een account met dit e-mailadres.",
       "rateLimit": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
-      "weakPassword": "Dit wachtwoord is te zwak. Gebruik minstens 8 tekens."
+      "weakPassword": "Dit wachtwoord is te zwak. Gebruik minstens 8 tekens.",
+      "captchaFailed": "We konden niet controleren dat je geen robot bent. Probeer het opnieuw of zet je adblocker uit."
     },
     "forgotPassword": "Wachtwoord vergeten?",
     "forgotPasswordDescription": "Vul je e-mailadres in en we sturen je een link om je wachtwoord opnieuw in te stellen.",

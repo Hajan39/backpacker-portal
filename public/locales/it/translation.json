@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Conferma il tuo indirizzo e-mail prima di accedere.",
       "userAlreadyRegistered": "Esiste già un account con questa e-mail.",
       "rateLimit": "Troppe richieste. Attendi un momento e riprova.",
-      "weakPassword": "Questa password è troppo debole. Usa almeno 8 caratteri."
+      "weakPassword": "Questa password è troppo debole. Usa almeno 8 caratteri.",
+      "captchaFailed": "Non siamo riusciti a verificare che non sei un robot. Riprova o disattiva il blocco degli annunci."
     },
     "forgotPassword": "Password dimenticata?",
     "forgotPasswordDescription": "Inserisci il tuo indirizzo e-mail e ti invieremo un link per reimpostare la password.",

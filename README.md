@@ -46,6 +46,11 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_APP_ENV`, `VITE_APP_VERSION` | Sentry environment and fallback release. |
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
+| `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
+
+Turnstile needs two switches, in this order: deploy with the site key, check
+that signing in works, then enable CAPTCHA with the secret key in the Supabase
+dashboard. The other way round nobody can sign in with a password.
 
 **Edge functions only** (Vercel project settings, secret):
 `SUPABASE_SERVICE_ROLE_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`,

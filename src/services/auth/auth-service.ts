@@ -6,6 +6,7 @@ import type {
   User,
 } from "@supabase/supabase-js";
 import { supabase } from "@/settings/supabase";
+import { getCaptchaToken } from "./captcha";
 
 export type AuthResult = {
   user: User | null;
@@ -23,6 +24,7 @@ export const authService = {
     const result = await supabase.auth.signInWithPassword({
       email,
       password,
+      options: { captchaToken: await getCaptchaToken() },
     });
 
     if (result.error) {
@@ -41,6 +43,7 @@ export const authService = {
       email,
       password,
       options: {
+        captchaToken: await getCaptchaToken(),
         emailRedirectTo: `${window.location.origin}/auth/callback`,
         data: {
           email_verified: false,
@@ -115,6 +118,7 @@ export const authService = {
     email: string
   ): Promise<{ error: AuthError | null }> {
     const result = await supabase.auth.resetPasswordForEmail(email, {
+      captchaToken: await getCaptchaToken(),
       redirectTo: `${window.location.origin}/auth/reset-password`,
     });
 
@@ -213,6 +217,7 @@ export const authService = {
       type: "signup",
       email,
       options: {
+        captchaToken: await getCaptchaToken(),
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
     });

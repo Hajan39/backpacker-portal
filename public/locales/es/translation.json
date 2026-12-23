@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Confirma tu correo electrónico antes de iniciar sesión.",
       "userAlreadyRegistered": "Ya existe una cuenta con este correo.",
       "rateLimit": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
-      "weakPassword": "Esta contraseña es demasiado débil. Usa al menos 8 caracteres."
+      "weakPassword": "Esta contraseña es demasiado débil. Usa al menos 8 caracteres.",
+      "captchaFailed": "No pudimos comprobar que no eres un robot. Inténtalo de nuevo o desactiva el bloqueador de anuncios."
     },
     "forgotPassword": "¿Olvidaste tu contraseña?",
     "forgotPasswordDescription": "Ingresa tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
@@ -1622,7 +1623,13 @@
         "purpose": "Propósito",
         "safeguards": "Salvaguardas"
       },
-      "title": "Compartir datos"
+      "title": "Compartir datos",
+      "captcha": {
+        "title": "Cloudflare (Turnstile)",
+        "purpose": "Para distinguir a las personas de los robots al iniciar sesión, registrarse o restablecer la contraseña",
+        "data": "Dirección IP, datos técnicos del navegador y del dispositivo",
+        "safeguards": "Se carga solo al enviar uno de estos formularios"
+      }
     }
   },
   "profile": {

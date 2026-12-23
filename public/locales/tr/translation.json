@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Giriş yapmadan önce lütfen e-posta adresini onayla.",
       "userAlreadyRegistered": "Bu e-posta ile kayıtlı bir hesap zaten var.",
       "rateLimit": "Çok fazla istek. Lütfen biraz bekleyip tekrar dene.",
-      "weakPassword": "Bu şifre çok zayıf. En az 8 karakter kullan."
+      "weakPassword": "Bu şifre çok zayıf. En az 8 karakter kullan.",
+      "captchaFailed": "Robot olmadığınızı doğrulayamadık. Tekrar deneyin veya reklam engelleyicinizi kapatın."
     },
     "forgotPassword": "Şifreni mi unuttun?",
     "forgotPasswordDescription": "E-posta adresini gir, şifreni sıfırlaman için sana bir bağlantı gönderelim.",

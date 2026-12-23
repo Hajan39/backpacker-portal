@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Bitte bestätige deine E-Mail-Adresse, bevor du dich anmeldest.",
       "userAlreadyRegistered": "Mit dieser E-Mail gibt es bereits ein Konto.",
       "rateLimit": "Zu viele Anfragen. Bitte warte einen Moment und versuche es erneut.",
-      "weakPassword": "Dieses Passwort ist zu schwach. Verwende mindestens 8 Zeichen."
+      "weakPassword": "Dieses Passwort ist zu schwach. Verwende mindestens 8 Zeichen.",
+      "captchaFailed": "Wir konnten nicht prüfen, ob du ein Mensch bist. Versuche es erneut oder schalte deinen Werbeblocker aus."
     },
     "forgotPassword": "Passwort vergessen?",
     "forgotPasswordDescription": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen deines Passworts.",

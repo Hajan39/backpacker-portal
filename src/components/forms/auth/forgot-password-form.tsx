@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useAppForm } from "../form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
+import { CaptchaSlot } from "./captcha-slot";
 
 type ForgotPasswordFormProps = {
   onBackToLogin: () => void;
@@ -139,6 +140,8 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
             />
           )}
         </form.AppField>
+
+        <CaptchaSlot />
 
         <form.SubmitButton className="w-full" loading={loading}>
           {t("auth.sendResetEmail")}

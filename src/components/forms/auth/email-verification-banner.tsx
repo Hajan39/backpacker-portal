@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isEmailVerified } from "@/utils/user-utils";
 import { getAuthErrorMessage } from "./auth-error-messages";
+import { CaptchaSlot } from "./captcha-slot";
 
 type EmailVerificationBannerProps = {
   className?: string;
@@ -131,6 +132,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
             </output>
           )}
 
+          <CaptchaSlot />
           <div className="mt-3 flex flex-wrap gap-2">
             <Button
               className="h-8 px-3 py-1 text-xs"

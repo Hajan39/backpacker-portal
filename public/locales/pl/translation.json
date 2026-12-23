@@ -84,7 +84,8 @@
       "emailNotConfirmed": "Przed zalogowaniem potwierdź swój adres e-mail.",
       "userAlreadyRegistered": "Konto z tym adresem e-mail już istnieje.",
       "rateLimit": "Zbyt wiele żądań. Odczekaj chwilę i spróbuj ponownie.",
-      "weakPassword": "To hasło jest zbyt słabe. Użyj co najmniej 8 znaków."
+      "weakPassword": "To hasło jest zbyt słabe. Użyj co najmniej 8 znaków.",
+      "captchaFailed": "Nie udało się sprawdzić, że nie jesteś robotem. Spróbuj ponownie lub wyłącz blokowanie reklam."
     },
     "forgotPassword": "Nie pamiętasz hasła?",
     "forgotPasswordDescription": "Wpisz swój adres e-mail, a wyślemy Ci link do zresetowania hasła.",

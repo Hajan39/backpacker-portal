@@ -94,7 +94,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://ywxpegrotohnswhlhjyg.supabase.co wss://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.google-analytics.com https://*.googletagmanager.com https://nominatim.openstreetmap.org; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.googletagmanager.com https://*.google-analytics.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://ywxpegrotohnswhlhjyg.supabase.co wss://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.google-analytics.com https://*.googletagmanager.com https://nominatim.openstreetmap.org; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
         },
         {
           "key": "Cache-Control",

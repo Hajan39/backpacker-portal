@@ -93,7 +93,7 @@ describe("api/notify", () => {
     expect(JSON.parse(init.body)).toEqual({ delivered_at: null });
   });
 
-  it.each(["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "BREVO_API_KEY"])(
+  it.each(["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"])(
     "claims nothing while %s is not set",
     async (name) => {
       vi.stubEnv(name, "");
@@ -120,7 +120,8 @@ describe("api/notify", () => {
 });
 
 describe("api/notify push", () => {
-  it("forgets only the devices that withdrew their consent", async () => {
+  it("works without an e-mail service, forgetting only withdrawn devices", async () => {
+    vi.stubEnv("BREVO_API_KEY", "");
     const keys = await crypto.subtle.generateKey(
       { name: "ECDSA", namedCurve: "P-256" },
       true,
@@ -138,7 +139,7 @@ describe("api/notify push", () => {
     const [good, gone] = ["good", "gone"].map(
       (name) => `https://fcm.googleapis.com/fcm/send/${name}`
     );
-    serve([{ ...item, email: null, endpoints: [good, gone] }]);
+    serve([{ ...item, endpoints: [good, gone] }]);
     const others = fetchMock.getMockImplementation();
     fetchMock.mockImplementation((url: string, init: RequestInit) => {
       if (url === good || url === gone) {
@@ -149,7 +150,13 @@ describe("api/notify push", () => {
       return others?.(url, init);
     });
 
-    expect(await (await cron()).json()).toMatchObject({ pushed: 1 });
+    expect(await (await cron()).json()).toEqual({
+      claimed: 1,
+      mailed: 0,
+      pushed: 1,
+      failed: 0,
+    });
+    expect(calls("api.brevo.com")).toHaveLength(0);
     const removed = calls("push_subscriptions");
     expect(removed).toHaveLength(1);
     expect(removed[0][0]).toContain(encodeURIComponent(gone));
