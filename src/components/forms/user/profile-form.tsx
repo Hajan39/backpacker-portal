@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { PHOTO_TYPES, uploadPhoto } from "@/services/photos-service";
 import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
-import { storagePath } from "@/utils/storage-path";
 import { showToast } from "@/utils/toast";
 import { useAppForm } from "../form-context";
 import { LocationSelect } from "./location-select";
@@ -150,38 +150,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
       return;
     }
 
-    // Validace velikosti (max 5MB)
-    const maxSize = 5 * 1024 * 1024;
-    if (file.size > maxSize) {
-      showToast({
-        title: t("common.error", "Chyba"),
-        message: t("profile.imageTooLarge", "Image is too large (max 5MB)"),
-        type: "error",
-      });
-      return;
-    }
-
     setUploadingImage(true);
     try {
-      // Upload do Supabase Storage
-      const fileName = storagePath(currentUser.id, file.name);
-
-      const { supabase } = await import("@/settings/supabase");
-      const { error: uploadError } = await supabase.storage
-        .from("profiles")
-        .upload(fileName, file, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (uploadError) {
-        throw uploadError;
-      }
-
-      // Získání public URL
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from("profiles").getPublicUrl(fileName);
+      const publicUrl = await uploadPhoto(file, currentUser.id);
 
       // Okamžitě aktualizovat profil v databázi
       if (profile) {
@@ -303,7 +274,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               >
                 <Upload className="h-5 w-5 text-white" />
                 <input
-                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  accept={PHOTO_TYPES}
                   className="hidden"
                   disabled={uploadingImage}
                   id="profile-image"

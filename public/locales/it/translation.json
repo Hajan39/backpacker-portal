@@ -260,7 +260,8 @@
       "subject": "Oggetto",
       "subjectPlaceholder": "Di cosa vuoi parlare?",
       "successMessage": "Grazie per averci contattato! Risponderemo entro 24-48 ore.",
-      "title": "Scrivici"
+      "title": "Scrivici",
+      "errorMessage": "Impossibile inviare il messaggio. Riprova o scrivici un’e-mail."
     },
     "hero": {
       "badge": "Contatti",
@@ -1484,7 +1485,6 @@
     "experienceIntermediate": "Intermedio",
     "firstName": "Nome",
     "firstNamePlaceholder": "Inserisci il tuo nome",
-    "imageTooLarge": "Immagine troppo grande (max 5 MB)",
     "imageUploadFailed": "Impossibile caricare l'immagine",
     "imageUploadSuccess": "Immagine caricata",
     "interestPlaceholder": "es. Trekking, fotografia",

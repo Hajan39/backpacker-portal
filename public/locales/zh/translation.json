@@ -260,7 +260,8 @@
       "subject": "主题",
       "subjectPlaceholder": "你想聊些什么？",
       "successMessage": "感谢你的来信！我们会在 24-48 小时内回复。",
-      "title": "给我们写信"
+      "title": "给我们写信",
+      "errorMessage": "消息发送失败。请重试或给我们发送电子邮件。"
     },
     "hero": {
       "badge": "联系我们",
@@ -1482,7 +1483,6 @@
     "experienceIntermediate": "有一定经验",
     "firstName": "名",
     "firstNamePlaceholder": "输入你的名字",
-    "imageTooLarge": "图片过大（最大 5MB）",
     "imageUploadFailed": "图片上传失败",
     "imageUploadSuccess": "图片上传成功",
     "interestPlaceholder": "例如：徒步、摄影",

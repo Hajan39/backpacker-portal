@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { uploadPhotos } from "@/services/file-upload/upload-photos";
+import { uploadPhotos } from "@/services/photos-service";
 import { updateTravelLog } from "../../../services/travel-logs/travel-logs-service";
 import type {
   TravelLog,
@@ -76,7 +76,7 @@ export function EditTravelLogForm({
         ...formData,
         photos: [
           ...(formData.photos ?? []),
-          ...(await uploadPhotos(photoFiles, log.user_id, t)),
+          ...(await uploadPhotos(photoFiles, log.user_id)),
         ],
       });
 
@@ -84,9 +84,7 @@ export function EditTravelLogForm({
     } catch (err) {
       console.error("Error updating travel log:", err);
       setError(
-        err instanceof Error
-          ? err.message
-          : t("travelLogs.errors.updateFailed", "Failed to update travel log")
+        t("travelLogs.errors.updateFailed", "Failed to update travel log")
       );
     } finally {
       setLoading(false);

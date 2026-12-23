@@ -260,7 +260,8 @@
       "subject": "Temat",
       "subjectPlaceholder": "O czym chcesz porozmawiać?",
       "successMessage": "Dziękujemy za kontakt! Odpowiemy w ciągu 24-48 godzin.",
-      "title": "Napisz do nas"
+      "title": "Napisz do nas",
+      "errorMessage": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do nas e-mail."
     },
     "hero": {
       "badge": "Kontakt",
@@ -1486,7 +1487,6 @@
     "experienceIntermediate": "Średnio zaawansowany",
     "firstName": "Imię",
     "firstNamePlaceholder": "Wpisz swoje imię",
-    "imageTooLarge": "Zdjęcie jest za duże (maks. 5 MB)",
     "imageUploadFailed": "Nie udało się przesłać zdjęcia",
     "imageUploadSuccess": "Zdjęcie przesłane",
     "interestPlaceholder": "np. trekking, fotografia",

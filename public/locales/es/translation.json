@@ -260,7 +260,8 @@
       "subject": "Asunto",
       "subjectPlaceholder": "¿De qué quieres hablar?",
       "successMessage": "¡Gracias por escribirnos! Responderemos en un plazo de 24 a 48 horas.",
-      "title": "Escríbenos"
+      "title": "Escríbenos",
+      "errorMessage": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos por correo."
     },
     "hero": {
       "badge": "Contacto",
@@ -1625,7 +1626,6 @@
     "experienceIntermediate": "Intermedio",
     "firstName": "Nombre",
     "firstNamePlaceholder": "Ingresa tu nombre",
-    "imageTooLarge": "La imagen es demasiado grande (máx. 5MB)",
     "imageUploadFailed": "No se pudo subir la imagen",
     "imageUploadSuccess": "Imagen subida correctamente",
     "interestPlaceholder": "ej. Senderismo, Fotografía",

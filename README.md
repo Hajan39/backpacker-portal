@@ -45,7 +45,6 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_SENTRY_DSN` | Error reporting; off when unset. |
 | `VITE_APP_ENV`, `VITE_APP_VERSION` | Sentry environment and fallback release. |
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
-| `VITE_ENABLE_MALWARE_SCAN` | Upload scanning flag. |
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 
 **Edge functions only** (Vercel project settings, secret):

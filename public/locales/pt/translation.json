@@ -260,7 +260,8 @@
       "subject": "Assunto",
       "subjectPlaceholder": "Sobre o que você quer falar?",
       "successMessage": "Obrigado por entrar em contato! Responderemos em 24 a 48 horas.",
-      "title": "Escreva para nós"
+      "title": "Escreva para nós",
+      "errorMessage": "Não foi possível enviar a mensagem. Tente novamente ou escreva para nós por e-mail."
     },
     "hero": {
       "badge": "Contato",
@@ -1484,7 +1485,6 @@
     "experienceIntermediate": "Intermediário",
     "firstName": "Nome",
     "firstNamePlaceholder": "Digite seu nome",
-    "imageTooLarge": "A imagem é muito grande (máx. 5MB)",
     "imageUploadFailed": "Não foi possível enviar a imagem",
     "imageUploadSuccess": "Imagem enviada com sucesso",
     "interestPlaceholder": "ex.: Trilhas, Fotografia",

@@ -260,7 +260,8 @@
       "subject": "หัวข้อ",
       "subjectPlaceholder": "อยากคุยเรื่องอะไร?",
       "successMessage": "ขอบคุณที่ติดต่อเรา! เราจะตอบกลับภายใน 24-48 ชั่วโมง",
-      "title": "เขียนถึงเรา"
+      "title": "เขียนถึงเรา",
+      "errorMessage": "ส่งข้อความไม่สำเร็จ โปรดลองอีกครั้งหรือส่งอีเมลถึงเรา"
     },
     "hero": {
       "badge": "ติดต่อ",
@@ -1482,7 +1483,6 @@
     "experienceIntermediate": "ระดับกลาง",
     "firstName": "ชื่อ",
     "firstNamePlaceholder": "กรอกชื่อของคุณ",
-    "imageTooLarge": "รูปใหญ่เกินไป (สูงสุด 5MB)",
     "imageUploadFailed": "อัปโหลดรูปไม่สำเร็จ",
     "imageUploadSuccess": "อัปโหลดรูปแล้ว",
     "interestPlaceholder": "เช่น เดินป่า, ถ่ายภาพ",

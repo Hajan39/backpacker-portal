@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuth } from "@/contexts/auth/auth-context";
-import { uploadPhotos } from "@/services/file-upload/upload-photos";
+import { uploadPhotos } from "@/services/photos-service";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 import type { CurrencyCode } from "@/utils/currency";
@@ -288,12 +288,23 @@ export function ListingForm({
     return null;
   }
 
+  async function uploadNewPhotos(): Promise<string[]> {
+    try {
+      return currentUser ? await uploadPhotos(photoFiles, currentUser.id) : [];
+    } catch (error) {
+      console.error("Failed to upload photos:", error);
+      throw new Error(
+        t(
+          "listings.form.uploadError",
+          "Failed to upload photos. Please try again."
+        )
+      );
+    }
+  }
+
   async function submit(value: FormData): Promise<void> {
     // Upload new photo files if any
-    const uploadedPhotoUrls = [
-      ...value.photos,
-      ...(currentUser ? await uploadPhotos(photoFiles, currentUser.id, t) : []),
-    ];
+    const uploadedPhotoUrls = [...value.photos, ...(await uploadNewPhotos())];
 
     const data: CreateListingData = {
       title: value.title,

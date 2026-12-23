@@ -260,7 +260,8 @@
       "subject": "Chủ đề",
       "subjectPlaceholder": "Bạn muốn trao đổi về điều gì?",
       "successMessage": "Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24-48 giờ.",
-      "title": "Viết cho chúng tôi"
+      "title": "Viết cho chúng tôi",
+      "errorMessage": "Không gửi được tin nhắn. Hãy thử lại hoặc gửi email cho chúng tôi."
     },
     "hero": {
       "badge": "Liên hệ",
@@ -1482,7 +1483,6 @@
     "experienceIntermediate": "Đã có kinh nghiệm",
     "firstName": "Tên",
     "firstNamePlaceholder": "Nhập tên của bạn",
-    "imageTooLarge": "Ảnh quá lớn (tối đa 5MB)",
     "imageUploadFailed": "Không tải được ảnh lên",
     "imageUploadSuccess": "Đã tải ảnh lên",
     "interestPlaceholder": "vd: Leo núi, Nhiếp ảnh",

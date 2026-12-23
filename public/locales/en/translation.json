@@ -260,7 +260,8 @@
       "subject": "Subject",
       "subjectPlaceholder": "What would you like to discuss?",
       "successMessage": "Thank you for contacting us! We'll respond within 24-48 hours.",
-      "title": "Write to Us"
+      "title": "Write to Us",
+      "errorMessage": "Failed to send the message. Please try again or write to us by e-mail."
     },
     "hero": {
       "badge": "Contact",
@@ -1660,7 +1661,6 @@
     "experienceIntermediate": "Intermediate",
     "firstName": "First Name",
     "firstNamePlaceholder": "Enter your first name",
-    "imageTooLarge": "Image is too large (max 5MB)",
     "imageUploadFailed": "Failed to upload image",
     "imageUploadSuccess": "Image uploaded successfully",
     "interestPlaceholder": "e.g. Hiking, Photography",

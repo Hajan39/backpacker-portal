@@ -260,7 +260,8 @@
       "subject": "Onderwerp",
       "subjectPlaceholder": "Waar wil je het over hebben?",
       "successMessage": "Bedankt voor je bericht! We reageren binnen 24-48 uur.",
-      "title": "Schrijf ons"
+      "title": "Schrijf ons",
+      "errorMessage": "Het bericht kon niet worden verzonden. Probeer het opnieuw of stuur ons een e-mail."
     },
     "hero": {
       "badge": "Contact",
@@ -1482,7 +1483,6 @@
     "experienceIntermediate": "Gevorderd",
     "firstName": "Voornaam",
     "firstNamePlaceholder": "Vul je voornaam in",
-    "imageTooLarge": "Afbeelding is te groot (max. 5MB)",
     "imageUploadFailed": "Afbeelding uploaden mislukt",
     "imageUploadSuccess": "Afbeelding geüpload",
     "interestPlaceholder": "bijv. Wandelen, fotografie",

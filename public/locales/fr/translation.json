@@ -260,7 +260,8 @@
       "subject": "Objet",
       "subjectPlaceholder": "De quoi veux-tu parler ?",
       "successMessage": "Merci de nous avoir contactés ! Nous te répondrons sous 24 à 48 heures.",
-      "title": "Écris-nous"
+      "title": "Écris-nous",
+      "errorMessage": "Le message n’a pas pu être envoyé. Réessaie ou écris-nous par e-mail."
     },
     "hero": {
       "badge": "Contact",
@@ -1484,7 +1485,6 @@
     "experienceIntermediate": "Intermédiaire",
     "firstName": "Prénom",
     "firstNamePlaceholder": "Saisis ton prénom",
-    "imageTooLarge": "Image trop volumineuse (5 Mo max.)",
     "imageUploadFailed": "Impossible d'importer l'image",
     "imageUploadSuccess": "Image importée",
     "interestPlaceholder": "ex. Randonnée, photographie",

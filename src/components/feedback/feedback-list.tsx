@@ -212,13 +212,13 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
         return t("feedback.status.submitted", "Submitted");
       }
       if (status === "under-review") {
-        return t("feedback.status.under-review", "Under Review");
+        return t("feedback.status.under_review", "Under Review");
       }
       if (status === "planned") {
         return t("feedback.status.planned", "Planned");
       }
       if (status === "in-progress") {
-        return t("feedback.status.in-progress", "In Progress");
+        return t("feedback.status.in_progress", "In Progress");
       }
       if (status === "testing") {
         return t("feedback.status.testing", "Testing");

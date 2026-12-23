@@ -65,7 +65,7 @@ const ContactPage: React.FC = () => {
       showError(
         t(
           "contact.form.errorMessage",
-          `Failed to send message. Please email us directly at ${getContactEmail("general")}`
+          "Failed to send the message. Please try again or write to us by e-mail."
         )
       );
     } finally {

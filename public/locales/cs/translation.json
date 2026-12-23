@@ -260,7 +260,8 @@
       "subject": "Předmět",
       "subjectPlaceholder": "O čem se chcete bavit?",
       "successMessage": "Děkujeme, že jste nás kontaktovali! Odpovíme vám do 24–48 hodin.",
-      "title": "Napište nám"
+      "title": "Napište nám",
+      "errorMessage": "Zprávu se nepodařilo odeslat. Zkus to znovu, nebo nám napiš e-mail."
     },
     "hero": {
       "badge": "Kontakt",
@@ -1663,7 +1664,6 @@
     "experienceIntermediate": "Pokročilý",
     "firstName": "Křestní jméno",
     "firstNamePlaceholder": "Zadejte své křestní jméno",
-    "imageTooLarge": "Obrázek je příliš velký (max 5MB)",
     "imageUploadFailed": "Nepodařilo se nahrát obrázek",
     "imageUploadSuccess": "Obrázek byl úspěšně nahrán",
     "interestPlaceholder": "např. Turistika, Fotografie",

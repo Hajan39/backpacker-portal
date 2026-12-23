@@ -260,7 +260,8 @@
       "subject": "件名",
       "subjectPlaceholder": "ご用件をご記入ください",
       "successMessage": "お問い合わせありがとうございます！24〜48時間以内に返信いたします。",
-      "title": "お問い合わせフォーム"
+      "title": "お問い合わせフォーム",
+      "errorMessage": "メッセージを送信できませんでした。もう一度試すか、メールでご連絡ください。"
     },
     "hero": {
       "badge": "お問い合わせ",
@@ -1482,7 +1483,6 @@
     "experienceIntermediate": "中級者",
     "firstName": "名",
     "firstNamePlaceholder": "名を入力",
-    "imageTooLarge": "画像が大きすぎます（最大5MB）",
     "imageUploadFailed": "画像をアップロードできませんでした",
     "imageUploadSuccess": "画像をアップロードしました",
     "interestPlaceholder": "例：ハイキング、写真",

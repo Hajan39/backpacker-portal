@@ -260,7 +260,8 @@
       "subject": "Тема",
       "subjectPlaceholder": "О чём хочешь поговорить?",
       "successMessage": "Спасибо за обращение! Мы ответим в течение 24-48 часов.",
-      "title": "Напиши нам"
+      "title": "Напиши нам",
+      "errorMessage": "Не удалось отправить сообщение. Попробуй ещё раз или напиши нам на почту."
     },
     "hero": {
       "badge": "Контакты",
@@ -1486,7 +1487,6 @@
     "experienceIntermediate": "Средний уровень",
     "firstName": "Имя",
     "firstNamePlaceholder": "Введи имя",
-    "imageTooLarge": "Изображение слишком большое (макс. 5 МБ)",
     "imageUploadFailed": "Не удалось загрузить изображение",
     "imageUploadSuccess": "Изображение загружено",
     "interestPlaceholder": "напр. походы, фотография",

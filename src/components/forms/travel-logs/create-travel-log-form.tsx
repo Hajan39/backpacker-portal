@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { uploadPhotos } from "@/services/file-upload/upload-photos";
+import { uploadPhotos } from "@/services/photos-service";
 import { useAuth } from "../../../contexts/auth/auth-context";
 import { createTravelLog } from "../../../services/travel-logs/travel-logs-service";
 import type {
@@ -76,7 +76,7 @@ export function CreateTravelLogForm({
         user_id: currentUser.id,
         photos: [
           ...(formData.photos ?? []),
-          ...(await uploadPhotos(photoFiles, currentUser.id, t)),
+          ...(await uploadPhotos(photoFiles, currentUser.id)),
         ],
       });
 
@@ -84,9 +84,7 @@ export function CreateTravelLogForm({
     } catch (err) {
       console.error("Error creating travel log:", err);
       setError(
-        err instanceof Error
-          ? err.message
-          : t("travelLogs.errors.createFailed", "Failed to create travel log")
+        t("travelLogs.errors.createFailed", "Failed to create travel log")
       );
     } finally {
       setLoading(false);

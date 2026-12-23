@@ -10,6 +10,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
+import { PHOTO_TYPES } from "@/services/photos-service";
 
 type ImageSource = {
   type: "url" | "file";
@@ -104,7 +105,7 @@ export function ImageGalleryUpload({
   return (
     <div className={cn("space-y-3", className)}>
       <input
-        accept="image/*"
+        accept={PHOTO_TYPES}
         className="hidden"
         disabled={!canAddMore}
         multiple

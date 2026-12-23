@@ -260,7 +260,8 @@
       "subject": "Konu",
       "subjectPlaceholder": "Ne hakkında konuşmak istersin?",
       "successMessage": "Bize ulaştığın için teşekkürler! 24-48 saat içinde yanıt vereceğiz.",
-      "title": "Bize yaz"
+      "title": "Bize yaz",
+      "errorMessage": "Mesaj gönderilemedi. Tekrar dene veya bize e-posta yaz."
     },
     "hero": {
       "badge": "İletişim",
@@ -1482,7 +1483,6 @@
     "experienceIntermediate": "Orta düzey",
     "firstName": "Ad",
     "firstNamePlaceholder": "Adını gir",
-    "imageTooLarge": "Görsel çok büyük (en fazla 5MB)",
     "imageUploadFailed": "Görsel yüklenemedi",
     "imageUploadSuccess": "Görsel yüklendi",
     "interestPlaceholder": "örn. Doğa yürüyüşü, fotoğrafçılık",

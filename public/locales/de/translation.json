@@ -260,7 +260,8 @@
       "subject": "Betreff",
       "subjectPlaceholder": "Worum geht es?",
       "successMessage": "Danke für deine Nachricht! Wir antworten innerhalb von 24-48 Stunden.",
-      "title": "Schreib uns"
+      "title": "Schreib uns",
+      "errorMessage": "Die Nachricht konnte nicht gesendet werden. Versuche es erneut oder schreib uns eine E-Mail."
     },
     "hero": {
       "badge": "Kontakt",
@@ -1488,7 +1489,6 @@
     "experienceIntermediate": "Fortgeschritten",
     "firstName": "Vorname",
     "firstNamePlaceholder": "Vorname eingeben",
-    "imageTooLarge": "Das Bild ist zu groß (max. 5MB)",
     "imageUploadFailed": "Bild konnte nicht hochgeladen werden",
     "imageUploadSuccess": "Bild erfolgreich hochgeladen",
     "interestPlaceholder": "z. B. Wandern, Fotografie",
