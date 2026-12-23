@@ -12,6 +12,7 @@ import {
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/formatting";
+import { socialLink } from "@/utils/social-link";
 import { LoadingSpinner } from "../common/loading-spinner";
 
 type ProfileDisplayProps = {
@@ -243,7 +244,10 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
             {profile.profile_data?.social_media?.instagram && (
               <a
                 className="flex items-center text-pink-600 hover:text-pink-700"
-                href={`https://instagram.com/${profile.profile_data?.social_media?.instagram.replace("@", "")}`}
+                href={socialLink(
+                  "instagram",
+                  profile.profile_data.social_media.instagram
+                )}
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -255,13 +259,10 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
             {profile.profile_data?.social_media?.facebook && (
               <a
                 className="flex items-center text-primary-600 hover:text-primary-700"
-                href={
-                  profile.profile_data?.social_media?.facebook.startsWith(
-                    "http"
-                  )
-                    ? profile.profile_data?.social_media?.facebook
-                    : `https://facebook.com/${profile.profile_data?.social_media?.facebook}`
-                }
+                href={socialLink(
+                  "facebook",
+                  profile.profile_data.social_media.facebook
+                )}
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -273,13 +274,10 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
             {profile.profile_data?.social_media?.linkedin && (
               <a
                 className="flex items-center text-primary-700 hover:text-primary-800"
-                href={
-                  profile.profile_data?.social_media?.linkedin.startsWith(
-                    "http"
-                  )
-                    ? profile.profile_data?.social_media?.linkedin
-                    : `https://linkedin.com/in/${profile.profile_data?.social_media?.linkedin}`
-                }
+                href={socialLink(
+                  "linkedin",
+                  profile.profile_data.social_media.linkedin
+                )}
                 rel="noopener noreferrer"
                 target="_blank"
               >

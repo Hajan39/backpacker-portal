@@ -27,7 +27,7 @@ function serve(claimed: unknown[], brevoStatus = 201) {
     if (url.includes("claim_notifications")) {
       return Promise.resolve(Response.json(claimed));
     }
-    if (url.includes("api.brevo.com")) {
+    if (new URL(url).hostname === "api.brevo.com") {
       return Promise.resolve(new Response("{}", { status: brevoStatus }));
     }
     if (url.includes("/rest/v1/")) {

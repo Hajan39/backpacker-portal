@@ -26,6 +26,7 @@ import {
   referralProgress,
 } from "@/services/referrals/referrals-service";
 import type { UserProfile } from "@/types/user";
+import { socialLink } from "@/utils/social-link";
 import { ErrorMessage } from "../components/common/error-message";
 import { LoadingSpinner } from "../components/common/loading-spinner";
 import { PageLayout } from "../components/common/page-layout";
@@ -345,7 +346,10 @@ const UserPublicProfilePage: React.FC = () => {
                     {profile.profile_data.social_media.instagram && (
                       <a
                         className="flex items-center gap-2 text-pink-600 transition-colors hover:text-pink-700"
-                        href={`https://instagram.com/${profile.profile_data.social_media.instagram.replace("@", "")}`}
+                        href={socialLink(
+                          "instagram",
+                          profile.profile_data.social_media.instagram
+                        )}
                         rel="noreferrer"
                         target="_blank"
                       >
@@ -363,13 +367,10 @@ const UserPublicProfilePage: React.FC = () => {
                     {profile.profile_data.social_media.facebook && (
                       <a
                         className="flex items-center gap-2 text-blue-600 transition-colors hover:text-blue-700"
-                        href={
-                          profile.profile_data.social_media.facebook.startsWith(
-                            "http"
-                          )
-                            ? profile.profile_data.social_media.facebook
-                            : `https://facebook.com/${profile.profile_data.social_media.facebook}`
-                        }
+                        href={socialLink(
+                          "facebook",
+                          profile.profile_data.social_media.facebook
+                        )}
                         rel="noreferrer"
                         target="_blank"
                       >
@@ -381,13 +382,10 @@ const UserPublicProfilePage: React.FC = () => {
                     {profile.profile_data.social_media.linkedin && (
                       <a
                         className="flex items-center gap-2 text-blue-700 transition-colors hover:text-blue-800"
-                        href={
-                          profile.profile_data.social_media.linkedin.startsWith(
-                            "http"
-                          )
-                            ? profile.profile_data.social_media.linkedin
-                            : `https://linkedin.com/in/${profile.profile_data.social_media.linkedin}`
-                        }
+                        href={socialLink(
+                          "linkedin",
+                          profile.profile_data.social_media.linkedin
+                        )}
                         rel="noreferrer"
                         target="_blank"
                       >

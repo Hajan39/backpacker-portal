@@ -2,6 +2,7 @@ import { UserService } from "@services/user/user-service";
 import { useParams } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { UserProfile } from "@/types/user";
+import { socialLink } from "@/utils/social-link";
 import { LoadingSpinner } from "../components/common/loading-spinner";
 import { PageLayout } from "../components/common/page-layout";
 import { PublicProfileSEO } from "../components/seo/seo-wrapper";
@@ -112,7 +113,10 @@ const CommunityProfilePage: React.FC = () => {
                 {profile.profile_data?.social_media?.instagram && (
                   <a
                     className="hover:underline"
-                    href={`https://instagram.com/${profile.profile_data?.social_media?.instagram.replace("@", "")}`}
+                    href={socialLink(
+                      "instagram",
+                      profile.profile_data.social_media.instagram
+                    )}
                     rel="noreferrer"
                     target="_blank"
                   >
@@ -122,7 +126,10 @@ const CommunityProfilePage: React.FC = () => {
                 {profile.profile_data?.social_media?.facebook && (
                   <a
                     className="hover:underline"
-                    href={`https://${profile.profile_data?.social_media?.facebook}`}
+                    href={socialLink(
+                      "facebook",
+                      profile.profile_data.social_media.facebook
+                    )}
                     rel="noreferrer"
                     target="_blank"
                   >
@@ -132,7 +139,10 @@ const CommunityProfilePage: React.FC = () => {
                 {profile.profile_data?.social_media?.linkedin && (
                   <a
                     className="hover:underline"
-                    href={`https://${profile.profile_data?.social_media?.linkedin}`}
+                    href={socialLink(
+                      "linkedin",
+                      profile.profile_data.social_media.linkedin
+                    )}
                     rel="noreferrer"
                     target="_blank"
                   >

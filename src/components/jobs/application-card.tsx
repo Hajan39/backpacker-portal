@@ -7,6 +7,8 @@ import type {
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
 
+const HTTP_URL = /^https?:\/\//i;
+
 type ApplicationCardProps = {
   application: ApplicationWithDetails;
   showJob?: boolean;
@@ -107,7 +109,7 @@ export function ApplicationCard({
       )}
 
       {/* Resume Link */}
-      {application.resume_url && (
+      {application.resume_url && HTTP_URL.test(application.resume_url) && (
         <div className="mb-3">
           <a
             className="text-blue-600 text-sm hover:underline"

@@ -1,5 +1,5 @@
 import { Image as ImageIcon, Plus, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,10 +12,22 @@ import {
 import { cn } from "@/lib/utils";
 import { PHOTO_TYPES } from "@/services/photos-service";
 
+// Phones call every photo "image.jpg", so a preview belongs to the file itself.
+const previews = new WeakMap<File, string>();
+
+function previewOf(file: File): string {
+  const known = previews.get(file);
+  if (known) {
+    return known;
+  }
+  const url = URL.createObjectURL(file);
+  previews.set(file, url);
+  return url;
+}
+
 type ImageSource = {
   type: "url" | "file";
   url: string;
-  file?: File;
 };
 
 type ImageGalleryUploadProps = {
@@ -35,60 +47,26 @@ export function ImageGalleryUpload({
 }: ImageGalleryUploadProps) {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [previews, setPreviews] = useState<Map<string, string>>(new Map());
 
   // Combine existing images and new files
   const allImages: ImageSource[] = [
     ...images.map((url) => ({ type: "url" as const, url })),
-    ...files.map((file) => {
-      const url = previews.get(file.name) || URL.createObjectURL(file);
-      if (!previews.has(file.name)) {
-        setPreviews((prev) => new Map(prev).set(file.name, url));
-      }
-      return { type: "file" as const, url, file };
-    }),
+    ...files.map((file) => ({
+      type: "file" as const,
+      url: previewOf(file),
+    })),
   ];
 
   const handleAddImages = (newFiles: File[]) => {
     const remainingSlots = maxImages - allImages.length;
-    const filesToAdd = newFiles.slice(0, remainingSlots);
-
-    // Create preview URLs for new files
-    const newPreviews = new Map(previews);
-    filesToAdd.forEach((file) => {
-      if (!newPreviews.has(file.name)) {
-        newPreviews.set(file.name, URL.createObjectURL(file));
-      }
-    });
-    setPreviews(newPreviews);
-
-    onChange(images, [...files, ...filesToAdd]);
+    onChange(images, [...files, ...newFiles.slice(0, remainingSlots)]);
   };
 
   const handleRemove = (index: number) => {
-    if (index < images.length) {
-      // Remove from existing images
-      const newImages = images.filter((_, i) => i !== index);
-      onChange(newImages, files);
-    } else {
-      // Remove from new files
-      const fileIndex = index - images.length;
-      const fileToRemove = files[fileIndex];
-
-      // Revoke object URL to free memory
-      const previewUrl = previews.get(fileToRemove.name);
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        setPreviews((prev) => {
-          const newMap = new Map(prev);
-          newMap.delete(fileToRemove.name);
-          return newMap;
-        });
-      }
-
-      const newFiles = files.filter((_, i) => i !== fileIndex);
-      onChange(images, newFiles);
-    }
+    onChange(
+      images.filter((_, i) => i !== index),
+      files.filter((_, i) => i !== index - images.length)
+    );
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -123,7 +101,7 @@ export function ImageGalleryUpload({
                   className="basis-auto pl-2 md:pl-4"
                   key={`${image.type}-${image.url}-${index}`}
                 >
-                  <div className="group relative">
+                  <div className="relative">
                     <div className="relative h-32 w-32 overflow-hidden rounded-lg border-2 border-border bg-muted">
                       <img
                         alt={t("ui.image.preview", "Preview {{number}}", {
@@ -135,13 +113,14 @@ export function ImageGalleryUpload({
                         width={128}
                       />
                       <Button
-                        className="absolute top-1 right-1 h-6 w-6 p-0 opacity-0 shadow-sm transition-opacity group-hover:opacity-100"
+                        aria-label={`${t("common.remove", "Remove")} ${index + 1}`}
+                        className="absolute top-1 right-1 h-8 w-8 p-0 shadow-sm"
                         onClick={() => handleRemove(index)}
                         size="sm"
                         type="button"
                         variant="destructive"
                       >
-                        <X className="h-3 w-3" />
+                        <X className="h-4 w-4" />
                       </Button>
                     </div>
                   </div>
