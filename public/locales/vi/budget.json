@@ -1,0 +1,65 @@
+{
+  "title": "Máy tính ngân sách",
+  "subtitle": "Bạn có thể kiếm, chi và giữ lại bao nhiêu khi làm việc ở nước ngoài.",
+  "disclaimer": "Đây là ước tính, không phải tư vấn thuế hay tài chính. Quy định về lương, thuế và thị thực có thể thay đổi: hãy xem trang chính thức.",
+  "source": "Nguồn:",
+  "checked": "Đã kiểm tra ngày {{date}}.",
+  "invalid": "Nhập một số từ 0 đến {{max}}.",
+  "weekly": "Chi phí mỗi tuần",
+  "oneOff": "Chi phí một lần",
+  "noAverages": "Hãy nhập số liệu của riêng bạn. Chúng tôi không điền sẵn chi phí sinh hoạt trung bình.",
+  "fields": {
+    "country": "Quốc gia",
+    "weeks": "Số tuần làm việc",
+    "hours": "Số giờ mỗi tuần",
+    "wage": "Lương theo giờ ({{currency}})",
+    "accommodation": "Chỗ ở ({{currency}})",
+    "food": "Ăn uống ({{currency}})",
+    "transport": "Đi lại ({{currency}})",
+    "other": "Khoản khác ({{currency}})",
+    "visa": "Phí thị thực ({{currency}})",
+    "flight": "Vé máy bay ({{currency}})",
+    "insurance": "Bảo hiểm ({{currency}})"
+  },
+  "region": {
+    "CA": "Tỉnh bang hoặc lãnh thổ",
+    "JP": "Tỉnh",
+    "GB": "Độ tuổi của bạn",
+    "choose": "Chọn…"
+  },
+  "wage": {
+    "from": "Lương tối thiểu chính thức: {{amount}}, từ ngày {{date}}.",
+    "inForce": "Lương tối thiểu chung chính thức: {{amount}}, có hiệu lực tại thời điểm kiểm tra.",
+    "casual": "Lao động thời vụ (casual) hưởng mức tối thiểu toàn quốc nhận ít nhất {{amount}}. Nhiều ngành quy định cao hơn.",
+    "announced": "Đã công bố từ {{date}}: {{amount}}.",
+    "younger": "Người lao động trẻ hơn áp dụng mức thấp hơn.",
+    "choose": {
+      "CA": "Chọn tỉnh bang hoặc lãnh thổ để điền lương tối thiểu, hoặc tự nhập mức lương.",
+      "JP": "Chọn Tokyo hoặc Okinawa để điền lương tối thiểu, hoặc tự nhập mức lương. Mỗi tỉnh có mức riêng."
+    }
+  },
+  "visa": {
+    "AU": "Thị thực Work and Holiday (subclass 462): lệ phí nộp đơn {{fee}}. Có thể phát sinh chi phí khác như khám sức khỏe.",
+    "NZ": "Czech Working Holiday Visa: lệ phí từ {{fee}}, cộng khoản thu du khách {{levy}} mà nhiều người phải trả. Quốc tịch khác có mức phí riêng.",
+    "CA": "Phí IEC {{fee}} cộng phí giấy phép lao động mở {{permit}}. Nếu cần lấy sinh trắc học, trả thêm {{biometrics}}.",
+    "GB": "Youth Mobility Scheme: lệ phí {{fee}} cộng phụ phí y tế thường là {{surcharge}} mỗi năm, ở đây tính cho {{years}} năm. Chỉ dành cho quốc tịch trong danh sách.",
+    "IE": "Chúng tôi không điền phí cho Ireland. Công dân EU không cần thị thực; người khác hãy hỏi đại sứ quán Ireland phụ trách quốc tịch của mình.",
+    "JP": "Đại sứ quán tại Praha không thu phí thị thực của công dân Séc. Quốc tịch khác hãy hỏi đại sứ quán của mình."
+  },
+  "result": {
+    "title": "Kết quả",
+    "gross": "Lương trước thuế",
+    "tax": "Thuế thu nhập ước tính",
+    "living": "Chi phí sinh hoạt",
+    "oneOff": "Chi phí một lần",
+    "left": "Số tiền còn lại",
+    "leftBeforeTax": "Số tiền còn lại, trước thuế"
+  },
+  "tax": {
+    "AU": "Ước tính: chủ lao động đã đăng ký cho working holiday maker khấu trừ {{rate}} trên tối đa {{threshold}} bạn kiếm từ họ trong một năm thuế, nếu bạn có mã số thuế. Chủ chưa đăng ký khấu trừ {{other}}.",
+    "JP": "Ước tính: người không cư trú bị khấu trừ {{rate}}; thường là khi bạn ở dưới một năm.",
+    "beforeTax": "Trước thuế: trường hợp này chúng tôi không ước tính thuế thu nhập. Tiền thực nhận sẽ thấp hơn."
+  },
+  "toChecklist": "Danh sách việc cần làm trước khi đi",
+  "toGuide": "Cẩm nang: {{country}}"
+}

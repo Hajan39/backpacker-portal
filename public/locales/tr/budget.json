@@ -1,0 +1,65 @@
+{
+  "title": "Bütçe hesaplayıcı",
+  "subtitle": "Yurt dışında çalışırken ne kazanabileceğinizi, harcayacağınızı ve size ne kalacağını hesaplayın.",
+  "disclaimer": "Bu bir tahmindir, vergi veya mali danışmanlık değildir. Ücret, vergi ve vize kuralları değişir: resmî sayfalara bakın.",
+  "source": "Kaynak:",
+  "checked": "{{date}} tarihinde kontrol edildi.",
+  "invalid": "0 ile {{max}} arasında bir sayı girin.",
+  "weekly": "Haftalık giderler",
+  "oneOff": "Tek seferlik giderler",
+  "noAverages": "Kendi rakamlarınızı girin. Ortalama yaşam maliyeti eklemiyoruz.",
+  "fields": {
+    "country": "Ülke",
+    "weeks": "Çalışma haftası",
+    "hours": "Haftalık saat",
+    "wage": "Saatlik ücret ({{currency}})",
+    "accommodation": "Konaklama ({{currency}})",
+    "food": "Yemek ({{currency}})",
+    "transport": "Ulaşım ({{currency}})",
+    "other": "Diğer ({{currency}})",
+    "visa": "Vize ücretleri ({{currency}})",
+    "flight": "Uçak bileti ({{currency}})",
+    "insurance": "Sigorta ({{currency}})"
+  },
+  "region": {
+    "CA": "Eyalet veya bölge",
+    "JP": "İl (prefektörlük)",
+    "GB": "Yaşınız",
+    "choose": "Seçin…"
+  },
+  "wage": {
+    "from": "Resmî asgari ücret: {{amount}}, {{date}} tarihinden itibaren.",
+    "inForce": "Resmî genel asgari ücret: {{amount}}, kontrol sırasında geçerliydi.",
+    "casual": "Ulusal asgari ücretteki «casual» çalışanlar en az {{amount}} alır. Birçok sektörde oran daha yüksektir.",
+    "announced": "{{date}} itibarıyla duyurulan: {{amount}}.",
+    "younger": "Daha genç çalışanlar için daha düşük oranlar geçerlidir.",
+    "choose": {
+      "CA": "Asgari ücreti doldurmak için bir eyalet veya bölge seçin ya da ücretinizi yazın.",
+      "JP": "Asgari ücreti doldurmak için Tokyo veya Okinawa seçin ya da ücretinizi yazın. Her prefektörlük kendi ücretini belirler."
+    }
+  },
+  "visa": {
+    "AU": "Work and Holiday vizesi (alt sınıf 462): başvuru ücreti {{fee}}. Sağlık kontrolü gibi başka giderler de olabilir.",
+    "NZ": "Czech Working Holiday Visa: ücret {{fee}} tutarından başlar, birçok başvuru sahibi ayrıca {{levy}} ziyaretçi harcı öder. Diğer uyrukların kendi ücretleri vardır.",
+    "CA": "IEC ücreti {{fee}} artı açık çalışma izni ücreti {{permit}}. Gerekirse biyometri için {{biometrics}} daha ödenir.",
+    "GB": "Youth Mobility Scheme: ücret {{fee}} artı genellikle yıllık {{surcharge}} sağlık ek ücreti; burada {{years}} yıl hesaplandı. Yalnızca listedeki uyruklar içindir.",
+    "IE": "İrlanda için ücret doldurmuyoruz. AB vatandaşlarının vizeye ihtiyacı yoktur; diğerleri uyrukları için yetkili İrlanda büyükelçiliğine bakmalıdır.",
+    "JP": "Prag’daki büyükelçilik Çek vatandaşlarından vize ücreti almıyor. Diğer uyruklar kendi büyükelçiliklerine danışmalıdır."
+  },
+  "result": {
+    "title": "Sonuç",
+    "gross": "Vergi öncesi ücret",
+    "tax": "Tahmini gelir vergisi",
+    "living": "Yaşam giderleri",
+    "oneOff": "Tek seferlik giderler",
+    "left": "Kalan tutar",
+    "leftBeforeTax": "Kalan tutar (vergi öncesi)"
+  },
+  "tax": {
+    "AU": "Tahmin: working holiday maker için kayıtlı bir işveren, vergi numaranız varsa, bir vergi yılında ondan kazandığınız {{threshold}} tutarına kadar {{rate}} keser. Kayıtsız bir işveren {{other}} keser.",
+    "JP": "Tahmin: yerleşik olmayanlardan {{rate}} kesilir; bir yıldan kısa kalıyorsanız genellikle yerleşik sayılmazsınız.",
+    "beforeTax": "Vergi öncesi: bu durum için gelir vergisi tahmini yapmıyoruz. Elinize geçen daha az olacaktır."
+  },
+  "toChecklist": "Yola çıkmadan önce kontrol listesi",
+  "toGuide": "Rehber: {{country}}"
+}

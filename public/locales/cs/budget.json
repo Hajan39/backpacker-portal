@@ -1,0 +1,65 @@
+{
+  "title": "Kalkulačka rozpočtu",
+  "subtitle": "Kolik si můžete při práci v zahraničí vydělat, utratit a ušetřit.",
+  "disclaimer": "Jde o odhad, ne o daňové ani finanční poradenství. Pravidla pro mzdy, daně a víza se mění: ověřte si je na oficiálních stránkách.",
+  "source": "Zdroj:",
+  "checked": "Ověřeno {{date}}.",
+  "invalid": "Zadejte číslo od 0 do {{max}}.",
+  "weekly": "Týdenní náklady",
+  "oneOff": "Jednorázové náklady",
+  "noAverages": "Zadejte vlastní částky. Průměrné životní náklady nedoplňujeme.",
+  "fields": {
+    "country": "Země",
+    "weeks": "Počet týdnů práce",
+    "hours": "Hodin týdně",
+    "wage": "Hodinová mzda ({{currency}})",
+    "accommodation": "Ubytování ({{currency}})",
+    "food": "Jídlo ({{currency}})",
+    "transport": "Doprava ({{currency}})",
+    "other": "Ostatní ({{currency}})",
+    "visa": "Vízové poplatky ({{currency}})",
+    "flight": "Letenka ({{currency}})",
+    "insurance": "Pojištění ({{currency}})"
+  },
+  "region": {
+    "CA": "Provincie nebo teritorium",
+    "JP": "Prefektura",
+    "GB": "Váš věk",
+    "choose": "Vyberte…"
+  },
+  "wage": {
+    "from": "Oficiální minimální mzda: {{amount}}, platí od {{date}}.",
+    "inForce": "Oficiální obecná minimální mzda: {{amount}}, platná v době ověření.",
+    "casual": "Příležitostní zaměstnanci (casual) na celostátním minimu dostávají alespoň {{amount}}. Řada oborových sazeb je vyšší.",
+    "announced": "Ohlášeno od {{date}}: {{amount}}.",
+    "younger": "Pro mladší pracovníky platí nižší sazby.",
+    "choose": {
+      "CA": "Vyberte provincii nebo teritorium a minimální mzda se doplní, nebo napište svou mzdu.",
+      "JP": "Vyberte Tokio nebo Okinawu a minimální mzda se doplní, nebo napište svou mzdu. Každá prefektura má vlastní."
+    }
+  },
+  "visa": {
+    "AU": "Vízum Work and Holiday (subclass 462): poplatek za žádost {{fee}}. Další výdaje, například zdravotní prohlídky, mohou být navíc.",
+    "NZ": "Czech Working Holiday Visa: poplatek od {{fee}} a k tomu návštěvnický odvod {{levy}}, který platí řada žadatelů. Pro jiná občanství platí jiné poplatky.",
+    "CA": "Poplatek IEC {{fee}} a poplatek za otevřené pracovní povolení {{permit}}. Biometrie, je-li vyžadována, stojí dalších {{biometrics}}.",
+    "GB": "Youth Mobility Scheme: poplatek {{fee}} a zdravotní příplatek obvykle {{surcharge}} ročně, zde počítaný na {{years}} roky. Jen pro vyjmenovaná občanství.",
+    "IE": "Pro Irsko poplatek nedoplňujeme. Občané EU vízum nepotřebují; ostatní ať se podívají na stránky irského velvyslanectví pro své občanství.",
+    "JP": "Velvyslanectví v Praze po českých občanech vízový poplatek nevybírá. Ostatní ať se zeptají na svém velvyslanectví."
+  },
+  "result": {
+    "title": "Výsledek",
+    "gross": "Mzda před zdaněním",
+    "tax": "Odhad daně z příjmu",
+    "living": "Životní náklady",
+    "oneOff": "Jednorázové náklady",
+    "left": "Zbude vám",
+    "leftBeforeTax": "Zbude vám před zdaněním"
+  },
+  "tax": {
+    "AU": "Odhad: zaměstnavatel registrovaný pro working holiday makers srazí {{rate}} z částky do {{threshold}}, kterou od něj dostanete za daňový rok, pokud máte daňové číslo. Neregistrovaný zaměstnavatel srazí {{other}}.",
+    "JP": "Odhad: nerezidentům se sráží {{rate}}; nerezidentem obvykle jste, pokud pobyt trvá méně než rok.",
+    "beforeTax": "Před zdaněním: daň z příjmu pro tento případ neodhadujeme. Čistý příjem bude nižší."
+  },
+  "toChecklist": "Seznam před odjezdem",
+  "toGuide": "Průvodce: {{country}}"
+}

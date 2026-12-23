@@ -1,0 +1,65 @@
+{
+  "title": "Budget calculator",
+  "subtitle": "What you could earn, spend and keep while working abroad.",
+  "disclaimer": "An estimate, not tax or financial advice. Pay, tax and visa rules change: check the official pages.",
+  "source": "Source:",
+  "checked": "Checked on {{date}}.",
+  "invalid": "Enter a number from 0 to {{max}}.",
+  "weekly": "Costs per week",
+  "oneOff": "One-off costs",
+  "noAverages": "Enter your own figures. We do not fill in average living costs.",
+  "fields": {
+    "country": "Country",
+    "weeks": "Weeks of work",
+    "hours": "Hours a week",
+    "wage": "Hourly wage ({{currency}})",
+    "accommodation": "Accommodation ({{currency}})",
+    "food": "Food ({{currency}})",
+    "transport": "Transport ({{currency}})",
+    "other": "Other ({{currency}})",
+    "visa": "Visa fees ({{currency}})",
+    "flight": "Flight ({{currency}})",
+    "insurance": "Insurance ({{currency}})"
+  },
+  "region": {
+    "CA": "Province or territory",
+    "JP": "Prefecture",
+    "GB": "Your age",
+    "choose": "Choose…"
+  },
+  "wage": {
+    "from": "Official minimum wage: {{amount}}, from {{date}}.",
+    "inForce": "Official general minimum wage: {{amount}}, in force when checked.",
+    "casual": "Casual employees on the national minimum get at least {{amount}}. Many awards set higher rates.",
+    "announced": "Announced from {{date}}: {{amount}}.",
+    "younger": "Lower rates apply to younger workers.",
+    "choose": {
+      "CA": "Choose a province or territory to fill in its minimum wage, or type your wage.",
+      "JP": "Choose Tokyo or Okinawa to fill in the minimum wage, or type your wage. Every prefecture sets its own."
+    }
+  },
+  "visa": {
+    "AU": "Work and Holiday visa (subclass 462): application charge {{fee}}. Other costs, such as health checks, may be extra.",
+    "NZ": "Czech Working Holiday Visa: fee from {{fee}}, plus a visitor levy of {{levy}} that many applicants pay. Other nationalities have their own fees.",
+    "CA": "IEC fee {{fee}} plus open work permit fee {{permit}}. Biometrics, if required, cost {{biometrics}} more.",
+    "GB": "Youth Mobility Scheme: fee {{fee}} plus a health surcharge of usually {{surcharge}} a year, counted here for {{years}} years. Open to listed nationalities only.",
+    "IE": "We do not fill in a fee for Ireland. EU citizens need no visa; others should check the Irish embassy for their nationality.",
+    "JP": "The embassy in Prague charges Czech citizens no visa fee. Other nationalities should check with their embassy."
+  },
+  "result": {
+    "title": "Result",
+    "gross": "Pay before tax",
+    "tax": "Estimated income tax",
+    "living": "Living costs",
+    "oneOff": "One-off costs",
+    "left": "What is left",
+    "leftBeforeTax": "What is left, before tax"
+  },
+  "tax": {
+    "AU": "Estimate: an employer registered for working holiday makers withholds {{rate}} of up to {{threshold}} you earn from them in an income year, if you have a tax file number. An unregistered employer withholds {{other}}.",
+    "JP": "Estimate: {{rate}} is withheld from non-residents, which you generally are if you stay less than a year.",
+    "beforeTax": "Before tax: we do not estimate income tax for this case. Your take-home pay will be lower."
+  },
+  "toChecklist": "Checklist before you go",
+  "toGuide": "Guide: {{country}}"
+}

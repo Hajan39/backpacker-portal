@@ -1,0 +1,65 @@
+{
+  "title": "Budgetcalculator",
+  "subtitle": "Wat je kunt verdienen, uitgeven en overhouden als je in het buitenland werkt.",
+  "disclaimer": "Een schatting, geen belasting- of financieel advies. Regels voor loon, belasting en visa veranderen: kijk op de officiële pagina’s.",
+  "source": "Bron:",
+  "checked": "Gecontroleerd op {{date}}.",
+  "invalid": "Vul een getal van 0 tot {{max}} in.",
+  "weekly": "Kosten per week",
+  "oneOff": "Eenmalige kosten",
+  "noAverages": "Vul je eigen bedragen in. We vullen geen gemiddelde kosten van levensonderhoud in.",
+  "fields": {
+    "country": "Land",
+    "weeks": "Weken werk",
+    "hours": "Uren per week",
+    "wage": "Uurloon ({{currency}})",
+    "accommodation": "Huisvesting ({{currency}})",
+    "food": "Eten ({{currency}})",
+    "transport": "Vervoer ({{currency}})",
+    "other": "Overig ({{currency}})",
+    "visa": "Visumkosten ({{currency}})",
+    "flight": "Vlucht ({{currency}})",
+    "insurance": "Verzekering ({{currency}})"
+  },
+  "region": {
+    "CA": "Provincie of territorium",
+    "JP": "Prefectuur",
+    "GB": "Je leeftijd",
+    "choose": "Kies…"
+  },
+  "wage": {
+    "from": "Officieel minimumloon: {{amount}}, vanaf {{date}}.",
+    "inForce": "Officieel algemeen minimumloon: {{amount}}, geldig bij controle.",
+    "casual": "Casual werknemers op het nationale minimum krijgen ten minste {{amount}}. Veel cao’s liggen hoger.",
+    "announced": "Aangekondigd vanaf {{date}}: {{amount}}.",
+    "younger": "Voor jongere werknemers gelden lagere tarieven.",
+    "choose": {
+      "CA": "Kies een provincie of territorium om het minimumloon in te vullen, of typ je loon.",
+      "JP": "Kies Tokio of Okinawa om het minimumloon in te vullen, of typ je loon. Elke prefectuur stelt een eigen bedrag vast."
+    }
+  },
+  "visa": {
+    "AU": "Work and Holiday-visum (subklasse 462): aanvraagkosten {{fee}}. Andere kosten, zoals medische keuringen, kunnen erbij komen.",
+    "NZ": "Czech Working Holiday Visa: kosten vanaf {{fee}}, plus een bezoekersheffing van {{levy}} die veel aanvragers betalen. Andere nationaliteiten hebben eigen tarieven.",
+    "CA": "IEC-kosten {{fee}} plus kosten voor de open werkvergunning {{permit}}. Biometrie, indien vereist, kost {{biometrics}} extra.",
+    "GB": "Youth Mobility Scheme: kosten {{fee}} plus een zorgtoeslag van meestal {{surcharge}} per jaar, hier gerekend voor {{years}} jaar. Alleen voor vermelde nationaliteiten.",
+    "IE": "Voor Ierland vullen we geen bedrag in. EU-burgers hebben geen visum nodig; anderen kijken bij de Ierse ambassade voor hun nationaliteit.",
+    "JP": "De ambassade in Praag rekent Tsjechische burgers geen visumkosten. Andere nationaliteiten vragen het bij hun ambassade na."
+  },
+  "result": {
+    "title": "Resultaat",
+    "gross": "Loon vóór belasting",
+    "tax": "Geschatte inkomstenbelasting",
+    "living": "Kosten van levensonderhoud",
+    "oneOff": "Eenmalige kosten",
+    "left": "Wat overblijft",
+    "leftBeforeTax": "Wat overblijft, vóór belasting"
+  },
+  "tax": {
+    "AU": "Schatting: een voor working holiday makers geregistreerde werkgever houdt {{rate}} in op maximaal {{threshold}} dat je bij die werkgever in een belastingjaar verdient, als je een fiscaal nummer hebt. Een niet-geregistreerde werkgever houdt {{other}} in.",
+    "JP": "Schatting: bij niet-inwoners wordt {{rate}} ingehouden; meestal ben je dat als je korter dan een jaar blijft.",
+    "beforeTax": "Vóór belasting: voor dit geval schatten we geen inkomstenbelasting. Netto houd je minder over."
+  },
+  "toChecklist": "Checklist voor vertrek",
+  "toGuide": "Gids: {{country}}"
+}

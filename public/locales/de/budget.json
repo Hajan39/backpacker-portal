@@ -1,0 +1,65 @@
+{
+  "title": "Budgetrechner",
+  "subtitle": "Was du beim Arbeiten im Ausland verdienen, ausgeben und behalten könntest.",
+  "disclaimer": "Eine Schätzung, keine Steuer- oder Finanzberatung. Regeln zu Lohn, Steuern und Visa ändern sich: Prüfe die offiziellen Seiten.",
+  "source": "Quelle:",
+  "checked": "Geprüft am {{date}}.",
+  "invalid": "Gib eine Zahl von 0 bis {{max}} ein.",
+  "weekly": "Kosten pro Woche",
+  "oneOff": "Einmalige Kosten",
+  "noAverages": "Trage deine eigenen Beträge ein. Durchschnittliche Lebenshaltungskosten füllen wir nicht vor.",
+  "fields": {
+    "country": "Land",
+    "weeks": "Arbeitswochen",
+    "hours": "Stunden pro Woche",
+    "wage": "Stundenlohn ({{currency}})",
+    "accommodation": "Unterkunft ({{currency}})",
+    "food": "Essen ({{currency}})",
+    "transport": "Fahrtkosten ({{currency}})",
+    "other": "Sonstiges ({{currency}})",
+    "visa": "Visagebühren ({{currency}})",
+    "flight": "Flug ({{currency}})",
+    "insurance": "Versicherung ({{currency}})"
+  },
+  "region": {
+    "CA": "Provinz oder Territorium",
+    "JP": "Präfektur",
+    "GB": "Dein Alter",
+    "choose": "Auswählen…"
+  },
+  "wage": {
+    "from": "Offizieller Mindestlohn: {{amount}}, gültig ab {{date}}.",
+    "inForce": "Offizieller allgemeiner Mindestlohn: {{amount}}, gültig zum Zeitpunkt der Prüfung.",
+    "casual": "Casual-Beschäftigte mit nationalem Mindestlohn erhalten mindestens {{amount}}. Viele Tarife liegen höher.",
+    "announced": "Angekündigt ab {{date}}: {{amount}}.",
+    "younger": "Für Jüngere gelten niedrigere Sätze.",
+    "choose": {
+      "CA": "Wähle eine Provinz oder ein Territorium, um den Mindestlohn einzutragen, oder gib deinen Lohn ein.",
+      "JP": "Wähle Tokio oder Okinawa, um den Mindestlohn einzutragen, oder gib deinen Lohn ein. Jede Präfektur legt ihren eigenen fest."
+    }
+  },
+  "visa": {
+    "AU": "Work-and-Holiday-Visum (Subclass 462): Antragsgebühr {{fee}}. Weitere Kosten, etwa für Gesundheitsuntersuchungen, können hinzukommen.",
+    "NZ": "Czech Working Holiday Visa: Gebühr ab {{fee}} plus eine Besucherabgabe von {{levy}}, die viele zahlen. Für andere Staatsangehörigkeiten gelten eigene Gebühren.",
+    "CA": "IEC-Gebühr {{fee}} plus Gebühr für die offene Arbeitserlaubnis {{permit}}. Biometrie, falls verlangt, kostet zusätzlich {{biometrics}}.",
+    "GB": "Youth Mobility Scheme: Gebühr {{fee}} plus Gesundheitszuschlag von in der Regel {{surcharge}} pro Jahr, hier für {{years}} Jahre gerechnet. Nur für gelistete Staatsangehörigkeiten.",
+    "IE": "Für Irland tragen wir keine Gebühr ein. EU-Bürger brauchen kein Visum; andere fragen bei der für sie zuständigen irischen Botschaft nach.",
+    "JP": "Die Botschaft in Prag erhebt von tschechischen Staatsangehörigen keine Visagebühr. Andere fragen bei ihrer Botschaft nach."
+  },
+  "result": {
+    "title": "Ergebnis",
+    "gross": "Lohn vor Steuern",
+    "tax": "Geschätzte Einkommensteuer",
+    "living": "Lebenshaltungskosten",
+    "oneOff": "Einmalige Kosten",
+    "left": "Was übrig bleibt",
+    "leftBeforeTax": "Was übrig bleibt, vor Steuern"
+  },
+  "tax": {
+    "AU": "Schätzung: Ein für Working Holiday Maker registrierter Arbeitgeber behält {{rate}} von bis zu {{threshold}} ein, die du bei ihm in einem Steuerjahr verdienst, sofern du eine Steuernummer hast. Ein nicht registrierter Arbeitgeber behält {{other}} ein.",
+    "JP": "Schätzung: Von Nichtansässigen werden {{rate}} einbehalten; nichtansässig bist du in der Regel bei einem Aufenthalt unter einem Jahr.",
+    "beforeTax": "Vor Steuern: Für diesen Fall schätzen wir keine Einkommensteuer. Netto bleibt weniger."
+  },
+  "toChecklist": "Checkliste vor der Abreise",
+  "toGuide": "Ratgeber: {{country}}"
+}

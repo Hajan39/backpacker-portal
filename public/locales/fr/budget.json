@@ -1,0 +1,65 @@
+{
+  "title": "Calculateur de budget",
+  "subtitle": "Ce que vous pourriez gagner, dépenser et garder en travaillant à l’étranger.",
+  "disclaimer": "Il s’agit d’une estimation, pas d’un conseil fiscal ou financier. Les règles de salaire, d’impôt et de visa changent : consultez les pages officielles.",
+  "source": "Source :",
+  "checked": "Vérifié le {{date}}.",
+  "invalid": "Saisissez un nombre de 0 à {{max}}.",
+  "weekly": "Dépenses par semaine",
+  "oneOff": "Dépenses ponctuelles",
+  "noAverages": "Saisissez vos propres montants. Nous ne préremplissons pas de coût de la vie moyen.",
+  "fields": {
+    "country": "Pays",
+    "weeks": "Semaines de travail",
+    "hours": "Heures par semaine",
+    "wage": "Salaire horaire ({{currency}})",
+    "accommodation": "Logement ({{currency}})",
+    "food": "Nourriture ({{currency}})",
+    "transport": "Transport ({{currency}})",
+    "other": "Autres ({{currency}})",
+    "visa": "Frais de visa ({{currency}})",
+    "flight": "Vol ({{currency}})",
+    "insurance": "Assurance ({{currency}})"
+  },
+  "region": {
+    "CA": "Province ou territoire",
+    "JP": "Préfecture",
+    "GB": "Votre âge",
+    "choose": "Choisir…"
+  },
+  "wage": {
+    "from": "Salaire minimum officiel : {{amount}}, à partir du {{date}}.",
+    "inForce": "Salaire minimum général officiel : {{amount}}, en vigueur lors de la vérification.",
+    "casual": "Les salariés « casual » au minimum national touchent au moins {{amount}}. De nombreuses conventions prévoient davantage.",
+    "announced": "Annoncé à partir de {{date}} : {{amount}}.",
+    "younger": "Des taux plus bas s’appliquent aux plus jeunes.",
+    "choose": {
+      "CA": "Choisissez une province ou un territoire pour remplir son salaire minimum, ou saisissez votre salaire.",
+      "JP": "Choisissez Tokyo ou Okinawa pour remplir le salaire minimum, ou saisissez votre salaire. Chaque préfecture fixe le sien."
+    }
+  },
+  "visa": {
+    "AU": "Visa Work and Holiday (sous-classe 462) : frais de demande {{fee}}. D’autres frais, comme des examens médicaux, peuvent s’ajouter.",
+    "NZ": "Czech Working Holiday Visa : frais à partir de {{fee}}, plus une taxe visiteur de {{levy}} que beaucoup doivent payer. Les autres nationalités ont leurs propres tarifs.",
+    "CA": "Frais EIC {{fee}} plus frais de permis de travail ouvert {{permit}}. La biométrie, si elle est exigée, coûte {{biometrics}} de plus.",
+    "GB": "Youth Mobility Scheme : frais {{fee}} plus une surtaxe santé généralement de {{surcharge}} par an, comptée ici pour {{years}} ans. Réservé aux nationalités listées.",
+    "IE": "Nous ne préremplissons pas de frais pour l’Irlande. Les citoyens de l’UE n’ont pas besoin de visa ; les autres consultent l’ambassade d’Irlande compétente.",
+    "JP": "L’ambassade à Prague ne fait pas payer de frais de visa aux citoyens tchèques. Les autres nationalités consultent leur ambassade."
+  },
+  "result": {
+    "title": "Résultat",
+    "gross": "Salaire avant impôt",
+    "tax": "Impôt sur le revenu estimé",
+    "living": "Coût de la vie",
+    "oneOff": "Dépenses ponctuelles",
+    "left": "Ce qu’il vous reste",
+    "leftBeforeTax": "Ce qu’il vous reste, avant impôt"
+  },
+  "tax": {
+    "AU": "Estimation : un employeur enregistré pour les working holiday makers retient {{rate}} jusqu’à {{threshold}} gagnés chez lui sur une année fiscale, si vous avez un numéro fiscal. Un employeur non enregistré retient {{other}}.",
+    "JP": "Estimation : {{rate}} sont retenus aux non-résidents ; vous l’êtes en général si votre séjour dure moins d’un an.",
+    "beforeTax": "Avant impôt : nous n’estimons pas l’impôt dans ce cas. Votre salaire net sera plus bas."
+  },
+  "toChecklist": "Liste avant le départ",
+  "toGuide": "Guide : {{country}}"
+}

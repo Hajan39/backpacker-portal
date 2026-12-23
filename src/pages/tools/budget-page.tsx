@@ -1,0 +1,346 @@
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
+import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { PageLayout } from "@/components/common/page-layout";
+import { SEOHead } from "@/components/seo/seo-head";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { isFeatureEnabled } from "@/settings/features";
+import {
+  type Amount,
+  type BudgetSearch,
+  COST_FIELDS,
+  calculate,
+  currencyOf,
+  DEFAULTS,
+  fieldValues,
+  limitOf,
+  minimumWage,
+  type NumberKey,
+  ONE_OFF_FIELDS,
+  regionsOf,
+  selectedRegion,
+  VISA_SOURCES,
+} from "./budget";
+import {
+  AU,
+  CA,
+  COUNTRIES,
+  COUNTRY_CODES,
+  type CountryCode,
+  GB,
+  NZ,
+} from "./facts";
+import { countryName, formatDay, formatMoney, formatPercent } from "./format";
+import { Sources } from "./sources";
+
+const SELECT =
+  "h-11 w-full rounded-md border border-input bg-white px-3 text-base";
+
+const parse = (text: string, max: number): Amount => {
+  const value = Number(text.trim().replace(",", "."));
+  return text.trim() !== "" && value >= 0 && value <= max ? value : "";
+};
+
+const NumberField: React.FC<{
+  name: NumberKey;
+  label: string;
+  value: Amount;
+  onChange: (value: Amount) => void;
+  error: string;
+  children?: React.ReactNode;
+}> = ({ name, label, value, onChange, error, children }) => {
+  const id = useId();
+  const max = limitOf(name);
+  // Local text, so that "12." survives typing; the key resets it from outside.
+  const [text, setText] = useState(String(value));
+  const invalid = text.trim() !== "" && parse(text, max) === "";
+  return (
+    <div className="min-w-0">
+      <label className="mb-1 block font-medium text-sm" htmlFor={id}>
+        {label}
+      </label>
+      <Input
+        aria-describedby={`${id}-note`}
+        aria-invalid={invalid}
+        className="h-11"
+        id={id}
+        inputMode="decimal"
+        onChange={(e) => {
+          setText(e.target.value);
+          onChange(parse(e.target.value, max));
+        }}
+        value={text}
+      />
+      <div className="mt-1 space-y-1 text-slate-600 text-xs" id={`${id}-note`}>
+        {invalid && <p className="text-red-700">{error}</p>}
+        {children}
+      </div>
+    </div>
+  );
+};
+
+const BudgetPage: React.FC = () => {
+  const { t, i18n } = useTranslation("budget");
+  const locale = i18n.resolvedLanguage;
+  const search: BudgetSearch = useSearch({ from: "/tools/budget" });
+  const navigate = useNavigate({ from: "/tools/budget" });
+  const country = search.country ?? DEFAULTS.country;
+  const currency = currencyOf(country);
+  const today = new Date().toISOString().slice(0, 10);
+  const values = fieldValues(search, today);
+  const wage = minimumWage(country, today, search.region);
+  const regions = regionsOf(country);
+  const region = selectedRegion(country, search.region);
+  const input = {
+    country,
+    ...(Object.fromEntries(
+      Object.entries(values).map(([key, value]) => [key, Number(value)])
+    ) as Record<NumberKey, number>),
+  };
+  const result = calculate(input);
+  const money = (amount: number) => formatMoney(amount, currency, locale);
+
+  const update = (change: (previous: BudgetSearch) => BudgetSearch) => {
+    navigate({ search: change, replace: true, resetScroll: false });
+  };
+
+  const field = (name: NumberKey, note?: React.ReactNode) => (
+    <NumberField
+      error={t("invalid", { max: limitOf(name).toLocaleString(locale) })}
+      key={`${country}-${name}-${name === "wage" ? region?.id : ""}`}
+      label={t(`fields.${name}`, { currency })}
+      name={name}
+      onChange={(value) =>
+        update((previous) => ({ ...previous, [name]: value }))
+      }
+      value={values[name]}
+    >
+      {note}
+    </NumberField>
+  );
+
+  const wageNote = () => {
+    if (!wage) {
+      return <p>{t(`wage.choose.${country}`)}</p>;
+    }
+    return (
+      <>
+        <p>
+          {wage.from
+            ? t("wage.from", {
+                amount: money(wage.amount),
+                date: formatDay(wage.from, locale),
+              })
+            : t("wage.inForce", { amount: money(wage.amount) })}
+        </p>
+        {country === "AU" && (
+          <p>{t("wage.casual", { amount: money(AU.casualWage) })}</p>
+        )}
+        {country === "GB" && region && (
+          <p>
+            {t("wage.announced", {
+              amount: money(GB.nextWage[region.id as keyof typeof GB.nextWage]),
+              date: new Date(GB.nextWageFrom).toLocaleDateString(locale, {
+                timeZone: "UTC",
+                month: "long",
+                year: "numeric",
+              }),
+            })}
+          </p>
+        )}
+        {country === "IE" && <p>{t("wage.younger")}</p>}
+        <Sources ids={wage.src} />
+      </>
+    );
+  };
+
+  const visaNote = () => {
+    if (country === "IE") {
+      return <p>{t("visa.IE")}</p>;
+    }
+    return (
+      <>
+        <p>
+          {t(`visa.${country}`, {
+            fee: money(
+              {
+                AU: AU.visaFee,
+                NZ: NZ.visaFee,
+                CA: CA.iecFee,
+                GB: GB.visaFee,
+                JP: 0,
+              }[country]
+            ),
+            levy: money(NZ.levy),
+            permit: money(CA.permitFee),
+            biometrics: money(CA.biometricsFee),
+            surcharge: money(GB.surchargePerYear),
+            years: GB.visaYears,
+          })}
+        </p>
+        <Sources ids={VISA_SOURCES[country]} />
+      </>
+    );
+  };
+
+  const row = (label: string, amount: string, strong = false) => (
+    <div
+      className={`flex flex-wrap justify-between gap-x-4 py-1 ${strong ? "border-t pt-3 font-bold text-lg" : ""}`}
+    >
+      <dt>{label}</dt>
+      <dd>{amount}</dd>
+    </div>
+  );
+
+  const { tax } = result;
+
+  return (
+    <PageLayout description={t("subtitle")} maxWidth="lg" title={t("title")}>
+      <SEOHead description={t("subtitle")} title={t("title")} />
+      <div className="space-y-6">
+        <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900 text-sm">
+          {t("disclaimer")}
+        </p>
+
+        <Card>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label
+                className="mb-1 block font-medium text-sm"
+                htmlFor="budget-country"
+              >
+                {t("fields.country")}
+              </label>
+              <select
+                className={SELECT}
+                id="budget-country"
+                // Amounts are in one country's currency: start them afresh.
+                onChange={(e) =>
+                  update(({ weeks, hours }) => ({
+                    country: e.target.value as CountryCode,
+                    weeks,
+                    hours,
+                  }))
+                }
+                value={country}
+              >
+                {COUNTRY_CODES.map((code) => (
+                  <option key={code} value={code}>
+                    {countryName(code, locale)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {regions.length > 0 && (
+              <div className="min-w-0">
+                <label
+                  className="mb-1 block font-medium text-sm"
+                  htmlFor="budget-region"
+                >
+                  {t(`region.${country}`)}
+                </label>
+                <select
+                  className={SELECT}
+                  id="budget-region"
+                  onChange={(e) =>
+                    update((previous) => ({
+                      ...previous,
+                      region: e.target.value || undefined,
+                      wage: undefined,
+                    }))
+                  }
+                  value={region?.id ?? ""}
+                >
+                  {country !== "GB" && (
+                    <option value="">{t("region.choose")}</option>
+                  )}
+                  {regions.map(({ id, name }) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+            {field("weeks")}
+            {field("hours")}
+            {field("wage", wageNote())}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="space-y-4">
+            <h2 className="font-semibold text-lg">{t("weekly")}</h2>
+            <p className="text-slate-600 text-sm">{t("noAverages")}</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {COST_FIELDS.map((name) => field(name))}
+            </div>
+            <h2 className="pt-2 font-semibold text-lg">{t("oneOff")}</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {ONE_OFF_FIELDS.map((name) =>
+                field(name, name === "visa" ? visaNote() : undefined)
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent>
+            <h2 className="mb-2 font-semibold text-lg">{t("result.title")}</h2>
+            <dl aria-live="polite">
+              {row(t("result.gross"), money(result.gross))}
+              {tax.kind === "estimate" &&
+                row(t("result.tax"), `− ${money(tax.amount)}`)}
+              {row(t("result.living"), `− ${money(result.living)}`)}
+              {row(t("result.oneOff"), `− ${money(result.oneOff)}`)}
+              {row(
+                t(
+                  tax.kind === "estimate"
+                    ? "result.left"
+                    : "result.leftBeforeTax"
+                ),
+                money(result.left),
+                true
+              )}
+            </dl>
+            <div className="mt-3 space-y-1 text-slate-700 text-sm">
+              {tax.kind === "estimate" ? (
+                <p>
+                  {t(`tax.${country}`, {
+                    rate: formatPercent(tax.rate, locale),
+                    other: formatPercent(AU.taxRateUnregistered, locale),
+                    threshold: money(AU.taxThreshold),
+                  })}
+                </p>
+              ) : (
+                <p className="font-medium">{t("tax.beforeTax")}</p>
+              )}
+              {tax.src && <Sources ids={[tax.src]} />}
+            </div>
+          </CardContent>
+        </Card>
+
+        <nav className="flex flex-col gap-1">
+          {isFeatureEnabled("checklist") && (
+            <Link
+              className="inline-flex min-h-11 items-center text-primary-700 underline"
+              search={{ country }}
+              to="/tools/checklist"
+            >
+              {t("toChecklist")}
+            </Link>
+          )}
+          <a
+            className="inline-flex min-h-11 items-center text-primary-700 underline"
+            href={`/guides/${COUNTRIES[country].guide}`}
+          >
+            {t("toGuide", { country: countryName(country, locale) })}
+          </a>
+        </nav>
+      </div>
+    </PageLayout>
+  );
+};
+
+export default BudgetPage;
