@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Start a throwaway Supabase and load the live schema (no data) into it.
 #
-#   scripts/e2e/start-supabase.sh schema.dump
+#   scripts/e2e/start-supabase.sh schema.dump [migration.sql ...]
 #
 # The dump comes from the "DB Schema Backup" workflow. supabase/migrations
-# alone cannot build the database: the first tables predate it.
+# alone cannot build the database: the first tables predate it. Pass migrations
+# that are newer than the dump as further arguments.
 set -euo pipefail
 
 DUMP=$(realpath "${1:?usage: start-supabase.sh schema.dump}")
+shift
 STACK=${STACK_DIR:-$(mktemp -d)}
 DB=supabase_db_e2e
 
@@ -54,6 +56,11 @@ docker exec "$DB" sh -c \
   "pg_restore -l /tmp/schema.dump | grep -vE ' (SCHEMA - public|COMMENT - SCHEMA public|DEFAULT ACL) ' >/tmp/list"
 docker exec "$DB" pg_restore -U postgres -d postgres --no-owner --exit-on-error \
   -L /tmp/list /tmp/schema.dump >&2
+# Publications are not part of a schema dump.
+for file in "$@" supabase/migrations/20261224000007_realtime_tables.sql; do
+  echo "Applying $file" >&2
+  sql --single-transaction <"$file" >&2
+done
 sql -c "notify pgrst, 'reload schema'"
 sql -At -c "select 'Loaded ' || count(*) || ' tables' from pg_tables where schemaname = 'public'" >&2
 

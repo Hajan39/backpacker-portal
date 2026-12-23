@@ -11,6 +11,36 @@ import { AuthorizationError, requireAuthentication } from "@/utils/auth-utils";
 // Unsubscribe function type for compatibility
 type Unsubscribe = () => void;
 
+/**
+ * Realtime is the fast path, not the only one: open views also refresh right
+ * after the member sends something, when the tab regains focus, and slowly in
+ * the background, so messages appear even without a live connection.
+ */
+const REFRESH_MS = 20_000;
+const refreshers = new Set<() => void>();
+
+function refreshAll() {
+  for (const refresh of refreshers) {
+    refresh();
+  }
+}
+
+function keepFresh(refresh: () => unknown): Unsubscribe {
+  const run = () => {
+    if (document.visibilityState === "visible") {
+      refresh();
+    }
+  };
+  refreshers.add(run);
+  const timer = setInterval(run, REFRESH_MS);
+  document.addEventListener("visibilitychange", run);
+  return () => {
+    refreshers.delete(run);
+    clearInterval(timer);
+    document.removeEventListener("visibilitychange", run);
+  };
+}
+
 export const MessagesService = {
   // Internal flag to track if fallback warning was logged
   _fallbackLogged: false as boolean,
@@ -124,8 +154,10 @@ export const MessagesService = {
     };
 
     fetchConversations();
+    const stopRefreshing = keepFresh(fetchConversations);
 
-    // Set up realtime subscription
+    // Set up realtime subscription. Row-level security limits the events to
+    // the member's own conversations; "contains" is not a realtime filter.
     const channel = supabase
       .channel(`conversations:${currentUser.id}`)
       .on(
@@ -134,7 +166,6 @@ export const MessagesService = {
           event: "*",
           schema: "public",
           table: "conversations",
-          filter: `participant_ids=cs.{${currentUser.id}}`,
         },
         () => {
           // Refetch conversations on any change
@@ -145,6 +176,7 @@ export const MessagesService = {
 
     // Return unsubscribe function
     return () => {
+      stopRefreshing();
       supabase.removeChannel(channel);
     };
   },
@@ -207,6 +239,7 @@ export const MessagesService = {
     };
 
     fetchMessages();
+    const stopRefreshing = keepFresh(fetchMessages);
 
     // Set up realtime subscription for new messages only
     const channel = supabase
@@ -228,6 +261,7 @@ export const MessagesService = {
 
     // Return unsubscribe function
     return () => {
+      stopRefreshing();
       supabase.removeChannel(channel);
     };
   },
@@ -301,6 +335,7 @@ export const MessagesService = {
       );
     }
 
+    refreshAll();
     return message.id;
   },
 

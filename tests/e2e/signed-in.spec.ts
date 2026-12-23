@@ -314,6 +314,9 @@ test("votes on feedback once", async ({ browser }) => {
         title,
         description: "Show the pay on the map.",
         type: "feature",
+        category: "ui-ux",
+        priority: "medium",
+        status: "submitted",
       })
       .select("id")
   );

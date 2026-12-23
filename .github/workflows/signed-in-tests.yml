@@ -36,17 +36,25 @@ jobs:
       - name: Get the latest schema dump
         run: |
           set -euo pipefail
-          run=$(gh run list --workflow db-backup.yml --branch main --status success \
-            --limit 1 --json databaseId --jq '.[0].databaseId')
+          read -r run sha < <(gh run list --workflow db-backup.yml --branch main \
+            --status success --limit 1 --json databaseId,headSha \
+            --jq '.[0] | "\(.databaseId) \(.headSha)"')
           gh run download "$run" --dir "$RUNNER_TEMP/schema"
           mv "$RUNNER_TEMP"/schema/*/schema.dump "$RUNNER_TEMP/schema.dump"
+          # Migrations this commit has and the dumped database does not.
+          gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" --jq '.files[]
+            | select(.status == "added")
+            | .filename | select(test("^supabase/migrations/.*[.]sql$"))' \
+            | sort >"$RUNNER_TEMP/newer-migrations"
         env:
           GH_TOKEN: ${{ github.token }}
 
       - name: Start Supabase
         run: |
           set -euo pipefail
-          scripts/e2e/start-supabase.sh "$RUNNER_TEMP/schema.dump" >"$RUNNER_TEMP/stack.env"
+          mapfile -t newer <"$RUNNER_TEMP/newer-migrations"
+          scripts/e2e/start-supabase.sh "$RUNNER_TEMP/schema.dump" "${newer[@]}" \
+            >"$RUNNER_TEMP/stack.env"
           # Fixed development keys of a local stack, not secrets.
           . "$RUNNER_TEMP/stack.env"
           {

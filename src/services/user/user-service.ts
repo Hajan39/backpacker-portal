@@ -6,8 +6,9 @@ import type {
 } from "@/types/user";
 import { handleNetworkError } from "@/utils/supabase-helpers";
 
-/** PostgREST code for "function does not exist" (database not migrated yet). */
+/** PostgreSQL code for a unique violation. */
 const DUPLICATE_ROW = "23505";
+/** PostgREST code for "function does not exist" (database not migrated yet). */
 const FUNCTION_MISSING = "PGRST202";
 
 /** Columns of another member that the API is allowed to read. */
