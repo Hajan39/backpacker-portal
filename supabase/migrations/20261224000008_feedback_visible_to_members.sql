@@ -7,6 +7,6 @@ drop policy if exists "feedback_select_members" on public.feedback;
 create policy "feedback_select_members" on public.feedback
   for select to authenticated
   using (
-    created_at >= timestamptz '2026-12-23 12:00:00+00'
+    created_at >= timestamptz '2026-12-23 10:55:00+00'
     and lower(coalesce(category, '')) <> 'security'
   );
