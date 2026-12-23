@@ -1,0 +1,60 @@
+{
+  "title": "Sprzedaż i kupno samochodu",
+  "subtitle": "Co sprawdzić w urzędzie oraz umowa sprzedaży do wydrukowania przy prywatnej sprzedaży samochodu lub vana.",
+  "link": "Umowa sprzedaży i lista kontrolna dla tego pojazdu",
+  "steps": {
+    "title": "Przed sprzedażą: co sprawdzić",
+    "region": "Gdzie zarejestrowany jest pojazd?",
+    "choose": "Wybierz region",
+    "unchecked": "Nie sprawdziliśmy przepisów dla tego regionu na oficjalnych stronach, dlatego nie podajemy tu żadnych kroków, terminów ani opłat. Zanim przekażesz pieniądze lub kluczyki, ustal w urzędzie odpowiedzi na te pytania.",
+    "sellerTitle": "Strona sprzedająca",
+    "buyerTitle": "Strona kupująca",
+    "seller": {
+      "report": "Czy trzeba zgłosić sprzedaż, w jakim terminie i w jaki sposób?",
+      "certificate": "Czy do sprzedaży potrzebne jest zaświadczenie o badaniu technicznym?",
+      "papers": "Które dokumenty i tablice trafiają do strony kupującej, a które zostają u ciebie?"
+    },
+    "buyer": {
+      "register": "Do kiedy pojazd musi zostać przerejestrowany na ciebie i ile to kosztuje?",
+      "check": "Jak sprawdzić, czy pojazd nie jest obciążony długiem albo kradziony?",
+      "drive": "Jakiej rejestracji i ubezpieczenia potrzebujesz, zanim odjedziesz?"
+    },
+    "authority": "Oficjalna strona: {{name}}",
+    "checked": "Sprawdzono {{date}}",
+    "outside": "Nie ma twojego regionu? Zapytaj w urzędzie rejestrującym pojazdy tam, gdzie pojazd jest zarejestrowany."
+  },
+  "form": {
+    "title": "Umowa sprzedaży do wydrukowania",
+    "privacy": "To, co tu wpisujesz, zostaje w twojej przeglądarce. Nic nie jest do nas wysyłane ani zapisywane na serwerze i znika po opuszczeniu lub odświeżeniu strony.",
+    "seller": "Strona sprzedająca",
+    "buyer": "Strona kupująca",
+    "vehicle": "Pojazd",
+    "sale": "Sprzedaż i wydanie",
+    "name": "Imię i nazwisko",
+    "address": "Adres",
+    "contact": "Telefon lub e-mail",
+    "make": "Marka",
+    "model": "Model",
+    "year": "Rok produkcji",
+    "vin": "Numer VIN",
+    "registration": "Numer rejestracyjny",
+    "odometer": "Stan licznika",
+    "unit": "Jednostka licznika",
+    "price": "Cena",
+    "currency": "Waluta",
+    "date": "Data wydania",
+    "time": "Godzina wydania",
+    "defects": "Znane wady",
+    "included": "W cenie sprzedaży",
+    "bilingual": "Dodaj angielski do drukowanej umowy",
+    "print": "Drukuj lub zapisz jako PDF",
+    "preview": "Podgląd"
+  },
+  "sheet": {
+    "title": "Potwierdzenie sprzedaży pojazdu",
+    "notice": "To jest wzór, a nie porada prawna. Nie sprawdził go żaden prawnik. Obowiązuje prawo miejscowe.",
+    "agreement": "Strona sprzedająca i strona kupująca zapisują tutaj to, co uzgodniły. Pojazd jest sprzedawany w obejrzanym stanie, ze znanymi wadami wymienionymi poniżej.",
+    "signature": "Podpis",
+    "signedAt": "Miejsce i data"
+  }
+}

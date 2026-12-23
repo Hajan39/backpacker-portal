@@ -1,0 +1,60 @@
+{
+  "title": "Selling or buying a car",
+  "subtitle": "What to check with the authority and a sale contract to print, for a private sale of a car or van.",
+  "link": "Sale contract and checklist for this vehicle",
+  "steps": {
+    "title": "Before the sale: what to check",
+    "region": "Where is the vehicle registered?",
+    "choose": "Choose a region",
+    "unchecked": "We have not checked the rules for this region on the official pages, so we state no steps, deadlines or fees here. Look these questions up with the authority before money or keys change hands.",
+    "sellerTitle": "Seller",
+    "buyerTitle": "Buyer",
+    "seller": {
+      "report": "Do you have to report the sale, by when and how?",
+      "certificate": "Is an inspection certificate needed for the sale?",
+      "papers": "Which documents and number plates go to the buyer, and which stay with you?"
+    },
+    "buyer": {
+      "register": "By when must the vehicle be registered in your name, and what does it cost?",
+      "check": "How can you check for money owed on the vehicle or for theft?",
+      "drive": "What registration and insurance do you need before you drive away?"
+    },
+    "authority": "Official website: {{name}}",
+    "checked": "Checked on {{date}}",
+    "outside": "Not in the list? Ask the vehicle registration authority where the vehicle is registered."
+  },
+  "form": {
+    "title": "Sale contract to print",
+    "privacy": "What you type here stays in your browser. It is not sent to us or stored on a server, and it is gone when you leave or reload the page.",
+    "seller": "Seller",
+    "buyer": "Buyer",
+    "vehicle": "Vehicle",
+    "sale": "Sale and handover",
+    "name": "Name",
+    "address": "Address",
+    "contact": "Phone or e-mail",
+    "make": "Make",
+    "model": "Model",
+    "year": "Year",
+    "vin": "VIN",
+    "registration": "Registration number",
+    "odometer": "Odometer",
+    "unit": "Odometer unit",
+    "price": "Price",
+    "currency": "Currency",
+    "date": "Date of handover",
+    "time": "Time of handover",
+    "defects": "Known defects",
+    "included": "Included in the sale",
+    "bilingual": "Add English to the printed contract",
+    "print": "Print or save as PDF",
+    "preview": "Preview"
+  },
+  "sheet": {
+    "title": "Vehicle sale record",
+    "notice": "This is a template, not legal advice. No lawyer has reviewed it. Local law applies.",
+    "agreement": "The seller and the buyer record here what they have agreed. The vehicle is sold as seen, with the known defects listed below.",
+    "signature": "Signature",
+    "signedAt": "Place and date"
+  }
+}

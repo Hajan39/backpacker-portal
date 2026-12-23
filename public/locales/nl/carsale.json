@@ -1,0 +1,60 @@
+{
+  "title": "Een auto verkopen of kopen",
+  "subtitle": "Wat je bij de instantie moet navragen en een koopovereenkomst om af te drukken, voor de particuliere verkoop van een auto of busje.",
+  "link": "Koopovereenkomst en controlelijst voor dit voertuig",
+  "steps": {
+    "title": "Voor de verkoop: wat je moet navragen",
+    "region": "Waar is het voertuig geregistreerd?",
+    "choose": "Kies een regio",
+    "unchecked": "We hebben de regels voor deze regio niet op de officiële pagina's gecontroleerd en noemen hier daarom geen stappen, termijnen of kosten. Zoek deze vragen uit bij de instantie voordat geld of sleutels van eigenaar wisselen.",
+    "sellerTitle": "Verkoper",
+    "buyerTitle": "Koper",
+    "seller": {
+      "report": "Moet je de verkoop melden, vóór wanneer en hoe?",
+      "certificate": "Is voor de verkoop een keuringsbewijs nodig?",
+      "papers": "Welke documenten en kentekenplaten gaan naar de koper en welke houd je zelf?"
+    },
+    "buyer": {
+      "register": "Vóór wanneer moet het voertuig op jouw naam staan en wat kost dat?",
+      "check": "Hoe controleer je of er nog schuld op het voertuig rust of dat het gestolen is?",
+      "drive": "Welke registratie en verzekering heb je nodig voordat je wegrijdt?"
+    },
+    "authority": "Officiële website: {{name}}",
+    "checked": "Gecontroleerd op {{date}}",
+    "outside": "Staat jouw regio er niet bij? Vraag het na bij de registratie-instantie van de plaats waar het voertuig geregistreerd is."
+  },
+  "form": {
+    "title": "Koopovereenkomst om af te drukken",
+    "privacy": "Wat je hier invult, blijft in je browser. Het wordt niet naar ons verzonden of op een server opgeslagen en verdwijnt als je de pagina verlaat of opnieuw laadt.",
+    "seller": "Verkoper",
+    "buyer": "Koper",
+    "vehicle": "Voertuig",
+    "sale": "Verkoop en overdracht",
+    "name": "Naam",
+    "address": "Adres",
+    "contact": "Telefoon of e-mail",
+    "make": "Merk",
+    "model": "Model",
+    "year": "Bouwjaar",
+    "vin": "Chassisnummer (VIN)",
+    "registration": "Kenteken",
+    "odometer": "Kilometerstand",
+    "unit": "Eenheid van de kilometerstand",
+    "price": "Prijs",
+    "currency": "Valuta",
+    "date": "Datum van overdracht",
+    "time": "Tijdstip van overdracht",
+    "defects": "Bekende gebreken",
+    "included": "Bij de verkoop inbegrepen",
+    "bilingual": "Engels toevoegen aan de afgedrukte overeenkomst",
+    "print": "Afdrukken of opslaan als PDF",
+    "preview": "Voorbeeld"
+  },
+  "sheet": {
+    "title": "Verkoopbewijs van een voertuig",
+    "notice": "Dit is een voorbeeldmodel en geen juridisch advies. Geen jurist heeft het gecontroleerd. Het plaatselijke recht is van toepassing.",
+    "agreement": "Verkoper en koper leggen hier vast wat zij hebben afgesproken. Het voertuig wordt verkocht in de staat waarin het is bekeken, met de hieronder vermelde bekende gebreken.",
+    "signature": "Handtekening",
+    "signedAt": "Plaats en datum"
+  }
+}

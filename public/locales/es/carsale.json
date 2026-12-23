@@ -1,0 +1,60 @@
+{
+  "title": "Vender o comprar un coche",
+  "subtitle": "Qué consultar con la administración y un contrato de compraventa para imprimir, para la venta entre particulares de un coche o furgoneta.",
+  "link": "Contrato y lista de comprobación para este vehículo",
+  "steps": {
+    "title": "Antes de la venta: qué comprobar",
+    "region": "¿Dónde está matriculado el vehículo?",
+    "choose": "Elige una región",
+    "unchecked": "No hemos comprobado las normas de esta región en las páginas oficiales, así que aquí no indicamos pasos, plazos ni tasas. Consulta estas preguntas con la administración antes de que cambien de manos el dinero o las llaves.",
+    "sellerTitle": "Parte vendedora",
+    "buyerTitle": "Parte compradora",
+    "seller": {
+      "report": "¿Hay que comunicar la venta, en qué plazo y cómo?",
+      "certificate": "¿Se necesita un certificado de inspección para la venta?",
+      "papers": "¿Qué documentos y placas se entregan a la parte compradora y cuáles te quedas?"
+    },
+    "buyer": {
+      "register": "¿En qué plazo debe quedar el vehículo a tu nombre y cuánto cuesta?",
+      "check": "¿Cómo puedes comprobar si el vehículo tiene deudas o es robado?",
+      "drive": "¿Qué registro y seguro necesitas antes de llevártelo?"
+    },
+    "authority": "Sitio web oficial: {{name}}",
+    "checked": "Comprobado el {{date}}",
+    "outside": "¿No está en la lista? Pregunta a la autoridad de matriculación del lugar donde está registrado el vehículo."
+  },
+  "form": {
+    "title": "Contrato de compraventa para imprimir",
+    "privacy": "Lo que escribes aquí se queda en tu navegador. No se nos envía ni se guarda en ningún servidor, y desaparece al salir de la página o recargarla.",
+    "seller": "Parte vendedora",
+    "buyer": "Parte compradora",
+    "vehicle": "Vehículo",
+    "sale": "Venta y entrega",
+    "name": "Nombre",
+    "address": "Dirección",
+    "contact": "Teléfono o correo electrónico",
+    "make": "Marca",
+    "model": "Modelo",
+    "year": "Año",
+    "vin": "Número de bastidor (VIN)",
+    "registration": "Matrícula",
+    "odometer": "Cuentakilómetros",
+    "unit": "Unidad del cuentakilómetros",
+    "price": "Precio",
+    "currency": "Moneda",
+    "date": "Fecha de entrega",
+    "time": "Hora de entrega",
+    "defects": "Defectos conocidos",
+    "included": "Incluido en la venta",
+    "bilingual": "Añadir inglés al contrato impreso",
+    "print": "Imprimir o guardar como PDF",
+    "preview": "Vista previa"
+  },
+  "sheet": {
+    "title": "Registro de compraventa de vehículo",
+    "notice": "Esto es una plantilla, no asesoramiento jurídico. Ningún abogado la ha revisado. Se aplica la legislación local.",
+    "agreement": "La parte vendedora y la parte compradora dejan aquí constancia de lo acordado. El vehículo se vende en el estado en que se ha visto, con los defectos conocidos que se indican abajo.",
+    "signature": "Firma",
+    "signedAt": "Lugar y fecha"
+  }
+}

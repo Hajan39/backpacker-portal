@@ -1,0 +1,60 @@
+{
+  "title": "Vender ou comprar um carro",
+  "subtitle": "O que confirmar junto da entidade competente e um contrato de venda para imprimir, para a venda entre particulares de um carro ou carrinha.",
+  "link": "Contrato de venda e lista de verificação deste veículo",
+  "steps": {
+    "title": "Antes da venda: o que confirmar",
+    "region": "Onde está registado o veículo?",
+    "choose": "Escolha uma região",
+    "unchecked": "Não verificámos as regras desta região nas páginas oficiais, por isso não indicamos aqui passos, prazos nem taxas. Esclareça estas questões junto da entidade competente antes de entregar dinheiro ou chaves.",
+    "sellerTitle": "Parte vendedora",
+    "buyerTitle": "Parte compradora",
+    "seller": {
+      "report": "É preciso comunicar a venda, até quando e como?",
+      "certificate": "É necessário um certificado de inspeção para a venda?",
+      "papers": "Que documentos e matrículas passam para a parte compradora e quais ficam consigo?"
+    },
+    "buyer": {
+      "register": "Até quando o veículo tem de ser registado em seu nome e quanto custa?",
+      "check": "Como verificar se há dívidas sobre o veículo ou se é roubado?",
+      "drive": "Que registo e seguro precisa de ter antes de o levar?"
+    },
+    "authority": "Site oficial: {{name}}",
+    "checked": "Verificado em {{date}}",
+    "outside": "A sua região não está na lista? Pergunte à entidade de registo de veículos do local onde o veículo está registado."
+  },
+  "form": {
+    "title": "Contrato de venda para imprimir",
+    "privacy": "O que escreve aqui fica no seu navegador. Não nos é enviado nem guardado num servidor, e desaparece quando sai da página ou a recarrega.",
+    "seller": "Parte vendedora",
+    "buyer": "Parte compradora",
+    "vehicle": "Veículo",
+    "sale": "Venda e entrega",
+    "name": "Nome",
+    "address": "Morada",
+    "contact": "Telefone ou e-mail",
+    "make": "Marca",
+    "model": "Modelo",
+    "year": "Ano",
+    "vin": "Número de chassis (VIN)",
+    "registration": "Matrícula",
+    "odometer": "Conta-quilómetros",
+    "unit": "Unidade do conta-quilómetros",
+    "price": "Preço",
+    "currency": "Moeda",
+    "date": "Data de entrega",
+    "time": "Hora de entrega",
+    "defects": "Defeitos conhecidos",
+    "included": "Incluído na venda",
+    "bilingual": "Acrescentar inglês ao contrato impresso",
+    "print": "Imprimir ou guardar como PDF",
+    "preview": "Pré-visualização"
+  },
+  "sheet": {
+    "title": "Registo de venda de veículo",
+    "notice": "Isto é um modelo e não constitui aconselhamento jurídico. Nenhum advogado o reviu. Aplica-se a lei local.",
+    "agreement": "A parte vendedora e a parte compradora registam aqui o que acordaram. O veículo é vendido no estado em que foi visto, com os defeitos conhecidos indicados abaixo.",
+    "signature": "Assinatura",
+    "signedAt": "Local e data"
+  }
+}

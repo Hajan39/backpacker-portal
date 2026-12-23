@@ -1,0 +1,60 @@
+{
+  "title": "Vendere o comprare un'auto",
+  "subtitle": "Cosa verificare presso l'ente competente e un contratto di vendita da stampare, per la vendita tra privati di un'auto o di un van.",
+  "link": "Contratto di vendita e verifiche per questo veicolo",
+  "steps": {
+    "title": "Prima della vendita: cosa verificare",
+    "region": "Dove è immatricolato il veicolo?",
+    "choose": "Scegli una regione",
+    "unchecked": "Non abbiamo verificato le regole di questa regione sulle pagine ufficiali, quindi qui non indichiamo passaggi, scadenze o costi. Cerca le risposte a queste domande presso l'ente competente prima di consegnare denaro o chiavi.",
+    "sellerTitle": "Parte venditrice",
+    "buyerTitle": "Parte acquirente",
+    "seller": {
+      "report": "La vendita va comunicata, entro quando e come?",
+      "certificate": "Per la vendita serve un certificato di revisione?",
+      "papers": "Quali documenti e targhe passano alla parte acquirente e quali restano a te?"
+    },
+    "buyer": {
+      "register": "Entro quando il veicolo va intestato a te e quanto costa?",
+      "check": "Come puoi controllare che sul veicolo non ci siano debiti o che non sia rubato?",
+      "drive": "Quale immatricolazione e assicurazione ti servono prima di partire?"
+    },
+    "authority": "Sito ufficiale: {{name}}",
+    "checked": "Verificato il {{date}}",
+    "outside": "Non è nell'elenco? Chiedi all'ente di immatricolazione del luogo in cui il veicolo è registrato."
+  },
+  "form": {
+    "title": "Contratto di vendita da stampare",
+    "privacy": "Ciò che scrivi qui resta nel tuo browser. Non ci viene inviato né salvato su un server, e scompare quando lasci o ricarichi la pagina.",
+    "seller": "Parte venditrice",
+    "buyer": "Parte acquirente",
+    "vehicle": "Veicolo",
+    "sale": "Vendita e consegna",
+    "name": "Nome",
+    "address": "Indirizzo",
+    "contact": "Telefono o e-mail",
+    "make": "Marca",
+    "model": "Modello",
+    "year": "Anno",
+    "vin": "Numero di telaio (VIN)",
+    "registration": "Targa",
+    "odometer": "Contachilometri",
+    "unit": "Unità del contachilometri",
+    "price": "Prezzo",
+    "currency": "Valuta",
+    "date": "Data di consegna",
+    "time": "Ora di consegna",
+    "defects": "Difetti noti",
+    "included": "Compreso nella vendita",
+    "bilingual": "Aggiungi l'inglese al contratto stampato",
+    "print": "Stampa o salva come PDF",
+    "preview": "Anteprima"
+  },
+  "sheet": {
+    "title": "Scrittura di vendita di un veicolo",
+    "notice": "Questo è un modello, non una consulenza legale. Nessun avvocato lo ha controllato. Si applica la legge locale.",
+    "agreement": "La parte venditrice e la parte acquirente annotano qui quanto concordato. Il veicolo è venduto visto e piaciuto, con i difetti noti elencati di seguito.",
+    "signature": "Firma",
+    "signedAt": "Luogo e data"
+  }
+}

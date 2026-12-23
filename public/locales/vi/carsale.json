@@ -1,0 +1,60 @@
+{
+  "title": "Bán hoặc mua ô tô",
+  "subtitle": "Những điều cần hỏi cơ quan chức năng và hợp đồng mua bán để in, dành cho giao dịch ô tô hoặc xe van giữa cá nhân.",
+  "link": "Hợp đồng mua bán và danh sách kiểm tra cho xe này",
+  "steps": {
+    "title": "Trước khi mua bán: cần kiểm tra gì",
+    "region": "Xe được đăng ký ở đâu?",
+    "choose": "Chọn khu vực",
+    "unchecked": "Chúng tôi chưa kiểm tra quy định của khu vực này trên các trang chính thức nên không nêu bước thực hiện, thời hạn hay lệ phí nào ở đây. Hãy tìm hiểu các câu hỏi sau tại cơ quan chức năng trước khi trao tiền hoặc chìa khóa.",
+    "sellerTitle": "Người bán",
+    "buyerTitle": "Người mua",
+    "seller": {
+      "report": "Có phải khai báo việc bán xe không, trước khi nào và bằng cách nào?",
+      "certificate": "Việc bán xe có cần giấy chứng nhận kiểm định không?",
+      "papers": "Giấy tờ và biển số nào được giao cho người mua, cái nào bạn giữ lại?"
+    },
+    "buyer": {
+      "register": "Xe phải được sang tên cho bạn trước khi nào và tốn bao nhiêu?",
+      "check": "Làm sao kiểm tra xe còn nợ hay có phải xe bị trộm không?",
+      "drive": "Bạn cần đăng ký và bảo hiểm gì trước khi lái xe đi?"
+    },
+    "authority": "Trang web chính thức: {{name}}",
+    "checked": "Đã kiểm tra ngày {{date}}",
+    "outside": "Không có trong danh sách? Hãy hỏi cơ quan đăng ký xe tại nơi xe được đăng ký."
+  },
+  "form": {
+    "title": "Hợp đồng mua bán để in",
+    "privacy": "Những gì bạn nhập ở đây chỉ nằm trong trình duyệt của bạn. Dữ liệu không được gửi cho chúng tôi hay lưu trên máy chủ, và sẽ mất khi bạn rời hoặc tải lại trang.",
+    "seller": "Người bán",
+    "buyer": "Người mua",
+    "vehicle": "Xe",
+    "sale": "Mua bán và bàn giao",
+    "name": "Họ tên",
+    "address": "Địa chỉ",
+    "contact": "Điện thoại hoặc e-mail",
+    "make": "Hãng xe",
+    "model": "Mẫu xe",
+    "year": "Năm sản xuất",
+    "vin": "Số khung (VIN)",
+    "registration": "Biển số",
+    "odometer": "Số công-tơ-mét",
+    "unit": "Đơn vị công-tơ-mét",
+    "price": "Giá",
+    "currency": "Loại tiền",
+    "date": "Ngày bàn giao",
+    "time": "Giờ bàn giao",
+    "defects": "Lỗi đã biết",
+    "included": "Bao gồm trong giao dịch",
+    "bilingual": "Thêm tiếng Anh vào hợp đồng in",
+    "print": "In hoặc lưu thành PDF",
+    "preview": "Xem trước"
+  },
+  "sheet": {
+    "title": "Biên bản mua bán xe",
+    "notice": "Đây là mẫu tham khảo, không phải tư vấn pháp lý. Chưa có luật sư nào xem xét. Áp dụng pháp luật địa phương.",
+    "agreement": "Người bán và người mua ghi lại tại đây những điều đã thỏa thuận. Xe được bán theo đúng hiện trạng đã xem, kèm các lỗi đã biết liệt kê dưới đây.",
+    "signature": "Chữ ký",
+    "signedAt": "Địa điểm và ngày"
+  }
+}

@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CarSaleLink } from "@/components/car-sale/car-sale-link";
+import { readPrefill } from "@/components/car-sale/contract";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
 import { ReportLink } from "@/components/common/report-link";
@@ -34,6 +36,7 @@ import {
   getListingWithOwner,
   getMyOfferForListing,
 } from "@/services/listings/listings-service";
+import { isFeatureEnabled } from "@/settings/features";
 import type { CreateConversationData } from "@/types/messages";
 import type { CurrencyCode } from "@/utils/currency";
 import {
@@ -447,6 +450,26 @@ const ListingDetailPage: React.FC = () => {
                     </p>
                   </div>
                 )}
+                {isFeatureEnabled("carsale") &&
+                  (isOwner || myOffer?.status === "accepted") && (
+                    <CarSaleLink
+                      prefill={readPrefill({
+                        make: listing.vehicle_details.make,
+                        model: listing.vehicle_details.model,
+                        year: listing.vehicle_details.year,
+                        odometer: listing.vehicle_details.mileage_km,
+                        // A buyer's accepted offer is the price agreed.
+                        price:
+                          myOffer?.status === "accepted"
+                            ? myOffer.offered_price
+                            : listing.sale?.price,
+                        currency:
+                          myOffer?.status === "accepted"
+                            ? myOffer.currency
+                            : listing.sale?.currency,
+                      })}
+                    />
+                  )}
               </div>
             )}
 

@@ -1,0 +1,60 @@
+{
+  "title": "Prodej a koupě auta",
+  "subtitle": "Co si ověřit u úřadu a kupní smlouva k vytištění pro soukromý prodej osobního auta nebo dodávky.",
+  "link": "Kupní smlouva a kontrolní seznam k tomuto vozidlu",
+  "steps": {
+    "title": "Před prodejem: co si ověřit",
+    "region": "Kde je vozidlo registrováno?",
+    "choose": "Vyberte region",
+    "unchecked": "Pravidla pro tento region jsme na oficiálních stránkách neověřili, proto zde neuvádíme žádné kroky, lhůty ani poplatky. Než předáte peníze nebo klíče, vyhledejte si odpovědi na tyto otázky u příslušného úřadu.",
+    "sellerTitle": "Prodávající",
+    "buyerTitle": "Kupující",
+    "seller": {
+      "report": "Musíte prodej nahlásit, do kdy a jakým způsobem?",
+      "certificate": "Je k prodeji potřeba potvrzení o technické prohlídce?",
+      "papers": "Které doklady a registrační značky dostane kupující a které zůstávají vám?"
+    },
+    "buyer": {
+      "register": "Do kdy musí být vozidlo přepsáno na vás a kolik to stojí?",
+      "check": "Jak ověříte, že na vozidle neváznou dluhy a není kradené?",
+      "drive": "Jakou registraci a pojištění potřebujete, než odjedete?"
+    },
+    "authority": "Oficiální web: {{name}}",
+    "checked": "Ověřeno {{date}}",
+    "outside": "Váš region v seznamu chybí? Zeptejte se úřadu pro registraci vozidel tam, kde je vozidlo registrováno."
+  },
+  "form": {
+    "title": "Kupní smlouva k vytištění",
+    "privacy": "Co sem napíšete, zůstane ve vašem prohlížeči. Nic se neodesílá k nám ani neukládá na server a po opuštění nebo obnovení stránky údaje zmizí.",
+    "seller": "Prodávající",
+    "buyer": "Kupující",
+    "vehicle": "Vozidlo",
+    "sale": "Prodej a předání",
+    "name": "Jméno",
+    "address": "Adresa",
+    "contact": "Telefon nebo e-mail",
+    "make": "Značka",
+    "model": "Model",
+    "year": "Rok výroby",
+    "vin": "VIN",
+    "registration": "Registrační značka",
+    "odometer": "Stav tachometru",
+    "unit": "Jednotka tachometru",
+    "price": "Cena",
+    "currency": "Měna",
+    "date": "Datum předání",
+    "time": "Čas předání",
+    "defects": "Známé vady",
+    "included": "Součástí prodeje je",
+    "bilingual": "Přidat do tištěné smlouvy angličtinu",
+    "print": "Vytisknout nebo uložit jako PDF",
+    "preview": "Náhled"
+  },
+  "sheet": {
+    "title": "Záznam o prodeji vozidla",
+    "notice": "Toto je vzor, nikoli právní rada. Žádný právník jej nezkontroloval. Platí místní právo.",
+    "agreement": "Prodávající a kupující zde zaznamenávají, na čem se dohodli. Vozidlo se prodává tak, jak stojí, se známými vadami uvedenými níže.",
+    "signature": "Podpis",
+    "signedAt": "Místo a datum"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Vendre ou acheter une voiture",
+  "subtitle": "Les points à vérifier auprès de l'administration et un contrat de vente à imprimer, pour la vente d'une voiture ou d'un van entre particuliers.",
+  "link": "Contrat de vente et points à vérifier pour ce véhicule",
+  "steps": {
+    "title": "Avant la vente : à vérifier",
+    "region": "Où le véhicule est-il immatriculé ?",
+    "choose": "Choisissez une région",
+    "unchecked": "Nous n'avons pas vérifié les règles de cette région sur les pages officielles : nous n'indiquons donc ni démarches, ni délais, ni frais. Renseignez-vous sur ces questions auprès de l'administration avant d'échanger l'argent ou les clés.",
+    "sellerTitle": "Partie vendeuse",
+    "buyerTitle": "Partie acheteuse",
+    "seller": {
+      "report": "Faut-il déclarer la vente, dans quel délai et comment ?",
+      "certificate": "Un certificat de contrôle est-il nécessaire pour la vente ?",
+      "papers": "Quels documents et plaques sont remis à la partie acheteuse, et lesquels gardez-vous ?"
+    },
+    "buyer": {
+      "register": "Dans quel délai le véhicule doit-il être immatriculé à votre nom, et à quel coût ?",
+      "check": "Comment vérifier que le véhicule n'est ni gagé ni volé ?",
+      "drive": "De quelle immatriculation et de quelle assurance avez-vous besoin avant de partir avec ?"
+    },
+    "authority": "Site officiel : {{name}}",
+    "checked": "Vérifié le {{date}}",
+    "outside": "Votre région n'est pas dans la liste ? Adressez-vous au service d'immatriculation du lieu où le véhicule est enregistré."
+  },
+  "form": {
+    "title": "Contrat de vente à imprimer",
+    "privacy": "Ce que vous saisissez ici reste dans votre navigateur. Rien ne nous est envoyé ni n'est enregistré sur un serveur, et tout disparaît si vous quittez ou rechargez la page.",
+    "seller": "Partie vendeuse",
+    "buyer": "Partie acheteuse",
+    "vehicle": "Véhicule",
+    "sale": "Vente et remise",
+    "name": "Nom",
+    "address": "Adresse",
+    "contact": "Téléphone ou e-mail",
+    "make": "Marque",
+    "model": "Modèle",
+    "year": "Année",
+    "vin": "Numéro d'identification (VIN)",
+    "registration": "Numéro d'immatriculation",
+    "odometer": "Kilométrage",
+    "unit": "Unité du compteur",
+    "price": "Prix",
+    "currency": "Devise",
+    "date": "Date de remise",
+    "time": "Heure de remise",
+    "defects": "Défauts connus",
+    "included": "Compris dans la vente",
+    "bilingual": "Ajouter l'anglais au contrat imprimé",
+    "print": "Imprimer ou enregistrer en PDF",
+    "preview": "Aperçu"
+  },
+  "sheet": {
+    "title": "Constat de vente d'un véhicule",
+    "notice": "Ceci est un modèle et non un conseil juridique. Aucun juriste ne l'a relu. Le droit local s'applique.",
+    "agreement": "La partie vendeuse et la partie acheteuse consignent ici ce qu'elles ont convenu. Le véhicule est vendu en l'état, tel qu'il a été vu, avec les défauts connus indiqués ci-dessous.",
+    "signature": "Signature",
+    "signedAt": "Lieu et date"
+  }
+}

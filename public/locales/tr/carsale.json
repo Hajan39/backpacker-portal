@@ -1,0 +1,60 @@
+{
+  "title": "Araba satışı ve alımı",
+  "subtitle": "Yetkili kurumdan öğrenmeniz gerekenler ve bir arabanın veya vanın bireyler arasındaki satışı için yazdırılabilir satış sözleşmesi.",
+  "link": "Bu araç için satış sözleşmesi ve kontrol listesi",
+  "steps": {
+    "title": "Satıştan önce: kontrol edilecekler",
+    "region": "Araç nerede kayıtlı?",
+    "choose": "Bölge seçin",
+    "unchecked": "Bu bölgenin kurallarını resmi sayfalardan kontrol etmedik, bu yüzden burada adım, süre veya ücret belirtmiyoruz. Para veya anahtar el değiştirmeden önce bu soruların yanıtını yetkili kurumdan öğrenin.",
+    "sellerTitle": "Satıcı",
+    "buyerTitle": "Alıcı",
+    "seller": {
+      "report": "Satışı bildirmeniz gerekiyor mu, ne zamana kadar ve nasıl?",
+      "certificate": "Satış için muayene belgesi gerekiyor mu?",
+      "papers": "Hangi belgeler ve plakalar alıcıya geçer, hangileri sizde kalır?"
+    },
+    "buyer": {
+      "register": "Araç ne zamana kadar adınıza tescil edilmeli ve maliyeti nedir?",
+      "check": "Araçta borç olup olmadığını veya çalıntı olup olmadığını nasıl kontrol edersiniz?",
+      "drive": "Aracı sürüp gitmeden önce hangi tescil ve sigorta gerekir?"
+    },
+    "authority": "Resmi web sitesi: {{name}}",
+    "checked": "Kontrol tarihi: {{date}}",
+    "outside": "Listede yok mu? Aracın kayıtlı olduğu yerdeki araç tescil kurumuna sorun."
+  },
+  "form": {
+    "title": "Yazdırılabilir satış sözleşmesi",
+    "privacy": "Buraya yazdıklarınız tarayıcınızda kalır. Bize gönderilmez ve sunucuda saklanmaz; sayfadan ayrıldığınızda veya sayfayı yenilediğinizde silinir.",
+    "seller": "Satıcı",
+    "buyer": "Alıcı",
+    "vehicle": "Araç",
+    "sale": "Satış ve teslim",
+    "name": "Ad",
+    "address": "Adres",
+    "contact": "Telefon veya e-posta",
+    "make": "Marka",
+    "model": "Model",
+    "year": "Model yılı",
+    "vin": "Şasi numarası (VIN)",
+    "registration": "Plaka",
+    "odometer": "Kilometre sayacı",
+    "unit": "Sayaç birimi",
+    "price": "Fiyat",
+    "currency": "Para birimi",
+    "date": "Teslim tarihi",
+    "time": "Teslim saati",
+    "defects": "Bilinen kusurlar",
+    "included": "Satışa dahil olanlar",
+    "bilingual": "Yazdırılan sözleşmeye İngilizce ekle",
+    "print": "Yazdır veya PDF olarak kaydet",
+    "preview": "Önizleme"
+  },
+  "sheet": {
+    "title": "Araç satış tutanağı",
+    "notice": "Bu bir şablondur, hukuki danışmanlık değildir. Hiçbir avukat incelememiştir. Yerel hukuk geçerlidir.",
+    "agreement": "Satıcı ve alıcı anlaştıkları hususları burada kayda geçirir. Araç, aşağıda listelenen bilinen kusurlarıyla birlikte görüldüğü haliyle satılmaktadır.",
+    "signature": "İmza",
+    "signedAt": "Yer ve tarih"
+  }
+}

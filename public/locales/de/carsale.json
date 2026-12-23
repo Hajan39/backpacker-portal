@@ -1,0 +1,60 @@
+{
+  "title": "Auto verkaufen oder kaufen",
+  "subtitle": "Was du bei der Behörde klären solltest, und ein Kaufvertrag zum Ausdrucken für den Privatverkauf von Auto oder Van.",
+  "link": "Kaufvertrag und Checkliste zu diesem Fahrzeug",
+  "steps": {
+    "title": "Vor dem Verkauf: was zu klären ist",
+    "region": "Wo ist das Fahrzeug zugelassen?",
+    "choose": "Region wählen",
+    "unchecked": "Wir haben die Regeln für diese Region nicht auf den offiziellen Seiten geprüft und nennen hier deshalb keine Schritte, Fristen oder Gebühren. Kläre diese Fragen bei der Behörde, bevor Geld oder Schlüssel den Besitzer wechseln.",
+    "sellerTitle": "Verkäuferseite",
+    "buyerTitle": "Käuferseite",
+    "seller": {
+      "report": "Muss der Verkauf gemeldet werden, bis wann und wie?",
+      "certificate": "Ist für den Verkauf eine Prüfbescheinigung nötig?",
+      "papers": "Welche Unterlagen und Kennzeichen gehen an die Käuferseite, welche behältst du?"
+    },
+    "buyer": {
+      "register": "Bis wann muss das Fahrzeug auf dich umgemeldet sein, und was kostet das?",
+      "check": "Wie prüfst du, ob Schulden auf dem Fahrzeug lasten oder es gestohlen ist?",
+      "drive": "Welche Zulassung und Versicherung brauchst du, bevor du losfährst?"
+    },
+    "authority": "Offizielle Website: {{name}}",
+    "checked": "Geprüft am {{date}}",
+    "outside": "Nicht in der Liste? Frag die Zulassungsbehörde dort, wo das Fahrzeug zugelassen ist."
+  },
+  "form": {
+    "title": "Kaufvertrag zum Ausdrucken",
+    "privacy": "Was du hier eingibst, bleibt in deinem Browser. Es wird weder an uns gesendet noch auf einem Server gespeichert und ist weg, sobald du die Seite verlässt oder neu lädst.",
+    "seller": "Verkäuferseite",
+    "buyer": "Käuferseite",
+    "vehicle": "Fahrzeug",
+    "sale": "Verkauf und Übergabe",
+    "name": "Name",
+    "address": "Anschrift",
+    "contact": "Telefon oder E-Mail",
+    "make": "Marke",
+    "model": "Modell",
+    "year": "Baujahr",
+    "vin": "FIN",
+    "registration": "Kennzeichen",
+    "odometer": "Kilometerstand",
+    "unit": "Einheit des Kilometerstands",
+    "price": "Preis",
+    "currency": "Währung",
+    "date": "Datum der Übergabe",
+    "time": "Uhrzeit der Übergabe",
+    "defects": "Bekannte Mängel",
+    "included": "Im Verkauf enthalten",
+    "bilingual": "Englisch in den gedruckten Vertrag aufnehmen",
+    "print": "Drucken oder als PDF speichern",
+    "preview": "Vorschau"
+  },
+  "sheet": {
+    "title": "Protokoll über den Fahrzeugverkauf",
+    "notice": "Dies ist eine Vorlage und keine Rechtsberatung. Keine Anwältin und kein Anwalt hat sie geprüft. Es gilt das örtliche Recht.",
+    "agreement": "Verkäuferseite und Käuferseite halten hier fest, was sie vereinbart haben. Das Fahrzeug wird wie besichtigt verkauft, mit den unten aufgeführten bekannten Mängeln.",
+    "signature": "Unterschrift",
+    "signedAt": "Ort und Datum"
+  }
+}

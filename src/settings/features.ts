@@ -38,7 +38,7 @@ export const FEATURES: Feature[] = [
   { id: "employers", path: "/employers", icon: Star, ready: false },
   { id: "budget", path: "/tools/budget", icon: Calculator, ready: false },
   { id: "checklist", path: "/tools/checklist", icon: ListChecks, ready: false },
-  { id: "carsale", path: "/tools/car-sale", icon: Car, ready: false },
+  { id: "carsale", path: "/tools/car-sale", icon: Car, ready: true },
   { id: "watches", path: "/me/watches", icon: Bell, ready: false },
 ];
 
