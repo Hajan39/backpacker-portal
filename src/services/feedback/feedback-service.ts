@@ -70,7 +70,9 @@ export class FeedbackService {
     pageSize = 20
   ): Promise<Feedback[]> {
     try {
-      let query = supabase.from("feedback").select("*");
+      let query = supabase
+        .from("feedback")
+        .select("*, feedback_votes(vote_type)");
 
       // Apply filters
       if (filters.type) {
@@ -100,7 +102,15 @@ export class FeedbackService {
         throw new Error(`Failed to fetch feedback list: ${error.message}`);
       }
 
-      return data as Feedback[];
+      return data.map(({ feedback_votes: votes, ...feedback }) => {
+        const count = (type: string) =>
+          votes.filter((v) => v.vote_type === type).length;
+        return {
+          ...feedback,
+          upvotes: count("upvote"),
+          downvotes: count("downvote"),
+        } as Feedback;
+      });
     } catch (error) {
       handleNetworkError("Failed to fetch feedback list", error);
     }
