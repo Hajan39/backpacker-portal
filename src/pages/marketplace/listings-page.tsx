@@ -34,6 +34,18 @@ const ListingsMap = lazy(() =>
   }))
 );
 
+// What travellers sell and buy in.
+const FILTER_CURRENCIES = [
+  "AUD",
+  "CAD",
+  "CZK",
+  "EUR",
+  "GBP",
+  "JPY",
+  "NZD",
+  "USD",
+];
+
 const ListingsPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -335,11 +347,10 @@ const ListingsPage: React.FC = () => {
             currency: value || undefined,
           }))
         }
-        options={[
-          { value: "CZK", label: "CZK" },
-          { value: "EUR", label: "EUR" },
-          { value: "USD", label: "USD" },
-        ]}
+        options={FILTER_CURRENCIES.map((code) => ({
+          value: code,
+          label: code,
+        }))}
         value={filters.currency || ""}
       />
     </div>
