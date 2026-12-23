@@ -67,7 +67,7 @@ test("a review is public only after approval, without its author", async ({
   await page.locator("#review-text").fill(text);
   await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(page).toHaveURL(/\/employers$/);
-  await expect(page.getByText("Waiting for approval")).toBeVisible();
+  await expect(page.getByText("Waiting for approval", { exact: true })).toBeVisible();
 
   const [review] = await must(
     author.db.from("employer_reviews").select("id, updated_at, employer_id")
@@ -78,7 +78,7 @@ test("a review is public only after approval, without its author", async ({
 
   // Nobody else sees anything yet.
   await visitor.goto(`/employers/${employer.slug}`);
-  await expect(visitor.getByText("No published reviews")).toBeVisible();
+  await expect(visitor.getByText("No published reviews", { exact: true })).toBeVisible();
   expect(
     (await other.db.from("employer_reviews").select("id")).data
   ).toEqual([]);
@@ -144,7 +144,7 @@ test("a review is public only after approval, without its author", async ({
   await page.locator("#review-text").fill(`${text} Would go again.`);
   await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(page).toHaveURL(/\/employers$/);
-  await expect(page.getByText("Waiting for approval")).toBeVisible();
+  await expect(page.getByText("Waiting for approval", { exact: true })).toBeVisible();
   // A version the admin has not read cannot be approved.
   expect(
     (
