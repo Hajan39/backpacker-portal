@@ -37,7 +37,12 @@ async function openPage(browser: Browser): Promise<Page> {
   pageErrors.set(page, errors);
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("response", (response) => {
-    if (response.url().startsWith(URL) && response.status() >= 400) {
+    // 406 is PostgREST's "no such row" for .single(), which the app handles.
+    if (
+      response.url().startsWith(URL) &&
+      response.status() >= 400 &&
+      response.status() !== 406
+    ) {
       const { pathname, search } = new globalThis.URL(response.url());
       errors.push(
         `${response.status()} ${response.request().method()} ${pathname}${search}`

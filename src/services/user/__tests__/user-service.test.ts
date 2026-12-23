@@ -103,6 +103,16 @@ describe("UserService.createProfile", () => {
     expect(result).toEqual(mockProfile);
   });
 
+  it("fills in the signed-in user's id, which the database requires", async () => {
+    mockRpc.mockResolvedValueOnce({ data: [mockProfile], error: null });
+
+    await UserService.createProfile({ name: "Alice", email: "a@b.cz" } as any);
+
+    expect(mockInsert).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "user-1" })
+    );
+  });
+
   it("throws on DB error", async () => {
     mockInsert.mockImplementationOnce((): any => ({
       error: { message: "Insert failed" },

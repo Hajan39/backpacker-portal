@@ -7,6 +7,7 @@ import type {
 import { handleNetworkError } from "@/utils/supabase-helpers";
 
 /** PostgREST code for "function does not exist" (database not migrated yet). */
+const DUPLICATE_ROW = "23505";
 const FUNCTION_MISSING = "PGRST202";
 
 /** Columns of another member that the API is allowed to read. */
@@ -59,17 +60,21 @@ export const UserService = {
    */
   async createProfile(data: CreateUserProfileData): Promise<UserProfile> {
     try {
-      const { error } = await supabase.from("users").insert(data);
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      // The database only accepts a profile with the member's own id.
+      const profileId = data.id ?? session?.user.id;
+      const { error } = await supabase
+        .from("users")
+        .insert({ ...data, id: profileId });
 
-      if (error) {
+      // Another tab or listener may have created it a moment earlier.
+      if (error && error.code !== DUPLICATE_ROW) {
         console.error("Error creating user profile:", error);
         throw new Error(`Failed to create user profile: ${error.message}`);
       }
 
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      const profileId = data.id ?? session?.user.id;
       const profile = profileId ? await loadProfile(profileId) : null;
       if (!profile) {
         throw new Error("Failed to create user profile: profile not found");
