@@ -35,7 +35,7 @@ const createMockFile = (name: string, size: number, type: string): File => {
 
 describe("File Validation Utils", () => {
 	// Mock translation function that matches the expected signature
-	const t = ((key: string, _options?: any) => key) as TFunction<string, string>;
+	const t = ((key: string, _options?: any) => key) as unknown as TFunction<string, string>;
 
 	describe("validateFile", () => {
 		it("validates file successfully with valid input", async () => {

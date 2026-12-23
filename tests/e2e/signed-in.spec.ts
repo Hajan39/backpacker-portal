@@ -83,6 +83,13 @@ function expectClean(...pages: Page[]) {
   }
 }
 
+/** The server refuses to sign out an account that no longer exists. */
+function expectOnlyGoneAccount(page: Page) {
+  expect(pageErrors.get(page)).toEqual([
+    "403 POST /auth/v1/logout?scope=local",
+  ]);
+}
+
 async function must<T>(
   query: PromiseLike<{ data: T; error: { message: string } | null }>
 ): Promise<NonNullable<T>> {
@@ -577,5 +584,6 @@ test("downloads the data and deletes the account", async ({ browser }) => {
     .eq("id", wanted)
     .single();
   expect(rest?.status).toBe("for_sale");
-  expectClean(page, otherPage);
+  expectClean(otherPage);
+  expectOnlyGoneAccount(page);
 });
