@@ -1,0 +1,44 @@
+{
+  "title": "Alertes du marché",
+  "subtitle": "Nous vous prévenons quand ce que vous cherchez est mis en vente.",
+  "form": {
+    "title": "Nouvelle alerte",
+    "hint": "Remplissez au moins un champ.",
+    "search": "Mots recherchés",
+    "category": "Catégorie",
+    "maxPrice": "Prix maximum",
+    "currency": "Devise",
+    "currencyNote": "Avec un prix maximum, seules les annonces affichées dans la même devise correspondent.",
+    "place": "Ville ou pays",
+    "submit": "Créer l’alerte"
+  },
+  "empty": {
+    "title": "Aucune alerte pour le moment",
+    "text": "Indiquez ce que vous cherchez, par exemple un van jusqu’à un certain prix dans une certaine ville. Quand une annonce correspondante est mise en vente, vous recevez une notification."
+  },
+  "list": {
+    "lastFound": "Dernière correspondance : {{date}}",
+    "nothingYet": "Rien ne correspond pour le moment",
+    "delete": "Supprimer l’alerte : {{what}}"
+  },
+  "confirm": "Supprimer cette alerte ?",
+  "button": {
+    "create": "Prévenez-moi des nouveautés",
+    "created": "C’est fait. Vous serez prévenu des nouveautés.",
+    "manage": "Gérer les alertes",
+    "leftOut": "L’état et le prix minimum ne font pas partie de l’alerte."
+  },
+  "summary": {
+    "search": "« {{search}} »",
+    "price": "jusqu’à {{price}}",
+    "place": "lieu : {{place}}"
+  },
+  "error": {
+    "empty": "Remplissez au moins un champ.",
+    "limit": "Vous pouvez avoir au maximum 10 alertes. Supprimez-en une pour en ajouter une autre.",
+    "duplicate": "Vous avez déjà cette alerte.",
+    "failed": "Impossible de créer l’alerte. Veuillez réessayer.",
+    "load": "Impossible de charger vos alertes.",
+    "delete": "Impossible de supprimer l’alerte. Veuillez réessayer."
+  }
+}

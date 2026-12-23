@@ -1,0 +1,44 @@
+{
+  "title": "Hlídání bazaru",
+  "subtitle": "Dáme vám vědět, až se začne prodávat, co hledáte.",
+  "form": {
+    "title": "Nové hlídání",
+    "hint": "Vyplňte alespoň jedno pole.",
+    "search": "Hledaná slova",
+    "category": "Kategorie",
+    "maxPrice": "Nejvyšší cena",
+    "currency": "Měna",
+    "currencyNote": "Pokud zadáte nejvyšší cenu, najdou se jen inzeráty s cenou ve stejné měně.",
+    "place": "Město nebo země",
+    "submit": "Vytvořit hlídání"
+  },
+  "empty": {
+    "title": "Zatím nic nehlídáte",
+    "text": "Napište, co hledáte, například dodávku do určité ceny v určitém městě. Až se začne prodávat něco, co tomu odpovídá, přijde vám oznámení."
+  },
+  "list": {
+    "lastFound": "Poslední nález: {{date}}",
+    "nothingYet": "Zatím se nic nenašlo",
+    "delete": "Smazat hlídání: {{what}}"
+  },
+  "confirm": "Smazat toto hlídání?",
+  "button": {
+    "create": "Upozorněte mě na nové",
+    "created": "Hotovo. O nových inzerátech vám dáme vědět.",
+    "manage": "Spravovat hlídání",
+    "leftOut": "Stav a nejnižší cena se do hlídání nezahrnují."
+  },
+  "summary": {
+    "search": "„{{search}}“",
+    "price": "do {{price}}",
+    "place": "místo: {{place}}"
+  },
+  "error": {
+    "empty": "Vyplňte alespoň jedno pole.",
+    "limit": "Můžete mít nejvýše 10 hlídání. Pro přidání dalšího některé smažte.",
+    "duplicate": "Toto hlídání už máte.",
+    "failed": "Hlídání se nepodařilo vytvořit. Zkuste to prosím znovu.",
+    "load": "Vaše hlídání se nepodařilo načíst.",
+    "delete": "Hlídání se nepodařilo smazat. Zkuste to prosím znovu."
+  }
+}

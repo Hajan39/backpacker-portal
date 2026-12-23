@@ -1,0 +1,44 @@
+{
+  "title": "Powiadomienia z giełdy",
+  "subtitle": "Damy znać, gdy to, czego szukasz, trafi na sprzedaż.",
+  "form": {
+    "title": "Nowe powiadomienie",
+    "hint": "Wypełnij co najmniej jedno pole.",
+    "search": "Szukane słowa",
+    "category": "Kategoria",
+    "maxPrice": "Najwyższa cena",
+    "currency": "Waluta",
+    "currencyNote": "Przy najwyższej cenie pasują tylko ogłoszenia z ceną w tej samej walucie.",
+    "place": "Miasto lub kraj",
+    "submit": "Utwórz powiadomienie"
+  },
+  "empty": {
+    "title": "Nie masz jeszcze powiadomień",
+    "text": "Napisz, czego szukasz, na przykład vana do określonej ceny w określonym mieście. Gdy pasujące ogłoszenie trafi na sprzedaż, dostaniesz powiadomienie."
+  },
+  "list": {
+    "lastFound": "Ostatnie dopasowanie: {{date}}",
+    "nothingYet": "Na razie nic nie pasuje",
+    "delete": "Usuń powiadomienie: {{what}}"
+  },
+  "confirm": "Usunąć to powiadomienie?",
+  "button": {
+    "create": "Powiadamiaj mnie o nowych",
+    "created": "Gotowe. Damy znać o nowych ogłoszeniach.",
+    "manage": "Zarządzaj powiadomieniami",
+    "leftOut": "Stan i najniższa cena nie są częścią powiadomienia."
+  },
+  "summary": {
+    "search": "„{{search}}”",
+    "price": "do {{price}}",
+    "place": "miejsce: {{place}}"
+  },
+  "error": {
+    "empty": "Wypełnij co najmniej jedno pole.",
+    "limit": "Możesz mieć najwyżej 10 powiadomień. Usuń jedno, aby dodać kolejne.",
+    "duplicate": "Masz już takie powiadomienie.",
+    "failed": "Nie udało się utworzyć powiadomienia. Spróbuj ponownie.",
+    "load": "Nie udało się wczytać Twoich powiadomień.",
+    "delete": "Nie udało się usunąć powiadomienia. Spróbuj ponownie."
+  }
+}

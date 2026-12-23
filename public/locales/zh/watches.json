@@ -1,0 +1,44 @@
+{
+  "title": "集市提醒",
+  "subtitle": "您想要的物品开始出售时，我们会通知您。",
+  "form": {
+    "title": "新建提醒",
+    "hint": "请至少填写一项。",
+    "search": "搜索词",
+    "category": "类别",
+    "maxPrice": "最高价格",
+    "currency": "货币",
+    "currencyNote": "设置最高价格后，只匹配以相同货币标价的信息。",
+    "place": "城市或国家",
+    "submit": "创建提醒"
+  },
+  "empty": {
+    "title": "还没有提醒",
+    "text": "告诉我们您在找什么，例如某个城市里某个价格以内的面包车。有符合条件的信息开始出售时，您会收到通知。"
+  },
+  "list": {
+    "lastFound": "最近匹配：{{date}}",
+    "nothingYet": "暂无匹配",
+    "delete": "删除提醒：{{what}}"
+  },
+  "confirm": "删除此提醒？",
+  "button": {
+    "create": "有新的请通知我",
+    "created": "设置好了。有新信息时会通知您。",
+    "manage": "管理提醒",
+    "leftOut": "成色和最低价格不包含在提醒中。"
+  },
+  "summary": {
+    "search": "“{{search}}”",
+    "price": "{{price}}以内",
+    "place": "地点：{{place}}"
+  },
+  "error": {
+    "empty": "请至少填写一项。",
+    "limit": "最多只能有 10 个提醒。请删除一个后再添加。",
+    "duplicate": "您已有此提醒。",
+    "failed": "无法创建提醒，请重试。",
+    "load": "无法加载您的提醒。",
+    "delete": "无法删除提醒，请重试。"
+  }
+}

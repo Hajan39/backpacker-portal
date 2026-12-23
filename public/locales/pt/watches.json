@@ -1,0 +1,44 @@
+{
+  "title": "Alertas do mercado",
+  "subtitle": "Avisamos quando aquilo que procura for posto à venda.",
+  "form": {
+    "title": "Novo alerta",
+    "hint": "Preencha pelo menos um campo.",
+    "search": "Palavras a procurar",
+    "category": "Categoria",
+    "maxPrice": "Preço máximo",
+    "currency": "Moeda",
+    "currencyNote": "Com um preço máximo, só correspondem os anúncios com preço na mesma moeda.",
+    "place": "Cidade ou país",
+    "submit": "Criar alerta"
+  },
+  "empty": {
+    "title": "Ainda não há alertas",
+    "text": "Diga o que procura, por exemplo uma carrinha até certo preço numa certa cidade. Quando um anúncio correspondente for posto à venda, recebe uma notificação."
+  },
+  "list": {
+    "lastFound": "Última correspondência: {{date}}",
+    "nothingYet": "Ainda nada correspondeu",
+    "delete": "Eliminar alerta: {{what}}"
+  },
+  "confirm": "Eliminar este alerta?",
+  "button": {
+    "create": "Avisar-me de novos anúncios",
+    "created": "Feito. Vai receber avisos sobre novos anúncios.",
+    "manage": "Gerir alertas",
+    "leftOut": "O estado e o preço mínimo não fazem parte do alerta."
+  },
+  "summary": {
+    "search": "“{{search}}”",
+    "price": "até {{price}}",
+    "place": "local: {{place}}"
+  },
+  "error": {
+    "empty": "Preencha pelo menos um campo.",
+    "limit": "Pode ter no máximo 10 alertas. Elimine um para adicionar outro.",
+    "duplicate": "Já tem este alerta.",
+    "failed": "Não foi possível criar o alerta. Tente novamente.",
+    "load": "Não foi possível carregar os seus alertas.",
+    "delete": "Não foi possível eliminar o alerta. Tente novamente."
+  }
+}

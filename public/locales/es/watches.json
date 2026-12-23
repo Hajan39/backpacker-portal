@@ -1,0 +1,44 @@
+{
+  "title": "Alertas del mercado",
+  "subtitle": "Te avisamos cuando lo que buscas se ponga a la venta.",
+  "form": {
+    "title": "Nueva alerta",
+    "hint": "Rellena al menos un campo.",
+    "search": "Palabras de búsqueda",
+    "category": "Categoría",
+    "maxPrice": "Precio máximo",
+    "currency": "Moneda",
+    "currencyNote": "Con un precio máximo, solo coinciden los anuncios con precio en la misma moneda.",
+    "place": "Ciudad o país",
+    "submit": "Crear alerta"
+  },
+  "empty": {
+    "title": "Aún no tienes alertas",
+    "text": "Di qué buscas, por ejemplo una furgoneta hasta cierto precio en cierta ciudad. Cuando se ponga a la venta algo que coincida, recibirás una notificación."
+  },
+  "list": {
+    "lastFound": "Última coincidencia: {{date}}",
+    "nothingYet": "Todavía no hay coincidencias",
+    "delete": "Eliminar alerta: {{what}}"
+  },
+  "confirm": "¿Eliminar esta alerta?",
+  "button": {
+    "create": "Avísame de los nuevos",
+    "created": "Listo. Te avisaremos de los nuevos.",
+    "manage": "Gestionar alertas",
+    "leftOut": "El estado y el precio mínimo no forman parte de la alerta."
+  },
+  "summary": {
+    "search": "«{{search}}»",
+    "price": "hasta {{price}}",
+    "place": "en {{place}}"
+  },
+  "error": {
+    "empty": "Rellena al menos un campo.",
+    "limit": "Puedes tener como máximo 10 alertas. Elimina una para añadir otra.",
+    "duplicate": "Ya tienes esta alerta.",
+    "failed": "No se ha podido crear la alerta. Inténtalo de nuevo.",
+    "load": "No se han podido cargar tus alertas.",
+    "delete": "No se ha podido eliminar la alerta. Inténtalo de nuevo."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Marktplaatsmeldingen",
+  "subtitle": "We laten je weten wanneer wat je zoekt te koop komt.",
+  "form": {
+    "title": "Nieuwe melding",
+    "hint": "Vul minstens één veld in.",
+    "search": "Zoekwoorden",
+    "category": "Categorie",
+    "maxPrice": "Hoogste prijs",
+    "currency": "Valuta",
+    "currencyNote": "Met een hoogste prijs komen alleen advertenties met een prijs in dezelfde valuta in aanmerking.",
+    "place": "Stad of land",
+    "submit": "Melding maken"
+  },
+  "empty": {
+    "title": "Nog geen meldingen",
+    "text": "Geef aan wat je zoekt, bijvoorbeeld een busje tot een bepaalde prijs in een bepaalde stad. Komt er een passende advertentie te koop, dan krijg je een melding."
+  },
+  "list": {
+    "lastFound": "Laatste match: {{date}}",
+    "nothingYet": "Nog niets gevonden",
+    "delete": "Melding verwijderen: {{what}}"
+  },
+  "confirm": "Deze melding verwijderen?",
+  "button": {
+    "create": "Meld me nieuwe advertenties",
+    "created": "Klaar. Je hoort het als er iets nieuws is.",
+    "manage": "Meldingen beheren",
+    "leftOut": "Staat en laagste prijs horen niet bij de melding."
+  },
+  "summary": {
+    "search": "“{{search}}”",
+    "price": "tot {{price}}",
+    "place": "plaats: {{place}}"
+  },
+  "error": {
+    "empty": "Vul minstens één veld in.",
+    "limit": "Je kunt maximaal 10 meldingen hebben. Verwijder er een om een nieuwe toe te voegen.",
+    "duplicate": "Deze melding heb je al.",
+    "failed": "De melding kon niet worden gemaakt. Probeer het opnieuw.",
+    "load": "Je meldingen konden niet worden geladen.",
+    "delete": "De melding kon niet worden verwijderd. Probeer het opnieuw."
+  }
+}
