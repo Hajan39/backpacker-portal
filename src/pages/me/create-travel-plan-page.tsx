@@ -15,16 +15,16 @@ import type {
 
 const CreateTravelPlanPage: React.FC = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!currentUser) {
+    if (isSessionReady && !currentUser) {
       navigate({ to: "/me/travel" });
     }
-  }, [currentUser, navigate]);
+  }, [currentUser, navigate, isSessionReady]);
 
   const handleSubmit = async (
     data:

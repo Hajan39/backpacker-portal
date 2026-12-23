@@ -54,7 +54,7 @@ export function TravelPlanCard({
         <h3 className="line-clamp-2 font-semibold text-gray-900">
           {plan.title}
         </h3>
-        <div className="flex items-center gap-1 text-gray-400">
+        <div className="flex items-center gap-1 text-gray-500">
           {plan.visibility === "PUBLIC" ? (
             <Eye className="h-4 w-4" />
           ) : (
@@ -66,7 +66,7 @@ export function TravelPlanCard({
       {/* Destinations */}
       {plan.destinations && plan.destinations.length > 0 && (
         <div className="mb-3 flex items-center gap-2 text-gray-600 text-sm">
-          <MapPin className="h-4 w-4 text-gray-400" />
+          <MapPin className="h-4 w-4 text-gray-500" />
           <span className="line-clamp-1">{plan.destinations.join(" • ")}</span>
         </div>
       )}
@@ -74,7 +74,7 @@ export function TravelPlanCard({
       {/* Dates and Duration */}
       <div className="mb-3 space-y-1 text-gray-600 text-sm">
         <div className="flex items-center gap-2">
-          <Calendar className="h-4 w-4 text-gray-400" />
+          <Calendar className="h-4 w-4 text-gray-500" />
           <span>
             {formatDate(plan.start_date) || "—"} –{" "}
             {formatDate(plan.end_date) || "—"}

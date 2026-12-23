@@ -625,10 +625,11 @@ describe("createOffer", () => {
 describe("acceptOffer", () => {
   it("sends the price the member saw and lets the database decide", async () => {
     mockRpc.mockResolvedValueOnce({ data: "transfer-1", error: null });
-    await acceptOffer("offer-1", 90);
+    await acceptOffer("offer-1", 90, "EUR");
     expect(mockRpc).toHaveBeenCalledWith("accept_offer", {
       p_offer_id: "offer-1",
       p_price: 90,
+      p_currency: "EUR",
     });
   });
 
@@ -637,7 +638,7 @@ describe("acceptOffer", () => {
       data: null,
       error: { message: "The price has changed in the meantime" },
     });
-    await expect(acceptOffer("offer-1", 90)).rejects.toThrow(
+    await expect(acceptOffer("offer-1", 90, "EUR")).rejects.toThrow(
       "The price has changed in the meantime"
     );
   });

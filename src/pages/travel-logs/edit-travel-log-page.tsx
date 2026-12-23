@@ -14,7 +14,7 @@ import type { TravelLog } from "@/types/travel-logs";
 const EditTravelLogPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
   const { logId } = useParams({ from: "/travel-logs/$logId/edit" });
   const [log, setLog] = useState<TravelLog | null>(null);
   const [loading, setLoading] = useState(true);
@@ -22,7 +22,9 @@ const EditTravelLogPage: React.FC = () => {
 
   useEffect(() => {
     if (!currentUser) {
-      navigate({ to: "/" });
+      if (isSessionReady) {
+        navigate({ to: "/" });
+      }
       return;
     }
 
@@ -54,7 +56,7 @@ const EditTravelLogPage: React.FC = () => {
     };
 
     loadLog();
-  }, [logId, currentUser, navigate, t]);
+  }, [logId, currentUser, navigate, t, isSessionReady]);
 
   if (loading) {
     return (

@@ -44,7 +44,7 @@ export function OffersList({
 
   const acceptOfferMutation = useMutation({
     mutationFn: (offer: ListingOffer) =>
-      acceptOffer(offer.id, offer.offered_price),
+      acceptOffer(offer.id, offer.offered_price, offer.currency),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["offers", listingId] });
       queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
@@ -90,6 +90,13 @@ export function OffersList({
         return (
           <Badge variant="outline">
             {t("listings.offers.status.cancelled", "Cancelled")}
+          </Badge>
+        );
+      }
+      case "withdrawn": {
+        return (
+          <Badge variant="outline">
+            {t("listings.offers.status.withdrawn", "Withdrawn")}
           </Badge>
         );
       }
@@ -194,17 +201,18 @@ export function OffersList({
                       {offer.offered_price.toLocaleString(locale)}{" "}
                       {offer.currency || currency}
                     </div>
-                    {askingPrice > 0 && (
-                      <div
-                        className={`text-sm ${
-                          diff.amount > 0 ? "text-red-600" : "text-green-600"
-                        }`}
-                      >
-                        {diff.amount > 0 ? "-" : "+"}
-                        {Math.abs(diff.amount).toLocaleString(locale)} (
-                        {Math.abs(Number.parseFloat(diff.percent))}%)
-                      </div>
-                    )}
+                    {askingPrice > 0 &&
+                      (offer.currency || currency) === currency && (
+                        <div
+                          className={`text-sm ${
+                            diff.amount > 0 ? "text-red-600" : "text-green-600"
+                          }`}
+                        >
+                          {diff.amount > 0 ? "-" : "+"}
+                          {Math.abs(diff.amount).toLocaleString(locale)} (
+                          {Math.abs(Number.parseFloat(diff.percent))}%)
+                        </div>
+                      )}
                   </div>
                 </div>
 

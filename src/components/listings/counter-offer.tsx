@@ -59,7 +59,7 @@ export function SuggestPrice({ offer }: { offer: ListingOffer }) {
   const [note, setNote] = useState("");
 
   const suggest = useMutation({
-    mutationFn: () => suggestPrice(offer.id, Number(price), note.trim()),
+    mutationFn: () => suggestPrice(offer, Number(price), note.trim()),
     onSuccess: () => {
       setOpen(false);
       setPrice("");
@@ -171,7 +171,7 @@ export function MyPendingOffer({ offer }: { offer: ListingOffer }) {
   const answer = useMutation({
     mutationFn: (action: "accept" | "withdraw") =>
       action === "accept" && offer.counter_price !== null
-        ? acceptOffer(offer.id, offer.counter_price)
+        ? acceptOffer(offer.id, offer.counter_price, offer.currency)
         : withdrawOffer(offer.id),
     // Also after a failure: the seller may have changed something meanwhile.
     onSettled: refresh,

@@ -1,5 +1,5 @@
 import { Check, ChevronsUpDown, MapPin } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -49,6 +49,7 @@ export function LocationSelect({
   const { t } = useTranslation();
   const defaultPlaceholder =
     placeholder || t("location.selectPlaceholder", "Select location...");
+  const id = useId();
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCountryIso2, setSelectedCountryIso2] = useState<string | null>(
@@ -198,7 +199,7 @@ export function LocationSelect({
   return (
     <div className={className}>
       {label && (
-        <Label className="mb-1.5 block text-sm" htmlFor="location-select">
+        <Label className="mb-1.5 block text-sm" htmlFor={id} id={`${id}-label`}>
           {label}
         </Label>
       )}
@@ -206,11 +207,14 @@ export function LocationSelect({
         <PopoverTrigger asChild>
           <Button
             aria-expanded={open}
+            aria-label={label ? undefined : defaultPlaceholder}
+            aria-labelledby={label ? `${id}-label ${id}` : undefined}
             className={cn(
               "h-9 w-full justify-between text-sm",
               !value && "text-muted-foreground",
               error && "border-destructive"
             )}
+            id={id}
             role="combobox"
             variant="outline"
           >

@@ -15,7 +15,7 @@ import { CreateJobPageSEO } from "../../components/seo/seo-wrapper";
 const CreateJobPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
+  const { currentUser, isSessionReady } = useAuth();
   const { profile } = useUser();
   const { createJob, loading } = useJobs();
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -72,11 +72,11 @@ const CreateJobPage: React.FC = () => {
 
   useEffect(() => {
     // Redirect if user is not authenticated
-    if (!currentUser) {
+    if (isSessionReady && !currentUser) {
       navigate({ to: "/" });
       return;
     }
-  }, [currentUser, navigate]);
+  }, [currentUser, navigate, isSessionReady]);
 
   if (!currentUser) {
     return null;

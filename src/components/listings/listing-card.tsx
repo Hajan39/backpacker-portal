@@ -60,7 +60,7 @@ export function ListingCard({
               src={primaryImage}
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-gray-400">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-gray-500">
               <ImageOff aria-hidden="true" className="h-10 w-10" />
               <span className="text-gray-600 text-xs">
                 {t("listings.card.noImage")}
@@ -157,7 +157,7 @@ export function ListingCard({
         </div>
 
         {/* Created date */}
-        <div className="mt-2 flex items-center gap-1 text-gray-400 text-xs">
+        <div className="mt-2 flex items-center gap-1 text-gray-500 text-xs">
           <Calendar className="h-3 w-3" />
           <span>
             {new Date(listing.created_at || "").toLocaleDateString(

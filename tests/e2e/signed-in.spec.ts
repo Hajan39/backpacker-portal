@@ -175,7 +175,10 @@ test("posts a job, another member saves it, applies and writes", async ({
   );
   await workerPage.goto(`/marketplace/jobs/${job.id}`);
   await expect(
-    workerPage.getByText("This job is no longer open.").first()
+    workerPage
+      .getByText("This job is no longer open.")
+      .filter({ visible: true })
+      .first()
   ).toBeVisible();
   await employerPage.reload();
   await employerPage.getByRole("button", { name: "Extend by 60 days" }).click();
@@ -587,8 +590,51 @@ test("downloads the data and deletes the account", async ({ browser }) => {
   expect(data.listings[0].title).toBe("Old stove");
   expect(data.offers_made).toHaveLength(1);
 
+  // A conversation about something the leaver takes down with them.
+  const talk = await must(
+    leaver.db
+      .from("conversations")
+      .insert({
+        type: "LISTING",
+        topic_ref_type: "LISTING",
+        topic_ref_id: own,
+        participant_ids: [leaver.id, other.id],
+        last_message: "Bye",
+        last_message_sender_id: leaver.id,
+      })
+      .select("id")
+      .single()
+  );
+  for (const [member, text] of [
+    [other, "Is the stove still there?"],
+    [leaver, "Bye"],
+  ] as const) {
+    await must(
+      member.db
+        .from("messages")
+        .insert({ conversation_id: talk.id, sender_id: member.id, text })
+        .select("id")
+    );
+  }
+
   await pressAndConfirm(page, "Delete account");
   await expect(page.locator('header [data-auth="login"]')).toBeVisible();
+
+  // The other side keeps their half of the conversation.
+  const { data: kept } = await other.db
+    .from("conversations")
+    .select("last_message, last_message_sender_id")
+    .eq("id", talk.id)
+    .single();
+  expect(kept).toEqual({
+    last_message: "Is the stove still there?",
+    last_message_sender_id: other.id,
+  });
+  // A device that is still signed in cannot bring the profile back.
+  const { error: revived } = await leaver.db
+    .from("users")
+    .insert({ id: leaver.id, name: "Leaver", email: leaver.email });
+  expect(revived?.message).toContain("no longer exists");
 
   const { error } = await leaver.db.auth.signInWithPassword(leaver);
   expect(error?.message).toMatch(/invalid login/i);
@@ -623,6 +669,8 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
   await page.locator("textarea").first().fill("Ready for the road.");
   await page.getByLabel("Category").click();
   await page.getByRole("option", { name: "Vehicle", exact: true }).click();
+  await page.getByLabel("Make").fill("Toyota");
+  await page.getByLabel("Model").fill("Hiace");
   await page.getByLabel("Year").fill("2012");
   await page.getByLabel("Mileage (km)").fill("210000");
   await page.locator('input[type="file"]').setInputFiles(PHOTO);
@@ -670,4 +718,110 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
   const photo = await page.request.get(logs?.[0]?.photos?.[0]);
   expect(photo.ok()).toBe(false);
   expectOnlyGoneAccount(page);
+});
+
+test("does not let anybody bend a deal", async ({ browser }) => {
+  const [seller, buyer] = await Promise.all([
+    newMember("Seller"),
+    newMember("Buyer"),
+  ]);
+  const pages = await Promise.all([
+    signIn(browser, seller),
+    signIn(browser, buyer),
+  ]);
+  const item = await newListing(seller, {
+    title: "Tent",
+    category: "camping",
+    price: 100,
+  });
+  const offer = await must(
+    buyer.db
+      .from("listing_offers")
+      .insert({
+        listing_id: item,
+        buyer_id: buyer.id,
+        offered_price: 100,
+        currency: "EUR",
+      })
+      .select("id")
+      .single()
+  );
+
+  // The seller still sees 100 EUR when the buyer switches to 100 CZK.
+  await must(
+    buyer.db
+      .from("listing_offers")
+      .update({ currency: "CZK" })
+      .eq("id", offer.id)
+      .select("id")
+  );
+  const accept = (currency: string) =>
+    seller.db.rpc("accept_offer", {
+      p_offer_id: offer.id,
+      p_price: 100,
+      p_currency: currency,
+    });
+  expect((await accept("EUR")).error?.message).toContain("price has changed");
+
+  // Offers survive an attempt to erase the listing.
+  const erased = await seller.db.from("listings").delete().eq("id", item);
+  expect(erased.error?.message).toContain("cannot be erased");
+  expect((await accept("CZK")).error).toBeNull();
+
+  // Ratings need a context, notifications a confirmed address.
+  const rating = await buyer.db.from("reviews").insert({
+    reviewer_id: buyer.id,
+    reviewed_id: seller.id,
+    rating: 1,
+    context_id: item,
+    context_type: null,
+  });
+  expect(rating.error?.message).toContain("made a deal with");
+  await must(
+    buyer.db
+      .from("users")
+      .update({ email: "stranger@example.test" })
+      .eq("id", buyer.id)
+      .select("id")
+  );
+  const { data: profile } = await buyer.db.rpc("get_my_profile");
+  expect(profile?.[0]?.email).toBe(buyer.email);
+
+  // A withdrawn application stays withdrawn.
+  const job = await must(
+    seller.db
+      .from("jobs")
+      .insert({
+        author_id: seller.id,
+        title: "Camp helper",
+        company: "Camp",
+        location: "Nelson",
+        description: "Help around the camp.",
+        category: "other",
+        duration: "1-3 months",
+        salary: 0,
+      })
+      .select("id")
+      .single()
+  );
+  const application = await must(
+    buyer.db
+      .from("applications")
+      .insert({ job_id: job.id, applicant_id: buyer.id })
+      .select("id")
+      .single()
+  );
+  await must(
+    buyer.db
+      .from("applications")
+      .update({ status: "WITHDRAWN" })
+      .eq("id", application.id)
+      .select("id")
+  );
+  const revived = await seller.db
+    .from("applications")
+    .update({ status: "ACCEPTED" })
+    .eq("id", application.id);
+  expect(revived.error?.message).toContain("was withdrawn");
+  expectClean(...pages);
 });

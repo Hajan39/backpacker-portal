@@ -829,12 +829,14 @@ export async function getMyOffers(
  */
 export async function acceptOffer(
   offerId: string,
-  price: number
+  price: number,
+  currency: string | null
 ): Promise<void> {
   await requireSessionUserId();
   const { error } = await supabase.rpc("accept_offer", {
     p_offer_id: offerId,
     p_price: price,
+    p_currency: currency ?? undefined,
   });
 
   if (error) {
@@ -845,15 +847,16 @@ export async function acceptOffer(
 
 /** The seller answers a pending offer with another price. */
 export async function suggestPrice(
-  offerId: string,
+  offer: Pick<ListingOffer, "id" | "currency">,
   price: number,
   message?: string
 ): Promise<void> {
   await requireSessionUserId();
+  // The buyer may have switched to another currency in the meantime.
   const { error } = await supabase
     .from("listing_offers")
     .update({ counter_price: price, counter_message: message || null })
-    .eq("id", offerId)
+    .match({ id: offer.id, currency: offer.currency })
     .select("id")
     .single();
 

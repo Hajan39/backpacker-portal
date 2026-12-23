@@ -102,7 +102,7 @@ const Image: React.FC<ImageProps> = ({
       {/* Loading Placeholder */}
       {!isInView && (
         <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-gray-200">
-          <div className="text-gray-400 text-sm">
+          <div className="text-gray-500 text-sm">
             {t("common.loading", "Loading...")}
           </div>
         </div>

@@ -37,7 +37,7 @@ export function TravelLogCard({
             src={firstPhoto}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-gray-400">
+          <div className="flex h-full w-full items-center justify-center text-gray-500">
             {t("travelLogs.card.noPhoto", "📝 No photo")}
           </div>
         )}

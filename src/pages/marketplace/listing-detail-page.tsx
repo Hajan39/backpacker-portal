@@ -229,7 +229,7 @@ const ListingDetailPage: React.FC = () => {
               </div>
             ) : (
               <div className="flex aspect-video items-center justify-center bg-gray-200">
-                <Package className="h-16 w-16 text-gray-400" />
+                <Package className="h-16 w-16 text-gray-500" />
               </div>
             )}
             {listing.sale?.is_top && (
@@ -303,7 +303,7 @@ const ListingDetailPage: React.FC = () => {
               (listing.locations && listing.locations.length > 0)) && (
               <div className="mb-6">
                 <div className="mb-4 flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-5 w-5 text-gray-400" />
+                  <MapPin className="mt-0.5 h-5 w-5 text-gray-500" />
                   <div className="flex-1">
                     <h3 className="mb-1 font-semibold text-lg">
                       {t("listings.detail.location")}
@@ -461,7 +461,7 @@ const ListingDetailPage: React.FC = () => {
             </div>
 
             {/* Created date */}
-            <div className="mb-6 flex items-center gap-1 text-gray-400 text-sm">
+            <div className="mb-6 flex items-center gap-1 text-gray-500 text-sm">
               <Calendar className="h-4 w-4" />
               <span>
                 {t("listings.detail.listedOn")}{" "}

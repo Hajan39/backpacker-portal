@@ -139,7 +139,7 @@ const FavoritesPage: React.FC = () => {
             <p className="text-gray-500 text-lg">
               {t("favorites.empty", "No favorites yet")}
             </p>
-            <p className="mt-1 text-gray-400 text-sm">
+            <p className="mt-1 text-gray-500 text-sm">
               {t(
                 "favorites.emptyHint",
                 "Tap the heart on a listing or job offer to save it here."

@@ -1606,7 +1606,7 @@ export type Database = {
     };
     Functions: {
       accept_offer: {
-        Args: { p_offer_id: string; p_price: number };
+        Args: { p_currency?: string; p_offer_id: string; p_price: number };
         Returns: string;
       };
       delete_my_account: { Args: never; Returns: undefined };

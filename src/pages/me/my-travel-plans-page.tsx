@@ -40,10 +40,10 @@ const MyTravelPlansPage: React.FC = () => {
   });
 
   useEffect(() => {
-    if (!currentUser) {
+    if (isSessionReady && !currentUser) {
       navigate({ to: "/" });
     }
-  }, [currentUser, navigate]);
+  }, [currentUser, navigate, isSessionReady]);
 
   const handleDeletePlan = async (planId: string) => {
     if (
@@ -146,7 +146,7 @@ const MyTravelPlansPage: React.FC = () => {
                 </div>
                 <div className="flex gap-2 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
                   <Link
-                    className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+                    className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-600"
                     params={{ id: plan.id }}
                     title={t("travel.actions.edit", "Edit plan")}
                     to="/me/travel/$id"
@@ -154,7 +154,7 @@ const MyTravelPlansPage: React.FC = () => {
                     <Edit className="h-4 w-4" />
                   </Link>
                   <button
-                    className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-red-600"
+                    className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-red-600"
                     onClick={() => handleDeletePlan(plan.id)}
                     title={t("travel.actions.delete", "Delete plan")}
                     type="button"
@@ -170,7 +170,7 @@ const MyTravelPlansPage: React.FC = () => {
 
               {plan.destinations && plan.destinations.length > 0 && (
                 <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
-                  <MapPin className="h-4 w-4 text-gray-400" />
+                  <MapPin className="h-4 w-4 text-gray-500" />
                   <span className="line-clamp-1">
                     {plan.destinations?.join(" • ")}
                   </span>
@@ -178,7 +178,7 @@ const MyTravelPlansPage: React.FC = () => {
               )}
 
               <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
-                <Calendar className="h-4 w-4 text-gray-400" />
+                <Calendar className="h-4 w-4 text-gray-500" />
                 <span>
                   {formatDate(plan.start_date) || "—"} –{" "}
                   {formatDate(plan.end_date) || "—"}
@@ -187,7 +187,7 @@ const MyTravelPlansPage: React.FC = () => {
 
               {plan.participant_ids && plan.participant_ids.length > 0 && (
                 <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
-                  <Users className="h-4 w-4 text-gray-400" />
+                  <Users className="h-4 w-4 text-gray-500" />
                   <span>
                     {plan.participant_ids.length}{" "}
                     {t("travel.participants", "participants")}
