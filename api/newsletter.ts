@@ -1,4 +1,5 @@
 import { escapeHtml } from "./_jobs.js";
+import { mailService, sendMail } from "./_mail.js";
 import { notificationTexts } from "./_notification-texts.js";
 import { page } from "./_page.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
@@ -64,26 +65,14 @@ async function sendConfirmation(
     return true;
   }
   const texts = notificationTexts[language];
-  const sent = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      "api-key": process.env.BREVO_API_KEY ?? "",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      sender: {
-        name: process.env.BREVO_SENDER_NAME ?? "BackpackerPortal",
-        email: process.env.BREVO_SENDER_EMAIL ?? "noreply@backpackerportal.com",
-      },
-      to: [{ email }],
-      subject: texts.confirm_title,
-      htmlContent: `<div lang="${language}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#111">
+  const sent = await sendMail({
+    to: email,
+    subject: texts.confirm_title,
+    html: `<div lang="${language}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#111">
 <p style="font-size:18px;line-height:1.5">${escapeHtml(texts.confirm_text)}</p>
 <p style="margin:24px 0"><a href="${SITE}${escapeHtml(confirmUrl(token, language))}" style="background:#1e3a8a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(texts.confirm_action)}</a></p></div>`,
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  }).catch(() => null);
-  if (!sent?.ok) {
+  });
+  if (!sent) {
     // Let the next attempt try again today.
     await database(
       `newsletter_subscribers?unsubscribe_token=eq.${token}`,
@@ -136,7 +125,7 @@ export default async function handler(req: Request): Promise<Response> {
   if (!["GET", "HEAD", "POST"].includes(req.method)) {
     return reply({ error: "Method not allowed" }, 405);
   }
-  if (!(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.BREVO_API_KEY)) {
+  if (!(process.env.SUPABASE_SERVICE_ROLE_KEY && mailService())) {
     return reply({ error: "Not configured" }, 503);
   }
   const { searchParams } = new URL(req.url);

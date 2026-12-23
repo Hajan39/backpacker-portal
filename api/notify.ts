@@ -1,4 +1,5 @@
 import { escapeHtml } from "./_jobs.js";
+import { type Mail, mailService, sendMails } from "./_mail.js";
 import { notificationTexts, type Texts } from "./_notification-texts.js";
 import { sendPush, type Vapid } from "./_push.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
@@ -40,16 +41,12 @@ type Notification = {
 type Env = {
   supabaseUrl: string;
   serviceRoleKey: string;
-  /** Without it members are told in the app and by push only. */
-  brevoApiKey: string | undefined;
-  sender: { name: string; email: string };
   vapid: Vapid | null;
 };
 
 function readEnv(): Env | null {
   const supabaseUrl = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const brevoApiKey = process.env.BREVO_API_KEY;
   if (!(supabaseUrl && serviceRoleKey)) {
     return null;
   }
@@ -58,11 +55,6 @@ function readEnv(): Env | null {
   return {
     supabaseUrl,
     serviceRoleKey,
-    brevoApiKey,
-    sender: {
-      name: process.env.BREVO_SENDER_NAME ?? "BackpackerPortal",
-      email: process.env.BREVO_SENDER_EMAIL ?? "noreply@backpackerportal.com",
-    },
     vapid:
       publicKey && privateKey ? { publicKey, privateKey, subject: SITE } : null,
   };
@@ -134,31 +126,15 @@ function mailHtml(texts: Texts, text: string, item: Notification): string {
 const unsubscribeUrl = (item: Notification): string =>
   `${SITE}/api/unsubscribe?member=${item.unsubscribe_token}`;
 
-async function sendMail(
-  env: Env & { brevoApiKey: string },
-  texts: Texts,
-  item: Notification
-): Promise<boolean> {
+function toMail(item: Notification & { email: string }): Mail {
+  const texts = notificationTexts[item.language] ?? notificationTexts.en;
   const text = notificationText(texts, item);
-  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: { "api-key": env.brevoApiKey, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      sender: env.sender,
-      to: [{ email: item.email }],
-      subject: text.slice(0, 200),
-      htmlContent: mailHtml(texts, text, item),
-      headers: {
-        "List-Unsubscribe": `<${unsubscribeUrl(item)}>`,
-        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      },
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!response.ok) {
-    console.error(`Notification e-mail refused: HTTP ${response.status}`);
-  }
-  return response.ok;
+  return {
+    to: item.email,
+    subject: text.slice(0, 200),
+    html: mailHtml(texts, text, item),
+    unsubscribeUrl: unsubscribeUrl(item),
+  };
 }
 
 async function pushAll(env: Env, item: Notification): Promise<number> {
@@ -190,28 +166,29 @@ export async function deliver(env: Env) {
   const items = (await response.json()) as Notification[];
   const counts = { claimed: items.length, mailed: 0, pushed: 0, failed: 0 };
 
-  await Promise.all(
-    items.map(async (item) => {
+  // Without an e-mail service members are told in the app and by push only.
+  const mailed = mailService()
+    ? items.filter((item): item is Notification & { email: string } =>
+        Boolean(item.email)
+      )
+    : [];
+  const [accepted] = await Promise.all([
+    sendMails(mailed.map(toMail)),
+    ...items.map(async (item) => {
       counts.pushed += await pushAll(env, item).catch(() => 0);
-      const { brevoApiKey } = env;
-      if (!(item.email && brevoApiKey)) {
-        return;
-      }
-      const texts = notificationTexts[item.language] ?? notificationTexts.en;
-      const sent = await sendMail({ ...env, brevoApiKey }, texts, item).catch(
-        () => false
-      );
-      if (sent) {
-        counts.mailed += 1;
-        return;
-      }
-      counts.failed += 1;
-      // Back to the queue; the database stops after three attempts.
-      await database(env, `member_notifications?id=eq.${item.id}`, {
+    }),
+  ]);
+  counts.mailed = accepted.filter(Boolean).length;
+  const refused = mailed.filter((_, i) => !accepted[i]);
+  counts.failed = refused.length;
+  // Back to the queue; the database stops after three attempts.
+  await Promise.all(
+    refused.map((item) =>
+      database(env, `member_notifications?id=eq.${item.id}`, {
         method: "PATCH",
         body: { delivered_at: null },
-      });
-    })
+      })
+    )
   );
   return counts;
 }

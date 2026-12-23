@@ -19,7 +19,7 @@ describe("newsletter confirmation", () => {
   beforeEach(() => {
     vi.stubEnv("VITE_SUPABASE_URL", "https://db.test");
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
-    vi.stubEnv("BREVO_API_KEY", "brevo");
+    vi.stubEnv("RESEND_API_KEY", "resend");
     fetchMock.mockReset();
     vi.stubGlobal("fetch", fetchMock);
   });
@@ -33,13 +33,13 @@ describe("newsletter confirmation", () => {
       .mockResolvedValueOnce(Response.json(TOKEN))
       .mockResolvedValueOnce(new Response("{}"));
     expect((await ask()).status).toBe(200);
-    const mail = JSON.parse(fetchMock.mock.calls[1][1].body);
-    expect(mail.to).toEqual([{ email: "a@example.test" }]);
+    const [mail] = JSON.parse(fetchMock.mock.calls[1][1].body);
+    expect(mail.to).toEqual(["a@example.test"]);
     expect(mail.subject).toBe("Potvrďte odběr nabídek práce");
-    expect(mail.htmlContent).toContain(`token=${TOKEN}&amp;lang=cs`);
+    expect(mail.html).toContain(`token=${TOKEN}&amp;lang=cs`);
   });
 
-  it.each(["SUPABASE_SERVICE_ROLE_KEY", "BREVO_API_KEY"])(
+  it.each(["SUPABASE_SERVICE_ROLE_KEY", "RESEND_API_KEY"])(
     "promises nothing while %s is not set",
     async (name) => {
       vi.stubEnv(name, "");

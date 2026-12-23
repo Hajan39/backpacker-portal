@@ -2,6 +2,7 @@ export const config = {
   runtime: "edge",
 };
 
+import { type Mail, mailService, sendMail } from "./_mail.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
 /**
@@ -30,8 +31,6 @@ type Env = {
   serviceRoleKey: string;
   adminEmail: string;
 };
-
-type Mail = { to: string; subject: string; html: string };
 
 class RequestError extends Error {
   readonly status: number;
@@ -187,11 +186,10 @@ export default async function handler(req: Request): Promise<Response> {
     return json({ error: "Method not allowed" }, 405);
   }
 
-  const brevoApiKey = process.env.BREVO_API_KEY;
   const adminEmail = process.env.ADMIN_EMAIL;
   const supabaseUrl = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!(brevoApiKey && adminEmail && supabaseUrl && serviceRoleKey)) {
+  if (!(mailService() && adminEmail && supabaseUrl && serviceRoleKey)) {
     return json({ error: "Email service not configured" }, 503);
   }
   const env: Env = { supabaseUrl, serviceRoleKey, adminEmail };
@@ -220,23 +218,8 @@ export default async function handler(req: Request): Promise<Response> {
     }
 
     const mail = await buildMail(env, user, payload);
-    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: { "api-key": brevoApiKey, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        sender: {
-          name: process.env.BREVO_SENDER_NAME ?? "BackpackerPortal",
-          email:
-            process.env.BREVO_SENDER_EMAIL ?? "noreply@backpackerportal.com",
-        },
-        to: [{ email: mail.to }],
-        subject: mail.subject,
-        htmlContent: mail.html,
-      }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    if (!res.ok) {
-      throw new Error(`Brevo error ${res.status}`);
+    if (!(await sendMail(mail))) {
+      return json({ ok: false, error: "Failed to send email" }, 500);
     }
     return json({ ok: true }, 200);
   } catch (error) {

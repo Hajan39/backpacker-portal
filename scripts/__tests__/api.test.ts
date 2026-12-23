@@ -24,7 +24,7 @@ beforeEach(() => {
   calls = [];
   vi.stubEnv("VITE_SUPABASE_URL", "https://db.test");
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
-  vi.stubEnv("BREVO_API_KEY", "brevo");
+  vi.stubEnv("RESEND_API_KEY", "resend");
   vi.stubEnv("ADMIN_EMAIL", "admin@example.com");
   vi.stubEnv("CRON_SECRET", "cron");
   vi.spyOn(console, "log").mockImplementation(() => undefined);
@@ -73,31 +73,31 @@ describe("send-email", () => {
     calls.length = 0;
     emailBackend();
     expect((await sendEmail(post(contact))).status).toBe(403);
-    expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
+    expect(calls.some((c) => c.url.includes("resend.com"))).toBe(false);
   });
 
   it("sends nothing for a message that does not exist", async () => {
     stubFetch(() => reply([]));
     expect((await sendEmail(post(contact))).status).toBe(404);
-    expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
+    expect(calls.some((c) => c.url.includes("resend.com"))).toBe(false);
   });
 
   it("rejects an invalid session", async () => {
     stubFetch(() => reply({}, 401));
     expect((await sendEmail(post(contact, "bad"))).status).toBe(401);
-    expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
+    expect(calls.some((c) => c.url.includes("resend.com"))).toBe(false);
   });
 
   it("builds an escaped email from database rows", async () => {
     emailBackend();
     const res = await sendEmail(post(contact, "token"));
     expect(res.status).toBe(200);
-    const sent = JSON.parse(String(calls.at(-1)?.init?.body));
-    expect(sent.to).toEqual([{ email: "admin@example.com" }]);
+    const [sent] = JSON.parse(String(calls.at(-1)?.init?.body));
+    expect(sent.to).toEqual(["admin@example.com"]);
     expect(sent.subject).toBe("[Contact] Hi Bcc: x");
-    expect(sent.htmlContent).toContain("&lt;img src=x&gt;<br>hello");
-    expect(sent.htmlContent).toContain("&lt;b&gt;Me&lt;/b&gt;");
-    expect(sent.htmlContent).not.toContain("<img");
+    expect(sent.html).toContain("&lt;img src=x&gt;<br>hello");
+    expect(sent.html).toContain("&lt;b&gt;Me&lt;/b&gt;");
+    expect(sent.html).not.toContain("<img");
   });
 
   it("refuses someone else's submission and bad ids", async () => {
@@ -105,7 +105,7 @@ describe("send-email", () => {
     expect((await sendEmail(post(contact, "token"))).status).toBe(403);
     const bad = { type: "contact", submissionId: "1&select=*" };
     expect((await sendEmail(post(bad, "token"))).status).toBe(400);
-    expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
+    expect(calls.some((c) => c.url.includes("resend.com"))).toBe(false);
   });
 });
 
@@ -194,8 +194,8 @@ describe("send-job-alerts", () => {
       unrecorded: 0,
       nothingNew: 0,
     });
-    const mail = calls.find((c) => c.url.includes("brevo"));
-    const body = JSON.parse(String(mail?.init?.body));
+    const mail = calls.find((c) => c.url.includes("resend.com"));
+    const [body] = JSON.parse(String(mail?.init?.body));
     expect(body.subject).toBe("2 new jobs this week");
     expect(body.headers["List-Unsubscribe-Post"]).toBe(
       "List-Unsubscribe=One-Click"
@@ -224,12 +224,12 @@ describe("send-job-alerts", () => {
     });
     const res = await sendAlerts(request());
     expect(await res.json()).toMatchObject({ sent: 1, nothingNew: 1 });
-    const mails = calls.filter((c) => c.url.includes("brevo"));
+    const mails = calls.filter((c) => c.url.includes("resend.com"));
     expect(mails).toHaveLength(1);
-    const body = JSON.parse(String(mails[0].init?.body));
+    const [body] = JSON.parse(String(mails[0].init?.body));
     expect(body.subject).toBe("1 new job this week: barista · Australia");
-    expect(body.htmlContent).toContain("Barista");
-    expect(body.htmlContent).not.toContain("Picker");
-    expect(body.htmlContent).toContain("country=AU&amp;q=barista&amp;utm_");
+    expect(body.html).toContain("Barista");
+    expect(body.html).not.toContain("Picker");
+    expect(body.html).toContain("country=AU&amp;q=barista&amp;utm_");
   });
 });

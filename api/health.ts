@@ -1,3 +1,5 @@
+import { mailService } from "./_mail.js";
+
 export const config = {
   runtime: "edge",
 };
@@ -44,7 +46,12 @@ export async function isDatabaseHealthy(): Promise<boolean> {
 export async function healthResponse(): Promise<Response> {
   const ok = await isDatabaseHealthy();
   return new Response(
-    JSON.stringify({ ok, timestamp: new Date().toISOString() }),
+    JSON.stringify({
+      ok,
+      // Which e-mail service is set up; says nothing about delivery.
+      mail: mailService() ?? "off",
+      timestamp: new Date().toISOString(),
+    }),
     {
       status: ok ? 200 : 503,
       headers: {

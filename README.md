@@ -53,8 +53,15 @@ that signing in works, then enable CAPTCHA with the secret key in the Supabase
 dashboard. The other way round nobody can sign in with a password.
 
 **Edge functions only** (Vercel project settings, secret):
-`SUPABASE_SERVICE_ROLE_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`,
-`BREVO_SENDER_NAME`, `ADMIN_EMAIL`, `CRON_SECRET`, `VAPID_PRIVATE_KEY`.
+`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`,
+`VAPID_PRIVATE_KEY`, and optionally `MAIL_FROM`
+(`BackpackerPortal <noreply@backpackerportal.com>` when unset).
+
+E-mail goes through [Resend](https://resend.com) (`api/_mail.ts`); the domain
+of the sender must be verified there. Until `RESEND_API_KEY` is set, the old
+`BREVO_API_KEY`, `BREVO_SENDER_EMAIL` and `BREVO_SENDER_NAME` still work.
+`/health` says which one is in use. Sign-up and password e-mails are sent by
+Supabase with its own SMTP settings (Authentication).
 
 Create the push key pair once with `npx web-push generate-vapid-keys` and put
 both halves straight into Vercel. A new pair silently ends every existing push

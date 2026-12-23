@@ -9,6 +9,7 @@ import {
   perkLabel,
   placeText,
 } from "./_jobs.js";
+import { type Mail, mailService, sendMails } from "./_mail.js";
 
 export const config = {
   runtime: "edge",
@@ -17,7 +18,8 @@ export const config = {
 const SITE = "https://www.backpackerportal.com";
 const MAX_JOBS = 10;
 const PAGE_SIZE = 100;
-const CHUNK = 20;
+// Sent in one request, then recorded.
+const CHUNK = 50;
 // Weekly send: anyone mailed more recently than this is skipped.
 const RESEND_GUARD_MS = 6 * 86_400_000;
 const TIMEOUT_MS = 20_000;
@@ -61,32 +63,6 @@ function describe(query: JobQuery): string {
   ]
     .filter(Boolean)
     .join(" · ");
-}
-
-async function sendBrevoEmail(
-  apiKey: string,
-  sender: { name: string; email: string },
-  toEmail: string,
-  subject: string,
-  htmlContent: string,
-  unsubscribeToken: string
-): Promise<boolean> {
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: { "api-key": apiKey, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      sender,
-      to: [{ email: toEmail }],
-      subject,
-      htmlContent,
-      headers: {
-        "List-Unsubscribe": `<${SITE}/api/unsubscribe?token=${unsubscribeToken}>`,
-        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      },
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  return res.ok;
 }
 
 function jobsHtml(jobs: JobRow[]): string {
@@ -148,15 +124,8 @@ function json(body: unknown, status: number): Response {
   });
 }
 
-type Sender = { name: string; email: string };
-
 async function sendDigests(
-  env: {
-    supabaseUrl: string;
-    serviceRoleKey: string;
-    brevoApiKey: string;
-    sender: Sender;
-  },
+  env: { supabaseUrl: string; serviceRoleKey: string },
   jobs: JobRow[]
 ) {
   const table = `${env.supabaseUrl}/rest/v1/newsletter_subscribers`;
@@ -169,32 +138,28 @@ async function sendDigests(
     nothingNew: 0,
   };
 
-  const sendOne = async (s: SubRow) => {
+  /** The subscriber's digest, or null when nothing new matches. */
+  const digest = (s: SubRow): Mail | null => {
     const params = new URLSearchParams(s.filters ?? {});
     const query = parseJobQuery(params);
     const label = describe(query);
     const found = label ? jobs.filter((j) => matches(j, query)) : jobs;
     if (found.length === 0) {
-      counts.nothingNew += 1;
-      return;
+      return null;
     }
     const noun = found.length === 1 ? "job" : "jobs";
-    const ok = await sendBrevoEmail(
-      env.brevoApiKey,
-      env.sender,
-      s.email,
-      `${found.length} new ${noun} this week${label ? `: ${label}` : ""}`,
-      digestHtml(found.slice(0, MAX_JOBS), s.unsubscribe_token, {
+    return {
+      to: s.email,
+      subject: `${found.length} new ${noun} this week${label ? `: ${label}` : ""}`,
+      html: digestHtml(found.slice(0, MAX_JOBS), s.unsubscribe_token, {
         label,
         params: esc(params.toString()),
       }),
-      s.unsubscribe_token
-    ).catch(() => false);
-    if (!ok) {
-      counts.failed += 1;
-      return;
-    }
-    counts.sent += 1;
+      unsubscribeUrl: `${SITE}/api/unsubscribe?token=${s.unsubscribe_token}`,
+    };
+  };
+
+  const record = async (s: SubRow) => {
     try {
       await supabaseRequest(
         `${table}?id=eq.${encodeURIComponent(s.id)}`,
@@ -216,6 +181,19 @@ async function sendDigests(
     }
   };
 
+  const sendLot = async (lot: SubRow[]) => {
+    const ready = lot.flatMap((s) => {
+      const mail = digest(s);
+      return mail ? [{ s, mail }] : [];
+    });
+    const accepted = await sendMails(ready.map(({ mail }) => mail));
+    const sent = ready.filter((_, i) => accepted[i]);
+    counts.nothingNew += lot.length - ready.length;
+    counts.sent += sent.length;
+    counts.failed += ready.length - sent.length;
+    await Promise.all(sent.map(({ s }) => record(s)));
+  };
+
   // Keyset paging: stable even though rows drop out of the filter once sent.
   let lastId = "";
   for (;;) {
@@ -227,7 +205,7 @@ async function sendDigests(
     const page = (await res.json()) as SubRow[];
     counts.subscribers += page.length;
     for (let i = 0; i < page.length; i += CHUNK) {
-      await Promise.all(page.slice(i, i + CHUNK).map(sendOne));
+      await sendLot(page.slice(i, i + CHUNK));
     }
     if (page.length < PAGE_SIZE) {
       return counts;
@@ -250,12 +228,7 @@ export default async function handler(req: Request): Promise<Response> {
 
   const supabaseUrl = process.env.VITE_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const brevoApiKey = process.env.BREVO_API_KEY;
-  const sender = {
-    name: process.env.BREVO_SENDER_NAME ?? "BackpackerPortal",
-    email: process.env.BREVO_SENDER_EMAIL ?? "noreply@backpackerportal.com",
-  };
-  if (!(supabaseUrl && serviceRoleKey && brevoApiKey)) {
+  if (!(supabaseUrl && serviceRoleKey && mailService())) {
     return new Response(JSON.stringify({ error: "Not configured" }), {
       status: 503,
       headers: { "Content-Type": "application/json" },
@@ -273,10 +246,7 @@ export default async function handler(req: Request): Promise<Response> {
       return json({ sent: 0, reason: "no new jobs" }, 200);
     }
 
-    const counts = await sendDigests(
-      { supabaseUrl, serviceRoleKey, brevoApiKey, sender },
-      jobs
-    );
+    const counts = await sendDigests({ supabaseUrl, serviceRoleKey }, jobs);
     console.log(
       "Job alert run:",
       JSON.stringify({ jobs: jobs.length, ...counts })

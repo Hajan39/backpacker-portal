@@ -22,13 +22,13 @@ const calls = (part: string) =>
   (fetchMock.mock.calls as Call[]).filter(([url]) => url.includes(part));
 
 /** Answers by address; anything unexpected fails the test. */
-function serve(claimed: unknown[], brevoStatus = 201) {
+function serve(claimed: unknown[], mailStatus = 200) {
   fetchMock.mockImplementation((url: string) => {
     if (url.includes("claim_notifications")) {
       return Promise.resolve(Response.json(claimed));
     }
-    if (new URL(url).hostname === "api.brevo.com") {
-      return Promise.resolve(new Response("{}", { status: brevoStatus }));
+    if (new URL(url).hostname === "api.resend.com") {
+      return Promise.resolve(new Response("{}", { status: mailStatus }));
     }
     if (url.includes("/rest/v1/")) {
       return Promise.resolve(new Response(null, { status: 204 }));
@@ -52,7 +52,7 @@ beforeEach(() => {
   vi.stubEnv("CRON_SECRET", "cron");
   vi.stubEnv("SUPABASE_URL", "https://db.test");
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
-  vi.stubEnv("BREVO_API_KEY", "brevo");
+  vi.stubEnv("RESEND_API_KEY", "resend");
   vi.spyOn(console, "log").mockImplementation(() => undefined);
   vi.spyOn(console, "error").mockImplementation(() => undefined);
 });
@@ -70,19 +70,19 @@ describe("api/notify", () => {
     const result = await (await cron()).json();
     expect(result).toEqual({ claimed: 1, mailed: 1, pushed: 0, failed: 0 });
 
-    const mail = JSON.parse(calls("api.brevo.com")[0][1].body);
-    expect(mail.to).toEqual([{ email: item.email }]);
+    const [mail] = JSON.parse(calls("api.resend.com")[0][1].body);
+    expect(mail.to).toEqual([item.email]);
     expect(mail.subject).toContain("90 EUR");
-    expect(mail.htmlContent).toContain("&lt;b&gt;Van&lt;/b&gt;");
-    expect(mail.htmlContent).not.toContain("<b>Van");
-    expect(mail.htmlContent).toContain(notificationTexts.de.stop);
+    expect(mail.html).toContain("&lt;b&gt;Van&lt;/b&gt;");
+    expect(mail.html).not.toContain("<b>Van");
+    expect(mail.html).toContain(notificationTexts.de.stop);
     expect(mail.headers["List-Unsubscribe"]).toContain(`member=${TOKEN}`);
   });
 
   it("sends nothing to somebody who switched e-mails off", async () => {
     serve([{ ...item, email: null }]);
     await cron();
-    expect(calls("api.brevo.com")).toHaveLength(0);
+    expect(calls("api.resend.com")).toHaveLength(0);
   });
 
   it("returns a refused mail to the queue", async () => {
@@ -121,7 +121,7 @@ describe("api/notify", () => {
 
 describe("api/notify push", () => {
   it("works without an e-mail service, forgetting only withdrawn devices", async () => {
-    vi.stubEnv("BREVO_API_KEY", "");
+    vi.stubEnv("RESEND_API_KEY", "");
     const keys = await crypto.subtle.generateKey(
       { name: "ECDSA", namedCurve: "P-256" },
       true,
@@ -156,7 +156,7 @@ describe("api/notify push", () => {
       pushed: 1,
       failed: 0,
     });
-    expect(calls("api.brevo.com")).toHaveLength(0);
+    expect(calls("api.resend.com")).toHaveLength(0);
     const removed = calls("push_subscriptions");
     expect(removed).toHaveLength(1);
     expect(removed[0][0]).toContain(encodeURIComponent(gone));
