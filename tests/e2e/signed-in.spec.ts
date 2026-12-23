@@ -876,3 +876,141 @@ test("does not let anybody bend a deal", async ({ browser }) => {
   expect(revived.error?.message).toContain("was withdrawn");
   expectClean(...pages);
 });
+
+test("keeps members to what is theirs, and lets them edit it", async ({
+  browser,
+}) => {
+  const [author, other] = await Promise.all([
+    newMember("Author"),
+    newMember("other.person@example.test"),
+  ]);
+  const [page, otherPage] = await Promise.all([
+    signIn(browser, author),
+    signIn(browser, other),
+  ]);
+
+  // A story can be corrected after it was published.
+  const log = await must(
+    author.db
+      .from("travel_logs")
+      .insert({
+        user_id: author.id,
+        title: "South Iceland",
+        content: "Rain.",
+        visibility: "PUBLIC",
+      })
+      .select("id")
+      .single()
+  );
+  await page.goto(`/travel-logs/${log.id}/edit`);
+  await page.locator("#edit-travel-log-title").fill("South Island");
+  await page.locator('main form button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/user\/travel-logs$/);
+  const { data: stories } = await author.db
+    .from("travel_logs")
+    .select("title")
+    .eq("id", log.id);
+  expect(stories).toEqual([{ title: "South Island" }]);
+
+  // Notes that were cleared are gone, and the invited can leave.
+  const plan = await must(
+    author.db
+      .from("travel_plans")
+      .insert({
+        owner_id: author.id,
+        title: "Ten days",
+        notes: "Secret beach",
+        participant_ids: [other.id],
+        visibility: "PRIVATE",
+      })
+      .select("id")
+      .single()
+  );
+  await page.goto(`/me/travel/${plan.id}`);
+  await page.getByText("Secret beach").fill("");
+  await page.locator('main form button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/me\/travel$/);
+  await otherPage.goto(`/travel/${plan.id}`);
+  await otherPage.getByRole("button", { name: "Leave this plan" }).click();
+  await expect(otherPage).toHaveURL(/\/travel$/);
+  const { data: plans } = await author.db
+    .from("travel_plans")
+    .select("notes, participant_ids")
+    .eq("id", plan.id);
+  expect(plans).toEqual([{ notes: null, participant_ids: [] }]);
+
+  // The preview of a conversation shows messages, not whatever is written in.
+  const conversation = await must(
+    author.db
+      .from("conversations")
+      .insert({ type: "USER", participant_ids: [author.id, other.id].sort() })
+      .select("id")
+      .single()
+  );
+  await must(
+    author.db
+      .from("messages")
+      .insert({
+        conversation_id: conversation.id,
+        sender_id: author.id,
+        text: "Hello",
+      })
+      .select("id")
+  );
+  await author.db
+    .from("conversations")
+    .update({ last_message: "Forged", last_message_sender_id: other.id })
+    .eq("id", conversation.id);
+  const preview = () =>
+    must(
+      other.db
+        .from("conversations")
+        .select("last_message, last_message_sender_id, unread_by")
+        .eq("id", conversation.id)
+        .single()
+    );
+  expect(await preview()).toEqual({
+    last_message: "Hello",
+    last_message_sender_id: author.id,
+    unread_by: [other.id],
+  });
+  await otherPage.goto(`/me/messages?convId=${conversation.id}`);
+  await expect.poll(async () => (await preview()).unread_by).toEqual([]);
+
+  // No dates in the future, no sign-ups past the confirmation, no addresses
+  // in names.
+  const job = await must(
+    author.db
+      .from("jobs")
+      .insert({
+        author_id: author.id,
+        title: "Always on top",
+        company: "Camp",
+        location: "Nelson",
+        description: "Help around the camp.",
+        category: "other",
+        duration: "1-3 months",
+        salary: 0,
+        created_at: "2030-01-01T00:00:00Z",
+      })
+      .select("created_at")
+      .single()
+  );
+  expect(new Date(job.created_at).getFullYear()).toBeLessThan(2030);
+  const address = `${randomUUID()}@example.test`;
+  expect(
+    (
+      await author.db.from("newsletter_subscribers").insert({ email: address })
+    ).error?.code
+  ).toBe("42501");
+  const subscribe = (email: string) =>
+    author.db.rpc("subscribe_newsletter", { p_email: email });
+  expect((await subscribe(address)).data).toBe("confirm");
+  expect((await subscribe(author.email)).data).toBe("subscribed");
+  const { data: named } = await author.db
+    .from("users")
+    .select("name")
+    .eq("id", other.id);
+  expect(named?.[0]?.name).toBe("other.person");
+  expectClean(page, otherPage);
+});

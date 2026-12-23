@@ -10,20 +10,17 @@ type CreateContactSubmission = {
 
 /**
  * Fire-and-forget email notification (non-fatal): the submission is already
- * stored. The endpoint only accepts signed-in callers.
+ * stored. A guest names it by its id, which nobody else knows.
  */
 async function notifyByEmail(submissionId: string): Promise<void> {
   const {
     data: { session },
   } = await supabase.auth.getSession();
-  if (!session) {
-    return;
-  }
   await fetch("/api/send-email", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${session.access_token}`,
+      ...(session && { Authorization: `Bearer ${session.access_token}` }),
     },
     body: JSON.stringify({ type: "contact", submissionId }),
   });
@@ -60,10 +57,8 @@ export const ContactService = {
       throw new Error(`Failed to submit contact form: ${error.message}`);
     }
 
-    if (user) {
-      void notifyByEmail(id).catch((err: unknown) => {
-        console.warn("Contact email notification failed:", err);
-      });
-    }
+    void notifyByEmail(id).catch((err: unknown) => {
+      console.warn("Contact email notification failed:", err);
+    });
   },
 };

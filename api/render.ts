@@ -16,6 +16,9 @@ export const config = {
 };
 
 const CACHE_HEADER = "public, s-maxage=3600, stale-while-revalidate=86400";
+// Members can make these private or delete them at any moment.
+const MEMBER_CACHE_HEADER = "public, s-maxage=60";
+const MEMBER_TYPES = new Set<string>(["travel_log", "travel_plan", "listing"]);
 
 async function getShell(req: Request): Promise<string> {
   const res = await fetch(new URL("/index.html", req.url), {
@@ -24,12 +27,16 @@ async function getShell(req: Request): Promise<string> {
   return res.text();
 }
 
-function htmlResponse(html: string, status = 200): Response {
+function htmlResponse(
+  html: string,
+  status = 200,
+  cache = CACHE_HEADER
+): Response {
   return new Response(html, {
     status,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": CACHE_HEADER,
+      "Cache-Control": cache,
     },
   });
 }
@@ -47,7 +54,7 @@ function notFoundResponse(shell: string): Response {
   const html = ROBOTS_META.test(shell)
     ? shell.replace(ROBOTS_META, tag)
     : shell.replace("</head>", `${tag}</head>`);
-  return htmlResponse(html, 404);
+  return htmlResponse(html, 404, MEMBER_CACHE_HEADER);
 }
 
 export default async function handler(req: Request): Promise<Response> {
@@ -99,7 +106,11 @@ export default async function handler(req: Request): Promise<Response> {
     if (!meta) {
       return htmlResponse(shell);
     }
-    return htmlResponse(injectMeta(shell, meta));
+    return htmlResponse(
+      injectMeta(shell, meta),
+      200,
+      MEMBER_TYPES.has(type) ? MEMBER_CACHE_HEADER : CACHE_HEADER
+    );
   } catch {
     return htmlResponse(shell);
   }

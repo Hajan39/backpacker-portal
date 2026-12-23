@@ -8,6 +8,7 @@ import { Button } from "@ui/button";
 import { ConfirmDialog } from "@ui/confirm-dialog";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { ErrorMessage } from "@/components/common/error-message";
 import { PageLayout } from "@/components/common/page-layout";
 import { TravelPlanDetailSEO } from "@/components/seo/seo-wrapper";
@@ -248,15 +249,29 @@ const TravelPlanDetailPage: React.FC = () => {
             </h2>
             <PlanParticipants
               actions={(id) =>
-                id !== currentUser?.id && (
+                id === currentUser?.id ? (
+                  <Button
+                    onClick={() => {
+                      TravelService.leavePlan(plan.id)
+                        .then(() => navigate({ to: "/travel" }))
+                        .catch(() => toast.error(t("common.error")));
+                    }}
+                    size="sm"
+                    variant="outline"
+                  >
+                    {t("travel.leave")}
+                  </Button>
+                ) : (
                   <Button
                     onClick={() => {
                       void openOrStartConversation({
                         type: "USER",
                         participant_ids: [id],
-                      }).then((convId) =>
-                        navigate({ to: "/me/messages", search: { convId } })
-                      );
+                      })
+                        .then((convId) =>
+                          navigate({ to: "/me/messages", search: { convId } })
+                        )
+                        .catch(() => toast.error(t("messages.sendFailed")));
                     }}
                     size="sm"
                     variant="outline"

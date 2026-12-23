@@ -1687,7 +1687,8 @@
       "none": "Nikogo nie znaleziono",
       "empty": "Brak uczestników",
       "remove": "Usuń"
-    }
+    },
+    "leave": "Opuść plan"
   },
   "travelLogs": {
     "backToMyLogs": "Wróć do moich dzienników",
@@ -1866,7 +1867,8 @@
     "loading": "…",
     "already": "Subskrypcja jest już aktywna.",
     "error": "Podaj prawidłowy e-mail i spróbuj ponownie.",
-    "subscribedWeekly": "Subskrypcja aktywna. Oferty pracy wysyłamy co tydzień."
+    "subscribedWeekly": "Subskrypcja aktywna. Oferty pracy wysyłamy co tydzień.",
+    "confirm": "Prawie gotowe. Otwórz wysłaną przez nas wiadomość i potwierdź adres."
   },
   "install": {
     "title": "Zainstaluj Backpacker Portal",
@@ -1919,7 +1921,11 @@
     "email": {
       "open": "Otwórz",
       "reason": "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
-      "stop": "Nie wysyłaj mi tych e-maili"
+      "stop": "Nie wysyłaj mi tych e-maili",
+      "confirm_title": "Potwierdź powiadomienia o pracy",
+      "confirm_text": "Ktoś, zapewne Ty, zamówił na ten adres cotygodniowe powiadomienia o pracy. Jeśli to nie Ty, nic nie rób.",
+      "confirm_action": "Potwierdź",
+      "confirm_done": "Gotowe. Nowe oferty otrzymasz raz w tygodniu."
     },
     "push": {
       "body": "Jest dla ciebie coś nowego",

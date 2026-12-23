@@ -1,4 +1,5 @@
 import { authService } from "@services/auth/auth-service";
+import type { Session } from "@supabase/supabase-js";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import { CheckCircle, Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
@@ -9,6 +10,7 @@ import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
 import { supabase } from "@/settings/supabase";
 
+const FAILED_LINK = /[?#&](code|error|error_code)=/;
 const LINK_TIMEOUT_MS = 5000;
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -22,6 +24,7 @@ const ResetPasswordPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
+  const [account, setAccount] = useState("");
   const [linkExpired, setLinkExpired] = useState(false);
 
   useEffect(() => {
@@ -33,23 +36,27 @@ const ResetPasswordPage: React.FC = () => {
   }, [sessionReady]);
 
   useEffect(() => {
+    // The client uses up the link by itself and then cleans the address. What
+    // is left there means the link failed, even if somebody is signed in.
+    const accept = (session: Session | null) => {
+      const { search, hash } = window.location;
+      if (FAILED_LINK.test(search) || FAILED_LINK.test(hash)) {
+        setLinkExpired(true);
+      } else if (session) {
+        setAccount(session.user.email ?? "");
+        setSessionReady(true);
+      }
+    };
     const { data: listener } = supabase.auth.onAuthStateChange(
       (event, session) => {
-        if (event === "PASSWORD_RECOVERY" && session) {
-          setSessionReady(true);
-        } else if (event === "SIGNED_IN" && session) {
-          // Supabase may fire SIGNED_IN instead on some flows
-          setSessionReady(true);
+        if (event === "PASSWORD_RECOVERY" || event === "SIGNED_IN") {
+          accept(session);
         }
       }
     );
 
-    // Also check if session already exists (e.g. tokens were auto-exchanged)
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) {
-        setSessionReady(true);
-      }
-    });
+    // The link may have been processed before this page was shown.
+    supabase.auth.getSession().then(({ data }) => accept(data.session));
 
     return () => {
       listener.subscription.unsubscribe();
@@ -175,6 +182,9 @@ const ResetPasswordPage: React.FC = () => {
               "auth.setNewPasswordDescription",
               "Enter your new password below."
             )}
+          </p>
+          <p className="wrap-anywhere mt-2 font-medium text-gray-900">
+            {account}
           </p>
         </div>
 

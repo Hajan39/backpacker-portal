@@ -221,7 +221,7 @@ async function sendDigests(
   for (;;) {
     const after = lastId ? `&id=gt.${encodeURIComponent(lastId)}` : "";
     const res = await supabaseRequest(
-      `${table}?select=id,email,unsubscribe_token,filters&unsubscribed_at=is.null&or=(last_alert_sent_at.is.null,last_alert_sent_at.lt.${cutoff})&order=id.asc&limit=${PAGE_SIZE}${after}`,
+      `${table}?select=id,email,unsubscribe_token,filters&unsubscribed_at=is.null&confirmed_at=not.is.null&or=(last_alert_sent_at.is.null,last_alert_sent_at.lt.${cutoff})&order=id.asc&limit=${PAGE_SIZE}${after}`,
       env.serviceRoleKey
     );
     const page = (await res.json()) as SubRow[];

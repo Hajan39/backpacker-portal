@@ -1683,7 +1683,8 @@
       "none": "Kimse bulunamadı",
       "empty": "Henüz katılımcı yok",
       "remove": "Kaldır"
-    }
+    },
+    "leave": "Plandan ayrıl"
   },
   "travelLogs": {
     "backToMyLogs": "Seyahat günlüklerime dön",
@@ -1862,7 +1863,8 @@
     "loading": "…",
     "already": "Zaten abonesin.",
     "error": "Geçerli bir e-posta gir ve tekrar dene.",
-    "subscribedWeekly": "Abone oldun. İş uyarıları haftalık gönderilir."
+    "subscribedWeekly": "Abone oldun. İş uyarıları haftalık gönderilir.",
+    "confirm": "Neredeyse bitti. Gönderdiğimiz e-postayı açın ve adresinizi onaylayın."
   },
   "install": {
     "title": "Backpacker Portal'ı yükle",
@@ -1915,7 +1917,11 @@
     "email": {
       "open": "Aç",
       "reason": "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
-      "stop": "Bu e-postaları durdur"
+      "stop": "Bu e-postaları durdur",
+      "confirm_title": "İş bildirimlerinizi onaylayın",
+      "confirm_text": "Birisi, umarız siz, bu adres için haftalık iş bildirimi istedi. Siz değilseniz bir şey yapmanıza gerek yok.",
+      "confirm_action": "Onayla",
+      "confirm_done": "Tamam. Yeni işleri haftada bir alacaksınız."
     },
     "push": {
       "body": "Senin için yeni bir şey var",

@@ -44,7 +44,7 @@ const post = (body: unknown, token?: string) =>
     body: JSON.stringify(body),
   });
 
-function emailBackend(sender = USER) {
+function emailBackend(sender: string | null = USER) {
   stubFetch((url) => {
     if (url.includes("/auth/v1/user")) {
       return reply({ id: USER, email: "me@example.com" });
@@ -67,9 +67,17 @@ function emailBackend(sender = USER) {
 const contact = { type: "contact", submissionId: SUBMISSION };
 
 describe("send-email", () => {
-  it("rejects anonymous callers", async () => {
+  it("lets a guest name only a message written by a guest", async () => {
+    emailBackend(null);
+    expect((await sendEmail(post(contact))).status).toBe(200);
+    calls.length = 0;
+    emailBackend();
+    expect((await sendEmail(post(contact))).status).toBe(403);
+    expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
+  });
+
+  it("rejects an invalid session", async () => {
     stubFetch(() => reply({}, 401));
-    expect((await sendEmail(post(contact))).status).toBe(401);
     expect((await sendEmail(post(contact, "bad"))).status).toBe(401);
     expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
   });

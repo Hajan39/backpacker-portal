@@ -6,18 +6,15 @@
  * and regenerating types, this can be updated to use Tables<"imported_jobs">.
  */
 
-import { createClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/settings/supabase";
 import { cleanSearchTerm } from "@/utils/postgrest";
 
 const HTTP_URL = /^https?:\/\//i;
 
-// Create a client without strict typing for the imported_jobs table
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-// Use untyped client for imported_jobs queries (until types are regenerated)
-const supabaseUntyped = createClient(supabaseUrl, supabaseAnonKey);
+// The app's own client, so requests carry the admin's session. Only the types
+// differ: the table is not in the generated ones.
+const supabaseUntyped = supabase as unknown as SupabaseClient;
 
 export type ImportedJob = {
   id: string;

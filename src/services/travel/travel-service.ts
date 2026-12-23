@@ -160,6 +160,16 @@ export const TravelService = {
     return updated as TravelPlan;
   },
 
+  /** Takes the signed-in member off somebody else's plan. */
+  async leavePlan(id: string): Promise<void> {
+    const { error } = await supabase.rpc("leave_travel_plan", {
+      p_plan_id: id,
+    });
+    if (error) {
+      throw new Error(`Failed to leave the travel plan: ${error.message}`);
+    }
+  },
+
   async deletePlan(id: string, currentUser: User | null): Promise<void> {
     requireAuthentication(currentUser);
     if (!currentUser) {

@@ -1683,7 +1683,8 @@
       "none": "没有找到",
       "empty": "还没有参与者",
       "remove": "移除"
-    }
+    },
+    "leave": "退出此计划"
   },
   "travelLogs": {
     "backToMyLogs": "返回我的旅行日志",
@@ -1862,7 +1863,8 @@
     "loading": "…",
     "already": "你已订阅。",
     "error": "请输入有效的邮箱并重试。",
-    "subscribedWeekly": "订阅成功。工作提醒每周发送一次。"
+    "subscribedWeekly": "订阅成功。工作提醒每周发送一次。",
+    "confirm": "就差一步。请打开我们发送的邮件并确认你的邮箱。"
   },
   "install": {
     "title": "安装 Backpacker Portal",
@@ -1915,7 +1917,11 @@
     "email": {
       "open": "打开",
       "reason": "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
-      "stop": "不再接收此类邮件"
+      "stop": "不再接收此类邮件",
+      "confirm_title": "确认订阅职位提醒",
+      "confirm_text": "有人（希望是你）为此邮箱订阅了每周职位提醒。如果不是你，无需任何操作。",
+      "confirm_action": "确认",
+      "confirm_done": "完成。你将每周收到一次新职位。"
     },
     "push": {
       "body": "有新动态等你查看",

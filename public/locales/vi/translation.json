@@ -1683,7 +1683,8 @@
       "none": "Không tìm thấy ai",
       "empty": "Chưa có người tham gia",
       "remove": "Xóa"
-    }
+    },
+    "leave": "Rời kế hoạch này"
   },
   "travelLogs": {
     "backToMyLogs": "Quay lại nhật ký của tôi",
@@ -1862,7 +1863,8 @@
     "loading": "…",
     "already": "Bạn đã đăng ký rồi.",
     "error": "Nhập email hợp lệ và thử lại.",
-    "subscribedWeekly": "Bạn đã đăng ký. Thông báo việc làm được gửi hằng tuần."
+    "subscribedWeekly": "Bạn đã đăng ký. Thông báo việc làm được gửi hằng tuần.",
+    "confirm": "Sắp xong. Hãy mở email chúng tôi đã gửi và xác nhận địa chỉ."
   },
   "install": {
     "title": "Cài đặt Backpacker Portal",
@@ -1915,7 +1917,11 @@
     "email": {
       "open": "Mở",
       "reason": "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
-      "stop": "Ngừng nhận các email này"
+      "stop": "Ngừng nhận các email này",
+      "confirm_title": "Xác nhận nhận tin việc làm",
+      "confirm_text": "Ai đó, hy vọng là bạn, đã đăng ký nhận tin việc làm hằng tuần cho địa chỉ này. Nếu không phải bạn, bạn không cần làm gì.",
+      "confirm_action": "Xác nhận",
+      "confirm_done": "Xong. Bạn sẽ nhận việc làm mới mỗi tuần một lần."
     },
     "push": {
       "body": "Có điều mới dành cho bạn",

@@ -1618,6 +1618,7 @@ export type Database = {
         Args: { p_currency?: string; p_offer_id: string; p_price: number };
         Returns: string;
       };
+      leave_travel_plan: { Args: { p_plan_id: string }; Returns: undefined };
       my_blocked_members: {
         Args: never;
         Returns: { id: string; name: string }[];

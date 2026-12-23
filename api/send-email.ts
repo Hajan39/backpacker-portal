@@ -6,11 +6,11 @@ import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
 /**
  * Contact form email. Everything members do to each other goes through
- * notify.ts instead. The request only names a database row; the caller must
- * be signed in and own that row, and every word of the message comes from the
+ * notify.ts instead. The request only names a database row. A member must own
+ * it; a guest can only name one written by a guest. Every word of the message comes from the
  * database, HTML-escaped. Callers cannot choose recipients, subjects or bodies.
  *
- *   Authorization: Bearer <Supabase access token>
+ *   Authorization: Bearer <Supabase access token>   (members)
  *   { "type": "contact", "submissionId": "<uuid>" }
  */
 
@@ -71,7 +71,11 @@ function json(
   });
 }
 
-async function verifyUser(req: Request, env: Env): Promise<AuthUser> {
+/** The signed-in caller, or null for a guest. */
+async function verifyUser(req: Request, env: Env): Promise<AuthUser | null> {
+  if (!req.headers.has("authorization")) {
+    return null;
+  }
   const token = req.headers.get("authorization")?.match(BEARER_RE)?.[1];
   if (!token) {
     throw new RequestError(401, "Authentication required");
@@ -129,7 +133,7 @@ function requireUuid(value: unknown): string {
 
 async function contactMail(
   env: Env,
-  user: AuthUser,
+  user: AuthUser | null,
   submissionId: string
 ): Promise<Mail> {
   const submission = await loadRow<{
@@ -144,7 +148,7 @@ async function contactMail(
     submissionId,
     "name,email,subject,message,user_id"
   );
-  if (submission.user_id !== user.id) {
+  if (submission.user_id !== (user?.id ?? null)) {
     throw new RequestError(403, "Not your submission");
   }
   return {
@@ -167,7 +171,11 @@ type Payload = {
   submissionId?: unknown;
 };
 
-function buildMail(env: Env, user: AuthUser, payload: Payload): Promise<Mail> {
+function buildMail(
+  env: Env,
+  user: AuthUser | null,
+  payload: Payload
+): Promise<Mail> {
   if (payload.type === "contact") {
     return contactMail(env, user, requireUuid(payload.submissionId));
   }
@@ -197,7 +205,12 @@ export default async function handler(req: Request): Promise<Response> {
     }
 
     cleanupStore();
-    const { allowed, retryAfter } = checkRateLimit(user.id, "contact");
+    const { allowed, retryAfter } = checkRateLimit(
+      user?.id ??
+        req.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+        "?",
+      "contact"
+    );
     if (!allowed) {
       return json(
         { error: "Too many requests. Please try again later." },

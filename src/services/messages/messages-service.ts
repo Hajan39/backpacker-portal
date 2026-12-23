@@ -98,10 +98,6 @@ export const MessagesService = {
       topic_ref_type: data.topic_ref_type || null,
       topic_ref_id: data.topic_ref_id || null,
       participant_ids: participants,
-      last_message: "",
-      last_message_sender_id: null,
-      last_message_at: new Date().toISOString(),
-      unread_by: participants.filter((id: string) => id !== currentUser.id),
     };
 
     const { data: newConv, error: createError } = await supabase
@@ -298,44 +294,6 @@ export const MessagesService = {
       throw new Error("Failed to send message: no data returned");
     }
     deliverNotifications();
-
-    // Get conversation to determine participants
-    const { data: conversation, error: convError } = await supabase
-      .from("conversations")
-      .select("participant_ids")
-      .eq("id", conversationId)
-      .single();
-
-    if (convError) {
-      throw new Error(`Failed to fetch conversation: ${convError.message}`);
-    }
-
-    if (!conversation) {
-      throw new Error("Failed to fetch conversation: no data returned");
-    }
-
-    // Set unread_by to all participants except sender
-    const unreadBy = conversation.participant_ids.filter(
-      (id) => id !== currentUser.id
-    );
-
-    // Update conversation with last message info
-    const { error: updateError } = await supabase
-      .from("conversations")
-      .update({
-        last_message: data.text,
-        last_message_sender_id: currentUser.id,
-        last_message_at: new Date().toISOString(),
-        unread_by: unreadBy,
-      })
-      .eq("id", conversationId);
-
-    if (updateError) {
-      console.error(
-        "[MessagesService] Failed to update conversation:",
-        updateError
-      );
-    }
 
     refreshAll();
     return message.id;

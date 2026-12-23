@@ -29,13 +29,14 @@ export function NewsletterSignup() {
     }
     setStatus("loading");
     const result = await subscribeToNewsletter(email, "footer");
-    if (result === "subscribed") {
+    if (result === "subscribed" || result === "confirm") {
       analyticsService.trackEvent("newsletter_signup", { source: "footer" });
     }
     setStatus(result);
   };
 
-  const done = status === "subscribed" || status === "already";
+  const done =
+    status === "subscribed" || status === "confirm" || status === "already";
 
   return (
     <section className="md:mt-10 md:border-slate-800 md:border-t md:pt-8">
@@ -56,12 +57,14 @@ export function NewsletterSignup() {
         {done ? (
           <p className="flex items-center gap-2 font-medium text-primary-300 text-sm">
             <CheckCircle2 className="h-5 w-5" />
-            {status === "already"
-              ? t("newsletter.already", "You're already subscribed.")
-              : t(
-                  "newsletter.subscribedWeekly",
-                  "You're subscribed. Job alerts are sent weekly."
-                )}
+            {status === "confirm" && t("newsletter.confirm")}
+            {status === "already" &&
+              t("newsletter.already", "You're already subscribed.")}
+            {status === "subscribed" &&
+              t(
+                "newsletter.subscribedWeekly",
+                "You're subscribed. Job alerts are sent weekly."
+              )}
           </p>
         ) : (
           <form className="flex w-full max-w-md gap-2" onSubmit={handleSubmit}>

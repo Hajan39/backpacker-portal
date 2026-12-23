@@ -43,11 +43,8 @@ function doneMessage(
         )
       : t("jobs.alert.already", "This address is already subscribed.");
   }
-  if (status === "subscribed_unfiltered") {
-    return t(
-      "jobs.alert.successUnfiltered",
-      "You're subscribed. Filtering isn't available yet, so the weekly email will include all new jobs."
-    );
+  if (status === "confirm") {
+    return t("newsletter.confirm");
   }
   return t("jobs.alert.success", "You're subscribed. We email once a week.");
 }
@@ -69,7 +66,7 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
     // Contract length is not something the weekly email can filter on.
     const { duration: _duration, ...filters } = search;
     const result = await subscribeToNewsletter(email, "jobs-search", filters);
-    if (result === "subscribed" || result === "subscribed_unfiltered") {
+    if (result === "subscribed" || result === "confirm") {
       analyticsService.trackEvent("newsletter_signup", {
         source: "jobs-search",
       });
@@ -78,9 +75,7 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
   };
 
   const done =
-    status === "subscribed" ||
-    status === "subscribed_unfiltered" ||
-    status === "already";
+    status === "subscribed" || status === "confirm" || status === "already";
 
   return (
     <section

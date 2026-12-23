@@ -175,23 +175,26 @@ const MessagesPage: React.FC = () => {
   };
 
   const handleSend = async () => {
-    if (!(text.trim() && activeConversationId && currentUser)) {
+    const draft = text.trim();
+    if (!(draft && activeConversationId && currentUser)) {
       return;
     }
+    // Emptied at once, so a second Enter cannot send it again.
+    setText("");
 
     try {
       await MessagesService.sendMessage(
         activeConversationId,
         {
-          text: text.trim(),
+          text: draft,
           conversation_id: activeConversationId,
           sender_id: currentUser.id,
         },
         currentUser
       );
-      setText("");
     } catch (err) {
       console.error(err);
+      setText((typed) => typed || draft);
       const errorMessage =
         t("common.error") +
         ": " +

@@ -15,7 +15,7 @@ const EditTravelLogPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser, isSessionReady } = useAuth();
-  const { logId } = useParams({ from: "/travel-logs/$logId/edit" });
+  const { logId } = useParams({ from: "/travel-logs/$logId_/edit" });
   const [log, setLog] = useState<TravelLog | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

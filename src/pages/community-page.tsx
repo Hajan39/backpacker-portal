@@ -18,6 +18,7 @@ import {
   InfiniteScrollContainer,
   InfiniteScrollGrid,
 } from "@/components/common/infinite-scroll-container";
+import { ListFilterInput } from "@/components/common/list-filter-input";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canAccessCommunity } from "@/utils/auth-utils";
 import GuestRestrictionBanner from "../components/common/guest-restriction-banner";
@@ -193,20 +194,12 @@ const CommunityPage: React.FC = () => {
         value={filters.location || ""}
       />
 
-      <FilterInput
+      <ListFilterInput
         id="languages-filter"
         label={t("community.filters.languages", "Languages")}
-        onChange={(value) =>
-          setFilters((prev) => ({
-            ...prev,
-            languages: value
-              .split(",")
-              .map((l) => l.trim())
-              .filter(Boolean),
-          }))
-        }
+        onChange={(languages) => setFilters((prev) => ({ ...prev, languages }))}
         placeholder="e.g. English, Czech"
-        value={filters.languages?.join(", ") || ""}
+        values={filters.languages ?? []}
       />
     </div>
   );

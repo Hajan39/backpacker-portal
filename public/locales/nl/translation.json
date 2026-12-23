@@ -1683,7 +1683,8 @@
       "none": "Niemand gevonden",
       "empty": "Nog geen deelnemers",
       "remove": "Verwijderen"
-    }
+    },
+    "leave": "Plan verlaten"
   },
   "travelLogs": {
     "backToMyLogs": "Terug naar mijn reisverslagen",
@@ -1862,7 +1863,8 @@
     "loading": "…",
     "already": "Je bent al aangemeld.",
     "error": "Voer een geldig e-mailadres in en probeer opnieuw.",
-    "subscribedWeekly": "Je bent aangemeld. Vacaturemeldingen worden wekelijks verstuurd."
+    "subscribedWeekly": "Je bent aangemeld. Vacaturemeldingen worden wekelijks verstuurd.",
+    "confirm": "Bijna klaar. Open de e-mail die we je stuurden en bevestig je adres."
   },
   "install": {
     "title": "Installeer Backpacker Portal",
@@ -1915,7 +1917,11 @@
     "email": {
       "open": "Openen",
       "reason": "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
-      "stop": "Deze e-mails niet meer ontvangen"
+      "stop": "Deze e-mails niet meer ontvangen",
+      "confirm_title": "Bevestig je vacaturemails",
+      "confirm_text": "Iemand, hopelijk jij, heeft wekelijkse vacaturemails voor dit adres aangevraagd. Was jij dat niet, dan hoef je niets te doen.",
+      "confirm_action": "Bevestigen",
+      "confirm_done": "Klaar. Je krijgt één keer per week nieuwe vacatures."
     },
     "push": {
       "body": "Er is iets nieuws voor je",

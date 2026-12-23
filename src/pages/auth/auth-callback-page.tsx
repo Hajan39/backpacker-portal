@@ -42,26 +42,8 @@ const AuthCallbackPage: React.FC = () => {
           return;
         }
 
-        // Exchange code for session (for OAuth flow)
-        const code = params.get("code");
-        if (code) {
-          const { data, error: exchangeError } =
-            await supabase.auth.exchangeCodeForSession(code);
-
-          if (exchangeError) {
-            console.error("Error exchanging code:", exchangeError);
-            setError(true);
-            setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
-            return;
-          }
-
-          if (data.session) {
-            finishSignIn();
-            return;
-          }
-        }
-
-        // Fallback: try to get existing session
+        // The client exchanges the code in the address by itself, once.
+        // This waits for it; a second exchange would always fail.
         const { data: sessionData, error: sessionError } =
           await supabase.auth.getSession();
 

@@ -24,6 +24,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
     stop: "Už mi tyto e-maily neposílejte",
+    confirm_title: "Potvrďte odběr nabídek práce",
+    confirm_text:
+      "Někdo, snad vy, si na tuto adresu objednal týdenní přehled nabídek práce. Pokud jste to nebyli vy, nic nedělejte.",
+    confirm_action: "Potvrdit",
+    confirm_done: "Hotovo. Nové nabídky dostanete jednou týdně.",
   },
   de: {
     offer_new: "Neues Angebot für „{{title}}“: {{price}}",
@@ -50,6 +55,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
     stop: "Diese E-Mails abbestellen",
+    confirm_title: "Bestätige deine Job-Mails",
+    confirm_text:
+      "Jemand, hoffentlich du, hat für diese Adresse wöchentliche Job-Mails bestellt. Falls du es nicht warst, musst du nichts tun.",
+    confirm_action: "Bestätigen",
+    confirm_done: "Fertig. Du bekommst einmal pro Woche neue Jobs.",
   },
   en: {
     offer_new: "New offer for {{title}}: {{price}}",
@@ -73,6 +83,11 @@ export const notificationTexts: Record<string, Texts> = {
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
+    confirm_title: "Confirm your job alerts",
+    confirm_text:
+      "Somebody, hopefully you, asked for weekly job alerts for this address. If it was not you, do nothing.",
+    confirm_action: "Confirm",
+    confirm_done: "Done. You will get new jobs once a week.",
   },
   es: {
     offer_new: "Nueva oferta por «{{title}}»: {{price}}",
@@ -97,6 +112,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
     stop: "No recibir más estos correos",
+    confirm_title: "Confirma tus alertas de empleo",
+    confirm_text:
+      "Alguien, esperamos que tú, pidió alertas semanales de empleo para esta dirección. Si no fuiste tú, no hagas nada.",
+    confirm_action: "Confirmar",
+    confirm_done: "Listo. Recibirás nuevos empleos una vez por semana.",
   },
   fr: {
     offer_new: "Nouvelle offre pour « {{title}} » : {{price}}",
@@ -122,6 +142,12 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
     stop: "Ne plus recevoir ces e-mails",
+    confirm_title: "Confirmez vos alertes emploi",
+    confirm_text:
+      "Quelqu'un, vous sans doute, a demandé des alertes emploi hebdomadaires pour cette adresse. Si ce n'est pas vous, ne faites rien.",
+    confirm_action: "Confirmer",
+    confirm_done:
+      "C'est fait. Vous recevrez les nouvelles offres une fois par semaine.",
   },
   it: {
     offer_new: "Nuova offerta per «{{title}}»: {{price}}",
@@ -147,6 +173,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
     stop: "Non ricevere più queste e-mail",
+    confirm_title: "Conferma gli avvisi di lavoro",
+    confirm_text:
+      "Qualcuno, speriamo tu, ha chiesto gli avvisi di lavoro settimanali per questo indirizzo. Se non sei stato tu, non fare nulla.",
+    confirm_action: "Conferma",
+    confirm_done: "Fatto. Riceverai le nuove offerte una volta a settimana.",
   },
   ja: {
     offer_new: "「{{title}}」に新しいオファーがあります：{{price}}",
@@ -172,6 +203,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
     stop: "このメールの配信を停止",
+    confirm_title: "求人メールの登録を確認",
+    confirm_text:
+      "このアドレスで週1回の求人メールの申し込みがありました。お心当たりがない場合は、何もする必要はありません。",
+    confirm_action: "確認する",
+    confirm_done: "完了しました。新しい求人を週1回お届けします。",
   },
   ko: {
     offer_new: "‘{{title}}’에 새 제안이 왔어요: {{price}}",
@@ -196,6 +232,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
     stop: "이 메일 그만 받기",
+    confirm_title: "채용 알림 구독 확인",
+    confirm_text:
+      "이 주소로 주간 채용 알림이 신청되었습니다. 본인이 신청하지 않았다면 아무것도 하지 않으셔도 됩니다.",
+    confirm_action: "확인",
+    confirm_done: "완료되었습니다. 새 일자리를 일주일에 한 번 보내드립니다.",
   },
   nl: {
     offer_new: "Nieuw bod op ‘{{title}}’: {{price}}",
@@ -221,6 +262,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
     stop: "Deze e-mails niet meer ontvangen",
+    confirm_title: "Bevestig je vacaturemails",
+    confirm_text:
+      "Iemand, hopelijk jij, heeft wekelijkse vacaturemails voor dit adres aangevraagd. Was jij dat niet, dan hoef je niets te doen.",
+    confirm_action: "Bevestigen",
+    confirm_done: "Klaar. Je krijgt één keer per week nieuwe vacatures.",
   },
   pl: {
     offer_new: "Nowa oferta na „{{title}}”: {{price}}",
@@ -246,6 +292,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
     stop: "Nie wysyłaj mi tych e-maili",
+    confirm_title: "Potwierdź powiadomienia o pracy",
+    confirm_text:
+      "Ktoś, zapewne Ty, zamówił na ten adres cotygodniowe powiadomienia o pracy. Jeśli to nie Ty, nic nie rób.",
+    confirm_action: "Potwierdź",
+    confirm_done: "Gotowe. Nowe oferty otrzymasz raz w tygodniu.",
   },
   pt: {
     offer_new: "Nova oferta por “{{title}}”: {{price}}",
@@ -270,6 +321,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
     stop: "Parar de receber esses e-mails",
+    confirm_title: "Confirme os seus alertas de emprego",
+    confirm_text:
+      "Alguém, esperamos que você, pediu alertas semanais de emprego para este endereço. Se não foi você, não faça nada.",
+    confirm_action: "Confirmar",
+    confirm_done: "Pronto. Você receberá novas vagas uma vez por semana.",
   },
   ru: {
     offer_new: "Новое предложение по объявлению «{{title}}»: {{price}}",
@@ -295,6 +351,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
     stop: "Отписаться от этих писем",
+    confirm_title: "Подтвердите подписку на вакансии",
+    confirm_text:
+      "Кто-то, надеемся, вы, оформил на этот адрес еженедельную рассылку вакансий. Если это были не вы, ничего не делайте.",
+    confirm_action: "Подтвердить",
+    confirm_done: "Готово. Новые вакансии будут приходить раз в неделю.",
   },
   th: {
     offer_new: 'มีข้อเสนอใหม่สำหรับ "{{title}}": {{price}}',
@@ -316,6 +377,10 @@ export const notificationTexts: Record<string, Texts> = {
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
+    confirm_title: "ยืนยันการรับแจ้งเตือนงาน",
+    confirm_text: "มีผู้ขอรับแจ้งเตือนงานรายสัปดาห์ด้วยอีเมลนี้ หากไม่ใช่คุณ ไม่ต้องทำอะไร",
+    confirm_action: "ยืนยัน",
+    confirm_done: "เรียบร้อย คุณจะได้รับงานใหม่สัปดาห์ละครั้ง",
   },
   tr: {
     offer_new: "“{{title}}” için yeni teklif: {{price}}",
@@ -340,6 +405,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
     stop: "Bu e-postaları durdur",
+    confirm_title: "İş bildirimlerinizi onaylayın",
+    confirm_text:
+      "Birisi, umarız siz, bu adres için haftalık iş bildirimi istedi. Siz değilseniz bir şey yapmanıza gerek yok.",
+    confirm_action: "Onayla",
+    confirm_done: "Tamam. Yeni işleri haftada bir alacaksınız.",
   },
   vi: {
     offer_new: "Có người trả giá mới cho “{{title}}”: {{price}}",
@@ -365,6 +435,11 @@ export const notificationTexts: Record<string, Texts> = {
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
     stop: "Ngừng nhận các email này",
+    confirm_title: "Xác nhận nhận tin việc làm",
+    confirm_text:
+      "Ai đó, hy vọng là bạn, đã đăng ký nhận tin việc làm hằng tuần cho địa chỉ này. Nếu không phải bạn, bạn không cần làm gì.",
+    confirm_action: "Xác nhận",
+    confirm_done: "Xong. Bạn sẽ nhận việc làm mới mỗi tuần một lần.",
   },
   zh: {
     offer_new: "“{{title}}”有新出价：{{price}}",
@@ -386,5 +461,10 @@ export const notificationTexts: Record<string, Texts> = {
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",
+    confirm_title: "确认订阅职位提醒",
+    confirm_text:
+      "有人（希望是你）为此邮箱订阅了每周职位提醒。如果不是你，无需任何操作。",
+    confirm_action: "确认",
+    confirm_done: "完成。你将每周收到一次新职位。",
   },
 };

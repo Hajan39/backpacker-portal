@@ -1988,7 +1988,8 @@
       "none": "Nikdo nenalezen",
       "empty": "Zatím žádní účastníci",
       "remove": "Odebrat"
-    }
+    },
+    "leave": "Opustit plán"
   },
   "travelLogs": {
     "backToMyLogs": "Zpět na mé příběhy",
@@ -2167,7 +2168,8 @@
     "loading": "…",
     "already": "Tato adresa už je k odběru přihlášená.",
     "error": "Zadejte platný e-mail a zkuste to znovu.",
-    "subscribedWeekly": "Odběr je aktivní. Upozornění na práci posíláme jednou týdně."
+    "subscribedWeekly": "Odběr je aktivní. Upozornění na práci posíláme jednou týdně.",
+    "confirm": "Už jen krok. Otevřete e-mail, který jsme vám poslali, a potvrďte adresu."
   },
   "install": {
     "title": "Nainstaluj Backpacker Portal",
@@ -2220,7 +2222,11 @@
     "email": {
       "open": "Otevřít",
       "reason": "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
-      "stop": "Už mi tyto e-maily neposílejte"
+      "stop": "Už mi tyto e-maily neposílejte",
+      "confirm_title": "Potvrďte odběr nabídek práce",
+      "confirm_text": "Někdo, snad vy, si na tuto adresu objednal týdenní přehled nabídek práce. Pokud jste to nebyli vy, nic nedělejte.",
+      "confirm_action": "Potvrdit",
+      "confirm_done": "Hotovo. Nové nabídky dostanete jednou týdně."
     },
     "push": {
       "body": "Je tu pro vás něco nového",

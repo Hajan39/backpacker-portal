@@ -7,12 +7,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
-import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
 import {
   InfiniteScrollContainer,
   InfiniteScrollGrid,
 } from "@/components/common/infinite-scroll-container";
+import { ListFilterInput } from "@/components/common/list-filter-input";
 import { ResultsGrid } from "@/components/common/results-grid";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelPageSEO } from "@/components/seo/seo-wrapper";
@@ -249,23 +249,17 @@ const TravelPage: React.FC = () => {
 
   const filtersContent = (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-      <FilterInput
+      <ListFilterInput
         id="destinations-filter"
         label={t("travel.filters.destinations", "Destinations")}
-        onChange={(value) =>
-          setFilters((prev) => ({
-            ...prev,
-            destinations: value
-              .split(",")
-              .map((d) => d.trim())
-              .filter(Boolean),
-          }))
+        onChange={(destinations) =>
+          setFilters((prev) => ({ ...prev, destinations }))
         }
         placeholder={t(
           "travel.filters.destinationsPlaceholder",
           "e.g. Prague, Vienna"
         )}
-        value={filters.destinations?.join(", ") || ""}
+        values={filters.destinations ?? []}
       />
 
       <div>

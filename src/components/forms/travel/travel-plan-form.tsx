@@ -125,9 +125,9 @@ export function TravelPlanForm({
         destinations: [
           ...new Set([...value.destinations, destinationInput.trim()]),
         ].filter(Boolean),
-        start_date: value.start_date || undefined,
-        end_date: value.end_date || undefined,
-        notes: value.notes || undefined,
+        start_date: value.start_date || null,
+        end_date: value.end_date || null,
+        notes: value.notes || null,
         visibility: value.visibility,
         participant_ids: value.participant_ids,
         itinerary: value.itinerary,

@@ -1,6 +1,6 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { TravelService } from "@services/travel/travel-service";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -25,6 +25,7 @@ import type {
 const EditTravelPlanPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { currentUser } = useAuth();
   const { id: planId } = Route.useParams();
 
@@ -74,6 +75,7 @@ const EditTravelPlanPage: React.FC = () => {
         currentUser
       );
       setPlan(updated);
+      queryClient.setQueryData(["travel-plan", planId], updated);
       navigate({ to: "/me/travel" });
     } catch (err) {
       console.error(err);

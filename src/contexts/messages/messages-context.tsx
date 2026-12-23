@@ -107,7 +107,15 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [lastReadAtByConversationId, currentUser, storageKey]);
 
+  // Also when a message arrives while the conversation is open.
+  const activeIsUnread = conversations.some(
+    (c) =>
+      c.id === activeConversationId &&
+      c.unread_by?.includes(currentUser?.id ?? "")
+  );
+
   // Mark active conversation as read when opened
+  // biome-ignore lint/correctness/useExhaustiveDependencies: activeIsUnread runs it again for a new message
   useEffect(() => {
     if (!(activeConversationId && currentUser)) {
       return;
@@ -124,7 +132,7 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
         console.error("Failed to mark messages as read:", error);
       }
     );
-  }, [activeConversationId, currentUser]);
+  }, [activeConversationId, currentUser, activeIsUnread]);
 
   const isUnread = useCallback(
     (conversationId: string): boolean => {

@@ -1,34 +1,11 @@
+import { page } from "./_page.js";
+
 export const config = {
   runtime: "edge",
 };
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function page(
-  title: string,
-  message: string,
-  status: number,
-  action = ""
-): Response {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${title}</title>
-<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0e3a45;color:#fff;
-display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:24px}
-.card{max-width:440px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-border-radius:16px;padding:40px 32px}h1{font-size:22px;margin:0 0 8px}p{color:#b9d7dc;margin:0 0 20px}
-a{color:#5eead4;text-decoration:none;font-weight:600}
-button{background:#5eead4;color:#0e3a45;border:0;border-radius:8px;padding:12px 20px;font-size:15px;
-font-weight:600;cursor:pointer;margin-bottom:20px}</style></head>
-<body><div class="card"><h1>${title}</h1><p>${message}</p>${action}
-<div><a href="https://www.backpackerportal.com">← Back to Backpacker Portal</a></div></div></body></html>`;
-  return new Response(html, {
-    status,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
-  });
-}
 
 /** The opt-out link in notification e-mails (offers, messages, …). */
 async function memberEmails(method: string, token: string): Promise<Response> {
