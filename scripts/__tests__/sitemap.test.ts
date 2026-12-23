@@ -36,6 +36,29 @@ describe("sitemap", () => {
     expect(xml).not.toContain("/sitemap-travel.xml");
   });
 
+  it("lists reviewed employers by their slug, unless switched off", async () => {
+    const employer = { slug: "hill-orchard-1a2b", updated_at: row.updated_at };
+    stub((url) => (url.includes("/public_employers?") ? [employer] : []));
+    expect(await (await get()).text()).toContain("/sitemap-employers.xml");
+    const xml = await (await get("employers")).text();
+    expect(xml).toContain("/employers/hill-orchard-1a2b</loc>");
+    expect(xml).toContain("/employers</loc>");
+
+    vi.stubEnv("VITE_DISABLED_FEATURES", "rides, employers");
+    expect(await (await get()).text()).not.toContain("employers");
+  });
+
+  it("keeps the index when employers cannot be read", async () => {
+    vi.stubGlobal("fetch", async (input: string) =>
+      String(input).includes("public_employers")
+        ? new Response("{}", { status: 404 })
+        : new Response("[]")
+    );
+    const response = await get();
+    expect(response.status).toBe(200);
+    expect(await response.text()).not.toContain("sitemap-employers");
+  });
+
   it("reads every page of listed, unexpired jobs", async () => {
     stub((url) =>
       url.includes("offset=0") ? new Array(1000).fill(row) : [row]

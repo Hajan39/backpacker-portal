@@ -1938,7 +1938,8 @@
     "ride_request": "카풀 {{title}}에 참여 요청이 있습니다",
     "ride_accepted": "카풀 {{title}}에 자리가 확정되었습니다",
     "ride_declined": "카풀 {{title}} 참여 요청이 거절되었습니다",
-    "ride_cancelled": "카풀 {{title}}이(가) 취소되었습니다"
+    "ride_cancelled": "카풀 {{title}}이(가) 취소되었습니다",
+    "review_pending": "고용주 후기가 승인을 기다리고 있습니다"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

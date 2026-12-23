@@ -1938,7 +1938,8 @@
     "ride_request": "Biri {{title}} yolculuğunuza katılmak istiyor",
     "ride_accepted": "{{title}} yolculuğunda yeriniz var",
     "ride_declined": "{{title}} yolculuğu için isteğiniz reddedildi",
-    "ride_cancelled": "{{title}} yolculuğu iptal edildi"
+    "ride_cancelled": "{{title}} yolculuğu iptal edildi",
+    "review_pending": "Bir işveren yorumu onay bekliyor"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

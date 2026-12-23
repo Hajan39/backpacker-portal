@@ -1942,7 +1942,8 @@
     "ride_request": "Ktoś chce dołączyć do Twojego przejazdu {{title}}",
     "ride_accepted": "Masz miejsce w przejeździe {{title}}",
     "ride_declined": "Twoja prośba o przejazd {{title}} została odrzucona",
-    "ride_cancelled": "Przejazd {{title}} został odwołany"
+    "ride_cancelled": "Przejazd {{title}} został odwołany",
+    "review_pending": "Opinia o pracodawcy czeka na zatwierdzenie"
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

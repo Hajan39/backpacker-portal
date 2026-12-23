@@ -1938,7 +1938,8 @@
     "ride_request": "相乗り「{{title}}」への参加希望があります",
     "ride_accepted": "相乗り「{{title}}」の席が確保されました",
     "ride_declined": "相乗り「{{title}}」への参加希望は見送られました",
-    "ride_cancelled": "相乗り「{{title}}」は中止になりました"
+    "ride_cancelled": "相乗り「{{title}}」は中止になりました",
+    "review_pending": "承認待ちの雇用主レビューがあります"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

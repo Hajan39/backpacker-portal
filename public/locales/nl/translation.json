@@ -1938,7 +1938,8 @@
     "ride_request": "Iemand wil meerijden met je rit {{title}}",
     "ride_accepted": "Je hebt een plek in de rit {{title}}",
     "ride_declined": "Je verzoek voor de rit {{title}} is afgewezen",
-    "ride_cancelled": "De rit {{title}} is geannuleerd"
+    "ride_cancelled": "De rit {{title}} is geannuleerd",
+    "review_pending": "Een ervaring met een werkgever wacht op goedkeuring"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

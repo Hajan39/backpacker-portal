@@ -11,6 +11,7 @@ import {
   restRequest,
   SITE,
 } from "./_jobs.js";
+import { employersEnabled } from "./_seo.js";
 
 export const config = { runtime: "edge" };
 
@@ -81,6 +82,23 @@ const travel = async (limit?: number): Promise<Entry[]> => {
   return [...details("/travel-logs", logs), ...details("/travel", plans)];
 };
 
+/** Employers with an approved review; the view holds no others. */
+async function employers(limit?: number): Promise<Entry[]> {
+  if (!employersEnabled()) {
+    return [];
+  }
+  const rows = (await read(
+    "public_employers",
+    "select=slug,updated_at",
+    limit
+  )) as unknown as { slug: string; updated_at: string | null }[];
+  const pages = rows.map((r) => ({
+    path: `/employers/${r.slug}`,
+    lastmod: r.updated_at,
+  }));
+  return pages.length > 0 ? [{ path: "/employers" }, ...pages] : [];
+}
+
 function details(prefix: string, rows: Row[]): Entry[] {
   return rows.map((r) => ({
     path: `${prefix}/${r.id}`,
@@ -134,6 +152,7 @@ const PARTS: Record<string, () => Promise<Entry[]>> = {
   jobs: async () => details("/marketplace/jobs", await jobs("id,updated_at")),
   listings: async () => details("/marketplace/listings", await listings()),
   travel: () => travel(),
+  employers: () => employers(),
 };
 
 const urlset = (entries: Entry[]) =>
@@ -146,13 +165,21 @@ const urlset = (entries: Entry[]) =>
 
 /** Search engines report an empty sitemap as an error, so leave those out. */
 async function index(): Promise<string> {
-  const [forSale, trips] = await Promise.all([listings(1), travel(1)]);
+  const [forSale, trips, reviewed] = await Promise.all([
+    listings(1),
+    travel(1),
+    // An addition must not take the whole index down with it.
+    employers(1).catch(() => []),
+  ]);
   const parts = ["static", "landing", "jobs"];
   if (forSale.length > 0) {
     parts.push("listings");
   }
   if (trips.length > 0) {
     parts.push("travel");
+  }
+  if (reviewed.length > 0) {
+    parts.push("employers");
   }
   return `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts
     .map((p) => `<sitemap><loc>${SITE}/sitemap-${p}.xml</loc></sitemap>`)

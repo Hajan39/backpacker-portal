@@ -1938,7 +1938,8 @@
     "ride_request": "有人想加入你的行程“{{title}}”",
     "ride_accepted": "你已获得行程“{{title}}”的座位",
     "ride_declined": "你加入行程“{{title}}”的请求被拒绝",
-    "ride_cancelled": "行程“{{title}}”已取消"
+    "ride_cancelled": "行程“{{title}}”已取消",
+    "review_pending": "有一条雇主评价等待审核"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

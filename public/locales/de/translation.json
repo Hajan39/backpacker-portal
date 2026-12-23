@@ -1950,7 +1950,8 @@
     "ride_request": "Jemand möchte bei deiner Fahrt {{title}} mitfahren",
     "ride_accepted": "Du hast einen Platz in der Fahrt {{title}}",
     "ride_declined": "Deine Anfrage für die Fahrt {{title}} wurde abgelehnt",
-    "ride_cancelled": "Die Fahrt {{title}} wurde abgesagt"
+    "ride_cancelled": "Die Fahrt {{title}} wurde abgesagt",
+    "review_pending": "Eine Arbeitgeber-Bewertung wartet auf Freigabe"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

@@ -2240,7 +2240,8 @@
     "ride_request": "Somebody wants to join your ride {{title}}",
     "ride_accepted": "You have a seat in the ride {{title}}",
     "ride_declined": "Your request for the ride {{title}} was declined",
-    "ride_cancelled": "The ride {{title}} was cancelled"
+    "ride_cancelled": "The ride {{title}} was cancelled",
+    "review_pending": "A review of an employer is waiting for approval"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",

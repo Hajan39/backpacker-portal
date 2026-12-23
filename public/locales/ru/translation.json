@@ -1942,7 +1942,8 @@
     "ride_request": "Кто-то хочет присоединиться к вашей поездке {{title}}",
     "ride_accepted": "У вас есть место в поездке {{title}}",
     "ride_declined": "Ваш запрос на поездку {{title}} отклонён",
-    "ride_cancelled": "Поездка {{title}} отменена"
+    "ride_cancelled": "Поездка {{title}} отменена",
+    "review_pending": "Отзыв о работодателе ожидает одобрения"
   },
   "reviews": {
     "rate": "Как прошла сделка с {{name}}?",

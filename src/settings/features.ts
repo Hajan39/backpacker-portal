@@ -35,7 +35,7 @@ type Feature = {
 export const FEATURES: Feature[] = [
   { id: "nearby", path: "/nearby", icon: MapPin, ready: false },
   { id: "rides", path: "/rides", icon: Users, ready: false },
-  { id: "employers", path: "/employers", icon: Star, ready: false },
+  { id: "employers", path: "/employers", icon: Star, ready: true },
   { id: "budget", path: "/tools/budget", icon: Calculator, ready: false },
   { id: "checklist", path: "/tools/checklist", icon: ListChecks, ready: false },
   { id: "carsale", path: "/tools/car-sale", icon: Car, ready: false },

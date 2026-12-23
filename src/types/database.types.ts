@@ -229,6 +229,52 @@ export type Database = {
         };
         Relationships: [];
       };
+      employer_reviews: {
+        Row: {
+          id: string;
+          employer_id: string;
+          author_id: string;
+          worked_from: string;
+          worked_to: string;
+          role: string;
+          rating_pay: number;
+          rating_conditions: number;
+          rating_accommodation: number | null;
+          would_return: boolean;
+          text: string;
+          show_name: boolean;
+          status: string;
+          moderator_reason: string | null;
+          employer_reply: string | null;
+          approved_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "employer_reviews_employer_id_fkey";
+            columns: ["employer_id"];
+            isOneToOne: false;
+            referencedRelation: "employers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      employers: {
+        Row: {
+          id: string;
+          name: string;
+          town: string;
+          country_code: string;
+          kind: string;
+          slug: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       feedback: {
         Row: {
           attachments: Json | null;
@@ -1649,9 +1695,88 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      public_employer_reviews: {
+        Row: {
+          id: string;
+          employer_slug: string;
+          worked_from: string;
+          worked_to: string;
+          role: string;
+          rating_pay: number;
+          rating_conditions: number;
+          rating_accommodation: number | null;
+          would_return: boolean;
+          text: string;
+          employer_reply: string | null;
+          approved_at: string;
+          author_name: string | null;
+        };
+        Relationships: [];
+      };
+      public_employers: {
+        Row: {
+          id: string;
+          slug: string;
+          name: string;
+          town: string;
+          country_code: string;
+          kind: string;
+          review_count: number;
+          rating: number;
+          rating_pay: number;
+          rating_conditions: number;
+          rating_accommodation: number | null;
+          would_return_count: number;
+          updated_at: string;
+        };
+        Relationships: [];
+      };
     };
     Functions: {
+      employer_for_job: {
+        Args: { p_company: string; p_country?: string; p_location?: string };
+        Returns: { slug: string; rating: number; review_count: number }[];
+      };
+      match_employers: {
+        Args: { p_name: string; p_country?: string };
+        Returns: {
+          slug: string;
+          name: string;
+          town: string;
+          country_code: string;
+          kind: string;
+        }[];
+      };
+      save_employer_review: {
+        Args: {
+          p_worked_from: string;
+          p_worked_to: string;
+          p_role: string;
+          p_rating_pay: number;
+          p_rating_conditions: number;
+          p_would_return: boolean;
+          p_text: string;
+          p_rating_accommodation?: number;
+          p_show_name?: boolean;
+          p_review_id?: string;
+          p_employer_slug?: string;
+          p_name?: string;
+          p_town?: string;
+          p_country?: string;
+          p_kind?: string;
+        };
+        Returns: string;
+      };
+      moderate_employer_review: {
+        Args: {
+          p_review_id: string;
+          p_seen: string;
+          p_status: string;
+          p_reason?: string;
+          p_reply?: string;
+        };
+        Returns: undefined;
+      };
       accept_offer: {
         Args: { p_currency?: string; p_offer_id: string; p_price: number };
         Returns: string;

@@ -1940,7 +1940,8 @@
     "ride_request": "Quelqu'un veut se joindre à votre trajet {{title}}",
     "ride_accepted": "Vous avez une place dans le trajet {{title}}",
     "ride_declined": "Votre demande pour le trajet {{title}} a été refusée",
-    "ride_cancelled": "Le trajet {{title}} a été annulé"
+    "ride_cancelled": "Le trajet {{title}} a été annulé",
+    "review_pending": "Un avis sur un employeur attend d'être approuvé"
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",

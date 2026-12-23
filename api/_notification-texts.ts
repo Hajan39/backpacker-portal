@@ -25,6 +25,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "Máte místo v jízdě {{title}}",
     ride_declined: "Vaše žádost o jízdu {{title}} byla odmítnuta",
     ride_cancelled: "Jízda {{title}} byla zrušena",
+    review_pending: "Recenze zaměstnavatele čeká na schválení",
     open: "Otevřít",
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
@@ -61,6 +62,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "Du hast einen Platz in der Fahrt {{title}}",
     ride_declined: "Deine Anfrage für die Fahrt {{title}} wurde abgelehnt",
     ride_cancelled: "Die Fahrt {{title}} wurde abgesagt",
+    review_pending: "Eine Arbeitgeber-Bewertung wartet auf Freigabe",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -95,6 +97,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "You have a seat in the ride {{title}}",
     ride_declined: "Your request for the ride {{title}} was declined",
     ride_cancelled: "The ride {{title}} was cancelled",
+    review_pending: "A review of an employer is waiting for approval",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -128,6 +131,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "Tienes un asiento en el viaje {{title}}",
     ride_declined: "Tu solicitud para el viaje {{title}} fue rechazada",
     ride_cancelled: "El viaje {{title}} se ha cancelado",
+    review_pending: "Una opinión sobre un empleador espera aprobación",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -163,6 +167,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "Vous avez une place dans le trajet {{title}}",
     ride_declined: "Votre demande pour le trajet {{title}} a été refusée",
     ride_cancelled: "Le trajet {{title}} a été annulé",
+    review_pending: "Un avis sur un employeur attend d'être approuvé",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -200,6 +205,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_declined:
       "La tua richiesta per il viaggio {{title}} è stata rifiutata",
     ride_cancelled: "Il viaggio {{title}} è stato annullato",
+    review_pending:
+      "Una recensione su un datore di lavoro attende approvazione",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -235,6 +242,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "相乗り「{{title}}」の席が確保されました",
     ride_declined: "相乗り「{{title}}」への参加希望は見送られました",
     ride_cancelled: "相乗り「{{title}}」は中止になりました",
+    review_pending: "承認待ちの雇用主レビューがあります",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -269,6 +277,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "카풀 {{title}}에 자리가 확정되었습니다",
     ride_declined: "카풀 {{title}} 참여 요청이 거절되었습니다",
     ride_cancelled: "카풀 {{title}}이(가) 취소되었습니다",
+    review_pending: "고용주 후기가 승인을 기다리고 있습니다",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -304,6 +313,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "Je hebt een plek in de rit {{title}}",
     ride_declined: "Je verzoek voor de rit {{title}} is afgewezen",
     ride_cancelled: "De rit {{title}} is geannuleerd",
+    review_pending: "Een ervaring met een werkgever wacht op goedkeuring",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -339,6 +349,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "Masz miejsce w przejeździe {{title}}",
     ride_declined: "Twoja prośba o przejazd {{title}} została odrzucona",
     ride_cancelled: "Przejazd {{title}} został odwołany",
+    review_pending: "Opinia o pracodawcy czeka na zatwierdzenie",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -373,6 +384,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "Tem um lugar na viagem {{title}}",
     ride_declined: "O seu pedido para a viagem {{title}} foi recusado",
     ride_cancelled: "A viagem {{title}} foi cancelada",
+    review_pending: "Uma avaliação de um empregador aguarda aprovação",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -408,6 +420,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "У вас есть место в поездке {{title}}",
     ride_declined: "Ваш запрос на поездку {{title}} отклонён",
     ride_cancelled: "Поездка {{title}} отменена",
+    review_pending: "Отзыв о работодателе ожидает одобрения",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -440,6 +453,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "คุณได้ที่นั่งในการเดินทาง {{title}}",
     ride_declined: "คำขอร่วมเดินทาง {{title}} ของคุณถูกปฏิเสธ",
     ride_cancelled: "การเดินทาง {{title}} ถูกยกเลิก",
+    review_pending: "มีรีวิวนายจ้างรอการอนุมัติ",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -472,6 +486,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "{{title}} yolculuğunda yeriniz var",
     ride_declined: "{{title}} yolculuğu için isteğiniz reddedildi",
     ride_cancelled: "{{title}} yolculuğu iptal edildi",
+    review_pending: "Bir işveren yorumu onay bekliyor",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -507,6 +522,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "Bạn đã có chỗ trong chuyến {{title}}",
     ride_declined: "Yêu cầu tham gia chuyến {{title}} của bạn bị từ chối",
     ride_cancelled: "Chuyến {{title}} đã bị hủy",
+    review_pending: "Một đánh giá về nhà tuyển dụng đang chờ duyệt",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -539,6 +555,7 @@ export const notificationTexts: Record<string, Texts> = {
     ride_accepted: "你已获得行程“{{title}}”的座位",
     ride_declined: "你加入行程“{{title}}”的请求被拒绝",
     ride_cancelled: "行程“{{title}}”已取消",
+    review_pending: "有一条雇主评价等待审核",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",
