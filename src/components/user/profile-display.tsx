@@ -1,6 +1,5 @@
 import { useUser } from "@contexts/user/user-context";
 import { Button } from "@ui/button";
-import dayjs from "dayjs";
 import {
   Facebook,
   Instagram,
@@ -11,7 +10,7 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { formatDate } from "@/utils/formatting";
+import { formatDate } from "@/utils/format-date";
 import { socialLink } from "@/utils/social-link";
 import { LoadingSpinner } from "../common/loading-spinner";
 
@@ -157,7 +156,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
                 {t("profile.dateOfBirth")}
               </dt>
               <dd className="mt-1 text-gray-900 text-sm">
-                {formatDate(new Date(profile.date_of_birth))}
+                {formatDate(profile.date_of_birth)}
               </dd>
             </div>
           )}
@@ -319,7 +318,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
               {t("profile.memberSince")}
             </dt>
             <dd className="mt-1 font-medium text-primary-600 text-sm">
-              {dayjs(profile.created_at).format("DD.MM.YYYY")}
+              {formatDate(profile.created_at)}
             </dd>
           </div>
         </dl>

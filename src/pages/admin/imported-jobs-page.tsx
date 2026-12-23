@@ -35,6 +35,7 @@ import {
   type ImportStats,
   reimportJob,
 } from "@/services/jobs/imported-jobs-service";
+import { formatDate } from "@/utils/format-date";
 
 function StatusBadge({ status }: { status: ImportedJob["status"] }) {
   const variants: Record<
@@ -159,7 +160,7 @@ function JobRow({
         </div>
         <StatusBadge status={job.status} />
         <div className="text-muted-foreground text-sm">
-          {new Date(job.imported_at).toLocaleDateString()}
+          {formatDate(job.imported_at)}
         </div>
         {expanded ? (
           <ChevronUp className="h-4 w-4" />

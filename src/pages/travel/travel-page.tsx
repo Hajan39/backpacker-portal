@@ -19,6 +19,7 @@ import { TravelPageSEO } from "@/components/seo/seo-wrapper";
 import { TravelPlanCard } from "@/components/travel/travel-plan-card";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import type { TravelPlan } from "@/types/travel";
+import { formatDate } from "@/utils/format-date";
 
 type TravelFilters = {
   destinations?: string[];
@@ -198,7 +199,7 @@ const TravelPage: React.FC = () => {
     if (filters.start_date) {
       result.push({
         label: t("travel.filters.startDate", "Start Date"),
-        value: new Date(filters.start_date).toLocaleDateString(),
+        value: formatDate(filters.start_date),
         onRemove: () =>
           setFilters((prev) => {
             const { start_date: _omittedStartDate, ...rest } = prev;
@@ -210,7 +211,7 @@ const TravelPage: React.FC = () => {
     if (filters.end_date) {
       result.push({
         label: t("travel.filters.endDate", "End Date"),
-        value: new Date(filters.end_date).toLocaleDateString(),
+        value: formatDate(filters.end_date),
         onRemove: () =>
           setFilters((prev) => {
             const { end_date: _omittedEndDate, ...rest } = prev;

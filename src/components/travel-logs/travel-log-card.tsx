@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
+import { formatDate } from "@/utils/format-date";
 import type { TravelLog } from "../../types/travel-logs";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
@@ -77,7 +77,7 @@ export function TravelLogCard({
 
         {/* Date */}
         <p className="mb-3 text-gray-500 text-xs">
-          📅 {log.created_at ? dayjs(log.created_at).format("DD.MM.YYYY") : ""}
+          📅 {formatDate(log.created_at)}
         </p>
 
         {/* Actions */}

@@ -20,6 +20,7 @@ import { useTranslation } from "react-i18next";
 import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import type { TravelPlan } from "@/types/travel";
+import { formatDate } from "@/utils/format-date";
 import { MyTravelPlansPageSEO } from "../../components/seo/seo-wrapper";
 
 const MyTravelPlansPage: React.FC = () => {
@@ -44,13 +45,6 @@ const MyTravelPlansPage: React.FC = () => {
       navigate({ to: "/" });
     }
   }, [currentUser, navigate]);
-
-  const formatDate = (dateString?: string) => {
-    if (!dateString) {
-      return "—";
-    }
-    return new Date(dateString).toLocaleDateString();
-  };
 
   const handleDeletePlan = async (planId: string) => {
     if (
@@ -191,8 +185,8 @@ const MyTravelPlansPage: React.FC = () => {
               <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
                 <Calendar className="h-4 w-4 text-gray-400" />
                 <span>
-                  {formatDate(plan.start_date ?? "")} -{" "}
-                  {formatDate(plan.end_date ?? "")}
+                  {formatDate(plan.start_date) || "—"} –{" "}
+                  {formatDate(plan.end_date) || "—"}
                 </span>
               </div>
 

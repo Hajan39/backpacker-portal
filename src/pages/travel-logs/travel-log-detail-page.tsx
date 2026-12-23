@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
-import dayjs from "dayjs";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
@@ -11,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
+import { formatDate } from "@/utils/format-date";
 
 const TravelLogDetailPage: React.FC = () => {
   const { t } = useTranslation();
@@ -95,12 +95,7 @@ const TravelLogDetailPage: React.FC = () => {
                 </h1>
                 <div className="flex items-center gap-3 text-gray-500 text-sm">
                   {log.location && <span>📍 {log.location}</span>}
-                  <span>
-                    📅{" "}
-                    {log.created_at
-                      ? dayjs(log.created_at).format("DD.MM.YYYY HH:mm")
-                      : ""}
-                  </span>
+                  <span>📅 {formatDate(log.created_at)}</span>
                   <Badge
                     className={
                       log.visibility === "PUBLIC"

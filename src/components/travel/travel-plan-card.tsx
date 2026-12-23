@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, EyeOff, Globe, MapPin, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { TravelPlan } from "@/types/travel";
+import { formatDate } from "@/utils/format-date";
 import { Badge } from "../ui/badge";
 
 type TravelPlanCardProps = {
@@ -16,13 +17,6 @@ export function TravelPlanCard({
   variant = "default",
 }: TravelPlanCardProps) {
   const { t } = useTranslation();
-
-  const formatDate = (dateString?: string | null) => {
-    if (!dateString) {
-      return "—";
-    }
-    return new Date(dateString).toLocaleDateString();
-  };
 
   const getDuration = (startDate?: string | null, endDate?: string | null) => {
     if (!(startDate && endDate)) {
@@ -82,7 +76,8 @@ export function TravelPlanCard({
         <div className="flex items-center gap-2">
           <Calendar className="h-4 w-4 text-gray-400" />
           <span>
-            {formatDate(plan.start_date)} - {formatDate(plan.end_date)}
+            {formatDate(plan.start_date) || "—"} –{" "}
+            {formatDate(plan.end_date) || "—"}
           </span>
         </div>
         <div className="ml-6 text-gray-500 text-xs">

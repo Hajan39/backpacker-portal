@@ -587,3 +587,71 @@ test("downloads the data and deletes the account", async ({ browser }) => {
   expectClean(otherPage);
   expectOnlyGoneAccount(page);
 });
+
+// A 1x1 image under a name that storage would refuse.
+const PHOTO = {
+  name: "obývák č. 1.png",
+  mimeType: "image/png",
+  buffer: Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    "base64"
+  ),
+};
+
+test("adds photos to a car, a story and the profile", async ({ browser }) => {
+  const member = await newMember("Photographer");
+  const page = await signIn(browser, member);
+
+  await page.goto("/me/listings/create");
+  await page.locator('input[name="title"]').fill("Camper van");
+  await page.locator("textarea").first().fill("Ready for the road.");
+  await page.getByRole("combobox").first().click();
+  await page.getByRole("option", { name: "Vehicles" }).click();
+  await page.getByLabel("Year").fill("2012");
+  await page.getByLabel("Mileage (km)").fill("210000");
+  await page.locator('input[type="file"]').setInputFiles(PHOTO);
+  await page.getByLabel("List this item for sale in the marketplace").click();
+  await page.getByLabel("Price").fill("4500");
+  await page.locator('main form button[type="submit"]').click();
+  await expect
+    .poll(async () => {
+      const { data } = await member.db
+        .from("listings")
+        .select("photos, status, listing_vehicle_details(year)")
+        .eq("owner_id", member.id);
+      return data?.[0];
+    })
+    .toMatchObject({
+      photos: [expect.stringContaining(member.id)],
+      status: "for_sale",
+    });
+
+  await page.goto("/travel-logs/create");
+  await page.locator("#travel-log-title").fill("Ring road");
+  await page.locator("#travel-log-content").fill("Ten days, one van.");
+  await page.locator('input[type="file"]').setInputFiles(PHOTO);
+  await page.locator('main form button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/user\/travel-logs$/);
+  const { data: logs } = await member.db
+    .from("travel_logs")
+    .select("photos")
+    .eq("user_id", member.id);
+  expect(logs?.[0]?.photos).toHaveLength(1);
+
+  await page.goto("/me/profile");
+  await page.locator("#profile-image").setInputFiles(PHOTO);
+  await expect
+    .poll(
+      async () =>
+        (await member.db.rpc("get_my_profile")).data?.[0]?.profile_picture
+    )
+    .toContain(member.id);
+
+  // Leaving takes the files along.
+  await page.goto("/me/settings");
+  await pressAndConfirm(page, "Delete account");
+  await expect(page.locator('header [data-auth="login"]')).toBeVisible();
+  const photo = await page.request.get(logs?.[0]?.photos?.[0]);
+  expect(photo.ok()).toBe(false);
+  expectOnlyGoneAccount(page);
+});
