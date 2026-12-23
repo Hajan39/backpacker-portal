@@ -77,6 +77,7 @@ themselves.
 | `npm run tsc` / `npm run tsc:api` | Type-check `src/` / `api/` |
 | `npm run test:run` | Unit tests (Vitest) |
 | `npm run e2e:smoke` | Browser smoke tests on the build, backend mocked |
+| `npm run e2e:signed-in` | Sign-in, jobs, messages, sales and feedback on a local Supabase (`scripts/e2e/start-supabase.sh`; runs in CI) |
 | `npm run e2e` | Browser tests against the dev server (see `tests/e2e/README.md`) |
 
 `scripts/` has its own `package.json` per tool and is not covered by the root
