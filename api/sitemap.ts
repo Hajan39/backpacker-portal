@@ -33,6 +33,8 @@ const STATIC_PATHS = [
   "/travel-logs",
   "/tools/car-sale",
   "/feedback",
+  "/tools/budget",
+  "/tools/checklist",
   "/info/about",
   "/info/contact",
   "/info/help",

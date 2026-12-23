@@ -99,7 +99,10 @@ class AnalyticsService {
     const view = {
       page_path: path,
       page_title: title || document.title,
-      page_location: window.location.href,
+      // The tools keep what the reader typed in the address: leave that out.
+      page_location: window.location.pathname.startsWith("/tools/")
+        ? window.location.origin + window.location.pathname
+        : window.location.href,
     };
     if (!this.shouldTrack()) {
       this.pendingView = view;

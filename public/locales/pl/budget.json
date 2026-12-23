@@ -1,0 +1,65 @@
+{
+  "title": "Kalkulator budżetu",
+  "subtitle": "Ile można zarobić, wydać i zaoszczędzić, pracując za granicą.",
+  "disclaimer": "To szacunek, a nie porada podatkowa ani finansowa. Przepisy o płacach, podatkach i wizach się zmieniają: sprawdzaj oficjalne strony.",
+  "source": "Źródło:",
+  "checked": "Sprawdzono {{date}}.",
+  "invalid": "Wpisz liczbę od 0 do {{max}}.",
+  "weekly": "Koszty tygodniowe",
+  "oneOff": "Koszty jednorazowe",
+  "noAverages": "Wpisz własne kwoty. Nie uzupełniamy średnich kosztów życia.",
+  "fields": {
+    "country": "Kraj",
+    "weeks": "Tygodnie pracy",
+    "hours": "Godziny w tygodniu",
+    "wage": "Stawka godzinowa ({{currency}})",
+    "accommodation": "Zakwaterowanie ({{currency}})",
+    "food": "Jedzenie ({{currency}})",
+    "transport": "Transport ({{currency}})",
+    "other": "Inne ({{currency}})",
+    "visa": "Opłaty wizowe ({{currency}})",
+    "flight": "Lot ({{currency}})",
+    "insurance": "Ubezpieczenie ({{currency}})"
+  },
+  "region": {
+    "CA": "Prowincja lub terytorium",
+    "JP": "Prefektura",
+    "GB": "Twój wiek",
+    "choose": "Wybierz…"
+  },
+  "wage": {
+    "from": "Oficjalna płaca minimalna: {{amount}}, od {{date}}.",
+    "inForce": "Oficjalna ogólna płaca minimalna: {{amount}}, obowiązująca w chwili sprawdzenia.",
+    "casual": "Pracownicy „casual” na krajowym minimum dostają co najmniej {{amount}}. Wiele stawek branżowych jest wyższych.",
+    "announced": "Zapowiedziane od {{date}}: {{amount}}.",
+    "younger": "Dla młodszych pracowników obowiązują niższe stawki.",
+    "choose": {
+      "CA": "Wybierz prowincję lub terytorium, aby uzupełnić płacę minimalną, albo wpisz swoją stawkę.",
+      "JP": "Wybierz Tokio lub Okinawę, aby uzupełnić płacę minimalną, albo wpisz swoją stawkę. Każda prefektura ustala własną."
+    }
+  },
+  "visa": {
+    "AU": "Wiza Work and Holiday (subklasa 462): opłata za wniosek {{fee}}. Mogą dojść inne koszty, np. badania lekarskie.",
+    "NZ": "Czech Working Holiday Visa: opłata od {{fee}} plus danina turystyczna {{levy}}, którą płaci wiele osób. Inne obywatelstwa mają własne opłaty.",
+    "CA": "Opłata IEC {{fee}} plus opłata za otwarte pozwolenie na pracę {{permit}}. Biometria, jeśli wymagana, to dodatkowo {{biometrics}}.",
+    "GB": "Youth Mobility Scheme: opłata {{fee}} plus dopłata zdrowotna zwykle {{surcharge}} rocznie, tu policzona za {{years}} lata. Tylko dla wymienionych obywatelstw.",
+    "IE": "Dla Irlandii nie uzupełniamy opłaty. Obywatele UE nie potrzebują wizy; pozostali sprawdzają w ambasadzie Irlandii właściwej dla ich obywatelstwa.",
+    "JP": "Ambasada w Pradze nie pobiera od obywateli Czech opłaty wizowej. Pozostali powinni zapytać w swojej ambasadzie."
+  },
+  "result": {
+    "title": "Wynik",
+    "gross": "Płaca brutto",
+    "tax": "Szacowany podatek dochodowy",
+    "living": "Koszty życia",
+    "oneOff": "Koszty jednorazowe",
+    "left": "Zostaje",
+    "leftBeforeTax": "Zostaje, przed opodatkowaniem"
+  },
+  "tax": {
+    "AU": "Szacunek: pracodawca zarejestrowany dla working holiday makers potrąca {{rate}} od kwoty do {{threshold}} zarobionej u niego w roku podatkowym, jeśli masz numer podatkowy. Niezarejestrowany potrąca {{other}}.",
+    "JP": "Szacunek: nierezydentom potrąca się {{rate}}; zwykle jest się nim przy pobycie krótszym niż rok.",
+    "beforeTax": "Przed opodatkowaniem: w tym przypadku nie szacujemy podatku. Kwota na rękę będzie niższa."
+  },
+  "toChecklist": "Lista przed wyjazdem",
+  "toGuide": "Przewodnik: {{country}}"
+}

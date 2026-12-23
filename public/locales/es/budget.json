@@ -1,0 +1,65 @@
+{
+  "title": "Calculadora de presupuesto",
+  "subtitle": "Lo que podrías ganar, gastar y ahorrar trabajando en el extranjero.",
+  "disclaimer": "Es una estimación, no asesoramiento fiscal ni financiero. Las normas de salarios, impuestos y visados cambian: consulta las páginas oficiales.",
+  "source": "Fuente:",
+  "checked": "Comprobado el {{date}}.",
+  "invalid": "Introduce un número entre 0 y {{max}}.",
+  "weekly": "Gastos por semana",
+  "oneOff": "Gastos puntuales",
+  "noAverages": "Introduce tus propias cifras. No rellenamos costes de vida medios.",
+  "fields": {
+    "country": "País",
+    "weeks": "Semanas de trabajo",
+    "hours": "Horas por semana",
+    "wage": "Salario por hora ({{currency}})",
+    "accommodation": "Alojamiento ({{currency}})",
+    "food": "Comida ({{currency}})",
+    "transport": "Transporte ({{currency}})",
+    "other": "Otros ({{currency}})",
+    "visa": "Tasas de visado ({{currency}})",
+    "flight": "Vuelo ({{currency}})",
+    "insurance": "Seguro ({{currency}})"
+  },
+  "region": {
+    "CA": "Provincia o territorio",
+    "JP": "Prefectura",
+    "GB": "Tu edad",
+    "choose": "Elige…"
+  },
+  "wage": {
+    "from": "Salario mínimo oficial: {{amount}}, desde el {{date}}.",
+    "inForce": "Salario mínimo general oficial: {{amount}}, vigente al comprobarlo.",
+    "casual": "Los empleados «casual» con el mínimo nacional cobran al menos {{amount}}. Muchos convenios fijan más.",
+    "announced": "Anunciado desde {{date}}: {{amount}}.",
+    "younger": "Para trabajadores más jóvenes se aplican tarifas más bajas.",
+    "choose": {
+      "CA": "Elige una provincia o territorio para rellenar su salario mínimo, o escribe tu salario.",
+      "JP": "Elige Tokio u Okinawa para rellenar el salario mínimo, o escribe tu salario. Cada prefectura fija el suyo."
+    }
+  },
+  "visa": {
+    "AU": "Visado Work and Holiday (subclase 462): tasa de solicitud {{fee}}. Puede haber otros gastos, como revisiones médicas.",
+    "NZ": "Czech Working Holiday Visa: tasa desde {{fee}}, más un gravamen para visitantes de {{levy}} que paga mucha gente. Otras nacionalidades tienen sus propias tasas.",
+    "CA": "Tasa IEC {{fee}} más tasa del permiso de trabajo abierto {{permit}}. La biometría, si se exige, cuesta {{biometrics}} más.",
+    "GB": "Youth Mobility Scheme: tasa {{fee}} más un recargo sanitario de normalmente {{surcharge}} al año, calculado aquí para {{years}} años. Solo para las nacionalidades incluidas.",
+    "IE": "No rellenamos ninguna tasa para Irlanda. La ciudadanía de la UE no necesita visado; el resto debe consultar la embajada irlandesa que le corresponda.",
+    "JP": "La embajada en Praga no cobra tasa de visado a la ciudadanía checa. Otras nacionalidades deben consultar su embajada."
+  },
+  "result": {
+    "title": "Resultado",
+    "gross": "Salario antes de impuestos",
+    "tax": "Impuesto sobre la renta estimado",
+    "living": "Coste de vida",
+    "oneOff": "Gastos puntuales",
+    "left": "Lo que te queda",
+    "leftBeforeTax": "Lo que te queda, antes de impuestos"
+  },
+  "tax": {
+    "AU": "Estimación: un empleador registrado para working holiday makers retiene el {{rate}} de hasta {{threshold}} que ganes con él en un año fiscal, si tienes número fiscal. Uno no registrado retiene el {{other}}.",
+    "JP": "Estimación: a los no residentes se les retiene el {{rate}}; por lo general lo eres si tu estancia dura menos de un año.",
+    "beforeTax": "Antes de impuestos: en este caso no estimamos el impuesto. Cobrarás menos en neto."
+  },
+  "toChecklist": "Lista antes del viaje",
+  "toGuide": "Guía: {{country}}"
+}

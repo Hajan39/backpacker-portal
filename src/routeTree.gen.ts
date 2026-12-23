@@ -38,7 +38,9 @@ import { Route as MeWatchesRouteImport } from './routes/me/watches'
 import { Route as RidesIndexRouteImport } from './routes/rides/index'
 import { Route as RidesRideIdRouteImport } from './routes/rides/$rideId'
 import { Route as RidesNewRouteImport } from './routes/rides/new'
+import { Route as ToolsBudgetRouteImport } from './routes/tools/budget'
 import { Route as ToolsCarSaleRouteImport } from './routes/tools/car-sale'
+import { Route as ToolsChecklistRouteImport } from './routes/tools/checklist'
 import { Route as TravelLogsLogIdRouteImport } from './routes/travel-logs/$logId'
 import { Route as TravelIndexRouteImport } from './routes/travel/index'
 import { Route as TravelPlanIdRouteImport } from './routes/travel/$planId'
@@ -278,6 +280,11 @@ const RidesNewRoute = RidesNewRouteImport.update({
   path: '/rides/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsBudgetRoute = ToolsBudgetRouteImport.update({
+  id: '/tools/budget',
+  path: '/tools/budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsCarSaleRoute = ToolsCarSaleRouteImport.update({
   id: '/tools/car-sale',
   path: '/tools/car-sale',
@@ -285,6 +292,11 @@ const ToolsCarSaleRoute = ToolsCarSaleRouteImport.update({
 } as any).lazy(() =>
   import('./routes/tools/car-sale.lazy').then((d) => d.Route),
 )
+const ToolsChecklistRoute = ToolsChecklistRouteImport.update({
+  id: '/tools/checklist',
+  path: '/tools/checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TravelLogsIndexLazyRoute = TravelLogsIndexLazyRouteImport.update({
   id: '/travel-logs/',
   path: '/travel-logs/',
@@ -452,7 +464,9 @@ export interface FileRoutesByFullPath {
   '/me/watches': typeof MeWatchesRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
+  '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
+  '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/user': typeof UserLayoutRoute
@@ -511,7 +525,9 @@ export interface FileRoutesByTo {
   '/me/watches': typeof MeWatchesRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
+  '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
+  '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/user': typeof UserLayoutRoute
@@ -576,7 +592,9 @@ export interface FileRoutesById {
   '/me/watches': typeof MeWatchesRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
+  '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
+  '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/user/_layout': typeof UserLayoutRoute
@@ -642,7 +660,9 @@ export interface FileRouteTypes {
     | '/me/watches'
     | '/rides/$rideId'
     | '/rides/new'
+    | '/tools/budget'
     | '/tools/car-sale'
+    | '/tools/checklist'
     | '/travel-logs/$logId'
     | '/travel/$planId'
     | '/user'
@@ -701,7 +721,9 @@ export interface FileRouteTypes {
     | '/me/watches'
     | '/rides/$rideId'
     | '/rides/new'
+    | '/tools/budget'
     | '/tools/car-sale'
+    | '/tools/checklist'
     | '/travel-logs/$logId'
     | '/travel/$planId'
     | '/user'
@@ -765,7 +787,9 @@ export interface FileRouteTypes {
     | '/me/watches'
     | '/rides/$rideId'
     | '/rides/new'
+    | '/tools/budget'
     | '/tools/car-sale'
+    | '/tools/checklist'
     | '/travel-logs/$logId'
     | '/travel/$planId'
     | '/user/_layout'
@@ -828,7 +852,9 @@ export interface RootRouteChildren {
   MeWatchesRoute: typeof MeWatchesRoute
   RidesRideIdRoute: typeof RidesRideIdRoute
   RidesNewRoute: typeof RidesNewRoute
+  ToolsBudgetRoute: typeof ToolsBudgetRoute
   ToolsCarSaleRoute: typeof ToolsCarSaleRoute
+  ToolsChecklistRoute: typeof ToolsChecklistRoute
   TravelLogsLogIdRoute: typeof TravelLogsLogIdRoute
   TravelPlanIdRoute: typeof TravelPlanIdRoute
   UserLayoutRoute: typeof UserLayoutRoute
@@ -1120,11 +1146,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RidesNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/budget': {
+      id: '/tools/budget'
+      path: '/tools/budget'
+      fullPath: '/tools/budget'
+      preLoaderRoute: typeof ToolsBudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/car-sale': {
       id: '/tools/car-sale'
       path: '/tools/car-sale'
       fullPath: '/tools/car-sale'
       preLoaderRoute: typeof ToolsCarSaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/checklist': {
+      id: '/tools/checklist'
+      path: '/tools/checklist'
+      fullPath: '/tools/checklist'
+      preLoaderRoute: typeof ToolsChecklistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/travel-logs/': {
@@ -1393,7 +1433,9 @@ const rootRouteChildren: RootRouteChildren = {
   MeWatchesRoute: MeWatchesRoute,
   RidesRideIdRoute: RidesRideIdRoute,
   RidesNewRoute: RidesNewRoute,
+  ToolsBudgetRoute: ToolsBudgetRoute,
   ToolsCarSaleRoute: ToolsCarSaleRoute,
+  ToolsChecklistRoute: ToolsChecklistRoute,
   TravelLogsLogIdRoute: TravelLogsLogIdRoute,
   TravelPlanIdRoute: TravelPlanIdRoute,
   UserLayoutRoute: UserLayoutRoute,

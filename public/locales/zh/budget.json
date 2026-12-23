@@ -1,0 +1,65 @@
+{
+  "title": "预算计算器",
+  "subtitle": "算一算在国外打工能挣多少、花多少、剩多少。",
+  "disclaimer": "仅为估算，不构成税务或理财建议。工资、税务和签证规定会变化，请查看官方页面。",
+  "source": "来源：",
+  "checked": "核对日期：{{date}}。",
+  "invalid": "请输入 0 到 {{max}} 之间的数字。",
+  "weekly": "每周开支",
+  "oneOff": "一次性开支",
+  "noAverages": "请填写您自己的金额。我们不会预填平均生活费。",
+  "fields": {
+    "country": "国家",
+    "weeks": "工作周数",
+    "hours": "每周工时",
+    "wage": "时薪（{{currency}}）",
+    "accommodation": "住宿（{{currency}}）",
+    "food": "饮食（{{currency}}）",
+    "transport": "交通（{{currency}}）",
+    "other": "其他（{{currency}}）",
+    "visa": "签证费用（{{currency}}）",
+    "flight": "机票（{{currency}}）",
+    "insurance": "保险（{{currency}}）"
+  },
+  "region": {
+    "CA": "省或地区",
+    "JP": "都道府县",
+    "GB": "您的年龄",
+    "choose": "请选择"
+  },
+  "wage": {
+    "from": "官方最低工资：{{amount}}，自{{date}}起。",
+    "inForce": "官方一般最低工资：{{amount}}，核对时有效。",
+    "casual": "领取全国最低工资的临时工（casual）至少可得 {{amount}}。许多行业标准更高。",
+    "announced": "已公布自{{date}}起：{{amount}}。",
+    "younger": "较年轻的员工适用较低标准。",
+    "choose": {
+      "CA": "选择省或地区即可填入最低工资，也可直接输入您的时薪。",
+      "JP": "选择东京或冲绳即可填入最低工资，也可直接输入您的时薪。各都道府县标准不同。"
+    }
+  },
+  "visa": {
+    "AU": "工作度假签证（subclass 462）：申请费 {{fee}}。体检等其他费用可能另计。",
+    "NZ": "捷克工作度假签证（Czech Working Holiday Visa）：费用 {{fee}} 起，另有许多申请人需缴的游客税 {{levy}}。其他国籍收费不同。",
+    "CA": "IEC 费用 {{fee}}，开放式工签费用 {{permit}}。如需采集生物信息，另付 {{biometrics}}。",
+    "GB": "Youth Mobility Scheme：费用 {{fee}}，另付通常每年 {{surcharge}} 的医疗附加费，此处按 {{years}} 年计算。仅限名单内国籍。",
+    "IE": "爱尔兰的费用不予预填。欧盟公民无需签证；其他人请向负责本国的爱尔兰使馆查询。",
+    "JP": "日本驻布拉格大使馆不向捷克公民收取签证费。其他国籍请向相应使馆查询。"
+  },
+  "result": {
+    "title": "结果",
+    "gross": "税前工资",
+    "tax": "预计所得税",
+    "living": "生活开支",
+    "oneOff": "一次性开支",
+    "left": "结余",
+    "leftBeforeTax": "结余（税前）"
+  },
+  "tax": {
+    "AU": "估算：如您有税号，已为打工度假者登记的雇主会对您在一个财年内从其处所得的 {{threshold}} 以内部分预扣 {{rate}}。未登记的雇主预扣 {{other}}。",
+    "JP": "估算：非居民预扣 {{rate}}；停留不足一年通常即为非居民。",
+    "beforeTax": "税前金额：此情况我们不估算所得税，实际到手会更少。"
+  },
+  "toChecklist": "行前清单",
+  "toGuide": "指南：{{country}}"
+}
