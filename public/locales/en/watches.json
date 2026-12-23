@@ -1,0 +1,44 @@
+{
+  "title": "Marketplace alerts",
+  "subtitle": "We tell you when what you want goes on sale.",
+  "form": {
+    "title": "New alert",
+    "hint": "Fill in at least one field.",
+    "search": "Search words",
+    "category": "Category",
+    "maxPrice": "Highest price",
+    "currency": "Currency",
+    "currencyNote": "With a highest price, only listings priced in the same currency match.",
+    "place": "City or country",
+    "submit": "Create alert"
+  },
+  "empty": {
+    "title": "No alerts yet",
+    "text": "Say what you are looking for, for example a van up to a certain price in a certain city. When a matching listing goes on sale, you get a notification."
+  },
+  "list": {
+    "lastFound": "Last match: {{date}}",
+    "nothingYet": "Nothing has matched yet",
+    "delete": "Delete alert: {{what}}"
+  },
+  "confirm": "Delete this alert?",
+  "button": {
+    "create": "Tell me about new ones",
+    "created": "Done. You will be told about new ones.",
+    "manage": "Manage alerts",
+    "leftOut": "Condition and lowest price are not part of the alert."
+  },
+  "summary": {
+    "search": "“{{search}}”",
+    "price": "up to {{price}}",
+    "place": "in {{place}}"
+  },
+  "error": {
+    "empty": "Fill in at least one field.",
+    "limit": "You can have at most 10 alerts. Delete one to add another.",
+    "duplicate": "You already have this alert.",
+    "failed": "The alert could not be created. Please try again.",
+    "load": "Your alerts could not be loaded.",
+    "delete": "The alert could not be deleted. Please try again."
+  }
+}

@@ -1,5 +1,6 @@
 import { deliverNotifications } from "@/services/notifications/notifications-service";
 import type { TablesUpdate } from "@/types/database.types";
+import { isFeatureEnabled } from "../../settings/features";
 import { supabase } from "../../settings/supabase";
 import type {
   CreateListingData,
@@ -248,6 +249,11 @@ export async function createListing(
       await supabase.from("listings").delete().eq("id", listing.id);
       throw new Error(`Failed to add locations: ${locationsError.message}`);
     }
+  }
+
+  // Members watching for something like this are told soon.
+  if (data.status === "for_sale" && isFeatureEnabled("watches")) {
+    deliverNotifications();
   }
 
   // Fetch and return the complete listing with details
@@ -609,6 +615,9 @@ export async function publishListing(
 
   if (listingError) {
     throw new Error(`Failed to publish listing: ${listingError.message}`);
+  }
+  if (isFeatureEnabled("watches")) {
+    deliverNotifications();
   }
 }
 

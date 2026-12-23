@@ -1,0 +1,44 @@
+{
+  "title": "Pazar yeri uyarıları",
+  "subtitle": "Aradığınız şey satışa çıkınca size haber veririz.",
+  "form": {
+    "title": "Yeni uyarı",
+    "hint": "En az bir alanı doldurun.",
+    "search": "Arama sözcükleri",
+    "category": "Kategori",
+    "maxPrice": "En yüksek fiyat",
+    "currency": "Para birimi",
+    "currencyNote": "En yüksek fiyat girildiğinde yalnızca aynı para biriminde fiyatlandırılmış ilanlar eşleşir.",
+    "place": "Şehir veya ülke",
+    "submit": "Uyarı oluştur"
+  },
+  "empty": {
+    "title": "Henüz uyarı yok",
+    "text": "Ne aradığınızı yazın, örneğin belirli bir şehirde belirli bir fiyata kadar bir minivan. Uygun bir ilan satışa çıktığında bildirim alırsınız."
+  },
+  "list": {
+    "lastFound": "Son eşleşme: {{date}}",
+    "nothingYet": "Henüz eşleşen olmadı",
+    "delete": "Uyarıyı sil: {{what}}"
+  },
+  "confirm": "Bu uyarı silinsin mi?",
+  "button": {
+    "create": "Yenilerini bana bildir",
+    "created": "Tamam. Yeni ilanlardan haberdar edileceksiniz.",
+    "manage": "Uyarıları yönet",
+    "leftOut": "Durum ve en düşük fiyat uyarıya dahil değildir."
+  },
+  "summary": {
+    "search": "“{{search}}”",
+    "price": "en fazla {{price}}",
+    "place": "yer: {{place}}"
+  },
+  "error": {
+    "empty": "En az bir alanı doldurun.",
+    "limit": "En fazla 10 uyarınız olabilir. Yenisini eklemek için birini silin.",
+    "duplicate": "Bu uyarı zaten var.",
+    "failed": "Uyarı oluşturulamadı. Lütfen tekrar deneyin.",
+    "load": "Uyarılarınız yüklenemedi.",
+    "delete": "Uyarı silinemedi. Lütfen tekrar deneyin."
+  }
+}

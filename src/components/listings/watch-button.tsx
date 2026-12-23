@@ -1,0 +1,104 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { Bell } from "lucide-react";
+import { Suspense } from "react";
+import { useTranslation } from "react-i18next";
+import { requestAuth } from "@/components/layout/auth-events";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { watchFromFilters } from "@/services/watches/watch-criteria";
+import { useDescribeWatch } from "@/services/watches/watch-summary";
+import {
+  createWatch,
+  type WatchError,
+} from "@/services/watches/watches-service";
+import type { ListingFilters } from "@/types/listings";
+
+type WatchButtonProps = { filters: ListingFilters; search: string };
+
+function Offer({ filters, search }: WatchButtonProps) {
+  const { t } = useTranslation("watches");
+  const describe = useDescribeWatch();
+  const { currentUser, isSessionReady } = useAuth();
+  const queryClient = useQueryClient();
+  const criteria = watchFromFilters(filters, search);
+  const key = JSON.stringify(criteria);
+  const create = useMutation({
+    mutationFn: async (_key: string) => {
+      if (currentUser && criteria) {
+        await createWatch(currentUser.id, criteria);
+      }
+    },
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ["listing-watches"] }),
+  });
+
+  if (!criteria) {
+    return null;
+  }
+  // The answer belongs to the filters it was given for.
+  const current = create.variables === key;
+  const reason =
+    current && create.error
+      ? ((create.error as WatchError).reason ?? "failed")
+      : null;
+  const done = current && (create.isSuccess || reason === "duplicate");
+  const leftOut = Boolean(filters.condition || filters.min_price);
+
+  return (
+    <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Button
+          className="h-auto whitespace-normal py-2"
+          disabled={!isSessionReady || create.isPending || done}
+          onClick={() => (currentUser ? create.mutate(key) : requestAuth())}
+          type="button"
+          variant="outline"
+        >
+          <Bell aria-hidden className="mr-2 size-4 shrink-0" />
+          {t("button.create")}
+        </Button>
+        <p className="min-w-0 break-words text-slate-600 text-sm">
+          {describe(criteria)}
+          {leftOut && <span className="block">{t("button.leftOut")}</span>}
+        </p>
+      </div>
+      <p aria-live="polite" className="text-sm">
+        {done && (
+          <span className="mt-2 flex flex-wrap items-center gap-x-3 text-green-800">
+            {reason ? t("error.duplicate") : t("button.created")}
+            <Link
+              className="inline-flex min-h-11 items-center text-primary-700 underline"
+              to="/me/watches"
+            >
+              {t("button.manage")}
+            </Link>
+          </span>
+        )}
+        {reason && reason !== "duplicate" && (
+          <span className="mt-2 flex flex-wrap items-center gap-x-3 text-red-700">
+            {t(`error.${reason}`)}
+            {reason === "limit" && (
+              <Link
+                className="inline-flex min-h-11 items-center text-primary-700 underline"
+                to="/me/watches"
+              >
+                {t("button.manage")}
+              </Link>
+            )}
+          </span>
+        )}
+      </p>
+    </div>
+  );
+}
+
+/** "Tell me about new ones": an alert made from the current filters. */
+export function WatchButton(props: WatchButtonProps) {
+  // Its texts load on their own; the list must not wait for them.
+  return (
+    <Suspense fallback={null}>
+      <Offer {...props} />
+    </Suspense>
+  );
+}

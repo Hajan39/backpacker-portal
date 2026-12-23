@@ -1,0 +1,44 @@
+{
+  "title": "Thông báo chợ đồ",
+  "subtitle": "Chúng tôi báo cho bạn khi thứ bạn cần được rao bán.",
+  "form": {
+    "title": "Thông báo mới",
+    "hint": "Điền ít nhất một ô.",
+    "search": "Từ khóa",
+    "category": "Danh mục",
+    "maxPrice": "Giá cao nhất",
+    "currency": "Loại tiền",
+    "currencyNote": "Khi đặt giá cao nhất, chỉ những tin đăng giá bằng cùng loại tiền mới khớp.",
+    "place": "Thành phố hoặc quốc gia",
+    "submit": "Tạo thông báo"
+  },
+  "empty": {
+    "title": "Chưa có thông báo nào",
+    "text": "Hãy cho biết bạn đang tìm gì, ví dụ một chiếc xe van dưới một mức giá nhất định ở một thành phố nhất định. Khi có tin phù hợp được rao bán, bạn sẽ nhận được thông báo."
+  },
+  "list": {
+    "lastFound": "Lần khớp gần nhất: {{date}}",
+    "nothingYet": "Chưa có tin nào khớp",
+    "delete": "Xóa thông báo: {{what}}"
+  },
+  "confirm": "Xóa thông báo này?",
+  "button": {
+    "create": "Báo cho tôi khi có tin mới",
+    "created": "Đã xong. Bạn sẽ được báo khi có tin mới.",
+    "manage": "Quản lý thông báo",
+    "leftOut": "Tình trạng và giá thấp nhất không nằm trong thông báo."
+  },
+  "summary": {
+    "search": "“{{search}}”",
+    "price": "tối đa {{price}}",
+    "place": "địa điểm: {{place}}"
+  },
+  "error": {
+    "empty": "Điền ít nhất một ô.",
+    "limit": "Bạn có thể có tối đa 10 thông báo. Hãy xóa một cái để thêm cái mới.",
+    "duplicate": "Bạn đã có thông báo này.",
+    "failed": "Không thể tạo thông báo. Vui lòng thử lại.",
+    "load": "Không thể tải các thông báo của bạn.",
+    "delete": "Không thể xóa thông báo. Vui lòng thử lại."
+  }
+}

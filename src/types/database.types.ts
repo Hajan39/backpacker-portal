@@ -1025,6 +1025,44 @@ export type Database = {
           },
         ];
       };
+      listing_watch_hits: {
+        Row: { created_at: string; listing_id: string; watch_id: string };
+        Insert: { created_at?: string; listing_id: string; watch_id: string };
+        Update: { created_at?: string; listing_id?: string; watch_id?: string };
+        Relationships: [];
+      };
+      listing_watches: {
+        Row: {
+          category: string | null;
+          created_at: string;
+          currency: string | null;
+          id: string;
+          last_used_at: string | null;
+          max_price: number | null;
+          owner_id: string;
+          place: string | null;
+          search: string | null;
+        };
+        Insert: {
+          category?: string | null;
+          created_at?: string;
+          currency?: string | null;
+          id?: string;
+          last_used_at?: string | null;
+          max_price?: number | null;
+          owner_id: string;
+          place?: string | null;
+          search?: string | null;
+        };
+        Update: {
+          category?: string | null;
+          currency?: string | null;
+          max_price?: number | null;
+          place?: string | null;
+          search?: string | null;
+        };
+        Relationships: [];
+      };
       listings: {
         Row: {
           category: string;

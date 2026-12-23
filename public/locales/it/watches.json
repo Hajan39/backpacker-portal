@@ -1,0 +1,44 @@
+{
+  "title": "Avvisi del mercatino",
+  "subtitle": "Ti avvisiamo quando quello che cerchi viene messo in vendita.",
+  "form": {
+    "title": "Nuovo avviso",
+    "hint": "Compila almeno un campo.",
+    "search": "Parole da cercare",
+    "category": "Categoria",
+    "maxPrice": "Prezzo massimo",
+    "currency": "Valuta",
+    "currencyNote": "Con un prezzo massimo, corrispondono solo gli annunci con il prezzo nella stessa valuta.",
+    "place": "Città o paese",
+    "submit": "Crea avviso"
+  },
+  "empty": {
+    "title": "Ancora nessun avviso",
+    "text": "Scrivi cosa cerchi, per esempio un furgone fino a un certo prezzo in una certa città. Quando viene messo in vendita un annuncio corrispondente, ricevi una notifica."
+  },
+  "list": {
+    "lastFound": "Ultima corrispondenza: {{date}}",
+    "nothingYet": "Ancora nessuna corrispondenza",
+    "delete": "Elimina avviso: {{what}}"
+  },
+  "confirm": "Eliminare questo avviso?",
+  "button": {
+    "create": "Avvisami dei nuovi",
+    "created": "Fatto. Ti avviseremo dei nuovi annunci.",
+    "manage": "Gestisci avvisi",
+    "leftOut": "Condizioni e prezzo minimo non fanno parte dell’avviso."
+  },
+  "summary": {
+    "search": "“{{search}}”",
+    "price": "fino a {{price}}",
+    "place": "luogo: {{place}}"
+  },
+  "error": {
+    "empty": "Compila almeno un campo.",
+    "limit": "Puoi avere al massimo 10 avvisi. Eliminane uno per aggiungerne un altro.",
+    "duplicate": "Hai già questo avviso.",
+    "failed": "Impossibile creare l’avviso. Riprova.",
+    "load": "Impossibile caricare i tuoi avvisi.",
+    "delete": "Impossibile eliminare l’avviso. Riprova."
+  }
+}

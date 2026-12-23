@@ -29,6 +29,7 @@ import { Route as MeMessagesRouteImport } from './routes/me/messages'
 import { Route as MeNotificationsRouteImport } from './routes/me/notifications'
 import { Route as MeProfileRouteImport } from './routes/me/profile'
 import { Route as MeSettingsRouteImport } from './routes/me/settings'
+import { Route as MeWatchesRouteImport } from './routes/me/watches'
 import { Route as TravelLogsLogIdRouteImport } from './routes/travel-logs/$logId'
 import { Route as TravelIndexRouteImport } from './routes/travel/index'
 import { Route as TravelPlanIdRouteImport } from './routes/travel/$planId'
@@ -223,6 +224,11 @@ const MeSettingsRoute = MeSettingsRouteImport.update({
   path: '/me/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeWatchesRoute = MeWatchesRouteImport.update({
+  id: '/me/watches',
+  path: '/me/watches',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TravelLogsIndexLazyRoute = TravelLogsIndexLazyRouteImport.update({
   id: '/travel-logs/',
   path: '/travel-logs/',
@@ -383,6 +389,7 @@ export interface FileRoutesByFullPath {
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
+  '/me/watches': typeof MeWatchesRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/user': typeof UserLayoutRoute
@@ -432,6 +439,7 @@ export interface FileRoutesByTo {
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
+  '/me/watches': typeof MeWatchesRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/user': typeof UserLayoutRoute
@@ -487,6 +495,7 @@ export interface FileRoutesById {
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
+  '/me/watches': typeof MeWatchesRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/user/_layout': typeof UserLayoutRoute
@@ -543,6 +552,7 @@ export interface FileRouteTypes {
     | '/me/notifications'
     | '/me/profile'
     | '/me/settings'
+    | '/me/watches'
     | '/travel-logs/$logId'
     | '/travel/$planId'
     | '/user'
@@ -592,6 +602,7 @@ export interface FileRouteTypes {
     | '/me/notifications'
     | '/me/profile'
     | '/me/settings'
+    | '/me/watches'
     | '/travel-logs/$logId'
     | '/travel/$planId'
     | '/user'
@@ -646,6 +657,7 @@ export interface FileRouteTypes {
     | '/me/notifications'
     | '/me/profile'
     | '/me/settings'
+    | '/me/watches'
     | '/travel-logs/$logId'
     | '/travel/$planId'
     | '/user/_layout'
@@ -699,6 +711,7 @@ export interface RootRouteChildren {
   MeNotificationsRoute: typeof MeNotificationsRoute
   MeProfileRoute: typeof MeProfileRoute
   MeSettingsRoute: typeof MeSettingsRoute
+  MeWatchesRoute: typeof MeWatchesRoute
   TravelLogsLogIdRoute: typeof TravelLogsLogIdRoute
   TravelPlanIdRoute: typeof TravelPlanIdRoute
   UserLayoutRoute: typeof UserLayoutRoute
@@ -923,6 +936,13 @@ declare module '@tanstack/react-router' {
       path: '/me/settings'
       fullPath: '/me/settings'
       preLoaderRoute: typeof MeSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me/watches': {
+      id: '/me/watches'
+      path: '/me/watches'
+      fullPath: '/me/watches'
+      preLoaderRoute: typeof MeWatchesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/travel-logs/': {
@@ -1184,6 +1204,7 @@ const rootRouteChildren: RootRouteChildren = {
   MeNotificationsRoute: MeNotificationsRoute,
   MeProfileRoute: MeProfileRoute,
   MeSettingsRoute: MeSettingsRoute,
+  MeWatchesRoute: MeWatchesRoute,
   TravelLogsLogIdRoute: TravelLogsLogIdRoute,
   TravelPlanIdRoute: TravelPlanIdRoute,
   UserLayoutRoute: UserLayoutRoute,

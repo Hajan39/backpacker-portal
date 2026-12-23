@@ -14,6 +14,7 @@ import {
 import { ResultsGrid } from "@/components/common/results-grid";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { ListingCard } from "@/components/listings/listing-card";
+import { WatchButton } from "@/components/listings/watch-button";
 import {
   type ViewMode,
   ViewToggle,
@@ -23,6 +24,7 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import { useActiveFilters } from "@/hooks/use-active-filters";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { getActiveListings } from "@/services/listings/listings-service";
+import { isFeatureEnabled } from "@/settings/features";
 import type { ListingFilters, MapBounds } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 
@@ -347,6 +349,11 @@ const ListingsPage: React.FC = () => {
     <MarketplacePageSEO>
       <MainPageLayout
         activeFilters={activeFilters}
+        beforeContent={
+          isFeatureEnabled("watches") && (
+            <WatchButton filters={filters} search={searchQuery} />
+          )
+        }
         createButton={createButton}
         description={t(
           "listings.description",

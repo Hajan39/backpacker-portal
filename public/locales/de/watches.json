@@ -1,0 +1,44 @@
+{
+  "title": "Marktplatz-Benachrichtigungen",
+  "subtitle": "Wir sagen dir Bescheid, wenn das Gesuchte zum Verkauf steht.",
+  "form": {
+    "title": "Neue Benachrichtigung",
+    "hint": "Fülle mindestens ein Feld aus.",
+    "search": "Suchbegriffe",
+    "category": "Kategorie",
+    "maxPrice": "Höchstpreis",
+    "currency": "Währung",
+    "currencyNote": "Mit einem Höchstpreis passen nur Anzeigen mit einem Preis in derselben Währung.",
+    "place": "Stadt oder Land",
+    "submit": "Benachrichtigung erstellen"
+  },
+  "empty": {
+    "title": "Noch keine Benachrichtigungen",
+    "text": "Sag, was du suchst, zum Beispiel einen Van bis zu einem bestimmten Preis in einer bestimmten Stadt. Sobald eine passende Anzeige erscheint, wirst du benachrichtigt."
+  },
+  "list": {
+    "lastFound": "Letzter Treffer: {{date}}",
+    "nothingYet": "Noch kein Treffer",
+    "delete": "Benachrichtigung löschen: {{what}}"
+  },
+  "confirm": "Diese Benachrichtigung löschen?",
+  "button": {
+    "create": "Über neue Angebote informieren",
+    "created": "Erledigt. Du erfährst von neuen Angeboten.",
+    "manage": "Benachrichtigungen verwalten",
+    "leftOut": "Zustand und Mindestpreis gehören nicht zur Benachrichtigung."
+  },
+  "summary": {
+    "search": "„{{search}}“",
+    "price": "bis {{price}}",
+    "place": "Ort: {{place}}"
+  },
+  "error": {
+    "empty": "Fülle mindestens ein Feld aus.",
+    "limit": "Du kannst höchstens 10 Benachrichtigungen haben. Lösche eine, um eine neue anzulegen.",
+    "duplicate": "Diese Benachrichtigung hast du schon.",
+    "failed": "Die Benachrichtigung konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "load": "Deine Benachrichtigungen konnten nicht geladen werden.",
+    "delete": "Die Benachrichtigung konnte nicht gelöscht werden. Bitte versuche es erneut."
+  }
+}
