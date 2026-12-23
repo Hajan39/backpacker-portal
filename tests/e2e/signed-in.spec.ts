@@ -358,6 +358,23 @@ test("shares a travel plan with another member", async ({ browser }) => {
   await expect(friendPage.getByText("Iceland in June").first()).toBeVisible();
   await expect(friendPage.getByText("Akureyri")).toBeVisible();
   await expect(friendPage.getByText("Hot springs")).toBeVisible();
+
+  // Somebody else neither reads the private plan nor changes it, and the
+  // friend reads it only.
+  const id = ownerPage.url().split("/").pop() ?? "";
+  const plan = (member: Member) =>
+    member.db.from("travel_plans").select("title").eq("id", id);
+  const stranger = await newMember("Stranger");
+  expect((await plan(stranger)).data).toEqual([]);
+  for (const member of [stranger, friend]) {
+    await member.db
+      .from("travel_plans")
+      .update({ title: "Taken over", visibility: "PUBLIC" })
+      .eq("id", id);
+    await member.db.from("travel_plans").delete().eq("id", id);
+  }
+  expect((await plan(owner)).data).toEqual([{ title: "Iceland in June" }]);
+  expect((await plan(stranger)).data).toEqual([]);
   expectClean(ownerPage, friendPage);
 });
 
