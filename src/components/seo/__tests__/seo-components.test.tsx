@@ -5,7 +5,6 @@ import { SEOHead } from '../seo-head';
 import { SEOWrapper } from '../seo-wrapper';
 import {
     JobStructuredData,
-    OrganizationStructuredData,
 } from '../structured-data';
 
 // Mock @tanstack/react-router
@@ -81,14 +80,6 @@ describe('SEO Components', () => {
 
       expect(robots()).toBe('noindex, follow');
       window.history.pushState({}, '', '/');
-    });
-  });
-
-  describe('OrganizationStructuredData', () => {
-    it('renders organization schema', () => {
-      render(<OrganizationStructuredData />);
-      const scriptElement = document.querySelector('script[type="application/ld+json"]');
-      expect(scriptElement).toBeInTheDocument();
     });
   });
 

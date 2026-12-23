@@ -7,6 +7,13 @@ import {
   SOURCES,
   type SourceId,
 } from "./_guides";
+import {
+  OPERATOR,
+  OPERATOR_ADDRESS,
+  prefersMarkdown,
+  SITE,
+  SITE_NAME,
+} from "./_site.js";
 
 export const config = {
   runtime: "edge",
@@ -21,24 +28,13 @@ export const config = {
  * No client JavaScript and no external assets.
  */
 
-const SITE = "https://www.backpackerportal.com";
 const OG_IMAGE = `${SITE}/images/og-card.png`;
-const SITE_NAME = "Backpacker Portal";
 const INDEX_TITLE = "Working holiday and seasonal job guides";
 const INDEX_DESCRIPTION =
   "Plain guides to working holiday visas, pay, tax and seasonal jobs, with links to the official sources and the date they were checked.";
 const GUIDE_PATH = /^\/guides\/([^/]+)\/?$/;
 const DISCLAIMER =
   "This is general information, not migration, tax or legal advice. Rules change; the official page decides.";
-
-// Copied from src/settings/contact-config.ts (edge functions cannot import it).
-const OPERATOR = {
-  name: "BackpackerPortal",
-  legalName: "Jan Hanč",
-  registrationNumber: "06328229",
-  address: "Ústecká 94/9, 403 32 Povrly, Czech Republic",
-  email: "contact@backpackerportal.com",
-};
 
 export function escapeHtml(value: string): string {
   return value
@@ -234,7 +230,7 @@ ${opts.head ?? ""}
 <header><nav aria-label="Main"><a class="brand" href="/">${SITE_NAME}</a><a href="/marketplace/jobs">Jobs</a><a href="/guides">Guides</a></nav></header>
 <main>${body}</main>
 <footer><div>
-<p>${escapeHtml(OPERATOR.name)} is operated by ${escapeHtml(OPERATOR.legalName)}, company ID (IČO) ${OPERATOR.registrationNumber}, ${escapeHtml(OPERATOR.address)}. <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a></p>
+<p>${escapeHtml(OPERATOR.name)} is operated by ${escapeHtml(OPERATOR.legalName)}, company ID (IČO) ${OPERATOR.registrationNumber}, ${escapeHtml(OPERATOR_ADDRESS)}. <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a></p>
 <p><a href="/legal/privacy-policy">Privacy</a><a href="/legal/terms-of-service">Terms</a><a href="/info/contact">Contact</a></p>
 </div></footer>
 </body></html>`;
@@ -427,23 +423,6 @@ function renderIndexMarkdown(): string {
     (g) => `- [${g.title}](${SITE}/guides/${g.slug}.md): ${g.description}`
   ).join("\n");
   return `# ${INDEX_TITLE}\n\n${INDEX_DESCRIPTION}\n\n${list}\n\n${DISCLAIMER}\n`;
-}
-
-function quality(accept: string, type: string): number {
-  for (const part of accept.split(",")) {
-    const [name, ...params] = part.split(";").map((v) => v.trim());
-    if (name.toLowerCase() === type) {
-      const q = params.find((v) => v.startsWith("q="));
-      return q ? Number(q.slice(2)) || 0 : 1;
-    }
-  }
-  return 0;
-}
-
-function prefersMarkdown(req: Request): boolean {
-  const accept = req.headers.get("accept") ?? "";
-  const markdown = quality(accept, "text/markdown");
-  return markdown > 0 && markdown >= quality(accept, "text/html");
 }
 
 function respond(

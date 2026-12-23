@@ -1,36 +1,5 @@
 import type React from "react";
 
-// Organization Schema.org structured data
-export const OrganizationStructuredData: React.FC = () => {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Backpacker Portal",
-    url: "https://www.backpackerportal.com",
-    logo: "https://www.backpackerportal.com/favicon.png",
-    description:
-      "Platform for travelers - jobs, vehicle buying and selling, community",
-    foundingDate: "2024",
-    sameAs: [
-      "https://twitter.com/backpackerportal",
-      "https://facebook.com/backpackerportal",
-    ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer service",
-      email: "info@backpackerportal.com",
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "CZ",
-    },
-  };
-
-  return (
-    <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-  );
-};
-
 // Maps our internal duration/employment type values to Google's accepted values.
 // See: https://developers.google.com/search/docs/appearance/structured-data/job-posting
 const EMPLOYMENT_TYPE_MAP: Record<string, string> = {
@@ -203,31 +172,6 @@ export const VehicleStructuredData: React.FC<VehicleStructuredDataProps> = ({
     <script type="application/ld+json">
       {JSON.stringify(cleanStructuredData)}
     </script>
-  );
-};
-
-// Website Schema.org structured data
-export const WebsiteStructuredData: React.FC = () => {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Backpacker Portal",
-    url: "https://www.backpackerportal.com",
-    description:
-      "Platform for travelers - jobs, vehicle buying and selling, community",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate:
-          "https://www.backpackerportal.com/marketplace/jobs?q={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
-    },
-  };
-
-  return (
-    <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
   );
 };
 

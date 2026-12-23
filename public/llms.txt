@@ -11,6 +11,7 @@
 - MCP server (Streamable HTTP, no login, read-only):
   https://www.backpackerportal.com/mcp
   Tools: search_jobs, get_job, job_overview, travel_work_guides
+  Server card: https://www.backpackerportal.com/.well-known/mcp/server-card.json
 - JSON search: https://www.backpackerportal.com/jobs/search.json?q=barista&country=NZ&perks=accommodation
 - Markdown search: https://www.backpackerportal.com/jobs/search.md?country=AU&category=agriculture
 - RSS of any search: https://www.backpackerportal.com/jobs/feed.xml?country=CA&perks=ski
@@ -51,6 +52,7 @@ employer. A job may expire at any time.
 
 ## Machine-readable index
 
+- [This site in Markdown](https://www.backpackerportal.com/index.md): what it offers, who runs it, contact
 - [Sitemap index](https://www.backpackerportal.com/sitemap.xml)
 - [All job URLs](https://www.backpackerportal.com/sitemap-jobs.xml)
 - [Country and category pages](https://www.backpackerportal.com/sitemap-landing.xml)

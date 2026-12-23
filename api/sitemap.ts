@@ -24,36 +24,41 @@ type Row = {
   perks?: string[] | null;
 };
 
-const STATIC_PATHS = [
-  "/",
-  "/marketplace/jobs",
-  "/marketplace/listings",
-  "/community",
-  "/travel",
-  "/travel-logs",
-  "/tools/car-sale",
-  "/feedback",
-  "/tools/budget",
-  "/tools/checklist",
-  "/info/about",
-  "/info/contact",
-  "/info/help",
-  "/faq",
-  "/legal/privacy-policy",
-  "/legal/terms-of-service",
-  "/legal/cookies",
-];
+/** When the page itself last changed. Update the date with its content. */
+const STATIC_PAGES: Record<string, string> = {
+  "/": "2026-12-23",
+  "/marketplace/jobs": "2026-12-23",
+  "/marketplace/listings": "2026-12-23",
+  "/community": "2026-12-23",
+  "/travel": "2026-12-23",
+  "/travel-logs": "2026-12-23",
+  "/tools/car-sale": "2026-12-23",
+  "/feedback": "2026-12-22",
+  "/tools/budget": "2026-12-23",
+  "/tools/checklist": "2026-12-23",
+  "/info/about": "2026-12-23",
+  "/info/contact": "2026-12-23",
+  "/info/help": "2026-12-23",
+  "/faq": "2026-12-23",
+  "/legal/privacy-policy": "2026-12-23",
+  "/legal/terms-of-service": "2026-12-22",
+  "/legal/cookies": "2026-12-22",
+};
+// These show the newest jobs, so they change with them.
+const JOB_PAGES = ["/", "/marketplace/jobs"];
 
 const PAGE = 1000;
 const MAX_PAGES = 45; // a sitemap may hold 50,000 addresses
 // A page with one or two adverts is too thin to offer to a search engine.
 const MIN_JOBS = 3;
 
+/** With a limit: only the most recently changed rows. */
 async function read(table: string, filters: string, limit = PAGE) {
+  const order = limit < PAGE ? "updated_at.desc.nullslast" : "id";
   const rows: Row[] = [];
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const res = await restRequest(
-      `${table}?${filters}&order=id&limit=${limit}&offset=${page * PAGE}`
+      `${table}?${filters}&order=${order}&limit=${limit}&offset=${page * PAGE}`
     );
     if (!res.ok) {
       throw new Error(`${table}: ${res.status}`);
@@ -69,13 +74,26 @@ async function read(table: string, filters: string, limit = PAGE) {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-const jobs = (columns: string) =>
+const jobs = (columns: string, limit?: number) =>
   read(
     "jobs",
-    `select=${columns}&listed=is.true&or=(valid_until.is.null,valid_until.gte.${today()})`
+    `select=${columns}&listed=is.true&or=(valid_until.is.null,valid_until.gte.${today()})`,
+    limit
   );
 const listings = (limit?: number) =>
   read("listings", "select=id,updated_at&status=eq.for_sale", limit);
+
+const newest = (entries: { lastmod?: string | null }[]) =>
+  entries
+    .map((e) => e.lastmod ?? "")
+    .sort()
+    .at(-1) || null;
+
+/** An addition must not take a sitemap down with it. */
+const newestJob = async (): Promise<string | null> => {
+  const rows = await jobs("id,updated_at", 1).catch(() => []);
+  return rows[0]?.updated_at ?? null;
+};
 const travel = async (limit?: number): Promise<Entry[]> => {
   const columns = "select=id,updated_at&visibility=eq.PUBLIC";
   const [logs, plans] = await Promise.all([
@@ -99,7 +117,9 @@ async function employers(limit?: number): Promise<Entry[]> {
     path: `/employers/${r.slug}`,
     lastmod: r.updated_at,
   }));
-  return pages.length > 0 ? [{ path: "/employers" }, ...pages] : [];
+  return pages.length > 0
+    ? [{ path: "/employers", lastmod: newest(pages) }, ...pages]
+    : [];
 }
 
 function details(prefix: string, rows: Row[]): Entry[] {
@@ -110,14 +130,14 @@ function details(prefix: string, rows: Row[]): Entry[] {
 }
 
 /** Country, category and perk pages that have enough jobs to be useful. */
-export function landingPaths(rows: Omit<Row, "id" | "updated_at">[]): string[] {
+export function landingPages(rows: Omit<Row, "id">[]): Entry[] {
   const countrySlug = new Map(
     Object.entries(COUNTRIES).map(([slug, c]) => [c.code, slug])
   );
   const perkSlug = new Map(
     Object.entries(PERKS).map(([slug, p]) => [p.value, slug])
   );
-  const counts = new Map<string, number>();
+  const found = new Map<string, { count: number; lastmod: string | null }>();
   for (const row of rows) {
     const country = countrySlug.get(row.country ?? "");
     const topics = (row.perks ?? [])
@@ -134,58 +154,86 @@ export function landingPaths(rows: Omit<Row, "id" | "updated_at">[]): string[] {
         ]
       : topics;
     for (const path of paths) {
-      counts.set(path, (counts.get(path) ?? 0) + 1);
+      const page = found.get(path) ?? { count: 0, lastmod: null };
+      found.set(path, {
+        count: page.count + 1,
+        lastmod: newest([page, { lastmod: row.updated_at }]),
+      });
     }
   }
-  return [...counts]
-    .filter(([, count]) => count >= MIN_JOBS)
-    .map(([path]) => path)
-    .sort();
+  return [...found]
+    .filter(([, { count }]) => count >= MIN_JOBS)
+    .map(([path, { lastmod }]) => ({ path, lastmod }))
+    .sort((a, b) => (a.path < b.path ? -1 : 1));
 }
 
 const PARTS: Record<string, () => Promise<Entry[]>> = {
-  static: async () => [
-    ...STATIC_PATHS.map((path) => ({ path })),
-    ...guideUrls.map((g) => ({ path: g.path, lastmod: g.lastmod })),
-  ],
+  static: async () => {
+    const job = await newestJob();
+    return [
+      ...Object.entries(STATIC_PAGES).map(([path, lastmod]) => ({
+        path,
+        lastmod: JOB_PAGES.includes(path)
+          ? newest([{ lastmod }, { lastmod: job }])
+          : lastmod,
+      })),
+      ...guideUrls.map((g) => ({ path: g.path, lastmod: g.lastmod })),
+    ];
+  },
   landing: async () =>
-    landingPaths(await jobs("country,category,perks")).map((path) => ({
-      path,
-    })),
+    landingPages(await jobs("updated_at,country,category,perks")),
   jobs: async () => details("/marketplace/jobs", await jobs("id,updated_at")),
   listings: async () => details("/marketplace/listings", await listings()),
   travel: () => travel(),
   employers: () => employers(),
 };
 
+const lastmodTag = (date?: string | null) =>
+  date ? `<lastmod>${date.slice(0, 10)}</lastmod>` : "";
+
 const urlset = (entries: Entry[]) =>
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries
-    .map(({ path, lastmod }) => {
-      const date = lastmod ? `<lastmod>${lastmod.slice(0, 10)}</lastmod>` : "";
-      return `<url><loc>${escapeHtml(SITE + path)}</loc>${date}</url>`;
-    })
+    .map(
+      ({ path, lastmod }) =>
+        `<url><loc>${escapeHtml(SITE + path)}</loc>${lastmodTag(lastmod)}</url>`
+    )
     .join("\n")}\n</urlset>`;
 
 /** Search engines report an empty sitemap as an error, so leave those out. */
 async function index(): Promise<string> {
-  const [forSale, trips, reviewed] = await Promise.all([
+  const [job, forSale, trips, reviewed] = await Promise.all([
+    newestJob(),
     listings(1),
     travel(1),
     // An addition must not take the whole index down with it.
     employers(1).catch(() => []),
   ]);
-  const parts = ["static", "landing", "jobs"];
+  const parts: [name: string, lastmod: string | null][] = [
+    [
+      "static",
+      newest([
+        ...Object.values(STATIC_PAGES).map((lastmod) => ({ lastmod })),
+        ...guideUrls,
+        { lastmod: job },
+      ]),
+    ],
+    ["landing", job],
+    ["jobs", job],
+  ];
   if (forSale.length > 0) {
-    parts.push("listings");
+    parts.push(["listings", forSale[0].updated_at]);
   }
   if (trips.length > 0) {
-    parts.push("travel");
+    parts.push(["travel", newest(trips)]);
   }
   if (reviewed.length > 0) {
-    parts.push("employers");
+    parts.push(["employers", newest(reviewed)]);
   }
   return `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts
-    .map((p) => `<sitemap><loc>${SITE}/sitemap-${p}.xml</loc></sitemap>`)
+    .map(
+      ([name, lastmod]) =>
+        `<sitemap><loc>${SITE}/sitemap-${name}.xml</loc>${lastmodTag(lastmod)}</sitemap>`
+    )
     .join("\n")}\n</sitemapindex>`;
 }
 

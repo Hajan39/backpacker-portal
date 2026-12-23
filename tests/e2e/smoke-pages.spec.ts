@@ -135,3 +135,24 @@ test("the chosen language survives a reload", async ({ page }) => {
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(czech);
 });
+
+test("the HTML itself says who runs the site, once per page", async ({
+  request,
+  page,
+}) => {
+  const home = await (await request.get("/")).text();
+  expect(home.match(/<h1/g)).toHaveLength(1);
+  expect(home).toContain('"@type":"Organization"');
+  expect(home).toContain('href="/info/contact"');
+
+  const other = await (await request.get("/info/about")).text();
+  expect(other).toContain('"@type":"Organization"');
+  expect(other).not.toContain('rel="canonical"');
+  expect(other).not.toContain("<h1");
+  expect(await (await request.get("/404.html")).text()).toContain("noindex");
+
+  await page.goto("/");
+  await expect(page.getByTestId("helmet").first()).toBeVisible();
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("#site-schema")).toHaveCount(1);
+});

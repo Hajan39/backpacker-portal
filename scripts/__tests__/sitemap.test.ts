@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import sitemap, { landingPaths } from "../../api/sitemap.ts";
+import sitemap, { landingPages } from "../../api/sitemap.ts";
 
 const get = (part?: string) =>
   sitemap(
@@ -72,15 +72,27 @@ describe("sitemap", () => {
   });
 
   it("offers a landing page only when it has enough jobs", () => {
-    const job = { country: "NZ", category: "tourism", perks: ["ski"] };
-    const thin = { country: "AU", category: "retail", perks: [] };
-    expect(landingPaths([job, job, job, thin])).toEqual([
+    const updated_at = row.updated_at;
+    const job = { updated_at, country: "NZ", category: "tourism", perks: ["ski"] };
+    const thin = { updated_at, country: "AU", category: "retail", perks: [] };
+    expect(landingPages([job, job, job, thin])).toEqual(
+      [
       "/jobs/category/tourism",
       "/jobs/category/tourism/in/new-zealand",
       "/jobs/in/new-zealand",
       "/jobs/with/ski",
       "/jobs/with/ski/in/new-zealand",
-    ]);
+    ].map((path) => ({ path, lastmod: updated_at })));
+  });
+
+  it("dates every address, and the index by its newest page", async () => {
+    stub((url) => (/\/(jobs|listings|travel_logs)\?/.test(url) ? [row] : []));
+    for (const part of [undefined, "static", "jobs", "listings", "travel"]) {
+      const xml = await (await get(part)).text();
+      const dates = xml.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g);
+      expect(dates).toHaveLength(xml.match(/<loc>/g)?.length ?? -1);
+    }
+    expect(urls[0]).toContain("order=updated_at.desc");
   });
 
   it("asks crawlers to retry when the database is down", async () => {

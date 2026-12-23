@@ -3,28 +3,19 @@ import type { BreadcrumbItem } from "./breadcrumbs";
 import { Breadcrumbs } from "./breadcrumbs";
 import type { SEOHeadProps } from "./seo-head";
 import { SEOHead } from "./seo-head";
-import {
-  BreadcrumbStructuredData,
-  JobStructuredData,
-  OrganizationStructuredData,
-  WebsiteStructuredData,
-} from "./structured-data";
+import { BreadcrumbStructuredData, JobStructuredData } from "./structured-data";
 
 const SITE_ORIGIN = "https://www.backpackerportal.com";
 
 export type SEOWrapperProps = SEOHeadProps & {
   children: React.ReactNode;
   breadcrumbs?: BreadcrumbItem[];
-  showOrganizationData?: boolean;
-  showWebsiteData?: boolean;
   className?: string;
 };
 
 export const SEOWrapper: React.FC<SEOWrapperProps> = ({
   children,
   breadcrumbs,
-  showOrganizationData = true,
-  showWebsiteData = true,
   className = "",
   ...seoProps
 }) => {
@@ -32,12 +23,6 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
     <div data-testid="helmet">
       {/* SEO Head with meta tags */}
       <SEOHead {...seoProps} />
-
-      {/* Organization structured data */}
-      {showOrganizationData && <OrganizationStructuredData />}
-
-      {/* Website structured data */}
-      {showWebsiteData && <WebsiteStructuredData />}
 
       {/* Breadcrumbs navigation + structured data */}
       {breadcrumbs && breadcrumbs.length > 0 && (
@@ -795,12 +780,7 @@ export const PublicProfileSEO: React.FC<{
   name = "Traveler Profile",
   description = "View this traveler's profile on BackpackerPortal.",
 }) => (
-  <SEOWrapper
-    description={description}
-    ogType="website"
-    showWebsiteData={false}
-    title={name}
-  >
+  <SEOWrapper description={description} ogType="website" title={name}>
     {children}
   </SEOWrapper>
 );

@@ -1,7 +1,188 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "rewrites": [
+    {
+      "source": "/admin/employer-reviews",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/imports",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/auth/callback",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/auth/reset-password",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/community",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/employers",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/feedback",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/info/about",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/info/contact",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/info/help",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/legal/cookies",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/legal/privacy-policy",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/legal/terms-of-service",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/marketplace",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/marketplace/jobs",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/marketplace/listings",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/applications",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/favorites",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/jobs",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/jobs/create",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/listings",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/listings/create",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/messages",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/notifications",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/profile",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/settings",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/travel",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/travel/create",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/watches",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/nearby",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/rides",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/rides/new",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/road",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/saved",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tools/budget",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tools/car-sale",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tools/checklist",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/travel",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/travel-logs",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/travel-logs/create",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/user",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/user/profile",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/user/travel-logs",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/.well-known/mcp/server-card.json",
+      "destination": "/api/mcp?card=1"
+    },
     {
       "source": "/marketplace/jobs/:id",
       "destination": "/api/render?type=job&id=:id"
@@ -18,12 +199,18 @@
       "source": "/travel/:id",
       "destination": "/api/render?type=travel_plan&id=:id"
     },
-    { "source": "/employers/review", "destination": "/index.html" },
+    {
+      "source": "/employers/review",
+      "destination": "/app.html"
+    },
     {
       "source": "/employers/:slug",
       "destination": "/api/render?type=employer&id=:slug"
     },
-    { "source": "/mcp", "destination": "/api/mcp" },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    },
     {
       "source": "/jobs/search.json",
       "destination": "/api/jobs-landing?format=json"
@@ -60,26 +247,71 @@
       "source": "/jobs/in/:country",
       "destination": "/api/jobs-landing?type=country&value=:country"
     },
-    { "source": "/health", "destination": "/api/health" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    {
+      "source": "/health",
+      "destination": "/api/health"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
     {
       "source": "/sitemap-:part(static|landing|jobs|listings|travel|employers).xml",
       "destination": "/api/sitemap?part=:part"
     },
-    { "source": "/guides", "destination": "/api/guides" },
-    { "source": "/guides/:slug", "destination": "/api/guides?slug=:slug" },
     {
-      "source": "/((?!assets/|locales/|images/|data/).*)",
-      "destination": "/index.html"
+      "source": "/guides",
+      "destination": "/api/guides"
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/api/guides?slug=:slug"
+    },
+    {
+      "source": "/community/:uid",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/jobs/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/listings/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/travel/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/rides/:rideId",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/travel-logs/:logId/edit",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/users/:uid",
+      "destination": "/app.html"
     }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
@@ -103,6 +335,19 @@
       ]
     },
     {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</llms.txt>; rel=\"service-doc\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -113,7 +358,12 @@
     },
     {
       "source": "/images/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     },
     {
       "source": "/data/(.*)",
@@ -126,7 +376,12 @@
     },
     {
       "source": "/health",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     },
     {
       "source": "/sw.js",
@@ -144,7 +399,10 @@
           "key": "Cache-Control",
           "value": "no-cache, no-store, must-revalidate"
         },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
       ]
     }
   ],

@@ -21,6 +21,7 @@ import {
   SITE,
 } from "./_jobs.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
+import { SITE_NAME } from "./_site.js";
 import { renderGuideMarkdown } from "./guides.js";
 
 export const config = {
@@ -302,17 +303,49 @@ const rpcError = (id: RpcId, code: number, message: string, status = 200) =>
 const rpcResult = (id: RpcId, value: unknown) =>
   respond({ jsonrpc: "2.0", id, result: value });
 
+const CAPABILITIES = { tools: { listChanged: false } };
+const SERVER_INFO = {
+  name: "backpacker-portal",
+  title: SITE_NAME,
+  version: "1.0.0",
+  websiteUrl: SITE,
+};
+
+/**
+ * MCP Server Card, served at /.well-known/mcp/server-card.json. The fields of
+ * SEP-1649, plus `name` and `remotes` from its successor SEP-2127.
+ */
+const serverCard = () => ({
+  $schema:
+    "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  version: SERVER_INFO.version,
+  protocolVersion: VERSIONS[0],
+  name: SERVER_INFO.name,
+  title: SERVER_INFO.title,
+  serverInfo: SERVER_INFO,
+  description:
+    "Search current working-holiday and seasonal jobs for travellers, and read guides with official sources. Public, read-only, no login.",
+  websiteUrl: SITE,
+  iconUrl: `${SITE}/icons/icon-512.png`,
+  documentationUrl: `${SITE}/llms.txt`,
+  transport: { type: "streamable-http", endpoint: `${SITE}/mcp` },
+  remotes: [
+    {
+      type: "streamable-http",
+      url: `${SITE}/mcp`,
+      supportedProtocolVersions: VERSIONS,
+    },
+  ],
+  capabilities: CAPABILITIES,
+  tools: TOOLS,
+});
+
 function initialize(params: Json) {
   const requested = String(params.protocolVersion ?? "");
   return {
     protocolVersion: VERSIONS.includes(requested) ? requested : VERSIONS[1],
-    capabilities: { tools: { listChanged: false } },
-    serverInfo: {
-      name: "backpacker-portal",
-      title: "Backpacker Portal",
-      version: "1.0.0",
-      websiteUrl: SITE,
-    },
+    capabilities: CAPABILITIES,
+    serverInfo: SERVER_INFO,
     instructions: `Job board for people who work while they travel. Start with search_jobs; use job_overview when unsure what exists. Always give the user the job link. ${THIRD_PARTY}`,
   };
 }
@@ -343,6 +376,15 @@ async function callTool(id: RpcId, params: Json): Promise<Response> {
 export default async function handler(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") {
     return respond(null, 204);
+  }
+  if (
+    (req.method === "GET" || req.method === "HEAD") &&
+    new URL(req.url).searchParams.has("card")
+  ) {
+    return respond(serverCard(), 200, {
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Cache-Control": "public, max-age=3600",
+    });
   }
   if (req.method !== "POST") {
     // No server-initiated stream is offered.

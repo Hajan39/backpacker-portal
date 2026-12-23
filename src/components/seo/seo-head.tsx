@@ -225,11 +225,10 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
     // Structured Data
     if (structuredData) {
-      let script = document.querySelector(
-        'script[type="application/ld+json"]'
-      ) as HTMLScriptElement;
+      let script = document.querySelector("#page-schema") as HTMLScriptElement;
       if (!script) {
         script = document.createElement("script");
+        script.id = "page-schema";
         script.setAttribute("type", "application/ld+json");
         document.head.appendChild(script);
       }

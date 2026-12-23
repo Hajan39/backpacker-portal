@@ -5,7 +5,7 @@
     "skipLibCheck": true,
     "module": "ESNext",
     "target": "ES2023",
-    "lib": ["ES2023"],
+    "lib": ["ES2023", "DOM"],
     "types": ["node"],
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
@@ -13,5 +13,5 @@
     "noEmit": true,
     "strictNullChecks": true
   },
-  "include": ["vite.config.ts", "scripts/build"]
+  "include": ["vite.config.ts", "scripts/build", "api/_site.ts"]
 }

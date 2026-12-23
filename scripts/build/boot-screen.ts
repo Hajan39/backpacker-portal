@@ -2,11 +2,16 @@
  * Paints the home page's headline and search box straight from the HTML,
  * before any JavaScript bundle has arrived. React replaces it on mount (see
  * src/utils/boot-screen.ts). The search form works on its own if the bundles
- * are slow. Other pages share the same index.html and skip it.
+ * are slow.
+ *
+ * Also writes the two other shells: app.html for every other page and
+ * 404.html, which Vercel sends with status 404 for unknown addresses. Neither
+ * carries what is true only of the home page.
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
+import { homeHtml, siteJsonLd } from "../../api/_site";
 
 const LOCALES = "public/locales";
 
@@ -50,14 +55,58 @@ setTimeout(function(){boot.remove()},15000)})()`;
 const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixed inset-0 z-60 overflow-hidden bg-page-wash">
 <div class="border-slate-200/70 border-b bg-white"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/favicon.png" width="32"><span class="whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg">Backpacker Portal</span></div></div>
 <div class="mx-auto max-w-5xl px-4 pt-8 pb-4 text-center sm:px-6 sm:pt-16">
-<h1 class="text-balance font-bold text-3xl text-slate-900 tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="font-accent text-primary-700" data-t="a"></span></h1>
+<p aria-level="1" role="heading" style="font-family:&quot;Lora Variable&quot;,Georgia,&quot;Times New Roman&quot;,serif" class="text-balance font-bold text-3xl text-slate-900 tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="font-accent text-primary-700" data-t="a"></span></p>
 <p class="mx-auto mt-3 max-w-2xl text-balance text-base text-slate-600 sm:text-lg" data-t="s"></p>
 <form action="/marketplace/jobs" class="mx-auto mt-6 flex max-w-3xl flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-lg sm:flex-row sm:items-center"><input class="h-12 min-h-12 min-w-0 flex-1 bg-transparent px-2 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none sm:pl-9" name="q" type="search"><span class="h-12 rounded-xl border border-slate-300 bg-white sm:w-56"></span><button class="min-h-12 shrink-0 rounded-xl bg-primary-900 px-6 font-semibold text-white" type="submit"></button></form>
 </div></div></template>`;
 
+const ROOT = '<div id="root"></div>';
+const jsonLd = (isHome: boolean) =>
+  `<script id="site-schema" type="application/ld+json">${siteJsonLd(isHome)}</script>`;
+
+/** Replaces text that must be there, so that a changed build fails loudly. */
+function swap(html: string, from: string | RegExp, to: string): string {
+  const out = html.replace(from, () => to);
+  if (out === html) {
+    throw new Error(`boot-screen: ${from} is not in index.html`);
+  }
+  return out;
+}
+
+export function appShell(index: string): string {
+  let html = swap(index, homeHtml(), "");
+  html = swap(html, TEMPLATE, `<noscript>${homeHtml("p")}</noscript>`);
+  html = swap(html, jsonLd(true), jsonLd(false));
+  html = swap(html, /<link rel="canonical"[^>]*>/, "");
+  html = swap(html, /<link rel="alternate" type="text\/markdown"[^>]*>/, "");
+  return swap(html, /<meta property="twitter:url"[^>]*>/, "");
+}
+
+const notFoundShell = (app: string) =>
+  swap(
+    app,
+    /<meta name="robots"[^>]*>/,
+    '<meta name="robots" content="noindex, follow">'
+  );
+
 export function bootScreen(): Plugin {
   return {
     name: "boot-screen",
+    writeBundle({ dir = "dist" }) {
+      const app = appShell(readFileSync(join(dir, "index.html"), "utf8"));
+      writeFileSync(join(dir, "app.html"), app);
+      writeFileSync(join(dir, "404.html"), notFoundShell(app));
+    },
+    // `vite preview` sends every page the shell it gets on Vercel.
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const path = req.url?.split("?")[0] ?? "/";
+        if (path !== "/" && !path.includes(".")) {
+          req.url = "/app.html";
+        }
+        next();
+      });
+    },
     transformIndexHtml(html) {
       const english = heroText("en");
       const texts = Object.fromEntries(
@@ -68,10 +117,10 @@ export function bootScreen(): Plugin {
       );
       const json = JSON.stringify(texts).replaceAll("<", "\\u003c");
       const script = SCRIPT.replace("__TEXTS__", () => json);
-      return html.replace(
-        '<div id="root"></div>',
-        () =>
-          `<div id="root"></div>\n${TEMPLATE}\n<script>${script}</script>`
+      return swap(
+        swap(html, "</head>", `  ${jsonLd(true)}\n  </head>`),
+        ROOT,
+        `<div id="root">${homeHtml()}</div>\n${TEMPLATE}\n<script>${script}</script>`
       );
     },
   };

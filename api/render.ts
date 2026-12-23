@@ -33,7 +33,7 @@ const MEMBER_TYPES = new Set<string>([
 ]);
 
 async function getShell(req: Request): Promise<string> {
-  const res = await fetch(new URL("/index.html", req.url), {
+  const res = await fetch(new URL("/app.html", req.url), {
     headers: { "x-prerender-shell": "1" },
   });
   return res.text();
@@ -80,7 +80,7 @@ export default async function handler(req: Request): Promise<Response> {
     shell = await getShell(req);
   } catch {
     // Last resort: let the platform serve the static file.
-    return Response.redirect(new URL("/index.html", req.url), 302);
+    return Response.redirect(new URL("/app.html", req.url), 302);
   }
 
   if (

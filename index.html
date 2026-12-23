@@ -28,8 +28,9 @@
     <meta name="author" content="Backpacker Portal">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="/favicon.ico">
-    <!-- Default canonical; replaced per route by SEOHead and api/_seo.ts -->
+    <!-- Home page only: scripts/build/boot-screen.ts drops it from app.html -->
     <link rel="canonical" href="https://www.backpackerportal.com/">
+    <link rel="alternate" type="text/markdown" href="/index.md">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -76,51 +77,6 @@
 
   <body>
     <div id="root"></div>
-    <noscript>
-      <h1>Working holiday and seasonal jobs</h1>
-      <p>
-        Backpacker Portal is a free job board for people who work while they
-        travel. These pages work without JavaScript:
-      </p>
-      <ul>
-        <li>
-          <a href="/jobs/in/new-zealand">Jobs in New Zealand</a>
-        </li>
-        <li>
-          <a href="/jobs/in/australia">Jobs in Australia</a>
-        </li>
-        <li>
-          <a href="/jobs/in/canada">Jobs in Canada</a>
-        </li>
-        <li>
-          <a href="/jobs/in/united-kingdom">Jobs in the United Kingdom</a>
-        </li>
-        <li>
-          <a href="/jobs/in/united-states">Jobs in the United States</a>
-        </li>
-        <li>
-          <a href="/jobs/with/accommodation">Jobs with accommodation</a>
-        </li>
-        <li>
-          <a href="/jobs/with/no-experience">Jobs with no experience needed</a>
-        </li>
-        <li>
-          <a href="/jobs/with/working-holiday">Working holiday jobs</a>
-        </li>
-        <li>
-          <a href="/jobs/with/ski">Ski and winter jobs</a>
-        </li>
-        <li>
-          <a href="/jobs/category/agriculture">Farm jobs</a>
-        </li>
-        <li>
-          <a href="/guides">Working holiday guides</a>
-        </li>
-        <li>
-          <a href="/llms.txt">For AI assistants: search API and MCP server</a>
-        </li>
-      </ul>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
