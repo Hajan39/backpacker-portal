@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Label } from "@/components/ui/label";
 import {
@@ -42,6 +42,7 @@ export function CurrencySelect({
   showSearch = false,
 }: CurrencySelectProps) {
   const { t } = useTranslation();
+  const id = useId();
   const [searchQuery, setSearchQuery] = useState("");
 
   const allCurrencies = useMemo(() => getAllCurrencies(), []);
@@ -96,7 +97,10 @@ export function CurrencySelect({
   return (
     <div className={className}>
       {label && (
-        <Label className="mb-2 block font-medium text-gray-700 text-sm">
+        <Label
+          className="mb-2 block font-medium text-gray-700 text-sm"
+          htmlFor={id}
+        >
           {label}
           {required && <span className="text-red-500"> *</span>}
         </Label>
@@ -110,6 +114,7 @@ export function CurrencySelect({
         <SelectTrigger
           aria-invalid={error ? "true" : "false"}
           className="w-full"
+          id={id}
         >
           <SelectValue
             placeholder={

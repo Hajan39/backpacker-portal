@@ -55,7 +55,10 @@ const FeedbackSearchForm: React.FC<FeedbackSearchFormProps> = ({
         </form.AppField>
       </div>
       <form.SubmitButton loading={loading}>
-        <Search className="h-4 w-4" />
+        <Search aria-hidden="true" className="h-4 w-4" />
+        <span className="sr-only">
+          {t("feedback.searchPlaceholder", "Search feedback...")}
+        </span>
       </form.SubmitButton>
     </form>
   );

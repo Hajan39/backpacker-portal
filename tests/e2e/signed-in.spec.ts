@@ -630,6 +630,11 @@ test("downloads the data and deletes the account", async ({ browser }) => {
     last_message: "Is the stove still there?",
     last_message_sender_id: other.id,
   });
+  // Writing on about something that is gone must work as well.
+  await otherPage.goto("/me/messages");
+  await expect(
+    otherPage.getByText("Is the stove still there?").first()
+  ).toBeVisible();
   // A device that is still signed in cannot bring the profile back.
   const { error: revived } = await leaver.db
     .from("users")

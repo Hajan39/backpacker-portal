@@ -161,7 +161,10 @@ const Header: React.FC = () => {
                   src="/favicon.png"
                   width={32}
                 />
-                <span className="whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg md:hidden lg:inline">
+                {/* Four buttons for members leave no room on narrow phones. */}
+                <span
+                  className={`whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg md:hidden lg:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
+                >
                   {t("brand.name")}
                 </span>
               </Link>

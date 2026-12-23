@@ -43,7 +43,6 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<FeedbackFilters>({});
   const [showFilters, setShowFilters] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
 
   const loadFeedbacks = useCallback(async () => {
     setLoading(true);
@@ -65,7 +64,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     loadFeedbacks();
   }, [loadFeedbacks]);
 
-  const handleSearch = async () => {
+  const handleSearch = async (searchTerm: string) => {
     if (!searchTerm.trim()) {
       await loadFeedbacks();
       return;
@@ -269,13 +268,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
       {/* Search and Filters */}
       <div className="space-y-4">
-        <div className="flex gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <div className="flex-1">
             <FeedbackSearchForm
-              onSubmit={async (data) => {
-                setSearchTerm(data.searchTerm);
-                await handleSearch();
-              }}
+              onSubmit={(data) => handleSearch(data.searchTerm)}
             />
           </div>
           <Button

@@ -124,7 +124,7 @@ const JobsPage: React.FC = () => {
     <JobsPageSEO>
       <div className="min-h-screen bg-page-wash pt-4 pb-10 sm:pt-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <h1 className="font-bold text-2xl text-slate-900 tracking-tight sm:text-3xl">
               {t("jobs.browse.title", "Jobs for travellers")}
             </h1>

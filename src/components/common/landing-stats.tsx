@@ -46,13 +46,13 @@ export function LandingStats() {
       <dl className="flex divide-x divide-slate-200/70 rounded-2xl border border-slate-200/70 bg-white py-4 text-center shadow-sm">
         {facts.map((fact) => (
           <div
-            className="flex flex-1 flex-col-reverse justify-end px-2"
+            className="flex min-w-0 flex-1 flex-col-reverse justify-end px-2"
             key={fact.key}
           >
-            <dt className="mt-1 text-slate-500 text-xs sm:text-sm">
+            <dt className="wrap-anywhere mt-1 text-slate-500 text-xs sm:text-sm">
               {fact.label}
             </dt>
-            <dd className="font-bold text-2xl text-primary-900 sm:text-3xl">
+            <dd className="wrap-anywhere font-bold text-primary-900 text-xl sm:text-3xl min-[400px]:text-2xl">
               {fact.value || (
                 <span className="inline-block h-7 w-14 animate-pulse rounded bg-slate-200" />
               )}

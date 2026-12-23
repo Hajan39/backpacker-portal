@@ -255,7 +255,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
             <div className="mb-2 block font-medium text-gray-700 text-sm">
               {t("feedback.priority", "Priority")}
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {(
                 ["low", "medium", "high", "critical"] as FeedbackPriority[]
               ).map((priority) => (

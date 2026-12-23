@@ -263,14 +263,14 @@ export function JobForm({
             <form.AppField name="salary_frequency">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>
+                  <Label htmlFor="job-salary_frequency">
                     {t("jobs.create.fields.frequency", "Frequency")}
                   </Label>
                   <Select
                     onValueChange={(value) => field.handleChange(value)}
                     value={field.state.value || ""}
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className="w-full" id="job-salary_frequency">
                       <SelectValue
                         placeholder={t(
                           "jobs.create.placeholders.frequency",
@@ -318,12 +318,14 @@ export function JobForm({
             <form.AppField name="category">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t("jobs.create.fields.category", "Category")}</Label>
+                  <Label htmlFor="job-category">
+                    {t("jobs.create.fields.category", "Category")}
+                  </Label>
                   <Select
                     onValueChange={(value) => field.handleChange(value)}
                     value={field.state.value}
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className="w-full" id="job-category">
                       <SelectValue
                         placeholder={t(
                           "jobs.create.placeholders.category",
@@ -346,12 +348,14 @@ export function JobForm({
             <form.AppField name="duration">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t("jobs.create.fields.duration", "Duration")}</Label>
+                  <Label htmlFor="job-duration">
+                    {t("jobs.create.fields.duration", "Duration")}
+                  </Label>
                   <Select
                     onValueChange={(value) => field.handleChange(value)}
                     value={field.state.value}
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className="w-full" id="job-duration">
                       <SelectValue
                         placeholder={t(
                           "jobs.create.placeholders.duration",
@@ -374,14 +378,14 @@ export function JobForm({
             <form.AppField name="employment_type">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>
+                  <Label htmlFor="job-employment_type">
                     {t("jobs.create.fields.employmentType", "Employment type")}
                   </Label>
                   <Select
                     onValueChange={(value) => field.handleChange(value)}
                     value={field.state.value ?? ""}
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className="w-full" id="job-employment_type">
                       <SelectValue
                         placeholder={t(
                           "jobs.create.placeholders.employmentType",

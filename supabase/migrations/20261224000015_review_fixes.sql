@@ -314,3 +314,17 @@ end;
 $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- 9. The topic of a conversation has to exist when the conversation starts.
+--    Checking it on every change made it impossible to write on, or to leave,
+--    once the ad was gone.
+do $$
+begin
+  if to_regprocedure('public.validate_conversation_topic_ref()') is not null then
+    drop trigger if exists trigger_validate_conversation_topic_ref on public.conversations;
+    create trigger trigger_validate_conversation_topic_ref
+      before insert or update of topic_ref_type, topic_ref_id on public.conversations
+      for each row execute function public.validate_conversation_topic_ref();
+  end if;
+end;
+$$;
