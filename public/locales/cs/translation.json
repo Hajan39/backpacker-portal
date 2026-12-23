@@ -6,164 +6,19 @@
         "title": "Komunita cestovatelů"
       },
       "jobs": {
-        "map": {
-          "nearMe": "Práce v okolí",
-          "locating": "Zjišťuji polohu…",
-          "youAreHere": "Jste zde",
-          "viewJob": "Zobrazit nabídku",
-          "noJobs": "Žádné nabídky neodpovídají těmto filtrům.",
-          "geoUnsupported": "Zjištění polohy není na tomto zařízení dostupné.",
-          "geoDenied": "Polohu se nepodařilo zjistit. Zkontrolujte oprávnění prohlížeče."
-        },
         "description": "Najděte práci v zahraničí, která vám umožní cestovat a vydělat si peníze.",
         "title": "Práce po celém světě"
       },
       "safety": {
-        "description": "Ověřené profily a bezpečnostní opatření pro všechny uživatele.",
         "title": "Bezpečnost a důvěra",
         "sourcesDescription": "Pracovní nabídky přebíráme z veřejných zdrojů a od členů a jednotlivě je neověřujeme."
       },
       "vehicles": {
-        "card": {
-          "condition": "Stav",
-          "equipment": "Vybavení",
-          "location": "Lokalita",
-          "mileage": "Najeto",
-          "moreEquipment": "dalších {count} položek",
-          "morePhotos": "dalších {count}",
-          "photos": "Fotografie",
-          "price": "Cena",
-          "year": "Rok"
-        },
-        "description": "Pronajměte si nebo kupte vozidlo pro vaše dobrodružství.",
-        "market": {
-          "filters": {
-            "clearAll": "Vymazat vše",
-            "condition": "Stav",
-            "location": "Lokalita",
-            "make": "Značka",
-            "model": "Model",
-            "price": "Cena",
-            "title": "Filtry",
-            "year": "Rok výroby"
-          },
-          "listing": {
-            "contactOwner": "Kontaktovat majitele",
-            "loginRequired": "Přihlaste se pro zobrazení detailů",
-            "status": {
-              "active": "Aktivní",
-              "cancelled": "Zrušeno",
-              "pending": "Čeká na schválení",
-              "sold": "Prodáno"
-            },
-            "viewDetails": "Zobrazit detaily"
-          },
-          "noResults": {
-            "description": "Zkuste upravit filtry nebo se vraťte později",
-            "title": "Žádné vozidlo nenalezeno"
-          },
-          "results": "Zobrazuji {{count}} vozidel",
-          "search": {
-            "placeholder": "Hledat vozidla..."
-          },
-          "sort": {
-            "mileageHigh": "Najeto: od nejvyššího",
-            "mileageLow": "Najeto: od nejnižšího",
-            "newest": "Nejnovější",
-            "oldest": "Nejstarší",
-            "priceHigh": "Cena: od nejvyšší",
-            "priceLow": "Cena: od nejnižší",
-            "title": "Řazení"
-          },
-          "subtitle": "Objevte perfektní vozidlo pro vaše cestování",
-          "title": "Trh s vozidly"
-        },
         "title": "Vozidla pro cestovatele",
-        "travel": {
-          "actions": {
-            "create": "Vytvořit plán",
-            "delete": "Smazat plán",
-            "edit": "Upravit plán"
-          },
-          "create": {
-            "add": "Přidat",
-            "basicInfo": "Základní informace",
-            "cancel": "Zrušit",
-            "create": "Vytvořit plán",
-            "creating": "Vytvářím...",
-            "destinationPlaceholder": "Přidat destinaci...",
-            "destinations": "Destinace",
-            "duration": "Doba trvání",
-            "endDate": "Datum konce",
-            "errors": {
-              "failed": "Nepodařilo se vytvořit cestovní plán. Zkuste to znovu.",
-              "invalidDates": "Datum začátku musí být před datem konce"
-            },
-            "notes": "Poznámky a detaily",
-            "notesLabel": "Další poznámky",
-            "notesPlaceholder": "Popište svou cestu, speciální požadavky nebo jiné detaily...",
-            "participantPlaceholder": "Přidat email účastníka...",
-            "participants": "Účastníci",
-            "startDate": "Datum začátku",
-            "title": "Vytvořit nový cestovní plán",
-            "titlePlaceholder": "např. Backpacking Evropa 2024",
-            "tripTitle": "Název cesty",
-            "visibility": "Viditelnost a sdílení",
-            "visibilityLabel": "Kdo může vidět tento plán?"
-          },
-          "createNew": "Vytvořit plán",
-          "delete": {
-            "confirm": "Opravdu chcete smazat tento cestovní plán?",
-            "error": "Nepodařilo se smazat cestovní plán. Zkuste to prosím znovu."
-          },
-          "description": "Naplánujte si své dobrodružství a spojte se s ostatními cestovateli",
-          "duration": "Doba trvání",
-          "filters": {
-            "all": "Vše",
-            "clearAll": "Vymazat vše",
-            "destinations": "Destinace",
-            "endDate": "Datum konce",
-            "startDate": "Datum začátku",
-            "title": "Filtry",
-            "visibility": "Viditelnost"
-          },
-          "my": {
-            "createFirst": "Vytvořte svůj první cestovní plán",
-            "empty": "Zatím nemáte žádné cestovní plány.",
-            "title": "Moje cestovní plány"
-          },
-          "noResults": {
-            "description": "Zkuste upravit filtry nebo vytvořte svůj první cestovní plán",
-            "title": "Žádné cestovní plány nenalezeny"
-          },
-          "page": {
-            "description": "Naplánujte si své další dobrodružství a sdílejte ho s ostatními cestovateli",
-            "title": "Vytvořit nový cestovní plán"
-          },
-          "participants": "účastníků",
-          "private": "Soukromý",
-          "public": "Veřejný",
-          "results": "Zobrazuji {{count}} cestovních plánů",
-          "search": {
-            "placeholder": "Hledat cestovní plány..."
-          },
-          "shared": {
-            "badge": "Sdílené",
-            "title": "Sdílené se mnou"
-          },
-          "title": "Plánování cest",
-          "visibility": {
-            "private": "Soukromý",
-            "privateDesc": "Pouze vy a pozvaní účastníci mohou vidět tento plán",
-            "public": "Veřejný",
-            "publicDesc": "Kdokoli může objevit a zobrazit tento plán"
-          }
-        },
         "buySellDescription": "Kupte nebo prodejte vozidlo pro své dobrodružství."
       }
     },
     "hero": {
-      "badge": "O nás",
       "description": "Spojujeme cestovatele s příležitostmi, které mění životy a otevírají nové obzory.",
       "subtitle": "Vaše brána k práci, vozidlům a komunitě cestovatelů po celém světě",
       "title": "BackpackerPortal"
@@ -171,13 +26,6 @@
     "mission": {
       "description": "Chceme umožnit každému cestovateli najít práci, dopravu a komunitu kdekoli na světě. Věříme, že cestování by mělo být dostupné, bezpečné a obohacující pro všechny.",
       "title": "Naše mise"
-    },
-    "stats": {
-      "countries": "Zemí",
-      "jobs": "Pracovních nabídek",
-      "title": "Naše čísla",
-      "users": "Uživatelů",
-      "vehicles": "Vozidel"
     },
     "story": {
       "description": "BackpackerPortal vznikl z touhy po tom, aby cestování bylo dostupnější a jednodušší. Jako bývalí cestovatelé jsme zažili problémy s hledáním práce, dopravy a spojení s místní komunitou.",
@@ -194,7 +42,6 @@
         "title": "Vášeň pro cestování"
       },
       "quality": {
-        "description": "Poskytujeme pouze ověřené a kvalitní nabídky.",
         "title": "Kvalita služeb",
         "sourcesDescription": "Nabídky pocházejí z veřejných zdrojů a od našich členů. Neověřujeme každou z nich, proto si údaje před závazkem zkontrolujte."
       },
@@ -206,15 +53,15 @@
     }
   },
   "applications": {
+    "my": {
+      "badge": "Vaše přihlášky"
+    },
     "myApplications": {
+      "description": "Sledujte všechny své přihlášky na práci na jednom místě",
       "empty": "Zatím jste se nepřihlásili na žádnou práci. Projděte si nabídky práce a začněte!",
       "error": "Nepodařilo se načíst přihlášky. Zkuste to prosím znovu.",
       "loginRequired": "Pro zobrazení přihlášek musíte být přihlášeni",
-      "title": "Moje přihlášky",
-      "description": "Sledujte všechny své přihlášky na práci na jednom místě"
-    },
-    "my": {
-      "badge": "Vaše přihlášky"
+      "title": "Moje přihlášky"
     }
   },
   "auth": {
@@ -223,7 +70,7 @@
     "callback": {
       "completing": "Dokončování přihlášení...",
       "error": "Přihlášení selhalo",
-      "redirecting": "Přesměrování na hlavní stránku za {seconds} sekund..."
+      "redirecting": "Přesměrování na hlavní stránku za {{seconds}} sekund..."
     },
     "confirmPassword": "Potvrdit heslo",
     "confirmPasswordPlaceholder": "Potvrďte vaše heslo",
@@ -239,24 +86,18 @@
       "rateLimit": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
       "weakPassword": "Heslo je příliš slabé. Použijte alespoň 8 znaků."
     },
-    "extendSession": "Prodloužit session",
     "forgotPassword": "Zapomněli jste heslo?",
     "forgotPasswordDescription": "Zadejte svůj email a pošleme vám odkaz pro obnovení hesla.",
     "login": "Přihlášení",
-    "logoutNow": "Odhlásit se nyní",
     "newPassword": "Nové heslo",
     "noAccount": "Nemáte účet?",
-    "notLoggedIn": "Nejste přihlášeni",
     "orContinueWith": "Nebo pokračujte pomocí",
     "password": "Heslo",
     "passwordPlaceholder": "Zadejte vaše heslo",
-    "passwordResetEmailDescription": "Zkontrolujte svůj email pro odkaz na obnovení hesla. Pokud se neobjeví do několika minut, zkontrolujte složku spam.",
-    "passwordResetEmailSent": "Email pro obnovení hesla odeslán",
     "passwordResetError": "Nepodařilo se odeslat email pro obnovení hesla. Zkuste to prosím znovu.",
     "passwordResetSuccess": "Heslo změněno",
     "passwordResetSuccessDescription": "Vaše heslo bylo změněno. Přesměrováváme vás...",
     "passwordsDoNotMatch": "Hesla se neshodují",
-    "passwordTooShort": "Heslo musí mít alespoň 6 znaků",
     "refreshStatus": "Obnovit stav",
     "register": "Registrace",
     "registrationInfo": "Registrace je zdarma a trvá jen pár minut",
@@ -272,10 +113,8 @@
     "signOut": "Odhlášení",
     "signUp": "Registrace",
     "signUpDescription": "Vytvořte si účet a začněte svou backpackerskou cestu",
-    "timeoutDescription": "Klikněte 'Prodloužit session' pro zůstání přihlášení, nebo 'Odhlásit se nyní' pro okamžité odhlášení.",
-    "timeoutWarning": "Vaše session vyprší za {time}",
     "tooManyAttempts": "Příliš mnoho pokusů o přihlášení. Zkuste to prosím později.",
-    "tryAgainIn": "Zkuste to znovu za {time}",
+    "tryAgainIn": "Zkuste to znovu za {{time}}",
     "updatePassword": "Změnit heslo",
     "verificationEmailError": "Nepodařilo se odeslat ověřovací email. Zkuste to prosím znovu.",
     "verificationEmailSent": "Ověřovací email byl úspěšně odeslán!",
@@ -321,8 +160,6 @@
       "title": "Filtry"
     },
     "hide": "Skrýt",
-    "invalidDate": "Neplatné datum",
-    "language": "Jazyk",
     "loading": "Načítání...",
     "loginRequired": "Pro zobrazení se prosím přihlaste",
     "noItemsFound": "Nebyly nalezeny žádné položky",
@@ -330,12 +167,10 @@
     "noResults": "Nebyly nalezeny žádné položky",
     "notifications": {
       "loadError": "Nepodařilo se načíst notifikace.",
-      "markAllAsRead": "Označit jako přečtené",
       "markAsReadError": "Nepodařilo se označit notifikace jako přečtené.",
       "noNotifications": "Žádné notifikace",
       "title": "Notifikace"
     },
-    "notProvided": "Neuvedeno",
     "offline": "Žádné připojení k internetu",
     "ok": "OK",
     "optional": "volitelné",
@@ -364,7 +199,6 @@
       "languages": "Jazyky",
       "location": "Lokace"
     },
-    "noProfiles": "Zatím žádné veřejné profily.",
     "noResults": {
       "description": "Zkuste upravit filtry nebo hledaný výraz",
       "title": "Nebyli nalezeni žádní cestovatelé"
@@ -378,8 +212,7 @@
       "placeholder": "Hledat cestovatele..."
     },
     "seo": {
-      "description": "Propojte se s dalšími backpackery a cestovateli z celého světa",
-      "title": "Komunita - Backpacker Portal"
+      "description": "Propojte se s dalšími backpackery a cestovateli z celého světa"
     },
     "title": "Komunita",
     "error": {
@@ -390,25 +223,17 @@
     "departments": {
       "business": {
         "description": "Partnerské programy a spolupráce",
-        "email": "business@backpackerportal.com",
         "title": "Obchodní spolupráce"
       },
       "feedback": {
         "description": "Vaše názory a návrhy na vylepšení",
-        "email": "feedback@backpackerportal.com",
         "title": "Feedback a návrhy"
       },
       "support": {
         "description": "Pomoc s používáním platformy",
-        "email": "support@backpackerportal.com",
         "title": "Uživatelská podpora"
       },
       "title": "Oddělení"
-    },
-    "faq": {
-      "button": "Zobrazit FAQ",
-      "description": "Možná najdete odpověď na vaši otázku v našem FAQ",
-      "title": "Často kladené otázky"
     },
     "form": {
       "email": "Email",
@@ -431,23 +256,19 @@
     "info": {
       "address": {
         "description": "Hlavní kancelář",
-        "title": "Adresa",
-        "value": "Povrly, Česká republika"
+        "title": "Adresa"
       },
       "email": {
         "description": "Napište nám kdykoliv",
-        "title": "Email",
-        "value": "info@backpackerportal.com"
+        "title": "Email"
       },
       "hours": {
         "description": "CET/CEST",
-        "title": "Otevírací doba",
-        "value": "Po-Pá 9:00-17:00"
+        "title": "Otevírací doba"
       },
       "phone": {
         "description": "Po-Pá 9:00-17:00",
-        "title": "Telefon",
-        "value": "+420 734 839 007"
+        "title": "Telefon"
       },
       "title": "Kontaktní informace"
     }
@@ -462,21 +283,17 @@
       "_fbp": {
         "duration": "3 měsíce",
         "provider": "Facebook",
-        "purpose": "Facebook Pixel - sledování reklam",
-        "type": "marketingové"
+        "purpose": "Facebook Pixel - sledování reklam"
       },
       "_ga": {
         "duration": "2 roky",
         "provider": "Google",
-        "purpose": "Google Analytics - sledování návštěv",
-        "type": "analytické"
+        "purpose": "Google Analytics - sledování návštěv"
       },
-      "description": "Kompletní seznam všech cookies používaných na našem webu:",
       "session_id": {
         "duration": "Do zavření prohlížeče",
         "provider": "BackpackerPortal",
-        "purpose": "Identifikace uživatelské session",
-        "type": "nezbytné"
+        "purpose": "Identifikace uživatelské session"
       },
       "table": {
         "duration": "Doba uchovávání",
@@ -489,13 +306,11 @@
       "user_preferences": {
         "duration": "1 rok",
         "provider": "BackpackerPortal",
-        "purpose": "Uložení uživatelských preferencí",
-        "type": "nezbytné"
+        "purpose": "Uložení uživatelských preferencí"
       }
     },
     "hero": {
       "badge": "Cookies",
-      "description": "Cookies nám pomáhají poskytovat lepší uživatelský zážitek. Přečtěte si, jak je používáme a jak je můžete spravovat.",
       "lastUpdated": "Naposledy aktualizováno",
       "subtitle": "Jak používáme cookies na BackpackerPortal",
       "title": "Používání cookies"
@@ -510,7 +325,6 @@
         "description": "Vypněte cookies v nastavení prohlížeče",
         "title": "Nastavení prohlížeče"
       },
-      "browserDescription": "Většina prohlížečů umožňuje blokovat nebo mazat cookies",
       "button": "Spravovat cookies",
       "description": "Můžete spravovat své preference cookies kdykoliv:",
       "platform": {
@@ -610,7 +424,7 @@
     },
     "future": {
       "languages": "Jaké jazyky podporujete?",
-      "languagesAnswer": "Aktuálně češtinu a angličtinu. Plánujeme přidat španělštinu, němčinu, francouzštinu a další evropské jazyky.",
+      "languagesAnswer": "Web je dostupný v 16 jazycích. Angličtinu a češtinu píšeme sami, ostatní jazyky jsou přeložené strojově, takže nám dejte vědět, když něco nesedí.",
       "mobileApp": "Bude mobilní aplikace?",
       "mobileAppAnswer": "Ano! Plánujeme nativní mobilní aplikace pro iOS a Android s push notifikacemi, offline režimem a lepším UX pro mobilní zařízení.",
       "whatsNext": "Jaké funkce plánujete?",
@@ -624,7 +438,6 @@
       "howToUse": "Jak používat platformu?",
       "howToUseAnswer": "Zaregistrujte se, vytvořte profil a začněte procházet nabídky práce, vozidel nebo se připojte ke komunitě. Všechny funkce jsou intuitivní a snadno použitelné.",
       "safety": "Je platforma bezpečná?",
-      "safetyAnswer": "Ano, používáme Firebase Authentication, GDPR compliance, cookie consent a další bezpečnostní opatření. Všechna data jsou šifrovaná a chráněná.",
       "whatIs": "Co je Backpacker Portal?",
       "whatIsAnswer": "Backpacker Portal je platforma pro cestovatele, která spojuje lidi hledající práci, kupující a prodávající vozidla a budující komunitu. Cílem je vytvořit bezpečné a užitečné prostředí pro backpackery.",
       "securityAnswer": "Přihlášení zajišťuje Supabase Auth, data se přenášejí šifrovaně a souhlas s cookies máte pod kontrolou."
@@ -637,7 +450,6 @@
     },
     "page": {
       "subtitle": "Odpovědi na časté dotazy a přehled plánovaných funkcí pro Backpacker Portal",
-      "title": "Časté dotazy",
       "heading": "Časté dotazy"
     },
     "priority": {
@@ -654,7 +466,6 @@
       "performance": "Jak je optimalizován výkon?",
       "performanceAnswer": "Používáme lazy loading, code splitting, virtual scrolling, optimalizaci obrázků, caching a další moderní techniky pro maximální rychlost.",
       "techStack": "Jaké technologie používáte?",
-      "techStackAnswer": "React 19, TypeScript, Vite, TanStack Router, TanStack Query, Supabase, Tailwind CSS v4, shadcn/ui, i18next a další moderní technologie.",
       "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS a Vite."
     },
     "viewChangelog": "Zobrazit changelog"
@@ -670,67 +481,14 @@
       "mobile": "Mobilní",
       "other": "Jiné",
       "performance": "Výkon",
-      "security": "Bezpečnost",
-      "ui-ux": "UI/UX"
+      "security": "Bezpečnost"
     },
     "category": "Kategorie",
     "communityDescription": "Pomozte utvářet budoucnost BackpackerPortal",
     "communityFeedback": "Komunitní zpětná vazba",
-    "ctaDescription": "Sdílejte svou zpětnou vazbu s komunitou a pomozte nám udělat BackpackerPortal lepším pro všechny.",
-    "ctaTitle": "Máte nápad nebo jste našli chybu?",
     "description": "Popis",
     "descriptionPlaceholder": "Detailní popis vaší zpětné vazby, včetně kroků k reprodukci, pokud jde o hlášení chyby",
-    "detail": {
-      "addComment": "Přidat komentář",
-      "category": "Kategorie",
-      "close": "Zavřít",
-      "commentPlaceholder": "Sdílejte své myšlenky...",
-      "comments": "Komentáře",
-      "description": "Popis",
-      "downvotes": "Negativní hlasy",
-      "noComments": "Zatím žádné komentáře",
-      "priority": "Priorita",
-      "status": "Stav",
-      "submitComment": "Odeslat",
-      "submittedBy": "Odeslal",
-      "tags": "Tagy",
-      "title": "Detaily zpětné vazby",
-      "type": "Typ",
-      "upvotes": "Pozitivní hlasy",
-      "votes": "Hlasy"
-    },
     "details": "Detaily zpětné vazby",
-    "errors": {
-      "descriptionRequired": "Popis je povinný",
-      "descriptionTooLong": "Popis musí mít méně než 2000 znaků",
-      "descriptionTooShort": "Popis musí mít alespoň 20 znaků",
-      "titleRequired": "Název je povinný",
-      "titleTooLong": "Název musí mít méně než 100 znaků",
-      "titleTooShort": "Název musí mít alespoň 5 znaků"
-    },
-    "form": {
-      "cancel": "Zrušit",
-      "category": "Kategorie",
-      "description": "Popis",
-      "descriptionPlaceholder": "Detailní popis vaší zpětné vazby, hlášení chyby nebo požadavku na funkci",
-      "priority": "Priorita",
-      "submit": "Odeslat zpětnou vazbu",
-      "tags": "Tagy",
-      "tagsPlaceholder": "Přidejte relevantní tagy (stiskněte Enter)",
-      "title": "Název",
-      "titlePlaceholder": "Stručný popis vaší zpětné vazby",
-      "type": "Typ"
-    },
-    "list": {
-      "ago": "před",
-      "anonymous": "Anonymní",
-      "comments": "komentářů",
-      "error": "Nepodařilo se načíst zpětnou vazbu. Zkuste to prosím znovu.",
-      "loading": "Načítání zpětné vazby...",
-      "noFeedback": "Zatím nebyla odeslána žádná zpětná vazba.",
-      "submittedBy": "Odeslal",
-      "votes": "hlasů"
-    },
     "loadError": "Nepodařilo se načíst zpětnou vazbu",
     "noFeedback": "Nebyla nalezena žádná zpětná vazba",
     "noFeedbackDescription": "Zkuste upravit vyhledávání nebo filtry",
@@ -744,22 +502,20 @@
     },
     "priority": "Priorita",
     "restriction": {
-      "message": "Chcete-li posílat zpětnou vazbu a zapojit se do komunity, musíte se přihlásit nebo zaregistrovat.",
-      "title": "Zpětná vazba je jen pro registrované uživatele"
+      "title": "Zpětná vazba je jen pro registrované uživatele",
+      "message": "Chcete-li posílat zpětnou vazbu a zapojit se do komunity, musíte se přihlásit nebo zaregistrovat."
     },
     "searchError": "Vyhledávání selhalo",
     "searchPlaceholder": "Hledat zpětnou vazbu...",
-    "status": "Stav",
-    "statuses": {
-      "closed": "Uzavřeno",
-      "completed": "Dokončeno",
-      "duplicate": "Duplikát",
-      "in-progress": "V řešení",
-      "planned": "Plánováno",
-      "rejected": "Odmítnuto",
+    "status": {
       "submitted": "Odesláno",
-      "testing": "V testování",
-      "under-review": "V revizi"
+      "under_review": "Posuzuje se",
+      "in_progress": "Pracujeme na tom",
+      "completed": "Hotovo",
+      "rejected": "Zamítnuto",
+      "planned": "V plánu",
+      "testing": "Testuje se",
+      "duplicate": "Duplicitní"
     },
     "submit": "Odeslat zpětnou vazbu",
     "submitDescription": "Pomozte nám vylepšit BackpackerPortal – sdílejte své nápady, hlaste chyby nebo se ptejte.",
@@ -788,7 +544,8 @@
     "voteSuccess": "Hlas zaznamenán!",
     "voteSuccessMessage": "Děkujeme za váš hlas!",
     "upvote": "Hlasovat pro",
-    "downvote": "Hlasovat proti"
+    "downvote": "Hlasovat proti",
+    "statusLabel": "Stav"
   },
   "fileUpload": {
     "authRequiredMessage": "Pro nahrávání souborů se prosím přihlaste",
@@ -848,49 +605,6 @@
     "jobsWith": "Práce: {{what}}"
   },
   "gdpr": {
-    "consent": {
-      "analytics": {
-        "description": "Pomáhají nám pochopit, jak návštěvníci používají náš web",
-        "title": "Analytické cookies"
-      },
-      "communication": {
-        "description": "Umožňují nám odesílat aktualizace a notifikace",
-        "title": "Komunikační cookies"
-      },
-      "cookies": {
-        "description": "Obecný souhlas s cookies pro všechny nepodstatné cookies",
-        "title": "Cookies"
-      },
-      "data_processing": {
-        "description": "Potřebné pro zpracování vašich dat",
-        "title": "Zpracování dat"
-      },
-      "essential": {
-        "description": "Potřebné pro základní funkce webu",
-        "title": "Nezbytné cookies"
-      },
-      "failed": "Nepodařilo se uložit - automaticky se zkusí znovu",
-      "functional": {
-        "description": "Pomáhají nám pochopit, jak návštěvníci používají náš web",
-        "title": "Funkční cookies"
-      },
-      "marketing": {
-        "description": "Používají se k zobrazování personalizovaných reklam",
-        "title": "Marketingové cookies"
-      },
-      "privacy_policy": {
-        "description": "Přijetí našich podmínek ochrany soukromí",
-        "title": "Ochrana soukromí"
-      },
-      "terms_of_service": {
-        "description": "Přijetí našich podmínek použití",
-        "title": "Podmínky použití"
-      },
-      "third_party": {
-        "description": "Umožňují fungování služeb třetích stran",
-        "title": "Cookies třetích stran"
-      }
-    },
     "dataRequest": {
       "correction": "Opravit mé údaje",
       "description": "Popis",
@@ -922,19 +636,8 @@
     "cookieBanner": {
       "acceptAll": "Přijmout vše",
       "acceptEssential": "Pouze nezbytné",
-      "and": "a",
-      "back": "Zpět",
       "customize": "Přizpůsobit",
-      "description": "Používáme cookies a podobné technologie pro personalizaci obsahu, přizpůsobení a měření reklam a poskytování lepšího zážitku. Kliknutím na \"Přijmout vše\" souhlasíte s používáním cookies.",
-      "detailedSettings": "Nastavení cookies",
-      "essentialOnly": "Pouze nezbytné",
-      "failedSummary": "{{count}} preferencí se nepodařilo uložit",
-      "learnMore": "Více o našich",
       "privacyPolicy": "Ochrana soukromí",
-      "retryFailed": "Zkusit znovu neúspěšné",
-      "savePreferences": "Uložit preference",
-      "termsOfService": "Podmínkách použití",
-      "title": "Používáme cookies pro zlepšení vašeho zážitku",
       "shortDescription": "Cookies nám pomáhají zlepšovat váš zážitek.",
       "dismiss": "Zavřít lištu cookies",
       "preferences": "Nastavení cookies",
@@ -970,7 +673,6 @@
         "title": "Práce"
       },
       "vehicles": {
-        "description": "Pronájem a nákup vozidel",
         "title": "Vozidla",
         "buySellDescription": "Nákup a prodej vozidel"
       }
@@ -982,7 +684,6 @@
     },
     "faq": {
       "communityJoin": {
-        "answer": "Vytvořte profil, připojte se ke skupinám podle vašich zájmů a začněte komunikovat s ostatními.",
         "question": "Jak se připojit ke komunitě?",
         "memberAnswer": "Zaregistrujte se a vyplňte profil. Komunita je adresář členů a komukoli z nich můžete poslat přímou zprávu."
       },
@@ -1003,7 +704,6 @@
         "question": "Jak poslat zprávu jinému uživateli?"
       },
       "passwordChange": {
-        "answer": "V Nastavení > Bezpečnost můžete změnit heslo nebo nastavit dvoufaktorovou autentizaci.",
         "question": "Jak změnit heslo?",
         "resetAnswer": "Odhlaste se, otevřete přihlášení, zvolte „Zapomenuté heslo“ a použijte odkaz, který vám pošleme e-mailem."
       },
@@ -1018,10 +718,6 @@
       "vehiclePurchase": {
         "answer": "Ano, platforma umožňuje nákup a prodej vozidel. Všechny transakce jsou bezpečné a transparentní.",
         "question": "Můžu si koupit vozidlo přes platformu?"
-      },
-      "vehicleRental": {
-        "answer": "Procházejte dostupná vozidla, kontaktujte majitele a domluvte si podmínky pronájmu.",
-        "question": "Jak si pronajmout vozidlo?"
       }
     },
     "guides": {
@@ -1033,7 +729,6 @@
         "description": "Naučte se vytvořit atraktivní profil, který zaujme zaměstnavatele a komunitu.",
         "title": "Vytvoření dokonalého profilu"
       },
-      "readMore": "Číst více",
       "safety": {
         "description": "Důležité informace o bezpečnosti při práci a cestování v zahraničí.",
         "title": "Bezpečnost při cestování"
@@ -1041,43 +736,22 @@
       "title": "Uživatelské průvodce"
     },
     "hero": {
-      "badge": "Nápověda",
       "subtitle": "Najděte odpovědi na vaše otázky a naučte se používat BackpackerPortal",
       "title": "Jak vám můžeme pomoci?"
     },
     "search": {
-      "button": "Hledat",
       "placeholder": "Hledat v nápovědě..."
     }
   },
   "homepage": {
     "categories": {
       "agriculture": "Práce na farmě",
-      "construction": "Stavebnictví",
-      "education": "Vzdělávání",
-      "healthcare": "Zdravotnictví",
-      "hospitality": "Pohostinství",
-      "remote": "Práce na dálku",
-      "retail": "Maloobchod",
       "title": "Vyberte si",
-      "titleAccent": "podle oboru",
-      "tourism": "Turistický ruch"
+      "titleAccent": "podle oboru"
     },
     "countries": {
-      "australia": "Austrálie",
-      "canada": "Kanada",
-      "france": "Francie",
-      "germany": "Německo",
-      "ireland": "Irsko",
-      "japan": "Japonsko",
-      "netherlands": "Nizozemsko",
-      "newZealand": "Nový Zéland",
-      "portugal": "Portugalsko",
-      "spain": "Španělsko",
-      "thailand": "Thajsko",
       "title": "Vyberte si",
-      "titleAccent": "podle země",
-      "unitedKingdom": "Velká Británie"
+      "titleAccent": "podle země"
     },
     "finalCta": {
       "action": "Vytvořit účet zdarma",
@@ -1087,11 +761,8 @@
     "hero": {
       "headline": "Najděte si práci",
       "headlineAccent": "na cestách",
-      "popular": "Oblíbené:",
       "searchButton": "Hledat práci",
       "searchLabel": "Hledat práci",
-      "searchPlaceholder": "Pozice, město nebo země",
-      "tagline": "Sezónní práce, working holiday i práce na dálku z celého světa na jednom místě.",
       "subline": "Sezónní a working holiday práce na Novém Zélandu, v USA, Kanadě, Austrálii, Británii a dalších zemích.",
       "keywordPlaceholder": "Pozice, firma nebo místo",
       "shortcuts": "Rychlá hledání"
@@ -1100,18 +771,6 @@
       "seeAll": "Zobrazit všechny nabídky",
       "title": "Nové nabídky",
       "titleAccent": "pro cestovatele"
-    },
-    "more": {
-      "marketplace": {
-        "description": "Kupte nebo prodejte dodávku, kempingovou výbavu a další vybavení na cesty.",
-        "title": "Bazar"
-      },
-      "title": "Hodí se",
-      "titleAccent": "na cestu",
-      "travel": {
-        "description": "Naplánujte si trasu a sdílejte ji s ostatními cestovateli.",
-        "title": "Plány cest"
-      }
     },
     "seo": {
       "description": "Sezónní práce, working holiday a práce na dálku pro cestovatele. Hledejte nabídky podle země i oboru, zdarma a bez registrace.",
@@ -1155,11 +814,9 @@
   },
   "jobs": {
     "accommodation": "Ubytování",
-    "accommodationIncluded": "Ubytování zahrnuto",
     "actions": {
       "apply": "Přihlásit se",
       "messageAuthor": "Napsat autorovi",
-      "backToList": "Zpět na práce",
       "allJobs": "Všechny nabídky",
       "applyExternal": "Odpovědět na nabídku",
       "applyExternalHint": "Otevře původní inzerát na {{host}}",
@@ -1170,10 +827,9 @@
       "interested": "Máte zájem?",
       "listedVia": "Převzato ze zdroje {{source}}"
     },
-    "additionalInfo": "Další informace",
     "applications": {
-      "title": "Přihlášky",
       "empty": "Zatím žádné přihlášky",
+      "title": "Přihlášky",
       "loadError": "Přihlášky se nepodařilo načíst.",
       "updateError": "Přihlášku se nepodařilo upravit. Zkuste to prosím znovu."
     },
@@ -1196,13 +852,6 @@
     "author": {
       "anonymous": "Anonymní"
     },
-    "badge": {
-      "new": "Nové"
-    },
-    "badges": {
-      "accommodation": "Ubytování",
-      "urgent": "Naléhavé"
-    },
     "categories": {
       "agriculture": "Zemědělství",
       "construction": "Stavebnictví",
@@ -1214,21 +863,7 @@
       "tourism": "Turistika",
       "hospitality": "Pohostinství"
     },
-    "common": {
-      "accommodation": "Ubytování",
-      "company": "Společnost",
-      "duration": "Doba trvání",
-      "invalidDate": "Neplatné datum",
-      "location": "Lokace"
-    },
-    "contact": {
-      "author": "Autor",
-      "emailSubject": "Přihláška na práci: {title}",
-      "employer": "Zaměstnavatel",
-      "title": "Kontaktní informace"
-    },
     "create": {
-      "description": "Vyplňte všechny potřebné informace o pracovní pozici.",
       "fields": {
         "additionalOptions": "Další možnosti",
         "basicInfo": "Základní informace",
@@ -1253,6 +888,7 @@
       },
       "new": "Vytvořit nabídku",
       "placeholders": {
+        "category": "Vyberte kategorii",
         "company": "např. Hotel Praha",
         "description": "Podrobný popis práce, požadavky a benefity...",
         "duration": "Vyberte délku",
@@ -1261,36 +897,20 @@
         "location": "např. Praha, Česká republika",
         "salary": "např. 1200",
         "tags": "Zadejte tag a potvrďte klávesou Enter",
-        "title": "např. Recepční v hotelu",
-        "category": "Vyberte kategorii"
+        "title": "např. Recepční v hotelu"
       },
       "submit": "Vytvořit nabídku",
-      "submitting": "Vytváření...",
       "title": "Přidat novou pracovní nabídku"
     },
-    "createAlert": "Vytvořit upozornění na práci",
-    "createdAt": "Vytvořeno",
-    "createFirst": "Vytvořte první nabídku práce",
     "createNew": "Přidat nabídku",
     "description": {
       "title": "O nabídce",
       "empty": "Popis nebyl uveden.",
-      "sourceNote": "Toto je shrnutí. Celý popis a formulář pro odpověď najdete na {{host}}.",
       "full": "Celý popis v původním inzerátu"
     },
     "details": {
-      "duration": "Doba trvání",
-      "location": "Lokace",
-      "salary": "Odměna",
-      "salaryNotSpecified": "Neuvedeno",
-      "type": "Typ práce",
       "postedOn": "Zveřejněno {{date}}",
       "whereTitle": "Kde to je"
-    },
-    "duration": {
-      "longTerm": "Dlouhodobé",
-      "seasonal": "Sezónní",
-      "shortTerm": "Krátkodobé"
     },
     "durations": {
       "3-6 months": "3–6 měsíců",
@@ -1298,7 +918,6 @@
       "permanent": "Trvalá pozice",
       "1-3 months": "1–3 měsíce"
     },
-    "edit": "Upravit nabídku",
     "employmentTypes": {
       "PART_TIME": "Částečný úvazek",
       "FULL_TIME": "Plný úvazek",
@@ -1309,9 +928,6 @@
     "endOfList": "Viděl jsi všechny dostupné práce",
     "error": {
       "backToList": "Procházet všechny nabídky",
-      "loadFailed": "Nepodařilo se načíst detaily práce",
-      "notFound": "Práce nenalezena",
-      "title": "Chyba načítání práce",
       "gone": "Tato nabídka už není dostupná",
       "goneHint": "Nejspíš je obsazená nebo vypršela. Volných míst je ale spousta."
     },
@@ -1326,49 +942,8 @@
       "deleteFailed": "Nabídku práce se nepodařilo smazat. Zkuste to prosím znovu."
     },
     "filters": {
-      "accommodation": "Ubytování",
-      "accommodationNotProvided": "Ubytování nezahrnuto",
-      "accommodationProvided": "Ubytování zahrnuto",
-      "active": "Aktivní:",
-      "activeFilters": {
-        "accommodation": "Ubytování:",
-        "accommodationValues": {
-          "not-provided": "Nezahrnuto",
-          "provided": "Zahrnuto"
-        },
-        "category": "Kategorie:",
-        "duration": "Délka:",
-        "location": "Lokace:",
-        "search": "Hledaný výraz:"
-      },
-      "allCategories": "Všechny kategorie",
-      "allDurations": "Všechny délky",
-      "allLocations": "Všechny lokace",
       "any": "Jakékoliv",
-      "categories": {
-        "agriculture": "Zemědělství",
-        "construction": "Stavebnictví",
-        "education": "Vzdělávání",
-        "healthcare": "Zdravotnictví",
-        "hospitality": "Pohostinství",
-        "other": "Jiné",
-        "remote": "Práce na dálku",
-        "retail": "Maloobchod",
-        "tourism": "Turistika"
-      },
-      "category": "Kategorie",
-      "clearAll": "Vymazat vše",
-      "duration": "Délka",
-      "durationOptions": {
-        "1-3months": "1-3 měsíce",
-        "3-6months": "3-6 měsíců",
-        "6+months": "6+ měsíců",
-        "permanent": "Trvalá pozice"
-      },
-      "employmentType": "Typ úvazku",
-      "location": "Lokace",
-      "locationPlaceholder": "Město, země...",
-      "title": "Filtrovat práce"
+      "duration": "Délka"
     },
     "frequency": {
       "daily": "Denně",
@@ -1377,32 +952,14 @@
       "yearly": "Ročně",
       "hourly": "Za hodinu"
     },
-    "jobDescription": "Popis pozice",
-    "jobFilters": {
-      "accommodation": "Ubytování",
-      "accommodationNotProvided": "Nezahrnuto",
-      "accommodationProvided": "Zahrnuto",
-      "allCategories": "Všechny kategorie",
-      "allDurations": "Všechny délky",
-      "any": "Jakékoliv",
-      "category": "Kategorie",
-      "duration": "Délka trvání",
-      "durationOptions": {
-        "1-3months": "1-3 měsíce",
-        "3-6months": "3-6 měsíců",
-        "6+months": "6+ měsíců",
-        "permanent": "Trvalá pozice"
-      }
-    },
-    "loginRequired": "Přihlaste se pro zobrazení detailu",
     "map": {
-      "geoUnsupported": "Zjištění polohy není na tomto zařízení k dispozici.",
+      "geoDenied": "Nepodařilo se zjistit vaši polohu. Zkontrolujte oprávnění v prohlížeči.",
       "locating": "Zjišťujeme polohu…",
       "nearMe": "Práce v mém okolí",
       "noJobs": "Těmto filtrům neodpovídá žádná práce.",
       "viewJob": "Zobrazit nabídku",
       "youAreHere": "Jste tady",
-      "geoDenied": "Nepodařilo se zjistit vaši polohu. Zkontrolujte oprávnění v prohlížeči."
+      "geoUnsupported": "Zjištění polohy není na tomto zařízení k dispozici."
     },
     "moreTags": "více",
     "my": {
@@ -1410,7 +967,6 @@
       "description": "Spravujte své nabídky práce a přihlášky",
       "empty": "Zatím nemáte žádné nabídky práce.",
       "emptyTitle": "Žádné nabídky práce",
-      "manage": "Spravovat nabídku",
       "menu": "Moje nabídky práce",
       "title": "Moje nabídky práce",
       "deleteConfirm": "Smazat nabídku práce",
@@ -1418,70 +974,24 @@
     },
     "noJobsDescription": "Zkuste upravit vyhledávání nebo filtry",
     "noJobsFound": "Nebyly nalezeny žádné práce",
-    "noMoreResults": "Žádné další nabídky práce",
-    "noMoreResultsDescription": "Dosáhli jste konce aktuálních nabídek práce. Vytvořte upozornění pro oznámení o nových příležitostech.",
     "noResults": {
-      "description": "Zkuste upravit filtry nebo se vraťte později",
       "title": "Nebyly nalezeny žádné pracovní nabídky",
       "remove": "Zrušit „{{label}}“"
     },
-    "notFound": "Pracovní nabídka nebyla nalezena",
-    "notFoundDescription": "Nabídka práce už nemusí existovat nebo mohla být odstraněna",
-    "pageDescription": "Objevte pracovní příležitosti perfektní pro backpackery a cestovatele po celém světě",
     "performance": {
       "info": "Informace o výkonu"
     },
     "postedBy": "Přidal",
-    "restriction": {
-      "message": "Pro zobrazení detailů práce se musíte přihlásit",
-      "title": "Přístup omezen"
-    },
-    "results": "Zobrazuji {{count}} pracovních nabídek",
-    "salary": "Mzda",
-    "salaryFrequency": {
-      "day": "Den",
-      "hour": "Hodina",
-      "month": "Měsíc",
-      "week": "Týden",
-      "year": "Rok"
-    },
     "search": {
-      "placeholder": "Hledat práce...",
       "label": "Hledat"
     },
     "searchPlaceholder": "Hledat práce, lokace nebo společnosti...",
-    "seo": {
-      "description": "Zobrazit detailní informace o této pracovní příležitosti",
-      "title": "Detaily práce"
-    },
-    "tags": {
-      "more": "více"
-    },
-    "title": "Pracovní nabídky",
-    "ui": {
-      "loadingSpinner": "Načítání",
-      "notifications": {
-        "ariaLabel": "Notifikace",
-        "list": "Seznam notifikací",
-        "markAllAsRead": "Označit vše jako přečtené",
-        "title": "Notifikace"
-      },
-      "removeTag": "Odstranit tag",
-      "tagsInput": {
-        "removeTag": "Odstranit tag"
-      }
-    },
-    "viewDetails": "Zobrazit detaily",
-    "viewJobDetails": "Zobrazit detail",
     "resultsTotal_one": "{{formattedCount}} nabídka práce",
     "resultsTotal_few": "{{formattedCount}} nabídky práce",
     "resultsTotal_many": "{{formattedCount}} nabídky práce",
+    "resultsTotal_other": "{{formattedCount}} nabídek práce",
     "viewList": "Seznam",
     "viewMap": "Mapa",
-    "resultsTotal_other": "{{formattedCount}} nabídek práce",
-    "similar": {
-      "title": "Podobné nabídky"
-    },
     "application": {
       "sent": "Vaše přihláška byla odeslána."
     },
@@ -1568,25 +1078,8 @@
     }
   },
   "languages": {
-    "chinese": "Čínština",
-    "currentLanguage": "Aktuální jazyk",
-    "czech": "Čeština",
-    "dutch": "Nizozemština",
-    "english": "English",
-    "french": "Francouzština",
-    "german": "Němčina",
-    "italian": "Italština",
-    "japanese": "Japonština",
-    "korean": "Korejština",
-    "polish": "Polština",
-    "portuguese": "Portugalština",
-    "russian": "Ruština",
-    "thai": "Thajština",
-    "turkish": "Turečtina",
-    "vietnamese": "Vietnamština",
-    "spanish": "Español",
     "dialogDescription": "Vyberte jazyk rozhraní.",
-    "partiallyTranslated": "Částečně přeloženo"
+    "machineTranslated": "Strojový překlad"
   },
   "listings": {
     "card": {
@@ -1665,10 +1158,10 @@
       "seller": "Prodávající",
       "sellerConfirmed": "Prodávající potvrdil předání",
       "status": {
-        "completed": "Dokončeno",
+        "cancelled": "Zrušeno",
         "pending": "Čeká na potvrzení",
         "processing": "Zpracovává se",
-        "cancelled": "Zrušeno"
+        "completed": "Dokončeno"
       },
       "youAreNowOwner": "Nyní jste vlastníkem této položky.",
       "youConfirmed": "Potvrdili jste předání",
@@ -1815,9 +1308,6 @@
     }
   },
   "marketplace": {
-    "browse": "Procházet",
-    "create": "Vytvořit",
-    "description": "Spojte se s cestovateli po celém světě a najděte práci, vozidla a spolucestující",
     "jobs": {
       "description": "Najděte pracovní příležitosti a práci v cestování po celém světě"
     },
@@ -1840,15 +1330,8 @@
     }
   },
   "messages": {
-    "aboutJob": "O pracovní nabídce",
-    "aboutListing": "O inzerátu",
     "ariaLabel": "Napište zprávu",
     "badge": "Vaše schránka",
-    "comingSoon": {
-      "description": "Systém zpráv je momentálně ve vývoji. Brzy budete moci posílat a přijímat zprávy s ostatními cestovateli.",
-      "title": "Brzy k dispozici"
-    },
-    "contactSeller": "Kontaktovat prodávajícího",
     "conversation": "Konverzace",
     "conversations": "Konverzace",
     "filters": {
@@ -1874,9 +1357,7 @@
     "seo": {
       "description": "Spravujte své zprávy a komunikaci",
       "title": "Zprávy"
-    },
-    "subtitle": "Zůstaňte v kontaktu s ostatními cestovateli",
-    "title": "Zprávy"
+    }
   },
   "nav": {
     "community": "Komunita",
@@ -1888,46 +1369,27 @@
     "vehiclesDesc": "Kup a prodej vozidla",
     "mobile": {
       "jobs": "Práce",
-      "marketplace": "Tržiště",
-      "travel": "Cesty",
-      "community": "Komunita",
-      "settings": "Nastavení",
       "saved": "Uložené",
       "guides": "Průvodce",
       "more": "Více"
     }
   },
   "navigation": {
-    "about": "O nás",
-    "authentication": "Přihlášení",
-    "bookmarks": "Záložky",
     "community": "Komunita",
-    "createJob": "Vytvořit práci",
     "feedback": "Zpětná vazba",
-    "groups": "Skupiny",
-    "guestPrompt": "Přihlas se a získej přístup ke všem funkcím",
-    "home": "Domů",
     "jobs": "Práce",
     "language": "Jazyk",
     "listings": "Tržiště",
-    "main": "Hlavní navigace",
-    "market": "Trh",
     "marketplace": "Tržiště",
     "menu": "Menu",
     "messages": "Zprávy",
     "myListings": "Moje inzeráty",
-    "myProfile": "Můj profil",
     "mySection": "Moje",
     "myTravelPlans": "Moje cestovatelské plány",
-    "myVehicles": "Moje vozidla",
-    "notifications": "Notifikace",
     "profile": "Profil",
     "settings": "Nastavení",
-    "travel": "Cestování",
-    "travel_stories": "Příběhy",
     "travelPlans": "Cestovní plány",
     "vehicles": "Vozidla",
-    "welcomeGuest": "Vítej v komunitě!",
     "favorites": "Oblíbené",
     "jobsShort": "Práce",
     "guides": "Průvodce",
@@ -1945,64 +1407,31 @@
     "viewProfile": "Zobrazit profil"
   },
   "performance": {
-    "monitor": {
-      "title": "Monitor výkonu"
-    },
-    "offline": {
-      "message": "Některé funkce nemusí být dostupné",
-      "title": "Jste offline"
-    },
-    "slowConnection": {
-      "message": "Načítání může trvat déle než obvykle",
-      "title": "Pomalé připojení"
-    },
-    "status": {
-      "good": "Dobrý",
-      "warning": "Varování",
-      "critical": "Kritický"
-    },
-    "suggestions": {
-      "title": "Návrhy na optimalizaci"
-    },
-    "update": {
-      "install": "Nainstalovat aktualizaci",
-      "message": "Nová verze je připravena k instalaci",
-      "refresh": "Obnovit stránku",
-      "title": "K dispozici je aktualizace"
-    },
     "metrics": {
       "lastUpdate": "Poslední aktualizace",
       "memory": "Paměť",
       "renderTime": "Doba vykreslení",
       "domNodes": "Uzly DOM"
+    },
+    "monitor": {
+      "title": "Monitor výkonu"
+    },
+    "status": {
+      "critical": "Kritický",
+      "warning": "Varování",
+      "good": "Dobrý"
+    },
+    "suggestions": {
+      "title": "Návrhy na optimalizaci"
     }
   },
   "privacy": {
     "contact": {
       "address": "Adresa",
-      "addressValue": "Povrly, Česká republika",
       "description": "Máte-li jakékoliv otázky ohledně této politiky ochrany osobních údajů nebo chcete uplatnit svá práva, neváhejte nás kontaktovat:",
       "email": "Email",
-      "emailValue": "privacy@backpackerportal.com",
       "phone": "Telefon",
-      "phoneValue": "+420 734 839 007",
       "title": "Kontakt pro otázky ohledně ochrany osobních údajů"
-    },
-    "cookies": {
-      "analytics": {
-        "description": "Pomáhají nám pochopit, jak používáte platformu",
-        "title": "Analytické cookies"
-      },
-      "description": "Používáme cookies a podobné technologie pro zlepšení vašeho uživatelského zážitku, analýzu používání našich služeb a personalizaci obsahu.",
-      "essential": {
-        "description": "Potřebné pro základní funkce platformy",
-        "title": "Nezbytné cookies"
-      },
-      "marketing": {
-        "description": "Používáme je pro personalizaci reklam",
-        "title": "Marketingové cookies"
-      },
-      "title": "Cookies a podobné technologie"
     },
     "data": {
       "communication": {
@@ -2054,15 +1483,12 @@
     },
     "hero": {
       "badge": "Ochrana soukromí",
-      "description": "Vaše soukromí je pro nás prioritou. Přečtěte si, jak shromažďujeme, používáme a chráníme vaše údaje.",
-      "lastUpdated": "Naposledy aktualizováno",
       "subtitle": "Jak chráníme vaše osobní údaje",
       "title": "Zásady ochrany soukromí"
     },
     "introduction": {
       "commitment": "BackpackerPortal (dále jen 'my', 'nás', 'naše') se zavazuje chránit vaše soukromí a osobní údaje. Tato politika ochrany osobních údajů vysvětluje, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy.",
       "description": "BackpackerPortal (dále jen 'my', 'nás', 'naše') se zavazuje chránit vaše soukromí a osobní údaje. Tato politika ochrany osobních údajů vysvětluje, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy.",
-      "gdpr": "Tato politika je v souladu s Nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a dalšími platnými právními předpisy o ochraně osobních údajů.",
       "title": "Úvod"
     },
     "principles": {
@@ -2119,53 +1545,6 @@
       },
       "title": "Vaše práva"
     },
-    "sections": {
-      "dataCollection": {
-        "personal": "Osobní údaje: jméno, email, telefon, datum narození",
-        "profile": "Profilové údaje: fotografie, životopis, dovednosti",
-        "technical": "Technické údaje: IP adresa, typ prohlížeče, cookies",
-        "title": "Jaké údaje shromažďujeme",
-        "usage": "Údaje o používání: přihlášení, aktivita, preference"
-      },
-      "dataRetention": {
-        "active": "Údaje uchováváme po dobu aktivního používání účtu",
-        "backup": "Zálohy mohou být uchovávány až 90 dnů",
-        "deletion": "Po smazání účtu údaje odstraníme do 30 dnů",
-        "legal": "Některé údaje můžeme uchovávat déle pro právní účely",
-        "title": "Uchovávání údajů"
-      },
-      "dataSecurity": {
-        "access": "Omezený přístup k údajům pouze pro oprávněné osoby",
-        "backup": "Zálohování a obnovení údajů",
-        "encryption": "Šifrování citlivých údajů",
-        "monitoring": "Pravidelné bezpečnostní audity a monitoring",
-        "title": "Zabezpečení údajů"
-      },
-      "dataSharing": {
-        "consent": "S vaším výslovným souhlasem",
-        "legal": "Když to vyžaduje zákon nebo nařízení soudu",
-        "partners": "S našimi partnery a poskytovateli služeb",
-        "title": "Sdílení údajů",
-        "users": "S ostatními uživateli platformy (podle vašich nastavení)"
-      },
-      "dataUsage": {
-        "communication": "Komunikace s vámi a poskytování podpory",
-        "improvement": "Vylepšování našich služeb a vývoj nových funkcí",
-        "legal": "Plnění právních povinností",
-        "security": "Zajištění bezpečnosti a prevence zneužití",
-        "service": "Poskytování našich služeb a funkcí",
-        "title": "Jak používáme vaše údaje"
-      },
-      "yourRights": {
-        "access": "Právo na přístup k vašim údajům",
-        "correction": "Právo na opravu nepřesných údajů",
-        "deletion": "Právo na smazání údajů",
-        "objection": "Právo vznést námitku proti zpracování",
-        "portability": "Právo na přenositelnost údajů",
-        "title": "Vaše práva",
-        "withdrawal": "Právo odvolat souhlas"
-      }
-    },
     "sharing": {
       "analytics": {
         "data": "Anonymizovaná údaje o používání",
@@ -2192,10 +1571,6 @@
         "safeguards": "Ochranná opatření"
       },
       "title": "Sdílení dat"
-    },
-    "updates": {
-      "description": "Tuto politiku můžeme čas od času aktualizovat. O významných změnách vás budeme informovat e-mailem nebo oznámením na platformě.",
-      "title": "Aktualizace této politiky"
     }
   },
   "profile": {
@@ -2250,6 +1625,7 @@
     "uploadProfilePicture": "Klikněte na ikonu pro nahrání profilového obrázku"
   },
   "settings": {
+    "badge": "Předvolby",
     "cookies": {
       "analytics": "Analytické cookies",
       "analyticsDesc": "Pomáhají nám web vylepšovat",
@@ -2262,7 +1638,6 @@
       "title": "Cookies a soukromí"
     },
     "description": "Spravujte své předvolby",
-    "loadError": "Nastavení se nepodařilo načíst. Použije se výchozí.",
     "notifications": {
       "email": "E-mailové notifikace",
       "emailDesc": "Dostávat novinky e-mailem",
@@ -2286,7 +1661,7 @@
     "saveError": "Nastavení se nepodařilo uložit. Zkuste to prosím znovu.",
     "saveSuccess": "Nastavení bylo úspěšně uloženo!",
     "title": "Nastavení",
-    "badge": "Předvolby"
+    "loadError": "Nastavení se nepodařilo načíst. Použije se výchozí."
   },
   "terms": {
     "contact": {
@@ -2301,7 +1676,6 @@
     },
     "hero": {
       "badge": "Podmínky použití",
-      "description": "Přečtěte si pozorně tyto podmínky před používáním naší platformy.",
       "lastUpdated": "Naposledy aktualizováno",
       "subtitle": "Pravidla a podmínky pro používání BackpackerPortal",
       "title": "Podmínky použití"
@@ -2330,11 +1704,11 @@
     "liability": {
       "description": "BackpackerPortal neodpovídá za škody vzniklé používáním našich služeb, zejména za:",
       "items": {
+        "dataLoss": "Ztrátu nebo poškození dat",
         "indirect": "Nepřímé nebo následné škody",
-        "technical": "Technické problémy nebo přerušení služby",
         "thirdParty": "Jednání třetích stran nebo partnerů",
         "userContent": "Obsah vytvořený jinými uživateli",
-        "dataLoss": "Ztrátu nebo poškození dat"
+        "technical": "Technické problémy nebo přerušení služby"
       },
       "title": "Omezení odpovědnosti"
     },
@@ -2356,7 +1730,6 @@
         "feedback": "Poskytování zpětné vazby",
         "jobs": "Hledání a nabízení práce",
         "title": "Povolené činnosti",
-        "vehicles": "Pronájem a prodej vozidel",
         "vehicleSales": "Nákup a prodej vozidel"
       },
       "disclaimer": {
@@ -2394,7 +1767,6 @@
       "termination": {
         "data": "Vaše data budou smazána do 30 dnů",
         "inactive": "Neaktivní účty mohou být deaktivovány",
-        "request": "Můžete požádat o smazání účtu",
         "title": "Ukončení účtu",
         "violation": "Můžeme ukončit účet při porušení podmínek",
         "requestByEmail": "O smazání účtu můžete požádat e-mailem na {{email}}"
@@ -2430,7 +1802,7 @@
       "title": "Název"
     },
     "create": {
-      "basicInfo": "Základní informace",
+      "add": "Přidat",
       "cancel": "Zrušit",
       "create": "Vytvořit plán",
       "creating": "Vytváření...",
@@ -2439,8 +1811,8 @@
       "duration": "Doba trvání",
       "endDate": "Datum konce",
       "errors": {
-        "invalidDates": "Datum začátku musí být před datem konce",
-        "failed": "Nepodařilo se vytvořit cestovní plán. Zkuste to prosím znovu."
+        "failed": "Nepodařilo se vytvořit cestovní plán. Zkuste to prosím znovu.",
+        "invalidDates": "Datum začátku musí být před datem konce"
       },
       "itinerary": "Itinerář",
       "notes": "Poznámky a podrobnosti",
@@ -2453,15 +1825,15 @@
       "tripTitle": "Název cesty",
       "visibility": "Viditelnost a sdílení",
       "visibilityLabel": "Kdo může tento plán vidět?",
-      "add": "Přidat",
+      "basicInfo": "Základní informace",
       "endBeforeStart": "Datum konce nesmí být před datem začátku.",
       "error": "Cestovní plán se nepodařilo vytvořit. Zkuste to prosím znovu."
     },
     "createNew": "Vytvořit plán",
     "days": "dní",
     "delete": {
-      "confirm": "Opravdu chcete tento cestovní plán smazat?",
-      "error": "Nepodařilo se smazat cestovní plán. Zkuste to prosím znovu."
+      "error": "Nepodařilo se smazat cestovní plán. Zkuste to prosím znovu.",
+      "confirm": "Opravdu chcete tento cestovní plán smazat?"
     },
     "description": "Plánujte své backpackerské dobrodružství a spojte se s dalšími cestovateli",
     "duration": "Doba trvání",
@@ -2473,11 +1845,11 @@
       "visibility": "Viditelnost"
     },
     "itinerary": {
-      "date": "Datum",
+      "location": "Místo",
       "note": "Poznámka (nepovinné)",
       "title": "Aktivita",
       "titlePlaceholder": "Název aktivity",
-      "location": "Místo"
+      "date": "Datum"
     },
     "my": {
       "badge": "Vaše cesty",
@@ -2498,8 +1870,8 @@
       "placeholder": "Hledat plány cest..."
     },
     "shared": {
-      "badge": "Sdílené",
-      "title": "Sdílené se mnou"
+      "title": "Sdílené se mnou",
+      "badge": "Sdílené"
     },
     "title": "Plánování cest",
     "visibility": {
@@ -2562,7 +1934,6 @@
     "myStories": "Mé příběhy",
     "myTravelStories": "Mé cestovatelské příběhy",
     "noStories": "Zatím žádné veřejné příběhy. Buďte první, kdo se podělí!",
-    "saving": "Ukládám...",
     "shareDescription": "Podělte se se světem o svá dobrodružství a zážitky",
     "shareStory": "Sdílet příběh",
     "shareYourStory": "Sdílejte svůj cestovatelský příběh",
@@ -2613,360 +1984,6 @@
     "myProfile": "Můj profil",
     "profile": "Uživatelský profil",
     "settings": "Nastavení"
-  },
-  "vehicles": {
-    "actions": {
-      "backToList": "Zpět na seznam vozidel",
-      "contact": "Kontaktovat majitele",
-      "create": "Přidat vozidlo"
-    },
-    "add": "Přidat vozidlo",
-    "badges": {
-      "public": "Veřejné"
-    },
-    "card": {
-      "condition": "Stav",
-      "equipment": "Vybavení",
-      "location": "Lokace",
-      "mileage": "Nájezd",
-      "moreEquipment": "{count} dalších položek",
-      "photos": "Fotografie",
-      "photosHelp": "Max 8 fotografií, budou automaticky komprimovány pro optimální výkon",
-      "price": "Cena",
-      "year": "Rok"
-    },
-    "condition": {
-      "excellent": "Výborný",
-      "fair": "Uspokojivý",
-      "good": "Dobrý",
-      "needsAttention": "Vyžaduje pozornost"
-    },
-    "confirmation": {
-      "cancel": "Zrušit převod",
-      "close": "Zavřít",
-      "confirm": {
-        "description": "Potvrďte, že chcete převést vozidlo kupujícímu.",
-        "receive": {
-          "description": "Potvrďte, že chcete převzít vozidlo od prodejce.",
-          "title": "Potvrdit převzetí"
-        },
-        "title": "Potvrdit převod"
-      },
-      "error": {
-        "cancelFailed": "Nepodařilo se zrušit převod vozidla.",
-        "confirmFailed": "Nepodařilo se potvrdit převod vozidla."
-      },
-      "labels": {
-        "buyer": "Kupující:",
-        "seller": "Prodejce:",
-        "you": "Vy"
-      },
-      "participants": "Účastníci",
-      "status": "Stav převodu",
-      "statusText": {
-        "bothConfirmed": "Oba účastníci potvrdili převod. Čeká se na dokončení.",
-        "buyerConfirmed": "Kupující potvrdil převod. Čeká se na potvrzení prodejce.",
-        "cancelled": "Převod byl zrušen",
-        "completed": "Převod byl dokončen",
-        "sellerConfirmed": "Prodejce potvrdil převod. Čeká se na potvrzení kupujícího.",
-        "waiting": "Čeká se na potvrzení obou stran."
-      },
-      "success": {
-        "cancelled": "Převod zrušen",
-        "cancelledMessage": "Převod vozidla byl úspěšně zrušen.",
-        "confirmed": "Převod potvrzen",
-        "confirmedBuyer": "Potvrdili jste převzetí vozidla. Čeká se na potvrzení prodejce.",
-        "confirmedSeller": "Potvrdili jste převod vozidla. Čeká se na potvrzení kupujícího."
-      },
-      "title": "Detail převodu vozidla"
-    },
-    "contact": {
-      "email": "Email",
-      "emailSubject": "Dotaz na vozidlo: {title}",
-      "owner": "Majitel",
-      "title": "Kontaktní informace"
-    },
-    "create": {
-      "title": "Přidat vozidlo"
-    },
-    "description": {
-      "title": "Popis vozidla"
-    },
-    "detail": {
-      "mileage": "Kilometry",
-      "notFound": "Vozidlo nebylo nalezeno",
-      "notFoundDesc": "Zkontrolujte URL nebo kontaktujte vlastníka."
-    },
-    "details": {
-      "condition": "Stav",
-      "location": "Lokace",
-      "make": "Značka",
-      "mileage": "Najeto",
-      "mileageNotSpecified": "Není specifikováno",
-      "model": "Model",
-      "year": "Rok"
-    },
-    "edit": {
-      "notFound": "Vozidlo nebylo nalezeno.",
-      "title": "Upravit vozidlo"
-    },
-    "equipment": {
-      "title": "Vybavení"
-    },
-    "error": {
-      "backToList": "Zpět na vozidla",
-      "loadFailed": "Nepodařilo se načíst detaily vozidla",
-      "notFound": "Vozidlo nenalezeno",
-      "title": "Chyba načítání vozidla"
-    },
-    "form": {
-      "condition": "Technický stav",
-      "description": "Popis",
-      "equipment": "Vybavení (potvrďte Enterem)",
-      "equipmentPlaceholder": "např. klimatizace, markýza, solární panel",
-      "inspectionsNotes": "Poznámky k prohlídkám / servisu",
-      "inspectionValidUntil": "STK platná do",
-      "location": "Lokace",
-      "make": "Značka",
-      "mileage": "Kilometry (km)",
-      "model": "Model",
-      "photos": "Fotky vozidla (max 5)",
-      "title": "Název",
-      "visibility": "Viditelnost",
-      "year": "Rok"
-    },
-    "inspections": {
-      "title": "Kontroly"
-    },
-    "listForSale": "Vystavit na prodej",
-    "listing": "Inzerát",
-    "listModal": {
-      "confirm": "Vystavit",
-      "currency": "Měna (ISO)",
-      "hint": "Vytvořením inzerátu zahájíte prodej. Převod vyžaduje potvrzení obou stran.",
-      "price": "Cena",
-      "title": "Vystavit vozidlo na prodej"
-    },
-    "market": {
-      "filters": {
-        "clearAll": "Vymazat vše",
-        "condition": "Stav",
-        "location": "Lokace",
-        "make": "Značka",
-        "model": "Model",
-        "price": "Cena",
-        "title": "Filtry",
-        "year": "Rok"
-      },
-      "listing": {
-        "contactOwner": "Kontaktovat majitele",
-        "loginRequired": "Přihlaste se pro zobrazení detailů",
-        "status": {
-          "active": "Aktivní",
-          "cancelled": "Zrušeno",
-          "pending": "Čeká",
-          "sold": "Prodáno"
-        },
-        "viewDetails": "Zobrazit detail"
-      },
-      "listingId": "Inzerát",
-      "noResults": {
-        "description": "Zkuste upravit filtry nebo se vraťte později",
-        "title": "Nebyla nalezena žádná vozidla"
-      },
-      "results": "Zobrazuji {{count}} vozidel",
-      "search": {
-        "placeholder": "Hledat vozidla..."
-      },
-      "sort": {
-        "mileageHigh": "Nájezd: Od nejvyššího",
-        "mileageLow": "Nájezd: Od nejnižšího",
-        "newest": "Nejnovější",
-        "oldest": "Nejstarší",
-        "priceHigh": "Cena: Od nejvyšší",
-        "priceLow": "Cena: Od nejnižší",
-        "title": "Řadit podle"
-      },
-      "subtitle": "Objevte perfektní vozidlo pro vaše cesty",
-      "title": "Market s vozidly"
-    },
-    "mileage": "Najeto",
-    "my": {
-      "empty": "Zatím nemáte žádná vozidla.",
-      "listForSale": "Vystavit na prodej",
-      "mileage": "Kilometry",
-      "public": "Veřejné",
-      "publish": "Zveřejnit",
-      "takeOffSale": "Stáhnout z prodeje",
-      "title": "Moje vozidla"
-    },
-    "myVehicles": {
-      "empty": "Zatím nemáte žádná vozidla.",
-      "refreshError": "Chyba při obnovování dat:",
-      "title": "Moje vozidla"
-    },
-    "photos": {
-      "photo": "Fotografie",
-      "photosHelp": "Max 8 fotek, budou automaticky zkomprimovány pro optimální výkon",
-      "title": "Fotografie vozidla"
-    },
-    "public": "Veřejné",
-    "publish": "Zveřejnit",
-    "restriction": {
-      "message": "Pro zobrazení detailů vozidla se musíte přihlásit",
-      "title": "Přístup omezen"
-    },
-    "seo": {
-      "description": "Zobrazit detailní informace o tomto vozidle",
-      "title": "Detaily vozidla"
-    },
-    "takeOffSale": "Odstranit z prodeje",
-    "tooltips": {
-      "listForSale": "Vytvoří prodejní inzerát s cenou a zahájí prodejní proces.",
-      "publish": "Zpřístupní vozidlo ostatním. Nejde o prodejní inzerát."
-    },
-    "transfer": {
-      "button": "Převést vozidlo",
-      "initiate": {
-        "buyerEmail": "Email kupujícího",
-        "buyerEmailPlaceholder": "Zadejte email kupujícího",
-        "cancel": "Zrušit",
-        "description": "Zadejte email kupujícího pro převod vozidla \"{vehicleTitle}\".",
-        "descriptionNote": "Kupující bude notifikován a bude muset potvrdit převzetí.",
-        "errorMessage": "Nepodařilo se iniciovat převod vozidla.",
-        "errorTitle": "Chyba",
-        "initiate": "Iniciovat převod",
-        "initiating": "Iniciuje se...",
-        "successMessage": "Kupující byl notifikován o převodu vozidla.",
-        "successTitle": "Převod iniciován",
-        "title": "Iniciovat převod vozidla"
-      }
-    },
-    "transfers": {
-      "created": "Vytvořeno:",
-      "loading": "Načítání...",
-      "noTransfers": "Nemáte žádné aktivní převody vozidel.",
-      "page": {
-        "description": "Spravujte své převody vozidel - iniciujte nové převody, potvrzujte převzetí a sledujte stav všech transakcí.",
-        "keywords": [
-          "převody vozidel",
-          "prodej vozidel",
-          "nákup vozidel",
-          "transakce"
-        ],
-        "title": "Převody vozidel"
-      },
-      "status": {
-        "cancelled": "Zrušeno",
-        "completed": "Dokončeno",
-        "pending": "Čeká na potvrzení",
-        "unknown": "Neznámý stav"
-      },
-      "title": "Moje převody vozidel",
-      "unknown": "Neznámé",
-      "viewDetails": "Zobrazit detail"
-    },
-    "transferVehicle": {
-      "button": "Převést vozidlo",
-      "initiate": {
-        "buyerEmail": "E-mail kupujícího",
-        "buyerEmailPlaceholder": "Zadejte e-mail kupujícího",
-        "cancel": "Zrušit",
-        "description": "Zadejte e-mail kupujícího pro převod vlastnictví vozidla \"{vehicleTitle}\".",
-        "descriptionNote": "Kupující bude informován a bude muset potvrdit převod.",
-        "errorMessage": "Nepodařilo se zahájit převod vozidla.",
-        "errorTitle": "Chyba",
-        "initiate": "Zahájit převod",
-        "initiating": "Zahajuji...",
-        "successMessage": "Kupující byl informován o převodu vozidla.",
-        "successTitle": "Převod zahájen",
-        "title": "Zahájit převod vozidla"
-      }
-    },
-    "travel": {
-      "actions": {
-        "create": "Vytvořit plán",
-        "delete": "Smazat plán",
-        "edit": "Upravit plán"
-      },
-      "create": {
-        "add": "Přidat",
-        "basicInfo": "Základní informace",
-        "cancel": "Zrušit",
-        "create": "Vytvořit plán",
-        "creating": "Vytvářím...",
-        "destinationPlaceholder": "Přidat destinaci...",
-        "destinations": "Destinace",
-        "duration": "Doba trvání",
-        "endDate": "Datum konce",
-        "errors": {
-          "failed": "Nepodařilo se vytvořit cestovní plán. Zkuste to znovu.",
-          "invalidDates": "Datum začátku musí být před datem konce"
-        },
-        "notes": "Poznámky a detaily",
-        "notesLabel": "Další poznámky",
-        "notesPlaceholder": "Popište svou cestu, speciální požadavky nebo jiné detaily...",
-        "participantPlaceholder": "Přidat email účastníka...",
-        "participants": "Účastníci",
-        "startDate": "Datum začátku",
-        "title": "Vytvořit nový cestovní plán",
-        "titlePlaceholder": "např. Backpacking Evropa 2024",
-        "tripTitle": "Název cesty",
-        "visibility": "Viditelnost a sdílení",
-        "visibilityLabel": "Kdo může vidět tento plán?"
-      },
-      "createNew": "Vytvořit plán",
-      "delete": {
-        "confirm": "Opravdu chcete smazat tento cestovní plán?",
-        "error": "Nepodařilo se smazat cestovní plán. Zkuste to znovu."
-      },
-      "description": "Plánujte své backpackingová dobrodružství a spojte se s ostatními cestovateli",
-      "duration": "Doba trvání",
-      "filters": {
-        "all": "Vše",
-        "clearAll": "Vymazat vše",
-        "destinations": "Destinace",
-        "endDate": "Datum konce",
-        "startDate": "Datum začátku",
-        "title": "Filtry",
-        "visibility": "Viditelnost"
-      },
-      "my": {
-        "createFirst": "Vytvořte svůj první cestovní plán",
-        "empty": "Zatím nemáte žádné cestovní plány.",
-        "title": "Moje cestovní plány"
-      },
-      "noResults": {
-        "description": "Zkuste upravit filtry nebo vytvořte svůj první cestovní plán",
-        "title": "Žádné cestovní plány nenalezeny"
-      },
-      "page": {
-        "description": "Naplánujte své další dobrodružství a sdílejte ho s ostatními cestovateli",
-        "title": "Vytvořit nový cestovní plán"
-      },
-      "participants": "účastníci",
-      "private": "Soukromé",
-      "public": "Veřejné",
-      "results": "Zobrazuji {{count}} cestovních plánů",
-      "search": {
-        "placeholder": "Hledat cestovní plány..."
-      },
-      "shared": {
-        "badge": "Sdíleno",
-        "title": "Sdíleno se mnou"
-      },
-      "title": "Cestovní plánování",
-      "visibility": {
-        "private": "Soukromé",
-        "privateDesc": "Pouze vy a pozvaní účastníci můžete vidět tento plán",
-        "public": "Veřejné",
-        "publicDesc": "Kdokoli může objevit a zobrazit tento plán"
-      }
-    },
-    "vehicleActions": {
-      "backToList": "Zpět na vozidla",
-      "contact": "Kontaktovat majitele"
-    }
   },
   "commandPalette": {
     "navigate": "Přejít",
@@ -3021,7 +2038,6 @@
     "placeholder": "ty@email.cz",
     "action": "Odebírat",
     "loading": "…",
-    "success": "Hotovo! Zkontroluj schránku. 🎉",
     "already": "Už jsi přihlášen k odběru.",
     "error": "Zadej platný e-mail a zkus to znovu.",
     "subscribedWeekly": "Odběr je aktivní. Upozornění na práci posíláme jednou týdně."
@@ -3059,17 +2075,5 @@
   },
   "reactions": {
     "loginToReact": "Přihlaste se pro reakci"
-  },
-  "file-validation": {
-    "fileTooLarge": "Soubor je příliš velký ({{size}}). Maximální velikost je {{maxSize}}.",
-    "fileSizeApproachingMax": "Soubor je velký ({{size}}) a blíží se limitu.",
-    "invalidFileType": "Typ souboru {{type}} není povolený. Povolené typy: {{allowedTypes}}.",
-    "invalidFileExtension": "Přípona {{extension}} není povolená. Povolené přípony: {{allowedExtensions}}.",
-    "fileCorrupted": "Soubor je prázdný nebo poškozený.",
-    "uncommonFileType": "Neobvyklý typ souboru: {{type}}.",
-    "oldFile": "Tento soubor je poměrně starý. Ověřte, že je to ten správný.",
-    "imageCompressionRecommended": "Obrázek je velký. Po zmenšení se nahraje rychleji.",
-    "tooManyFiles": "Příliš mnoho souborů ({{selectedFiles}}). Nahrát lze nejvýše {{maxFiles}}.",
-    "duplicateFile": "Soubor {{name}} je už vybraný."
   }
 }

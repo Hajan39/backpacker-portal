@@ -1,84 +1,1249 @@
 {
+  "about": {
+    "features": {
+      "community": {
+        "description": "다른 여행자들과 교류하고 경험을 나눠 보세요.",
+        "title": "여행자 커뮤니티"
+      },
+      "jobs": {
+        "description": "여행하면서 돈도 벌 수 있는 해외 일자리를 찾아보세요.",
+        "title": "전 세계 일자리"
+      },
+      "safety": {
+        "title": "안전과 신뢰",
+        "sourcesDescription": "일자리는 공개 채용 피드와 회원 게시글에서 모은 것으로, 개별 검증을 거치지 않아요."
+      },
+      "vehicles": {
+        "title": "여행자를 위한 차량",
+        "buySellDescription": "모험에 필요한 차량을 사고팔아 보세요."
+      }
+    },
+    "hero": {
+      "description": "삶을 바꾸고 새로운 세상을 여는 기회와 여행자를 이어 드려요.",
+      "subtitle": "일자리, 차량, 전 세계 여행자 커뮤니티로 가는 관문",
+      "title": "BackpackerPortal"
+    },
+    "mission": {
+      "description": "모든 여행자가 세계 어디서든 일자리, 이동 수단, 커뮤니티를 찾을 수 있도록 돕고 싶어요. 여행은 누구에게나 가깝고 안전하며 풍요로운 것이어야 한다고 믿어요.",
+      "title": "우리의 미션"
+    },
+    "story": {
+      "description": "BackpackerPortal은 여행을 더 가깝고 쉽게 만들고 싶다는 바람에서 시작됐어요. 우리도 여행자 시절에 일자리와 이동 수단을 구하고 현지 커뮤니티와 어울리는 데 어려움을 겪었어요.",
+      "title": "우리의 이야기",
+      "vision": "지금 우리는 이런 문제를 해결하고, 모든 여행자가 모험과 발견의 꿈을 이룰 수 있는 플랫폼을 만들고 있어요."
+    },
+    "values": {
+      "innovation": {
+        "description": "사용자의 필요에 맞춰 플랫폼을 꾸준히 개선해요.",
+        "title": "혁신"
+      },
+      "passion": {
+        "description": "모험과 새로운 경험을 바라는 마음을 잘 알아요.",
+        "title": "여행에 대한 열정"
+      },
+      "quality": {
+        "title": "서비스 품질",
+        "sourcesDescription": "게시물은 공개 채용 피드와 회원들이 올린 것이에요. 하나하나 검증하지는 않으니 결정하기 전에 내용을 꼭 확인하세요."
+      },
+      "title": "우리의 가치",
+      "transparency": {
+        "description": "모든 정보를 명확하고 이해하기 쉽게 제공해요.",
+        "title": "투명성"
+      }
+    }
+  },
+  "applications": {
+    "my": {
+      "badge": "내 지원"
+    },
+    "myApplications": {
+      "description": "모든 지원 현황을 한곳에서 확인하세요",
+      "empty": "아직 지원한 일자리가 없어요. 채용 공고를 둘러보며 시작해 보세요!",
+      "error": "지원 내역을 불러오지 못했어요. 다시 시도해 주세요.",
+      "loginRequired": "지원 내역을 보려면 로그인해야 해요",
+      "title": "내 지원 내역"
+    }
+  },
   "auth": {
+    "alreadyHaveAccount": "이미 계정이 있나요?",
+    "backToLogin": "로그인으로 돌아가기",
+    "callback": {
+      "completing": "로그인을 완료하는 중...",
+      "error": "인증에 실패했어요",
+      "redirecting": "{{seconds}}초 후 홈페이지로 이동해요..."
+    },
+    "confirmPassword": "비밀번호 확인",
+    "confirmPasswordPlaceholder": "비밀번호를 다시 입력하세요",
     "email": "이메일",
+    "emailPlaceholder": "이메일을 입력하세요",
+    "errors": {
+      "createAccountFailed": "계정을 만들지 못했어요",
+      "googleSignInFailed": "Google로 로그인하지 못했어요",
+      "signInFailed": "로그인하지 못했어요",
+      "invalidCredentials": "이메일 또는 비밀번호가 올바르지 않아요.",
+      "emailNotConfirmed": "로그인하기 전에 이메일 주소를 인증해 주세요.",
+      "userAlreadyRegistered": "이 이메일로 가입한 계정이 이미 있어요.",
+      "rateLimit": "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
+      "weakPassword": "비밀번호가 너무 약해요. 8자 이상 입력하세요."
+    },
+    "forgotPassword": "비밀번호를 잊었나요?",
+    "forgotPasswordDescription": "이메일 주소를 입력하면 비밀번호 재설정 링크를 보내 드려요.",
     "login": "로그인",
+    "newPassword": "새 비밀번호",
+    "noAccount": "계정이 없나요?",
+    "orContinueWith": "또는 다음으로 계속하기",
     "password": "비밀번호",
+    "passwordPlaceholder": "비밀번호를 입력하세요",
+    "passwordResetError": "비밀번호 재설정 이메일을 보내지 못했어요. 다시 시도해 주세요.",
+    "passwordResetSuccess": "비밀번호가 변경됐어요",
+    "passwordResetSuccessDescription": "비밀번호가 변경됐어요. 이동하는 중...",
+    "passwordsDoNotMatch": "비밀번호가 일치하지 않아요",
+    "refreshStatus": "상태 새로고침",
     "register": "회원가입",
+    "registrationInfo": "가입은 무료이며 몇 분이면 끝나요",
+    "remainingAttempts": "남은 시도 횟수: {{count}}",
+    "required": "인증이 필요해요",
+    "resendVerificationEmail": "이메일 다시 보내기",
+    "sendResetEmail": "재설정 이메일 보내기",
+    "setNewPassword": "새 비밀번호 설정",
+    "setNewPasswordDescription": "아래에 새 비밀번호를 입력하세요.",
     "signIn": "로그인",
+    "signInDescription": "로그인하고 회원 전용 기능을 이용하세요",
     "signInWithGoogle": "Google로 계속하기",
     "signOut": "로그아웃",
-    "signUp": "회원가입"
+    "signUp": "회원가입",
+    "signUpDescription": "계정을 만들고 배낭여행을 시작해 보세요",
+    "tooManyAttempts": "로그인 시도가 너무 많아요. 나중에 다시 시도해 주세요.",
+    "tryAgainIn": "{{time}} 후에 다시 시도하세요",
+    "updatePassword": "비밀번호 변경",
+    "verificationEmailError": "인증 이메일을 보내지 못했어요. 다시 시도해 주세요.",
+    "verificationEmailSent": "인증 이메일을 보냈어요!",
+    "verifyEmailDescription": "이메일을 확인하고 인증 링크를 클릭해 계정 설정을 완료하세요.",
+    "verifyingResetLink": "재설정 링크를 확인하는 중...",
+    "verifyEmailTitle": "이메일 인증",
+    "signInToContinue": "계속하려면 로그인하세요",
+    "passwordMinLength": "비밀번호는 8자 이상이어야 해요",
+    "checkYourEmail": "이메일을 확인하세요",
+    "passwordResetNeutral": "이 주소로 가입한 계정이 있다면 재설정 링크를 보냈어요.",
+    "close": "닫기",
+    "resetLinkInvalidTitle": "만료되었거나 잘못된 링크",
+    "resetLinkInvalidDescription": "이 비밀번호 재설정 링크는 더 이상 사용할 수 없어요. 새 링크를 요청하세요.",
+    "requestNewLink": "새 링크 요청",
+    "resetPasswordTitle": "비밀번호 재설정",
+    "togglePasswordVisibility": "비밀번호 표시"
   },
   "brand": {
     "name": "Backpacker Portal"
   },
   "common": {
+    "accepting": "수락하는 중...",
     "add": "추가",
+    "adding": "추가하는 중...",
+    "all": "전체",
+    "apply": "적용",
+    "authRequired": "인증 필요",
     "back": "뒤로",
+    "backOnline": "다시 온라인 상태예요",
+    "browse": "둘러보기",
     "cancel": "취소",
+    "cancelling": "취소하는 중...",
+    "clearFilters": "필터 초기화",
+    "confirm": "확인",
+    "confirming": "확인하는 중...",
+    "create": "만들기",
     "delete": "삭제",
     "edit": "편집",
     "error": "오류",
-    "language": "언어",
+    "filters": {
+      "clearAll": "모두 지우기",
+      "removeFilter": "{{label}} 필터 제거",
+      "title": "필터"
+    },
+    "hide": "숨기기",
     "loading": "로딩 중...",
+    "loginRequired": "내 등록 상품을 보려면 로그인하세요",
+    "noItemsFound": "항목이 없어요",
+    "noListingsFound": "등록 상품이 없어요",
+    "noResults": "항목이 없어요",
+    "notifications": {
+      "loadError": "알림을 불러오지 못했어요.",
+      "markAsReadError": "알림을 읽음으로 표시하지 못했어요.",
+      "noNotifications": "알림 없음",
+      "title": "알림"
+    },
     "offline": "인터넷 연결 없음",
+    "ok": "확인",
+    "optional": "선택",
+    "otherParty": "상대방",
+    "rejecting": "거절하는 중...",
+    "results": "{{count}}개 항목 표시 중",
+    "sending": "보내는 중...",
+    "submitting": "제출하는 중...",
     "remove": "제거",
     "retry": "다시 시도",
     "save": "저장",
     "saveChanges": "변경사항 저장",
     "saving": "저장 중...",
     "search": {
-      "placeholder": "검색..."
+      "placeholder": "검색...",
+      "label": "검색"
     },
-    "success": "성공"
+    "success": "성공",
+    "you": "나",
+    "tryAgain": "다시 시도해 주세요"
   },
   "community": {
-    "title": "커뮤니티"
+    "description": "다른 배낭여행자들과 교류하세요",
+    "endOfList": "커뮤니티의 모든 여행자를 확인했어요",
+    "filters": {
+      "languages": "언어",
+      "location": "위치"
+    },
+    "noResults": {
+      "description": "필터나 검색어를 바꿔 보세요",
+      "title": "여행자를 찾을 수 없어요"
+    },
+    "restriction": {
+      "message": "커뮤니티를 이용하려면 로그인해야 해요",
+      "title": "접근 제한"
+    },
+    "results": "여행자 {{count}}명 표시 중",
+    "search": {
+      "placeholder": "여행자 검색..."
+    },
+    "seo": {
+      "description": "전 세계 배낭여행자, 여행자들과 교류하세요"
+    },
+    "title": "커뮤니티",
+    "error": {
+      "loadFailed": "커뮤니티를 불러오지 못했어요. 다시 시도해 주세요."
+    }
+  },
+  "contact": {
+    "departments": {
+      "business": {
+        "description": "파트너 프로그램 및 협업",
+        "title": "비즈니스 제휴"
+      },
+      "feedback": {
+        "description": "개선을 위한 의견과 제안",
+        "title": "피드백 및 제안"
+      },
+      "support": {
+        "description": "플랫폼 이용 도움",
+        "title": "사용자 지원"
+      },
+      "title": "담당 부서"
+    },
+    "form": {
+      "email": "이메일",
+      "emailPlaceholder": "your@email.com",
+      "message": "메시지",
+      "messagePlaceholder": "메시지를 작성해 주세요...",
+      "name": "이름",
+      "namePlaceholder": "이름",
+      "send": "메시지 보내기",
+      "subject": "제목",
+      "subjectPlaceholder": "어떤 내용을 문의하시나요?",
+      "successMessage": "문의해 주셔서 감사해요! 24~48시간 안에 답변드릴게요.",
+      "title": "문의하기"
+    },
+    "hero": {
+      "badge": "문의",
+      "subtitle": "궁금한 점이 있나요? 기꺼이 도와 드릴게요!",
+      "title": "연락해 주세요"
+    },
+    "info": {
+      "address": {
+        "description": "본사",
+        "title": "주소"
+      },
+      "email": {
+        "description": "언제든지 메일을 보내 주세요",
+        "title": "이메일"
+      },
+      "hours": {
+        "description": "CET/CEST",
+        "title": "운영 시간"
+      },
+      "phone": {
+        "description": "월~금 9:00~17:00",
+        "title": "전화"
+      },
+      "title": "연락처 정보"
+    }
+  },
+  "cookies": {
+    "contact": {
+      "button": "고객지원 문의",
+      "description": "쿠키에 관해 궁금한 점이 있거나 설정을 바꾸고 싶다면 언제든지 문의해 주세요.",
+      "title": "쿠키에 대해 궁금한 점이 있나요?"
+    },
+    "hero": {
+      "badge": "쿠키",
+      "lastUpdated": "최종 업데이트",
+      "subtitle": "BackpackerPortal의 쿠키 사용 방식",
+      "title": "쿠키 사용"
+    },
+    "introduction": {
+      "description": "쿠키는 웹사이트를 방문할 때 브라우저에 저장되는 작은 텍스트 파일이에요. 더 나은 사용 경험을 제공하고 서비스를 개선하는 데 도움이 돼요.",
+      "importance": "쿠키는 BackpackerPortal이 제대로 작동하는 데 중요하며, 필요에 맞는 콘텐츠를 제공하는 데 도움이 돼요.",
+      "title": "쿠키란 무엇인가요?"
+    },
+    "management": {
+      "browser": {
+        "description": "브라우저 설정에서 쿠키 끄기",
+        "title": "브라우저 설정"
+      },
+      "button": "쿠키 관리",
+      "description": "사용되는 쿠키는 직접 관리할 수 있어요. 언제든지 설정을 바꾸거나 끌 수 있어요.",
+      "platform": {
+        "description": "BackpackerPortal에서 바로 쿠키 관리하기",
+        "title": "플랫폼 설정"
+      },
+      "title": "쿠키 관리"
+    },
+    "thirdParty": {
+      "description": "웹사이트의 일부 쿠키는 Google Analytics, Facebook Pixel 등 제3자 서비스가 설정해요.",
+      "important": "중요 안내",
+      "title": "제3자 쿠키",
+      "warning": "이러한 서비스에는 자체 개인정보 처리방침과 쿠키 정책이 있어요. 읽어 보시길 권해요."
+    },
+    "types": {
+      "analytics": {
+        "description": "방문자가 웹사이트를 어떻게 이용하는지 파악해 개선하는 데 도움이 돼요.",
+        "duration": "2년",
+        "examples": {
+          "behavior": "사용자 행동",
+          "pages": "많이 방문한 페이지",
+          "visits": "방문 횟수"
+        },
+        "title": "분석 쿠키"
+      },
+      "duration": "보관 기간",
+      "essential": {
+        "description": "웹사이트의 기본 기능에 꼭 필요한 쿠키로, 끌 수 없어요.",
+        "duration": "브라우저를 닫을 때까지",
+        "examples": {
+          "preferences": "기본 환경설정",
+          "security": "보안 쿠키",
+          "session": "로그인용 세션 쿠키"
+        },
+        "required": "필수",
+        "title": "필수 쿠키"
+      },
+      "examples": "예:",
+      "marketing": {
+        "description": "광고를 맞춤 설정하고 효과를 측정하는 데 사용해요.",
+        "duration": "1년",
+        "examples": {
+          "ads": "맞춤 광고",
+          "social": "소셜 네트워크",
+          "tracking": "전환 추적"
+        },
+        "title": "마케팅 쿠키"
+      },
+      "required": "필수",
+      "title": "사용하는 쿠키 종류"
+    }
   },
   "error": {
+    "404Message": "이 길은 없는 것 같아요. 걱정 마세요, 멋진 모험에는 늘 우회로가 있으니까요! 다시 제 길로 안내해 드릴게요.",
+    "404Title": "앗! 길을 벗어났어요",
+    "boundary": {
+      "detailsTitle": "오류 세부 정보(개발용)",
+      "errorLabel": "오류",
+      "message": "죄송해요, 예상치 못한 문제가 생겼어요. 페이지를 새로고침해 보세요.",
+      "refreshButton": "페이지 새로고침",
+      "stackLabel": "컴포넌트 스택",
+      "title": "앗! 문제가 발생했어요",
+      "tryAgainButton": "다시 시도"
+    },
+    "contactSupport": "고객지원 문의",
     "goBack": "뒤로",
     "goHome": "홈으로",
-    "pageNotFound": "페이지를 찾을 수 없습니다"
+    "needHelp": "도움이 필요한가요?",
+    "pageNotFound": "페이지를 찾을 수 없습니다",
+    "popularPages": "여행 계속하기",
+    "somethingWentWrong": "문제가 발생했어요"
+  },
+  "faq": {
+    "categories": {
+      "future": "향후 계획",
+      "general": "일반",
+      "technical": "기술"
+    },
+    "features": {
+      "advancedSearch": "고급 검색",
+      "advancedSearchDesc": "전체 텍스트 검색과 위치, 가격, 이용 가능 여부 등의 조건 필터.",
+      "aiRecommendations": "AI 추천",
+      "aiRecommendationsDesc": "사용자의 취향과 행동을 바탕으로 일자리, 차량, 여행자를 똑똑하게 추천해요.",
+      "darkMode": "다크 모드",
+      "darkModeDesc": "밤에 읽기 편하고 모바일 기기의 배터리도 아껴 주는 다크 모드.",
+      "estimatedVersion": "버전",
+      "mobileApps": "모바일 앱",
+      "mobileAppsDesc": "푸시 알림과 더 나은 사용성을 갖춘 iOS, Android 네이티브 앱.",
+      "multiLanguage": "다국어 지원",
+      "multiLanguageDesc": "스페인어, 독일어, 프랑스어 등 유럽 언어 지원.",
+      "offlineSupport": "오프라인 지원",
+      "offlineSupportDesc": "Service Worker로 기본 기능을 오프라인에서도 사용하고, 연결이 복구되면 데이터를 동기화해요.",
+      "pwaFeatures": "PWA 기능",
+      "pwaFeaturesDesc": "홈 화면 설치, 오프라인 모드, 푸시 알림을 지원하는 프로그레시브 웹 앱.",
+      "vehicleRental": "차량 렌털",
+      "vehicleRentalDesc": "현재 마켓을 확장해 보험과 평점 시스템을 갖춘 단기·장기 차량 렌털을 제공해요."
+    },
+    "future": {
+      "languages": "어떤 언어를 지원하나요?",
+      "languagesAnswer": "이 사이트는 16개 언어로 제공돼요. 영어와 체코어는 직접 작성하고, 나머지 언어는 기계 번역이에요. 어색한 표현이 있으면 알려 주세요.",
+      "mobileApp": "모바일 앱이 나오나요?",
+      "mobileAppAnswer": "네! 푸시 알림, 오프라인 모드, 모바일에 더 편한 사용성을 갖춘 iOS, Android 네이티브 앱을 계획하고 있어요.",
+      "whatsNext": "어떤 기능을 준비하고 있나요?",
+      "whatsNextAnswer": "차량 렌털, 오프라인 지원, 다크 모드, PWA 기능, 고급 검색, AI 추천 등 다양한 기능을 계획하고 있어요. 개발 로드맵을 지켜봐 주세요!"
+    },
+    "futureFeatures": {
+      "subtitle": "Backpacker Portal의 다음 버전을 위해 준비 중인 기능",
+      "title": "예정된 기능"
+    },
+    "general": {
+      "howToUse": "플랫폼은 어떻게 이용하나요?",
+      "howToUseAnswer": "가입하고 프로필을 만든 다음 채용 공고와 차량을 둘러보거나 커뮤니티에 참여해 보세요. 모든 기능이 직관적이고 사용하기 쉬워요.",
+      "safety": "플랫폼은 안전한가요?",
+      "whatIs": "Backpacker Portal이 뭔가요?",
+      "whatIsAnswer": "Backpacker Portal은 일자리를 찾고, 차량을 사고팔고, 커뮤니티를 만드는 사람들을 이어 주는 여행자용 플랫폼이에요. 배낭여행자에게 안전하고 유용한 공간을 만드는 것이 목표예요.",
+      "securityAnswer": "로그인은 Supabase Auth가 처리하고, 데이터는 암호화된 연결로 전송되며, 쿠키 동의는 직접 관리할 수 있어요."
+    },
+    "changelog": {
+      "breaking": "호환되지 않는 변경",
+      "bugfix": "버그 수정",
+      "feature": "새 기능",
+      "improvement": "개선"
+    },
+    "page": {
+      "subtitle": "자주 묻는 질문에 대한 답변과 Backpacker Portal의 예정 기능 안내",
+      "heading": "자주 묻는 질문"
+    },
+    "priority": {
+      "high": "높음",
+      "low": "낮음",
+      "medium": "보통"
+    },
+    "status": {
+      "completed": "완료",
+      "in-progress": "진행 중",
+      "planned": "예정"
+    },
+    "technical": {
+      "performance": "성능은 어떻게 최적화하나요?",
+      "performanceAnswer": "지연 로딩, 코드 분할, 가상 스크롤, 이미지 최적화, 캐싱 등 최신 기법으로 속도를 최대한 높여요.",
+      "techStack": "어떤 기술을 사용하나요?",
+      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS, Vite를 사용해요."
+    },
+    "viewChangelog": "변경 내역 보기"
+  },
+  "feedback": {
+    "anonymous": "익명",
+    "authRequired": "피드백을 보내려면 로그인하세요",
+    "categories": {
+      "accessibility": "접근성",
+      "documentation": "문서",
+      "functionality": "기능",
+      "internationalization": "국제화",
+      "mobile": "모바일",
+      "other": "기타",
+      "performance": "성능",
+      "security": "보안"
+    },
+    "category": "카테고리",
+    "communityDescription": "BackpackerPortal의 미래를 함께 만들어 주세요",
+    "communityFeedback": "커뮤니티 피드백",
+    "description": "설명",
+    "descriptionPlaceholder": "피드백 내용을 자세히 적어 주세요. 버그 신고라면 재현 방법도 함께 적어 주세요",
+    "details": "피드백 세부 정보",
+    "loadError": "피드백을 불러오지 못했어요",
+    "noFeedback": "피드백이 없어요",
+    "noFeedbackDescription": "검색어나 필터를 바꿔 보세요",
+    "pageDescription": "아이디어를 나누고, 버그를 신고하고, 질문하면서 BackpackerPortal 개선을 도와주세요. 여러분의 피드백이 개발 우선순위를 정해요.",
+    "pageTitle": "커뮤니티 피드백",
+    "priorities": {
+      "critical": "긴급",
+      "high": "높음",
+      "low": "낮음",
+      "medium": "보통"
+    },
+    "priority": "우선순위",
+    "restriction": {
+      "title": "피드백은 가입한 사용자만 보낼 수 있어요",
+      "message": "피드백을 보내고 커뮤니티에서 소통하려면 로그인하거나 가입해야 해요."
+    },
+    "searchError": "검색에 실패했어요",
+    "searchPlaceholder": "피드백 검색...",
+    "status": {
+      "submitted": "제출됨",
+      "under_review": "검토 중",
+      "in_progress": "진행 중",
+      "completed": "완료",
+      "rejected": "거절됨",
+      "planned": "예정",
+      "testing": "테스트 중",
+      "duplicate": "중복"
+    },
+    "submit": "피드백 보내기",
+    "submitDescription": "아이디어를 나누고, 버그를 신고하고, 질문하면서 BackpackerPortal 개선을 도와주세요.",
+    "submitError": "피드백을 보내지 못했어요",
+    "submitNew": "피드백 보내기",
+    "submittedBy": "작성자",
+    "submitting": "제출하는 중...",
+    "submitTitle": "피드백 보내기",
+    "successMessage": "BackpackerPortal 개선을 도와주셔서 감사해요!",
+    "successTitle": "피드백을 보냈어요!",
+    "tags": "태그",
+    "tagsHelp": "피드백을 더 잘 분류할 수 있도록 관련 태그를 추가하세요",
+    "tagsPlaceholder": "태그 추가...",
+    "title": "제목",
+    "titlePlaceholder": "피드백을 간단히 요약해 주세요",
+    "type": "피드백 유형",
+    "types": {
+      "bug": "버그 신고",
+      "feature": "기능 요청",
+      "improvement": "개선",
+      "other": "기타",
+      "question": "질문"
+    },
+    "voteAuthRequired": "투표하려면 로그인하세요",
+    "voteError": "투표하지 못했어요",
+    "voteSuccess": "투표가 반영됐어요!",
+    "voteSuccessMessage": "투표해 주셔서 감사해요!",
+    "upvote": "추천",
+    "downvote": "비추천",
+    "statusLabel": "상태"
+  },
+  "fileUpload": {
+    "authRequiredMessage": "파일을 업로드하려면 로그인하세요",
+    "clearAll": "모두 지우기",
+    "dropZoneSubtitle": "지원 형식",
+    "dropZoneTitle": "파일을 끌어다 놓거나 클릭해서 선택하세요",
+    "fileCategory": {
+      "other": "기타"
+    },
+    "invalidFiles": "개의 잘못된 파일",
+    "malwareScanEnabled": "악성 코드 검사 사용 중",
+    "maxFiles": "최대 파일 수",
+    "maxSize": "최대 크기",
+    "noValidFiles": "유효한 파일 없음",
+    "noValidFilesMessage": "업로드할 수 있는 파일을 선택하세요",
+    "selectedFiles": "선택한 파일",
+    "unknownError": "알 수 없는 오류",
+    "upload": "업로드",
+    "uploaded": "업로드됨",
+    "uploadFailed": "업로드 실패",
+    "uploading": "업로드하는 중...",
+    "uploadSuccess": "업로드 완료",
+    "uploadSuccessMessage": "파일 {{count}}개를 업로드했어요",
+    "validFiles": "개의 유효한 파일",
+    "authRequired": "인증이 필요해요"
   },
   "footer": {
-    "copyright": "모든 권리 보유."
+    "about": {
+      "aboutUs": "회사 소개",
+      "contact": "문의",
+      "help": "도움말",
+      "title": "회사 소개"
+    },
+    "company": {
+      "description": "여행자를 위한 시즌 일자리와 워킹홀리데이 일자리.",
+      "title": "BackpackerPortal"
+    },
+    "copyright": "모든 권리 보유.",
+    "forTravelers": "여행자를 위해",
+    "legal": {
+      "cookies": "쿠키",
+      "privacy": "개인정보 처리방침",
+      "terms": "이용약관",
+      "title": "법적 고지"
+    },
+    "madeWith": "정성을 담아",
+    "quickLinks": {
+      "title": "바로가기"
+    },
+    "social": {
+      "instagram": "Instagram의 BackpackerPortal",
+      "facebook": "Facebook의 BackpackerPortal",
+      "linkedin": "LinkedIn의 BackpackerPortal"
+    },
+    "operator": "운영: {{name}}, 회사 등록번호 {{id}}, {{address}}",
+    "popular": "인기 일자리 검색",
+    "jobsWith": "일자리: {{what}}"
   },
   "gdpr": {
+    "dataRequest": {
+      "correction": "내 데이터 정정",
+      "description": "설명",
+      "descriptionPlaceholder": "요청 내용을 적어 주세요...",
+      "portability": "데이터 이동",
+      "selectType": "요청 유형 선택",
+      "submit": "요청 제출",
+      "type": "요청 유형",
+      "withdrawal": "동의 철회",
+      "title": "데이터 요청"
+    },
+    "privacySettings": {
+      "analyticsDescription": "웹사이트 이용 방식을 파악하는 데 도움이 돼요",
+      "communications": "소식 및 알림",
+      "communicationsDescription": "업데이트와 알림 받기",
+      "cookiePreferences": "쿠키 설정",
+      "dataActions": "데이터 관리",
+      "deleteData": "내 데이터 삭제",
+      "exportData": "내 데이터 내보내기",
+      "marketing": "마케팅 쿠키",
+      "marketingDescription": "맞춤 광고를 제공하는 데 사용해요",
+      "requestData": "데이터 변경 요청",
+      "save": "설정 저장",
+      "thirdParty": "제3자 서비스",
+      "thirdPartyDescription": "제3자 서비스의 작동 허용",
+      "title": "개인정보 설정",
+      "analytics": "분석 쿠키"
+    },
     "cookieBanner": {
       "acceptAll": "모두 수락",
-      "title": "쿠키를 사용합니다"
+      "acceptEssential": "필수만 허용",
+      "customize": "맞춤 설정",
+      "privacyPolicy": "개인정보 처리방침",
+      "shortDescription": "더 나은 사용 경험을 위해 쿠키를 사용해요.",
+      "dismiss": "쿠키 배너 닫기",
+      "preferences": "쿠키 설정",
+      "save": "설정 저장",
+      "categories": {
+        "necessary": "필수(항상 사용)",
+        "functional": "기능",
+        "analytics": "분석",
+        "marketing": "마케팅"
+      }
+    }
+  },
+  "help": {
+    "categories": {
+      "account": {
+        "description": "프로필 관리 및 설정",
+        "title": "계정 및 설정"
+      },
+      "communication": {
+        "description": "메시지와 알림",
+        "title": "소통"
+      },
+      "community": {
+        "description": "다른 여행자와 교류하기",
+        "title": "커뮤니티"
+      },
+      "gettingStarted": {
+        "description": "플랫폼 이용에 관한 기본 정보",
+        "title": "시작하기"
+      },
+      "jobs": {
+        "description": "일자리를 찾고 구하는 방법",
+        "title": "일자리"
+      },
+      "vehicles": {
+        "title": "차량",
+        "buySellDescription": "차량 구매와 판매"
+      }
+    },
+    "contact": {
+      "button": "고객지원 문의",
+      "description": "지원팀이 도와 드려요. 언제든지 문의해 주세요.",
+      "title": "답을 찾지 못했나요?"
+    },
+    "faq": {
+      "communityJoin": {
+        "question": "커뮤니티에는 어떻게 참여하나요?",
+        "memberAnswer": "가입한 뒤 프로필을 작성하세요. 커뮤니티는 회원 목록이며, 어떤 회원에게든 쪽지를 보낼 수 있어요."
+      },
+      "howToStart": {
+        "answer": "가입하고 프로필을 만든 다음 채용 공고와 차량을 둘러보거나 여행자 커뮤니티에 참여해 보세요.",
+        "question": "BackpackerPortal은 어떻게 시작하나요?"
+      },
+      "jobApplication": {
+        "answer": "채용 공고를 클릭해 내용을 읽고 ‘연락하기’ 버튼으로 고용주에게 연락하세요.",
+        "question": "일자리에는 어떻게 지원하나요?"
+      },
+      "jobSearch": {
+        "answer": "지역, 직종 등의 조건으로 검색하세요. 플랫폼에서 고용주에게 직접 연락할 수 있어요.",
+        "question": "해외 일자리는 어떻게 찾나요?"
+      },
+      "messaging": {
+        "answer": "상대방 프로필에서 ‘메시지 보내기’ 버튼을 누르거나 메시지 메뉴로 이동하세요.",
+        "question": "다른 사용자에게 메시지를 어떻게 보내나요?"
+      },
+      "passwordChange": {
+        "question": "비밀번호는 어떻게 변경하나요?",
+        "resetAnswer": "로그아웃한 뒤 로그인 화면에서 ‘비밀번호를 잊었나요’를 선택하고, 이메일로 받은 링크를 따라 진행하세요."
+      },
+      "profileEdit": {
+        "answer": "설정 > 프로필에서 정보, 사진, 환경설정을 수정하세요.",
+        "question": "프로필은 어떻게 수정하나요?"
+      },
+      "registration": {
+        "answer": "네, 기본 가입은 완전히 무료예요. 일부 프리미엄 기능은 유료일 수 있어요.",
+        "question": "가입은 무료인가요?"
+      },
+      "vehiclePurchase": {
+        "answer": "네, 플랫폼에서 차량을 사고팔 수 있어요. 모든 거래는 안전하고 투명해요.",
+        "question": "플랫폼에서 차량을 살 수 있나요?"
+      }
+    },
+    "guides": {
+      "jobSearch": {
+        "description": "해외에서 효과적으로 일자리를 구하는 팁과 요령.",
+        "title": "구직 가이드"
+      },
+      "profile": {
+        "description": "고용주와 커뮤니티의 눈길을 끄는 매력적인 프로필 작성법을 알아보세요.",
+        "title": "완벽한 프로필 만들기"
+      },
+      "safety": {
+        "description": "해외에서 일하고 여행할 때 꼭 알아야 할 안전 정보.",
+        "title": "여행 안전"
+      },
+      "title": "이용 가이드"
+    },
+    "hero": {
+      "subtitle": "궁금한 점의 답을 찾고 BackpackerPortal 사용법을 알아보세요",
+      "title": "무엇을 도와드릴까요?"
+    },
+    "search": {
+      "placeholder": "도움말 검색..."
     }
   },
   "homepage": {
-    "features": {
-      "community": {
-        "title": "커뮤니티"
-      },
-      "jobs": {
-        "title": "일자리"
-      },
-      "title": "제공 서비스",
-      "vehicles": {
-        "title": "차량"
-      }
+    "categories": {
+      "agriculture": "농장 일",
+      "title": "원하는",
+      "titleAccent": "카테고리로 찾기"
+    },
+    "countries": {
+      "title": "원하는",
+      "titleAccent": "나라별로 찾기"
     },
     "finalCta": {
-      "button": "무료 가입"
+      "action": "무료 계정 만들기",
+      "heading": "마음에 드는 걸 찾았나요?",
+      "text": "무료 계정을 만들면 저장한 일자리를 모든 기기에서 볼 수 있어요."
     },
     "hero": {
-      "getStarted": "일자리 찾기",
-      "title": "Backpacker Portal"
+      "headline": "일자리를 찾아보세요,",
+      "headlineAccent": "여행하면서",
+      "searchButton": "일자리 검색",
+      "searchLabel": "일자리 검색",
+      "subline": "뉴질랜드, 미국, 캐나다, 호주, 영국 등의 시즌 일자리와 워킹홀리데이 일자리.",
+      "keywordPlaceholder": "직무, 회사 또는 지역",
+      "shortcuts": "빠른 검색"
+    },
+    "latest": {
+      "seeAll": "모든 일자리 보기",
+      "title": "최신",
+      "titleAccent": "여행자 일자리"
+    },
+    "seo": {
+      "description": "여행자를 위한 시즌, 워킹홀리데이, 원격 일자리. 나라와 카테고리별로 계정 없이 무료로 검색하세요.",
+      "title": "워킹홀리데이·시즌 일자리"
     },
     "stats": {
-      "stories": {
-        "label": "여행 일지"
+      "daily": {
+        "label": "새 일자리 추가",
+        "value": "매일"
+      },
+      "free": {
+        "label": "둘러보기, 계정 불필요",
+        "value": "무료"
+      },
+      "jobs": {
+        "label": "여행 일자리"
+      }
+    },
+    "guides": {
+      "title": "워킹홀리데이 가이드",
+      "text": "떠나기 전에 비자와 시즌 일자리에 대해 읽어 보세요.",
+      "all": "모든 가이드"
+    },
+    "how": {
+      "title": "이용",
+      "titleAccent": "방법",
+      "who": "Backpacker Portal은 체코의 {{name}}(회사 등록번호 {{id}})에서 운영해요.",
+      "search": {
+        "title": "검색",
+        "text": "나라, 카테고리, 근무 조건으로 필터링하세요. 무료이며 계정이 필요 없어요."
+      },
+      "open": {
+        "title": "원본 공고 열기",
+        "text": "대부분의 일자리는 다른 채용 사이트에서 모은 것이에요. 각 공고가 게시된 곳으로 연결해 드려요."
+      },
+      "apply": {
+        "title": "직접 지원",
+        "text": "해당 사이트에서 고용주나 채용 담당자에게 직접 지원해요. 회원이 올린 일자리에 지원하려면 무료 계정이 필요해요."
       }
     }
   },
   "jobs": {
-    "title": "채용 정보"
+    "accommodation": "숙소",
+    "actions": {
+      "apply": "지금 지원하기",
+      "messageAuthor": "작성자에게 메시지",
+      "allJobs": "모든 일자리",
+      "applyExternal": "이 일자리에 지원",
+      "applyExternalHint": "{{host}}의 원본 공고가 열려요",
+      "ownJob": "내가 올린 채용 공고예요.",
+      "signInToApply": "로그인하고 지원",
+      "signInToApplyHint": "회원이 올린 일자리예요. 무료 계정이 있으면 지원하고 메시지를 보낼 수 있어요.",
+      "createAccount": "계정 만들기",
+      "interested": "관심 있나요?",
+      "listedVia": "출처: {{source}}"
+    },
+    "applications": {
+      "empty": "아직 지원자가 없어요",
+      "title": "지원서",
+      "loadError": "지원서를 불러오지 못했어요.",
+      "updateError": "지원서를 업데이트하지 못했어요. 다시 시도해 주세요."
+    },
+    "apply": {
+      "coverLetter": "자기소개서",
+      "coverLetterHint": "경력과 기술, 이 일에 잘 맞는 이유를 설명해 주세요.",
+      "coverLetterPlaceholder": "이 일자리에 관심이 있는 이유를 알려 주세요...",
+      "description": "이 일자리에 지원서를 제출하세요. 자기소개서를 자세히 작성해 주세요.",
+      "errors": {
+        "coverLetterRequired": "자기소개서는 필수예요",
+        "failed": "지원하지 못했어요",
+        "loginRequired": "일자리에 지원하려면 로그인해야 해요"
+      },
+      "resumeUrl": "이력서 URL(선택)",
+      "resumeUrlHint": "온라인 이력서나 포트폴리오 링크를 입력하세요(Google Drive, Dropbox, 개인 웹사이트 등)",
+      "submit": "지원서 제출",
+      "title": "일자리 지원",
+      "submitting": "제출하는 중..."
+    },
+    "author": {
+      "anonymous": "익명"
+    },
+    "categories": {
+      "agriculture": "농업",
+      "construction": "건설",
+      "education": "교육",
+      "healthcare": "의료·돌봄",
+      "other": "기타",
+      "remote": "원격 근무",
+      "retail": "판매·유통",
+      "tourism": "관광",
+      "hospitality": "호텔·외식"
+    },
+    "create": {
+      "fields": {
+        "additionalOptions": "추가 옵션",
+        "basicInfo": "기본 정보",
+        "category": "카테고리",
+        "categoryDuration": "카테고리 및 기간",
+        "company": "회사명",
+        "currency": "통화",
+        "description": "업무 설명",
+        "descriptionTags": "설명 및 태그",
+        "duration": "기간",
+        "employmentType": "고용 형태",
+        "frequency": "급여 단위",
+        "location": "근무지",
+        "locationSalary": "근무지 및 급여",
+        "salary": "급여",
+        "salaryAmount": "급여액",
+        "tags": "태그",
+        "tagsHelp": "다른 사람이 공고를 잘 찾을 수 있도록 관련 태그를 추가하세요",
+        "title": "직무명",
+        "accommodation": "숙소 포함",
+        "descriptionCounter": "{{used}} / {{max}}자"
+      },
+      "new": "공고 만들기",
+      "placeholders": {
+        "category": "카테고리 선택",
+        "company": "예: Hotel Prague",
+        "description": "자세한 업무 설명, 자격 요건, 복리후생...",
+        "duration": "기간 선택",
+        "employmentType": "고용 형태 선택",
+        "frequency": "급여 단위 선택",
+        "location": "예: 체코 프라하",
+        "salary": "예: 1200",
+        "tags": "태그를 입력하고 Enter를 누르세요",
+        "title": "예: 호텔 리셉셔니스트"
+      },
+      "submit": "채용 공고 등록",
+      "title": "새 채용 공고 작성"
+    },
+    "createNew": "공고 추가",
+    "description": {
+      "title": "업무 소개",
+      "empty": "등록된 설명이 없어요.",
+      "full": "전체 설명은 원본 공고에서 확인하세요"
+    },
+    "details": {
+      "postedOn": "게시일: {{date}}",
+      "whereTitle": "근무 위치"
+    },
+    "durations": {
+      "3-6 months": "3~6개월",
+      "6+ months": "6개월 이상",
+      "permanent": "정규직",
+      "1-3 months": "1~3개월"
+    },
+    "employmentTypes": {
+      "PART_TIME": "파트타임",
+      "FULL_TIME": "풀타임",
+      "CONTRACT": "계약직",
+      "TEMPORARY": "임시직",
+      "CASUAL": "캐주얼"
+    },
+    "endOfList": "모든 일자리를 확인했어요",
+    "error": {
+      "backToList": "모든 일자리 둘러보기",
+      "gone": "이 일자리는 더 이상 지원할 수 없어요",
+      "goneHint": "채용이 끝났거나 공고가 만료됐을 거예요. 다른 일자리도 많이 있어요."
+    },
+    "errors": {
+      "insufficientPermissions": "권한 부족:",
+      "invalidData": "잘못된 데이터",
+      "jobNotFound": "채용 공고를 찾을 수 없어요",
+      "noPermission": "이 작업을 할 권한이 없어요",
+      "unexpectedError": "예상치 못한 오류가 발생했어요",
+      "createFailed": "채용 공고를 만들지 못했어요. 다시 시도해 주세요.",
+      "updateFailed": "채용 공고를 저장하지 못했어요. 다시 시도해 주세요.",
+      "deleteFailed": "채용 공고를 삭제하지 못했어요. 다시 시도해 주세요."
+    },
+    "filters": {
+      "any": "전체",
+      "duration": "기간"
+    },
+    "frequency": {
+      "daily": "일급",
+      "monthly": "월급",
+      "weekly": "주급",
+      "yearly": "연봉",
+      "hourly": "시급"
+    },
+    "map": {
+      "geoDenied": "위치를 확인할 수 없어요. 브라우저 권한을 확인하세요.",
+      "locating": "위치 확인 중…",
+      "nearMe": "내 주변 일자리",
+      "noJobs": "필터에 맞는 일자리가 없어요.",
+      "viewJob": "일자리 보기",
+      "youAreHere": "현재 위치",
+      "geoUnsupported": "이 기기에서는 위치를 사용할 수 없어요."
+    },
+    "moreTags": "태그 더 보기",
+    "my": {
+      "badge": "내 대시보드",
+      "description": "채용 공고와 지원서를 관리하세요",
+      "empty": "아직 올린 채용 공고가 없어요.",
+      "emptyTitle": "채용 공고 없음",
+      "menu": "내 채용 공고",
+      "title": "내 채용 공고",
+      "deleteConfirm": "채용 공고 삭제",
+      "deleteConfirmDesc": "“{{title}}” 공고를 삭제할까요? 이 작업은 되돌릴 수 없어요."
+    },
+    "noJobsDescription": "검색어나 필터를 바꿔 보세요",
+    "noJobsFound": "일자리가 없어요",
+    "noResults": {
+      "title": "채용 공고가 없어요",
+      "remove": "“{{label}}” 제거"
+    },
+    "performance": {
+      "info": "성능 정보"
+    },
+    "postedBy": "게시자",
+    "search": {
+      "label": "검색"
+    },
+    "searchPlaceholder": "공고 검색...",
+    "resultsTotal_one": "채용 공고 {{formattedCount}}개",
+    "resultsTotal_other": "채용 공고 {{formattedCount}}개",
+    "viewList": "목록",
+    "viewMap": "지도",
+    "application": {
+      "sent": "지원서를 보냈어요."
+    },
+    "perks": {
+      "accommodation": "숙소 제공",
+      "meals": "식사 포함",
+      "no_experience": "경력 무관",
+      "seasonal": "시즌",
+      "working_holiday": "워킹홀리데이",
+      "visa_sponsorship": "비자 스폰서",
+      "ski": "스키·겨울",
+      "summer": "여름",
+      "immediate_start": "즉시 근무"
+    },
+    "pay": {
+      "fromYearly": "연 {{amount}} 기준으로 계산(주 40시간)",
+      "period": {
+        "hour": "시간",
+        "day": "일",
+        "week": "주",
+        "month": "월",
+        "year": "년"
+      }
+    },
+    "card": {
+      "via": "출처: {{source}}",
+      "remoteOk": "Remote OK의 원격 일자리"
+    },
+    "browse": {
+      "title": "여행자를 위한 일자리",
+      "keyword": "일자리 검색",
+      "keywordPlaceholder": "직무, 회사 또는 지역",
+      "country": "나라",
+      "anyCountry": "모든 나라",
+      "city": "도시 또는 지역",
+      "cityPlaceholder": "예: Queenstown",
+      "category": "카테고리",
+      "anyCategory": "모든 카테고리",
+      "perks": "근무 조건",
+      "moreFilters": "필터 더 보기",
+      "durationHint": "기간이 명시된 공고만 표시돼요.",
+      "newest": "최신순",
+      "loadError": "일자리를 불러오지 못했어요. 연결 상태를 확인하세요.",
+      "showResultsUnknown": "일자리 보기",
+      "showResults_one": "일자리 {{count}}개 보기",
+      "showResults_other": "일자리 {{count}}개 보기"
+    },
+    "alert": {
+      "title": "이런 일자리를 이메일로 받기",
+      "summary": "주간 이메일: 새 일자리 — {{what}}",
+      "summaryAll": "주간 이메일: 모든 새 일자리",
+      "noDuration": "계약 기간 필터는 이메일에 적용되지 않아요.",
+      "email": "이메일",
+      "submit": "이메일로 받기",
+      "consent": "신청하면 이 주간 이메일 수신에 동의하게 돼요. 언제든지 수신을 거부할 수 있어요.",
+      "privacy": "개인정보 처리방침",
+      "success": "구독했어요. 일주일에 한 번 이메일을 보내 드려요.",
+      "successUnfiltered": "구독했어요. 아직 필터링을 지원하지 않아 주간 이메일에는 모든 새 일자리가 담겨요.",
+      "already": "이미 구독 중인 주소예요.",
+      "updated": "이 주소는 이미 주간 이메일을 받고 있어요. 필터를 바꾸려면 이메일의 링크로 수신을 거부한 뒤 여기에서 다시 신청하세요.",
+      "invalid": "올바른 이메일 주소를 입력하세요.",
+      "error": "처리하지 못했어요. 다시 시도해 주세요."
+    },
+    "detail": {
+      "apply": "지원하기",
+      "safety": "일자리를 얻으려고 돈을 내지 마세요. 고용주가 누구인지 알기 전에는 돈이나 신분증 사본을 보내지 마세요.",
+      "report": "이 일자리 신고",
+      "reportSubject": "일자리 신고",
+      "guide": "워킹홀리데이 가이드: {{country}}",
+      "more": "비슷한 일자리 더 보기"
+    },
+    "saved": {
+      "title": "저장한 일자리",
+      "guestNote": "이 일자리는 이 브라우저에만 저장돼 있어요. 로그인하면 계속 보관하고 다른 기기에서도 볼 수 있어요.",
+      "signIn": "로그인하고 보관하기",
+      "gone": "더 이상 지원할 수 없는 일자리: {{count}}개",
+      "loadError": "저장한 일자리를 불러오지 못했어요. 다시 시도해 주세요.",
+      "empty": "아직 저장한 일자리가 없어요. 일자리의 하트를 누르면 여기에 저장돼요.",
+      "listings": "저장한 마켓 상품"
+    },
+    "recent": {
+      "title": "최근 본 일자리"
+    }
+  },
+  "languages": {
+    "dialogDescription": "화면에 표시할 언어를 선택하세요.",
+    "machineTranslated": "기계 번역"
   },
   "listings": {
+    "card": {
+      "delete": "삭제",
+      "edit": "편집",
+      "featured": "추천",
+      "inInventory": "보유 중",
+      "noImage": "이미지 없음",
+      "pendingTransfer": "양도 대기 중",
+      "sold": "판매 완료",
+      "view": "보기"
+    },
+    "create": "상품 등록",
+    "createNew": "상품 등록",
+    "delete": {
+      "description": "이 등록 상품을 삭제할까요? 이 작업은 되돌릴 수 없어요.",
+      "error": "등록 상품을 삭제하지 못했어요",
+      "success": "등록 상품을 삭제했어요",
+      "title": "등록 상품을 삭제할까요?"
+    },
+    "deleteConfirm": "등록 상품 삭제",
+    "deleteConfirmDesc": "이 등록 상품을 삭제할까요? 이 작업은 되돌릴 수 없어요.",
+    "description": "판매 중인 차량, 장비, 용품을 둘러보세요",
+    "edit": {
+      "notOwner": "이 등록 상품을 수정할 권한이 없어요."
+    },
+    "endOfList": "모든 등록 상품을 확인했어요",
+    "detail": {
+      "backToListings": "상품 목록으로",
+      "contactSeller": "판매자에게 연락",
+      "description": "설명",
+      "equipment": "장착 장비",
+      "inspectionNotes": "차량 검사 메모",
+      "inspectionValid": "차량 검사 유효 기간",
+      "listedOn": "등록일",
+      "loading": "로딩 중...",
+      "location": "위치",
+      "locationsAvailable": "{{count}}곳에서 가능",
+      "make": "제조사",
+      "makeOffer": "가격 제안",
+      "mileage": "주행거리",
+      "model": "모델",
+      "notAvailable": "지금은 이용할 수 없는 상품이에요.",
+      "notFound": "상품을 찾을 수 없어요",
+      "price": "가격",
+      "seller": "판매자",
+      "vehicleDetails": "차량 정보",
+      "vin": "차대번호(VIN)",
+      "year": "연식",
+      "yourOffer": "내 제안",
+      "offeredOn": "제안일",
+      "updateOffer": "제안 수정",
+      "offerRejected": "제안이 거절됐어요",
+      "rejectedOffer": "제안한 금액",
+      "makeNewOffer": "새로 제안하기",
+      "signInToOffer": "로그인하고 가격 제안"
+    },
+    "makeOffer": "가격 제안하기",
+    "makeOfferDescription": "판매자에게 제안을 보내세요. 판매자가 알림을 받고 수락하거나 거절할 수 있어요.",
+    "askingPrice": "희망 가격",
+    "transfer": {
+      "buyer": "구매자",
+      "buyerReceived": "구매자가 수령을 확인했어요",
+      "cancel": "양도 취소",
+      "cancelPrompt": "양도를 취소할까요? 상품은 다시 판매 중 상태가 돼요.",
+      "completedDesc": "양도가 완료됐어요",
+      "completedTitle": "양도 완료",
+      "confirmationStatus": "확인 현황",
+      "confirmDelivery": "전달 확인",
+      "confirmDeliveryPrompt": "물품을 전달했음을 확인할까요? 이 작업은 되돌릴 수 없어요.",
+      "confirmReceipt": "수령 확인",
+      "confirmReceiptPrompt": "물품을 받았음을 확인할까요? 이 작업은 되돌릴 수 없어요.",
+      "finalPrice": "최종 가격",
+      "ownershipTransferred": "소유권이 구매자에게 이전됐어요.",
+      "pendingDesc": "양도를 완료하려면 양쪽 모두 확인해야 해요",
+      "seller": "판매자",
+      "sellerConfirmed": "판매자가 전달을 확인했어요",
+      "status": {
+        "cancelled": "취소됨",
+        "pending": "확인 대기 중",
+        "processing": "처리 중",
+        "completed": "완료"
+      },
+      "youAreNowOwner": "이제 이 물품의 소유자가 됐어요.",
+      "youConfirmed": "전달을 확인했어요",
+      "youReceived": "수령을 확인했어요",
+      "title": "소유권 이전"
+    },
+    "yourOffer": "내 제안",
+    "difference": "차액",
+    "message": "메시지",
+    "offerSuccess": "제안을 보냈어요!",
+    "offerSuccessDescription": "판매자에게 제안 알림이 전달돼요.",
+    "offerError": "제안을 만들지 못했어요",
+    "submitOffer": "제안 보내기",
+    "messagePlaceholder": "판매자에게 남길 메시지(선택)",
+    "filters": {
+      "category": "카테고리",
+      "condition": "상태",
+      "currency": "통화",
+      "location": "위치",
+      "maxPrice": "최고 가격",
+      "minPrice": "최저 가격"
+    },
+    "form": {
+      "addLocation": "위치 추가",
+      "basicInfo": "기본 정보",
+      "category": "카테고리",
+      "condition": "상태",
+      "currency": "통화",
+      "description": "설명",
+      "descriptionPlaceholder": "물품을 자세히 설명해 주세요...",
+      "equipment": "장착 장비",
+      "equipmentPlaceholder": "예: GPS, 루프랙 등(Enter로 추가)",
+      "featureAsTop": "상단 추천 상품으로 노출(프리미엄 배치)",
+      "inspectionNotes": "차량 검사 메모",
+      "inspectionValidUntil": "차량 검사 만료일",
+      "listForSale": "이 물품을 마켓에서 판매하기",
+      "locationN": "위치 {{n}}",
+      "locations": "위치",
+      "make": "제조사",
+      "makePlaceholder": "예: Toyota",
+      "mapPreview": "지도 미리보기",
+      "mileage": "주행거리(km)",
+      "model": "모델",
+      "modelPlaceholder": "예: Camry",
+      "photos": "사진",
+      "photosHint": "사진은 최대 10장까지 올릴 수 있어요. 파일은 양식을 제출할 때 업로드돼요.",
+      "price": "가격",
+      "primaryLocation": "주요 위치",
+      "saleSettings": "판매 설정",
+      "searchLocation": "나라 또는 도시 검색...",
+      "title": "제목",
+      "titlePlaceholder": "예: Toyota Camry 2015",
+      "uploadError": "사진을 업로드하지 못했어요. 다시 시도해 주세요.",
+      "vehicleDetails": "차량 정보",
+      "vin": "차대번호(VIN)",
+      "year": "연식",
+      "invalidYear": "{{min}}~{{max}} 사이의 연도를 입력하세요.",
+      "priceRequired": "판매하려면 0보다 큰 가격을 입력하세요.",
+      "saveError": "상품을 저장하지 못했어요."
+    },
+    "my": {
+      "badge": "내 마켓",
+      "description": "마켓에 있는 내 물품과 차량을 관리하세요",
+      "empty": "아직 등록한 상품이 없어요. 첫 상품을 등록해 보세요!",
+      "emptyTitle": "등록 상품 없음",
+      "title": "내 등록 상품"
+    },
+    "noResults": {
+      "description": "필터나 검색어를 바꿔 보세요",
+      "title": "상품을 찾을 수 없어요"
+    },
+    "offers": {
+      "accept": "제안 수락",
+      "askingPrice": "희망 가격",
+      "buyerOffer": "구매자의 제안",
+      "confirmAccept": "제안 수락",
+      "confirmAcceptDesc": "이 제안을 수락할까요? 양도 절차가 시작돼요.",
+      "confirmReject": "제안 거절",
+      "confirmRejectDesc": "이 제안을 거절할까요? 이 작업은 되돌릴 수 없어요.",
+      "empty": "아직 받은 제안이 없어요",
+      "error": "오류가 발생했어요",
+      "message": "메시지",
+      "offeredPrice": "제안 가격",
+      "reject": "거절",
+      "title": "구매자의 제안",
+      "myEmpty": "아직 보낸 제안이 없어요",
+      "unknownListing": "알 수 없는 상품",
+      "sellerLabel": "판매자",
+      "offeredOn": "제안일",
+      "yourMessage": "내 메시지",
+      "viewListing": "상품 보기",
+      "yourOffer": "내 제안",
+      "status": {
+        "cancelled": "취소됨",
+        "expired": "만료됨",
+        "pending": "대기 중",
+        "accepted": "수락됨",
+        "rejected": "거절됨",
+        "withdrawn": "철회됨"
+      }
+    },
+    "tabs": {
+      "myListings": "내 등록 상품",
+      "myOffers": "내 제안"
+    },
+    "results": "상품 {{count}}개 표시 중",
+    "search": {
+      "placeholder": "상품 검색..."
+    },
+    "stats": {
+      "forSale": "판매 중",
+      "inInventory": "보유 중",
+      "sold": "판매 완료",
+      "total": "전체"
+    },
     "title": "마켓",
     "categories": {
       "campingGear": "캠핑 장비",
@@ -88,57 +1253,432 @@
       "sports": "스포츠",
       "books": "도서",
       "other": "기타"
+    },
+    "offerUpdated": "제안이 수정됐어요"
+  },
+  "location": {
+    "backToCountries": "← 나라 목록으로",
+    "cities": "도시",
+    "countries": "나라",
+    "noLocationFound": "위치를 찾을 수 없어요.",
+    "otherCountries": "기타 나라",
+    "searchPlaceholder": "나라 또는 도시 검색...",
+    "selectCity": "아래 목록에서 도시를 선택하세요",
+    "selectCountryFirst": "나라를 먼저 선택한 다음 도시를 선택하세요",
+    "selectCountryThenCity": "먼저 나라를 고른 뒤 도시를 선택하세요",
+    "selectPlaceholder": "위치 선택..."
+  },
+  "notifications": {
+    "offers": {
+      "title": "새 제안 소식",
+      "message": "읽지 않은 제안이 {{count}}건 있어요"
+    }
+  },
+  "marketplace": {
+    "jobs": {
+      "description": "전 세계의 여행 일자리와 기회를 찾아보세요"
+    },
+    "map": {
+      "noListingsWithLocation": "위치 정보가 있는 상품이 없어요",
+      "viewDetails": "자세히 보기"
+    },
+    "subtitle": "배낭여행 모험에 필요한 모든 것을 찾아보세요",
+    "title": "배낭여행자 마켓",
+    "vehicles": {
+      "description": "여행에 필요한 차량을 사고, 팔고, 빌려 보세요"
+    },
+    "viewToggle": {
+      "combined": "통합",
+      "combinedView": "통합 보기",
+      "list": "목록",
+      "listView": "목록 보기",
+      "map": "지도",
+      "mapView": "지도 보기"
     }
   },
   "messages": {
+    "ariaLabel": "메시지 입력",
+    "badge": "내 받은편지함",
+    "conversation": "대화",
+    "conversations": "대화 목록",
+    "filters": {
+      "all": "전체",
+      "direct": "1:1",
+      "jobs": "일자리",
+      "listings": "상품"
+    },
+    "inputLabel": "메시지 입력",
+    "inputPlaceholder": "메시지를 작성하세요...",
+    "loading": "로딩 중...",
+    "noConversations": "아직 대화가 없어요.",
+    "noMessages": "아직 메시지가 없어요.",
+    "noConversationsFiltered": "이 유형의 대화가 없어요.",
+    "pickConversation": "대화를 선택해 채팅을 시작하세요.",
+    "placeholder": "메시지를 입력하세요...",
+    "restriction": {
+      "message": "메시지를 이용하려면 로그인해야 해요",
+      "title": "접근 제한"
+    },
+    "scrollForMore": "위로 스크롤하면 이전 메시지를 볼 수 있어요...",
     "send": "보내기",
-    "title": "메시지"
+    "seo": {
+      "description": "메시지와 대화를 관리하세요",
+      "title": "메시지"
+    }
   },
   "nav": {
     "community": "커뮤니티",
+    "communityDesc": "여행자들과 교류하기",
+    "faq": "자주 묻는 질문",
     "jobs": "채용",
-    "vehicles": "차량"
+    "jobsDesc": "전 세계 여행 일자리 찾기",
+    "vehicles": "차량",
+    "vehiclesDesc": "차량 사고팔기",
+    "mobile": {
+      "jobs": "채용",
+      "saved": "저장",
+      "guides": "가이드",
+      "more": "더보기"
+    }
   },
   "navigation": {
-    "about": "소개",
     "community": "커뮤니티",
-    "home": "홈",
+    "feedback": "피드백",
     "jobs": "채용",
     "language": "언어",
     "listings": "마켓",
+    "marketplace": "마켓",
     "menu": "메뉴",
     "messages": "메시지",
+    "myListings": "내 등록 상품",
+    "mySection": "마이",
+    "myTravelPlans": "내 여행 계획",
     "profile": "프로필",
     "settings": "설정",
-    "travel": "여행",
-    "travel_stories": "여행 이야기"
+    "travelPlans": "여행 계획",
+    "vehicles": "차량",
+    "favorites": "즐겨찾기",
+    "jobsShort": "채용",
+    "guides": "가이드",
+    "saved": "저장",
+    "more": "더보기",
+    "guestNote": "계정 없이도 일자리를 검색하고 저장할 수 있어요."
   },
   "offline": {
-    "title": "오프라인 상태입니다"
+    "draftMessages": "메시지 임시 저장(기기에 저장)",
+    "features": "오프라인에서도 할 수 있는 것:",
+    "message": "인터넷 연결을 확인하고 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "title": "오프라인 상태입니다",
+    "viewCached": "이전에 불러온 페이지 보기",
+    "viewProfile": "내 프로필 보기"
+  },
+  "performance": {
+    "metrics": {
+      "lastUpdate": "마지막 업데이트",
+      "memory": "메모리",
+      "renderTime": "렌더링 시간",
+      "domNodes": "DOM 노드"
+    },
+    "monitor": {
+      "title": "성능 모니터"
+    },
+    "status": {
+      "critical": "심각",
+      "warning": "경고",
+      "good": "양호"
+    },
+    "suggestions": {
+      "title": "최적화 제안"
+    }
   },
   "profile": {
-    "editProfile": "프로필 편집"
+    "addInterest": "관심사 추가",
+    "addLanguage": "언어 추가",
+    "basicInfo": "기본 정보",
+    "bio": "자기소개",
+    "bioPlaceholder": "자신과 여행의 꿈에 대해 들려주세요...",
+    "createProfile": "프로필 만들기",
+    "createProfilePrompt": "프로필을 만들고 배낭여행을 시작해 보세요.",
+    "createSuccess": "프로필을 만들었어요",
+    "dateOfBirth": "생년월일",
+    "displayName": "표시 이름",
+    "displayNamePlaceholder": "다른 사람에게 보이는 이름",
+    "editProfile": "프로필 편집",
+    "experienceBeginner": "초보",
+    "experienceExpert": "전문가",
+    "experienceIntermediate": "중급",
+    "firstName": "이름",
+    "firstNamePlaceholder": "이름을 입력하세요",
+    "imageTooLarge": "이미지가 너무 커요(최대 5MB)",
+    "imageUploadFailed": "이미지를 업로드하지 못했어요",
+    "imageUploadSuccess": "이미지를 업로드했어요",
+    "interestPlaceholder": "예: 하이킹, 사진",
+    "interests": "관심사",
+    "invalidImageType": "이미지 파일을 업로드하세요",
+    "languagePlaceholder": "예: 영어, 스페인어",
+    "languages": "언어",
+    "lastName": "성",
+    "lastNamePlaceholder": "성을 입력하세요",
+    "location": "위치",
+    "locationInfo": "위치 및 여행",
+    "locationPlaceholder": "현재 도시 또는 나라",
+    "makeProfilePublic": "내 프로필을 다른 배낭여행자에게 공개",
+    "memberSince": "가입 시기",
+    "nationality": "국적",
+    "nationalityPlaceholder": "내 국적",
+    "noInterests": "아직 추가한 관심사가 없어요",
+    "noLanguages": "아직 추가한 언어가 없어요",
+    "noProfile": "아직 프로필이 없어요",
+    "privacy": "개인정보 설정",
+    "private": "비공개",
+    "profileDescription": "프로필을 완성하고 다른 배낭여행자들과 교류하며 새로운 기회를 발견하세요.",
+    "profileInfo": "프로필 정보",
+    "profileVisibility": "프로필 공개 범위",
+    "public": "공개",
+    "saveFailed": "프로필을 저장하지 못했어요",
+    "socialMedia": "소셜 미디어",
+    "travelExperience": "여행 경험",
+    "updateProfile": "프로필 업데이트",
+    "updateSuccess": "프로필을 업데이트했어요",
+    "uploadProfilePicture": "아이콘을 클릭해 프로필 사진을 올리세요"
+  },
+  "settings": {
+    "badge": "환경설정",
+    "cookies": {
+      "analytics": "분석 쿠키",
+      "analyticsDesc": "사이트 개선에 도움이 돼요",
+      "essential": "필수 쿠키",
+      "essentialDesc": "사이트 작동에 필요해요",
+      "functional": "기능 쿠키",
+      "functionalDesc": "설정을 기억해요",
+      "marketing": "마케팅 쿠키",
+      "marketingDesc": "맞춤 광고",
+      "title": "쿠키 및 개인정보"
+    },
+    "description": "환경설정을 관리하세요",
+    "notifications": {
+      "email": "이메일 알림",
+      "emailDesc": "이메일로 업데이트 받기",
+      "marketing": "마케팅 정보",
+      "marketingDesc": "프로모션 이메일과 업데이트 받기",
+      "push": "푸시 알림",
+      "pushDesc": "브라우저에서 푸시 알림 받기",
+      "title": "알림"
+    },
+    "privacy": {
+      "friends": "친구만",
+      "private": "비공개",
+      "profileVisibility": "프로필 공개 범위",
+      "public": "공개",
+      "showEmail": "이메일 주소 표시",
+      "showEmailDesc": "다른 사람이 내 이메일을 볼 수 있게 허용",
+      "showLocation": "위치 표시",
+      "showLocationDesc": "다른 사람이 내 위치를 볼 수 있게 허용",
+      "title": "개인정보 보호"
+    },
+    "saveError": "설정을 저장하지 못했어요. 다시 시도해 주세요.",
+    "saveSuccess": "설정을 저장했어요!",
+    "title": "설정",
+    "loadError": "설정을 불러오지 못했어요. 기본값을 사용해요."
   },
   "travel": {
-    "title": "여행 계획"
+    "actions": {
+      "delete": "계획 삭제",
+      "edit": "계획 편집",
+      "view": "자세히 보기",
+      "create": "계획 만들기"
+    },
+    "basics": {
+      "notes": "메모",
+      "notesPlaceholder": "여행 계획에 대한 메모를 추가하세요",
+      "titlePlaceholder": "계획 제목을 입력하세요",
+      "visibility": "공개 범위",
+      "title": "제목"
+    },
+    "create": {
+      "add": "추가",
+      "cancel": "취소",
+      "create": "계획 만들기",
+      "creating": "만드는 중...",
+      "destinationPlaceholder": "목적지 추가...",
+      "destinations": "목적지",
+      "duration": "기간",
+      "endDate": "종료일",
+      "errors": {
+        "failed": "여행 계획을 만들지 못했어요. 다시 시도해 주세요.",
+        "invalidDates": "시작일은 종료일보다 앞서야 해요"
+      },
+      "itinerary": "일정",
+      "notes": "메모 및 세부 정보",
+      "notesLabel": "추가 메모",
+      "notesPlaceholder": "여행 내용, 특별 요청 사항 등을 적어 주세요...",
+      "participantPlaceholder": "참가자 이메일 추가...",
+      "participants": "참가자",
+      "startDate": "시작일",
+      "titlePlaceholder": "예: 유럽 배낭여행 2024",
+      "tripTitle": "여행 제목",
+      "visibility": "공개 범위 및 공유",
+      "visibilityLabel": "이 계획을 누가 볼 수 있나요?",
+      "basicInfo": "기본 정보",
+      "endBeforeStart": "종료일은 시작일보다 빠를 수 없어요.",
+      "error": "여행 계획을 만들지 못했어요. 다시 시도해 주세요."
+    },
+    "createNew": "계획 만들기",
+    "days": "일",
+    "delete": {
+      "error": "여행 계획을 삭제하지 못했어요. 다시 시도해 주세요.",
+      "confirm": "이 여행 계획을 삭제할까요?"
+    },
+    "description": "배낭여행 모험을 계획하고 다른 여행자들과 교류하세요",
+    "duration": "기간",
+    "endOfList": "모든 여행 계획을 확인했어요",
+    "filters": {
+      "destinations": "목적지",
+      "endDate": "종료일",
+      "startDate": "시작일",
+      "visibility": "공개 범위"
+    },
+    "itinerary": {
+      "location": "장소",
+      "note": "메모(선택)",
+      "title": "활동",
+      "titlePlaceholder": "활동 제목",
+      "date": "날짜"
+    },
+    "my": {
+      "badge": "내 여정",
+      "description": "여행 계획과 일정을 관리하세요",
+      "empty": "아직 여행 계획이 없어요.",
+      "emptyTitle": "여행 계획 없음",
+      "title": "내 여행 계획"
+    },
+    "noResults": {
+      "description": "필터를 바꾸거나 첫 여행 계획을 만들어 보세요",
+      "title": "여행 계획이 없어요"
+    },
+    "participants": "명 참가",
+    "private": "비공개",
+    "public": "공개",
+    "results": "여행 계획 {{count}}개 표시 중",
+    "search": {
+      "placeholder": "여행 계획 검색..."
+    },
+    "shared": {
+      "title": "나에게 공유된 계획",
+      "badge": "공유됨"
+    },
+    "title": "여행 계획",
+    "visibility": {
+      "private": "비공개",
+      "privateDesc": "나와 초대한 참가자만 이 계획을 볼 수 있어요",
+      "publicDesc": "누구나 이 계획을 찾아서 볼 수 있어요",
+      "public": "공개"
+    },
+    "publicPlans": "공개 여행 계획"
   },
   "travelLogs": {
+    "backToMyLogs": "내 여행 일지로 돌아가기",
+    "backToStories": "이야기 목록으로",
     "card": {
+      "noPhoto": "📝 사진 없음",
       "readMore": "더 읽기"
     },
+    "create": "여행 일지 작성",
+    "creating": "만드는 중...",
+    "delete": {
+      "description": "이 여행 일지를 삭제할까요? 이 작업은 되돌릴 수 없어요.",
+      "error": "여행 일지를 삭제하지 못했어요",
+      "success": "여행 일지를 삭제했어요",
+      "title": "여행 일지를 삭제할까요?"
+    },
+    "description": "전 세계 여행자들의 모험과 경험을 둘러보세요",
+    "detail": {
+      "author": "작성자",
+      "photos": "사진",
+      "title": "여행 이야기",
+      "viewProfile": "작성자 프로필 보기"
+    },
+    "edit": {
+      "title": "여행 일지 편집"
+    },
+    "emptyMyLogs": "아직 공유한 여행 이야기가 없어요. 첫 모험을 공유해 보세요!",
+    "errors": {
+      "contentRequired": "내용을 입력해 주세요",
+      "createFailed": "여행 일지를 만들지 못했어요",
+      "loadFailed": "여행 일지를 불러오지 못했어요",
+      "loadListFailed": "여행 일지 목록을 불러오지 못했어요",
+      "loginRequired": "여행 일지를 작성하려면 로그인해야 해요",
+      "notFound": "여행 일지를 찾을 수 없어요",
+      "notOwner": "내 여행 일지만 수정할 수 있어요",
+      "titleRequired": "제목을 입력해 주세요",
+      "updateFailed": "여행 일지를 수정하지 못했어요"
+    },
+    "form": {
+      "location": "장소",
+      "locationPlaceholder": "예: 아이슬란드 레이캬비크",
+      "private": "🔒 비공개(나만 볼 수 있음)",
+      "public": "🌍 공개(누구나 볼 수 있음)",
+      "story": "이야기",
+      "storyPlaceholder": "경험을 들려주세요...",
+      "title": "제목",
+      "titlePlaceholder": "예: 아이슬란드에서의 모험",
+      "visibility": "공개 범위"
+    },
+    "loginToView": "내 여행 이야기를 보려면 로그인하세요",
     "myStories": "내 이야기",
+    "myTravelStories": "내 여행 이야기",
+    "noStories": "아직 공개된 여행 이야기가 없어요. 첫 번째로 공유해 보세요!",
+    "shareDescription": "모험과 경험을 세상에 들려주세요",
     "shareStory": "이야기 공유",
-    "title": "여행 이야기"
+    "shareYourStory": "여행 이야기 공유하기",
+    "title": "여행 이야기",
+    "visibility": {
+      "private": "🔒 비공개",
+      "public": "🌍 공개"
+    }
   },
   "ui": {
+    "drawer": {
+      "close": "서랍 메뉴 닫기",
+      "closeMenu": "메뉴 닫기"
+    },
+    "error": {
+      "dismiss": "오류 메시지 닫기"
+    },
+    "loadingSpinner": "로딩 표시",
     "modal": {
+      "close": "닫기"
+    },
+    "navigation": {
+      "breadcrumb": "탐색 경로",
+      "home": "홈",
+      "main": "기본",
+      "mobile": "모바일",
+      "skipToContent": "본문으로 건너뛰기"
+    },
+    "notifications": {
+      "ariaLabel": "알림",
+      "list": "알림 목록",
+      "markAllAsRead": "모두 읽음으로 표시",
+      "title": "알림"
+    },
+    "tagsInput": {
+      "removeTag": "태그 삭제"
+    },
+    "share": {
+      "copied": "링크를 복사했어요",
+      "share": "공유",
+      "failed": "주소창의 링크를 복사하세요"
+    },
+    "sheet": {
       "close": "닫기"
     }
   },
-  "vehicles": {
-    "market": {
-      "title": "차량 마켓"
-    }
+  "user": {
+    "myProfile": "내 프로필",
+    "profile": "사용자 프로필",
+    "settings": "설정"
   },
   "commandPalette": {
     "navigate": "이동",
@@ -168,7 +1708,9 @@
     "placeholder": "검색 또는 이동…",
     "empty": "결과 없음.",
     "results": "결과",
-    "open": "검색"
+    "open": "검색",
+    "saved": "저장한 일자리",
+    "guides": "워킹홀리데이 가이드"
   },
   "invite": {
     "title": "친구를 초대하고 팀을 키우세요",
@@ -191,9 +1733,9 @@
     "placeholder": "you@email.com",
     "action": "구독",
     "loading": "…",
-    "success": "완료! 메일함을 확인하세요. 🎉",
     "already": "이미 구독 중입니다.",
-    "error": "올바른 이메일을 입력하고 다시 시도하세요."
+    "error": "올바른 이메일을 입력하고 다시 시도하세요.",
+    "subscribedWeekly": "구독했어요. 채용 알림은 매주 보내 드려요."
   },
   "install": {
     "title": "Backpacker Portal 설치",
@@ -201,5 +1743,32 @@
     "action": "설치",
     "dismiss": "나중에",
     "close": "닫기"
+  },
+  "favorites": {
+    "loadError": "즐겨찾기를 불러오지 못했어요",
+    "remove": "즐겨찾기에서 삭제",
+    "add": "즐겨찾기에 추가",
+    "title": "즐겨찾기",
+    "description": "저장한 상품과 채용 공고",
+    "badge": "내 즐겨찾기",
+    "empty": "아직 즐겨찾기가 없어요",
+    "emptyHint": "상품이나 채용 공고의 하트를 누르면 여기에 저장돼요.",
+    "listings": "즐겨찾는 상품",
+    "jobs": "즐겨찾는 채용 공고"
+  },
+  "search": {
+    "placeholder": "일자리 검색…",
+    "searching": "검색 중...",
+    "noResults": "결과 없음",
+    "types": {
+      "listing": "상품",
+      "job": "일자리",
+      "travelLog": "여행 일지"
+    },
+    "clear": "검색어 지우기",
+    "allJobs": "“{{q}}” 검색 결과의 모든 일자리"
+  },
+  "reactions": {
+    "loginToReact": "반응하려면 로그인하세요"
   }
 }

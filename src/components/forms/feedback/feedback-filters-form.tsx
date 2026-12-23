@@ -131,7 +131,7 @@ const FeedbackFiltersForm: React.FC<FeedbackFiltersFormProps> = ({
           <form.AppField name="status">
             {(field) => (
               <field.Select
-                label={t("feedback.status", "Status")}
+                label={t("feedback.statusLabel", "Status")}
                 name="status"
                 options={statusOptions}
               />

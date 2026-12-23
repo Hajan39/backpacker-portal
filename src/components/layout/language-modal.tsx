@@ -16,8 +16,8 @@ type LanguageModalProps = {
   onCloseAutoFocus?: (event: Event) => void;
 };
 
-/** Every other language covers only part of the interface. */
-const COMPLETE_LANGUAGES = new Set(["en", "cs"]);
+/** Written by people; every other language is machine-translated. */
+const HUMAN_LANGUAGES = new Set(["en", "cs"]);
 
 type Language = {
   code: string;
@@ -190,12 +190,9 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
                   <span className="block text-gray-600 text-sm">
                     {language.name}
                   </span>
-                  {!COMPLETE_LANGUAGES.has(language.code) && (
+                  {!HUMAN_LANGUAGES.has(language.code) && (
                     <span className="block text-amber-800 text-xs">
-                      {t(
-                        "languages.partiallyTranslated",
-                        "Partially translated"
-                      )}
+                      {t("languages.machineTranslated", "Machine translated")}
                     </span>
                   )}
                 </span>

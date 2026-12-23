@@ -1,85 +1,1249 @@
 {
+  "about": {
+    "features": {
+      "community": {
+        "description": "Diğer gezginlerle tanış ve deneyimlerini paylaş.",
+        "title": "Gezgin Topluluğu"
+      },
+      "jobs": {
+        "description": "Yurt dışında hem gezip hem para kazanabileceğin işler bul.",
+        "title": "Dünyanın Dört Yanında İş"
+      },
+      "safety": {
+        "title": "Güvenlik ve Güven",
+        "sourcesDescription": "İlanlar herkese açık iş akışlarından ve üyelerin paylaşımlarından derlenir; tek tek doğrulanmaz."
+      },
+      "vehicles": {
+        "title": "Gezginler için Araçlar",
+        "buySellDescription": "Maceran için araç al veya sat."
+      }
+    },
+    "hero": {
+      "description": "Gezginleri hayat değiştiren ve yeni ufuklar açan fırsatlarla buluşturuyoruz.",
+      "subtitle": "Dünyanın her yerinden iş, araç ve gezgin topluluğuna açılan kapın",
+      "title": "BackpackerPortal"
+    },
+    "mission": {
+      "description": "Her gezginin dünyanın neresinde olursa olsun iş, ulaşım ve topluluk bulabilmesini istiyoruz. Seyahatin herkes için erişilebilir, güvenli ve zenginleştirici olması gerektiğine inanıyoruz.",
+      "title": "Misyonumuz"
+    },
+    "story": {
+      "description": "BackpackerPortal, seyahati daha erişilebilir ve kolay hale getirme isteğinden doğdu. Eski gezginler olarak iş bulmakta, ulaşımda ve yerel topluluklarla bağ kurmakta zorluk yaşadık.",
+      "title": "Hikayemiz",
+      "vision": "Bugün bu sorunları çözen ve her gezginin macera ve keşif hayalini yaşamasını sağlayan bir platform kuruyoruz."
+    },
+    "values": {
+      "innovation": {
+        "description": "Platformumuzu kullanıcı ihtiyaçlarına göre sürekli geliştiriyoruz.",
+        "title": "Yenilikçilik"
+      },
+      "passion": {
+        "description": "Macera ve yeni deneyim arzusunu anlıyoruz.",
+        "title": "Seyahat Tutkusu"
+      },
+      "quality": {
+        "title": "Hizmet Kalitesi",
+        "sourcesDescription": "İlanlar herkese açık iş akışlarından ve üyelerimizden gelir. Her birini tek tek doğrulamıyoruz; karar vermeden önce ayrıntıları kontrol et."
+      },
+      "title": "Değerlerimiz",
+      "transparency": {
+        "description": "Tüm bilgiler açık ve anlaşılır.",
+        "title": "Şeffaflık"
+      }
+    }
+  },
+  "applications": {
+    "my": {
+      "badge": "Başvuruların"
+    },
+    "myApplications": {
+      "description": "Tüm iş başvurularını tek yerden takip et",
+      "empty": "Henüz hiçbir işe başvurmadın. Başlamak için iş ilanlarına göz at!",
+      "error": "Başvurular yüklenemedi. Lütfen tekrar dene.",
+      "loginRequired": "Başvurularını görmek için giriş yapmalısın",
+      "title": "Başvurularım"
+    }
+  },
   "auth": {
+    "alreadyHaveAccount": "Zaten hesabın var mı?",
+    "backToLogin": "Girişe dön",
+    "callback": {
+      "completing": "Giriş tamamlanıyor...",
+      "error": "Kimlik doğrulama başarısız",
+      "redirecting": "{{seconds}} saniye içinde ana sayfaya yönlendirileceksin..."
+    },
+    "confirmPassword": "Şifreyi doğrula",
+    "confirmPasswordPlaceholder": "Şifreni tekrar gir",
     "email": "E-posta",
+    "emailPlaceholder": "E-posta adresini gir",
+    "errors": {
+      "createAccountFailed": "Hesap oluşturulamadı",
+      "googleSignInFailed": "Google ile giriş yapılamadı",
+      "signInFailed": "Giriş yapılamadı",
+      "invalidCredentials": "E-posta veya şifre hatalı.",
+      "emailNotConfirmed": "Giriş yapmadan önce lütfen e-posta adresini onayla.",
+      "userAlreadyRegistered": "Bu e-posta ile kayıtlı bir hesap zaten var.",
+      "rateLimit": "Çok fazla istek. Lütfen biraz bekleyip tekrar dene.",
+      "weakPassword": "Bu şifre çok zayıf. En az 8 karakter kullan."
+    },
+    "forgotPassword": "Şifreni mi unuttun?",
+    "forgotPasswordDescription": "E-posta adresini gir, şifreni sıfırlaman için sana bir bağlantı gönderelim.",
     "login": "Giriş yap",
+    "newPassword": "Yeni şifre",
+    "noAccount": "Hesabın yok mu?",
+    "orContinueWith": "Veya şununla devam et",
     "password": "Şifre",
+    "passwordPlaceholder": "Şifreni gir",
+    "passwordResetError": "Şifre sıfırlama e-postası gönderilemedi. Lütfen tekrar dene.",
+    "passwordResetSuccess": "Şifre güncellendi",
+    "passwordResetSuccessDescription": "Şifren güncellendi. Yönlendiriliyorsun...",
+    "passwordsDoNotMatch": "Şifreler eşleşmiyor",
+    "refreshStatus": "Durumu yenile",
     "register": "Kayıt ol",
+    "registrationInfo": "Kayıt ücretsiz ve sadece birkaç dakika sürer",
+    "remainingAttempts": "Kalan deneme: {{count}}",
+    "required": "Kimlik doğrulama gerekli",
+    "resendVerificationEmail": "E-postayı tekrar gönder",
+    "sendResetEmail": "Sıfırlama e-postası gönder",
+    "setNewPassword": "Yeni şifre belirle",
+    "setNewPasswordDescription": "Yeni şifreni aşağıya gir.",
     "signIn": "Giriş yap",
+    "signInDescription": "Özel özelliklere erişmek için hesabına giriş yap",
     "signInWithGoogle": "Google ile devam et",
     "signOut": "Çıkış yap",
-    "signUp": "Kayıt ol"
+    "signUp": "Kayıt ol",
+    "signUpDescription": "Sırt çantalı yolculuğuna başlamak için hesap oluştur",
+    "tooManyAttempts": "Çok fazla giriş denemesi. Lütfen daha sonra tekrar dene.",
+    "tryAgainIn": "Tekrar deneme süresi: {{time}}",
+    "updatePassword": "Şifreyi güncelle",
+    "verificationEmailError": "Doğrulama e-postası gönderilemedi. Lütfen tekrar dene.",
+    "verificationEmailSent": "Doğrulama e-postası gönderildi!",
+    "verifyEmailDescription": "Hesap kurulumunu tamamlamak için e-postanı kontrol et ve doğrulama bağlantısına tıkla.",
+    "verifyingResetLink": "Sıfırlama bağlantısı doğrulanıyor...",
+    "verifyEmailTitle": "E-postanı doğrula",
+    "signInToContinue": "Devam etmek için giriş yap",
+    "passwordMinLength": "Şifre en az 8 karakter olmalı",
+    "checkYourEmail": "E-postanı kontrol et",
+    "passwordResetNeutral": "Bu adrese ait bir hesap varsa sıfırlama bağlantısı gönderdik.",
+    "close": "Kapat",
+    "resetLinkInvalidTitle": "Bağlantı geçersiz veya süresi dolmuş",
+    "resetLinkInvalidDescription": "Bu şifre sıfırlama bağlantısı artık çalışmıyor. Yeni bir bağlantı iste.",
+    "requestNewLink": "Yeni bağlantı iste",
+    "resetPasswordTitle": "Şifre sıfırlama",
+    "togglePasswordVisibility": "Şifreyi göster"
   },
   "brand": {
     "name": "Backpacker Portal"
   },
   "common": {
+    "accepting": "Kabul ediliyor...",
     "add": "Ekle",
+    "adding": "Ekleniyor...",
+    "all": "Tümü",
+    "apply": "Uygula",
+    "authRequired": "Kimlik Doğrulama Gerekli",
     "back": "Geri",
+    "backOnline": "Tekrar çevrimiçi",
+    "browse": "Göz at",
     "cancel": "İptal",
+    "cancelling": "İptal ediliyor...",
+    "clearFilters": "Filtreleri temizle",
+    "confirm": "Onayla",
+    "confirming": "Onaylanıyor...",
+    "create": "Oluştur",
     "delete": "Sil",
     "edit": "Düzenle",
     "error": "Hata",
-    "language": "Dil",
+    "filters": {
+      "clearAll": "Tümünü temizle",
+      "removeFilter": "{{label}} filtresini kaldır",
+      "title": "Filtreler"
+    },
+    "hide": "Gizle",
     "loading": "Yükleniyor...",
+    "loginRequired": "İlanlarını görmek için lütfen giriş yap",
+    "noItemsFound": "Öğe bulunamadı",
+    "noListingsFound": "İlan bulunamadı",
+    "noResults": "Öğe bulunamadı",
+    "notifications": {
+      "loadError": "Bildirimler yüklenemedi.",
+      "markAsReadError": "Bildirimler okundu olarak işaretlenemedi.",
+      "noNotifications": "Bildirim yok",
+      "title": "Bildirimler"
+    },
     "offline": "İnternet bağlantısı yok",
+    "ok": "Tamam",
+    "optional": "isteğe bağlı",
+    "otherParty": "Karşı taraf",
+    "rejecting": "Reddediliyor...",
+    "results": "{{count}} öğe gösteriliyor",
+    "sending": "Gönderiliyor...",
+    "submitting": "Gönderiliyor...",
     "remove": "Kaldır",
     "retry": "Tekrar dene",
     "save": "Kaydet",
     "saveChanges": "Değişiklikleri kaydet",
     "saving": "Kaydediliyor...",
     "search": {
-      "placeholder": "Ara..."
+      "placeholder": "Ara...",
+      "label": "Ara"
     },
-    "success": "Başarılı"
+    "success": "Başarılı",
+    "you": "Sen",
+    "tryAgain": "Lütfen tekrar dene"
   },
   "community": {
-    "title": "Topluluk"
+    "description": "Diğer sırt çantalılarla tanış",
+    "endOfList": "Topluluktaki tüm gezginleri gördün",
+    "filters": {
+      "languages": "Diller",
+      "location": "Konum"
+    },
+    "noResults": {
+      "description": "Filtreleri veya arama terimini değiştirmeyi dene",
+      "title": "Gezgin bulunamadı"
+    },
+    "restriction": {
+      "message": "Topluluğa erişmek için giriş yapmalısın",
+      "title": "Erişim kısıtlı"
+    },
+    "results": "{{count}} gezgin gösteriliyor",
+    "search": {
+      "placeholder": "Gezgin ara..."
+    },
+    "seo": {
+      "description": "Dünyanın her yerinden sırt çantalılar ve gezginlerle tanış"
+    },
+    "title": "Topluluk",
+    "error": {
+      "loadFailed": "Topluluk yüklenemedi. Lütfen tekrar dene."
+    }
+  },
+  "contact": {
+    "departments": {
+      "business": {
+        "description": "Ortaklık programları ve iş birliği",
+        "title": "İş Birliği"
+      },
+      "feedback": {
+        "description": "Görüşlerin ve iyileştirme önerilerin",
+        "title": "Geri Bildirim ve Öneriler"
+      },
+      "support": {
+        "description": "Platformun kullanımıyla ilgili yardım",
+        "title": "Kullanıcı Desteği"
+      },
+      "title": "Departmanlar"
+    },
+    "form": {
+      "email": "E-posta",
+      "emailPlaceholder": "senin@email.com",
+      "message": "Mesaj",
+      "messagePlaceholder": "Mesajını bize yaz...",
+      "name": "Ad",
+      "namePlaceholder": "Adın",
+      "send": "Mesaj gönder",
+      "subject": "Konu",
+      "subjectPlaceholder": "Ne hakkında konuşmak istersin?",
+      "successMessage": "Bize ulaştığın için teşekkürler! 24-48 saat içinde yanıt vereceğiz.",
+      "title": "Bize yaz"
+    },
+    "hero": {
+      "badge": "İletişim",
+      "subtitle": "Sorun mu var? Yardım etmekten memnuniyet duyarız!",
+      "title": "Bize ulaş"
+    },
+    "info": {
+      "address": {
+        "description": "Merkez ofis",
+        "title": "Adres"
+      },
+      "email": {
+        "description": "Bize istediğin zaman yaz",
+        "title": "E-posta"
+      },
+      "hours": {
+        "description": "CET/CEST",
+        "title": "Çalışma Saatleri"
+      },
+      "phone": {
+        "description": "Pzt-Cum 9:00-17:00",
+        "title": "Telefon"
+      },
+      "title": "İletişim Bilgileri"
+    }
+  },
+  "cookies": {
+    "contact": {
+      "button": "Desteğe ulaş",
+      "description": "Çerezlerimizle ilgili sorun varsa veya ayarlarını değiştirmek istersen bize ulaşmaktan çekinme.",
+      "title": "Çerezlerle ilgili sorun mu var?"
+    },
+    "hero": {
+      "badge": "Çerezler",
+      "lastUpdated": "Son güncelleme",
+      "subtitle": "BackpackerPortal'da çerezleri nasıl kullanıyoruz",
+      "title": "Çerez Kullanımı"
+    },
+    "introduction": {
+      "description": "Çerezler, web sitelerini ziyaret ettiğinde tarayıcında saklanan küçük metin dosyalarıdır. Daha iyi bir kullanıcı deneyimi sunmamıza ve hizmetlerimizi geliştirmemize yardımcı olur.",
+      "importance": "Çerezler BackpackerPortal'ın düzgün çalışması için önemlidir ve içeriği ihtiyaçlarına göre kişiselleştirmemize yardımcı olur.",
+      "title": "Çerez nedir?"
+    },
+    "management": {
+      "browser": {
+        "description": "Çerezleri tarayıcı ayarlarından kapat",
+        "title": "Tarayıcı ayarları"
+      },
+      "button": "Çerezleri yönet",
+      "description": "Kullandığımız çerezler tamamen senin kontrolünde. İstediğin zaman yönetebilir veya kapatabilirsin.",
+      "platform": {
+        "description": "Çerezleri doğrudan BackpackerPortal üzerinden yönet",
+        "title": "Platform ayarları"
+      },
+      "title": "Çerez yönetimi"
+    },
+    "thirdParty": {
+      "description": "Web sitemizdeki bazı çerezler Google Analytics, Facebook Pixel ve diğer hizmetler gibi üçüncü taraflarca yerleştirilir.",
+      "important": "Önemli uyarı",
+      "title": "Üçüncü taraf çerezleri",
+      "warning": "Bu hizmetlerin kendi gizlilik ve çerez politikaları vardır. Okumanı öneririz."
+    },
+    "types": {
+      "analytics": {
+        "description": "Ziyaretçilerin siteyi nasıl kullandığını anlayıp iyileştirmemize yardımcı olur.",
+        "duration": "2 yıl",
+        "examples": {
+          "behavior": "Kullanıcı davranışı",
+          "pages": "En çok ziyaret edilen sayfalar",
+          "visits": "Ziyaret sayısı"
+        },
+        "title": "Analitik çerezler"
+      },
+      "duration": "Saklama süresi",
+      "essential": {
+        "description": "Bu çerezler sitenin temel işlevleri için gereklidir ve kapatılamaz.",
+        "duration": "Tarayıcı kapanana kadar",
+        "examples": {
+          "preferences": "Temel tercihler",
+          "security": "Güvenlik çerezleri",
+          "session": "Giriş için oturum çerezleri"
+        },
+        "required": "Gerekli",
+        "title": "Zorunlu çerezler"
+      },
+      "examples": "Örnekler:",
+      "marketing": {
+        "description": "Reklamları kişiselleştirmek ve etkinliklerini ölçmek için kullanırız.",
+        "duration": "1 yıl",
+        "examples": {
+          "ads": "Kişiselleştirilmiş reklamlar",
+          "social": "Sosyal ağlar",
+          "tracking": "Dönüşüm takibi"
+        },
+        "title": "Pazarlama çerezleri"
+      },
+      "required": "Gerekli",
+      "title": "Kullandığımız çerez türleri"
+    }
   },
   "error": {
+    "404Message": "Görünüşe göre bu patika yok. Merak etme, her büyük maceranın birkaç sapağı olur! Seni tekrar yola çıkaralım.",
+    "404Title": "Eyvah! Bilinen yoldan saptın",
+    "boundary": {
+      "detailsTitle": "Hata Ayrıntıları (Geliştirme)",
+      "errorLabel": "Hata",
+      "message": "Üzgünüz, beklenmedik bir şey oldu. Lütfen sayfayı yenilemeyi dene.",
+      "refreshButton": "Sayfayı yenile",
+      "stackLabel": "Bileşen yığını",
+      "title": "Eyvah! Bir şeyler ters gitti",
+      "tryAgainButton": "Tekrar dene"
+    },
+    "contactSupport": "Desteğe ulaş",
     "goBack": "Geri",
     "goHome": "Ana sayfa",
-    "pageNotFound": "Sayfa bulunamadı"
+    "needHelp": "Yardım mı lazım?",
+    "pageNotFound": "Sayfa bulunamadı",
+    "popularPages": "Yolculuğuna devam et",
+    "somethingWentWrong": "Bir şeyler ters gitti"
+  },
+  "faq": {
+    "categories": {
+      "future": "Gelecek",
+      "general": "Genel",
+      "technical": "Teknik"
+    },
+    "features": {
+      "advancedSearch": "Gelişmiş Arama",
+      "advancedSearchDesc": "Tam metin arama; konum, fiyat, müsaitlik ve diğer ölçütlere göre filtreler.",
+      "aiRecommendations": "Yapay Zeka Önerileri",
+      "aiRecommendationsDesc": "Kullanıcı tercihlerine ve davranışına göre iş, araç ve gezgin için akıllı öneriler.",
+      "darkMode": "Karanlık Mod",
+      "darkModeDesc": "Gece daha rahat okuma ve mobil cihazlarda pil tasarrufu için karanlık mod.",
+      "estimatedVersion": "Sürüm",
+      "mobileApps": "Mobil Uygulamalar",
+      "mobileAppsDesc": "Anlık bildirimli ve daha iyi kullanıcı deneyimine sahip iOS ve Android yerel uygulamaları.",
+      "multiLanguage": "Çoklu Dil Desteği",
+      "multiLanguageDesc": "İspanyolca, Almanca, Fransızca ve diğer Avrupa dilleri için destek.",
+      "offlineSupport": "Çevrimdışı Destek",
+      "offlineSupportDesc": "Temel işlevlere çevrimdışı erişim için Service Worker, bağlantı geri gelince veri eşitleme.",
+      "pwaFeatures": "PWA Özellikleri",
+      "pwaFeaturesDesc": "Ana ekrana eklenebilen, çevrimdışı modlu ve anlık bildirimli Progressive Web App.",
+      "vehicleRental": "Araç Kiralama",
+      "vehicleRentalDesc": "Mevcut pazar yerine, sigorta ve puanlama sistemiyle kısa ve uzun süreli araç kiralama eklenmesi."
+    },
+    "future": {
+      "languages": "Hangi dilleri destekliyorsunuz?",
+      "languagesAnswer": "Site 16 dilde kullanılabilir. İngilizce ve Çekçe metinleri biz yazıyoruz; diğer diller makine çevirisidir, bir şey yanlış görünüyorsa bize bildir.",
+      "mobileApp": "Mobil uygulama olacak mı?",
+      "mobileAppAnswer": "Evet! Anlık bildirimli, çevrimdışı modlu ve mobil cihazlarda daha iyi bir deneyim sunan iOS ve Android yerel uygulamaları planlıyoruz.",
+      "whatsNext": "Hangi özellikleri planlıyorsunuz?",
+      "whatsNextAnswer": "Araç kiralama, çevrimdışı destek, karanlık mod, PWA özellikleri, gelişmiş arama, yapay zeka önerileri ve çok daha fazlasını planlıyoruz. Geliştirme yol haritamızı takip et!"
+    },
+    "futureFeatures": {
+      "subtitle": "Backpacker Portal'ın gelecek sürümleri için hazırladıklarımız",
+      "title": "Planlanan Özellikler"
+    },
+    "general": {
+      "howToUse": "Platform nasıl kullanılır?",
+      "howToUseAnswer": "Kayıt ol, profil oluştur ve iş ilanlarına, araçlara göz atmaya başla ya da topluluğa katıl. Tüm özellikler sezgisel ve kolay kullanılır.",
+      "safety": "Platform güvenli mi?",
+      "whatIs": "Backpacker Portal nedir?",
+      "whatIsAnswer": "Backpacker Portal, iş arayan, araç alıp satan ve topluluk kuran insanları buluşturan bir gezgin platformudur. Amaç, sırt çantalılar için güvenli ve faydalı bir ortam yaratmaktır.",
+      "securityAnswer": "Giriş işlemleri Supabase Auth ile yapılır, veriler şifreli bağlantılarla iletilir ve çerez onayın senin kontrolündedir."
+    },
+    "changelog": {
+      "breaking": "Uyumluluğu bozan değişiklik",
+      "bugfix": "Hata düzeltmesi",
+      "feature": "Özellik",
+      "improvement": "İyileştirme"
+    },
+    "page": {
+      "subtitle": "Sık sorulan soruların yanıtları ve Backpacker Portal için planlanan özelliklere genel bakış",
+      "heading": "SSS"
+    },
+    "priority": {
+      "high": "Yüksek",
+      "low": "Düşük",
+      "medium": "Orta"
+    },
+    "status": {
+      "completed": "Tamamlandı",
+      "in-progress": "Devam ediyor",
+      "planned": "Planlandı"
+    },
+    "technical": {
+      "performance": "Performans nasıl optimize ediliyor?",
+      "performanceAnswer": "En yüksek hız için lazy loading, kod bölme, sanal kaydırma, görsel optimizasyonu, önbellekleme ve diğer modern teknikleri kullanıyoruz.",
+      "techStack": "Hangi teknolojileri kullanıyorsunuz?",
+      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS ve Vite."
+    },
+    "viewChangelog": "Değişiklik günlüğünü gör"
+  },
+  "feedback": {
+    "anonymous": "Anonim",
+    "authRequired": "Geri bildirim göndermek için giriş yap",
+    "categories": {
+      "accessibility": "Erişilebilirlik",
+      "documentation": "Dokümantasyon",
+      "functionality": "İşlevsellik",
+      "internationalization": "Uluslararasılaştırma",
+      "mobile": "Mobil",
+      "other": "Diğer",
+      "performance": "Performans",
+      "security": "Güvenlik"
+    },
+    "category": "Kategori",
+    "communityDescription": "BackpackerPortal'ın geleceğini şekillendirmeye yardım et",
+    "communityFeedback": "Topluluk Geri Bildirimi",
+    "description": "Açıklama",
+    "descriptionPlaceholder": "Geri bildirimini ayrıntılı anlat; hata bildiriyorsan hatayı yeniden oluşturma adımlarını da ekle",
+    "details": "Geri Bildirim Ayrıntıları",
+    "loadError": "Geri bildirimler yüklenemedi",
+    "noFeedback": "Geri bildirim bulunamadı",
+    "noFeedbackDescription": "Aramayı veya filtreleri değiştirmeyi dene",
+    "pageDescription": "Fikirlerini paylaşarak, hata bildirerek veya soru sorarak BackpackerPortal'ı geliştirmemize yardım et. Geri bildirimin geliştirme önceliklerimizi belirler.",
+    "pageTitle": "Topluluk Geri Bildirimi",
+    "priorities": {
+      "critical": "Kritik",
+      "high": "Yüksek",
+      "low": "Düşük",
+      "medium": "Orta"
+    },
+    "priority": "Öncelik",
+    "restriction": {
+      "title": "Geri bildirim yalnızca kayıtlı kullanıcılara açık",
+      "message": "Geri bildirim göndermek ve toplulukla etkileşime geçmek için giriş yapmalı veya kayıt olmalısın."
+    },
+    "searchError": "Arama başarısız",
+    "searchPlaceholder": "Geri bildirim ara...",
+    "status": {
+      "submitted": "Gönderildi",
+      "under_review": "İnceleniyor",
+      "in_progress": "Devam ediyor",
+      "completed": "Tamamlandı",
+      "rejected": "Reddedildi",
+      "planned": "Planlandı",
+      "testing": "Test ediliyor",
+      "duplicate": "Yinelenen"
+    },
+    "submit": "Geri bildirim gönder",
+    "submitDescription": "Fikirlerini paylaşarak, hata bildirerek veya soru sorarak BackpackerPortal'ı geliştirmemize yardım et.",
+    "submitError": "Geri bildirim gönderilemedi",
+    "submitNew": "Geri bildirim gönder",
+    "submittedBy": "Gönderen",
+    "submitting": "Gönderiliyor...",
+    "submitTitle": "Geri bildirim gönder",
+    "successMessage": "BackpackerPortal'ı geliştirmemize yardım ettiğin için teşekkürler!",
+    "successTitle": "Geri bildirim gönderildi!",
+    "tags": "Etiketler",
+    "tagsHelp": "Geri bildirimin daha iyi sınıflandırılması için ilgili etiketler ekle",
+    "tagsPlaceholder": "Etiket ekle...",
+    "title": "Başlık",
+    "titlePlaceholder": "Geri bildiriminin kısa özeti",
+    "type": "Geri bildirim türü",
+    "types": {
+      "bug": "Hata bildirimi",
+      "feature": "Özellik isteği",
+      "improvement": "İyileştirme",
+      "other": "Diğer",
+      "question": "Soru"
+    },
+    "voteAuthRequired": "Oy vermek için giriş yap",
+    "voteError": "Oy verilemedi",
+    "voteSuccess": "Oyun kaydedildi!",
+    "voteSuccessMessage": "Oyun için teşekkürler!",
+    "upvote": "Artı oy",
+    "downvote": "Eksi oy",
+    "statusLabel": "Durum"
+  },
+  "fileUpload": {
+    "authRequiredMessage": "Dosya yüklemek için lütfen giriş yap",
+    "clearAll": "Tümünü temizle",
+    "dropZoneSubtitle": "Desteklenen",
+    "dropZoneTitle": "Dosyaları buraya bırak veya seçmek için tıkla",
+    "fileCategory": {
+      "other": "Diğer"
+    },
+    "invalidFiles": "geçersiz dosya",
+    "malwareScanEnabled": "Zararlı yazılım taraması açık",
+    "maxFiles": "Maks. dosya sayısı",
+    "maxSize": "Maks. boyut",
+    "noValidFiles": "Geçerli dosya yok",
+    "noValidFilesMessage": "Lütfen yüklemek için geçerli dosyalar seç",
+    "selectedFiles": "Seçilen dosyalar",
+    "unknownError": "Bilinmeyen hata",
+    "upload": "Yükle",
+    "uploaded": "Yüklendi",
+    "uploadFailed": "Yükleme başarısız",
+    "uploading": "Yükleniyor...",
+    "uploadSuccess": "Yükleme başarılı",
+    "uploadSuccessMessage": "{{count}} dosya başarıyla yüklendi",
+    "validFiles": "geçerli dosya",
+    "authRequired": "Kimlik doğrulama gerekli"
   },
   "footer": {
+    "about": {
+      "aboutUs": "Hakkımızda",
+      "contact": "İletişim",
+      "help": "Yardım",
+      "title": "Hakkımızda"
+    },
+    "company": {
+      "description": "Gezginler için sezonluk ve working holiday işleri.",
+      "title": "BackpackerPortal"
+    },
     "copyright": "Tüm hakları saklıdır.",
-    "forTravelers": "gezginler için"
+    "forTravelers": "gezginler için",
+    "legal": {
+      "cookies": "Çerezler",
+      "privacy": "Gizlilik Politikası",
+      "terms": "Kullanım Koşulları",
+      "title": "Yasal Bilgiler"
+    },
+    "madeWith": "Sevgiyle yapıldı:",
+    "quickLinks": {
+      "title": "Hızlı Bağlantılar"
+    },
+    "social": {
+      "instagram": "Instagram'da BackpackerPortal",
+      "facebook": "Facebook'ta BackpackerPortal",
+      "linkedin": "LinkedIn'de BackpackerPortal"
+    },
+    "operator": "İşletmeci: {{name}}, şirket sicil no: {{id}}, {{address}}.",
+    "popular": "Popüler iş aramaları",
+    "jobsWith": "İş ilanları: {{what}}"
   },
   "gdpr": {
+    "dataRequest": {
+      "correction": "Verilerimi düzelt",
+      "description": "Açıklama",
+      "descriptionPlaceholder": "Lütfen talebini açıkla...",
+      "portability": "Veri taşınabilirliği",
+      "selectType": "Talep türü seç",
+      "submit": "Talebi gönder",
+      "type": "Talep türü",
+      "withdrawal": "Onayı geri çek",
+      "title": "Veri talebi"
+    },
+    "privacySettings": {
+      "analyticsDescription": "Sitemizi nasıl kullandığını anlamamıza yardımcı olur",
+      "communications": "İletişim",
+      "communicationsDescription": "Güncellemeler ve bildirimler al",
+      "cookiePreferences": "Çerez tercihleri",
+      "dataActions": "Veri işlemleri",
+      "deleteData": "Verilerimi sil",
+      "exportData": "Verilerimi dışa aktar",
+      "marketing": "Pazarlama çerezleri",
+      "marketingDescription": "Kişiselleştirilmiş reklam göstermek için kullanılır",
+      "requestData": "Veri değişikliği talep et",
+      "save": "Ayarları kaydet",
+      "thirdParty": "Üçüncü taraf hizmetleri",
+      "thirdPartyDescription": "Üçüncü taraf hizmetlerinin çalışmasına izin ver",
+      "title": "Gizlilik ayarları",
+      "analytics": "Analitik çerezler"
+    },
     "cookieBanner": {
       "acceptAll": "Tümünü kabul et",
-      "title": "Çerez kullanıyoruz"
+      "acceptEssential": "Yalnızca zorunlu",
+      "customize": "Özelleştir",
+      "privacyPolicy": "Gizlilik Politikası",
+      "shortDescription": "Deneyimini iyileştirmek için çerez kullanıyoruz.",
+      "dismiss": "Çerez bildirimini kapat",
+      "preferences": "Çerez tercihleri",
+      "save": "Tercihleri kaydet",
+      "categories": {
+        "necessary": "Gerekli (her zaman açık)",
+        "functional": "İşlevsel",
+        "analytics": "Analitik",
+        "marketing": "Pazarlama"
+      }
+    }
+  },
+  "help": {
+    "categories": {
+      "account": {
+        "description": "Profil yönetimi ve ayarlar",
+        "title": "Hesap ve Ayarlar"
+      },
+      "communication": {
+        "description": "Mesajlar ve bildirimler",
+        "title": "İletişim"
+      },
+      "community": {
+        "description": "Diğer gezginlerle bağlantı kurma",
+        "title": "Topluluk"
+      },
+      "gettingStarted": {
+        "description": "Platformun kullanımıyla ilgili temel bilgiler",
+        "title": "Başlarken"
+      },
+      "jobs": {
+        "description": "İş nasıl bulunur ve alınır",
+        "title": "İş İlanları"
+      },
+      "vehicles": {
+        "title": "Araçlar",
+        "buySellDescription": "Araç alım satımı"
+      }
+    },
+    "contact": {
+      "button": "Desteğe ulaş",
+      "description": "Destek ekibimiz yanında. Bize ulaş, memnuniyetle yardımcı olalım.",
+      "title": "Yanıt bulamadın mı?"
+    },
+    "faq": {
+      "communityJoin": {
+        "question": "Topluluğa nasıl katılınır?",
+        "memberAnswer": "Kayıt ol ve profilini doldur. Topluluk bir üye rehberidir; istediğin üyeye doğrudan mesaj gönderebilirsin."
+      },
+      "howToStart": {
+        "answer": "Kayıt ol, profil oluştur ve iş ilanlarına, araçlara göz atmaya başla ya da gezgin topluluğuna katıl.",
+        "question": "BackpackerPortal'ı kullanmaya nasıl başlanır?"
+      },
+      "jobApplication": {
+        "answer": "İş ilanına tıkla, ayrıntıları oku ve işverene ulaşmak için 'İletişim' düğmesini kullan.",
+        "question": "Bir işe nasıl başvurulur?"
+      },
+      "jobSearch": {
+        "answer": "Konum, iş türü ve diğer ölçütlere göre ara. İşverenlerle doğrudan platform üzerinden iletişime geç.",
+        "question": "Yurt dışında iş nasıl bulunur?"
+      },
+      "messaging": {
+        "answer": "Kullanıcının profiline gidip 'Mesaj gönder' düğmesini kullan veya Mesajlar bölümüne git.",
+        "question": "Başka bir kullanıcıya nasıl mesaj gönderilir?"
+      },
+      "passwordChange": {
+        "question": "Şifre nasıl değiştirilir?",
+        "resetAnswer": "Çıkış yap, Giriş ekranını aç, \"Şifremi unuttum\" seçeneğini seç ve e-postayla gönderdiğimiz bağlantıyı izle."
+      },
+      "profileEdit": {
+        "answer": "Ayarlar > Profil bölümüne git ve bilgilerini, fotoğraflarını ve tercihlerini düzenle.",
+        "question": "Profilimi nasıl düzenlerim?"
+      },
+      "registration": {
+        "answer": "Evet, temel üyelik tamamen ücretsiz. Bazı premium özellikler ücretli olabilir.",
+        "question": "Kayıt ücretsiz mi?"
+      },
+      "vehiclePurchase": {
+        "answer": "Evet, platform araç alım satımına olanak tanır. Tüm işlemler güvenli ve şeffaftır.",
+        "question": "Platformdan araç satın alabilir miyim?"
+      }
+    },
+    "guides": {
+      "jobSearch": {
+        "description": "Yurt dışında etkili iş arama için ipuçları.",
+        "title": "İş Arama Rehberi"
+      },
+      "profile": {
+        "description": "İşverenleri ve topluluğu etkileyecek çekici bir profil oluşturmayı öğren.",
+        "title": "Kusursuz Profil Oluşturma"
+      },
+      "safety": {
+        "description": "Yurt dışında çalışırken ve seyahat ederken güvenlikle ilgili önemli bilgiler.",
+        "title": "Seyahat Güvenliği"
+      },
+      "title": "Kullanım Kılavuzları"
+    },
+    "hero": {
+      "subtitle": "Sorularının yanıtlarını bul ve BackpackerPortal'ı kullanmayı öğren",
+      "title": "Sana nasıl yardımcı olabiliriz?"
+    },
+    "search": {
+      "placeholder": "Yardımda ara..."
     }
   },
   "homepage": {
-    "features": {
-      "community": {
-        "title": "Topluluk"
-      },
-      "jobs": {
-        "title": "İş İlanları"
-      },
-      "title": "Neler sunuyoruz",
-      "vehicles": {
-        "title": "Araçlar"
-      }
+    "categories": {
+      "agriculture": "Çiftlik işi",
+      "title": "Kategoriye göre",
+      "titleAccent": "göz at"
+    },
+    "countries": {
+      "title": "Ülkeye göre",
+      "titleAccent": "göz at"
     },
     "finalCta": {
-      "button": "Ücretsiz kaydol"
+      "action": "Ücretsiz hesap oluştur",
+      "heading": "Beğendiğin bir şey buldun mu?",
+      "text": "Kaydettiğin işleri tüm cihazlarında tutmak için ücretsiz hesap oluştur."
     },
     "hero": {
-      "getStarted": "İş bul",
-      "title": "Backpacker Portal"
+      "headline": "Gezerken",
+      "headlineAccent": "iş bul",
+      "searchButton": "İş ara",
+      "searchLabel": "İş ara",
+      "subline": "Yeni Zelanda, ABD, Kanada, Avustralya, Birleşik Krallık ve daha fazlasında sezonluk ve working holiday işleri.",
+      "keywordPlaceholder": "İş, şirket veya yer",
+      "shortcuts": "Hızlı aramalar"
+    },
+    "latest": {
+      "seeAll": "Tüm ilanları gör",
+      "title": "Yeni ilanlar",
+      "titleAccent": "gezginler için"
+    },
+    "seo": {
+      "description": "Gezginler için sezonluk, working holiday ve uzaktan işler. Ülkeye ve kategoriye göre ilan ara; ücretsiz ve hesap gerekmez.",
+      "title": "Working Holiday ve Sezonluk İşler"
     },
     "stats": {
-      "stories": {
-        "label": "Seyahat günlükleri"
+      "daily": {
+        "label": "yeni ilan ekleniyor",
+        "value": "Her gün"
+      },
+      "free": {
+        "label": "göz atmak, hesap gerekmez",
+        "value": "Ücretsiz"
+      },
+      "jobs": {
+        "label": "Seyahat işleri"
+      }
+    },
+    "guides": {
+      "title": "Working holiday rehberleri",
+      "text": "Yola çıkmadan önce vizeler ve sezonluk işler hakkında bilgi edin.",
+      "all": "Tüm rehberler"
+    },
+    "how": {
+      "title": "Nasıl",
+      "titleAccent": "çalışır",
+      "who": "Backpacker Portal'ı Çek Cumhuriyeti'nden {{name}} (şirket sicil no: {{id}}) işletiyor.",
+      "search": {
+        "title": "Ara",
+        "text": "Ülkeye, kategoriye ve işin sunduklarına göre filtrele. Ücretsiz, hesap gerekmez."
+      },
+      "open": {
+        "title": "Orijinal ilanı aç",
+        "text": "İlanların çoğu diğer iş sitelerinden derlenir. Her birinin yayımlandığı yere bağlantı veriyoruz."
+      },
+      "apply": {
+        "title": "Doğrudan başvur",
+        "text": "O sitede, işverene veya işe alım uzmanına başvurursun. Üyelerin verdiği ilanlar için ücretsiz hesap gerekir."
       }
     }
   },
   "jobs": {
-    "title": "İş İlanları"
+    "accommodation": "Konaklama",
+    "actions": {
+      "apply": "Hemen başvur",
+      "messageAuthor": "İlan sahibine yaz",
+      "allJobs": "Tüm ilanlar",
+      "applyExternal": "Bu işe başvur",
+      "applyExternalHint": "Orijinal ilanı {{host}} üzerinde açar",
+      "ownJob": "Bu senin iş ilanın.",
+      "signInToApply": "Başvurmak için giriş yap",
+      "signInToApplyHint": "Bu ilanı bir üye verdi. Ücretsiz bir hesapla başvurabilir ve ona mesaj atabilirsin.",
+      "createAccount": "Hesap oluştur",
+      "interested": "İlgileniyor musun?",
+      "listedVia": "Kaynak: {{source}}"
+    },
+    "applications": {
+      "empty": "Henüz başvuru yok",
+      "title": "Başvurular",
+      "loadError": "Başvurular yüklenemedi.",
+      "updateError": "Başvuru güncellenemedi. Lütfen tekrar dene."
+    },
+    "apply": {
+      "coverLetter": "Ön yazı",
+      "coverLetterHint": "Deneyimini, becerilerini ve neden bu işe çok uygun olduğunu anlat.",
+      "coverLetterPlaceholder": "Bu pozisyonla neden ilgilendiğini anlat...",
+      "description": "Bu pozisyon için başvurunu gönder. Ayrıntılı bir ön yazı eklemeyi unutma.",
+      "errors": {
+        "coverLetterRequired": "Ön yazı zorunlu",
+        "failed": "İşe başvurulamadı",
+        "loginRequired": "İşe başvurmak için giriş yapmalısın"
+      },
+      "resumeUrl": "Özgeçmiş bağlantısı (isteğe bağlı)",
+      "resumeUrlHint": "Çevrimiçi özgeçmişine veya portfolyona bağlantı ver (Google Drive, Dropbox, kişisel web sitesi vb.)",
+      "submit": "Başvuruyu gönder",
+      "title": "İşe başvur",
+      "submitting": "Gönderiliyor..."
+    },
+    "author": {
+      "anonymous": "Anonim"
+    },
+    "categories": {
+      "agriculture": "Tarım",
+      "construction": "İnşaat",
+      "education": "Eğitim",
+      "healthcare": "Sağlık",
+      "other": "Diğer",
+      "remote": "Uzaktan çalışma",
+      "retail": "Perakende",
+      "tourism": "Turizm",
+      "hospitality": "Konaklama ve ağırlama"
+    },
+    "create": {
+      "fields": {
+        "additionalOptions": "Ek seçenekler",
+        "basicInfo": "Temel bilgiler",
+        "category": "Kategori",
+        "categoryDuration": "Kategori ve süre",
+        "company": "Şirket adı",
+        "currency": "Para birimi",
+        "description": "İş tanımı",
+        "descriptionTags": "Açıklama ve etiketler",
+        "duration": "Süre",
+        "employmentType": "Çalışma şekli",
+        "frequency": "Ödeme sıklığı",
+        "location": "Konum",
+        "locationSalary": "Konum ve ücret",
+        "salary": "Ücret",
+        "salaryAmount": "Ücret tutarı",
+        "tags": "Etiketler",
+        "tagsHelp": "Başkalarının ilanını bulabilmesi için ilgili etiketler ekle",
+        "title": "Pozisyon adı",
+        "accommodation": "Konaklama dahil",
+        "descriptionCounter": "{{used}} / {{max}} karakter"
+      },
+      "new": "İlan oluştur",
+      "placeholders": {
+        "category": "Kategori seç",
+        "company": "örn. Hotel Prague",
+        "description": "Ayrıntılı iş tanımı, aranan nitelikler ve yan haklar...",
+        "duration": "Süre seç",
+        "employmentType": "Çalışma şekli seç",
+        "frequency": "Ödeme sıklığı seç",
+        "location": "örn. Prag, Çek Cumhuriyeti",
+        "salary": "örn. 1200",
+        "tags": "Etiketi yazıp Enter ile onayla",
+        "title": "örn. Otel resepsiyonisti"
+      },
+      "submit": "İş ilanı oluştur",
+      "title": "Yeni iş ilanı oluştur"
+    },
+    "createNew": "İlan ekle",
+    "description": {
+      "title": "İş hakkında",
+      "empty": "Açıklama girilmemiş.",
+      "full": "Tam açıklama orijinal ilanda"
+    },
+    "details": {
+      "postedOn": "Yayım tarihi: {{date}}",
+      "whereTitle": "İşin yeri"
+    },
+    "durations": {
+      "3-6 months": "3-6 ay",
+      "6+ months": "6 aydan uzun",
+      "permanent": "Kalıcı pozisyon",
+      "1-3 months": "1-3 ay"
+    },
+    "employmentTypes": {
+      "PART_TIME": "Yarı zamanlı",
+      "FULL_TIME": "Tam zamanlı",
+      "CONTRACT": "Sözleşmeli",
+      "TEMPORARY": "Geçici",
+      "CASUAL": "Gündelik"
+    },
+    "endOfList": "Mevcut tüm ilanları gördün",
+    "error": {
+      "backToList": "Tüm ilanlara göz at",
+      "gone": "Bu ilan artık yayında değil",
+      "goneHint": "Muhtemelen pozisyon dolmuş veya ilanın süresi bitmiş. Başka birçok açık iş var."
+    },
+    "errors": {
+      "insufficientPermissions": "Yetersiz yetki:",
+      "invalidData": "Geçersiz veri",
+      "jobNotFound": "İş ilanı bulunamadı",
+      "noPermission": "Bu işlem için yetkin yok",
+      "unexpectedError": "Beklenmeyen bir hata oluştu",
+      "createFailed": "İş ilanı oluşturulamadı. Lütfen tekrar dene.",
+      "updateFailed": "İş ilanı kaydedilemedi. Lütfen tekrar dene.",
+      "deleteFailed": "İş ilanı silinemedi. Lütfen tekrar dene."
+    },
+    "filters": {
+      "any": "Hepsi",
+      "duration": "Süre"
+    },
+    "frequency": {
+      "daily": "Günlük",
+      "monthly": "Aylık",
+      "weekly": "Haftalık",
+      "yearly": "Yıllık",
+      "hourly": "Saatlik"
+    },
+    "map": {
+      "geoDenied": "Konumun alınamadı. Tarayıcı izinlerini kontrol et.",
+      "locating": "Konum bulunuyor…",
+      "nearMe": "Yakınımdaki işler",
+      "noJobs": "Bu filtrelere uyan iş yok.",
+      "viewJob": "İlanı gör",
+      "youAreHere": "Buradasın",
+      "geoUnsupported": "Bu cihazda konum özelliği kullanılamıyor."
+    },
+    "moreTags": "Daha fazla etiket",
+    "my": {
+      "badge": "Panelin",
+      "description": "İş ilanlarını ve başvuruları yönet",
+      "empty": "Henüz iş ilanın yok.",
+      "emptyTitle": "İş ilanı yok",
+      "menu": "İş ilanlarım",
+      "title": "İş İlanlarım",
+      "deleteConfirm": "İş ilanını sil",
+      "deleteConfirmDesc": "“{{title}}” silinsin mi? Bu işlem geri alınamaz."
+    },
+    "noJobsDescription": "Aramayı veya filtreleri değiştirmeyi dene",
+    "noJobsFound": "İş bulunamadı",
+    "noResults": {
+      "title": "İş ilanı bulunamadı",
+      "remove": "“{{label}}” filtresini kaldır"
+    },
+    "performance": {
+      "info": "Performans bilgisi"
+    },
+    "postedBy": "İlanı veren",
+    "search": {
+      "label": "Ara"
+    },
+    "searchPlaceholder": "İlanlarda ara...",
+    "resultsTotal_one": "{{formattedCount}} iş ilanı",
+    "resultsTotal_other": "{{formattedCount}} iş ilanı",
+    "viewList": "Liste",
+    "viewMap": "Harita",
+    "application": {
+      "sent": "Başvurun gönderildi."
+    },
+    "perks": {
+      "accommodation": "Konaklamalı",
+      "meals": "Yemek dahil",
+      "no_experience": "Deneyim gerekmez",
+      "seasonal": "Sezonluk",
+      "working_holiday": "Working holiday",
+      "visa_sponsorship": "Vize sponsorluğu",
+      "ski": "Kayak ve kış",
+      "summer": "Yaz",
+      "immediate_start": "Hemen başlanır"
+    },
+    "pay": {
+      "fromYearly": "Yıllık {{amount}} üzerinden hesaplandı (haftada 40 saat)",
+      "period": {
+        "hour": "saat",
+        "day": "gün",
+        "week": "hafta",
+        "month": "ay",
+        "year": "yıl"
+      }
+    },
+    "card": {
+      "via": "kaynak: {{source}}",
+      "remoteOk": "Remote OK'dan uzaktan işler"
+    },
+    "browse": {
+      "title": "Gezginler için işler",
+      "keyword": "İş ara",
+      "keywordPlaceholder": "İş, şirket veya yer",
+      "country": "Ülke",
+      "anyCountry": "Tüm ülkeler",
+      "city": "Şehir veya bölge",
+      "cityPlaceholder": "örn. Queenstown",
+      "category": "Kategori",
+      "anyCategory": "Tüm kategoriler",
+      "perks": "İşin sundukları",
+      "moreFilters": "Daha fazla filtre",
+      "durationHint": "Yalnızca süre belirtilen ilanlar gösterilir.",
+      "newest": "en yeniler önce",
+      "loadError": "İlanlar yüklenemedi. Bağlantını kontrol et.",
+      "showResultsUnknown": "İlanları göster",
+      "showResults_one": "{{count}} ilanı göster",
+      "showResults_other": "{{count}} ilanı göster"
+    },
+    "alert": {
+      "title": "Bunun gibi işleri e-postayla gönder",
+      "summary": "Haftalık e-posta: yeni işler — {{what}}",
+      "summaryAll": "Haftalık e-posta: tüm yeni işler",
+      "noDuration": "Sözleşme süresi filtresi e-postaya uygulanmaz.",
+      "email": "E-posta adresin",
+      "submit": "E-posta gönder",
+      "consent": "Kaydolarak bu haftalık e-postayı almayı kabul edersin. İstediğin zaman abonelikten çıkabilirsin.",
+      "privacy": "Gizlilik politikası",
+      "success": "Abone oldun. Haftada bir e-posta gönderiyoruz.",
+      "successUnfiltered": "Abone oldun. Filtreleme henüz kullanılamadığı için haftalık e-posta tüm yeni işleri içerecek.",
+      "already": "Bu adres zaten abone.",
+      "updated": "Bu adres haftalık e-postayı zaten alıyor. Filtreleri değiştirmek için e-postadaki bağlantıyla abonelikten çık ve buradan yeniden kaydol.",
+      "invalid": "Geçerli bir e-posta adresi gir.",
+      "error": "İşlem başarısız. Lütfen tekrar dene."
+    },
+    "detail": {
+      "apply": "Başvur",
+      "safety": "İş bulmak için asla para ödeme; işverenin kim olduğunu öğrenmeden para veya kimlik fotokopisi gönderme.",
+      "report": "Bu ilanı bildir",
+      "reportSubject": "İlan bildirimi",
+      "guide": "Working holiday rehberi: {{country}}",
+      "more": "Benzer ilanlar"
+    },
+    "saved": {
+      "title": "Kaydedilen işler",
+      "guestNote": "Bu ilanlar yalnızca bu tarayıcıda kayıtlı. Saklamak ve diğer cihazlarında görmek için giriş yap.",
+      "signIn": "Saklamak için giriş yap",
+      "gone": "Artık yayında olmayan: {{count}}",
+      "loadError": "Kaydettiğin işler yüklenemedi. Lütfen tekrar dene.",
+      "empty": "Henüz kayıtlı iş yok. Bir ilanı burada tutmak için kalbe dokun.",
+      "listings": "Kaydedilen pazar yeri ilanları"
+    },
+    "recent": {
+      "title": "Son görüntülenenler"
+    }
+  },
+  "languages": {
+    "dialogDescription": "Arayüz dilini seç.",
+    "machineTranslated": "Makine çevirisi"
   },
   "listings": {
+    "card": {
+      "delete": "Sil",
+      "edit": "Düzenle",
+      "featured": "Öne çıkan",
+      "inInventory": "Envanterde",
+      "noImage": "Görsel yok",
+      "pendingTransfer": "Devir bekliyor",
+      "sold": "Satıldı",
+      "view": "Görüntüle"
+    },
+    "create": "İlan oluştur",
+    "createNew": "İlan oluştur",
+    "delete": {
+      "description": "Bu ilanı silmek istediğine emin misin? Bu işlem geri alınamaz.",
+      "error": "İlan silinemedi",
+      "success": "İlan silindi",
+      "title": "İlan silinsin mi?"
+    },
+    "deleteConfirm": "İlanı sil",
+    "deleteConfirmDesc": "Bu ilanı silmek istediğine emin misin? Bu işlem geri alınamaz.",
+    "description": "Satılık araçlara, malzemelere ve ekipmana göz at",
+    "edit": {
+      "notOwner": "Bu ilanı düzenleme yetkin yok."
+    },
+    "endOfList": "Mevcut tüm ilanları gördün",
+    "detail": {
+      "backToListings": "İlanlara dön",
+      "contactSeller": "Satıcıya ulaş",
+      "description": "Açıklama",
+      "equipment": "Donanım",
+      "inspectionNotes": "Muayene notları",
+      "inspectionValid": "Muayene geçerli",
+      "listedOn": "İlan tarihi",
+      "loading": "Yükleniyor...",
+      "location": "Konum",
+      "locationsAvailable": "{{count}} konum mevcut",
+      "make": "Marka",
+      "makeOffer": "Teklif ver",
+      "mileage": "Kilometre",
+      "model": "Model",
+      "notAvailable": "Bu ilan şu anda kullanılamıyor.",
+      "notFound": "İlan bulunamadı",
+      "price": "Fiyat",
+      "seller": "Satıcı",
+      "vehicleDetails": "Araç bilgileri",
+      "vin": "Şasi no (VIN)",
+      "year": "Yıl",
+      "yourOffer": "Teklifin",
+      "offeredOn": "Teklif tarihi",
+      "updateOffer": "Teklifi güncelle",
+      "offerRejected": "Teklifin reddedildi",
+      "rejectedOffer": "Teklif edilen",
+      "makeNewOffer": "Yeni teklif ver",
+      "signInToOffer": "Teklif vermek için giriş yap"
+    },
+    "makeOffer": "Teklif ver",
+    "makeOfferDescription": "Teklifini satıcıya gönder. Satıcıya bildirim gider; teklifi kabul veya reddedebilir.",
+    "askingPrice": "İstenen fiyat",
+    "transfer": {
+      "buyer": "Alıcı",
+      "buyerReceived": "Alıcı teslim aldığını onayladı",
+      "cancel": "Devri iptal et",
+      "cancelPrompt": "Bu devir iptal edilsin mi? İlan tekrar satışta durumuna döner.",
+      "completedDesc": "Bu devir tamamlandı",
+      "completedTitle": "Devir tamamlandı",
+      "confirmationStatus": "Onay durumu",
+      "confirmDelivery": "Teslimatı onayla",
+      "confirmDeliveryPrompt": "Ürünü teslim ettiğini onaylıyor musun? Bu işlem geri alınamaz.",
+      "confirmReceipt": "Teslim aldığını onayla",
+      "confirmReceiptPrompt": "Ürünü teslim aldığını onaylıyor musun? Bu işlem geri alınamaz.",
+      "finalPrice": "Son fiyat",
+      "ownershipTransferred": "Sahiplik alıcıya devredildi.",
+      "pendingDesc": "Devrin tamamlanması için iki tarafın da onaylaması gerekir",
+      "seller": "Satıcı",
+      "sellerConfirmed": "Satıcı teslimatı onayladı",
+      "status": {
+        "cancelled": "İptal edildi",
+        "pending": "Onay bekliyor",
+        "processing": "İşleniyor",
+        "completed": "Tamamlandı"
+      },
+      "youAreNowOwner": "Artık bu ürünün sahibisin.",
+      "youConfirmed": "Teslimatı onayladın",
+      "youReceived": "Teslim aldığını onayladın",
+      "title": "Sahiplik devri"
+    },
+    "yourOffer": "Teklifin",
+    "difference": "Fark",
+    "message": "Mesaj",
+    "offerSuccess": "Teklif gönderildi!",
+    "offerSuccessDescription": "Satıcıya teklifin bildirilecek.",
+    "offerError": "Teklif oluşturulamadı",
+    "submitOffer": "Teklifi gönder",
+    "messagePlaceholder": "Satıcıya bir mesaj ekle (isteğe bağlı)",
+    "filters": {
+      "category": "Kategori",
+      "condition": "Durum",
+      "currency": "Para birimi",
+      "location": "Konum",
+      "maxPrice": "Maks. fiyat",
+      "minPrice": "Min. fiyat"
+    },
+    "form": {
+      "addLocation": "Konum ekle",
+      "basicInfo": "Temel bilgiler",
+      "category": "Kategori",
+      "condition": "Durum",
+      "currency": "Para birimi",
+      "description": "Açıklama",
+      "descriptionPlaceholder": "Ürününü ayrıntılı anlat...",
+      "equipment": "Donanım",
+      "equipmentPlaceholder": "örn. GPS, tavan bagajı vb. (eklemek için Enter'a bas)",
+      "featureAsTop": "Üst sırada öne çıkar (premium yerleşim)",
+      "inspectionNotes": "Muayene notları",
+      "inspectionValidUntil": "Muayene geçerlilik tarihi",
+      "listForSale": "Bu ürünü pazar yerinde satışa çıkar",
+      "locationN": "Konum {{n}}",
+      "locations": "Konumlar",
+      "make": "Marka",
+      "makePlaceholder": "örn. Toyota",
+      "mapPreview": "Harita önizlemesi",
+      "mileage": "Kilometre (km)",
+      "model": "Model",
+      "modelPlaceholder": "örn. Camry",
+      "photos": "Fotoğraflar",
+      "photosHint": "En fazla 10 fotoğraf yükleyebilirsin. Dosyalar formu gönderdiğinde yüklenir.",
+      "price": "Fiyat",
+      "primaryLocation": "Ana konum",
+      "saleSettings": "Satış ayarları",
+      "searchLocation": "Ülke veya şehir ara...",
+      "title": "Başlık",
+      "titlePlaceholder": "örn. Toyota Camry 2015",
+      "uploadError": "Fotoğraflar yüklenemedi. Lütfen tekrar dene.",
+      "vehicleDetails": "Araç bilgileri",
+      "vin": "Şasi no (VIN)",
+      "year": "Yıl",
+      "invalidYear": "{{min}} ile {{max}} arasında bir yıl gir.",
+      "priceRequired": "Ürünü satışa çıkarmak için 0'dan büyük bir fiyat gir.",
+      "saveError": "İlan kaydedilemedi."
+    },
+    "my": {
+      "badge": "Pazar Yerin",
+      "description": "Pazar yerindeki ürünlerini ve araçlarını yönet",
+      "empty": "Henüz ilanın yok. İlk ilanını oluştur!",
+      "emptyTitle": "İlan yok",
+      "title": "İlanlarım"
+    },
+    "noResults": {
+      "description": "Filtreleri veya arama terimini değiştirmeyi dene",
+      "title": "İlan bulunamadı"
+    },
+    "offers": {
+      "accept": "Teklifi kabul et",
+      "askingPrice": "İstenen fiyat",
+      "buyerOffer": "Alıcının teklifi",
+      "confirmAccept": "Teklifi kabul et",
+      "confirmAcceptDesc": "Bu teklif kabul edilsin mi? Devir süreci başlayacak.",
+      "confirmReject": "Teklifi reddet",
+      "confirmRejectDesc": "Bu teklif reddedilsin mi? Bu işlem geri alınamaz.",
+      "empty": "Henüz teklif yok",
+      "error": "Bir hata oluştu",
+      "message": "Mesaj",
+      "offeredPrice": "Teklif edilen fiyat",
+      "reject": "Reddet",
+      "title": "Alıcılardan gelen teklifler",
+      "myEmpty": "Henüz teklif vermedin",
+      "unknownListing": "Bilinmeyen ilan",
+      "sellerLabel": "Satıcı",
+      "offeredOn": "Teklif tarihi",
+      "yourMessage": "Mesajın",
+      "viewListing": "İlanı gör",
+      "yourOffer": "Teklifin",
+      "status": {
+        "cancelled": "İptal edildi",
+        "expired": "Süresi doldu",
+        "pending": "Beklemede",
+        "accepted": "Kabul edildi",
+        "rejected": "Reddedildi",
+        "withdrawn": "Geri çekildi"
+      }
+    },
+    "tabs": {
+      "myListings": "İlanlarım",
+      "myOffers": "Tekliflerim"
+    },
+    "results": "{{count}} ilan gösteriliyor",
+    "search": {
+      "placeholder": "İlan ara..."
+    },
+    "stats": {
+      "forSale": "Satılık",
+      "inInventory": "Envanterde",
+      "sold": "Satıldı",
+      "total": "Toplam"
+    },
     "title": "Pazar Yeri",
     "categories": {
       "campingGear": "Kamp Malzemeleri",
@@ -89,57 +1253,432 @@
       "sports": "Spor",
       "books": "Kitaplar",
       "other": "Diğer"
+    },
+    "offerUpdated": "Teklif güncellendi"
+  },
+  "location": {
+    "backToCountries": "← Ülkelere dön",
+    "cities": "Şehirler",
+    "countries": "Ülkeler",
+    "noLocationFound": "Konum bulunamadı.",
+    "otherCountries": "Diğer ülkeler",
+    "searchPlaceholder": "Ülke veya şehir ara...",
+    "selectCity": "Aşağıdaki listeden bir şehir seç",
+    "selectCountryFirst": "Önce ülke, sonra şehir seç",
+    "selectCountryThenCity": "Önce bir ülke seç, ardından şehir seç",
+    "selectPlaceholder": "Konum seç..."
+  },
+  "notifications": {
+    "offers": {
+      "title": "Yeni teklif hareketi",
+      "message": "{{count}} okunmamış teklifin var"
+    }
+  },
+  "marketplace": {
+    "jobs": {
+      "description": "Dünya genelinde seyahat işleri ve fırsatları bul"
+    },
+    "map": {
+      "noListingsWithLocation": "Konum bilgisi olan ilan yok",
+      "viewDetails": "Ayrıntıları gör"
+    },
+    "subtitle": "Sırt çantalı maceraların için ihtiyacın olan her şeyi bul",
+    "title": "Sırt Çantalı Pazarı",
+    "vehicles": {
+      "description": "Seyahatlerin için araç al, sat veya kirala"
+    },
+    "viewToggle": {
+      "combined": "Birlikte",
+      "combinedView": "Birleşik görünüm",
+      "list": "Liste",
+      "listView": "Liste görünümü",
+      "map": "Harita",
+      "mapView": "Harita görünümü"
     }
   },
   "messages": {
+    "ariaLabel": "Mesaj yaz",
+    "badge": "Gelen kutun",
+    "conversation": "Sohbet",
+    "conversations": "Sohbetler",
+    "filters": {
+      "all": "Tümü",
+      "direct": "Doğrudan",
+      "jobs": "İşler",
+      "listings": "İlanlar"
+    },
+    "inputLabel": "Mesaj yaz",
+    "inputPlaceholder": "Bir mesaj yaz...",
+    "loading": "Yükleniyor...",
+    "noConversations": "Henüz sohbet yok.",
+    "noMessages": "Henüz mesaj yok.",
+    "noConversationsFiltered": "Bu türde sohbet yok.",
+    "pickConversation": "Yazışmaya başlamak için bir sohbet seç.",
+    "placeholder": "Mesaj yaz...",
+    "restriction": {
+      "message": "Mesajlara erişmek için giriş yapmalısın",
+      "title": "Erişim kısıtlı"
+    },
+    "scrollForMore": "Eski mesajlar için yukarı kaydır...",
     "send": "Gönder",
-    "title": "Mesajlar"
+    "seo": {
+      "description": "Mesajlarını ve yazışmalarını yönet",
+      "title": "Mesajlar"
+    }
   },
   "nav": {
     "community": "Topluluk",
+    "communityDesc": "Gezginlerle tanış",
+    "faq": "SSS",
     "jobs": "İş İlanları",
-    "vehicles": "Araçlar"
+    "jobsDesc": "Dünya genelinde seyahat işleri bul",
+    "vehicles": "Araçlar",
+    "vehiclesDesc": "Araç al ve sat",
+    "mobile": {
+      "jobs": "İşler",
+      "saved": "Kayıtlı",
+      "guides": "Rehberler",
+      "more": "Daha fazla"
+    }
   },
   "navigation": {
-    "about": "Hakkında",
     "community": "Topluluk",
-    "home": "Ana Sayfa",
+    "feedback": "Geri bildirim",
     "jobs": "İş İlanları",
     "language": "Dil",
     "listings": "Pazar Yeri",
+    "marketplace": "Pazar Yeri",
     "menu": "Menü",
     "messages": "Mesajlar",
+    "myListings": "İlanlarım",
+    "mySection": "Benim",
+    "myTravelPlans": "Seyahat Planlarım",
     "profile": "Profil",
     "settings": "Ayarlar",
-    "travel": "Seyahat",
-    "travel_stories": "Hikayeler"
+    "travelPlans": "Seyahat Planları",
+    "vehicles": "Araçlar",
+    "favorites": "Favoriler",
+    "jobsShort": "İşler",
+    "guides": "Rehberler",
+    "saved": "Kayıtlı",
+    "more": "Daha fazla",
+    "guestNote": "İş aramak ve kaydetmek için hesap gerekmez."
   },
   "offline": {
-    "title": "Çevrimdışısınız"
+    "draftMessages": "Taslak mesajlar (cihazda kayıtlı)",
+    "features": "Çevrimdışıyken şunları yapabilirsin:",
+    "message": "Lütfen internet bağlantını kontrol edip tekrar dene.",
+    "retry": "Tekrar dene",
+    "title": "Çevrimdışısınız",
+    "viewCached": "Daha önce yüklenen sayfaları görüntüle",
+    "viewProfile": "Profilini görüntüle"
+  },
+  "performance": {
+    "metrics": {
+      "lastUpdate": "Son güncelleme",
+      "memory": "Bellek",
+      "renderTime": "İşleme süresi",
+      "domNodes": "DOM düğümleri"
+    },
+    "monitor": {
+      "title": "Performans izleyici"
+    },
+    "status": {
+      "critical": "Kritik",
+      "warning": "Uyarı",
+      "good": "İyi"
+    },
+    "suggestions": {
+      "title": "Optimizasyon önerileri"
+    }
   },
   "profile": {
-    "editProfile": "Profili düzenle"
+    "addInterest": "İlgi alanı ekle",
+    "addLanguage": "Dil ekle",
+    "basicInfo": "Temel bilgiler",
+    "bio": "Hakkımda",
+    "bioPlaceholder": "Kendinden ve seyahat hayallerinden bahset...",
+    "createProfile": "Profil oluştur",
+    "createProfilePrompt": "Profil oluştur ve sırt çantalı yolculuğuna başla.",
+    "createSuccess": "Profil oluşturuldu",
+    "dateOfBirth": "Doğum tarihi",
+    "displayName": "Görünen ad",
+    "displayNamePlaceholder": "Başkaları seni nasıl görecek",
+    "editProfile": "Profili düzenle",
+    "experienceBeginner": "Yeni başlayan",
+    "experienceExpert": "Uzman",
+    "experienceIntermediate": "Orta düzey",
+    "firstName": "Ad",
+    "firstNamePlaceholder": "Adını gir",
+    "imageTooLarge": "Görsel çok büyük (en fazla 5MB)",
+    "imageUploadFailed": "Görsel yüklenemedi",
+    "imageUploadSuccess": "Görsel yüklendi",
+    "interestPlaceholder": "örn. Doğa yürüyüşü, fotoğrafçılık",
+    "interests": "İlgi alanları",
+    "invalidImageType": "Lütfen bir görsel dosyası yükle",
+    "languagePlaceholder": "örn. İngilizce, İspanyolca",
+    "languages": "Diller",
+    "lastName": "Soyad",
+    "lastNamePlaceholder": "Soyadını gir",
+    "location": "Konum",
+    "locationInfo": "Konum ve seyahat",
+    "locationPlaceholder": "Şu an bulunduğun şehir veya ülke",
+    "makeProfilePublic": "Profilim diğer sırt çantalılara görünsün",
+    "memberSince": "Üyelik tarihi",
+    "nationality": "Uyruk",
+    "nationalityPlaceholder": "Uyruğun",
+    "noInterests": "Henüz ilgi alanı eklenmedi",
+    "noLanguages": "Henüz dil eklenmedi",
+    "noProfile": "Henüz profil yok",
+    "privacy": "Gizlilik ayarları",
+    "private": "Gizli",
+    "profileDescription": "Profilini tamamla, diğer sırt çantalılarla tanış ve yeni fırsatlar keşfet.",
+    "profileInfo": "Profil bilgileri",
+    "profileVisibility": "Profil görünürlüğü",
+    "public": "Herkese açık",
+    "saveFailed": "Profil kaydedilemedi",
+    "socialMedia": "Sosyal medya",
+    "travelExperience": "Seyahat deneyimi",
+    "updateProfile": "Profili güncelle",
+    "updateSuccess": "Profil güncellendi",
+    "uploadProfilePicture": "Profil fotoğrafı yüklemek için simgeye tıkla"
+  },
+  "settings": {
+    "badge": "Tercihler",
+    "cookies": {
+      "analytics": "Analitik çerezler",
+      "analyticsDesc": "Siteyi geliştirmemize yardımcı olur",
+      "essential": "Zorunlu çerezler",
+      "essentialDesc": "Sitenin çalışması için gerekli",
+      "functional": "İşlevsel çerezler",
+      "functionalDesc": "Tercihlerini hatırlar",
+      "marketing": "Pazarlama çerezleri",
+      "marketingDesc": "Kişiselleştirilmiş reklamlar",
+      "title": "Çerezler ve gizlilik"
+    },
+    "description": "Tercihlerini yönet",
+    "notifications": {
+      "email": "E-posta bildirimleri",
+      "emailDesc": "Güncellemeleri e-postayla al",
+      "marketing": "Pazarlama iletileri",
+      "marketingDesc": "Tanıtım e-postaları ve güncellemeler al",
+      "push": "Anlık bildirimler",
+      "pushDesc": "Tarayıcıda anlık bildirim al",
+      "title": "Bildirimler"
+    },
+    "privacy": {
+      "friends": "Yalnızca arkadaşlar",
+      "private": "Gizli",
+      "profileVisibility": "Profil görünürlüğü",
+      "public": "Herkese açık",
+      "showEmail": "E-posta adresini göster",
+      "showEmailDesc": "Başkaları e-postanı görebilsin",
+      "showLocation": "Konumu göster",
+      "showLocationDesc": "Başkaları konumunu görebilsin",
+      "title": "Gizlilik"
+    },
+    "saveError": "Ayarlar kaydedilemedi. Lütfen tekrar dene.",
+    "saveSuccess": "Ayarlar kaydedildi!",
+    "title": "Ayarlar",
+    "loadError": "Ayarlar yüklenemedi. Varsayılanlar kullanılıyor."
   },
   "travel": {
-    "title": "Seyahat Planlama"
+    "actions": {
+      "delete": "Planı sil",
+      "edit": "Planı düzenle",
+      "view": "Ayrıntıları gör",
+      "create": "Plan oluştur"
+    },
+    "basics": {
+      "notes": "Notlar",
+      "notesPlaceholder": "Seyahat planınla ilgili notlar ekle",
+      "titlePlaceholder": "Plan başlığını gir",
+      "visibility": "Görünürlük",
+      "title": "Başlık"
+    },
+    "create": {
+      "add": "Ekle",
+      "cancel": "İptal",
+      "create": "Plan oluştur",
+      "creating": "Oluşturuluyor...",
+      "destinationPlaceholder": "Varış yeri ekle...",
+      "destinations": "Varış yerleri",
+      "duration": "Süre",
+      "endDate": "Bitiş tarihi",
+      "errors": {
+        "failed": "Seyahat planı oluşturulamadı. Lütfen tekrar dene.",
+        "invalidDates": "Başlangıç tarihi bitiş tarihinden önce olmalı"
+      },
+      "itinerary": "Gezi programı",
+      "notes": "Notlar ve ayrıntılar",
+      "notesLabel": "Ek notlar",
+      "notesPlaceholder": "Gezini, özel gereksinimlerini veya diğer ayrıntıları anlat...",
+      "participantPlaceholder": "Katılımcı e-postası ekle...",
+      "participants": "Katılımcılar",
+      "startDate": "Başlangıç tarihi",
+      "titlePlaceholder": "örn. Sırt çantasıyla Avrupa 2024",
+      "tripTitle": "Gezi başlığı",
+      "visibility": "Görünürlük ve paylaşım",
+      "visibilityLabel": "Bu planı kim görebilir?",
+      "basicInfo": "Temel bilgiler",
+      "endBeforeStart": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
+      "error": "Seyahat planı oluşturulamadı. Lütfen tekrar dene."
+    },
+    "createNew": "Plan oluştur",
+    "days": "gün",
+    "delete": {
+      "error": "Seyahat planı silinemedi. Lütfen tekrar dene.",
+      "confirm": "Bu seyahat planını silmek istediğine emin misin?"
+    },
+    "description": "Sırt çantalı maceralarını planla ve diğer gezginlerle tanış",
+    "duration": "Süre",
+    "endOfList": "Tüm seyahat planlarını gördün",
+    "filters": {
+      "destinations": "Varış yerleri",
+      "endDate": "Bitiş tarihi",
+      "startDate": "Başlangıç tarihi",
+      "visibility": "Görünürlük"
+    },
+    "itinerary": {
+      "location": "Konum",
+      "note": "Not (isteğe bağlı)",
+      "title": "Etkinlik",
+      "titlePlaceholder": "Etkinlik başlığı",
+      "date": "Tarih"
+    },
+    "my": {
+      "badge": "Yolculukların",
+      "description": "Seyahat planlarını ve gezi programlarını yönet",
+      "empty": "Henüz seyahat planın yok.",
+      "emptyTitle": "Seyahat planı yok",
+      "title": "Seyahat Planlarım"
+    },
+    "noResults": {
+      "description": "Filtreleri değiştirmeyi dene veya ilk seyahat planını oluştur",
+      "title": "Seyahat planı bulunamadı"
+    },
+    "participants": "katılımcı",
+    "private": "Gizli",
+    "public": "Herkese açık",
+    "results": "{{count}} seyahat planı gösteriliyor",
+    "search": {
+      "placeholder": "Seyahat planı ara..."
+    },
+    "shared": {
+      "title": "Benimle paylaşılanlar",
+      "badge": "Paylaşılan"
+    },
+    "title": "Seyahat Planlama",
+    "visibility": {
+      "private": "Gizli",
+      "privateDesc": "Bu planı yalnızca sen ve davet edilen katılımcılar görebilir",
+      "publicDesc": "Herkes bu planı keşfedip görebilir",
+      "public": "Herkese açık"
+    },
+    "publicPlans": "Herkese açık seyahat planları"
   },
   "travelLogs": {
+    "backToMyLogs": "Seyahat günlüklerime dön",
+    "backToStories": "Hikayelere dön",
     "card": {
+      "noPhoto": "📝 Fotoğraf yok",
       "readMore": "Devamını oku"
     },
+    "create": "Seyahat günlüğü oluştur",
+    "creating": "Oluşturuluyor...",
+    "delete": {
+      "description": "Bu seyahat günlüğünü silmek istediğine emin misin? Bu işlem geri alınamaz.",
+      "error": "Seyahat günlüğü silinemedi",
+      "success": "Seyahat günlüğü silindi",
+      "title": "Seyahat günlüğü silinsin mi?"
+    },
+    "description": "Dünyanın dört yanındaki gezginlerin maceralarını ve deneyimlerini keşfet",
+    "detail": {
+      "author": "Yazar",
+      "photos": "Fotoğraflar",
+      "title": "Seyahat Hikayesi",
+      "viewProfile": "Yazarın profilini gör"
+    },
+    "edit": {
+      "title": "Seyahat günlüğünü düzenle"
+    },
+    "emptyMyLogs": "Henüz seyahat hikayesi paylaşmadın. İlk maceranı paylaş!",
+    "errors": {
+      "contentRequired": "İçerik zorunlu",
+      "createFailed": "Seyahat günlüğü oluşturulamadı",
+      "loadFailed": "Seyahat günlüğü yüklenemedi",
+      "loadListFailed": "Seyahat günlükleri yüklenemedi",
+      "loginRequired": "Seyahat günlüğü oluşturmak için giriş yapmalısın",
+      "notFound": "Seyahat günlüğü bulunamadı",
+      "notOwner": "Yalnızca kendi seyahat günlüklerini düzenleyebilirsin",
+      "titleRequired": "Başlık zorunlu",
+      "updateFailed": "Seyahat günlüğü güncellenemedi"
+    },
+    "form": {
+      "location": "Konum",
+      "locationPlaceholder": "örn. Reykjavik, İzlanda",
+      "private": "🔒 Gizli (yalnızca sen görürsün)",
+      "public": "🌍 Herkese açık (herkes görür)",
+      "story": "Hikaye",
+      "storyPlaceholder": "Deneyimini anlat...",
+      "title": "Başlık",
+      "titlePlaceholder": "örn. İzlanda maceram",
+      "visibility": "Görünürlük"
+    },
+    "loginToView": "Seyahat hikayelerini görmek için lütfen giriş yap",
     "myStories": "Hikayelerim",
+    "myTravelStories": "Seyahat Hikayelerim",
+    "noStories": "Henüz herkese açık seyahat hikayesi yok. İlk paylaşan sen ol!",
+    "shareDescription": "Maceralarını ve deneyimlerini dünyaya anlat",
     "shareStory": "Hikaye paylaş",
-    "title": "Seyahat Hikayeleri"
+    "shareYourStory": "Seyahat hikayeni paylaş",
+    "title": "Seyahat Hikayeleri",
+    "visibility": {
+      "private": "🔒 Gizli",
+      "public": "🌍 Herkese açık"
+    }
   },
   "ui": {
+    "drawer": {
+      "close": "Paneli kapat",
+      "closeMenu": "Menüyü kapat"
+    },
+    "error": {
+      "dismiss": "Hata mesajını kapat"
+    },
+    "loadingSpinner": "Yükleme göstergesi",
     "modal": {
+      "close": "Kapat"
+    },
+    "navigation": {
+      "breadcrumb": "Sayfa yolu",
+      "home": "Ana sayfa",
+      "main": "Ana",
+      "mobile": "Mobil",
+      "skipToContent": "Ana içeriğe geç"
+    },
+    "notifications": {
+      "ariaLabel": "Bildirimler",
+      "list": "Bildirim listesi",
+      "markAllAsRead": "Tümünü okundu say",
+      "title": "Bildirimler"
+    },
+    "tagsInput": {
+      "removeTag": "Etiketi kaldır"
+    },
+    "share": {
+      "copied": "Bağlantı kopyalandı",
+      "share": "Paylaş",
+      "failed": "Adres çubuğundaki bağlantıyı kopyala"
+    },
+    "sheet": {
       "close": "Kapat"
     }
   },
-  "vehicles": {
-    "market": {
-      "title": "Araç Pazarı"
-    }
+  "user": {
+    "myProfile": "Profilim",
+    "profile": "Kullanıcı profili",
+    "settings": "Ayarlar"
   },
   "commandPalette": {
     "navigate": "Gezin",
@@ -169,7 +1708,9 @@
     "placeholder": "Ara veya git…",
     "empty": "Sonuç yok.",
     "results": "Sonuçlar",
-    "open": "Ara"
+    "open": "Ara",
+    "saved": "Kaydedilen işler",
+    "guides": "Working holiday rehberleri"
   },
   "invite": {
     "title": "Arkadaşlarını davet et, ekibini büyüt",
@@ -192,9 +1733,9 @@
     "placeholder": "sen@email.com",
     "action": "Abone ol",
     "loading": "…",
-    "success": "Tamam! Gelen kutunu kontrol et. 🎉",
     "already": "Zaten abonesin.",
-    "error": "Geçerli bir e-posta gir ve tekrar dene."
+    "error": "Geçerli bir e-posta gir ve tekrar dene.",
+    "subscribedWeekly": "Abone oldun. İş uyarıları haftalık gönderilir."
   },
   "install": {
     "title": "Backpacker Portal'ı yükle",
@@ -202,5 +1743,32 @@
     "action": "Yükle",
     "dismiss": "Şimdi değil",
     "close": "Kapat"
+  },
+  "favorites": {
+    "loadError": "Favoriler yüklenemedi",
+    "remove": "Favorilerden çıkar",
+    "add": "Favorilere ekle",
+    "title": "Favoriler",
+    "description": "Kaydettiğin ilanlar ve iş ilanları",
+    "badge": "Favorilerin",
+    "empty": "Henüz favori yok",
+    "emptyHint": "Bir ilanı veya iş ilanını buraya kaydetmek için kalbe dokun.",
+    "listings": "Favori ilanlar",
+    "jobs": "Favori iş ilanları"
+  },
+  "search": {
+    "placeholder": "İş ara…",
+    "searching": "Aranıyor...",
+    "noResults": "Sonuç yok",
+    "types": {
+      "listing": "İlan",
+      "job": "İş",
+      "travelLog": "Seyahat günlüğü"
+    },
+    "clear": "Aramayı temizle",
+    "allJobs": "“{{q}}” ile eşleşen tüm işler"
+  },
+  "reactions": {
+    "loginToReact": "Tepki vermek için giriş yap"
   }
 }

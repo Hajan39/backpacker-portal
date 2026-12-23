@@ -1,86 +1,1249 @@
 {
+  "about": {
+    "features": {
+      "community": {
+        "description": "他の旅行者とつながり、体験を共有しましょう。",
+        "title": "旅行者コミュニティ"
+      },
+      "jobs": {
+        "description": "旅をしながらお金を稼げる海外の仕事を見つけましょう。",
+        "title": "世界中の求人"
+      },
+      "safety": {
+        "title": "安全と信頼",
+        "sourcesDescription": "求人は公開されている求人フィードとメンバーの投稿から集めたもので、個別の確認はしていません。"
+      },
+      "vehicles": {
+        "title": "旅行者向けの車両",
+        "buySellDescription": "冒険のための車両を売買できます。"
+      }
+    },
+    "hero": {
+      "description": "人生を変え、新しい世界を開くチャンスと旅行者をつなぎます。",
+      "subtitle": "求人、車両、世界中の旅行者コミュニティへの入り口",
+      "title": "BackpackerPortal"
+    },
+    "mission": {
+      "description": "すべての旅行者が、世界のどこでも仕事、移動手段、仲間を見つけられるようにしたいと考えています。旅は誰にとっても身近で、安全で、実りあるものであるべきだと信じています。",
+      "title": "私たちの使命"
+    },
+    "story": {
+      "description": "BackpackerPortalは、旅をもっと身近で手軽なものにしたいという思いから生まれました。私たち自身も旅行者だった頃、仕事や移動手段を探すことや、地域の人々とつながることに苦労しました。",
+      "title": "私たちのストーリー",
+      "vision": "今、私たちはこうした課題を解決し、すべての旅行者が冒険と発見の夢を叶えられるプラットフォームを作っています。"
+    },
+    "values": {
+      "innovation": {
+        "description": "ユーザーのニーズに合わせて、プラットフォームを改善し続けます。",
+        "title": "革新"
+      },
+      "passion": {
+        "description": "冒険や新しい体験を求める気持ちを理解しています。",
+        "title": "旅への情熱"
+      },
+      "quality": {
+        "title": "サービス品質",
+        "sourcesDescription": "掲載情報は公開されている求人フィードとメンバーから寄せられています。一件ずつの確認はしていないため、決める前に内容をよくご確認ください。"
+      },
+      "title": "私たちの価値観",
+      "transparency": {
+        "description": "すべての情報は明確でわかりやすくしています。",
+        "title": "透明性"
+      }
+    }
+  },
+  "applications": {
+    "my": {
+      "badge": "あなたの応募"
+    },
+    "myApplications": {
+      "description": "すべての応募状況をまとめて確認できます",
+      "empty": "まだ求人に応募していません。求人を探して始めましょう！",
+      "error": "応募情報を読み込めませんでした。もう一度お試しください。",
+      "loginRequired": "応募を確認するにはログインが必要です",
+      "title": "自分の応募"
+    }
+  },
   "auth": {
+    "alreadyHaveAccount": "アカウントをお持ちですか？",
+    "backToLogin": "ログインに戻る",
+    "callback": {
+      "completing": "ログインを完了しています...",
+      "error": "認証に失敗しました",
+      "redirecting": "{{seconds}}秒後にトップページへ移動します..."
+    },
+    "confirmPassword": "パスワード（確認）",
+    "confirmPasswordPlaceholder": "パスワードを再入力",
     "email": "メール",
+    "emailPlaceholder": "メールアドレスを入力",
+    "errors": {
+      "createAccountFailed": "アカウントを作成できませんでした",
+      "googleSignInFailed": "Googleでログインできませんでした",
+      "signInFailed": "ログインできませんでした",
+      "invalidCredentials": "メールアドレスまたはパスワードが正しくありません。",
+      "emailNotConfirmed": "ログインする前にメールアドレスの確認を完了してください。",
+      "userAlreadyRegistered": "このメールアドレスのアカウントはすでに存在します。",
+      "rateLimit": "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
+      "weakPassword": "パスワードの強度が足りません。8文字以上にしてください。"
+    },
     "forgotPassword": "パスワードをお忘れですか？",
+    "forgotPasswordDescription": "メールアドレスを入力すると、パスワード再設定用のリンクをお送りします。",
     "login": "ログイン",
+    "newPassword": "新しいパスワード",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "orContinueWith": "または次の方法で続行",
     "password": "パスワード",
+    "passwordPlaceholder": "パスワードを入力",
+    "passwordResetError": "パスワード再設定メールを送信できませんでした。もう一度お試しください。",
+    "passwordResetSuccess": "パスワードを更新しました",
+    "passwordResetSuccessDescription": "パスワードが更新されました。移動しています...",
+    "passwordsDoNotMatch": "パスワードが一致しません",
+    "refreshStatus": "状態を更新",
     "register": "登録",
+    "registrationInfo": "登録は無料で、数分で完了します",
+    "remainingAttempts": "残りの試行回数：{{count}}",
+    "required": "認証が必要です",
+    "resendVerificationEmail": "メールを再送",
+    "sendResetEmail": "再設定メールを送信",
+    "setNewPassword": "新しいパスワードを設定",
+    "setNewPasswordDescription": "下に新しいパスワードを入力してください。",
     "signIn": "サインイン",
+    "signInDescription": "ログインすると、会員限定の機能を利用できます",
     "signInWithGoogle": "Googleで続ける",
     "signOut": "サインアウト",
-    "signUp": "サインアップ"
+    "signUp": "サインアップ",
+    "signUpDescription": "アカウントを作成して、バックパッカーの旅を始めましょう",
+    "tooManyAttempts": "ログインの試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+    "tryAgainIn": "{{time}}後にもう一度お試しください",
+    "updatePassword": "パスワードを更新",
+    "verificationEmailError": "確認メールを送信できませんでした。もう一度お試しください。",
+    "verificationEmailSent": "確認メールを送信しました！",
+    "verifyEmailDescription": "メールを確認し、確認リンクをクリックしてアカウント設定を完了してください。",
+    "verifyingResetLink": "再設定リンクを確認しています...",
+    "verifyEmailTitle": "メールアドレスの確認",
+    "signInToContinue": "続けるにはログインしてください",
+    "passwordMinLength": "パスワードは8文字以上にしてください",
+    "checkYourEmail": "メールを確認してください",
+    "passwordResetNeutral": "このアドレスのアカウントがある場合は、再設定リンクを送信しました。",
+    "close": "閉じる",
+    "resetLinkInvalidTitle": "リンクが期限切れか無効です",
+    "resetLinkInvalidDescription": "このパスワード再設定リンクは使えなくなりました。新しいリンクをリクエストしてください。",
+    "requestNewLink": "新しいリンクをリクエスト",
+    "resetPasswordTitle": "パスワードの再設定",
+    "togglePasswordVisibility": "パスワードを表示"
   },
   "brand": {
     "name": "Backpacker Portal"
   },
   "common": {
+    "accepting": "承諾中...",
     "add": "追加",
+    "adding": "追加中...",
+    "all": "すべて",
+    "apply": "適用",
+    "authRequired": "認証が必要です",
     "back": "戻る",
+    "backOnline": "オンラインに復帰しました",
+    "browse": "見る",
     "cancel": "キャンセル",
+    "cancelling": "キャンセル中...",
+    "clearFilters": "絞り込みを解除",
+    "confirm": "確認",
+    "confirming": "確認中...",
+    "create": "作成",
     "delete": "削除",
     "edit": "編集",
     "error": "エラー",
-    "language": "言語",
+    "filters": {
+      "clearAll": "すべて解除",
+      "removeFilter": "「{{label}}」の絞り込みを解除",
+      "title": "絞り込み"
+    },
+    "hide": "非表示",
     "loading": "読み込み中...",
+    "loginRequired": "出品を確認するにはログインしてください",
+    "noItemsFound": "項目が見つかりません",
+    "noListingsFound": "出品が見つかりません",
+    "noResults": "項目が見つかりません",
+    "notifications": {
+      "loadError": "通知を読み込めませんでした。",
+      "markAsReadError": "通知を既読にできませんでした。",
+      "noNotifications": "通知はありません",
+      "title": "通知"
+    },
     "offline": "インターネット接続がありません",
+    "ok": "OK",
+    "optional": "任意",
+    "otherParty": "相手方",
+    "rejecting": "拒否しています...",
+    "results": "{{count}}件を表示中",
+    "sending": "送信中...",
+    "submitting": "送信中...",
     "remove": "削除",
     "retry": "再試行",
     "save": "保存",
     "saveChanges": "変更を保存",
     "saving": "保存中...",
     "search": {
-      "placeholder": "検索..."
+      "placeholder": "検索...",
+      "label": "検索"
     },
-    "success": "成功"
+    "success": "成功",
+    "you": "あなた",
+    "tryAgain": "もう一度お試しください"
   },
   "community": {
-    "title": "コミュニティ"
+    "description": "バックパッカー仲間とつながろう",
+    "endOfList": "コミュニティの旅行者をすべて表示しました",
+    "filters": {
+      "languages": "言語",
+      "location": "場所"
+    },
+    "noResults": {
+      "description": "絞り込み条件や検索語を変えてみてください",
+      "title": "旅行者が見つかりません"
+    },
+    "restriction": {
+      "message": "コミュニティを利用するにはログインが必要です",
+      "title": "アクセスが制限されています"
+    },
+    "results": "{{count}}人の旅行者を表示中",
+    "search": {
+      "placeholder": "旅行者を検索..."
+    },
+    "seo": {
+      "description": "世界中のバックパッカーや旅行者とつながろう"
+    },
+    "title": "コミュニティ",
+    "error": {
+      "loadFailed": "コミュニティを読み込めませんでした。もう一度お試しください。"
+    }
+  },
+  "contact": {
+    "departments": {
+      "business": {
+        "description": "パートナープログラムと協業",
+        "title": "ビジネス提携"
+      },
+      "feedback": {
+        "description": "改善に向けたご意見・ご提案",
+        "title": "ご意見・ご提案"
+      },
+      "support": {
+        "description": "プラットフォームの使い方のサポート",
+        "title": "ユーザーサポート"
+      },
+      "title": "担当窓口"
+    },
+    "form": {
+      "email": "メール",
+      "emailPlaceholder": "your@email.com",
+      "message": "メッセージ",
+      "messagePlaceholder": "メッセージを入力してください...",
+      "name": "お名前",
+      "namePlaceholder": "お名前",
+      "send": "メッセージを送信",
+      "subject": "件名",
+      "subjectPlaceholder": "ご用件をご記入ください",
+      "successMessage": "お問い合わせありがとうございます！24〜48時間以内に返信いたします。",
+      "title": "お問い合わせフォーム"
+    },
+    "hero": {
+      "badge": "お問い合わせ",
+      "subtitle": "ご質問はありますか？お気軽にどうぞ！",
+      "title": "お問い合わせ"
+    },
+    "info": {
+      "address": {
+        "description": "本社",
+        "title": "所在地"
+      },
+      "email": {
+        "description": "いつでもご連絡ください",
+        "title": "メール"
+      },
+      "hours": {
+        "description": "CET/CEST",
+        "title": "営業時間"
+      },
+      "phone": {
+        "description": "月〜金 9:00〜17:00",
+        "title": "電話"
+      },
+      "title": "連絡先"
+    }
+  },
+  "cookies": {
+    "contact": {
+      "button": "サポートに問い合わせる",
+      "description": "Cookieに関するご質問や設定の変更をご希望の場合は、お気軽にお問い合わせください。",
+      "title": "Cookieについてご質問はありますか？"
+    },
+    "hero": {
+      "badge": "Cookie",
+      "lastUpdated": "最終更新日",
+      "subtitle": "BackpackerPortalでのCookieの使い方",
+      "title": "Cookieの使用について"
+    },
+    "introduction": {
+      "description": "Cookieとは、ウェブサイトを訪れた際にブラウザに保存される小さなテキストファイルです。使いやすさの向上やサービスの改善に役立ちます。",
+      "importance": "CookieはBackpackerPortalが正しく動作するために重要で、ニーズに合わせたコンテンツの提供にも役立ちます。",
+      "title": "Cookieとは？"
+    },
+    "management": {
+      "browser": {
+        "description": "ブラウザの設定でCookieを無効にする",
+        "title": "ブラウザの設定"
+      },
+      "button": "Cookieを管理",
+      "description": "当サイトが使用するCookieは、お客様が自由に管理できます。いつでも設定の変更や無効化ができます。",
+      "platform": {
+        "description": "BackpackerPortal上で直接Cookieを管理する",
+        "title": "サイトの設定"
+      },
+      "title": "Cookieの管理"
+    },
+    "thirdParty": {
+      "description": "当サイトのCookieの一部は、Google Analytics、Facebook Pixelなどの第三者サービスによって設定されます。",
+      "important": "重要なお知らせ",
+      "title": "サードパーティCookie",
+      "warning": "これらのサービスには独自のプライバシーポリシーとCookieポリシーがあります。ご一読をおすすめします。"
+    },
+    "types": {
+      "analytics": {
+        "description": "訪問者のサイトの使い方を把握し、改善に役立てます。",
+        "duration": "2年",
+        "examples": {
+          "behavior": "ユーザーの行動",
+          "pages": "よく閲覧されるページ",
+          "visits": "訪問回数"
+        },
+        "title": "分析Cookie"
+      },
+      "duration": "保存期間",
+      "essential": {
+        "description": "サイトの基本機能に必要なCookieのため、無効にできません。",
+        "duration": "ブラウザを閉じるまで",
+        "examples": {
+          "preferences": "基本設定",
+          "security": "セキュリティCookie",
+          "session": "ログイン用のセッションCookie"
+        },
+        "required": "必須",
+        "title": "必須Cookie"
+      },
+      "examples": "例：",
+      "marketing": {
+        "description": "広告のパーソナライズと効果測定に使用します。",
+        "duration": "1年",
+        "examples": {
+          "ads": "パーソナライズ広告",
+          "social": "ソーシャルネットワーク",
+          "tracking": "コンバージョン測定"
+        },
+        "title": "マーケティングCookie"
+      },
+      "required": "必須",
+      "title": "使用しているCookieの種類"
+    }
   },
   "error": {
+    "404Message": "この道は存在しないようです。ご安心ください、素晴らしい冒険に寄り道はつきものです！元のルートに戻りましょう。",
+    "404Title": "おっと！道を外れてしまったようです",
+    "boundary": {
+      "detailsTitle": "エラーの詳細（開発用）",
+      "errorLabel": "エラー",
+      "message": "申し訳ありません、予期しない問題が発生しました。ページを再読み込みしてください。",
+      "refreshButton": "ページを再読み込み",
+      "stackLabel": "コンポーネントスタック",
+      "title": "おっと！問題が発生しました",
+      "tryAgainButton": "再試行"
+    },
+    "contactSupport": "サポートに問い合わせる",
     "goBack": "戻る",
     "goHome": "ホーム",
-    "pageNotFound": "ページが見つかりません"
+    "needHelp": "お困りですか？",
+    "pageNotFound": "ページが見つかりません",
+    "popularPages": "旅を続ける",
+    "somethingWentWrong": "問題が発生しました"
+  },
+  "faq": {
+    "categories": {
+      "future": "今後の予定",
+      "general": "全般",
+      "technical": "技術"
+    },
+    "features": {
+      "advancedSearch": "詳細検索",
+      "advancedSearchDesc": "全文検索と、場所、価格、空き状況などの条件による絞り込み。",
+      "aiRecommendations": "AIおすすめ",
+      "aiRecommendationsDesc": "ユーザーの好みや行動に基づき、求人、車両、旅行者を賢くおすすめします。",
+      "darkMode": "ダークモード",
+      "darkModeDesc": "夜間も読みやすく、モバイル端末のバッテリー節約にもなるダークモード。",
+      "estimatedVersion": "バージョン",
+      "mobileApps": "モバイルアプリ",
+      "mobileAppsDesc": "プッシュ通知に対応し、より使いやすいiOS・Android向けネイティブアプリ。",
+      "multiLanguage": "多言語対応",
+      "multiLanguageDesc": "スペイン語、ドイツ語、フランス語などのヨーロッパ言語に対応。",
+      "offlineSupport": "オフライン対応",
+      "offlineSupportDesc": "Service Workerで基本機能をオフラインでも利用でき、接続が回復するとデータを同期します。",
+      "pwaFeatures": "PWA機能",
+      "pwaFeaturesDesc": "ホーム画面への追加、オフラインモード、プッシュ通知に対応したプログレッシブウェブアプリ。",
+      "vehicleRental": "車両レンタル",
+      "vehicleRentalDesc": "現在のマーケットを拡張し、保険と評価システム付きの短期・長期の車両レンタルに対応します。"
+    },
+    "future": {
+      "languages": "どの言語に対応していますか？",
+      "languagesAnswer": "このサイトは16言語に対応しています。英語とチェコ語は私たちが書いており、その他の言語は機械翻訳です。おかしな表現があればお知らせください。",
+      "mobileApp": "モバイルアプリは出ますか？",
+      "mobileAppAnswer": "はい！プッシュ通知やオフラインモードに対応し、モバイル端末で使いやすいiOS・Android向けネイティブアプリを計画しています。",
+      "whatsNext": "今後どんな機能を予定していますか？",
+      "whatsNextAnswer": "車両レンタル、オフライン対応、ダークモード、PWA機能、詳細検索、AIおすすめなど、多くの機能を予定しています。開発ロードマップにご注目ください！"
+    },
+    "futureFeatures": {
+      "subtitle": "Backpacker Portalの今後のバージョンに向けて準備している機能",
+      "title": "予定している機能"
+    },
+    "general": {
+      "howToUse": "このサイトはどう使いますか？",
+      "howToUseAnswer": "登録してプロフィールを作成したら、求人や車両を探したり、コミュニティに参加したりできます。どの機能も直感的で簡単に使えます。",
+      "safety": "このサイトは安全ですか？",
+      "whatIs": "Backpacker Portalとは？",
+      "whatIsAnswer": "Backpacker Portalは旅行者向けのプラットフォームで、仕事探し、車両の売買、コミュニティづくりをつなぎます。バックパッカーにとって安全で役立つ場をつくることを目指しています。",
+      "securityAnswer": "ログインはSupabase Authで処理され、データは暗号化された接続で送信されます。Cookieへの同意はご自身で管理できます。"
+    },
+    "changelog": {
+      "breaking": "互換性のない変更",
+      "bugfix": "不具合修正",
+      "feature": "新機能",
+      "improvement": "改善"
+    },
+    "page": {
+      "subtitle": "よくある質問への回答と、Backpacker Portalの予定機能の一覧",
+      "heading": "よくある質問"
+    },
+    "priority": {
+      "high": "高",
+      "low": "低",
+      "medium": "中"
+    },
+    "status": {
+      "completed": "完了",
+      "in-progress": "進行中",
+      "planned": "予定"
+    },
+    "technical": {
+      "performance": "パフォーマンスはどう最適化していますか？",
+      "performanceAnswer": "遅延読み込み、コード分割、仮想スクロール、画像の最適化、キャッシュなどの最新技術で高速化しています。",
+      "techStack": "どんな技術を使っていますか？",
+      "stackAnswer": "React 19、TypeScript、TanStack Router、Supabase、Tailwind CSS、Viteです。"
+    },
+    "viewChangelog": "変更履歴を見る"
+  },
+  "feedback": {
+    "anonymous": "匿名",
+    "authRequired": "フィードバックを送るにはログインしてください",
+    "categories": {
+      "accessibility": "アクセシビリティ",
+      "documentation": "ドキュメント",
+      "functionality": "機能",
+      "internationalization": "国際化",
+      "mobile": "モバイル",
+      "other": "その他",
+      "performance": "パフォーマンス",
+      "security": "セキュリティ"
+    },
+    "category": "カテゴリー",
+    "communityDescription": "BackpackerPortalの未来を一緒につくりましょう",
+    "communityFeedback": "みんなのフィードバック",
+    "description": "説明",
+    "descriptionPlaceholder": "フィードバックの詳細を入力してください。不具合の場合は再現手順もご記入ください",
+    "details": "フィードバックの詳細",
+    "loadError": "フィードバックを読み込めませんでした",
+    "noFeedback": "フィードバックが見つかりません",
+    "noFeedbackDescription": "検索語や絞り込み条件を変えてみてください",
+    "pageDescription": "アイデア、不具合の報告、質問を寄せて、BackpackerPortalの改善にご協力ください。皆さまの声が開発の優先順位を決めます。",
+    "pageTitle": "みんなのフィードバック",
+    "priorities": {
+      "critical": "緊急",
+      "high": "高",
+      "low": "低",
+      "medium": "中"
+    },
+    "priority": "優先度",
+    "restriction": {
+      "title": "フィードバックは登録ユーザー専用です",
+      "message": "フィードバックの送信やコミュニティでの交流には、ログインまたは登録が必要です。"
+    },
+    "searchError": "検索に失敗しました",
+    "searchPlaceholder": "フィードバックを検索...",
+    "status": {
+      "submitted": "送信済み",
+      "under_review": "確認中",
+      "in_progress": "対応中",
+      "completed": "完了",
+      "rejected": "却下",
+      "planned": "予定",
+      "testing": "テスト中",
+      "duplicate": "重複"
+    },
+    "submit": "フィードバックを送信",
+    "submitDescription": "アイデア、不具合の報告、質問を寄せて、BackpackerPortalの改善にご協力ください。",
+    "submitError": "フィードバックを送信できませんでした",
+    "submitNew": "フィードバックを送信",
+    "submittedBy": "投稿者",
+    "submitting": "送信中...",
+    "submitTitle": "フィードバックを送信",
+    "successMessage": "BackpackerPortalの改善にご協力いただき、ありがとうございます！",
+    "successTitle": "フィードバックを送信しました！",
+    "tags": "タグ",
+    "tagsHelp": "分類しやすいように、関連するタグを追加してください",
+    "tagsPlaceholder": "タグを追加...",
+    "title": "タイトル",
+    "titlePlaceholder": "フィードバックの概要",
+    "type": "フィードバックの種類",
+    "types": {
+      "bug": "不具合の報告",
+      "feature": "機能のリクエスト",
+      "improvement": "改善",
+      "other": "その他",
+      "question": "質問"
+    },
+    "voteAuthRequired": "投票するにはログインしてください",
+    "voteError": "投票できませんでした",
+    "voteSuccess": "投票を受け付けました！",
+    "voteSuccessMessage": "投票ありがとうございます！",
+    "upvote": "高評価",
+    "downvote": "低評価",
+    "statusLabel": "ステータス"
+  },
+  "fileUpload": {
+    "authRequiredMessage": "ファイルをアップロードするにはログインしてください",
+    "clearAll": "すべて削除",
+    "dropZoneSubtitle": "対応形式",
+    "dropZoneTitle": "ファイルをドロップ、またはクリックして選択",
+    "fileCategory": {
+      "other": "その他"
+    },
+    "invalidFiles": "件の無効なファイル",
+    "malwareScanEnabled": "マルウェアスキャン有効",
+    "maxFiles": "最大ファイル数",
+    "maxSize": "最大サイズ",
+    "noValidFiles": "有効なファイルがありません",
+    "noValidFilesMessage": "アップロードできるファイルを選択してください",
+    "selectedFiles": "選択中のファイル",
+    "unknownError": "不明なエラー",
+    "upload": "アップロード",
+    "uploaded": "アップロード済み",
+    "uploadFailed": "アップロードに失敗しました",
+    "uploading": "アップロード中...",
+    "uploadSuccess": "アップロード完了",
+    "uploadSuccessMessage": "{{count}}件のファイルをアップロードしました",
+    "validFiles": "件の有効なファイル",
+    "authRequired": "認証が必要です"
   },
   "footer": {
+    "about": {
+      "aboutUs": "私たちについて",
+      "contact": "お問い合わせ",
+      "help": "ヘルプ",
+      "title": "私たちについて"
+    },
+    "company": {
+      "description": "旅行者向けの季節の仕事とワーキングホリデー求人。",
+      "title": "BackpackerPortal"
+    },
     "copyright": "全著作権所有。",
-    "forTravelers": "旅行者のために"
+    "forTravelers": "旅行者のために",
+    "legal": {
+      "cookies": "Cookie",
+      "privacy": "プライバシーポリシー",
+      "terms": "利用規約",
+      "title": "法的情報"
+    },
+    "madeWith": "心を込めて",
+    "quickLinks": {
+      "title": "クイックリンク"
+    },
+    "social": {
+      "instagram": "InstagramのBackpackerPortal",
+      "facebook": "FacebookのBackpackerPortal",
+      "linkedin": "LinkedInのBackpackerPortal"
+    },
+    "operator": "運営：{{name}}（企業ID {{id}}）、{{address}}",
+    "popular": "人気の求人検索",
+    "jobsWith": "求人：{{what}}"
   },
   "gdpr": {
+    "dataRequest": {
+      "correction": "データを訂正する",
+      "description": "説明",
+      "descriptionPlaceholder": "リクエストの内容をご記入ください...",
+      "portability": "データポータビリティ",
+      "selectType": "リクエストの種類を選択",
+      "submit": "リクエストを送信",
+      "type": "リクエストの種類",
+      "withdrawal": "同意を撤回",
+      "title": "データに関するリクエスト"
+    },
+    "privacySettings": {
+      "analyticsDescription": "サイトの利用状況の把握に役立ちます",
+      "communications": "お知らせ",
+      "communicationsDescription": "最新情報や通知を受け取る",
+      "cookiePreferences": "Cookieの設定",
+      "dataActions": "データの操作",
+      "deleteData": "データを削除",
+      "exportData": "データをエクスポート",
+      "marketing": "マーケティングCookie",
+      "marketingDescription": "パーソナライズ広告の配信に使用します",
+      "requestData": "データの変更をリクエスト",
+      "save": "設定を保存",
+      "thirdParty": "第三者サービス",
+      "thirdPartyDescription": "第三者サービスの動作を許可する",
+      "title": "プライバシー設定",
+      "analytics": "分析Cookie"
+    },
     "cookieBanner": {
       "acceptAll": "すべて受け入れる",
-      "title": "Cookieを使用しています"
+      "acceptEssential": "必須のみ",
+      "customize": "カスタマイズ",
+      "privacyPolicy": "プライバシーポリシー",
+      "shortDescription": "利便性向上のためにCookieを使用しています。",
+      "dismiss": "Cookieバナーを閉じる",
+      "preferences": "Cookieの設定",
+      "save": "設定を保存",
+      "categories": {
+        "necessary": "必須（常に有効）",
+        "functional": "機能性",
+        "analytics": "分析",
+        "marketing": "マーケティング"
+      }
+    }
+  },
+  "help": {
+    "categories": {
+      "account": {
+        "description": "プロフィールの管理と設定",
+        "title": "アカウントと設定"
+      },
+      "communication": {
+        "description": "メッセージと通知",
+        "title": "やり取り"
+      },
+      "community": {
+        "description": "他の旅行者とつながる",
+        "title": "コミュニティ"
+      },
+      "gettingStarted": {
+        "description": "サイトの使い方の基本",
+        "title": "はじめに"
+      },
+      "jobs": {
+        "description": "仕事の探し方と就き方",
+        "title": "求人"
+      },
+      "vehicles": {
+        "title": "車両",
+        "buySellDescription": "車両の売買"
+      }
+    },
+    "contact": {
+      "button": "サポートに問い合わせる",
+      "description": "サポートチームがお手伝いします。お気軽にお問い合わせください。",
+      "title": "答えが見つかりませんでしたか？"
+    },
+    "faq": {
+      "communityJoin": {
+        "question": "コミュニティに参加するには？",
+        "memberAnswer": "登録してプロフィールを入力してください。コミュニティはメンバー一覧になっていて、どのメンバーにもダイレクトメッセージを送れます。"
+      },
+      "howToStart": {
+        "answer": "登録してプロフィールを作成したら、求人や車両を探したり、旅行者コミュニティに参加したりできます。",
+        "question": "BackpackerPortalを使い始めるには？"
+      },
+      "jobApplication": {
+        "answer": "求人をクリックして詳細を読み、「連絡する」ボタンから雇用主に連絡してください。",
+        "question": "求人に応募するには？"
+      },
+      "jobSearch": {
+        "answer": "場所、職種などの条件で検索してください。サイトを通じて雇用主に直接連絡できます。",
+        "question": "海外の仕事を見つけるには？"
+      },
+      "messaging": {
+        "answer": "相手のプロフィールで「メッセージを送信」ボタンを使うか、メッセージ画面を開いてください。",
+        "question": "他のユーザーにメッセージを送るには？"
+      },
+      "passwordChange": {
+        "question": "パスワードを変更するには？",
+        "resetAnswer": "ログアウトしてログイン画面を開き、「パスワードをお忘れですか」を選んで、メールで届くリンクに従ってください。"
+      },
+      "profileEdit": {
+        "answer": "「設定」＞「プロフィール」で、情報、写真、設定を編集できます。",
+        "question": "プロフィールを編集するには？"
+      },
+      "registration": {
+        "answer": "はい、基本の登録は完全無料です。一部のプレミアム機能は有料となる場合があります。",
+        "question": "登録は無料ですか？"
+      },
+      "vehiclePurchase": {
+        "answer": "はい、このサイトでは車両の売買ができます。すべての取引は安全で透明です。",
+        "question": "このサイトで車両を購入できますか？"
+      }
+    },
+    "guides": {
+      "jobSearch": {
+        "description": "海外で効率よく仕事を探すためのコツ。",
+        "title": "仕事探しガイド"
+      },
+      "profile": {
+        "description": "雇用主やコミュニティの目にとまる、魅力的なプロフィールの作り方を紹介します。",
+        "title": "理想のプロフィールの作り方"
+      },
+      "safety": {
+        "description": "海外で働き、旅するときの安全に関する大切な情報。",
+        "title": "旅の安全"
+      },
+      "title": "ユーザーガイド"
+    },
+    "hero": {
+      "subtitle": "質問の答えを探して、BackpackerPortalの使い方を確認しましょう",
+      "title": "何かお困りですか？"
+    },
+    "search": {
+      "placeholder": "ヘルプを検索..."
     }
   },
   "homepage": {
-    "features": {
-      "community": {
-        "title": "コミュニティ"
-      },
-      "jobs": {
-        "title": "仕事"
-      },
-      "title": "私たちが提供するもの",
-      "vehicles": {
-        "title": "車両"
-      }
+    "categories": {
+      "agriculture": "ファームの仕事",
+      "title": "気になる",
+      "titleAccent": "カテゴリーから探す"
+    },
+    "countries": {
+      "title": "気になる",
+      "titleAccent": "国から探す"
     },
     "finalCta": {
-      "button": "無料で登録"
+      "action": "無料アカウントを作成",
+      "heading": "気になるものは見つかりましたか？",
+      "text": "無料アカウントを作成すると、保存した求人をどの端末でも確認できます。"
     },
     "hero": {
-      "getStarted": "仕事を探す",
-      "title": "Backpacker Portal"
+      "headline": "仕事探しも、",
+      "headlineAccent": "旅をしながら",
+      "searchButton": "求人を検索",
+      "searchLabel": "求人を検索",
+      "subline": "ニュージーランド、アメリカ、カナダ、オーストラリア、イギリスなどの季節の仕事とワーキングホリデー求人。",
+      "keywordPlaceholder": "職種・会社・地名",
+      "shortcuts": "クイック検索"
+    },
+    "latest": {
+      "seeAll": "すべての求人を見る",
+      "title": "新着の",
+      "titleAccent": "旅行者向け求人"
+    },
+    "seo": {
+      "description": "旅行者向けの季節の仕事、ワーキングホリデー、リモート求人。国やカテゴリーから、アカウントなしで無料で検索できます。",
+      "title": "ワーキングホリデー・季節の求人"
     },
     "stats": {
-      "stories": {
-        "label": "旅行記"
+      "daily": {
+        "label": "新着求人を追加",
+        "value": "毎日"
+      },
+      "free": {
+        "label": "閲覧にアカウント不要",
+        "value": "無料"
+      },
+      "jobs": {
+        "label": "旅先の求人"
+      }
+    },
+    "guides": {
+      "title": "ワーキングホリデーガイド",
+      "text": "出発前に、ビザや季節の仕事について確認しましょう。",
+      "all": "すべてのガイド"
+    },
+    "how": {
+      "title": "ご利用の",
+      "titleAccent": "流れ",
+      "who": "Backpacker Portalは、チェコ共和国の{{name}}（企業ID {{id}}）が運営しています。",
+      "search": {
+        "title": "検索",
+        "text": "国、カテゴリー、求人の条件で絞り込めます。無料で、アカウントは不要です。"
+      },
+      "open": {
+        "title": "元の求人ページを開く",
+        "text": "ほとんどの求人は他の求人サイトから集めたものです。それぞれの掲載元へのリンクがあります。"
+      },
+      "apply": {
+        "title": "直接応募",
+        "text": "応募は掲載元のサイトで、雇用主や採用担当者に直接行います。メンバーが投稿した求人への応募には無料アカウントが必要です。"
       }
     }
   },
   "jobs": {
-    "title": "求人情報"
+    "accommodation": "宿泊施設",
+    "actions": {
+      "apply": "今すぐ応募",
+      "messageAuthor": "投稿者にメッセージ",
+      "allJobs": "すべての求人",
+      "applyExternal": "この求人に応募",
+      "applyExternalHint": "{{host}}の元の求人ページが開きます",
+      "ownJob": "これはあなたが投稿した求人です。",
+      "signInToApply": "ログインして応募",
+      "signInToApplyHint": "この求人はメンバーが投稿したものです。無料アカウントがあれば、応募やメッセージ送信ができます。",
+      "createAccount": "アカウントを作成",
+      "interested": "興味がありますか？",
+      "listedVia": "掲載元：{{source}}"
+    },
+    "applications": {
+      "empty": "まだ応募はありません",
+      "title": "応募",
+      "loadError": "応募情報を読み込めませんでした。",
+      "updateError": "応募を更新できませんでした。もう一度お試しください。"
+    },
+    "apply": {
+      "coverLetter": "カバーレター",
+      "coverLetterHint": "経験やスキル、この仕事に向いている理由を書いてください。",
+      "coverLetterPlaceholder": "この仕事に興味を持った理由を教えてください...",
+      "description": "この仕事に応募します。カバーレターは詳しく記入してください。",
+      "errors": {
+        "coverLetterRequired": "カバーレターは必須です",
+        "failed": "求人に応募できませんでした",
+        "loginRequired": "求人に応募するにはログインが必要です"
+      },
+      "resumeUrl": "履歴書のURL（任意）",
+      "resumeUrlHint": "オンラインの履歴書やポートフォリオへのリンクを入力してください（Google Drive、Dropbox、個人サイトなど）",
+      "submit": "応募する",
+      "title": "求人に応募",
+      "submitting": "送信中..."
+    },
+    "author": {
+      "anonymous": "匿名"
+    },
+    "categories": {
+      "agriculture": "農業",
+      "construction": "建設",
+      "education": "教育",
+      "healthcare": "医療・介護",
+      "other": "その他",
+      "remote": "リモートワーク",
+      "retail": "小売・販売",
+      "tourism": "観光",
+      "hospitality": "ホテル・飲食"
+    },
+    "create": {
+      "fields": {
+        "additionalOptions": "追加オプション",
+        "basicInfo": "基本情報",
+        "category": "カテゴリー",
+        "categoryDuration": "カテゴリーと期間",
+        "company": "会社名",
+        "currency": "通貨",
+        "description": "仕事内容",
+        "descriptionTags": "仕事内容とタグ",
+        "duration": "期間",
+        "employmentType": "雇用形態",
+        "frequency": "支払い単位",
+        "location": "勤務地",
+        "locationSalary": "勤務地と給与",
+        "salary": "給与",
+        "salaryAmount": "給与額",
+        "tags": "タグ",
+        "tagsHelp": "求人が見つかりやすくなるように、関連するタグを追加してください",
+        "title": "職種名",
+        "accommodation": "宿泊施設あり",
+        "descriptionCounter": "{{used}} / {{max}}文字"
+      },
+      "new": "求人を作成",
+      "placeholders": {
+        "category": "カテゴリーを選択",
+        "company": "例：Hotel Prague",
+        "description": "仕事内容の詳細、応募条件、待遇...",
+        "duration": "期間を選択",
+        "employmentType": "雇用形態を選択",
+        "frequency": "支払い単位を選択",
+        "location": "例：チェコ共和国プラハ",
+        "salary": "例：1200",
+        "tags": "タグを入力してEnterで確定",
+        "title": "例：ホテルのフロントスタッフ"
+      },
+      "submit": "求人を掲載",
+      "title": "新しい求人を作成"
+    },
+    "createNew": "求人を追加",
+    "description": {
+      "title": "仕事について",
+      "empty": "説明はありません。",
+      "full": "全文は元の求人ページをご覧ください"
+    },
+    "details": {
+      "postedOn": "掲載日：{{date}}",
+      "whereTitle": "勤務地"
+    },
+    "durations": {
+      "3-6 months": "3〜6か月",
+      "6+ months": "6か月以上",
+      "permanent": "無期雇用",
+      "1-3 months": "1〜3か月"
+    },
+    "employmentTypes": {
+      "PART_TIME": "パートタイム",
+      "FULL_TIME": "フルタイム",
+      "CONTRACT": "契約",
+      "TEMPORARY": "期間限定",
+      "CASUAL": "カジュアル"
+    },
+    "endOfList": "掲載中の求人をすべて表示しました",
+    "error": {
+      "backToList": "すべての求人を見る",
+      "gone": "この求人は終了しました",
+      "goneHint": "募集が埋まったか、期限が切れた可能性があります。ほかにも多くの求人があります。"
+    },
+    "errors": {
+      "insufficientPermissions": "権限が不足しています：",
+      "invalidData": "無効なデータです",
+      "jobNotFound": "求人が見つかりません",
+      "noPermission": "この操作を行う権限がありません",
+      "unexpectedError": "予期しないエラーが発生しました",
+      "createFailed": "求人を作成できませんでした。もう一度お試しください。",
+      "updateFailed": "求人を保存できませんでした。もう一度お試しください。",
+      "deleteFailed": "求人を削除できませんでした。もう一度お試しください。"
+    },
+    "filters": {
+      "any": "指定なし",
+      "duration": "期間"
+    },
+    "frequency": {
+      "daily": "日給",
+      "monthly": "月給",
+      "weekly": "週給",
+      "yearly": "年収",
+      "hourly": "時給"
+    },
+    "map": {
+      "geoDenied": "現在地を取得できませんでした。ブラウザの権限をご確認ください。",
+      "locating": "現在地を取得中…",
+      "nearMe": "近くの求人",
+      "noJobs": "条件に合う求人はありません。",
+      "viewJob": "求人を見る",
+      "youAreHere": "現在地",
+      "geoUnsupported": "この端末では位置情報を利用できません。"
+    },
+    "moreTags": "他のタグ",
+    "my": {
+      "badge": "ダッシュボード",
+      "description": "求人と応募を管理します",
+      "empty": "まだ求人がありません。",
+      "emptyTitle": "求人はありません",
+      "menu": "自分の求人",
+      "title": "自分の求人",
+      "deleteConfirm": "求人を削除",
+      "deleteConfirmDesc": "「{{title}}」を削除しますか？この操作は元に戻せません。"
+    },
+    "noJobsDescription": "検索語や絞り込み条件を変えてみてください",
+    "noJobsFound": "求人が見つかりません",
+    "noResults": {
+      "title": "求人が見つかりません",
+      "remove": "「{{label}}」を解除"
+    },
+    "performance": {
+      "info": "パフォーマンス情報"
+    },
+    "postedBy": "投稿者",
+    "search": {
+      "label": "検索"
+    },
+    "searchPlaceholder": "求人を検索...",
+    "resultsTotal_one": "{{formattedCount}}件の求人",
+    "resultsTotal_other": "{{formattedCount}}件の求人",
+    "viewList": "リスト",
+    "viewMap": "地図",
+    "application": {
+      "sent": "応募を送信しました。"
+    },
+    "perks": {
+      "accommodation": "宿泊施設あり",
+      "meals": "食事付き",
+      "no_experience": "未経験可",
+      "seasonal": "季節限定",
+      "working_holiday": "ワーキングホリデー",
+      "visa_sponsorship": "ビザサポート",
+      "ski": "スキー・冬",
+      "summer": "夏",
+      "immediate_start": "即日勤務"
+    },
+    "pay": {
+      "fromYearly": "年収{{amount}}から換算（週40時間）",
+      "period": {
+        "hour": "時間",
+        "day": "日",
+        "week": "週",
+        "month": "月",
+        "year": "年"
+      }
+    },
+    "card": {
+      "via": "掲載元：{{source}}",
+      "remoteOk": "Remote OKのリモート求人"
+    },
+    "browse": {
+      "title": "旅行者向けの求人",
+      "keyword": "求人を検索",
+      "keywordPlaceholder": "職種・会社・地名",
+      "country": "国",
+      "anyCountry": "すべての国",
+      "city": "都市・地域",
+      "cityPlaceholder": "例：Queenstown",
+      "category": "カテゴリー",
+      "anyCategory": "すべてのカテゴリー",
+      "perks": "求人の条件",
+      "moreFilters": "詳しい条件",
+      "durationHint": "期間が明記された求人のみ表示されます。",
+      "newest": "新着順",
+      "loadError": "求人を読み込めませんでした。接続をご確認ください。",
+      "showResultsUnknown": "求人を表示",
+      "showResults_one": "{{count}}件の求人を表示",
+      "showResults_other": "{{count}}件の求人を表示"
+    },
+    "alert": {
+      "title": "このような求人をメールで受け取る",
+      "summary": "週1回のメール：新着求人 — {{what}}",
+      "summaryAll": "週1回のメール：すべての新着求人",
+      "noDuration": "契約期間の絞り込みはメールには適用されません。",
+      "email": "メールアドレス",
+      "submit": "メールで受け取る",
+      "consent": "登録すると、この週1回のメールの受信に同意したことになります。配信はいつでも停止できます。",
+      "privacy": "プライバシーポリシー",
+      "success": "登録しました。週に1回メールをお送りします。",
+      "successUnfiltered": "登録しました。絞り込みはまだ利用できないため、週1回のメールにはすべての新着求人が含まれます。",
+      "already": "このアドレスはすでに登録されています。",
+      "updated": "このアドレスにはすでに週1回のメールをお送りしています。条件を変更するには、メール内のリンクから配信を停止して、ここで再度登録してください。",
+      "invalid": "有効なメールアドレスを入力してください。",
+      "error": "うまくいきませんでした。もう一度お試しください。"
+    },
+    "detail": {
+      "apply": "応募する",
+      "safety": "仕事を得るためにお金を払わないでください。雇用主がどんな相手かわかるまでは、送金したり身分証のコピーを送ったりしないでください。",
+      "report": "この求人を報告",
+      "reportSubject": "求人の報告",
+      "guide": "ワーキングホリデーガイド：{{country}}",
+      "more": "似た求人をもっと見る"
+    },
+    "saved": {
+      "title": "保存した求人",
+      "guestNote": "これらの求人はこのブラウザにのみ保存されています。ログインすると保管され、他の端末でも確認できます。",
+      "signIn": "ログインして保管",
+      "gone": "掲載終了：{{count}}件",
+      "loadError": "保存した求人を読み込めませんでした。もう一度お試しください。",
+      "empty": "保存した求人はまだありません。求人のハートをタップすると、ここに保存されます。",
+      "listings": "保存した出品"
+    },
+    "recent": {
+      "title": "最近見た求人"
+    }
+  },
+  "languages": {
+    "dialogDescription": "表示言語を選択してください。",
+    "machineTranslated": "機械翻訳"
   },
   "listings": {
+    "card": {
+      "delete": "削除",
+      "edit": "編集",
+      "featured": "注目",
+      "inInventory": "保管中",
+      "noImage": "画像なし",
+      "pendingTransfer": "譲渡手続き中",
+      "sold": "売り切れ",
+      "view": "見る"
+    },
+    "create": "出品する",
+    "createNew": "出品する",
+    "delete": {
+      "description": "この出品を削除してもよろしいですか？この操作は元に戻せません。",
+      "error": "出品を削除できませんでした",
+      "success": "出品を削除しました",
+      "title": "出品を削除しますか？"
+    },
+    "deleteConfirm": "出品を削除",
+    "deleteConfirmDesc": "この出品を削除してもよろしいですか？この操作は元に戻せません。",
+    "description": "販売中の車両、ギア、用品を見る",
+    "edit": {
+      "notOwner": "この出品を編集する権限がありません。"
+    },
+    "endOfList": "すべての出品を表示しました",
+    "detail": {
+      "backToListings": "出品一覧に戻る",
+      "contactSeller": "出品者に連絡",
+      "description": "説明",
+      "equipment": "装備",
+      "inspectionNotes": "車検メモ",
+      "inspectionValid": "車検の有効期限",
+      "listedOn": "出品日",
+      "loading": "読み込み中...",
+      "location": "場所",
+      "locationsAvailable": "{{count}}か所で対応可能",
+      "make": "メーカー",
+      "makeOffer": "オファーする",
+      "mileage": "走行距離",
+      "model": "モデル",
+      "notAvailable": "この出品は現在利用できません。",
+      "notFound": "出品が見つかりません",
+      "price": "価格",
+      "seller": "出品者",
+      "vehicleDetails": "車両の詳細",
+      "vin": "車台番号（VIN）",
+      "year": "年式",
+      "yourOffer": "あなたのオファー",
+      "offeredOn": "オファー日",
+      "updateOffer": "オファーを更新",
+      "offerRejected": "あなたのオファーは拒否されました",
+      "rejectedOffer": "提示額",
+      "makeNewOffer": "新しくオファーする",
+      "signInToOffer": "ログインしてオファー"
+    },
+    "makeOffer": "オファーする",
+    "makeOfferDescription": "出品者にオファーを送ります。出品者に通知が届き、承諾または拒否できます。",
+    "askingPrice": "希望価格",
+    "transfer": {
+      "buyer": "購入者",
+      "buyerReceived": "購入者が受け取りを確認しました",
+      "cancel": "譲渡をキャンセル",
+      "cancelPrompt": "この譲渡をキャンセルしますか？出品は販売中の状態に戻ります。",
+      "completedDesc": "この譲渡は完了しました",
+      "completedTitle": "譲渡完了",
+      "confirmationStatus": "確認状況",
+      "confirmDelivery": "引き渡しを確認",
+      "confirmDeliveryPrompt": "品物を引き渡したことを確認しますか？この操作は元に戻せません。",
+      "confirmReceipt": "受け取りを確認",
+      "confirmReceiptPrompt": "品物を受け取ったことを確認しますか？この操作は元に戻せません。",
+      "finalPrice": "最終価格",
+      "ownershipTransferred": "所有権は購入者に移りました。",
+      "pendingDesc": "譲渡を完了するには、双方の確認が必要です",
+      "seller": "出品者",
+      "sellerConfirmed": "出品者が引き渡しを確認しました",
+      "status": {
+        "cancelled": "キャンセル済み",
+        "pending": "確認待ち",
+        "processing": "処理中",
+        "completed": "完了"
+      },
+      "youAreNowOwner": "この品物はあなたのものになりました。",
+      "youConfirmed": "引き渡しを確認しました",
+      "youReceived": "受け取りを確認しました",
+      "title": "所有権の譲渡"
+    },
+    "yourOffer": "あなたのオファー",
+    "difference": "差額",
+    "message": "メッセージ",
+    "offerSuccess": "オファーを送信しました！",
+    "offerSuccessDescription": "出品者にオファーが通知されます。",
+    "offerError": "オファーを作成できませんでした",
+    "submitOffer": "オファーを送信",
+    "messagePlaceholder": "出品者へのメッセージ（任意）",
+    "filters": {
+      "category": "カテゴリー",
+      "condition": "状態",
+      "currency": "通貨",
+      "location": "場所",
+      "maxPrice": "上限価格",
+      "minPrice": "下限価格"
+    },
+    "form": {
+      "addLocation": "場所を追加",
+      "basicInfo": "基本情報",
+      "category": "カテゴリー",
+      "condition": "状態",
+      "currency": "通貨",
+      "description": "説明",
+      "descriptionPlaceholder": "品物について詳しく説明してください...",
+      "equipment": "装備",
+      "equipmentPlaceholder": "例：GPS、ルーフラックなど（Enterで追加）",
+      "featureAsTop": "注目の出品として掲載（優先表示）",
+      "inspectionNotes": "車検メモ",
+      "inspectionValidUntil": "車検の有効期限",
+      "listForSale": "この品物をマーケットで販売する",
+      "locationN": "場所 {{n}}",
+      "locations": "場所",
+      "make": "メーカー",
+      "makePlaceholder": "例：Toyota",
+      "mapPreview": "地図プレビュー",
+      "mileage": "走行距離（km）",
+      "model": "モデル",
+      "modelPlaceholder": "例：Camry",
+      "photos": "写真",
+      "photosHint": "写真は10枚までアップロードできます。ファイルはフォームの送信時にアップロードされます。",
+      "price": "価格",
+      "primaryLocation": "主な場所",
+      "saleSettings": "販売設定",
+      "searchLocation": "国や都市を検索...",
+      "title": "タイトル",
+      "titlePlaceholder": "例：Toyota Camry 2015",
+      "uploadError": "写真をアップロードできませんでした。もう一度お試しください。",
+      "vehicleDetails": "車両の詳細",
+      "vin": "車台番号（VIN）",
+      "year": "年式",
+      "invalidYear": "{{min}}〜{{max}}の年を入力してください。",
+      "priceRequired": "販売するには、0より大きい価格を入力してください。",
+      "saveError": "出品を保存できませんでした。"
+    },
+    "my": {
+      "badge": "あなたのマーケット",
+      "description": "マーケットの品物と車両を管理します",
+      "empty": "まだ出品がありません。最初の出品をしてみましょう！",
+      "emptyTitle": "出品はありません",
+      "title": "自分の出品"
+    },
+    "noResults": {
+      "description": "絞り込み条件や検索語を変えてみてください",
+      "title": "出品が見つかりません"
+    },
+    "offers": {
+      "accept": "オファーを承諾",
+      "askingPrice": "希望価格",
+      "buyerOffer": "購入希望者のオファー",
+      "confirmAccept": "オファーを承諾",
+      "confirmAcceptDesc": "このオファーを承諾しますか？譲渡手続きが始まります。",
+      "confirmReject": "オファーを拒否",
+      "confirmRejectDesc": "このオファーを拒否しますか？この操作は元に戻せません。",
+      "empty": "まだオファーはありません",
+      "error": "エラーが発生しました",
+      "message": "メッセージ",
+      "offeredPrice": "提示価格",
+      "reject": "拒否",
+      "title": "購入希望者からのオファー",
+      "myEmpty": "まだオファーしていません",
+      "unknownListing": "不明な出品",
+      "sellerLabel": "出品者",
+      "offeredOn": "オファー日",
+      "yourMessage": "あなたのメッセージ",
+      "viewListing": "出品を見る",
+      "yourOffer": "あなたのオファー",
+      "status": {
+        "cancelled": "キャンセル済み",
+        "expired": "期限切れ",
+        "pending": "保留中",
+        "accepted": "承諾済み",
+        "rejected": "拒否済み",
+        "withdrawn": "取り下げ済み"
+      }
+    },
+    "tabs": {
+      "myListings": "自分の出品",
+      "myOffers": "自分のオファー"
+    },
+    "results": "{{count}}件の出品を表示中",
+    "search": {
+      "placeholder": "出品を検索..."
+    },
+    "stats": {
+      "forSale": "販売中",
+      "inInventory": "保管中",
+      "sold": "売却済み",
+      "total": "合計"
+    },
     "title": "マーケット",
     "categories": {
       "campingGear": "キャンプ用品",
@@ -90,57 +1253,432 @@
       "sports": "スポーツ",
       "books": "本",
       "other": "その他"
+    },
+    "offerUpdated": "オファーを更新しました"
+  },
+  "location": {
+    "backToCountries": "← 国の一覧に戻る",
+    "cities": "都市",
+    "countries": "国",
+    "noLocationFound": "場所が見つかりません。",
+    "otherCountries": "その他の国",
+    "searchPlaceholder": "国や都市を検索...",
+    "selectCity": "下の一覧から都市を選択してください",
+    "selectCountryFirst": "まず国を選び、次に都市を選んでください",
+    "selectCountryThenCity": "最初に国を選択してから、都市を選んでください",
+    "selectPlaceholder": "場所を選択..."
+  },
+  "notifications": {
+    "offers": {
+      "title": "オファーに動きがありました",
+      "message": "未読のオファーが{{count}}件あります"
+    }
+  },
+  "marketplace": {
+    "jobs": {
+      "description": "世界中の旅先の仕事やチャンスを見つけよう"
+    },
+    "map": {
+      "noListingsWithLocation": "位置情報のある出品はありません",
+      "viewDetails": "詳細を見る"
+    },
+    "subtitle": "バックパッカーの冒険に必要なものがすべて見つかる",
+    "title": "バックパッカーマーケット",
+    "vehicles": {
+      "description": "旅に使う車両を購入、販売、レンタル"
+    },
+    "viewToggle": {
+      "combined": "両方",
+      "combinedView": "リストと地図の表示",
+      "list": "リスト",
+      "listView": "リスト表示",
+      "map": "地図",
+      "mapView": "地図表示"
     }
   },
   "messages": {
+    "ariaLabel": "メッセージを入力",
+    "badge": "受信トレイ",
+    "conversation": "会話",
+    "conversations": "会話一覧",
+    "filters": {
+      "all": "すべて",
+      "direct": "ダイレクト",
+      "jobs": "求人",
+      "listings": "出品"
+    },
+    "inputLabel": "メッセージを入力",
+    "inputPlaceholder": "メッセージを書く...",
+    "loading": "読み込み中...",
+    "noConversations": "まだ会話はありません。",
+    "noMessages": "まだメッセージはありません。",
+    "noConversationsFiltered": "この種類の会話はありません。",
+    "pickConversation": "会話を選んでチャットを始めましょう。",
+    "placeholder": "メッセージを入力...",
+    "restriction": {
+      "message": "メッセージを利用するにはログインが必要です",
+      "title": "アクセスが制限されています"
+    },
+    "scrollForMore": "上にスクロールすると以前のメッセージが表示されます...",
     "send": "送信",
-    "title": "メッセージ"
+    "seo": {
+      "description": "メッセージとやり取りを管理します",
+      "title": "メッセージ"
+    }
   },
   "nav": {
     "community": "コミュニティ",
+    "communityDesc": "旅行者とつながる",
+    "faq": "よくある質問",
     "jobs": "求人",
-    "vehicles": "車両"
+    "jobsDesc": "世界中の旅先の仕事を探す",
+    "vehicles": "車両",
+    "vehiclesDesc": "車両を売買する",
+    "mobile": {
+      "jobs": "求人",
+      "saved": "保存済み",
+      "guides": "ガイド",
+      "more": "その他"
+    }
   },
   "navigation": {
-    "about": "概要",
     "community": "コミュニティ",
-    "home": "ホーム",
+    "feedback": "フィードバック",
     "jobs": "求人",
     "language": "言語",
     "listings": "マーケット",
+    "marketplace": "マーケット",
     "menu": "メニュー",
     "messages": "メッセージ",
+    "myListings": "自分の出品",
+    "mySection": "マイページ",
+    "myTravelPlans": "自分の旅行プラン",
     "profile": "プロフィール",
     "settings": "設定",
-    "travel": "旅行",
-    "travel_stories": "旅の物語"
+    "travelPlans": "旅行プラン",
+    "vehicles": "車両",
+    "favorites": "お気に入り",
+    "jobsShort": "求人",
+    "guides": "ガイド",
+    "saved": "保存済み",
+    "more": "その他",
+    "guestNote": "求人の検索や保存にアカウントは不要です。"
   },
   "offline": {
-    "title": "オフラインです"
+    "draftMessages": "メッセージの下書き（端末に保存）",
+    "features": "オフラインでもできること：",
+    "message": "インターネット接続を確認して、もう一度お試しください。",
+    "retry": "再試行",
+    "title": "オフラインです",
+    "viewCached": "以前に読み込んだページを見る",
+    "viewProfile": "自分のプロフィールを見る"
+  },
+  "performance": {
+    "metrics": {
+      "lastUpdate": "最終更新",
+      "memory": "メモリ",
+      "renderTime": "描画時間",
+      "domNodes": "DOMノード"
+    },
+    "monitor": {
+      "title": "パフォーマンスモニター"
+    },
+    "status": {
+      "critical": "深刻",
+      "warning": "警告",
+      "good": "良好"
+    },
+    "suggestions": {
+      "title": "最適化の提案"
+    }
   },
   "profile": {
-    "editProfile": "プロフィール編集"
+    "addInterest": "興味を追加",
+    "addLanguage": "言語を追加",
+    "basicInfo": "基本情報",
+    "bio": "自己紹介",
+    "bioPlaceholder": "あなた自身や旅の夢について教えてください...",
+    "createProfile": "プロフィールを作成",
+    "createProfilePrompt": "プロフィールを作成して、バックパッカーの旅を始めましょう。",
+    "createSuccess": "プロフィールを作成しました",
+    "dateOfBirth": "生年月日",
+    "displayName": "表示名",
+    "displayNamePlaceholder": "他の人に表示される名前",
+    "editProfile": "プロフィール編集",
+    "experienceBeginner": "初心者",
+    "experienceExpert": "上級者",
+    "experienceIntermediate": "中級者",
+    "firstName": "名",
+    "firstNamePlaceholder": "名を入力",
+    "imageTooLarge": "画像が大きすぎます（最大5MB）",
+    "imageUploadFailed": "画像をアップロードできませんでした",
+    "imageUploadSuccess": "画像をアップロードしました",
+    "interestPlaceholder": "例：ハイキング、写真",
+    "interests": "興味",
+    "invalidImageType": "画像ファイルをアップロードしてください",
+    "languagePlaceholder": "例：英語、スペイン語",
+    "languages": "言語",
+    "lastName": "姓",
+    "lastNamePlaceholder": "姓を入力",
+    "location": "所在地",
+    "locationInfo": "所在地と旅",
+    "locationPlaceholder": "現在の都市または国",
+    "makeProfilePublic": "プロフィールを他のバックパッカーに公開する",
+    "memberSince": "登録時期",
+    "nationality": "国籍",
+    "nationalityPlaceholder": "あなたの国籍",
+    "noInterests": "興味はまだ追加されていません",
+    "noLanguages": "言語はまだ追加されていません",
+    "noProfile": "プロフィールがまだありません",
+    "privacy": "プライバシー設定",
+    "private": "非公開",
+    "profileDescription": "プロフィールを完成させて他のバックパッカーとつながり、新しいチャンスを見つけましょう。",
+    "profileInfo": "プロフィール情報",
+    "profileVisibility": "プロフィールの公開範囲",
+    "public": "公開",
+    "saveFailed": "プロフィールを保存できませんでした",
+    "socialMedia": "ソーシャルメディア",
+    "travelExperience": "旅の経験",
+    "updateProfile": "プロフィールを更新",
+    "updateSuccess": "プロフィールを更新しました",
+    "uploadProfilePicture": "アイコンをクリックしてプロフィール写真をアップロード"
+  },
+  "settings": {
+    "badge": "各種設定",
+    "cookies": {
+      "analytics": "分析Cookie",
+      "analyticsDesc": "サイトの改善に役立ちます",
+      "essential": "必須Cookie",
+      "essentialDesc": "サイトの動作に必要です",
+      "functional": "機能性Cookie",
+      "functionalDesc": "設定内容を記憶します",
+      "marketing": "マーケティングCookie",
+      "marketingDesc": "パーソナライズ広告",
+      "title": "Cookieとプライバシー"
+    },
+    "description": "各種設定を管理します",
+    "notifications": {
+      "email": "メール通知",
+      "emailDesc": "最新情報をメールで受け取る",
+      "marketing": "マーケティングのお知らせ",
+      "marketingDesc": "キャンペーンメールや最新情報を受け取る",
+      "push": "プッシュ通知",
+      "pushDesc": "ブラウザでプッシュ通知を受け取る",
+      "title": "通知"
+    },
+    "privacy": {
+      "friends": "友達のみ",
+      "private": "非公開",
+      "profileVisibility": "プロフィールの公開範囲",
+      "public": "公開",
+      "showEmail": "メールアドレスを表示",
+      "showEmailDesc": "他のユーザーがメールアドレスを見られるようにする",
+      "showLocation": "所在地を表示",
+      "showLocationDesc": "他のユーザーが所在地を見られるようにする",
+      "title": "プライバシー"
+    },
+    "saveError": "設定を保存できませんでした。もう一度お試しください。",
+    "saveSuccess": "設定を保存しました！",
+    "title": "設定",
+    "loadError": "設定を読み込めませんでした。初期設定を使用します。"
   },
   "travel": {
-    "title": "旅行プラン"
+    "actions": {
+      "delete": "プランを削除",
+      "edit": "プランを編集",
+      "view": "詳細を見る",
+      "create": "プランを作成"
+    },
+    "basics": {
+      "notes": "メモ",
+      "notesPlaceholder": "旅行プランのメモを追加",
+      "titlePlaceholder": "プランのタイトルを入力",
+      "visibility": "公開範囲",
+      "title": "タイトル"
+    },
+    "create": {
+      "add": "追加",
+      "cancel": "キャンセル",
+      "create": "プランを作成",
+      "creating": "作成中...",
+      "destinationPlaceholder": "目的地を追加...",
+      "destinations": "目的地",
+      "duration": "期間",
+      "endDate": "終了日",
+      "errors": {
+        "failed": "旅行プランを作成できませんでした。もう一度お試しください。",
+        "invalidDates": "開始日は終了日より前にしてください"
+      },
+      "itinerary": "旅程",
+      "notes": "メモと詳細",
+      "notesLabel": "その他のメモ",
+      "notesPlaceholder": "旅の内容、特別な希望など、詳しく書いてください...",
+      "participantPlaceholder": "参加者のメールアドレスを追加...",
+      "participants": "参加者",
+      "startDate": "開始日",
+      "titlePlaceholder": "例：ヨーロッパ バックパック旅行 2024",
+      "tripTitle": "旅行のタイトル",
+      "visibility": "公開範囲と共有",
+      "visibilityLabel": "このプランを誰に公開しますか？",
+      "basicInfo": "基本情報",
+      "endBeforeStart": "終了日は開始日より前にできません。",
+      "error": "旅行プランを作成できませんでした。もう一度お試しください。"
+    },
+    "createNew": "プランを作成",
+    "days": "日間",
+    "delete": {
+      "error": "旅行プランを削除できませんでした。もう一度お試しください。",
+      "confirm": "この旅行プランを削除してもよろしいですか？"
+    },
+    "description": "バックパックの冒険を計画して、旅仲間とつながろう",
+    "duration": "期間",
+    "endOfList": "すべての旅行プランを表示しました",
+    "filters": {
+      "destinations": "目的地",
+      "endDate": "終了日",
+      "startDate": "開始日",
+      "visibility": "公開範囲"
+    },
+    "itinerary": {
+      "location": "場所",
+      "note": "メモ（任意）",
+      "title": "アクティビティ",
+      "titlePlaceholder": "アクティビティ名",
+      "date": "日付"
+    },
+    "my": {
+      "badge": "あなたの旅",
+      "description": "旅行プランと旅程を管理します",
+      "empty": "まだ旅行プランがありません。",
+      "emptyTitle": "旅行プランはありません",
+      "title": "自分の旅行プラン"
+    },
+    "noResults": {
+      "description": "絞り込み条件を変えるか、最初の旅行プランを作成してみましょう",
+      "title": "旅行プランが見つかりません"
+    },
+    "participants": "人が参加",
+    "private": "非公開",
+    "public": "公開",
+    "results": "{{count}}件の旅行プランを表示中",
+    "search": {
+      "placeholder": "旅行プランを検索..."
+    },
+    "shared": {
+      "title": "自分に共有されたプラン",
+      "badge": "共有"
+    },
+    "title": "旅行プラン",
+    "visibility": {
+      "private": "非公開",
+      "privateDesc": "このプランを見られるのは、あなたと招待した参加者だけです",
+      "publicDesc": "誰でもこのプランを見つけて閲覧できます",
+      "public": "公開"
+    },
+    "publicPlans": "公開中の旅行プラン"
   },
   "travelLogs": {
+    "backToMyLogs": "自分の旅行記に戻る",
+    "backToStories": "ストーリー一覧に戻る",
     "card": {
+      "noPhoto": "📝 写真なし",
       "readMore": "もっと読む"
     },
+    "create": "旅行記を作成",
+    "creating": "作成中...",
+    "delete": {
+      "description": "この旅行記を削除してもよろしいですか？この操作は元に戻せません。",
+      "error": "旅行記を削除できませんでした",
+      "success": "旅行記を削除しました",
+      "title": "旅行記を削除しますか？"
+    },
+    "description": "世界中の旅行者の冒険や体験をのぞいてみよう",
+    "detail": {
+      "author": "投稿者",
+      "photos": "写真",
+      "title": "旅の物語",
+      "viewProfile": "投稿者のプロフィールを見る"
+    },
+    "edit": {
+      "title": "旅行記を編集"
+    },
+    "emptyMyLogs": "まだ旅の物語を共有していません。最初の冒険を共有しましょう！",
+    "errors": {
+      "contentRequired": "本文を入力してください",
+      "createFailed": "旅行記を作成できませんでした",
+      "loadFailed": "旅行記を読み込めませんでした",
+      "loadListFailed": "旅行記の一覧を読み込めませんでした",
+      "loginRequired": "旅行記を作成するにはログインが必要です",
+      "notFound": "旅行記が見つかりません",
+      "notOwner": "編集できるのは自分の旅行記だけです",
+      "titleRequired": "タイトルを入力してください",
+      "updateFailed": "旅行記を更新できませんでした"
+    },
+    "form": {
+      "location": "場所",
+      "locationPlaceholder": "例：アイスランド、レイキャビク",
+      "private": "🔒 非公開（自分だけが閲覧できます）",
+      "public": "🌍 公開（誰でも閲覧できます）",
+      "story": "ストーリー",
+      "storyPlaceholder": "あなたの体験を教えてください...",
+      "title": "タイトル",
+      "titlePlaceholder": "例：アイスランドでの冒険",
+      "visibility": "公開範囲"
+    },
+    "loginToView": "旅の物語を見るにはログインしてください",
     "myStories": "マイストーリー",
+    "myTravelStories": "自分の旅の物語",
+    "noStories": "公開されている旅の物語はまだありません。最初の投稿者になりましょう！",
+    "shareDescription": "あなたの冒険や体験を世界に伝えよう",
     "shareStory": "ストーリーを共有",
-    "title": "旅の物語"
+    "shareYourStory": "旅の物語を共有",
+    "title": "旅の物語",
+    "visibility": {
+      "private": "🔒 非公開",
+      "public": "🌍 公開"
+    }
   },
   "ui": {
+    "drawer": {
+      "close": "ドロワーを閉じる",
+      "closeMenu": "メニューを閉じる"
+    },
+    "error": {
+      "dismiss": "エラーを閉じる"
+    },
+    "loadingSpinner": "読み込み中の表示",
     "modal": {
+      "close": "閉じる"
+    },
+    "navigation": {
+      "breadcrumb": "パンくずリスト",
+      "home": "ホーム",
+      "main": "メイン",
+      "mobile": "モバイル",
+      "skipToContent": "本文へスキップ"
+    },
+    "notifications": {
+      "ariaLabel": "通知",
+      "list": "通知一覧",
+      "markAllAsRead": "すべて既読にする",
+      "title": "通知"
+    },
+    "tagsInput": {
+      "removeTag": "タグを削除"
+    },
+    "share": {
+      "copied": "リンクをコピーしました",
+      "share": "共有",
+      "failed": "アドレスバーのリンクをコピーしてください"
+    },
+    "sheet": {
       "close": "閉じる"
     }
   },
-  "vehicles": {
-    "market": {
-      "title": "車両マーケット"
-    }
+  "user": {
+    "myProfile": "マイプロフィール",
+    "profile": "ユーザープロフィール",
+    "settings": "設定"
   },
   "commandPalette": {
     "navigate": "移動",
@@ -170,7 +1708,9 @@
     "placeholder": "検索または移動…",
     "empty": "結果がありません。",
     "results": "結果",
-    "open": "検索"
+    "open": "検索",
+    "saved": "保存した求人",
+    "guides": "ワーキングホリデーガイド"
   },
   "invite": {
     "title": "友達を招待して仲間を増やそう",
@@ -193,9 +1733,9 @@
     "placeholder": "you@email.com",
     "action": "登録",
     "loading": "…",
-    "success": "完了！メールを確認してください。🎉",
     "already": "すでに登録済みです。",
-    "error": "有効なメールアドレスを入力して、もう一度お試しください。"
+    "error": "有効なメールアドレスを入力して、もう一度お試しください。",
+    "subscribedWeekly": "登録しました。求人アラートは週1回お送りします。"
   },
   "install": {
     "title": "Backpacker Portal をインストール",
@@ -203,5 +1743,32 @@
     "action": "インストール",
     "dismiss": "後で",
     "close": "閉じる"
+  },
+  "favorites": {
+    "loadError": "お気に入りを読み込めませんでした",
+    "remove": "お気に入りから削除",
+    "add": "お気に入りに追加",
+    "title": "お気に入り",
+    "description": "保存した出品と求人",
+    "badge": "あなたのお気に入り",
+    "empty": "お気に入りはまだありません",
+    "emptyHint": "出品や求人のハートをタップすると、ここに保存されます。",
+    "listings": "お気に入りの出品",
+    "jobs": "お気に入りの求人"
+  },
+  "search": {
+    "placeholder": "求人を検索…",
+    "searching": "検索中...",
+    "noResults": "結果がありません",
+    "types": {
+      "listing": "出品",
+      "job": "求人",
+      "travelLog": "旅行記"
+    },
+    "clear": "検索をクリア",
+    "allJobs": "「{{q}}」に一致するすべての求人"
+  },
+  "reactions": {
+    "loginToReact": "ログインしてリアクション"
   }
 }

@@ -1,85 +1,1249 @@
 {
+  "about": {
+    "features": {
+      "community": {
+        "description": "Kết nối với những lữ khách khác và chia sẻ trải nghiệm.",
+        "title": "Cộng đồng lữ khách"
+      },
+      "jobs": {
+        "description": "Tìm việc ở nước ngoài để vừa đi du lịch vừa kiếm tiền.",
+        "title": "Việc làm khắp thế giới"
+      },
+      "safety": {
+        "title": "An toàn và tin cậy",
+        "sourcesDescription": "Việc làm được tổng hợp từ các nguồn tin tuyển dụng công khai và bài đăng của thành viên, không được xác minh từng tin."
+      },
+      "vehicles": {
+        "title": "Xe cho lữ khách",
+        "buySellDescription": "Mua hoặc bán xe cho chuyến phiêu lưu của bạn."
+      }
+    },
+    "hero": {
+      "description": "Chúng tôi kết nối lữ khách với những cơ hội thay đổi cuộc đời và mở ra chân trời mới.",
+      "subtitle": "Cánh cửa đến với việc làm, xe cộ và cộng đồng lữ khách khắp thế giới",
+      "title": "BackpackerPortal"
+    },
+    "mission": {
+      "description": "Chúng tôi muốn mọi lữ khách đều có thể tìm được việc làm, phương tiện đi lại và cộng đồng ở bất cứ đâu trên thế giới. Chúng tôi tin rằng du lịch nên dễ tiếp cận, an toàn và đáng giá với tất cả mọi người.",
+      "title": "Sứ mệnh của chúng tôi"
+    },
+    "story": {
+      "description": "BackpackerPortal ra đời từ mong muốn giúp việc du lịch dễ tiếp cận và thuận tiện hơn. Từng là những người đi du lịch, chúng tôi đã gặp khó khăn khi tìm việc, tìm phương tiện và kết nối với cộng đồng địa phương.",
+      "title": "Câu chuyện của chúng tôi",
+      "vision": "Ngày nay, chúng tôi đang xây dựng một nền tảng giải quyết những vấn đề đó, để mọi lữ khách được sống trọn giấc mơ phiêu lưu và khám phá."
+    },
+    "values": {
+      "innovation": {
+        "description": "Chúng tôi liên tục cải tiến nền tảng dựa trên nhu cầu của người dùng.",
+        "title": "Đổi mới"
+      },
+      "passion": {
+        "description": "Chúng tôi hiểu niềm khao khát phiêu lưu và những trải nghiệm mới.",
+        "title": "Đam mê du lịch"
+      },
+      "quality": {
+        "title": "Chất lượng dịch vụ",
+        "sourcesDescription": "Tin đăng đến từ các nguồn tuyển dụng công khai và thành viên của chúng tôi. Chúng tôi không xác minh từng tin, vì vậy hãy kiểm tra kỹ thông tin trước khi quyết định."
+      },
+      "title": "Giá trị của chúng tôi",
+      "transparency": {
+        "description": "Mọi thông tin đều rõ ràng và dễ hiểu.",
+        "title": "Minh bạch"
+      }
+    }
+  },
+  "applications": {
+    "my": {
+      "badge": "Đơn ứng tuyển của bạn"
+    },
+    "myApplications": {
+      "description": "Theo dõi mọi đơn ứng tuyển của bạn tại một nơi",
+      "empty": "Bạn chưa ứng tuyển việc nào. Xem các tin tuyển dụng để bắt đầu!",
+      "error": "Không tải được đơn ứng tuyển. Vui lòng thử lại.",
+      "loginRequired": "Bạn cần đăng nhập để xem đơn ứng tuyển",
+      "title": "Đơn ứng tuyển của tôi"
+    }
+  },
   "auth": {
+    "alreadyHaveAccount": "Đã có tài khoản?",
+    "backToLogin": "Quay lại đăng nhập",
+    "callback": {
+      "completing": "Đang hoàn tất đăng nhập...",
+      "error": "Xác thực không thành công",
+      "redirecting": "Sẽ chuyển về trang chủ sau {{seconds}} giây..."
+    },
+    "confirmPassword": "Xác nhận mật khẩu",
+    "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
     "email": "Email",
+    "emailPlaceholder": "Nhập email của bạn",
+    "errors": {
+      "createAccountFailed": "Không tạo được tài khoản",
+      "googleSignInFailed": "Không đăng nhập được bằng Google",
+      "signInFailed": "Đăng nhập không thành công",
+      "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+      "emailNotConfirmed": "Vui lòng xác nhận địa chỉ email trước khi đăng nhập.",
+      "userAlreadyRegistered": "Email này đã được dùng cho một tài khoản.",
+      "rateLimit": "Quá nhiều yêu cầu. Vui lòng đợi một lát rồi thử lại.",
+      "weakPassword": "Mật khẩu này quá yếu. Hãy dùng ít nhất 8 ký tự."
+    },
+    "forgotPassword": "Quên mật khẩu?",
+    "forgotPasswordDescription": "Nhập địa chỉ email, chúng tôi sẽ gửi cho bạn liên kết đặt lại mật khẩu.",
     "login": "Đăng nhập",
+    "newPassword": "Mật khẩu mới",
+    "noAccount": "Chưa có tài khoản?",
+    "orContinueWith": "Hoặc tiếp tục với",
     "password": "Mật khẩu",
+    "passwordPlaceholder": "Nhập mật khẩu",
+    "passwordResetError": "Không gửi được email đặt lại mật khẩu. Vui lòng thử lại.",
+    "passwordResetSuccess": "Đã cập nhật mật khẩu",
+    "passwordResetSuccessDescription": "Mật khẩu của bạn đã được cập nhật. Đang chuyển hướng...",
+    "passwordsDoNotMatch": "Mật khẩu không khớp",
+    "refreshStatus": "Làm mới trạng thái",
     "register": "Đăng ký",
+    "registrationInfo": "Đăng ký miễn phí và chỉ mất vài phút",
+    "remainingAttempts": "Số lần thử còn lại: {{count}}",
+    "required": "Cần đăng nhập",
+    "resendVerificationEmail": "Gửi lại email",
+    "sendResetEmail": "Gửi email đặt lại",
+    "setNewPassword": "Đặt mật khẩu mới",
+    "setNewPasswordDescription": "Nhập mật khẩu mới của bạn bên dưới.",
     "signIn": "Đăng nhập",
+    "signInDescription": "Đăng nhập tài khoản để dùng các tính năng dành riêng",
     "signInWithGoogle": "Tiếp tục với Google",
     "signOut": "Đăng xuất",
-    "signUp": "Đăng ký"
+    "signUp": "Đăng ký",
+    "signUpDescription": "Tạo tài khoản để bắt đầu hành trình du lịch bụi",
+    "tooManyAttempts": "Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.",
+    "tryAgainIn": "Thử lại sau {{time}}",
+    "updatePassword": "Cập nhật mật khẩu",
+    "verificationEmailError": "Không gửi được email xác minh. Vui lòng thử lại.",
+    "verificationEmailSent": "Đã gửi email xác minh!",
+    "verifyEmailDescription": "Vui lòng kiểm tra email và nhấp vào liên kết xác minh để hoàn tất thiết lập tài khoản.",
+    "verifyingResetLink": "Đang xác minh liên kết đặt lại...",
+    "verifyEmailTitle": "Xác minh email",
+    "signInToContinue": "Đăng nhập để tiếp tục",
+    "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
+    "checkYourEmail": "Kiểm tra email của bạn",
+    "passwordResetNeutral": "Nếu có tài khoản dùng địa chỉ này, chúng tôi đã gửi liên kết đặt lại.",
+    "close": "Đóng",
+    "resetLinkInvalidTitle": "Liên kết hết hạn hoặc không hợp lệ",
+    "resetLinkInvalidDescription": "Liên kết đặt lại mật khẩu này không còn dùng được. Hãy yêu cầu liên kết mới.",
+    "requestNewLink": "Yêu cầu liên kết mới",
+    "resetPasswordTitle": "Đặt lại mật khẩu",
+    "togglePasswordVisibility": "Hiện mật khẩu"
   },
   "brand": {
     "name": "Backpacker Portal"
   },
   "common": {
+    "accepting": "Đang chấp nhận...",
     "add": "Thêm",
+    "adding": "Đang thêm...",
+    "all": "Tất cả",
+    "apply": "Áp dụng",
+    "authRequired": "Cần đăng nhập",
     "back": "Quay lại",
+    "backOnline": "Đã có mạng trở lại",
+    "browse": "Khám phá",
     "cancel": "Hủy",
+    "cancelling": "Đang hủy...",
+    "clearFilters": "Xóa bộ lọc",
+    "confirm": "Xác nhận",
+    "confirming": "Đang xác nhận...",
+    "create": "Tạo",
     "delete": "Xóa",
     "edit": "Chỉnh sửa",
     "error": "Lỗi",
-    "language": "Ngôn ngữ",
+    "filters": {
+      "clearAll": "Xóa tất cả",
+      "removeFilter": "Bỏ bộ lọc {{label}}",
+      "title": "Bộ lọc"
+    },
+    "hide": "Ẩn",
     "loading": "Đang tải...",
+    "loginRequired": "Vui lòng đăng nhập để xem tin của bạn",
+    "noItemsFound": "Không tìm thấy mục nào",
+    "noListingsFound": "Không tìm thấy tin đăng nào",
+    "noResults": "Không tìm thấy mục nào",
+    "notifications": {
+      "loadError": "Không tải được thông báo.",
+      "markAsReadError": "Không đánh dấu đã đọc được.",
+      "noNotifications": "Không có thông báo",
+      "title": "Thông báo"
+    },
     "offline": "Không có kết nối internet",
+    "ok": "OK",
+    "optional": "không bắt buộc",
+    "otherParty": "Bên kia",
+    "rejecting": "Đang từ chối...",
+    "results": "Đang hiển thị {{count}} mục",
+    "sending": "Đang gửi...",
+    "submitting": "Đang gửi...",
     "remove": "Xóa",
     "retry": "Thử lại",
     "save": "Lưu",
     "saveChanges": "Lưu thay đổi",
     "saving": "Đang lưu...",
     "search": {
-      "placeholder": "Tìm kiếm..."
+      "placeholder": "Tìm kiếm...",
+      "label": "Tìm kiếm"
     },
-    "success": "Thành công"
+    "success": "Thành công",
+    "you": "Bạn",
+    "tryAgain": "Vui lòng thử lại"
   },
   "community": {
-    "title": "Cộng đồng"
+    "description": "Kết nối với những người du lịch bụi khác",
+    "endOfList": "Bạn đã xem hết lữ khách trong cộng đồng",
+    "filters": {
+      "languages": "Ngôn ngữ",
+      "location": "Địa điểm"
+    },
+    "noResults": {
+      "description": "Thử điều chỉnh bộ lọc hoặc từ khóa",
+      "title": "Không tìm thấy lữ khách nào"
+    },
+    "restriction": {
+      "message": "Bạn cần đăng nhập để vào cộng đồng",
+      "title": "Hạn chế truy cập"
+    },
+    "results": "Đang hiển thị {{count}} lữ khách",
+    "search": {
+      "placeholder": "Tìm lữ khách..."
+    },
+    "seo": {
+      "description": "Kết nối với dân du lịch bụi và lữ khách khắp thế giới"
+    },
+    "title": "Cộng đồng",
+    "error": {
+      "loadFailed": "Không tải được cộng đồng. Vui lòng thử lại."
+    }
+  },
+  "contact": {
+    "departments": {
+      "business": {
+        "description": "Chương trình đối tác và cộng tác",
+        "title": "Hợp tác kinh doanh"
+      },
+      "feedback": {
+        "description": "Ý kiến và đề xuất cải thiện của bạn",
+        "title": "Phản hồi và góp ý"
+      },
+      "support": {
+        "description": "Trợ giúp sử dụng nền tảng",
+        "title": "Hỗ trợ người dùng"
+      },
+      "title": "Bộ phận"
+    },
+    "form": {
+      "email": "Email",
+      "emailPlaceholder": "ban@email.com",
+      "message": "Nội dung",
+      "messagePlaceholder": "Viết tin nhắn cho chúng tôi...",
+      "name": "Họ tên",
+      "namePlaceholder": "Tên của bạn",
+      "send": "Gửi tin nhắn",
+      "subject": "Chủ đề",
+      "subjectPlaceholder": "Bạn muốn trao đổi về điều gì?",
+      "successMessage": "Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24-48 giờ.",
+      "title": "Viết cho chúng tôi"
+    },
+    "hero": {
+      "badge": "Liên hệ",
+      "subtitle": "Bạn có thắc mắc? Chúng tôi sẵn lòng giúp đỡ!",
+      "title": "Liên hệ với chúng tôi"
+    },
+    "info": {
+      "address": {
+        "description": "Văn phòng chính",
+        "title": "Địa chỉ"
+      },
+      "email": {
+        "description": "Gửi thư cho chúng tôi bất cứ lúc nào",
+        "title": "Email"
+      },
+      "hours": {
+        "description": "CET/CEST",
+        "title": "Giờ làm việc"
+      },
+      "phone": {
+        "description": "Thứ 2 - Thứ 6, 9:00-17:00",
+        "title": "Điện thoại"
+      },
+      "title": "Thông tin liên hệ"
+    }
+  },
+  "cookies": {
+    "contact": {
+      "button": "Liên hệ hỗ trợ",
+      "description": "Nếu bạn có câu hỏi về cookie của chúng tôi hoặc muốn thay đổi cài đặt, đừng ngần ngại liên hệ.",
+      "title": "Có thắc mắc về cookie?"
+    },
+    "hero": {
+      "badge": "Cookie",
+      "lastUpdated": "Cập nhật lần cuối",
+      "subtitle": "Cách chúng tôi dùng cookie trên BackpackerPortal",
+      "title": "Việc sử dụng cookie"
+    },
+    "introduction": {
+      "description": "Cookie là những tệp văn bản nhỏ được lưu trong trình duyệt khi bạn truy cập trang web. Chúng giúp chúng tôi mang lại trải nghiệm tốt hơn và cải thiện dịch vụ.",
+      "importance": "Cookie quan trọng đối với hoạt động bình thường của BackpackerPortal và giúp chúng tôi cá nhân hóa nội dung theo nhu cầu của bạn.",
+      "title": "Cookie là gì?"
+    },
+    "management": {
+      "browser": {
+        "description": "Tắt cookie trong cài đặt trình duyệt",
+        "title": "Cài đặt trình duyệt"
+      },
+      "button": "Quản lý cookie",
+      "description": "Bạn toàn quyền kiểm soát cookie chúng tôi sử dụng. Bạn có thể quản lý hoặc tắt chúng bất cứ lúc nào.",
+      "platform": {
+        "description": "Quản lý cookie ngay trên BackpackerPortal",
+        "title": "Cài đặt nền tảng"
+      },
+      "title": "Quản lý cookie"
+    },
+    "thirdParty": {
+      "description": "Một số cookie trên trang web của chúng tôi do bên thứ ba đặt, chẳng hạn Google Analytics, Facebook Pixel và các dịch vụ khác.",
+      "important": "Lưu ý quan trọng",
+      "title": "Cookie của bên thứ ba",
+      "warning": "Các dịch vụ này có chính sách quyền riêng tư và chính sách cookie riêng. Bạn nên đọc các chính sách đó."
+    },
+    "types": {
+      "analytics": {
+        "description": "Giúp chúng tôi hiểu khách truy cập dùng trang web thế nào để cải thiện.",
+        "duration": "2 năm",
+        "examples": {
+          "behavior": "Hành vi người dùng",
+          "pages": "Trang được xem nhiều nhất",
+          "visits": "Số lượt truy cập"
+        },
+        "title": "Cookie phân tích"
+      },
+      "duration": "Thời gian lưu giữ",
+      "essential": {
+        "description": "Những cookie này cần thiết cho chức năng cơ bản của trang web và không thể tắt.",
+        "duration": "Đến khi đóng trình duyệt",
+        "examples": {
+          "preferences": "Tùy chọn cơ bản",
+          "security": "Cookie bảo mật",
+          "session": "Cookie phiên để đăng nhập"
+        },
+        "required": "Bắt buộc",
+        "title": "Cookie thiết yếu"
+      },
+      "examples": "Ví dụ:",
+      "marketing": {
+        "description": "Chúng tôi dùng chúng để cá nhân hóa quảng cáo và đo lường hiệu quả.",
+        "duration": "1 năm",
+        "examples": {
+          "ads": "Quảng cáo cá nhân hóa",
+          "social": "Mạng xã hội",
+          "tracking": "Theo dõi chuyển đổi"
+        },
+        "title": "Cookie tiếp thị"
+      },
+      "required": "Bắt buộc",
+      "title": "Các loại cookie chúng tôi sử dụng"
+    }
   },
   "error": {
+    "404Message": "Có vẻ lối đi này không tồn tại. Đừng lo, chuyến phiêu lưu hay nào cũng có vài lần đi vòng! Để chúng tôi đưa bạn trở lại đúng đường.",
+    "404Title": "Ối! Bạn đi lạc đường mất rồi",
+    "boundary": {
+      "detailsTitle": "Chi tiết lỗi (môi trường phát triển)",
+      "errorLabel": "Lỗi",
+      "message": "Rất tiếc, đã xảy ra sự cố ngoài dự kiến. Vui lòng thử tải lại trang.",
+      "refreshButton": "Tải lại trang",
+      "stackLabel": "Ngăn xếp thành phần",
+      "title": "Ối! Đã xảy ra lỗi",
+      "tryAgainButton": "Thử lại"
+    },
+    "contactSupport": "Liên hệ hỗ trợ",
     "goBack": "Quay lại",
     "goHome": "Trang chủ",
-    "pageNotFound": "Không tìm thấy trang"
+    "needHelp": "Cần giúp đỡ?",
+    "pageNotFound": "Không tìm thấy trang",
+    "popularPages": "Tiếp tục hành trình",
+    "somethingWentWrong": "Đã xảy ra lỗi"
+  },
+  "faq": {
+    "categories": {
+      "future": "Tương lai",
+      "general": "Chung",
+      "technical": "Kỹ thuật"
+    },
+    "features": {
+      "advancedSearch": "Tìm kiếm nâng cao",
+      "advancedSearchDesc": "Tìm kiếm toàn văn, lọc theo địa điểm, giá, tình trạng sẵn có và các tiêu chí khác.",
+      "aiRecommendations": "Gợi ý từ AI",
+      "aiRecommendationsDesc": "Gợi ý thông minh về việc làm, xe và lữ khách dựa trên sở thích và hành vi người dùng.",
+      "darkMode": "Chế độ tối",
+      "darkModeDesc": "Chế độ tối giúp đọc ban đêm dễ chịu hơn và tiết kiệm pin trên thiết bị di động.",
+      "estimatedVersion": "Phiên bản",
+      "mobileApps": "Ứng dụng di động",
+      "mobileAppsDesc": "Ứng dụng gốc cho iOS và Android với thông báo đẩy và trải nghiệm tốt hơn.",
+      "multiLanguage": "Hỗ trợ đa ngôn ngữ",
+      "multiLanguageDesc": "Hỗ trợ tiếng Tây Ban Nha, Đức, Pháp và các ngôn ngữ châu Âu khác.",
+      "offlineSupport": "Hỗ trợ ngoại tuyến",
+      "offlineSupportDesc": "Service Worker để dùng chức năng cơ bản khi ngoại tuyến, đồng bộ dữ liệu khi có kết nối trở lại.",
+      "pwaFeatures": "Tính năng PWA",
+      "pwaFeaturesDesc": "Ứng dụng web lũy tiến có thể thêm vào màn hình chính, có chế độ ngoại tuyến và thông báo đẩy.",
+      "vehicleRental": "Thuê xe",
+      "vehicleRentalDesc": "Mở rộng chợ hiện tại với dịch vụ thuê xe ngắn hạn và dài hạn, kèm bảo hiểm và hệ thống đánh giá."
+    },
+    "future": {
+      "languages": "Bạn hỗ trợ những ngôn ngữ nào?",
+      "languagesAnswer": "Trang web có 16 ngôn ngữ. Tiếng Anh và tiếng Séc do chúng tôi viết; các ngôn ngữ khác được dịch bằng máy, hãy báo cho chúng tôi nếu có chỗ nào chưa đúng.",
+      "mobileApp": "Sẽ có ứng dụng di động không?",
+      "mobileAppAnswer": "Có! Chúng tôi đang lên kế hoạch làm ứng dụng gốc cho iOS và Android với thông báo đẩy, chế độ ngoại tuyến và trải nghiệm tốt hơn trên thiết bị di động.",
+      "whatsNext": "Bạn định làm thêm tính năng gì?",
+      "whatsNextAnswer": "Chúng tôi dự định thêm thuê xe, hỗ trợ ngoại tuyến, chế độ tối, tính năng PWA, tìm kiếm nâng cao, gợi ý từ AI và nhiều hơn nữa. Hãy theo dõi lộ trình phát triển!"
+    },
+    "futureFeatures": {
+      "subtitle": "Những gì chúng tôi đang chuẩn bị cho các phiên bản sau của Backpacker Portal",
+      "title": "Tính năng dự kiến"
+    },
+    "general": {
+      "howToUse": "Sử dụng nền tảng như thế nào?",
+      "howToUseAnswer": "Đăng ký, tạo hồ sơ rồi bắt đầu xem tin tuyển dụng, xe cộ hoặc tham gia cộng đồng. Mọi tính năng đều trực quan và dễ dùng.",
+      "safety": "Nền tảng có an toàn không?",
+      "whatIs": "Backpacker Portal là gì?",
+      "whatIsAnswer": "Backpacker Portal là nền tảng dành cho lữ khách, kết nối những người tìm việc, mua bán xe và xây dựng cộng đồng. Mục tiêu là tạo ra môi trường an toàn và hữu ích cho dân du lịch bụi.",
+      "securityAnswer": "Việc đăng nhập do Supabase Auth xử lý, dữ liệu được truyền qua kết nối mã hóa và bạn kiểm soát việc đồng ý dùng cookie."
+    },
+    "changelog": {
+      "breaking": "Thay đổi không tương thích",
+      "bugfix": "Sửa lỗi",
+      "feature": "Tính năng",
+      "improvement": "Cải tiến"
+    },
+    "page": {
+      "subtitle": "Giải đáp câu hỏi thường gặp và tổng quan các tính năng dự kiến của Backpacker Portal",
+      "heading": "Câu hỏi thường gặp"
+    },
+    "priority": {
+      "high": "Cao",
+      "low": "Thấp",
+      "medium": "Trung bình"
+    },
+    "status": {
+      "completed": "Đã hoàn thành",
+      "in-progress": "Đang thực hiện",
+      "planned": "Đã lên kế hoạch"
+    },
+    "technical": {
+      "performance": "Hiệu năng được tối ưu ra sao?",
+      "performanceAnswer": "Chúng tôi dùng lazy loading, chia tách mã, cuộn ảo, tối ưu hình ảnh, bộ nhớ đệm và các kỹ thuật hiện đại khác để đạt tốc độ tối đa.",
+      "techStack": "Bạn dùng công nghệ gì?",
+      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS và Vite."
+    },
+    "viewChangelog": "Xem nhật ký thay đổi"
+  },
+  "feedback": {
+    "anonymous": "Ẩn danh",
+    "authRequired": "Đăng nhập để gửi phản hồi",
+    "categories": {
+      "accessibility": "Khả năng tiếp cận",
+      "documentation": "Tài liệu",
+      "functionality": "Chức năng",
+      "internationalization": "Quốc tế hóa",
+      "mobile": "Di động",
+      "other": "Khác",
+      "performance": "Hiệu năng",
+      "security": "Bảo mật"
+    },
+    "category": "Danh mục",
+    "communityDescription": "Góp phần định hình tương lai của BackpackerPortal",
+    "communityFeedback": "Phản hồi từ cộng đồng",
+    "description": "Mô tả",
+    "descriptionPlaceholder": "Mô tả chi tiết phản hồi của bạn; nếu báo lỗi, hãy kèm các bước để tái hiện",
+    "details": "Chi tiết phản hồi",
+    "loadError": "Không tải được phản hồi",
+    "noFeedback": "Không tìm thấy phản hồi nào",
+    "noFeedbackDescription": "Thử điều chỉnh từ khóa hoặc bộ lọc",
+    "pageDescription": "Giúp chúng tôi cải thiện BackpackerPortal bằng cách chia sẻ ý tưởng, báo lỗi hoặc đặt câu hỏi. Phản hồi của bạn quyết định ưu tiên phát triển.",
+    "pageTitle": "Phản hồi từ cộng đồng",
+    "priorities": {
+      "critical": "Khẩn cấp",
+      "high": "Cao",
+      "low": "Thấp",
+      "medium": "Trung bình"
+    },
+    "priority": "Mức ưu tiên",
+    "restriction": {
+      "title": "Phản hồi chỉ dành cho người dùng đã đăng ký",
+      "message": "Để gửi phản hồi và tương tác với cộng đồng, bạn cần đăng nhập hoặc đăng ký."
+    },
+    "searchError": "Tìm kiếm không thành công",
+    "searchPlaceholder": "Tìm phản hồi...",
+    "status": {
+      "submitted": "Đã gửi",
+      "under_review": "Đang xem xét",
+      "in_progress": "Đang thực hiện",
+      "completed": "Hoàn thành",
+      "rejected": "Bị từ chối",
+      "planned": "Đã lên kế hoạch",
+      "testing": "Đang thử nghiệm",
+      "duplicate": "Trùng lặp"
+    },
+    "submit": "Gửi phản hồi",
+    "submitDescription": "Giúp chúng tôi cải thiện BackpackerPortal bằng cách chia sẻ ý tưởng, báo lỗi hoặc đặt câu hỏi.",
+    "submitError": "Không gửi được phản hồi",
+    "submitNew": "Gửi phản hồi",
+    "submittedBy": "Người gửi",
+    "submitting": "Đang gửi...",
+    "submitTitle": "Gửi phản hồi",
+    "successMessage": "Cảm ơn bạn đã giúp cải thiện BackpackerPortal!",
+    "successTitle": "Đã gửi phản hồi!",
+    "tags": "Thẻ",
+    "tagsHelp": "Thêm thẻ phù hợp để phân loại phản hồi tốt hơn",
+    "tagsPlaceholder": "Thêm thẻ...",
+    "title": "Tiêu đề",
+    "titlePlaceholder": "Mô tả ngắn gọn phản hồi của bạn",
+    "type": "Loại phản hồi",
+    "types": {
+      "bug": "Báo lỗi",
+      "feature": "Đề xuất tính năng",
+      "improvement": "Cải tiến",
+      "other": "Khác",
+      "question": "Câu hỏi"
+    },
+    "voteAuthRequired": "Đăng nhập để bình chọn",
+    "voteError": "Bình chọn không thành công",
+    "voteSuccess": "Đã ghi nhận bình chọn!",
+    "voteSuccessMessage": "Cảm ơn bạn đã bình chọn!",
+    "upvote": "Ủng hộ",
+    "downvote": "Phản đối",
+    "statusLabel": "Trạng thái"
+  },
+  "fileUpload": {
+    "authRequiredMessage": "Vui lòng đăng nhập để tải tệp lên",
+    "clearAll": "Xóa tất cả",
+    "dropZoneSubtitle": "Hỗ trợ",
+    "dropZoneTitle": "Kéo tệp vào đây hoặc nhấp để chọn",
+    "fileCategory": {
+      "other": "Khác"
+    },
+    "invalidFiles": "tệp không hợp lệ",
+    "malwareScanEnabled": "Đã bật quét mã độc",
+    "maxFiles": "Số tệp tối đa",
+    "maxSize": "Dung lượng tối đa",
+    "noValidFiles": "Không có tệp hợp lệ",
+    "noValidFilesMessage": "Vui lòng chọn tệp hợp lệ để tải lên",
+    "selectedFiles": "Tệp đã chọn",
+    "unknownError": "Lỗi không xác định",
+    "upload": "Tải lên",
+    "uploaded": "Đã tải lên",
+    "uploadFailed": "Tải lên không thành công",
+    "uploading": "Đang tải lên...",
+    "uploadSuccess": "Tải lên thành công",
+    "uploadSuccessMessage": "Đã tải lên {{count}} tệp",
+    "validFiles": "tệp hợp lệ",
+    "authRequired": "Cần đăng nhập"
   },
   "footer": {
+    "about": {
+      "aboutUs": "Về chúng tôi",
+      "contact": "Liên hệ",
+      "help": "Trợ giúp",
+      "title": "Về chúng tôi"
+    },
+    "company": {
+      "description": "Việc làm thời vụ và làm việc kết hợp kỳ nghỉ cho lữ khách.",
+      "title": "BackpackerPortal"
+    },
     "copyright": "Mọi quyền được bảo lưu.",
-    "forTravelers": "dành cho người du lịch"
+    "forTravelers": "dành cho người du lịch",
+    "legal": {
+      "cookies": "Cookie",
+      "privacy": "Chính sách quyền riêng tư",
+      "terms": "Điều khoản dịch vụ",
+      "title": "Thông tin pháp lý"
+    },
+    "madeWith": "Được tạo bằng",
+    "quickLinks": {
+      "title": "Liên kết nhanh"
+    },
+    "social": {
+      "instagram": "BackpackerPortal trên Instagram",
+      "facebook": "BackpackerPortal trên Facebook",
+      "linkedin": "BackpackerPortal trên LinkedIn"
+    },
+    "operator": "Vận hành bởi {{name}}, mã số doanh nghiệp {{id}}, {{address}}.",
+    "popular": "Tìm việc phổ biến",
+    "jobsWith": "Việc làm: {{what}}"
   },
   "gdpr": {
+    "dataRequest": {
+      "correction": "Chỉnh sửa dữ liệu của tôi",
+      "description": "Mô tả",
+      "descriptionPlaceholder": "Vui lòng mô tả yêu cầu của bạn...",
+      "portability": "Chuyển dữ liệu",
+      "selectType": "Chọn loại yêu cầu",
+      "submit": "Gửi yêu cầu",
+      "type": "Loại yêu cầu",
+      "withdrawal": "Rút lại sự đồng ý",
+      "title": "Yêu cầu về dữ liệu"
+    },
+    "privacySettings": {
+      "analyticsDescription": "Giúp chúng tôi hiểu cách bạn dùng trang web",
+      "communications": "Liên lạc",
+      "communicationsDescription": "Nhận tin cập nhật và thông báo",
+      "cookiePreferences": "Tùy chọn cookie",
+      "dataActions": "Thao tác dữ liệu",
+      "deleteData": "Xóa dữ liệu của tôi",
+      "exportData": "Xuất dữ liệu của tôi",
+      "marketing": "Cookie tiếp thị",
+      "marketingDescription": "Dùng để hiển thị quảng cáo cá nhân hóa",
+      "requestData": "Yêu cầu thay đổi dữ liệu",
+      "save": "Lưu cài đặt",
+      "thirdParty": "Dịch vụ bên thứ ba",
+      "thirdPartyDescription": "Cho phép dịch vụ bên thứ ba hoạt động",
+      "title": "Cài đặt quyền riêng tư",
+      "analytics": "Cookie phân tích"
+    },
     "cookieBanner": {
       "acceptAll": "Chấp nhận tất cả",
-      "title": "Chúng tôi sử dụng cookie"
+      "acceptEssential": "Chỉ cookie thiết yếu",
+      "customize": "Tùy chỉnh",
+      "privacyPolicy": "Chính sách quyền riêng tư",
+      "shortDescription": "Chúng tôi dùng cookie để cải thiện trải nghiệm của bạn.",
+      "dismiss": "Đóng thông báo cookie",
+      "preferences": "Tùy chọn cookie",
+      "save": "Lưu tùy chọn",
+      "categories": {
+        "necessary": "Cần thiết (luôn bật)",
+        "functional": "Chức năng",
+        "analytics": "Phân tích",
+        "marketing": "Tiếp thị"
+      }
+    }
+  },
+  "help": {
+    "categories": {
+      "account": {
+        "description": "Quản lý hồ sơ và cài đặt",
+        "title": "Tài khoản và cài đặt"
+      },
+      "communication": {
+        "description": "Tin nhắn và thông báo",
+        "title": "Liên lạc"
+      },
+      "community": {
+        "description": "Kết nối với những lữ khách khác",
+        "title": "Cộng đồng"
+      },
+      "gettingStarted": {
+        "description": "Thông tin cơ bản về cách dùng nền tảng",
+        "title": "Bắt đầu"
+      },
+      "jobs": {
+        "description": "Cách tìm và nhận việc",
+        "title": "Việc làm"
+      },
+      "vehicles": {
+        "title": "Xe cộ",
+        "buySellDescription": "Mua bán xe"
+      }
+    },
+    "contact": {
+      "button": "Liên hệ hỗ trợ",
+      "description": "Đội ngũ hỗ trợ luôn sẵn sàng. Hãy liên hệ, chúng tôi rất vui được giúp bạn.",
+      "title": "Không tìm thấy câu trả lời?"
+    },
+    "faq": {
+      "communityJoin": {
+        "question": "Làm sao để tham gia cộng đồng?",
+        "memberAnswer": "Đăng ký và điền hồ sơ. Cộng đồng là danh bạ thành viên, bạn có thể nhắn tin trực tiếp cho bất kỳ ai trong đó."
+      },
+      "howToStart": {
+        "answer": "Đăng ký, tạo hồ sơ rồi bắt đầu xem tin tuyển dụng, xe cộ hoặc tham gia cộng đồng lữ khách.",
+        "question": "Bắt đầu dùng BackpackerPortal như thế nào?"
+      },
+      "jobApplication": {
+        "answer": "Nhấp vào tin tuyển dụng, đọc chi tiết rồi dùng nút 'Liên hệ' để kết nối với nhà tuyển dụng.",
+        "question": "Làm sao để ứng tuyển?"
+      },
+      "jobSearch": {
+        "answer": "Tìm theo địa điểm, loại công việc và các tiêu chí khác. Liên hệ trực tiếp với nhà tuyển dụng qua nền tảng.",
+        "question": "Làm sao để tìm việc ở nước ngoài?"
+      },
+      "messaging": {
+        "answer": "Vào hồ sơ người dùng và bấm nút 'Gửi tin nhắn', hoặc vào mục Tin nhắn.",
+        "question": "Làm sao để nhắn tin cho người dùng khác?"
+      },
+      "passwordChange": {
+        "question": "Làm sao để đổi mật khẩu?",
+        "resetAnswer": "Đăng xuất, mở trang Đăng nhập, chọn \"Quên mật khẩu\" rồi làm theo liên kết chúng tôi gửi qua email."
+      },
+      "profileEdit": {
+        "answer": "Vào Cài đặt > Hồ sơ để chỉnh sửa thông tin, ảnh và tùy chọn của bạn.",
+        "question": "Làm sao để chỉnh sửa hồ sơ?"
+      },
+      "registration": {
+        "answer": "Có, đăng ký cơ bản hoàn toàn miễn phí. Một số tính năng cao cấp có thể phải trả phí.",
+        "question": "Đăng ký có miễn phí không?"
+      },
+      "vehiclePurchase": {
+        "answer": "Có, nền tảng cho phép mua bán xe. Mọi giao dịch đều an toàn và minh bạch.",
+        "question": "Tôi có thể mua xe qua nền tảng không?"
+      }
+    },
+    "guides": {
+      "jobSearch": {
+        "description": "Mẹo và cách tìm việc hiệu quả ở nước ngoài.",
+        "title": "Cẩm nang tìm việc"
+      },
+      "profile": {
+        "description": "Tìm hiểu cách tạo hồ sơ hấp dẫn, gây ấn tượng với nhà tuyển dụng và cộng đồng.",
+        "title": "Tạo hồ sơ hoàn hảo"
+      },
+      "safety": {
+        "description": "Thông tin quan trọng về an toàn khi làm việc và du lịch ở nước ngoài.",
+        "title": "An toàn khi du lịch"
+      },
+      "title": "Hướng dẫn sử dụng"
+    },
+    "hero": {
+      "subtitle": "Tìm câu trả lời và học cách sử dụng BackpackerPortal",
+      "title": "Chúng tôi có thể giúp gì cho bạn?"
+    },
+    "search": {
+      "placeholder": "Tìm trong trợ giúp..."
     }
   },
   "homepage": {
-    "features": {
-      "community": {
-        "title": "Cộng đồng"
-      },
-      "jobs": {
-        "title": "Việc làm"
-      },
-      "title": "Chúng tôi cung cấp",
-      "vehicles": {
-        "title": "Phương tiện"
-      }
+    "categories": {
+      "agriculture": "Việc nông trại",
+      "title": "Duyệt theo",
+      "titleAccent": "danh mục"
+    },
+    "countries": {
+      "title": "Duyệt theo",
+      "titleAccent": "quốc gia"
     },
     "finalCta": {
-      "button": "Đăng ký miễn phí"
+      "action": "Tạo tài khoản miễn phí",
+      "heading": "Tìm được thứ bạn thích?",
+      "text": "Tạo tài khoản miễn phí để giữ các việc đã lưu trên mọi thiết bị."
     },
     "hero": {
-      "getStarted": "Tìm việc",
-      "title": "Backpacker Portal"
+      "headline": "Tìm việc làm",
+      "headlineAccent": "khi đi du lịch",
+      "searchButton": "Tìm việc",
+      "searchLabel": "Tìm việc",
+      "subline": "Việc làm thời vụ và làm việc kết hợp kỳ nghỉ tại New Zealand, Mỹ, Canada, Úc, Anh và nhiều nơi khác.",
+      "keywordPlaceholder": "Công việc, công ty hoặc địa điểm",
+      "shortcuts": "Tìm nhanh"
+    },
+    "latest": {
+      "seeAll": "Xem tất cả việc làm",
+      "title": "Việc làm mới",
+      "titleAccent": "cho lữ khách"
+    },
+    "seo": {
+      "description": "Việc làm thời vụ, làm việc kết hợp kỳ nghỉ và từ xa cho lữ khách. Tìm theo quốc gia và danh mục, miễn phí và không cần tài khoản.",
+      "title": "Việc làm kỳ nghỉ & thời vụ"
     },
     "stats": {
-      "stories": {
-        "label": "Nhật ký du lịch"
+      "daily": {
+        "label": "có thêm việc mới",
+        "value": "Hằng ngày"
+      },
+      "free": {
+        "label": "để xem, không cần tài khoản",
+        "value": "Miễn phí"
+      },
+      "jobs": {
+        "label": "Việc làm du lịch"
+      }
+    },
+    "guides": {
+      "title": "Cẩm nang làm việc kết hợp kỳ nghỉ",
+      "text": "Tìm hiểu về visa và việc làm thời vụ trước khi lên đường.",
+      "all": "Tất cả cẩm nang"
+    },
+    "how": {
+      "title": "Cách thức",
+      "titleAccent": "hoạt động",
+      "who": "Backpacker Portal do {{name}} (mã số doanh nghiệp {{id}}), Cộng hòa Séc, vận hành.",
+      "search": {
+        "title": "Tìm kiếm",
+        "text": "Lọc theo quốc gia, danh mục và những gì công việc mang lại. Miễn phí, không cần tài khoản."
+      },
+      "open": {
+        "title": "Mở tin gốc",
+        "text": "Phần lớn việc làm được thu thập từ các trang việc làm khác. Chúng tôi dẫn liên kết đến nơi đăng của từng tin."
+      },
+      "apply": {
+        "title": "Ứng tuyển trực tiếp",
+        "text": "Bạn ứng tuyển trên trang đó, gửi đến nhà tuyển dụng hoặc bên môi giới. Với việc do thành viên đăng, bạn cần tài khoản miễn phí."
       }
     }
   },
   "jobs": {
-    "title": "Việc làm"
+    "accommodation": "Chỗ ở",
+    "actions": {
+      "apply": "Ứng tuyển ngay",
+      "messageAuthor": "Nhắn người đăng",
+      "allJobs": "Tất cả việc làm",
+      "applyExternal": "Ứng tuyển việc này",
+      "applyExternalHint": "Mở tin gốc trên {{host}}",
+      "ownJob": "Đây là tin tuyển dụng của bạn.",
+      "signInToApply": "Đăng nhập để ứng tuyển",
+      "signInToApplyHint": "Việc này do một thành viên đăng. Với tài khoản miễn phí, bạn có thể ứng tuyển và nhắn tin cho họ.",
+      "createAccount": "Tạo tài khoản",
+      "interested": "Bạn quan tâm?",
+      "listedVia": "Đăng qua {{source}}"
+    },
+    "applications": {
+      "empty": "Chưa có đơn ứng tuyển",
+      "title": "Đơn ứng tuyển",
+      "loadError": "Không tải được đơn ứng tuyển.",
+      "updateError": "Không cập nhật được đơn ứng tuyển. Vui lòng thử lại."
+    },
+    "apply": {
+      "coverLetter": "Thư xin việc",
+      "coverLetterHint": "Trình bày kinh nghiệm, kỹ năng và lý do bạn phù hợp.",
+      "coverLetterPlaceholder": "Cho chúng tôi biết vì sao bạn quan tâm đến vị trí này...",
+      "description": "Gửi đơn ứng tuyển cho vị trí này. Hãy nhớ viết thư xin việc chi tiết.",
+      "errors": {
+        "coverLetterRequired": "Vui lòng nhập thư xin việc",
+        "failed": "Ứng tuyển không thành công",
+        "loginRequired": "Bạn cần đăng nhập để ứng tuyển"
+      },
+      "resumeUrl": "Liên kết CV (không bắt buộc)",
+      "resumeUrlHint": "Cung cấp liên kết đến CV trực tuyến hoặc hồ sơ năng lực (Google Drive, Dropbox, trang web cá nhân, v.v.)",
+      "submit": "Gửi đơn",
+      "title": "Ứng tuyển",
+      "submitting": "Đang gửi..."
+    },
+    "author": {
+      "anonymous": "Ẩn danh"
+    },
+    "categories": {
+      "agriculture": "Nông nghiệp",
+      "construction": "Xây dựng",
+      "education": "Giáo dục",
+      "healthcare": "Y tế",
+      "other": "Khác",
+      "remote": "Làm việc từ xa",
+      "retail": "Bán lẻ",
+      "tourism": "Du lịch",
+      "hospitality": "Nhà hàng - khách sạn"
+    },
+    "create": {
+      "fields": {
+        "additionalOptions": "Tùy chọn bổ sung",
+        "basicInfo": "Thông tin cơ bản",
+        "category": "Danh mục",
+        "categoryDuration": "Danh mục và thời hạn",
+        "company": "Tên công ty",
+        "currency": "Đơn vị tiền tệ",
+        "description": "Mô tả công việc",
+        "descriptionTags": "Mô tả và thẻ",
+        "duration": "Thời hạn",
+        "employmentType": "Hình thức làm việc",
+        "frequency": "Kỳ trả lương",
+        "location": "Địa điểm",
+        "locationSalary": "Địa điểm và lương",
+        "salary": "Lương",
+        "salaryAmount": "Mức lương",
+        "tags": "Thẻ",
+        "tagsHelp": "Thêm thẻ phù hợp để người khác dễ tìm thấy tin của bạn",
+        "title": "Tên công việc",
+        "accommodation": "Bao gồm chỗ ở",
+        "descriptionCounter": "{{used}} / {{max}} ký tự"
+      },
+      "new": "Tạo tin",
+      "placeholders": {
+        "category": "Chọn danh mục",
+        "company": "vd: Hotel Prague",
+        "description": "Mô tả chi tiết công việc, yêu cầu và quyền lợi...",
+        "duration": "Chọn thời hạn",
+        "employmentType": "Chọn hình thức làm việc",
+        "frequency": "Chọn kỳ trả lương",
+        "location": "vd: Praha, Cộng hòa Séc",
+        "salary": "vd: 1200",
+        "tags": "Nhập thẻ rồi nhấn Enter",
+        "title": "vd: Lễ tân khách sạn"
+      },
+      "submit": "Đăng tin tuyển dụng",
+      "title": "Tạo tin tuyển dụng mới"
+    },
+    "createNew": "Thêm tin",
+    "description": {
+      "title": "Về công việc",
+      "empty": "Không có mô tả.",
+      "full": "Mô tả đầy đủ ở tin gốc"
+    },
+    "details": {
+      "postedOn": "Đăng ngày {{date}}",
+      "whereTitle": "Nơi làm việc"
+    },
+    "durations": {
+      "3-6 months": "3-6 tháng",
+      "6+ months": "Trên 6 tháng",
+      "permanent": "Vị trí lâu dài",
+      "1-3 months": "1-3 tháng"
+    },
+    "employmentTypes": {
+      "PART_TIME": "Bán thời gian",
+      "FULL_TIME": "Toàn thời gian",
+      "CONTRACT": "Hợp đồng",
+      "TEMPORARY": "Tạm thời",
+      "CASUAL": "Thời vụ linh hoạt"
+    },
+    "endOfList": "Bạn đã xem hết việc làm hiện có",
+    "error": {
+      "backToList": "Xem tất cả việc làm",
+      "gone": "Việc này không còn nữa",
+      "goneHint": "Có lẽ vị trí đã đủ người hoặc tin đã hết hạn. Vẫn còn rất nhiều việc khác."
+    },
+    "errors": {
+      "insufficientPermissions": "Không đủ quyền:",
+      "invalidData": "Dữ liệu không hợp lệ",
+      "jobNotFound": "Không tìm thấy tin tuyển dụng",
+      "noPermission": "Bạn không có quyền thực hiện thao tác này",
+      "unexpectedError": "Đã xảy ra lỗi ngoài dự kiến",
+      "createFailed": "Không tạo được tin tuyển dụng. Vui lòng thử lại.",
+      "updateFailed": "Không lưu được tin tuyển dụng. Vui lòng thử lại.",
+      "deleteFailed": "Không xóa được tin tuyển dụng. Vui lòng thử lại."
+    },
+    "filters": {
+      "any": "Bất kỳ",
+      "duration": "Thời hạn"
+    },
+    "frequency": {
+      "daily": "Theo ngày",
+      "monthly": "Theo tháng",
+      "weekly": "Theo tuần",
+      "yearly": "Theo năm",
+      "hourly": "Theo giờ"
+    },
+    "map": {
+      "geoDenied": "Không lấy được vị trí của bạn. Hãy kiểm tra quyền của trình duyệt.",
+      "locating": "Đang định vị…",
+      "nearMe": "Việc gần tôi",
+      "noJobs": "Không có việc nào khớp bộ lọc.",
+      "viewJob": "Xem việc",
+      "youAreHere": "Bạn đang ở đây",
+      "geoUnsupported": "Thiết bị này không hỗ trợ định vị."
+    },
+    "moreTags": "Thêm thẻ khác",
+    "my": {
+      "badge": "Bảng điều khiển của bạn",
+      "description": "Quản lý tin tuyển dụng và đơn ứng tuyển",
+      "empty": "Bạn chưa có tin tuyển dụng nào.",
+      "emptyTitle": "Không có tin tuyển dụng",
+      "menu": "Tin tuyển dụng của tôi",
+      "title": "Tin tuyển dụng của tôi",
+      "deleteConfirm": "Xóa tin tuyển dụng",
+      "deleteConfirmDesc": "Xóa “{{title}}”? Không thể hoàn tác thao tác này."
+    },
+    "noJobsDescription": "Thử điều chỉnh từ khóa hoặc bộ lọc",
+    "noJobsFound": "Không tìm thấy việc làm",
+    "noResults": {
+      "title": "Không tìm thấy tin tuyển dụng",
+      "remove": "Bỏ “{{label}}”"
+    },
+    "performance": {
+      "info": "Thông tin hiệu năng"
+    },
+    "postedBy": "Người đăng",
+    "search": {
+      "label": "Tìm kiếm"
+    },
+    "searchPlaceholder": "Tìm trong các tin...",
+    "resultsTotal_one": "{{formattedCount}} tin tuyển dụng",
+    "resultsTotal_other": "{{formattedCount}} tin tuyển dụng",
+    "viewList": "Danh sách",
+    "viewMap": "Bản đồ",
+    "application": {
+      "sent": "Đơn ứng tuyển của bạn đã được gửi."
+    },
+    "perks": {
+      "accommodation": "Có chỗ ở",
+      "meals": "Bao ăn",
+      "no_experience": "Không cần kinh nghiệm",
+      "seasonal": "Thời vụ",
+      "working_holiday": "Làm việc kỳ nghỉ",
+      "visa_sponsorship": "Bảo lãnh visa",
+      "ski": "Trượt tuyết & mùa đông",
+      "summer": "Mùa hè",
+      "immediate_start": "Đi làm ngay"
+    },
+    "pay": {
+      "fromYearly": "Quy đổi từ {{amount}} mỗi năm (40 giờ/tuần)",
+      "period": {
+        "hour": "giờ",
+        "day": "ngày",
+        "week": "tuần",
+        "month": "tháng",
+        "year": "năm"
+      }
+    },
+    "card": {
+      "via": "qua {{source}}",
+      "remoteOk": "Việc làm từ xa từ Remote OK"
+    },
+    "browse": {
+      "title": "Việc làm cho lữ khách",
+      "keyword": "Tìm việc",
+      "keywordPlaceholder": "Công việc, công ty hoặc địa điểm",
+      "country": "Quốc gia",
+      "anyCountry": "Tất cả quốc gia",
+      "city": "Thành phố hoặc vùng",
+      "cityPlaceholder": "vd: Queenstown",
+      "category": "Danh mục",
+      "anyCategory": "Tất cả danh mục",
+      "perks": "Công việc mang lại",
+      "moreFilters": "Thêm bộ lọc",
+      "durationHint": "Chỉ hiện các tin có ghi thời hạn.",
+      "newest": "mới nhất trước",
+      "loadError": "Không tải được việc làm. Hãy kiểm tra kết nối.",
+      "showResultsUnknown": "Xem việc làm",
+      "showResults_one": "Xem {{count}} việc làm",
+      "showResults_other": "Xem {{count}} việc làm"
+    },
+    "alert": {
+      "title": "Gửi việc tương tự qua email",
+      "summary": "Email hằng tuần: việc mới — {{what}}",
+      "summaryAll": "Email hằng tuần: tất cả việc mới",
+      "noDuration": "Bộ lọc thời hạn hợp đồng không áp dụng cho email.",
+      "email": "Email của bạn",
+      "submit": "Gửi cho tôi",
+      "consent": "Khi đăng ký, bạn đồng ý nhận email hằng tuần này. Bạn có thể hủy đăng ký bất cứ lúc nào.",
+      "privacy": "Chính sách quyền riêng tư",
+      "success": "Bạn đã đăng ký. Chúng tôi gửi email mỗi tuần một lần.",
+      "successUnfiltered": "Bạn đã đăng ký. Tính năng lọc chưa có, nên email hằng tuần sẽ gồm tất cả việc mới.",
+      "already": "Địa chỉ này đã đăng ký rồi.",
+      "updated": "Địa chỉ này đang nhận email hằng tuần. Để đổi bộ lọc, hãy hủy đăng ký bằng liên kết trong email rồi đăng ký lại tại đây.",
+      "invalid": "Nhập địa chỉ email hợp lệ.",
+      "error": "Không thành công. Vui lòng thử lại."
+    },
+    "detail": {
+      "apply": "Ứng tuyển",
+      "safety": "Đừng bao giờ trả tiền để được nhận việc, và đừng gửi tiền hay bản sao giấy tờ tùy thân khi chưa biết rõ nhà tuyển dụng là ai.",
+      "report": "Báo cáo tin này",
+      "reportSubject": "Báo cáo tin tuyển dụng",
+      "guide": "Cẩm nang làm việc kết hợp kỳ nghỉ: {{country}}",
+      "more": "Việc làm tương tự"
+    },
+    "saved": {
+      "title": "Việc đã lưu",
+      "guestNote": "Các việc này chỉ được lưu trong trình duyệt này. Đăng nhập để giữ lại và xem trên thiết bị khác.",
+      "signIn": "Đăng nhập để giữ lại",
+      "gone": "Không còn nữa: {{count}}",
+      "loadError": "Không tải được việc đã lưu. Vui lòng thử lại.",
+      "empty": "Chưa lưu việc nào. Nhấn trái tim trên một việc để lưu vào đây.",
+      "listings": "Tin đăng chợ đã lưu"
+    },
+    "recent": {
+      "title": "Đã xem gần đây"
+    }
+  },
+  "languages": {
+    "dialogDescription": "Chọn ngôn ngữ giao diện.",
+    "machineTranslated": "Dịch máy"
   },
   "listings": {
+    "card": {
+      "delete": "Xóa",
+      "edit": "Chỉnh sửa",
+      "featured": "Nổi bật",
+      "inInventory": "Trong kho",
+      "noImage": "Không có ảnh",
+      "pendingTransfer": "Chờ chuyển giao",
+      "sold": "Đã bán",
+      "view": "Xem"
+    },
+    "create": "Đăng tin",
+    "createNew": "Đăng tin",
+    "delete": {
+      "description": "Bạn có chắc muốn xóa tin này? Không thể hoàn tác thao tác này.",
+      "error": "Không xóa được tin",
+      "success": "Đã xóa tin",
+      "title": "Xóa tin đăng?"
+    },
+    "deleteConfirm": "Xóa tin",
+    "deleteConfirmDesc": "Bạn có chắc muốn xóa tin này? Không thể hoàn tác thao tác này.",
+    "description": "Xem xe, đồ dùng và thiết bị đang rao bán",
+    "edit": {
+      "notOwner": "Bạn không có quyền chỉnh sửa tin này."
+    },
+    "endOfList": "Bạn đã xem hết tin đăng hiện có",
+    "detail": {
+      "backToListings": "Quay lại danh sách",
+      "contactSeller": "Liên hệ người bán",
+      "description": "Mô tả",
+      "equipment": "Trang bị",
+      "inspectionNotes": "Ghi chú đăng kiểm",
+      "inspectionValid": "Hạn đăng kiểm",
+      "listedOn": "Đăng ngày",
+      "loading": "Đang tải...",
+      "location": "Địa điểm",
+      "locationsAvailable": "Có {{count}} địa điểm",
+      "make": "Hãng",
+      "makeOffer": "Trả giá",
+      "mileage": "Số km đã đi",
+      "model": "Mẫu",
+      "notAvailable": "Tin này hiện không khả dụng.",
+      "notFound": "Không tìm thấy tin đăng",
+      "price": "Giá",
+      "seller": "Người bán",
+      "vehicleDetails": "Thông tin xe",
+      "vin": "Số VIN",
+      "year": "Năm sản xuất",
+      "yourOffer": "Giá bạn trả",
+      "offeredOn": "Trả giá ngày",
+      "updateOffer": "Cập nhật giá",
+      "offerRejected": "Giá bạn trả đã bị từ chối",
+      "rejectedOffer": "Đã trả",
+      "makeNewOffer": "Trả giá mới",
+      "signInToOffer": "Đăng nhập để trả giá"
+    },
+    "makeOffer": "Trả giá",
+    "makeOfferDescription": "Gửi giá bạn muốn trả cho người bán. Họ sẽ được thông báo và có thể chấp nhận hoặc từ chối.",
+    "askingPrice": "Giá rao",
+    "transfer": {
+      "buyer": "Người mua",
+      "buyerReceived": "Người mua đã xác nhận nhận hàng",
+      "cancel": "Hủy chuyển giao",
+      "cancelPrompt": "Hủy lần chuyển giao này? Tin sẽ trở lại trạng thái đang bán.",
+      "completedDesc": "Lần chuyển giao này đã hoàn tất",
+      "completedTitle": "Chuyển giao hoàn tất",
+      "confirmationStatus": "Trạng thái xác nhận",
+      "confirmDelivery": "Xác nhận đã giao",
+      "confirmDeliveryPrompt": "Xác nhận bạn đã giao món hàng? Không thể hoàn tác thao tác này.",
+      "confirmReceipt": "Xác nhận đã nhận",
+      "confirmReceiptPrompt": "Xác nhận bạn đã nhận món hàng? Không thể hoàn tác thao tác này.",
+      "finalPrice": "Giá chốt",
+      "ownershipTransferred": "Quyền sở hữu đã được chuyển cho người mua.",
+      "pendingDesc": "Cả hai bên phải xác nhận để hoàn tất chuyển giao",
+      "seller": "Người bán",
+      "sellerConfirmed": "Người bán đã xác nhận giao hàng",
+      "status": {
+        "cancelled": "Đã hủy",
+        "pending": "Chờ xác nhận",
+        "processing": "Đang xử lý",
+        "completed": "Hoàn tất"
+      },
+      "youAreNowOwner": "Giờ bạn là chủ sở hữu món hàng này.",
+      "youConfirmed": "Bạn đã xác nhận giao hàng",
+      "youReceived": "Bạn đã xác nhận nhận hàng",
+      "title": "Chuyển quyền sở hữu"
+    },
+    "yourOffer": "Giá bạn trả",
+    "difference": "Chênh lệch",
+    "message": "Lời nhắn",
+    "offerSuccess": "Đã gửi giá thành công!",
+    "offerSuccessDescription": "Người bán sẽ được thông báo về giá bạn trả.",
+    "offerError": "Không tạo được lượt trả giá",
+    "submitOffer": "Gửi giá",
+    "messagePlaceholder": "Thêm lời nhắn cho người bán (không bắt buộc)",
+    "filters": {
+      "category": "Danh mục",
+      "condition": "Tình trạng",
+      "currency": "Đơn vị tiền tệ",
+      "location": "Địa điểm",
+      "maxPrice": "Giá tối đa",
+      "minPrice": "Giá tối thiểu"
+    },
+    "form": {
+      "addLocation": "Thêm địa điểm",
+      "basicInfo": "Thông tin cơ bản",
+      "category": "Danh mục",
+      "condition": "Tình trạng",
+      "currency": "Đơn vị tiền tệ",
+      "description": "Mô tả",
+      "descriptionPlaceholder": "Mô tả chi tiết món đồ của bạn...",
+      "equipment": "Trang bị",
+      "equipmentPlaceholder": "vd: GPS, giá nóc, v.v. (nhấn Enter để thêm)",
+      "featureAsTop": "Đưa lên tin nổi bật hàng đầu (vị trí cao cấp)",
+      "inspectionNotes": "Ghi chú đăng kiểm",
+      "inspectionValidUntil": "Đăng kiểm có hiệu lực đến",
+      "listForSale": "Rao bán món này trên chợ",
+      "locationN": "Địa điểm {{n}}",
+      "locations": "Địa điểm",
+      "make": "Hãng",
+      "makePlaceholder": "vd: Toyota",
+      "mapPreview": "Xem trước bản đồ",
+      "mileage": "Số km đã đi (km)",
+      "model": "Mẫu",
+      "modelPlaceholder": "vd: Camry",
+      "photos": "Ảnh",
+      "photosHint": "Bạn có thể tải lên tối đa 10 ảnh. Tệp sẽ được tải lên khi bạn gửi biểu mẫu.",
+      "price": "Giá",
+      "primaryLocation": "Địa điểm chính",
+      "saleSettings": "Cài đặt bán",
+      "searchLocation": "Tìm quốc gia hoặc thành phố...",
+      "title": "Tiêu đề",
+      "titlePlaceholder": "vd: Toyota Camry 2015",
+      "uploadError": "Không tải được ảnh lên. Vui lòng thử lại.",
+      "vehicleDetails": "Thông tin xe",
+      "vin": "Số VIN",
+      "year": "Năm sản xuất",
+      "invalidYear": "Nhập năm từ {{min}} đến {{max}}.",
+      "priceRequired": "Nhập giá lớn hơn 0 để rao bán món này.",
+      "saveError": "Không lưu được tin đăng."
+    },
+    "my": {
+      "badge": "Chợ của bạn",
+      "description": "Quản lý đồ và xe của bạn trên chợ",
+      "empty": "Bạn chưa có tin đăng nào. Hãy đăng tin đầu tiên!",
+      "emptyTitle": "Không có tin đăng",
+      "title": "Tin của tôi"
+    },
+    "noResults": {
+      "description": "Thử điều chỉnh bộ lọc hoặc từ khóa",
+      "title": "Không tìm thấy tin đăng nào"
+    },
+    "offers": {
+      "accept": "Chấp nhận giá",
+      "askingPrice": "Giá rao",
+      "buyerOffer": "Giá người mua trả",
+      "confirmAccept": "Chấp nhận giá",
+      "confirmAcceptDesc": "Chấp nhận giá này? Quá trình chuyển giao sẽ bắt đầu.",
+      "confirmReject": "Từ chối giá",
+      "confirmRejectDesc": "Từ chối giá này? Không thể hoàn tác thao tác này.",
+      "empty": "Chưa có ai trả giá",
+      "error": "Đã xảy ra lỗi",
+      "message": "Lời nhắn",
+      "offeredPrice": "Giá được trả",
+      "reject": "Từ chối",
+      "title": "Giá người mua trả",
+      "myEmpty": "Bạn chưa trả giá món nào",
+      "unknownListing": "Tin không xác định",
+      "sellerLabel": "Người bán",
+      "offeredOn": "Trả giá ngày",
+      "yourMessage": "Lời nhắn của bạn",
+      "viewListing": "Xem tin",
+      "yourOffer": "Giá bạn trả",
+      "status": {
+        "cancelled": "Đã hủy",
+        "expired": "Đã hết hạn",
+        "pending": "Đang chờ",
+        "accepted": "Đã chấp nhận",
+        "rejected": "Đã từ chối",
+        "withdrawn": "Đã rút lại"
+      }
+    },
+    "tabs": {
+      "myListings": "Tin của tôi",
+      "myOffers": "Giá tôi đã trả"
+    },
+    "results": "Đang hiển thị {{count}} tin đăng",
+    "search": {
+      "placeholder": "Tìm tin đăng..."
+    },
+    "stats": {
+      "forSale": "Đang bán",
+      "inInventory": "Trong kho",
+      "sold": "Đã bán",
+      "total": "Tổng"
+    },
     "title": "Chợ",
     "categories": {
       "campingGear": "Đồ cắm trại",
@@ -89,44 +1253,432 @@
       "sports": "Thể thao",
       "books": "Sách",
       "other": "Khác"
+    },
+    "offerUpdated": "Đã cập nhật giá"
+  },
+  "location": {
+    "backToCountries": "← Quay lại danh sách quốc gia",
+    "cities": "Thành phố",
+    "countries": "Quốc gia",
+    "noLocationFound": "Không tìm thấy địa điểm.",
+    "otherCountries": "Quốc gia khác",
+    "searchPlaceholder": "Tìm quốc gia hoặc thành phố...",
+    "selectCity": "Chọn thành phố trong danh sách dưới đây",
+    "selectCountryFirst": "Chọn quốc gia trước, rồi đến thành phố",
+    "selectCountryThenCity": "Hãy chọn quốc gia trước, sau đó chọn thành phố",
+    "selectPlaceholder": "Chọn địa điểm..."
+  },
+  "notifications": {
+    "offers": {
+      "title": "Có hoạt động trả giá mới",
+      "message": "Bạn có {{count}} lượt trả giá chưa đọc"
+    }
+  },
+  "marketplace": {
+    "jobs": {
+      "description": "Tìm việc làm du lịch và cơ hội khắp thế giới"
+    },
+    "map": {
+      "noListingsWithLocation": "Không có tin đăng nào kèm dữ liệu vị trí",
+      "viewDetails": "Xem chi tiết"
+    },
+    "subtitle": "Tìm mọi thứ bạn cần cho chuyến du lịch bụi",
+    "title": "Chợ của dân du lịch bụi",
+    "vehicles": {
+      "description": "Mua, bán hoặc thuê xe cho chuyến đi của bạn"
+    },
+    "viewToggle": {
+      "combined": "Kết hợp",
+      "combinedView": "Xem kết hợp",
+      "list": "Danh sách",
+      "listView": "Xem dạng danh sách",
+      "map": "Bản đồ",
+      "mapView": "Xem trên bản đồ"
     }
   },
   "messages": {
+    "ariaLabel": "Nhập tin nhắn",
+    "badge": "Hộp thư của bạn",
+    "conversation": "Cuộc trò chuyện",
+    "conversations": "Các cuộc trò chuyện",
+    "filters": {
+      "all": "Tất cả",
+      "direct": "Trực tiếp",
+      "jobs": "Việc làm",
+      "listings": "Tin đăng"
+    },
+    "inputLabel": "Nhập tin nhắn",
+    "inputPlaceholder": "Viết tin nhắn...",
+    "loading": "Đang tải...",
+    "noConversations": "Chưa có cuộc trò chuyện nào.",
+    "noMessages": "Chưa có tin nhắn nào.",
+    "noConversationsFiltered": "Không có cuộc trò chuyện loại này.",
+    "pickConversation": "Chọn một cuộc trò chuyện để bắt đầu nhắn tin.",
+    "placeholder": "Nhập tin nhắn...",
+    "restriction": {
+      "message": "Bạn cần đăng nhập để xem tin nhắn",
+      "title": "Hạn chế truy cập"
+    },
+    "scrollForMore": "Cuộn lên để xem tin nhắn cũ hơn...",
     "send": "Gửi",
-    "title": "Tin nhắn"
+    "seo": {
+      "description": "Quản lý tin nhắn và liên lạc của bạn",
+      "title": "Tin nhắn"
+    }
+  },
+  "nav": {
+    "community": "Cộng đồng",
+    "communityDesc": "Kết nối với lữ khách",
+    "faq": "Hỏi đáp",
+    "jobs": "Việc làm",
+    "jobsDesc": "Tìm việc làm du lịch khắp thế giới",
+    "vehicles": "Xe cộ",
+    "vehiclesDesc": "Mua và bán xe",
+    "mobile": {
+      "jobs": "Việc làm",
+      "saved": "Đã lưu",
+      "guides": "Cẩm nang",
+      "more": "Thêm"
+    }
   },
   "navigation": {
-    "home": "Trang chủ",
+    "community": "Cộng đồng",
+    "feedback": "Phản hồi",
+    "jobs": "Việc làm",
     "language": "Ngôn ngữ",
+    "listings": "Chợ",
+    "marketplace": "Chợ",
     "menu": "Menu",
+    "messages": "Tin nhắn",
+    "myListings": "Tin của tôi",
+    "mySection": "Của tôi",
+    "myTravelPlans": "Kế hoạch du lịch của tôi",
     "profile": "Hồ sơ",
     "settings": "Cài đặt",
-    "travel": "Du lịch"
+    "travelPlans": "Kế hoạch du lịch",
+    "vehicles": "Xe cộ",
+    "favorites": "Yêu thích",
+    "jobsShort": "Việc làm",
+    "guides": "Cẩm nang",
+    "saved": "Đã lưu",
+    "more": "Thêm",
+    "guestNote": "Không cần tài khoản để tìm hay lưu việc làm."
   },
   "offline": {
-    "title": "Bạn đang ngoại tuyến"
+    "draftMessages": "Soạn nháp tin nhắn (lưu trên máy)",
+    "features": "Khi ngoại tuyến, bạn có thể:",
+    "message": "Vui lòng kiểm tra kết nối internet rồi thử lại.",
+    "retry": "Thử lại",
+    "title": "Bạn đang ngoại tuyến",
+    "viewCached": "Xem các trang đã tải trước đó",
+    "viewProfile": "Xem hồ sơ của bạn"
+  },
+  "performance": {
+    "metrics": {
+      "lastUpdate": "Cập nhật lần cuối",
+      "memory": "Bộ nhớ",
+      "renderTime": "Thời gian kết xuất",
+      "domNodes": "Nút DOM"
+    },
+    "monitor": {
+      "title": "Giám sát hiệu năng"
+    },
+    "status": {
+      "critical": "Nghiêm trọng",
+      "warning": "Cảnh báo",
+      "good": "Tốt"
+    },
+    "suggestions": {
+      "title": "Gợi ý tối ưu"
+    }
   },
   "profile": {
-    "editProfile": "Chỉnh sửa hồ sơ"
+    "addInterest": "Thêm sở thích",
+    "addLanguage": "Thêm ngôn ngữ",
+    "basicInfo": "Thông tin cơ bản",
+    "bio": "Giới thiệu bản thân",
+    "bioPlaceholder": "Kể về bản thân và những ước mơ du lịch của bạn...",
+    "createProfile": "Tạo hồ sơ",
+    "createProfilePrompt": "Tạo hồ sơ và bắt đầu hành trình du lịch bụi.",
+    "createSuccess": "Đã tạo hồ sơ",
+    "dateOfBirth": "Ngày sinh",
+    "displayName": "Tên hiển thị",
+    "displayNamePlaceholder": "Tên người khác sẽ thấy",
+    "editProfile": "Chỉnh sửa hồ sơ",
+    "experienceBeginner": "Người mới",
+    "experienceExpert": "Dày dạn",
+    "experienceIntermediate": "Đã có kinh nghiệm",
+    "firstName": "Tên",
+    "firstNamePlaceholder": "Nhập tên của bạn",
+    "imageTooLarge": "Ảnh quá lớn (tối đa 5MB)",
+    "imageUploadFailed": "Không tải được ảnh lên",
+    "imageUploadSuccess": "Đã tải ảnh lên",
+    "interestPlaceholder": "vd: Leo núi, Nhiếp ảnh",
+    "interests": "Sở thích",
+    "invalidImageType": "Vui lòng tải lên tệp ảnh",
+    "languagePlaceholder": "vd: Tiếng Anh, tiếng Tây Ban Nha",
+    "languages": "Ngôn ngữ",
+    "lastName": "Họ",
+    "lastNamePlaceholder": "Nhập họ của bạn",
+    "location": "Địa điểm",
+    "locationInfo": "Địa điểm và du lịch",
+    "locationPlaceholder": "Thành phố hoặc quốc gia hiện tại",
+    "makeProfilePublic": "Cho những người du lịch bụi khác thấy hồ sơ của tôi",
+    "memberSince": "Thành viên từ",
+    "nationality": "Quốc tịch",
+    "nationalityPlaceholder": "Quốc tịch của bạn",
+    "noInterests": "Chưa thêm sở thích nào",
+    "noLanguages": "Chưa thêm ngôn ngữ nào",
+    "noProfile": "Chưa có hồ sơ",
+    "privacy": "Cài đặt quyền riêng tư",
+    "private": "Riêng tư",
+    "profileDescription": "Hoàn thiện hồ sơ và kết nối với những người du lịch bụi khác để khám phá cơ hội mới.",
+    "profileInfo": "Thông tin hồ sơ",
+    "profileVisibility": "Hiển thị hồ sơ",
+    "public": "Công khai",
+    "saveFailed": "Không lưu được hồ sơ",
+    "socialMedia": "Mạng xã hội",
+    "travelExperience": "Kinh nghiệm du lịch",
+    "updateProfile": "Cập nhật hồ sơ",
+    "updateSuccess": "Đã cập nhật hồ sơ",
+    "uploadProfilePicture": "Nhấp vào biểu tượng để tải ảnh đại diện lên"
+  },
+  "settings": {
+    "badge": "Tùy chọn",
+    "cookies": {
+      "analytics": "Cookie phân tích",
+      "analyticsDesc": "Giúp chúng tôi cải thiện trang web",
+      "essential": "Cookie thiết yếu",
+      "essentialDesc": "Bắt buộc để trang web hoạt động",
+      "functional": "Cookie chức năng",
+      "functionalDesc": "Ghi nhớ tùy chọn của bạn",
+      "marketing": "Cookie tiếp thị",
+      "marketingDesc": "Quảng cáo cá nhân hóa",
+      "title": "Cookie và quyền riêng tư"
+    },
+    "description": "Quản lý tùy chọn của bạn",
+    "notifications": {
+      "email": "Thông báo qua email",
+      "emailDesc": "Nhận tin cập nhật qua email",
+      "marketing": "Thông tin tiếp thị",
+      "marketingDesc": "Nhận email khuyến mãi và tin cập nhật",
+      "push": "Thông báo đẩy",
+      "pushDesc": "Nhận thông báo đẩy trên trình duyệt",
+      "title": "Thông báo"
+    },
+    "privacy": {
+      "friends": "Chỉ bạn bè",
+      "private": "Riêng tư",
+      "profileVisibility": "Hiển thị hồ sơ",
+      "public": "Công khai",
+      "showEmail": "Hiện địa chỉ email",
+      "showEmailDesc": "Cho người khác xem email của bạn",
+      "showLocation": "Hiện vị trí",
+      "showLocationDesc": "Cho người khác xem vị trí của bạn",
+      "title": "Quyền riêng tư"
+    },
+    "saveError": "Không lưu được cài đặt. Vui lòng thử lại.",
+    "saveSuccess": "Đã lưu cài đặt!",
+    "title": "Cài đặt",
+    "loadError": "Không tải được cài đặt. Đang dùng mặc định."
   },
   "travel": {
-    "title": "Lập kế hoạch du lịch"
+    "actions": {
+      "delete": "Xóa kế hoạch",
+      "edit": "Sửa kế hoạch",
+      "view": "Xem chi tiết",
+      "create": "Tạo kế hoạch"
+    },
+    "basics": {
+      "notes": "Ghi chú",
+      "notesPlaceholder": "Thêm ghi chú về kế hoạch du lịch",
+      "titlePlaceholder": "Nhập tiêu đề kế hoạch",
+      "visibility": "Chế độ hiển thị",
+      "title": "Tiêu đề"
+    },
+    "create": {
+      "add": "Thêm",
+      "cancel": "Hủy",
+      "create": "Tạo kế hoạch",
+      "creating": "Đang tạo...",
+      "destinationPlaceholder": "Thêm điểm đến...",
+      "destinations": "Điểm đến",
+      "duration": "Thời gian",
+      "endDate": "Ngày kết thúc",
+      "errors": {
+        "failed": "Không tạo được kế hoạch du lịch. Vui lòng thử lại.",
+        "invalidDates": "Ngày bắt đầu phải trước ngày kết thúc"
+      },
+      "itinerary": "Lịch trình",
+      "notes": "Ghi chú và chi tiết",
+      "notesLabel": "Ghi chú thêm",
+      "notesPlaceholder": "Mô tả chuyến đi, yêu cầu đặc biệt hoặc chi tiết khác...",
+      "participantPlaceholder": "Thêm email người đi cùng...",
+      "participants": "Người tham gia",
+      "startDate": "Ngày bắt đầu",
+      "titlePlaceholder": "vd: Du lịch bụi châu Âu 2024",
+      "tripTitle": "Tên chuyến đi",
+      "visibility": "Hiển thị và chia sẻ",
+      "visibilityLabel": "Ai có thể xem kế hoạch này?",
+      "basicInfo": "Thông tin cơ bản",
+      "endBeforeStart": "Ngày kết thúc không được trước ngày bắt đầu.",
+      "error": "Không tạo được kế hoạch du lịch. Vui lòng thử lại."
+    },
+    "createNew": "Tạo kế hoạch",
+    "days": "ngày",
+    "delete": {
+      "error": "Không xóa được kế hoạch du lịch. Vui lòng thử lại.",
+      "confirm": "Bạn có chắc muốn xóa kế hoạch du lịch này?"
+    },
+    "description": "Lên kế hoạch cho chuyến du lịch bụi và kết nối với những lữ khách khác",
+    "duration": "Thời gian",
+    "endOfList": "Bạn đã xem hết kế hoạch du lịch",
+    "filters": {
+      "destinations": "Điểm đến",
+      "endDate": "Ngày kết thúc",
+      "startDate": "Ngày bắt đầu",
+      "visibility": "Chế độ hiển thị"
+    },
+    "itinerary": {
+      "location": "Địa điểm",
+      "note": "Ghi chú (không bắt buộc)",
+      "title": "Hoạt động",
+      "titlePlaceholder": "Tên hoạt động",
+      "date": "Ngày"
+    },
+    "my": {
+      "badge": "Hành trình của bạn",
+      "description": "Quản lý kế hoạch du lịch và lịch trình",
+      "empty": "Bạn chưa có kế hoạch du lịch nào.",
+      "emptyTitle": "Không có kế hoạch du lịch",
+      "title": "Kế hoạch du lịch của tôi"
+    },
+    "noResults": {
+      "description": "Thử điều chỉnh bộ lọc hoặc tạo kế hoạch du lịch đầu tiên",
+      "title": "Không tìm thấy kế hoạch du lịch"
+    },
+    "participants": "người tham gia",
+    "private": "Riêng tư",
+    "public": "Công khai",
+    "results": "Đang hiển thị {{count}} kế hoạch du lịch",
+    "search": {
+      "placeholder": "Tìm kế hoạch du lịch..."
+    },
+    "shared": {
+      "title": "Được chia sẻ với tôi",
+      "badge": "Được chia sẻ"
+    },
+    "title": "Lập kế hoạch du lịch",
+    "visibility": {
+      "private": "Riêng tư",
+      "privateDesc": "Chỉ bạn và người được mời mới xem được kế hoạch này",
+      "publicDesc": "Ai cũng có thể tìm thấy và xem kế hoạch này",
+      "public": "Công khai"
+    },
+    "publicPlans": "Kế hoạch du lịch công khai"
   },
   "travelLogs": {
+    "backToMyLogs": "Quay lại nhật ký của tôi",
+    "backToStories": "Quay lại các câu chuyện",
     "card": {
+      "noPhoto": "📝 Không có ảnh",
       "readMore": "Đọc thêm"
     },
-    "title": "Câu chuyện du lịch"
+    "create": "Viết nhật ký du lịch",
+    "creating": "Đang tạo...",
+    "delete": {
+      "description": "Bạn có chắc muốn xóa nhật ký du lịch này? Không thể hoàn tác thao tác này.",
+      "error": "Không xóa được nhật ký du lịch",
+      "success": "Đã xóa nhật ký du lịch",
+      "title": "Xóa nhật ký du lịch?"
+    },
+    "description": "Khám phá những chuyến phiêu lưu và trải nghiệm của lữ khách khắp thế giới",
+    "detail": {
+      "author": "Tác giả",
+      "photos": "Ảnh",
+      "title": "Câu chuyện du lịch",
+      "viewProfile": "Xem hồ sơ tác giả"
+    },
+    "edit": {
+      "title": "Sửa nhật ký du lịch"
+    },
+    "emptyMyLogs": "Bạn chưa chia sẻ câu chuyện du lịch nào. Hãy kể về chuyến phiêu lưu đầu tiên!",
+    "errors": {
+      "contentRequired": "Vui lòng nhập nội dung",
+      "createFailed": "Không tạo được nhật ký du lịch",
+      "loadFailed": "Không tải được nhật ký du lịch",
+      "loadListFailed": "Không tải được danh sách nhật ký du lịch",
+      "loginRequired": "Bạn cần đăng nhập để viết nhật ký du lịch",
+      "notFound": "Không tìm thấy nhật ký du lịch",
+      "notOwner": "Bạn chỉ có thể sửa nhật ký của chính mình",
+      "titleRequired": "Vui lòng nhập tiêu đề",
+      "updateFailed": "Không cập nhật được nhật ký du lịch"
+    },
+    "form": {
+      "location": "Địa điểm",
+      "locationPlaceholder": "vd: Reykjavik, Iceland",
+      "private": "🔒 Riêng tư (Chỉ bạn thấy)",
+      "public": "🌍 Công khai (Mọi người đều thấy)",
+      "story": "Câu chuyện",
+      "storyPlaceholder": "Kể về trải nghiệm của bạn...",
+      "title": "Tiêu đề",
+      "titlePlaceholder": "vd: Chuyến phiêu lưu của tôi ở Iceland",
+      "visibility": "Chế độ hiển thị"
+    },
+    "loginToView": "Vui lòng đăng nhập để xem câu chuyện du lịch của bạn",
+    "myStories": "Chuyện của tôi",
+    "myTravelStories": "Câu chuyện du lịch của tôi",
+    "noStories": "Chưa có câu chuyện du lịch công khai nào. Hãy là người đầu tiên chia sẻ!",
+    "shareDescription": "Kể cho cả thế giới nghe về những chuyến phiêu lưu và trải nghiệm của bạn",
+    "shareStory": "Chia sẻ chuyện",
+    "shareYourStory": "Chia sẻ câu chuyện du lịch của bạn",
+    "title": "Câu chuyện du lịch",
+    "visibility": {
+      "private": "🔒 Riêng tư",
+      "public": "🌍 Công khai"
+    }
   },
   "ui": {
+    "drawer": {
+      "close": "Đóng ngăn kéo",
+      "closeMenu": "Đóng menu"
+    },
+    "error": {
+      "dismiss": "Bỏ qua lỗi"
+    },
+    "loadingSpinner": "Biểu tượng đang tải",
     "modal": {
+      "close": "Đóng"
+    },
+    "navigation": {
+      "breadcrumb": "Đường dẫn phân cấp",
+      "home": "Trang chủ",
+      "main": "Chính",
+      "mobile": "Di động",
+      "skipToContent": "Chuyển đến nội dung chính"
+    },
+    "notifications": {
+      "ariaLabel": "Thông báo",
+      "list": "Danh sách thông báo",
+      "markAllAsRead": "Đánh dấu đã đọc tất cả",
+      "title": "Thông báo"
+    },
+    "tagsInput": {
+      "removeTag": "Xóa thẻ"
+    },
+    "share": {
+      "copied": "Đã sao chép liên kết",
+      "share": "Chia sẻ",
+      "failed": "Hãy sao chép liên kết trên thanh địa chỉ"
+    },
+    "sheet": {
       "close": "Đóng"
     }
   },
-  "vehicles": {
-    "market": {
-      "title": "Chợ phương tiện"
-    }
+  "user": {
+    "myProfile": "Hồ sơ của tôi",
+    "profile": "Hồ sơ người dùng",
+    "settings": "Cài đặt"
   },
   "commandPalette": {
     "navigate": "Điều hướng",
@@ -156,7 +1708,9 @@
     "placeholder": "Tìm kiếm hoặc chuyển đến…",
     "empty": "Không có kết quả.",
     "results": "Kết quả",
-    "open": "Tìm kiếm"
+    "open": "Tìm kiếm",
+    "saved": "Việc đã lưu",
+    "guides": "Cẩm nang làm việc kết hợp kỳ nghỉ"
   },
   "invite": {
     "title": "Mời bạn bè, mở rộng nhóm",
@@ -179,9 +1733,9 @@
     "placeholder": "ban@email.com",
     "action": "Đăng ký",
     "loading": "…",
-    "success": "Xong! Kiểm tra email của bạn. 🎉",
     "already": "Bạn đã đăng ký rồi.",
-    "error": "Nhập email hợp lệ và thử lại."
+    "error": "Nhập email hợp lệ và thử lại.",
+    "subscribedWeekly": "Bạn đã đăng ký. Thông báo việc làm được gửi hằng tuần."
   },
   "install": {
     "title": "Cài đặt Backpacker Portal",
@@ -189,5 +1743,32 @@
     "action": "Cài đặt",
     "dismiss": "Để sau",
     "close": "Đóng"
+  },
+  "favorites": {
+    "loadError": "Không tải được mục yêu thích",
+    "remove": "Bỏ khỏi yêu thích",
+    "add": "Thêm vào yêu thích",
+    "title": "Yêu thích",
+    "description": "Tin đăng và tin tuyển dụng bạn đã lưu",
+    "badge": "Mục yêu thích của bạn",
+    "empty": "Chưa có mục yêu thích",
+    "emptyHint": "Nhấn trái tim trên tin đăng hoặc tin tuyển dụng để lưu vào đây.",
+    "listings": "Tin đăng yêu thích",
+    "jobs": "Tin tuyển dụng yêu thích"
+  },
+  "search": {
+    "placeholder": "Tìm việc làm…",
+    "searching": "Đang tìm...",
+    "noResults": "Không có kết quả",
+    "types": {
+      "listing": "Tin đăng",
+      "job": "Việc làm",
+      "travelLog": "Nhật ký du lịch"
+    },
+    "clear": "Xóa tìm kiếm",
+    "allJobs": "Tất cả việc làm khớp “{{q}}”"
+  },
+  "reactions": {
+    "loginToReact": "Đăng nhập để bày tỏ cảm xúc"
   }
 }

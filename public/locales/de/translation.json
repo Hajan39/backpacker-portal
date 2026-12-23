@@ -10,16 +10,15 @@
         "title": "Jobs weltweit"
       },
       "safety": {
-        "description": "Verifizierte Profile und Sicherheitsmaßnahmen für alle Nutzer.",
-        "title": "Sicherheit und Vertrauen"
+        "title": "Sicherheit und Vertrauen",
+        "sourcesDescription": "Die Jobs stammen aus öffentlichen Job-Feeds und Beiträgen von Mitgliedern und werden nicht einzeln geprüft."
       },
       "vehicles": {
-        "description": "Miete oder kaufe ein Fahrzeug für dein Abenteuer.",
-        "title": "Fahrzeuge für Reisende"
+        "title": "Fahrzeuge für Reisende",
+        "buySellDescription": "Kauf oder verkauf ein Fahrzeug für dein Abenteuer."
       }
     },
     "hero": {
-      "badge": "Über uns",
       "description": "Wir verbinden Reisende mit Möglichkeiten, die Leben verändern und neue Horizonte eröffnen.",
       "subtitle": "Dein Tor zu Jobs, Fahrzeugen und der Reisecommunity weltweit",
       "title": "BackpackerPortal"
@@ -27,13 +26,6 @@
     "mission": {
       "description": "Wir möchten jedem Reisenden ermöglichen, Arbeit, Transport und Gemeinschaft überall auf der Welt zu finden. Wir glauben, dass Reisen für jeden zugänglich, sicher und bereichernd sein sollte.",
       "title": "Unsere Mission"
-    },
-    "stats": {
-      "countries": "Länder",
-      "jobs": "Stellenangebote",
-      "title": "Unsere Zahlen",
-      "users": "Nutzer",
-      "vehicles": "Fahrzeuge"
     },
     "story": {
       "description": "BackpackerPortal entstand aus dem Wunsch, das Reisen zugänglicher und einfacher zu machen. Als ehemalige Reisende haben wir Probleme erlebt, Arbeit, Transport zu finden und lokale Gemeinschaften kennenzulernen.",
@@ -50,8 +42,8 @@
         "title": "Leidenschaft für Reisen"
       },
       "quality": {
-        "description": "Wir bieten nur verifizierte und qualitativ hochwertige Angebote.",
-        "title": "Servicequalität"
+        "title": "Servicequalität",
+        "sourcesDescription": "Die Anzeigen stammen aus öffentlichen Job-Feeds und von unseren Mitgliedern. Wir prüfen nicht jede einzelne, also prüf die Details, bevor du zusagst."
       },
       "title": "Unsere Werte",
       "transparency": {
@@ -60,23 +52,61 @@
       }
     }
   },
+  "applications": {
+    "my": {
+      "badge": "Deine Bewerbungen"
+    },
+    "myApplications": {
+      "description": "Behalte alle deine Bewerbungen an einem Ort im Blick",
+      "empty": "Du hast dich noch auf keine Jobs beworben. Stöbere in den Stellenangeboten und leg los!",
+      "error": "Bewerbungen konnten nicht geladen werden. Bitte versuche es erneut.",
+      "loginRequired": "Du musst angemeldet sein, um deine Bewerbungen zu sehen",
+      "title": "Meine Bewerbungen"
+    }
+  },
   "auth": {
     "alreadyHaveAccount": "Bereits ein Konto?",
     "backToLogin": "Zurück zur Anmeldung",
+    "callback": {
+      "completing": "Anmeldung wird abgeschlossen...",
+      "error": "Authentifizierung fehlgeschlagen",
+      "redirecting": "Weiterleitung zur Startseite in {{seconds}} Sekunden..."
+    },
     "confirmPassword": "Passwort bestätigen",
     "confirmPasswordPlaceholder": "Passwort bestätigen",
     "email": "E-Mail",
     "emailPlaceholder": "E-Mail eingeben",
+    "errors": {
+      "createAccountFailed": "Konto konnte nicht erstellt werden",
+      "googleSignInFailed": "Anmeldung mit Google fehlgeschlagen",
+      "signInFailed": "Anmeldung fehlgeschlagen",
+      "invalidCredentials": "E-Mail oder Passwort ist falsch.",
+      "emailNotConfirmed": "Bitte bestätige deine E-Mail-Adresse, bevor du dich anmeldest.",
+      "userAlreadyRegistered": "Mit dieser E-Mail gibt es bereits ein Konto.",
+      "rateLimit": "Zu viele Anfragen. Bitte warte einen Moment und versuche es erneut.",
+      "weakPassword": "Dieses Passwort ist zu schwach. Verwende mindestens 8 Zeichen."
+    },
     "forgotPassword": "Passwort vergessen?",
     "forgotPasswordDescription": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen deines Passworts.",
     "login": "Anmelden",
+    "newPassword": "Neues Passwort",
     "noAccount": "Noch kein Konto?",
     "orContinueWith": "Oder fortfahren mit",
     "password": "Passwort",
     "passwordPlaceholder": "Passwort eingeben",
+    "passwordResetError": "E-Mail zum Zurücksetzen konnte nicht gesendet werden. Bitte versuche es erneut.",
+    "passwordResetSuccess": "Passwort aktualisiert",
+    "passwordResetSuccessDescription": "Dein Passwort wurde aktualisiert. Weiterleitung...",
+    "passwordsDoNotMatch": "Die Passwörter stimmen nicht überein",
+    "refreshStatus": "Status aktualisieren",
     "register": "Registrieren",
     "registrationInfo": "Die Registrierung ist kostenlos und dauert nur wenige Minuten",
+    "remainingAttempts": "Verbleibende Versuche: {{count}}",
+    "required": "Anmeldung erforderlich",
+    "resendVerificationEmail": "E-Mail erneut senden",
     "sendResetEmail": "Reset-E-Mail senden",
+    "setNewPassword": "Neues Passwort festlegen",
+    "setNewPasswordDescription": "Gib unten dein neues Passwort ein.",
     "signIn": "Anmelden",
     "signInDescription": "Melde dich an, um auf exklusive Funktionen zuzugreifen",
     "signInWithGoogle": "Mit Google fortfahren",
@@ -84,55 +114,91 @@
     "signUp": "Registrieren",
     "signUpDescription": "Erstelle ein Konto, um deine Backpacking-Reise zu beginnen",
     "tooManyAttempts": "Zu viele Anmeldeversuche. Bitte versuche es später erneut.",
+    "tryAgainIn": "Neuer Versuch in {{time}}",
+    "updatePassword": "Passwort ändern",
+    "verificationEmailError": "Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte versuche es erneut.",
+    "verificationEmailSent": "Bestätigungs-E-Mail gesendet!",
     "verifyEmailDescription": "Bitte überprüfe deine E-Mail und klicke auf den Bestätigungslink.",
-    "verifyEmailTitle": "E-Mail bestätigen"
+    "verifyingResetLink": "Link wird geprüft...",
+    "verifyEmailTitle": "E-Mail bestätigen",
+    "signInToContinue": "Zum Fortfahren anmelden",
+    "passwordMinLength": "Das Passwort muss mindestens 8 Zeichen lang sein",
+    "checkYourEmail": "Schau in dein Postfach",
+    "passwordResetNeutral": "Falls es für diese Adresse ein Konto gibt, haben wir einen Link zum Zurücksetzen gesendet.",
+    "close": "Schließen",
+    "resetLinkInvalidTitle": "Link abgelaufen oder ungültig",
+    "resetLinkInvalidDescription": "Dieser Link zum Zurücksetzen funktioniert nicht mehr. Fordere einen neuen an.",
+    "requestNewLink": "Neuen Link anfordern",
+    "resetPasswordTitle": "Passwort zurücksetzen",
+    "togglePasswordVisibility": "Passwort anzeigen"
   },
   "brand": {
     "name": "Backpacker Portal"
   },
   "common": {
+    "accepting": "Wird angenommen...",
     "add": "Hinzufügen",
     "adding": "Wird hinzugefügt...",
     "all": "Alle",
+    "apply": "Anwenden",
+    "authRequired": "Anmeldung erforderlich",
     "back": "Zurück",
     "backOnline": "Wieder online",
+    "browse": "Stöbern",
     "cancel": "Abbrechen",
+    "cancelling": "Wird abgebrochen...",
+    "clearFilters": "Filter löschen",
+    "confirm": "Bestätigen",
+    "confirming": "Wird bestätigt...",
+    "create": "Erstellen",
     "delete": "Löschen",
     "edit": "Bearbeiten",
     "error": "Fehler",
     "filters": {
       "clearAll": "Alle löschen",
+      "removeFilter": "Filter {{label}} entfernen",
       "title": "Filter"
     },
-    "invalidDate": "Ungültiges Datum",
-    "language": "Sprache",
+    "hide": "Ausblenden",
     "loading": "Laden...",
     "loginRequired": "Bitte melde dich an, um deine Angebote zu sehen",
     "noItemsFound": "Keine Einträge gefunden",
     "noListingsFound": "Keine Angebote gefunden",
-    "notProvided": "Nicht angegeben",
+    "noResults": "Keine Einträge gefunden",
     "notifications": {
-      "markAllAsRead": "Alle als gelesen markieren",
+      "loadError": "Benachrichtigungen konnten nicht geladen werden.",
+      "markAsReadError": "Benachrichtigungen konnten nicht als gelesen markiert werden.",
       "noNotifications": "Keine Benachrichtigungen",
       "title": "Benachrichtigungen"
     },
     "offline": "Keine Internetverbindung",
+    "ok": "OK",
     "optional": "optional",
+    "otherParty": "Gegenseite",
+    "rejecting": "Wird abgelehnt...",
+    "results": "{{count}} Einträge angezeigt",
+    "sending": "Wird gesendet...",
+    "submitting": "Wird gesendet...",
     "remove": "Entfernen",
     "retry": "Erneut versuchen",
     "save": "Speichern",
     "saveChanges": "Änderungen speichern",
     "saving": "Speichern...",
     "search": {
-      "placeholder": "Suchen..."
+      "placeholder": "Suchen...",
+      "label": "Suche"
     },
-    "submitting": "Wird gesendet...",
     "success": "Erfolgreich",
+    "you": "Du",
     "tryAgain": "Bitte versuche es erneut"
   },
   "community": {
     "description": "Vernetze dich mit anderen Backpackern",
-    "noProfiles": "Noch keine öffentlichen Profile.",
+    "endOfList": "Du hast alle Reisenden in der Community gesehen",
+    "filters": {
+      "languages": "Sprachen",
+      "location": "Standort"
+    },
     "noResults": {
       "description": "Versuche, deine Filter oder Suchbegriffe anzupassen",
       "title": "Keine Reisenden gefunden"
@@ -141,34 +207,340 @@
       "message": "Du musst angemeldet sein, um auf die Community zuzugreifen",
       "title": "Zugang eingeschränkt"
     },
-    "title": "Community"
+    "results": "{{count}} Reisende angezeigt",
+    "search": {
+      "placeholder": "Reisende suchen..."
+    },
+    "seo": {
+      "description": "Vernetze dich mit Backpackern und Reisenden aus aller Welt"
+    },
+    "title": "Community",
+    "error": {
+      "loadFailed": "Die Community konnte nicht geladen werden. Bitte versuche es erneut."
+    }
   },
   "contact": {
+    "departments": {
+      "business": {
+        "description": "Partnerprogramme und Zusammenarbeit",
+        "title": "Geschäftliche Kooperation"
+      },
+      "feedback": {
+        "description": "Deine Meinung und Verbesserungsvorschläge",
+        "title": "Feedback und Vorschläge"
+      },
+      "support": {
+        "description": "Hilfe bei der Nutzung der Plattform",
+        "title": "Nutzersupport"
+      },
+      "title": "Abteilungen"
+    },
+    "form": {
+      "email": "E-Mail",
+      "emailPlaceholder": "deine@email.com",
+      "message": "Nachricht",
+      "messagePlaceholder": "Schreib uns deine Nachricht...",
+      "name": "Name",
+      "namePlaceholder": "Dein Name",
+      "send": "Nachricht senden",
+      "subject": "Betreff",
+      "subjectPlaceholder": "Worum geht es?",
+      "successMessage": "Danke für deine Nachricht! Wir antworten innerhalb von 24-48 Stunden.",
+      "title": "Schreib uns"
+    },
     "hero": {
       "badge": "Kontakt",
       "subtitle": "Hast du Fragen? Wir helfen gerne!",
       "title": "Kontakt"
+    },
+    "info": {
+      "address": {
+        "description": "Hauptsitz",
+        "title": "Adresse"
+      },
+      "email": {
+        "description": "Schreib uns jederzeit",
+        "title": "E-Mail"
+      },
+      "hours": {
+        "description": "MEZ/MESZ",
+        "title": "Öffnungszeiten"
+      },
+      "phone": {
+        "description": "Mo-Fr 9:00-17:00",
+        "title": "Telefon"
+      },
+      "title": "Kontaktdaten"
     }
   },
   "cookies": {
+    "contact": {
+      "button": "Support kontaktieren",
+      "description": "Wenn du Fragen zu unseren Cookies hast oder deine Einstellungen ändern möchtest, melde dich gern bei uns.",
+      "title": "Fragen zu Cookies?"
+    },
     "hero": {
+      "badge": "Cookies",
+      "lastUpdated": "Zuletzt aktualisiert",
       "subtitle": "Wie wir Cookies auf BackpackerPortal verwenden",
       "title": "Cookie-Nutzung"
+    },
+    "introduction": {
+      "description": "Cookies sind kleine Textdateien, die beim Besuch von Websites in deinem Browser gespeichert werden. Sie helfen uns, das Nutzererlebnis und unsere Dienste zu verbessern.",
+      "importance": "Cookies sind wichtig, damit BackpackerPortal richtig funktioniert, und helfen uns, Inhalte an deine Bedürfnisse anzupassen.",
+      "title": "Was sind Cookies?"
+    },
+    "management": {
+      "browser": {
+        "description": "Deaktiviere Cookies in deinen Browsereinstellungen",
+        "title": "Browsereinstellungen"
+      },
+      "button": "Cookies verwalten",
+      "description": "Du hast die volle Kontrolle über die Cookies, die wir verwenden. Du kannst sie jederzeit verwalten oder deaktivieren.",
+      "platform": {
+        "description": "Verwalte Cookies direkt auf BackpackerPortal",
+        "title": "Plattform-Einstellungen"
+      },
+      "title": "Cookie-Verwaltung"
+    },
+    "thirdParty": {
+      "description": "Einige Cookies auf unserer Website werden von Dritten gesetzt, z. B. Google Analytics, Facebook Pixel und anderen Diensten.",
+      "important": "Wichtiger Hinweis",
+      "title": "Cookies von Drittanbietern",
+      "warning": "Diese Dienste haben eigene Datenschutz- und Cookie-Richtlinien. Wir empfehlen dir, sie zu lesen."
+    },
+    "types": {
+      "analytics": {
+        "description": "Helfen uns zu verstehen, wie Besucher die Website nutzen, damit wir sie verbessern können.",
+        "duration": "2 Jahre",
+        "examples": {
+          "behavior": "Nutzerverhalten",
+          "pages": "Meistbesuchte Seiten",
+          "visits": "Anzahl der Besuche"
+        },
+        "title": "Analyse-Cookies"
+      },
+      "duration": "Speicherdauer",
+      "essential": {
+        "description": "Diese Cookies sind für die Grundfunktionen der Website notwendig und können nicht deaktiviert werden.",
+        "duration": "Bis zum Schließen des Browsers",
+        "examples": {
+          "preferences": "Grundeinstellungen",
+          "security": "Sicherheits-Cookies",
+          "session": "Sitzungs-Cookies für die Anmeldung"
+        },
+        "required": "Erforderlich",
+        "title": "Essenzielle Cookies"
+      },
+      "examples": "Beispiele:",
+      "marketing": {
+        "description": "Wir nutzen sie, um Werbung zu personalisieren und ihre Wirkung zu messen.",
+        "duration": "1 Jahr",
+        "examples": {
+          "ads": "Personalisierte Werbung",
+          "social": "Soziale Netzwerke",
+          "tracking": "Conversion-Tracking"
+        },
+        "title": "Marketing-Cookies"
+      },
+      "required": "Erforderlich",
+      "title": "Welche Cookies wir verwenden"
     }
   },
   "error": {
     "404Message": "Dieser Weg existiert nicht. Keine Sorge – jedes große Abenteuer hat ein paar Umwege!",
     "404Title": "Ups! Du hast dich verlaufen",
+    "boundary": {
+      "detailsTitle": "Fehlerdetails (Entwicklung)",
+      "errorLabel": "Fehler",
+      "message": "Sorry, da ist etwas Unerwartetes passiert. Bitte lade die Seite neu.",
+      "refreshButton": "Seite neu laden",
+      "stackLabel": "Komponenten-Stack",
+      "title": "Ups! Etwas ist schiefgelaufen",
+      "tryAgainButton": "Erneut versuchen"
+    },
+    "contactSupport": "Support kontaktieren",
     "goBack": "Zurück",
     "goHome": "Zur Startseite",
+    "needHelp": "Brauchst du Hilfe?",
     "pageNotFound": "Seite nicht gefunden",
+    "popularPages": "Setz deine Reise fort",
     "somethingWentWrong": "Etwas ist schiefgelaufen"
   },
+  "faq": {
+    "categories": {
+      "future": "Zukunft",
+      "general": "Allgemein",
+      "technical": "Technik"
+    },
+    "features": {
+      "advancedSearch": "Erweiterte Suche",
+      "advancedSearchDesc": "Volltextsuche, Filter nach Ort, Preis, Verfügbarkeit und weiteren Kriterien.",
+      "aiRecommendations": "KI-Empfehlungen",
+      "aiRecommendationsDesc": "Intelligente Empfehlungen für Jobs, Fahrzeuge und Reisende auf Basis deiner Vorlieben und deines Verhaltens.",
+      "darkMode": "Dunkelmodus",
+      "darkModeDesc": "Dunkelmodus für angenehmeres Lesen bei Nacht und weniger Akkuverbrauch auf Mobilgeräten.",
+      "estimatedVersion": "Version",
+      "mobileApps": "Mobile Apps",
+      "mobileAppsDesc": "Native Apps für iOS und Android mit Push-Benachrichtigungen und besserer UX.",
+      "multiLanguage": "Mehrsprachigkeit",
+      "multiLanguageDesc": "Unterstützung für Spanisch, Deutsch, Französisch und weitere europäische Sprachen.",
+      "offlineSupport": "Offline-Unterstützung",
+      "offlineSupportDesc": "Service Worker für den Offline-Zugriff auf Grundfunktionen, Datensynchronisierung, sobald die Verbindung wieder da ist.",
+      "pwaFeatures": "PWA-Funktionen",
+      "pwaFeaturesDesc": "Progressive Web App mit Installation auf dem Startbildschirm, Offline-Modus und Push-Benachrichtigungen.",
+      "vehicleRental": "Fahrzeugvermietung",
+      "vehicleRentalDesc": "Erweiterung des Marktplatzes um die kurz- und langfristige Fahrzeugmiete mit Versicherung und Bewertungssystem."
+    },
+    "future": {
+      "languages": "Welche Sprachen unterstützt ihr?",
+      "languagesAnswer": "Die Seite gibt es in 16 Sprachen. Englisch und Tschechisch schreiben wir selbst, die übrigen Sprachen sind maschinell übersetzt. Sag uns Bescheid, wenn etwas falsch klingt.",
+      "mobileApp": "Wird es eine App geben?",
+      "mobileAppAnswer": "Ja! Wir planen native Apps für iOS und Android mit Push-Benachrichtigungen, Offline-Modus und besserer UX auf Mobilgeräten.",
+      "whatsNext": "Welche Funktionen plant ihr?",
+      "whatsNextAnswer": "Wir planen Fahrzeugvermietung, Offline-Unterstützung, Dunkelmodus, PWA-Funktionen, erweiterte Suche, KI-Empfehlungen und vieles mehr. Verfolge unsere Roadmap!"
+    },
+    "futureFeatures": {
+      "subtitle": "Was wir für künftige Versionen von Backpacker Portal vorbereiten",
+      "title": "Geplante Funktionen"
+    },
+    "general": {
+      "howToUse": "Wie nutze ich die Plattform?",
+      "howToUseAnswer": "Registriere dich, erstelle ein Profil und stöbere in Stellenangeboten und Fahrzeugen oder tritt der Community bei. Alle Funktionen sind intuitiv und einfach zu bedienen.",
+      "safety": "Ist die Plattform sicher?",
+      "whatIs": "Was ist Backpacker Portal?",
+      "whatIsAnswer": "Backpacker Portal ist eine Plattform für Reisende. Sie verbindet Menschen, die Jobs suchen, Fahrzeuge kaufen und verkaufen und eine Community aufbauen. Ziel ist eine sichere und nützliche Umgebung für Backpacker.",
+      "securityAnswer": "Die Anmeldung läuft über Supabase Auth, Daten werden über verschlüsselte Verbindungen übertragen, und du bestimmst selbst über deine Cookie-Einwilligung."
+    },
+    "changelog": {
+      "breaking": "Breaking Change",
+      "bugfix": "Fehlerbehebung",
+      "feature": "Funktion",
+      "improvement": "Verbesserung"
+    },
+    "page": {
+      "subtitle": "Antworten auf häufige Fragen und ein Überblick über geplante Funktionen von Backpacker Portal",
+      "heading": "FAQ"
+    },
+    "priority": {
+      "high": "Hoch",
+      "low": "Niedrig",
+      "medium": "Mittel"
+    },
+    "status": {
+      "completed": "Fertig",
+      "in-progress": "In Arbeit",
+      "planned": "Geplant"
+    },
+    "technical": {
+      "performance": "Wie wird die Performance optimiert?",
+      "performanceAnswer": "Wir nutzen Lazy Loading, Code-Splitting, virtuelles Scrollen, Bildoptimierung, Caching und weitere moderne Techniken für maximale Geschwindigkeit.",
+      "techStack": "Welche Technologien nutzt ihr?",
+      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS und Vite."
+    },
+    "viewChangelog": "Changelog ansehen"
+  },
   "feedback": {
+    "anonymous": "Anonym",
+    "authRequired": "Melde dich an, um Feedback zu senden",
+    "categories": {
+      "accessibility": "Barrierefreiheit",
+      "documentation": "Dokumentation",
+      "functionality": "Funktionalität",
+      "internationalization": "Internationalisierung",
+      "mobile": "Mobil",
+      "other": "Sonstiges",
+      "performance": "Performance",
+      "security": "Sicherheit"
+    },
+    "category": "Kategorie",
+    "communityDescription": "Gestalte die Zukunft von BackpackerPortal mit",
+    "communityFeedback": "Community Feedback",
     "description": "Beschreibung",
+    "descriptionPlaceholder": "Beschreibe dein Feedback genau, bei Fehlermeldungen auch die Schritte zum Nachstellen",
+    "details": "Feedback-Details",
+    "loadError": "Feedback konnte nicht geladen werden",
+    "noFeedback": "Kein Feedback gefunden",
+    "noFeedbackDescription": "Passe deine Suche oder Filter an",
+    "pageDescription": "Hilf uns, BackpackerPortal zu verbessern: Teile Ideen, melde Fehler oder stell Fragen. Dein Feedback bestimmt unsere Prioritäten in der Entwicklung.",
     "pageTitle": "Community Feedback",
+    "priorities": {
+      "critical": "Kritisch",
+      "high": "Hoch",
+      "low": "Niedrig",
+      "medium": "Mittel"
+    },
+    "priority": "Priorität",
+    "restriction": {
+      "title": "Feedback nur für registrierte Nutzer",
+      "message": "Um Feedback zu senden und mit der Community zu interagieren, musst du dich anmelden oder registrieren."
+    },
+    "searchError": "Suche fehlgeschlagen",
+    "searchPlaceholder": "Feedback durchsuchen...",
+    "status": {
+      "submitted": "Eingereicht",
+      "under_review": "Wird geprüft",
+      "in_progress": "In Arbeit",
+      "completed": "Erledigt",
+      "rejected": "Abgelehnt",
+      "planned": "Geplant",
+      "testing": "Im Test",
+      "duplicate": "Duplikat"
+    },
     "submit": "Feedback senden",
-    "title": "Titel"
+    "submitDescription": "Hilf uns, BackpackerPortal zu verbessern: Teile Ideen, melde Fehler oder stell Fragen.",
+    "submitError": "Feedback konnte nicht gesendet werden",
+    "submitNew": "Feedback senden",
+    "submittedBy": "Eingereicht von",
+    "submitting": "Wird gesendet...",
+    "submitTitle": "Feedback senden",
+    "successMessage": "Danke, dass du hilfst, BackpackerPortal zu verbessern!",
+    "successTitle": "Feedback gesendet!",
+    "tags": "Tags",
+    "tagsHelp": "Füge passende Tags hinzu, damit dein Feedback besser eingeordnet werden kann",
+    "tagsPlaceholder": "Tags hinzufügen...",
+    "title": "Titel",
+    "titlePlaceholder": "Kurze Beschreibung deines Feedbacks",
+    "type": "Art des Feedbacks",
+    "types": {
+      "bug": "Fehlermeldung",
+      "feature": "Funktionswunsch",
+      "improvement": "Verbesserung",
+      "other": "Sonstiges",
+      "question": "Frage"
+    },
+    "voteAuthRequired": "Zum Abstimmen anmelden",
+    "voteError": "Abstimmung fehlgeschlagen",
+    "voteSuccess": "Stimme gezählt!",
+    "voteSuccessMessage": "Danke für deine Stimme!",
+    "upvote": "Positiv bewerten",
+    "downvote": "Negativ bewerten",
+    "statusLabel": "Status"
+  },
+  "fileUpload": {
+    "authRequiredMessage": "Bitte melde dich an, um Dateien hochzuladen",
+    "clearAll": "Alle löschen",
+    "dropZoneSubtitle": "Unterstützt",
+    "dropZoneTitle": "Dateien hier ablegen oder zum Auswählen klicken",
+    "fileCategory": {
+      "other": "Sonstiges"
+    },
+    "invalidFiles": "ungültige Dateien",
+    "malwareScanEnabled": "Malware-Scan aktiviert",
+    "maxFiles": "Max. Dateien",
+    "maxSize": "Max. Größe",
+    "noValidFiles": "Keine gültigen Dateien",
+    "noValidFilesMessage": "Bitte wähle gültige Dateien zum Hochladen aus",
+    "selectedFiles": "Ausgewählte Dateien",
+    "unknownError": "Unbekannter Fehler",
+    "upload": "Hochladen",
+    "uploaded": "Hochgeladen",
+    "uploadFailed": "Upload fehlgeschlagen",
+    "uploading": "Wird hochgeladen...",
+    "uploadSuccess": "Upload erfolgreich",
+    "uploadSuccessMessage": "{{count}} Datei(en) erfolgreich hochgeladen",
+    "validFiles": "gültige Dateien",
+    "authRequired": "Anmeldung erforderlich"
   },
   "footer": {
     "about": {
@@ -189,112 +561,690 @@
       "terms": "Nutzungsbedingungen",
       "title": "Rechtliches"
     },
-    "madeWith": "Gemacht mit"
+    "madeWith": "Gemacht mit",
+    "quickLinks": {
+      "title": "Schnellzugriff"
+    },
+    "social": {
+      "instagram": "BackpackerPortal auf Instagram",
+      "facebook": "BackpackerPortal auf Facebook",
+      "linkedin": "BackpackerPortal auf LinkedIn"
+    },
+    "operator": "Betrieben von {{name}}, Unternehmens-ID {{id}}, {{address}}.",
+    "popular": "Beliebte Jobsuchen",
+    "jobsWith": "Jobs: {{what}}"
   },
   "gdpr": {
+    "dataRequest": {
+      "correction": "Meine Daten berichtigen",
+      "description": "Beschreibung",
+      "descriptionPlaceholder": "Bitte beschreibe deine Anfrage...",
+      "portability": "Datenübertragbarkeit",
+      "selectType": "Art der Anfrage wählen",
+      "submit": "Anfrage senden",
+      "type": "Art der Anfrage",
+      "withdrawal": "Einwilligung widerrufen",
+      "title": "Datenanfrage"
+    },
+    "privacySettings": {
+      "analyticsDescription": "Hilf uns zu verstehen, wie du unsere Website nutzt",
+      "communications": "Kommunikation",
+      "communicationsDescription": "Updates und Benachrichtigungen erhalten",
+      "cookiePreferences": "Cookie-Einstellungen",
+      "dataActions": "Datenaktionen",
+      "deleteData": "Meine Daten löschen",
+      "exportData": "Meine Daten exportieren",
+      "marketing": "Marketing-Cookies",
+      "marketingDescription": "Werden für personalisierte Werbung verwendet",
+      "requestData": "Datenänderung anfragen",
+      "save": "Einstellungen speichern",
+      "thirdParty": "Dienste von Drittanbietern",
+      "thirdPartyDescription": "Funktionen von Drittanbieter-Diensten zulassen",
+      "title": "Datenschutz-Einstellungen",
+      "analytics": "Analyse-Cookies"
+    },
     "cookieBanner": {
       "acceptAll": "Alle akzeptieren",
+      "acceptEssential": "Nur essenzielle",
       "customize": "Anpassen",
-      "description": "Wir verwenden Cookies, um deine Erfahrung zu verbessern und den Verkehr zu analysieren.",
-      "essentialOnly": "Nur notwendige",
-      "savePreferences": "Einstellungen speichern",
-      "title": "Wir verwenden Cookies"
+      "privacyPolicy": "Datenschutzerklärung",
+      "shortDescription": "Wir nutzen Cookies, um dein Erlebnis zu verbessern.",
+      "dismiss": "Cookie-Banner schließen",
+      "preferences": "Cookie-Einstellungen",
+      "save": "Auswahl speichern",
+      "categories": {
+        "necessary": "Notwendig (immer aktiv)",
+        "functional": "Funktional",
+        "analytics": "Analyse",
+        "marketing": "Marketing"
+      }
     }
   },
   "help": {
+    "categories": {
+      "account": {
+        "description": "Profilverwaltung und Einstellungen",
+        "title": "Konto und Einstellungen"
+      },
+      "communication": {
+        "description": "Nachrichten und Benachrichtigungen",
+        "title": "Kommunikation"
+      },
+      "community": {
+        "description": "Mit anderen Reisenden in Kontakt kommen",
+        "title": "Community"
+      },
+      "gettingStarted": {
+        "description": "Grundlegendes zur Nutzung der Plattform",
+        "title": "Erste Schritte"
+      },
+      "jobs": {
+        "description": "So findest und bekommst du Jobs",
+        "title": "Jobs"
+      },
+      "vehicles": {
+        "title": "Fahrzeuge",
+        "buySellDescription": "Fahrzeuge kaufen und verkaufen"
+      }
+    },
+    "contact": {
+      "button": "Support kontaktieren",
+      "description": "Unser Support-Team ist für dich da. Melde dich, wir helfen dir gern.",
+      "title": "Keine Antwort gefunden?"
+    },
+    "faq": {
+      "communityJoin": {
+        "question": "Wie trete ich der Community bei?",
+        "memberAnswer": "Registriere dich und fülle dein Profil aus. Die Community ist ein Mitgliederverzeichnis, und du kannst jedem eine Direktnachricht schicken."
+      },
+      "howToStart": {
+        "answer": "Registriere dich, erstelle ein Profil und stöbere in Stellenangeboten und Fahrzeugen oder tritt der Reisecommunity bei.",
+        "question": "Wie starte ich mit BackpackerPortal?"
+      },
+      "jobApplication": {
+        "answer": "Klick auf das Stellenangebot, lies die Details und kontaktiere den Arbeitgeber über den Button 'Kontakt'.",
+        "question": "Wie bewerbe ich mich auf einen Job?"
+      },
+      "jobSearch": {
+        "answer": "Suche nach Ort, Jobart und weiteren Kriterien. Kontaktiere Arbeitgeber direkt über die Plattform.",
+        "question": "Wie finde ich Arbeit im Ausland?"
+      },
+      "messaging": {
+        "answer": "Geh auf das Profil der Person und nutze den Button 'Nachricht senden' oder geh zum Bereich Nachrichten.",
+        "question": "Wie schreibe ich anderen eine Nachricht?"
+      },
+      "passwordChange": {
+        "question": "Wie ändere ich mein Passwort?",
+        "resetAnswer": "Melde dich ab, öffne Anmelden, wähle „Passwort vergessen“ und folge dem Link, den wir dir per E-Mail schicken."
+      },
+      "profileEdit": {
+        "answer": "Geh zu Einstellungen > Profil und bearbeite deine Angaben, Fotos und Vorlieben.",
+        "question": "Wie bearbeite ich mein Profil?"
+      },
+      "registration": {
+        "answer": "Ja, die Basis-Registrierung ist komplett kostenlos. Manche Premium-Funktionen können kostenpflichtig sein.",
+        "question": "Ist die Registrierung kostenlos?"
+      },
+      "vehiclePurchase": {
+        "answer": "Ja, auf der Plattform kannst du Fahrzeuge kaufen und verkaufen. Alle Transaktionen sind sicher und transparent.",
+        "question": "Kann ich über die Plattform ein Fahrzeug kaufen?"
+      }
+    },
+    "guides": {
+      "jobSearch": {
+        "description": "Tipps und Tricks für eine erfolgreiche Jobsuche im Ausland.",
+        "title": "Ratgeber Jobsuche"
+      },
+      "profile": {
+        "description": "So erstellst du ein ansprechendes Profil, das Arbeitgeber und die Community überzeugt.",
+        "title": "Das perfekte Profil erstellen"
+      },
+      "safety": {
+        "description": "Wichtige Infos zur Sicherheit beim Arbeiten und Reisen im Ausland.",
+        "title": "Sicher reisen"
+      },
+      "title": "Anleitungen"
+    },
     "hero": {
-      "badge": "Hilfe",
       "subtitle": "Finde Antworten auf deine Fragen und erfahre, wie du BackpackerPortal nutzen kannst",
       "title": "Wie können wir helfen?"
+    },
+    "search": {
+      "placeholder": "Hilfe durchsuchen..."
     }
   },
   "homepage": {
-    "features": {
-      "community": {
-        "cta": "Beitreten",
-        "description": "Vernetze dich mit anderen Reisenden",
-        "title": "Community"
-      },
-      "feedback": {
-        "cta": "Hinzufügen",
-        "description": "Teile deine Erfahrungen",
-        "title": "Feedback"
-      },
-      "jobs": {
-        "cta": "Angebote durchsuchen",
-        "description": "Finde Arbeit auf Reisen um die Welt",
-        "title": "Jobs"
-      },
-      "subtitle": "Hauptfunktionen der Plattform",
-      "title": "Was wir bieten",
-      "travel": {
-        "cta": "Planen",
-        "description": "Plane deine Reisen und teile sie mit anderen",
-        "title": "Reiseplanung"
-      },
-      "vehicles": {
-        "cta": "Fahrzeuge durchsuchen",
-        "description": "Kaufe und verkaufe Fahrzeuge für Reisen",
-        "title": "Fahrzeuge"
-      }
+    "categories": {
+      "agriculture": "Farmarbeit",
+      "title": "Stöbern nach",
+      "titleAccent": "Kategorie"
+    },
+    "countries": {
+      "title": "Stöbern nach",
+      "titleAccent": "Land"
     },
     "finalCta": {
-      "button": "Kostenlos registrieren",
-      "subtitle": "Dein Rucksack, deine Reisen, deine Community.",
-      "title": "Schließe dich Reisenden an, die mehr als nur Erfahrungen teilen"
+      "action": "Kostenloses Konto erstellen",
+      "heading": "Etwas Passendes gefunden?",
+      "text": "Erstelle ein kostenloses Konto, um deine gespeicherten Jobs auf allen Geräten zu behalten."
     },
     "hero": {
-      "badge": "Backpacker Portal",
-      "exploreButton": "Angebote erkunden",
-      "exploreJobs": "Jobs durchsuchen",
-      "exploreVehicles": "Fahrzeuge erkunden",
-      "getStarted": "Jobs finden",
-      "joinButton": "Community beitreten",
-      "learnMore": "Fahrzeuge kaufen",
-      "note": "Alles ohne Registrierung durchsuchen. Nach der Anmeldung andere kontaktieren.",
-      "subtitle": "Eine Community von Reisenden, die Arbeit, Ausrüstung und Erfahrungen teilen. Entdecke Saisonjobs weltweit, kaufe und verkaufe Ausrüstung unter Reisenden und vernetze dich mit Menschen unterwegs.",
-      "title": "Backpacker Portal"
+      "headline": "Finde Arbeit",
+      "headlineAccent": "auf Reisen",
+      "searchButton": "Jobs suchen",
+      "searchLabel": "Jobs suchen",
+      "subline": "Saison- und Working-Holiday-Jobs in Neuseeland, den USA, Kanada, Australien, Großbritannien und mehr.",
+      "keywordPlaceholder": "Job, Firma oder Ort",
+      "shortcuts": "Schnellsuche"
+    },
+    "latest": {
+      "seeAll": "Alle Jobs ansehen",
+      "title": "Neueste Jobs",
+      "titleAccent": "für Reisende"
+    },
+    "seo": {
+      "description": "Saison-, Working-Holiday- und Remote-Jobs für Reisende. Durchsuche Stellen nach Land und Kategorie, kostenlos und ohne Konto.",
+      "title": "Working-Holiday- & Saisonjobs"
     },
     "stats": {
-      "stories": {
-        "label": "Reisetagebücher"
+      "daily": {
+        "label": "neue Jobs",
+        "value": "Täglich"
+      },
+      "free": {
+        "label": "stöbern, ohne Konto",
+        "value": "Kostenlos"
+      },
+      "jobs": {
+        "label": "Reisejobs"
+      }
+    },
+    "guides": {
+      "title": "Working-Holiday-Ratgeber",
+      "text": "Lies vor der Abreise alles über Visa und Saisonarbeit.",
+      "all": "Alle Ratgeber"
+    },
+    "how": {
+      "title": "So",
+      "titleAccent": "funktioniert's",
+      "who": "Backpacker Portal wird von {{name}} (Unternehmens-ID {{id}}), Tschechische Republik, betrieben.",
+      "search": {
+        "title": "Suchen",
+        "text": "Filtere nach Land, Kategorie und dem, was der Job bietet. Kostenlos, ohne Konto."
+      },
+      "open": {
+        "title": "Originalanzeige öffnen",
+        "text": "Die meisten Jobs stammen von anderen Jobbörsen. Wir verlinken jeweils dorthin, wo sie veröffentlicht wurden."
+      },
+      "apply": {
+        "title": "Direkt bewerben",
+        "text": "Du bewirbst dich auf der jeweiligen Seite beim Arbeitgeber oder Recruiter. Für Jobs von Mitgliedern brauchst du ein kostenloses Konto."
       }
     }
   },
   "jobs": {
+    "accommodation": "Unterkunft",
     "actions": {
       "apply": "Jetzt bewerben",
-      "backToList": "Zurück zu Jobs"
+      "messageAuthor": "Autor anschreiben",
+      "allJobs": "Alle Jobs",
+      "applyExternal": "Auf diesen Job bewerben",
+      "applyExternalHint": "Öffnet die Originalanzeige auf {{host}}",
+      "ownJob": "Das ist deine Stellenanzeige.",
+      "signInToApply": "Anmelden und bewerben",
+      "signInToApplyHint": "Diesen Job hat ein Mitglied eingestellt. Mit einem kostenlosen Konto kannst du dich bewerben und ihm schreiben.",
+      "createAccount": "Konto erstellen",
+      "interested": "Interessiert?",
+      "listedVia": "Gelistet über {{source}}"
+    },
+    "applications": {
+      "empty": "Noch keine Bewerbungen",
+      "title": "Bewerbungen",
+      "loadError": "Bewerbungen konnten nicht geladen werden.",
+      "updateError": "Bewerbung konnte nicht aktualisiert werden. Bitte versuche es erneut."
+    },
+    "apply": {
+      "coverLetter": "Anschreiben",
+      "coverLetterHint": "Beschreibe deine Erfahrung, deine Fähigkeiten und warum du gut passt.",
+      "coverLetterPlaceholder": "Erzähl uns, warum dich diese Stelle interessiert...",
+      "description": "Sende deine Bewerbung für diese Stelle. Füge ein ausführliches Anschreiben bei.",
+      "errors": {
+        "coverLetterRequired": "Anschreiben ist erforderlich",
+        "failed": "Bewerbung fehlgeschlagen",
+        "loginRequired": "Du musst angemeldet sein, um dich auf einen Job zu bewerben"
+      },
+      "resumeUrl": "Link zum Lebenslauf (optional)",
+      "resumeUrlHint": "Gib einen Link zu deinem Online-Lebenslauf oder Portfolio an (Google Drive, Dropbox, eigene Website usw.)",
+      "submit": "Bewerbung senden",
+      "title": "Auf Job bewerben",
+      "submitting": "Wird gesendet..."
+    },
+    "author": {
+      "anonymous": "Anonym"
+    },
+    "categories": {
+      "agriculture": "Landwirtschaft",
+      "construction": "Bau",
+      "education": "Bildung",
+      "healthcare": "Gesundheitswesen",
+      "other": "Sonstiges",
+      "remote": "Remote-Arbeit",
+      "retail": "Einzelhandel",
+      "tourism": "Tourismus",
+      "hospitality": "Gastgewerbe"
     },
     "create": {
+      "fields": {
+        "additionalOptions": "Weitere Optionen",
+        "basicInfo": "Grundinformationen",
+        "category": "Kategorie",
+        "categoryDuration": "Kategorie & Dauer",
+        "company": "Firmenname",
+        "currency": "Währung",
+        "description": "Stellenbeschreibung",
+        "descriptionTags": "Beschreibung & Tags",
+        "duration": "Dauer",
+        "employmentType": "Beschäftigungsart",
+        "frequency": "Zahlungsintervall",
+        "location": "Standort",
+        "locationSalary": "Standort & Gehalt",
+        "salary": "Gehalt",
+        "salaryAmount": "Gehaltshöhe",
+        "tags": "Tags",
+        "tagsHelp": "Füge passende Tags hinzu, damit andere dein Stellenangebot finden",
+        "title": "Jobtitel",
+        "accommodation": "Unterkunft inbegriffen",
+        "descriptionCounter": "{{used}} / {{max}} Zeichen"
+      },
       "new": "Angebot erstellen",
+      "placeholders": {
+        "category": "Kategorie wählen",
+        "company": "z. B. Hotel Prag",
+        "description": "Ausführliche Stellenbeschreibung, Anforderungen und Benefits...",
+        "duration": "Dauer wählen",
+        "employmentType": "Beschäftigungsart wählen",
+        "frequency": "Intervall wählen",
+        "location": "z. B. Prag, Tschechien",
+        "salary": "z. B. 1200",
+        "tags": "Tag eingeben und mit Enter bestätigen",
+        "title": "z. B. Hotelrezeptionist"
+      },
+      "submit": "Stellenanzeige erstellen",
       "title": "Neues Stellenangebot erstellen"
     },
+    "createNew": "Angebot hinzufügen",
+    "description": {
+      "title": "Über den Job",
+      "empty": "Keine Beschreibung vorhanden.",
+      "full": "Vollständige Beschreibung in der Originalanzeige"
+    },
+    "details": {
+      "postedOn": "Veröffentlicht am {{date}}",
+      "whereTitle": "Wo es ist"
+    },
+    "durations": {
+      "3-6 months": "3-6 Monate",
+      "6+ months": "6+ Monate",
+      "permanent": "Unbefristete Stelle",
+      "1-3 months": "1-3 Monate"
+    },
+    "employmentTypes": {
+      "PART_TIME": "Teilzeit",
+      "FULL_TIME": "Vollzeit",
+      "CONTRACT": "Vertragsarbeit",
+      "TEMPORARY": "Befristet",
+      "CASUAL": "Aushilfe"
+    },
+    "endOfList": "Du hast alle verfügbaren Jobs gesehen",
+    "error": {
+      "backToList": "Alle Jobs ansehen",
+      "gone": "Dieser Job ist nicht mehr verfügbar",
+      "goneHint": "Wahrscheinlich ist er schon vergeben oder abgelaufen. Es gibt viele andere Stellen."
+    },
+    "errors": {
+      "insufficientPermissions": "Unzureichende Berechtigungen:",
+      "invalidData": "Ungültige Daten",
+      "jobNotFound": "Stellenanzeige nicht gefunden",
+      "noPermission": "Du hast keine Berechtigung für diese Aktion",
+      "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten",
+      "createFailed": "Stellenanzeige konnte nicht erstellt werden. Bitte versuche es erneut.",
+      "updateFailed": "Stellenanzeige konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "deleteFailed": "Stellenanzeige konnte nicht gelöscht werden. Bitte versuche es erneut."
+    },
+    "filters": {
+      "any": "Beliebig",
+      "duration": "Dauer"
+    },
+    "frequency": {
+      "daily": "Täglich",
+      "monthly": "Monatlich",
+      "weekly": "Wöchentlich",
+      "yearly": "Jährlich",
+      "hourly": "Stündlich"
+    },
+    "map": {
+      "geoDenied": "Dein Standort konnte nicht ermittelt werden. Prüfe deine Browserberechtigungen.",
+      "locating": "Standort wird ermittelt…",
+      "nearMe": "Jobs in meiner Nähe",
+      "noJobs": "Keine Jobs passen zu diesen Filtern.",
+      "viewJob": "Job ansehen",
+      "youAreHere": "Du bist hier",
+      "geoUnsupported": "Der Standort ist auf diesem Gerät nicht verfügbar."
+    },
+    "moreTags": "Weitere Tags",
+    "my": {
+      "badge": "Dein Dashboard",
+      "description": "Verwalte deine Stellenangebote und Bewerbungen",
+      "empty": "Du hast noch keine Stellenangebote.",
+      "emptyTitle": "Keine Stellenangebote",
+      "menu": "Meine Stellenangebote",
+      "title": "Meine Stellenangebote",
+      "deleteConfirm": "Stellenangebot löschen",
+      "deleteConfirmDesc": "„{{title}}“ löschen? Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "noJobsDescription": "Passe deine Suche oder Filter an",
+    "noJobsFound": "Keine Jobs gefunden",
     "noResults": {
-      "description": "Versuche, deine Filter anzupassen oder schau später wieder vorbei",
-      "title": "Keine Stellenangebote gefunden"
+      "title": "Keine Stellenangebote gefunden",
+      "remove": "„{{label}}“ entfernen"
     },
+    "performance": {
+      "info": "Performance-Informationen"
+    },
+    "postedBy": "Eingestellt von",
     "search": {
-      "placeholder": "Jobs suchen..."
+      "label": "Suche"
     },
-    "title": "Stellenangebote",
-    "viewDetails": "Details anzeigen"
+    "searchPlaceholder": "Angebote durchsuchen...",
+    "resultsTotal_one": "{{formattedCount}} Stellenangebot",
+    "resultsTotal_other": "{{formattedCount}} Stellenangebote",
+    "viewList": "Liste",
+    "viewMap": "Karte",
+    "application": {
+      "sent": "Deine Bewerbung wurde gesendet."
+    },
+    "perks": {
+      "accommodation": "Mit Unterkunft",
+      "meals": "Mit Verpflegung",
+      "no_experience": "Ohne Erfahrung",
+      "seasonal": "Saisonarbeit",
+      "working_holiday": "Working Holiday",
+      "visa_sponsorship": "Visa-Sponsoring",
+      "ski": "Ski & Winter",
+      "summer": "Sommer",
+      "immediate_start": "Ab sofort"
+    },
+    "pay": {
+      "fromYearly": "Berechnet aus {{amount}} pro Jahr (40 Stunden pro Woche)",
+      "period": {
+        "hour": "Stunde",
+        "day": "Tag",
+        "week": "Woche",
+        "month": "Monat",
+        "year": "Jahr"
+      }
+    },
+    "card": {
+      "via": "über {{source}}",
+      "remoteOk": "Remote-Jobs von Remote OK"
+    },
+    "browse": {
+      "title": "Jobs für Reisende",
+      "keyword": "Jobs suchen",
+      "keywordPlaceholder": "Job, Firma oder Ort",
+      "country": "Land",
+      "anyCountry": "Alle Länder",
+      "city": "Stadt oder Region",
+      "cityPlaceholder": "z. B. Queenstown",
+      "category": "Kategorie",
+      "anyCategory": "Alle Kategorien",
+      "perks": "Was der Job bietet",
+      "moreFilters": "Mehr Filter",
+      "durationHint": "Nur Anzeigen mit Angabe zur Dauer werden angezeigt.",
+      "newest": "neueste zuerst",
+      "loadError": "Die Jobs konnten nicht geladen werden. Prüfe deine Verbindung.",
+      "showResultsUnknown": "Jobs anzeigen",
+      "showResults_one": "{{count}} Job anzeigen",
+      "showResults_other": "{{count}} Jobs anzeigen"
+    },
+    "alert": {
+      "title": "Solche Jobs per E-Mail erhalten",
+      "summary": "Wöchentliche E-Mail: neue Jobs — {{what}}",
+      "summaryAll": "Wöchentliche E-Mail: alle neuen Jobs",
+      "noDuration": "Der Filter für die Vertragsdauer gilt nicht für die E-Mail.",
+      "email": "Deine E-Mail",
+      "submit": "Per E-Mail erhalten",
+      "consent": "Mit der Anmeldung stimmst du zu, diese wöchentliche E-Mail zu erhalten. Du kannst dich jederzeit abmelden.",
+      "privacy": "Datenschutzerklärung",
+      "success": "Du bist angemeldet. Wir schicken dir einmal pro Woche eine E-Mail.",
+      "successUnfiltered": "Du bist angemeldet. Filtern ist noch nicht möglich, daher enthält die wöchentliche E-Mail alle neuen Jobs.",
+      "already": "Diese Adresse ist bereits angemeldet.",
+      "updated": "Diese Adresse bekommt die wöchentliche E-Mail bereits. Um die Filter zu ändern, melde dich über den Link in der E-Mail ab und hier neu an.",
+      "invalid": "Gib eine gültige E-Mail-Adresse ein.",
+      "error": "Das hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "detail": {
+      "apply": "Bewerben",
+      "safety": "Zahle nie dafür, einen Job zu bekommen, und schick weder Geld noch Ausweiskopien, bevor du weißt, wer der Arbeitgeber ist.",
+      "report": "Job melden",
+      "reportSubject": "Job-Meldung",
+      "guide": "Working-Holiday-Ratgeber: {{country}}",
+      "more": "Ähnliche Jobs"
+    },
+    "saved": {
+      "title": "Gespeicherte Jobs",
+      "guestNote": "Diese Jobs sind nur in diesem Browser gespeichert. Melde dich an, um sie zu behalten und auf deinen anderen Geräten zu sehen.",
+      "signIn": "Anmelden und behalten",
+      "gone": "Nicht mehr verfügbar: {{count}}",
+      "loadError": "Deine gespeicherten Jobs konnten nicht geladen werden. Bitte versuche es erneut.",
+      "empty": "Noch keine gespeicherten Jobs. Tippe bei einem Job auf das Herz, um ihn hier zu behalten.",
+      "listings": "Gespeicherte Marktplatz-Anzeigen"
+    },
+    "recent": {
+      "title": "Zuletzt angesehen"
+    }
+  },
+  "languages": {
+    "dialogDescription": "Wähle die Sprache der Oberfläche.",
+    "machineTranslated": "Maschinell übersetzt"
   },
   "listings": {
-    "askingPrice": "Angebotspreis",
+    "card": {
+      "delete": "Löschen",
+      "edit": "Bearbeiten",
+      "featured": "Hervorgehoben",
+      "inInventory": "Im Bestand",
+      "noImage": "Kein Bild",
+      "pendingTransfer": "Übergabe offen",
+      "sold": "Verkauft",
+      "view": "Ansehen"
+    },
     "create": "Angebot erstellen",
+    "createNew": "Anzeige erstellen",
+    "delete": {
+      "description": "Möchtest du diese Anzeige wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "error": "Anzeige konnte nicht gelöscht werden",
+      "success": "Anzeige erfolgreich gelöscht",
+      "title": "Anzeige löschen?"
+    },
+    "deleteConfirm": "Anzeige löschen",
+    "deleteConfirmDesc": "Möchtest du diese Anzeige wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
     "description": "Fahrzeuge, Ausrüstung und Equipment kaufen und verkaufen",
+    "edit": {
+      "notOwner": "Du hast keine Berechtigung, diese Anzeige zu bearbeiten."
+    },
+    "endOfList": "Du hast alle verfügbaren Anzeigen gesehen",
+    "detail": {
+      "backToListings": "Zurück zu den Anzeigen",
+      "contactSeller": "Verkäufer kontaktieren",
+      "description": "Beschreibung",
+      "equipment": "Ausstattung",
+      "inspectionNotes": "Hinweise zur Prüfung",
+      "inspectionValid": "Prüfung gültig",
+      "listedOn": "Eingestellt am",
+      "loading": "Laden...",
+      "location": "Standort",
+      "locationsAvailable": "{{count}} Standorte verfügbar",
+      "make": "Marke",
+      "makeOffer": "Angebot machen",
+      "mileage": "Kilometerstand",
+      "model": "Modell",
+      "notAvailable": "Diese Anzeige ist derzeit nicht verfügbar.",
+      "notFound": "Anzeige nicht gefunden",
+      "price": "Preis",
+      "seller": "Verkäufer",
+      "vehicleDetails": "Fahrzeugdetails",
+      "vin": "FIN",
+      "year": "Baujahr",
+      "yourOffer": "Dein Angebot",
+      "offeredOn": "Angeboten am",
+      "updateOffer": "Angebot ändern",
+      "offerRejected": "Dein Angebot wurde abgelehnt",
+      "rejectedOffer": "Geboten",
+      "makeNewOffer": "Neues Angebot machen",
+      "signInToOffer": "Anmelden, um ein Angebot zu machen"
+    },
     "makeOffer": "Angebot machen",
+    "makeOfferDescription": "Sende dem Verkäufer dein Angebot. Er wird benachrichtigt und kann es annehmen oder ablehnen.",
+    "askingPrice": "Angebotspreis",
+    "transfer": {
+      "buyer": "Käufer",
+      "buyerReceived": "Käufer hat den Erhalt bestätigt",
+      "cancel": "Übergabe abbrechen",
+      "cancelPrompt": "Diese Übergabe abbrechen? Die Anzeige steht dann wieder zum Verkauf.",
+      "completedDesc": "Diese Übergabe ist abgeschlossen",
+      "completedTitle": "Übergabe abgeschlossen",
+      "confirmationStatus": "Bestätigungsstatus",
+      "confirmDelivery": "Übergabe bestätigen",
+      "confirmDeliveryPrompt": "Bestätigen, dass du den Artikel übergeben hast? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "confirmReceipt": "Erhalt bestätigen",
+      "confirmReceiptPrompt": "Bestätigen, dass du den Artikel erhalten hast? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "finalPrice": "Endpreis",
+      "ownershipTransferred": "Das Eigentum wurde auf den Käufer übertragen.",
+      "pendingDesc": "Beide Seiten müssen bestätigen, um die Übergabe abzuschließen",
+      "seller": "Verkäufer",
+      "sellerConfirmed": "Verkäufer hat die Übergabe bestätigt",
+      "status": {
+        "cancelled": "Abgebrochen",
+        "pending": "Bestätigung ausstehend",
+        "processing": "In Bearbeitung",
+        "completed": "Abgeschlossen"
+      },
+      "youAreNowOwner": "Der Artikel gehört jetzt dir.",
+      "youConfirmed": "Du hast die Übergabe bestätigt",
+      "youReceived": "Du hast den Erhalt bestätigt",
+      "title": "Eigentumsübertragung"
+    },
+    "yourOffer": "Dein Angebot",
+    "difference": "Differenz",
+    "message": "Nachricht",
+    "offerSuccess": "Angebot erfolgreich gesendet!",
+    "offerSuccessDescription": "Der Verkäufer wird über dein Angebot benachrichtigt.",
+    "offerError": "Angebot konnte nicht erstellt werden",
+    "submitOffer": "Angebot senden",
+    "messagePlaceholder": "Nachricht an den Verkäufer (optional)",
+    "filters": {
+      "category": "Kategorie",
+      "condition": "Zustand",
+      "currency": "Währung",
+      "location": "Standort",
+      "maxPrice": "Höchstpreis",
+      "minPrice": "Mindestpreis"
+    },
+    "form": {
+      "addLocation": "Standort hinzufügen",
+      "basicInfo": "Grundinformationen",
+      "category": "Kategorie",
+      "condition": "Zustand",
+      "currency": "Währung",
+      "description": "Beschreibung",
+      "descriptionPlaceholder": "Beschreibe deinen Artikel genau...",
+      "equipment": "Ausstattung",
+      "equipmentPlaceholder": "z. B. GPS, Dachträger usw. (Enter zum Hinzufügen)",
+      "featureAsTop": "Als Top-Anzeige hervorheben (Premium-Platzierung)",
+      "inspectionNotes": "Hinweise zur Prüfung",
+      "inspectionValidUntil": "Prüfung gültig bis",
+      "listForSale": "Diesen Artikel auf dem Marktplatz zum Verkauf anbieten",
+      "locationN": "Standort {{n}}",
+      "locations": "Standorte",
+      "make": "Marke",
+      "makePlaceholder": "z. B. Toyota",
+      "mapPreview": "Kartenvorschau",
+      "mileage": "Kilometerstand (km)",
+      "model": "Modell",
+      "modelPlaceholder": "z. B. Camry",
+      "photos": "Fotos",
+      "photosHint": "Du kannst bis zu 10 Fotos hochladen. Die Dateien werden beim Absenden des Formulars hochgeladen.",
+      "price": "Preis",
+      "primaryLocation": "Hauptstandort",
+      "saleSettings": "Verkaufseinstellungen",
+      "searchLocation": "Land oder Stadt suchen...",
+      "title": "Titel",
+      "titlePlaceholder": "z. B. Toyota Camry 2015",
+      "uploadError": "Fotos konnten nicht hochgeladen werden. Bitte versuche es erneut.",
+      "vehicleDetails": "Fahrzeugdetails",
+      "vin": "FIN",
+      "year": "Baujahr",
+      "invalidYear": "Gib ein Jahr zwischen {{min}} und {{max}} ein.",
+      "priceRequired": "Gib einen Preis über 0 ein, um den Artikel zum Verkauf anzubieten.",
+      "saveError": "Anzeige konnte nicht gespeichert werden."
+    },
+    "my": {
+      "badge": "Dein Marktplatz",
+      "description": "Verwalte deine Artikel und Fahrzeuge auf dem Marktplatz",
+      "empty": "Du hast noch keine Anzeigen. Erstelle deine erste!",
+      "emptyTitle": "Keine Anzeigen",
+      "title": "Meine Anzeigen"
+    },
     "noResults": {
       "description": "Versuche, deine Filter oder Suchbegriffe anzupassen",
       "title": "Keine Angebote gefunden"
     },
+    "offers": {
+      "accept": "Angebot annehmen",
+      "askingPrice": "Angebotspreis",
+      "buyerOffer": "Angebot des Käufers",
+      "confirmAccept": "Angebot annehmen",
+      "confirmAcceptDesc": "Dieses Angebot annehmen? Damit beginnt die Übergabe.",
+      "confirmReject": "Angebot ablehnen",
+      "confirmRejectDesc": "Dieses Angebot ablehnen? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "empty": "Noch keine Angebote",
+      "error": "Ein Fehler ist aufgetreten",
+      "message": "Nachricht",
+      "offeredPrice": "Gebotener Preis",
+      "reject": "Ablehnen",
+      "title": "Angebote von Käufern",
+      "myEmpty": "Du hast noch keine Angebote gemacht",
+      "unknownListing": "Unbekannte Anzeige",
+      "sellerLabel": "Verkäufer",
+      "offeredOn": "Angeboten am",
+      "yourMessage": "Deine Nachricht",
+      "viewListing": "Anzeige ansehen",
+      "yourOffer": "Dein Angebot",
+      "status": {
+        "cancelled": "Abgebrochen",
+        "expired": "Abgelaufen",
+        "pending": "Ausstehend",
+        "accepted": "Angenommen",
+        "rejected": "Abgelehnt",
+        "withdrawn": "Zurückgezogen"
+      }
+    },
+    "tabs": {
+      "myListings": "Meine Anzeigen",
+      "myOffers": "Meine Angebote"
+    },
+    "results": "{{count}} Anzeigen angezeigt",
     "search": {
       "placeholder": "Angebote suchen..."
     },
-    "submitOffer": "Angebot senden",
+    "stats": {
+      "forSale": "Zu verkaufen",
+      "inInventory": "Im Bestand",
+      "sold": "Verkauft",
+      "total": "Gesamt"
+    },
     "title": "Marktplatz",
-    "yourOffer": "Dein Angebot",
     "categories": {
       "campingGear": "Campingausrüstung",
       "electronics": "Elektronik",
@@ -303,9 +1253,53 @@
       "sports": "Sport",
       "books": "Bücher",
       "other": "Sonstiges"
+    },
+    "offerUpdated": "Angebot aktualisiert"
+  },
+  "location": {
+    "backToCountries": "← Zurück zu den Ländern",
+    "cities": "Städte",
+    "countries": "Länder",
+    "noLocationFound": "Kein Ort gefunden.",
+    "otherCountries": "Weitere Länder",
+    "searchPlaceholder": "Land oder Stadt suchen...",
+    "selectCity": "Wähle unten eine Stadt aus der Liste",
+    "selectCountryFirst": "Zuerst Land, dann Stadt wählen",
+    "selectCountryThenCity": "Wähle zuerst ein Land, dann eine Stadt",
+    "selectPlaceholder": "Ort wählen..."
+  },
+  "notifications": {
+    "offers": {
+      "title": "Neues bei deinen Angeboten",
+      "message": "Du hast {{count}} ungelesene(s) Angebot(e)"
+    }
+  },
+  "marketplace": {
+    "jobs": {
+      "description": "Finde Reisejobs und Möglichkeiten weltweit"
+    },
+    "map": {
+      "noListingsWithLocation": "Keine Anzeigen mit Standortdaten vorhanden",
+      "viewDetails": "Details ansehen"
+    },
+    "subtitle": "Alles, was du für deine Backpacking-Abenteuer brauchst",
+    "title": "Backpacker-Marktplatz",
+    "vehicles": {
+      "description": "Fahrzeuge für deine Reisen kaufen, verkaufen oder mieten"
+    },
+    "viewToggle": {
+      "combined": "Kombiniert",
+      "combinedView": "Kombinierte Ansicht",
+      "list": "Liste",
+      "listView": "Listenansicht",
+      "map": "Karte",
+      "mapView": "Kartenansicht"
     }
   },
   "messages": {
+    "ariaLabel": "Nachricht eingeben",
+    "badge": "Dein Posteingang",
+    "conversation": "Konversation",
     "conversations": "Konversationen",
     "filters": {
       "all": "Alle",
@@ -313,44 +1307,90 @@
       "jobs": "Jobs",
       "listings": "Angebote"
     },
+    "inputLabel": "Nachricht eingeben",
     "inputPlaceholder": "Nachricht schreiben...",
+    "loading": "Laden...",
     "noConversations": "Noch keine Konversationen.",
     "noMessages": "Noch keine Nachrichten.",
+    "noConversationsFiltered": "Keine Konversationen dieser Art.",
     "pickConversation": "Wähle eine Konversation, um zu chatten.",
+    "placeholder": "Nachricht eingeben...",
+    "restriction": {
+      "message": "Du musst angemeldet sein, um auf Nachrichten zuzugreifen",
+      "title": "Zugang eingeschränkt"
+    },
+    "scrollForMore": "Für ältere Nachrichten nach oben scrollen...",
     "send": "Senden",
-    "subtitle": "Bleib mit anderen Reisenden in Kontakt",
-    "title": "Nachrichten"
+    "seo": {
+      "description": "Verwalte deine Nachrichten und Unterhaltungen",
+      "title": "Nachrichten"
+    }
   },
   "nav": {
     "community": "Community",
+    "communityDesc": "Mit Reisenden vernetzen",
+    "faq": "FAQ",
     "jobs": "Stellenangebote",
-    "vehicles": "Fahrzeuge"
+    "jobsDesc": "Reisejobs weltweit finden",
+    "vehicles": "Fahrzeuge",
+    "vehiclesDesc": "Fahrzeuge kaufen und verkaufen",
+    "mobile": {
+      "jobs": "Jobs",
+      "saved": "Gemerkt",
+      "guides": "Ratgeber",
+      "more": "Mehr"
+    }
   },
   "navigation": {
-    "about": "Über uns",
     "community": "Community",
     "feedback": "Feedback",
-    "home": "Startseite",
     "jobs": "Stellenangebote",
     "language": "Sprache",
     "listings": "Marktplatz",
     "marketplace": "Marktplatz",
     "menu": "Menü",
     "messages": "Nachrichten",
-    "myProfile": "Mein Profil",
+    "myListings": "Meine Anzeigen",
+    "mySection": "Mein Bereich",
     "myTravelPlans": "Meine Reisepläne",
-    "notifications": "Benachrichtigungen",
     "profile": "Profil",
     "settings": "Einstellungen",
-    "travel": "Reisen",
     "travelPlans": "Reisepläne",
-    "travel_stories": "Geschichten",
-    "vehicles": "Fahrzeuge"
+    "vehicles": "Fahrzeuge",
+    "favorites": "Favoriten",
+    "jobsShort": "Jobs",
+    "guides": "Ratgeber",
+    "saved": "Gespeichert",
+    "more": "Mehr",
+    "guestNote": "Zum Suchen und Speichern von Jobs brauchst du kein Konto."
   },
   "offline": {
+    "draftMessages": "Nachrichten entwerfen (lokal gespeichert)",
+    "features": "Offline kannst du:",
     "message": "Bitte überprüfe deine Internetverbindung und versuche es erneut.",
     "retry": "Erneut versuchen",
-    "title": "Du bist offline"
+    "title": "Du bist offline",
+    "viewCached": "Zuvor geladene Seiten ansehen",
+    "viewProfile": "Dein Profil ansehen"
+  },
+  "performance": {
+    "metrics": {
+      "lastUpdate": "Letzte Aktualisierung",
+      "memory": "Speicher",
+      "renderTime": "Renderzeit",
+      "domNodes": "DOM-Knoten"
+    },
+    "monitor": {
+      "title": "Performance-Monitor"
+    },
+    "status": {
+      "critical": "Kritisch",
+      "warning": "Warnung",
+      "good": "Gut"
+    },
+    "suggestions": {
+      "title": "Optimierungsvorschläge"
+    }
   },
   "privacy": {
     "hero": {
@@ -359,17 +1399,94 @@
     }
   },
   "profile": {
+    "addInterest": "Interesse hinzufügen",
+    "addLanguage": "Sprache hinzufügen",
     "basicInfo": "Grundinformationen",
     "bio": "Über mich",
+    "bioPlaceholder": "Erzähl uns von dir und deinen Reiseträumen...",
+    "createProfile": "Profil erstellen",
+    "createProfilePrompt": "Erstelle ein Profil und starte deine Backpacking-Reise.",
+    "createSuccess": "Profil erfolgreich erstellt",
+    "dateOfBirth": "Geburtsdatum",
+    "displayName": "Anzeigename",
+    "displayNamePlaceholder": "So sehen dich andere",
     "editProfile": "Profil bearbeiten",
+    "experienceBeginner": "Anfänger",
+    "experienceExpert": "Experte",
+    "experienceIntermediate": "Fortgeschritten",
     "firstName": "Vorname",
+    "firstNamePlaceholder": "Vorname eingeben",
+    "imageTooLarge": "Das Bild ist zu groß (max. 5MB)",
+    "imageUploadFailed": "Bild konnte nicht hochgeladen werden",
+    "imageUploadSuccess": "Bild erfolgreich hochgeladen",
+    "interestPlaceholder": "z. B. Wandern, Fotografie",
     "interests": "Interessen",
+    "invalidImageType": "Bitte lade eine Bilddatei hoch",
+    "languagePlaceholder": "z. B. Englisch, Spanisch",
     "languages": "Sprachen",
     "lastName": "Nachname",
+    "lastNamePlaceholder": "Nachname eingeben",
     "location": "Standort",
+    "locationInfo": "Standort & Reisen",
+    "locationPlaceholder": "Aktuelle Stadt oder Land",
+    "makeProfilePublic": "Mein Profil für andere Backpacker sichtbar machen",
     "memberSince": "Mitglied seit",
+    "nationality": "Nationalität",
+    "nationalityPlaceholder": "Deine Nationalität",
+    "noInterests": "Noch keine Interessen hinzugefügt",
+    "noLanguages": "Noch keine Sprachen hinzugefügt",
+    "noProfile": "Noch kein Profil",
+    "privacy": "Datenschutz-Einstellungen",
+    "private": "Privat",
+    "profileDescription": "Vervollständige dein Profil und vernetze dich mit anderen Backpackern, um neue Möglichkeiten zu entdecken.",
+    "profileInfo": "Profilangaben",
+    "profileVisibility": "Profilsichtbarkeit",
+    "public": "Öffentlich",
+    "saveFailed": "Profil konnte nicht gespeichert werden",
+    "socialMedia": "Social Media",
+    "travelExperience": "Reiseerfahrung",
     "updateProfile": "Profil aktualisieren",
-    "updateSuccess": "Profil erfolgreich aktualisiert"
+    "updateSuccess": "Profil erfolgreich aktualisiert",
+    "uploadProfilePicture": "Klick auf das Symbol, um ein Profilbild hochzuladen"
+  },
+  "settings": {
+    "badge": "Einstellungen",
+    "cookies": {
+      "analytics": "Analyse-Cookies",
+      "analyticsDesc": "Helfen uns, die Seite zu verbessern",
+      "essential": "Essenzielle Cookies",
+      "essentialDesc": "Für die Funktion der Seite erforderlich",
+      "functional": "Funktionale Cookies",
+      "functionalDesc": "Speichern deine Einstellungen",
+      "marketing": "Marketing-Cookies",
+      "marketingDesc": "Personalisierte Werbung",
+      "title": "Cookies & Datenschutz"
+    },
+    "description": "Verwalte deine Einstellungen",
+    "notifications": {
+      "email": "E-Mail-Benachrichtigungen",
+      "emailDesc": "Updates per E-Mail erhalten",
+      "marketing": "Marketing-Mitteilungen",
+      "marketingDesc": "Werbe-E-Mails und Neuigkeiten erhalten",
+      "push": "Push-Benachrichtigungen",
+      "pushDesc": "Push-Benachrichtigungen im Browser erhalten",
+      "title": "Benachrichtigungen"
+    },
+    "privacy": {
+      "friends": "Nur Freunde",
+      "private": "Privat",
+      "profileVisibility": "Profilsichtbarkeit",
+      "public": "Öffentlich",
+      "showEmail": "E-Mail-Adresse anzeigen",
+      "showEmailDesc": "Andere dürfen deine E-Mail-Adresse sehen",
+      "showLocation": "Standort anzeigen",
+      "showLocationDesc": "Andere dürfen deinen Standort sehen",
+      "title": "Datenschutz"
+    },
+    "saveError": "Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut.",
+    "saveSuccess": "Einstellungen gespeichert!",
+    "title": "Einstellungen",
+    "loadError": "Einstellungen konnten nicht geladen werden. Standardwerte werden verwendet."
   },
   "terms": {
     "hero": {
@@ -378,9 +1495,99 @@
     }
   },
   "travel": {
+    "actions": {
+      "delete": "Plan löschen",
+      "edit": "Plan bearbeiten",
+      "view": "Details ansehen",
+      "create": "Plan erstellen"
+    },
+    "basics": {
+      "notes": "Notizen",
+      "notesPlaceholder": "Füge Notizen zu deinem Reiseplan hinzu",
+      "titlePlaceholder": "Titel des Plans eingeben",
+      "visibility": "Sichtbarkeit",
+      "title": "Titel"
+    },
+    "create": {
+      "add": "Hinzufügen",
+      "cancel": "Abbrechen",
+      "create": "Plan erstellen",
+      "creating": "Erstellen...",
+      "destinationPlaceholder": "Reiseziel hinzufügen...",
+      "destinations": "Reiseziele",
+      "duration": "Dauer",
+      "endDate": "Enddatum",
+      "errors": {
+        "failed": "Reiseplan konnte nicht erstellt werden. Bitte versuche es erneut.",
+        "invalidDates": "Das Startdatum muss vor dem Enddatum liegen"
+      },
+      "itinerary": "Reiseroute",
+      "notes": "Notizen & Details",
+      "notesLabel": "Weitere Notizen",
+      "notesPlaceholder": "Beschreibe deine Reise, besondere Anforderungen oder andere Details...",
+      "participantPlaceholder": "E-Mail der Person hinzufügen...",
+      "participants": "Teilnehmende",
+      "startDate": "Startdatum",
+      "titlePlaceholder": "z. B. Backpacking durch Europa 2024",
+      "tripTitle": "Titel der Reise",
+      "visibility": "Sichtbarkeit & Teilen",
+      "visibilityLabel": "Wer kann diesen Plan sehen?",
+      "basicInfo": "Grundinformationen",
+      "endBeforeStart": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+      "error": "Der Reiseplan konnte nicht erstellt werden. Bitte versuche es erneut."
+    },
     "createNew": "Plan erstellen",
+    "days": "Tage",
+    "delete": {
+      "error": "Reiseplan konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "confirm": "Möchtest du diesen Reiseplan wirklich löschen?"
+    },
     "description": "Plane deine Backpacking-Abenteuer und vernetze dich mit anderen Reisenden",
-    "title": "Reiseplanung"
+    "duration": "Dauer",
+    "endOfList": "Du hast alle Reisepläne gesehen",
+    "filters": {
+      "destinations": "Reiseziele",
+      "endDate": "Enddatum",
+      "startDate": "Startdatum",
+      "visibility": "Sichtbarkeit"
+    },
+    "itinerary": {
+      "location": "Ort",
+      "note": "Notiz (optional)",
+      "title": "Aktivität",
+      "titlePlaceholder": "Titel der Aktivität",
+      "date": "Datum"
+    },
+    "my": {
+      "badge": "Deine Reisen",
+      "description": "Verwalte deine Reisepläne und Routen",
+      "empty": "Du hast noch keine Reisepläne.",
+      "emptyTitle": "Keine Reisepläne",
+      "title": "Meine Reisepläne"
+    },
+    "noResults": {
+      "description": "Passe deine Filter an oder erstelle deinen ersten Reiseplan",
+      "title": "Keine Reisepläne gefunden"
+    },
+    "participants": "Teilnehmende",
+    "private": "Privat",
+    "public": "Öffentlich",
+    "results": "{{count}} Reisepläne angezeigt",
+    "search": {
+      "placeholder": "Reisepläne suchen..."
+    },
+    "shared": {
+      "title": "Mit mir geteilt",
+      "badge": "Geteilt"
+    },
+    "title": "Reiseplanung",
+    "visibility": {
+      "private": "Privat",
+      "privateDesc": "Nur du und eingeladene Personen können diesen Plan sehen",
+      "publicDesc": "Alle können diesen Plan finden und ansehen",
+      "public": "Öffentlich"
+    },
+    "publicPlans": "Öffentliche Reisepläne"
   },
   "travelLogs": {
     "backToMyLogs": "Zurück zu meinen Reisetagebüchern",
@@ -434,7 +1641,6 @@
     "myStories": "Meine Geschichten",
     "myTravelStories": "Meine Reisegeschichten",
     "noStories": "Noch keine öffentlichen Reisegeschichten. Sei der Erste!",
-    "saving": "Speichern...",
     "shareDescription": "Erzähle der Welt von deinen Abenteuern und Erfahrungen",
     "shareStory": "Geschichte teilen",
     "shareYourStory": "Teile deine Reisegeschichte",
@@ -449,26 +1655,42 @@
       "close": "Drawer schließen",
       "closeMenu": "Menü schließen"
     },
+    "error": {
+      "dismiss": "Fehlermeldung schließen"
+    },
+    "loadingSpinner": "Ladeanzeige",
     "modal": {
       "close": "Modal schließen"
+    },
+    "navigation": {
+      "breadcrumb": "Brotkrümelnavigation",
+      "home": "Startseite",
+      "main": "Hauptnavigation",
+      "mobile": "Mobile Navigation",
+      "skipToContent": "Zum Hauptinhalt springen"
+    },
+    "notifications": {
+      "ariaLabel": "Benachrichtigungen",
+      "list": "Liste der Benachrichtigungen",
+      "markAllAsRead": "Alle als gelesen markieren",
+      "title": "Benachrichtigungen"
+    },
+    "tagsInput": {
+      "removeTag": "Tag entfernen"
+    },
+    "share": {
+      "copied": "Link kopiert",
+      "share": "Teilen",
+      "failed": "Link aus der Adresszeile kopieren"
+    },
+    "sheet": {
+      "close": "Schließen"
     }
   },
-  "vehicles": {
-    "actions": {
-      "backToList": "Zurück zu Fahrzeugen",
-      "contact": "Besitzer kontaktieren"
-    },
-    "add": "Fahrzeug hinzufügen",
-    "market": {
-      "noResults": {
-        "title": "Keine Fahrzeuge gefunden"
-      },
-      "search": {
-        "placeholder": "Fahrzeuge suchen..."
-      },
-      "subtitle": "Entdecke das perfekte Fahrzeug für deine Reisen",
-      "title": "Fahrzeugmarkt"
-    }
+  "user": {
+    "myProfile": "Mein Profil",
+    "profile": "Nutzerprofil",
+    "settings": "Einstellungen"
   },
   "commandPalette": {
     "navigate": "Navigieren",
@@ -498,7 +1720,9 @@
     "placeholder": "Suchen oder springen zu…",
     "empty": "Keine Ergebnisse.",
     "results": "Ergebnisse",
-    "open": "Suchen"
+    "open": "Suchen",
+    "saved": "Gespeicherte Jobs",
+    "guides": "Working-Holiday-Ratgeber"
   },
   "invite": {
     "title": "Lade Freunde ein, vergrößere deine Crew",
@@ -521,9 +1745,9 @@
     "placeholder": "du@email.com",
     "action": "Abonnieren",
     "loading": "…",
-    "success": "Geschafft! Schau in dein Postfach. 🎉",
     "already": "Du bist bereits abonniert.",
-    "error": "Bitte gib eine gültige E-Mail ein und versuche es erneut."
+    "error": "Bitte gib eine gültige E-Mail ein und versuche es erneut.",
+    "subscribedWeekly": "Du bist angemeldet. Job-Benachrichtigungen kommen wöchentlich."
   },
   "install": {
     "title": "Backpacker Portal installieren",
@@ -531,5 +1755,32 @@
     "action": "Installieren",
     "dismiss": "Nicht jetzt",
     "close": "Schließen"
+  },
+  "favorites": {
+    "loadError": "Favoriten konnten nicht geladen werden",
+    "remove": "Aus Favoriten entfernen",
+    "add": "Zu Favoriten hinzufügen",
+    "title": "Favoriten",
+    "description": "Deine gespeicherten Anzeigen und Stellenangebote",
+    "badge": "Deine Favoriten",
+    "empty": "Noch keine Favoriten",
+    "emptyHint": "Tippe bei einer Anzeige oder einem Stellenangebot auf das Herz, um sie hier zu speichern.",
+    "listings": "Favorisierte Anzeigen",
+    "jobs": "Favorisierte Stellenangebote"
+  },
+  "search": {
+    "placeholder": "Jobs suchen…",
+    "searching": "Suche läuft...",
+    "noResults": "Keine Ergebnisse",
+    "types": {
+      "listing": "Anzeige",
+      "job": "Job",
+      "travelLog": "Reisetagebuch"
+    },
+    "clear": "Suche löschen",
+    "allJobs": "Alle Jobs zu „{{q}}“"
+  },
+  "reactions": {
+    "loginToReact": "Zum Reagieren anmelden"
   }
 }

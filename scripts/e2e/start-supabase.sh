@@ -16,6 +16,7 @@ DB=supabase_db_e2e
 mkdir -p "$STACK/supabase"
 sed -e 's/^project_id = .*/project_id = "e2e"/' \
   -e 's/^major_version = .*/major_version = 17/' \
+  -e '/^\[inbucket\]/,/^$/d' \
   "$REPO/supabase/config.toml" >"$STACK/supabase/config.toml"
 npx --yes "supabase@${SUPABASE_CLI_VERSION:-3.8.0}" start --workdir "$STACK" \
   --exclude studio,imgproxy,vector,logflare,edge-runtime,postgres-meta,supavisor,mailpit >&2

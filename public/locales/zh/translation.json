@@ -1,100 +1,1249 @@
 {
+  "about": {
+    "features": {
+      "community": {
+        "description": "结识其他旅行者，分享经历。",
+        "title": "旅行者社区"
+      },
+      "jobs": {
+        "description": "在国外找工作，边旅行边赚钱。",
+        "title": "世界各地的工作"
+      },
+      "safety": {
+        "title": "安全与信任",
+        "sourcesDescription": "工作信息汇集自公开招聘源和会员发布，未经逐一核实。"
+      },
+      "vehicles": {
+        "title": "旅行者的车辆",
+        "buySellDescription": "为你的冒险之旅买车或卖车。"
+      }
+    },
+    "hero": {
+      "description": "我们为旅行者牵线搭桥，带来改变人生、开拓视野的机会。",
+      "subtitle": "通向工作、车辆和全球旅行者社区的大门",
+      "title": "BackpackerPortal"
+    },
+    "mission": {
+      "description": "我们希望让每位旅行者无论身在何处，都能找到工作、交通工具和社区。我们相信，旅行应该让每个人都能参与、安全又充实。",
+      "title": "我们的使命"
+    },
+    "story": {
+      "description": "BackpackerPortal 源于让旅行更容易、更触手可及的愿望。我们自己也曾是旅行者，在找工作、解决交通和融入当地社区时都遇到过难题。",
+      "title": "我们的故事",
+      "vision": "如今，我们正在打造一个解决这些问题的平台，让每位旅行者都能实现冒险与探索的梦想。"
+    },
+    "values": {
+      "innovation": {
+        "description": "我们根据用户需求不断改进平台。",
+        "title": "创新"
+      },
+      "passion": {
+        "description": "我们理解人们对冒险和新体验的向往。",
+        "title": "热爱旅行"
+      },
+      "quality": {
+        "title": "服务质量",
+        "sourcesDescription": "信息来自公开招聘源和我们的会员。我们不会逐条核实，做决定前请仔细确认详情。"
+      },
+      "title": "我们的价值观",
+      "transparency": {
+        "description": "所有信息清晰易懂。",
+        "title": "透明"
+      }
+    }
+  },
+  "applications": {
+    "my": {
+      "badge": "你的申请"
+    },
+    "myApplications": {
+      "description": "在一处查看你的所有求职申请",
+      "empty": "你还没有申请任何工作。浏览招聘信息，开始申请吧！",
+      "error": "申请记录加载失败，请重试。",
+      "loginRequired": "登录后才能查看你的申请",
+      "title": "我的申请"
+    }
+  },
   "auth": {
     "alreadyHaveAccount": "已有账号？",
+    "backToLogin": "返回登录",
+    "callback": {
+      "completing": "正在完成登录...",
+      "error": "身份验证失败",
+      "redirecting": "{{seconds}} 秒后跳转到首页..."
+    },
+    "confirmPassword": "确认密码",
+    "confirmPasswordPlaceholder": "再次输入密码",
     "email": "邮箱",
+    "emailPlaceholder": "输入你的邮箱",
+    "errors": {
+      "createAccountFailed": "账号创建失败",
+      "googleSignInFailed": "Google 登录失败",
+      "signInFailed": "登录失败",
+      "invalidCredentials": "邮箱或密码错误。",
+      "emailNotConfirmed": "请先验证邮箱，再登录。",
+      "userAlreadyRegistered": "该邮箱已注册过账号。",
+      "rateLimit": "请求过于频繁，请稍后再试。",
+      "weakPassword": "密码强度太弱，请至少使用 8 个字符。"
+    },
     "forgotPassword": "忘记密码？",
+    "forgotPasswordDescription": "输入你的邮箱，我们会发送重置密码的链接。",
     "login": "登录",
+    "newPassword": "新密码",
     "noAccount": "还没有账号？",
+    "orContinueWith": "或使用以下方式继续",
     "password": "密码",
+    "passwordPlaceholder": "输入你的密码",
+    "passwordResetError": "密码重置邮件发送失败，请重试。",
+    "passwordResetSuccess": "密码已更新",
+    "passwordResetSuccessDescription": "你的密码已更新，正在跳转...",
+    "passwordsDoNotMatch": "两次输入的密码不一致",
+    "refreshStatus": "刷新状态",
     "register": "注册",
+    "registrationInfo": "免费注册，只需几分钟",
+    "remainingAttempts": "剩余尝试次数：{{count}}",
+    "required": "需要登录",
+    "resendVerificationEmail": "重新发送邮件",
+    "sendResetEmail": "发送重置邮件",
+    "setNewPassword": "设置新密码",
+    "setNewPasswordDescription": "请在下方输入新密码。",
     "signIn": "登录",
+    "signInDescription": "登录账号，使用专属功能",
     "signInWithGoogle": "使用 Google 登录",
     "signOut": "退出",
-    "signUp": "注册"
+    "signUp": "注册",
+    "signUpDescription": "创建账号，开启你的背包旅程",
+    "tooManyAttempts": "登录尝试次数过多，请稍后再试。",
+    "tryAgainIn": "请在 {{time}} 后重试",
+    "updatePassword": "更新密码",
+    "verificationEmailError": "验证邮件发送失败，请重试。",
+    "verificationEmailSent": "验证邮件已发送！",
+    "verifyEmailDescription": "请查收邮件并点击验证链接，完成账号设置。",
+    "verifyingResetLink": "正在验证重置链接...",
+    "verifyEmailTitle": "验证你的邮箱",
+    "signInToContinue": "登录后继续",
+    "passwordMinLength": "密码至少需要 8 个字符",
+    "checkYourEmail": "请查收邮件",
+    "passwordResetNeutral": "如果该邮箱已注册账号，我们已向其发送重置链接。",
+    "close": "关闭",
+    "resetLinkInvalidTitle": "链接已过期或无效",
+    "resetLinkInvalidDescription": "此密码重置链接已失效，请重新申请。",
+    "requestNewLink": "申请新链接",
+    "resetPasswordTitle": "重置密码",
+    "togglePasswordVisibility": "显示密码"
   },
   "brand": {
     "name": "Backpacker Portal"
   },
   "common": {
+    "accepting": "接受中...",
     "add": "添加",
+    "adding": "添加中...",
+    "all": "全部",
+    "apply": "应用",
+    "authRequired": "需要登录",
     "back": "返回",
     "backOnline": "已恢复在线",
+    "browse": "浏览",
     "cancel": "取消",
+    "cancelling": "取消中...",
+    "clearFilters": "清除筛选",
+    "confirm": "确认",
+    "confirming": "确认中...",
+    "create": "创建",
     "delete": "删除",
     "edit": "编辑",
     "error": "错误",
     "filters": {
       "clearAll": "清除全部",
+      "removeFilter": "移除{{label}}筛选条件",
       "title": "筛选"
     },
-    "language": "语言",
+    "hide": "隐藏",
     "loading": "加载中...",
+    "loginRequired": "请登录查看你的发布",
+    "noItemsFound": "未找到任何内容",
+    "noListingsFound": "未找到任何信息",
+    "noResults": "未找到任何内容",
+    "notifications": {
+      "loadError": "通知加载失败。",
+      "markAsReadError": "无法将通知标记为已读。",
+      "noNotifications": "暂无通知",
+      "title": "通知"
+    },
     "offline": "无网络连接",
+    "ok": "确定",
+    "optional": "选填",
+    "otherParty": "对方",
+    "rejecting": "拒绝中...",
+    "results": "共显示 {{count}} 项",
+    "sending": "发送中...",
+    "submitting": "提交中...",
     "remove": "移除",
     "retry": "重试",
     "save": "保存",
     "saveChanges": "保存更改",
     "saving": "保存中...",
     "search": {
-      "placeholder": "搜索..."
+      "placeholder": "搜索...",
+      "label": "搜索"
     },
-    "success": "成功"
+    "success": "成功",
+    "you": "你",
+    "tryAgain": "请重试"
   },
   "community": {
     "description": "与背包客同行者交流",
-    "title": "社区"
+    "endOfList": "社区里的旅行者你都看完了",
+    "filters": {
+      "languages": "语言",
+      "location": "所在地"
+    },
+    "noResults": {
+      "description": "试试调整筛选条件或搜索词",
+      "title": "未找到旅行者"
+    },
+    "restriction": {
+      "message": "登录后才能访问社区",
+      "title": "访问受限"
+    },
+    "results": "共显示 {{count}} 位旅行者",
+    "search": {
+      "placeholder": "搜索旅行者..."
+    },
+    "seo": {
+      "description": "结识来自世界各地的背包客和旅行者"
+    },
+    "title": "社区",
+    "error": {
+      "loadFailed": "社区加载失败，请重试。"
+    }
+  },
+  "contact": {
+    "departments": {
+      "business": {
+        "description": "合作伙伴计划与业务合作",
+        "title": "商务合作"
+      },
+      "feedback": {
+        "description": "你的意见和改进建议",
+        "title": "反馈与建议"
+      },
+      "support": {
+        "description": "平台使用帮助",
+        "title": "用户支持"
+      },
+      "title": "部门"
+    },
+    "form": {
+      "email": "邮箱",
+      "emailPlaceholder": "your@email.com",
+      "message": "留言内容",
+      "messagePlaceholder": "写下你想说的话...",
+      "name": "姓名",
+      "namePlaceholder": "你的姓名",
+      "send": "发送留言",
+      "subject": "主题",
+      "subjectPlaceholder": "你想聊些什么？",
+      "successMessage": "感谢你的来信！我们会在 24-48 小时内回复。",
+      "title": "给我们写信"
+    },
+    "hero": {
+      "badge": "联系我们",
+      "subtitle": "有疑问？我们很乐意帮忙！",
+      "title": "与我们取得联系"
+    },
+    "info": {
+      "address": {
+        "description": "总部",
+        "title": "地址"
+      },
+      "email": {
+        "description": "随时给我们写信",
+        "title": "邮箱"
+      },
+      "hours": {
+        "description": "CET/CEST",
+        "title": "营业时间"
+      },
+      "phone": {
+        "description": "周一至周五 9:00-17:00",
+        "title": "电话"
+      },
+      "title": "联系方式"
+    }
+  },
+  "cookies": {
+    "contact": {
+      "button": "联系客服",
+      "description": "如果你对我们的 Cookie 有任何疑问，或想更改设置，欢迎随时联系我们。",
+      "title": "对 Cookie 有疑问？"
+    },
+    "hero": {
+      "badge": "Cookie",
+      "lastUpdated": "最后更新",
+      "subtitle": "BackpackerPortal 如何使用 Cookie",
+      "title": "Cookie 使用说明"
+    },
+    "introduction": {
+      "description": "Cookie 是你访问网站时存储在浏览器中的小型文本文件，帮助我们提供更好的使用体验并改进服务。",
+      "importance": "Cookie 对 BackpackerPortal 的正常运行十分重要，也帮助我们按你的需求个性化内容。",
+      "title": "什么是 Cookie？"
+    },
+    "management": {
+      "browser": {
+        "description": "在浏览器设置中关闭 Cookie",
+        "title": "浏览器设置"
+      },
+      "button": "管理 Cookie",
+      "description": "我们使用的 Cookie 完全由你掌控，可随时管理或关闭。",
+      "platform": {
+        "description": "直接在 BackpackerPortal 上管理 Cookie",
+        "title": "平台设置"
+      },
+      "title": "Cookie 管理"
+    },
+    "thirdParty": {
+      "description": "本网站的部分 Cookie 由第三方设置，例如 Google Analytics、Facebook Pixel 等服务。",
+      "important": "重要提示",
+      "title": "第三方 Cookie",
+      "warning": "这些服务有各自的隐私政策和 Cookie 政策，建议你阅读。"
+    },
+    "types": {
+      "analytics": {
+        "description": "帮助我们了解访客如何使用网站，以便改进。",
+        "duration": "2 年",
+        "examples": {
+          "behavior": "用户行为",
+          "pages": "访问最多的页面",
+          "visits": "访问次数"
+        },
+        "title": "分析类 Cookie"
+      },
+      "duration": "保留期限",
+      "essential": {
+        "description": "这些 Cookie 是网站基本功能所必需的，无法关闭。",
+        "duration": "浏览器关闭前",
+        "examples": {
+          "preferences": "基本偏好设置",
+          "security": "安全类 Cookie",
+          "session": "用于登录的会话 Cookie"
+        },
+        "required": "必需",
+        "title": "必要 Cookie"
+      },
+      "examples": "示例：",
+      "marketing": {
+        "description": "用于个性化广告并衡量广告效果。",
+        "duration": "1 年",
+        "examples": {
+          "ads": "个性化广告",
+          "social": "社交网络",
+          "tracking": "转化跟踪"
+        },
+        "title": "营销类 Cookie"
+      },
+      "required": "必需",
+      "title": "我们使用的 Cookie 类型"
+    }
   },
   "error": {
+    "404Message": "这条小路似乎并不存在。别担心，精彩的冒险总免不了绕点弯路！我们带你回到正轨。",
+    "404Title": "哎呀！你走偏了",
+    "boundary": {
+      "detailsTitle": "错误详情（开发环境）",
+      "errorLabel": "错误",
+      "message": "抱歉，发生了意外情况。请尝试刷新页面。",
+      "refreshButton": "刷新页面",
+      "stackLabel": "组件堆栈",
+      "title": "哎呀！出错了",
+      "tryAgainButton": "重试"
+    },
+    "contactSupport": "联系客服",
     "goBack": "返回",
     "goHome": "回到首页",
-    "pageNotFound": "页面未找到"
+    "needHelp": "需要帮助？",
+    "pageNotFound": "页面未找到",
+    "popularPages": "继续你的旅程",
+    "somethingWentWrong": "出错了"
+  },
+  "faq": {
+    "categories": {
+      "future": "未来规划",
+      "general": "常规",
+      "technical": "技术"
+    },
+    "features": {
+      "advancedSearch": "高级搜索",
+      "advancedSearchDesc": "全文搜索，可按地点、价格、可用时间等条件筛选。",
+      "aiRecommendations": "AI 推荐",
+      "aiRecommendationsDesc": "根据用户偏好和行为，智能推荐工作、车辆和旅行者。",
+      "darkMode": "深色模式",
+      "darkModeDesc": "深色模式让夜间阅读更舒适，并为移动设备省电。",
+      "estimatedVersion": "版本",
+      "mobileApps": "移动应用",
+      "mobileAppsDesc": "iOS 和 Android 原生应用，支持推送通知，体验更好。",
+      "multiLanguage": "多语言支持",
+      "multiLanguageDesc": "支持西班牙语、德语、法语及其他欧洲语言。",
+      "offlineSupport": "离线支持",
+      "offlineSupportDesc": "通过 Service Worker 离线使用基本功能，恢复连接后同步数据。",
+      "pwaFeatures": "PWA 功能",
+      "pwaFeaturesDesc": "渐进式 Web 应用，支持添加到主屏幕、离线模式和推送通知。",
+      "vehicleRental": "车辆租赁",
+      "vehicleRentalDesc": "在现有市场基础上增加短期和长期车辆租赁，配备保险和评分系统。"
+    },
+    "future": {
+      "languages": "你们支持哪些语言？",
+      "languagesAnswer": "本网站提供16种语言。英语和捷克语由我们撰写，其他语言为机器翻译，如有不妥之处请告诉我们。",
+      "mobileApp": "会推出手机应用吗？",
+      "mobileAppAnswer": "会！我们正计划推出 iOS 和 Android 原生应用，支持推送通知和离线模式，移动端体验更好。",
+      "whatsNext": "你们计划推出哪些功能？",
+      "whatsNextAnswer": "我们计划推出车辆租赁、离线支持、深色模式、PWA 功能、高级搜索、AI 推荐等。欢迎关注我们的开发路线图！"
+    },
+    "futureFeatures": {
+      "subtitle": "我们为 Backpacker Portal 未来版本筹备的内容",
+      "title": "计划中的功能"
+    },
+    "general": {
+      "howToUse": "如何使用本平台？",
+      "howToUseAnswer": "注册并创建个人资料，即可浏览招聘信息和车辆，或加入社区。所有功能都直观易用。",
+      "safety": "平台安全吗？",
+      "whatIs": "什么是 Backpacker Portal？",
+      "whatIsAnswer": "Backpacker Portal 是一个旅行者平台，连接找工作、买卖车辆和建立社区的人们。目标是为背包客打造安全实用的环境。",
+      "securityAnswer": "登录由 Supabase Auth 处理，数据通过加密连接传输，Cookie 授权由你掌控。"
+    },
+    "changelog": {
+      "breaking": "重大变更",
+      "bugfix": "问题修复",
+      "feature": "新功能",
+      "improvement": "改进"
+    },
+    "page": {
+      "subtitle": "常见问题解答以及 Backpacker Portal 计划功能概览",
+      "heading": "常见问题"
+    },
+    "priority": {
+      "high": "高",
+      "low": "低",
+      "medium": "中"
+    },
+    "status": {
+      "completed": "已完成",
+      "in-progress": "进行中",
+      "planned": "计划中"
+    },
+    "technical": {
+      "performance": "性能是如何优化的？",
+      "performanceAnswer": "我们采用懒加载、代码分割、虚拟滚动、图片优化、缓存等现代技术，力求最快速度。",
+      "techStack": "你们使用哪些技术？",
+      "stackAnswer": "React 19、TypeScript、TanStack Router、Supabase、Tailwind CSS 和 Vite。"
+    },
+    "viewChangelog": "查看更新日志"
+  },
+  "feedback": {
+    "anonymous": "匿名",
+    "authRequired": "登录后即可提交反馈",
+    "categories": {
+      "accessibility": "无障碍",
+      "documentation": "文档",
+      "functionality": "功能",
+      "internationalization": "国际化",
+      "mobile": "移动端",
+      "other": "其他",
+      "performance": "性能",
+      "security": "安全"
+    },
+    "category": "分类",
+    "communityDescription": "一起塑造 BackpackerPortal 的未来",
+    "communityFeedback": "社区反馈",
+    "description": "描述",
+    "descriptionPlaceholder": "请详细描述你的反馈；如果是报告问题，请附上复现步骤",
+    "details": "反馈详情",
+    "loadError": "反馈加载失败",
+    "noFeedback": "未找到反馈",
+    "noFeedbackDescription": "试试调整搜索或筛选条件",
+    "pageDescription": "分享想法、报告问题或提出疑问，帮助我们改进 BackpackerPortal。你的反馈决定我们的开发重点。",
+    "pageTitle": "社区反馈",
+    "priorities": {
+      "critical": "紧急",
+      "high": "高",
+      "low": "低",
+      "medium": "中"
+    },
+    "priority": "优先级",
+    "restriction": {
+      "title": "仅注册用户可反馈",
+      "message": "提交反馈和参与社区互动需要先登录或注册。"
+    },
+    "searchError": "搜索失败",
+    "searchPlaceholder": "搜索反馈...",
+    "status": {
+      "submitted": "已提交",
+      "under_review": "审核中",
+      "in_progress": "进行中",
+      "completed": "已完成",
+      "rejected": "已拒绝",
+      "planned": "计划中",
+      "testing": "测试中",
+      "duplicate": "重复"
+    },
+    "submit": "提交反馈",
+    "submitDescription": "分享想法、报告问题或提出疑问，帮助我们改进 BackpackerPortal。",
+    "submitError": "反馈提交失败",
+    "submitNew": "提交反馈",
+    "submittedBy": "提交者",
+    "submitting": "提交中...",
+    "submitTitle": "提交反馈",
+    "successMessage": "感谢你帮助改进 BackpackerPortal！",
+    "successTitle": "反馈已提交！",
+    "tags": "标签",
+    "tagsHelp": "添加相关标签，便于更好地归类你的反馈",
+    "tagsPlaceholder": "添加标签...",
+    "title": "标题",
+    "titlePlaceholder": "简要描述你的反馈",
+    "type": "反馈类型",
+    "types": {
+      "bug": "问题报告",
+      "feature": "功能建议",
+      "improvement": "改进建议",
+      "other": "其他",
+      "question": "提问"
+    },
+    "voteAuthRequired": "登录后即可投票",
+    "voteError": "投票失败",
+    "voteSuccess": "投票已记录！",
+    "voteSuccessMessage": "感谢你的投票！",
+    "upvote": "赞成",
+    "downvote": "反对",
+    "statusLabel": "状态"
+  },
+  "fileUpload": {
+    "authRequiredMessage": "请登录后上传文件",
+    "clearAll": "全部清除",
+    "dropZoneSubtitle": "支持",
+    "dropZoneTitle": "将文件拖到此处，或点击选择",
+    "fileCategory": {
+      "other": "其他"
+    },
+    "invalidFiles": "个无效文件",
+    "malwareScanEnabled": "已启用恶意软件扫描",
+    "maxFiles": "最多文件数",
+    "maxSize": "大小上限",
+    "noValidFiles": "没有有效文件",
+    "noValidFilesMessage": "请选择有效的文件上传",
+    "selectedFiles": "已选文件",
+    "unknownError": "未知错误",
+    "upload": "上传",
+    "uploaded": "已上传",
+    "uploadFailed": "上传失败",
+    "uploading": "上传中...",
+    "uploadSuccess": "上传成功",
+    "uploadSuccessMessage": "已成功上传 {{count}} 个文件",
+    "validFiles": "个有效文件",
+    "authRequired": "需要登录"
   },
   "footer": {
+    "about": {
+      "aboutUs": "关于我们",
+      "contact": "联系我们",
+      "help": "帮助",
+      "title": "关于我们"
+    },
+    "company": {
+      "description": "为旅行者提供季节性工作和打工度假工作。",
+      "title": "BackpackerPortal"
+    },
     "copyright": "版权所有。",
-    "forTravelers": "为旅行者而生"
+    "forTravelers": "为旅行者而生",
+    "legal": {
+      "cookies": "Cookie",
+      "privacy": "隐私政策",
+      "terms": "服务条款",
+      "title": "法律信息"
+    },
+    "madeWith": "用心打造",
+    "quickLinks": {
+      "title": "快速链接"
+    },
+    "social": {
+      "instagram": "BackpackerPortal 的 Instagram",
+      "facebook": "BackpackerPortal 的 Facebook",
+      "linkedin": "BackpackerPortal 的 LinkedIn"
+    },
+    "operator": "运营方：{{name}}，公司注册号 {{id}}，{{address}}。",
+    "popular": "热门工作搜索",
+    "jobsWith": "工作：{{what}}"
   },
   "gdpr": {
+    "dataRequest": {
+      "correction": "更正我的数据",
+      "description": "描述",
+      "descriptionPlaceholder": "请描述你的请求...",
+      "portability": "数据可携带",
+      "selectType": "选择请求类型",
+      "submit": "提交请求",
+      "type": "请求类型",
+      "withdrawal": "撤回同意",
+      "title": "数据请求"
+    },
+    "privacySettings": {
+      "analyticsDescription": "帮助我们了解你如何使用本网站",
+      "communications": "通讯",
+      "communicationsDescription": "接收动态和通知",
+      "cookiePreferences": "Cookie 偏好设置",
+      "dataActions": "数据操作",
+      "deleteData": "删除我的数据",
+      "exportData": "导出我的数据",
+      "marketing": "营销类 Cookie",
+      "marketingDescription": "用于投放个性化广告",
+      "requestData": "申请更改数据",
+      "save": "保存设置",
+      "thirdParty": "第三方服务",
+      "thirdPartyDescription": "允许第三方服务运行",
+      "title": "隐私设置",
+      "analytics": "分析类 Cookie"
+    },
     "cookieBanner": {
       "acceptAll": "全部接受",
-      "title": "我们使用 Cookie"
+      "acceptEssential": "仅必要项",
+      "customize": "自定义",
+      "privacyPolicy": "隐私政策",
+      "shortDescription": "我们使用 Cookie 来改善你的使用体验。",
+      "dismiss": "关闭 Cookie 提示",
+      "preferences": "Cookie 偏好设置",
+      "save": "保存偏好",
+      "categories": {
+        "necessary": "必要（始终开启）",
+        "functional": "功能类",
+        "analytics": "分析类",
+        "marketing": "营销类"
+      }
+    }
+  },
+  "help": {
+    "categories": {
+      "account": {
+        "description": "个人资料管理与设置",
+        "title": "账户与设置"
+      },
+      "communication": {
+        "description": "消息和通知",
+        "title": "沟通"
+      },
+      "community": {
+        "description": "结识其他旅行者",
+        "title": "社区"
+      },
+      "gettingStarted": {
+        "description": "平台使用基础知识",
+        "title": "新手入门"
+      },
+      "jobs": {
+        "description": "如何找到并拿到工作",
+        "title": "工作"
+      },
+      "vehicles": {
+        "title": "车辆",
+        "buySellDescription": "车辆买卖"
+      }
+    },
+    "contact": {
+      "button": "联系客服",
+      "description": "我们的客服团队随时为你服务。联系我们，我们很乐意帮忙。",
+      "title": "没找到答案？"
+    },
+    "faq": {
+      "communityJoin": {
+        "question": "如何加入社区？",
+        "memberAnswer": "注册并填写个人资料。社区是一个会员名录，你可以给任何一位会员发私信。"
+      },
+      "howToStart": {
+        "answer": "注册并创建个人资料，即可浏览招聘信息和车辆，或加入旅行者社区。",
+        "question": "如何开始使用 BackpackerPortal？"
+      },
+      "jobApplication": {
+        "answer": "点击招聘信息查看详情，然后用“联系”按钮与雇主沟通。",
+        "question": "如何申请工作？"
+      },
+      "jobSearch": {
+        "answer": "按地点、工作类型等条件搜索，并通过平台直接联系雇主。",
+        "question": "如何在国外找工作？"
+      },
+      "messaging": {
+        "answer": "进入对方的个人资料页点击“发送消息”按钮，或前往“消息”板块。",
+        "question": "如何给其他用户发消息？"
+      },
+      "passwordChange": {
+        "question": "如何修改密码？",
+        "resetAnswer": "退出账号，打开登录页面，选择“忘记密码”，然后点击我们发到你邮箱的链接。"
+      },
+      "profileEdit": {
+        "answer": "前往“设置 > 个人资料”，编辑你的信息、照片和偏好。",
+        "question": "如何编辑个人资料？"
+      },
+      "registration": {
+        "answer": "是的，基础注册完全免费。部分高级功能可能需要付费。",
+        "question": "注册免费吗？"
+      },
+      "vehiclePurchase": {
+        "answer": "可以，平台支持车辆买卖。所有交易安全透明。",
+        "question": "可以通过平台买车吗？"
+      }
+    },
+    "guides": {
+      "jobSearch": {
+        "description": "在国外高效找工作的技巧与窍门。",
+        "title": "求职指南"
+      },
+      "profile": {
+        "description": "学习如何打造有吸引力的个人资料，给雇主和社区留下好印象。",
+        "title": "打造完美的个人资料"
+      },
+      "safety": {
+        "description": "在国外工作和旅行时的重要安全须知。",
+        "title": "旅行安全"
+      },
+      "title": "使用指南"
+    },
+    "hero": {
+      "subtitle": "查找问题答案，了解如何使用 BackpackerPortal",
+      "title": "需要什么帮助？"
+    },
+    "search": {
+      "placeholder": "搜索帮助内容..."
     }
   },
   "homepage": {
-    "features": {
-      "community": {
-        "title": "社区"
-      },
-      "jobs": {
-        "title": "工作"
-      },
-      "title": "我们提供什么",
-      "vehicles": {
-        "title": "车辆"
-      }
+    "categories": {
+      "agriculture": "农场工作",
+      "title": "按",
+      "titleAccent": "类别浏览"
+    },
+    "countries": {
+      "title": "按",
+      "titleAccent": "国家浏览"
     },
     "finalCta": {
-      "button": "免费注册",
-      "title": "加入分享更多体验的旅行者"
+      "action": "免费注册账号",
+      "heading": "看到喜欢的了？",
+      "text": "免费注册账号，在所有设备上保留你收藏的工作。"
     },
     "hero": {
-      "getStarted": "找工作",
-      "learnMore": "买车辆",
-      "subtitle": "一个旅行者分享工作、装备和经验的社区。发现全球季节性工作，在旅行者之间买卖装备，与路上的人连接。",
-      "title": "Backpacker Portal"
+      "headline": "边旅行",
+      "headlineAccent": "边找工作",
+      "searchButton": "搜索工作",
+      "searchLabel": "搜索工作",
+      "subline": "新西兰、美国、加拿大、澳大利亚、英国等地的季节性工作和打工度假工作。",
+      "keywordPlaceholder": "职位、公司或地点",
+      "shortcuts": "快捷搜索"
+    },
+    "latest": {
+      "seeAll": "查看全部工作",
+      "title": "最新工作",
+      "titleAccent": "适合旅行者"
+    },
+    "seo": {
+      "description": "面向旅行者的季节性、打工度假和远程工作。按国家和类别搜索职位，免费且无需账号。",
+      "title": "打工度假与季节性工作"
     },
     "stats": {
-      "stories": {
-        "label": "旅行日志"
+      "daily": {
+        "label": "新增工作",
+        "value": "每日"
+      },
+      "free": {
+        "label": "浏览，无需账号",
+        "value": "免费"
+      },
+      "jobs": {
+        "label": "旅行工作"
+      }
+    },
+    "guides": {
+      "title": "打工度假指南",
+      "text": "出发前先了解签证和季节性工作。",
+      "all": "全部指南"
+    },
+    "how": {
+      "title": "运作",
+      "titleAccent": "方式",
+      "who": "Backpacker Portal 由捷克的 {{name}}（公司注册号 {{id}}）运营。",
+      "search": {
+        "title": "搜索",
+        "text": "按国家、类别和工作提供的条件筛选。免费，无需账号。"
+      },
+      "open": {
+        "title": "打开原始招聘信息",
+        "text": "大多数工作收集自其他招聘网站。我们会链接到每条信息的发布处。"
+      },
+      "apply": {
+        "title": "直接申请",
+        "text": "在该网站上向雇主或招聘方申请。会员发布的工作需要免费账号才能申请。"
       }
     }
   },
   "jobs": {
-    "search": {
-      "placeholder": "搜索工作..."
+    "accommodation": "住宿",
+    "actions": {
+      "apply": "立即申请",
+      "messageAuthor": "联系发布者",
+      "allJobs": "全部工作",
+      "applyExternal": "申请这份工作",
+      "applyExternalHint": "打开 {{host}} 上的原始招聘信息",
+      "ownJob": "这是你发布的招聘信息。",
+      "signInToApply": "登录后申请",
+      "signInToApplyHint": "这份工作由会员发布。注册免费账号即可申请并给对方发消息。",
+      "createAccount": "注册账号",
+      "interested": "感兴趣吗？",
+      "listedVia": "来源：{{source}}"
     },
-    "title": "工作机会"
+    "applications": {
+      "empty": "暂无申请",
+      "title": "申请记录",
+      "loadError": "无法加载申请记录。",
+      "updateError": "无法更新申请，请重试。"
+    },
+    "apply": {
+      "coverLetter": "求职信",
+      "coverLetterHint": "介绍你的经验和技能，以及你为什么适合这份工作。",
+      "coverLetterPlaceholder": "说说你为什么对这个职位感兴趣...",
+      "description": "提交你对该职位的申请。请务必写一封详细的求职信。",
+      "errors": {
+        "coverLetterRequired": "请填写求职信",
+        "failed": "工作申请失败",
+        "loginRequired": "登录后才能申请工作"
+      },
+      "resumeUrl": "简历链接（选填）",
+      "resumeUrlHint": "提供在线简历或作品集的链接（Google Drive、Dropbox、个人网站等）",
+      "submit": "提交申请",
+      "title": "申请工作",
+      "submitting": "提交中..."
+    },
+    "author": {
+      "anonymous": "匿名"
+    },
+    "categories": {
+      "agriculture": "农业",
+      "construction": "建筑",
+      "education": "教育",
+      "healthcare": "医疗保健",
+      "other": "其他",
+      "remote": "远程工作",
+      "retail": "零售",
+      "tourism": "旅游",
+      "hospitality": "酒店餐饮"
+    },
+    "create": {
+      "fields": {
+        "additionalOptions": "其他选项",
+        "basicInfo": "基本信息",
+        "category": "类别",
+        "categoryDuration": "类别与期限",
+        "company": "公司名称",
+        "currency": "货币",
+        "description": "职位描述",
+        "descriptionTags": "描述与标签",
+        "duration": "期限",
+        "employmentType": "雇用类型",
+        "frequency": "计薪周期",
+        "location": "地点",
+        "locationSalary": "地点与薪资",
+        "salary": "薪资",
+        "salaryAmount": "薪资金额",
+        "tags": "标签",
+        "tagsHelp": "添加相关标签，方便他人找到你的招聘信息",
+        "title": "职位名称",
+        "accommodation": "包含住宿",
+        "descriptionCounter": "{{used}} / {{max}} 个字符"
+      },
+      "new": "创建招聘",
+      "placeholders": {
+        "category": "选择类别",
+        "company": "例如：Hotel Prague",
+        "description": "详细的职位描述、要求和福利...",
+        "duration": "选择期限",
+        "employmentType": "选择雇用类型",
+        "frequency": "选择计薪周期",
+        "location": "例如：捷克布拉格",
+        "salary": "例如：1200",
+        "tags": "输入标签后按回车确认",
+        "title": "例如：酒店前台"
+      },
+      "submit": "发布招聘信息",
+      "title": "创建新的招聘信息"
+    },
+    "createNew": "发布招聘",
+    "description": {
+      "title": "职位介绍",
+      "empty": "未提供职位描述。",
+      "full": "完整描述见原始招聘信息"
+    },
+    "details": {
+      "postedOn": "发布于 {{date}}",
+      "whereTitle": "工作地点"
+    },
+    "durations": {
+      "3-6 months": "3-6 个月",
+      "6+ months": "6 个月以上",
+      "permanent": "长期职位",
+      "1-3 months": "1-3 个月"
+    },
+    "employmentTypes": {
+      "PART_TIME": "兼职",
+      "FULL_TIME": "全职",
+      "CONTRACT": "合同工",
+      "TEMPORARY": "临时工",
+      "CASUAL": "零工"
+    },
+    "endOfList": "所有工作你都看完了",
+    "error": {
+      "backToList": "浏览全部工作",
+      "gone": "这份工作已下架",
+      "goneHint": "可能已经招满或过期。还有很多其他职位等你看。"
+    },
+    "errors": {
+      "insufficientPermissions": "权限不足：",
+      "invalidData": "数据无效",
+      "jobNotFound": "未找到该招聘信息",
+      "noPermission": "你没有权限执行此操作",
+      "unexpectedError": "发生意外错误",
+      "createFailed": "无法创建招聘信息，请重试。",
+      "updateFailed": "无法保存招聘信息，请重试。",
+      "deleteFailed": "无法删除招聘信息，请重试。"
+    },
+    "filters": {
+      "any": "不限",
+      "duration": "期限"
+    },
+    "frequency": {
+      "daily": "按天",
+      "monthly": "按月",
+      "weekly": "按周",
+      "yearly": "按年",
+      "hourly": "按小时"
+    },
+    "map": {
+      "geoDenied": "无法获取你的位置。请检查浏览器权限。",
+      "locating": "定位中…",
+      "nearMe": "附近的工作",
+      "noJobs": "没有符合筛选条件的工作。",
+      "viewJob": "查看工作",
+      "youAreHere": "你在这里",
+      "geoUnsupported": "此设备无法使用定位功能。"
+    },
+    "moreTags": "更多标签",
+    "my": {
+      "badge": "你的控制台",
+      "description": "管理你的招聘信息和收到的申请",
+      "empty": "你还没有发布任何招聘信息。",
+      "emptyTitle": "暂无招聘信息",
+      "menu": "我的招聘信息",
+      "title": "我的招聘信息",
+      "deleteConfirm": "删除招聘信息",
+      "deleteConfirmDesc": "要删除“{{title}}”吗？此操作无法撤销。"
+    },
+    "noJobsDescription": "试试调整搜索或筛选条件",
+    "noJobsFound": "未找到工作",
+    "noResults": {
+      "title": "未找到招聘信息",
+      "remove": "移除“{{label}}”"
+    },
+    "performance": {
+      "info": "性能信息"
+    },
+    "postedBy": "发布者",
+    "search": {
+      "label": "搜索"
+    },
+    "searchPlaceholder": "搜索招聘信息...",
+    "resultsTotal_one": "{{formattedCount}} 条招聘信息",
+    "resultsTotal_other": "{{formattedCount}} 条招聘信息",
+    "viewList": "列表",
+    "viewMap": "地图",
+    "application": {
+      "sent": "你的申请已发送。"
+    },
+    "perks": {
+      "accommodation": "提供住宿",
+      "meals": "包餐",
+      "no_experience": "无需经验",
+      "seasonal": "季节性",
+      "working_holiday": "打工度假",
+      "visa_sponsorship": "签证担保",
+      "ski": "滑雪与冬季",
+      "summer": "夏季",
+      "immediate_start": "即刻上岗"
+    },
+    "pay": {
+      "fromYearly": "按年薪 {{amount}} 折算（每周 40 小时）",
+      "period": {
+        "hour": "小时",
+        "day": "天",
+        "week": "周",
+        "month": "月",
+        "year": "年"
+      }
+    },
+    "card": {
+      "via": "来自 {{source}}",
+      "remoteOk": "远程工作来自 Remote OK"
+    },
+    "browse": {
+      "title": "适合旅行者的工作",
+      "keyword": "搜索工作",
+      "keywordPlaceholder": "职位、公司或地点",
+      "country": "国家",
+      "anyCountry": "所有国家",
+      "city": "城市或地区",
+      "cityPlaceholder": "例如：Queenstown",
+      "category": "类别",
+      "anyCategory": "所有类别",
+      "perks": "工作提供的条件",
+      "moreFilters": "更多筛选",
+      "durationHint": "仅显示注明了期限的招聘信息。",
+      "newest": "最新优先",
+      "loadError": "无法加载工作信息。请检查网络连接。",
+      "showResultsUnknown": "查看工作",
+      "showResults_one": "查看 {{count}} 份工作",
+      "showResults_other": "查看 {{count}} 份工作"
+    },
+    "alert": {
+      "title": "把这类工作发到我邮箱",
+      "summary": "每周邮件：新工作 — {{what}}",
+      "summaryAll": "每周邮件：所有新工作",
+      "noDuration": "合同期限筛选不适用于邮件。",
+      "email": "你的邮箱",
+      "submit": "发给我",
+      "consent": "订阅即表示你同意接收这封每周邮件。你可以随时退订。",
+      "privacy": "隐私政策",
+      "success": "订阅成功。我们每周发送一次邮件。",
+      "successUnfiltered": "订阅成功。筛选功能暂不可用，因此每周邮件会包含所有新工作。",
+      "already": "该邮箱已订阅。",
+      "updated": "该邮箱已在接收每周邮件。如需更改筛选条件，请通过邮件中的链接退订，再回到这里重新订阅。",
+      "invalid": "请输入有效的邮箱地址。",
+      "error": "操作未成功，请重试。"
+    },
+    "detail": {
+      "apply": "申请",
+      "safety": "切勿为了得到工作而付费；在弄清雇主身份之前，不要汇款，也不要发送证件复印件。",
+      "report": "举报这份工作",
+      "reportSubject": "招聘信息举报",
+      "guide": "打工度假指南：{{country}}",
+      "more": "更多类似工作"
+    },
+    "saved": {
+      "title": "收藏的工作",
+      "guestNote": "这些工作仅保存在当前浏览器中。登录后可永久保留，并在其他设备上查看。",
+      "signIn": "登录以保留收藏",
+      "gone": "已下架：{{count}}",
+      "loadError": "无法加载收藏的工作，请重试。",
+      "empty": "还没有收藏的工作。点按工作上的爱心即可收藏到这里。",
+      "listings": "收藏的市场信息"
+    },
+    "recent": {
+      "title": "最近浏览"
+    }
+  },
+  "languages": {
+    "dialogDescription": "选择界面语言。",
+    "machineTranslated": "机器翻译"
   },
   "listings": {
+    "card": {
+      "delete": "删除",
+      "edit": "编辑",
+      "featured": "精选",
+      "inInventory": "库存中",
+      "noImage": "暂无图片",
+      "pendingTransfer": "待过户",
+      "sold": "已售出",
+      "view": "查看"
+    },
+    "create": "发布信息",
+    "createNew": "发布信息",
+    "delete": {
+      "description": "确定要删除这条信息吗？此操作无法撤销。",
+      "error": "删除失败",
+      "success": "信息已删除",
+      "title": "删除这条信息？"
+    },
+    "deleteConfirm": "删除信息",
+    "deleteConfirmDesc": "确定要删除这条信息吗？此操作无法撤销。",
+    "description": "浏览待售的车辆、装备和器材",
+    "edit": {
+      "notOwner": "你没有权限编辑这条信息。"
+    },
+    "endOfList": "所有信息你都看完了",
+    "detail": {
+      "backToListings": "返回列表",
+      "contactSeller": "联系卖家",
+      "description": "描述",
+      "equipment": "配备",
+      "inspectionNotes": "年检备注",
+      "inspectionValid": "年检有效期",
+      "listedOn": "发布日期",
+      "loading": "加载中...",
+      "location": "所在地",
+      "locationsAvailable": "{{count}} 个可选地点",
+      "make": "品牌",
+      "makeOffer": "出价",
+      "mileage": "里程",
+      "model": "型号",
+      "notAvailable": "这条信息目前不可用。",
+      "notFound": "未找到该信息",
+      "price": "价格",
+      "seller": "卖家",
+      "vehicleDetails": "车辆详情",
+      "vin": "车架号 (VIN)",
+      "year": "年份",
+      "yourOffer": "你的出价",
+      "offeredOn": "出价日期",
+      "updateOffer": "更新出价",
+      "offerRejected": "你的出价被拒绝了",
+      "rejectedOffer": "曾出价",
+      "makeNewOffer": "重新出价",
+      "signInToOffer": "登录后出价"
+    },
+    "makeOffer": "我要出价",
+    "makeOfferDescription": "向卖家提交你的出价。卖家会收到通知，并可接受或拒绝。",
+    "askingPrice": "要价",
+    "transfer": {
+      "buyer": "买家",
+      "buyerReceived": "买家已确认收货",
+      "cancel": "取消过户",
+      "cancelPrompt": "要取消这次过户吗？该信息将恢复为在售状态。",
+      "completedDesc": "本次过户已完成",
+      "completedTitle": "过户完成",
+      "confirmationStatus": "确认状态",
+      "confirmDelivery": "确认交付",
+      "confirmDeliveryPrompt": "确认你已交付物品？此操作无法撤销。",
+      "confirmReceipt": "确认收货",
+      "confirmReceiptPrompt": "确认你已收到物品？此操作无法撤销。",
+      "finalPrice": "成交价",
+      "ownershipTransferred": "所有权已转给买家。",
+      "pendingDesc": "双方都确认后，过户才算完成",
+      "seller": "卖家",
+      "sellerConfirmed": "卖家已确认交付",
+      "status": {
+        "cancelled": "已取消",
+        "pending": "待确认",
+        "processing": "处理中",
+        "completed": "已完成"
+      },
+      "youAreNowOwner": "这件物品现在归你所有了。",
+      "youConfirmed": "你已确认交付",
+      "youReceived": "你已确认收货",
+      "title": "所有权过户"
+    },
+    "yourOffer": "你的出价",
+    "difference": "差额",
+    "message": "留言",
+    "offerSuccess": "出价已提交！",
+    "offerSuccessDescription": "卖家会收到你的出价通知。",
+    "offerError": "出价失败",
+    "submitOffer": "提交出价",
+    "messagePlaceholder": "给卖家留言（选填）",
+    "filters": {
+      "category": "类别",
+      "condition": "成色",
+      "currency": "货币",
+      "location": "所在地",
+      "maxPrice": "最高价",
+      "minPrice": "最低价"
+    },
+    "form": {
+      "addLocation": "添加地点",
+      "basicInfo": "基本信息",
+      "category": "类别",
+      "condition": "成色",
+      "currency": "货币",
+      "description": "描述",
+      "descriptionPlaceholder": "详细描述你的物品...",
+      "equipment": "配备",
+      "equipmentPlaceholder": "例如：GPS、车顶行李架等（按回车添加）",
+      "featureAsTop": "设为置顶信息（优选展示位）",
+      "inspectionNotes": "年检备注",
+      "inspectionValidUntil": "年检有效期至",
+      "listForSale": "在市场中出售此物品",
+      "locationN": "地点 {{n}}",
+      "locations": "地点",
+      "make": "品牌",
+      "makePlaceholder": "例如：Toyota",
+      "mapPreview": "地图预览",
+      "mileage": "里程（公里）",
+      "model": "型号",
+      "modelPlaceholder": "例如：Camry",
+      "photos": "照片",
+      "photosHint": "最多可上传 10 张照片。文件会在提交表单时上传。",
+      "price": "价格",
+      "primaryLocation": "主要地点",
+      "saleSettings": "出售设置",
+      "searchLocation": "搜索国家或城市...",
+      "title": "标题",
+      "titlePlaceholder": "例如：Toyota Camry 2015",
+      "uploadError": "照片上传失败，请重试。",
+      "vehicleDetails": "车辆详情",
+      "vin": "车架号 (VIN)",
+      "year": "年份",
+      "invalidYear": "请输入 {{min}} 到 {{max}} 之间的年份。",
+      "priceRequired": "要出售物品，请输入大于 0 的价格。",
+      "saveError": "信息保存失败。"
+    },
+    "my": {
+      "badge": "你的市场",
+      "description": "管理你在市场中的物品和车辆",
+      "empty": "你还没有发布任何信息。发布第一条吧！",
+      "emptyTitle": "暂无信息",
+      "title": "我的发布"
+    },
+    "noResults": {
+      "description": "试试调整筛选条件或搜索词",
+      "title": "未找到任何信息"
+    },
+    "offers": {
+      "accept": "接受出价",
+      "askingPrice": "要价",
+      "buyerOffer": "买家出价",
+      "confirmAccept": "接受出价",
+      "confirmAcceptDesc": "要接受这个出价吗？接受后将开始过户流程。",
+      "confirmReject": "拒绝出价",
+      "confirmRejectDesc": "要拒绝这个出价吗？此操作无法撤销。",
+      "empty": "暂无出价",
+      "error": "发生错误",
+      "message": "留言",
+      "offeredPrice": "出价金额",
+      "reject": "拒绝",
+      "title": "买家出价",
+      "myEmpty": "你还没有出过价",
+      "unknownListing": "未知信息",
+      "sellerLabel": "卖家",
+      "offeredOn": "出价日期",
+      "yourMessage": "你的留言",
+      "viewListing": "查看信息",
+      "yourOffer": "你的出价",
+      "status": {
+        "cancelled": "已取消",
+        "expired": "已过期",
+        "pending": "待处理",
+        "accepted": "已接受",
+        "rejected": "已拒绝",
+        "withdrawn": "已撤回"
+      }
+    },
+    "tabs": {
+      "myListings": "我的发布",
+      "myOffers": "我的出价"
+    },
+    "results": "共显示 {{count}} 条信息",
+    "search": {
+      "placeholder": "搜索市场信息..."
+    },
+    "stats": {
+      "forSale": "在售",
+      "inInventory": "库存中",
+      "sold": "已售出",
+      "total": "总计"
+    },
     "title": "市场",
     "categories": {
       "campingGear": "野营装备",
@@ -104,62 +1253,432 @@
       "sports": "运动",
       "books": "图书",
       "other": "其他"
+    },
+    "offerUpdated": "出价已更新"
+  },
+  "location": {
+    "backToCountries": "← 返回国家列表",
+    "cities": "城市",
+    "countries": "国家",
+    "noLocationFound": "未找到地点。",
+    "otherCountries": "其他国家",
+    "searchPlaceholder": "搜索国家或城市...",
+    "selectCity": "从下面的列表中选择城市",
+    "selectCountryFirst": "先选国家，再选城市",
+    "selectCountryThenCity": "请先选择国家，再选择城市",
+    "selectPlaceholder": "选择地点..."
+  },
+  "notifications": {
+    "offers": {
+      "title": "出价有新动态",
+      "message": "你有 {{count}} 条未读出价"
+    }
+  },
+  "marketplace": {
+    "jobs": {
+      "description": "寻找世界各地的旅行工作和机会"
+    },
+    "map": {
+      "noListingsWithLocation": "暂无带位置数据的信息",
+      "viewDetails": "查看详情"
+    },
+    "subtitle": "背包冒险所需的一切，都能在这里找到",
+    "title": "背包客市场",
+    "vehicles": {
+      "description": "为旅途买车、卖车或租车"
+    },
+    "viewToggle": {
+      "combined": "组合",
+      "combinedView": "组合视图",
+      "list": "列表",
+      "listView": "列表视图",
+      "map": "地图",
+      "mapView": "地图视图"
     }
   },
   "messages": {
+    "ariaLabel": "输入消息",
+    "badge": "你的收件箱",
+    "conversation": "对话",
+    "conversations": "对话列表",
+    "filters": {
+      "all": "全部",
+      "direct": "私信",
+      "jobs": "工作",
+      "listings": "市场"
+    },
+    "inputLabel": "输入消息",
+    "inputPlaceholder": "写消息...",
+    "loading": "加载中...",
+    "noConversations": "还没有对话。",
+    "noMessages": "还没有消息。",
+    "noConversationsFiltered": "没有此类对话。",
+    "pickConversation": "选择一个对话开始聊天。",
+    "placeholder": "输入消息...",
+    "restriction": {
+      "message": "登录后才能查看消息",
+      "title": "访问受限"
+    },
+    "scrollForMore": "向上滑动查看更早的消息...",
     "send": "发送",
-    "title": "消息"
+    "seo": {
+      "description": "管理你的消息和往来沟通",
+      "title": "消息"
+    }
   },
   "nav": {
     "community": "社区",
+    "communityDesc": "结识旅行者",
+    "faq": "常见问题",
     "jobs": "工作",
-    "vehicles": "车辆"
+    "jobsDesc": "寻找世界各地的旅行工作",
+    "vehicles": "车辆",
+    "vehiclesDesc": "买卖车辆",
+    "mobile": {
+      "jobs": "工作",
+      "saved": "收藏",
+      "guides": "指南",
+      "more": "更多"
+    }
   },
   "navigation": {
-    "about": "关于",
     "community": "社区",
-    "home": "首页",
+    "feedback": "反馈",
     "jobs": "工作",
     "language": "语言",
     "listings": "市场",
+    "marketplace": "市场",
     "menu": "菜单",
     "messages": "消息",
+    "myListings": "我的发布",
+    "mySection": "我的",
+    "myTravelPlans": "我的旅行计划",
     "profile": "个人资料",
     "settings": "设置",
-    "travel": "旅行",
-    "travel_stories": "旅行故事"
+    "travelPlans": "旅行计划",
+    "vehicles": "车辆",
+    "favorites": "收藏",
+    "jobsShort": "工作",
+    "guides": "指南",
+    "saved": "收藏",
+    "more": "更多",
+    "guestNote": "搜索和收藏工作无需账号。"
   },
   "offline": {
+    "draftMessages": "起草消息（保存在本地）",
+    "features": "离线时你可以：",
+    "message": "请检查网络连接后重试。",
     "retry": "重试",
-    "title": "您已离线"
+    "title": "您已离线",
+    "viewCached": "查看之前加载过的页面",
+    "viewProfile": "查看你的个人资料"
+  },
+  "performance": {
+    "metrics": {
+      "lastUpdate": "最后更新",
+      "memory": "内存",
+      "renderTime": "渲染时间",
+      "domNodes": "DOM 节点"
+    },
+    "monitor": {
+      "title": "性能监控"
+    },
+    "status": {
+      "critical": "严重",
+      "warning": "警告",
+      "good": "良好"
+    },
+    "suggestions": {
+      "title": "优化建议"
+    }
   },
   "profile": {
-    "editProfile": "编辑个人资料"
+    "addInterest": "添加兴趣",
+    "addLanguage": "添加语言",
+    "basicInfo": "基本信息",
+    "bio": "关于我",
+    "bioPlaceholder": "介绍一下你自己和你的旅行梦想...",
+    "createProfile": "创建个人资料",
+    "createProfilePrompt": "创建个人资料，开启你的背包旅程。",
+    "createSuccess": "个人资料创建成功",
+    "dateOfBirth": "出生日期",
+    "displayName": "显示名称",
+    "displayNamePlaceholder": "别人看到的你的名字",
+    "editProfile": "编辑个人资料",
+    "experienceBeginner": "新手",
+    "experienceExpert": "资深",
+    "experienceIntermediate": "有一定经验",
+    "firstName": "名",
+    "firstNamePlaceholder": "输入你的名字",
+    "imageTooLarge": "图片过大（最大 5MB）",
+    "imageUploadFailed": "图片上传失败",
+    "imageUploadSuccess": "图片上传成功",
+    "interestPlaceholder": "例如：徒步、摄影",
+    "interests": "兴趣爱好",
+    "invalidImageType": "请上传图片文件",
+    "languagePlaceholder": "例如：英语、西班牙语",
+    "languages": "语言",
+    "lastName": "姓",
+    "lastNamePlaceholder": "输入你的姓氏",
+    "location": "所在地",
+    "locationInfo": "所在地与旅行",
+    "locationPlaceholder": "现在所在的城市或国家",
+    "makeProfilePublic": "让其他背包客看到我的个人资料",
+    "memberSince": "注册时间",
+    "nationality": "国籍",
+    "nationalityPlaceholder": "你的国籍",
+    "noInterests": "还没有添加兴趣",
+    "noLanguages": "还没有添加语言",
+    "noProfile": "还没有个人资料",
+    "privacy": "隐私设置",
+    "private": "私密",
+    "profileDescription": "完善个人资料，结识其他背包客，发现新机会。",
+    "profileInfo": "资料信息",
+    "profileVisibility": "资料可见性",
+    "public": "公开",
+    "saveFailed": "个人资料保存失败",
+    "socialMedia": "社交媒体",
+    "travelExperience": "旅行经验",
+    "updateProfile": "更新资料",
+    "updateSuccess": "个人资料已更新",
+    "uploadProfilePicture": "点击图标上传头像"
+  },
+  "settings": {
+    "badge": "偏好设置",
+    "cookies": {
+      "analytics": "分析类 Cookie",
+      "analyticsDesc": "帮助我们改进网站",
+      "essential": "必要 Cookie",
+      "essentialDesc": "网站运行所必需",
+      "functional": "功能类 Cookie",
+      "functionalDesc": "记住你的偏好",
+      "marketing": "营销类 Cookie",
+      "marketingDesc": "个性化广告",
+      "title": "Cookie 与隐私"
+    },
+    "description": "管理你的偏好设置",
+    "notifications": {
+      "email": "邮件通知",
+      "emailDesc": "通过邮件接收动态",
+      "marketing": "营销信息",
+      "marketingDesc": "接收推广邮件和动态",
+      "push": "推送通知",
+      "pushDesc": "在浏览器中接收推送通知",
+      "title": "通知"
+    },
+    "privacy": {
+      "friends": "仅好友",
+      "private": "私密",
+      "profileVisibility": "资料可见性",
+      "public": "公开",
+      "showEmail": "显示邮箱地址",
+      "showEmailDesc": "允许他人查看你的邮箱",
+      "showLocation": "显示所在地",
+      "showLocationDesc": "允许他人查看你的所在地",
+      "title": "隐私"
+    },
+    "saveError": "设置保存失败，请重试。",
+    "saveSuccess": "设置已保存！",
+    "title": "设置",
+    "loadError": "设置加载失败，已使用默认设置。"
   },
   "travel": {
-    "title": "旅行计划"
+    "actions": {
+      "delete": "删除计划",
+      "edit": "编辑计划",
+      "view": "查看详情",
+      "create": "创建计划"
+    },
+    "basics": {
+      "notes": "备注",
+      "notesPlaceholder": "为你的旅行计划添加备注",
+      "titlePlaceholder": "输入计划标题",
+      "visibility": "可见性",
+      "title": "标题"
+    },
+    "create": {
+      "add": "添加",
+      "cancel": "取消",
+      "create": "创建计划",
+      "creating": "创建中...",
+      "destinationPlaceholder": "添加目的地...",
+      "destinations": "目的地",
+      "duration": "时长",
+      "endDate": "结束日期",
+      "errors": {
+        "failed": "旅行计划创建失败，请重试。",
+        "invalidDates": "开始日期必须早于结束日期"
+      },
+      "itinerary": "行程安排",
+      "notes": "备注与详情",
+      "notesLabel": "补充说明",
+      "notesPlaceholder": "描述你的旅行、特殊要求或其他细节...",
+      "participantPlaceholder": "添加同行者邮箱...",
+      "participants": "同行者",
+      "startDate": "开始日期",
+      "titlePlaceholder": "例如：2024 背包游欧洲",
+      "tripTitle": "行程标题",
+      "visibility": "可见性与分享",
+      "visibilityLabel": "谁可以看到这个计划？",
+      "basicInfo": "基本信息",
+      "endBeforeStart": "结束日期不能早于开始日期。",
+      "error": "无法创建旅行计划，请重试。"
+    },
+    "createNew": "创建计划",
+    "days": "天",
+    "delete": {
+      "error": "旅行计划删除失败，请重试。",
+      "confirm": "确定要删除这个旅行计划吗？"
+    },
+    "description": "规划你的背包冒险，结识同路的旅行者",
+    "duration": "时长",
+    "endOfList": "所有旅行计划你都看完了",
+    "filters": {
+      "destinations": "目的地",
+      "endDate": "结束日期",
+      "startDate": "开始日期",
+      "visibility": "可见性"
+    },
+    "itinerary": {
+      "location": "地点",
+      "note": "备注（选填）",
+      "title": "活动",
+      "titlePlaceholder": "活动名称",
+      "date": "日期"
+    },
+    "my": {
+      "badge": "你的旅程",
+      "description": "管理你的旅行计划和行程",
+      "empty": "你还没有旅行计划。",
+      "emptyTitle": "暂无旅行计划",
+      "title": "我的旅行计划"
+    },
+    "noResults": {
+      "description": "试试调整筛选条件，或创建你的第一个旅行计划",
+      "title": "未找到旅行计划"
+    },
+    "participants": "位同行者",
+    "private": "私密",
+    "public": "公开",
+    "results": "共显示 {{count}} 个旅行计划",
+    "search": {
+      "placeholder": "搜索旅行计划..."
+    },
+    "shared": {
+      "title": "与我共享",
+      "badge": "已共享"
+    },
+    "title": "旅行计划",
+    "visibility": {
+      "private": "私密",
+      "privateDesc": "只有你和受邀的同行者能看到这个计划",
+      "publicDesc": "任何人都能发现并查看这个计划",
+      "public": "公开"
+    },
+    "publicPlans": "公开的旅行计划"
   },
   "travelLogs": {
+    "backToMyLogs": "返回我的旅行日志",
+    "backToStories": "返回故事列表",
     "card": {
+      "noPhoto": "📝 暂无照片",
       "readMore": "阅读更多"
     },
     "create": "创建旅行日记",
+    "creating": "创建中...",
+    "delete": {
+      "description": "确定要删除这篇旅行日志吗？此操作无法撤销。",
+      "error": "旅行日志删除失败",
+      "success": "旅行日志已删除",
+      "title": "删除旅行日志？"
+    },
     "description": "探索来自世界各地旅行者的冒险和经历",
+    "detail": {
+      "author": "作者",
+      "photos": "照片",
+      "title": "旅行故事",
+      "viewProfile": "查看作者资料"
+    },
+    "edit": {
+      "title": "编辑旅行日志"
+    },
+    "emptyMyLogs": "你还没有分享过旅行故事。分享你的第一次冒险吧！",
+    "errors": {
+      "contentRequired": "请填写内容",
+      "createFailed": "旅行日志创建失败",
+      "loadFailed": "旅行日志加载失败",
+      "loadListFailed": "旅行日志列表加载失败",
+      "loginRequired": "登录后才能创建旅行日志",
+      "notFound": "未找到旅行日志",
+      "notOwner": "你只能编辑自己的旅行日志",
+      "titleRequired": "请填写标题",
+      "updateFailed": "旅行日志更新失败"
+    },
+    "form": {
+      "location": "地点",
+      "locationPlaceholder": "例如：冰岛雷克雅未克",
+      "private": "🔒 私密（仅自己可见）",
+      "public": "🌍 公开（所有人可见）",
+      "story": "故事",
+      "storyPlaceholder": "说说你的经历...",
+      "title": "标题",
+      "titlePlaceholder": "例如：我的冰岛冒险",
+      "visibility": "可见性"
+    },
+    "loginToView": "请登录查看你的旅行故事",
     "myStories": "我的故事",
+    "myTravelStories": "我的旅行故事",
     "noStories": "还没有公开的旅行故事。成为第一个分享的人！",
+    "shareDescription": "向世界讲述你的冒险和经历",
     "shareStory": "分享故事",
-    "title": "旅行故事"
+    "shareYourStory": "分享你的旅行故事",
+    "title": "旅行故事",
+    "visibility": {
+      "private": "🔒 私密",
+      "public": "🌍 公开"
+    }
   },
   "ui": {
+    "drawer": {
+      "close": "关闭抽屉面板",
+      "closeMenu": "关闭菜单"
+    },
+    "error": {
+      "dismiss": "关闭错误提示"
+    },
+    "loadingSpinner": "加载动画",
     "modal": {
+      "close": "关闭"
+    },
+    "navigation": {
+      "breadcrumb": "面包屑导航",
+      "home": "首页",
+      "main": "主导航",
+      "mobile": "移动端导航",
+      "skipToContent": "跳到主要内容"
+    },
+    "notifications": {
+      "ariaLabel": "通知",
+      "list": "通知列表",
+      "markAllAsRead": "全部标为已读",
+      "title": "通知"
+    },
+    "tagsInput": {
+      "removeTag": "移除标签"
+    },
+    "share": {
+      "copied": "链接已复制",
+      "share": "分享",
+      "failed": "请复制地址栏中的链接"
+    },
+    "sheet": {
       "close": "关闭"
     }
   },
-  "vehicles": {
-    "add": "添加车辆",
-    "market": {
-      "title": "车辆市场"
-    }
+  "user": {
+    "myProfile": "我的资料",
+    "profile": "用户资料",
+    "settings": "设置"
   },
   "commandPalette": {
     "navigate": "导航",
@@ -189,7 +1708,9 @@
     "placeholder": "搜索或前往…",
     "empty": "没有结果。",
     "results": "结果",
-    "open": "搜索"
+    "open": "搜索",
+    "saved": "收藏的工作",
+    "guides": "打工度假指南"
   },
   "invite": {
     "title": "邀请朋友，壮大你的团队",
@@ -212,9 +1733,9 @@
     "placeholder": "you@email.com",
     "action": "订阅",
     "loading": "…",
-    "success": "完成！请查看邮箱。🎉",
     "already": "你已订阅。",
-    "error": "请输入有效的邮箱并重试。"
+    "error": "请输入有效的邮箱并重试。",
+    "subscribedWeekly": "订阅成功。工作提醒每周发送一次。"
   },
   "install": {
     "title": "安装 Backpacker Portal",
@@ -222,5 +1743,32 @@
     "action": "安装",
     "dismiss": "暂不",
     "close": "关闭"
+  },
+  "favorites": {
+    "loadError": "收藏加载失败",
+    "remove": "取消收藏",
+    "add": "加入收藏",
+    "title": "收藏",
+    "description": "你收藏的市场信息和招聘信息",
+    "badge": "你的收藏",
+    "empty": "还没有收藏",
+    "emptyHint": "点按市场信息或招聘信息上的爱心，即可收藏到这里。",
+    "listings": "收藏的市场信息",
+    "jobs": "收藏的招聘信息"
+  },
+  "search": {
+    "placeholder": "搜索工作…",
+    "searching": "搜索中...",
+    "noResults": "没有结果",
+    "types": {
+      "listing": "市场信息",
+      "job": "工作",
+      "travelLog": "旅行日志"
+    },
+    "clear": "清除搜索",
+    "allJobs": "所有匹配“{{q}}”的工作"
+  },
+  "reactions": {
+    "loginToReact": "登录后即可回应"
   }
 }

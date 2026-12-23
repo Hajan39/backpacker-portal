@@ -1,85 +1,1249 @@
 {
+  "about": {
+    "features": {
+      "community": {
+        "description": "Kom in contact met andere reizigers en deel ervaringen.",
+        "title": "Reiscommunity"
+      },
+      "jobs": {
+        "description": "Vind werk in het buitenland waarmee je kunt reizen en geld verdienen.",
+        "title": "Banen over de hele wereld"
+      },
+      "safety": {
+        "title": "Veiligheid en vertrouwen",
+        "sourcesDescription": "Vacatures komen uit openbare vacaturefeeds en berichten van leden en worden niet afzonderlijk gecontroleerd."
+      },
+      "vehicles": {
+        "title": "Voertuigen voor reizigers",
+        "buySellDescription": "Koop of verkoop een voertuig voor je avontuur."
+      }
+    },
+    "hero": {
+      "description": "We verbinden reizigers met kansen die levens veranderen en nieuwe horizonten openen.",
+      "subtitle": "Jouw toegang tot banen, voertuigen en een community van reizigers over de hele wereld",
+      "title": "BackpackerPortal"
+    },
+    "mission": {
+      "description": "We willen dat elke reiziger overal ter wereld werk, vervoer en een community kan vinden. We geloven dat reizen voor iedereen toegankelijk, veilig en verrijkend moet zijn.",
+      "title": "Onze missie"
+    },
+    "story": {
+      "description": "BackpackerPortal is ontstaan uit de wens om reizen toegankelijker en makkelijker te maken. Als oud-reizigers liepen we zelf tegen problemen aan bij het vinden van werk en vervoer en bij het contact met lokale gemeenschappen.",
+      "title": "Ons verhaal",
+      "vision": "Nu bouwen we een platform dat deze problemen oplost en elke reiziger in staat stelt zijn droom van avontuur en ontdekking te leven."
+    },
+    "values": {
+      "innovation": {
+        "description": "We verbeteren ons platform voortdurend op basis van wat gebruikers nodig hebben.",
+        "title": "Innovatie"
+      },
+      "passion": {
+        "description": "We begrijpen het verlangen naar avontuur en nieuwe ervaringen.",
+        "title": "Passie voor reizen"
+      },
+      "quality": {
+        "title": "Kwaliteit van de service",
+        "sourcesDescription": "Advertenties komen uit openbare vacaturefeeds en van onze leden. We controleren ze niet allemaal, dus check de details voordat je je vastlegt."
+      },
+      "title": "Onze waarden",
+      "transparency": {
+        "description": "Alle informatie is duidelijk en begrijpelijk.",
+        "title": "Transparantie"
+      }
+    }
+  },
+  "applications": {
+    "my": {
+      "badge": "Jouw sollicitaties"
+    },
+    "myApplications": {
+      "description": "Volg al je sollicitaties op één plek",
+      "empty": "Je hebt nog nergens gesolliciteerd. Bekijk de vacatures om te beginnen!",
+      "error": "Sollicitaties laden mislukt. Probeer het opnieuw.",
+      "loginRequired": "Je moet ingelogd zijn om je sollicitaties te bekijken",
+      "title": "Mijn sollicitaties"
+    }
+  },
   "auth": {
+    "alreadyHaveAccount": "Heb je al een account?",
+    "backToLogin": "Terug naar inloggen",
+    "callback": {
+      "completing": "Inloggen afronden...",
+      "error": "Verificatie mislukt",
+      "redirecting": "Je wordt over {{seconds}} seconden doorgestuurd naar de homepage..."
+    },
+    "confirmPassword": "Bevestig wachtwoord",
+    "confirmPasswordPlaceholder": "Bevestig je wachtwoord",
     "email": "E-mail",
+    "emailPlaceholder": "Vul je e-mailadres in",
+    "errors": {
+      "createAccountFailed": "Account aanmaken mislukt",
+      "googleSignInFailed": "Inloggen met Google mislukt",
+      "signInFailed": "Inloggen mislukt",
+      "invalidCredentials": "Onjuist e-mailadres of wachtwoord.",
+      "emailNotConfirmed": "Bevestig je e-mailadres voordat je inlogt.",
+      "userAlreadyRegistered": "Er bestaat al een account met dit e-mailadres.",
+      "rateLimit": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
+      "weakPassword": "Dit wachtwoord is te zwak. Gebruik minstens 8 tekens."
+    },
+    "forgotPassword": "Wachtwoord vergeten?",
+    "forgotPasswordDescription": "Vul je e-mailadres in en we sturen je een link om je wachtwoord opnieuw in te stellen.",
     "login": "Inloggen",
+    "newPassword": "Nieuw wachtwoord",
+    "noAccount": "Nog geen account?",
+    "orContinueWith": "Of ga verder met",
     "password": "Wachtwoord",
+    "passwordPlaceholder": "Vul je wachtwoord in",
+    "passwordResetError": "De resetmail kon niet worden verstuurd. Probeer het opnieuw.",
+    "passwordResetSuccess": "Wachtwoord bijgewerkt",
+    "passwordResetSuccessDescription": "Je wachtwoord is bijgewerkt. Je wordt doorgestuurd...",
+    "passwordsDoNotMatch": "De wachtwoorden komen niet overeen",
+    "refreshStatus": "Status vernieuwen",
     "register": "Registreren",
+    "registrationInfo": "Registreren is gratis en duurt maar een paar minuten",
+    "remainingAttempts": "Resterende pogingen: {{count}}",
+    "required": "Inloggen vereist",
+    "resendVerificationEmail": "E-mail opnieuw sturen",
+    "sendResetEmail": "Resetmail sturen",
+    "setNewPassword": "Nieuw wachtwoord instellen",
+    "setNewPasswordDescription": "Vul hieronder je nieuwe wachtwoord in.",
     "signIn": "Inloggen",
+    "signInDescription": "Log in voor toegang tot exclusieve functies",
     "signInWithGoogle": "Doorgaan met Google",
     "signOut": "Uitloggen",
-    "signUp": "Registreren"
+    "signUp": "Registreren",
+    "signUpDescription": "Maak een account aan en begin je backpackreis",
+    "tooManyAttempts": "Te veel inlogpogingen. Probeer het later opnieuw.",
+    "tryAgainIn": "Probeer het opnieuw over {{time}}",
+    "updatePassword": "Wachtwoord bijwerken",
+    "verificationEmailError": "De verificatiemail kon niet worden verstuurd. Probeer het opnieuw.",
+    "verificationEmailSent": "Verificatiemail verstuurd!",
+    "verifyEmailDescription": "Check je e-mail en klik op de verificatielink om je account af te ronden.",
+    "verifyingResetLink": "Resetlink controleren...",
+    "verifyEmailTitle": "Bevestig je e-mailadres",
+    "signInToContinue": "Log in om verder te gaan",
+    "passwordMinLength": "Je wachtwoord moet minstens 8 tekens lang zijn",
+    "checkYourEmail": "Check je e-mail",
+    "passwordResetNeutral": "Als er een account bestaat voor dit adres, hebben we een resetlink gestuurd.",
+    "close": "Sluiten",
+    "resetLinkInvalidTitle": "Link verlopen of ongeldig",
+    "resetLinkInvalidDescription": "Deze link om je wachtwoord te resetten werkt niet meer. Vraag een nieuwe aan.",
+    "requestNewLink": "Nieuwe link aanvragen",
+    "resetPasswordTitle": "Wachtwoord resetten",
+    "togglePasswordVisibility": "Wachtwoord tonen"
   },
   "brand": {
     "name": "Backpacker Portal"
   },
   "common": {
+    "accepting": "Accepteren...",
     "add": "Toevoegen",
+    "adding": "Toevoegen...",
+    "all": "Alle",
+    "apply": "Toepassen",
+    "authRequired": "Inloggen vereist",
     "back": "Terug",
+    "backOnline": "Weer online",
+    "browse": "Bladeren",
     "cancel": "Annuleren",
+    "cancelling": "Annuleren...",
+    "clearFilters": "Filters wissen",
+    "confirm": "Bevestigen",
+    "confirming": "Bevestigen...",
+    "create": "Aanmaken",
     "delete": "Verwijderen",
     "edit": "Bewerken",
     "error": "Fout",
-    "language": "Taal",
+    "filters": {
+      "clearAll": "Alles wissen",
+      "removeFilter": "Filter {{label}} verwijderen",
+      "title": "Filters"
+    },
+    "hide": "Verbergen",
     "loading": "Laden...",
+    "loginRequired": "Log in om je advertenties te bekijken",
+    "noItemsFound": "Geen items gevonden",
+    "noListingsFound": "Geen advertenties gevonden",
+    "noResults": "Geen items gevonden",
+    "notifications": {
+      "loadError": "Meldingen laden mislukt.",
+      "markAsReadError": "Meldingen konden niet als gelezen worden gemarkeerd.",
+      "noNotifications": "Geen meldingen",
+      "title": "Meldingen"
+    },
     "offline": "Geen internetverbinding",
+    "ok": "OK",
+    "optional": "optioneel",
+    "otherParty": "Andere partij",
+    "rejecting": "Afwijzen...",
+    "results": "{{count}} items weergegeven",
+    "sending": "Versturen...",
+    "submitting": "Versturen...",
     "remove": "Verwijderen",
     "retry": "Opnieuw proberen",
     "save": "Opslaan",
     "saveChanges": "Wijzigingen opslaan",
     "saving": "Opslaan...",
     "search": {
-      "placeholder": "Zoeken..."
+      "placeholder": "Zoeken...",
+      "label": "Zoeken"
     },
-    "success": "Geslaagd"
+    "success": "Geslaagd",
+    "you": "Jij",
+    "tryAgain": "Probeer het opnieuw"
   },
   "community": {
-    "title": "Community"
+    "description": "Kom in contact met andere backpackers",
+    "endOfList": "Je hebt alle reizigers in de community gezien",
+    "filters": {
+      "languages": "Talen",
+      "location": "Locatie"
+    },
+    "noResults": {
+      "description": "Pas je filters of zoekterm aan",
+      "title": "Geen reizigers gevonden"
+    },
+    "restriction": {
+      "message": "Je moet ingelogd zijn om de community te bekijken",
+      "title": "Beperkte toegang"
+    },
+    "results": "{{count}} reizigers weergegeven",
+    "search": {
+      "placeholder": "Reizigers zoeken..."
+    },
+    "seo": {
+      "description": "Kom in contact met backpackers en reizigers van over de hele wereld"
+    },
+    "title": "Community",
+    "error": {
+      "loadFailed": "De community kon niet worden geladen. Probeer het opnieuw."
+    }
+  },
+  "contact": {
+    "departments": {
+      "business": {
+        "description": "Partnerprogramma's en samenwerking",
+        "title": "Zakelijke samenwerking"
+      },
+      "feedback": {
+        "description": "Je mening en suggesties voor verbetering",
+        "title": "Feedback en suggesties"
+      },
+      "support": {
+        "description": "Hulp bij het gebruik van het platform",
+        "title": "Gebruikersondersteuning"
+      },
+      "title": "Afdelingen"
+    },
+    "form": {
+      "email": "E-mail",
+      "emailPlaceholder": "jouw@email.com",
+      "message": "Bericht",
+      "messagePlaceholder": "Schrijf ons je bericht...",
+      "name": "Naam",
+      "namePlaceholder": "Je naam",
+      "send": "Bericht versturen",
+      "subject": "Onderwerp",
+      "subjectPlaceholder": "Waar wil je het over hebben?",
+      "successMessage": "Bedankt voor je bericht! We reageren binnen 24-48 uur.",
+      "title": "Schrijf ons"
+    },
+    "hero": {
+      "badge": "Contact",
+      "subtitle": "Heb je vragen? We helpen je graag!",
+      "title": "Neem contact op"
+    },
+    "info": {
+      "address": {
+        "description": "Hoofdkantoor",
+        "title": "Adres"
+      },
+      "email": {
+        "description": "Mail ons wanneer je wilt",
+        "title": "E-mail"
+      },
+      "hours": {
+        "description": "CET/CEST",
+        "title": "Openingstijden"
+      },
+      "phone": {
+        "description": "Ma-vr 9:00-17:00",
+        "title": "Telefoon"
+      },
+      "title": "Contactgegevens"
+    }
+  },
+  "cookies": {
+    "contact": {
+      "button": "Contact met support",
+      "description": "Heb je vragen over onze cookies of wil je je instellingen wijzigen? Neem gerust contact met ons op.",
+      "title": "Vragen over cookies?"
+    },
+    "hero": {
+      "badge": "Cookies",
+      "lastUpdated": "Laatst bijgewerkt",
+      "subtitle": "Hoe we cookies gebruiken op BackpackerPortal",
+      "title": "Cookiegebruik"
+    },
+    "introduction": {
+      "description": "Cookies zijn kleine tekstbestanden die in je browser worden opgeslagen als je websites bezoekt. Ze helpen ons de gebruikerservaring en onze diensten te verbeteren.",
+      "importance": "Cookies zijn belangrijk voor de goede werking van BackpackerPortal en helpen ons de inhoud op jouw behoeften af te stemmen.",
+      "title": "Wat zijn cookies?"
+    },
+    "management": {
+      "browser": {
+        "description": "Schakel cookies uit in je browserinstellingen",
+        "title": "Browserinstellingen"
+      },
+      "button": "Cookies beheren",
+      "description": "Je hebt volledige controle over de cookies die we gebruiken. Je kunt ze altijd beheren of uitschakelen.",
+      "platform": {
+        "description": "Beheer cookies direct op BackpackerPortal",
+        "title": "Platforminstellingen"
+      },
+      "title": "Cookiebeheer"
+    },
+    "thirdParty": {
+      "description": "Sommige cookies op onze website worden geplaatst door derden, zoals Google Analytics, Facebook Pixel en andere diensten.",
+      "important": "Belangrijke mededeling",
+      "title": "Cookies van derden",
+      "warning": "Deze diensten hebben hun eigen privacy- en cookiebeleid. We raden je aan dat te lezen."
+    },
+    "types": {
+      "analytics": {
+        "description": "Helpen ons te begrijpen hoe bezoekers de website gebruiken, zodat we die kunnen verbeteren.",
+        "duration": "2 jaar",
+        "examples": {
+          "behavior": "Gebruikersgedrag",
+          "pages": "Meest bezochte pagina's",
+          "visits": "Aantal bezoeken"
+        },
+        "title": "Analytische cookies"
+      },
+      "duration": "Bewaartermijn",
+      "essential": {
+        "description": "Deze cookies zijn nodig voor de basisfuncties van de website en kunnen niet worden uitgeschakeld.",
+        "duration": "Tot de browser wordt gesloten",
+        "examples": {
+          "preferences": "Basisvoorkeuren",
+          "security": "Beveiligingscookies",
+          "session": "Sessiecookies voor het inloggen"
+        },
+        "required": "Vereist",
+        "title": "Essentiële cookies"
+      },
+      "examples": "Voorbeelden:",
+      "marketing": {
+        "description": "We gebruiken ze om advertenties te personaliseren en hun effect te meten.",
+        "duration": "1 jaar",
+        "examples": {
+          "ads": "Gepersonaliseerde advertenties",
+          "social": "Sociale netwerken",
+          "tracking": "Conversietracking"
+        },
+        "title": "Marketingcookies"
+      },
+      "required": "Vereist",
+      "title": "Soorten cookies die we gebruiken"
+    }
   },
   "error": {
+    "404Message": "Dit pad bestaat niet. Geen zorgen, elk groot avontuur heeft een paar omwegen! We helpen je weer op weg.",
+    "404Title": "Oeps! Je bent van de gebaande paden afgedwaald",
+    "boundary": {
+      "detailsTitle": "Foutdetails (ontwikkeling)",
+      "errorLabel": "Fout",
+      "message": "Sorry, er ging iets onverwachts mis. Probeer de pagina te vernieuwen.",
+      "refreshButton": "Pagina vernieuwen",
+      "stackLabel": "Componentstack",
+      "title": "Oeps! Er ging iets mis",
+      "tryAgainButton": "Opnieuw proberen"
+    },
+    "contactSupport": "Contact met support",
     "goBack": "Terug",
     "goHome": "Home",
-    "pageNotFound": "Pagina niet gevonden"
+    "needHelp": "Hulp nodig?",
+    "pageNotFound": "Pagina niet gevonden",
+    "popularPages": "Vervolg je reis",
+    "somethingWentWrong": "Er ging iets mis"
+  },
+  "faq": {
+    "categories": {
+      "future": "Toekomst",
+      "general": "Algemeen",
+      "technical": "Technisch"
+    },
+    "features": {
+      "advancedSearch": "Geavanceerd zoeken",
+      "advancedSearchDesc": "Zoeken in volledige tekst, filters op locatie, prijs, beschikbaarheid en andere criteria.",
+      "aiRecommendations": "AI-aanbevelingen",
+      "aiRecommendationsDesc": "Slimme aanbevelingen voor banen, voertuigen en reizigers op basis van je voorkeuren en gedrag.",
+      "darkMode": "Donkere modus",
+      "darkModeDesc": "Donkere modus om 's avonds prettiger te lezen en accu te besparen op mobiele apparaten.",
+      "estimatedVersion": "Versie",
+      "mobileApps": "Mobiele apps",
+      "mobileAppsDesc": "Native apps voor iOS en Android met pushmeldingen en een betere UX.",
+      "multiLanguage": "Meertalige ondersteuning",
+      "multiLanguageDesc": "Ondersteuning voor Spaans, Duits, Frans en andere Europese talen.",
+      "offlineSupport": "Offline ondersteuning",
+      "offlineSupportDesc": "Service Worker voor offline toegang tot basisfuncties, met synchronisatie zodra de verbinding terug is.",
+      "pwaFeatures": "PWA-functies",
+      "pwaFeaturesDesc": "Progressive Web App met installatie op het startscherm, offline modus en pushmeldingen.",
+      "vehicleRental": "Voertuigverhuur",
+      "vehicleRentalDesc": "Uitbreiding van de huidige marktplaats met kort- en langdurige voertuigverhuur, inclusief verzekering en beoordelingen."
+    },
+    "future": {
+      "languages": "Welke talen ondersteunen jullie?",
+      "languagesAnswer": "De site is beschikbaar in 16 talen. Engels en Tsjechisch schrijven we zelf; de andere talen zijn machinaal vertaald, dus laat het ons weten als iets niet klopt.",
+      "mobileApp": "Komt er een mobiele app?",
+      "mobileAppAnswer": "Ja! We plannen native apps voor iOS en Android met pushmeldingen, offline modus en een betere UX op mobiel.",
+      "whatsNext": "Welke functies zijn jullie van plan?",
+      "whatsNextAnswer": "We plannen voertuigverhuur, offline ondersteuning, donkere modus, PWA-functies, geavanceerd zoeken, AI-aanbevelingen en nog veel meer. Volg onze roadmap!"
+    },
+    "futureFeatures": {
+      "subtitle": "Wat we voorbereiden voor toekomstige versies van Backpacker Portal",
+      "title": "Geplande functies"
+    },
+    "general": {
+      "howToUse": "Hoe gebruik ik het platform?",
+      "howToUseAnswer": "Registreer je, maak een profiel en bekijk vacatures en voertuigen of word lid van de community. Alle functies zijn intuïtief en makkelijk te gebruiken.",
+      "safety": "Is het platform veilig?",
+      "whatIs": "Wat is Backpacker Portal?",
+      "whatIsAnswer": "Backpacker Portal is een platform voor reizigers dat mensen verbindt die werk zoeken, voertuigen kopen en verkopen en een community opbouwen. Het doel is een veilige en nuttige omgeving voor backpackers.",
+      "securityAnswer": "Inloggen verloopt via Supabase Auth, gegevens worden via versleutelde verbindingen verstuurd en jij beheert je cookietoestemming."
+    },
+    "changelog": {
+      "breaking": "Ingrijpende wijziging",
+      "bugfix": "Bugfix",
+      "feature": "Functie",
+      "improvement": "Verbetering"
+    },
+    "page": {
+      "subtitle": "Antwoorden op veelgestelde vragen en een overzicht van geplande functies voor Backpacker Portal",
+      "heading": "FAQ"
+    },
+    "priority": {
+      "high": "Hoog",
+      "low": "Laag",
+      "medium": "Gemiddeld"
+    },
+    "status": {
+      "completed": "Voltooid",
+      "in-progress": "Bezig",
+      "planned": "Gepland"
+    },
+    "technical": {
+      "performance": "Hoe zijn de prestaties geoptimaliseerd?",
+      "performanceAnswer": "We gebruiken lazy loading, code splitting, virtueel scrollen, beeldoptimalisatie, caching en andere moderne technieken voor maximale snelheid.",
+      "techStack": "Welke technologieën gebruiken jullie?",
+      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS en Vite."
+    },
+    "viewChangelog": "Changelog bekijken"
+  },
+  "feedback": {
+    "anonymous": "Anoniem",
+    "authRequired": "Log in om feedback te geven",
+    "categories": {
+      "accessibility": "Toegankelijkheid",
+      "documentation": "Documentatie",
+      "functionality": "Functionaliteit",
+      "internationalization": "Internationalisering",
+      "mobile": "Mobiel",
+      "other": "Overig",
+      "performance": "Prestaties",
+      "security": "Beveiliging"
+    },
+    "category": "Categorie",
+    "communityDescription": "Denk mee over de toekomst van BackpackerPortal",
+    "communityFeedback": "Feedback van de community",
+    "description": "Beschrijving",
+    "descriptionPlaceholder": "Beschrijf je feedback in detail, bij een bug ook de stappen om die te reproduceren",
+    "details": "Feedbackdetails",
+    "loadError": "Feedback laden mislukt",
+    "noFeedback": "Geen feedback gevonden",
+    "noFeedbackDescription": "Pas je zoekopdracht of filters aan",
+    "pageDescription": "Help ons BackpackerPortal te verbeteren door ideeën te delen, bugs te melden of vragen te stellen. Jouw feedback bepaalt onze prioriteiten in de ontwikkeling.",
+    "pageTitle": "Feedback van de community",
+    "priorities": {
+      "critical": "Kritiek",
+      "high": "Hoog",
+      "low": "Laag",
+      "medium": "Gemiddeld"
+    },
+    "priority": "Prioriteit",
+    "restriction": {
+      "title": "Feedback is alleen voor geregistreerde gebruikers",
+      "message": "Om feedback te geven en met de community in gesprek te gaan, moet je inloggen of je registreren."
+    },
+    "searchError": "Zoeken mislukt",
+    "searchPlaceholder": "Feedback zoeken...",
+    "status": {
+      "submitted": "Ingediend",
+      "under_review": "In beoordeling",
+      "in_progress": "In uitvoering",
+      "completed": "Voltooid",
+      "rejected": "Afgewezen",
+      "planned": "Gepland",
+      "testing": "In test",
+      "duplicate": "Duplicaat"
+    },
+    "submit": "Feedback versturen",
+    "submitDescription": "Help ons BackpackerPortal te verbeteren door ideeën te delen, bugs te melden of vragen te stellen.",
+    "submitError": "Feedback versturen mislukt",
+    "submitNew": "Feedback geven",
+    "submittedBy": "Ingediend door",
+    "submitting": "Versturen...",
+    "submitTitle": "Feedback geven",
+    "successMessage": "Bedankt dat je helpt BackpackerPortal te verbeteren!",
+    "successTitle": "Feedback verstuurd!",
+    "tags": "Tags",
+    "tagsHelp": "Voeg passende tags toe om je feedback beter in te delen",
+    "tagsPlaceholder": "Tags toevoegen...",
+    "title": "Titel",
+    "titlePlaceholder": "Korte omschrijving van je feedback",
+    "type": "Soort feedback",
+    "types": {
+      "bug": "Bugmelding",
+      "feature": "Functieverzoek",
+      "improvement": "Verbetering",
+      "other": "Overig",
+      "question": "Vraag"
+    },
+    "voteAuthRequired": "Log in om te stemmen",
+    "voteError": "Stemmen mislukt",
+    "voteSuccess": "Stem geteld!",
+    "voteSuccessMessage": "Bedankt voor je stem!",
+    "upvote": "Stem omhoog",
+    "downvote": "Stem omlaag",
+    "statusLabel": "Status"
+  },
+  "fileUpload": {
+    "authRequiredMessage": "Log in om bestanden te uploaden",
+    "clearAll": "Alles wissen",
+    "dropZoneSubtitle": "Ondersteunt",
+    "dropZoneTitle": "Sleep bestanden hierheen of klik om te bladeren",
+    "fileCategory": {
+      "other": "Overig"
+    },
+    "invalidFiles": "ongeldige bestanden",
+    "malwareScanEnabled": "Malwarescan ingeschakeld",
+    "maxFiles": "Max. bestanden",
+    "maxSize": "Max. grootte",
+    "noValidFiles": "Geen geldige bestanden",
+    "noValidFilesMessage": "Selecteer geldige bestanden om te uploaden",
+    "selectedFiles": "Geselecteerde bestanden",
+    "unknownError": "Onbekende fout",
+    "upload": "Uploaden",
+    "uploaded": "Geüpload",
+    "uploadFailed": "Uploaden mislukt",
+    "uploading": "Uploaden...",
+    "uploadSuccess": "Upload geslaagd",
+    "uploadSuccessMessage": "{{count}} bestand(en) geüpload",
+    "validFiles": "geldige bestanden",
+    "authRequired": "Inloggen vereist"
   },
   "footer": {
+    "about": {
+      "aboutUs": "Over ons",
+      "contact": "Contact",
+      "help": "Help",
+      "title": "Over ons"
+    },
+    "company": {
+      "description": "Seizoenswerk en working-holidaybanen voor reizigers.",
+      "title": "BackpackerPortal"
+    },
     "copyright": "Alle rechten voorbehouden.",
-    "forTravelers": "voor reizigers"
+    "forTravelers": "voor reizigers",
+    "legal": {
+      "cookies": "Cookies",
+      "privacy": "Privacybeleid",
+      "terms": "Gebruiksvoorwaarden",
+      "title": "Juridische informatie"
+    },
+    "madeWith": "Gemaakt met",
+    "quickLinks": {
+      "title": "Snelle links"
+    },
+    "social": {
+      "instagram": "BackpackerPortal op Instagram",
+      "facebook": "BackpackerPortal op Facebook",
+      "linkedin": "BackpackerPortal op LinkedIn"
+    },
+    "operator": "Beheerd door {{name}}, bedrijfsnummer {{id}}, {{address}}.",
+    "popular": "Populaire zoekopdrachten",
+    "jobsWith": "Banen: {{what}}"
   },
   "gdpr": {
+    "dataRequest": {
+      "correction": "Mijn gegevens corrigeren",
+      "description": "Beschrijving",
+      "descriptionPlaceholder": "Beschrijf je verzoek...",
+      "portability": "Gegevensoverdraagbaarheid",
+      "selectType": "Kies het type verzoek",
+      "submit": "Verzoek indienen",
+      "type": "Type verzoek",
+      "withdrawal": "Toestemming intrekken",
+      "title": "Gegevensverzoek"
+    },
+    "privacySettings": {
+      "analyticsDescription": "Help ons te begrijpen hoe je onze website gebruikt",
+      "communications": "Communicatie",
+      "communicationsDescription": "Updates en meldingen ontvangen",
+      "cookiePreferences": "Cookievoorkeuren",
+      "dataActions": "Gegevensacties",
+      "deleteData": "Mijn gegevens verwijderen",
+      "exportData": "Mijn gegevens exporteren",
+      "marketing": "Marketingcookies",
+      "marketingDescription": "Gebruikt om gepersonaliseerde advertenties te tonen",
+      "requestData": "Gegevenswijziging aanvragen",
+      "save": "Instellingen opslaan",
+      "thirdParty": "Diensten van derden",
+      "thirdPartyDescription": "Diensten van derden laten werken",
+      "title": "Privacyinstellingen",
+      "analytics": "Analytische cookies"
+    },
     "cookieBanner": {
       "acceptAll": "Alles accepteren",
-      "title": "We gebruiken cookies"
+      "acceptEssential": "Alleen essentiële",
+      "customize": "Aanpassen",
+      "privacyPolicy": "Privacybeleid",
+      "shortDescription": "We gebruiken cookies om je ervaring te verbeteren.",
+      "dismiss": "Cookiebanner sluiten",
+      "preferences": "Cookievoorkeuren",
+      "save": "Voorkeuren opslaan",
+      "categories": {
+        "necessary": "Noodzakelijk (altijd aan)",
+        "functional": "Functioneel",
+        "analytics": "Analytisch",
+        "marketing": "Marketing"
+      }
+    }
+  },
+  "help": {
+    "categories": {
+      "account": {
+        "description": "Profielbeheer en instellingen",
+        "title": "Account en instellingen"
+      },
+      "communication": {
+        "description": "Berichten en meldingen",
+        "title": "Communicatie"
+      },
+      "community": {
+        "description": "In contact komen met andere reizigers",
+        "title": "Community"
+      },
+      "gettingStarted": {
+        "description": "Basisinformatie over het gebruik van het platform",
+        "title": "Aan de slag"
+      },
+      "jobs": {
+        "description": "Hoe je banen vindt en krijgt",
+        "title": "Banen"
+      },
+      "vehicles": {
+        "title": "Voertuigen",
+        "buySellDescription": "Voertuigen kopen en verkopen"
+      }
+    },
+    "contact": {
+      "button": "Contact met support",
+      "description": "Ons supportteam staat voor je klaar. Neem contact op, we helpen je graag.",
+      "title": "Geen antwoord gevonden?"
+    },
+    "faq": {
+      "communityJoin": {
+        "question": "Hoe word ik lid van de community?",
+        "memberAnswer": "Registreer je en vul je profiel in. De community is een ledenoverzicht en je kunt iedereen een privébericht sturen."
+      },
+      "howToStart": {
+        "answer": "Registreer je, maak een profiel en bekijk vacatures en voertuigen of word lid van de reiscommunity.",
+        "question": "Hoe begin ik met BackpackerPortal?"
+      },
+      "jobApplication": {
+        "answer": "Klik op de vacature, lees de details en gebruik de knop 'Contact' om de werkgever te benaderen.",
+        "question": "Hoe solliciteer ik op een baan?"
+      },
+      "jobSearch": {
+        "answer": "Zoek op locatie, type werk en andere criteria. Neem via het platform direct contact op met werkgevers.",
+        "question": "Hoe vind ik werk in het buitenland?"
+      },
+      "messaging": {
+        "answer": "Ga naar het profiel van de gebruiker en klik op 'Bericht sturen', of ga naar Berichten.",
+        "question": "Hoe stuur ik een bericht aan een andere gebruiker?"
+      },
+      "passwordChange": {
+        "question": "Hoe wijzig ik mijn wachtwoord?",
+        "resetAnswer": "Log uit, open Inloggen, kies \"Wachtwoord vergeten\" en volg de link die we je mailen."
+      },
+      "profileEdit": {
+        "answer": "Ga naar Instellingen > Profiel en pas je gegevens, foto's en voorkeuren aan.",
+        "question": "Hoe bewerk ik mijn profiel?"
+      },
+      "registration": {
+        "answer": "Ja, de basisregistratie is helemaal gratis. Sommige premiumfuncties kunnen betaald zijn.",
+        "question": "Is registreren gratis?"
+      },
+      "vehiclePurchase": {
+        "answer": "Ja, op het platform kun je voertuigen kopen en verkopen. Alle transacties zijn veilig en transparant.",
+        "question": "Kan ik via het platform een voertuig kopen?"
+      }
+    },
+    "guides": {
+      "jobSearch": {
+        "description": "Tips en trucs om effectief werk te zoeken in het buitenland.",
+        "title": "Gids voor werk zoeken"
+      },
+      "profile": {
+        "description": "Leer hoe je een aantrekkelijk profiel maakt dat indruk maakt op werkgevers en de community.",
+        "title": "Het perfecte profiel maken"
+      },
+      "safety": {
+        "description": "Belangrijke informatie over veiligheid bij werken en reizen in het buitenland.",
+        "title": "Veilig reizen"
+      },
+      "title": "Gebruikersgidsen"
+    },
+    "hero": {
+      "subtitle": "Vind antwoorden op je vragen en ontdek hoe je BackpackerPortal gebruikt",
+      "title": "Hoe kunnen we je helpen?"
+    },
+    "search": {
+      "placeholder": "Zoeken in help..."
     }
   },
   "homepage": {
-    "features": {
-      "community": {
-        "title": "Community"
-      },
-      "jobs": {
-        "title": "Banen"
-      },
-      "title": "Wat we bieden",
-      "vehicles": {
-        "title": "Voertuigen"
-      }
+    "categories": {
+      "agriculture": "Werk op de boerderij",
+      "title": "Zoek op",
+      "titleAccent": "categorie"
+    },
+    "countries": {
+      "title": "Zoek op",
+      "titleAccent": "land"
     },
     "finalCta": {
-      "button": "Gratis registreren"
+      "action": "Maak een gratis account",
+      "heading": "Iets leuks gevonden?",
+      "text": "Maak een gratis account en houd je opgeslagen vacatures op al je apparaten."
     },
     "hero": {
-      "getStarted": "Werk vinden",
-      "title": "Backpacker Portal"
+      "headline": "Vind werk",
+      "headlineAccent": "terwijl je reist",
+      "searchButton": "Banen zoeken",
+      "searchLabel": "Banen zoeken",
+      "subline": "Seizoenswerk en working-holidaybanen in Nieuw-Zeeland, de VS, Canada, Australië, het VK en meer.",
+      "keywordPlaceholder": "Functie, bedrijf of plaats",
+      "shortcuts": "Snel zoeken"
+    },
+    "latest": {
+      "seeAll": "Alle banen bekijken",
+      "title": "Nieuwste banen",
+      "titleAccent": "voor reizigers"
+    },
+    "seo": {
+      "description": "Seizoenswerk, working-holiday- en remote banen voor reizigers. Zoek vacatures per land en categorie, gratis en zonder account.",
+      "title": "Working holiday & seizoenswerk"
     },
     "stats": {
-      "stories": {
-        "label": "Reisverslagen"
+      "daily": {
+        "label": "nieuwe banen",
+        "value": "Dagelijks"
+      },
+      "free": {
+        "label": "rondkijken, geen account nodig",
+        "value": "Gratis"
+      },
+      "jobs": {
+        "label": "Reisbanen"
+      }
+    },
+    "guides": {
+      "title": "Working-holidaygidsen",
+      "text": "Lees je in over visa en seizoenswerk voordat je vertrekt.",
+      "all": "Alle gidsen"
+    },
+    "how": {
+      "title": "Hoe het",
+      "titleAccent": "werkt",
+      "who": "Backpacker Portal wordt beheerd door {{name}} (bedrijfsnummer {{id}}), Tsjechië.",
+      "search": {
+        "title": "Zoeken",
+        "text": "Filter op land, categorie en wat de baan biedt. Gratis, geen account nodig."
+      },
+      "open": {
+        "title": "Open de originele vacature",
+        "text": "De meeste banen komen van andere vacaturesites. We linken naar de plek waar elke vacature is gepubliceerd."
+      },
+      "apply": {
+        "title": "Solliciteer direct",
+        "text": "Je solliciteert op die site, bij de werkgever of recruiter. Voor vacatures van leden heb je een gratis account nodig."
       }
     }
   },
   "jobs": {
-    "title": "Vacatures"
+    "accommodation": "Accommodatie",
+    "actions": {
+      "apply": "Nu solliciteren",
+      "messageAuthor": "Plaatser een bericht sturen",
+      "allJobs": "Alle banen",
+      "applyExternal": "Solliciteer op deze baan",
+      "applyExternalHint": "Opent de originele vacature op {{host}}",
+      "ownJob": "Dit is jouw vacature.",
+      "signInToApply": "Log in om te solliciteren",
+      "signInToApplyHint": "Deze baan is geplaatst door een lid. Met een gratis account kun je solliciteren en een bericht sturen.",
+      "createAccount": "Account aanmaken",
+      "interested": "Interesse?",
+      "listedVia": "Geplaatst via {{source}}"
+    },
+    "applications": {
+      "empty": "Nog geen sollicitaties",
+      "title": "Sollicitaties",
+      "loadError": "Sollicitaties konden niet worden geladen.",
+      "updateError": "De sollicitatie kon niet worden bijgewerkt. Probeer het opnieuw."
+    },
+    "apply": {
+      "coverLetter": "Motivatiebrief",
+      "coverLetterHint": "Vertel over je ervaring, je vaardigheden en waarom je goed past.",
+      "coverLetterPlaceholder": "Vertel ons waarom deze functie je interesseert...",
+      "description": "Solliciteer op deze functie. Zorg voor een uitgebreide motivatiebrief.",
+      "errors": {
+        "coverLetterRequired": "Een motivatiebrief is verplicht",
+        "failed": "Solliciteren mislukt",
+        "loginRequired": "Je moet ingelogd zijn om te solliciteren"
+      },
+      "resumeUrl": "Link naar cv (optioneel)",
+      "resumeUrlHint": "Geef een link naar je online cv of portfolio (Google Drive, Dropbox, eigen website, enz.)",
+      "submit": "Sollicitatie versturen",
+      "title": "Solliciteren",
+      "submitting": "Versturen..."
+    },
+    "author": {
+      "anonymous": "Anoniem"
+    },
+    "categories": {
+      "agriculture": "Landbouw",
+      "construction": "Bouw",
+      "education": "Onderwijs",
+      "healthcare": "Zorg",
+      "other": "Overig",
+      "remote": "Werken op afstand",
+      "retail": "Detailhandel",
+      "tourism": "Toerisme",
+      "hospitality": "Horeca"
+    },
+    "create": {
+      "fields": {
+        "additionalOptions": "Extra opties",
+        "basicInfo": "Basisgegevens",
+        "category": "Categorie",
+        "categoryDuration": "Categorie & duur",
+        "company": "Bedrijfsnaam",
+        "currency": "Valuta",
+        "description": "Functieomschrijving",
+        "descriptionTags": "Omschrijving & tags",
+        "duration": "Duur",
+        "employmentType": "Dienstverband",
+        "frequency": "Frequentie",
+        "location": "Locatie",
+        "locationSalary": "Locatie & salaris",
+        "salary": "Salaris",
+        "salaryAmount": "Salarisbedrag",
+        "tags": "Tags",
+        "tagsHelp": "Voeg passende tags toe zodat anderen je vacature vinden",
+        "title": "Functietitel",
+        "accommodation": "Inclusief accommodatie",
+        "descriptionCounter": "{{used}} / {{max}} tekens"
+      },
+      "new": "Vacature plaatsen",
+      "placeholders": {
+        "category": "Kies categorie",
+        "company": "bijv. Hotel Praag",
+        "description": "Uitgebreide functieomschrijving, eisen en voordelen...",
+        "duration": "Kies duur",
+        "employmentType": "Kies dienstverband",
+        "frequency": "Kies frequentie",
+        "location": "bijv. Praag, Tsjechië",
+        "salary": "bijv. 1200",
+        "tags": "Typ een tag en bevestig met Enter",
+        "title": "bijv. Hotelreceptionist"
+      },
+      "submit": "Vacature aanmaken",
+      "title": "Nieuwe vacature aanmaken"
+    },
+    "createNew": "Vacature toevoegen",
+    "description": {
+      "title": "Over de baan",
+      "empty": "Er is geen omschrijving opgegeven.",
+      "full": "Volledige omschrijving in de originele vacature"
+    },
+    "details": {
+      "postedOn": "Geplaatst op {{date}}",
+      "whereTitle": "Waar het is"
+    },
+    "durations": {
+      "3-6 months": "3-6 maanden",
+      "6+ months": "6+ maanden",
+      "permanent": "Vaste functie",
+      "1-3 months": "1-3 maanden"
+    },
+    "employmentTypes": {
+      "PART_TIME": "Parttime",
+      "FULL_TIME": "Fulltime",
+      "CONTRACT": "Contract",
+      "TEMPORARY": "Tijdelijk",
+      "CASUAL": "Oproepwerk"
+    },
+    "endOfList": "Je hebt alle beschikbare banen gezien",
+    "error": {
+      "backToList": "Alle banen bekijken",
+      "gone": "Deze baan is niet meer beschikbaar",
+      "goneHint": "De plek is waarschijnlijk vervuld of de vacature is verlopen. Er zijn genoeg andere banen."
+    },
+    "errors": {
+      "insufficientPermissions": "Onvoldoende rechten:",
+      "invalidData": "Ongeldige gegevens",
+      "jobNotFound": "Vacature niet gevonden",
+      "noPermission": "Je hebt geen toestemming voor deze actie",
+      "unexpectedError": "Er is een onverwachte fout opgetreden",
+      "createFailed": "De vacature kon niet worden aangemaakt. Probeer het opnieuw.",
+      "updateFailed": "De vacature kon niet worden opgeslagen. Probeer het opnieuw.",
+      "deleteFailed": "De vacature kon niet worden verwijderd. Probeer het opnieuw."
+    },
+    "filters": {
+      "any": "Alle",
+      "duration": "Duur"
+    },
+    "frequency": {
+      "daily": "Per dag",
+      "monthly": "Per maand",
+      "weekly": "Per week",
+      "yearly": "Per jaar",
+      "hourly": "Per uur"
+    },
+    "map": {
+      "geoDenied": "Je locatie kon niet worden bepaald. Check de toestemmingen van je browser.",
+      "locating": "Locatie bepalen…",
+      "nearMe": "Banen bij mij in de buurt",
+      "noJobs": "Geen banen passen bij deze filters.",
+      "viewJob": "Baan bekijken",
+      "youAreHere": "Je bent hier",
+      "geoUnsupported": "Locatie is niet beschikbaar op dit apparaat."
+    },
+    "moreTags": "Meer tags",
+    "my": {
+      "badge": "Jouw dashboard",
+      "description": "Beheer je vacatures en sollicitaties",
+      "empty": "Je hebt nog geen vacatures.",
+      "emptyTitle": "Geen vacatures",
+      "menu": "Mijn vacatures",
+      "title": "Mijn vacatures",
+      "deleteConfirm": "Vacature verwijderen",
+      "deleteConfirmDesc": "“{{title}}” verwijderen? Dit kan niet ongedaan worden gemaakt."
+    },
+    "noJobsDescription": "Pas je zoekopdracht of filters aan",
+    "noJobsFound": "Geen banen gevonden",
+    "noResults": {
+      "title": "Geen vacatures gevonden",
+      "remove": "“{{label}}” verwijderen"
+    },
+    "performance": {
+      "info": "Prestatie-informatie"
+    },
+    "postedBy": "Geplaatst door",
+    "search": {
+      "label": "Zoeken"
+    },
+    "searchPlaceholder": "Zoeken in vacatures...",
+    "resultsTotal_one": "{{formattedCount}} vacature",
+    "resultsTotal_other": "{{formattedCount}} vacatures",
+    "viewList": "Lijst",
+    "viewMap": "Kaart",
+    "application": {
+      "sent": "Je sollicitatie is verstuurd."
+    },
+    "perks": {
+      "accommodation": "Met accommodatie",
+      "meals": "Inclusief maaltijden",
+      "no_experience": "Geen ervaring nodig",
+      "seasonal": "Seizoenswerk",
+      "working_holiday": "Working holiday",
+      "visa_sponsorship": "Visumsponsoring",
+      "ski": "Ski & winter",
+      "summer": "Zomer",
+      "immediate_start": "Start direct"
+    },
+    "pay": {
+      "fromYearly": "Berekend op basis van {{amount}} per jaar (40 uur per week)",
+      "period": {
+        "hour": "uur",
+        "day": "dag",
+        "week": "week",
+        "month": "maand",
+        "year": "jaar"
+      }
+    },
+    "card": {
+      "via": "via {{source}}",
+      "remoteOk": "Remote banen van Remote OK"
+    },
+    "browse": {
+      "title": "Banen voor reizigers",
+      "keyword": "Banen zoeken",
+      "keywordPlaceholder": "Functie, bedrijf of plaats",
+      "country": "Land",
+      "anyCountry": "Alle landen",
+      "city": "Stad of regio",
+      "cityPlaceholder": "bijv. Queenstown",
+      "category": "Categorie",
+      "anyCategory": "Alle categorieën",
+      "perks": "Wat de baan biedt",
+      "moreFilters": "Meer filters",
+      "durationHint": "Alleen advertenties met een vermelde duur worden getoond.",
+      "newest": "nieuwste eerst",
+      "loadError": "De banen konden niet worden geladen. Check je verbinding.",
+      "showResultsUnknown": "Banen tonen",
+      "showResults_one": "Toon {{count}} baan",
+      "showResults_other": "Toon {{count}} banen"
+    },
+    "alert": {
+      "title": "Mail me banen zoals deze",
+      "summary": "Wekelijkse e-mail: nieuwe banen — {{what}}",
+      "summaryAll": "Wekelijkse e-mail: alle nieuwe banen",
+      "noDuration": "Het filter op contractduur geldt niet voor de e-mail.",
+      "email": "Je e-mailadres",
+      "submit": "Mail me",
+      "consent": "Door je aan te melden ga je akkoord met deze wekelijkse e-mail. Je kunt je altijd afmelden.",
+      "privacy": "Privacybeleid",
+      "success": "Je bent aangemeld. We mailen één keer per week.",
+      "successUnfiltered": "Je bent aangemeld. Filteren is nog niet mogelijk, dus de wekelijkse e-mail bevat alle nieuwe banen.",
+      "already": "Dit adres is al aangemeld.",
+      "updated": "Dit adres ontvangt de wekelijkse e-mail al. Wil je de filters wijzigen, meld je dan af via de link in de e-mail en meld je hier opnieuw aan.",
+      "invalid": "Voer een geldig e-mailadres in.",
+      "error": "Dat is niet gelukt. Probeer het opnieuw."
+    },
+    "detail": {
+      "apply": "Solliciteren",
+      "safety": "Betaal nooit om een baan te krijgen en stuur geen geld of kopieën van je ID voordat je weet wie de werkgever is.",
+      "report": "Deze baan melden",
+      "reportSubject": "Melding over vacature",
+      "guide": "Working-holidaygids: {{country}}",
+      "more": "Meer banen zoals deze"
+    },
+    "saved": {
+      "title": "Opgeslagen banen",
+      "guestNote": "Deze banen zijn alleen in deze browser opgeslagen. Log in om ze te bewaren en op je andere apparaten te zien.",
+      "signIn": "Log in om ze te bewaren",
+      "gone": "Niet meer beschikbaar: {{count}}",
+      "loadError": "Je opgeslagen banen konden niet worden geladen. Probeer het opnieuw.",
+      "empty": "Nog geen opgeslagen banen. Tik op het hartje bij een baan om die hier te bewaren.",
+      "listings": "Opgeslagen advertenties van de marktplaats"
+    },
+    "recent": {
+      "title": "Recent bekeken"
+    }
+  },
+  "languages": {
+    "dialogDescription": "Kies de taal van de interface.",
+    "machineTranslated": "Machinaal vertaald"
   },
   "listings": {
+    "card": {
+      "delete": "Verwijderen",
+      "edit": "Bewerken",
+      "featured": "Uitgelicht",
+      "inInventory": "In voorraad",
+      "noImage": "Geen afbeelding",
+      "pendingTransfer": "Overdracht loopt",
+      "sold": "Verkocht",
+      "view": "Bekijken"
+    },
+    "create": "Advertentie plaatsen",
+    "createNew": "Advertentie plaatsen",
+    "delete": {
+      "description": "Weet je zeker dat je deze advertentie wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+      "error": "Advertentie verwijderen mislukt",
+      "success": "Advertentie verwijderd",
+      "title": "Advertentie verwijderen?"
+    },
+    "deleteConfirm": "Advertentie verwijderen",
+    "deleteConfirmDesc": "Weet je zeker dat je deze advertentie wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "description": "Bekijk voertuigen, uitrusting en spullen die te koop staan",
+    "edit": {
+      "notOwner": "Je hebt geen toestemming om deze advertentie te bewerken."
+    },
+    "endOfList": "Je hebt alle beschikbare advertenties gezien",
+    "detail": {
+      "backToListings": "Terug naar advertenties",
+      "contactSeller": "Contact met verkoper",
+      "description": "Beschrijving",
+      "equipment": "Uitrusting",
+      "inspectionNotes": "Opmerkingen bij de keuring",
+      "inspectionValid": "Keuring geldig",
+      "listedOn": "Geplaatst op",
+      "loading": "Laden...",
+      "location": "Locatie",
+      "locationsAvailable": "{{count}} locaties beschikbaar",
+      "make": "Merk",
+      "makeOffer": "Bod doen",
+      "mileage": "Kilometerstand",
+      "model": "Model",
+      "notAvailable": "Deze advertentie is nu niet beschikbaar.",
+      "notFound": "Advertentie niet gevonden",
+      "price": "Prijs",
+      "seller": "Verkoper",
+      "vehicleDetails": "Voertuiggegevens",
+      "vin": "VIN",
+      "year": "Bouwjaar",
+      "yourOffer": "Jouw bod",
+      "offeredOn": "Geboden op",
+      "updateOffer": "Bod aanpassen",
+      "offerRejected": "Je bod is afgewezen",
+      "rejectedOffer": "Geboden",
+      "makeNewOffer": "Nieuw bod doen",
+      "signInToOffer": "Log in om een bod te doen"
+    },
+    "makeOffer": "Bod doen",
+    "makeOfferDescription": "Stuur je bod naar de verkoper. Die krijgt een melding en kan het accepteren of afwijzen.",
+    "askingPrice": "Vraagprijs",
+    "transfer": {
+      "buyer": "Koper",
+      "buyerReceived": "Koper heeft de ontvangst bevestigd",
+      "cancel": "Overdracht annuleren",
+      "cancelPrompt": "Deze overdracht annuleren? De advertentie komt dan weer te koop te staan.",
+      "completedDesc": "Deze overdracht is afgerond",
+      "completedTitle": "Overdracht afgerond",
+      "confirmationStatus": "Bevestigingsstatus",
+      "confirmDelivery": "Levering bevestigen",
+      "confirmDeliveryPrompt": "Bevestigen dat je het item hebt geleverd? Dit kan niet ongedaan worden gemaakt.",
+      "confirmReceipt": "Ontvangst bevestigen",
+      "confirmReceiptPrompt": "Bevestigen dat je het item hebt ontvangen? Dit kan niet ongedaan worden gemaakt.",
+      "finalPrice": "Eindprijs",
+      "ownershipTransferred": "Het eigendom is overgedragen aan de koper.",
+      "pendingDesc": "Beide partijen moeten bevestigen om de overdracht af te ronden",
+      "seller": "Verkoper",
+      "sellerConfirmed": "Verkoper heeft de levering bevestigd",
+      "status": {
+        "cancelled": "Geannuleerd",
+        "pending": "Wacht op bevestiging",
+        "processing": "In behandeling",
+        "completed": "Afgerond"
+      },
+      "youAreNowOwner": "Je bent nu de eigenaar van dit item.",
+      "youConfirmed": "Je hebt de levering bevestigd",
+      "youReceived": "Je hebt de ontvangst bevestigd",
+      "title": "Eigendomsoverdracht"
+    },
+    "yourOffer": "Jouw bod",
+    "difference": "Verschil",
+    "message": "Bericht",
+    "offerSuccess": "Bod verstuurd!",
+    "offerSuccessDescription": "De verkoper krijgt een melding van je bod.",
+    "offerError": "Bod plaatsen mislukt",
+    "submitOffer": "Bod versturen",
+    "messagePlaceholder": "Voeg een bericht voor de verkoper toe (optioneel)",
+    "filters": {
+      "category": "Categorie",
+      "condition": "Staat",
+      "currency": "Valuta",
+      "location": "Locatie",
+      "maxPrice": "Max. prijs",
+      "minPrice": "Min. prijs"
+    },
+    "form": {
+      "addLocation": "Locatie toevoegen",
+      "basicInfo": "Basisgegevens",
+      "category": "Categorie",
+      "condition": "Staat",
+      "currency": "Valuta",
+      "description": "Beschrijving",
+      "descriptionPlaceholder": "Beschrijf je item in detail...",
+      "equipment": "Uitrusting",
+      "equipmentPlaceholder": "bijv. GPS, dakdrager, enz. (druk op Enter om toe te voegen)",
+      "featureAsTop": "Uitlichten als topadvertentie (premium plaatsing)",
+      "inspectionNotes": "Opmerkingen bij de keuring",
+      "inspectionValidUntil": "Keuring geldig tot",
+      "listForSale": "Zet dit item te koop op de marktplaats",
+      "locationN": "Locatie {{n}}",
+      "locations": "Locaties",
+      "make": "Merk",
+      "makePlaceholder": "bijv. Toyota",
+      "mapPreview": "Kaartvoorbeeld",
+      "mileage": "Kilometerstand (km)",
+      "model": "Model",
+      "modelPlaceholder": "bijv. Camry",
+      "photos": "Foto's",
+      "photosHint": "Je kunt tot 10 foto's uploaden. De bestanden worden geüpload als je het formulier verstuurt.",
+      "price": "Prijs",
+      "primaryLocation": "Hoofdlocatie",
+      "saleSettings": "Verkoopinstellingen",
+      "searchLocation": "Zoek land of stad...",
+      "title": "Titel",
+      "titlePlaceholder": "bijv. Toyota Camry 2015",
+      "uploadError": "Foto's uploaden mislukt. Probeer het opnieuw.",
+      "vehicleDetails": "Voertuiggegevens",
+      "vin": "VIN",
+      "year": "Bouwjaar",
+      "invalidYear": "Voer een jaar tussen {{min}} en {{max}} in.",
+      "priceRequired": "Voer een prijs hoger dan 0 in om het item te koop te zetten.",
+      "saveError": "Advertentie opslaan mislukt."
+    },
+    "my": {
+      "badge": "Jouw marktplaats",
+      "description": "Beheer je items en voertuigen op de marktplaats",
+      "empty": "Je hebt nog geen advertenties. Plaats je eerste advertentie!",
+      "emptyTitle": "Geen advertenties",
+      "title": "Mijn advertenties"
+    },
+    "noResults": {
+      "description": "Pas je filters of zoekterm aan",
+      "title": "Geen advertenties gevonden"
+    },
+    "offers": {
+      "accept": "Bod accepteren",
+      "askingPrice": "Vraagprijs",
+      "buyerOffer": "Bod van koper",
+      "confirmAccept": "Bod accepteren",
+      "confirmAcceptDesc": "Dit bod accepteren? Hiermee start de overdracht.",
+      "confirmReject": "Bod afwijzen",
+      "confirmRejectDesc": "Dit bod afwijzen? Dit kan niet ongedaan worden gemaakt.",
+      "empty": "Nog geen biedingen",
+      "error": "Er is een fout opgetreden",
+      "message": "Bericht",
+      "offeredPrice": "Geboden prijs",
+      "reject": "Afwijzen",
+      "title": "Biedingen van kopers",
+      "myEmpty": "Je hebt nog niet geboden",
+      "unknownListing": "Onbekende advertentie",
+      "sellerLabel": "Verkoper",
+      "offeredOn": "Geboden op",
+      "yourMessage": "Jouw bericht",
+      "viewListing": "Advertentie bekijken",
+      "yourOffer": "Jouw bod",
+      "status": {
+        "cancelled": "Geannuleerd",
+        "expired": "Verlopen",
+        "pending": "In afwachting",
+        "accepted": "Geaccepteerd",
+        "rejected": "Afgewezen",
+        "withdrawn": "Ingetrokken"
+      }
+    },
+    "tabs": {
+      "myListings": "Mijn advertenties",
+      "myOffers": "Mijn biedingen"
+    },
+    "results": "{{count}} advertenties weergegeven",
+    "search": {
+      "placeholder": "Advertenties zoeken..."
+    },
+    "stats": {
+      "forSale": "Te koop",
+      "inInventory": "In voorraad",
+      "sold": "Verkocht",
+      "total": "Totaal"
+    },
     "title": "Marktplaats",
     "categories": {
       "campingGear": "Kampeeruitrusting",
@@ -89,57 +1253,432 @@
       "sports": "Sport",
       "books": "Boeken",
       "other": "Overig"
+    },
+    "offerUpdated": "Bod bijgewerkt"
+  },
+  "location": {
+    "backToCountries": "← Terug naar landen",
+    "cities": "Steden",
+    "countries": "Landen",
+    "noLocationFound": "Geen locatie gevonden.",
+    "otherCountries": "Overige landen",
+    "searchPlaceholder": "Zoek land of stad...",
+    "selectCity": "Kies hieronder een stad uit de lijst",
+    "selectCountryFirst": "Kies eerst een land, dan een stad",
+    "selectCountryThenCity": "Selecteer eerst een land en kies dan een stad",
+    "selectPlaceholder": "Kies een locatie..."
+  },
+  "notifications": {
+    "offers": {
+      "title": "Nieuwe activiteit bij biedingen",
+      "message": "Je hebt {{count}} ongelezen bod(en)"
+    }
+  },
+  "marketplace": {
+    "jobs": {
+      "description": "Vind reisbanen en kansen over de hele wereld"
+    },
+    "map": {
+      "noListingsWithLocation": "Geen advertenties met locatiegegevens beschikbaar",
+      "viewDetails": "Details bekijken"
+    },
+    "subtitle": "Vind alles wat je nodig hebt voor je backpackavonturen",
+    "title": "Backpackersmarktplaats",
+    "vehicles": {
+      "description": "Koop, verkoop of huur voertuigen voor je reizen"
+    },
+    "viewToggle": {
+      "combined": "Gecombineerd",
+      "combinedView": "Gecombineerde weergave",
+      "list": "Lijst",
+      "listView": "Lijstweergave",
+      "map": "Kaart",
+      "mapView": "Kaartweergave"
     }
   },
   "messages": {
+    "ariaLabel": "Typ een bericht",
+    "badge": "Jouw inbox",
+    "conversation": "Gesprek",
+    "conversations": "Gesprekken",
+    "filters": {
+      "all": "Alle",
+      "direct": "Direct",
+      "jobs": "Banen",
+      "listings": "Advertenties"
+    },
+    "inputLabel": "Typ een bericht",
+    "inputPlaceholder": "Schrijf een bericht...",
+    "loading": "Laden...",
+    "noConversations": "Nog geen gesprekken.",
+    "noMessages": "Nog geen berichten.",
+    "noConversationsFiltered": "Geen gesprekken van dit type.",
+    "pickConversation": "Kies een gesprek om te chatten.",
+    "placeholder": "Typ een bericht...",
+    "restriction": {
+      "message": "Je moet ingelogd zijn om berichten te bekijken",
+      "title": "Beperkte toegang"
+    },
+    "scrollForMore": "Scroll omhoog voor oudere berichten...",
     "send": "Versturen",
-    "title": "Berichten"
+    "seo": {
+      "description": "Beheer je berichten en communicatie",
+      "title": "Berichten"
+    }
   },
   "nav": {
     "community": "Community",
+    "communityDesc": "Kom in contact met reizigers",
+    "faq": "FAQ",
     "jobs": "Vacatures",
-    "vehicles": "Voertuigen"
+    "jobsDesc": "Vind wereldwijd reisbanen",
+    "vehicles": "Voertuigen",
+    "vehiclesDesc": "Voertuigen kopen en verkopen",
+    "mobile": {
+      "jobs": "Banen",
+      "saved": "Bewaard",
+      "guides": "Gidsen",
+      "more": "Meer"
+    }
   },
   "navigation": {
-    "about": "Over ons",
     "community": "Community",
-    "home": "Home",
+    "feedback": "Feedback",
     "jobs": "Vacatures",
     "language": "Taal",
     "listings": "Marktplaats",
+    "marketplace": "Marktplaats",
     "menu": "Menu",
     "messages": "Berichten",
+    "myListings": "Mijn advertenties",
+    "mySection": "Mijn",
+    "myTravelPlans": "Mijn reisplannen",
     "profile": "Profiel",
     "settings": "Instellingen",
-    "travel": "Reizen",
-    "travel_stories": "Verhalen"
+    "travelPlans": "Reisplannen",
+    "vehicles": "Voertuigen",
+    "favorites": "Favorieten",
+    "jobsShort": "Banen",
+    "guides": "Gidsen",
+    "saved": "Opgeslagen",
+    "more": "Meer",
+    "guestNote": "Je hebt geen account nodig om banen te zoeken of op te slaan."
   },
   "offline": {
-    "title": "Je bent offline"
+    "draftMessages": "Conceptberichten schrijven (lokaal opgeslagen)",
+    "features": "Offline kun je:",
+    "message": "Check je internetverbinding en probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
+    "title": "Je bent offline",
+    "viewCached": "Eerder geladen pagina's bekijken",
+    "viewProfile": "Je profiel bekijken"
+  },
+  "performance": {
+    "metrics": {
+      "lastUpdate": "Laatste update",
+      "memory": "Geheugen",
+      "renderTime": "Rendertijd",
+      "domNodes": "DOM-nodes"
+    },
+    "monitor": {
+      "title": "Prestatiemonitor"
+    },
+    "status": {
+      "critical": "Kritiek",
+      "warning": "Waarschuwing",
+      "good": "Goed"
+    },
+    "suggestions": {
+      "title": "Suggesties voor optimalisatie"
+    }
   },
   "profile": {
-    "editProfile": "Profiel bewerken"
+    "addInterest": "Interesse toevoegen",
+    "addLanguage": "Taal toevoegen",
+    "basicInfo": "Basisgegevens",
+    "bio": "Over mij",
+    "bioPlaceholder": "Vertel ons over jezelf en je reisdromen...",
+    "createProfile": "Profiel aanmaken",
+    "createProfilePrompt": "Maak een profiel en begin je backpackreis.",
+    "createSuccess": "Profiel aangemaakt",
+    "dateOfBirth": "Geboortedatum",
+    "displayName": "Weergavenaam",
+    "displayNamePlaceholder": "Zo zien anderen je",
+    "editProfile": "Profiel bewerken",
+    "experienceBeginner": "Beginner",
+    "experienceExpert": "Expert",
+    "experienceIntermediate": "Gevorderd",
+    "firstName": "Voornaam",
+    "firstNamePlaceholder": "Vul je voornaam in",
+    "imageTooLarge": "Afbeelding is te groot (max. 5MB)",
+    "imageUploadFailed": "Afbeelding uploaden mislukt",
+    "imageUploadSuccess": "Afbeelding geüpload",
+    "interestPlaceholder": "bijv. Wandelen, fotografie",
+    "interests": "Interesses",
+    "invalidImageType": "Upload een afbeeldingsbestand",
+    "languagePlaceholder": "bijv. Engels, Spaans",
+    "languages": "Talen",
+    "lastName": "Achternaam",
+    "lastNamePlaceholder": "Vul je achternaam in",
+    "location": "Locatie",
+    "locationInfo": "Locatie & reizen",
+    "locationPlaceholder": "Huidige stad of land",
+    "makeProfilePublic": "Mijn profiel zichtbaar maken voor andere backpackers",
+    "memberSince": "Lid sinds",
+    "nationality": "Nationaliteit",
+    "nationalityPlaceholder": "Je nationaliteit",
+    "noInterests": "Nog geen interesses toegevoegd",
+    "noLanguages": "Nog geen talen toegevoegd",
+    "noProfile": "Nog geen profiel",
+    "privacy": "Privacyinstellingen",
+    "private": "Privé",
+    "profileDescription": "Vul je profiel aan en kom in contact met andere backpackers om nieuwe kansen te ontdekken.",
+    "profileInfo": "Profielgegevens",
+    "profileVisibility": "Zichtbaarheid van profiel",
+    "public": "Openbaar",
+    "saveFailed": "Profiel opslaan mislukt",
+    "socialMedia": "Social media",
+    "travelExperience": "Reiservaring",
+    "updateProfile": "Profiel bijwerken",
+    "updateSuccess": "Profiel bijgewerkt",
+    "uploadProfilePicture": "Klik op het icoon om een profielfoto te uploaden"
+  },
+  "settings": {
+    "badge": "Voorkeuren",
+    "cookies": {
+      "analytics": "Analytische cookies",
+      "analyticsDesc": "Helpen ons de site te verbeteren",
+      "essential": "Essentiële cookies",
+      "essentialDesc": "Nodig om de site te laten werken",
+      "functional": "Functionele cookies",
+      "functionalDesc": "Onthouden je voorkeuren",
+      "marketing": "Marketingcookies",
+      "marketingDesc": "Gepersonaliseerde advertenties",
+      "title": "Cookies & privacy"
+    },
+    "description": "Beheer je voorkeuren",
+    "notifications": {
+      "email": "E-mailmeldingen",
+      "emailDesc": "Updates per e-mail ontvangen",
+      "marketing": "Marketingberichten",
+      "marketingDesc": "Promotiemails en updates ontvangen",
+      "push": "Pushmeldingen",
+      "pushDesc": "Pushmeldingen in de browser ontvangen",
+      "title": "Meldingen"
+    },
+    "privacy": {
+      "friends": "Alleen vrienden",
+      "private": "Privé",
+      "profileVisibility": "Zichtbaarheid van profiel",
+      "public": "Openbaar",
+      "showEmail": "E-mailadres tonen",
+      "showEmailDesc": "Anderen mogen je e-mailadres zien",
+      "showLocation": "Locatie tonen",
+      "showLocationDesc": "Anderen mogen je locatie zien",
+      "title": "Privacy"
+    },
+    "saveError": "Instellingen opslaan mislukt. Probeer het opnieuw.",
+    "saveSuccess": "Instellingen opgeslagen!",
+    "title": "Instellingen",
+    "loadError": "Instellingen laden mislukt. Standaardwaarden worden gebruikt."
   },
   "travel": {
-    "title": "Reisplanning"
+    "actions": {
+      "delete": "Plan verwijderen",
+      "edit": "Plan bewerken",
+      "view": "Details bekijken",
+      "create": "Plan maken"
+    },
+    "basics": {
+      "notes": "Notities",
+      "notesPlaceholder": "Voeg notities toe over je reisplan",
+      "titlePlaceholder": "Vul een titel voor het plan in",
+      "visibility": "Zichtbaarheid",
+      "title": "Titel"
+    },
+    "create": {
+      "add": "Toevoegen",
+      "cancel": "Annuleren",
+      "create": "Plan maken",
+      "creating": "Aanmaken...",
+      "destinationPlaceholder": "Bestemming toevoegen...",
+      "destinations": "Bestemmingen",
+      "duration": "Duur",
+      "endDate": "Einddatum",
+      "errors": {
+        "failed": "Reisplan aanmaken mislukt. Probeer het opnieuw.",
+        "invalidDates": "De startdatum moet vóór de einddatum liggen"
+      },
+      "itinerary": "Reisschema",
+      "notes": "Notities & details",
+      "notesLabel": "Extra notities",
+      "notesPlaceholder": "Beschrijf je reis, speciale wensen of andere details...",
+      "participantPlaceholder": "E-mailadres van deelnemer toevoegen...",
+      "participants": "Deelnemers",
+      "startDate": "Startdatum",
+      "titlePlaceholder": "bijv. Backpacken door Europa 2024",
+      "tripTitle": "Titel van de reis",
+      "visibility": "Zichtbaarheid & delen",
+      "visibilityLabel": "Wie mag dit plan zien?",
+      "basicInfo": "Basisgegevens",
+      "endBeforeStart": "De einddatum mag niet vóór de startdatum liggen.",
+      "error": "Het reisplan kon niet worden aangemaakt. Probeer het opnieuw."
+    },
+    "createNew": "Plan maken",
+    "days": "dagen",
+    "delete": {
+      "error": "Reisplan verwijderen mislukt. Probeer het opnieuw.",
+      "confirm": "Weet je zeker dat je dit reisplan wilt verwijderen?"
+    },
+    "description": "Plan je backpackavonturen en kom in contact met andere reizigers",
+    "duration": "Duur",
+    "endOfList": "Je hebt alle reisplannen gezien",
+    "filters": {
+      "destinations": "Bestemmingen",
+      "endDate": "Einddatum",
+      "startDate": "Startdatum",
+      "visibility": "Zichtbaarheid"
+    },
+    "itinerary": {
+      "location": "Locatie",
+      "note": "Notitie (optioneel)",
+      "title": "Activiteit",
+      "titlePlaceholder": "Titel van de activiteit",
+      "date": "Datum"
+    },
+    "my": {
+      "badge": "Jouw reizen",
+      "description": "Beheer je reisplannen en reisschema's",
+      "empty": "Je hebt nog geen reisplannen.",
+      "emptyTitle": "Geen reisplannen",
+      "title": "Mijn reisplannen"
+    },
+    "noResults": {
+      "description": "Pas je filters aan of maak je eerste reisplan",
+      "title": "Geen reisplannen gevonden"
+    },
+    "participants": "deelnemers",
+    "private": "Privé",
+    "public": "Openbaar",
+    "results": "{{count}} reisplannen weergegeven",
+    "search": {
+      "placeholder": "Reisplannen zoeken..."
+    },
+    "shared": {
+      "title": "Met mij gedeeld",
+      "badge": "Gedeeld"
+    },
+    "title": "Reisplanning",
+    "visibility": {
+      "private": "Privé",
+      "privateDesc": "Alleen jij en uitgenodigde deelnemers kunnen dit plan zien",
+      "publicDesc": "Iedereen kan dit plan vinden en bekijken",
+      "public": "Openbaar"
+    },
+    "publicPlans": "Openbare reisplannen"
   },
   "travelLogs": {
+    "backToMyLogs": "Terug naar mijn reisverslagen",
+    "backToStories": "Terug naar verhalen",
     "card": {
+      "noPhoto": "📝 Geen foto",
       "readMore": "Lees meer"
     },
+    "create": "Reisverslag maken",
+    "creating": "Aanmaken...",
+    "delete": {
+      "description": "Weet je zeker dat je dit reisverslag wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+      "error": "Reisverslag verwijderen mislukt",
+      "success": "Reisverslag verwijderd",
+      "title": "Reisverslag verwijderen?"
+    },
+    "description": "Ontdek avonturen en ervaringen van reizigers over de hele wereld",
+    "detail": {
+      "author": "Auteur",
+      "photos": "Foto's",
+      "title": "Reisverhaal",
+      "viewProfile": "Profiel van auteur bekijken"
+    },
+    "edit": {
+      "title": "Reisverslag bewerken"
+    },
+    "emptyMyLogs": "Je hebt nog geen reisverhalen gedeeld. Deel je eerste avontuur!",
+    "errors": {
+      "contentRequired": "Inhoud is verplicht",
+      "createFailed": "Reisverslag aanmaken mislukt",
+      "loadFailed": "Reisverslag laden mislukt",
+      "loadListFailed": "Reisverslagen laden mislukt",
+      "loginRequired": "Je moet ingelogd zijn om een reisverslag te maken",
+      "notFound": "Reisverslag niet gevonden",
+      "notOwner": "Je kunt alleen je eigen reisverslagen bewerken",
+      "titleRequired": "Titel is verplicht",
+      "updateFailed": "Reisverslag bijwerken mislukt"
+    },
+    "form": {
+      "location": "Locatie",
+      "locationPlaceholder": "bijv. Reykjavik, IJsland",
+      "private": "🔒 Privé (alleen zichtbaar voor jou)",
+      "public": "🌍 Openbaar (zichtbaar voor iedereen)",
+      "story": "Verhaal",
+      "storyPlaceholder": "Vertel ons over je ervaring...",
+      "title": "Titel",
+      "titlePlaceholder": "bijv. Mijn avontuur in IJsland",
+      "visibility": "Zichtbaarheid"
+    },
+    "loginToView": "Log in om je reisverhalen te bekijken",
     "myStories": "Mijn verhalen",
+    "myTravelStories": "Mijn reisverhalen",
+    "noStories": "Nog geen openbare reisverhalen. Wees de eerste die er een deelt!",
+    "shareDescription": "Vertel de wereld over je avonturen en ervaringen",
     "shareStory": "Verhaal delen",
-    "title": "Reisverhalen"
+    "shareYourStory": "Deel je reisverhaal",
+    "title": "Reisverhalen",
+    "visibility": {
+      "private": "🔒 Privé",
+      "public": "🌍 Openbaar"
+    }
   },
   "ui": {
+    "drawer": {
+      "close": "Paneel sluiten",
+      "closeMenu": "Menu sluiten"
+    },
+    "error": {
+      "dismiss": "Foutmelding sluiten"
+    },
+    "loadingSpinner": "Laadindicator",
     "modal": {
+      "close": "Sluiten"
+    },
+    "navigation": {
+      "breadcrumb": "Kruimelpad",
+      "home": "Home",
+      "main": "Hoofdnavigatie",
+      "mobile": "Mobiele navigatie",
+      "skipToContent": "Ga naar de hoofdinhoud"
+    },
+    "notifications": {
+      "ariaLabel": "Meldingen",
+      "list": "Lijst met meldingen",
+      "markAllAsRead": "Alles als gelezen markeren",
+      "title": "Meldingen"
+    },
+    "tagsInput": {
+      "removeTag": "Tag verwijderen"
+    },
+    "share": {
+      "copied": "Link gekopieerd",
+      "share": "Delen",
+      "failed": "Kopieer de link uit de adresbalk"
+    },
+    "sheet": {
       "close": "Sluiten"
     }
   },
-  "vehicles": {
-    "market": {
-      "title": "Voertuigenmarkt"
-    }
+  "user": {
+    "myProfile": "Mijn profiel",
+    "profile": "Gebruikersprofiel",
+    "settings": "Instellingen"
   },
   "commandPalette": {
     "navigate": "Navigeren",
@@ -169,7 +1708,9 @@
     "placeholder": "Zoek of ga naar…",
     "empty": "Geen resultaten.",
     "results": "Resultaten",
-    "open": "Zoeken"
+    "open": "Zoeken",
+    "saved": "Opgeslagen banen",
+    "guides": "Working-holidaygidsen"
   },
   "invite": {
     "title": "Nodig vrienden uit, vergroot je crew",
@@ -192,9 +1733,9 @@
     "placeholder": "jij@email.com",
     "action": "Aanmelden",
     "loading": "…",
-    "success": "Gelukt! Check je inbox. 🎉",
     "already": "Je bent al aangemeld.",
-    "error": "Voer een geldig e-mailadres in en probeer opnieuw."
+    "error": "Voer een geldig e-mailadres in en probeer opnieuw.",
+    "subscribedWeekly": "Je bent aangemeld. Vacaturemeldingen worden wekelijks verstuurd."
   },
   "install": {
     "title": "Installeer Backpacker Portal",
@@ -202,5 +1743,32 @@
     "action": "Installeren",
     "dismiss": "Niet nu",
     "close": "Sluiten"
+  },
+  "favorites": {
+    "loadError": "Favorieten laden mislukt",
+    "remove": "Uit favorieten verwijderen",
+    "add": "Aan favorieten toevoegen",
+    "title": "Favorieten",
+    "description": "Je opgeslagen advertenties en vacatures",
+    "badge": "Jouw favorieten",
+    "empty": "Nog geen favorieten",
+    "emptyHint": "Tik op het hartje bij een advertentie of vacature om die hier op te slaan.",
+    "listings": "Favoriete advertenties",
+    "jobs": "Favoriete vacatures"
+  },
+  "search": {
+    "placeholder": "Banen zoeken…",
+    "searching": "Zoeken...",
+    "noResults": "Geen resultaten",
+    "types": {
+      "listing": "Advertentie",
+      "job": "Baan",
+      "travelLog": "Reisverslag"
+    },
+    "clear": "Zoekopdracht wissen",
+    "allJobs": "Alle banen voor “{{q}}”"
+  },
+  "reactions": {
+    "loginToReact": "Log in om te reageren"
   }
 }

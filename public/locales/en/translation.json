@@ -6,31 +6,19 @@
         "title": "Traveler Community"
       },
       "jobs": {
-        "map": {
-          "nearMe": "Jobs near me",
-          "locating": "Locating…",
-          "youAreHere": "You are here",
-          "viewJob": "View job",
-          "noJobs": "No jobs match these filters.",
-          "geoUnsupported": "Location isn't available on this device.",
-          "geoDenied": "Couldn't get your location. Check your browser permissions."
-        },
         "description": "Find work abroad that allows you to travel and earn money.",
         "title": "Jobs Around the World"
       },
       "safety": {
-        "description": "Verified profiles and security measures for all users.",
         "title": "Safety and Trust",
         "sourcesDescription": "Jobs are aggregated from public job feeds and members' postings and are not individually verified."
       },
       "vehicles": {
-        "description": "Rent or buy a vehicle for your adventure.",
         "title": "Vehicles for Travelers",
         "buySellDescription": "Buy or sell a vehicle for your adventure."
       }
     },
     "hero": {
-      "badge": "About Us",
       "description": "We connect travelers with opportunities that change lives and open new horizons.",
       "subtitle": "Your gateway to jobs, vehicles, and community of travelers around the world",
       "title": "BackpackerPortal"
@@ -38,13 +26,6 @@
     "mission": {
       "description": "We want to enable every traveler to find work, transportation, and community anywhere in the world. We believe that travel should be accessible, safe, and enriching for everyone.",
       "title": "Our Mission"
-    },
-    "stats": {
-      "countries": "Countries",
-      "jobs": "Job Offers",
-      "title": "Our Numbers",
-      "users": "Users",
-      "vehicles": "Vehicles"
     },
     "story": {
       "description": "BackpackerPortal was born from the desire to make travel more accessible and easier. As former travelers, we experienced problems finding work, transportation, and connecting with local communities.",
@@ -61,7 +42,6 @@
         "title": "Passion for Travel"
       },
       "quality": {
-        "description": "We provide only verified and quality offers.",
         "title": "Service Quality",
         "sourcesDescription": "Listings come from public job feeds and our members. We do not verify each one, so check the details before you commit."
       },
@@ -90,7 +70,7 @@
     "callback": {
       "completing": "Completing sign in...",
       "error": "Authentication failed",
-      "redirecting": "Redirecting to homepage in {seconds} seconds..."
+      "redirecting": "Redirecting to homepage in {{seconds}} seconds..."
     },
     "confirmPassword": "Confirm Password",
     "confirmPasswordPlaceholder": "Confirm your password",
@@ -106,24 +86,18 @@
       "rateLimit": "Too many requests. Please wait a moment and try again.",
       "weakPassword": "This password is too weak. Use at least 8 characters."
     },
-    "extendSession": "Extend Session",
     "forgotPassword": "Forgot Password?",
     "forgotPasswordDescription": "Enter your email address and we'll send you a link to reset your password.",
     "login": "Login",
-    "logoutNow": "Logout Now",
     "newPassword": "New Password",
     "noAccount": "Don't have an account?",
-    "notLoggedIn": "You are not logged in",
     "orContinueWith": "Or continue with",
     "password": "Password",
     "passwordPlaceholder": "Enter your password",
-    "passwordResetEmailDescription": "Check your email for a link to reset your password. If it doesn't appear within a few minutes, check your spam folder.",
-    "passwordResetEmailSent": "Password Reset Email Sent",
     "passwordResetError": "Failed to send password reset email. Please try again.",
     "passwordResetSuccess": "Password Updated",
     "passwordResetSuccessDescription": "Your password has been updated. Redirecting...",
     "passwordsDoNotMatch": "Passwords do not match",
-    "passwordTooShort": "Password must be at least 6 characters",
     "refreshStatus": "Refresh Status",
     "register": "Register",
     "registrationInfo": "Registration is free and takes just a few minutes",
@@ -139,10 +113,8 @@
     "signOut": "Sign Out",
     "signUp": "Sign Up",
     "signUpDescription": "Create an account to start your backpacking journey",
-    "timeoutDescription": "Click 'Extend Session' to stay logged in, or 'Logout Now' to sign out immediately.",
-    "timeoutWarning": "Your session will expire in {time}",
     "tooManyAttempts": "Too many login attempts. Please try again later.",
-    "tryAgainIn": "Try again in {time}",
+    "tryAgainIn": "Try again in {{time}}",
     "updatePassword": "Update Password",
     "verificationEmailError": "Failed to send verification email. Please try again.",
     "verificationEmailSent": "Verification email sent successfully!",
@@ -188,8 +160,6 @@
       "title": "Filters"
     },
     "hide": "Hide",
-    "invalidDate": "Invalid date",
-    "language": "Language",
     "loading": "Loading...",
     "loginRequired": "Please log in to view your listings",
     "noItemsFound": "No items found",
@@ -197,12 +167,10 @@
     "noResults": "No items found",
     "notifications": {
       "loadError": "Failed to load notifications.",
-      "markAllAsRead": "Mark all as read",
       "markAsReadError": "Failed to mark notifications as read.",
       "noNotifications": "No notifications",
       "title": "Notifications"
     },
-    "notProvided": "Not provided",
     "offline": "No internet connection",
     "ok": "OK",
     "optional": "optional",
@@ -231,7 +199,6 @@
       "languages": "Languages",
       "location": "Location"
     },
-    "noProfiles": "No public profiles yet.",
     "noResults": {
       "description": "Try adjusting your filters or search term",
       "title": "No travelers found"
@@ -245,8 +212,7 @@
       "placeholder": "Search travelers..."
     },
     "seo": {
-      "description": "Connect with fellow backpackers and travelers from around the world",
-      "title": "Community - Backpacker Portal"
+      "description": "Connect with fellow backpackers and travelers from around the world"
     },
     "title": "Community",
     "error": {
@@ -257,25 +223,17 @@
     "departments": {
       "business": {
         "description": "Partner programs and collaboration",
-        "email": "business@backpackerportal.com",
         "title": "Business Cooperation"
       },
       "feedback": {
         "description": "Your opinions and suggestions for improvement",
-        "email": "feedback@backpackerportal.com",
         "title": "Feedback and Suggestions"
       },
       "support": {
         "description": "Help with using the platform",
-        "email": "support@backpackerportal.com",
         "title": "User Support"
       },
       "title": "Departments"
-    },
-    "faq": {
-      "button": "View FAQ",
-      "description": "You might find the answer to your question in our FAQ",
-      "title": "Frequently Asked Questions"
     },
     "form": {
       "email": "Email",
@@ -298,23 +256,19 @@
     "info": {
       "address": {
         "description": "Main office",
-        "title": "Address",
-        "value": "Povrly, Czech Republic"
+        "title": "Address"
       },
       "email": {
         "description": "Write to us anytime",
-        "title": "Email",
-        "value": "info@backpackerportal.com"
+        "title": "Email"
       },
       "hours": {
         "description": "CET/CEST",
-        "title": "Opening Hours",
-        "value": "Mon-Fri 9:00-17:00"
+        "title": "Opening Hours"
       },
       "phone": {
         "description": "Mon-Fri 9:00-17:00",
-        "title": "Phone",
-        "value": "+420 734 839 007"
+        "title": "Phone"
       },
       "title": "Contact Information"
     }
@@ -329,20 +283,17 @@
       "_fbp": {
         "duration": "3 months",
         "provider": "Facebook",
-        "purpose": "Facebook Pixel - ad tracking",
-        "type": "marketing"
+        "purpose": "Facebook Pixel - ad tracking"
       },
       "_ga": {
         "duration": "2 years",
         "provider": "Google",
-        "purpose": "Google Analytics - visit tracking",
-        "type": "analytics"
+        "purpose": "Google Analytics - visit tracking"
       },
       "session_id": {
         "duration": "Until browser closes",
         "provider": "BackpackerPortal",
-        "purpose": "User session identification",
-        "type": "essential"
+        "purpose": "User session identification"
       },
       "table": {
         "duration": "Retention period",
@@ -355,13 +306,11 @@
       "user_preferences": {
         "duration": "1 year",
         "provider": "BackpackerPortal",
-        "purpose": "Storing user preferences",
-        "type": "essential"
+        "purpose": "Storing user preferences"
       }
     },
     "hero": {
       "badge": "Cookies",
-      "description": "Cookies help us provide a better user experience. Read how we use them and how you can manage them.",
       "lastUpdated": "Last updated",
       "subtitle": "How we use cookies on BackpackerPortal",
       "title": "Cookie Usage"
@@ -475,7 +424,7 @@
     },
     "future": {
       "languages": "What languages do you support?",
-      "languagesAnswer": "Currently Czech and English. We plan to add Spanish, German, French and other European languages.",
+      "languagesAnswer": "The site is available in 16 languages. English and Czech are written by us; the other languages are machine-translated, so tell us if something reads wrong.",
       "mobileApp": "Will there be a mobile app?",
       "mobileAppAnswer": "Yes! We're planning native mobile apps for iOS and Android with push notifications, offline mode and better UX for mobile devices.",
       "whatsNext": "What features are you planning?",
@@ -489,7 +438,6 @@
       "howToUse": "How to use the platform?",
       "howToUseAnswer": "Register, create a profile and start browsing job offers, vehicles or join the community. All features are intuitive and easy to use.",
       "safety": "Is the platform safe?",
-      "safetyAnswer": "Yes, we use Firebase Authentication, GDPR compliance, cookie consent and other security measures. All data is encrypted and protected.",
       "whatIs": "What is Backpacker Portal?",
       "whatIsAnswer": "Backpacker Portal is a platform for travelers that connects people looking for jobs, buying and selling vehicles, and building community. The goal is to create a safe and useful environment for backpackers.",
       "securityAnswer": "Sign-in is handled by Supabase Auth, data is sent over encrypted connections, and you control your cookie consent."
@@ -502,7 +450,6 @@
     },
     "page": {
       "subtitle": "Answers to frequently asked questions and overview of planned features for Backpacker Portal",
-      "title": "FAQ",
       "heading": "FAQ"
     },
     "priority": {
@@ -519,7 +466,6 @@
       "performance": "How is performance optimized?",
       "performanceAnswer": "We use lazy loading, code splitting, virtual scrolling, image optimization, caching and other modern techniques for maximum speed.",
       "techStack": "What technologies do you use?",
-      "techStackAnswer": "React 18, TypeScript, TanStack Router, Firebase, Tailwind CSS, Vite and other modern tools for the best performance and developer experience.",
       "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS and Vite."
     },
     "viewChangelog": "View Changelog"
@@ -535,67 +481,14 @@
       "mobile": "Mobile",
       "other": "Other",
       "performance": "Performance",
-      "security": "Security",
-      "ui-ux": "UI/UX"
+      "security": "Security"
     },
     "category": "Category",
     "communityDescription": "Help shape the future of BackpackerPortal",
     "communityFeedback": "Community Feedback",
-    "ctaDescription": "Share your feedback with the community and help us make BackpackerPortal better for everyone.",
-    "ctaTitle": "Have an idea or found a bug?",
     "description": "Description",
     "descriptionPlaceholder": "Detailed description of your feedback, including steps to reproduce if it's a bug report",
-    "detail": {
-      "addComment": "Add comment",
-      "category": "Category",
-      "close": "Close",
-      "commentPlaceholder": "Share your thoughts...",
-      "comments": "Comments",
-      "description": "Description",
-      "downvotes": "Negative votes",
-      "noComments": "No comments yet",
-      "priority": "Priority",
-      "status": "Status",
-      "submitComment": "Submit",
-      "submittedBy": "Submitted by",
-      "tags": "Tags",
-      "title": "Feedback Details",
-      "type": "Type",
-      "upvotes": "Positive votes",
-      "votes": "Votes"
-    },
     "details": "Feedback Details",
-    "errors": {
-      "descriptionRequired": "Description is required",
-      "descriptionTooLong": "Description must be less than 2000 characters",
-      "descriptionTooShort": "Description must be at least 20 characters",
-      "titleRequired": "Title is required",
-      "titleTooLong": "Title must be less than 100 characters",
-      "titleTooShort": "Title must be at least 5 characters"
-    },
-    "form": {
-      "cancel": "Cancel",
-      "category": "Category",
-      "description": "Description",
-      "descriptionPlaceholder": "Detailed description of your feedback, bug report or feature request",
-      "priority": "Priority",
-      "submit": "Submit Feedback",
-      "tags": "Tags",
-      "tagsPlaceholder": "Add relevant tags (press Enter)",
-      "title": "Title",
-      "titlePlaceholder": "Brief description of your feedback",
-      "type": "Type"
-    },
-    "list": {
-      "ago": "ago",
-      "anonymous": "Anonymous",
-      "comments": "comments",
-      "error": "Failed to load feedback. Please try again.",
-      "loading": "Loading feedback...",
-      "noFeedback": "No feedback has been submitted yet.",
-      "submittedBy": "Submitted by",
-      "votes": "votes"
-    },
     "loadError": "Failed to load feedback",
     "noFeedback": "No feedback found",
     "noFeedbackDescription": "Try adjusting your search or filters",
@@ -614,17 +507,15 @@
     },
     "searchError": "Search failed",
     "searchPlaceholder": "Search feedback...",
-    "status": "Status",
-    "statuses": {
-      "closed": "Closed",
-      "completed": "Completed",
-      "duplicate": "Duplicate",
-      "in-progress": "In Progress",
-      "planned": "Planned",
-      "rejected": "Rejected",
+    "status": {
       "submitted": "Submitted",
+      "under_review": "Under Review",
+      "in_progress": "In Progress",
+      "completed": "Completed",
+      "rejected": "Rejected",
+      "planned": "Planned",
       "testing": "Testing",
-      "under-review": "Under Review"
+      "duplicate": "Duplicate"
     },
     "submit": "Submit Feedback",
     "submitDescription": "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions.",
@@ -653,7 +544,8 @@
     "voteSuccess": "Vote recorded!",
     "voteSuccessMessage": "Thank you for your vote!",
     "upvote": "Upvote",
-    "downvote": "Downvote"
+    "downvote": "Downvote",
+    "statusLabel": "Status"
   },
   "fileUpload": {
     "authRequiredMessage": "Please sign in to upload files",
@@ -713,19 +605,6 @@
     "jobsWith": "Jobs: {{what}}"
   },
   "gdpr": {
-    "consent": {
-      "analytics": "Analytics",
-      "communication": "Communication",
-      "cookies": "Cookies",
-      "data_processing": "Data processing",
-      "essential": "Essential",
-      "failed": "Failed to save preferences",
-      "functional": "Functional",
-      "marketing": "Marketing",
-      "privacy_policy": "Privacy policy",
-      "terms_of_service": "Terms of service",
-      "third_party": "Third party"
-    },
     "dataRequest": {
       "correction": "Correct My Data",
       "description": "Description",
@@ -757,19 +636,8 @@
     "cookieBanner": {
       "acceptAll": "Accept all",
       "acceptEssential": "Essential Only",
-      "and": "and",
-      "back": "Back",
       "customize": "Customize",
-      "description": "We use cookies to improve your experience and analyze site traffic.",
-      "detailedSettings": "Detailed settings",
-      "essentialOnly": "Essential only",
-      "failedSummary": "Failed to save preferences",
-      "learnMore": "Learn more",
       "privacyPolicy": "Privacy Policy",
-      "retryFailed": "Retry",
-      "savePreferences": "Save preferences",
-      "termsOfService": "Terms of Service",
-      "title": "We use cookies",
       "shortDescription": "We use cookies to improve your experience.",
       "dismiss": "Dismiss cookie banner",
       "preferences": "Cookie preferences",
@@ -805,7 +673,6 @@
         "title": "Jobs"
       },
       "vehicles": {
-        "description": "Vehicle rental and purchase",
         "title": "Vehicles",
         "buySellDescription": "Buying and selling vehicles"
       }
@@ -817,7 +684,6 @@
     },
     "faq": {
       "communityJoin": {
-        "answer": "Create a profile, join groups based on your interests and start communicating with others.",
         "question": "How to join the community?",
         "memberAnswer": "Sign up and fill in your profile. The community is a directory of members, and you can send any of them a direct message."
       },
@@ -838,7 +704,6 @@
         "question": "How to send a message to another user?"
       },
       "passwordChange": {
-        "answer": "In Settings > Security you can change your password or set up two-factor authentication.",
         "question": "How to change password?",
         "resetAnswer": "Sign out, open Sign in, choose \"Forgot password\" and follow the link we email you."
       },
@@ -853,10 +718,6 @@
       "vehiclePurchase": {
         "answer": "Yes, the platform allows buying and selling vehicles. All transactions are safe and transparent.",
         "question": "Can I buy a vehicle through the platform?"
-      },
-      "vehicleRental": {
-        "answer": "Browse available vehicles, contact owners and arrange rental terms.",
-        "question": "How to rent a vehicle?"
       }
     },
     "guides": {
@@ -868,7 +729,6 @@
         "description": "Learn how to create an attractive profile that will impress employers and the community.",
         "title": "Creating the Perfect Profile"
       },
-      "readMore": "Read More",
       "safety": {
         "description": "Important information about safety when working and traveling abroad.",
         "title": "Travel Safety"
@@ -876,43 +736,22 @@
       "title": "User Guides"
     },
     "hero": {
-      "badge": "Help",
       "subtitle": "Find answers to your questions and learn how to use BackpackerPortal",
       "title": "How can we help you?"
     },
     "search": {
-      "button": "Search",
       "placeholder": "Search in help..."
     }
   },
   "homepage": {
     "categories": {
       "agriculture": "Farm work",
-      "construction": "Construction",
-      "education": "Education",
-      "healthcare": "Healthcare",
-      "hospitality": "Hospitality",
-      "remote": "Remote",
-      "retail": "Retail",
       "title": "Browse by",
-      "titleAccent": "category",
-      "tourism": "Tourism"
+      "titleAccent": "category"
     },
     "countries": {
-      "australia": "Australia",
-      "canada": "Canada",
-      "france": "France",
-      "germany": "Germany",
-      "ireland": "Ireland",
-      "japan": "Japan",
-      "netherlands": "Netherlands",
-      "newZealand": "New Zealand",
-      "portugal": "Portugal",
-      "spain": "Spain",
-      "thailand": "Thailand",
       "title": "Browse by",
-      "titleAccent": "country",
-      "unitedKingdom": "United Kingdom"
+      "titleAccent": "country"
     },
     "finalCta": {
       "action": "Create a free account",
@@ -922,11 +761,8 @@
     "hero": {
       "headline": "Find work",
       "headlineAccent": "while you travel",
-      "popular": "Popular:",
       "searchButton": "Search jobs",
       "searchLabel": "Search jobs",
-      "searchPlaceholder": "Job title, city or country",
-      "tagline": "Seasonal, working-holiday and remote jobs from around the world, in one place.",
       "subline": "Seasonal and working-holiday jobs in New Zealand, the US, Canada, Australia, the UK and more.",
       "keywordPlaceholder": "Job, company or place",
       "shortcuts": "Quick searches"
@@ -935,18 +771,6 @@
       "seeAll": "See all jobs",
       "title": "Recent jobs",
       "titleAccent": "for travellers"
-    },
-    "more": {
-      "marketplace": {
-        "description": "Buy or sell vans, camping gear and other travel equipment.",
-        "title": "Marketplace"
-      },
-      "title": "Also for",
-      "titleAccent": "the road",
-      "travel": {
-        "description": "Sketch out your route and share it with other travellers.",
-        "title": "Travel plans"
-      }
     },
     "seo": {
       "description": "Seasonal, working-holiday and remote jobs for travellers. Search openings by country and category, free and without an account.",
@@ -990,11 +814,9 @@
   },
   "jobs": {
     "accommodation": "Accommodation",
-    "accommodationIncluded": "Accommodation included",
     "actions": {
       "apply": "Apply Now",
       "messageAuthor": "Message Author",
-      "backToList": "Back to Jobs",
       "allJobs": "All jobs",
       "applyExternal": "Apply for this job",
       "applyExternalHint": "Opens the original posting on {{host}}",
@@ -1005,7 +827,6 @@
       "interested": "Interested?",
       "listedVia": "Listed via {{source}}"
     },
-    "additionalInfo": "Additional information",
     "applications": {
       "empty": "No applications yet",
       "title": "Applications",
@@ -1031,13 +852,6 @@
     "author": {
       "anonymous": "Anonymous"
     },
-    "badge": {
-      "new": "NEW"
-    },
-    "badges": {
-      "accommodation": "Accommodation",
-      "urgent": "Urgent"
-    },
     "categories": {
       "agriculture": "Agriculture",
       "construction": "Construction",
@@ -1049,21 +863,7 @@
       "tourism": "Tourism",
       "hospitality": "Hospitality"
     },
-    "common": {
-      "accommodation": "Accommodation",
-      "company": "Company",
-      "duration": "Duration",
-      "invalidDate": "Invalid date",
-      "location": "Location"
-    },
-    "contact": {
-      "author": "Author",
-      "emailSubject": "Job Application: {title}",
-      "employer": "Employer",
-      "title": "Contact Information"
-    },
     "create": {
-      "description": "Fill in all the necessary information about the job position.",
       "fields": {
         "additionalOptions": "Additional Options",
         "basicInfo": "Basic Information",
@@ -1100,31 +900,17 @@
         "title": "e.g. Hotel Receptionist"
       },
       "submit": "Create Job Posting",
-      "submitting": "Creating...",
       "title": "Create New Job Posting"
     },
-    "createdAt": "Created",
-    "createFirst": "Create the first job offer",
     "createNew": "Add offer",
     "description": {
       "title": "About the job",
       "empty": "No description was provided.",
-      "sourceNote": "This is a summary. The full description and application form are on {{host}}.",
       "full": "Full description on the original posting"
     },
     "details": {
-      "duration": "Duration",
-      "location": "Location",
-      "salary": "Pay",
-      "salaryNotSpecified": "Not specified",
-      "type": "Job Type",
       "postedOn": "Posted {{date}}",
       "whereTitle": "Where it is"
-    },
-    "duration": {
-      "longTerm": "Long Term",
-      "seasonal": "Seasonal",
-      "shortTerm": "Short Term"
     },
     "durations": {
       "3-6 months": "3-6 months",
@@ -1132,7 +918,6 @@
       "permanent": "Permanent position",
       "1-3 months": "1-3 months"
     },
-    "edit": "Edit",
     "employmentTypes": {
       "PART_TIME": "Part Time",
       "FULL_TIME": "Full Time",
@@ -1143,9 +928,6 @@
     "endOfList": "You've seen all available jobs",
     "error": {
       "backToList": "Browse all jobs",
-      "loadFailed": "Failed to load job details",
-      "notFound": "Job not found",
-      "title": "Error Loading Job",
       "gone": "This job is no longer available",
       "goneHint": "It has probably been filled or has expired. There are plenty of other openings."
     },
@@ -1160,48 +942,8 @@
       "deleteFailed": "Could not delete the job posting. Please try again."
     },
     "filters": {
-      "accommodation": "Accommodation",
-      "accommodationNotProvided": "Not included",
-      "accommodationProvided": "Included",
-      "active": "Active:",
-      "activeFilters": {
-        "accommodation": "Accommodation:",
-        "accommodationValues": {
-          "not-provided": "not included",
-          "provided": "included"
-        },
-        "category": "Category:",
-        "duration": "Duration:",
-        "location": "Location:",
-        "search": "Search:"
-      },
-      "allCategories": "All categories",
-      "allDurations": "All durations",
       "any": "Any",
-      "categories": {
-        "agriculture": "Agriculture",
-        "construction": "Construction",
-        "education": "Education",
-        "healthcare": "Healthcare",
-        "hospitality": "Hospitality",
-        "other": "Other",
-        "remote": "Remote Work",
-        "retail": "Retail",
-        "tourism": "Tourism"
-      },
-      "category": "Category",
-      "clearAll": "Clear all",
-      "duration": "Duration",
-      "durationOptions": {
-        "1-3months": "1-3 months",
-        "3-6months": "3-6 months",
-        "6+months": "6+ months",
-        "permanent": "Permanent"
-      },
-      "employmentType": "Employment type",
-      "location": "Location",
-      "locationPlaceholder": "City, country...",
-      "title": "Filters"
+      "duration": "Duration"
     },
     "frequency": {
       "daily": "Daily",
@@ -1210,7 +952,6 @@
       "yearly": "Yearly",
       "hourly": "Hourly"
     },
-    "loginRequired": "Login required to view details",
     "map": {
       "geoDenied": "Couldn't get your location. Check your browser permissions.",
       "locating": "Locating…",
@@ -1234,62 +975,21 @@
     "noJobsDescription": "Try adjusting your search or filters",
     "noJobsFound": "No jobs found",
     "noResults": {
-      "description": "Try adjusting your filters or check back later",
       "title": "No job offers found",
       "remove": "Remove “{{label}}”"
     },
-    "notFound": "Job not found",
-    "notFoundDescription": "The offer may no longer exist or has been deleted",
     "performance": {
       "info": "Performance information"
     },
     "postedBy": "Posted by",
-    "restriction": {
-      "message": "You need to be logged in to view job details",
-      "title": "Access Restricted"
-    },
-    "results": "Showing {{count}} job offers",
-    "salaryFrequency": {
-      "day": "per day",
-      "hour": "per hour",
-      "month": "per month",
-      "week": "per week",
-      "year": "per year"
-    },
     "search": {
-      "placeholder": "Search jobs...",
       "label": "Search"
     },
     "searchPlaceholder": "Search in offers...",
-    "seo": {
-      "description": "View detailed information about this job opportunity",
-      "title": "Job Details"
-    },
-    "tags": {
-      "more": "more"
-    },
-    "title": "Job offers",
-    "ui": {
-      "loadingSpinner": "Loading spinner",
-      "notifications": {
-        "ariaLabel": "Notifications",
-        "list": "Notifications list",
-        "markAllAsRead": "Mark all as read",
-        "title": "Notifications"
-      },
-      "removeTag": "Remove tag",
-      "tagsInput": {
-        "removeTag": "Remove tag"
-      }
-    },
-    "viewDetails": "View details",
     "resultsTotal_one": "{{formattedCount}} job offer",
+    "resultsTotal_other": "{{formattedCount}} job offers",
     "viewList": "List",
     "viewMap": "Map",
-    "resultsTotal_other": "{{formattedCount}} job offers",
-    "similar": {
-      "title": "Similar jobs"
-    },
     "application": {
       "sent": "Your application has been sent."
     },
@@ -1375,25 +1075,8 @@
     }
   },
   "languages": {
-    "chinese": "Chinese",
-    "currentLanguage": "Current language",
-    "czech": "Czech",
-    "dutch": "Dutch",
-    "english": "English",
-    "french": "French",
-    "german": "German",
-    "italian": "Italian",
-    "japanese": "Japanese",
-    "korean": "Korean",
-    "polish": "Polish",
-    "portuguese": "Portuguese",
-    "russian": "Russian",
-    "spanish": "Spanish",
-    "thai": "Thai",
-    "turkish": "Turkish",
-    "vietnamese": "Vietnamese",
     "dialogDescription": "Choose the language of the interface.",
-    "partiallyTranslated": "Partially translated"
+    "machineTranslated": "Machine translated"
   },
   "listings": {
     "card": {
@@ -1622,9 +1305,6 @@
     }
   },
   "marketplace": {
-    "browse": "Browse",
-    "create": "Create",
-    "description": "Connect with travelers worldwide to find jobs, vehicles, and travel companions",
     "jobs": {
       "description": "Find travel jobs and opportunities worldwide"
     },
@@ -1647,15 +1327,8 @@
     }
   },
   "messages": {
-    "aboutJob": "About job offer",
-    "aboutListing": "About listing",
     "ariaLabel": "Type a message",
     "badge": "Your Inbox",
-    "comingSoon": {
-      "description": "The messaging system is currently under development. You'll be able to send and receive messages with other travelers soon.",
-      "title": "Coming Soon"
-    },
-    "contactSeller": "Contact seller",
     "conversation": "Conversation",
     "conversations": "Conversations",
     "filters": {
@@ -1681,9 +1354,7 @@
     "seo": {
       "description": "Manage your messages and communications",
       "title": "Messages"
-    },
-    "subtitle": "Stay connected with other travelers",
-    "title": "Messages"
+    }
   },
   "nav": {
     "community": "Community",
@@ -1695,46 +1366,27 @@
     "vehiclesDesc": "Buy and sell vehicles",
     "mobile": {
       "jobs": "Jobs",
-      "marketplace": "Marketplace",
-      "travel": "Travel",
-      "community": "Community",
-      "settings": "Settings",
       "saved": "Saved",
       "guides": "Guides",
       "more": "More"
     }
   },
   "navigation": {
-    "about": "About",
-    "authentication": "Authentication",
-    "bookmarks": "Bookmarks",
     "community": "Community",
-    "createJob": "Create Job",
     "feedback": "Feedback",
-    "groups": "Groups",
-    "guestPrompt": "Sign in to access all features",
-    "home": "Home",
     "jobs": "Job Offers",
     "language": "Language",
     "listings": "Marketplace",
-    "main": "Main Navigation",
-    "market": "Market",
     "marketplace": "Marketplace",
     "menu": "Menu",
     "messages": "Messages",
     "myListings": "My Listings",
-    "myProfile": "My Profile",
     "mySection": "My",
     "myTravelPlans": "My Travel Plans",
-    "myVehicles": "My Vehicles",
-    "notifications": "Notifications",
     "profile": "Profile",
     "settings": "Settings",
-    "travel": "Travel",
-    "travel_stories": "Stories",
     "travelPlans": "Travel Plans",
     "vehicles": "Vehicles",
-    "welcomeGuest": "Welcome to the community!",
     "favorites": "Favorites",
     "jobsShort": "Jobs",
     "guides": "Guides",
@@ -1761,10 +1413,6 @@
     "monitor": {
       "title": "Performance Monitor"
     },
-    "slowConnection": {
-      "message": "Loading may take longer than usual",
-      "title": "Slow connection"
-    },
     "status": {
       "critical": "Critical",
       "warning": "Warning",
@@ -1772,44 +1420,15 @@
     },
     "suggestions": {
       "title": "Optimization Suggestions"
-    },
-    "update": {
-      "install": "Install update",
-      "message": "A new version is ready to install",
-      "refresh": "Refresh page",
-      "title": "Update available"
-    },
-    "offline": {
-      "message": "Some features may not be available",
-      "title": "You are offline"
     }
   },
   "privacy": {
     "contact": {
       "address": "Address",
-      "addressValue": "Povrly, Czech Republic",
       "description": "Have questions about privacy? Contact us:",
       "email": "Email",
-      "emailValue": "privacy@backpackerportal.com",
       "phone": "Phone",
-      "phoneValue": "+420 734 839 007",
       "title": "Contact for privacy questions"
-    },
-    "cookies": {
-      "analytics": {
-        "description": "Help us understand how you use the platform",
-        "title": "Analytics cookies"
-      },
-      "description": "We use cookies and similar technologies to improve your user experience, analyze usage of our services and personalize content.",
-      "essential": {
-        "description": "Necessary for basic platform functionality",
-        "title": "Essential cookies"
-      },
-      "marketing": {
-        "description": "We use them for ad personalization",
-        "title": "Marketing cookies"
-      },
-      "title": "Cookies and similar technologies"
     },
     "data": {
       "communication": {
@@ -1861,15 +1480,12 @@
     },
     "hero": {
       "badge": "Privacy Policy",
-      "description": "Your privacy is our priority. Read how we collect, use and protect your data.",
-      "lastUpdated": "Last updated",
       "subtitle": "How we protect your personal data",
       "title": "Privacy Policy"
     },
     "introduction": {
       "commitment": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform.",
       "description": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform.",
-      "gdpr": "This policy complies with Regulation (EU) 2016/679 of the European Parliament and Council (GDPR) and other applicable data protection laws.",
       "title": "Introduction"
     },
     "principles": {
@@ -1926,53 +1542,6 @@
       },
       "title": "Your Rights"
     },
-    "sections": {
-      "dataCollection": {
-        "personal": "Personal data: name, email, phone, date of birth",
-        "profile": "Profile data: photos, resume, skills",
-        "technical": "Technical data: IP address, browser type, cookies",
-        "title": "What data we collect",
-        "usage": "Usage data: logins, activity, preferences"
-      },
-      "dataRetention": {
-        "active": "We retain data for the duration of active account use",
-        "backup": "Backups may be retained for up to 90 days",
-        "deletion": "After account deletion, we remove data within 30 days",
-        "legal": "Some data may be retained longer for legal purposes",
-        "title": "Data retention"
-      },
-      "dataSecurity": {
-        "access": "Limited access to data only for authorized persons",
-        "backup": "Data backup and recovery",
-        "encryption": "Encryption of sensitive data",
-        "monitoring": "Regular security audits and monitoring",
-        "title": "Data security"
-      },
-      "dataSharing": {
-        "consent": "With your explicit consent",
-        "legal": "When required by law or court order",
-        "partners": "With our partners and service providers",
-        "title": "Data sharing",
-        "users": "With other platform users (according to your settings)"
-      },
-      "dataUsage": {
-        "communication": "Communicating with you and providing support",
-        "improvement": "Improving our services and developing new features",
-        "legal": "Fulfilling legal obligations",
-        "security": "Ensuring security and preventing abuse",
-        "service": "Providing our services and functions",
-        "title": "How we use your data"
-      },
-      "yourRights": {
-        "access": "Right to access your data",
-        "correction": "Right to correct inaccurate data",
-        "deletion": "Right to delete data",
-        "objection": "Right to object to processing",
-        "portability": "Right to data portability",
-        "title": "Your rights",
-        "withdrawal": "Right to withdraw consent"
-      }
-    },
     "sharing": {
       "analytics": {
         "data": "Anonymized usage data",
@@ -1999,10 +1568,6 @@
         "safeguards": "Safeguards"
       },
       "title": "Data Sharing"
-    },
-    "updates": {
-      "description": "We may update this policy from time to time. We will notify you of significant changes by email or notification on the platform.",
-      "title": "Updates to this policy"
     }
   },
   "profile": {
@@ -2108,7 +1673,6 @@
     },
     "hero": {
       "badge": "Terms of Service",
-      "description": "Please read these terms carefully before using our platform.",
       "lastUpdated": "Last updated",
       "subtitle": "Rules and conditions for using BackpackerPortal",
       "title": "Terms of Service"
@@ -2163,7 +1727,6 @@
         "feedback": "Providing feedback",
         "jobs": "Finding and offering jobs",
         "title": "Allowed activities",
-        "vehicles": "Vehicle rental and sale",
         "vehicleSales": "Buying and selling vehicles"
       },
       "disclaimer": {
@@ -2201,7 +1764,6 @@
       "termination": {
         "data": "Your data will be deleted within 30 days",
         "inactive": "Inactive accounts may be deactivated",
-        "request": "You can request account deletion",
         "title": "Account termination",
         "violation": "We may terminate account for terms violation",
         "requestByEmail": "You can request account deletion by email to {{email}}"
@@ -2369,7 +1931,6 @@
     "myStories": "My Stories",
     "myTravelStories": "My Travel Stories",
     "noStories": "No public travel stories yet. Be the first to share!",
-    "saving": "Saving...",
     "shareDescription": "Tell the world about your adventures and experiences",
     "shareStory": "Share Story",
     "shareYourStory": "Share Your Travel Story",
@@ -2420,316 +1981,6 @@
     "myProfile": "My Profile",
     "profile": "User Profile",
     "settings": "Settings"
-  },
-  "vehicles": {
-    "actions": {
-      "backToList": "Back to Vehicles",
-      "contact": "Contact Owner"
-    },
-    "add": "Add vehicle",
-    "badges": {
-      "public": "Public"
-    },
-    "card": {
-      "condition": "Condition",
-      "equipment": "Equipment",
-      "location": "Location",
-      "mileage": "Mileage",
-      "moreEquipment": "{count} more items",
-      "photos": "Photos",
-      "photosHelp": "Max 8 photos, will be automatically compressed for optimal performance",
-      "price": "Price",
-      "year": "Year"
-    },
-    "condition": {
-      "excellent": "Excellent",
-      "fair": "Fair",
-      "good": "Good",
-      "needsAttention": "Needs attention"
-    },
-    "confirmation": {
-      "cancel": "Cancel Transfer",
-      "close": "Close",
-      "confirm": {
-        "description": "Confirm that you want to transfer the vehicle to the buyer.",
-        "receive": {
-          "description": "Confirm that you want to receive the vehicle from the seller.",
-          "title": "Confirm Receipt"
-        },
-        "title": "Confirm Transfer"
-      },
-      "error": {
-        "cancelFailed": "Failed to cancel vehicle transfer.",
-        "confirmFailed": "Failed to confirm vehicle transfer."
-      },
-      "labels": {
-        "buyer": "Buyer:",
-        "seller": "Seller:",
-        "you": "You"
-      },
-      "participants": "Participants",
-      "status": "Transfer Status",
-      "statusText": {
-        "bothConfirmed": "Both participants have confirmed the transfer. Waiting for completion.",
-        "buyerConfirmed": "Buyer has confirmed the transfer. Waiting for seller confirmation.",
-        "cancelled": "Transfer cancelled",
-        "completed": "Transfer completed",
-        "sellerConfirmed": "Seller has confirmed the transfer. Waiting for buyer confirmation.",
-        "waiting": "Waiting for confirmation from both parties."
-      },
-      "success": {
-        "cancelled": "Transfer Cancelled",
-        "cancelledMessage": "The vehicle transfer has been successfully cancelled.",
-        "confirmed": "Transfer Confirmed",
-        "confirmedBuyer": "You have confirmed receipt of the vehicle. Waiting for seller confirmation.",
-        "confirmedSeller": "You have confirmed the vehicle transfer. Waiting for buyer confirmation."
-      },
-      "title": "Vehicle Transfer Details"
-    },
-    "contact": {
-      "email": "Email",
-      "emailSubject": "Vehicle Inquiry: {title}",
-      "owner": "Owner",
-      "title": "Contact Information"
-    },
-    "create": {
-      "title": "Add Vehicle"
-    },
-    "description": {
-      "title": "Vehicle Description"
-    },
-    "detail": {
-      "mileage": "Mileage",
-      "notFound": "Vehicle not found",
-      "notFoundDesc": "Check the URL or contact the owner"
-    },
-    "details": {
-      "condition": "Condition",
-      "location": "Location",
-      "make": "Make",
-      "mileage": "Mileage",
-      "mileageNotSpecified": "Not specified",
-      "model": "Model",
-      "year": "Year"
-    },
-    "equipment": {
-      "title": "Equipment"
-    },
-    "error": {
-      "backToList": "Back to Vehicles",
-      "loadFailed": "Failed to load vehicle details",
-      "notFound": "Vehicle not found",
-      "title": "Error Loading Vehicle"
-    },
-    "form": {
-      "condition": "Technical condition",
-      "description": "Description",
-      "equipment": "Equipment (confirm with Enter)",
-      "equipmentPlaceholder": "e.g. air conditioning, awning, solar panel",
-      "inspectionsNotes": "Notes on inspections / service",
-      "inspectionValidUntil": "Inspection valid until",
-      "location": "Location",
-      "make": "Make",
-      "mileage": "Mileage (km)",
-      "model": "Model",
-      "photos": "Vehicle photos (max 5)",
-      "title": "Title",
-      "visibility": "Visibility",
-      "year": "Year"
-    },
-    "inspections": {
-      "title": "Inspections"
-    },
-    "listForSale": "List for sale",
-    "listing": "Listing",
-    "listModal": {
-      "confirm": "List",
-      "hint": "Creates a listing with price and starts the selling process.",
-      "title": "List for sale"
-    },
-    "market": {
-      "filters": {
-        "clearAll": "Clear all",
-        "condition": "Condition",
-        "location": "Location",
-        "make": "Make",
-        "model": "Model",
-        "price": "Price",
-        "title": "Filters",
-        "year": "Year"
-      },
-      "listing": {
-        "contactOwner": "Contact Owner",
-        "loginRequired": "Sign in to view details",
-        "status": {
-          "active": "Active",
-          "cancelled": "Cancelled",
-          "pending": "Pending",
-          "sold": "Sold"
-        },
-        "viewDetails": "View Details"
-      },
-      "noResults": {
-        "description": "Try adjusting your filters or check back later",
-        "title": "No vehicles found"
-      },
-      "results": "Showing {{count}} vehicles",
-      "search": {
-        "placeholder": "Search vehicles..."
-      },
-      "sort": {
-        "mileageHigh": "Mileage: High to Low",
-        "mileageLow": "Mileage: Low to High",
-        "newest": "Newest",
-        "oldest": "Oldest",
-        "priceHigh": "Price: High to Low",
-        "priceLow": "Price: Low to High",
-        "title": "Sort by"
-      },
-      "subtitle": "Discover the perfect vehicle for your travels",
-      "title": "Vehicle Market"
-    },
-    "mileage": "Mileage",
-    "myVehicles": {
-      "empty": "You don't have any vehicles yet.",
-      "refreshError": "Error refreshing data:"
-    },
-    "photos": {
-      "photo": "Photo",
-      "title": "Vehicle Photos"
-    },
-    "public": "Public",
-    "publish": "Publish",
-    "restriction": {
-      "message": "You need to be logged in to view vehicle details",
-      "title": "Access Restricted"
-    },
-    "seo": {
-      "description": "View detailed information about this vehicle",
-      "title": "Vehicle Details"
-    },
-    "takeOffSale": "Remove from sale",
-    "transfers": {
-      "created": "Created:",
-      "loading": "Loading...",
-      "noTransfers": "You don't have any active vehicle transfers.",
-      "page": {
-        "description": "Manage your vehicle transfers - initiate new transfers, confirm receipts and track the status of all transactions.",
-        "keywords": [
-          "vehicle transfers",
-          "vehicle sales",
-          "vehicle purchases",
-          "transactions"
-        ],
-        "title": "Vehicle Transfers"
-      },
-      "status": {
-        "cancelled": "Cancelled",
-        "completed": "Completed",
-        "pending": "Waiting for confirmation",
-        "unknown": "Unknown status"
-      },
-      "title": "My Vehicle Transfers",
-      "unknown": "Unknown",
-      "viewDetails": "View details"
-    },
-    "transferVehicle": {
-      "button": "Transfer vehicle",
-      "initiate": {
-        "buyerEmail": "Buyer's Email",
-        "buyerEmailPlaceholder": "Enter buyer's email address",
-        "cancel": "Cancel",
-        "description": "Enter the buyer's email to transfer ownership of \"{vehicleTitle}\".",
-        "descriptionNote": "The buyer will be notified and will need to confirm the transfer.",
-        "errorMessage": "Failed to initiate vehicle transfer.",
-        "errorTitle": "Error",
-        "initiate": "Initiate Transfer",
-        "initiating": "Initiating...",
-        "successMessage": "Buyer has been notified about the vehicle transfer.",
-        "successTitle": "Transfer Initiated",
-        "title": "Initiate Vehicle Transfer"
-      }
-    },
-    "travel": {
-      "actions": {
-        "create": "Create Plan",
-        "delete": "Delete plan",
-        "edit": "Edit plan"
-      },
-      "create": {
-        "add": "Add",
-        "basicInfo": "Basic Information",
-        "cancel": "Cancel",
-        "create": "Create Plan",
-        "creating": "Creating...",
-        "destinationPlaceholder": "Add destination...",
-        "destinations": "Destinations",
-        "duration": "Duration",
-        "endDate": "End Date",
-        "errors": {
-          "failed": "Failed to create travel plan. Please try again.",
-          "invalidDates": "Start date must be before end date"
-        },
-        "notes": "Notes & Details",
-        "notesLabel": "Additional Notes",
-        "notesPlaceholder": "Describe your trip, special requirements, or any other details...",
-        "participantPlaceholder": "Add participant email...",
-        "participants": "Participants",
-        "startDate": "Start Date",
-        "title": "Create New Travel Plan",
-        "titlePlaceholder": "e.g. Backpacking Europe 2024",
-        "tripTitle": "Trip Title",
-        "visibility": "Visibility & Sharing",
-        "visibilityLabel": "Who can see this plan?"
-      },
-      "createNew": "Create Plan",
-      "delete": {
-        "confirm": "Are you sure you want to delete this travel plan?",
-        "error": "Failed to delete travel plan. Please try again."
-      },
-      "description": "Plan your backpacking adventures and connect with fellow travelers",
-      "duration": "Duration",
-      "filters": {
-        "all": "All",
-        "clearAll": "Clear all",
-        "destinations": "Destinations",
-        "endDate": "End Date",
-        "startDate": "Start Date",
-        "title": "Filters",
-        "visibility": "Visibility"
-      },
-      "my": {
-        "createFirst": "Create your first travel plan",
-        "empty": "You don't have any travel plans yet.",
-        "title": "My Travel Plans"
-      },
-      "noResults": {
-        "description": "Try adjusting your filters or create your first travel plan",
-        "title": "No travel plans found"
-      },
-      "page": {
-        "description": "Plan your next adventure and share it with fellow travelers",
-        "title": "Create New Travel Plan"
-      },
-      "participants": "participants",
-      "private": "Private",
-      "public": "Public",
-      "results": "Showing {{count}} travel plans",
-      "search": {
-        "placeholder": "Search travel plans..."
-      },
-      "shared": {
-        "badge": "Shared",
-        "title": "Shared with me"
-      },
-      "title": "Travel Planning",
-      "visibility": {
-        "private": "Private",
-        "privateDesc": "Only you and invited participants can see this plan",
-        "public": "Public",
-        "publicDesc": "Anyone can discover and view this plan"
-      }
-    }
   },
   "commandPalette": {
     "navigate": "Navigate",
@@ -2784,7 +2035,6 @@
     "placeholder": "you@email.com",
     "action": "Subscribe",
     "loading": "…",
-    "success": "You're in! Check your inbox. 🎉",
     "already": "You're already subscribed.",
     "error": "Please enter a valid email and try again.",
     "subscribedWeekly": "You're subscribed. Job alerts are sent weekly."
@@ -2822,17 +2072,5 @@
   },
   "reactions": {
     "loginToReact": "Sign in to react"
-  },
-  "file-validation": {
-    "fileTooLarge": "File is too large ({{size}}). Maximum size is {{maxSize}}.",
-    "fileSizeApproachingMax": "File is large ({{size}}) and close to the size limit.",
-    "invalidFileType": "File type {{type}} is not allowed. Allowed types: {{allowedTypes}}.",
-    "invalidFileExtension": "File extension {{extension}} is not allowed. Allowed extensions: {{allowedExtensions}}.",
-    "fileCorrupted": "The file is empty or corrupted.",
-    "uncommonFileType": "Unusual file type: {{type}}.",
-    "oldFile": "This file is quite old. Make sure it is the one you want.",
-    "imageCompressionRecommended": "This image is large. Compressing it will speed up the upload.",
-    "tooManyFiles": "Too many files ({{selectedFiles}}). You can upload at most {{maxFiles}}.",
-    "duplicateFile": "File {{name}} is already selected."
   }
 }
