@@ -515,7 +515,8 @@
     "voteSuccessMessage": "Danke für deine Stimme!",
     "upvote": "Positiv bewerten",
     "downvote": "Negativ bewerten",
-    "statusLabel": "Status"
+    "statusLabel": "Status",
+    "visibility": "Andere Mitglieder können dein Feedback sehen und darüber abstimmen. Sicherheitsmeldungen bleiben privat."
   },
   "fileUpload": {
     "authRequiredMessage": "Bitte melde dich an, um Dateien hochzuladen",

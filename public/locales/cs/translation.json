@@ -545,7 +545,8 @@
     "voteSuccessMessage": "Děkujeme za váš hlas!",
     "upvote": "Hlasovat pro",
     "downvote": "Hlasovat proti",
-    "statusLabel": "Stav"
+    "statusLabel": "Stav",
+    "visibility": "Zpětnou vazbu uvidí ostatní členové a mohou pro ni hlasovat. Bezpečnostní hlášení zůstávají soukromá."
   },
   "fileUpload": {
     "authRequiredMessage": "Pro nahrávání souborů se prosím přihlaste",

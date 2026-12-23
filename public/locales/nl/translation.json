@@ -515,7 +515,8 @@
     "voteSuccessMessage": "Bedankt voor je stem!",
     "upvote": "Stem omhoog",
     "downvote": "Stem omlaag",
-    "statusLabel": "Status"
+    "statusLabel": "Status",
+    "visibility": "Andere leden kunnen je feedback zien en erop stemmen. Beveiligingsmeldingen blijven privé."
   },
   "fileUpload": {
     "authRequiredMessage": "Log in om bestanden te uploaden",

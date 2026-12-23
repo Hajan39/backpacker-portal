@@ -515,7 +515,8 @@
     "voteSuccessMessage": "Cảm ơn bạn đã bình chọn!",
     "upvote": "Ủng hộ",
     "downvote": "Phản đối",
-    "statusLabel": "Trạng thái"
+    "statusLabel": "Trạng thái",
+    "visibility": "Các thành viên khác có thể xem và bình chọn góp ý của bạn. Báo cáo bảo mật được giữ riêng tư."
   },
   "fileUpload": {
     "authRequiredMessage": "Vui lòng đăng nhập để tải tệp lên",

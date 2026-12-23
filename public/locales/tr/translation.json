@@ -515,7 +515,8 @@
     "voteSuccessMessage": "Oyun için teşekkürler!",
     "upvote": "Artı oy",
     "downvote": "Eksi oy",
-    "statusLabel": "Durum"
+    "statusLabel": "Durum",
+    "visibility": "Diğer üyeler geri bildirimini görebilir ve oylayabilir. Güvenlik bildirimleri gizli kalır."
   },
   "fileUpload": {
     "authRequiredMessage": "Dosya yüklemek için lütfen giriş yap",

@@ -178,6 +178,13 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
         form.handleSubmit();
       }}
     >
+      <p className="text-slate-600 text-sm">
+        {t(
+          "feedback.visibility",
+          "Other members can see and vote on your feedback. Security reports stay private."
+        )}
+      </p>
+
       {/* Feedback Type */}
       <form.AppField name="type">
         {(field) => (

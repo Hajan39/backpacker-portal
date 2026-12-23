@@ -515,7 +515,8 @@
     "voteSuccessMessage": "¡Gracias por tu voto!",
     "upvote": "Votar a favor",
     "downvote": "Votar en contra",
-    "statusLabel": "Estado"
+    "statusLabel": "Estado",
+    "visibility": "Otros miembros pueden ver y votar tus comentarios. Los avisos de seguridad son privados."
   },
   "fileUpload": {
     "authRequiredMessage": "Inicia sesión para subir archivos",

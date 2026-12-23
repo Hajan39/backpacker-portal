@@ -320,6 +320,22 @@ test("votes on feedback once", async ({ browser }) => {
       })
       .select("id")
   );
+  await must(
+    author.db
+      .from("feedback")
+      .insert({
+        user_id: author.id,
+        title: "A hole",
+        description: "Only for the administrators.",
+        type: "bug",
+        category: "security",
+        priority: "high",
+        status: "submitted",
+      })
+      .select("id")
+  );
+  const visible = await must(voter.db.from("feedback").select("category"));
+  expect(visible).toEqual([{ category: "ui-ux" }]);
   await page.goto("/feedback");
   const upvote = page.getByRole("button", { name: /^Upvote/ }).first();
   await expect(page.getByText(title).first()).toBeVisible();

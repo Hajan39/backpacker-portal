@@ -515,7 +515,8 @@
     "voteSuccessMessage": "ขอบคุณที่โหวต!",
     "upvote": "โหวตขึ้น",
     "downvote": "โหวตลง",
-    "statusLabel": "สถานะ"
+    "statusLabel": "สถานะ",
+    "visibility": "สมาชิกคนอื่นเห็นและโหวตความคิดเห็นของคุณได้ ส่วนรายงานด้านความปลอดภัยจะเป็นส่วนตัว"
   },
   "fileUpload": {
     "authRequiredMessage": "โปรดเข้าสู่ระบบเพื่ออัปโหลดไฟล์",

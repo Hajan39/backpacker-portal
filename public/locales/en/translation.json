@@ -545,7 +545,8 @@
     "voteSuccessMessage": "Thank you for your vote!",
     "upvote": "Upvote",
     "downvote": "Downvote",
-    "statusLabel": "Status"
+    "statusLabel": "Status",
+    "visibility": "Other members can see and vote on your feedback. Security reports stay private."
   },
   "fileUpload": {
     "authRequiredMessage": "Please sign in to upload files",

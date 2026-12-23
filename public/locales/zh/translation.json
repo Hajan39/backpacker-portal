@@ -515,7 +515,8 @@
     "voteSuccessMessage": "感谢你的投票！",
     "upvote": "赞成",
     "downvote": "反对",
-    "statusLabel": "状态"
+    "statusLabel": "状态",
+    "visibility": "其他会员可以看到你的反馈并投票。安全问题报告不会公开。"
   },
   "fileUpload": {
     "authRequiredMessage": "请登录后上传文件",

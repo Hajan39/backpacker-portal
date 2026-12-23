@@ -515,7 +515,8 @@
     "voteSuccessMessage": "投票ありがとうございます！",
     "upvote": "高評価",
     "downvote": "低評価",
-    "statusLabel": "ステータス"
+    "statusLabel": "ステータス",
+    "visibility": "フィードバックは他のメンバーにも表示され、投票できます。セキュリティに関する報告は非公開です。"
   },
   "fileUpload": {
     "authRequiredMessage": "ファイルをアップロードするにはログインしてください",

@@ -515,7 +515,8 @@
     "voteSuccessMessage": "투표해 주셔서 감사해요!",
     "upvote": "추천",
     "downvote": "비추천",
-    "statusLabel": "상태"
+    "statusLabel": "상태",
+    "visibility": "다른 회원이 피드백을 보고 투표할 수 있어요. 보안 신고는 비공개로 유지돼요."
   },
   "fileUpload": {
     "authRequiredMessage": "파일을 업로드하려면 로그인하세요",
