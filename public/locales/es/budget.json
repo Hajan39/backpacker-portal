@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Estimación: un empleador registrado para working holiday makers retiene el {{rate}} de hasta {{threshold}} que ganes con él en un año fiscal, si tienes número fiscal. Uno no registrado retiene el {{other}}.",
     "JP": "Estimación: a los no residentes se les retiene el {{rate}}; por lo general lo eres si tu estancia dura menos de un año.",
-    "beforeTax": "Antes de impuestos: en este caso no estimamos el impuesto. Cobrarás menos en neto."
+    "beforeTax": "Antes de impuestos: en este caso no estimamos el impuesto. Cobrarás menos en neto.",
+    "NZ": "Estimación: impuesto sobre la renta por tramos del {{low}} al {{high}} más la cuota ACC del {{levy}}. Supone el código fiscal correcto y ningún otro ingreso en el mismo año fiscal."
   },
   "toChecklist": "Lista antes del viaje",
   "toGuide": "Guía: {{country}}"

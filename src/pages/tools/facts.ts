@@ -1,6 +1,7 @@
 /**
  * Numbers and official pages behind the budget calculator and the checklist,
- * copied from api/_guides.ts (facts.test.ts keeps the two in step). Never add a
+ * copied from api/_guides.ts (tool-facts.test.ts keeps the two in step) or read
+ * on the day given as `checked`. Never add a
  * value here that was not read on the official page listed with it.
  */
 
@@ -57,6 +58,16 @@ export const SOURCES = {
   nzIrd: {
     title: "Inland Revenue: Coming to work or study in New Zealand",
     url: "https://www.ird.govt.nz/situations/work-or-study-in-new-zealand",
+  },
+  nzRates: {
+    title: "Inland Revenue: Tax rates for individuals",
+    url: "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals",
+    checked: "2026-12-23",
+  },
+  nzAcc: {
+    title: "Inland Revenue: ACC earners' levy rates",
+    url: "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/acc-clients-and-carers/acc-earners-levy-rates",
+    checked: "2026-12-23",
   },
   caAbout: {
     title: "Canada.ca: IEC, about the program",
@@ -149,6 +160,12 @@ export const SOURCES = {
 
 export type SourceId = keyof typeof SOURCES;
 
+/** When a page was read; those the guides use were all read on one day. */
+export const checkedOn = (id: SourceId): string => {
+  const source = SOURCES[id];
+  return "checked" in source ? source.checked : CHECKED_ON;
+};
+
 /** Visa fees, funds and other figures the official pages state. */
 export const AU = {
   visaFee: 840,
@@ -169,6 +186,14 @@ export const NZ = {
   minAge: 18,
   maxAge: 35,
   certificateMonths: 6,
+  /** Income tax by slice of a tax year's income, from 1 April 2025. */
+  taxBands: [
+    { upTo: 15_600, rate: 0.105 },
+    { upTo: 53_500, rate: 0.175 },
+    { upTo: 78_100, rate: 0.3 },
+  ],
+  /** ACC earners' levy, 1 April 2026 to 31 March 2027. */
+  accLevy: 0.0175,
 };
 export const CA = {
   iecFee: 187.75,

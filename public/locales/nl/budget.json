@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Schatting: een voor working holiday makers geregistreerde werkgever houdt {{rate}} in op maximaal {{threshold}} dat je bij die werkgever in een belastingjaar verdient, als je een fiscaal nummer hebt. Een niet-geregistreerde werkgever houdt {{other}} in.",
     "JP": "Schatting: bij niet-inwoners wordt {{rate}} ingehouden; meestal ben je dat als je korter dan een jaar blijft.",
-    "beforeTax": "Vóór belasting: voor dit geval schatten we geen inkomstenbelasting. Netto houd je minder over."
+    "beforeTax": "Vóór belasting: voor dit geval schatten we geen inkomstenbelasting. Netto houd je minder over.",
+    "NZ": "Schatting: inkomstenbelasting in schijven van {{low}} tot {{high}} plus de ACC-heffing van {{levy}}. Uitgaande van de juiste belastingcode en geen ander inkomen in hetzelfde belastingjaar."
   },
   "toChecklist": "Checklist voor vertrek",
   "toGuide": "Gids: {{country}}"

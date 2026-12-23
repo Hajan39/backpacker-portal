@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Ước tính: chủ lao động đã đăng ký cho working holiday maker khấu trừ {{rate}} trên tối đa {{threshold}} bạn kiếm từ họ trong một năm thuế, nếu bạn có mã số thuế. Chủ chưa đăng ký khấu trừ {{other}}.",
     "JP": "Ước tính: người không cư trú bị khấu trừ {{rate}}; thường là khi bạn ở dưới một năm.",
-    "beforeTax": "Trước thuế: trường hợp này chúng tôi không ước tính thuế thu nhập. Tiền thực nhận sẽ thấp hơn."
+    "beforeTax": "Trước thuế: trường hợp này chúng tôi không ước tính thuế thu nhập. Tiền thực nhận sẽ thấp hơn.",
+    "NZ": "Ước tính: thuế thu nhập theo bậc từ {{low}} đến {{high}} cộng khoản ACC {{levy}}. Giả định dùng đúng mã thuế và không có thu nhập khác trong cùng năm thuế."
   },
   "toChecklist": "Danh sách việc cần làm trước khi đi",
   "toGuide": "Cẩm nang: {{country}}"

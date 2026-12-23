@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CHECKED_ON, SOURCES, type SourceId } from "./facts";
+import { checkedOn, SOURCES, type SourceId } from "./facts";
 import { formatDay } from "./format";
 
 /** Where a figure was read and when, shown next to it. */
@@ -19,7 +19,9 @@ export const Sources: React.FC<{ ids: SourceId[] }> = ({ ids }) => {
           {SOURCES[id].title}
         </a>
       ))}
-      {t("checked", { date: formatDay(CHECKED_ON, i18n.resolvedLanguage) })}
+      {t("checked", {
+        date: formatDay(ids.map(checkedOn).sort()[0], i18n.resolvedLanguage),
+      })}
     </span>
   );
 };

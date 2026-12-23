@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Szacunek: pracodawca zarejestrowany dla working holiday makers potrąca {{rate}} od kwoty do {{threshold}} zarobionej u niego w roku podatkowym, jeśli masz numer podatkowy. Niezarejestrowany potrąca {{other}}.",
     "JP": "Szacunek: nierezydentom potrąca się {{rate}}; zwykle jest się nim przy pobycie krótszym niż rok.",
-    "beforeTax": "Przed opodatkowaniem: w tym przypadku nie szacujemy podatku. Kwota na rękę będzie niższa."
+    "beforeTax": "Przed opodatkowaniem: w tym przypadku nie szacujemy podatku. Kwota na rękę będzie niższa.",
+    "NZ": "Szacunek: podatek dochodowy według progów od {{low}} do {{high}} oraz składka ACC {{levy}}. Przy założeniu właściwego kodu podatkowego i braku innych dochodów w tym samym roku podatkowym."
   },
   "toChecklist": "Lista przed wyjazdem",
   "toGuide": "Przewodnik: {{country}}"

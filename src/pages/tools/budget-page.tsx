@@ -311,12 +311,15 @@ const BudgetPage: React.FC = () => {
                     rate: formatPercent(tax.rate, locale),
                     other: formatPercent(AU.taxRateUnregistered, locale),
                     threshold: money(AU.taxThreshold),
+                    low: formatPercent(NZ.taxBands[0].rate, locale),
+                    high: formatPercent(NZ.taxBands[2].rate, locale),
+                    levy: formatPercent(NZ.accLevy, locale),
                   })}
                 </p>
               ) : (
                 <p className="font-medium">{t("tax.beforeTax")}</p>
               )}
-              {tax.src && <Sources ids={[tax.src]} />}
+              {tax.src && <Sources ids={[tax.src].flat()} />}
             </div>
           </CardContent>
         </Card>

@@ -195,7 +195,7 @@ export function fieldValues(
 }
 
 export type Tax =
-  | { kind: "estimate"; amount: number; rate: number; src: SourceId }
+  | { kind: "estimate"; amount: number; rate: number; src: SourceId[] }
   | { kind: "beforeTax"; src?: SourceId };
 
 const OFFICIAL_TAX_PAGE: Record<CountryCode, SourceId | undefined> = {
@@ -211,20 +211,28 @@ type TaxRule = {
   /** Rates by slice of income; above the last `upTo` nothing is estimated. */
   bands: { upTo?: number; rate: number }[];
   maxWeeks?: number;
-  src: SourceId;
+  /** Taken from every dollar on top of the tax. */
+  levy?: number;
+  src: SourceId[];
 };
 
 /**
  * Only countries whose rule for temporary workers was read on an official page:
- * Australia (working holiday makers, registered employer) and Japan
- * (non-residents, that is a stay of under a year).
+ * Australia (working holiday makers, registered employer), New Zealand (the same
+ * rates for everybody, with the right tax code) and Japan (non-residents, that
+ * is a stay of under a year).
  */
 const TAX_RULES: Partial<Record<CountryCode, TaxRule>> = {
   AU: {
     bands: [{ upTo: AU.taxThreshold, rate: AU.taxRate }],
-    src: "auTax",
+    src: ["auTax"],
   },
-  JP: { bands: [{ rate: JP.taxRate }], maxWeeks: 51, src: "jpTax" },
+  NZ: {
+    bands: NZ.taxBands,
+    levy: NZ.accLevy,
+    src: ["nzRates", "nzAcc"],
+  },
+  JP: { bands: [{ rate: JP.taxRate }], maxWeeks: 51, src: ["jpTax"] },
 };
 
 export function estimateTax(
@@ -238,7 +246,7 @@ export function estimateTax(
     return { kind: "beforeTax", src: OFFICIAL_TAX_PAGE[country] };
   }
   let from = 0;
-  let amount = 0;
+  let amount = gross * (rule.levy ?? 0);
   for (const { upTo = gross, rate } of rule.bands) {
     amount += Math.max(0, Math.min(gross, upTo) - from) * rate;
     from = upTo;

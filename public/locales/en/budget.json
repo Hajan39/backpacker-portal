@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Estimate: an employer registered for working holiday makers withholds {{rate}} of up to {{threshold}} you earn from them in an income year, if you have a tax file number. An unregistered employer withholds {{other}}.",
     "JP": "Estimate: {{rate}} is withheld from non-residents, which you generally are if you stay less than a year.",
-    "beforeTax": "Before tax: we do not estimate income tax for this case. Your take-home pay will be lower."
+    "beforeTax": "Before tax: we do not estimate income tax for this case. Your take-home pay will be lower.",
+    "NZ": "Estimate: income tax by slices from {{low}} to {{high}} plus the ACC levy of {{levy}}. It assumes the right tax code and no other income in the same tax year."
   },
   "toChecklist": "Checklist before you go",
   "toGuide": "Guide: {{country}}"

@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Stima: un datore di lavoro registrato per i working holiday maker trattiene il {{rate}} fino a {{threshold}} guadagnati presso di lui in un anno fiscale, se hai il codice fiscale locale. Uno non registrato trattiene il {{other}}.",
     "JP": "Stima: ai non residenti viene trattenuto il {{rate}}; in genere lo sei se il soggiorno dura meno di un anno.",
-    "beforeTax": "Al lordo delle imposte: in questo caso non stimiamo l’imposta. Il netto sarà più basso."
+    "beforeTax": "Al lordo delle imposte: in questo caso non stimiamo l’imposta. Il netto sarà più basso.",
+    "NZ": "Stima: imposta sul reddito a scaglioni dal {{low}} al {{high}} più il contributo ACC del {{levy}}. Presuppone il codice d'imposta (tax code) corretto e nessun altro reddito nello stesso anno fiscale."
   },
   "toChecklist": "Lista prima della partenza",
   "toGuide": "Guida: {{country}}"

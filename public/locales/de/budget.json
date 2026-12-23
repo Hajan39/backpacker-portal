@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Schätzung: Ein für Working Holiday Maker registrierter Arbeitgeber behält {{rate}} von bis zu {{threshold}} ein, die du bei ihm in einem Steuerjahr verdienst, sofern du eine Steuernummer hast. Ein nicht registrierter Arbeitgeber behält {{other}} ein.",
     "JP": "Schätzung: Von Nichtansässigen werden {{rate}} einbehalten; nichtansässig bist du in der Regel bei einem Aufenthalt unter einem Jahr.",
-    "beforeTax": "Vor Steuern: Für diesen Fall schätzen wir keine Einkommensteuer. Netto bleibt weniger."
+    "beforeTax": "Vor Steuern: Für diesen Fall schätzen wir keine Einkommensteuer. Netto bleibt weniger.",
+    "NZ": "Schätzung: Einkommensteuer in Stufen von {{low}} bis {{high}} plus ACC-Abgabe von {{levy}}. Angenommen werden der richtige Steuercode und keine weiteren Einkünfte im selben Steuerjahr."
   },
   "toChecklist": "Checkliste vor der Abreise",
   "toGuide": "Ratgeber: {{country}}"

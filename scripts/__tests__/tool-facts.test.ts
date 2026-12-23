@@ -6,6 +6,9 @@ describe("facts", () => {
   it("quote the same official pages as the guides, checked the same day", () => {
     expect(CHECKED_ON).toBe(guides.CHECKED_ON);
     for (const [id, source] of Object.entries(SOURCES)) {
+      if ("checked" in source) {
+        continue; // Read for the tools alone, on the day given there.
+      }
       expect(source, id).toEqual(guides.SOURCES[id as SourceId]);
     }
   });

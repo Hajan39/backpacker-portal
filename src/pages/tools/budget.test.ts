@@ -50,8 +50,17 @@ describe("tax", () => {
     expect(estimateTax("JP", 500_000, 52).kind).toBe("beforeTax");
   });
 
+  it("is taken by slices in New Zealand, with the ACC levy", () => {
+    const tax = estimateTax("NZ", 20_000, 20);
+    // 15,600 at 10.5%, 4,400 at 17.5% and 1.75% of everything.
+    expect(tax.kind === "estimate" && tax.amount).toBeCloseTo(
+      1638 + 770 + 350
+    );
+    expect(estimateTax("NZ", 80_000, 52).kind).toBe("beforeTax");
+  });
+
   it("is not estimated anywhere else", () => {
-    for (const country of ["NZ", "CA", "GB", "IE"] as const) {
+    for (const country of ["CA", "GB", "IE"] as const) {
       expect(estimateTax(country, 10_000, 10).kind).toBe("beforeTax");
     }
   });

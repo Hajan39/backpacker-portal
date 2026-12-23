@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Estimation : un employeur enregistré pour les working holiday makers retient {{rate}} jusqu’à {{threshold}} gagnés chez lui sur une année fiscale, si vous avez un numéro fiscal. Un employeur non enregistré retient {{other}}.",
     "JP": "Estimation : {{rate}} sont retenus aux non-résidents ; vous l’êtes en général si votre séjour dure moins d’un an.",
-    "beforeTax": "Avant impôt : nous n’estimons pas l’impôt dans ce cas. Votre salaire net sera plus bas."
+    "beforeTax": "Avant impôt : nous n’estimons pas l’impôt dans ce cas. Votre salaire net sera plus bas.",
+    "NZ": "Estimation : impôt sur le revenu par tranches de {{low}} à {{high}}, plus la cotisation ACC de {{levy}}. Suppose le bon code fiscal et aucun autre revenu pendant la même année fiscale."
   },
   "toChecklist": "Liste avant le départ",
   "toGuide": "Guide : {{country}}"

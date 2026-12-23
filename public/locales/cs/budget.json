@@ -58,7 +58,8 @@
   "tax": {
     "AU": "Odhad: zaměstnavatel registrovaný pro working holiday makers srazí {{rate}} z částky do {{threshold}}, kterou od něj dostanete za daňový rok, pokud máte daňové číslo. Neregistrovaný zaměstnavatel srazí {{other}}.",
     "JP": "Odhad: nerezidentům se sráží {{rate}}; nerezidentem obvykle jste, pokud pobyt trvá méně než rok.",
-    "beforeTax": "Před zdaněním: daň z příjmu pro tento případ neodhadujeme. Čistý příjem bude nižší."
+    "beforeTax": "Před zdaněním: daň z příjmu pro tento případ neodhadujeme. Čistý příjem bude nižší.",
+    "NZ": "Odhad: daň z příjmu po pásmech od {{low}} do {{high}} a k tomu odvod ACC {{levy}}. Počítá se se správným daňovým kódem a bez dalších příjmů ve stejném daňovém roce."
   },
   "toChecklist": "Seznam před odjezdem",
   "toGuide": "Průvodce: {{country}}"
