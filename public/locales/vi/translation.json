@@ -979,7 +979,11 @@
     "viewList": "Danh sách",
     "viewMap": "Bản đồ",
     "application": {
-      "sent": "Đơn ứng tuyển của bạn đã được gửi."
+      "sent": "Đơn ứng tuyển của bạn đã được gửi.",
+      "accept": "Chấp nhận",
+      "withdraw": "Rút đơn ứng tuyển",
+      "viewResume": "Xem CV",
+      "appliedOn": "Ứng tuyển ngày {{date}}"
     },
     "perks": {
       "accommodation": "Có chỗ ở",

@@ -1,0 +1,48 @@
+import { supabase } from "@/settings/supabase";
+
+// Every upload goes to a folder named after the member.
+const BUCKETS = ["listings", "profiles"];
+const PAGE = 100;
+
+async function deleteFiles(userId: string): Promise<void> {
+  for (const bucket of BUCKETS) {
+    const folder = supabase.storage.from(bucket);
+    for (;;) {
+      const { data, error } = await folder.list(userId, { limit: PAGE });
+      if (error) {
+        throw new Error(`Failed to list files: ${error.message}`);
+      }
+      if (!data.length) {
+        break;
+      }
+      const { data: removed, error: removeError } = await folder.remove(
+        data.map(({ name }) => `${userId}/${name}`)
+      );
+      if (removeError || !removed?.length) {
+        throw new Error(`Failed to delete files: ${removeError?.message}`);
+      }
+    }
+  }
+}
+
+/** Everything the database keeps about the signed-in member, as JSON. */
+export async function exportMyData(): Promise<Blob> {
+  const { data, error } = await supabase.rpc("export_my_data");
+  if (error) {
+    throw new Error(`Failed to export data: ${error.message}`);
+  }
+  return new Blob([JSON.stringify(data, null, 2)], {
+    type: "application/json",
+  });
+}
+
+/** Deletes the account for good, files first: afterwards nobody may. */
+export async function deleteMyAccount(userId: string): Promise<void> {
+  await deleteFiles(userId);
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) {
+    throw new Error(`Failed to delete the account: ${error.message}`);
+  }
+  // The session belongs to nobody now; only forget it in this browser.
+  await supabase.auth.signOut({ scope: "local" });
+}

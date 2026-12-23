@@ -979,7 +979,11 @@
     "viewList": "목록",
     "viewMap": "지도",
     "application": {
-      "sent": "지원서를 보냈어요."
+      "sent": "지원서를 보냈어요.",
+      "accept": "수락",
+      "withdraw": "지원 철회",
+      "viewResume": "이력서 보기",
+      "appliedOn": "지원일: {{date}}"
     },
     "perks": {
       "accommodation": "숙소 제공",

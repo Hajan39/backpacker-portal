@@ -1,3 +1,4 @@
+import { useStore } from "@tanstack/react-form";
 import {
   Calendar,
   Eye,
@@ -120,17 +121,16 @@ export function TravelPlanForm({
       setDateError(null);
       const data = {
         title: value.title,
-        destinations:
-          value.destinations.length > 0 ? value.destinations : undefined,
+        // Including one that was typed but not added with the button.
+        destinations: [
+          ...new Set([...value.destinations, destinationInput.trim()]),
+        ].filter(Boolean),
         start_date: value.start_date || undefined,
         end_date: value.end_date || undefined,
         notes: value.notes || undefined,
         visibility: value.visibility,
         participant_ids: value.participant_ids,
-        itinerary:
-          value.itinerary.length > 0
-            ? (value.itinerary as unknown as typeof value.itinerary)
-            : undefined,
+        itinerary: value.itinerary,
       } as
         | Omit<
             CreateTravelPlanData,
@@ -142,9 +142,12 @@ export function TravelPlanForm({
     },
   });
 
+  // Redraw on every change; form.state alone does not.
+  const values = useStore(form.store, (state) => state.values);
+
   const getDuration = () => {
-    const startDate = form.state.values.start_date;
-    const endDate = form.state.values.end_date;
+    const startDate = values.start_date;
+    const endDate = values.end_date;
     if (!(startDate && endDate)) {
       return "";
     }
@@ -201,10 +204,12 @@ export function TravelPlanForm({
             <form.AppField name="start_date">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t("travel.create.startDate", "Start Date")}</Label>
+                  <Label htmlFor="plan-start">
+                    {t("travel.create.startDate", "Start Date")}
+                  </Label>
                   <Input
+                    id="plan-start"
                     onChange={(e) => field.handleChange(e.target.value)}
-                    required
                     type="date"
                     value={field.state.value}
                   />
@@ -215,11 +220,13 @@ export function TravelPlanForm({
             <form.AppField name="end_date">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t("travel.create.endDate", "End Date")}</Label>
+                  <Label htmlFor="plan-end">
+                    {t("travel.create.endDate", "End Date")}
+                  </Label>
                   <Input
-                    min={form.state.values.start_date || undefined}
+                    id="plan-end"
+                    min={values.start_date || undefined}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    required
                     type="date"
                     value={field.state.value}
                   />
@@ -235,7 +242,7 @@ export function TravelPlanForm({
           )}
 
           {/* Duration Display */}
-          {form.state.values.start_date && form.state.values.end_date && (
+          {values.start_date && values.end_date && (
             <div className="flex items-center gap-2 text-primary text-sm">
               <Calendar className="h-4 w-4" />
               <span>
@@ -263,7 +270,7 @@ export function TravelPlanForm({
               onKeyDown={(e) => {
                 if (e.key === "Enter" && destinationInput.trim()) {
                   e.preventDefault();
-                  const current = form.state.values.destinations || [];
+                  const current = values.destinations || [];
                   if (!current.includes(destinationInput.trim())) {
                     form.setFieldValue("destinations", [
                       ...current,
@@ -283,7 +290,7 @@ export function TravelPlanForm({
               className="flex items-center gap-2"
               onClick={() => {
                 if (destinationInput.trim()) {
-                  const current = form.state.values.destinations || [];
+                  const current = values.destinations || [];
                   if (!current.includes(destinationInput.trim())) {
                     form.setFieldValue("destinations", [
                       ...current,
@@ -302,33 +309,33 @@ export function TravelPlanForm({
           </div>
 
           {/* Destinations List */}
-          {form.state.values.destinations &&
-            form.state.values.destinations.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {form.state.values.destinations.map((destination, index) => (
-                  <div
-                    className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-primary text-sm"
-                    key={destination}
+          {values.destinations && values.destinations.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {values.destinations.map((destination, index) => (
+                <div
+                  className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-primary text-sm"
+                  key={destination}
+                >
+                  <MapPin className="h-3 w-3" />
+                  <span>{destination}</span>
+                  <button
+                    aria-label={`${t("common.remove", "Remove")} ${destination}`}
+                    className="text-primary hover:text-primary/80"
+                    onClick={() => {
+                      const current = values.destinations || [];
+                      form.setFieldValue(
+                        "destinations",
+                        current.filter((_, i) => i !== index)
+                      );
+                    }}
+                    type="button"
                   >
-                    <MapPin className="h-3 w-3" />
-                    <span>{destination}</span>
-                    <button
-                      className="text-primary hover:text-primary/80"
-                      onClick={() => {
-                        const current = form.state.values.destinations || [];
-                        form.setFieldValue(
-                          "destinations",
-                          current.filter((_, i) => i !== index)
-                        );
-                      }}
-                      type="button"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -359,7 +366,6 @@ export function TravelPlanForm({
                   "travel.itinerary.titlePlaceholder",
                   "Activity title"
                 )}
-                required
                 value={itineraryItem.title}
               />
               <Input
@@ -376,7 +382,7 @@ export function TravelPlanForm({
                 className="flex items-center gap-2"
                 onClick={() => {
                   if (itineraryItem.title.trim()) {
-                    const current = form.state.values.itinerary || [];
+                    const current = values.itinerary || [];
                     const newItem: TravelItineraryItem = {
                       id: Math.random().toString(36).slice(2),
                       date: itineraryItem.date || undefined,
@@ -412,55 +418,54 @@ export function TravelPlanForm({
           </div>
 
           {/* Itinerary List */}
-          {form.state.values.itinerary &&
-            form.state.values.itinerary.length > 0 && (
-              <div className="space-y-2">
-                {form.state.values.itinerary.map((item, index) => (
-                  <div
-                    className="flex items-center justify-between rounded-md border bg-muted/50 p-3"
-                    key={item.id || index}
-                  >
-                    <div className="flex-1">
-                      <div className="font-medium">{item.title}</div>
-                      <div className="flex items-center gap-2 text-muted-foreground text-sm">
-                        {item.date && (
-                          <>
-                            <Calendar className="h-3 w-3" />
-                            <span>{item.date}</span>
-                          </>
-                        )}
-                        {item.location && (
-                          <>
-                            <MapPin className="h-3 w-3" />
-                            <span>{item.location}</span>
-                          </>
-                        )}
-                      </div>
-                      {item.note && (
-                        <p className="mt-1 text-muted-foreground text-sm">
-                          {item.note}
-                        </p>
+          {values.itinerary && values.itinerary.length > 0 && (
+            <div className="space-y-2">
+              {values.itinerary.map((item, index) => (
+                <div
+                  className="flex items-center justify-between rounded-md border bg-muted/50 p-3"
+                  key={item.id || index}
+                >
+                  <div className="flex-1">
+                    <div className="font-medium">{item.title}</div>
+                    <div className="flex items-center gap-2 text-muted-foreground text-sm">
+                      {item.date && (
+                        <>
+                          <Calendar className="h-3 w-3" />
+                          <span>{item.date}</span>
+                        </>
+                      )}
+                      {item.location && (
+                        <>
+                          <MapPin className="h-3 w-3" />
+                          <span>{item.location}</span>
+                        </>
                       )}
                     </div>
-                    <Button
-                      className="h-8 w-8 p-0 text-destructive hover:text-destructive"
-                      onClick={() => {
-                        const current = form.state.values.itinerary || [];
-                        form.setFieldValue(
-                          "itinerary",
-                          current.filter((_, i) => i !== index)
-                        );
-                      }}
-                      size="sm"
-                      type="button"
-                      variant="ghost"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
+                    {item.note && (
+                      <p className="mt-1 text-muted-foreground text-sm">
+                        {item.note}
+                      </p>
+                    )}
                   </div>
-                ))}
-              </div>
-            )}
+                  <Button
+                    className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                    onClick={() => {
+                      const current = values.itinerary || [];
+                      form.setFieldValue(
+                        "itinerary",
+                        current.filter((_, i) => i !== index)
+                      );
+                    }}
+                    size="sm"
+                    type="button"
+                    variant="ghost"
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
 

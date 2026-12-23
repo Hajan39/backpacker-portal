@@ -979,7 +979,11 @@
     "viewList": "列表",
     "viewMap": "地图",
     "application": {
-      "sent": "你的申请已发送。"
+      "sent": "你的申请已发送。",
+      "accept": "接受",
+      "withdraw": "撤回申请",
+      "viewResume": "查看简历",
+      "appliedOn": "申请日期：{{date}}"
     },
     "perks": {
       "accommodation": "提供住宿",

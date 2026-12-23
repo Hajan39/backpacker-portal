@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
 import type {
   ApplicationStatus,
   ApplicationWithDetails,
@@ -24,6 +24,7 @@ export function ApplicationCard({
   onUpdateStatus,
   onWithdraw,
 }: ApplicationCardProps) {
+  const { t, i18n } = useTranslation();
   const statusColors: Record<ApplicationStatus, string> = {
     PENDING: "bg-yellow-100 text-yellow-800",
     ACCEPTED: "bg-green-100 text-green-800",
@@ -86,7 +87,10 @@ export function ApplicationCard({
         <Badge
           className={statusColors[application.status as ApplicationStatus]}
         >
-          {application.status}
+          {t(
+            `listings.offers.status.${application.status?.toLowerCase() || "pending"}`,
+            application.status || "PENDING"
+          )}
         </Badge>
       </div>
 
@@ -94,7 +98,7 @@ export function ApplicationCard({
       {application.cover_letter && (
         <div className="mb-3">
           <p className="mb-1 font-medium text-gray-700 text-sm">
-            Cover Letter:
+            {t("jobs.apply.coverLetter", "Cover Letter")}
           </p>
           <p className="line-clamp-3 text-gray-600 text-sm">
             {application.cover_letter}
@@ -111,18 +115,23 @@ export function ApplicationCard({
             rel="noopener noreferrer"
             target="_blank"
           >
-            📄 View Resume
+            📄 {t("jobs.application.viewResume", "View résumé")}
           </a>
         </div>
       )}
 
       {/* Applied Date */}
-      <p className="mb-3 text-gray-500 text-xs">
-        Applied on{" "}
-        {application.created_at
-          ? dayjs(application.created_at).format("DD.MM.YYYY")
-          : ""}
-      </p>
+      {application.created_at && (
+        <p className="mb-3 text-gray-500 text-xs">
+          {t("jobs.application.appliedOn", {
+            defaultValue: "Applied on {{date}}",
+            date: new Date(application.created_at).toLocaleDateString(
+              i18n.resolvedLanguage
+            ),
+            interpolation: { escapeValue: false },
+          })}
+        </p>
+      )}
 
       {/* Actions */}
       {showActions && (
@@ -134,14 +143,14 @@ export function ApplicationCard({
                 onClick={() => onUpdateStatus(application.id, "ACCEPTED")}
                 type="button"
               >
-                Accept
+                {t("jobs.application.accept", "Accept")}
               </button>
               <button
                 className="flex-1 rounded bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700"
                 onClick={() => onUpdateStatus(application.id, "REJECTED")}
                 type="button"
               >
-                Reject
+                {t("listings.offers.reject", "Reject")}
               </button>
             </>
           )}
@@ -152,7 +161,7 @@ export function ApplicationCard({
               onClick={() => onWithdraw(application.id)}
               type="button"
             >
-              Withdraw
+              {t("jobs.application.withdraw", "Withdraw application")}
             </button>
           )}
         </div>

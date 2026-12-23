@@ -1011,7 +1011,11 @@
     "viewList": "Seznam",
     "viewMap": "Mapa",
     "application": {
-      "sent": "Vaše přihláška byla odeslána."
+      "sent": "Vaše přihláška byla odeslána.",
+      "accept": "Přijmout",
+      "withdraw": "Stáhnout přihlášku",
+      "viewResume": "Zobrazit životopis",
+      "appliedOn": "Odesláno {{date}}"
     },
     "perks": {
       "accommodation": "S ubytováním",

@@ -1,3 +1,4 @@
+import { useStore } from "@tanstack/react-form";
 import { useTranslation } from "react-i18next";
 import type { TravelItineraryItem } from "@/types/travel";
 import { useAppForm } from "../form-context";
@@ -24,6 +25,8 @@ const TravelItineraryForm: React.FC<TravelItineraryFormProps> = ({
       form.reset();
     },
   });
+
+  const title = useStore(form.store, (state) => state.values.title);
 
   return (
     <form
@@ -56,7 +59,7 @@ const TravelItineraryForm: React.FC<TravelItineraryFormProps> = ({
           />
         )}
       </form.AppField>
-      <form.SubmitButton disabled={form.state.values.title.trim() === ""}>
+      <form.SubmitButton disabled={title.trim() === ""}>
         {t("common.add", "Add")}
       </form.SubmitButton>
     </form>

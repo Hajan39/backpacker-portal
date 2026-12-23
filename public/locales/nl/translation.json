@@ -979,7 +979,11 @@
     "viewList": "Lijst",
     "viewMap": "Kaart",
     "application": {
-      "sent": "Je sollicitatie is verstuurd."
+      "sent": "Je sollicitatie is verstuurd.",
+      "accept": "Accepteren",
+      "withdraw": "Sollicitatie intrekken",
+      "viewResume": "Cv bekijken",
+      "appliedOn": "Gesolliciteerd op {{date}}"
     },
     "perks": {
       "accommodation": "Met accommodatie",

@@ -13,6 +13,7 @@ import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Toggle } from "@/components/ui/toggle";
+import { AccountData } from "@/components/user/account-data";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useUser } from "@/contexts/user/user-context";
 import { showError, showSuccess } from "@/utils/toast";
@@ -372,6 +373,8 @@ const SettingsPage: React.FC = () => {
                   : t("common.save", "Save Settings")}
               </Button>
             </div>
+
+            {currentUser && <AccountData userId={currentUser.id} />}
           </div>
         </div>
       </MainPageLayout>

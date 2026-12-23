@@ -980,7 +980,11 @@
     "viewList": "Liste",
     "viewMap": "Carte",
     "application": {
-      "sent": "Ta candidature a été envoyée."
+      "sent": "Ta candidature a été envoyée.",
+      "accept": "Accepter",
+      "withdraw": "Retirer la candidature",
+      "viewResume": "Voir le CV",
+      "appliedOn": "Candidature envoyée le {{date}}"
     },
     "perks": {
       "accommodation": "Avec logement",

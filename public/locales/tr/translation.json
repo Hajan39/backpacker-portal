@@ -979,7 +979,11 @@
     "viewList": "Liste",
     "viewMap": "Harita",
     "application": {
-      "sent": "Başvurun gönderildi."
+      "sent": "Başvurun gönderildi.",
+      "accept": "Kabul et",
+      "withdraw": "Başvuruyu geri çek",
+      "viewResume": "Özgeçmişi gör",
+      "appliedOn": "Başvuru tarihi: {{date}}"
     },
     "perks": {
       "accommodation": "Konaklamalı",

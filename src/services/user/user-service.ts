@@ -135,29 +135,6 @@ export const UserService = {
   },
 
   /**
-   * Delete user profile (soft delete)
-   */
-  async deleteProfile(userId: string): Promise<void> {
-    try {
-      const { error } = await supabase
-        .from("users")
-        .update({
-          is_visible_in_community: false,
-          deleted_at: new Date().toISOString(),
-        })
-        .eq("id", userId);
-
-      if (error) {
-        console.error("Error deleting user profile:", error);
-        throw new Error(`Failed to delete user profile: ${error.message}`);
-      }
-    } catch (error) {
-      console.error("Error deleting user profile:", error);
-      throw error;
-    }
-  },
-
-  /**
    * Search user profiles
    * Používá helper funkci search_users vytvořenou v SQL
    */

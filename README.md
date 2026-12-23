@@ -46,10 +46,15 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_APP_ENV`, `VITE_APP_VERSION` | Sentry environment and fallback release. |
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
 | `VITE_ENABLE_MALWARE_SCAN` | Upload scanning flag. |
+| `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 
 **Edge functions only** (Vercel project settings, secret):
 `SUPABASE_SERVICE_ROLE_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`,
-`BREVO_SENDER_NAME`, `ADMIN_EMAIL`, `CRON_SECRET`.
+`BREVO_SENDER_NAME`, `ADMIN_EMAIL`, `CRON_SECRET`, `VAPID_PRIVATE_KEY`.
+
+Create the push key pair once with `npx web-push generate-vapid-keys` and put
+both halves straight into Vercel. A new pair silently ends every existing push
+subscription.
 
 `VERCEL_GIT_COMMIT_SHA` is provided by Vercel and becomes the Sentry release.
 
@@ -106,7 +111,17 @@ previous app version.
 | daily 04:00 | Delete expired and stale imported jobs | `cleanup-jobs.yml` |
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
 | daily 08:00 | Database keep-alive | Vercel cron `/api/keep-alive` |
+| daily 16:00 | Notifications that were not delivered at once | Vercel cron `/api/notify` |
 | Monday 09:00 | Job alert emails | Vercel cron `/api/send-job-alerts` |
+
+## Member notifications
+
+Database triggers write to `member_notifications` when somebody makes or answers
+an offer, confirms a handover, sends a message, applies for a job or shares a
+travel plan. The bell reads that table live. The member who caused it also calls
+`POST /api/notify`, which sends the e-mail and the push; whatever is missed goes
+out with the daily run. Texts live under `activity` in `public/locales`: run
+`npm run i18n:notifications` after changing them.
 
 ## Operations
 
@@ -122,7 +137,7 @@ previous app version.
 ## Backup and restore
 
 **This repository does not back up any data.** `db-backup.yml` stores only the
-`public` schema, as a 30-day artifact. It deliberately uploads no rows: artifacts
+`public` schema and the storage rules, as a 90-day artifact. It deliberately uploads no rows: artifacts
 of a public repository can be downloaded by any signed-in GitHub user.
 
 The project owner must confirm in the Supabase dashboard which backups the plan

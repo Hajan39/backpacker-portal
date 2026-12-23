@@ -981,7 +981,11 @@
     "viewList": "Список",
     "viewMap": "Карта",
     "application": {
-      "sent": "Твой отклик отправлен."
+      "sent": "Твой отклик отправлен.",
+      "accept": "Принять",
+      "withdraw": "Отозвать отклик",
+      "viewResume": "Посмотреть резюме",
+      "appliedOn": "Отправлено {{date}}"
     },
     "perks": {
       "accommodation": "С жильём",

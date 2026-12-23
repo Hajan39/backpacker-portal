@@ -380,8 +380,8 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                   <div className="flex items-center justify-between text-gray-500 text-sm">
                     <div className="flex items-center gap-4">
                       <span>
-                        By{" "}
-                        {feedback.userName || feedback.userEmail || "Anonymous"}
+                        {feedback.userName ||
+                          t("feedback.anonymous", "Anonymous")}
                       </span>
                       <span>
                         {formatDistanceToNow(

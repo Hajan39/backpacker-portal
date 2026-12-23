@@ -979,7 +979,11 @@
     "viewList": "Liste",
     "viewMap": "Karte",
     "application": {
-      "sent": "Deine Bewerbung wurde gesendet."
+      "sent": "Deine Bewerbung wurde gesendet.",
+      "accept": "Annehmen",
+      "withdraw": "Bewerbung zurückziehen",
+      "viewResume": "Lebenslauf ansehen",
+      "appliedOn": "Beworben am {{date}}"
     },
     "perks": {
       "accommodation": "Mit Unterkunft",

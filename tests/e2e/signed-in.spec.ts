@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
@@ -346,10 +347,23 @@ test("shares a travel plan with another member", async ({ browser }) => {
   ]);
   await ownerPage.goto("/me/travel/create");
   await ownerPage.locator('input[name="title"]').fill("Iceland in June");
+  // The route can be corrected while it is being written.
+  const destination = ownerPage.getByPlaceholder("Add destination...");
+  for (const place of ["Reykjavik", "Akureyri"]) {
+    await destination.fill(place);
+    await destination.press("Enter");
+  }
+  await ownerPage.getByRole("button", { name: "Remove Reykjavik" }).click();
+  await expect(ownerPage.getByText("Reykjavik")).toHaveCount(0);
   await ownerPage.getByLabel("Add a member by name").fill(friendName);
   await ownerPage.getByRole("button", { name: friendName }).click();
   await ownerPage.getByRole("button", { name: "Create Plan" }).click();
   await expect(ownerPage).toHaveURL(/\/travel\/[0-9a-f-]{36}$/);
+
+  await ownerPage.locator('input[name="title"]').last().fill("Hot springs");
+  await ownerPage.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(ownerPage.getByText("Hot springs")).toBeVisible();
+  await ownerPage.getByRole("button", { name: "Save itinerary" }).click();
 
   // The plan is private, yet the friend is told about it and can open it.
   await friendPage
@@ -359,6 +373,8 @@ test("shares a travel plan with another member", async ({ browser }) => {
     .getByRole("button", { name: /travel plan Iceland in June/ })
     .click();
   await expect(friendPage.getByText("Iceland in June").first()).toBeVisible();
+  await expect(friendPage.getByText("Akureyri")).toBeVisible();
+  await expect(friendPage.getByText("Hot springs")).toBeVisible();
   expectClean(ownerPage, friendPage);
 });
 
@@ -512,4 +528,54 @@ test("votes on feedback once", async ({ browser }) => {
   await upvote.click();
   await expect(upvote).toHaveAccessibleName("Upvote (1)");
   expectClean(page);
+});
+
+test("downloads the data and deletes the account", async ({ browser }) => {
+  const [leaver, other] = await Promise.all([
+    newMember("Leaver"),
+    newMember("Other"),
+  ]);
+  const [page, otherPage] = await Promise.all([
+    signIn(browser, leaver),
+    signIn(browser, other),
+  ]);
+  const own = await newListing(leaver, {
+    title: "Old stove",
+    category: "camping",
+    price: 20,
+  });
+  // The leaver is also buying something, and the handover has started.
+  const wanted = await newListing(other, {
+    title: "Bike bag",
+    category: "camping",
+    price: 40,
+  });
+  await makeOffer(page, wanted, "40");
+  await otherPage.goto(`/me/listings/${wanted}`);
+  await pressAndConfirm(otherPage, "Accept Offer");
+
+  await page.goto("/me/settings");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download my data" }).click(),
+  ]);
+  const data = JSON.parse(await readFile(await download.path(), "utf8"));
+  expect(data.profile.id).toBe(leaver.id);
+  expect(data.listings[0].title).toBe("Old stove");
+  expect(data.offers_made).toHaveLength(1);
+
+  await pressAndConfirm(page, "Delete account");
+  await expect(page.locator('header [data-auth="login"]')).toBeVisible();
+
+  const { error } = await leaver.db.auth.signInWithPassword(leaver);
+  expect(error?.message).toMatch(/invalid login/i);
+  expect(await ownerOf(other, own)).toBeUndefined();
+  // The seller has the item back and may sell it to somebody else.
+  const { data: rest } = await other.db
+    .from("listings")
+    .select("status")
+    .eq("id", wanted)
+    .single();
+  expect(rest?.status).toBe("for_sale");
+  expectClean(page, otherPage);
 });

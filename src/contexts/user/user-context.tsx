@@ -13,7 +13,6 @@ type UserContextType = {
   loading: boolean;
   createProfile: (data: CreateUserProfileData) => Promise<void>;
   updateProfile: (data: UpdateUserProfileData) => Promise<void>;
-  deleteProfile: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 };
 
@@ -101,21 +100,6 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     },
   });
 
-  // Delete profile mutation
-  const deleteProfileMutation = useMutation({
-    mutationFn: async (userId: string) => {
-      await UserService.deleteProfile(userId);
-    },
-    onSuccess: () => {
-      // Remove profile from cache
-      queryClient.setQueryData(["user-profile", currentUser?.id], null);
-      queryClient.invalidateQueries({ queryKey: ["user-profile"] });
-    },
-    onError: (error) => {
-      console.error("Failed to delete user profile:", error);
-    },
-  });
-
   const refreshProfile = useCallback(async () => {
     await refetchProfile();
   }, [refetchProfile]);
@@ -143,26 +127,17 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     [currentUser, updateProfileMutation]
   );
 
-  const deleteProfile = useCallback(async () => {
-    if (!currentUser) {
-      throw new Error("No authenticated user found");
-    }
-    await deleteProfileMutation.mutateAsync(currentUser.id);
-  }, [currentUser, deleteProfileMutation]);
-
   // Derive loading state
   const loading =
     profileLoading ||
     createProfileMutation.isPending ||
-    updateProfileMutation.isPending ||
-    deleteProfileMutation.isPending;
+    updateProfileMutation.isPending;
 
   const value: UserContextType = {
     profile,
     loading,
     createProfile,
     updateProfile,
-    deleteProfile,
     refreshProfile,
   };
 

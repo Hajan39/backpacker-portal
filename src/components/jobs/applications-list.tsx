@@ -20,7 +20,7 @@ type ApplicationsListProps = {
 export function ApplicationsList({
   applications,
   loading = false,
-  emptyMessage = "No applications found",
+  emptyMessage,
   showJob = false,
   showApplicant = false,
   showActions = false,

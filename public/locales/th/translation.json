@@ -979,7 +979,11 @@
     "viewList": "รายการ",
     "viewMap": "แผนที่",
     "application": {
-      "sent": "ส่งใบสมัครของคุณแล้ว"
+      "sent": "ส่งใบสมัครของคุณแล้ว",
+      "accept": "ตอบรับ",
+      "withdraw": "ถอนใบสมัคร",
+      "viewResume": "ดูเรซูเม่",
+      "appliedOn": "สมัครเมื่อ {{date}}"
     },
     "perks": {
       "accommodation": "มีที่พัก",

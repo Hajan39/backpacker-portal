@@ -360,7 +360,7 @@ const JobDetailPage: React.FC = () => {
             variant={getBadgeVariant(existingApplication.status)}
           >
             {t(
-              `jobs.application.status.${existingApplication.status?.toLowerCase() || "pending"}`,
+              `listings.offers.status.${existingApplication.status?.toLowerCase() || "pending"}`,
               existingApplication.status || "PENDING"
             )}
           </Badge>

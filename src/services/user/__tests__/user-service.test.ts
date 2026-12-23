@@ -24,7 +24,6 @@ const mockInsert = vi.fn(() => ({
 }));
 
 // update().eq() must support both:
-//   deleteProfile: const { error } = await update().eq()
 //   updateProfile: const { data, error } = await update().eq().select().single()
 const mockUpdateEq = vi.fn((): any => ({
   error: null,
@@ -216,29 +215,7 @@ describe("UserService.updateProfile", () => {
   });
 });
 
-// =====================================================
-// deleteProfile
-// =====================================================
 
-describe("UserService.deleteProfile", () => {
-  it("soft-deletes profile without error", async () => {
-    // mockUpdateEq default returns { error: null, select: fn }
-    await expect(UserService.deleteProfile("user-1")).resolves.toBeUndefined();
-
-    expect(mockFrom).toHaveBeenCalledWith("users");
-    expect(mockUpdate).toHaveBeenCalled();
-  });
-
-  it("throws on DB error", async () => {
-    mockUpdateEq.mockReturnValueOnce({
-      error: { message: "Delete failed" },
-    });
-
-    await expect(UserService.deleteProfile("user-1")).rejects.toThrow(
-      "Failed to delete user profile: Delete failed"
-    );
-  });
-});
 
 // =====================================================
 // searchProfiles

@@ -25,7 +25,7 @@ const TravelPlanDetailPage: React.FC = () => {
   const [itinerary, setItinerary] = useState<TravelPlan["itinerary"]>([]);
   const [visibility, setVisibility] = useState<"PRIVATE" | "PUBLIC">("PRIVATE");
   const { openOrStartConversation } = useMessages();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
@@ -75,6 +75,13 @@ const TravelPlanDetailPage: React.FC = () => {
     );
   }
 
+  const dates = [plan.start_date, plan.end_date]
+    .map((date) =>
+      date ? new Date(date).toLocaleDateString(i18n.resolvedLanguage) : ""
+    )
+    .filter(Boolean)
+    .join(" – ");
+
   const handleDelete = async () => {
     setDeleteError(null);
     try {
@@ -110,6 +117,13 @@ const TravelPlanDetailPage: React.FC = () => {
             <div className="mb-2 font-semibold text-gray-900">
               {t("travel.detail.basics", "Basics")}
             </div>
+            {(dates || Boolean(plan.destinations?.length)) && (
+              <p className="mb-3 text-gray-700">
+                {[plan.destinations?.join(" → "), dates]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
             {isOwner ? (
               <div className="space-y-4">
                 <TravelBasicsForm
@@ -202,8 +216,11 @@ const TravelPlanDetailPage: React.FC = () => {
                     <div className="text-gray-800">
                       <div className="font-medium">{it.title}</div>
                       <div className="text-gray-500 text-sm">
-                        {it.date || ""}
+                        {[it.date, it.location].filter(Boolean).join(" · ")}
                       </div>
+                      {it.note && (
+                        <div className="text-gray-700 text-sm">{it.note}</div>
+                      )}
                     </div>
                     {isOwner && (
                       <Button

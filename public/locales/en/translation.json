@@ -1009,7 +1009,11 @@
     "viewList": "List",
     "viewMap": "Map",
     "application": {
-      "sent": "Your application has been sent."
+      "sent": "Your application has been sent.",
+      "accept": "Accept",
+      "withdraw": "Withdraw application",
+      "viewResume": "View résumé",
+      "appliedOn": "Applied on {{date}}"
     },
     "perks": {
       "accommodation": "With accommodation",

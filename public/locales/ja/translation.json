@@ -979,7 +979,11 @@
     "viewList": "リスト",
     "viewMap": "地図",
     "application": {
-      "sent": "応募を送信しました。"
+      "sent": "応募を送信しました。",
+      "accept": "承認",
+      "withdraw": "応募を取り下げる",
+      "viewResume": "履歴書を見る",
+      "appliedOn": "応募日：{{date}}"
     },
     "perks": {
       "accommodation": "宿泊施設あり",

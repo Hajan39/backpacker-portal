@@ -61,6 +61,9 @@ STORAGE=$(dirname "$DUMP")/storage.sql
 if [ -f "$STORAGE" ]; then
   docker exec -i "$DB" psql -U supabase_storage_admin -d postgres \
     -v ON_ERROR_STOP=1 -q <"$STORAGE" >&2
+else
+  docker exec "$DB" psql -U supabase_storage_admin -d postgres -v ON_ERROR_STOP=1 -q -c \
+    "insert into storage.buckets (id, name, public) values ('listings', 'listings', true), ('profiles', 'profiles', true) on conflict (id) do nothing" >&2
 fi
 # Publications are not part of a schema dump.
 for file in "$@" supabase/migrations/*_realtime_*.sql; do

@@ -1609,6 +1609,8 @@ export type Database = {
         Args: { p_offer_id: string; p_price: number };
         Returns: string;
       };
+      delete_my_account: { Args: never; Returns: undefined };
+      export_my_data: { Args: never; Returns: Json };
       save_push_subscription: {
         Args: { p_endpoint: string };
         Returns: undefined;

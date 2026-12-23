@@ -981,7 +981,11 @@
     "viewList": "Lista",
     "viewMap": "Mapa",
     "application": {
-      "sent": "Twoja aplikacja została wysłana."
+      "sent": "Twoja aplikacja została wysłana.",
+      "accept": "Przyjmij",
+      "withdraw": "Wycofaj zgłoszenie",
+      "viewResume": "Zobacz CV",
+      "appliedOn": "Wysłano {{date}}"
     },
     "perks": {
       "accommodation": "Z zakwaterowaniem",
