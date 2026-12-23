@@ -52,6 +52,7 @@ function TextField({
           className
         )}
         id={finalId}
+        name={name}
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
         value={field.state.value}
@@ -118,6 +119,7 @@ function Textarea({
           className
         )}
         id={finalId}
+        name={name}
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
         value={field.state.value}

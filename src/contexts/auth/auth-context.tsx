@@ -192,7 +192,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           bio: user.user_metadata?.bio || "",
           location: user.user_metadata?.location || "",
           nationality: user.user_metadata?.nationality || "",
-          date_of_birth: user.user_metadata?.date_of_birth || "",
+          // A date column: "" would make the database reject the whole row.
+          date_of_birth: user.user_metadata?.date_of_birth || null,
           profile_picture: user.user_metadata?.avatar_url || "",
           profile_data: {
             languages: [],
