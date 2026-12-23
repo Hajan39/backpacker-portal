@@ -16,7 +16,12 @@ const TITLE_REGEX = /<title>[\s\S]*?<\/title>/i;
 const HEAD_CLOSE_REGEX = /<\/head>/i;
 const ROBOTS_REGEX = /<meta\s+name="robots"[^>]*>/i;
 
-export type DetailType = "job" | "listing" | "travel_log" | "travel_plan";
+export type DetailType =
+  | "job"
+  | "listing"
+  | "travel_log"
+  | "travel_plan"
+  | "employer";
 
 export type PageMeta = {
   title: string;
@@ -36,7 +41,14 @@ export type PageMeta = {
 // even if RLS is misconfigured).
 export const TYPE_CONFIG: Record<
   DetailType,
-  { table: string; select: string; path: string; filter?: string }
+  {
+    table: string;
+    select: string;
+    path: string;
+    filter?: string;
+    /** Column the address names; "id" unless stated. */
+    key?: string;
+  }
 > = {
   job: {
     table: "jobs",
@@ -62,7 +74,51 @@ export const TYPE_CONFIG: Record<
     path: "/travel",
     filter: "visibility=eq.PUBLIC",
   },
+  // A view that holds only employers with an approved review.
+  employer: {
+    table: "public_employers",
+    select: "title:name,town,country_code,rating,review_count",
+    path: "/employers",
+    key: "slug",
+  },
 };
+
+/** The same switch the app reads, see src/settings/features.ts. */
+export const employersEnabled = (): boolean =>
+  !(process.env.VITE_DISABLED_FEATURES ?? "")
+    .split(",")
+    .map((id) => id.trim())
+    .includes("employers");
+
+function employerMeta(
+  entity: Record<string, unknown>,
+  name: string,
+  canonical: string
+): PageMeta {
+  const town = String(entity.town ?? "");
+  const country = countryName(entity.country_code as string);
+  const reviews = Number(entity.review_count);
+  const rating = Number(entity.rating).toFixed(1);
+  const counted = `${reviews} ${reviews === 1 ? "review" : "reviews"}`;
+  const summary = `${counted} by travellers who worked at ${name} in ${town}. Average rating ${rating} of 5.`;
+  return {
+    title: `${name}, ${town}: working there`,
+    description: truncate(summary),
+    image: DEFAULT_IMAGE,
+    canonical,
+    ogType: "website",
+    bodyHtml: contentHtml({
+      heading: `${name}, ${town}`,
+      facts: [
+        ["Country", country],
+        ["Rating", `${rating} of 5`],
+        ["Reviews", String(reviews)],
+      ],
+      text: summary,
+      links: [[`${SITE}/employers`, "All reviewed employers"]],
+    }),
+  };
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -253,6 +309,10 @@ export function buildMeta(
   const canonical = `${SITE}${TYPE_CONFIG[type].path}/${id}`;
   const photos = entity.photos as string[] | undefined;
   const image = photos?.[0] ?? DEFAULT_IMAGE;
+
+  if (type === "employer") {
+    return employerMeta(entity, title, canonical);
+  }
 
   if (type === "job") {
     const rawDescription =

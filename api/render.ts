@@ -9,16 +9,28 @@
  * Fail-safe: any error (bad type, missing entity, fetch failure) falls back to
  * the unmodified shell, so a detail page never breaks because of this function.
  */
-import { buildMeta, type DetailType, injectMeta, TYPE_CONFIG } from "./_seo.js";
+import {
+  buildMeta,
+  type DetailType,
+  employersEnabled,
+  injectMeta,
+  TYPE_CONFIG,
+} from "./_seo.js";
 
 export const config = {
   runtime: "edge",
 };
 
 const CACHE_HEADER = "public, s-maxage=3600, stale-while-revalidate=86400";
-// Members can make these private or delete them at any moment.
+// Members can make these private or delete them at any moment, and a review
+// can be taken down again.
 const MEMBER_CACHE_HEADER = "public, s-maxage=60";
-const MEMBER_TYPES = new Set<string>(["travel_log", "travel_plan", "listing"]);
+const MEMBER_TYPES = new Set<string>([
+  "travel_log",
+  "travel_plan",
+  "listing",
+  "employer",
+]);
 
 async function getShell(req: Request): Promise<string> {
   const res = await fetch(new URL("/index.html", req.url), {
@@ -71,7 +83,10 @@ export default async function handler(req: Request): Promise<Response> {
     return Response.redirect(new URL("/index.html", req.url), 302);
   }
 
-  if (!(type && id && TYPE_CONFIG[type])) {
+  if (
+    !(type && id && TYPE_CONFIG[type]) ||
+    (type === "employer" && !employersEnabled())
+  ) {
     return htmlResponse(shell);
   }
 
@@ -82,8 +97,8 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   try {
-    const { table, select, filter } = TYPE_CONFIG[type];
-    const endpoint = `${supabaseUrl}/rest/v1/${table}?id=eq.${encodeURIComponent(
+    const { table, select, filter, key = "id" } = TYPE_CONFIG[type];
+    const endpoint = `${supabaseUrl}/rest/v1/${table}?${key}=eq.${encodeURIComponent(
       id
     )}&select=${encodeURIComponent(select)}${
       filter ? `&${filter}` : ""

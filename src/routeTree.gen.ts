@@ -15,10 +15,14 @@ import { Route as SplatRouteImport } from './routes/$splat'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as SavedRouteImport } from './routes/saved'
+import { Route as AdminEmployerReviewsRouteImport } from './routes/admin/employer-reviews'
 import { Route as AdminImportsRouteImport } from './routes/admin/imports'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as CommunityUidRouteImport } from './routes/community_.$uid'
+import { Route as EmployersIndexRouteImport } from './routes/employers/index'
+import { Route as EmployersSlugRouteImport } from './routes/employers/$slug'
+import { Route as EmployersReviewRouteImport } from './routes/employers/review'
 import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
 import { Route as MarketplaceListingsRouteImport } from './routes/marketplace/listings'
 import { Route as MeApplicationsRouteImport } from './routes/me/applications'
@@ -112,6 +116,11 @@ const SavedRoute = SavedRouteImport.update({
   path: '/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminEmployerReviewsRoute = AdminEmployerReviewsRouteImport.update({
+  id: '/admin/employer-reviews',
+  path: '/admin/employer-reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminImportsRoute = AdminImportsRouteImport.update({
   id: '/admin/imports',
   path: '/admin/imports',
@@ -130,6 +139,21 @@ const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
 const CommunityUidRoute = CommunityUidRouteImport.update({
   id: '/community_/$uid',
   path: '/community/$uid',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmployersIndexRoute = EmployersIndexRouteImport.update({
+  id: '/employers/',
+  path: '/employers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmployersSlugRoute = EmployersSlugRouteImport.update({
+  id: '/employers/$slug',
+  path: '/employers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmployersReviewRoute = EmployersReviewRouteImport.update({
+  id: '/employers/review',
+  path: '/employers/review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InfoAboutLazyRoute = InfoAboutLazyRouteImport.update({
@@ -369,10 +393,13 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community/$uid': typeof CommunityUidRoute
+  '/employers/$slug': typeof EmployersSlugRoute
+  '/employers/review': typeof EmployersReviewRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
   '/me/applications': typeof MeApplicationsRoute
@@ -396,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
+  '/employers/': typeof EmployersIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
@@ -422,10 +450,13 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community/$uid': typeof CommunityUidRoute
+  '/employers/$slug': typeof EmployersSlugRoute
+  '/employers/review': typeof EmployersReviewRoute
   '/me/applications': typeof MeApplicationsRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/messages': typeof MeMessagesRoute
@@ -445,6 +476,7 @@ export interface FileRoutesByTo {
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
+  '/employers': typeof EmployersIndexRoute
   '/travel': typeof TravelIndexRoute
   '/marketplace': typeof MarketplaceIndexLazyRoute
   '/travel-logs': typeof TravelLogsIndexLazyRoute
@@ -473,10 +505,13 @@ export interface FileRoutesById {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community_/$uid': typeof CommunityUidRoute
+  '/employers/$slug': typeof EmployersSlugRoute
+  '/employers/review': typeof EmployersReviewRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
   '/me/applications': typeof MeApplicationsRoute
@@ -500,6 +535,7 @@ export interface FileRoutesById {
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
+  '/employers/': typeof EmployersIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
@@ -529,10 +565,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/employer-reviews'
     | '/admin/imports'
     | '/auth/callback'
     | '/auth/reset-password'
     | '/community/$uid'
+    | '/employers/$slug'
+    | '/employers/review'
     | '/marketplace/jobs'
     | '/marketplace/listings'
     | '/me/applications'
@@ -556,6 +595,7 @@ export interface FileRouteTypes {
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
+    | '/employers/'
     | '/travel/'
     | '/marketplace/'
     | '/travel-logs/'
@@ -582,10 +622,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/employer-reviews'
     | '/admin/imports'
     | '/auth/callback'
     | '/auth/reset-password'
     | '/community/$uid'
+    | '/employers/$slug'
+    | '/employers/review'
     | '/me/applications'
     | '/me/favorites'
     | '/me/messages'
@@ -605,6 +648,7 @@ export interface FileRouteTypes {
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
+    | '/employers'
     | '/travel'
     | '/marketplace'
     | '/travel-logs'
@@ -632,10 +676,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/employer-reviews'
     | '/admin/imports'
     | '/auth/callback'
     | '/auth/reset-password'
     | '/community_/$uid'
+    | '/employers/$slug'
+    | '/employers/review'
     | '/marketplace/jobs'
     | '/marketplace/listings'
     | '/me/applications'
@@ -659,6 +706,7 @@ export interface FileRouteTypes {
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
+    | '/employers/'
     | '/travel/'
     | '/marketplace/'
     | '/travel-logs/'
@@ -687,10 +735,13 @@ export interface RootRouteChildren {
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
   RoadLazyRoute: typeof RoadLazyRoute
+  AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
   AdminImportsRoute: typeof AdminImportsRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   CommunityUidRoute: typeof CommunityUidRoute
+  EmployersSlugRoute: typeof EmployersSlugRoute
+  EmployersReviewRoute: typeof EmployersReviewRoute
   MeApplicationsRoute: typeof MeApplicationsRoute
   MeFavoritesRoute: typeof MeFavoritesRoute
   MeJobsRoute: typeof MeJobsRouteWithChildren
@@ -712,6 +763,7 @@ export interface RootRouteChildren {
   TravelLogsCreateLazyRoute: typeof TravelLogsCreateLazyRoute
   UserProfileLazyRoute: typeof UserProfileLazyRoute
   UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
+  EmployersIndexRoute: typeof EmployersIndexRoute
   TravelIndexRoute: typeof TravelIndexRoute
   TravelLogsIndexLazyRoute: typeof TravelLogsIndexLazyRoute
   MeTravelIdRoute: typeof MeTravelIdRoute
@@ -778,6 +830,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SavedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/employer-reviews': {
+      id: '/admin/employer-reviews'
+      path: '/admin/employer-reviews'
+      fullPath: '/admin/employer-reviews'
+      preLoaderRoute: typeof AdminEmployerReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/imports': {
       id: '/admin/imports'
       path: '/admin/imports'
@@ -804,6 +863,27 @@ declare module '@tanstack/react-router' {
       path: '/community/$uid'
       fullPath: '/community/$uid'
       preLoaderRoute: typeof CommunityUidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/employers/': {
+      id: '/employers/'
+      path: '/employers'
+      fullPath: '/employers/'
+      preLoaderRoute: typeof EmployersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/employers/$slug': {
+      id: '/employers/$slug'
+      path: '/employers/$slug'
+      fullPath: '/employers/$slug'
+      preLoaderRoute: typeof EmployersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/employers/review': {
+      id: '/employers/review'
+      path: '/employers/review'
+      fullPath: '/employers/review'
+      preLoaderRoute: typeof EmployersReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/info/about': {
@@ -1172,10 +1252,13 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
   RoadLazyRoute: RoadLazyRoute,
+  AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
   AdminImportsRoute: AdminImportsRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   CommunityUidRoute: CommunityUidRoute,
+  EmployersSlugRoute: EmployersSlugRoute,
+  EmployersReviewRoute: EmployersReviewRoute,
   MeApplicationsRoute: MeApplicationsRoute,
   MeFavoritesRoute: MeFavoritesRoute,
   MeJobsRoute: MeJobsRouteWithChildren,
@@ -1197,6 +1280,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravelLogsCreateLazyRoute: TravelLogsCreateLazyRoute,
   UserProfileLazyRoute: UserProfileLazyRoute,
   UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
+  EmployersIndexRoute: EmployersIndexRoute,
   TravelIndexRoute: TravelIndexRoute,
   TravelLogsIndexLazyRoute: TravelLogsIndexLazyRoute,
   MeTravelIdRoute: MeTravelIdRoute,

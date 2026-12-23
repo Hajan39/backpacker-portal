@@ -16,6 +16,7 @@ import { ErrorMessage } from "@/components/common/error-message";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { ShareButton } from "@/components/common/share-button";
+import { EmployerJobLink } from "@/components/employers/employer-job-link";
 import { ApplyJobForm } from "@/components/forms/jobs/apply-job-form";
 import { JobCard } from "@/components/jobs/job-card";
 import { JobDescription } from "@/components/jobs/job-description";
@@ -38,6 +39,7 @@ import { useMessages } from "@/contexts/messages/messages-context";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { JobsService } from "@/services/jobs/jobs-service";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
+import { isFeatureEnabled } from "@/settings/features";
 import type { CreateConversationData } from "@/types/messages";
 import { isJobExpired } from "@/utils/job-expiry";
 import {
@@ -467,6 +469,13 @@ const JobDetailPage: React.FC = () => {
                 <p className="mt-2 break-words font-medium text-lg text-slate-700">
                   {job.company}
                 </p>
+              )}
+              {job.company && isFeatureEnabled("employers") && (
+                <EmployerJobLink
+                  company={job.company}
+                  country={job.country}
+                  location={job.location}
+                />
               )}
               {place && (
                 <p className="mt-1 text-slate-700">

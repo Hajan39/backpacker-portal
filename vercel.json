@@ -18,6 +18,11 @@
       "source": "/travel/:id",
       "destination": "/api/render?type=travel_plan&id=:id"
     },
+    { "source": "/employers/review", "destination": "/index.html" },
+    {
+      "source": "/employers/:slug",
+      "destination": "/api/render?type=employer&id=:slug"
+    },
     { "source": "/mcp", "destination": "/api/mcp" },
     {
       "source": "/jobs/search.json",
@@ -58,7 +63,7 @@
     { "source": "/health", "destination": "/api/health" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     {
-      "source": "/sitemap-:part(static|landing|jobs|listings|travel).xml",
+      "source": "/sitemap-:part(static|landing|jobs|listings|travel|employers).xml",
       "destination": "/api/sitemap?part=:part"
     },
     { "source": "/guides", "destination": "/api/guides" },
