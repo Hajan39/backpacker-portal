@@ -203,7 +203,8 @@
       "search": "Valuta zoeken...",
       "notFound": "Geen valuta gevonden",
       "select": "Kies valuta"
-    }
+    },
+    "report": "Een probleem melden"
   },
   "community": {
     "description": "Kom in contact met andere backpackers",

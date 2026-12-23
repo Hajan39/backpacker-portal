@@ -203,7 +203,8 @@
       "search": "Szukaj walut...",
       "notFound": "Nie znaleziono walut",
       "select": "Wybierz walutę"
-    }
+    },
+    "report": "Zgłoś problem"
   },
   "community": {
     "description": "Połącz się z innymi backpackerami",

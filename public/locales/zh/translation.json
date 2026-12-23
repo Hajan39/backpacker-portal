@@ -203,7 +203,8 @@
       "search": "搜索货币...",
       "notFound": "未找到货币",
       "select": "选择货币"
-    }
+    },
+    "report": "举报问题"
   },
   "community": {
     "description": "与背包客同行者交流",

@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuth } from "@/contexts/auth/auth-context";
-import { FileUploadService } from "@/services/file-upload/file-upload-service";
+import { uploadPhotos } from "@/services/file-upload/upload-photos";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 import type { CurrencyCode } from "@/utils/currency";
@@ -210,7 +210,6 @@ export function ListingForm({
 }: ListingFormProps) {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const fileUploadService = new FileUploadService();
 
   const defaultFormData: FormData = {
     title: "",
@@ -291,31 +290,10 @@ export function ListingForm({
 
   async function submit(value: FormData): Promise<void> {
     // Upload new photo files if any
-    let uploadedPhotoUrls: string[] = [...value.photos];
-
-    if (photoFiles.length > 0 && currentUser) {
-      try {
-        const uploadedFiles = await fileUploadService.uploadFiles(
-          photoFiles,
-          currentUser.id,
-          t,
-          "listings"
-        );
-        if (uploadedFiles.length < photoFiles.length) {
-          throw new Error("Some photos were not uploaded");
-        }
-        const newUrls = uploadedFiles.map((file) => file.url);
-        uploadedPhotoUrls = [...uploadedPhotoUrls, ...newUrls];
-      } catch (error) {
-        console.error("Failed to upload photos:", error);
-        throw new Error(
-          t(
-            "listings.form.uploadError",
-            "Failed to upload photos. Please try again."
-          )
-        );
-      }
-    }
+    const uploadedPhotoUrls = [
+      ...value.photos,
+      ...(currentUser ? await uploadPhotos(photoFiles, currentUser.id, t) : []),
+    ];
 
     const data: CreateListingData = {
       title: value.title,

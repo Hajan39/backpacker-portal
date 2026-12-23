@@ -16,6 +16,7 @@ import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
+import { ReportLink } from "@/components/common/report-link";
 import { ShareButton } from "@/components/common/share-button";
 import { MyPendingOffer } from "@/components/listings/counter-offer";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
@@ -479,6 +480,10 @@ const ListingDetailPage: React.FC = () => {
             )}
 
             <RateDeals listingId={listing.id} />
+
+            {!isOwner && (
+              <ReportLink path={`/marketplace/listings/${listing.id}`} />
+            )}
 
             {/* Seller Info & Actions */}
             <div className="border-t pt-6">

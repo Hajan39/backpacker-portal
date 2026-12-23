@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ReportLink } from "@/components/common/report-link";
 import { MemberRating } from "@/components/reviews/member-rating";
 import {
   getReferralCountRpc,
@@ -230,6 +231,7 @@ const UserPublicProfilePage: React.FC = () => {
           </Card>
 
           <MemberRating userId={uid} />
+          {currentUser?.id !== uid && <ReportLink path={`/users/${uid}`} />}
 
           {/* Quick Info Cards */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

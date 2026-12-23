@@ -203,7 +203,8 @@
       "search": "Search currencies...",
       "notFound": "No currencies found",
       "select": "Select currency"
-    }
+    },
+    "report": "Report a problem"
   },
   "community": {
     "description": "Connect with fellow backpackers",

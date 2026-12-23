@@ -64,8 +64,7 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
               : "";
             const name =
               participants[otherId]?.display_name ||
-              participants[otherId]?.email ||
-              otherId ||
+              participants[otherId]?.name ||
               t("messages.conversation");
 
             return (

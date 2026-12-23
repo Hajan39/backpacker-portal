@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { uploadPhotos } from "@/services/file-upload/upload-photos";
 import { useAuth } from "../../../contexts/auth/auth-context";
 import { createTravelLog } from "../../../services/travel-logs/travel-logs-service";
 import type {
@@ -10,6 +11,13 @@ import type {
 import { ErrorMessage } from "../../common/error-message";
 import { Input } from "../../ui/input";
 import { Textarea } from "../../ui/textarea";
+
+const ImageGalleryUpload = lazy(() =>
+  import("@/components/forms/image-gallery-upload").then((m) => ({
+    default: m.ImageGalleryUpload,
+  }))
+);
+const MAX_PHOTOS = 10;
 
 type CreateTravelLogFormProps = {
   onSuccess?: () => void;
@@ -25,6 +33,7 @@ export function CreateTravelLogForm({
   const { currentUser } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [photoFiles, setPhotoFiles] = useState<File[]>([]);
 
   const [formData, setFormData] = useState<CreateTravelLogData>({
     user_id: currentUser?.id || "",
@@ -65,6 +74,10 @@ export function CreateTravelLogForm({
       await createTravelLog({
         ...formData,
         user_id: currentUser.id,
+        photos: [
+          ...(formData.photos ?? []),
+          ...(await uploadPhotos(photoFiles, currentUser.id, t)),
+        ],
       });
 
       onSuccess?.();
@@ -199,6 +212,23 @@ export function CreateTravelLogForm({
             </span>
           </label>
         </div>
+      </div>
+
+      <div>
+        <div className="mb-2 block font-medium text-gray-700 text-sm">
+          {t("listings.form.photos", "Photos")}
+        </div>
+        <Suspense fallback={null}>
+          <ImageGalleryUpload
+            files={photoFiles}
+            images={formData.photos ?? []}
+            maxImages={MAX_PHOTOS}
+            onChange={(photos, files) => {
+              setPhotoFiles(files);
+              setFormData({ ...formData, photos });
+            }}
+          />
+        </Suspense>
       </div>
 
       {error && <ErrorMessage message={error} />}

@@ -203,7 +203,8 @@
       "search": "Para birimi ara...",
       "notFound": "Para birimi bulunamadı",
       "select": "Para birimi seç"
-    }
+    },
+    "report": "Sorun bildir"
   },
   "community": {
     "description": "Diğer sırt çantalılarla tanış",

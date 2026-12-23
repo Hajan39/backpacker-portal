@@ -159,12 +159,7 @@ const MessagesPage: React.FC = () => {
 
   const otherParticipantName = useMemo(() => {
     const p = participants[otherParticipantId];
-    return (
-      p?.display_name ||
-      p?.email ||
-      otherParticipantId ||
-      t("messages.conversation")
-    );
+    return p?.display_name || p?.name || t("messages.conversation");
   }, [participants, otherParticipantId, t]);
 
   // Handle conversation selection with URL update

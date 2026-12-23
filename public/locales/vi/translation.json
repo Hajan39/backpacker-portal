@@ -203,7 +203,8 @@
       "search": "Tìm tiền tệ...",
       "notFound": "Không tìm thấy tiền tệ",
       "select": "Chọn tiền tệ"
-    }
+    },
+    "report": "Báo cáo vấn đề"
   },
   "community": {
     "description": "Kết nối với những người du lịch bụi khác",

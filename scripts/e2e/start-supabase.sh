@@ -58,12 +58,17 @@ docker exec "$DB" pg_restore -U postgres -d postgres --no-owner --exit-on-error 
   -L /tmp/list /tmp/schema.dump >&2
 # Buckets and their policies, when the backup has them next to the dump.
 STORAGE=$(dirname "$DUMP")/storage.sql
+# Only the storage role may define them, and only over TCP. The password is the
+# public default of every local stack.
+storage_sql() {
+  docker exec -i -e PGPASSWORD=postgres "$DB" psql -h 127.0.0.1 \
+    -U supabase_storage_admin -d postgres -v ON_ERROR_STOP=1 -q "$@" >&2
+}
 if [ -f "$STORAGE" ]; then
-  docker exec -i "$DB" psql -U supabase_storage_admin -d postgres \
-    -v ON_ERROR_STOP=1 -q <"$STORAGE" >&2
+  storage_sql <"$STORAGE"
 else
-  docker exec "$DB" psql -U supabase_storage_admin -d postgres -v ON_ERROR_STOP=1 -q -c \
-    "insert into storage.buckets (id, name, public) values ('listings', 'listings', true), ('profiles', 'profiles', true) on conflict (id) do nothing" >&2
+  storage_sql -c \
+    "insert into storage.buckets (id, name, public) values ('listings', 'listings', true), ('profiles', 'profiles', true) on conflict (id) do nothing" </dev/null
 fi
 # Publications are not part of a schema dump.
 for file in "$@" supabase/migrations/*_realtime_*.sql; do

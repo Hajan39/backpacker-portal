@@ -203,7 +203,8 @@
       "search": "Währungen suchen...",
       "notFound": "Keine Währungen gefunden",
       "select": "Währung wählen"
-    }
+    },
+    "report": "Problem melden"
   },
   "community": {
     "description": "Vernetze dich mit anderen Backpackern",

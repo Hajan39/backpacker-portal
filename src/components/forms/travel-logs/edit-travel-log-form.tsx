@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { uploadPhotos } from "@/services/file-upload/upload-photos";
 import { updateTravelLog } from "../../../services/travel-logs/travel-logs-service";
 import type {
   TravelLog,
@@ -10,6 +11,13 @@ import type {
 import { ErrorMessage } from "../../common/error-message";
 import { Input } from "../../ui/input";
 import { Textarea } from "../../ui/textarea";
+
+const ImageGalleryUpload = lazy(() =>
+  import("@/components/forms/image-gallery-upload").then((m) => ({
+    default: m.ImageGalleryUpload,
+  }))
+);
+const MAX_PHOTOS = 10;
 
 type EditTravelLogFormProps = {
   log: TravelLog;
@@ -26,12 +34,14 @@ export function EditTravelLogForm({
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [photoFiles, setPhotoFiles] = useState<File[]>([]);
 
   const [formData, setFormData] = useState<UpdateTravelLogData>({
     title: log.title,
     content: log.content,
     location: log.location,
     visibility: log.visibility,
+    photos: log.photos,
   });
 
   useEffect(() => {
@@ -40,7 +50,9 @@ export function EditTravelLogForm({
       content: log.content,
       location: log.location,
       visibility: log.visibility,
+      photos: log.photos,
     });
+    setPhotoFiles([]);
   }, [log]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -60,7 +72,13 @@ export function EditTravelLogForm({
     setError(null);
 
     try {
-      await updateTravelLog(log.id, formData);
+      await updateTravelLog(log.id, {
+        ...formData,
+        photos: [
+          ...(formData.photos ?? []),
+          ...(await uploadPhotos(photoFiles, log.user_id, t)),
+        ],
+      });
 
       onSuccess?.();
     } catch (err) {
@@ -182,6 +200,23 @@ export function EditTravelLogForm({
             </span>
           </label>
         </div>
+      </div>
+
+      <div>
+        <div className="mb-2 block font-medium text-gray-700 text-sm">
+          {t("listings.form.photos", "Photos")}
+        </div>
+        <Suspense fallback={null}>
+          <ImageGalleryUpload
+            files={photoFiles}
+            images={formData.photos ?? []}
+            maxImages={MAX_PHOTOS}
+            onChange={(photos, files) => {
+              setPhotoFiles(files);
+              setFormData({ ...formData, photos });
+            }}
+          />
+        </Suspense>
       </div>
 
       {error && <ErrorMessage message={error} />}

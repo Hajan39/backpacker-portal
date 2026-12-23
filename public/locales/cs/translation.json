@@ -203,7 +203,8 @@
       "search": "Hledat měny...",
       "notFound": "Žádné měny nenalezeny",
       "select": "Vyber měnu"
-    }
+    },
+    "report": "Nahlásit problém"
   },
   "community": {
     "description": "Propojte se s dalšími backpackery",

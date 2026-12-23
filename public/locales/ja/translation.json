@@ -203,7 +203,8 @@
       "search": "通貨を検索...",
       "notFound": "通貨が見つかりません",
       "select": "通貨を選択"
-    }
+    },
+    "report": "問題を報告"
   },
   "community": {
     "description": "バックパッカー仲間とつながろう",

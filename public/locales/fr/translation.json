@@ -203,7 +203,8 @@
       "search": "Rechercher une devise...",
       "notFound": "Aucune devise trouvée",
       "select": "Choisir une devise"
-    }
+    },
+    "report": "Signaler un problème"
   },
   "community": {
     "description": "Connecte-toi avec d'autres backpackers",

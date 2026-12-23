@@ -203,7 +203,8 @@
       "search": "Buscar monedas...",
       "notFound": "No se encontraron monedas",
       "select": "Selecciona una moneda"
-    }
+    },
+    "report": "Informar de un problema"
   },
   "community": {
     "description": "Conéctate con otros mochileros",
