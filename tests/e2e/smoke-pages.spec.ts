@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { PUBLIC_PAGES } from "./smoke-helpers";
 
 // Runs via playwright.smoke.config.ts: production build, empty database.
 
@@ -41,30 +42,6 @@ test.beforeEach(async ({ page, baseURL }) => {
 test.afterEach(() => {
   expect(pageErrors).toEqual([]);
 });
-
-const PUBLIC_PAGES = [
-  "/",
-  "/marketplace/jobs",
-  "/marketplace/listings",
-  "/road",
-  "/rides",
-  "/employers",
-  "/tools/budget",
-  "/tools/checklist",
-  "/tools/car-sale",
-  "/community",
-  "/travel",
-  "/travel-logs",
-  "/saved",
-  "/faq",
-  "/feedback",
-  "/info/about",
-  "/info/contact",
-  "/info/help",
-  "/legal/terms-of-service",
-  "/legal/privacy-policy",
-  "/legal/cookies",
-];
 
 test("every public page shows its own heading and fits a phone", async ({
   page,

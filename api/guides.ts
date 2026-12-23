@@ -13,6 +13,8 @@ import {
   prefersMarkdown,
   SITE,
   SITE_NAME,
+  THEME_SCRIPT,
+  THEME_STYLE,
 } from "./_site.js";
 
 export const config = {
@@ -124,56 +126,56 @@ function blockHtml(block: Block, order: SourceId[]): string {
   return `<${block.type}>${items}</${block.type}>${note}`;
 }
 
-const STYLE = `*{box-sizing:border-box}
-body{margin:0;background:#f8fafc;color:#0f172a;font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
-a{color:#1e3a8a;text-underline-offset:2px}
-header{background:#fff;border-bottom:1px solid #e2e8f0}
+const STYLE = `${THEME_STYLE}*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:2px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
 header nav,main,footer div{max-width:46rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
 header nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding-top:.85rem;padding-bottom:.85rem}
-header a{color:#1e3a8a;text-decoration:none;font-weight:600}
+header a{color:var(--link);text-decoration:none;font-weight:600}
 header a.brand{margin-right:auto}
 main{padding-top:1.75rem;padding-bottom:3rem}
-h1,h2,h3{font-family:Lora,Georgia,"Times New Roman",serif;color:#1e3a8a;line-height:1.25}
+h1,h2,h3{font-family:Lora,Georgia,"Times New Roman",serif;color:var(--link);line-height:1.25}
 h1{font-size:clamp(1.75rem,6vw,2.4rem);margin:.5rem 0 1rem}
-h2{font-size:1.45rem;margin:2.5rem 0 .75rem;padding-top:1.25rem;border-top:1px solid #dfe3e8}
+h2{font-size:1.45rem;margin:2.5rem 0 .75rem;padding-top:1.25rem;border-top:1px solid var(--line)}
 h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
 p,ul,ol{margin:0 0 1rem;max-width:70ch}
 ul,ol{padding-left:1.3rem}
 li{margin-bottom:.4rem}
-.crumbs,.meta,.src{font-size:.875rem;color:#5b6775}
+.crumbs,.meta,.src{font-size:.875rem;color:var(--muted)}
 .src{margin-top:-.5rem}
-.answer{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:1rem 1.25rem .1rem;margin:1.25rem 0}
-.toc{background:#fff;border:1px solid #dfe3e8;border-radius:8px;padding:.9rem 1.25rem;font-size:.95rem}
+.answer{background:var(--tint);border:1px solid var(--tint-line);border-radius:12px;padding:1rem 1.25rem .1rem;margin:1.25rem 0}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.25rem;font-size:.95rem}
 .toc ul{list-style:none;padding:0;margin:.25rem 0 0;columns:14rem}
 .toc li{margin:0;padding:.15rem 0;break-inside:avoid}
 .scroll{overflow-x:auto;margin:0 0 1rem}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:.95rem;line-height:1.45}
-th,td{border:1px solid #dfe3e8;padding:.5rem .65rem;text-align:left;vertical-align:top}
-thead th{background:#eaeff5;color:#1e3a8a}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.95rem;line-height:1.45}
+th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+thead th{background:var(--tint);color:var(--link)}
 tbody th{font-weight:600}
 sup.ref{font-size:.7rem;margin-left:.15rem;line-height:0}
 sup.ref a{padding:0 .1rem}
 .jobs,.cards{list-style:none;padding:0;display:grid;gap:.6rem}
 .jobs{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
 .jobs li,.cards li{margin:0}
-.jobs a,.cards a{display:block;background:#fff;border:1px solid #cfd8e3;border-radius:8px;text-decoration:none}
+.jobs a,.cards a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none}
 .jobs a{padding:.7rem .9rem;font-weight:600;height:100%}
 .cards a{padding:1rem 1.15rem}
 .cards strong{display:block;font-family:Lora,Georgia,serif;font-size:1.15rem;margin-bottom:.25rem}
-.cards span{color:#44505c;font-size:.95rem}
+.cards span{color:var(--muted);font-size:.95rem}
 .sources{font-size:.9rem}
-.note{font-size:.9rem;color:#5b6775;margin-top:2rem}
-footer{background:#fff;border-top:1px solid #dfe3e8;font-size:.875rem;color:#5b6775}
+.note{font-size:.9rem;color:var(--muted);margin-top:2rem}
+footer{background:var(--surface);border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
 footer div{padding-top:1.25rem;padding-bottom:1.5rem}
 footer p a{margin-right:1rem}
 @media (max-width:40rem){
 table.wide,table.wide tbody,table.wide tr,table.wide th,table.wide td{display:block}
 table.wide{background:none}
 table.wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-table.wide tr{background:#fff;border:1px solid #dfe3e8;border-radius:8px;margin-bottom:.6rem;overflow:hidden}
+table.wide tr{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:.6rem;overflow:hidden}
 table.wide th,table.wide td{border:0;padding:.3rem .8rem}
-table.wide tbody th{background:#eaeff5;color:#1e3a5f;padding-top:.45rem;padding-bottom:.45rem}
-table.wide td::before{content:attr(data-label);display:block;font-size:.75rem;color:#5b6775}
+table.wide tbody th{background:var(--tint);color:var(--link);padding-top:.45rem;padding-bottom:.45rem}
+table.wide td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--muted)}
 }`;
 
 const jsonLdTag = (data: unknown): string =>
@@ -225,7 +227,7 @@ ${alternate}
 <meta property="og:image" content="${OG_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
 ${opts.head ?? ""}
-<style>${STYLE}</style>
+<style>${STYLE}</style><script>${THEME_SCRIPT}</script>
 </head><body>
 <header><nav aria-label="Main"><a class="brand" href="/">${SITE_NAME}</a><a href="/marketplace/jobs">Jobs</a><a href="/guides">Guides</a></nav></header>
 <main>${body}</main>

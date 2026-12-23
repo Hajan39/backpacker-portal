@@ -1966,5 +1966,11 @@
     "confirm": "Não poderão escrever um ao outro, fazer ofertas nem candidatar-se aos trabalhos do outro. A outra pessoa não é avisada.",
     "blocked": "Você bloqueou este membro. Desbloqueie para voltar a escrever.",
     "list": "Membros bloqueados"
+  },
+  "theme": {
+    "label": "Aparência",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Automático"
   }
 }

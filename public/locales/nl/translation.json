@@ -1964,5 +1964,11 @@
     "confirm": "Jullie kunnen elkaar niet meer schrijven, geen biedingen doen en niet op elkaars vacatures reageren. De ander krijgt hier geen bericht van.",
     "blocked": "Je hebt dit lid geblokkeerd. Deblokkeer om weer te schrijven.",
     "list": "Geblokkeerde leden"
+  },
+  "theme": {
+    "label": "Weergave",
+    "light": "Licht",
+    "dark": "Donker",
+    "system": "Automatisch"
   }
 }

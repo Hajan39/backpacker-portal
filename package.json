@@ -66,6 +66,7 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.3.5",
     "@playwright/test": "^1.56.1",
     "@tanstack/router-plugin": "^1.133.32",

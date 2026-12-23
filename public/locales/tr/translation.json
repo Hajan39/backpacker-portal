@@ -1964,5 +1964,11 @@
     "confirm": "Birbirinize yazamaz, teklif veremez ve birbirinizin iş ilanlarına başvuramazsınız. Karşı tarafa haber verilmez.",
     "blocked": "Bu üyeyi engellediniz. Yeniden yazmak için engeli kaldırın.",
     "list": "Engellenen üyeler"
+  },
+  "theme": {
+    "label": "Görünüm",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Otomatik"
   }
 }

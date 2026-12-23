@@ -229,3 +229,23 @@ export function prefersMarkdown(req: Request): boolean {
   const markdown = quality(accept, "text/markdown");
   return markdown > 0 && markdown >= quality(accept, "text/html");
 }
+
+/**
+ * Light or dark, decided before the first paint: what the reader chose
+ * (localStorage "theme"), else what their device prefers. Paper is always
+ * light. src/hooks/use-theme.ts announces a new choice with "themechange".
+ */
+export const THEME_SCRIPT = `(function(){
+var root=document.documentElement,device=matchMedia("(prefers-color-scheme: dark)");
+function apply(){var theme=null;try{theme=localStorage.getItem("theme")}catch(e){}
+var dark=theme==="dark"||(theme!=="light"&&device.matches);
+root.classList.toggle("dark",dark);
+document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=dark?"#0b1220":"#2563eb"})}
+apply();device.addEventListener("change",apply);
+["storage","themechange","afterprint"].forEach(function(name){addEventListener(name,apply)});
+addEventListener("beforeprint",function(){root.classList.remove("dark")})})()`;
+
+/** Colours of the server-rendered pages (guides, job lists). */
+export const THEME_STYLE = `:root{color-scheme:light;--page:#f8fafc;--surface:#fff;--text:#0f172a;--muted:#475569;--link:#1e3a8a;--line:#d5dde7;--tint:#eaf1fb;--tint-line:#bfdbfe}
+:root.dark{color-scheme:dark;--page:#0b1220;--surface:#172033;--text:#f1f5f9;--muted:#a9b7c9;--link:#93c5fd;--line:#35445c;--tint:#1c2f55;--tint-line:#2f4f8a}
+`;

@@ -1966,5 +1966,11 @@
     "confirm": "Vous ne pourrez plus vous écrire, faire d'offres ni postuler aux annonces de l'autre. L'autre personne n'en est pas informée.",
     "blocked": "Vous avez bloqué ce membre. Débloquez-le pour lui écrire à nouveau.",
     "list": "Membres bloqués"
+  },
+  "theme": {
+    "label": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Automatique"
   }
 }

@@ -1964,5 +1964,11 @@
     "confirm": "Hai bên sẽ không thể nhắn tin, trả giá hay ứng tuyển việc của nhau. Người kia không được thông báo.",
     "blocked": "Bạn đã chặn thành viên này. Hãy bỏ chặn để nhắn tin lại.",
     "list": "Thành viên đã chặn"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Tự động"
   }
 }

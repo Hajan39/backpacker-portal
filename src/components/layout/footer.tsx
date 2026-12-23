@@ -19,6 +19,7 @@ import { perkLabel } from "@/components/jobs/labels";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { canAccessCommunity, canSubmitFeedback } from "@/utils/auth-utils";
 import { countryName } from "@/utils/job-format";
+import { ThemePicker } from "./theme-picker";
 
 // Server-rendered landing pages outside the app router, hence plain anchors.
 const LANDING_PERKS = [
@@ -290,6 +291,8 @@ const Footer: React.FC = () => {
             </li>
           ))}
         </ul>
+
+        <ThemePicker className="mt-6 text-slate-300" />
 
         {/* Bottom Bar */}
         <div className="mt-2 text-slate-400 md:mt-8 md:border-slate-800 md:border-t md:pt-6">

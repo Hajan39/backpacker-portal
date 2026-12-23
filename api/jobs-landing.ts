@@ -26,6 +26,7 @@ import {
   publicJob,
   SITE,
 } from "./_jobs.js";
+import { THEME_SCRIPT, THEME_STYLE } from "./_site.js";
 
 export const config = {
   runtime: "edge",
@@ -173,26 +174,25 @@ function appSearchUrl(query: JobQuery): string {
   return `/marketplace/jobs${search ? `?${search}` : ""}`;
 }
 
-const STYLE = `
-:root{color-scheme:light}*{box-sizing:border-box}
-body{margin:0;background:#f8fafc;color:#0f172a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:#1e40af}a:focus-visible{outline:3px solid #3b82f6;outline-offset:2px;border-radius:6px}
+const STYLE = `${THEME_STYLE}*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link)}a:focus-visible{outline:3px solid #3b82f6;outline-offset:2px;border-radius:6px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header{background:#fff;border-bottom:1px solid #e2e8f0}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-header a{text-decoration:none;font-weight:600;color:#1e3a8a;padding:12px 0}header nav{display:flex;gap:20px}
+header a{text-decoration:none;font-weight:600;color:var(--link);padding:12px 0}header nav{display:flex;gap:20px}
 h1{font:700 clamp(28px,5vw,40px)/1.15 Lora,Georgia,serif;letter-spacing:-.01em;margin:36px 0 10px;text-wrap:balance}
-.intro{color:#475569;font-size:18px;margin:0 0 18px;max-width:62ch}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px;color:#475569}
+.intro{color:var(--muted);font-size:18px;margin:0 0 18px;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;min-height:44px;background:#1e3a8a;color:#fff;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:600}
 ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-ul.jobs li{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px}
+ul.jobs li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 ul.jobs a{font-weight:600;font-size:18px;text-decoration:none;line-height:1.35}ul.jobs a:hover{text-decoration:underline}
-.meta{color:#475569;font-size:15px;margin-top:3px}.pay{font-weight:600;color:#0f172a}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.tags span{background:#eff6ff;color:#1e40af;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500}
+.meta{color:var(--muted);font-size:15px;margin-top:3px}.pay{font-weight:600;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.tags span{background:var(--tint);color:var(--link);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500}
 h2{font-size:17px;margin:32px 0 10px}
-.links{display:flex;flex-wrap:wrap;gap:8px}.links a{display:inline-flex;align-items:center;min-height:44px;background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:0 16px;font-size:15px;text-decoration:none}
-footer{margin-top:48px;border-top:1px solid #e2e8f0;color:#475569;font-size:14px;padding:22px 0 40px}`;
+.links{display:flex;flex-wrap:wrap;gap:8px}.links a{display:inline-flex;align-items:center;min-height:44px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 16px;font-size:15px;text-decoration:none}
+footer{margin-top:48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 40px}`;
 
 function jobItem(job: JobRow): string {
   const meta = [job.company ?? "", placeText(job)]
@@ -281,7 +281,7 @@ function renderPage(opts: {
 <meta property="og:image" content="${SITE}/images/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${listJsonLd(jobs, { h1, url })}</script>
-<style>${STYLE}</style></head><body>
+<style>${STYLE}</style><script>${THEME_SCRIPT}</script></head><body>
 <header><div class="wrap"><a href="/">Backpacker Portal</a><nav aria-label="Main"><a href="/marketplace/jobs">Jobs</a><a href="/guides">Guides</a></nav></div></header>
 <main class="wrap"><h1>${esc(h1)}</h1><p class="intro">${esc(intro)}</p>
 <div class="bar"><a class="btn" href="${esc(appSearchUrl(query))}">Filter and map</a><span>${total} ${total === 1 ? "job" : "jobs"}${shown}</span></div>

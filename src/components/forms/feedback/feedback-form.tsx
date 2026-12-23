@@ -205,7 +205,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                   className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${
                     field.state.value === type
                       ? "border-primary-500 bg-primary-50 text-primary-700 shadow-sm"
-                      : "border-primary-200 hover:border-primary-300 hover:bg-primary-25"
+                      : "border-primary-200 hover:border-primary-300 hover:bg-primary-50"
                   }`}
                   key={type}
                   onClick={() => field.handleChange(type)}
@@ -263,7 +263,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                   className={`rounded-lg border px-4 py-2 transition-colors ${
                     field.state.value === priority
                       ? "border-primary-500 bg-primary-50 text-primary-700 shadow-sm"
-                      : "border-primary-200 hover:border-primary-300 hover:bg-primary-25"
+                      : "border-primary-200 hover:border-primary-300 hover:bg-primary-50"
                   }`}
                   key={priority}
                   onClick={() => field.handleChange(priority)}

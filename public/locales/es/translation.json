@@ -2124,5 +2124,11 @@
     "confirm": "No podréis escribiros, hacer ofertas ni solicitar los trabajos del otro. La otra persona no recibirá ningún aviso.",
     "blocked": "Has bloqueado a este miembro. Desbloquéalo para volver a escribir.",
     "list": "Miembros bloqueados"
+  },
+  "theme": {
+    "label": "Apariencia",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Automático"
   }
 }

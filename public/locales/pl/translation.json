@@ -1968,5 +1968,11 @@
     "confirm": "Nie będziecie mogli do siebie pisać, składać ofert ani odpowiadać na swoje ogłoszenia o pracę. Druga osoba się o tym nie dowie.",
     "blocked": "Ten użytkownik jest zablokowany. Odblokuj go, aby znów pisać.",
     "list": "Zablokowani użytkownicy"
+  },
+  "theme": {
+    "label": "Wygląd",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "system": "Automatyczny"
   }
 }

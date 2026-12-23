@@ -2286,5 +2286,11 @@
     "confirm": "Nebudete si moci navzájem psát, posílat nabídky ani reagovat na své inzeráty práce. Druhá strana se to nedozví.",
     "blocked": "Tohoto člena máte zablokovaného. Chcete-li mu znovu psát, odblokujte ho.",
     "list": "Zablokovaní členové"
+  },
+  "theme": {
+    "label": "Vzhled",
+    "light": "Světlý",
+    "dark": "Tmavý",
+    "system": "Automaticky"
   }
 }

@@ -255,7 +255,13 @@ const CookiesPage: React.FC = () => {
             </h2>
             <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
               <div className="p-6">
-                <div className="overflow-x-auto">
+                <section
+                  aria-label={t("cookies.details.title")}
+                  className="overflow-x-auto"
+                  // Wider than a phone: the keyboard must be able to scroll it.
+                  // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable
+                  tabIndex={0}
+                >
                   <table className="w-full">
                     <thead>
                       <tr className="border-gray-200 border-b">
@@ -310,7 +316,7 @@ const CookiesPage: React.FC = () => {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </section>
               </div>
             </div>
           </div>

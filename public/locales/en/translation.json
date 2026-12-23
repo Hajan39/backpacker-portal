@@ -2283,5 +2283,11 @@
     "confirm": "You will not be able to write to each other, make offers or apply for each other's jobs. The other person is not told.",
     "blocked": "You blocked this member. Unblock them to write again.",
     "list": "Blocked members"
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Automatic"
   }
 }

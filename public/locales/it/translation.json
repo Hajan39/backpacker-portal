@@ -1966,5 +1966,11 @@
     "confirm": "Non potrete più scrivervi, fare offerte o candidarvi ai lavori dell'altro. L'altra persona non viene avvisata.",
     "blocked": "Hai bloccato questo membro. Sbloccalo per scrivere di nuovo.",
     "list": "Membri bloccati"
+  },
+  "theme": {
+    "label": "Aspetto",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Automatico"
   }
 }

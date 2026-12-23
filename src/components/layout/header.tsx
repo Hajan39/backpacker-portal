@@ -39,6 +39,7 @@ import LanguageModal from "./language-modal";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 import Navigation from "./navigation";
 import NotificationsBell from "./notifications-bell";
+import { ThemePicker } from "./theme-picker";
 import { useAuthDialog } from "./use-auth-dialog";
 import { useReturnFocus } from "./use-return-focus";
 
@@ -125,8 +126,18 @@ const Header: React.FC = () => {
       }
     };
 
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowUserMenu(false);
+      }
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const closeMenu = () => setIsMobileMenuOpen(false);
@@ -158,7 +169,7 @@ const Header: React.FC = () => {
               <Link className="group flex items-center gap-2 sm:gap-3" to="/">
                 <img
                   alt={t("ui.brandLogo", "BackpackerPortal logo")}
-                  className="h-8 w-8 rounded-lg"
+                  className="h-8 w-8 rounded-lg dark:invert"
                   height={32}
                   src="/favicon.png"
                   width={32}
@@ -245,7 +256,7 @@ const Header: React.FC = () => {
                 )}
                 {/* Language Switcher */}
                 <button
-                  aria-label={t("ui.languageSelector", "Language selector")}
+                  aria-label={`${t("ui.languageSelector", "Language selector")}: ${LANG_CODES[currentLanguage] ?? currentLanguage.toUpperCase()}`}
                   className="group relative flex items-center space-x-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   onClick={() => {
                     rememberOpener();
@@ -269,6 +280,7 @@ const Header: React.FC = () => {
                 {currentUser ? (
                   <div className="relative" ref={userMenuRef}>
                     <button
+                      aria-expanded={showUserMenu}
                       className="flex items-center space-x-2 rounded-full p-2 text-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                       onClick={() => setShowUserMenu(!showUserMenu)}
                       type="button"
@@ -764,6 +776,7 @@ const Header: React.FC = () => {
             </span>
             <Globe aria-hidden="true" className="h-5 w-5 text-slate-500" />
           </button>
+          <ThemePicker className="mt-3 px-3 text-slate-700" />
         </div>
       </Sheet>
 

@@ -267,7 +267,13 @@ const PrivacyPolicyPage: React.FC = () => {
             <h2 className="mb-8 text-center font-bold text-3xl text-slate-800">
               {t("privacy.sharing.title")}
             </h2>
-            <div className="overflow-x-auto">
+            <section
+              aria-label={t("privacy.sharing.title")}
+              className="overflow-x-auto"
+              // Wider than a phone: the keyboard must be able to scroll it.
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable
+              tabIndex={0}
+            >
               <table className="w-full border-collapse border border-slate-200 bg-white">
                 <thead>
                   <tr className="bg-slate-50">
@@ -304,7 +310,7 @@ const PrivacyPolicyPage: React.FC = () => {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </section>
           </div>
 
           {/* User Rights */}

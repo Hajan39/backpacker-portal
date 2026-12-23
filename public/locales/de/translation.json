@@ -1976,5 +1976,11 @@
     "confirm": "Ihr könnt einander nicht mehr schreiben, keine Angebote machen und euch nicht auf Jobs des anderen bewerben. Die andere Person erfährt nichts davon.",
     "blocked": "Du hast dieses Mitglied blockiert. Hebe die Blockierung auf, um wieder zu schreiben.",
     "list": "Blockierte Mitglieder"
+  },
+  "theme": {
+    "label": "Darstellung",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "Automatisch"
   }
 }

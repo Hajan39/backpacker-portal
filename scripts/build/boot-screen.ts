@@ -11,7 +11,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
-import { homeHtml, siteJsonLd } from "../../api/_site";
+import { homeHtml, siteJsonLd, THEME_SCRIPT } from "../../api/_site";
 
 const LOCALES = "public/locales";
 
@@ -53,7 +53,7 @@ document.documentElement.lang=lang;document.body.appendChild(boot);
 setTimeout(function(){boot.remove()},15000)})()`;
 
 const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixed inset-0 z-60 overflow-hidden bg-page-wash">
-<div class="border-slate-200/70 border-b bg-white"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/favicon.png" width="32"><span class="whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg">Backpacker Portal</span></div></div>
+<div class="border-slate-200/70 border-b bg-white"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg dark:invert" height="32" src="/favicon.png" width="32"><span class="whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg">Backpacker Portal</span></div></div>
 <div class="mx-auto max-w-5xl px-4 pt-8 pb-4 text-center sm:px-6 sm:pt-16">
 <p aria-level="1" role="heading" style="font-family:&quot;Lora Variable&quot;,Georgia,&quot;Times New Roman&quot;,serif" class="text-balance font-bold text-3xl text-slate-900 tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="font-accent text-primary-700" data-t="a"></span></p>
 <p class="mx-auto mt-3 max-w-2xl text-balance text-base text-slate-600 sm:text-lg" data-t="s"></p>
@@ -118,7 +118,7 @@ export function bootScreen(): Plugin {
       const json = JSON.stringify(texts).replaceAll("<", "\\u003c");
       const script = SCRIPT.replace("__TEXTS__", () => json);
       return swap(
-        swap(html, "</head>", `  ${jsonLd(true)}\n  </head>`),
+        swap(html, "</head>", `  <script>${THEME_SCRIPT}</script>\n    ${jsonLd(true)}\n  </head>`),
         ROOT,
         `<div id="root">${homeHtml()}</div>\n${TEMPLATE}\n<script>${script}</script>`
       );
