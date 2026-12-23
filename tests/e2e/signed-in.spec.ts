@@ -343,6 +343,10 @@ test("shares a travel plan with another member", async ({ browser }) => {
   await ownerPage.getByRole("button", { name: "Create Plan" }).click();
   await expect(ownerPage).toHaveURL(/\/travel\/[0-9a-f-]{36}$/);
 
+  // The address changes first; the form for a new plan has a title as well.
+  await expect(
+    ownerPage.getByRole("button", { name: "Create Plan" })
+  ).toHaveCount(0);
   await ownerPage.locator('input[name="title"]').last().fill("Hot springs");
   await ownerPage.getByRole("button", { name: "Add", exact: true }).click();
   await expect(ownerPage.getByText("Hot springs")).toBeVisible();
