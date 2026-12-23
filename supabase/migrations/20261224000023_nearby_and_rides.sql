@@ -180,6 +180,10 @@ as $$
     and u.is_visible_in_community is true
     and u.deleted_at is null
     and not public.members_blocked(u.id, auth.uid())
+    -- Who hides from the others does not get to watch them.
+    and exists (select 1 from public.users me
+                where me.id = auth.uid() and me.is_visible_in_community is true
+                  and me.deleted_at is null)
   order by s.from_date, s.id
   limit 50;
 $$;
@@ -361,7 +365,7 @@ begin
       new.cancelled_at := now();
     end if;
     if exists (select 1 from public.ride_requests q
-               where q.ride_id = old.id and q.status = 'accepted')
+               where q.ride_id = old.id and q.status in ('pending', 'accepted'))
        and ((new.from_town, new.to_town, new.country_code, new.departure_date,
              new.departure_time, new.contribution, new.currency)
             is distinct from
@@ -599,7 +603,9 @@ language plpgsql
 security definer
 set search_path = public
 as $$
-declare ride public.rides;
+declare
+  ride public.rides;
+  had_seat boolean;
 begin
   select r.* into ride from public.rides r
   join public.ride_requests q on q.ride_id = r.id
@@ -611,10 +617,18 @@ begin
   if ride.departure_date < public.earliest_today() then
     raise exception 'ride_closed' using errcode = '23514';
   end if;
+  select q.status = 'accepted' into had_seat
+  from public.ride_requests q where q.id = p_request_id;
   update public.ride_requests set status = 'withdrawn'
   where id = p_request_id and status in ('pending', 'accepted');
   if not found then
     raise exception 'request_answered' using errcode = '23514';
+  end if;
+  -- Or the driver waits for somebody who is not coming.
+  if had_seat and ride.cancelled_at is null then
+    perform public.notify_member(ride.driver_id,
+      'ride_request:' || ride.id || ':' || auth.uid(), 'ride_withdrawn',
+      public.ride_params(ride.from_town, ride.to_town), '/rides/' || ride.id);
   end if;
 end;
 $$;
@@ -650,3 +664,16 @@ as $$
 $$;
 revoke all on function public.ride_people(uuid[]) from public, anon;
 grant execute on function public.ride_people(uuid[]) to authenticated;
+
+alter table public.member_notifications
+  drop constraint if exists member_notifications_kind_check;
+alter table public.member_notifications
+  add constraint member_notifications_kind_check check (kind in (
+    'offer_new', 'offer_changed', 'offer_withdrawn', 'offer_counter',
+    'counter_accepted', 'offer_accepted', 'offer_rejected',
+    'transfer_confirmed', 'transfer_completed', 'transfer_cancelled',
+    'message_new', 'application_new', 'application_status', 'plan_shared',
+    'job_expiring', 'job_closed',
+    'listing_match', 'ride_request', 'ride_accepted', 'ride_declined',
+    'ride_cancelled', 'review_pending', 'ride_withdrawn'
+  ));

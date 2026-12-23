@@ -381,7 +381,7 @@ const ReviewPage: React.FC = () => {
   });
 
   const renderForm = () => {
-    if (own.isError || picked.isError) {
+    if ((own.isError && !own.data) || (picked.isError && !picked.data)) {
       return (
         <p className="text-red-700" role="alert">
           {t("errors.load")}

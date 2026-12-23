@@ -113,7 +113,17 @@ test("offers a ride, takes a passenger and cancels", async ({ browser }) => {
     ).error?.code
   ).toBe("42501");
 
-  await driverPage.reload();
+  // What was asked for stays, also before the driver answers.
+  expect(
+    (
+      await driver.db
+        .from("rides")
+        .update({ to_town: "Wellington", contribution: 500 })
+        .eq("id", rideId)
+    ).error?.message
+  ).toBe("ride_locked");
+
+  // The page of the driver learns about the request by itself.
   await expect(driverPage.getByText("One backpack.")).toBeVisible();
   await driverPage
     .getByRole("button", { name: "Accept", exact: true })

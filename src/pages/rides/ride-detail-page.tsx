@@ -286,7 +286,7 @@ function Detail({ rideId, userId }: { rideId: string; userId: string }) {
       </div>
     );
   }
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <div className="text-center">
         <p className="mb-3 text-red-700" role="alert">

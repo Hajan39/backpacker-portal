@@ -1941,7 +1941,8 @@
     "ride_accepted": "Tem um lugar na viagem {{title}}",
     "ride_declined": "O seu pedido para a viagem {{title}} foi recusado",
     "ride_cancelled": "A viagem {{title}} foi cancelada",
-    "review_pending": "Uma avaliação de um empregador aguarda aprovação"
+    "review_pending": "Uma avaliação de um empregador aguarda aprovação",
+    "ride_withdrawn": "Alguém desistiu do lugar na sua viagem {{title}}"
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",

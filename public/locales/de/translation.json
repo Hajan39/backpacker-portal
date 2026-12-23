@@ -1951,7 +1951,8 @@
     "ride_accepted": "Du hast einen Platz in der Fahrt {{title}}",
     "ride_declined": "Deine Anfrage für die Fahrt {{title}} wurde abgelehnt",
     "ride_cancelled": "Die Fahrt {{title}} wurde abgesagt",
-    "review_pending": "Eine Arbeitgeber-Bewertung wartet auf Freigabe"
+    "review_pending": "Eine Arbeitgeber-Bewertung wartet auf Freigabe",
+    "ride_withdrawn": "In deiner Fahrt {{title}} ist ein vergebener Platz wieder frei"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

@@ -88,6 +88,20 @@ test("says where to be and finds who else is there", async ({ browser }) => {
     ).data
   ).toEqual([]);
 
+  // Who hides from the others does not see them either.
+  const visible = (value: boolean) =>
+    must(
+      second.db
+        .from("users")
+        .update({ is_visible_in_community: value })
+        .eq("id", second.id)
+        .select("id")
+    );
+  expect((await second.db.rpc("people_nearby", ask)).data).toHaveLength(1);
+  await visible(false);
+  expect((await second.db.rpc("people_nearby", ask)).data).toEqual([]);
+  await visible(true);
+
   // Blocking hides both from each other.
   await must(
     first.db

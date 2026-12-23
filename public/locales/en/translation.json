@@ -2252,7 +2252,8 @@
     "ride_accepted": "You have a seat in the ride {{title}}",
     "ride_declined": "Your request for the ride {{title}} was declined",
     "ride_cancelled": "The ride {{title}} was cancelled",
-    "review_pending": "A review of an employer is waiting for approval"
+    "review_pending": "A review of an employer is waiting for approval",
+    "ride_withdrawn": "Somebody gave up their seat in your ride {{title}}"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",

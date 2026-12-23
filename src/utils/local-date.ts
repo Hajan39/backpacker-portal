@@ -14,6 +14,10 @@ export function earliestToday(now = Date.now()): string {
 /** The day `months` later; the end of the month when that day does not exist. */
 export function addMonths(day: string, months: number): string {
   const date = new Date(`${day}T00:00:00Z`);
+  // A year typed with five digits is no date; the form says so itself.
+  if (Number.isNaN(date.getTime())) {
+    return day;
+  }
   const dayOfMonth = date.getUTCDate();
   date.setUTCMonth(date.getUTCMonth() + months);
   if (date.getUTCDate() !== dayOfMonth) {

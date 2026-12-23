@@ -97,6 +97,16 @@ test("watches the marketplace and hears about a matching listing", async ({
   await page.reload();
   await expect(page.getByText(/^Last match/)).toBeVisible();
 
+  // Listing and deleting again and again does not write to people for ever.
+  for (const name of ["One", "Two", "Three"]) {
+    const again = await sell(seller, `${name} ${word}`, 100);
+    expect(await told(watcher)).toHaveLength(name === "One" ? 2 : 1);
+    await must(
+      seller.db.from("listings").delete().eq("id", again).select("id")
+    );
+    expect(await told(watcher)).toHaveLength(1);
+  }
+
   // Nobody else reads or removes the alert, or writes one in another name.
   const stranger = await newMember("Stranger");
   expect((await stranger.db.from("listing_watches").select("id")).data).toEqual(

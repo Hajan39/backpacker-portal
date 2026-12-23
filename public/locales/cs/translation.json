@@ -2255,7 +2255,8 @@
     "ride_accepted": "Máte místo v jízdě {{title}}",
     "ride_declined": "Vaše žádost o jízdu {{title}} byla odmítnuta",
     "ride_cancelled": "Jízda {{title}} byla zrušena",
-    "review_pending": "Recenze zaměstnavatele čeká na schválení"
+    "review_pending": "Recenze zaměstnavatele čeká na schválení",
+    "ride_withdrawn": "V jízdě {{title}} se uvolnilo obsazené místo"
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

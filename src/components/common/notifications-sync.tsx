@@ -17,6 +17,8 @@ const AFFECTED = [
   ["myOffers"],
   ["transfer"],
   ["deals-to-rate"],
+  ["rides"],
+  ["employer-moderation"],
 ];
 
 /** Live notifications for the signed-in member. Renders nothing. */

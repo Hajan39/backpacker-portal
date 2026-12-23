@@ -12,7 +12,7 @@
   "note": "Note (facultative)",
   "privacyHint": "Indiquez seulement la ville. N'écrivez pas où vous dormez exactement : ni adresse ni nom d'auberge.",
   "safety": "Rencontrez-vous d'abord dans un lieu public et dites à quelqu'un où vous allez et avec qui.",
-  "hidden": "Votre profil est masqué pour la communauté : les autres ne vous verront pas ici.",
+  "hidden": "Votre profil est masqué pour la communauté : ici, les autres ne vous voient pas et vous ne les voyez pas.",
   "hiddenLink": "Modifier dans les paramètres",
   "empty": {
     "title": "Aucun séjour pour l'instant",

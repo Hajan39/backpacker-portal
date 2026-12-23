@@ -112,6 +112,7 @@ function StayForm({
       <Field label={t("from")}>
         <input
           className={fieldClass}
+          max={addMonths(today, 24)}
           name="from"
           onChange={(event) => setFrom(event.target.value)}
           required
@@ -171,12 +172,14 @@ function People({ stay }: { stay: Stay }) {
       stay.to_date,
     ],
     queryFn: () => peopleNearby(stay),
+    // Depends on the member's own visibility, which changes elsewhere.
+    staleTime: 0,
   });
 
   if (people.isPending) {
     return <LoadingSpinner />;
   }
-  if (people.isError) {
+  if (people.isError && !people.data) {
     return (
       <p className="text-red-700 text-sm" role="alert">
         {t("loadError")}
@@ -231,6 +234,8 @@ function MyStays({ userId }: { userId: string }) {
   const hidden = useQuery({
     queryKey: ["nearby", "hidden", userId],
     queryFn: isHiddenFromCommunity,
+    // Changed on another page, which the member is sent to from here.
+    staleTime: 0,
   });
 
   if (stays.isPending) {
@@ -240,7 +245,8 @@ function MyStays({ userId }: { userId: string }) {
       </div>
     );
   }
-  if (stays.isError) {
+  // A failed reload must not take the form away from whoever is writing.
+  if (stays.isError && !stays.data) {
     return (
       <div className="text-center">
         <p className="mb-3 text-red-700" role="alert">

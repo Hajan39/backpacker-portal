@@ -1939,7 +1939,8 @@
     "ride_accepted": "Bạn đã có chỗ trong chuyến {{title}}",
     "ride_declined": "Yêu cầu tham gia chuyến {{title}} của bạn bị từ chối",
     "ride_cancelled": "Chuyến {{title}} đã bị hủy",
-    "review_pending": "Một đánh giá về nhà tuyển dụng đang chờ duyệt"
+    "review_pending": "Một đánh giá về nhà tuyển dụng đang chờ duyệt",
+    "ride_withdrawn": "Có người đã bỏ chỗ trong chuyến {{title}} của bạn"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

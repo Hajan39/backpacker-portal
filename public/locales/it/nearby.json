@@ -12,7 +12,7 @@
   "note": "Nota (facoltativa)",
   "privacyHint": "Indica solo la città. Non scrivere dove dormi esattamente: niente indirizzo né nome dell'ostello.",
   "safety": "Incontratevi prima in un luogo pubblico e di' a qualcuno dove vai e con chi.",
-  "hidden": "Il tuo profilo è nascosto alla community, quindi gli altri non ti vedranno qui.",
+  "hidden": "Il tuo profilo è nascosto alla community, quindi qui gli altri non vedono te e tu non vedi loro.",
   "hiddenLink": "Cambialo nelle impostazioni",
   "empty": {
     "title": "Ancora nessun soggiorno",

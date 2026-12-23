@@ -458,15 +458,12 @@ const ListingDetailPage: React.FC = () => {
                         model: listing.vehicle_details.model,
                         year: listing.vehicle_details.year,
                         odometer: listing.vehicle_details.mileage_km,
-                        // A buyer's accepted offer is the price agreed.
-                        price:
-                          myOffer?.status === "accepted"
-                            ? myOffer.offered_price
-                            : listing.sale?.price,
-                        currency:
-                          myOffer?.status === "accepted"
-                            ? myOffer.currency
-                            : listing.sale?.currency,
+                        // Only a price that was agreed: the asking price in the
+                        // seller's contract could differ from the buyer's.
+                        ...(myOffer?.status === "accepted" && {
+                          price: myOffer.offered_price,
+                          currency: myOffer.currency,
+                        }),
                       })}
                     />
                   )}
