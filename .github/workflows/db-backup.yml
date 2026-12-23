@@ -42,6 +42,16 @@ jobs:
           [ -x "$PG_DUMP" ] || PG_DUMP=pg_dump
           "$PG_DUMP" "$DB_URL" --schema-only --schema=public --no-owner \
             --format=custom --file=schema.dump
+          # File storage: buckets and who may use them, never the files.
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -At >storage.sql <<'SQL'
+          select format('insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values (%L, %L, %L, %L, %L) on conflict (id) do nothing;',
+            id, name, public, file_size_limit, allowed_mime_types)
+          from storage.buckets order by id;
+          select format('create policy %I on storage.objects as %s for %s to %s%s%s;',
+            policyname, permissive, cmd, array_to_string(roles, ', '),
+            ' using (' || qual || ')', ' with check (' || with_check || ')')
+          from pg_policies where schemaname = 'storage' and tablename = 'objects' order by policyname;
+          SQL
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           PGSSLMODE: require
@@ -49,6 +59,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: db-schema-${{ github.run_id }}
-          path: schema.dump
+          path: |
+            schema.dump
+            storage.sql
           retention-days: 90
           if-no-files-found: error

@@ -1255,7 +1255,21 @@
       "books": "Sách",
       "other": "Khác"
     },
-    "offerUpdated": "Đã cập nhật giá"
+    "offerUpdated": "Đã cập nhật giá",
+    "counter": {
+      "suggest": "Đề xuất giá khác",
+      "description": "Người mua có thể chấp nhận giá của bạn hoặc đổi giá họ trả.",
+      "price": "Giá của bạn",
+      "note": "Ghi chú (không bắt buộc)",
+      "send": "Gửi",
+      "waiting": "Bạn đã đề xuất {{price}}. Đang chờ người mua.",
+      "fromSeller": "Người bán đề xuất {{price}}",
+      "accept": "Chấp nhận {{price}}",
+      "acceptHint": "Khi chấp nhận, việc bàn giao sẽ bắt đầu với giá này.",
+      "withdraw": "Rút lại giá đã trả",
+      "withdrawConfirm": "Rút lại giá bạn đã trả? Bạn có thể trả giá lại sau.",
+      "failed": "Không thành công. Bạn thử lại nhé."
+    }
   },
   "location": {
     "backToCountries": "← Quay lại danh sách quốc gia",
@@ -1268,12 +1282,6 @@
     "selectCountryFirst": "Chọn quốc gia trước, rồi đến thành phố",
     "selectCountryThenCity": "Hãy chọn quốc gia trước, sau đó chọn thành phố",
     "selectPlaceholder": "Chọn địa điểm..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "Có hoạt động trả giá mới",
-      "message": "Bạn có {{count}} lượt trả giá chưa đọc"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1460,22 +1468,13 @@
     "description": "Quản lý tùy chọn của bạn",
     "notifications": {
       "email": "Thông báo qua email",
-      "emailDesc": "Nhận tin cập nhật qua email",
-      "marketing": "Thông tin tiếp thị",
-      "marketingDesc": "Nhận email khuyến mãi và tin cập nhật",
-      "push": "Thông báo đẩy",
-      "pushDesc": "Nhận thông báo đẩy trên trình duyệt",
+      "emailDesc": "Khi có người ra giá, nhắn tin hoặc trả lời tin đăng của bạn",
       "title": "Thông báo"
     },
     "privacy": {
-      "friends": "Chỉ bạn bè",
       "private": "Riêng tư",
       "profileVisibility": "Hiển thị hồ sơ",
       "public": "Công khai",
-      "showEmail": "Hiện địa chỉ email",
-      "showEmailDesc": "Cho người khác xem email của bạn",
-      "showLocation": "Hiện vị trí",
-      "showLocationDesc": "Cho người khác xem vị trí của bạn",
       "title": "Quyền riêng tư"
     },
     "saveError": "Không lưu được cài đặt. Vui lòng thử lại.",
@@ -1771,5 +1770,32 @@
   },
   "reactions": {
     "loginToReact": "Đăng nhập để bày tỏ cảm xúc"
+  },
+  "activity": {
+    "offer_new": "Có người trả giá mới cho “{{title}}”: {{price}}",
+    "offer_changed": "Giá trả cho “{{title}}” đã đổi thành {{price}}",
+    "offer_withdrawn": "Giá trả cho “{{title}}” đã được rút lại",
+    "offer_counter": "Người bán “{{title}}” đề xuất {{price}}",
+    "counter_accepted": "Giá của bạn cho “{{title}}” đã được chấp nhận: {{price}}",
+    "offer_accepted": "Giá bạn trả cho “{{title}}” đã được chấp nhận",
+    "offer_rejected": "Giá bạn trả cho “{{title}}” đã bị từ chối",
+    "transfer_confirmed": "Bên kia đã xác nhận bàn giao “{{title}}”. Giờ đến lượt bạn.",
+    "transfer_completed": "Đã bàn giao xong “{{title}}”",
+    "transfer_cancelled": "Việc bàn giao “{{title}}” đã bị hủy",
+    "message_new": "Bạn có tin nhắn mới",
+    "application_new": "Có đơn ứng tuyển mới cho “{{title}}”",
+    "application_status": "Đơn ứng tuyển của bạn cho “{{title}}” có trạng thái mới",
+    "email": {
+      "open": "Mở",
+      "reason": "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
+      "stop": "Ngừng nhận các email này"
+    },
+    "push": {
+      "body": "Có điều mới dành cho bạn",
+      "title": "Thông báo trên thiết bị này",
+      "description": "Nhận thông báo khi có người trả giá hoặc nhắn tin cho bạn, kể cả khi đã đóng trang web.",
+      "blocked": "Thông báo đang bị chặn trong cài đặt trình duyệt của bạn.",
+      "iosHint": "Trên iPhone, trước tiên hãy thêm trang web vào màn hình chính."
+    }
   }
 }

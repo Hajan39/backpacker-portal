@@ -1,3 +1,4 @@
+import { deliverNotifications } from "@/services/notifications/notifications-service";
 import type { TablesUpdate } from "@/types/database.types";
 import { supabase } from "../../settings/supabase";
 import type {
@@ -11,7 +12,6 @@ import type {
   ListingSale,
   ListingStats,
   ListingTransfer,
-  ListingTransferNotification,
   ListingVehicleDetails,
   ListingVehicleDetailsInsert,
   ListingWithDetails,
@@ -696,6 +696,7 @@ export async function createOffer(
     throw new Error(`Failed to create offer: ${error.message}`);
   }
 
+  deliverNotifications();
   return offer;
 }
 
@@ -775,6 +776,7 @@ export async function updateOffer(
     throw new Error(`Failed to update offer: ${error.message}`);
   }
 
+  deliverNotifications();
   return data;
 }
 
@@ -820,64 +822,61 @@ export async function getMyOffers(
   return (offers as ListingOfferWithListing[]) || [];
 }
 
-export async function acceptOffer(offerId: string): Promise<ListingTransfer> {
-  // Get offer details
-  const { data: offer, error: offerError } = await supabase
+/**
+ * Accept an offer at the price shown to the caller and start the handover.
+ * The seller accepts the buyer's price, the buyer the seller's counter-offer.
+ * The database checks who may do it and does it in one step.
+ */
+export async function acceptOffer(
+  offerId: string,
+  price: number
+): Promise<void> {
+  await requireSessionUserId();
+  const { error } = await supabase.rpc("accept_offer", {
+    p_offer_id: offerId,
+    p_price: price,
+  });
+
+  if (error) {
+    throw new Error(`Failed to accept offer: ${error.message}`);
+  }
+  deliverNotifications();
+}
+
+/** The seller answers a pending offer with another price. */
+export async function suggestPrice(
+  offerId: string,
+  price: number,
+  message?: string
+): Promise<void> {
+  await requireSessionUserId();
+  const { error } = await supabase
     .from("listing_offers")
-    .select("*, listing:listings(owner_id)")
+    .update({ counter_price: price, counter_message: message || null })
     .eq("id", offerId)
+    .select("id")
     .single();
 
-  if (offerError || !offer) {
-    throw new Error(`Failed to fetch offer: ${offerError?.message}`);
+  if (error) {
+    throw new Error(`Failed to suggest a price: ${error.message}`);
   }
+  deliverNotifications();
+}
 
-  // Only the listing's owner (the seller) may accept an offer.
-  const sessionUserId = await requireSessionUserId();
-  assertParticipant(sessionUserId, [offer.listing?.owner_id], "offer");
-
-  // Update offer status
-  const { error: acceptError } = await supabase
+/** The buyer takes a pending offer back. */
+export async function withdrawOffer(offerId: string): Promise<void> {
+  await requireSessionUserId();
+  const { error } = await supabase
     .from("listing_offers")
-    .update({ status: "accepted" })
-    .eq("id", offerId);
-
-  if (acceptError) {
-    throw new Error(`Failed to accept offer: ${acceptError.message}`);
-  }
-
-  // Create transfer
-  const { data: transfer, error: transferError } = await supabase
-    .from("listing_transfers")
-    .insert({
-      listing_id: offer.listing_id,
-      offer_id: offerId,
-      seller_id: offer.listing.owner_id,
-      buyer_id: offer.buyer_id,
-      // Filled in by the database from the accepted offer.
-      buyer_email: "",
-      final_price: offer.offered_price,
-      currency: offer.currency || "CZK",
-      status: "pending",
-    })
-    .select()
+    .update({ status: "withdrawn" })
+    .eq("id", offerId)
+    .select("id")
     .single();
 
-  if (transferError) {
-    throw new Error(`Failed to create transfer: ${transferError.message}`);
+  if (error) {
+    throw new Error(`Failed to withdraw offer: ${error.message}`);
   }
-
-  // Update listing status
-  const { error: listingError } = await supabase
-    .from("listings")
-    .update({ status: "pending_transfer" })
-    .eq("id", offer.listing_id);
-
-  if (listingError) {
-    throw new Error(`Failed to update listing: ${listingError.message}`);
-  }
-
-  return transfer;
+  deliverNotifications();
 }
 
 export async function rejectOffer(offerId: string): Promise<void> {
@@ -902,6 +901,7 @@ export async function rejectOffer(offerId: string): Promise<void> {
   if (error) {
     throw new Error(`Failed to reject offer: ${error.message}`);
   }
+  deliverNotifications();
 }
 
 // =====================================================
@@ -1003,6 +1003,7 @@ export async function confirmTransferAsBuyer(
   if (transfer.seller_confirmed) {
     await completeTransfer(transferId);
   }
+  deliverNotifications();
 }
 
 export async function confirmTransferAsSeller(
@@ -1030,6 +1031,7 @@ export async function confirmTransferAsSeller(
   if (transfer.buyer_confirmed) {
     await completeTransfer(transferId);
   }
+  deliverNotifications();
 }
 
 export async function completeTransfer(transferId: string): Promise<void> {
@@ -1075,15 +1077,8 @@ export async function cancelTransfer(transferId: string): Promise<void> {
     throw new Error(`Failed to cancel transfer: ${error.message}`);
   }
 
-  // Revert listing to for_sale
-  const { error: listingError } = await supabase
-    .from("listings")
-    .update({ status: "for_sale" })
-    .eq("id", transfer.listing_id);
-
-  if (listingError) {
-    throw new Error(`Failed to update listing: ${listingError.message}`);
-  }
+  // The database puts the listing back on sale.
+  deliverNotifications();
 }
 
 // =====================================================
@@ -1134,138 +1129,4 @@ export async function getListingStats(userId: string): Promise<ListingStats> {
   }
 
   return stats;
-}
-
-export async function markTransferNotificationAsRead(
-  notificationId: string
-): Promise<void> {
-  const { error } = await supabase
-    .from("listing_transfer_notifications")
-    .update({ read: true })
-    .eq("id", notificationId);
-
-  if (error) {
-    throw new Error(`Failed to mark notification as read: ${error.message}`);
-  }
-}
-
-export async function getMyListingTransferNotifications(
-  userId: string
-): Promise<ListingTransferNotification[]> {
-  const sessionUserId = await requireSessionUserId();
-  if (userId !== sessionUserId) {
-    throw new AuthorizationError("You can only view your own notifications");
-  }
-
-  const { data: notifications, error } = await supabase
-    .from("listing_transfer_notifications")
-    .select("*")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    throw new Error(`Failed to fetch transfer notifications: ${error.message}`);
-  }
-
-  return notifications || [];
-}
-
-// =====================================================
-// OFFER NOTIFICATIONS
-// =====================================================
-
-export async function getUnreadOffersCountAsBuyer(
-  buyerId: string
-): Promise<number> {
-  const sessionUserId = await requireSessionUserId();
-  if (buyerId !== sessionUserId) {
-    return 0;
-  }
-
-  const { count, error } = await supabase
-    .from("listing_offers")
-    .select("*", { count: "exact", head: true })
-    .eq("buyer_id", buyerId)
-    .eq("read_by_buyer", false)
-    .in("status", ["accepted", "rejected"]);
-
-  if (error) {
-    console.error("Failed to fetch unread offers count:", error);
-    return 0;
-  }
-
-  return count || 0;
-}
-
-export async function getUnreadOffersCountAsSeller(
-  sellerId: string
-): Promise<number> {
-  const sessionUserId = await requireSessionUserId();
-  if (sellerId !== sessionUserId) {
-    return 0;
-  }
-
-  // First, get the seller's listing IDs
-  const { data: listingsData, error: listingsError } = await supabase
-    .from("listings")
-    .select("id")
-    .eq("owner_id", sellerId);
-
-  if (listingsError || !listingsData || listingsData.length === 0) {
-    return 0;
-  }
-
-  const listingIds = listingsData.map((l) => l.id);
-
-  const { count, error } = await supabase
-    .from("listing_offers")
-    .select("listing_id", { count: "exact", head: true })
-    .eq("read_by_seller", false)
-    .eq("status", "pending")
-    .in("listing_id", listingIds);
-
-  if (error) {
-    console.error("Failed to fetch unread seller offers count:", error);
-    return 0;
-  }
-
-  return count || 0;
-}
-
-export async function markOfferAsReadBySeller(
-  offerId: string,
-  sellerId: string
-): Promise<void> {
-  const sessionUserId = await requireSessionUserId();
-  if (sellerId !== sessionUserId) {
-    throw new AuthorizationError("You can only update your own offers");
-  }
-
-  const { error } = await supabase.rpc("mark_offer_read_by_seller", {
-    p_offer_id: offerId,
-    p_seller_id: sellerId,
-  });
-
-  if (error) {
-    console.error("Failed to mark offer as read by seller:", error);
-  }
-}
-
-export async function markOfferAsReadByBuyer(
-  offerId: string,
-  buyerId: string
-): Promise<void> {
-  const sessionUserId = await requireSessionUserId();
-  if (buyerId !== sessionUserId) {
-    throw new AuthorizationError("You can only update your own offers");
-  }
-
-  const { error } = await supabase.rpc("mark_offer_read_by_buyer", {
-    p_offer_id: offerId,
-    p_buyer_id: buyerId,
-  });
-
-  if (error) {
-    console.error("Failed to mark offer as read by buyer:", error);
-  }
 }

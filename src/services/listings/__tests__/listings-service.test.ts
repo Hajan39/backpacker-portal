@@ -623,22 +623,22 @@ describe("createOffer", () => {
 // =====================================================
 
 describe("acceptOffer", () => {
-  it("rejects when the caller is not the listing owner", async () => {
-    setSession("not-the-seller");
-    mockSingle.mockResolvedValueOnce({
-      data: {
-        id: "offer-1",
-        buyer_id: "buyer-1",
-        listing_id: "listing-1",
-        offered_price: 100,
-        currency: "CZK",
-        listing: { owner_id: "seller-1" },
-      },
-      error: null,
+  it("sends the price the member saw and lets the database decide", async () => {
+    mockRpc.mockResolvedValueOnce({ data: "transfer-1", error: null });
+    await acceptOffer("offer-1", 90);
+    expect(mockRpc).toHaveBeenCalledWith("accept_offer", {
+      p_offer_id: "offer-1",
+      p_price: 90,
     });
+  });
 
-    await expect(acceptOffer("offer-1")).rejects.toThrow(
-      "You do not have permission to access this offer"
+  it("reports a refusal", async () => {
+    mockRpc.mockResolvedValueOnce({
+      data: null,
+      error: { message: "The price has changed in the meantime" },
+    });
+    await expect(acceptOffer("offer-1", 90)).rejects.toThrow(
+      "The price has changed in the meantime"
     );
   });
 });
@@ -749,14 +749,14 @@ describe("completeTransfer", () => {
 });
 
 describe("cancelTransfer", () => {
-  it("reverts the listing to for_sale", async () => {
+  it("cancels and leaves the listing to the database", async () => {
     setSession("seller-1");
     mockSingle.mockResolvedValueOnce({ data: mockTransfer, error: null });
 
     await cancelTransfer("transfer-1");
 
     expect(mockUpdate).toHaveBeenCalledWith(
-      expect.objectContaining({ status: "for_sale" })
+      expect.objectContaining({ status: "cancelled" })
     );
   });
 

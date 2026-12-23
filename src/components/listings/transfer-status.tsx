@@ -19,6 +19,7 @@ import {
   getListingTransfer,
   getListingWithDetails,
 } from "@/services/listings/listings-service";
+import { formatPrice } from "@/utils/currency";
 
 type TransferStatusProps = {
   listingId: string;
@@ -26,7 +27,7 @@ type TransferStatusProps = {
 };
 
 export function TransferStatus({ listingId, userId }: TransferStatusProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const [confirmReceipt, setConfirmReceipt] = useState(false);
   const [confirmDelivery, setConfirmDelivery] = useState(false);
@@ -49,6 +50,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
       queryClient.invalidateQueries({ queryKey: ["transfer", listingId] });
       queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
       queryClient.invalidateQueries({ queryKey: ["myListings"] });
+      queryClient.invalidateQueries({ queryKey: ["my-offer", listingId] });
     },
   });
 
@@ -58,6 +60,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
       queryClient.invalidateQueries({ queryKey: ["transfer", listingId] });
       queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
       queryClient.invalidateQueries({ queryKey: ["myListings"] });
+      queryClient.invalidateQueries({ queryKey: ["my-offer", listingId] });
     },
   });
 
@@ -67,6 +70,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
       queryClient.invalidateQueries({ queryKey: ["transfer", listingId] });
       queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
       queryClient.invalidateQueries({ queryKey: ["myListings"] });
+      queryClient.invalidateQueries({ queryKey: ["my-offer", listingId] });
     },
   });
 
@@ -188,8 +192,11 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
               {t("listings.transfer.finalPrice", "Final Price")}
             </div>
             <div className="font-bold text-2xl">
-              {transfer.final_price.toLocaleString()}{" "}
-              {transfer.currency || "EUR"}
+              {formatPrice(
+                transfer.final_price,
+                transfer.currency,
+                i18n.resolvedLanguage
+              )}
             </div>
           </div>
 
@@ -299,7 +306,8 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
                 </Button>
               )}
 
-              {(isBuyer || isSeller) && !buyerConfirmed && !sellerConfirmed && (
+              {/* Also after one side confirmed: the other may never do it. */}
+              {(isBuyer || isSeller) && (
                 <Button
                   className="w-full"
                   disabled={cancelTransferMutation.isPending}

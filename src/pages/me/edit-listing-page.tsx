@@ -1,6 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import {
@@ -22,33 +23,23 @@ import {
   unpublishListing,
   updateListing,
 } from "@/services/listings/listings-service";
-import type { CreateListingData, ListingWithDetails } from "@/types/listings";
+import type { CreateListingData } from "@/types/listings";
 
 const EditListingPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { id } = useParams({ from: "/me/listings/$id" });
-  const [listing, setListing] = useState<ListingWithDetails | null>(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const {
+    data: listing = null,
+    isPending: loading,
+    error: loadError,
+  } = useQuery({
+    queryKey: ["listing", id],
+    queryFn: () => getListingWithDetails(id),
+  });
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-
-  useEffect(() => {
-    const loadListing = async () => {
-      try {
-        const data = await getListingWithDetails(id);
-        setListing(data);
-      } catch (err) {
-        console.error("Error loading listing:", err);
-        setError(err instanceof Error ? err.message : "Failed to load listing");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadListing();
-  }, [id]);
 
   const handleSubmit = async (data: CreateListingData) => {
     if (!(currentUser && listing)) {
@@ -122,12 +113,14 @@ const EditListingPage: React.FC = () => {
     );
   }
 
-  if (error && !listing) {
+  if (loadError && !listing) {
     return (
       <PageLayout title="Edit Listing">
         <Card>
           <CardContent className="pt-6">
-            <div className="rounded-lg bg-red-50 p-4 text-red-800">{error}</div>
+            <div className="rounded-lg bg-red-50 p-4 text-red-800">
+              {loadError.message}
+            </div>
           </CardContent>
         </Card>
       </PageLayout>

@@ -1255,7 +1255,21 @@
       "books": "Boeken",
       "other": "Overig"
     },
-    "offerUpdated": "Bod bijgewerkt"
+    "offerUpdated": "Bod bijgewerkt",
+    "counter": {
+      "suggest": "Andere prijs voorstellen",
+      "description": "De koper kan je prijs accepteren of het bod aanpassen.",
+      "price": "Jouw prijs",
+      "note": "Opmerking (optioneel)",
+      "send": "Versturen",
+      "waiting": "Jouw voorstel: {{price}}. Wachten op de koper.",
+      "fromSeller": "De verkoper stelt {{price}} voor",
+      "accept": "{{price}} accepteren",
+      "acceptHint": "Als je accepteert, start de overdracht voor deze prijs.",
+      "withdraw": "Bod intrekken",
+      "withdrawConfirm": "Je bod intrekken? Je kunt later een nieuw bod doen.",
+      "failed": "Dat is niet gelukt. Probeer het opnieuw."
+    }
   },
   "location": {
     "backToCountries": "← Terug naar landen",
@@ -1268,12 +1282,6 @@
     "selectCountryFirst": "Kies eerst een land, dan een stad",
     "selectCountryThenCity": "Selecteer eerst een land en kies dan een stad",
     "selectPlaceholder": "Kies een locatie..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "Nieuwe activiteit bij biedingen",
-      "message": "Je hebt {{count}} ongelezen bod(en)"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1460,22 +1468,13 @@
     "description": "Beheer je voorkeuren",
     "notifications": {
       "email": "E-mailmeldingen",
-      "emailDesc": "Updates per e-mail ontvangen",
-      "marketing": "Marketingberichten",
-      "marketingDesc": "Promotiemails en updates ontvangen",
-      "push": "Pushmeldingen",
-      "pushDesc": "Pushmeldingen in de browser ontvangen",
+      "emailDesc": "Als iemand je een bod doet, je schrijft of op je advertentie reageert",
       "title": "Meldingen"
     },
     "privacy": {
-      "friends": "Alleen vrienden",
       "private": "Privé",
       "profileVisibility": "Zichtbaarheid van profiel",
       "public": "Openbaar",
-      "showEmail": "E-mailadres tonen",
-      "showEmailDesc": "Anderen mogen je e-mailadres zien",
-      "showLocation": "Locatie tonen",
-      "showLocationDesc": "Anderen mogen je locatie zien",
       "title": "Privacy"
     },
     "saveError": "Instellingen opslaan mislukt. Probeer het opnieuw.",
@@ -1771,5 +1770,32 @@
   },
   "reactions": {
     "loginToReact": "Log in om te reageren"
+  },
+  "activity": {
+    "offer_new": "Nieuw bod op ‘{{title}}’: {{price}}",
+    "offer_changed": "Het bod op ‘{{title}}’ is gewijzigd naar {{price}}",
+    "offer_withdrawn": "Het bod op ‘{{title}}’ is ingetrokken",
+    "offer_counter": "De verkoper van ‘{{title}}’ stelt {{price}} voor",
+    "counter_accepted": "Je prijs voor ‘{{title}}’ is geaccepteerd: {{price}}",
+    "offer_accepted": "Je bod op ‘{{title}}’ is geaccepteerd",
+    "offer_rejected": "Je bod op ‘{{title}}’ is afgewezen",
+    "transfer_confirmed": "De andere kant heeft de overdracht van ‘{{title}}’ bevestigd. Nu ben jij aan de beurt.",
+    "transfer_completed": "De overdracht van ‘{{title}}’ is voltooid",
+    "transfer_cancelled": "De overdracht van ‘{{title}}’ is geannuleerd",
+    "message_new": "Je hebt een nieuw bericht",
+    "application_new": "Nieuwe sollicitatie voor ‘{{title}}’",
+    "application_status": "Je sollicitatie voor ‘{{title}}’ heeft een nieuwe status",
+    "email": {
+      "open": "Openen",
+      "reason": "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
+      "stop": "Deze e-mails niet meer ontvangen"
+    },
+    "push": {
+      "body": "Er is iets nieuws voor je",
+      "title": "Meldingen op dit apparaat",
+      "description": "Krijg een melding als iemand een bod doet of je een bericht stuurt, ook als de site dicht is.",
+      "blocked": "Meldingen zijn geblokkeerd in je browserinstellingen.",
+      "iosHint": "Zet op een iPhone eerst de site op je beginscherm."
+    }
   }
 }

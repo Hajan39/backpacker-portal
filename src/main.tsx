@@ -15,6 +15,15 @@ initSentry();
 // Auto-recover from stale-deploy chunk import failures.
 installChunkReload();
 
+// Offline page and push notifications (public/sw.js). It caches no app files.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
+      console.warn("Service worker registration failed:", error);
+    });
+  });
+}
+
 // Create a new router instance
 const router = createRouter({ routeTree });
 

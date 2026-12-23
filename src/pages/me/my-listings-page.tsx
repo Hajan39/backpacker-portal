@@ -11,7 +11,7 @@ import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useConfirmDialog } from "@/hooks/use-dialog";
-import { useOfferNotifications } from "@/hooks/use-offer-notifications";
+import { useNotifications } from "@/hooks/use-notifications";
 import {
   deleteListing,
   getMyListings,
@@ -28,9 +28,15 @@ const MyListingsPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const confirm = useConfirmDialog();
-  // unreadAsBuyer = offers I made that were accepted/rejected
-  // unreadAsSeller = offers others made on my listings
-  const { unreadAsBuyer, unreadAsSeller } = useOfferNotifications();
+  // News about offers: the seller's lead to a listing of mine, the buyer's
+  // to the public page or the list of my offers.
+  const offerNews = useNotifications().unread.filter((item) =>
+    item.subject.startsWith("offer:")
+  );
+  const unreadAsSeller = offerNews.filter((item) =>
+    item.link.startsWith("/me/listings/")
+  ).length;
+  const unreadAsBuyer = offerNews.length - unreadAsSeller;
 
   // Get active tab from URL or default to "listings"
   const activeTab = (search as { tab?: string })?.tab || "listings";

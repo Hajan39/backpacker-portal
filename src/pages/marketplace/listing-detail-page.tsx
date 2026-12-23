@@ -12,11 +12,12 @@ import {
   Package,
   XCircle,
 } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
+import { MyPendingOffer } from "@/components/listings/counter-offer";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { TransferStatus } from "@/components/listings/transfer-status";
 import { ListingDetailSEO } from "@/components/seo/seo-wrapper";
@@ -30,9 +31,9 @@ import {
   getListingWithOwner,
   getMyOfferForListing,
 } from "@/services/listings/listings-service";
-import type { ListingWithOwner } from "@/types/listings";
 import type { CreateConversationData } from "@/types/messages";
 import type { CurrencyCode } from "@/utils/currency";
+import { showError } from "@/utils/toast";
 
 const LocationsMap = lazy(() =>
   import("@/components/maps/locations-map").then((m) => ({
@@ -47,11 +48,15 @@ const ListingDetailPage: React.FC = () => {
   const { currentUser, isSessionReady } = useAuth();
   const { openOrStartConversation } = useMessages();
   const { listingId } = useParams({ from: "/marketplace/listings/$listingId" });
-  const [listing, setListing] = useState<ListingWithOwner | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [showOfferDialog, setShowOfferDialog] = useState(false);
   const [contactingLoading, setContactingLoading] = useState(false);
+
+  const { data: listing = null, isPending: loading } = useQuery({
+    // A buyer may open an item that is no longer public.
+    queryKey: ["listing", listingId, "public", currentUser?.id],
+    queryFn: () => getListingWithOwner(listingId),
+    retry: 1,
+  });
 
   // The signed-in visitor's own offer and transfer, never other people's
   const isVisitor = Boolean(
@@ -68,26 +73,6 @@ const ListingDetailPage: React.FC = () => {
     enabled: isSessionReady && isVisitor,
   });
 
-  useEffect(() => {
-    const loadListing = async () => {
-      try {
-        const data = await getListingWithOwner(listingId);
-        if (!data) {
-          setError(t("listings.detail.notFound"));
-          return;
-        }
-        setListing(data);
-      } catch (err) {
-        console.error("Error loading listing:", err);
-        setError(err instanceof Error ? err.message : "Failed to load listing");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadListing();
-  }, [listingId, t]);
-
   if (loading || transferLoading) {
     return (
       <PageLayout title="Listing Details">
@@ -98,11 +83,25 @@ const ListingDetailPage: React.FC = () => {
     );
   }
 
-  if (error || !listing) {
+  if (!listing) {
     return (
       <PageLayout title="Listing Details">
         <div className="rounded-lg bg-red-50 p-4 text-red-800">
-          {error || t("listings.detail.notFound")}
+          <p>{t("listings.detail.notFound")}</p>
+          {!currentUser && (
+            <Button
+              className="mt-3"
+              onClick={() =>
+                document
+                  .querySelector<HTMLElement>('[data-auth="login"]')
+                  ?.click()
+              }
+              type="button"
+            >
+              <LogIn className="mr-2 h-4 w-4" />
+              {t("auth.signIn", "Sign In")}
+            </Button>
+          )}
         </div>
       </PageLayout>
     );
@@ -142,7 +141,6 @@ const ListingDetailPage: React.FC = () => {
     }
 
     setContactingLoading(true);
-    setError(null);
 
     try {
       const data: CreateConversationData = {
@@ -161,9 +159,10 @@ const ListingDetailPage: React.FC = () => {
       await navigate({ to: "/me/messages", search: { convId } });
     } catch (err) {
       console.error("Error starting conversation:", err);
-      const errorMessage =
-        err instanceof Error ? err.message : "Failed to start conversation";
-      setError(errorMessage);
+      showError(
+        t("common.error", "Error"),
+        t("listings.counter.failed", "That did not work. Please try again.")
+      );
     } finally {
       setContactingLoading(false);
     }
@@ -588,6 +587,7 @@ const ListingDetailPage: React.FC = () => {
                                 </Button>
                               )}
                             </div>
+                            <MyPendingOffer offer={myOffer} />
                           </CardContent>
                         </Card>
                       )}

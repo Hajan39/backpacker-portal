@@ -1255,7 +1255,21 @@
       "books": "도서",
       "other": "기타"
     },
-    "offerUpdated": "제안이 수정됐어요"
+    "offerUpdated": "제안이 수정됐어요",
+    "counter": {
+      "suggest": "다른 가격 제안하기",
+      "description": "구매자는 이 가격을 수락하거나 제안을 바꿀 수 있어요.",
+      "price": "내 가격",
+      "note": "메모 (선택)",
+      "send": "보내기",
+      "waiting": "{{price}}에 제안했어요. 구매자를 기다리는 중이에요.",
+      "fromSeller": "판매자 제안 가격: {{price}}",
+      "accept": "{{price}} 수락",
+      "acceptHint": "수락하면 이 가격으로 전달이 시작돼요.",
+      "withdraw": "제안 철회",
+      "withdrawConfirm": "제안을 철회할까요? 나중에 다시 제안할 수 있어요.",
+      "failed": "실패했어요. 다시 시도해 주세요."
+    }
   },
   "location": {
     "backToCountries": "← 나라 목록으로",
@@ -1268,12 +1282,6 @@
     "selectCountryFirst": "나라를 먼저 선택한 다음 도시를 선택하세요",
     "selectCountryThenCity": "먼저 나라를 고른 뒤 도시를 선택하세요",
     "selectPlaceholder": "위치 선택..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "새 제안 소식",
-      "message": "읽지 않은 제안이 {{count}}건 있어요"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1460,22 +1468,13 @@
     "description": "환경설정을 관리하세요",
     "notifications": {
       "email": "이메일 알림",
-      "emailDesc": "이메일로 업데이트 받기",
-      "marketing": "마케팅 정보",
-      "marketingDesc": "프로모션 이메일과 업데이트 받기",
-      "push": "푸시 알림",
-      "pushDesc": "브라우저에서 푸시 알림 받기",
+      "emailDesc": "제안이나 메시지, 공고 지원이 도착했을 때",
       "title": "알림"
     },
     "privacy": {
-      "friends": "친구만",
       "private": "비공개",
       "profileVisibility": "프로필 공개 범위",
       "public": "공개",
-      "showEmail": "이메일 주소 표시",
-      "showEmailDesc": "다른 사람이 내 이메일을 볼 수 있게 허용",
-      "showLocation": "위치 표시",
-      "showLocationDesc": "다른 사람이 내 위치를 볼 수 있게 허용",
       "title": "개인정보 보호"
     },
     "saveError": "설정을 저장하지 못했어요. 다시 시도해 주세요.",
@@ -1771,5 +1770,32 @@
   },
   "reactions": {
     "loginToReact": "반응하려면 로그인하세요"
+  },
+  "activity": {
+    "offer_new": "‘{{title}}’에 새 제안이 왔어요: {{price}}",
+    "offer_changed": "‘{{title}}’의 제안 가격이 바뀌었어요: {{price}}",
+    "offer_withdrawn": "‘{{title}}’의 제안이 철회됐어요",
+    "offer_counter": "‘{{title}}’ 판매자가 다른 가격을 제안했어요: {{price}}",
+    "counter_accepted": "‘{{title}}’에 제시한 가격이 수락됐어요: {{price}}",
+    "offer_accepted": "‘{{title}}’에 보낸 제안이 수락됐어요",
+    "offer_rejected": "‘{{title}}’에 보낸 제안이 거절됐어요",
+    "transfer_confirmed": "상대방이 ‘{{title}}’ 전달을 확인했어요. 이제 확인해 주세요.",
+    "transfer_completed": "‘{{title}}’ 전달이 완료됐어요",
+    "transfer_cancelled": "‘{{title}}’ 전달이 취소됐어요",
+    "message_new": "새 메시지가 있어요",
+    "application_new": "‘{{title}}’에 새 지원이 들어왔어요",
+    "application_status": "‘{{title}}’ 지원 상태가 바뀌었어요",
+    "email": {
+      "open": "열기",
+      "reason": "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
+      "stop": "이 메일 그만 받기"
+    },
+    "push": {
+      "body": "새 소식이 있어요",
+      "title": "이 기기의 알림",
+      "description": "사이트를 닫아 두어도 누군가 제안하거나 메시지를 보내면 알려 드려요.",
+      "blocked": "브라우저 설정에서 알림이 차단되어 있어요.",
+      "iosHint": "iPhone에서는 먼저 사이트를 홈 화면에 추가해 주세요."
+    }
   }
 }

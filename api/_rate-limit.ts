@@ -8,7 +8,7 @@ const WINDOW_MS = 60_000; // 1 minute window
 const MAX_REQUESTS: Record<string, number> = {
   contact: 3, // 3 contact form submissions per IP per minute
   mcp: 60, // MCP calls; assistants make several per question
-  job_application: 5, // 5 job applications per IP per minute
+  notify: 20, // one member's offers, messages and applications per minute
   default: 10,
 };
 

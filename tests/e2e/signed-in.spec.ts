@@ -217,6 +217,59 @@ test("posts a job, another member saves it, applies and writes", async ({
   expectClean(employerPage, workerPage);
 });
 
+/** A listing on sale, created the way the app does it. */
+async function newListing(
+  seller: Member,
+  values: { title: string; category: string; price: number }
+): Promise<string> {
+  const listing = await must(
+    seller.db
+      .from("listings")
+      .insert({
+        owner_id: seller.id,
+        title: values.title,
+        description: "Used for one summer, no damage.",
+        category: values.category,
+        condition: "good",
+        photos: [],
+        status: "for_sale",
+      })
+      .select("id")
+      .single()
+  );
+  await must(
+    seller.db
+      .from("listing_sales")
+      .insert({ listing_id: listing.id, price: values.price, currency: "EUR" })
+      .select("id")
+  );
+  return listing.id;
+}
+
+async function makeOffer(page: Page, listingId: string, price: string) {
+  await page.goto(`/marketplace/listings/${listingId}`);
+  await page.getByRole("button", { name: /make (an )?offer/i }).click();
+  await page.locator("#offered-price").fill(price);
+  await page.getByRole("button", { name: "Submit Offer" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+}
+
+/** Press a button and the button of the same name in the confirmation. */
+async function pressAndConfirm(page: Page, name: string | RegExp) {
+  await page.getByRole("button", { name }).first().click();
+  await page.getByRole("dialog").getByRole("button", { name }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+}
+
+async function ownerOf(member: Member, listingId: string) {
+  const { data } = await member.db
+    .from("listings")
+    .select("owner_id")
+    .eq("id", listingId)
+    .maybeSingle();
+  return data?.owner_id;
+}
+
 test("sells an item: offer, acceptance, both confirmations, new owner", async ({
   browser,
 }) => {
@@ -228,73 +281,139 @@ test("sells an item: offer, acceptance, both confirmations, new owner", async ({
     signIn(browser, seller),
     signIn(browser, buyer),
   ]);
-  const listing = await must(
-    seller.db
-      .from("listings")
-      .insert({
-        owner_id: seller.id,
-        title: "Two-person tent",
-        description: "Used for one summer, no damage.",
-        category: "camping",
-        condition: "good",
-        photos: [],
-        status: "for_sale",
-      })
-      .select("id")
-      .single()
-  );
+  const listing = await newListing(seller, {
+    title: "Two-person tent",
+    category: "camping",
+    price: 100,
+  });
+  await makeOffer(buyerPage, listing, "90");
+
+  // The bell tells the seller and leads to the offer.
+  const bell = sellerPage.getByRole("button", { name: "Notifications (1)" });
+  await expect(bell).toBeVisible({ timeout: 15_000 });
+  await bell.click();
+  await sellerPage
+    .getByRole("button", { name: /New offer for Two-person tent: €90/ })
+    .click();
+  await expect(sellerPage).toHaveURL(new RegExp(`/me/listings/${listing}$`));
+  await expect(
+    sellerPage.getByRole("button", { name: "Notifications", exact: true })
+  ).toBeVisible();
+
+  // No reload on either side: the pages follow what the other one does.
+  await pressAndConfirm(sellerPage, "Accept Offer");
+  await pressAndConfirm(sellerPage, "Confirm Delivery");
+  await expect(
+    buyerPage.getByRole("button", { name: "Confirm Receipt" })
+  ).toBeVisible({ timeout: 15_000 });
+  await pressAndConfirm(buyerPage, "Confirm Receipt");
+
+  await expect.poll(() => ownerOf(buyer, listing)).toBe(buyer.id);
+  expectClean(sellerPage, buyerPage);
+});
+
+test("haggles over a car: other price, cancelled handover, second try", async ({
+  browser,
+}) => {
+  const [seller, buyer, rival] = await Promise.all([
+    newMember("Seller"),
+    newMember("Buyer"),
+    newMember("Rival"),
+  ]);
+  const [sellerPage, buyerPage] = await Promise.all([
+    signIn(browser, seller),
+    signIn(browser, buyer),
+    signIn(browser, rival),
+  ]);
+  const car = await newListing(seller, {
+    title: "Toyota HiAce",
+    category: "vehicle",
+    price: 5000,
+  });
   await must(
     seller.db
-      .from("listing_sales")
-      .insert({ listing_id: listing.id, price: 100, currency: "EUR" })
+      .from("listing_vehicle_details")
+      .insert({
+        listing_id: car,
+        make: "Toyota",
+        model: "HiAce",
+        year: 2008,
+        mileage_km: 240_000,
+      })
+      .select("listing_id")
+  );
+  await must(
+    rival.db
+      .from("listing_offers")
+      .insert({
+        listing_id: car,
+        buyer_id: rival.id,
+        offered_price: 3900,
+        currency: "EUR",
+      })
       .select("id")
   );
+  await makeOffer(buyerPage, car, "4000");
+  await expect(buyerPage.getByText("HiAce").first()).toBeVisible();
 
-  await buyerPage.goto(`/marketplace/listings/${listing.id}`);
-  await buyerPage.getByRole("button", { name: /make (an )?offer/i }).click();
-  await buyerPage.locator("#offered-price").fill("90");
-  await buyerPage.getByRole("button", { name: "Submit Offer" }).click();
-  await expect(buyerPage.getByRole("dialog")).toHaveCount(0);
-
-  await sellerPage.goto(`/me/listings/${listing.id}`);
-  await sellerPage.getByRole("button", { name: "Accept Offer" }).click();
+  await sellerPage.goto(`/me/listings/${car}`);
+  const suggest = sellerPage.getByRole("button", {
+    name: "Suggest another price",
+  });
+  await expect(suggest).toHaveCount(2);
   await sellerPage
-    .getByRole("alertdialog")
-    .or(sellerPage.getByRole("dialog"))
+    .locator('[data-offer-price="4000"]')
+    .getByRole("button", { name: "Suggest another price" })
+    .click();
+  await sellerPage.locator("#counter-price").fill("4500");
+  await sellerPage.locator("#counter-note").fill("New tyres included.");
+  await sellerPage.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(
+    sellerPage.getByText("You suggested €4,500. Waiting for the buyer.")
+  ).toBeVisible();
+
+  await expect(
+    buyerPage.getByText("The seller suggests €4,500").first()
+  ).toBeVisible({ timeout: 15_000 });
+  await expect(buyerPage.getByText("New tyres included.")).toBeVisible();
+  await pressAndConfirm(buyerPage, "Accept €4,500");
+  await expect(
+    buyerPage.getByRole("button", { name: "Confirm Receipt" })
+  ).toBeVisible();
+
+  // The seller already confirmed, the buyer changes their mind.
+  await pressAndConfirm(sellerPage, "Confirm Delivery");
+  await pressAndConfirm(buyerPage, "Cancel Transfer");
+  await expect.poll(() => ownerOf(seller, car)).toBe(seller.id);
+
+  await makeOffer(buyerPage, car, "4600");
+  await sellerPage.goto(`/me/listings/${car}`);
+  await sellerPage
+    .locator('[data-offer-price="4600"]')
     .getByRole("button", { name: "Accept Offer" })
     .click();
-  await expect
-    .poll(
-      async () =>
-        (await buyer.db.from("listing_transfers").select("id")).data?.length
-    )
-    .toBe(1);
+  await sellerPage
+    .getByRole("dialog")
+    .getByRole("button", { name: "Accept Offer" })
+    .click();
+  await pressAndConfirm(sellerPage, "Confirm Delivery");
+  await expect(
+    buyerPage.getByRole("button", { name: "Confirm Receipt" })
+  ).toBeVisible({ timeout: 15_000 });
+  await pressAndConfirm(buyerPage, "Confirm Receipt");
+  await expect.poll(() => ownerOf(buyer, car)).toBe(buyer.id);
 
-  await sellerPage.reload();
-  await buyerPage.reload();
-  for (const [page, name] of [
-    [sellerPage, "Confirm Delivery"],
-    [buyerPage, "Confirm Receipt"],
-  ] as const) {
-    await page.getByRole("button", { name }).click();
-    await page
-      .getByRole("alertdialog")
-      .or(page.getByRole("dialog"))
-      .getByRole("button", { name })
-      .click();
-    await expect(page.getByRole("button", { name })).toHaveCount(0);
-  }
-
-  await expect
-    .poll(async () => {
-      const { data } = await buyer.db
-        .from("listings")
-        .select("owner_id")
-        .eq("id", listing.id)
-        .maybeSingle();
-      return data?.owner_id;
-    })
-    .toBe(buyer.id);
+  // The rival learns that it is gone; the new owner sees none of their offer.
+  const news = await must(
+    rival.db.from("member_notifications").select("kind").is("read_at", null)
+  );
+  expect(news).toEqual([{ kind: "offer_rejected" }]);
+  const offers = await must(
+    buyer.db.from("listing_offers").select("buyer_id")
+  );
+  expect(new Set(offers.map((offer) => offer.buyer_id))).toEqual(
+    new Set([buyer.id])
+  );
   expectClean(sellerPage, buyerPage);
 });
 

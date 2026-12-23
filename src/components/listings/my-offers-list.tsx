@@ -16,12 +16,9 @@ import {
   ExternalLink,
   XCircle,
 } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  getMyOffers,
-  markOfferAsReadByBuyer,
-} from "@/services/listings/listings-service";
+import { MyPendingOffer } from "@/components/listings/counter-offer";
+import { getMyOffers } from "@/services/listings/listings-service";
 import type { ListingOfferWithListing } from "@/types/listings";
 
 type MyOffersListProps = {
@@ -32,39 +29,10 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage;
 
-  const {
-    data: offers,
-    isLoading,
-    refetch,
-  } = useQuery({
+  const { data: offers, isLoading } = useQuery({
     queryKey: ["myOffers", buyerId],
     queryFn: () => getMyOffers(buyerId),
   });
-
-  // Mark all visible offers as read when component mounts
-  useEffect(() => {
-    if (!offers || offers.length === 0) {
-      return;
-    }
-
-    const markOffersAsRead = async () => {
-      const unreadOffers = offers.filter(
-        (offer) =>
-          offer.read_by_buyer === false &&
-          (offer.status === "accepted" || offer.status === "rejected")
-      );
-
-      if (unreadOffers.length > 0) {
-        await Promise.all(
-          unreadOffers.map((offer) => markOfferAsReadByBuyer(offer.id, buyerId))
-        );
-        // Refetch to update the UI
-        void refetch();
-      }
-    };
-
-    void markOffersAsRead();
-  }, [offers, buyerId, refetch]);
 
   const getStatusIcon = (status: string | null) => {
     switch (status) {
@@ -75,6 +43,7 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
       case "rejected":
         return <XCircle className="h-4 w-4" />;
       case "withdrawn":
+      case "cancelled":
         return <AlertCircle className="h-4 w-4" />;
       default:
         return <Clock className="h-4 w-4" />;
@@ -100,6 +69,12 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
       },
       withdrawn: {
         label: t("listings.offers.status.withdrawn", "Withdrawn"),
+        variant: "secondary" as const,
+        className: "",
+      },
+      // The handover was called off.
+      cancelled: {
+        label: t("listings.transfer.status.cancelled", "Cancelled"),
         variant: "secondary" as const,
         className: "",
       },
@@ -227,6 +202,8 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                     <p className="mt-1 text-sm">{offer.message}</p>
                   </div>
                 )}
+
+                <MyPendingOffer offer={offer} />
 
                 {/* Actions */}
                 <div className="flex justify-end gap-2 pt-2">

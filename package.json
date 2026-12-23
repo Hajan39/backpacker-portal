@@ -24,6 +24,7 @@
     "test:watch": "vitest --watch",
     "e2e": "playwright test",
     "e2e:smoke": "playwright test --config playwright.smoke.config.ts",
+    "i18n:notifications": "node scripts/build/notification-texts.mjs",
     "e2e:signed-in": "playwright test --config playwright.signed-in.config.ts",
     "e2e:ui": "playwright test --ui",
     "e2e:report": "playwright show-report",

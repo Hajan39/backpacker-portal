@@ -1,0 +1,163 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { notificationTexts } from "../../api/_notification-texts";
+import { sendPush, vapidHeader } from "../../api/_push";
+import handler from "../../api/notify";
+import { collectNotificationTexts } from "../../scripts/build/notification-texts.mjs";
+
+const TOKEN = "11111111-1111-4111-8111-111111111111";
+const item = {
+  id: "22222222-2222-4222-8222-222222222222",
+  kind: "offer_new",
+  params: { title: "<b>Van</b>", price: 90, currency: "EUR" },
+  link: "/me/listings/1",
+  email: "seller@example.test",
+  language: "de",
+  unsubscribe_token: TOKEN,
+  endpoints: [] as string[],
+};
+
+const fetchMock = vi.fn();
+type Call = [string, RequestInit & { body: string }];
+const calls = (part: string) =>
+  (fetchMock.mock.calls as Call[]).filter(([url]) => url.includes(part));
+
+/** Answers by address; anything unexpected fails the test. */
+function serve(claimed: unknown[], brevoStatus = 201) {
+  fetchMock.mockImplementation((url: string) => {
+    if (url.includes("claim_notifications")) {
+      return Promise.resolve(Response.json(claimed));
+    }
+    if (url.includes("api.brevo.com")) {
+      return Promise.resolve(new Response("{}", { status: brevoStatus }));
+    }
+    if (url.includes("/rest/v1/")) {
+      return Promise.resolve(new Response(null, { status: 204 }));
+    }
+    if (url.includes("/auth/v1/user")) {
+      return Promise.resolve(new Response("{}", { status: 401 }));
+    }
+    throw new Error(`Unexpected request: ${url}`);
+  });
+}
+
+const cron = () =>
+  handler(
+    new Request("https://site.test/api/notify", {
+      headers: { Authorization: "Bearer cron" },
+    })
+  );
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", fetchMock);
+  vi.stubEnv("CRON_SECRET", "cron");
+  vi.stubEnv("SUPABASE_URL", "https://db.test");
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
+  vi.stubEnv("BREVO_API_KEY", "brevo");
+  vi.spyOn(console, "log").mockImplementation(() => undefined);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  fetchMock.mockReset();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe("api/notify", () => {
+  it("mails in the member's language, escaped, with a way out", async () => {
+    serve([item]);
+    const result = await (await cron()).json();
+    expect(result).toEqual({ claimed: 1, mailed: 1, pushed: 0, failed: 0 });
+
+    const mail = JSON.parse(calls("api.brevo.com")[0][1].body);
+    expect(mail.to).toEqual([{ email: item.email }]);
+    expect(mail.subject).toContain("90 EUR");
+    expect(mail.htmlContent).toContain("&lt;b&gt;Van&lt;/b&gt;");
+    expect(mail.htmlContent).not.toContain("<b>Van");
+    expect(mail.htmlContent).toContain(notificationTexts.de.stop);
+    expect(mail.headers["List-Unsubscribe"]).toContain(`member=${TOKEN}`);
+  });
+
+  it("sends nothing to somebody who switched e-mails off", async () => {
+    serve([{ ...item, email: null }]);
+    await cron();
+    expect(calls("api.brevo.com")).toHaveLength(0);
+  });
+
+  it("returns a refused mail to the queue", async () => {
+    serve([item], 500);
+    expect(await (await cron()).json()).toMatchObject({ failed: 1 });
+    const [[url, init]] = calls("member_notifications");
+    expect(url).toContain(item.id);
+    expect(JSON.parse(init.body)).toEqual({ delivered_at: null });
+  });
+
+  it("does nothing for an anonymous caller", async () => {
+    serve([item]);
+    const post = await handler(
+      new Request("https://site.test/api/notify", { method: "POST" })
+    );
+    const wrong = await handler(
+      new Request("https://site.test/api/notify", {
+        headers: { Authorization: "Bearer nope" },
+      })
+    );
+    expect([post.status, wrong.status]).toEqual([401, 401]);
+    expect(calls("claim_notifications")).toHaveLength(0);
+  });
+});
+
+describe("push", () => {
+  async function newVapid() {
+    const keys = await crypto.subtle.generateKey(
+      { name: "ECDSA", namedCurve: "P-256" },
+      true,
+      ["sign", "verify"]
+    );
+    const raw = await crypto.subtle.exportKey("raw", keys.publicKey);
+    const jwk = await crypto.subtle.exportKey("jwk", keys.privateKey);
+    return {
+      verifyKey: keys.publicKey,
+      vapid: {
+        publicKey: Buffer.from(raw).toString("base64url"),
+        privateKey: jwk.d as string,
+        subject: "https://site.test",
+      },
+    };
+  }
+
+  it("signs for the push service that will receive it", async () => {
+    const { vapid, verifyKey } = await newVapid();
+    const header = await vapidHeader(
+      "https://fcm.googleapis.com/fcm/send/abc",
+      vapid
+    );
+    const [head, claims, signature] = (
+      header.match(/t=([^,]+)/)?.[1] ?? ""
+    ).split(".");
+    expect(
+      JSON.parse(Buffer.from(claims, "base64url").toString())
+    ).toMatchObject({ aud: "https://fcm.googleapis.com", sub: vapid.subject });
+    expect(
+      await crypto.subtle.verify(
+        { name: "ECDSA", hash: "SHA-256" },
+        verifyKey,
+        Buffer.from(signature, "base64url"),
+        new TextEncoder().encode(`${head}.${claims}`)
+      )
+    ).toBe(true);
+  });
+
+  it("calls only known push services and forgets withdrawn consent", async () => {
+    const { vapid } = await newVapid();
+    expect(await sendPush("https://internal.test/x", vapid)).toBe("gone");
+    expect(fetchMock).not.toHaveBeenCalled();
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 410 }));
+    expect(await sendPush("https://web.push.apple.com/x", vapid)).toBe("gone");
+  });
+});
+
+it("the server has the same texts as the website", () => {
+  expect(notificationTexts).toEqual(collectNotificationTexts());
+});

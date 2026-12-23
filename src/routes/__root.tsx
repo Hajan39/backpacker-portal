@@ -10,6 +10,7 @@ import { CommandPalette } from "../components/common/command-palette";
 import { ConnectionStatusBanner } from "../components/common/connection-status-banner";
 import { ErrorBoundary } from "../components/common/error-boundary";
 import { InstallPrompt } from "../components/common/install-prompt";
+import { NotificationsSync } from "../components/common/notifications-sync";
 import { ReferralCapture } from "../components/common/referral-capture";
 import ScrollToTop from "../components/common/scroll-to-top";
 import Footer from "../components/layout/footer";
@@ -84,6 +85,7 @@ export const Route = createRootRoute({
                   <CommandPalette />
                   <ReferralCapture />
                   <InstallPrompt />
+                  <NotificationsSync />
                   {import.meta.env.DEV && <TanStackRouterDevtools />}
                 </div>
                 <Toaster position="top-right" richColors />

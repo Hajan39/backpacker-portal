@@ -1259,7 +1259,21 @@
       "books": "Książki",
       "other": "Inne"
     },
-    "offerUpdated": "Oferta zaktualizowana"
+    "offerUpdated": "Oferta zaktualizowana",
+    "counter": {
+      "suggest": "Zaproponuj inną cenę",
+      "description": "Kupujący może przyjąć twoją cenę albo zmienić swoją ofertę.",
+      "price": "Twoja cena",
+      "note": "Notatka (opcjonalnie)",
+      "send": "Wyślij",
+      "waiting": "Twoja propozycja: {{price}}. Czekamy na kupującego.",
+      "fromSeller": "Sprzedający proponuje {{price}}",
+      "accept": "Przyjmij {{price}}",
+      "acceptHint": "Po przyjęciu zacznie się przekazanie za tę cenę.",
+      "withdraw": "Wycofaj ofertę",
+      "withdrawConfirm": "Wycofać ofertę? Później możesz złożyć nową.",
+      "failed": "Nie udało się. Spróbuj ponownie."
+    }
   },
   "location": {
     "backToCountries": "← Wróć do krajów",
@@ -1272,12 +1286,6 @@
     "selectCountryFirst": "Najpierw wybierz kraj, potem miasto",
     "selectCountryThenCity": "Najpierw wybierz kraj, a następnie miasto",
     "selectPlaceholder": "Wybierz lokalizację..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "Nowa aktywność w ofertach",
-      "message": "Nieprzeczytane oferty: {{count}}"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1464,22 +1472,13 @@
     "description": "Zarządzaj swoimi preferencjami",
     "notifications": {
       "email": "Powiadomienia e-mail",
-      "emailDesc": "Otrzymuj aktualności e-mailem",
-      "marketing": "Komunikacja marketingowa",
-      "marketingDesc": "Otrzymuj e-maile z promocjami i nowościami",
-      "push": "Powiadomienia push",
-      "pushDesc": "Otrzymuj powiadomienia push w przeglądarce",
+      "emailDesc": "Gdy ktoś złoży ci ofertę, napisze lub odpowie na ogłoszenie",
       "title": "Powiadomienia"
     },
     "privacy": {
-      "friends": "Tylko znajomi",
       "private": "Prywatny",
       "profileVisibility": "Widoczność profilu",
       "public": "Publiczny",
-      "showEmail": "Pokazuj adres e-mail",
-      "showEmailDesc": "Pozwól innym widzieć Twój e-mail",
-      "showLocation": "Pokazuj lokalizację",
-      "showLocationDesc": "Pozwól innym widzieć Twoją lokalizację",
       "title": "Prywatność"
     },
     "saveError": "Nie udało się zapisać ustawień. Spróbuj ponownie.",
@@ -1775,5 +1774,32 @@
   },
   "reactions": {
     "loginToReact": "Zaloguj się, aby zareagować"
+  },
+  "activity": {
+    "offer_new": "Nowa oferta na „{{title}}”: {{price}}",
+    "offer_changed": "Oferta na „{{title}}” zmieniła się na {{price}}",
+    "offer_withdrawn": "Oferta na „{{title}}” została wycofana",
+    "offer_counter": "Sprzedający „{{title}}” proponuje {{price}}",
+    "counter_accepted": "Twoja cena za „{{title}}” została przyjęta: {{price}}",
+    "offer_accepted": "Twoja oferta na „{{title}}” została przyjęta",
+    "offer_rejected": "Twoja oferta na „{{title}}” została odrzucona",
+    "transfer_confirmed": "Druga strona potwierdziła przekazanie: „{{title}}”. Teraz twoja kolej.",
+    "transfer_completed": "Przekazanie zakończone: „{{title}}”",
+    "transfer_cancelled": "Przekazanie anulowane: „{{title}}”",
+    "message_new": "Masz nową wiadomość",
+    "application_new": "Nowa aplikacja na „{{title}}”",
+    "application_status": "Twoja aplikacja na „{{title}}” ma nowy status",
+    "email": {
+      "open": "Otwórz",
+      "reason": "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
+      "stop": "Nie wysyłaj mi tych e-maili"
+    },
+    "push": {
+      "body": "Jest dla ciebie coś nowego",
+      "title": "Powiadomienia na tym urządzeniu",
+      "description": "Dostawaj powiadomienia, gdy ktoś złoży ci ofertę lub do ciebie napisze, nawet gdy strona jest zamknięta.",
+      "blocked": "Powiadomienia są zablokowane w ustawieniach przeglądarki.",
+      "iosHint": "Na iPhonie najpierw dodaj stronę do ekranu początkowego."
+    }
   }
 }

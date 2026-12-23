@@ -3,13 +3,21 @@ import type React from "react";
 type ToggleProps = {
   checked: boolean;
   onChange: () => void;
+  /** What the switch controls, for screen readers. */
+  label: string;
   disabled?: boolean;
 };
 
-const Toggle: React.FC<ToggleProps> = ({ checked, onChange, disabled }) => {
+const Toggle: React.FC<ToggleProps> = ({
+  checked,
+  onChange,
+  disabled,
+  label,
+}) => {
   return (
     <label className="relative inline-flex cursor-pointer touch-manipulation items-center">
       <input
+        aria-label={label}
         checked={checked}
         className="peer sr-only"
         disabled={disabled}

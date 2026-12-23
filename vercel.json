@@ -149,6 +149,10 @@
       "schedule": "0 8 * * *"
     },
     {
+      "path": "/api/notify",
+      "schedule": "0 16 * * *"
+    },
+    {
       "path": "/api/send-job-alerts",
       "schedule": "0 9 * * 1"
     }

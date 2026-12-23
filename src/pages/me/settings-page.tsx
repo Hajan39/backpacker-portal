@@ -3,17 +3,18 @@ import { type CookieConsents, gdprService } from "@services/gdpr/gdpr-service";
 import {
   settingsService,
   type UserNotifications,
-  type UserPrivacy,
 } from "@services/settings/settings-service";
 import { Bell, Cookie, Settings, Shield } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { PushToggle } from "@/components/common/push-toggle";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Toggle } from "@/components/ui/toggle";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useUser } from "@/contexts/user/user-context";
 import { showError, showSuccess } from "@/utils/toast";
 
 const SettingsPage: React.FC = () => {
@@ -24,14 +25,6 @@ const SettingsPage: React.FC = () => {
 
   const defaultNotifications: UserNotifications = {
     email: true,
-    push: false,
-    marketing: false,
-  };
-
-  const defaultPrivacy: UserPrivacy = {
-    profileVisibility: "public",
-    showEmail: false,
-    showLocation: true,
   };
 
   const defaultCookies: CookieConsents = {
@@ -43,7 +36,10 @@ const SettingsPage: React.FC = () => {
 
   const [notifications, setNotifications] =
     useState<UserNotifications>(defaultNotifications);
-  const [privacy, setPrivacy] = useState<UserPrivacy>(defaultPrivacy);
+  const { profile, updateProfile } = useUser();
+  const [isPublic, setIsPublic] = useState(true);
+  const savedPublic = profile?.is_visible_in_community ?? true;
+  useEffect(() => setIsPublic(savedPublic), [savedPublic]);
   const [cookies, setCookies] = useState<CookieConsents>(defaultCookies);
 
   // Load user settings on mount
@@ -54,7 +50,6 @@ const SettingsPage: React.FC = () => {
         const settings = await settingsService.getUserSettings();
         if (settings) {
           setNotifications(settings.notifications || defaultNotifications);
-          setPrivacy(settings.privacy || defaultPrivacy);
         }
 
         // Load cookie consents
@@ -82,16 +77,6 @@ const SettingsPage: React.FC = () => {
     }));
   };
 
-  const handlePrivacyChange = (
-    key: keyof typeof privacy,
-    value: string | boolean
-  ): void => {
-    setPrivacy((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
-
   const handleCookieChange = (key: keyof CookieConsents): void => {
     setCookies((prev) => ({
       ...prev,
@@ -106,22 +91,13 @@ const SettingsPage: React.FC = () => {
 
     setSaving(true);
     try {
-      // Validate settings
-      const validation = settingsService.validateSettings({
-        notifications,
-        privacy,
-      });
-
-      if (!validation.isValid) {
-        showError(`Invalid settings: ${validation.errors.join(", ")}`);
-        return;
-      }
-
       // Save app settings
       await settingsService.saveUserSettings({
         notifications,
-        privacy,
       });
+      if (isPublic !== savedPublic) {
+        await updateProfile({ is_visible_in_community: isPublic });
+      }
 
       // Save cookie consents
       await gdprService.saveConsent(cookies);
@@ -143,7 +119,7 @@ const SettingsPage: React.FC = () => {
     } finally {
       setSaving(false);
     }
-  }, [notifications, privacy, cookies, saving, t]);
+  }, [notifications, isPublic, savedPublic, updateProfile, cookies, saving, t]);
 
   if (loading) {
     return (
@@ -241,6 +217,7 @@ const SettingsPage: React.FC = () => {
                   <Toggle
                     checked={cookies.essential}
                     disabled
+                    label={t("settings.cookies.essential", "Essential Cookies")}
                     onChange={() => handleCookieChange("essential")}
                   />
                 </div>
@@ -259,6 +236,10 @@ const SettingsPage: React.FC = () => {
                   </div>
                   <Toggle
                     checked={cookies.functional}
+                    label={t(
+                      "settings.cookies.functional",
+                      "Functional Cookies"
+                    )}
                     onChange={() => handleCookieChange("functional")}
                   />
                 </div>
@@ -277,6 +258,7 @@ const SettingsPage: React.FC = () => {
                   </div>
                   <Toggle
                     checked={cookies.analytics}
+                    label={t("settings.cookies.analytics", "Analytics Cookies")}
                     onChange={() => handleCookieChange("analytics")}
                   />
                 </div>
@@ -295,6 +277,7 @@ const SettingsPage: React.FC = () => {
                   </div>
                   <Toggle
                     checked={cookies.marketing}
+                    label={t("settings.cookies.marketing", "Marketing Cookies")}
                     onChange={() => handleCookieChange("marketing")}
                   />
                 </div>
@@ -327,48 +310,15 @@ const SettingsPage: React.FC = () => {
                     </div>
                     <Toggle
                       checked={notifications.email}
+                      label={t(
+                        "settings.notifications.email",
+                        "Email Notifications"
+                      )}
                       onChange={() => handleNotificationChange("email")}
                     />
                   </div>
 
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="font-medium text-gray-900">
-                        {t("settings.notifications.push", "Push Notifications")}
-                      </h3>
-                      <p className="text-gray-500 text-sm">
-                        {t(
-                          "settings.notifications.pushDesc",
-                          "Receive push notifications in browser"
-                        )}
-                      </p>
-                    </div>
-                    <Toggle
-                      checked={notifications.push}
-                      onChange={() => handleNotificationChange("push")}
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="font-medium text-gray-900">
-                        {t(
-                          "settings.notifications.marketing",
-                          "Marketing Communications"
-                        )}
-                      </h3>
-                      <p className="text-gray-500 text-sm">
-                        {t(
-                          "settings.notifications.marketingDesc",
-                          "Receive promotional emails and updates"
-                        )}
-                      </p>
-                    </div>
-                    <Toggle
-                      checked={notifications.marketing}
-                      onChange={() => handleNotificationChange("marketing")}
-                    />
-                  </div>
+                  <PushToggle />
                 </CardContent>
               </Card>
             )}
@@ -395,67 +345,16 @@ const SettingsPage: React.FC = () => {
                     <select
                       className="w-full rounded-md border border-gray-300 px-3 py-2"
                       id="profileVisibility"
-                      onChange={(e) =>
-                        handlePrivacyChange(
-                          "profileVisibility",
-                          e.target.value as "public" | "private" | "friends"
-                        )
-                      }
-                      value={privacy.profileVisibility}
+                      onChange={(e) => setIsPublic(e.target.value === "public")}
+                      value={isPublic ? "public" : "private"}
                     >
                       <option value="public">
                         {t("settings.privacy.public", "Public")}
-                      </option>
-                      <option value="friends">
-                        {t("settings.privacy.friends", "Friends Only")}
                       </option>
                       <option value="private">
                         {t("settings.privacy.private", "Private")}
                       </option>
                     </select>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="font-medium text-gray-900">
-                        {t("settings.privacy.showEmail", "Show Email Address")}
-                      </h3>
-                      <p className="text-gray-500 text-sm">
-                        {t(
-                          "settings.privacy.showEmailDesc",
-                          "Allow others to see your email"
-                        )}
-                      </p>
-                    </div>
-                    <Toggle
-                      checked={privacy.showEmail}
-                      onChange={() =>
-                        handlePrivacyChange("showEmail", !privacy.showEmail)
-                      }
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="font-medium text-gray-900">
-                        {t("settings.privacy.showLocation", "Show Location")}
-                      </h3>
-                      <p className="text-gray-500 text-sm">
-                        {t(
-                          "settings.privacy.showLocationDesc",
-                          "Allow others to see your location"
-                        )}
-                      </p>
-                    </div>
-                    <Toggle
-                      checked={privacy.showLocation}
-                      onChange={() =>
-                        handlePrivacyChange(
-                          "showLocation",
-                          !privacy.showLocation
-                        )
-                      }
-                    />
                   </div>
                 </CardContent>
               </Card>

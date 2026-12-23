@@ -38,21 +38,25 @@ export function getAllCurrencies(): Array<Currency & { code: CurrencyCode }> {
  */
 export function formatPrice(
   amount: number,
-  currencyCode: CurrencyCode,
+  code: CurrencyCode | string | null | undefined,
   locale = "en-US",
   options: Partial<Intl.NumberFormatOptions> = {}
 ): string {
+  const currencyCode = code as CurrencyCode;
   const currency = getCurrency(currencyCode);
 
   if (!currency) {
-    return `${amount}`;
+    return `${amount.toLocaleString(locale)} ${code ?? ""}`.trim();
   }
 
   try {
     return new Intl.NumberFormat(locale, {
       style: "currency",
       currency: currencyCode,
-      minimumFractionDigits: currency.decimal_digits,
+      // "€90", but "€90.50"
+      minimumFractionDigits: Number.isInteger(amount)
+        ? 0
+        : currency.decimal_digits,
       maximumFractionDigits: currency.decimal_digits,
       ...options,
     }).format(amount);

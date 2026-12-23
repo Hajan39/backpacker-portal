@@ -1255,7 +1255,21 @@
       "books": "图书",
       "other": "其他"
     },
-    "offerUpdated": "出价已更新"
+    "offerUpdated": "出价已更新",
+    "counter": {
+      "suggest": "建议其他价格",
+      "description": "买家可以接受你的价格，或修改出价。",
+      "price": "你的价格",
+      "note": "备注（选填）",
+      "send": "发送",
+      "waiting": "你建议了{{price}}，等待买家回应。",
+      "fromSeller": "卖家建议价格：{{price}}",
+      "accept": "接受{{price}}",
+      "acceptHint": "接受后，将按此价格开始交接。",
+      "withdraw": "撤回出价",
+      "withdrawConfirm": "要撤回出价吗？之后可以重新出价。",
+      "failed": "操作失败，请重试。"
+    }
   },
   "location": {
     "backToCountries": "← 返回国家列表",
@@ -1268,12 +1282,6 @@
     "selectCountryFirst": "先选国家，再选城市",
     "selectCountryThenCity": "请先选择国家，再选择城市",
     "selectPlaceholder": "选择地点..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "出价有新动态",
-      "message": "你有 {{count}} 条未读出价"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1460,22 +1468,13 @@
     "description": "管理你的偏好设置",
     "notifications": {
       "email": "邮件通知",
-      "emailDesc": "通过邮件接收动态",
-      "marketing": "营销信息",
-      "marketingDesc": "接收推广邮件和动态",
-      "push": "推送通知",
-      "pushDesc": "在浏览器中接收推送通知",
+      "emailDesc": "当有人向你出价、发消息或回复你的信息时",
       "title": "通知"
     },
     "privacy": {
-      "friends": "仅好友",
       "private": "私密",
       "profileVisibility": "资料可见性",
       "public": "公开",
-      "showEmail": "显示邮箱地址",
-      "showEmailDesc": "允许他人查看你的邮箱",
-      "showLocation": "显示所在地",
-      "showLocationDesc": "允许他人查看你的所在地",
       "title": "隐私"
     },
     "saveError": "设置保存失败，请重试。",
@@ -1771,5 +1770,32 @@
   },
   "reactions": {
     "loginToReact": "登录后即可回应"
+  },
+  "activity": {
+    "offer_new": "“{{title}}”有新出价：{{price}}",
+    "offer_changed": "“{{title}}”的出价已改为{{price}}",
+    "offer_withdrawn": "“{{title}}”的出价已撤回",
+    "offer_counter": "“{{title}}”的卖家建议价格：{{price}}",
+    "counter_accepted": "你对“{{title}}”的报价已被接受：{{price}}",
+    "offer_accepted": "你对“{{title}}”的出价已被接受",
+    "offer_rejected": "你对“{{title}}”的出价被拒绝了",
+    "transfer_confirmed": "对方已确认“{{title}}”的交接，现在轮到你了。",
+    "transfer_completed": "“{{title}}”的交接已完成",
+    "transfer_cancelled": "“{{title}}”的交接已取消",
+    "message_new": "你有一条新消息",
+    "application_new": "“{{title}}”收到了新申请",
+    "application_status": "你对“{{title}}”的申请状态有更新",
+    "email": {
+      "open": "打开",
+      "reason": "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
+      "stop": "不再接收此类邮件"
+    },
+    "push": {
+      "body": "有新动态等你查看",
+      "title": "此设备上的通知",
+      "description": "有人向你出价或发消息时通知你，即使网站已关闭。",
+      "blocked": "通知已在浏览器设置中被屏蔽。",
+      "iosHint": "在 iPhone 上，请先将网站添加到主屏幕。"
+    }
   }
 }

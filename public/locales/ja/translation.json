@@ -1255,7 +1255,21 @@
       "books": "本",
       "other": "その他"
     },
-    "offerUpdated": "オファーを更新しました"
+    "offerUpdated": "オファーを更新しました",
+    "counter": {
+      "suggest": "別の価格を提案",
+      "description": "購入希望者は、あなたの価格を承諾するか、オファーを変更できます。",
+      "price": "あなたの価格",
+      "note": "メモ（任意）",
+      "send": "送信",
+      "waiting": "{{price}}を提案しました。購入希望者の返事を待っています。",
+      "fromSeller": "出品者の提案：{{price}}",
+      "accept": "{{price}}で承諾",
+      "acceptHint": "承諾すると、この価格で受け渡しが始まります。",
+      "withdraw": "オファーを取り下げる",
+      "withdrawConfirm": "オファーを取り下げますか？あとでまたオファーできます。",
+      "failed": "うまくいきませんでした。もう一度お試しください。"
+    }
   },
   "location": {
     "backToCountries": "← 国の一覧に戻る",
@@ -1268,12 +1282,6 @@
     "selectCountryFirst": "まず国を選び、次に都市を選んでください",
     "selectCountryThenCity": "最初に国を選択してから、都市を選んでください",
     "selectPlaceholder": "場所を選択..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "オファーに動きがありました",
-      "message": "未読のオファーが{{count}}件あります"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1460,22 +1468,13 @@
     "description": "各種設定を管理します",
     "notifications": {
       "email": "メール通知",
-      "emailDesc": "最新情報をメールで受け取る",
-      "marketing": "マーケティングのお知らせ",
-      "marketingDesc": "キャンペーンメールや最新情報を受け取る",
-      "push": "プッシュ通知",
-      "pushDesc": "ブラウザでプッシュ通知を受け取る",
+      "emailDesc": "オファー、メッセージ、募集への応募が届いたとき",
       "title": "通知"
     },
     "privacy": {
-      "friends": "友達のみ",
       "private": "非公開",
       "profileVisibility": "プロフィールの公開範囲",
       "public": "公開",
-      "showEmail": "メールアドレスを表示",
-      "showEmailDesc": "他のユーザーがメールアドレスを見られるようにする",
-      "showLocation": "所在地を表示",
-      "showLocationDesc": "他のユーザーが所在地を見られるようにする",
       "title": "プライバシー"
     },
     "saveError": "設定を保存できませんでした。もう一度お試しください。",
@@ -1771,5 +1770,32 @@
   },
   "reactions": {
     "loginToReact": "ログインしてリアクション"
+  },
+  "activity": {
+    "offer_new": "「{{title}}」に新しいオファーがあります：{{price}}",
+    "offer_changed": "「{{title}}」のオファーが{{price}}に変わりました",
+    "offer_withdrawn": "「{{title}}」のオファーは取り下げられました",
+    "offer_counter": "「{{title}}」の出品者から価格の提案があります：{{price}}",
+    "counter_accepted": "「{{title}}」のあなたの提示価格が承諾されました：{{price}}",
+    "offer_accepted": "「{{title}}」へのオファーが承諾されました",
+    "offer_rejected": "「{{title}}」へのオファーは拒否されました",
+    "transfer_confirmed": "相手が「{{title}}」の受け渡しを確認しました。次はあなたの番です。",
+    "transfer_completed": "「{{title}}」の受け渡しが完了しました",
+    "transfer_cancelled": "「{{title}}」の受け渡しはキャンセルされました",
+    "message_new": "新しいメッセージがあります",
+    "application_new": "「{{title}}」に新しい応募があります",
+    "application_status": "「{{title}}」への応募のステータスが更新されました",
+    "email": {
+      "open": "開く",
+      "reason": "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
+      "stop": "このメールの配信を停止"
+    },
+    "push": {
+      "body": "新しいお知らせがあります",
+      "title": "この端末の通知",
+      "description": "サイトを閉じていても、オファーやメッセージが届くと通知でお知らせします。",
+      "blocked": "ブラウザの設定で通知がブロックされています。",
+      "iosHint": "iPhoneでは、先にサイトをホーム画面に追加してください。"
+    }
   }
 }

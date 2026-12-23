@@ -10,6 +10,7 @@ import {
 } from "react";
 import { authService } from "@/services/auth/auth-service";
 import { gdprService } from "@/services/gdpr/gdpr-service";
+import { forgetPushOnSignOut } from "@/services/notifications/push-service";
 import { SentryUtils } from "@/settings/sentry";
 import { supabase } from "@/settings/supabase";
 
@@ -131,6 +132,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const logout = async () => {
     clearError();
     try {
+      await forgetPushOnSignOut();
       const result = await authService.logout();
       if (result.error) {
         setError("Failed to sign out. Please try again.");

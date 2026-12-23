@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { geocodeLocation } from "@/services/geocoding/geocoding-service";
+import { deliverNotifications } from "@/services/notifications/notifications-service";
 import { supabase } from "@/settings/supabase";
 import type { TablesUpdate } from "@/types/database.types";
 import type {
@@ -504,31 +505,7 @@ export const JobsService = {
         throw new Error(`Failed to apply for job: ${error.message}`);
       }
 
-      // Fire-and-forget email notification to job author (non-fatal).
-      // A 429 response from the server-side rate limiter is handled silently here —
-      // the job application already succeeded in Supabase, so the email
-      // notification failure is non-fatal from the user's perspective.
-      // The server loads the job, the author and the application itself and
-      // checks that the caller is the applicant; the client only names the row.
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      if (session) {
-        void fetch("/api/send-email", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session.access_token}`,
-          },
-          body: JSON.stringify({
-            type: "job_application",
-            applicationId: data.id,
-          }),
-        }).catch((err: unknown) => {
-          console.warn("Job application email notification failed:", err);
-        });
-      }
-
+      deliverNotifications();
       return data as Application;
     } catch (error) {
       console.error("Error applying for job:", error);
@@ -744,6 +721,7 @@ export const JobsService = {
         throw new Error(`Failed to update application: ${error.message}`);
       }
 
+      deliverNotifications();
       return data as Application;
     } catch (error) {
       console.error("Error updating application status:", error);

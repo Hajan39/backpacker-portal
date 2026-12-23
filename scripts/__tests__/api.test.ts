@@ -4,9 +4,9 @@ import sendAlerts from "../../api/send-job-alerts.ts";
 import unsubscribe from "../../api/unsubscribe.ts";
 
 const USER = "11111111-1111-4111-8111-111111111111";
-const APPLICATION = "22222222-2222-4222-8222-222222222222";
+const SUBMISSION = "22222222-2222-4222-8222-222222222222";
 const JOB = "33333333-3333-4333-8333-333333333333";
-const AUTHOR = "44444444-4444-4444-8444-444444444444";
+const OTHER = "44444444-4444-4444-8444-444444444444";
 
 const reply = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status });
@@ -44,68 +44,53 @@ const post = (body: unknown, token?: string) =>
     body: JSON.stringify(body),
   });
 
-function emailBackend(applicant = USER) {
+function emailBackend(sender = USER) {
   stubFetch((url) => {
     if (url.includes("/auth/v1/user")) {
       return reply({ id: USER, email: "me@example.com" });
     }
-    if (url.includes("/applications?")) {
+    if (url.includes("/contact_submissions?")) {
       return reply([
         {
-          job_id: JOB,
-          applicant_id: applicant,
-          cover_letter: "<img src=x>\nhello",
+          name: "<b>Me</b>",
+          email: "me@example.com",
+          subject: "Hi\r\nBcc: x",
+          message: "<img src=x>\nhello",
+          user_id: sender,
         },
       ]);
-    }
-    if (url.includes("/jobs?")) {
-      return reply([
-        {
-          id: JOB,
-          title: "Picker\r\nBcc: x",
-          company: "<b>Co</b>",
-          author_id: AUTHOR,
-        },
-      ]);
-    }
-    if (url.includes(`id=eq.${AUTHOR}`)) {
-      return reply([{ email: "boss@example.com" }]);
-    }
-    if (url.includes("/users?")) {
-      return reply([{ name: "Me" }]);
     }
     return reply({});
   });
 }
 
-const application = { type: "job_application", applicationId: APPLICATION };
+const contact = { type: "contact", submissionId: SUBMISSION };
 
 describe("send-email", () => {
   it("rejects anonymous callers", async () => {
     stubFetch(() => reply({}, 401));
-    expect((await sendEmail(post(application))).status).toBe(401);
-    expect((await sendEmail(post(application, "bad"))).status).toBe(401);
+    expect((await sendEmail(post(contact))).status).toBe(401);
+    expect((await sendEmail(post(contact, "bad"))).status).toBe(401);
     expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
   });
 
   it("builds an escaped email from database rows", async () => {
     emailBackend();
-    const res = await sendEmail(post(application, "token"));
+    const res = await sendEmail(post(contact, "token"));
     expect(res.status).toBe(200);
     const sent = JSON.parse(String(calls.at(-1)?.init?.body));
-    expect(sent.to).toEqual([{ email: "boss@example.com" }]);
-    expect(sent.subject).toBe('New application for "Picker Bcc: x"');
+    expect(sent.to).toEqual([{ email: "admin@example.com" }]);
+    expect(sent.subject).toBe("[Contact] Hi Bcc: x");
     expect(sent.htmlContent).toContain("&lt;img src=x&gt;<br>hello");
-    expect(sent.htmlContent).toContain("&lt;b&gt;Co&lt;/b&gt;");
+    expect(sent.htmlContent).toContain("&lt;b&gt;Me&lt;/b&gt;");
     expect(sent.htmlContent).not.toContain("<img");
   });
 
-  it("refuses someone else's application and bad ids", async () => {
-    emailBackend(AUTHOR);
-    expect((await sendEmail(post(application, "token"))).status).toBe(403);
-    const bad = { type: "job_application", applicationId: "1&select=*" };
+  it("refuses someone else's submission and bad ids", async () => {
+    emailBackend(OTHER);
+    expect((await sendEmail(post(contact, "token"))).status).toBe(403);
+    const bad = { type: "contact", submissionId: "1&select=*" };
     expect((await sendEmail(post(bad, "token"))).status).toBe(400);
-    expect((await sendEmail(post({ type: "x" }, "token"))).status).toBe(400);
     expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
   });
 });
@@ -130,6 +115,19 @@ describe("unsubscribe", () => {
     );
     expect(res.status).toBe(200);
     expect(calls[0].init?.method).toBe("PATCH");
+  });
+
+  it("stops a member's notification e-mails only on POST", async () => {
+    const link = `https://site.test/api/unsubscribe?member=${USER}`;
+    stubFetch(() => reply(true));
+    expect(await (await unsubscribe(new Request(link))).text()).toContain(
+      '<form method="post"'
+    );
+    expect(calls).toHaveLength(0);
+    const res = await unsubscribe(new Request(link, { method: "POST" }));
+    expect(res.status).toBe(200);
+    expect(calls[0].url).toContain("rpc/stop_notification_emails");
+    expect(calls[0].init?.body).toBe(JSON.stringify({ p_token: USER }));
   });
 });
 

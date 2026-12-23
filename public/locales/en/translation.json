@@ -1285,7 +1285,21 @@
       "books": "Books",
       "other": "Other"
     },
-    "offerUpdated": "Offer updated"
+    "offerUpdated": "Offer updated",
+    "counter": {
+      "suggest": "Suggest another price",
+      "description": "The buyer can accept your price or change their offer.",
+      "price": "Your price",
+      "note": "Note (optional)",
+      "send": "Send",
+      "waiting": "You suggested {{price}}. Waiting for the buyer.",
+      "fromSeller": "The seller suggests {{price}}",
+      "accept": "Accept {{price}}",
+      "acceptHint": "Accepting starts the handover at this price.",
+      "withdraw": "Withdraw offer",
+      "withdrawConfirm": "Withdraw your offer? You can make a new one later.",
+      "failed": "That did not work. Please try again."
+    }
   },
   "location": {
     "backToCountries": "← Back to countries",
@@ -1298,12 +1312,6 @@
     "selectCountryFirst": "First select country, then city",
     "selectCountryThenCity": "First select a country, then choose a city",
     "selectPlaceholder": "Select location..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "New offer activity",
-      "message": "You have {{count}} unread offer(s)"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1638,22 +1646,13 @@
     "description": "Manage your preferences",
     "notifications": {
       "email": "Email Notifications",
-      "emailDesc": "Receive updates via email",
-      "marketing": "Marketing Communications",
-      "marketingDesc": "Receive promotional emails and updates",
-      "push": "Push Notifications",
-      "pushDesc": "Receive push notifications in browser",
+      "emailDesc": "When someone makes you an offer, writes to you or replies to your ad",
       "title": "Notifications"
     },
     "privacy": {
-      "friends": "Friends Only",
       "private": "Private",
       "profileVisibility": "Profile Visibility",
       "public": "Public",
-      "showEmail": "Show Email Address",
-      "showEmailDesc": "Allow others to see your email",
-      "showLocation": "Show Location",
-      "showLocationDesc": "Allow others to see your location",
       "title": "Privacy"
     },
     "saveError": "Failed to save settings. Please try again.",
@@ -2073,5 +2072,32 @@
   },
   "reactions": {
     "loginToReact": "Sign in to react"
+  },
+  "activity": {
+    "offer_new": "New offer for {{title}}: {{price}}",
+    "offer_changed": "The offer for {{title}} changed to {{price}}",
+    "offer_withdrawn": "The offer for {{title}} was withdrawn",
+    "offer_counter": "The seller of {{title}} suggests {{price}}",
+    "counter_accepted": "Your price for {{title}} was accepted: {{price}}",
+    "offer_accepted": "Your offer for {{title}} was accepted",
+    "offer_rejected": "Your offer for {{title}} was declined",
+    "transfer_confirmed": "The other side confirmed the handover of {{title}}. Now it is your turn.",
+    "transfer_completed": "The handover of {{title}} is complete",
+    "transfer_cancelled": "The handover of {{title}} was cancelled",
+    "message_new": "You have a new message",
+    "application_new": "New application for {{title}}",
+    "application_status": "Your application for {{title}} has a new status",
+    "email": {
+      "open": "Open",
+      "reason": "You get this because someone reacted to you on Backpacker Portal.",
+      "stop": "Stop these emails"
+    },
+    "push": {
+      "body": "There is something new for you",
+      "title": "Notifications on this device",
+      "description": "Get a notification when someone makes an offer or writes to you, even when the site is closed.",
+      "blocked": "Notifications are blocked in your browser settings.",
+      "iosHint": "On an iPhone, first add the site to your home screen."
+    }
   }
 }

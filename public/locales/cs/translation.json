@@ -1288,7 +1288,21 @@
       "books": "Knihy",
       "other": "Ostatní"
     },
-    "offerUpdated": "Nabídka upravena"
+    "offerUpdated": "Nabídka upravena",
+    "counter": {
+      "suggest": "Navrhnout jinou cenu",
+      "description": "Kupující může tvoji cenu přijmout, nebo svou nabídku změnit.",
+      "price": "Tvoje cena",
+      "note": "Poznámka (nepovinná)",
+      "send": "Odeslat",
+      "waiting": "Tvůj návrh: {{price}}. Čeká se na kupujícího.",
+      "fromSeller": "Prodávající navrhuje {{price}}",
+      "accept": "Přijmout {{price}}",
+      "acceptHint": "Přijetím začne předání za tuto cenu.",
+      "withdraw": "Stáhnout nabídku",
+      "withdrawConfirm": "Stáhnout nabídku? Později můžeš poslat novou.",
+      "failed": "Nepovedlo se to. Zkus to prosím znovu."
+    }
   },
   "location": {
     "backToCountries": "Zpět na země",
@@ -1301,12 +1315,6 @@
     "selectCountryFirst": "Nejprve vyberte zemi",
     "selectCountryThenCity": "Vyberte zemi, poté město",
     "selectPlaceholder": "Vyberte lokaci"
-  },
-  "notifications": {
-    "offers": {
-      "title": "Nová aktivita nabídek",
-      "message": "Máte {{count}} nepřečtených nabídek"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1641,22 +1649,13 @@
     "description": "Spravujte své předvolby",
     "notifications": {
       "email": "E-mailové notifikace",
-      "emailDesc": "Dostávat novinky e-mailem",
-      "marketing": "Marketingová sdělení",
-      "marketingDesc": "Dostávat propagační e-maily a novinky",
-      "push": "Push notifikace",
-      "pushDesc": "Dostávat push notifikace v prohlížeči",
+      "emailDesc": "Když ti někdo pošle nabídku, napíše nebo odpoví na inzerát",
       "title": "Notifikace"
     },
     "privacy": {
-      "friends": "Pouze přátelé",
       "private": "Soukromý",
       "profileVisibility": "Viditelnost profilu",
       "public": "Veřejný",
-      "showEmail": "Zobrazovat e-mailovou adresu",
-      "showEmailDesc": "Ostatní uvidí váš e-mail",
-      "showLocation": "Zobrazovat polohu",
-      "showLocationDesc": "Ostatní uvidí vaši polohu",
       "title": "Soukromí"
     },
     "saveError": "Nastavení se nepodařilo uložit. Zkuste to prosím znovu.",
@@ -2076,5 +2075,32 @@
   },
   "reactions": {
     "loginToReact": "Přihlaste se pro reakci"
+  },
+  "activity": {
+    "offer_new": "Nová nabídka na {{title}}: {{price}}",
+    "offer_changed": "Nabídka na {{title}} se změnila na {{price}}",
+    "offer_withdrawn": "Nabídka na {{title}} byla stažena",
+    "offer_counter": "Prodávající u {{title}} navrhuje {{price}}",
+    "counter_accepted": "Tvoje cena za {{title}} byla přijata: {{price}}",
+    "offer_accepted": "Tvoje nabídka na {{title}} byla přijata",
+    "offer_rejected": "Tvoje nabídka na {{title}} byla odmítnuta",
+    "transfer_confirmed": "Druhá strana potvrdila předání {{title}}. Teď je řada na tobě.",
+    "transfer_completed": "Předání {{title}} je dokončené",
+    "transfer_cancelled": "Předání {{title}} bylo zrušeno",
+    "message_new": "Máš novou zprávu",
+    "application_new": "Nová odpověď na inzerát {{title}}",
+    "application_status": "Tvoje odpověď na {{title}} má nový stav",
+    "email": {
+      "open": "Otevřít",
+      "reason": "Tento e-mail ti přišel, protože na tebe někdo na Backpacker Portalu reagoval.",
+      "stop": "Už mi tyto e-maily neposílejte"
+    },
+    "push": {
+      "body": "Je tu pro tebe něco nového",
+      "title": "Upozornění na tomto zařízení",
+      "description": "Dej si poslat upozornění, když ti někdo pošle nabídku nebo zprávu, i když máš web zavřený.",
+      "blocked": "Upozornění jsou zakázaná v nastavení prohlížeče.",
+      "iosHint": "Na iPhonu si web nejdřív přidej na plochu."
+    }
   }
 }

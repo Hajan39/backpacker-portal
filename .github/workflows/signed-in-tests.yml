@@ -40,7 +40,7 @@ jobs:
             --status success --limit 1 --json databaseId,headSha \
             --jq '.[0] | "\(.databaseId) \(.headSha)"')
           gh run download "$run" --dir "$RUNNER_TEMP/schema"
-          mv "$RUNNER_TEMP"/schema/*/schema.dump "$RUNNER_TEMP/schema.dump"
+          mv "$RUNNER_TEMP"/schema/*/* "$RUNNER_TEMP/"
           # Migrations this commit has and the dumped database does not.
           gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" --jq '.files[]
             | select(.status == "added")

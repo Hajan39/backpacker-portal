@@ -10,13 +10,12 @@ import {
 } from "@ui/card";
 import { ConfirmDialog } from "@ui/confirm-dialog";
 import { Check, User, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "@/contexts/auth/auth-context";
+import { SuggestPrice } from "@/components/listings/counter-offer";
 import {
   acceptOffer,
   getListingOffers,
-  markOfferAsReadBySeller,
   rejectOffer,
 } from "@/services/listings/listings-service";
 import type { ListingOffer } from "@/types/listings";
@@ -34,51 +33,26 @@ export function OffersList({
 }: OffersListProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage;
-  const { currentUser } = useAuth();
   const queryClient = useQueryClient();
-  const [confirmAccept, setConfirmAccept] = useState<string | null>(null);
+  const [confirmAccept, setConfirmAccept] = useState<ListingOffer | null>(null);
   const [confirmReject, setConfirmReject] = useState<string | null>(null);
 
-  const {
-    data: offers,
-    isLoading,
-    refetch,
-  } = useQuery({
+  const { data: offers, isLoading } = useQuery({
     queryKey: ["offers", listingId],
     queryFn: () => getListingOffers(listingId),
   });
 
-  // Mark all pending offers as read when seller views them
-  useEffect(() => {
-    if (!(offers && currentUser) || offers.length === 0) {
-      return;
-    }
-
-    const markOffersAsRead = async () => {
-      const unreadOffers = offers.filter(
-        (offer) => offer.read_by_seller === false && offer.status === "pending"
-      );
-
-      if (unreadOffers.length > 0) {
-        await Promise.all(
-          unreadOffers.map((offer) =>
-            markOfferAsReadBySeller(offer.id, currentUser.id)
-          )
-        );
-        // Refetch to update the UI
-        void refetch();
-      }
-    };
-
-    void markOffersAsRead();
-  }, [offers, currentUser, refetch]);
-
   const acceptOfferMutation = useMutation({
-    mutationFn: (offerId: string) => acceptOffer(offerId),
+    mutationFn: (offer: ListingOffer) =>
+      acceptOffer(offer.id, offer.offered_price),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["offers", listingId] });
       queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
       queryClient.invalidateQueries({ queryKey: ["myListings"] });
+    },
+    // The buyer may have changed the price or withdrawn the offer.
+    onError: () => {
+      queryClient.invalidateQueries({ queryKey: ["offers", listingId] });
     },
   });
 
@@ -177,7 +151,7 @@ export function OffersList({
         const isPending = offer.status === "pending";
 
         return (
-          <Card key={offer.id}>
+          <Card data-offer-price={offer.offered_price} key={offer.id}>
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -253,7 +227,7 @@ export function OffersList({
                       className="flex-1"
                       disabled={acceptOfferMutation.isPending}
                       onClick={() => {
-                        setConfirmAccept(offer.id);
+                        setConfirmAccept(offer);
                       }}
                       variant="default"
                     >
@@ -277,6 +251,8 @@ export function OffersList({
                     </Button>
                   </div>
                 )}
+
+                {isPending && <SuggestPrice offer={offer} />}
 
                 {/* Error Display */}
                 {(acceptOfferMutation.error || rejectOfferMutation.error) && (

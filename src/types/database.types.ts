@@ -738,6 +738,10 @@ export type Database = {
           read_by_seller: boolean | null;
           status: string | null;
           updated_at: string | null;
+          counter_at: string | null;
+          counter_message: string | null;
+          counter_price: number | null;
+          seller_id: string | null;
         };
         Insert: {
           buyer_id: string;
@@ -751,6 +755,10 @@ export type Database = {
           read_by_seller?: boolean | null;
           status?: string | null;
           updated_at?: string | null;
+          counter_at?: string | null;
+          counter_message?: string | null;
+          counter_price?: number | null;
+          seller_id?: string | null;
         };
         Update: {
           buyer_id?: string;
@@ -764,6 +772,10 @@ export type Database = {
           read_by_seller?: boolean | null;
           status?: string | null;
           updated_at?: string | null;
+          counter_at?: string | null;
+          counter_message?: string | null;
+          counter_price?: number | null;
+          seller_id?: string | null;
         };
         Relationships: [
           {
@@ -1050,6 +1062,29 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      member_contact: {
+        Row: { user_id: string; language: string; unsubscribe_token: string };
+        Insert: { user_id: string; language?: string };
+        Update: { user_id?: string; language?: string };
+        Relationships: [];
+      };
+      member_notifications: {
+        Row: {
+          id: string;
+          user_id: string;
+          subject: string;
+          kind: string;
+          params: Json;
+          link: string;
+          created_at: string;
+          read_at: string | null;
+          delivered_at: string | null;
+          attempts: number;
+        };
+        Insert: never;
+        Update: { read_at?: string | null };
+        Relationships: [];
       };
       messages: {
         Row: {
@@ -1570,6 +1605,18 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      accept_offer: {
+        Args: { p_offer_id: string; p_price: number };
+        Returns: string;
+      };
+      save_push_subscription: {
+        Args: { p_endpoint: string };
+        Returns: undefined;
+      };
+      delete_push_subscription: {
+        Args: { p_endpoint: string };
+        Returns: undefined;
+      };
       job_facets: {
         Args: never;
         Returns: { facet: string; value: string; jobs: number }[];

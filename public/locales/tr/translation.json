@@ -1255,7 +1255,21 @@
       "books": "Kitaplar",
       "other": "Diğer"
     },
-    "offerUpdated": "Teklif güncellendi"
+    "offerUpdated": "Teklif güncellendi",
+    "counter": {
+      "suggest": "Başka bir fiyat öner",
+      "description": "Alıcı fiyatını kabul edebilir veya teklifini değiştirebilir.",
+      "price": "Fiyatın",
+      "note": "Not (isteğe bağlı)",
+      "send": "Gönder",
+      "waiting": "Önerin: {{price}}. Alıcı bekleniyor.",
+      "fromSeller": "Satıcının önerisi: {{price}}",
+      "accept": "Kabul et: {{price}}",
+      "acceptHint": "Kabul edersen teslimat bu fiyatla başlar.",
+      "withdraw": "Teklifi geri çek",
+      "withdrawConfirm": "Teklifin geri çekilsin mi? Sonra yeni bir teklif verebilirsin.",
+      "failed": "Olmadı. Lütfen tekrar dene."
+    }
   },
   "location": {
     "backToCountries": "← Ülkelere dön",
@@ -1268,12 +1282,6 @@
     "selectCountryFirst": "Önce ülke, sonra şehir seç",
     "selectCountryThenCity": "Önce bir ülke seç, ardından şehir seç",
     "selectPlaceholder": "Konum seç..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "Yeni teklif hareketi",
-      "message": "{{count}} okunmamış teklifin var"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1460,22 +1468,13 @@
     "description": "Tercihlerini yönet",
     "notifications": {
       "email": "E-posta bildirimleri",
-      "emailDesc": "Güncellemeleri e-postayla al",
-      "marketing": "Pazarlama iletileri",
-      "marketingDesc": "Tanıtım e-postaları ve güncellemeler al",
-      "push": "Anlık bildirimler",
-      "pushDesc": "Tarayıcıda anlık bildirim al",
+      "emailDesc": "Biri sana teklif verdiğinde, yazdığında veya ilanına yanıt verdiğinde",
       "title": "Bildirimler"
     },
     "privacy": {
-      "friends": "Yalnızca arkadaşlar",
       "private": "Gizli",
       "profileVisibility": "Profil görünürlüğü",
       "public": "Herkese açık",
-      "showEmail": "E-posta adresini göster",
-      "showEmailDesc": "Başkaları e-postanı görebilsin",
-      "showLocation": "Konumu göster",
-      "showLocationDesc": "Başkaları konumunu görebilsin",
       "title": "Gizlilik"
     },
     "saveError": "Ayarlar kaydedilemedi. Lütfen tekrar dene.",
@@ -1771,5 +1770,32 @@
   },
   "reactions": {
     "loginToReact": "Tepki vermek için giriş yap"
+  },
+  "activity": {
+    "offer_new": "“{{title}}” için yeni teklif: {{price}}",
+    "offer_changed": "“{{title}}” için teklif değişti: {{price}}",
+    "offer_withdrawn": "“{{title}}” için teklif geri çekildi",
+    "offer_counter": "“{{title}}” satıcısının fiyat önerisi: {{price}}",
+    "counter_accepted": "“{{title}}” için fiyatın kabul edildi: {{price}}",
+    "offer_accepted": "“{{title}}” için teklifin kabul edildi",
+    "offer_rejected": "“{{title}}” için teklifin reddedildi",
+    "transfer_confirmed": "Karşı taraf teslimatı onayladı: “{{title}}”. Şimdi sıra sende.",
+    "transfer_completed": "Teslimat tamamlandı: “{{title}}”",
+    "transfer_cancelled": "Teslimat iptal edildi: “{{title}}”",
+    "message_new": "Yeni bir mesajın var",
+    "application_new": "“{{title}}” için yeni başvuru",
+    "application_status": "“{{title}}” başvurunun durumu değişti",
+    "email": {
+      "open": "Aç",
+      "reason": "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
+      "stop": "Bu e-postaları durdur"
+    },
+    "push": {
+      "body": "Senin için yeni bir şey var",
+      "title": "Bu cihazdaki bildirimler",
+      "description": "Biri sana teklif verdiğinde veya yazdığında, site kapalıyken bile bildirim al.",
+      "blocked": "Bildirimler tarayıcı ayarlarında engellenmiş.",
+      "iosHint": "iPhone'da önce siteyi ana ekrana ekle."
+    }
   }
 }

@@ -1,4 +1,5 @@
 import type { User } from "@supabase/supabase-js";
+import { deliverNotifications } from "@/services/notifications/notifications-service";
 import { supabase } from "@/settings/supabase";
 import type {
   Conversation,
@@ -296,6 +297,7 @@ export const MessagesService = {
     if (!message) {
       throw new Error("Failed to send message: no data returned");
     }
+    deliverNotifications();
 
     // Get conversation to determine participants
     const { data: conversation, error: convError } = await supabase

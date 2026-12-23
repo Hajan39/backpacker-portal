@@ -5,12 +5,12 @@ export const config = {
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
 /**
- * Transactional email. The request only names a database row; the caller must
+ * Contact form email. Everything members do to each other goes through
+ * notify.ts instead. The request only names a database row; the caller must
  * be signed in and own that row, and every word of the message comes from the
  * database, HTML-escaped. Callers cannot choose recipients, subjects or bodies.
  *
  *   Authorization: Bearer <Supabase access token>
- *   { "type": "job_application", "applicationId": "<uuid>" }
  *   { "type": "contact", "submissionId": "<uuid>" }
  */
 
@@ -127,62 +127,6 @@ function requireUuid(value: unknown): string {
   return value;
 }
 
-async function jobApplicationMail(
-  env: Env,
-  user: AuthUser,
-  applicationId: string
-): Promise<Mail> {
-  const application = await loadRow<{
-    job_id: string;
-    applicant_id: string;
-    cover_letter: string | null;
-  }>(env, "applications", applicationId, "job_id,applicant_id,cover_letter");
-  if (application.applicant_id !== user.id) {
-    throw new RequestError(403, "Not your application");
-  }
-  const job = await loadRow<{
-    id: string;
-    title: string;
-    company: string | null;
-    author_id: string;
-  }>(
-    env,
-    "jobs",
-    requireUuid(application.job_id),
-    "id,title,company,author_id"
-  );
-  const [author, applicant] = await Promise.all([
-    loadRow<{ email: string | null }>(
-      env,
-      "users",
-      requireUuid(job.author_id),
-      "email"
-    ),
-    loadRow<{ name: string | null }>(env, "users", user.id, "name"),
-  ]);
-
-  const position = job.company
-    ? `${line(job.title)} at ${line(job.company)}`
-    : line(job.title);
-  const cover = application.cover_letter
-    ? `<h3>Cover Letter</h3><p>${paragraph(application.cover_letter)}</p>`
-    : "";
-  return {
-    to: author.email || env.adminEmail,
-    subject: subjectLine(`New application for "${job.title}"`),
-    html: `
-      <h2>New Job Application</h2>
-      <p>Someone applied to your job posting on BackpackerPortal.</p>
-      <p><strong>Position:</strong> ${position}</p>
-      <p><strong>Applicant:</strong> ${line(applicant.name || user.email)} &lt;${line(user.email)}&gt;</p>
-      ${cover}
-      <hr />
-      <p>Log in to BackpackerPortal to review and respond to this application.</p>
-      <p style="color:#888;font-size:12px">BackpackerPortal — job ID: ${line(job.id)}</p>
-    `,
-  };
-}
-
 async function contactMail(
   env: Env,
   user: AuthUser,
@@ -220,14 +164,10 @@ async function contactMail(
 
 type Payload = {
   type?: unknown;
-  applicationId?: unknown;
   submissionId?: unknown;
 };
 
 function buildMail(env: Env, user: AuthUser, payload: Payload): Promise<Mail> {
-  if (payload.type === "job_application") {
-    return jobApplicationMail(env, user, requireUuid(payload.applicationId));
-  }
   if (payload.type === "contact") {
     return contactMail(env, user, requireUuid(payload.submissionId));
   }
@@ -257,11 +197,7 @@ export default async function handler(req: Request): Promise<Response> {
     }
 
     cleanupStore();
-    const type =
-      payload.type === "contact" || payload.type === "job_application"
-        ? payload.type
-        : "default";
-    const { allowed, retryAfter } = checkRateLimit(user.id, type);
+    const { allowed, retryAfter } = checkRateLimit(user.id, "contact");
     if (!allowed) {
       return json(
         { error: "Too many requests. Please try again later." },

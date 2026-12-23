@@ -56,8 +56,14 @@ docker exec "$DB" sh -c \
   "pg_restore -l /tmp/schema.dump | grep -vE ' (SCHEMA - public|COMMENT - SCHEMA public|DEFAULT ACL) ' >/tmp/list"
 docker exec "$DB" pg_restore -U postgres -d postgres --no-owner --exit-on-error \
   -L /tmp/list /tmp/schema.dump >&2
+# Buckets and their policies, when the backup has them next to the dump.
+STORAGE=$(dirname "$DUMP")/storage.sql
+if [ -f "$STORAGE" ]; then
+  docker exec -i "$DB" psql -U supabase_storage_admin -d postgres \
+    -v ON_ERROR_STOP=1 -q <"$STORAGE" >&2
+fi
 # Publications are not part of a schema dump.
-for file in "$@" supabase/migrations/20261224000007_realtime_tables.sql; do
+for file in "$@" supabase/migrations/*_realtime_*.sql; do
   echo "Applying $file" >&2
   sql --single-transaction <"$file" >&2
 done

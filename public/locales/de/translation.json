@@ -1255,7 +1255,21 @@
       "books": "Bücher",
       "other": "Sonstiges"
     },
-    "offerUpdated": "Angebot aktualisiert"
+    "offerUpdated": "Angebot aktualisiert",
+    "counter": {
+      "suggest": "Anderen Preis vorschlagen",
+      "description": "Der Käufer kann deinen Preis annehmen oder sein Angebot ändern.",
+      "price": "Dein Preis",
+      "note": "Notiz (optional)",
+      "send": "Senden",
+      "waiting": "Dein Vorschlag: {{price}}. Warten auf den Käufer.",
+      "fromSeller": "Der Verkäufer schlägt {{price}} vor",
+      "accept": "{{price}} annehmen",
+      "acceptHint": "Mit der Annahme beginnt die Übergabe zu diesem Preis.",
+      "withdraw": "Angebot zurückziehen",
+      "withdrawConfirm": "Angebot zurückziehen? Du kannst später ein neues machen.",
+      "failed": "Das hat nicht geklappt. Bitte versuch es noch mal."
+    }
   },
   "location": {
     "backToCountries": "← Zurück zu den Ländern",
@@ -1268,12 +1282,6 @@
     "selectCountryFirst": "Zuerst Land, dann Stadt wählen",
     "selectCountryThenCity": "Wähle zuerst ein Land, dann eine Stadt",
     "selectPlaceholder": "Ort wählen..."
-  },
-  "notifications": {
-    "offers": {
-      "title": "Neues bei deinen Angeboten",
-      "message": "Du hast {{count}} ungelesene(s) Angebot(e)"
-    }
   },
   "marketplace": {
     "jobs": {
@@ -1466,22 +1474,13 @@
     "description": "Verwalte deine Einstellungen",
     "notifications": {
       "email": "E-Mail-Benachrichtigungen",
-      "emailDesc": "Updates per E-Mail erhalten",
-      "marketing": "Marketing-Mitteilungen",
-      "marketingDesc": "Werbe-E-Mails und Neuigkeiten erhalten",
-      "push": "Push-Benachrichtigungen",
-      "pushDesc": "Push-Benachrichtigungen im Browser erhalten",
+      "emailDesc": "Wenn dir jemand ein Angebot macht, schreibt oder auf deine Anzeige antwortet",
       "title": "Benachrichtigungen"
     },
     "privacy": {
-      "friends": "Nur Freunde",
       "private": "Privat",
       "profileVisibility": "Profilsichtbarkeit",
       "public": "Öffentlich",
-      "showEmail": "E-Mail-Adresse anzeigen",
-      "showEmailDesc": "Andere dürfen deine E-Mail-Adresse sehen",
-      "showLocation": "Standort anzeigen",
-      "showLocationDesc": "Andere dürfen deinen Standort sehen",
       "title": "Datenschutz"
     },
     "saveError": "Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut.",
@@ -1783,5 +1782,32 @@
   },
   "reactions": {
     "loginToReact": "Zum Reagieren anmelden"
+  },
+  "activity": {
+    "offer_new": "Neues Angebot für „{{title}}“: {{price}}",
+    "offer_changed": "Das Angebot für „{{title}}“ wurde auf {{price}} geändert",
+    "offer_withdrawn": "Das Angebot für „{{title}}“ wurde zurückgezogen",
+    "offer_counter": "Preisvorschlag vom Verkäufer für „{{title}}“: {{price}}",
+    "counter_accepted": "Dein Preis für „{{title}}“ wurde angenommen: {{price}}",
+    "offer_accepted": "Dein Angebot für „{{title}}“ wurde angenommen",
+    "offer_rejected": "Dein Angebot für „{{title}}“ wurde abgelehnt",
+    "transfer_confirmed": "Die andere Seite hat die Übergabe von „{{title}}“ bestätigt. Jetzt bist du dran.",
+    "transfer_completed": "Die Übergabe von „{{title}}“ ist abgeschlossen",
+    "transfer_cancelled": "Die Übergabe von „{{title}}“ wurde abgebrochen",
+    "message_new": "Du hast eine neue Nachricht",
+    "application_new": "Neue Bewerbung für „{{title}}“",
+    "application_status": "Deine Bewerbung für „{{title}}“ hat einen neuen Status",
+    "email": {
+      "open": "Öffnen",
+      "reason": "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
+      "stop": "Diese E-Mails abbestellen"
+    },
+    "push": {
+      "body": "Es gibt etwas Neues für dich",
+      "title": "Benachrichtigungen auf diesem Gerät",
+      "description": "Lass dich benachrichtigen, wenn dir jemand ein Angebot macht oder schreibt, auch wenn die Seite geschlossen ist.",
+      "blocked": "Benachrichtigungen sind in deinen Browser-Einstellungen blockiert.",
+      "iosHint": "Auf dem iPhone füge die Seite zuerst zum Home-Bildschirm hinzu."
+    }
   }
 }
