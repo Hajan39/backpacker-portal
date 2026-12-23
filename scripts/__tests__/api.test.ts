@@ -11,7 +11,10 @@ const OTHER = "44444444-4444-4444-8444-444444444444";
 const reply = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status });
 
-let calls: { url: string; init?: RequestInit }[] = [];
+type Call = { url: string; init?: RequestInit };
+let calls: Call[] = [];
+const isMail = (call: Call) =>
+  new URL(call.url).hostname === "api.resend.com";
 
 function stubFetch(handler: (url: string, init?: RequestInit) => Response) {
   vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
@@ -73,19 +76,19 @@ describe("send-email", () => {
     calls.length = 0;
     emailBackend();
     expect((await sendEmail(post(contact))).status).toBe(403);
-    expect(calls.some((c) => c.url.includes("resend.com"))).toBe(false);
+    expect(calls.some(isMail)).toBe(false);
   });
 
   it("sends nothing for a message that does not exist", async () => {
     stubFetch(() => reply([]));
     expect((await sendEmail(post(contact))).status).toBe(404);
-    expect(calls.some((c) => c.url.includes("resend.com"))).toBe(false);
+    expect(calls.some(isMail)).toBe(false);
   });
 
   it("rejects an invalid session", async () => {
     stubFetch(() => reply({}, 401));
     expect((await sendEmail(post(contact, "bad"))).status).toBe(401);
-    expect(calls.some((c) => c.url.includes("resend.com"))).toBe(false);
+    expect(calls.some(isMail)).toBe(false);
   });
 
   it("builds an escaped email from database rows", async () => {
@@ -105,7 +108,7 @@ describe("send-email", () => {
     expect((await sendEmail(post(contact, "token"))).status).toBe(403);
     const bad = { type: "contact", submissionId: "1&select=*" };
     expect((await sendEmail(post(bad, "token"))).status).toBe(400);
-    expect(calls.some((c) => c.url.includes("resend.com"))).toBe(false);
+    expect(calls.some(isMail)).toBe(false);
   });
 });
 
@@ -194,7 +197,7 @@ describe("send-job-alerts", () => {
       unrecorded: 0,
       nothingNew: 0,
     });
-    const mail = calls.find((c) => c.url.includes("resend.com"));
+    const mail = calls.find(isMail);
     const [body] = JSON.parse(String(mail?.init?.body));
     expect(body.subject).toBe("2 new jobs this week");
     expect(body.headers["List-Unsubscribe-Post"]).toBe(
@@ -224,7 +227,7 @@ describe("send-job-alerts", () => {
     });
     const res = await sendAlerts(request());
     expect(await res.json()).toMatchObject({ sent: 1, nothingNew: 1 });
-    const mails = calls.filter((c) => c.url.includes("resend.com"));
+    const mails = calls.filter(isMail);
     expect(mails).toHaveLength(1);
     const [body] = JSON.parse(String(mails[0].init?.body));
     expect(body.subject).toBe("1 new job this week: barista · Australia");
