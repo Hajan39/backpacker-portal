@@ -1,104 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { type Browser, expect, type Page, test } from "@playwright/test";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-
-const URL = process.env.VITE_SUPABASE_URL ?? "";
-const KEY = process.env.VITE_SUPABASE_ANON_KEY ?? "";
-
-type Member = {
-  id: string;
-  email: string;
-  password: string;
-  /** Same rights as the member has in the app: anon key + their session. */
-  db: SupabaseClient;
-};
-
-/** Every error the page itself reports; a flow that "works" must be clean. */
-const pageErrors = new WeakMap<Page, string[]>();
-
-async function newMember(name: string): Promise<Member> {
-  const email = `member-${randomUUID()}@example.test`;
-  const password = randomUUID();
-  const db = createClient(URL, KEY, { auth: { persistSession: false } });
-  const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: { data: { full_name: name } },
-  });
-  if (error || !data.user) {
-    throw error ?? new Error("sign-up returned no user");
-  }
-  return { id: data.user.id, email, password, db };
-}
-
-async function openPage(browser: Browser): Promise<Page> {
-  const page = await (await browser.newContext()).newPage();
-  const errors: string[] = [];
-  pageErrors.set(page, errors);
-  page.on("pageerror", (error) => errors.push(error.message));
-  page.on("response", (response) => {
-    // 406 is PostgREST's "no such row" for .single(), which the app handles.
-    if (
-      response.url().startsWith(URL) &&
-      response.status() >= 400 &&
-      response.status() !== 406
-    ) {
-      const { pathname, search } = new globalThis.URL(response.url());
-      errors.push(
-        `${response.status()} ${response.request().method()} ${pathname}${search}`
-      );
-    }
-  });
-  // Nothing leaves the machine: no maps, fonts or analytics from outside.
-  await page.route(
-    (url) => url.hostname !== "127.0.0.1",
-    (route) => route.abort()
-  );
-  await page.addLocatorHandler(
-    page.getByRole("button", { name: "Essential Only" }),
-    (button) => button.click()
-  );
-  return page;
-}
-
-async function signIn(browser: Browser, member: Member): Promise<Page> {
-  const page = await openPage(browser);
-  await page.goto("/");
-  await page.locator('header [data-auth="login"]').click();
-  await page.getByLabel(/email/i).first().fill(member.email);
-  await page.locator('input[type="password"]').fill(member.password);
-  await page.getByTestId("login-submit").click();
-  await expect(page.locator('header [data-auth="login"]')).toHaveCount(0);
-  // The profile row is created on the first sign-in.
-  await expect
-    .poll(async () => (await member.db.rpc("get_my_profile")).data?.length ?? 0)
-    .toBeGreaterThan(0);
-  return page;
-}
-
-function expectClean(...pages: Page[]) {
-  for (const page of pages) {
-    expect(pageErrors.get(page)).toEqual([]);
-  }
-}
-
-/** The server refuses to sign out an account that no longer exists. */
-function expectOnlyGoneAccount(page: Page) {
-  expect(pageErrors.get(page)).toEqual([
-    "403 POST /auth/v1/logout?scope=local",
-  ]);
-}
-
-async function must<T>(
-  query: PromiseLike<{ data: T; error: { message: string } | null }>
-): Promise<NonNullable<T>> {
-  const { data, error } = await query;
-  if (error || !data) {
-    throw new Error(error?.message ?? "no data");
-  }
-  return data as NonNullable<T>;
-}
+import { expect, type Page, test } from "@playwright/test";
+import {
+  type Member,
+  newMember,
+  openPage,
+  signIn,
+  expectClean,
+  expectOnlyGoneAccount,
+  must,
+} from "./signed-in-helpers";
 
 test("registers from the site and signs in", async ({ browser }) => {
   const page = await openPage(browser);

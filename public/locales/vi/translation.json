@@ -1440,7 +1440,8 @@
     "guides": "Cẩm nang",
     "saved": "Đã lưu",
     "more": "Thêm",
-    "guestNote": "Không cần tài khoản để tìm hay lưu việc làm."
+    "guestNote": "Không cần tài khoản để tìm hay lưu việc làm.",
+    "road": "Trên đường"
   },
   "offline": {
     "draftMessages": "Soạn nháp tin nhắn (lưu trên máy)",
@@ -1932,7 +1933,12 @@
     },
     "plan_shared": "Bạn đã được thêm vào kế hoạch du lịch {{title}}",
     "job_expiring": "Tin {{title}} sắp hết hạn. Hãy gia hạn nếu vẫn còn tuyển.",
-    "job_closed": "Tin {{title}} mà bạn ứng tuyển đã bị gỡ"
+    "job_closed": "Tin {{title}} mà bạn ứng tuyển đã bị gỡ",
+    "listing_match": "Mới trên chợ: {{title}} giá {{price}}",
+    "ride_request": "Có người muốn tham gia chuyến {{title}} của bạn",
+    "ride_accepted": "Bạn đã có chỗ trong chuyến {{title}}",
+    "ride_declined": "Yêu cầu tham gia chuyến {{title}} của bạn bị từ chối",
+    "ride_cancelled": "Chuyến {{title}} đã bị hủy"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

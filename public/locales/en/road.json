@@ -1,0 +1,32 @@
+{
+  "title": "On the road",
+  "subtitle": "Everything that helps before and during a trip.",
+  "nearby": {
+    "title": "Who is nearby",
+    "text": "See who will be in the same town at the same time."
+  },
+  "rides": {
+    "title": "Shared rides",
+    "text": "Offer a free seat or find one."
+  },
+  "employers": {
+    "title": "Employers reviewed",
+    "text": "What others say about farms, hostels and bars."
+  },
+  "budget": {
+    "title": "Budget calculator",
+    "text": "What you earn and spend in three months."
+  },
+  "checklist": {
+    "title": "Before you go",
+    "text": "A checklist for your country and date."
+  },
+  "carsale": {
+    "title": "Selling a car",
+    "text": "Steps for the transfer and a contract to print."
+  },
+  "watches": {
+    "title": "Marketplace alerts",
+    "text": "We tell you when what you want turns up."
+  }
+}

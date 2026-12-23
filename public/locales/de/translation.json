@@ -1440,7 +1440,8 @@
     "guides": "Ratgeber",
     "saved": "Gespeichert",
     "more": "Mehr",
-    "guestNote": "Zum Suchen und Speichern von Jobs brauchst du kein Konto."
+    "guestNote": "Zum Suchen und Speichern von Jobs brauchst du kein Konto.",
+    "road": "Unterwegs"
   },
   "offline": {
     "draftMessages": "Nachrichten entwerfen (lokal gespeichert)",
@@ -1944,7 +1945,12 @@
     },
     "plan_shared": "Du wurdest zum Reiseplan {{title}} hinzugefügt",
     "job_expiring": "Deine Anzeige „{{title}}“ läuft bald ab. Verlängere sie, wenn sie noch aktuell ist.",
-    "job_closed": "Die Anzeige {{title}}, auf die du dich beworben hast, wurde entfernt"
+    "job_closed": "Die Anzeige {{title}}, auf die du dich beworben hast, wurde entfernt",
+    "listing_match": "Neu im Marktplatz: {{title}} für {{price}}",
+    "ride_request": "Jemand möchte bei deiner Fahrt {{title}} mitfahren",
+    "ride_accepted": "Du hast einen Platz in der Fahrt {{title}}",
+    "ride_declined": "Deine Anfrage für die Fahrt {{title}} wurde abgelehnt",
+    "ride_cancelled": "Die Fahrt {{title}} wurde abgesagt"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

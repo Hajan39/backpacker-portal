@@ -1,0 +1,32 @@
+{
+  "title": "Yolda",
+  "subtitle": "Yolculuk öncesinde ve sırasında işinize yarayan her şey.",
+  "nearby": {
+    "title": "Yakında kim var",
+    "text": "Aynı zamanda aynı şehirde kimlerin olacağını görün."
+  },
+  "rides": {
+    "title": "Ortak yolculuk",
+    "text": "Boş koltuk sunun ya da bulun."
+  },
+  "employers": {
+    "title": "İşveren yorumları",
+    "text": "Çiftlikler, hosteller ve barlar hakkında söylenenler."
+  },
+  "budget": {
+    "title": "Bütçe hesaplayıcı",
+    "text": "Üç ayda ne kazanır, ne harcarsınız."
+  },
+  "checklist": {
+    "title": "Yola çıkmadan önce",
+    "text": "Ülkenize ve tarihinize göre kontrol listesi."
+  },
+  "carsale": {
+    "title": "Araba satışı",
+    "text": "Devir adımları ve yazdırılacak sözleşme."
+  },
+  "watches": {
+    "title": "Pazar bildirimleri",
+    "text": "Aradığınız şey çıkınca haber veririz."
+  }
+}

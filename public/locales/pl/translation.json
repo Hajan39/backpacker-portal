@@ -1444,7 +1444,8 @@
     "guides": "Poradniki",
     "saved": "Zapisane",
     "more": "Więcej",
-    "guestNote": "Szukanie i zapisywanie ofert bez konta."
+    "guestNote": "Szukanie i zapisywanie ofert bez konta.",
+    "road": "W drodze"
   },
   "offline": {
     "draftMessages": "Pisać szkice wiadomości (zapisywane lokalnie)",
@@ -1936,7 +1937,12 @@
     },
     "plan_shared": "Masz dostęp do planu podróży: {{title}}",
     "job_expiring": "Ogłoszenie {{title}} wkrótce wygaśnie. Przedłuż je, jeśli jest aktualne.",
-    "job_closed": "Ogłoszenie {{title}}, na które odpowiedziano, zostało usunięte"
+    "job_closed": "Ogłoszenie {{title}}, na które odpowiedziano, zostało usunięte",
+    "listing_match": "Nowość na giełdzie: {{title}} za {{price}}",
+    "ride_request": "Ktoś chce dołączyć do Twojego przejazdu {{title}}",
+    "ride_accepted": "Masz miejsce w przejeździe {{title}}",
+    "ride_declined": "Twoja prośba o przejazd {{title}} została odrzucona",
+    "ride_cancelled": "Przejazd {{title}} został odwołany"
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

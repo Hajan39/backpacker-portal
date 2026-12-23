@@ -1,0 +1,32 @@
+{
+  "title": "Trên đường",
+  "subtitle": "Mọi thứ hữu ích trước và trong chuyến đi.",
+  "nearby": {
+    "title": "Ai ở gần",
+    "text": "Xem ai sẽ ở cùng thành phố vào cùng thời gian."
+  },
+  "rides": {
+    "title": "Đi chung xe",
+    "text": "Chia sẻ chỗ trống hoặc tìm một chỗ."
+  },
+  "employers": {
+    "title": "Đánh giá nhà tuyển dụng",
+    "text": "Người khác nói gì về nông trại, hostel và quán bar."
+  },
+  "budget": {
+    "title": "Tính ngân sách",
+    "text": "Thu nhập và chi tiêu trong ba tháng."
+  },
+  "checklist": {
+    "title": "Trước khi đi",
+    "text": "Danh sách việc cần làm theo quốc gia và ngày."
+  },
+  "carsale": {
+    "title": "Bán xe",
+    "text": "Các bước sang tên và hợp đồng để in."
+  },
+  "watches": {
+    "title": "Thông báo chợ",
+    "text": "Chúng tôi báo khi có thứ bạn tìm."
+  }
+}

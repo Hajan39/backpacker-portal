@@ -1440,7 +1440,8 @@
     "guides": "ガイド",
     "saved": "保存済み",
     "more": "その他",
-    "guestNote": "求人の検索や保存にアカウントは不要です。"
+    "guestNote": "求人の検索や保存にアカウントは不要です。",
+    "road": "旅の途中で"
   },
   "offline": {
     "draftMessages": "メッセージの下書き（端末に保存）",
@@ -1932,7 +1933,12 @@
     },
     "plan_shared": "旅行プラン「{{title}}」に追加されました",
     "job_expiring": "求人「{{title}}」はまもなく期限切れになります。募集中の場合は延長してください。",
-    "job_closed": "応募した求人「{{title}}」は削除されました"
+    "job_closed": "応募した求人「{{title}}」は削除されました",
+    "listing_match": "マーケットの新着：{{title}}（{{price}}）",
+    "ride_request": "相乗り「{{title}}」への参加希望があります",
+    "ride_accepted": "相乗り「{{title}}」の席が確保されました",
+    "ride_declined": "相乗り「{{title}}」への参加希望は見送られました",
+    "ride_cancelled": "相乗り「{{title}}」は中止になりました"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

@@ -50,6 +50,7 @@ import { Route as TravelLogsLogIdEditRouteImport } from './routes/travel-logs/$l
 const IndexLazyRouteImport = createFileRoute('/')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
+const RoadLazyRouteImport = createFileRoute('/road')()
 const InfoAboutLazyRouteImport = createFileRoute('/info/about')()
 const InfoContactLazyRouteImport = createFileRoute('/info/contact')()
 const InfoHelpLazyRouteImport = createFileRoute('/info/help')()
@@ -101,6 +102,11 @@ const MarketplaceRoute = MarketplaceRouteImport.update({
   path: '/marketplace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoadLazyRoute = RoadLazyRouteImport.update({
+  id: '/road',
+  path: '/road',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/road.lazy').then((d) => d.Route))
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
@@ -362,6 +368,7 @@ export interface FileRoutesByFullPath {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
+  '/road': typeof RoadLazyRoute
   '/admin/imports': typeof AdminImportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -414,6 +421,7 @@ export interface FileRoutesByTo {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
+  '/road': typeof RoadLazyRoute
   '/admin/imports': typeof AdminImportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -464,6 +472,7 @@ export interface FileRoutesById {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
+  '/road': typeof RoadLazyRoute
   '/admin/imports': typeof AdminImportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -519,6 +528,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
+    | '/road'
     | '/admin/imports'
     | '/auth/callback'
     | '/auth/reset-password'
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
+    | '/road'
     | '/admin/imports'
     | '/auth/callback'
     | '/auth/reset-password'
@@ -620,6 +631,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
+    | '/road'
     | '/admin/imports'
     | '/auth/callback'
     | '/auth/reset-password'
@@ -674,6 +686,7 @@ export interface RootRouteChildren {
   SavedRoute: typeof SavedRoute
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
+  RoadLazyRoute: typeof RoadLazyRoute
   AdminImportsRoute: typeof AdminImportsRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
@@ -749,6 +762,13 @@ declare module '@tanstack/react-router' {
       path: '/marketplace'
       fullPath: '/marketplace'
       preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/road': {
+      id: '/road'
+      path: '/road'
+      fullPath: '/road'
+      preLoaderRoute: typeof RoadLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/saved': {
@@ -1151,6 +1171,7 @@ const rootRouteChildren: RootRouteChildren = {
   SavedRoute: SavedRoute,
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
+  RoadLazyRoute: RoadLazyRoute,
   AdminImportsRoute: AdminImportsRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,

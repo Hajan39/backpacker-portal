@@ -1,0 +1,32 @@
+{
+  "title": "Na estrada",
+  "subtitle": "Tudo o que ajuda antes e durante a viagem.",
+  "nearby": {
+    "title": "Quem está por perto",
+    "text": "Veja quem estará na mesma cidade ao mesmo tempo."
+  },
+  "rides": {
+    "title": "Boleias partilhadas",
+    "text": "Ofereça um lugar livre ou encontre um."
+  },
+  "employers": {
+    "title": "Avaliações de empregadores",
+    "text": "O que outros dizem de quintas, hostels e bares."
+  },
+  "budget": {
+    "title": "Calculadora de orçamento",
+    "text": "Quanto se ganha e gasta em três meses."
+  },
+  "checklist": {
+    "title": "Antes de partir",
+    "text": "Uma lista para o seu país e a sua data."
+  },
+  "carsale": {
+    "title": "Vender um carro",
+    "text": "Passos da transferência e um contrato para imprimir."
+  },
+  "watches": {
+    "title": "Alertas do mercado",
+    "text": "Avisamos quando aparecer o que procura."
+  }
+}

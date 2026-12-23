@@ -1440,7 +1440,8 @@
     "guides": "指南",
     "saved": "收藏",
     "more": "更多",
-    "guestNote": "搜索和收藏工作无需账号。"
+    "guestNote": "搜索和收藏工作无需账号。",
+    "road": "在路上"
   },
   "offline": {
     "draftMessages": "起草消息（保存在本地）",
@@ -1932,7 +1933,12 @@
     },
     "plan_shared": "你已被加入旅行计划“{{title}}”",
     "job_expiring": "你的招聘信息“{{title}}”即将过期。如仍在招聘，请延长。",
-    "job_closed": "你应聘的招聘信息“{{title}}”已被删除"
+    "job_closed": "你应聘的招聘信息“{{title}}”已被删除",
+    "listing_match": "市场新品：{{title}}，{{price}}",
+    "ride_request": "有人想加入你的行程“{{title}}”",
+    "ride_accepted": "你已获得行程“{{title}}”的座位",
+    "ride_declined": "你加入行程“{{title}}”的请求被拒绝",
+    "ride_cancelled": "行程“{{title}}”已取消"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

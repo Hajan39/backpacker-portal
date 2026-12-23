@@ -1440,7 +1440,8 @@
     "guides": "Rehberler",
     "saved": "Kayıtlı",
     "more": "Daha fazla",
-    "guestNote": "İş aramak ve kaydetmek için hesap gerekmez."
+    "guestNote": "İş aramak ve kaydetmek için hesap gerekmez.",
+    "road": "Yolda"
   },
   "offline": {
     "draftMessages": "Taslak mesajlar (cihazda kayıtlı)",
@@ -1932,7 +1933,12 @@
     },
     "plan_shared": "Seyahat planına eklendin: {{title}}",
     "job_expiring": "{{title}} ilanının süresi yakında doluyor. Hâlâ geçerliyse uzat.",
-    "job_closed": "Başvurduğunuz {{title}} ilanı kaldırıldı"
+    "job_closed": "Başvurduğunuz {{title}} ilanı kaldırıldı",
+    "listing_match": "Pazarda yeni: {{title}}, {{price}}",
+    "ride_request": "Biri {{title}} yolculuğunuza katılmak istiyor",
+    "ride_accepted": "{{title}} yolculuğunda yeriniz var",
+    "ride_declined": "{{title}} yolculuğu için isteğiniz reddedildi",
+    "ride_cancelled": "{{title}} yolculuğu iptal edildi"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

@@ -9,6 +9,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { enabledFeatures } from "@/settings/features";
 import { canAccessCommunity } from "@/utils/auth-utils";
 
 const LINK_CLASS = "rounded-full px-3 py-2 text-sm transition-colors lg:px-4";
@@ -34,6 +35,9 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
       label: t("navigation.listings", "Marketplace"),
     },
     { to: "/travel", label: t("navigation.travelPlans", "Travel plans") },
+    ...(enabledFeatures().length > 0
+      ? [{ to: "/road", label: t("navigation.road", "On the road") }]
+      : []),
     ...(canAccessCommunity(currentUser)
       ? [{ to: "/community", label: t("navigation.community", "Community") }]
       : []),

@@ -1470,7 +1470,8 @@
     "guides": "Guides",
     "saved": "Saved",
     "more": "More",
-    "guestNote": "No account needed to search or save jobs."
+    "guestNote": "No account needed to search or save jobs.",
+    "road": "On the road"
   },
   "offline": {
     "draftMessages": "Draft messages (saved locally)",
@@ -2234,7 +2235,12 @@
     },
     "plan_shared": "You were added to the travel plan {{title}}",
     "job_expiring": "Your ad {{title}} expires soon. Extend it if it is still open.",
-    "job_closed": "The ad {{title}} you applied for was removed"
+    "job_closed": "The ad {{title}} you applied for was removed",
+    "listing_match": "New in the marketplace: {{title}} for {{price}}",
+    "ride_request": "Somebody wants to join your ride {{title}}",
+    "ride_accepted": "You have a seat in the ride {{title}}",
+    "ride_declined": "Your request for the ride {{title}} was declined",
+    "ride_cancelled": "The ride {{title}} was cancelled"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",

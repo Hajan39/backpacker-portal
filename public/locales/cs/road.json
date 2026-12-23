@@ -1,0 +1,32 @@
+{
+  "title": "Na cestách",
+  "subtitle": "Vše, co pomůže před cestou i během ní.",
+  "nearby": {
+    "title": "Kdo je poblízku",
+    "text": "Podívejte se, kdo bude ve stejném městě ve stejnou dobu."
+  },
+  "rides": {
+    "title": "Spolujízda",
+    "text": "Nabídněte volné místo, nebo si nějaké najděte."
+  },
+  "employers": {
+    "title": "Zkušenosti se zaměstnavateli",
+    "text": "Co ostatní říkají o farmách, hostelech a barech."
+  },
+  "budget": {
+    "title": "Kalkulačka rozpočtu",
+    "text": "Kolik vyděláte a utratíte za tři měsíce."
+  },
+  "checklist": {
+    "title": "Před odjezdem",
+    "text": "Kontrolní seznam podle země a data."
+  },
+  "carsale": {
+    "title": "Prodej auta",
+    "text": "Kroky k přepisu a smlouva k vytištění."
+  },
+  "watches": {
+    "title": "Hlídání bazaru",
+    "text": "Dáme vědět, až se objeví, co hledáte."
+  }
+}

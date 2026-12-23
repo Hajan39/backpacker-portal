@@ -14,7 +14,7 @@ if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(backend)) {
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  testMatch: "signed-in.spec.ts",
+  testMatch: "signed-in*.spec.ts",
   timeout: 45_000,
   expect: { timeout: 10_000 },
   forbidOnly: Boolean(process.env.CI),

@@ -1442,7 +1442,8 @@
     "guides": "Guides",
     "saved": "Enregistrés",
     "more": "Plus",
-    "guestNote": "Pas besoin de compte pour chercher ou enregistrer des offres."
+    "guestNote": "Pas besoin de compte pour chercher ou enregistrer des offres.",
+    "road": "En route"
   },
   "offline": {
     "draftMessages": "Rédiger des brouillons (enregistrés sur l'appareil)",
@@ -1934,7 +1935,12 @@
     },
     "plan_shared": "Tu as accès au projet de voyage {{title}}",
     "job_expiring": "Ton annonce {{title}} expire bientôt. Prolonge-la si elle est toujours d'actualité.",
-    "job_closed": "L'annonce {{title}} à laquelle vous avez postulé a été retirée"
+    "job_closed": "L'annonce {{title}} à laquelle vous avez postulé a été retirée",
+    "listing_match": "Nouveau sur la place de marché : {{title}} à {{price}}",
+    "ride_request": "Quelqu'un veut se joindre à votre trajet {{title}}",
+    "ride_accepted": "Vous avez une place dans le trajet {{title}}",
+    "ride_declined": "Votre demande pour le trajet {{title}} a été refusée",
+    "ride_cancelled": "Le trajet {{title}} a été annulé"
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",

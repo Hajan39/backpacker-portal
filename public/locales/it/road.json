@@ -1,0 +1,32 @@
+{
+  "title": "In viaggio",
+  "subtitle": "Tutto ciò che serve prima e durante il viaggio.",
+  "nearby": {
+    "title": "Chi è nelle vicinanze",
+    "text": "Scopri chi sarà nella stessa città nello stesso periodo."
+  },
+  "rides": {
+    "title": "Passaggi condivisi",
+    "text": "Offri un posto libero o trovane uno."
+  },
+  "employers": {
+    "title": "Recensioni dei datori di lavoro",
+    "text": "Cosa dicono gli altri di fattorie, ostelli e bar."
+  },
+  "budget": {
+    "title": "Calcolatore del budget",
+    "text": "Quanto guadagni e spendi in tre mesi."
+  },
+  "checklist": {
+    "title": "Prima di partire",
+    "text": "Una lista per il tuo Paese e la tua data."
+  },
+  "carsale": {
+    "title": "Vendere un'auto",
+    "text": "I passaggi per il trasferimento e un contratto da stampare."
+  },
+  "watches": {
+    "title": "Avvisi dal mercatino",
+    "text": "Ti avvisiamo quando compare ciò che cerchi."
+  }
+}

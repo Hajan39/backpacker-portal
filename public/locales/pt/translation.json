@@ -1442,7 +1442,8 @@
     "guides": "Guias",
     "saved": "Salvos",
     "more": "Mais",
-    "guestNote": "Não precisa de conta para buscar ou salvar vagas."
+    "guestNote": "Não precisa de conta para buscar ou salvar vagas.",
+    "road": "Na estrada"
   },
   "offline": {
     "draftMessages": "Escrever rascunhos de mensagens (salvos no dispositivo)",
@@ -1934,7 +1935,12 @@
     },
     "plan_shared": "Você tem acesso ao plano de viagem {{title}}",
     "job_expiring": "O anúncio {{title}} expira em breve. Prolonga-o se ainda estiver válido.",
-    "job_closed": "O anúncio {{title}} a que você se candidatou foi removido"
+    "job_closed": "O anúncio {{title}} a que você se candidatou foi removido",
+    "listing_match": "Novo no mercado: {{title}} por {{price}}",
+    "ride_request": "Alguém quer juntar-se à sua viagem {{title}}",
+    "ride_accepted": "Tem um lugar na viagem {{title}}",
+    "ride_declined": "O seu pedido para a viagem {{title}} foi recusado",
+    "ride_cancelled": "A viagem {{title}} foi cancelada"
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",

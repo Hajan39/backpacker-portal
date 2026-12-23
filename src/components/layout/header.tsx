@@ -7,6 +7,7 @@ import { Button } from "@ui/button";
 import {
   BookOpen,
   Briefcase,
+  Compass,
   Globe,
   Heart,
   Info,
@@ -28,6 +29,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Sheet } from "@/components/common/sheet";
 import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
+import { enabledFeatures } from "@/settings/features";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
 import { OPEN_COMMAND_PALETTE_EVENT } from "../common/command-palette";
@@ -632,6 +634,12 @@ const Header: React.FC = () => {
             <MapIcon aria-hidden="true" className="h-5 w-5 text-slate-500" />
             {t("navigation.travelPlans", "Travel plans")}
           </Link>
+          {enabledFeatures().length > 0 && (
+            <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/road">
+              <Compass aria-hidden="true" className="h-5 w-5 text-slate-500" />
+              {t("navigation.road", "On the road")}
+            </Link>
+          )}
           {isAuthenticated && (
             <>
               <Link

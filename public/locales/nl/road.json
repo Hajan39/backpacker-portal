@@ -1,0 +1,32 @@
+{
+  "title": "Onderweg",
+  "subtitle": "Alles wat helpt voor en tijdens een reis.",
+  "nearby": {
+    "title": "Wie is in de buurt",
+    "text": "Zie wie tegelijk in dezelfde stad is."
+  },
+  "rides": {
+    "title": "Samen rijden",
+    "text": "Bied een vrije plek aan of vind er een."
+  },
+  "employers": {
+    "title": "Ervaringen met werkgevers",
+    "text": "Wat anderen zeggen over boerderijen, hostels en bars."
+  },
+  "budget": {
+    "title": "Budgetcalculator",
+    "text": "Wat je in drie maanden verdient en uitgeeft."
+  },
+  "checklist": {
+    "title": "Voor vertrek",
+    "text": "Een checklist voor jouw land en datum."
+  },
+  "carsale": {
+    "title": "Auto verkopen",
+    "text": "Stappen voor de overschrijving en een contract om te printen."
+  },
+  "watches": {
+    "title": "Marktplaatsmeldingen",
+    "text": "We laten het weten als er is wat je zoekt."
+  }
+}

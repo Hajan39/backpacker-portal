@@ -1,0 +1,32 @@
+{
+  "title": "En ruta",
+  "subtitle": "Todo lo que ayuda antes y durante el viaje.",
+  "nearby": {
+    "title": "Quién está cerca",
+    "text": "Mira quién estará en la misma ciudad al mismo tiempo."
+  },
+  "rides": {
+    "title": "Viajes compartidos",
+    "text": "Ofrece un asiento libre o encuentra uno."
+  },
+  "employers": {
+    "title": "Opiniones de empleadores",
+    "text": "Lo que otros dicen de granjas, hostales y bares."
+  },
+  "budget": {
+    "title": "Calculadora de presupuesto",
+    "text": "Lo que ganas y gastas en tres meses."
+  },
+  "checklist": {
+    "title": "Antes de salir",
+    "text": "Una lista para tu país y tu fecha."
+  },
+  "carsale": {
+    "title": "Vender un coche",
+    "text": "Pasos para la transferencia y un contrato para imprimir."
+  },
+  "watches": {
+    "title": "Alertas del mercado",
+    "text": "Te avisamos cuando aparezca lo que buscas."
+  }
+}

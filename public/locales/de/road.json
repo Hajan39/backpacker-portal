@@ -1,0 +1,32 @@
+{
+  "title": "Unterwegs",
+  "subtitle": "Alles, was vor und während der Reise hilft.",
+  "nearby": {
+    "title": "Wer ist in der Nähe",
+    "text": "Sieh, wer zur gleichen Zeit in derselben Stadt ist."
+  },
+  "rides": {
+    "title": "Mitfahrten",
+    "text": "Biete einen freien Platz an oder finde einen."
+  },
+  "employers": {
+    "title": "Arbeitgeber im Test",
+    "text": "Was andere über Farmen, Hostels und Bars sagen."
+  },
+  "budget": {
+    "title": "Budgetrechner",
+    "text": "Was du in drei Monaten verdienst und ausgibst."
+  },
+  "checklist": {
+    "title": "Vor der Abreise",
+    "text": "Eine Checkliste für dein Land und Datum."
+  },
+  "carsale": {
+    "title": "Auto verkaufen",
+    "text": "Schritte zur Ummeldung und ein Vertrag zum Drucken."
+  },
+  "watches": {
+    "title": "Marktplatz-Alarm",
+    "text": "Wir melden uns, wenn auftaucht, was du suchst."
+  }
+}

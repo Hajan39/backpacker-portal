@@ -1473,7 +1473,8 @@
     "guides": "Průvodce",
     "saved": "Uložené",
     "more": "Více",
-    "guestNote": "Hledat a ukládat nabídky můžete i bez účtu."
+    "guestNote": "Hledat a ukládat nabídky můžete i bez účtu.",
+    "road": "Na cestách"
   },
   "offline": {
     "draftMessages": "Rozpracované zprávy",
@@ -2237,7 +2238,12 @@
     },
     "plan_shared": "Máte přístup k cestovnímu plánu {{title}}",
     "job_expiring": "Inzerát {{title}} brzy vyprší. Platí-li dál, prodlužte ho.",
-    "job_closed": "Inzerát {{title}}, na který jste reagovali, byl odstraněn"
+    "job_closed": "Inzerát {{title}}, na který jste reagovali, byl odstraněn",
+    "listing_match": "Nově v bazaru: {{title}} za {{price}}",
+    "ride_request": "Někdo se chce přidat k vaší jízdě {{title}}",
+    "ride_accepted": "Máte místo v jízdě {{title}}",
+    "ride_declined": "Vaše žádost o jízdu {{title}} byla odmítnuta",
+    "ride_cancelled": "Jízda {{title}} byla zrušena"
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

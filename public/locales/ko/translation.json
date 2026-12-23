@@ -1440,7 +1440,8 @@
     "guides": "가이드",
     "saved": "저장",
     "more": "더보기",
-    "guestNote": "계정 없이도 일자리를 검색하고 저장할 수 있어요."
+    "guestNote": "계정 없이도 일자리를 검색하고 저장할 수 있어요.",
+    "road": "여행 중"
   },
   "offline": {
     "draftMessages": "메시지 임시 저장(기기에 저장)",
@@ -1932,7 +1933,12 @@
     },
     "plan_shared": "여행 계획 '{{title}}'에 추가되었어요",
     "job_expiring": "공고 '{{title}}'이(가) 곧 만료됩니다. 아직 모집 중이면 연장하세요.",
-    "job_closed": "지원하신 구인 공고 {{title}}이(가) 삭제되었습니다"
+    "job_closed": "지원하신 구인 공고 {{title}}이(가) 삭제되었습니다",
+    "listing_match": "장터 새 물건: {{title}}, {{price}}",
+    "ride_request": "카풀 {{title}}에 참여 요청이 있습니다",
+    "ride_accepted": "카풀 {{title}}에 자리가 확정되었습니다",
+    "ride_declined": "카풀 {{title}} 참여 요청이 거절되었습니다",
+    "ride_cancelled": "카풀 {{title}}이(가) 취소되었습니다"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

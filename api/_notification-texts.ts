@@ -20,6 +20,11 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Máte přístup k cestovnímu plánu {{title}}",
     job_expiring: "Inzerát {{title}} brzy vyprší. Platí-li dál, prodlužte ho.",
     job_closed: "Inzerát {{title}}, na který jste reagovali, byl odstraněn",
+    listing_match: "Nově v bazaru: {{title}} za {{price}}",
+    ride_request: "Někdo se chce přidat k vaší jízdě {{title}}",
+    ride_accepted: "Máte místo v jízdě {{title}}",
+    ride_declined: "Vaše žádost o jízdu {{title}} byla odmítnuta",
+    ride_cancelled: "Jízda {{title}} byla zrušena",
     open: "Otevřít",
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
@@ -51,6 +56,11 @@ export const notificationTexts: Record<string, Texts> = {
       "Deine Anzeige „{{title}}“ läuft bald ab. Verlängere sie, wenn sie noch aktuell ist.",
     job_closed:
       "Die Anzeige {{title}}, auf die du dich beworben hast, wurde entfernt",
+    listing_match: "Neu im Marktplatz: {{title}} für {{price}}",
+    ride_request: "Jemand möchte bei deiner Fahrt {{title}} mitfahren",
+    ride_accepted: "Du hast einen Platz in der Fahrt {{title}}",
+    ride_declined: "Deine Anfrage für die Fahrt {{title}} wurde abgelehnt",
+    ride_cancelled: "Die Fahrt {{title}} wurde abgesagt",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -80,6 +90,11 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "Your ad {{title}} expires soon. Extend it if it is still open.",
     job_closed: "The ad {{title}} you applied for was removed",
+    listing_match: "New in the marketplace: {{title}} for {{price}}",
+    ride_request: "Somebody wants to join your ride {{title}}",
+    ride_accepted: "You have a seat in the ride {{title}}",
+    ride_declined: "Your request for the ride {{title}} was declined",
+    ride_cancelled: "The ride {{title}} was cancelled",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -108,6 +123,11 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "Tu anuncio {{title}} caduca pronto. Prolóngalo si sigue vigente.",
     job_closed: "Se ha retirado el anuncio {{title}} al que te presentaste",
+    listing_match: "Nuevo en el mercado: {{title}} por {{price}}",
+    ride_request: "Alguien quiere unirse a tu viaje {{title}}",
+    ride_accepted: "Tienes un asiento en el viaje {{title}}",
+    ride_declined: "Tu solicitud para el viaje {{title}} fue rechazada",
+    ride_cancelled: "El viaje {{title}} se ha cancelado",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -138,6 +158,11 @@ export const notificationTexts: Record<string, Texts> = {
       "Ton annonce {{title}} expire bientôt. Prolonge-la si elle est toujours d'actualité.",
     job_closed:
       "L'annonce {{title}} à laquelle vous avez postulé a été retirée",
+    listing_match: "Nouveau sur la place de marché : {{title}} à {{price}}",
+    ride_request: "Quelqu'un veut se joindre à votre trajet {{title}}",
+    ride_accepted: "Vous avez une place dans le trajet {{title}}",
+    ride_declined: "Votre demande pour le trajet {{title}} a été refusée",
+    ride_cancelled: "Le trajet {{title}} a été annulé",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -169,6 +194,12 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "Il tuo annuncio {{title}} scade presto. Prolungalo se è ancora valido.",
     job_closed: "L'annuncio {{title}} a cui ti sei candidato è stato rimosso",
+    listing_match: "Nuovo nel mercatino: {{title}} a {{price}}",
+    ride_request: "Qualcuno vuole unirsi al tuo viaggio {{title}}",
+    ride_accepted: "Hai un posto nel viaggio {{title}}",
+    ride_declined:
+      "La tua richiesta per il viaggio {{title}} è stata rifiutata",
+    ride_cancelled: "Il viaggio {{title}} è stato annullato",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -199,6 +230,11 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "求人「{{title}}」はまもなく期限切れになります。募集中の場合は延長してください。",
     job_closed: "応募した求人「{{title}}」は削除されました",
+    listing_match: "マーケットの新着：{{title}}（{{price}}）",
+    ride_request: "相乗り「{{title}}」への参加希望があります",
+    ride_accepted: "相乗り「{{title}}」の席が確保されました",
+    ride_declined: "相乗り「{{title}}」への参加希望は見送られました",
+    ride_cancelled: "相乗り「{{title}}」は中止になりました",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -228,6 +264,11 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "공고 '{{title}}'이(가) 곧 만료됩니다. 아직 모집 중이면 연장하세요.",
     job_closed: "지원하신 구인 공고 {{title}}이(가) 삭제되었습니다",
+    listing_match: "장터 새 물건: {{title}}, {{price}}",
+    ride_request: "카풀 {{title}}에 참여 요청이 있습니다",
+    ride_accepted: "카풀 {{title}}에 자리가 확정되었습니다",
+    ride_declined: "카풀 {{title}} 참여 요청이 거절되었습니다",
+    ride_cancelled: "카풀 {{title}}이(가) 취소되었습니다",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -258,6 +299,11 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "Je advertentie {{title}} verloopt binnenkort. Verleng hem als hij nog geldt.",
     job_closed: "De vacature {{title}} waarop je reageerde is verwijderd",
+    listing_match: "Nieuw op de marktplaats: {{title}} voor {{price}}",
+    ride_request: "Iemand wil meerijden met je rit {{title}}",
+    ride_accepted: "Je hebt een plek in de rit {{title}}",
+    ride_declined: "Je verzoek voor de rit {{title}} is afgewezen",
+    ride_cancelled: "De rit {{title}} is geannuleerd",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -288,6 +334,11 @@ export const notificationTexts: Record<string, Texts> = {
       "Ogłoszenie {{title}} wkrótce wygaśnie. Przedłuż je, jeśli jest aktualne.",
     job_closed:
       "Ogłoszenie {{title}}, na które odpowiedziano, zostało usunięte",
+    listing_match: "Nowość na giełdzie: {{title}} za {{price}}",
+    ride_request: "Ktoś chce dołączyć do Twojego przejazdu {{title}}",
+    ride_accepted: "Masz miejsce w przejeździe {{title}}",
+    ride_declined: "Twoja prośba o przejazd {{title}} została odrzucona",
+    ride_cancelled: "Przejazd {{title}} został odwołany",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -317,6 +368,11 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "O anúncio {{title}} expira em breve. Prolonga-o se ainda estiver válido.",
     job_closed: "O anúncio {{title}} a que você se candidatou foi removido",
+    listing_match: "Novo no mercado: {{title}} por {{price}}",
+    ride_request: "Alguém quer juntar-se à sua viagem {{title}}",
+    ride_accepted: "Tem um lugar na viagem {{title}}",
+    ride_declined: "O seu pedido para a viagem {{title}} foi recusado",
+    ride_cancelled: "A viagem {{title}} foi cancelada",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -347,6 +403,11 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "Срок объявления «{{title}}» скоро истечёт. Продли его, если оно ещё актуально.",
     job_closed: "Вакансия {{title}}, на которую вы откликнулись, удалена",
+    listing_match: "Новое на площадке: {{title}} за {{price}}",
+    ride_request: "Кто-то хочет присоединиться к вашей поездке {{title}}",
+    ride_accepted: "У вас есть место в поездке {{title}}",
+    ride_declined: "Ваш запрос на поездку {{title}} отклонён",
+    ride_cancelled: "Поездка {{title}} отменена",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -374,6 +435,11 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "คุณถูกเพิ่มในแผนการเดินทาง {{title}}",
     job_expiring: "ประกาศ {{title}} ใกล้หมดอายุ ขยายเวลาได้หากยังเปิดรับอยู่",
     job_closed: "ประกาศ {{title}} ที่คุณสมัครถูกลบแล้ว",
+    listing_match: "มาใหม่ในตลาด: {{title}} ราคา {{price}}",
+    ride_request: "มีคนอยากร่วมเดินทาง {{title}} กับคุณ",
+    ride_accepted: "คุณได้ที่นั่งในการเดินทาง {{title}}",
+    ride_declined: "คำขอร่วมเดินทาง {{title}} ของคุณถูกปฏิเสธ",
+    ride_cancelled: "การเดินทาง {{title}} ถูกยกเลิก",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -401,6 +467,11 @@ export const notificationTexts: Record<string, Texts> = {
     job_expiring:
       "{{title}} ilanının süresi yakında doluyor. Hâlâ geçerliyse uzat.",
     job_closed: "Başvurduğunuz {{title}} ilanı kaldırıldı",
+    listing_match: "Pazarda yeni: {{title}}, {{price}}",
+    ride_request: "Biri {{title}} yolculuğunuza katılmak istiyor",
+    ride_accepted: "{{title}} yolculuğunda yeriniz var",
+    ride_declined: "{{title}} yolculuğu için isteğiniz reddedildi",
+    ride_cancelled: "{{title}} yolculuğu iptal edildi",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -431,6 +502,11 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Bạn đã được thêm vào kế hoạch du lịch {{title}}",
     job_expiring: "Tin {{title}} sắp hết hạn. Hãy gia hạn nếu vẫn còn tuyển.",
     job_closed: "Tin {{title}} mà bạn ứng tuyển đã bị gỡ",
+    listing_match: "Mới trên chợ: {{title}} giá {{price}}",
+    ride_request: "Có người muốn tham gia chuyến {{title}} của bạn",
+    ride_accepted: "Bạn đã có chỗ trong chuyến {{title}}",
+    ride_declined: "Yêu cầu tham gia chuyến {{title}} của bạn bị từ chối",
+    ride_cancelled: "Chuyến {{title}} đã bị hủy",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -458,6 +534,11 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "你已被加入旅行计划“{{title}}”",
     job_expiring: "你的招聘信息“{{title}}”即将过期。如仍在招聘，请延长。",
     job_closed: "你应聘的招聘信息“{{title}}”已被删除",
+    listing_match: "市场新品：{{title}}，{{price}}",
+    ride_request: "有人想加入你的行程“{{title}}”",
+    ride_accepted: "你已获得行程“{{title}}”的座位",
+    ride_declined: "你加入行程“{{title}}”的请求被拒绝",
+    ride_cancelled: "行程“{{title}}”已取消",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",

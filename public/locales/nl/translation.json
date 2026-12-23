@@ -1440,7 +1440,8 @@
     "guides": "Gidsen",
     "saved": "Opgeslagen",
     "more": "Meer",
-    "guestNote": "Je hebt geen account nodig om banen te zoeken of op te slaan."
+    "guestNote": "Je hebt geen account nodig om banen te zoeken of op te slaan.",
+    "road": "Onderweg"
   },
   "offline": {
     "draftMessages": "Conceptberichten schrijven (lokaal opgeslagen)",
@@ -1932,7 +1933,12 @@
     },
     "plan_shared": "Je bent toegevoegd aan het reisplan {{title}}",
     "job_expiring": "Je advertentie {{title}} verloopt binnenkort. Verleng hem als hij nog geldt.",
-    "job_closed": "De vacature {{title}} waarop je reageerde is verwijderd"
+    "job_closed": "De vacature {{title}} waarop je reageerde is verwijderd",
+    "listing_match": "Nieuw op de marktplaats: {{title}} voor {{price}}",
+    "ride_request": "Iemand wil meerijden met je rit {{title}}",
+    "ride_accepted": "Je hebt een plek in de rit {{title}}",
+    "ride_declined": "Je verzoek voor de rit {{title}} is afgewezen",
+    "ride_cancelled": "De rit {{title}} is geannuleerd"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",
