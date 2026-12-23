@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { APPLY_URL, mockSite } from "./smoke-helpers";
+import { APPLY_URL, JOBS, mockSite } from "./smoke-helpers";
 
 // Runs via playwright.smoke.config.ts: production build, Supabase mocked.
 
