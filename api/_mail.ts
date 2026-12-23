@@ -2,7 +2,7 @@
  * All outgoing e-mail of the edge functions, through Resend.
  * (Sign-in e-mails are sent by Supabase, with its own SMTP settings.)
  */
-const RESEND_URL = "https://api.resend.com/emails/batch";
+const RESEND_API = "https://api.resend.com";
 const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
 const DEFAULT_FROM = "BackpackerPortal <noreply@backpackerportal.com>";
 const TIMEOUT_MS = 15_000;
@@ -42,6 +42,48 @@ const headersOf = ({ unsubscribeUrl }: Mail) =>
 const pause = (seconds: number) =>
   new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
+async function problem(response: Response) {
+  const body = (await response.json().catch(() => ({}))) as {
+    name?: string;
+    message?: string;
+  };
+  return { name: body.name ?? "unknown", message: body.message ?? "" };
+}
+
+const DOMAIN_OF = /@([^>\s]+)>?\s*$/;
+
+/**
+ * Whether Resend would take an e-mail from this site, without sending one:
+ * the state of the sender's domain ("verified", "pending", ...), "missing",
+ * or the name of Resend's error. A key that may only send cannot look and
+ * says "restricted_api_key", which at least proves that the key is valid.
+ */
+export async function mailState(): Promise<string> {
+  const service = mailService();
+  if (service !== "resend") {
+    return service ?? "off";
+  }
+  try {
+    const response = await fetch(`${RESEND_API}/domains`, {
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "User-Agent": "mailer/1.0",
+      },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      return (await problem(response)).name;
+    }
+    const { data } = (await response.json()) as {
+      data: { name: string; status: string }[];
+    };
+    const sender = (process.env.MAIL_FROM || DEFAULT_FROM).match(DOMAIN_OF);
+    return data.find((d) => d.name === sender?.[1])?.status ?? "missing";
+  } catch {
+    return "unreachable";
+  }
+}
+
 /** One request; whether each e-mail was accepted. */
 async function sendBatch(mails: Mail[]): Promise<boolean[]> {
   const request = {
@@ -64,7 +106,7 @@ async function sendBatch(mails: Mail[]): Promise<boolean[]> {
     ),
   };
   for (let attempt = 1; ; attempt += 1) {
-    const response = await fetch(RESEND_URL, {
+    const response = await fetch(`${RESEND_API}/emails/batch`, {
       ...request,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -81,10 +123,8 @@ async function sendBatch(mails: Mail[]): Promise<boolean[]> {
     // 429 is a short burst limit, or a spent daily quota with a long wait.
     const wait = Number(response.headers.get("retry-after") ?? 1);
     if (response.status !== 429 || attempt === TRIES || !(wait <= MAX_WAIT_S)) {
-      const { name } = (await response.json().catch(() => ({}))) as {
-        name?: string;
-      };
-      console.error(`Resend HTTP ${response.status} ${name ?? ""}`);
+      const { name, message } = await problem(response);
+      console.error(`Resend HTTP ${response.status} ${name}: ${message}`);
       return mails.map(() => false);
     }
     await pause(wait);

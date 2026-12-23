@@ -1,4 +1,5 @@
-import { mailService } from "./_mail.js";
+import { mailService, mailState } from "./_mail.js";
+import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
 export const config = {
   runtime: "edge",
@@ -62,6 +63,30 @@ export async function healthResponse(): Promise<Response> {
   );
 }
 
-export default function handler(_req: Request): Promise<Response> {
+/** /health?mail asks the e-mail service whether it would send for us. */
+async function mailHealth(req: Request): Promise<Response> {
+  cleanupStore();
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+  const { allowed } = checkRateLimit(ip, "health");
+  return new Response(
+    JSON.stringify(
+      allowed
+        ? { mail: mailService() ?? "off", sender: await mailState() }
+        : { error: "Too many requests" }
+    ),
+    {
+      status: allowed ? 200 : 429,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+      },
+    }
+  );
+}
+
+export default function handler(req: Request): Promise<Response> {
+  if (new URL(req.url).searchParams.has("mail")) {
+    return mailHealth(req);
+  }
   return healthResponse();
 }

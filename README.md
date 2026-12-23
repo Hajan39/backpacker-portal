@@ -60,7 +60,8 @@ dashboard. The other way round nobody can sign in with a password.
 E-mail goes through [Resend](https://resend.com) (`api/_mail.ts`); the domain
 of the sender must be verified there. Until `RESEND_API_KEY` is set, the old
 `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` and `BREVO_SENDER_NAME` still work.
-`/health` says which one is in use. Sign-up and password e-mails are sent by
+`/health` says which one is in use and `/health?mail` whether Resend accepts
+the sender. Sign-up and password e-mails are sent by
 Supabase with its own SMTP settings (Authentication).
 
 Create the push key pair once with `npx web-push generate-vapid-keys` and put

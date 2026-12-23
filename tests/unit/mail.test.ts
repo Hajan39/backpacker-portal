@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { mailService, sendMail, sendMails } from "../../api/_mail.ts";
+import { mailService, mailState, sendMail, sendMails } from "../../api/_mail.ts";
 
 const fetchMock = vi.fn();
 const mail = (to: string) => ({ to, subject: "Hi", html: "<p>Hi</p>" });
@@ -73,6 +73,21 @@ describe("e-mail", () => {
     fetchMock.mockResolvedValueOnce(limited("3600"));
     expect(await sendMail(mail("a@example.test"))).toBe(false);
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("says whether the sender's domain is ready, without sending", async () => {
+    const domains = (name: string) =>
+      Response.json({ data: [{ name, status: "pending" }] });
+    fetchMock
+      .mockResolvedValueOnce(domains("backpackerportal.com"))
+      .mockResolvedValueOnce(domains("other.test"))
+      .mockResolvedValueOnce(
+        Response.json({ name: "restricted_api_key" }, { status: 401 })
+      );
+    expect(await mailState()).toBe("pending");
+    expect(await mailState()).toBe("missing");
+    expect(await mailState()).toBe("restricted_api_key");
+    expect(fetchMock.mock.calls.every(([, init]) => !init.method)).toBe(true);
   });
 
   it("does not throw when the service cannot be reached", async () => {
