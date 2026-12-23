@@ -14,7 +14,9 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PHOTO_TYPES, uploadPhoto } from "@/services/photos-service";
+import type { UserProfile } from "@/types/user";
 import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
 import { showToast } from "@/utils/toast";
 import { useAppForm } from "../form-context";
@@ -25,10 +27,24 @@ type ProfileFormProps = {
   onCancel?: () => void;
 };
 
-const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
+/**
+ * Waits for the profile, which every member gets when signing in. A form shown
+ * earlier would start empty and lose a photo uploaded in the meantime.
+ */
+const ProfileForm: React.FC<ProfileFormProps> = (props) => {
+  const { profile } = useUser();
+  return profile ? (
+    <LoadedProfileForm {...props} profile={profile} />
+  ) : (
+    <LoadingSpinner className="mx-auto my-16" />
+  );
+};
+
+const LoadedProfileForm: React.FC<
+  ProfileFormProps & { profile: UserProfile }
+> = ({ onSuccess, onCancel, profile }) => {
   const { t } = useTranslation();
-  const { profile, updateProfile, createProfile, loading, refreshProfile } =
-    useUser();
+  const { updateProfile, loading, refreshProfile } = useUser();
   const { currentUser } = useAuth();
   const [error, setError] = useState<string>("");
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -97,26 +113,12 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
           },
         };
 
-        if (profile) {
-          await updateProfile(profileData);
-          showToast({
-            title: t("common.success", "Success"),
-            message: t("profile.updateSuccess", "Profile updated successfully"),
-            type: "success",
-          });
-        } else {
-          await createProfile({
-            ...profileData,
-            email: currentUser?.email || "",
-            name: value.displayName || currentUser?.email || "",
-            role: "USER",
-          });
-          showToast({
-            title: t("common.success", "Success"),
-            message: t("profile.createSuccess", "Profile created successfully"),
-            type: "success",
-          });
-        }
+        await updateProfile(profileData);
+        showToast({
+          title: t("common.success", "Success"),
+          message: t("profile.updateSuccess", "Profile updated successfully"),
+          type: "success",
+        });
 
         onSuccess?.();
       } catch (err) {
@@ -152,34 +154,15 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
     try {
       const publicUrl = await uploadPhoto(file, currentUser.id);
 
-      // Okamžitě aktualizovat profil v databázi
-      if (profile) {
-        await updateProfile({ profile_picture: publicUrl });
-
-        // Refresh profilu pro zobrazení změn
-        await refreshProfile();
-
-        setProfileImageUrl(publicUrl);
-        showToast({
-          title: t("common.success", "Success"),
-          message: t(
-            "profile.imageUploadSuccess",
-            "Image uploaded successfully"
-          ),
-          type: "success",
-        });
-      } else {
-        // Pokud profil ještě neexistuje, jen nastavit URL pro pozdější uložení
-        setProfileImageUrl(publicUrl);
-        showToast({
-          title: t("common.success", "Success"),
-          message: t(
-            "profile.imageUploadSuccess",
-            "Image uploaded successfully"
-          ),
-          type: "success",
-        });
-      }
+      // The photo is saved at once, without waiting for the rest of the form.
+      await updateProfile({ profile_picture: publicUrl });
+      await refreshProfile();
+      setProfileImageUrl(publicUrl);
+      showToast({
+        title: t("common.success", "Success"),
+        message: t("profile.imageUploadSuccess", "Image uploaded successfully"),
+        type: "success",
+      });
     } catch (error) {
       console.error("Failed to upload image:", error);
       showToast({
@@ -229,7 +212,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
       {/* Header */}
       <div className="text-center md:text-left">
         <h1 className="font-bold text-3xl text-gray-900 md:text-4xl">
-          {profile ? t("profile.editProfile") : t("profile.createProfile")}
+          {t("profile.editProfile")}
         </h1>
         <p className="mt-2 text-gray-600">{t("profile.profileDescription")}</p>
       </div>
@@ -635,7 +618,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             loading={loading}
             type="submit"
           >
-            {profile ? t("profile.updateProfile") : t("profile.createProfile")}
+            {t("profile.updateProfile")}
           </Button>
         </div>
       </form>
