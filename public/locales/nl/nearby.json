@@ -1,0 +1,36 @@
+{
+  "title": "Wie is in de buurt",
+  "subtitle": "Geef aan waar je bent en zie wie er op hetzelfde moment in dezelfde plaats is.",
+  "signedOut": "Log in om aan te geven waar je bent en te zien wie er nog meer is. Alleen leden met een eigen verblijf dat overlapt, zien het jouwe.",
+  "signIn": "Inloggen",
+  "add": "Verblijf toevoegen",
+  "town": "Plaats",
+  "country": "Land",
+  "chooseCountry": "Kies een land",
+  "from": "Van",
+  "to": "Tot",
+  "note": "Notitie (optioneel)",
+  "privacyHint": "Noem alleen de plaats. Schrijf niet waar je precies slaapt: geen adres en geen naam van een hostel.",
+  "safety": "Spreek eerst op een openbare plek af en vertel iemand waar je heen gaat en met wie.",
+  "hidden": "Je profiel is verborgen voor de community, dus anderen zien je hier niet.",
+  "hiddenLink": "Wijzig dit in de instellingen",
+  "empty": {
+    "title": "Nog geen verblijven",
+    "text": "Voeg de plaats toe waar je zult zijn om te zien wie er nog meer is."
+  },
+  "people": "Ook daar",
+  "nobody": "Nog niemand anders heeft hier voor deze data een verblijf gedeeld.",
+  "over": "Dit verblijf is voorbij.",
+  "loadError": "Laden is niet gelukt.",
+  "deleteConfirm": {
+    "title": "Dit verblijf verwijderen?",
+    "text": "Anderen zien je voor deze data niet meer."
+  },
+  "errors": {
+    "stay_past": "De einddatum is al voorbij.",
+    "stay_limit": "Je kunt maximaal 5 actuele verblijven hebben.",
+    "stay_rate": "Je hebt je verblijven vandaag te vaak gewijzigd. Probeer het morgen opnieuw.",
+    "already": "Dit bestaat al.",
+    "generic": "Dat is niet gelukt. Probeer het opnieuw."
+  }
+}

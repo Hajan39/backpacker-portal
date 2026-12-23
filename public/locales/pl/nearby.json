@@ -1,0 +1,36 @@
+{
+  "title": "Kto jest w pobliżu",
+  "subtitle": "Podaj, gdzie będziesz, i zobacz, kto będzie w tym samym mieście w tym samym czasie.",
+  "signedOut": "Zaloguj się, aby podać, gdzie będziesz, i zobaczyć, kto jeszcze tam będzie. Twój pobyt widzą tylko osoby, których własny pobyt się z nim pokrywa.",
+  "signIn": "Zaloguj się",
+  "add": "Dodaj pobyt",
+  "town": "Miasto",
+  "country": "Kraj",
+  "chooseCountry": "Wybierz kraj",
+  "from": "Od",
+  "to": "Do",
+  "note": "Notatka (opcjonalnie)",
+  "privacyHint": "Podaj tylko miasto. Nie pisz, gdzie dokładnie śpisz: bez adresu i nazwy hostelu.",
+  "safety": "Najpierw spotkajcie się w miejscu publicznym i powiedz komuś, dokąd i z kim idziesz.",
+  "hidden": "Twój profil jest ukryty przed społecznością, więc inni cię tu nie zobaczą.",
+  "hiddenLink": "Zmień to w ustawieniach",
+  "empty": {
+    "title": "Nie ma jeszcze pobytów",
+    "text": "Dodaj miasto, w którym będziesz, aby zobaczyć, kto jeszcze tam będzie."
+  },
+  "people": "Także tam",
+  "nobody": "Nikt inny nie udostępnił jeszcze pobytu tutaj w tych dniach.",
+  "over": "Ten pobyt już się skończył.",
+  "loadError": "Nie udało się wczytać.",
+  "deleteConfirm": {
+    "title": "Usunąć ten pobyt?",
+    "text": "Inni nie zobaczą cię już w tych dniach."
+  },
+  "errors": {
+    "stay_past": "Data końcowa już minęła.",
+    "stay_limit": "Możesz mieć najwyżej 5 aktualnych pobytów.",
+    "stay_rate": "Dzisiaj pobyty były zmieniane zbyt często. Spróbuj ponownie jutro.",
+    "already": "To już istnieje.",
+    "generic": "Nie udało się. Spróbuj ponownie."
+  }
+}

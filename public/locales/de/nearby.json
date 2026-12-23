@@ -1,0 +1,36 @@
+{
+  "title": "Wer ist in der Nähe",
+  "subtitle": "Gib an, wo du sein wirst, und sieh, wer zur gleichen Zeit im selben Ort ist.",
+  "signedOut": "Melde dich an, um anzugeben, wo du sein wirst, und zu sehen, wer noch dort ist. Deinen Aufenthalt sehen nur Mitglieder, deren eigener Aufenthalt sich damit überschneidet.",
+  "signIn": "Anmelden",
+  "add": "Aufenthalt hinzufügen",
+  "town": "Ort",
+  "country": "Land",
+  "chooseCountry": "Land wählen",
+  "from": "Von",
+  "to": "Bis",
+  "note": "Notiz (optional)",
+  "privacyHint": "Nenne nur den Ort. Schreib nicht, wo genau du schläfst: keine Adresse und kein Hostelname.",
+  "safety": "Trefft euch zuerst an einem öffentlichen Ort und sag jemandem, wohin du gehst und mit wem.",
+  "hidden": "Dein Profil ist für die Community verborgen, deshalb sehen andere dich hier nicht.",
+  "hiddenLink": "In den Einstellungen ändern",
+  "empty": {
+    "title": "Noch keine Aufenthalte",
+    "text": "Füge den Ort hinzu, an dem du sein wirst, um zu sehen, wer noch dort ist."
+  },
+  "people": "Auch dort",
+  "nobody": "Für diesen Zeitraum hat hier noch niemand sonst einen Aufenthalt geteilt.",
+  "over": "Dieser Aufenthalt ist vorbei.",
+  "loadError": "Das konnte nicht geladen werden.",
+  "deleteConfirm": {
+    "title": "Diesen Aufenthalt löschen?",
+    "text": "Andere sehen dich für diesen Zeitraum nicht mehr."
+  },
+  "errors": {
+    "stay_past": "Das Enddatum liegt in der Vergangenheit.",
+    "stay_limit": "Du kannst höchstens 5 aktuelle Aufenthalte haben.",
+    "stay_rate": "Du hast deine Aufenthalte heute zu oft geändert. Versuch es morgen wieder.",
+    "already": "Das gibt es bereits.",
+    "generic": "Das hat nicht geklappt. Bitte versuch es noch einmal."
+  }
+}

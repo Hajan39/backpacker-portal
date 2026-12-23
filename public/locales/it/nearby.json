@@ -1,0 +1,36 @@
+{
+  "title": "Chi è nei dintorni",
+  "subtitle": "Indica dove sarai e scopri chi sarà nella stessa città nello stesso periodo.",
+  "signedOut": "Accedi per indicare dove sarai e vedere chi altro ci sarà. Il tuo soggiorno è visibile solo a chi ha un soggiorno che si sovrappone al tuo.",
+  "signIn": "Accedi",
+  "add": "Aggiungi soggiorno",
+  "town": "Città",
+  "country": "Paese",
+  "chooseCountry": "Scegli un paese",
+  "from": "Dal",
+  "to": "Al",
+  "note": "Nota (facoltativa)",
+  "privacyHint": "Indica solo la città. Non scrivere dove dormi esattamente: niente indirizzo né nome dell'ostello.",
+  "safety": "Incontratevi prima in un luogo pubblico e di' a qualcuno dove vai e con chi.",
+  "hidden": "Il tuo profilo è nascosto alla community, quindi gli altri non ti vedranno qui.",
+  "hiddenLink": "Cambialo nelle impostazioni",
+  "empty": {
+    "title": "Ancora nessun soggiorno",
+    "text": "Aggiungi la città in cui sarai per vedere chi altro ci sarà."
+  },
+  "people": "Ci saranno anche",
+  "nobody": "Per queste date nessun altro ha ancora condiviso un soggiorno qui.",
+  "over": "Questo soggiorno è terminato.",
+  "loadError": "Caricamento non riuscito.",
+  "deleteConfirm": {
+    "title": "Eliminare questo soggiorno?",
+    "text": "Gli altri non ti vedranno più per queste date."
+  },
+  "errors": {
+    "stay_past": "La data di fine è già passata.",
+    "stay_limit": "Puoi avere al massimo 5 soggiorni attuali.",
+    "stay_rate": "Oggi hai modificato i soggiorni troppe volte. Riprova domani.",
+    "already": "Esiste già.",
+    "generic": "Non ha funzionato. Riprova."
+  }
+}

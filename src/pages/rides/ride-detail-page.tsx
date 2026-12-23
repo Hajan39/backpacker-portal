@@ -1,0 +1,381 @@
+import { useAuth } from "@contexts/auth/auth-context";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link, useParams } from "@tanstack/react-router";
+import { Button } from "@ui/button";
+import { ConfirmDialog } from "@ui/confirm-dialog";
+import { type FormEvent, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { PageLayout } from "@/components/common/page-layout";
+import { ReportLink } from "@/components/common/report-link";
+import {
+  Avatar,
+  Field,
+  fieldClass,
+  MessageButton,
+  SafetyNote,
+  SignInNotice,
+} from "@/components/meet/meet-ui";
+import { RideFacts } from "@/components/meet/ride-summary";
+import { SEOHead } from "@/components/seo/seo-head";
+import {
+  answerRequest,
+  cancelRide,
+  getRide,
+  type Ride,
+  type RidePerson,
+  type RideRequest,
+  requestSeat,
+  ridePeople,
+  rideRequests,
+  withdrawRequest,
+} from "@/services/rides/rides-service";
+import { dbErrorKey } from "@/utils/db-error";
+import { earliestToday } from "@/utils/local-date";
+
+const ERRORS = [
+  "ride_full",
+  "ride_closed",
+  "ride_own",
+  "request_limit",
+  "request_answered",
+] as const;
+
+/** Runs one change, says what went wrong and reloads either way. */
+function useChange() {
+  const { t } = useTranslation("rides");
+  const queryClient = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const run = async (change: () => Promise<void>) => {
+    setBusy(true);
+    try {
+      await change();
+    } catch (error) {
+      toast.error(t(`errors.${dbErrorKey(error, ERRORS)}`));
+    }
+    await queryClient.invalidateQueries({ queryKey: ["rides"] });
+    setBusy(false);
+  };
+  return { busy, run };
+}
+
+function Person({ id, person }: { id: string; person?: RidePerson }) {
+  return (
+    <div className="flex min-w-0 items-center gap-3">
+      <Avatar picture={person?.picture ?? null} />
+      <Link
+        className="inline-flex min-h-11 min-w-0 items-center break-all font-semibold text-primary-800 underline underline-offset-2"
+        params={{ uid: id }}
+        to="/users/$uid"
+      >
+        {person?.name}
+      </Link>
+    </div>
+  );
+}
+
+type Props = {
+  ride: Ride;
+  requests: RideRequest[];
+  people: Record<string, RidePerson>;
+  userId: string;
+};
+
+function DriverSide({ ride, requests, people }: Props) {
+  const { t } = useTranslation("rides");
+  const { busy, run } = useChange();
+  const [confirming, setConfirming] = useState(false);
+  const open = !ride.cancelled_at && ride.departure_date >= earliestToday();
+
+  return (
+    <section className="space-y-3">
+      <h2 className="font-semibold text-slate-900 text-xl">{t("requests")}</h2>
+      {requests.length === 0 && (
+        <p className="text-slate-600">{t("noRequestsYet")}</p>
+      )}
+      <ul className="space-y-3">
+        {requests.map((request) => (
+          <li
+            className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4"
+            data-testid="ride-request"
+            key={request.id}
+          >
+            <Person id={request.member_id} person={people[request.member_id]} />
+            <p className="text-slate-700">
+              {t("seatCount", { count: request.seats })} ·{" "}
+              <span className="font-medium">
+                {t(`status.${request.status}`)}
+              </span>
+            </p>
+            {request.message && (
+              <p className="whitespace-pre-line break-words text-slate-800 text-sm">
+                {request.message}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-3">
+              {open && request.status === "pending" && (
+                <>
+                  <Button
+                    disabled={busy}
+                    onClick={() =>
+                      void run(() => answerRequest(request.id, true))
+                    }
+                  >
+                    {t("accept")}
+                  </Button>
+                  <Button
+                    disabled={busy}
+                    onClick={() =>
+                      void run(() => answerRequest(request.id, false))
+                    }
+                    variant="outline"
+                  >
+                    {t("decline")}
+                  </Button>
+                </>
+              )}
+              <MessageButton memberId={request.member_id} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      {open && (
+        <>
+          <Button
+            disabled={busy}
+            onClick={() => setConfirming(true)}
+            variant="destructive"
+          >
+            {t("cancelRide")}
+          </Button>
+          <ConfirmDialog
+            cancelLabel={t("translation:common.back")}
+            confirmLabel={t("cancelRide")}
+            description={t("cancelConfirm.text")}
+            onConfirm={() => void run(() => cancelRide(ride.id))}
+            onOpenChange={setConfirming}
+            open={confirming}
+            title={t("cancelConfirm.title")}
+            variant="destructive"
+          />
+        </>
+      )}
+    </section>
+  );
+}
+
+function PassengerSide({ ride, requests, userId }: Props) {
+  const { t } = useTranslation("rides");
+  const { busy, run } = useChange();
+  const [confirming, setConfirming] = useState(false);
+  const request = requests.find((r) => r.member_id === userId);
+  const upcoming = ride.departure_date >= earliestToday();
+  const free = ride.seats - ride.seats_taken;
+
+  if (request) {
+    return (
+      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
+        <h2 className="font-semibold text-slate-900 text-xl">
+          {t("yourRequest")}
+        </h2>
+        <p className="text-slate-700">
+          {t("seatCount", { count: request.seats })} ·{" "}
+          <span className="font-medium" data-testid="request-status">
+            {t(`status.${request.status}`)}
+          </span>
+        </p>
+        {upcoming &&
+          (request.status === "pending" || request.status === "accepted") && (
+            <>
+              <Button
+                disabled={busy}
+                onClick={() => setConfirming(true)}
+                variant="outline"
+              >
+                {t("withdraw")}
+              </Button>
+              <ConfirmDialog
+                cancelLabel={t("translation:common.back")}
+                confirmLabel={t("withdraw")}
+                description={t("withdrawConfirm.text")}
+                onConfirm={() => void run(() => withdrawRequest(request.id))}
+                onOpenChange={setConfirming}
+                open={confirming}
+                title={t("withdrawConfirm.title")}
+              />
+            </>
+          )}
+      </section>
+    );
+  }
+
+  if (ride.cancelled_at || !upcoming) {
+    return null;
+  }
+  if (free <= 0) {
+    return <p className="font-medium text-slate-700">{t("full")}</p>;
+  }
+
+  const ask = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    void run(() =>
+      requestSeat({
+        ride_id: ride.id,
+        member_id: userId,
+        seats: Number(form.get("seats")),
+        message: String(form.get("message") ?? "").trim() || null,
+      })
+    );
+  };
+
+  return (
+    <form
+      className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4"
+      onSubmit={ask}
+    >
+      <h2 className="font-semibold text-slate-900 text-xl">{t("askTitle")}</h2>
+      <Field label={t("seats")}>
+        <input
+          className={fieldClass}
+          defaultValue={1}
+          max={free}
+          min={1}
+          name="seats"
+          required
+          type="number"
+        />
+      </Field>
+      <Field label={t("message")}>
+        <textarea
+          className={fieldClass}
+          maxLength={500}
+          name="message"
+          rows={3}
+        />
+      </Field>
+      <Button loading={busy} type="submit">
+        {t("send")}
+      </Button>
+    </form>
+  );
+}
+
+function Detail({ rideId, userId }: { rideId: string; userId: string }) {
+  const { t } = useTranslation("rides");
+  const query = useQuery({
+    queryKey: ["rides", "detail", rideId, userId],
+    queryFn: async () => {
+      const ride = await getRide(rideId);
+      if (!ride) {
+        return null;
+      }
+      const [requests, people] = await Promise.all([
+        rideRequests(ride.id),
+        ridePeople([ride.id]),
+      ]);
+      return { ride, requests, people };
+    },
+  });
+
+  if (query.isPending) {
+    return (
+      <div className="flex justify-center py-12">
+        <LoadingSpinner size="lg" />
+      </div>
+    );
+  }
+  if (query.isError) {
+    return (
+      <div className="text-center">
+        <p className="mb-3 text-red-700" role="alert">
+          {t("loadError")}
+        </p>
+        <Button onClick={() => void query.refetch()} variant="outline">
+          {t("translation:common.retry")}
+        </Button>
+      </div>
+    );
+  }
+  if (!query.data) {
+    return <p className="text-center text-slate-700">{t("notFound")}</p>;
+  }
+
+  const { ride } = query.data;
+  const driving = ride.driver_id === userId;
+  const props = { ...query.data, userId };
+  return (
+    <>
+      <section className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+        <h2 className="break-words font-semibold text-2xl text-slate-900">
+          {ride.from_town} → {ride.to_town}
+        </h2>
+        <RideFacts ride={ride} />
+        {ride.note && (
+          <p className="whitespace-pre-line break-words text-slate-800">
+            {ride.note}
+          </p>
+        )}
+        {!driving && (
+          <>
+            <p className="pt-2 font-medium text-slate-600 text-sm">
+              {t("driver")}
+            </p>
+            <Person
+              id={ride.driver_id}
+              person={query.data.people[ride.driver_id]}
+            />
+            <div className="flex flex-wrap items-center gap-4">
+              <MessageButton memberId={ride.driver_id} />
+              <ReportLink path={`/rides/${ride.id}`} />
+            </div>
+          </>
+        )}
+      </section>
+      {driving ? <DriverSide {...props} /> : <PassengerSide {...props} />}
+      {driving && <ReportLink path={`/rides/${ride.id}`} />}
+    </>
+  );
+}
+
+const RideDetailPage: React.FC = () => {
+  const { rideId } = useParams({ from: "/rides/$rideId" });
+  const { t } = useTranslation("rides");
+  const { currentUser, isSessionReady } = useAuth();
+
+  let content = (
+    <div className="flex justify-center py-12">
+      <LoadingSpinner size="lg" />
+    </div>
+  );
+  if (isSessionReady) {
+    content = currentUser ? (
+      <Detail rideId={rideId} userId={currentUser.id} />
+    ) : (
+      <SignInNotice
+        button={t("signIn")}
+        next={`/rides/${rideId}`}
+        text={t("signedOut")}
+      />
+    );
+  }
+
+  return (
+    <PageLayout title={t("title")}>
+      <SEOHead description={t("subtitle")} noIndex title={t("title")} />
+      <div className="mx-auto max-w-2xl space-y-6">
+        <Link
+          className="inline-flex min-h-11 items-center text-primary-800 underline underline-offset-2"
+          to="/rides"
+        >
+          {t("allRides")}
+        </Link>
+        {content}
+        <SafetyNote>{t("safety")}</SafetyNote>
+      </div>
+    </PageLayout>
+  );
+};
+
+export default RideDetailPage;
