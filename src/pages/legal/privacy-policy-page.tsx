@@ -88,6 +88,17 @@ const PrivacyPolicyPage: React.FC = () => {
       ],
       purpose: t("privacy.data.communication.purpose"),
     },
+    {
+      category: t("privacy.data.road.title"),
+      description: t("privacy.data.road.description"),
+      examples: [
+        t("privacy.data.road.examples.stays"),
+        t("privacy.data.road.examples.rides"),
+        t("privacy.data.road.examples.reviews"),
+        t("privacy.data.road.examples.alerts"),
+      ],
+      purpose: t("privacy.data.road.purpose"),
+    },
   ];
 
   const dataSharing = [

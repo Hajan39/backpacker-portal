@@ -1555,6 +1555,17 @@
         },
         "purpose": "To improve our services, personalize your experience, and analyze platform usage",
         "title": "Usage Data"
+      },
+      "road": {
+        "title": "Stays, rides and employer reviews",
+        "description": "What you choose to add in the \"On the road\" section",
+        "examples": {
+          "stays": "The town and dates of a stay, with your note. Shown to members whose own stay there overlaps, never your exact position.",
+          "rides": "Rides you offer and seats you ask for. Upcoming rides are shown to signed-in members, requests only to the driver.",
+          "reviews": "Reviews of employers. Published after approval, without your name unless you choose to show it.",
+          "alerts": "What you watch in the marketplace. Only you see it."
+        },
+        "purpose": "To show it to the members described above. You can delete stays, reviews and alerts yourself; all of it goes with your account."
       }
     },
     "hero": {
