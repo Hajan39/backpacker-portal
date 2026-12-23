@@ -194,7 +194,7 @@
     "clear": "Vymazat",
     "unknown": "Neznámé",
     "loadMore": "Načíst další",
-    "endOfList": "Jsi na konci seznamu",
+    "endOfList": "Jste na konci seznamu",
     "loadingMap": "Načítání mapy…",
     "currencies": {
       "popular": "Oblíbené měny",
@@ -202,13 +202,13 @@
       "popularShort": "Oblíbené",
       "search": "Hledat měny...",
       "notFound": "Žádné měny nenalezeny",
-      "select": "Vyber měnu"
+      "select": "Vyberte měnu"
     },
     "report": "Nahlásit problém"
   },
   "community": {
     "description": "Propojte se s dalšími backpackery",
-    "endOfList": "Viděl jsi všechny cestovatele v komunitě",
+    "endOfList": "To jsou všichni cestovatelé v komunitě",
     "filters": {
       "languages": "Jazyky",
       "location": "Lokace"
@@ -261,7 +261,7 @@
       "subjectPlaceholder": "O čem se chcete bavit?",
       "successMessage": "Děkujeme, že jste nás kontaktovali! Odpovíme vám do 24–48 hodin.",
       "title": "Napište nám",
-      "errorMessage": "Zprávu se nepodařilo odeslat. Zkus to znovu, nebo nám napiš e-mail."
+      "errorMessage": "Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo nám napište e-mail."
     },
     "hero": {
       "badge": "Kontakt",
@@ -393,8 +393,8 @@
     }
   },
   "error": {
-    "404Message": "Vypadá to, že tato cesta neexistuje. Nevadí - každé dobrodružství má pár zajížděk! Vrátíme tě zpět na správnou cestu.",
-    "404Title": "Ups! Zabloudil jsi mimo vyšlapané stezky",
+    "404Message": "Tahle stránka neexistuje. Nevadí, každé dobrodružství má pár zajížděk. Vrátíme vás na správnou cestu.",
+    "404Title": "Ups! Tudy cesta nevede",
     "boundary": {
       "detailsTitle": "Detaily chyby (vývoj)",
       "errorLabel": "Chyba",
@@ -407,7 +407,7 @@
     "contactSupport": "Kontaktovat podporu",
     "goBack": "Zpět",
     "goHome": "Domů",
-    "needHelp": "Potřebuješ pomoc?",
+    "needHelp": "Potřebujete pomoc?",
     "pageNotFound": "Stránka nenalezena",
     "popularPages": "Pokračuj v cestě",
     "somethingWentWrong": "Něco se pokazilo",
@@ -446,7 +446,7 @@
       "mobileApp": "Bude mobilní aplikace?",
       "mobileAppAnswer": "Ano! Plánujeme nativní mobilní aplikace pro iOS a Android s push notifikacemi, offline režimem a lepším UX pro mobilní zařízení.",
       "whatsNext": "Jaké funkce plánujete?",
-      "whatsNextAnswer": "Plánujeme půjčovnu vozidel, offline podporu, tmavý režim, PWA funkce, pokročilé vyhledávání, AI doporučení a mnoho dalšího. Sledujte náš roadmap!"
+      "whatsNextAnswer": "Plánujeme půjčovnu vozidel, offline podporu, tmavý režim, pokročilé vyhledávání, AI doporučení a mnoho dalšího."
     },
     "futureFeatures": {
       "subtitle": "Co připravujeme pro budoucí verze Backpacker Portalu",
@@ -945,7 +945,7 @@
       "TEMPORARY": "Dočasná práce",
       "CASUAL": "Brigáda"
     },
-    "endOfList": "Viděl jsi všechny dostupné práce",
+    "endOfList": "To jsou všechny dostupné práce",
     "error": {
       "backToList": "Procházet všechny nabídky",
       "gone": "Tato nabídka už není dostupná",
@@ -1080,7 +1080,7 @@
       "success": "Jste přihlášeni. Píšeme jednou týdně.",
       "successUnfiltered": "Jste přihlášeni. Filtrování zatím není dostupné, týdenní e-mail tak bude obsahovat všechny nové nabídky.",
       "already": "Tato adresa už odběr má.",
-      "updated": "Tato adresa už týdenní e-mail dostává. Chceš-li změnit filtry, odhlas se odkazem v e-mailu a přihlas se tady znovu.",
+      "updated": "Tato adresa už týdenní e-mail dostává. Chcete-li změnit filtry, odhlaste se odkazem v e-mailu a přihlaste se tady znovu.",
       "invalid": "Zadejte platnou e-mailovou adresu.",
       "error": "Nepovedlo se to. Zkuste to prosím znovu."
     },
@@ -1108,8 +1108,8 @@
     "edit": {
       "title": "Upravit pracovní nabídku",
       "loadError": "Nabídku práce se nepodařilo načíst.",
-      "loginRequired": "Pro úpravu nabídek se musíš přihlásit.",
-      "notOwner": "Upravovat můžeš jen vlastní pracovní nabídky."
+      "loginRequired": "Pro úpravu nabídek se musíte přihlásit.",
+      "notOwner": "Upravovat můžete jen vlastní pracovní nabídky."
     }
   },
   "languages": {
@@ -1141,9 +1141,9 @@
     "edit": {
       "notOwner": "Nemáte oprávnění upravovat tento inzerát.",
       "title": "Upravit inzerát",
-      "notAllowed": "Pro úpravu se musíš přihlásit a být vlastníkem inzerátu"
+      "notAllowed": "Pro úpravu se musíte přihlásit a být vlastníkem inzerátu"
     },
-    "endOfList": "Viděl jsi všechny dostupné inzeráty",
+    "endOfList": "To jsou všechny dostupné inzeráty",
     "detail": {
       "backToListings": "Zpět na inzeráty",
       "contactSeller": "Kontaktovat prodávajícího",
@@ -1343,17 +1343,17 @@
     "offerUpdated": "Nabídka upravena",
     "counter": {
       "suggest": "Navrhnout jinou cenu",
-      "description": "Kupující může tvoji cenu přijmout, nebo svou nabídku změnit.",
-      "price": "Tvoje cena",
+      "description": "Kupující může vaši cenu přijmout, nebo svou nabídku změnit.",
+      "price": "Vaše cena",
       "note": "Poznámka (nepovinná)",
       "send": "Odeslat",
-      "waiting": "Tvůj návrh: {{price}}. Čeká se na kupujícího.",
+      "waiting": "Váš návrh: {{price}}. Čeká se na kupujícího.",
       "fromSeller": "Prodávající navrhuje {{price}}",
       "accept": "Přijmout {{price}}",
       "acceptHint": "Přijetím začne předání za tuto cenu.",
       "withdraw": "Stáhnout nabídku",
-      "withdrawConfirm": "Stáhnout nabídku? Později můžeš poslat novou.",
-      "failed": "Nepovedlo se to. Zkus to prosím znovu."
+      "withdrawConfirm": "Stáhnout nabídku? Později můžete poslat novou.",
+      "failed": "Nepovedlo se to. Zkuste to prosím znovu."
     },
     "conditions": {
       "new": "Nové",
@@ -1367,9 +1367,9 @@
     },
     "backToMyListings": "Zpět na moje inzeráty",
     "createNewTitle": "Vytvořit nový inzerát",
-    "loginToCreate": "Pro vytvoření inzerátu se přihlas",
-    "offerLoginRequired": "Pro zaslání nabídky se musíš přihlásit",
-    "offerInvalidPrice": "Zadej platnou cenu"
+    "loginToCreate": "Pro vytvoření inzerátu se přihlaste",
+    "offerLoginRequired": "Pro zaslání nabídky se musíte přihlásit",
+    "offerInvalidPrice": "Zadejte platnou cenu"
   },
   "location": {
     "backToCountries": "Zpět na země",
@@ -1442,7 +1442,7 @@
     "communityDesc": "Spoj se s cestovateli",
     "faq": "FAQ",
     "jobs": "Pracovní nabídky",
-    "jobsDesc": "Najdi práci po celém světě",
+    "jobsDesc": "Najděte práci po celém světě",
     "vehicles": "Vozidla",
     "vehiclesDesc": "Kup a prodej vozidla",
     "mobile": {
@@ -1700,7 +1700,7 @@
     "updateProfile": "Aktualizovat profil",
     "updateSuccess": "Profil byl úspěšně aktualizován",
     "uploadProfilePicture": "Klikněte na ikonu pro nahrání profilového obrázku",
-    "badge": "Tvůj profil",
+    "badge": "Váš profil",
     "pageDescription": "Spravuj své osobní údaje a předvolby",
     "loadError": "Nepodařilo se načíst profil",
     "notFound": "Profil uživatele nebyl nalezen",
@@ -1722,7 +1722,7 @@
     "description": "Spravujte své předvolby",
     "notifications": {
       "email": "E-mailové notifikace",
-      "emailDesc": "Když ti někdo pošle nabídku, napíše nebo odpoví na inzerát",
+      "emailDesc": "Když vám někdo pošle nabídku, napíše nebo odpoví na inzerát",
       "title": "Notifikace"
     },
     "privacy": {
@@ -1736,11 +1736,11 @@
     "title": "Nastavení",
     "loadError": "Nastavení se nepodařilo načíst. Použije se výchozí.",
     "account": {
-      "title": "Tvoje data",
+      "title": "Vaše data",
       "export": "Stáhnout moje data",
       "delete": "Smazat účet",
-      "confirm": "Tím se natrvalo smaže tvůj profil, inzeráty, nabídky práce, zprávy, cestovní plány i fotky. Nejde to vrátit.",
-      "failed": "Účet se nepodařilo smazat. Zkus to prosím znovu."
+      "confirm": "Tím se natrvalo smaže váš profil, inzeráty, nabídky práce, zprávy, cestovní plány i fotky. Nejde to vrátit.",
+      "failed": "Účet se nepodařilo smazat. Zkuste to prosím znovu."
     }
   },
   "terms": {
@@ -1909,7 +1909,7 @@
       "endBeforeStart": "Datum konce nesmí být před datem začátku.",
       "error": "Cestovní plán se nepodařilo vytvořit. Zkuste to prosím znovu.",
       "pageTitle": "Vytvořit nový cestovní plán",
-      "loginRequired": "Pro vytvoření cestovního plánu se musíš přihlásit"
+      "loginRequired": "Pro vytvoření cestovního plánu se musíte přihlásit"
     },
     "createNew": "Vytvořit plán",
     "days": "dní",
@@ -1919,7 +1919,7 @@
     },
     "description": "Plánujte své backpackerské dobrodružství a spojte se s dalšími cestovateli",
     "duration": "Doba trvání",
-    "endOfList": "Viděl jsi všechny cestovní plány",
+    "endOfList": "To jsou všechny cestovní plány",
     "filters": {
       "destinations": "Destinace",
       "endDate": "Datum konce",
@@ -1971,9 +1971,9 @@
       "updateError": "Nepodařilo se upravit cestovní plán",
       "loadError": "Nepodařilo se načíst cestovní plán",
       "notFound": "Cestovní plán nebyl nalezen.",
-      "loginRequired": "Pro úpravu cestovních plánů se musíš přihlásit.",
-      "notOwner": "Nemáš oprávnění upravovat tento cestovní plán.",
-      "notAllowed": "Pro úpravu se musíš přihlásit a být vlastníkem plánu"
+      "loginRequired": "Pro úpravu cestovních plánů se musíte přihlásit.",
+      "notOwner": "Nemáte oprávnění upravovat tento cestovní plán.",
+      "notAllowed": "Pro úpravu se musíte přihlásit a být vlastníkem plánu"
     },
     "detail": {
       "title": "Cestovní plán",
@@ -2146,8 +2146,8 @@
   },
   "invite": {
     "title": "Pozvi přátele, rozšiř partu",
-    "subtitle": "Sdílej svůj odkaz — každý nový cestovatel pomůže celé komunitě.",
-    "linkLabel": "Tvůj zvací odkaz",
+    "subtitle": "Sdílejte svůj odkaz, každý nový cestovatel pomůže celé komunitě.",
+    "linkLabel": "Váš zvací odkaz",
     "shareText": "Sezónní a working holiday práce na Backpacker Portal.",
     "shareTitle": "Backpacker Portal",
     "tier": {
@@ -2156,7 +2156,7 @@
       "legend": "Legenda"
     },
     "invited": "{{count}} pozváno",
-    "startPrompt": "Pozvi prvního cestovatele a získej odznak.",
+    "startPrompt": "Pozvěte prvního cestovatele a získejte odznak.",
     "toNext": "ještě {{remaining}} do {{tier}} {{emoji}}"
   },
   "newsletter": {
@@ -2165,13 +2165,13 @@
     "placeholder": "ty@email.cz",
     "action": "Odebírat",
     "loading": "…",
-    "already": "Už jsi přihlášen k odběru.",
-    "error": "Zadej platný e-mail a zkus to znovu.",
+    "already": "Tato adresa už je k odběru přihlášená.",
+    "error": "Zadejte platný e-mail a zkuste to znovu.",
     "subscribedWeekly": "Odběr je aktivní. Upozornění na práci posíláme jednou týdně."
   },
   "install": {
     "title": "Nainstaluj Backpacker Portal",
-    "subtitle": "Přidej si appku na plochu pro rychlý přístup na cestách.",
+    "subtitle": "Přidejte si aplikaci na plochu pro rychlý přístup na cestách.",
     "action": "Instalovat",
     "dismiss": "Teď ne",
     "close": "Zavřít"
@@ -2184,7 +2184,7 @@
     "description": "Vaše uložené inzeráty a pracovní nabídky",
     "badge": "Vaše oblíbené",
     "empty": "Zatím žádné oblíbené",
-    "emptyHint": "Klikni na srdíčko u inzerátu nebo pracovní nabídky.",
+    "emptyHint": "Klikněte na srdíčko u inzerátu nebo pracovní nabídky.",
     "listings": "Oblíbené inzeráty",
     "jobs": "Oblíbené pracovní nabídky"
   },
@@ -2208,29 +2208,29 @@
     "offer_changed": "Nabídka na {{title}} se změnila na {{price}}",
     "offer_withdrawn": "Nabídka na {{title}} byla stažena",
     "offer_counter": "Prodávající u {{title}} navrhuje {{price}}",
-    "counter_accepted": "Tvoje cena za {{title}} byla přijata: {{price}}",
-    "offer_accepted": "Tvoje nabídka na {{title}} byla přijata",
-    "offer_rejected": "Tvoje nabídka na {{title}} byla odmítnuta",
-    "transfer_confirmed": "Druhá strana potvrdila předání {{title}}. Teď je řada na tobě.",
+    "counter_accepted": "Vaše cena za {{title}} byla přijata: {{price}}",
+    "offer_accepted": "Vaše nabídka na {{title}} byla přijata",
+    "offer_rejected": "Vaše nabídka na {{title}} byla odmítnuta",
+    "transfer_confirmed": "Druhá strana potvrdila předání {{title}}. Teď je řada na vás.",
     "transfer_completed": "Předání {{title}} je dokončené",
     "transfer_cancelled": "Předání {{title}} bylo zrušeno",
-    "message_new": "Máš novou zprávu",
+    "message_new": "Máte novou zprávu",
     "application_new": "Nová odpověď na inzerát {{title}}",
-    "application_status": "Tvoje odpověď na {{title}} má nový stav",
+    "application_status": "Vaše odpověď na {{title}} má nový stav",
     "email": {
       "open": "Otevřít",
-      "reason": "Tento e-mail ti přišel, protože na tebe někdo na Backpacker Portalu reagoval.",
+      "reason": "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
       "stop": "Už mi tyto e-maily neposílejte"
     },
     "push": {
-      "body": "Je tu pro tebe něco nového",
+      "body": "Je tu pro vás něco nového",
       "title": "Upozornění na tomto zařízení",
-      "description": "Dej si poslat upozornění, když ti někdo pošle nabídku nebo zprávu, i když máš web zavřený.",
+      "description": "Pošleme vám upozornění, když dostanete nabídku nebo zprávu, i když máte web zavřený.",
       "blocked": "Upozornění jsou zakázaná v nastavení prohlížeče.",
-      "iosHint": "Na iPhonu si web nejdřív přidej na plochu."
+      "iosHint": "Na iPhonu si web nejdřív přidejte na plochu."
     },
-    "plan_shared": "Máš přístup k cestovnímu plánu {{title}}",
-    "job_expiring": "Inzerát {{title}} brzy vyprší. Platí-li dál, prodluž ho."
+    "plan_shared": "Máte přístup k cestovnímu plánu {{title}}",
+    "job_expiring": "Inzerát {{title}} brzy vyprší. Platí-li dál, prodlužte ho."
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",
@@ -2242,7 +2242,7 @@
     "average": "{{rating}} ★, počet hodnocení: {{total}}"
   },
   "maps": {
-    "selectLocations": "Vyber místa a uvidíš je na mapě",
+    "selectLocations": "Vyberte místa a uvidíte je na mapě",
     "unknownCity": "Neznámé město",
     "unknownCountry": "Neznámá země"
   }
