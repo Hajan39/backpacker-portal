@@ -8,16 +8,32 @@
 set -euo pipefail
 
 DUMP=$(realpath "${1:?usage: start-supabase.sh schema.dump}")
-REPO=$(cd "$(dirname "$0")/../.." && pwd)
 STACK=${STACK_DIR:-$(mktemp -d)}
 DB=supabase_db_e2e
 
 # Own project directory, so the CLI does not try to run the migrations.
 mkdir -p "$STACK/supabase"
-sed -e 's/^project_id = .*/project_id = "e2e"/' \
-  -e 's/^major_version = .*/major_version = 17/' \
-  -e '/^\[inbucket\]/,/^$/d' \
-  "$REPO/supabase/config.toml" >"$STACK/supabase/config.toml"
+cat >"$STACK/supabase/config.toml" <<'TOML'
+project_id = "e2e"
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+[db]
+port = 54322
+major_version = 17
+[auth]
+site_url = "http://127.0.0.1:4175"
+enable_signup = true
+[auth.email]
+enabled = true
+enable_confirmations = false
+[auth.rate_limit]
+sign_in_sign_ups = 1000
+[analytics]
+enabled = false
+TOML
 npx --yes "supabase@${SUPABASE_CLI_VERSION:-3.8.0}" start --workdir "$STACK" \
   --exclude studio,imgproxy,vector,logflare,edge-runtime,postgres-meta,supavisor,mailpit >&2
 
