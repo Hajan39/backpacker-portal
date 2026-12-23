@@ -1925,7 +1925,8 @@
       "iosHint": "在 iPhone 上，请先将网站添加到主屏幕。"
     },
     "plan_shared": "你已被加入旅行计划“{{title}}”",
-    "job_expiring": "你的招聘信息“{{title}}”即将过期。如仍在招聘，请延长。"
+    "job_expiring": "你的招聘信息“{{title}}”即将过期。如仍在招聘，请延长。",
+    "job_closed": "你应聘的招聘信息“{{title}}”已被删除"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",
@@ -1940,5 +1941,13 @@
     "selectLocations": "选择地点即可在地图上查看",
     "unknownCity": "未知城市",
     "unknownCountry": "未知国家"
+  },
+  "blocking": {
+    "block": "屏蔽",
+    "unblock": "取消屏蔽",
+    "title": "屏蔽{{name}}？",
+    "confirm": "你们将无法互发消息、出价或应聘对方的工作。对方不会收到通知。",
+    "blocked": "你已屏蔽该会员。取消屏蔽后才能再次发消息。",
+    "list": "已屏蔽的会员"
   }
 }

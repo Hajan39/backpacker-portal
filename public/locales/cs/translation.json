@@ -2230,7 +2230,8 @@
       "iosHint": "Na iPhonu si web nejdřív přidejte na plochu."
     },
     "plan_shared": "Máte přístup k cestovnímu plánu {{title}}",
-    "job_expiring": "Inzerát {{title}} brzy vyprší. Platí-li dál, prodlužte ho."
+    "job_expiring": "Inzerát {{title}} brzy vyprší. Platí-li dál, prodlužte ho.",
+    "job_closed": "Inzerát {{title}}, na který jste reagovali, byl odstraněn"
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",
@@ -2245,5 +2246,13 @@
     "selectLocations": "Vyberte místa a uvidíte je na mapě",
     "unknownCity": "Neznámé město",
     "unknownCountry": "Neznámá země"
+  },
+  "blocking": {
+    "block": "Zablokovat",
+    "unblock": "Odblokovat",
+    "title": "Zablokovat člena {{name}}?",
+    "confirm": "Nebudete si moci navzájem psát, posílat nabídky ani reagovat na své inzeráty práce. Druhá strana se to nedozví.",
+    "blocked": "Tohoto člena máte zablokovaného. Chcete-li mu znovu psát, odblokujte ho.",
+    "list": "Zablokovaní členové"
   }
 }

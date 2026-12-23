@@ -19,6 +19,7 @@ export const notificationTexts: Record<string, Texts> = {
     application_status: "Vaše odpověď na {{title}} má nový stav",
     plan_shared: "Máte přístup k cestovnímu plánu {{title}}",
     job_expiring: "Inzerát {{title}} brzy vyprší. Platí-li dál, prodlužte ho.",
+    job_closed: "Inzerát {{title}}, na který jste reagovali, byl odstraněn",
     open: "Otevřít",
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
@@ -43,6 +44,8 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Du wurdest zum Reiseplan {{title}} hinzugefügt",
     job_expiring:
       "Deine Anzeige „{{title}}“ läuft bald ab. Verlängere sie, wenn sie noch aktuell ist.",
+    job_closed:
+      "Die Anzeige {{title}}, auf die du dich beworben hast, wurde entfernt",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -66,6 +69,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "You were added to the travel plan {{title}}",
     job_expiring:
       "Your ad {{title}} expires soon. Extend it if it is still open.",
+    job_closed: "The ad {{title}} you applied for was removed",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -88,6 +92,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Te han añadido al plan de viaje {{title}}",
     job_expiring:
       "Tu anuncio {{title}} caduca pronto. Prolóngalo si sigue vigente.",
+    job_closed: "Se ha retirado el anuncio {{title}} al que te presentaste",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -111,6 +116,8 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Tu as accès au projet de voyage {{title}}",
     job_expiring:
       "Ton annonce {{title}} expire bientôt. Prolonge-la si elle est toujours d'actualité.",
+    job_closed:
+      "L'annonce {{title}} à laquelle vous avez postulé a été retirée",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -135,6 +142,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Hai accesso al piano di viaggio {{title}}",
     job_expiring:
       "Il tuo annuncio {{title}} scade presto. Prolungalo se è ancora valido.",
+    job_closed: "L'annuncio {{title}} a cui ti sei candidato è stato rimosso",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -159,6 +167,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "旅行プラン「{{title}}」に追加されました",
     job_expiring:
       "求人「{{title}}」はまもなく期限切れになります。募集中の場合は延長してください。",
+    job_closed: "応募した求人「{{title}}」は削除されました",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -182,6 +191,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "여행 계획 '{{title}}'에 추가되었어요",
     job_expiring:
       "공고 '{{title}}'이(가) 곧 만료됩니다. 아직 모집 중이면 연장하세요.",
+    job_closed: "지원하신 구인 공고 {{title}}이(가) 삭제되었습니다",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -206,6 +216,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Je bent toegevoegd aan het reisplan {{title}}",
     job_expiring:
       "Je advertentie {{title}} verloopt binnenkort. Verleng hem als hij nog geldt.",
+    job_closed: "De vacature {{title}} waarop je reageerde is verwijderd",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -229,6 +240,8 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Masz dostęp do planu podróży: {{title}}",
     job_expiring:
       "Ogłoszenie {{title}} wkrótce wygaśnie. Przedłuż je, jeśli jest aktualne.",
+    job_closed:
+      "Ogłoszenie {{title}}, na które odpowiedziano, zostało usunięte",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -252,6 +265,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Você tem acesso ao plano de viagem {{title}}",
     job_expiring:
       "O anúncio {{title}} expira em breve. Prolonga-o se ainda estiver válido.",
+    job_closed: "O anúncio {{title}} a que você se candidatou foi removido",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -276,6 +290,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "У тебя есть доступ к плану поездки: {{title}}",
     job_expiring:
       "Срок объявления «{{title}}» скоро истечёт. Продли его, если оно ещё актуально.",
+    job_closed: "Вакансия {{title}}, на которую вы откликнулись, удалена",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -297,6 +312,7 @@ export const notificationTexts: Record<string, Texts> = {
     application_status: 'ใบสมัครของคุณสำหรับ "{{title}}" มีสถานะใหม่',
     plan_shared: "คุณถูกเพิ่มในแผนการเดินทาง {{title}}",
     job_expiring: "ประกาศ {{title}} ใกล้หมดอายุ ขยายเวลาได้หากยังเปิดรับอยู่",
+    job_closed: "ประกาศ {{title}} ที่คุณสมัครถูกลบแล้ว",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -319,6 +335,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Seyahat planına eklendin: {{title}}",
     job_expiring:
       "{{title}} ilanının süresi yakında doluyor. Hâlâ geçerliyse uzat.",
+    job_closed: "Başvurduğunuz {{title}} ilanı kaldırıldı",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -343,6 +360,7 @@ export const notificationTexts: Record<string, Texts> = {
       "Đơn ứng tuyển của bạn cho “{{title}}” có trạng thái mới",
     plan_shared: "Bạn đã được thêm vào kế hoạch du lịch {{title}}",
     job_expiring: "Tin {{title}} sắp hết hạn. Hãy gia hạn nếu vẫn còn tuyển.",
+    job_closed: "Tin {{title}} mà bạn ứng tuyển đã bị gỡ",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -364,6 +382,7 @@ export const notificationTexts: Record<string, Texts> = {
     application_status: "你对“{{title}}”的申请状态有更新",
     plan_shared: "你已被加入旅行计划“{{title}}”",
     job_expiring: "你的招聘信息“{{title}}”即将过期。如仍在招聘，请延长。",
+    job_closed: "你应聘的招聘信息“{{title}}”已被删除",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",

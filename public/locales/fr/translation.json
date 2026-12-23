@@ -1927,7 +1927,8 @@
       "iosHint": "Sur iPhone, ajoute d'abord le site à ton écran d'accueil."
     },
     "plan_shared": "Tu as accès au projet de voyage {{title}}",
-    "job_expiring": "Ton annonce {{title}} expire bientôt. Prolonge-la si elle est toujours d'actualité."
+    "job_expiring": "Ton annonce {{title}} expire bientôt. Prolonge-la si elle est toujours d'actualité.",
+    "job_closed": "L'annonce {{title}} à laquelle vous avez postulé a été retirée"
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",
@@ -1942,5 +1943,13 @@
     "selectLocations": "Choisis des lieux pour les voir sur la carte",
     "unknownCity": "Ville inconnue",
     "unknownCountry": "Pays inconnu"
+  },
+  "blocking": {
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "title": "Bloquer {{name}} ?",
+    "confirm": "Vous ne pourrez plus vous écrire, faire d'offres ni postuler aux annonces de l'autre. L'autre personne n'en est pas informée.",
+    "blocked": "Vous avez bloqué ce membre. Débloquez-le pour lui écrire à nouveau.",
+    "list": "Membres bloqués"
   }
 }

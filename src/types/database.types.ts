@@ -14,6 +14,12 @@ export type Database = {
   };
   public: {
     Tables: {
+      member_blocks: {
+        Row: { blocker_id: string; blocked_id: string; created_at: string };
+        Insert: { blocker_id: string; blocked_id: string; created_at?: string };
+        Update: { blocker_id?: string; blocked_id?: string };
+        Relationships: [];
+      };
       applications: {
         Row: {
           applicant_id: string;
@@ -594,6 +600,7 @@ export type Database = {
       };
       jobs: {
         Row: {
+          closed_at: string | null;
           accommodation: boolean | null;
           apply_url: string | null;
           source: string | null;
@@ -621,6 +628,7 @@ export type Database = {
           valid_until: string | null;
         };
         Insert: {
+          closed_at?: string | null;
           accommodation?: boolean | null;
           apply_url?: string | null;
           source?: string | null;
@@ -648,6 +656,7 @@ export type Database = {
           valid_until?: string | null;
         };
         Update: {
+          closed_at?: string | null;
           accommodation?: boolean | null;
           apply_url?: string | null;
           source?: string | null;
@@ -1609,6 +1618,11 @@ export type Database = {
         Args: { p_currency?: string; p_offer_id: string; p_price: number };
         Returns: string;
       };
+      my_blocked_members: {
+        Args: never;
+        Returns: { id: string; name: string }[];
+      };
+      remove_job: { Args: { p_job_id: string }; Returns: undefined };
       delete_my_account: { Args: never; Returns: undefined };
       export_my_data: { Args: never; Returns: Json };
       save_push_subscription: {

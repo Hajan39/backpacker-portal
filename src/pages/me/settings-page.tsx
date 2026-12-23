@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Toggle } from "@/components/ui/toggle";
 import { AccountData } from "@/components/user/account-data";
+import { BlockedMembers } from "@/components/user/blocked-members";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useUser } from "@/contexts/user/user-context";
 import { showError, showSuccess } from "@/utils/toast";
@@ -369,6 +370,7 @@ const SettingsPage: React.FC = () => {
               </Button>
             </div>
 
+            <BlockedMembers />
             {currentUser && <AccountData userId={currentUser.id} />}
           </div>
         </div>

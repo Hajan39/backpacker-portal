@@ -19,8 +19,10 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { ReportLink } from "@/components/common/report-link";
 import { MemberRating } from "@/components/reviews/member-rating";
+import { BlockButton } from "@/components/user/block-button";
 import {
   getReferralCountRpc,
   referralProgress,
@@ -214,12 +216,18 @@ const UserPublicProfilePage: React.FC = () => {
                         void openOrStartConversation({
                           type: "USER",
                           participant_ids: [profile.id],
-                        }).then(async (convId) => {
-                          await navigate({
-                            to: "/me/messages",
-                            search: { convId },
-                          });
-                        });
+                        })
+                          .then(async (convId) => {
+                            await navigate({
+                              to: "/me/messages",
+                              search: { convId },
+                            });
+                          })
+                          .catch(() =>
+                            toast.error(
+                              t("messages.sendFailed", "Failed to send message")
+                            )
+                          );
                       }}
                     >
                       <MessageSquare className="h-4 w-4" />
@@ -232,7 +240,13 @@ const UserPublicProfilePage: React.FC = () => {
           </Card>
 
           <MemberRating userId={uid} />
-          {currentUser?.id !== uid && <ReportLink path={`/users/${uid}`} />}
+          <div className="flex flex-wrap items-center gap-4">
+            {currentUser?.id !== uid && <ReportLink path={`/users/${uid}`} />}
+            <BlockButton
+              memberId={uid}
+              name={profile.display_name || profile.name}
+            />
+          </div>
 
           {/* Quick Info Cards */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

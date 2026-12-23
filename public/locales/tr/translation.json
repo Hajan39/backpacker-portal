@@ -1925,7 +1925,8 @@
       "iosHint": "iPhone'da önce siteyi ana ekrana ekle."
     },
     "plan_shared": "Seyahat planına eklendin: {{title}}",
-    "job_expiring": "{{title}} ilanının süresi yakında doluyor. Hâlâ geçerliyse uzat."
+    "job_expiring": "{{title}} ilanının süresi yakında doluyor. Hâlâ geçerliyse uzat.",
+    "job_closed": "Başvurduğunuz {{title}} ilanı kaldırıldı"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",
@@ -1940,5 +1941,13 @@
     "selectLocations": "Haritada görmek için konum seç",
     "unknownCity": "Bilinmeyen şehir",
     "unknownCountry": "Bilinmeyen ülke"
+  },
+  "blocking": {
+    "block": "Engelle",
+    "unblock": "Engeli kaldır",
+    "title": "{{name}} engellensin mi?",
+    "confirm": "Birbirinize yazamaz, teklif veremez ve birbirinizin iş ilanlarına başvuramazsınız. Karşı tarafa haber verilmez.",
+    "blocked": "Bu üyeyi engellediniz. Yeniden yazmak için engeli kaldırın.",
+    "list": "Engellenen üyeler"
   }
 }

@@ -253,6 +253,7 @@ const MessagesPage: React.FC = () => {
               messageText={text}
               onMessageTextChange={setText}
               onSend={handleSend}
+              participantId={otherParticipantId}
               participantName={otherParticipantName}
               scrollContainerRef={scrollContainerRef}
               topicTitle={conversationTopic || undefined}

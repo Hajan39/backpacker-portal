@@ -2068,7 +2068,8 @@
       "iosHint": "En un iPhone, primero añade la web a la pantalla de inicio."
     },
     "plan_shared": "Te han añadido al plan de viaje {{title}}",
-    "job_expiring": "Tu anuncio {{title}} caduca pronto. Prolóngalo si sigue vigente."
+    "job_expiring": "Tu anuncio {{title}} caduca pronto. Prolóngalo si sigue vigente.",
+    "job_closed": "Se ha retirado el anuncio {{title}} al que te presentaste"
   },
   "reviews": {
     "rate": "¿Qué tal con {{name}}?",
@@ -2083,5 +2084,13 @@
     "selectLocations": "Selecciona ubicaciones para verlas en el mapa",
     "unknownCity": "Ciudad desconocida",
     "unknownCountry": "País desconocido"
+  },
+  "blocking": {
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "title": "¿Bloquear a {{name}}?",
+    "confirm": "No podréis escribiros, hacer ofertas ni solicitar los trabajos del otro. La otra persona no recibirá ningún aviso.",
+    "blocked": "Has bloqueado a este miembro. Desbloquéalo para volver a escribir.",
+    "list": "Miembros bloqueados"
   }
 }

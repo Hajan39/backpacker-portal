@@ -235,6 +235,52 @@ test("posts a job, another member saves it, applies and writes", async ({
     )
     .toBe(2);
 
+  // Blocking ends the conversation for both, and only one of them knows.
+  await employerPage.getByRole("button", { name: "Block", exact: true }).click();
+  await employerPage
+    .getByRole("dialog")
+    .getByRole("button", { name: "Block", exact: true })
+    .click();
+  await expect(employerPage.getByText(/^You blocked this member/)).toBeVisible();
+  const write = (member: Member, text: string) =>
+    member.db
+      .from("messages")
+      .insert({ conversation_id: conversation.id, sender_id: member.id, text });
+  expect((await write(worker, "Still there?")).error?.code).toBe("42501");
+  expect((await write(employer, "Yes")).error?.code).toBe("42501");
+  expect((await worker.db.from("member_blocks").select("*")).data).toEqual([]);
+  await employerPage.goto("/me/settings");
+  await expect(employerPage.getByText("Blocked members")).toBeVisible();
+  await employerPage.getByRole("button", { name: "Unblock" }).click();
+  await expect(employerPage.getByText("Blocked members")).toHaveCount(0);
+  expect((await write(worker, "Still there?")).error).toBeNull();
+
+  // Removing the ad keeps the application, and its author learns about it.
+  expect(
+    (await employer.db.from("jobs").delete().eq("id", job.id)).error?.code
+  ).toBe("42501");
+  await employerPage.goto("/me/jobs");
+  await pressAndConfirm(employerPage, "Delete");
+  await expect(employerPage.getByText(title)).toHaveCount(0);
+  const told = await must(
+    worker.db
+      .from("member_notifications")
+      .select("params")
+      .eq("kind", "job_closed")
+  );
+  expect(told).toEqual([{ params: { title } }]);
+  await workerPage.goto("/me/applications");
+  await expect(workerPage.getByText(title).first()).toBeVisible();
+  // Nobody can put it back or apply for it.
+  expect(
+    (
+      await employer.db
+        .from("jobs")
+        .update({ valid_until: "2027-12-31" })
+        .eq("id", job.id)
+    ).error?.code
+  ).toBe("42501");
+
   // Someone outside the conversation reads nothing.
   const stranger = await newMember("Stranger");
   expect((await stranger.db.from("messages").select("id")).data).toEqual([]);

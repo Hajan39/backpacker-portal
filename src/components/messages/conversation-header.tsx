@@ -1,19 +1,29 @@
 import type React from "react";
+import { BlockButton } from "@/components/user/block-button";
 import type { Conversation } from "@/types/messages";
 
 type ConversationHeaderProps = {
   conversation: Conversation;
+  participantId: string;
   participantName: string;
   topicTitle?: string;
 };
 
 export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
   conversation,
+  participantId,
   participantName,
   topicTitle,
 }) => (
   <header className="border-b px-4 py-3">
-    <div className="font-medium text-gray-900">{participantName}</div>
+    <div className="flex items-center justify-between gap-3">
+      <div className="min-w-0 break-words font-medium text-gray-900">
+        {participantName}
+      </div>
+      {participantId && (
+        <BlockButton memberId={participantId} name={participantName} />
+      )}
+    </div>
     {topicTitle && (
       <div className="mt-1 flex items-center gap-1 text-gray-500 text-xs">
         <span>

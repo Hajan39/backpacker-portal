@@ -2,6 +2,7 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useBlockedMembers } from "@/hooks/use-blocked-members";
 import type { Conversation, Message } from "@/types/messages";
 import { ConversationHeader } from "./conversation-header";
 import { MessageBubble } from "./message-bubble";
@@ -12,6 +13,7 @@ type ConversationViewProps = {
   loadingMessages: boolean;
   hasMoreMessages: boolean;
   scrollContainerRef: React.RefObject<HTMLDivElement | null>;
+  participantId: string;
   participantName: string;
   topicTitle?: string;
   currentUserId?: string;
@@ -26,6 +28,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
   loadingMessages,
   hasMoreMessages,
   scrollContainerRef,
+  participantId,
   participantName,
   topicTitle,
   currentUserId,
@@ -34,6 +37,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
   onSend,
 }) => {
   const { t } = useTranslation();
+  const isBlocked = useBlockedMembers().some(({ id }) => id === participantId);
 
   if (!conversation) {
     return (
@@ -53,6 +57,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
       <div className="flex h-[60vh] flex-col">
         <ConversationHeader
           conversation={conversation}
+          participantId={participantId}
           participantName={participantName}
           topicTitle={topicTitle}
         />
@@ -110,22 +115,29 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
         </div>
 
         <footer className="border-t p-3">
-          <div className="flex items-center gap-2">
-            <Input
-              aria-label={t("messages.inputLabel", "Type a message")}
-              onChange={(e) => onMessageTextChange(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  onSend();
-                }
-              }}
-              placeholder={t("messages.inputPlaceholder", "Write a message...")}
-              value={messageText}
-            />
-            <Button onClick={onSend} type="button">
-              {t("messages.send", "Send")}
-            </Button>
-          </div>
+          {isBlocked ? (
+            <p className="text-gray-600 text-sm">{t("blocking.blocked")}</p>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Input
+                aria-label={t("messages.inputLabel", "Type a message")}
+                onChange={(e) => onMessageTextChange(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    onSend();
+                  }
+                }}
+                placeholder={t(
+                  "messages.inputPlaceholder",
+                  "Write a message..."
+                )}
+                value={messageText}
+              />
+              <Button onClick={onSend} type="button">
+                {t("messages.send", "Send")}
+              </Button>
+            </div>
+          )}
         </footer>
       </div>
     </section>

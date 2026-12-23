@@ -432,13 +432,15 @@ describe("JobsService.getMyJobs", () => {
     const mockEqResult = {
       order: vi.fn().mockResolvedValue({ data: [mockJob], error: null }),
     };
-    mockSelect.mockReturnValueOnce({
+    const mockIs = vi.fn(() => ({
       eq: vi.fn().mockReturnValue(mockEqResult),
-    });
+    }));
+    mockSelect.mockReturnValueOnce({ is: mockIs });
 
     const result = await JobsService.getMyJobs(mockUser);
 
     expect(mockFrom).toHaveBeenCalledWith("jobs");
+    expect(mockIs).toHaveBeenCalledWith("closed_at", null);
     expect(result).toEqual([mockJob]);
   });
 
@@ -448,9 +450,10 @@ describe("JobsService.getMyJobs", () => {
         .fn()
         .mockResolvedValue({ data: null, error: { message: "Fetch failed" } }),
     };
-    mockSelect.mockReturnValueOnce({
+    const mockIs = vi.fn(() => ({
       eq: vi.fn().mockReturnValue(mockEqResult),
-    });
+    }));
+    mockSelect.mockReturnValueOnce({ is: mockIs });
 
     await expect(JobsService.getMyJobs(mockUser)).rejects.toThrow(
       "Failed to fetch jobs: Fetch failed"

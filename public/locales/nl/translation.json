@@ -1925,7 +1925,8 @@
       "iosHint": "Zet op een iPhone eerst de site op je beginscherm."
     },
     "plan_shared": "Je bent toegevoegd aan het reisplan {{title}}",
-    "job_expiring": "Je advertentie {{title}} verloopt binnenkort. Verleng hem als hij nog geldt."
+    "job_expiring": "Je advertentie {{title}} verloopt binnenkort. Verleng hem als hij nog geldt.",
+    "job_closed": "De vacature {{title}} waarop je reageerde is verwijderd"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",
@@ -1940,5 +1941,13 @@
     "selectLocations": "Kies locaties om ze op de kaart te zien",
     "unknownCity": "Onbekende stad",
     "unknownCountry": "Onbekend land"
+  },
+  "blocking": {
+    "block": "Blokkeren",
+    "unblock": "Deblokkeren",
+    "title": "{{name}} blokkeren?",
+    "confirm": "Jullie kunnen elkaar niet meer schrijven, geen biedingen doen en niet op elkaars vacatures reageren. De ander krijgt hier geen bericht van.",
+    "blocked": "Je hebt dit lid geblokkeerd. Deblokkeer om weer te schrijven.",
+    "list": "Geblokkeerde leden"
   }
 }

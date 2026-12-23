@@ -1937,7 +1937,8 @@
       "iosHint": "Auf dem iPhone füge die Seite zuerst zum Home-Bildschirm hinzu."
     },
     "plan_shared": "Du wurdest zum Reiseplan {{title}} hinzugefügt",
-    "job_expiring": "Deine Anzeige „{{title}}“ läuft bald ab. Verlängere sie, wenn sie noch aktuell ist."
+    "job_expiring": "Deine Anzeige „{{title}}“ läuft bald ab. Verlängere sie, wenn sie noch aktuell ist.",
+    "job_closed": "Die Anzeige {{title}}, auf die du dich beworben hast, wurde entfernt"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",
@@ -1952,5 +1953,13 @@
     "selectLocations": "Wähle Orte aus, um sie auf der Karte zu sehen",
     "unknownCity": "Unbekannte Stadt",
     "unknownCountry": "Unbekanntes Land"
+  },
+  "blocking": {
+    "block": "Blockieren",
+    "unblock": "Blockierung aufheben",
+    "title": "{{name}} blockieren?",
+    "confirm": "Ihr könnt einander nicht mehr schreiben, keine Angebote machen und euch nicht auf Jobs des anderen bewerben. Die andere Person erfährt nichts davon.",
+    "blocked": "Du hast dieses Mitglied blockiert. Hebe die Blockierung auf, um wieder zu schreiben.",
+    "list": "Blockierte Mitglieder"
   }
 }

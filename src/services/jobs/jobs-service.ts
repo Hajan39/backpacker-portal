@@ -114,6 +114,7 @@ export const JobsService = {
       const { data, error } = await supabase
         .from("jobs")
         .select("*")
+        .is("closed_at", null)
         .eq("author_id", currentUser.id)
         .order("created_at", { ascending: false });
 
@@ -436,11 +437,13 @@ export const JobsService = {
         "job"
       );
 
-      const { error } = await supabase.from("jobs").delete().eq("id", jobId);
+      // An ad somebody applied for is closed instead, and they are told.
+      const { error } = await supabase.rpc("remove_job", { p_job_id: jobId });
 
       if (error) {
         throw new Error(`Failed to delete job: ${error.message}`);
       }
+      deliverNotifications();
     } catch (error) {
       console.error("Error deleting job:", error);
       throw error;

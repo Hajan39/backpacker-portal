@@ -2227,7 +2227,8 @@
       "iosHint": "On an iPhone, first add the site to your home screen."
     },
     "plan_shared": "You were added to the travel plan {{title}}",
-    "job_expiring": "Your ad {{title}} expires soon. Extend it if it is still open."
+    "job_expiring": "Your ad {{title}} expires soon. Extend it if it is still open.",
+    "job_closed": "The ad {{title}} you applied for was removed"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",
@@ -2242,5 +2243,13 @@
     "selectLocations": "Select locations to see them on the map",
     "unknownCity": "Unknown City",
     "unknownCountry": "Unknown Country"
+  },
+  "blocking": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "title": "Block {{name}}?",
+    "confirm": "You will not be able to write to each other, make offers or apply for each other's jobs. The other person is not told.",
+    "blocked": "You blocked this member. Unblock them to write again.",
+    "list": "Blocked members"
   }
 }
