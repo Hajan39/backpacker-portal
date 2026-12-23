@@ -174,7 +174,7 @@ const ContactPage: React.FC = () => {
         />
 
         <div className="container mx-auto px-4 py-16">
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-12 *:min-w-0 lg:grid-cols-2">
             {/* Contact Form */}
             <div>
               <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
@@ -296,7 +296,7 @@ const ContactPage: React.FC = () => {
                           {info.icon}
                         </div>
                       </div>
-                      <div>
+                      <div className="wrap-anywhere min-w-0">
                         <h4 className="font-semibold text-slate-800">
                           {info.title}
                         </h4>
@@ -328,7 +328,7 @@ const ContactPage: React.FC = () => {
                           {dept.icon}
                         </div>
                       </div>
-                      <div>
+                      <div className="wrap-anywhere min-w-0">
                         <h4 className="font-semibold text-slate-800">
                           {dept.title}
                         </h4>

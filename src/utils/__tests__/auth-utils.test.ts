@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { UserProfile } from "@/types/user";
 import {
   AuthorizationError,
+  canViewContent,
   hasAnyRole,
   hasRole,
   isAuthenticated,
@@ -146,6 +147,18 @@ describe("Auth Utils", () => {
       expect(() =>
         requireAnyRole(userProfile, ["ADMIN", "JOB_POSTER"])
       ).toThrow("One of roles [ADMIN, JOB_POSTER] required");
+    });
+  });
+
+  describe("canViewContent", () => {
+    it("guests see jobs, vehicles and travel, members everything", () => {
+      const kinds = ["jobs", "vehicles", "travel", "community", "feedback"] as const;
+      expect(kinds.filter((kind) => canViewContent(null, kind))).toEqual([
+        "jobs",
+        "vehicles",
+        "travel",
+      ]);
+      expect(kinds.every((kind) => canViewContent(mockUser, kind))).toBe(true);
     });
   });
 

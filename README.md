@@ -66,8 +66,7 @@ themselves.
 `SUPABASE_SERVICE_ROLE_KEY`, `IMPORT_AUTHOR_ID`, `SITE_URL`, `ADZUNA_APP_ID`,
 `ADZUNA_APP_KEY`.
 
-**Local tooling**: `ANALYZE`, `E2E_BASE_URL`, `E2E_TEST_EMAIL`,
-`E2E_TEST_PASSWORD`, `PW_CHROMIUM_PATH`, `CI`.
+**Local tooling**: `ANALYZE`, `PW_CHROMIUM_PATH`, `CI`.
 
 ## Commands
 
@@ -82,7 +81,7 @@ themselves.
 | `npm run test:run` | Unit tests (Vitest) |
 | `npm run e2e:smoke` | Browser smoke tests on the build, backend mocked |
 | `npm run e2e:signed-in` | Sign-in, jobs, messages, sales and feedback on a local Supabase (`scripts/e2e/start-supabase.sh`; runs in CI) |
-| `npm run e2e` | Browser tests against the dev server (see `tests/e2e/README.md`) |
+| `npm run e2e` | Same as `e2e:smoke` (see `tests/e2e/README.md`) |
 
 `scripts/` has its own `package.json` per tool and is not covered by the root
 type-check.

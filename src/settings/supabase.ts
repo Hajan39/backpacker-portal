@@ -1,6 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database.types";
 
+/** Window event: the member has written more than the limits allow. */
+export const TOO_MANY_WRITES = "too-many-writes";
+
 // Supabase configuration
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -69,7 +72,19 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
       return fetch(url, {
         ...options,
         signal: controller.signal,
-      }).finally(() => clearTimeout(timeoutId));
+      })
+        .then((response) => {
+          // The database refused one write too many. Told once for all forms.
+          if (
+            response.status === 429 &&
+            String(url).includes("/rest/v1/") &&
+            typeof window !== "undefined"
+          ) {
+            window.dispatchEvent(new Event(TOO_MANY_WRITES));
+          }
+          return response;
+        })
+        .finally(() => clearTimeout(timeoutId));
     },
   },
   db: {

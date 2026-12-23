@@ -13,6 +13,7 @@ import { InstallPrompt } from "../components/common/install-prompt";
 import { NotificationsSync } from "../components/common/notifications-sync";
 import { ReferralCapture } from "../components/common/referral-capture";
 import ScrollToTop from "../components/common/scroll-to-top";
+import { WriteLimitNotice } from "../components/common/write-limit-notice";
 import Footer from "../components/layout/footer";
 import Header from "../components/layout/header";
 import { MobileBottomNav } from "../components/layout/mobile-bottom-nav";
@@ -86,6 +87,7 @@ export const Route = createRootRoute({
                   <ReferralCapture />
                   <InstallPrompt />
                   <NotificationsSync />
+                  <WriteLimitNotice />
                   {import.meta.env.DEV && <TanStackRouterDevtools />}
                 </div>
                 <Toaster position="top-right" richColors />

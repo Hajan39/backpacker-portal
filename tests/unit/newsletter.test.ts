@@ -39,6 +39,15 @@ describe("newsletter confirmation", () => {
     expect(mail.htmlContent).toContain(`token=${TOKEN}&amp;lang=cs`);
   });
 
+  it.each(["SUPABASE_SERVICE_ROLE_KEY", "BREVO_API_KEY"])(
+    "promises nothing while %s is not set",
+    async (name) => {
+      vi.stubEnv(name, "");
+      expect((await ask()).status).toBe(503);
+      expect(fetchMock).not.toHaveBeenCalled();
+    }
+  );
+
   it("sends nothing when there is nothing to confirm", async () => {
     fetchMock.mockResolvedValueOnce(Response.json(null));
     expect((await ask()).status).toBe(200);

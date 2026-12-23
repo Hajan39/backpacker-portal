@@ -1,0 +1,135 @@
+import { expect, type Page, test } from "@playwright/test";
+
+// Runs via playwright.smoke.config.ts: production build, empty database.
+
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "*",
+  "access-control-allow-methods": "*",
+  "access-control-expose-headers": "content-range",
+};
+
+let pageErrors: string[] = [];
+
+test.beforeEach(async ({ page, baseURL }) => {
+  pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  await page.route(
+    (url) => url.origin !== new URL(baseURL ?? "").origin,
+    (route) => route.abort()
+  );
+  await page.route("**/*.supabase.co/**", (route) => {
+    const request = route.request();
+    if (request.method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers: CORS });
+    }
+    if (request.url().includes("/auth/v1/token")) {
+      return route.fulfill({
+        status: 400,
+        headers: CORS,
+        json: { code: "invalid_credentials", msg: "Invalid login credentials" },
+      });
+    }
+    return route.fulfill({
+      status: 200,
+      headers: { ...CORS, "content-range": "*/0" },
+      json: [],
+    });
+  });
+});
+
+test.afterEach(() => {
+  expect(pageErrors).toEqual([]);
+});
+
+const PUBLIC_PAGES = [
+  "/",
+  "/marketplace/jobs",
+  "/marketplace/listings",
+  "/road",
+  "/rides",
+  "/employers",
+  "/tools/budget",
+  "/tools/checklist",
+  "/tools/car-sale",
+  "/community",
+  "/travel",
+  "/travel-logs",
+  "/saved",
+  "/faq",
+  "/feedback",
+  "/info/about",
+  "/info/contact",
+  "/info/help",
+  "/legal/terms-of-service",
+  "/legal/privacy-policy",
+  "/legal/cookies",
+];
+
+test("every public page shows its own heading and fits a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const headings = new Set<string>();
+  for (const path of PUBLIC_PAGES) {
+    await page.goto(path);
+    const heading = page.getByRole("heading", { level: 1 }).first();
+    await expect(heading, path).toHaveText(/\S/);
+    headings.add(await heading.innerText());
+    const wider = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
+    expect(wider, `${path} scrolls sideways`).toBeLessThanOrEqual(0);
+  }
+  // A not-found or error page would repeat.
+  expect(headings.size).toBe(PUBLIC_PAGES.length);
+});
+
+for (const path of ["/me/profile", "/me/messages", "/me/watches"]) {
+  test(`a guest on ${path} is asked to sign in`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByTestId("login-form")).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe("/");
+  });
+}
+
+const openLogin = async (page: Page) => {
+  await page.goto("/");
+  await page.locator('header [data-auth="login"]').click();
+  return page.getByTestId("login-form");
+};
+
+test("signing in needs an e-mail and says when the password is wrong", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/auth/v1/token")) {
+      asked.push(request.url());
+    }
+  });
+  const form = await openLogin(page);
+  await form.locator('input[type="password"]').fill("TestPassword123");
+  for (const email of ["", "not-an-email"]) {
+    await form.locator('input[type="email"]').fill(email);
+    await page.getByTestId("login-submit").click();
+    await expect(form.locator('input[type="email"]:invalid')).toBeFocused();
+  }
+  expect(asked).toEqual([]);
+
+  await form.locator('input[type="email"]').fill("me@example.test");
+  await page.getByTestId("login-submit").click();
+  await expect(page.getByText("Incorrect email or password.")).toBeVisible();
+  expect(asked).toHaveLength(1);
+});
+
+test("the chosen language survives a reload", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Language selector" }).first().click();
+  await page.getByText("Čeština").first().click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "cs");
+  const czech = await page.getByRole("heading", { level: 1 }).innerText();
+  expect(czech).not.toContain("while you travel");
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(czech);
+});

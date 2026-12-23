@@ -337,13 +337,13 @@ describe("ReviewsService.getReviewsByUser", () => {
 describe("ReviewsService.getRatingDistribution", () => {
   it("counts ratings correctly", async () => {
     mockEq.mockReturnValueOnce({
-      data: [{ rating: 5 }, { rating: 5 }, { rating: 3 }],
+      data: [5, 5, 3, 1, 0, 6].map((rating) => ({ rating })),
       error: null,
     });
 
     const result = await ReviewsService.getRatingDistribution("reviewed-456");
 
-    expect(result).toEqual({ 1: 0, 2: 0, 3: 1, 4: 0, 5: 2 });
+    expect(result).toEqual({ 1: 1, 2: 0, 3: 1, 4: 0, 5: 2 });
   });
 
   it("returns zeroed distribution on DB error", async () => {
@@ -355,5 +355,14 @@ describe("ReviewsService.getRatingDistribution", () => {
     const result = await ReviewsService.getRatingDistribution("reviewed-456");
 
     expect(result).toEqual({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 });
+  });
+});
+
+describe("ReviewsService.getReviews", () => {
+  it("asks for the second page without overlap", async () => {
+    mockRange.mockReturnValueOnce({ data: [], error: null });
+    await ReviewsService.getReviews({ reviewed_id: "reviewed-456" }, 20, 20);
+    expect(mockEq).toHaveBeenCalledWith("reviewed_id", "reviewed-456");
+    expect(mockRange).toHaveBeenCalledWith(20, 39);
   });
 });

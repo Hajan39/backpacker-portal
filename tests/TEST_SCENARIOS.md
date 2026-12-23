@@ -3,8 +3,7 @@
 ## 📝 Přehled
 Tento dokument obsahuje kompletní testovací scénáře pro end-to-end testování celé aplikace Backpacker Portal.
 
-## 🔑 Testovací účet
-Přihlašovací údaje testovacího účtu nejsou v repozitáři. Testy je čtou z proměnných prostředí `E2E_TEST_EMAIL` a `E2E_TEST_PASSWORD`; bez nich se přihlášené scénáře přeskakují.
+Seznam pro ruční kontrolu. Automatické testy popisuje `tests/e2e/README.md`.
 
 ---
 

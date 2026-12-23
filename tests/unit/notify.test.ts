@@ -93,6 +93,17 @@ describe("api/notify", () => {
     expect(JSON.parse(init.body)).toEqual({ delivered_at: null });
   });
 
+  it.each(["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "BREVO_API_KEY"])(
+    "claims nothing while %s is not set",
+    async (name) => {
+      vi.stubEnv(name, "");
+      vi.stubEnv("VITE_SUPABASE_URL", "");
+      serve([item]);
+      expect((await cron()).status).toBeGreaterThanOrEqual(500);
+      expect(fetchMock).not.toHaveBeenCalled();
+    }
+  );
+
   it("does nothing for an anonymous caller", async () => {
     serve([item]);
     const post = await handler(

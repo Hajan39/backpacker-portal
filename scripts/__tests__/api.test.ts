@@ -76,6 +76,12 @@ describe("send-email", () => {
     expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
   });
 
+  it("sends nothing for a message that does not exist", async () => {
+    stubFetch(() => reply([]));
+    expect((await sendEmail(post(contact))).status).toBe(404);
+    expect(calls.some((c) => c.url.includes("brevo"))).toBe(false);
+  });
+
   it("rejects an invalid session", async () => {
     stubFetch(() => reply({}, 401));
     expect((await sendEmail(post(contact, "bad"))).status).toBe(401);
